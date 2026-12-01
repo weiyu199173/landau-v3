@@ -1,0 +1,134 @@
+<section class="lesson"><a class="anch" id="L1-23"></a>
+<header class="lesson-head">
+  <div class="no">第 23 课 · L1-23</div>
+  <h2><span class="pdf-anchor">PDFL1-23</span>分离变量与三类解</h2>
+  <div class="lm"><span>章 4 · 常微分方程与复数</span><span>建议 <b>3</b> 学时</span><span>前置：<b>L1-13 换元积分、L1-04 链式法则</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>前 22 课都是“给定函数，求它的导数或积分”。但物理定律常常反过来：它给出“函数与导数之间的关系”，要求解出函数本身，例如放射性衰变 <span class="tex">\(\mathrm dN/\mathrm dt=-\lambda N\)</span>。<b>第一个问题：最简单的方程 <span class="tex">\(y'=f(x)g(y)\)</span> 怎样解？</b>把含 <span class="tex">\(y\)</span> 的项挪到一边、含 <span class="tex">\(x\)</span> 的项挪到另一边，各自积分——这叫分离变量。<b>第二个问题：通解、特解、奇解有什么区别？</b>通解含任意常数；特解由初始条件定出常数；奇解是<u>不能</u>由通解取某个常数得到的解。<b>第三个问题：为什么“除以 <span class="tex">\(g(y)\)</span>”这一步可能丢解？</b>因为 <span class="tex">\(g(y)=0\)</span> 的常数解被除掉了；它可能是特解，也可能是奇解，必须单独检查。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="微分方程" data-en="Differential Equation">
+<summary>微分方程 <span class="en">Differential Equation</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>含有未知函数及其导数的方程；解不是数，而是一个（或一族）函数。</p>
+<p><b>严谨定义：</b>联系未知函数 <span class="tex">\(y(x)\)</span> 与它的各阶导数的方程，如 <span class="tex">\(F(x,y,y',y'')=0\)</span>。最高阶导数的阶数叫方程的阶；一阶方程含 <span class="tex">\(y'\)</span>，二阶含 <span class="tex">\(y''\)</span>。</p>
+<p><b>常见误解：</b>把“方程的解”当成一个数。微分方程的解是函数；代入方程后恒成立才算解。</p>
+<p class="tdef">一句话定义：以函数为未知量的方程。</p>
+</div>
+</details>
+
+<details class="term" data-term="通解与特解" data-en="General and Particular Solution">
+<summary>通解、特解与奇解 <span class="en">General / Particular / Singular Solution</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>通解是“带一个（或几个）任意常数的全家桶”；特解是其中满足初始条件的那一个；奇解是全家桶之外、却又满足方程的解。</p>
+<p><b>严谨定义：</b>一阶方程的通解含一个任意常数 <span class="tex">\(C\)</span>；给定 <span class="tex">\(y(x_0)=y_0\)</span> 定出 <span class="tex">\(C\)</span> 得特解；若某解不能由通解对任何 <span class="tex">\(C\)</span> 取值得到，称奇解。</p>
+<p><b>常见误解：</b>以为“通解 + 初始条件”能覆盖所有解。奇解恰恰不在通解里；必须单独检查 <span class="tex">\(g(y)=0\)</span> 的常数解与包络。</p>
+<p class="tdef">一句话定义：通解带常数，特解定常数，奇解在通解之外。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：方程、阶与“解”的含义。</b>
+<p>一阶方程的一般形状是 <span class="tex">\(y'=f(x,y)\)</span>。几何上，它在平面上每一点 <span class="tex">\((x,y)\)</span> 指定一个斜率 <span class="tex">\(f(x,y)\)</span>，这些斜率构成<b>方向场</b>；解是一条处处与方向场相切的曲线（积分曲线）。</p>
+<p><b>几何直观：</b>把方向场想成“风场”，解曲线像一粒种子随风飘出的轨迹：每一点的切线方向由当地风速决定。给定起点，轨迹应当唯一——但这需要条件（见第五步）。</p>
+<p><b>验证方式：</b>把候选函数代回方程，若恒成立就是解。这一步和“求导核对积分”一样，是最可靠的检验。</p>
+</div>
+
+<div class="step"><b>第二步：分离变量。</b>
+<p>若 <span class="tex">\(y'=f(x)g(y)\)</span>，把 <span class="tex">\(\mathrm dy/\mathrm dx\)</span> 当分数“形式地”移项（在 <span class="tex">\(g(y)\ne0\)</span> 处合法）：</p>
+<div class="core tex">\[ \frac{\mathrm dy}{g(y)}=f(x)\,\mathrm dx. \]</div>
+<p>两边积分：</p>
+<div class="core eq tex" id="eq-2-4-1" data-eq="SEP" data-cond="g(y) ≠ 0 且 f、1/g 连续">\[ \int\frac{\mathrm dy}{g(y)}=\int f(x)\,\mathrm dx+C. \]<span class="eqno">(2.4.1)</span></div>
+<p><b>几何直观：</b>把“<span class="tex">\(y\)</span> 方向的累积”和“<span class="tex">\(x\)</span> 方向的累积”分开算；两边都是“原函数”，差一个常数。解出 <span class="tex">\(y\)</span> 后得到的是一条积分曲线；不同的 <span class="tex">\(C\)</span> 给出不同的曲线，它们互不相交（因为方向场在每点只给一个斜率）。</p>
+<p><b>为什么这一步合法：</b>设 <span class="tex">\(G(y)\)</span> 是 <span class="tex">\(1/g(y)\)</span> 的原函数，<span class="tex">\(F(x)\)</span> 是 <span class="tex">\(f(x)\)</span> 的原函数。对 <span class="tex">\(G(y(x))\)</span> 用链式法则（L1-04）：<span class="tex">\(\frac{\mathrm d}{\mathrm dx}G(y(x))=\frac{1}{g(y)}y'=f(x)\)</span>，故 <span class="tex">\(G(y(x))-F(x)\)</span> 为常数。反过来，任何满足该式的 <span class="tex">\(y\)</span> 都使方程成立。<b>关键前提</b>是 <span class="tex">\(g(y)\ne0\)</span>；否则除法无意义。</p>
+</div>
+
+<div class="step"><b>第三步：通解、特解、奇解的区分。</b>
+<p><b>通解：</b>含一个任意常数 <span class="tex">\(C\)</span> 的解族，例如 <span class="tex">\(y=Ce^{x^2/2}\)</span> 是 <span class="tex">\(y'=xy\)</span> 的通解。</p>
+<p><b>特解：</b>用初始条件定出 <span class="tex">\(C\)</span>。例如 <span class="tex">\(y(0)=3\)</span> 给出 <span class="tex">\(C=3\)</span>，特解 <span class="tex">\(y=3e^{x^2/2}\)</span>。</p>
+<p><b>奇解：</b>不能由通解取某个 <span class="tex">\(C\)</span> 得到，却仍满足方程。典型例子是 <span class="tex">\(y'=2\sqrt y\)</span>（<span class="tex">\(y\ge0\)</span>）：分离变量得</p>
+<div class="core tex">\[ \int\frac{\mathrm dy}{2\sqrt y}=\int\mathrm dx+C\ \Longrightarrow\ \sqrt y=x+C\ \Longrightarrow\ y=(x+C)^2,\qquad x\ge -C. \]</div>
+<p><b>定义域不能省。</b><span class="tex">\(\sqrt y\)</span> 取非负主值，故原方程右端 <span class="tex">\(2\sqrt y\ge0\)</span>，解必须满足 <span class="tex">\(y'\ge0\)</span>。而 <span class="tex">\(y=(x+C)^2\)</span> 的导数 <span class="tex">\(y'=2(x+C)\)</span> 在 <span class="tex">\(x\lt-C\)</span> 时为负，<b>左半支根本不满足方程</b>，必须舍去。所以通解要写成 <span class="tex">\((x+C)^2\)</span> 限制在 <span class="tex">\(x\ge -C\)</span>（或区间 <span class="tex">\([-C,+\infty)\)</span>）上。</p>
+<p>而 <span class="tex">\(y\equiv0\)</span> 也满足 <span class="tex">\(y'=0=2\sqrt0\)</span>，且它<u>不</u>是任何 <span class="tex">\(C\)</span> 对应的 <span class="tex">\((x+C)^2\)</span>（后者在定义域内除端点 <span class="tex">\(x=-C\)</span> 外恒正）。所以 <span class="tex">\(y\equiv0\)</span> 是奇解；它与抛物线族相切的切点 <span class="tex">\(x=-C\)</span> 恰好是这条解区间的<b>左端点</b>，不是内点。</p>
+<p><b>为什么必须单独检查：</b>分离变量时除以 <span class="tex">\(2\sqrt y\)</span>，把 <span class="tex">\(y=0\)</span> 这个解除掉了。这个“丢解”不是计算失误，而是除法的前提（<span class="tex">\(g\ne0\)</span>）被违反；必须回到原方程验证 <span class="tex">\(y=0\)</span> 是否成立。</p>
+<p><b>“奇解”的两种口径。</b>本卷采用<b>广义定义</b>：凡不能由通解取某个常数得到的解，都叫奇解。另一种常见定义是<b>包络意义</b>：奇解是通解曲线族的包络。两者在本例中恰好重合（<span class="tex">\(y\equiv0\)</span> 是抛物线族的包络），但一般情形下并<b>不等价</b>：有的解在通解族之外却不是任何曲线的包络，有的包络也可能被通解族参数化。本卷取广义定义，因为它只依赖“解是否在通解族内”，判定最直接；是否为包络要另做一次检验（消去 <span class="tex">\(C\)</span> 后看是否相切），不能当成定理。</p>
+</div>
+
+<div class="step"><b>第四步：初始条件与唯一性。</b>
+<p>给定 <span class="tex">\(y(x_0)=y_0\)</span>，通解中的 <span class="tex">\(C\)</span> 被唯一确定，得到特解。但“唯一确定”不等于“方程只有这一个解”——<b>存在唯一性定理</b>（Picard–Lindelöf）要求：<span class="tex">\(f(x,y)\)</span> 在 <span class="tex">\((x_0,y_0)\)</span> 附近连续，且对 <span class="tex">\(y\)</span> 满足 Lipschitz 条件（存在 <span class="tex">\(L\)</span> 使 <span class="tex">\(|f(x,y_1)-f(x,y_2)|\le L|y_1-y_2|\)</span>）。</p>
+<p><b>反例：</b><span class="tex">\(y'=2\sqrt y\)</span> 在 <span class="tex">\(y=0\)</span> 处不满足 Lipschitz（<span class="tex">\(\sqrt y\)</span> 在 0 附近斜率无穷）。初始条件 <span class="tex">\(y(0)=0\)</span> 至少有<u>两个</u>解：<span class="tex">\(y\equiv0\)</span> 与 <span class="tex">\(y=x^2\)</span>（<span class="tex">\(x\ge0\)</span>）。更一般地，对任意 <span class="tex">\(a\ge0\)</span>，分段函数“在 <span class="tex">\((-\infty,a]\)</span> 取 0、在 <span class="tex">\((a,+\infty)\)</span> 取 <span class="tex">\((x-a)^2\)</span>”也是解。</p>
+<p><b>为什么这很重要：</b>物理模型的“确定性”依赖唯一性；一旦 <span class="tex">\(f\)</span> 不满足 Lipschitz，同一初始状态可能演化出不同轨迹。这时不能只报一个特解，必须说明“解不唯一”。</p>
+</div>
+
+<div class="step"><b>第五步：应用——指数衰减与半衰期。</b>
+<p>放射性衰变：<span class="tex">\(\mathrm dN/\mathrm dt=-\lambda N\)</span>，<span class="tex">\(N(0)=N_0\)</span>。分离变量：</p>
+<div class="core tex">\[ \int\frac{\mathrm dN}{N}=\int-\lambda\,\mathrm dt+C\ \Longrightarrow\ \ln N=-\lambda t+C\ \Longrightarrow\ N=N_0e^{-\lambda t}. \]</div>
+<p><b>核对：</b>求导 <span class="tex">\(\mathrm dN/\mathrm dt=-\lambda N_0e^{-\lambda t}=-\lambda N\)</span>，代回方程成立；<span class="tex">\(t=0\)</span> 时 <span class="tex">\(N=N_0\)</span>，初始条件满足。</p>
+<p><b>半衰期：</b>令 <span class="tex">\(N=N_0/2\)</span>，得 <span class="tex">\(e^{-\lambda T}=\frac12\)</span>，即 <span class="tex">\(T=\ln2/\lambda\)</span>。<b>量纲：</b><span class="tex">\(\lambda\)</span> 的单位是 1/时间，<span class="tex">\(T\)</span> 的单位是时间，量纲一致。</p>
+<p><b>为什么这一步合法：</b>分离变量用了 <span class="tex">\(N&gt;0\)</span>（粒子数不为零）与 <span class="tex">\(\lambda\)</span> 常数；两边积分后用 <span class="tex">\(e\)</span> 指数还原。若 <span class="tex">\(N=0\)</span>，除法失效，但 <span class="tex">\(N\equiv0\)</span> 本身是平凡解（没有粒子可衰变）。</p>
+</div>
+
+<div class="key">一阶方程 <span class="tex">\(y'=f(x)g(y)\)</span>：分离 <span class="tex">\(\mathrm dy/g(y)=f(x)\mathrm dx\)</span> 后两边积分；通解带 <span class="tex">\(C\)</span>，特解由初值定 <span class="tex">\(C\)</span>；<span class="tex">\(g(y)=0\)</span> 的常数解可能丢，必须单独验证（<span class="tex">\(y'=2\sqrt y\)</span> 的 <span class="tex">\(y\equiv0\)</span> 是奇解）；唯一性需要 Lipschitz，否则同一初值可有多个解。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 2.23 · ¹⁴C 衰变</div>
+<p>碳-14 的半衰期为 <span class="tex">\(T=5730\ \mathrm{yr}\)</span>。求衰变常数 <span class="tex">\(\lambda\)</span>，并求经过 <span class="tex">\(1000\ \mathrm{yr}\)</span> 后剩余的比例。</p>
+<div class="core tex">\[ \lambda=\frac{\ln2}{T}=\frac{0.693147}{5730}=1.2097\times10^{-4}\ \mathrm{yr^{-1}},\qquad \frac{N}{N_0}=e^{-\lambda t}=e^{-0.12097}=0.8860. \]</div>
+<p><b>代数字核对：</b><span class="tex">\(\lambda=0.693147/5730=1.20968\times10^{-4}\)</span>；<span class="tex">\(\lambda t=1.20968\times10^{-4}\times1000=0.120968\)</span>；<span class="tex">\(e^{-0.120968}=0.88604\)</span>。</p>
+<p><b>合理性：</b>经过 1000 年，约为一个半衰期（5730 年）的 17.5%。指数精确损失为 <span class="tex">\(1-e^{-0.120968}=11.40\%\)</span>（剩余 <span class="tex">\(88.60\%\)</span>）；若把“每年损失约 <span class="tex">\(0.0121\%\)</span>”线性外推，1000 年给出 <span class="tex">\(12.1\%\)</span>。两者差 0.7 个百分点，来源是 <span class="tex">\((1+x)^n\approx1+nx\)</span> 的截断项：取 <span class="tex">\(x=-1.20968\times10^{-4}\)</span>、<span class="tex">\(n=1000\)</span>，二次项 <span class="tex">\(\tfrac12n(n-1)x^2\approx+0.0073\)</span>，正好把 12.1% 拉回到 11.4%。<b>特例检查：</b><span class="tex">\(t=T\)</span> 时 <span class="tex">\(e^{-\ln2}=0.5\)</span>，正好半衰；<span class="tex">\(t=0\)</span> 时为 1。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(\lambda\)</span> 的 <span class="tex">\(\mathrm{yr^{-1}}\)</span> 与 <span class="tex">\(t\)</span> 的 <span class="tex">\(\mathrm{yr}\)</span> 相乘无量纲，指数合法；剩余比例无量纲。<b>适用条件：</b>封闭系统、无新生成、<span class="tex">\(\lambda\)</span> 视为常数（半衰期不随环境变）。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>分离时漏掉微分。</b>表现：把 <span class="tex">\(y'=xy\)</span> 写成 <span class="tex">\(\mathrm dy/y=x\)</span>。纠正：右边必须是 <span class="tex">\(x\,\mathrm dx\)</span>，否则量纲与积分都不对。</li>
+<li><b>除以 <span class="tex">\(g(y)\)</span> 丢解。</b>表现：解 <span class="tex">\(y'=2\sqrt y\)</span> 只报 <span class="tex">\((x+C)^2\)</span>。纠正：必须补充检查 <span class="tex">\(g(y)=0\)</span> 的常数解，本例 <span class="tex">\(y\equiv0\)</span> 是奇解。</li>
+<li><b>任意常数位置写错。</b>表现：把 <span class="tex">\(e^{C}\)</span> 留在指数里，或写成 <span class="tex">\(y=e^{x^2/2}+C\)</span>。纠正：<span class="tex">\(e^C\)</span> 应合并为新常数；加法常数在指数外与在指数内不等价。</li>
+<li><b>把通解当最终答案。</b>表现：题目给了初值，仍只写 <span class="tex">\(y=Ce^{x^2/2}\)</span>。纠正：必须代初值定 <span class="tex">\(C\)</span>，并写出特解。</li>
+<li><b>默认解唯一。</b>表现：对 <span class="tex">\(y'=2\sqrt y,\ y(0)=0\)</span> 只写 <span class="tex">\(y=x^2\)</span>。纠正：<span class="tex">\(y\equiv0\)</span> 与分段解也存在；不满足 Lipschitz 时唯一性失效。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>求 <span class="tex">\(y'=xy\)</span> 的通解。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>分离：</b><span class="tex">\(\mathrm dy/y=x\,\mathrm dx\)</span>，积分得 <span class="tex">\(\ln|y|=x^2/2+C_1\)</span>。</p>
+<p><span class="tex">\(y=Ce^{x^2/2}\)</span>（<span class="tex">\(C=\pm e^{C_1}\)</span>，可正可负；<span class="tex">\(C=0\)</span> 给零解）。</p>
+<p><b>核对：</b><span class="tex">\(y'=Cxe^{x^2/2}=xy\)</span>，成立。<b>丢解检查：</b><span class="tex">\(y=0\)</span> 对应 <span class="tex">\(C=0\)</span>，已含在通解内，无奇解。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>解 <span class="tex">\(y'=y^2\)</span>，<span class="tex">\(y(0)=1\)</span>，并说明解的定义域。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>分离：</b><span class="tex">\(\mathrm dy/y^2=\mathrm dx\)</span>，积分得 <span class="tex">\(-1/y=x+C\)</span>，即 <span class="tex">\(y=-1/(x+C)\)</span>。</p>
+<p><b>定常数：</b><span class="tex">\(y(0)=1\Rightarrow -1/C=1\Rightarrow C=-1\)</span>，故 <span class="tex">\(y=1/(1-x)\)</span>。</p>
+<p><b>定义域：</b><span class="tex">\(x&lt;1\)</span>（含初值点 <span class="tex">\(x=0\)</span> 的那一支）。<b>爆破：</b><span class="tex">\(x\to1^-\)</span> 时 <span class="tex">\(y\to+\infty\)</span>，解在有限点发散——这是非线性方程常见现象。<b>核对：</b><span class="tex">\(y'=1/(1-x)^2=y^2\)</span>，成立。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>对 <span class="tex">\(y'=2\sqrt y\)</span>、<span class="tex">\(y(0)=0\)</span>，列出至少三个不同的解，并说明这违反了哪一条唯一性条件。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>解 1：</b><span class="tex">\(y\equiv0\)</span>（<span class="tex">\(y'=0=2\sqrt0\)</span>，满足初值）。</p>
+<p><b>解 2：</b><span class="tex">\(y=x^2\)</span>（<span class="tex">\(x\ge0\)</span>；<span class="tex">\(y'=2x=2\sqrt{x^2}\)</span>，满足初值 <span class="tex">\(y(0)=0\)</span>）。</p>
+<p><b>解 3：</b>对任意 <span class="tex">\(a&gt;0\)</span>，<span class="tex">\(y=0\)</span>（<span class="tex">\(0\le x\le a\)</span>），<span class="tex">\(y=(x-a)^2\)</span>（<span class="tex">\(x&gt;a\)</span>）。在 <span class="tex">\(x=a\)</span> 处两段函数值与导数都为 0，光滑拼接，仍是解。</p>
+<p><b>原因：</b><span class="tex">\(f(y)=2\sqrt y\)</span> 在 <span class="tex">\(y=0\)</span> 处不满足 Lipschitz 条件（<span class="tex">\(\frac{|f(y)-f(0)|}{|y-0|}=\frac{2\sqrt y}{y}=\frac{2}{\sqrt y}\to\infty\)</span>）。存在唯一性定理的前提被破坏，因此同一初值可以有多条积分曲线。<b>注意：</b><span class="tex">\(y\equiv0\)</span> 不在通解 <span class="tex">\((x+C)^2\)</span> 中，是奇解。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>一阶方程 <span class="tex">\(y'=f(x)g(y)\)</span> 分离为 <span class="tex">\(\mathrm dy/g(y)=f(x)\mathrm dx\)</span>，两边积分得通解。</p>
+<p><b>核心公式：</b>指数衰减 <span class="tex">\(N=N_0e^{-\lambda t}\)</span>，半衰期 <span class="tex">\(T=\ln2/\lambda\)</span>；通解带 <span class="tex">\(C\)</span>、特解定 <span class="tex">\(C\)</span>、奇解在通解外。</p>
+<p><b>一句话直觉：</b>分离变量是“把两个方向的累积拆开算”；除以 <span class="tex">\(g(y)\)</span> 会丢解，必须回头验证 <span class="tex">\(g=0\)</span>。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L1-22">← L1-22 积分号下求导与含参积分</a><a class="next" href="#L1-24">L1-24 一阶线性方程与积分因子 →</a></nav>
+</section>

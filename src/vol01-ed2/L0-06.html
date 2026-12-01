@@ -1,0 +1,228 @@
+<section class="lesson"><a class="anch" id="L0-06"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 1 章 · L0-06</span></div>
+  <h1>两条直线什么时候不相交</h1>
+  <p class="standfirst">三千克甲种料加两千克乙种料，共 38 元；一千克甲加四千克乙，共 36 元。单价能算出来。可要是两份报价单的系数成比例，就一条信息也问不出来。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-02 方程、L0-03 不等式</span>
+    <span>这一节解决：消元 · 行列式 · 交点 · 面积</span>
+  </div>
+</header>
+
+<p class="lede">市场里买配料。3 千克甲种、2 千克乙种，一共 38 元；1 千克甲种、4 千克乙种，一共 36 元。设甲单价 <span class="tex">\(x\)</span>、乙单价 <span class="tex">\(y\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \begin{cases}3x+2y=38,\\ x+4y=36.\end{cases} \]</span>
+  <span class="no">(1.14)</span>
+</div>
+
+<p>解法很熟：第二式乘 3，得 <span class="tex">\(3x+12y=108\)</span>，减去第一式，<span class="tex">\(x\)</span> 没了，<span class="tex">\(10y=70\)</span>，<span class="tex">\(y=7\)</span>。代回第二式，<span class="tex">\(x+28=36\)</span>，<span class="tex">\(x=8\)</span>。检验第一式：<span class="tex">\(24+14=38\)</span>，对。甲 8 元，乙 7 元。</p>
+
+<p>但先别急着往下走。看一眼两份“报价单”的系数：第一式左边是 <span class="tex">\((3,2)\)</span>，第二式是 <span class="tex">\((1,4)\)</span>。它们不成比例，所以两条信息是独立的，能定出唯一一组价格。如果第二式是 <span class="tex">\(6x+4y=76\)</span>，只是第一式的两倍，那它没带来任何新信息——两条直线重合，解有无穷多组。如果第二式是 <span class="tex">\(6x+4y=80\)</span>，左边成比例、右边对不上，两条直线平行，无解。</p>
+
+<p>这三种情形，用代数和用几何看，是同一件事。这一节把两边都走一遍，最后落到一个数上：行列式。</p>
+
+<h2>消元：把一条信息换成它和另一条的差</h2>
+
+<p>消元的合法性只有一条：<em>两个等式相加，仍是等式</em>。若 <span class="tex">\(A=B\)</span>、<span class="tex">\(C=D\)</span>，则 <span class="tex">\(A+C=B+D\)</span>。给一个等式乘常数也仍是等式。所以“第一式加上第二式的 <span class="tex">\(k\)</span> 倍”不会改变解集。</p>
+
+<p>一般地，设</p>
+
+<div class="eq">
+  <span class="tex">\[ \begin{cases}a_1x+b_1y=c_1,\\ a_2x+b_2y=c_2.\end{cases} \]</span>
+  <span class="no">(1.15)</span>
+</div>
+
+<p>第一式乘 <span class="tex">\(b_2\)</span>、第二式乘 <span class="tex">\(b_1\)</span>，相减消去 <span class="tex">\(y\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ (a_1b_2-a_2b_1)x=c_1b_2-c_2b_1. \]</span>
+</div>
+
+<p>记 <span class="tex">\(D=a_1b_2-a_2b_1\)</span>。只要 <span class="tex">\(D\ne0\)</span>，就能除：</p>
+
+<div class="eq">
+  <span class="tex">\[ x=\frac{c_1b_2-c_2b_1}{D}. \]</span>
+</div>
+
+<p>同理消去 <span class="tex">\(x\)</span>，得</p>
+
+<div class="eq">
+  <span class="tex">\[ y=\frac{a_1c_2-a_2c_1}{D}. \]</span>
+  <span class="no">(1.16)</span>
+</div>
+
+<p>这两个式子就是二阶的克拉默法则。分母是同一个 <span class="tex">\(D\)</span>，分子是把常数列换到对应未知数列后算出的行列式。先别背位置，下面用几何解释它为什么长这样。</p>
+
+<h2>每条方程都是一条直线</h2>
+
+<p><span class="tex">\(a x+b y=c\)</span> 在平面上是一条直线。两个方程联立，就是问两条直线在哪里相交。交点的坐标同时满足两个方程，所以是解。</p>
+
+<figure class="lab" id="fig-lines">
+  <div class="lab-head"><span class="fig-no">图 1-20</span><h3>六个系数，三种结局</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 420" role="img" aria-label="两条直线的交点"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl-grid">
+    <div class="ctrl"><label for="s-a1"><span class="tex">\(a_1\)</span> <output id="o-a1">3</output></label><input id="s-a1" type="range" min="-6" max="6" step="0.5" value="3" data-dp="1"></div>
+    <div class="ctrl"><label for="s-b1"><span class="tex">\(b_1\)</span> <output id="o-b1">2</output></label><input id="s-b1" type="range" min="-6" max="6" step="0.5" value="2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-c1"><span class="tex">\(c_1\)</span> <output id="o-c1">38</output></label><input id="s-c1" type="range" min="0" max="60" step="1" value="38" data-dp="0"></div>
+    <div class="ctrl"><label for="s-a2"><span class="tex">\(a_2\)</span> <output id="o-a2">1</output></label><input id="s-a2" type="range" min="-6" max="6" step="0.5" value="1" data-dp="1"></div>
+    <div class="ctrl"><label for="s-b2"><span class="tex">\(b_2\)</span> <output id="o-b2">4</output></label><input id="s-b2" type="range" min="-6" max="6" step="0.5" value="4" data-dp="1"></div>
+    <div class="ctrl"><label for="s-c2"><span class="tex">\(c_2\)</span> <output id="o-c2">36</output></label><input id="s-c2" type="range" min="0" max="60" step="1" value="36" data-dp="0"></div>
+    </div>
+    <div class="seg" role="group" aria-label="预设">
+      <button id="preset-one" aria-pressed="true">唯一解</button>
+      <button id="preset-par" aria-pressed="false">平行</button>
+      <button id="preset-same" aria-pressed="false">重合</button>
+    </div>
+    <div class="readout" id="ln-read">D = 10　交点 (8, 7)</div>
+  </div>
+  <figcaption class="lab-foot"><p>默认是价格问题，交点在 <span class="tex">\((8,7)\)</span>。点“平行”或“重合”，看 <span class="tex">\(D\)</span> 怎样变成 0。拖动系数时，两条线会绕交点转动或整体平移。</p></figcaption>
+</figure>
+
+<p>三种情形对应三种位置关系：</p>
+
+<ul>
+  <li><span class="tex">\(D\ne0\)</span>：斜率不同，两条直线交于一点，唯一解。</li>
+  <li><span class="tex">\(D=0\)</span> 且常数项不成同一比例：斜率相同、截距不同，平行，无解。</li>
+  <li><span class="tex">\(D=0\)</span> 且两式成比例：同一条直线，无穷多解。</li>
+</ul>
+
+<p>怎么区分后两种？把第一式乘 <span class="tex">\(a_2\)</span>、第二式乘 <span class="tex">\(a_1\)</span> 相减，得 <span class="tex">\(a_2c_1-a_1c_2=0\)</span> 时两式相容；类似地 <span class="tex">\(b_2c_1-b_1c_2=0\)</span>。三个二阶行列式全为零才是重合，前两个为零而常数项那个不为零就是平行。图 1-20 的读数会把话说死。</p>
+
+<h2>消元就是让一条直线绕交点转</h2>
+
+<p>“第一式加第二式的 <span class="tex">\(k\)</span> 倍”得到的仍是一条直线。它过不过原来的交点？过。因为交点上两式都成立，相加后当然也成立。所以新直线一定绕着交点转——这是消元最漂亮的几何解释。</p>
+
+<p>继续用价格问题：第一式 <span class="tex">\(3x+2y=38\)</span>，第二式 <span class="tex">\(x+4y=36\)</span>，交点是 <span class="tex">\((8,7)\)</span>。做组合</p>
+
+<div class="eq">
+  <span class="tex">\[ (3+λ)x+(2+4λ)y=38+36λ. \]</span>
+  <span class="no">(1.17)</span>
+</div>
+
+<p>λ 变，直线绕 <span class="tex">\((8,7)\)</span> 转。转到某个角度，<span class="tex">\(x\)</span> 的系数变成 0，方程里只剩 <span class="tex">\(y\)</span>，这就是“消去 x”；再转到另一个角度，<span class="tex">\(y\)</span> 的系数变成 0，只剩 <span class="tex">\(x\)</span>。</p>
+
+<figure class="lab" id="fig-rotate">
+  <div class="lab-head"><span class="fig-no">图 1-21</span><h3>绕交点旋转，直到一个变量消失</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 420" role="img" aria-label="消元的几何意义"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-lam">组合系数 λ <output id="o-lam">1</output></label><input id="s-lam" type="range" min="-4" max="1" step="0.1" value="1" data-dp="1"></div>
+    <button class="btn" id="kill-x">消去 x（λ=−3）</button>
+    <button class="btn" id="kill-y">消去 y（λ=−0.5）</button>
+    <div class="readout" id="rot-read">4x + 6y = 74　仍过 (8, 7)</div>
+  </div>
+  <figcaption class="lab-foot"><p>青线是第一式，红虚线是第二式，金线是组合出来的新直线。三条线始终共点 <span class="tex">\((8,7)\)</span>。λ=−3 时金线水平，只剩 <span class="tex">\(y=7\)</span>；λ=−0.5 时竖直，只剩 <span class="tex">\(x=8\)</span>。</p></figcaption>
+</figure>
+
+<p>算一下两个关键时刻。λ=−3：</p>
+
+<div class="eq">
+  <span class="tex">\[ (3-3)x+(2-12)y=38-108\iff -10y=-70\iff y=7. \]</span>
+</div>
+
+<p>λ=−0.5：</p>
+
+<div class="eq">
+  <span class="tex">\[ (3-0.5)x+(2-2)y=38-18\iff 2.5x=20\iff x=8. \]</span>
+</div>
+
+<p>这正是消元法在做的事：不是“把 x 变没”这种符号操作，而是把第二条信息旋转到与坐标轴平行的方向，让一个未知数单独露出来。三阶行列式、高斯消元，做的也是同一件事，只是空间更高。</p>
+
+<h2>行列式是平行四边形的面积</h2>
+
+<p><span class="tex">\(D=a_1b_2-a_2b_1\)</span> 还有一个几何身份。把两行系数看成两个向量 <span class="tex">\(\vec u=(a_1,b_1)\)</span>、<span class="tex">\(\vec v=(a_2,b_2)\)</span>，则 <span class="tex">\(|D|\)</span> 是以它们为邻边的平行四边形的面积。</p>
+
+<figure class="lab" id="fig-det">
+  <div class="lab-head"><span class="fig-no">图 1-22</span><h3>系数向量张成的面积</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 500" role="img" aria-label="行列式与平行四边形面积"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-u1"><span class="tex">\(u_x\)</span> <output id="o-u1">3</output></label><input id="s-u1" type="range" min="-1" max="4" step="0.5" value="3" data-dp="1"></div>
+    <div class="ctrl"><label for="s-u2"><span class="tex">\(u_y\)</span> <output id="o-u2">1</output></label><input id="s-u2" type="range" min="-1" max="4" step="0.5" value="1" data-dp="1"></div>
+    <div class="ctrl"><label for="s-v1"><span class="tex">\(v_x\)</span> <output id="o-v1">1</output></label><input id="s-v1" type="range" min="-1" max="4" step="0.5" value="1" data-dp="1"></div>
+    <div class="ctrl"><label for="s-v2"><span class="tex">\(v_y\)</span> <output id="o-v2">2</output></label><input id="s-v2" type="range" min="-1" max="4" step="0.5" value="2" data-dp="1"></div>
+    <div class="readout" id="det-read">D = 5　面积 = 5</div>
+  </div>
+  <figcaption class="lab-foot"><p>把两个向量拖到同一条直线上，平行四边形被压扁，面积趋于 0，<span class="tex">\(D\)</span> 也趋于 0。这就是“系数成比例则无唯一解”的几何版本。</p></figcaption>
+</figure>
+
+<p>取 <span class="tex">\(\vec u=(3,1)\)</span>、<span class="tex">\(\vec v=(1,2)\)</span>：<span class="tex">\(D=3\cdot2-1\cdot1=5\)</span>，面积 5。把 <span class="tex">\(\vec v\)</span> 换成 <span class="tex">\((6,2)\)</span>，与 <span class="tex">\(\vec u\)</span> 平行，<span class="tex">\(D=3\cdot2-1\cdot6=0\)</span>，平行四边形退化成一条线段，面积为零。系数矩阵“压扁”了平面，方程组自然给不出唯一解。</p>
+
+<p>符号也有意义。<span class="tex">\(D&gt;0\)</span> 和 <span class="tex">\(D&lt;0\)</span> 对应两个向量的两种旋转次序，也就是平行四边形的两种定向。面积取绝对值，定向取符号。三维里行列式是平行六面体的体积，再高维是“体积”的推广——这一卷只用到二阶，先把这幅图放在眼前就行。</p>
+
+<h2>行列式写错，解就全错</h2>
+
+<div class="wrong">
+  <span class="tag">行列式顺序</span>
+  <p>把 <span class="tex">\(D\)</span> 写成 <span class="strike"><span class="tex">\(a_1b_1-a_2b_2\)</span></span>，或者 <span class="tex">\(a_1a_2-b_1b_2\)</span>。</p>
+  <p>正确是“主对角相乘减副对角相乘”：<span class="tex">\(a_1b_2-a_2b_1\)</span>。用价格问题验：<span class="tex">\(3\cdot4-1\cdot2=10\)</span>，代进去能解出 <span class="tex">\((8,7)\)</span>；错序会得到别的数，解不对。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">D=0 还硬除</span>
+  <p><span class="tex">\(D=0\)</span> 时继续用 <span class="tex">\(x=(c_1b_2-c_2b_1)/D\)</span>，得到 <span class="strike">除以零</span>。</p>
+  <p>先算 <span class="tex">\(D\)</span>：为零就停下，改判平行还是重合。除以零不是“无穷大解”，是这一步根本不合法。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">只乘一边</span>
+  <p>把 <span class="tex">\(x+4y=36\)</span> 乘 3 时，只把左边乘 3，写成 <span class="strike"><span class="tex">\(3x+4y=36\)</span></span>。</p>
+  <p>等式两边必须同时乘。正确是 <span class="tex">\(3x+12y=108\)</span>。只乘一边，等于换了一条直线，交点当然变了。</p>
+</div>
+
+<h2>齐次方程组：零解总是有的</h2>
+
+<p>把常数项全换成 0：</p>
+
+<div class="eq">
+  <span class="tex">\[ \begin{cases}a_1x+b_1y=0,\\ a_2x+b_2y=0.\end{cases} \]</span>
+</div>
+
+<p><span class="tex">\((0,0)\)</span> 永远是一个解，因为两式左边都变成 0。问题是有没有别的解。若 <span class="tex">\(D\ne0\)</span>，两条过原点的直线只交于原点，只有零解；若 <span class="tex">\(D=0\)</span>，两条直线重合，整条直线上的点都是解，无穷多。</p>
+
+<p>这条结论在后面会以“本征值方程有非零解”的面貌反复出现：要让一个齐次线性方程组有非零解，系数行列式必须为零。这里先认下这个入口。</p>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>解 <span class="tex">\(\begin{cases}3x+2y=12,\\ x+y=5.\end{cases}\)</span></span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>第二式乘 2：<span class="tex">\(2x+2y=10\)</span>。两式相减：<span class="tex">\(x=2\)</span>。代回第二式：<span class="tex">\(2+y=5\)</span>，<span class="tex">\(y=3\)</span>。</p>
+    <p>检验第一式：<span class="tex">\(6+6=12\)</span>，成立。行列式 <span class="tex">\(D=3\cdot1-1\cdot2=1\ne0\)</span>，唯一解。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">分类</span><span><span class="tex">\(k\)</span> 取何值时，<span class="tex">\(\begin{cases}kx+y=2,\\ x+ky=3\end{cases}\)</span> 没有唯一解？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(D=k\cdot k-1\cdot1=k^2-1\)</span>。没有唯一解要求 <span class="tex">\(D=0\)</span>，即 <span class="tex">\(k=\pm1\)</span>。</p>
+    <p><span class="tex">\(k=1\)</span>：两式变成 <span class="tex">\(x+y=2\)</span> 与 <span class="tex">\(x+y=3\)</span>，平行，无解。</p>
+    <p><span class="tex">\(k=-1\)</span>：<span class="tex">\(-x+y=2\)</span> 与 <span class="tex">\(x-y=3\)</span>。第二式即 <span class="tex">\(-x+y=-3\)</span>，与第一式平行，也无解。</p>
+    <p>所以两个值都使方程组无解，而不是“无穷多解”。判别式为零只说明不唯一，具体是平行还是重合，还要看常数项。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">构造</span><span>写一个有无穷多解的方程组，并说明它的行列式为什么为零。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取 <span class="tex">\(\begin{cases}x+y=2,\\ 2x+2y=4.\end{cases}\)</span> 第二式就是第一式的两倍，两条直线完全重合。</p>
+    <p><span class="tex">\(D=1\cdot2-2\cdot1=0\)</span>。常数项也成同一比例（<span class="tex">\(4=2\cdot2\)</span>），所以不是平行而是重合。解集是整条直线 <span class="tex">\(y=2-x\)</span>，无穷多组。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">几何</span><span>用行列式判断向量 <span class="tex">\((2,3)\)</span> 与 <span class="tex">\((4,6)\)</span> 是否共线，并求它们张成的平行四边形面积。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(D=2\cdot6-3\cdot4=12-12=0\)</span>，所以共线。平行四边形退化成线段，面积为 0。</p>
+    <p>从比例也能看出：<span class="tex">\((4,6)=2(2,3)\)</span>，两个向量只差一个倍数。面积为零与“成比例”是同一件事的两种说法。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

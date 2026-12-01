@@ -1,0 +1,80 @@
+{
+  "id": "L1-09",
+  "title": "一直加下去会怎样",
+  "chapter": "第 2 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol2/L1-09.html",
+  "source_anchor": "L1-09",
+  "page_anchors": [
+    "L1-09-a01",
+    "L1-09-a02"
+  ],
+  "marks": [
+    {
+      "anchor": "L1-09-a01",
+      "term_id": "term.l1-09.series",
+      "text": "级数",
+      "nth": 0
+    },
+    {
+      "anchor": "L1-09-a02",
+      "term_id": "term.l1-09.absolute-convergence",
+      "text": "绝对收敛",
+      "nth": 1
+    }
+  ],
+  "examples": [
+    {
+      "id": "L1-09-ex1",
+      "mode": "insert",
+      "title": "算例 2.9 · 比值判别与部分和",
+      "source_id": "src.course-text-ed1-vol02",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>判断 <span class=\"tex\">\\(\\sum_{n=0}^\\infty \\dfrac{2^n}{n!}\\)</span> 是否收敛，并估前 10 项和。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p>比值：<span class=\"tex\">\\(\\dfrac{a_{n+1}}{a_n}=\\dfrac{2^{n+1}/(n+1)!}{2^n/n!}=\\dfrac{2}{n+1}\\to0&lt;1\\)</span>，故收敛。</p>\n<p>部分和（<span class=\"tex\">\\(n=0\\)</span> 到 10）：</p>\n<div class=\"core tex\">\\[ 1+2+2+1.3333+0.6667+0.2667+0.0889+0.0254+0.00635+0.00141+0.00028=7.38899. \\]</div>\n<p>和为 <span class=\"tex\">\\(e^2=7.38906\\)</span>，误差 <span class=\"tex\">\\(6.2\\times10^{-5}\\)</span>。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b>纯数级数；若 <span class=\"tex\">\\(2\\)</span> 换成带单位的量，比值判别仍只看数值大小，但求和结果的单位要逐项核对。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>合理性：</b>比值迅速变小，说明阶乘压倒了指数，收敛很快；10 项就达到 5 位有效数字。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "前 11 项和",
+          "expr": "[...Array(11).keys()].reduce((s,n)=>{let f=1;for(let i=2;i<=n;i++)f*=i;return s+2**n/f},0)",
+          "value": 7.38899,
+          "tol": 0.00001
+        },
+        {
+          "label": "e^2",
+          "expr": "Math.exp(2)",
+          "value": 7.38906,
+          "tol": 0.00001
+        },
+        {
+          "label": "误差",
+          "expr": "Math.exp(2)-[...Array(11).keys()].reduce((s,n)=>{let f=1;for(let i=2;i<=n;i++)f*=i;return s+2**n/f},0)",
+          "value": 0.000062,
+          "tol": 0.000002
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

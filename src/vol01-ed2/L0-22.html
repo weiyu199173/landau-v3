@@ -1,0 +1,176 @@
+<section class="lesson"><a class="anch" id="L0-22"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 4 章 · L0-22</span></div>
+  <h1>顺着多少，绕着多少</h1>
+  <p class="standfirst">一只手拎着箱子在站台上走二十米，手臂一直在使劲，这个力做的功是零。另一只手拧阀门，力气不小，可要是顺着扳手的方向推，阀门纹丝不动。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-14 和角公式、L0-20 矢量分解</span>
+    <span>这一节解决：点积 · 叉积 · 功与力矩</span>
+  </div>
+</header>
+
+<p class="lede">上一节只做了箭头相加。物理里更常问的却是"顺着多少"和"绕着多少"——两个箭头相乘，恰好给出这两种答案，一个是一个数，一个是一支新箭头。</p>
+
+<h2>影子有多长</h2>
+
+<p>把 <span class="tex">\(\mathbf B\)</span> 往 <span class="tex">\(\mathbf A\)</span> 所在的那条直线上照一盏灯，<span class="tex">\(\mathbf B\)</span> 落下一条影子。影子长度是 <span class="tex">\(|\mathbf B|\cos\theta\)</span>，<span class="tex">\(\theta\)</span> 是两支箭头的夹角。影子往后落到反方向时，长度记作负数，这条规矩不用额外声明，余弦自己会处理。</p>
+
+<p>点积就是"<span class="tex">\(\mathbf A\)</span> 的长度乘影子"：</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf A\cdot\mathbf B=|\mathbf A|\left(|\mathbf B|\cos\theta\right)=|\mathbf A||\mathbf B|\cos\theta. \]</span>
+</div>
+
+<p>实际算的时候没人去量角度，直接按坐标来：</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf A\cdot\mathbf B=A_xB_x+A_yB_y+A_zB_z. \]</span>
+</div>
+
+<figure class="lab" id="fig-dot">
+  <div class="lab-head"><span class="fig-no">图 4-06</span><h3>影子可以是负的</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="矢量在另一矢量方向上的投影与点积"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-dot"><span class="tex">\(\mathbf B\)</span> 与 <span class="tex">\(\mathbf A\)</span> 的夹角 <output id="o-dot">60</output>°</label><input id="s-dot" type="range" min="0" max="180" step="5" value="60" data-dp="0"></div>
+    <div class="readout" id="dot-read">B 在 A 上的投影 = 1.25　A·B = 5.00</div>
+  </div>
+  <figcaption class="lab-foot"><p>粗线是影子，<span class="tex">\(\mathbf B\)</span> 的投影。夹角 <span class="tex">\(60^\circ\)</span> 时影子 <span class="tex">\(1.25\)</span>，乘上 <span class="tex">\(\mathbf A\)</span> 的长度 4，点积 5。把滑块拖过 <span class="tex">\(90^\circ\)</span>，影子翻到原点左边、颜色变红，点积跟着变成负数。拖到 <span class="tex">\(90^\circ\)</span> 正好是 0。</p></figcaption>
+</figure>
+
+<p>影子为什么要带符号？因为点积要能区分"顺着"和"逆着"。<span class="tex">\(\theta&lt;90^\circ\)</span> 时影子朝前，点积为正；<span class="tex">\(\theta&gt;90^\circ\)</span> 时影子朝后，点积为负。力的方向和位移方向相反时，比如摩擦力，点积是负的，它表示能量从物体里流出去，而不是"做了负的功"这种绕口的说法。</p>
+
+<h2>两种算法必须对得上</h2>
+
+<p>几何定义里有一个 <span class="tex">\(\cos\theta\)</span>，坐标定义里只有乘加，凭什么它们说的是同一件事？搭桥的工具是上一章的余弦定理。</p>
+
+<p>看 <span class="tex">\(|\mathbf A-\mathbf B|^2\)</span> 这个量。按余弦定理，三角形两边 <span class="tex">\(|\mathbf A|\)</span>、<span class="tex">\(|\mathbf B|\)</span> 夹 <span class="tex">\(\theta\)</span>，第三边平方是</p>
+
+<div class="eq">
+  <span class="tex">\[ |\mathbf A-\mathbf B|^2=|\mathbf A|^2+|\mathbf B|^2-2|\mathbf A||\mathbf B|\cos\theta. \]</span>
+</div>
+
+<p>按坐标硬算同一个量：</p>
+
+<div class="eq">
+  <span class="tex">\[ |\mathbf A-\mathbf B|^2=(A_x-B_x)^2+(A_y-B_y)^2=|\mathbf A|^2+|\mathbf B|^2-2\left(A_xB_x+A_yB_y\right). \]</span>
+</div>
+
+<p>两式的头两项一样，剩下的只能相等：<span class="tex">\(A_xB_x+A_yB_y=|\mathbf A||\mathbf B|\cos\theta\)</span>。这不是巧合，而是"长度"在两种语言里必须是同一个数所逼出来的结论。上一节说长度和夹角换坐标不变，这里等于把"点积不变"也一并证了：坐标式算出来的数只依赖箭头本身，与尺子摆法无关。</p>
+
+<h2>零有两种含义</h2>
+
+<p>从 <span class="tex">\(\mathbf A\cdot\mathbf B=|\mathbf A||\mathbf B|\cos\theta\)</span> 立刻读出两件事。第一，点积为零只有三种可能：某支箭头长度为零，或者 <span class="tex">\(\cos\theta=0\)</span>。两个都非零时，点积为零就是垂直。第二，点积等于两者长度之积时，<span class="tex">\(\cos\theta=1\)</span>，同向。</p>
+
+<p>于是判断垂直不用画图，一行乘法：<span class="tex">\((1,2)\cdot(2,-1)=2-2=0\)</span>，垂直。</p>
+
+<p>功的定义正是点积：</p>
+
+<div class="eq">
+  <span class="tex">\[ W=\mathbf F\cdot\mathbf s=Fs\cos\theta. \]</span>
+</div>
+
+<p>拎箱子走站台，手臂的力竖直向上，位移水平，夹角 <span class="tex">\(90^\circ\)</span>，<span class="tex">\(\cos90^\circ=0\)</span>，功为零。手臂酸得厉害，可对箱子没做功——累的是肌肉内部的纤维在反复收缩，那部分能量变成了热，没进到箱子里。这个区分在第五卷讲热力学时还会碰到。</p>
+
+<p>反过来，沿位移方向推车，<span class="tex">\(W=Fs\)</span>，一分不浪费。斜着拉，只有 <span class="tex">\(F\cos\theta\)</span> 这一份进了车，剩下 <span class="tex">\(F\sin\theta\)</span> 那一份把车往旁边拽、往地上压，对前进没有贡献。做功算的永远是顺着的那一份。</p>
+
+<h2>张出来的不是长度，是面积</h2>
+
+<p>点积把两支箭头压成一个数，靠的是扔掉了垂直部分。要是不扔，把垂直部分也留着呢？那就是叉积。</p>
+
+<p>两支箭头首尾相接，能张出一个平行四边形：以 <span class="tex">\(\mathbf A\)</span> 为底，<span class="tex">\(\mathbf B\)</span> 垂直于底的高是 <span class="tex">\(|\mathbf B|\sin\theta\)</span>，面积 <span class="tex">\(|\mathbf A||\mathbf B|\sin\theta\)</span>。叉积的大小就是这个面积。</p>
+
+<div class="eq">
+  <span class="tex">\[ \left|\mathbf A\times\mathbf B\right|=|\mathbf A||\mathbf B|\sin\theta. \]</span>
+</div>
+
+<p>坐标形式在二维里只剩一个分量。把 <span class="tex">\(\mathbf A=(A_x,A_y)\)</span>、<span class="tex">\(\mathbf B=(B_x,B_y)\)</span> 摆进 <span class="tex">\(xy\)</span> 平面：</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf A\times\mathbf B=\left(A_xB_y-A_yB_x\right)\mathbf k. \]</span>
+</div>
+
+<p>括号里那一坨正是第 6 课的二阶行列式。里面有减法，所以结果带符号：<span class="tex">\(\mathbf A\)</span> 转到 <span class="tex">\(\mathbf B\)</span> 是逆时针，面积为正，方向出纸面；顺时针则为负，方向入纸面。</p>
+
+<figure class="lab" id="fig-area">
+  <div class="lab-head"><span class="fig-no">图 4-07</span><h3>张出来的那块地</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="两矢量张成的平行四边形面积与叉积"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-area"><span class="tex">\(\mathbf B\)</span> 的转角 <output id="o-area">60</output>°</label><input id="s-area" type="range" min="-150" max="180" step="5" value="60" data-dp="0"></div>
+    <div class="readout" id="area-read">|A×B| = 8.66　方向 出纸面</div>
+  </div>
+  <figcaption class="lab-foot"><p><span class="tex">\(\mathbf A\)</span> 固定为 <span class="tex">\((4,0)\)</span>，长 4；<span class="tex">\(\mathbf B\)</span> 长 2.5。填色的四边形就是两支箭头张出来的地，面积 <span class="tex">\(4\times2.5\times\sin\theta\)</span>。拖到 <span class="tex">\(0^\circ\)</span> 或 <span class="tex">\(180^\circ\)</span>，两块边重合，地没了，叉积为零；拖到 <span class="tex">\(90^\circ\)</span>，<span class="tex">\(\sin\theta=1\)</span>，面积最大 10。拖到负角度，<span class="tex">\(\mathbf B\)</span> 转到了下面，填色变红、数值带负号——同样是那块地，只是绕的方向反了。</p></figcaption>
+</figure>
+
+<p>点积在垂直时为零，叉积在平行时为零，两个判据正好相反。记的时候别背"垂直点积零"，想一下图：影子在垂直时缩成一点，地却在垂直时最大。</p>
+
+<h2>扳手为什么越长越省劲</h2>
+
+<p>力作用在离转轴 <span class="tex">\(\mathbf r\)</span> 的地方，让它产生转动的那个量叫力矩：</p>
+
+<div class="eq">
+  <span class="tex">\[ \boldsymbol\tau=\mathbf r\times\mathbf F,\qquad |\boldsymbol\tau|=rF\sin\theta. \]</span>
+</div>
+
+<p><span class="tex">\(\theta\)</span> 是力与扳手杆的夹角。沿杆方向推，<span class="tex">\(\sin\theta=0\)</span>，力矩为零，力全被螺母"吃掉"了；垂直于杆推，<span class="tex">\(\sin\theta=1\)</span>，力矩最大 <span class="tex">\(rF\)</span>。加长扳手等于加大 <span class="tex">\(r\)</span>，同样的力能拧动更紧的螺栓——这就是水管工总带一根长套筒的原因。</p>
+
+<figure class="lab" id="fig-torque">
+  <div class="lab-head"><span class="fig-no">图 4-08</span><h3>沿杆推，再大也拧不动</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 260" role="img" aria-label="扳手上的力分解与力矩"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-tq">施力方向与杆的夹角 <output id="o-tq">60</output>°</label><input id="s-tq" type="range" min="0" max="180" step="5" value="60" data-dp="0"></div>
+    <div class="readout" id="tq-read">垂直分量 43.3 N　力矩 8.66 N·m</div>
+  </div>
+  <figcaption class="lab-foot"><p>杆长 <span class="tex">\(r=0.2\ \mathrm{m}\)</span>，力 <span class="tex">\(F=50\ \mathrm{N}\)</span>。深色是手施加的力，红色是它垂直于杆的分量 <span class="tex">\(F\sin\theta\)</span>，灰色是顺着杆的分量——后者对转动毫无贡献。拖到 <span class="tex">\(90^\circ\)</span>，红线与深色线重合，力矩到顶 10 N·m；拖到 <span class="tex">\(0^\circ\)</span> 或 <span class="tex">\(180^\circ\)</span>，红线消失，力矩归零。</p></figcaption>
+</figure>
+
+<p>力矩的单位是 <span class="tex">\(\mathrm{N\cdot m}\)</span>，功的单位 <span class="tex">\(\mathrm{J}\)</span> 也是 <span class="tex">\(\mathrm{N\cdot m}\)</span>，但两者不是一回事：功是标量，管能量进出；力矩是矢量，管转动趋势。混着写会出笑话，所以力矩通常写成 N·m 而不写成 J。</p>
+
+<div class="wrong">
+  <span class="tag">点积算完还画了个箭头</span>
+  <p><span class="tex">\(\mathbf A=(3,4)\)</span>，<span class="tex">\(\mathbf B=(1,2)\)</span>，点积 <span class="tex">\(3+8=11\)</span>，有人接着往 <span class="tex">\(\mathbf A\)</span> 的方向画了一支长 11 的箭头，说"这就是点积"。</p>
+  <p>点积是个数，画不出来。11 的意思是"<span class="tex">\(\mathbf A\)</span> 乘上 <span class="tex">\(\mathbf B\)</span> 在它身上的影子 2.2"——影子 2.2 乘 5 得 11。真要画，该画的是那条影子，而且影子的长度只有 2.2，跟 11 差着一支箭头的长度。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">叉积用了 cos，平行的两支箭头算出最大面积</span>
+  <p><span class="tex">\(\mathbf A=(4,0)\)</span>、<span class="tex">\(\mathbf B=(2,0)\)</span>，两支箭头共线。有人套 <span class="tex">\(|\mathbf A||\mathbf B|\cos\theta=8\times1=8\)</span>，说张出的面积是 8。</p>
+  <p>画出来就知道：<span class="tex">\(\mathbf B\)</span> 躺在 <span class="tex">\(\mathbf A\)</span> 上，四条边压成一条线，地是零。<span class="tex">\(\sin0^\circ=0\)</span>。叉积用正弦，点积用余弦，这一对最容易记反。检验办法很土但可靠——把两个矢量摆成共线，点积该最大、叉积该为零；摆成垂直，点积为零、叉积最大。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">代公式</span><span><span class="tex">\(\mathbf A=(1,2)\)</span>、<span class="tex">\(\mathbf B=(3,-1)\)</span>，求点积、叉积的 <span class="tex">\(z\)</span> 分量，以及两者夹角的余弦。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>点积逐分量相乘相加：<span class="tex">\(\mathbf A\cdot\mathbf B=1\cdot3+2\cdot(-1)=1\)</span>。</p>
+    <p>叉积：<span class="tex">\(\mathbf A\times\mathbf B=(1\cdot(-1)-2\cdot3)\mathbf k=-7\mathbf k\)</span>，大小 7，方向入纸面（<span class="tex">\(\mathbf A\)</span> 转到 <span class="tex">\(\mathbf B\)</span> 是顺时针）。</p>
+    <p>夹角：<span class="tex">\(\cos\theta=\frac{1}{\sqrt5\sqrt{10}}=\frac{1}{\sqrt{50}}\approx0.1414\)</span>，<span class="tex">\(\theta\approx81.9^\circ\)</span>。叉积 7 比点积 1 大得多，说明两支箭头接近垂直，与 <span class="tex">\(81.9^\circ\)</span> 对得上。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">代公式</span><span>力 <span class="tex">\(\mathbf F=(3,4)\ \mathrm{N}\)</span>，位移 <span class="tex">\(\mathbf s=(2,0)\ \mathrm{m}\)</span>，求功；再求 <span class="tex">\(\mathbf F\)</span> 与 <span class="tex">\(x\)</span> 轴的夹角。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>功是点积：<span class="tex">\(W=\mathbf F\cdot\mathbf s=3\cdot2+4\cdot0=6\ \mathrm{J}\)</span>。</p>
+    <p><span class="tex">\(|\mathbf F|=\sqrt{3^2+4^2}=5\)</span>，<span class="tex">\(\cos\theta=\frac35=0.6\)</span>，<span class="tex">\(\theta\approx53.13^\circ\)</span>。换个算法核一遍：<span class="tex">\(W=Fs\cos\theta=5\cdot2\cdot0.6=6\ \mathrm{J}\)</span>，一致。</p>
+    <p><span class="tex">\(\mathbf F\)</span> 的竖直分量 4 N 全部白费，它把物体往天上拽，可物体一步没往上走。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>力与位移垂直时功是多少？反向时呢？用点积说清楚。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>垂直：<span class="tex">\(\cos90^\circ=0\)</span>，<span class="tex">\(W=0\)</span>。拎箱子水平走、向心力拉着手转圈，都是这一类。</p>
+    <p>反向：<span class="tex">\(\cos180^\circ=-1\)</span>，<span class="tex">\(W=-Fs\)</span>。负号表示能量从物体流向外界，滑动摩擦就是这么把动能磨成热的。</p>
+    <p>所以功可正可负。看到题目问"做了多少功"，先别急着乘，先问夹角。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

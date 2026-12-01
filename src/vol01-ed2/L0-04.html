@@ -1,0 +1,214 @@
+<section class="lesson"><a class="anch" id="L0-04"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 1 章 · L0-04</span></div>
+  <h1>翻倍九次之后</h1>
+  <p class="standfirst">培养皿里 100 个细菌，每 20 分钟翻一倍。三小时后是 51200 个。想知道什么时候到 1000 个，就得反着问：2 要乘几次才到 10？</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-01 幂运算、L0-03 不等式</span>
+    <span>这一节解决：指数律 · 对数 · e · 半衰期</span>
+  </div>
+</header>
+
+<p class="lede">培养皿里起初有 100 个细菌，每 20 分钟总数翻一倍。3 小时以后有多少？3 小时是 180 分钟，包含 9 个 20 分钟，所以翻了 9 次：</p>
+
+<div class="eq">
+  <span class="tex">\[ N=100\times 2^{9}=100\times 512=51200. \]</span>
+</div>
+
+<p>这个数不小，但还算得出来。真正麻烦的是反过来问：什么时候到 1000 个？方程是 <span class="tex">\(100\cdot2^{n}=1000\)</span>，也就是 <span class="tex">\(2^{n}=10\)</span>。<span class="tex">\(n\)</span> 不是整数，也不像平方根那样有个熟悉的符号。</p>
+
+<p>“已知底数和结果，反求指数”，这就是对数要干的事。它不是什么新运算，只是把指数式倒过来读。后面描述放射性衰变、电容器放电、复利、声强，用的都是同一套语言。</p>
+
+<h2>指数律：数因数，不是背公式</h2>
+
+<p><span class="tex">\(a^m a^n=a^{m+n}\)</span> 的道理很朴素：<span class="tex">\(m\)</span> 个 <span class="tex">\(a\)</span> 后面接上 <span class="tex">\(n\)</span> 个 <span class="tex">\(a\)</span>，一共 <span class="tex">\(m+n\)</span> 个。同理，<span class="tex">\((a^m)^n\)</span> 是 <span class="tex">\(n\)</span> 组、每组 <span class="tex">\(m\)</span> 个，一共 <span class="tex">\(mn\)</span> 个，所以 <span class="tex">\((a^m)^n=a^{mn}\)</span>。这两条对正整数成立，后面所有指数规则都是为了保住它们。</p>
+
+<p>负指数和零指数也是这样补出来的。要求 <span class="tex">\(a^n\cdot a^{-n}=a^0\)</span>，而 <span class="tex">\(a^n\cdot(1/a^n)=1\)</span>，于是 <span class="tex">\(a^0=1\)</span>、<span class="tex">\(a^{-n}=1/a^n\)</span>（<span class="tex">\(a\ne0\)</span>）。分数指数则要求 <span class="tex">\((a^{1/n})^n=a\)</span>，所以 <span class="tex">\(a^{1/n}\)</span> 是 <span class="tex">\(a\)</span> 的 <span class="tex">\(n\)</span> 次算术根。</p>
+
+<p>这些在上一节已经做过，这里只留一句：<em>指数规则不是一堆积木，是一件事的几种写法——数因数</em>。</p>
+
+<h2>对数：把指数拿下来</h2>
+
+<p>定义很直接。设 <span class="tex">\(a&gt;0\)</span>、<span class="tex">\(a\ne1\)</span>，对 <span class="tex">\(x&gt;0\)</span>，<b><span class="tex">\(\log_a x\)</span> 是“<span class="tex">\(a\)</span> 的多少次方等于 <span class="tex">\(x\)</span>”里的那个次数</b>：</p>
+
+<div class="eq">
+  <span class="tex">\[ y=\log_a x\iff a^y=x. \]</span>
+  <span class="no">(1.8)</span>
+</div>
+
+<p>所以 <span class="tex">\(\log_2 8=3\)</span>，因为 <span class="tex">\(2^3=8\)</span>；<span class="tex">\(\log_{10}0.001=-3\)</span>，因为 <span class="tex">\(10^{-3}=0.001\)</span>。真数必须为正，因为 <span class="tex">\(a^y\)</span> 永远为正，不可能等于 0 或负数。底数不能为 1，因为 <span class="tex">\(1^y\)</span> 永远是 1，问“1 的几次方等于 5”没有答案。</p>
+
+<p>对数的运算律不是新规定，是把指数律翻译一遍。设 <span class="tex">\(x=a^u\)</span>、<span class="tex">\(y=a^v\)</span>，则 <span class="tex">\(xy=a^{u+v}\)</span>，取对数得</p>
+
+<div class="eq">
+  <span class="tex">\[ \log_a(xy)=\log_a x+\log_a y. \]</span>
+  <span class="no">(1.9)</span>
+</div>
+
+<p>同理，<span class="tex">\(x/y=a^{u-v}\)</span> 给出 <span class="tex">\(\log_a(x/y)=\log_a x-\log_a y\)</span>，<span class="tex">\(x^k=a^{ku}\)</span> 给出 <span class="tex">\(\log_a(x^k)=k\log_a x\)</span>。<b>乘变加、除变减、乘方变乘法</b>——这正是对数能把大范围的数量压成可读刻度的原因。</p>
+
+<p>但要注意它<em>不</em>管加法。<span class="tex">\(\log_a(x+y)\)</span> 没有简化公式，既不是 <span class="tex">\(\log_a x+\log_a y\)</span>，也不是别的什么。取 <span class="tex">\(x=y=1\)</span>、<span class="tex">\(a=2\)</span>：左边 <span class="tex">\(\log_2 2=1\)</span>，右边 <span class="tex">\(0+0=0\)</span>，一眼就假。</p>
+
+<p>计算器上通常只有 <span class="tex">\(\ln\)</span> 或 <span class="tex">\(\log_{10}\)</span>，遇到 <span class="tex">\(\log_2 5\)</span> 要换底。设 <span class="tex">\(y=\log_a b\)</span>，则 <span class="tex">\(a^y=b\)</span>，两边取自然对数，<span class="tex">\(y\ln a=\ln b\)</span>，所以</p>
+
+<div class="eq">
+  <span class="tex">\[ \log_a b=\frac{\ln b}{\ln a}. \]</span>
+  <span class="no">(1.10)</span>
+</div>
+
+<p>两边取对数是“把指数拿下来”的标准动作。它要求 <span class="tex">\(\ln\)</span> 是单射，也就是不同正数有不同对数，否则约掉后会丢信息；<span class="tex">\(b&gt;0\)</span> 的条件也来自这里。</p>
+
+<h2>对数最容易翻车的三处</h2>
+
+<div class="wrong">
+  <span class="tag">拆加法</span>
+  <p><span class="tex">\(\log(2+3)\)</span> 写成 <span class="strike"><span class="tex">\(\log2+\log3\)</span></span>。</p>
+  <p><span class="tex">\(\log10=1\)</span>，而 <span class="tex">\(\log2+\log3\approx0.301+0.477=0.778\)</span>。对数只把乘法变加法，对加法没有简化公式。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">忽略定义域</span>
+  <p>写 <span class="tex">\(\log(-2)\)</span> 或 <span class="tex">\(\log 0\)</span>，还算出一个数。</p>
+  <p>真数必须为正。解对数方程后一定要验根，因为变形可能引入使真数为负的解。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">单位不匹配</span>
+  <p><span class="tex">\(e^{5t}\)</span> 中 <span class="tex">\(t\)</span> 用分钟，而 <span class="tex">\(k=5\)</span> 是按秒给的。</p>
+  <p>指数必须无量纲。先把 <span class="tex">\(k\)</span> 和 <span class="tex">\(t\)</span> 的时间单位统一，再代入。这是物理里最常见的数量级错误之一。</p>
+</div>
+
+<h2>e 不是神秘数字，是复利的极限</h2>
+
+<p>年利率 100%，一年结一次，年初 1 元到年底变 2 元。要是半年结一次，利率减半，一年结两次：<span class="tex">\((1+\frac12)^2=2.25\)</span>。按季度结：<span class="tex">\((1+\frac14)^4\approx2.441\)</span>。按月：<span class="tex">\((1+\frac1{12})^{12}\approx2.613\)</span>。结算越密，结果越大，但不会无限大。</p>
+
+<figure class="lab" id="fig-e">
+  <div class="lab-head"><span class="fig-no">图 1-12</span><h3>结算越密，越靠近 2.71828</h3></div>
+  <div class="lab-stage" style="padding:16px 20px 8px">
+    <div id="e-btns" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    <div class="readout" style="padding-top:14px;font-size:14px"><span class="tex">\((1+1/n)^n\)</span> = <b id="e-val">2.613</b>　·　与 <span class="tex">\(e\)</span> 差 <span id="e-gap">0.105</span></div>
+  </div>
+  <figcaption class="lab-foot"><p>依次点 <span class="tex">\(n=1,2,4,12,52,365,8760,100000\)</span>。数字往上爬，但每一步的增量越来越小。极限就是 <span class="tex">\(e=2.718281828\ldots\)</span>，一个无理数。</p></figcaption>
+</figure>
+
+<p>这个极限记作 <span class="tex">\(e\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ e=\lim_{n\to\infty}\left(1+\frac1n\right)^n=2.718281828\ldots \]</span>
+  <span class="no">(1.11)</span>
+</div>
+
+<p>它之所以“自然”，不是因为长得好看，而是因为以 <span class="tex">\(e\)</span> 为底的指数函数，瞬时增长率恰好等于它自身。第二卷会用导数证明这一点。现在只需要知道：凡是“增长率正比于当前量”的过程，都可以写成</p>
+
+<div class="eq">
+  <span class="tex">\[ N(t)=N_0e^{kt}. \]</span>
+  <span class="no">(1.12)</span>
+</div>
+
+<p><span class="tex">\(k&gt;0\)</span> 是增长，<span class="tex">\(k&lt;0\)</span> 是衰减。<span class="tex">\(k\)</span> 的单位是“1/时间”，所以 <span class="tex">\(kt\)</span> 无量纲。若翻倍时间是 <span class="tex">\(T\)</span>，则 <span class="tex">\(e^{kT}=2\)</span>，<span class="tex">\(k=\ln2/T\)</span>；反过来，衰减到一半的时间（半衰期）是 <span class="tex">\(T_{1/2}=\ln2/|k|\)</span>。初始量 <span class="tex">\(N_0\)</span> 不影响半衰期，这是指数过程最有用的一条性质。</p>
+
+<h2>细菌：翻倍、取对数、换坐标</h2>
+
+<p>把倍增时间 <span class="tex">\(T\)</span> 和时刻 <span class="tex">\(t\)</span> 都做成滑块。数量是 <span class="tex">\(N=100\cdot2^{t/T}\)</span>。<span class="tex">\(T=20\,\mathrm{min}\)</span>、<span class="tex">\(t=180\,\mathrm{min}\)</span> 时，<span class="tex">\(t/T=9\)</span>，<span class="tex">\(N=51200\)</span>。</p>
+
+<figure class="lab" id="fig-growth">
+  <div class="lab-head"><span class="fig-no">图 1-13</span><h3>指数增长，以及把纵轴换成对数之后</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 350" role="img" aria-label="细菌数量随时间变化"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-T">倍增时间 <span class="tex">\(T\)</span> (min) <output id="o-T">20</output></label><input id="s-T" type="range" min="10" max="60" step="5" value="20" data-dp="0"></div>
+    <div class="ctrl"><label for="s-tg">时刻 <span class="tex">\(t\)</span> (min) <output id="o-tg">180</output></label><input id="s-tg" type="range" min="0" max="240" step="5" value="180" data-dp="0"></div>
+    <div class="seg" role="group" aria-label="纵轴刻度">
+      <button id="btn-lin" aria-pressed="true">线性纵轴</button>
+      <button id="btn-log" aria-pressed="false">对数纵轴</button>
+    </div>
+    <div class="readout" id="gr-read">N = 51200　达到 1000 需 66.4 min</div>
+  </div>
+  <figcaption class="lab-foot"><p>线性坐标下，曲线后段几乎竖直；切到对数坐标，同一条曲线变成直线。直线意味着“等时间乘等倍数”，这是指数过程的身份证。</p></figcaption>
+</figure>
+
+<p>什么时候到 1000 个？解 <span class="tex">\(100\cdot2^{n}=1000\)</span>，即 <span class="tex">\(2^n=10\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ n=\log_2 10=\frac{\ln 10}{\ln 2}\approx\frac{2.3026}{0.6931}\approx3.32. \]</span>
+</div>
+
+<p>翻 3.32 次，每次 20 分钟，<span class="tex">\(t\approx3.32\times20=66.4\,\mathrm{min}\)</span>。合理性检查：60 分钟翻 3 次，800 个；80 分钟翻 4 次，1600 个。1000 应该落在 60 到 80 之间，66.4 正好。</p>
+
+<p>单位要盯住。<span class="tex">\(t/T\)</span> 是纯数，指数必须无量纲。若 <span class="tex">\(t\)</span> 用小时、<span class="tex">\(T\)</span> 用分钟，会算出 <span class="tex">\(3/20\)</span>，整整差 60 倍。换成 <span class="tex">\(e\)</span> 的写法也一样：<span class="tex">\(k=\ln2/T\)</span>，<span class="tex">\(T\)</span> 用分钟，<span class="tex">\(k\)</span> 的单位就是 <span class="tex">\(\mathrm{min^{-1}}\)</span>，不能拿秒去配。</p>
+
+<h2>半衰期：永远剩一点，永远不到零</h2>
+
+<p>把 <span class="tex">\(k\)</span> 取负，过程就变成衰减。每过一个半衰期，剩下一半；两个半衰期，剩四分之一；三个，剩八分之一。按这个模型，它永远为正，只是越来越小。</p>
+
+<figure class="lab" id="fig-half">
+  <div class="lab-head"><span class="fig-no">图 1-14</span><h3>六个半衰期之后还剩多少</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="半衰期衰减曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-nh">经过的半衰期数 <span class="tex">\(n\)</span> <output id="o-nh">2</output></label><input id="s-nh" type="range" min="0" max="6" step="0.1" value="2" data-dp="1"></div>
+    <div class="readout" id="half-read">n = 2　剩余 = 25.0%</div>
+  </div>
+  <figcaption class="lab-foot"><p>竖直虚线标出整数个半衰期。曲线贴着横轴往下走，但不会真正碰到。把 <span class="tex">\(n\)</span> 拖到 6，还剩 1.5625%。</p></figcaption>
+</figure>
+
+<p>“经过两个半衰期就衰变完了”是句常见的错话。两个半衰期剩 <span class="tex">\(1/4\)</span>，四个剩 <span class="tex">\(1/16\)</span>，十个剩约 <span class="tex">\(0.1\%\)</span>。放射性物质在物理上当然有原子个数有限的尽头，但指数模型描述的是大量原子的平均行为，不会在某个有限时刻突然归零。</p>
+
+<p>半衰期与初始量无关，这一点常被忽略。100 个原子和 1 亿个原子，半衰期一样长；差别只在于“什么时候少到测不出来”。碳-14 的半衰期约 5730 年，考古测年靠的就是这个比例，而不是绝对数量。</p>
+
+<h2>指数与对数是一对镜像</h2>
+
+<p>把 <span class="tex">\(y=2^x\)</span> 和 <span class="tex">\(y=\log_2 x\)</span> 画在同一张图上，会发现它们关于直线 <span class="tex">\(y=x\)</span> 对称。原因就一句：前者的点 <span class="tex">\((t,2^t)\)</span> 换一下坐标，就是后者的点 <span class="tex">\((2^t,t)\)</span>。一个问“给定次数，结果多少”，另一个问“给定结果，次数多少”。</p>
+
+<figure class="lab" id="fig-mirror">
+  <div class="lab-head"><span class="fig-no">图 1-15</span><h3>把指数式倒过来读</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="指数函数与对数函数的镜像关系"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-tm">指数 <span class="tex">\(t\)</span> <output id="o-tm">1.5</output></label><input id="s-tm" type="range" min="0" max="3" step="0.05" value="1.5" data-dp="2"></div>
+    <div class="readout" id="mir-read">t = 1.5　2ᵗ = 2.828　log₂ 2.828 = 1.5</div>
+  </div>
+  <figcaption class="lab-foot"><p>青点是指数曲线上的 <span class="tex">\((t,2^t)\)</span>，红点是对数曲线上的 <span class="tex">\((2^t,t)\)</span>。两点关于虚线 <span class="tex">\(y=x\)</span> 对称，中间那个方框的边长就是答案。</p></figcaption>
+</figure>
+
+<p>镜像关系还有一个实际用途：对数坐标把乘法变成加法，把指数曲线拉成直线。图 1-13 的“对数纵轴”按钮就是这件事。以后看到实验数据在单对数坐标上排成直线，基本可以断定它按指数规律变化。</p>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>计算 <span class="tex">\(\log_2 32\)</span>、<span class="tex">\(\log_{10}0.001\)</span>、<span class="tex">\(\ln e^3\)</span>。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>把每个数写成底的幂：<span class="tex">\(32=2^5\)</span>，所以 <span class="tex">\(\log_2 32=5\)</span>；<span class="tex">\(0.001=10^{-3}\)</span>，所以 <span class="tex">\(\log_{10}0.001=-3\)</span>；<span class="tex">\(\ln e^3=3\)</span>。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>解 <span class="tex">\(3^x=81\)</span> 与 <span class="tex">\(e^{2x}=7\)</span>。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(81=3^4\)</span>，所以 <span class="tex">\(x=4\)</span>。</p>
+    <p>第二式两边取自然对数：<span class="tex">\(2x=\ln7\)</span>，<span class="tex">\(x=\ln7/2\approx1.9459/2\approx0.973\)</span>。检验：<span class="tex">\(e^{2\times0.973}=e^{1.946}\approx7.00\)</span>。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>举一个 <span class="tex">\(a^{m+n}=a^m+a^n\)</span> 成立的例子，并说明它为什么不能当公式用。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取 <span class="tex">\(a=2,m=n=1\)</span>：左边 <span class="tex">\(2^2=4\)</span>，右边 <span class="tex">\(2+2=4\)</span>，碰巧成立。但取 <span class="tex">\(m=1,n=2\)</span>：左边 <span class="tex">\(8\)</span>，右边 <span class="tex">\(6\)</span>，立刻不成立。</p>
+    <p>一个特例不能证明恒等式；要推翻它，只需一组反例。这就是“代数字检验”的用处。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">变形</span><span>把 <span class="tex">\(2^t\)</span> 改写成以 <span class="tex">\(e\)</span> 为底，并说明增长率为什么是 <span class="tex">\(\ln2\)</span>。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(2=e^{\ln2}\)</span>，所以 <span class="tex">\(2^t=(e^{\ln2})^t=e^{(\ln2)t}\)</span>，其中 <span class="tex">\(\ln2\approx0.693\)</span>。</p>
+    <p>以 <span class="tex">\(e\)</span> 为底时，<span class="tex">\(e^{kt}\)</span> 的相对变化率恰好是常数 <span class="tex">\(k\)</span>（第二卷会证明）。这里 <span class="tex">\(k=\ln2\approx0.693\)</span>，即每单位时间增长 69.3%。核对 <span class="tex">\(t=1\)</span>：<span class="tex">\(e^{0.693}\approx2\)</span>，与 <span class="tex">\(2^1=2\)</span> 一致。</p>
+    <p>量纲：指数必须无量纲，若 <span class="tex">\(t\)</span> 以秒计，则 <span class="tex">\(k=0.693\,\mathrm{s^{-1}}\)</span>。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

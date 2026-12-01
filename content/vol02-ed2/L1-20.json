@@ -1,0 +1,74 @@
+{
+  "id": "L1-20",
+  "title": "曲线积分、路径无关与 Green 公式",
+  "chapter": "第 3 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol2/L1-20.html",
+  "source_anchor": "L1-20",
+  "page_anchors": [
+    "L1-20-a01",
+    "L1-20-a02"
+  ],
+  "marks": [
+    {
+      "anchor": "L1-20-a01",
+      "term_id": "term.l1-20.line-integral",
+      "text": "沿曲线",
+      "nth": 0
+    },
+    {
+      "anchor": "L1-20-a02",
+      "term_id": "term.l1-20.path-independence",
+      "text": "路径无关",
+      "nth": 2
+    }
+  ],
+  "examples": [
+    {
+      "id": "L1-20-ex1",
+      "mode": "insert",
+      "title": "算例 2.20 · 环流与 Green 公式",
+      "source_id": "src.course-text-ed1-vol02",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>向量场 <span class=\"tex\">\\(\\mathbf F=(-y,x)\\)</span>（单位 N，坐标以 m 计），沿单位圆 <span class=\"tex\">\\(C\\)</span> 逆时针一圈，求 <span class=\"tex\">\\(\\oint\\mathbf F\\cdot\\mathrm d\\mathbf r\\)</span>，并用 Green 公式复核。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p><b>直接参数化：</b><span class=\"tex\">\\(x=\\cos t\\)</span>、<span class=\"tex\">\\(y=\\sin t\\)</span>，<span class=\"tex\">\\(\\mathrm dx=-\\sin t\\,\\mathrm dt\\)</span>、<span class=\"tex\">\\(\\mathrm dy=\\cos t\\,\\mathrm dt\\)</span>：</p>\n<div class=\"core tex\">\\[ \\oint(-y\\,\\mathrm dx+x\\,\\mathrm dy)=\\int_0^{2\\pi}\\left(\\sin^2t+\\cos^2t\\right)\\mathrm dt=2\\pi=6.2832\\ \\mathrm J. \\]</div>\n<p><b>Green 复核：</b><span class=\"tex\">\\(P=-y\\)</span>、<span class=\"tex\">\\(Q=x\\)</span>，<span class=\"tex\">\\(Q_x-P_y=1-(-1)=2\\)</span>，<span class=\"tex\">\\(\\iint_D2\\,\\mathrm dA=2\\cdot\\pi=2\\pi\\)</span>，与直接计算一致。</p>\n<p><b>代数字核对：</b><span class=\"tex\">\\(2\\pi=6.28319\\ \\mathrm J\\)</span>。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\(P,Q\\)</span> 单位 N，<span class=\"tex\">\\(\\mathrm dx,\\mathrm dy\\)</span> 单位 m，乘积 J；<span class=\"tex\">\\(Q_x-P_y\\)</span> 单位 N/m，<span class=\"tex\">\\(\\mathrm dA\\)</span> 单位 m²，乘积也是 J。<b>适用条件：</b>曲线为正向（逆时针）、简单闭曲线；若顺时针，结果为 <span class=\"tex\">\\(-2\\pi\\)</span>。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>合理性：</b>单位圆周长 <span class=\"tex\">\\(2\\pi\\approx6.283\\ \\mathrm m\\)</span>，每点处 <span class=\"tex\">\\(\\mathbf F\\)</span> 与切线同向、大小恒为 1 N，所以功 = 1 N × 6.283 m = 6.283 J，与结果一致。<b>特例检查：</b>若走逆时针半圆再沿直径返回，闭路积分仍为 <span class=\"tex\">\\(2\\pi\\)</span>（Green 只认区域，不认具体路径形状）。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "2π",
+          "expr": "2*Math.PI",
+          "value": 6.28319,
+          "tol": 0.0001
+        },
+        {
+          "label": "Q_x-P_y",
+          "expr": "1-(-1)",
+          "value": 2,
+          "tol": 0
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

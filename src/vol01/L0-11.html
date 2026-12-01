@@ -1,0 +1,133 @@
+<section class="lesson"><a class="anch" id="L0-11"></a>
+<header class="lesson-head">
+  <div class="no">第 11 课 · L0-11</div>
+  <h2><span class="pdf-anchor">PDFL0-11</span>指数函数与对数函数</h2>
+  <div class="lm"><span>章 2 · 函数与图像</span><span>建议 <b>2</b> 学时</span><span>前置：<b>L0-04 指数对数、L0-10 幂函数</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>上一节的幂函数是“底数变、指数固定”；这一节反过来：底数固定、指数变。差别有多大？把 <span class="tex">\(y=x^2\)</span> 与 <span class="tex">\(y=2^x\)</span> 放在同一张表里：<span class="tex">\(x=10\)</span> 时前者是 100，后者是 1024；<span class="tex">\(x=20\)</span> 时前者 400，后者约 105 万。指数函数最终会远远超过任何幂函数。<b>为什么“固定比例增长”必然写成 <span class="tex">\(a^x\)</span>？为什么它的反函数是对数，图像关于 <span class="tex">\(y=x\)</span> 对称？为什么地震震级、声强、酸碱度都用对数刻度？</b>这一节要把指数与对数从“计算方法”提升为“两种互为反函数的图像”，并说明它们为什么适合描述跨数量级的世界。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="指数函数" data-en="Exponential Function">
+<summary>指数函数 <span class="en">Exponential Function</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>底数固定、指数可变；每增加固定的 <span class="tex">\(x\)</span>，输出乘同一个倍数。</p>
+<p><b>严谨定义：</b>形如 <span class="tex">\(y=a^x\)</span> 的函数，<span class="tex">\(a&gt;0\)</span>、<span class="tex">\(a\ne1\)</span>，定义域为全体实数，值域 <span class="tex">\((0,\infty)\)</span>。<span class="tex">\(a&gt;1\)</span> 时严格递增，<span class="tex">\(0&lt;a&lt;1\)</span> 时严格递减。</p>
+<p><b>常见误解：</b>把 <span class="tex">\(y=x^2\)</span> 叫指数函数。那里指数固定为 2、底数在变，是幂函数；指数函数要求底数固定。</p>
+<p class="tdef">一句话定义：<span class="tex">\(y=a^x\)</span>，等间隔输入对应等倍数输出。</p>
+</div>
+</details>
+
+<details class="term" data-term="对数函数" data-en="Logarithmic Function">
+<summary>对数函数 <span class="en">Logarithmic Function</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>指数函数的“倒着读”：已知输出，问需要多少次方。</p>
+<p><b>严谨定义：</b><span class="tex">\(y=\log_a x\)</span>（<span class="tex">\(a&gt;0,a\ne1\)</span>），定义域 <span class="tex">\((0,\infty)\)</span>，值域 <span class="tex">\(\mathbb R\)</span>。它与 <span class="tex">\(y=a^x\)</span> 互为反函数，图像关于直线 <span class="tex">\(y=x\)</span> 对称。</p>
+<p><b>常见误解：</b>以为对数函数在 <span class="tex">\(x\to0^+\)</span> 时有有限值。实际上 <span class="tex">\(\log_a x\to-\infty\)</span>，所以 <span class="tex">\(x=0\)</span> 是垂直渐近线，不在定义域内。</p>
+<p class="tdef">一句话定义：<span class="tex">\(y=\log_a x\)</span> 是 <span class="tex">\(y=a^x\)</span> 的反函数。</p>
+</div>
+</details>
+
+<details class="term" data-term="对数刻度" data-en="Logarithmic Scale">
+<summary>对数刻度 <span class="en">Logarithmic Scale</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>坐标轴上“每一格代表乘 10”，而不是加 10。适合画跨度几百万倍的数据。</p>
+<p><b>严谨定义：</b>以 <span class="tex">\(\log_{10}\)</span>（或 <span class="tex">\(\ln\)</span>）为坐标变换的刻度。若物理量 <span class="tex">\(Q\)</span> 按 <span class="tex">\(L=L_0\log_{10}(Q/Q_0)\)</span> 分级，则 <span class="tex">\(Q\)</span> 每乘 10，刻度加 1。</p>
+<p><b>常见误解：</b>把对数刻度上的“等间距”当成“数值等间距”。刻度 1 与 2 之间，实际比值是 10 倍，不是 1 个单位。</p>
+<p class="tdef">一句话定义：用“乘了几倍”而不是“多了多少”来排布的坐标。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：为什么“等间隔乘同倍数”必须是指数函数。</b>
+<p>设每增加 <span class="tex">\(T\)</span>，输出乘 <span class="tex">\(2\)</span>，即 <span class="tex">\(f(x+T)=2f(x)\)</span>。把 <span class="tex">\(x\)</span> 写成 <span class="tex">\(nT\)</span>（<span class="tex">\(n\)</span> 为整数），反复用这条性质得 <span class="tex">\(f(nT)=2^n f(0)\)</span>。令 <span class="tex">\(a=2^{1/T}\)</span>，则</p>
+<div class="core tex">\[ f(x)=f(0)\,a^{x}. \]</div>
+<p>所以“等间隔乘同倍数”与“<span class="tex">\(a^x\)</span>”是同一件事。常数 <span class="tex">\(f(0)\)</span> 是初始值，<span class="tex">\(a&gt;1\)</span> 对应增长，<span class="tex">\(0&lt;a&lt;1\)</span> 对应衰减。</p>
+<p><b>为什么这么走：</b>这条推导只用“乘固定倍数”这一条性质，不依赖底数选谁。底数只是把“每 <span class="tex">\(T\)</span> 乘 2”翻译成“每单位 <span class="tex">\(x\)</span> 乘 <span class="tex">\(2^{1/T}\)</span>”。选 <span class="tex">\(e\)</span> 作底，是因为这样“每单位增长率”恰好等于系数（第二卷证明），并不是随意偏好。</p>
+</div>
+
+<div class="step"><b>第二步：图像与单调性。</b>
+<p><span class="tex">\(y=a^x\)</span> 恒过 <span class="tex">\((0,1)\)</span>，因为 <span class="tex">\(a^0=1\)</span>；恒在 <span class="tex">\(x\)</span> 轴上方，因为 <span class="tex">\(a^x&gt;0\)</span>。当 <span class="tex">\(a&gt;1\)</span>，<span class="tex">\(x\)</span> 增大时 <span class="tex">\(a^x\)</span> 增大；当 <span class="tex">\(0&lt;a&lt;1\)</span>，增大时减小。这两条可由指数律推出：若 <span class="tex">\(x_2&gt;x_1\)</span>，则 <span class="tex">\(a^{x_2}=a^{x_1}a^{x_2-x_1}\)</span>，而 <span class="tex">\(a^{x_2-x_1}\)</span> 在 <span class="tex">\(a&gt;1\)</span> 时大于 1、在 <span class="tex">\(a&lt;1\)</span> 时小于 1。</p>
+<p><b>为什么这么走：</b>把“单调性”化归为“正指数幂与 1 的大小比较”，避免凭图像猜。注意 <span class="tex">\(a=1\)</span> 被排除：此时 <span class="tex">\(1^x=1\)</span> 是常函数，没有反函数，也就没有对数。</p>
+</div>
+
+<div class="step"><b>第三步：反函数与关于 <span class="tex">\(y=x\)</span> 的对称。</b>
+<p>由 <span class="tex">\(y=a^x\)</span> 解出 <span class="tex">\(x=\log_a y\)</span>；交换 <span class="tex">\(x,y\)</span> 的记号，得 <span class="tex">\(y=\log_a x\)</span>。几何上，“交换 <span class="tex">\(x\)</span> 与 <span class="tex">\(y\)</span>”就是把点 <span class="tex">\((x,y)\)</span> 映到 <span class="tex">\((y,x)\)</span>，即关于直线 <span class="tex">\(y=x\)</span> 的镜像。所以两条曲线关于 <span class="tex">\(y=x\)</span> 对称：指数曲线过 <span class="tex">\((0,1)\)</span>，对数曲线就过 <span class="tex">\((1,0)\)</span>。</p>
+<div class="core eq tex" id="eq-1-2-7" data-eq="INVERSE" data-cond="a&gt;0，a≠1，x&gt;0">\[ y=a^x\ \Longleftrightarrow\ x=\log_a y \]<span class="eqno">(1.2.7)</span></div>
+<p><b>为什么这么走：</b>反函数不是“把 <span class="tex">\(x\)</span> 和 <span class="tex">\(y\)</span> 换个字母”的游戏，而是“输入输出互换”。原函数把输入 <span class="tex">\(x\)</span> 送到输出 <span class="tex">\(y\)</span>；反函数把 <span class="tex">\(y\)</span> 送回 <span class="tex">\(x\)</span>。只有原函数“一对一”时才做得到，这就是为什么要求 <span class="tex">\(a\ne1\)</span>。</p>
+</div>
+
+<div class="step"><b>第四步：对数刻度——把乘法变成加法。</b>
+<p>若某量 <span class="tex">\(Q\)</span> 跨越多个数量级，直接画图会把小值压成一条线。取 <span class="tex">\(L=\log_{10}Q\)</span> 作纵轴，则 <span class="tex">\(Q\)</span> 乘 10 对应 <span class="tex">\(L\)</span> 加 1，乘 100 对应加 2。声强级、地震震级、pH 都是这个结构：</p>
+<div class="core eq tex" id="eq-1-2-8" data-eq="DB" data-cond="I&gt;0，I₀ 为参考强度">\[ L_{\mathrm{dB}}=10\log_{10}\frac{I}{I_0},\qquad \mathrm{pH}=-\log_{10}[\mathrm H^+] \]<span class="eqno">(1.2.8)</span></div>
+<p><b>为什么这么走：</b>人的感官对强度的响应近似“按比例”而不是“按差值”：声强乘 10，听起来才“响一倍左右”。用对数刻度，正好把“乘倍数”翻译成“加格子”，于是跨 12 个数量级的声强能画在同一张图上。注意 dB 公式中的 10 是定义的一部分，换成 <span class="tex">\(20\log_{10}\)</span> 只适用于“幅度”类量（如电压），不能与功率混用。</p>
+</div>
+
+<div class="step"><b>第五步：解指数/对数方程的基本策略。</b>
+<p>形如 <span class="tex">\(a^{f(x)}=b\)</span> 的方程，若 <span class="tex">\(b\)</span> 能写成 <span class="tex">\(a\)</span> 的幂，就直接比较指数；否则两边取对数：<span class="tex">\(f(x)=\log_a b\)</span>。形如 <span class="tex">\(\log_a f(x)=c\)</span>，化为 <span class="tex">\(f(x)=a^c\)</span>，再解并<b>验根</b>（真数必须为正）。</p>
+<p><b>为什么这么走：</b>指数函数是单射，所以“同底同值 ⇒ 指数相等”；对数方程化回指数后可能引入不满足定义域的解，必须代回原方程检查。这两条各自对应“单射”与“定义域”，不是机械步骤。</p>
+</div>
+
+<div class="key">指数函数与对数函数互为反函数，图像关于 <span class="tex">\(y=x\)</span> 对称；指数函数“等间隔乘等倍数”，对数刻度“乘倍数变加格子”。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 1.11 · 声强级与 pH</div>
+<p>某声强是参考值的 <span class="tex">\(10^6\)</span> 倍，求声强级；某溶液 <span class="tex">\([\mathrm H^+]=10^{-3}\,\mathrm{mol/L}\)</span>，求 pH。</p>
+<p>声强级：<span class="tex">\(L=10\log_{10}(10^6)=10\times6=60\,\mathrm{dB}\)</span>。</p>
+<p>pH：<span class="tex">\(\mathrm{pH}=-\log_{10}(10^{-3})=3\)</span>。</p>
+<p>若声强再乘 10，<span class="tex">\(L\)</span> 加 10 dB；若 <span class="tex">\([\mathrm H^+]\)</span> 变为十分之一，pH 加 1。</p>
+<div class="dim"><b>量纲检查：</b>对数内必须是“同类量之比”，<span class="tex">\(I/I_0\)</span> 与 <span class="tex">\([\mathrm H^+]/1\,\mathrm{mol/L}\)</span> 都无量纲，所以 dB 与 pH 都是纯数。<b>合理性：</b>60 dB 相当于正常交谈到嘈杂街道之间；pH 3 相当于柠檬汁、食醋量级，符合“<span class="tex">\(10^{-3}\)</span> mol/L 的氢离子浓度”。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>把指数函数与幂函数混淆。</b>表现：<span class="tex">\(y=x^3\)</span> 与 <span class="tex">\(y=3^x\)</span> 当成同一类。纠正：看“变的是底数还是指数”。</li>
+<li><b>以为对数可以取零或负数。</b>纠正：定义域 <span class="tex">\(x&gt;0\)</span>；解方程后必须验根。</li>
+<li><b>dB 公式混用 10 与 20。</b>纠正：功率/强度用 <span class="tex">\(10\log_{10}\)</span>，幅度（电压、压强）用 <span class="tex">\(20\log_{10}\)</span>，因为幅度平方才是功率。</li>
+<li><b>在对数刻度上做线性外推。</b>表现：刻度从 2 到 3 认为“增加 1 个单位”。纠正：实际是乘 10；读图时要看清刻度标的是 <span class="tex">\(\log\)</span> 还是原值。</li>
+<li><b>忽略底数。</b>表现：<span class="tex">\(\log_2 8\)</span> 与 <span class="tex">\(\log_{10}8\)</span> 混用。纠正：写清底数；换底用 <span class="tex">\(\ln b/\ln a\)</span>。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>比较 <span class="tex">\(2^{10}\)</span> 与 <span class="tex">\(10^3\)</span>，并说明哪个大。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>直接算或取对数比较。</p>
+<p><span class="tex">\(2^{10}=1024\)</span>，<span class="tex">\(10^3=1000\)</span>，所以 <span class="tex">\(2^{10}&gt;10^3\)</span>。</p>
+<p>对数比较：<span class="tex">\(10\ln2\approx10\times0.693=6.93\)</span>，<span class="tex">\(3\ln10\approx6.91\)</span>，也说明略大。这个近似常用来记“<span class="tex">\(2^{10}\approx10^3\)</span>”，误差约 2.4%。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>解 <span class="tex">\(\log_2(x-1)=3\)</span>，并验根。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>化回指数式。</p>
+<p><span class="tex">\(x-1=2^3=8\)</span>，<span class="tex">\(x=9\)</span>。验根：<span class="tex">\(x-1=8&gt;0\)</span>，且 <span class="tex">\(\log_2 8=3\)</span>，成立。</p>
+<p>若解得 <span class="tex">\(x=0\)</span> 之类的值，要检查 <span class="tex">\(x-1&gt;0\)</span> 是否满足；不满足就舍去。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>指数函数 <span class="tex">\(y=a^x\)</span> 为什么要求 <span class="tex">\(a&gt;0\)</span> 且 <span class="tex">\(a\ne1\)</span>？分别说明 <span class="tex">\(a=-2\)</span> 与 <span class="tex">\(a=1\)</span> 会发生什么。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>回到“对实数 <span class="tex">\(x\)</span> 是否都有定义、是否一对一”。</p>
+<p><span class="tex">\(a=-2\)</span>：<span class="tex">\((-2)^{1/2}=\sqrt{-2}\)</span> 不是实数，所以定义域断裂，无法在全体实数上定义连续函数。</p>
+<p><span class="tex">\(a=1\)</span>：<span class="tex">\(1^x=1\)</span> 对所有 <span class="tex">\(x\)</span> 相同，不是一对一，没有反函数，也就不能定义 <span class="tex">\(\log_1\)</span>。</p>
+<p>所以这两个限制是“可定义 + 可逆”的最低要求，不是审美选择。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b><span class="tex">\(y=a^x\)</span> 与 <span class="tex">\(y=\log_a x\)</span> 互为反函数。</p>
+<p><b>核心公式：</b><span class="tex">\(y=a^x\Leftrightarrow x=\log_a y\)</span>；<span class="tex">\(L_{\mathrm{dB}}=10\log_{10}(I/I_0)\)</span>。</p>
+<p><b>一句话直觉：</b>指数把“加”变成“乘”，对数把“乘”变回“加”。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L0-10">← L0-10 反比例、幂函数与 1/r 型关系</a><a class="next" href="#L0-12">L0-12 勾股定理、相似与直角三角形三角比 →</a></nav>
+</section>

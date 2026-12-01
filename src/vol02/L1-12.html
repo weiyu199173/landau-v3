@@ -1,0 +1,125 @@
+<section class="lesson"><a class="anch" id="L1-12"></a>
+<header class="lesson-head">
+  <div class="no">第 12 课 · L1-12</div>
+  <h2><span class="pdf-anchor">PDFL1-12</span>定积分与微积分基本定理</h2>
+  <div class="lm"><span>章 2 · 级数与积分</span><span>建议 <b>3</b> 学时</span><span>前置：<b>L1-11 不定积分、L1-09 级数</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>不定积分是“求导的逆运算”，但它的几何意义还没说清。<b>第一个问题：曲线下的面积怎么定义？</b>把区间切成许多窄条，每条近似成矩形，再让条数趋于无穷——这是黎曼和。<b>第二个问题：为什么“面积函数”的导数恰好是被积函数？</b>这是微积分基本定理的第一部分，它把“面积累积”与“瞬时变化”接上。<b>第三个问题：怎样不算黎曼和就直接得到面积？</b>用原函数代上下限，这是基本定理的第二部分。本节要把这三件事串起来，并强调：定积分是“有向面积”，在轴下方的部分算负。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="定积分" data-en="Definite Integral">
+<summary>定积分 <span class="en">Definite Integral</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>曲线与横轴之间、在区间 <span class="tex">\([a,b]\)</span> 上的“有向面积”。</p>
+<p><b>严谨定义：</b>把 <span class="tex">\([a,b]\)</span> 分成 <span class="tex">\(n\)</span> 份，在第 <span class="tex">\(i\)</span> 份取点 <span class="tex">\(\xi_i\)</span>，作和 <span class="tex">\(\sum f(\xi_i)\Delta x_i\)</span>；当最大步长趋于 0 时，若和趋于同一值 <span class="tex">\(I\)</span>，则 <span class="tex">\(\int_a^b f(x)\,\mathrm dx=I\)</span>。</p>
+<p><b>常见误解：</b>以为定积分一定是正面积。轴下方的部分贡献负值；定积分是“有向面积”。</p>
+<p class="tdef">一句话定义：黎曼和的极限。</p>
+</div>
+</details>
+
+<details class="term" data-term="微积分基本定理" data-en="Fundamental Theorem of Calculus">
+<summary>微积分基本定理 <span class="en">Fundamental Theorem of Calculus</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>求面积（积分）与求斜率（导数）是互逆运算；算面积不必真的切无穷多条，只要找一个原函数。</p>
+<p><b>严谨定义：</b>若 <span class="tex">\(f\)</span> 在 <span class="tex">\([a,b]\)</span> 上连续，<span class="tex">\(F'=f\)</span>，则 <span class="tex">\(\int_a^b f(x)\,\mathrm dx=F(b)-F(a)\)</span>。</p>
+<p><b>常见误解：</b>以为定理对所有函数都成立。反例：<span class="tex">\(1/x^2\)</span> 在 <span class="tex">\([-1,1]\)</span> 上不连续，不能直接代 <span class="tex">\(F=-1/x\)</span>（会算出 <span class="tex">\(-2\)</span>，而积分本身发散）。</p>
+<p class="tdef">一句话定义：积分值 = 原函数在端点的差。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：黎曼和——把面积切成窄条。</b>
+<p>把 <span class="tex">\([a,b]\)</span> 分成 <span class="tex">\(n\)</span> 段，第 <span class="tex">\(i\)</span> 段宽 <span class="tex">\(\Delta x_i\)</span>，在段内任取 <span class="tex">\(\xi_i\)</span>，用高 <span class="tex">\(f(\xi_i)\)</span> 的矩形近似该段面积。总和 <span class="tex">\(\sum f(\xi_i)\Delta x_i\)</span> 叫黎曼和。当最大步长 <span class="tex">\(\max\Delta x_i\to0\)</span> 时，若极限与取法无关，就把它定义为定积分：</p>
+<div class="core eq tex" id="eq-2-2-12" data-eq="v2-RIEMANN" data-cond="f 在 [a,b] 上可积">\[ \int_a^b f(x)\,\mathrm dx=\lim_{\max\Delta x_i\to0}\sum_i f(\xi_i)\Delta x_i. \]<span class="eqno">(2.2.12)</span></div>
+<p><b>为什么这么走：</b>“面积”对曲边图形没有初等定义，只能逼近。矩形逼近的好处是每块面积可算（底乘高）；取极限后，逼近误差被压到零。这里“与取法无关”是定义的一部分：若不同取法给出不同极限，就称不可积。</p>
+</div>
+
+<div class="step"><b>第二步：面积函数的导数是 <span class="tex">\(f\)</span>。</b>
+<p>设 <span class="tex">\(A(x)=\int_a^x f(t)\,\mathrm dt\)</span>。考察增量 <span class="tex">\(A(x+h)-A(x)=\int_x^{x+h}f(t)\,\mathrm dt\)</span>。在 <span class="tex">\([x,x+h]\)</span> 上，<span class="tex">\(f\)</span> 连续，值被夹在最小值 <span class="tex">\(m_h\)</span> 与最大值 <span class="tex">\(M_h\)</span> 之间（闭区间最值定理），所以</p>
+<div class="core tex">\[ m_h\,h\le A(x+h)-A(x)\le M_h\,h\quad\Longrightarrow\quad m_h\le\frac{A(x+h)-A(x)}{h}\le M_h. \]</div>
+<p>当 <span class="tex">\(h\to0\)</span> 时，<span class="tex">\(m_h,M_h\to f(x)\)</span>（连续性），夹逼得 <span class="tex">\(A'(x)=f(x)\)</span>。</p>
+<p><b>为什么这一步合法：</b>用了“连续函数在闭区间取到最值”与“夹逼定理”，两条都在 L1-02 讲过。若 <span class="tex">\(f\)</span> 不连续，<span class="tex">\(m_h,M_h\)</span> 可能不趋向同一个值，结论会失效。</p>
+</div>
+
+<div class="step"><b>第三步：基本定理的第二部分。</b>
+<p>既然 <span class="tex">\(A\)</span> 是 <span class="tex">\(f\)</span> 的一个原函数，而任意原函数只差常数（L1-11），就有 <span class="tex">\(A(x)=F(x)-F(a)\)</span>。令 <span class="tex">\(x=b\)</span>：</p>
+<div class="core eq tex" id="eq-2-2-13" data-eq="FTC" data-cond="f 在 [a,b] 上连续，F′=f">\[ \int_a^b f(x)\,\mathrm dx=F(b)-F(a). \]<span class="eqno">(2.2.13)</span></div>
+<p>例：<span class="tex">\(\int_0^1x^2\,\mathrm dx=\left.\frac{x^3}{3}\right|_0^1=\frac13\)</span>。用黎曼和核对（<span class="tex">\(n=10\)</span>，右端点）：<span class="tex">\(\frac1{1000}(1^2+2^2+\cdots+10^2)=\frac{385}{1000}=0.385\)</span>，与 <span class="tex">\(1/3\approx0.3333\)</span> 有差距，但随 <span class="tex">\(n\)</span> 增大趋于 <span class="tex">\(1/3\)</span>（误差约 <span class="tex">\(1/(2n)\)</span>）。</p>
+<p><b>为什么这么走：</b>基本定理把“无穷多条求和”换成“两次代值”，这是微积分能广泛应用的关键。但它有前提：<span class="tex">\(f\)</span> 在闭区间上连续、<span class="tex">\(F\)</span> 是真正的原函数。前提不满足时，必须回到定义或按反常积分处理（L1-16）。</p>
+</div>
+
+<div class="step"><b>第四步：定积分的性质。</b>
+<p><b>线性：</b><span class="tex">\(\int(\alpha f+\beta g)=\alpha\int f+\beta\int g\)</span>。<b>区间可加：</b><span class="tex">\(\int_a^b=\int_a^c+\int_c^b\)</span>。<b>上下限交换：</b><span class="tex">\(\int_a^b=-\int_b^a\)</span>。<b>奇偶性：</b>在对称区间 <span class="tex">\([-L,L]\)</span> 上，奇函数积分为 0，偶函数积分为 <span class="tex">\(2\int_0^L\)</span>。<b>保号：</b><span class="tex">\(f\ge0\Rightarrow\int_a^b f\ge0\)</span>。</p>
+<div class="core eq tex" id="eq-2-2-14" data-eq="INTODD" data-cond="对称区间 [−L,L]，f 为奇函数">\[ \int_{-L}^{L}f(x)\,\mathrm dx=0\quad(f\ \text{为奇函数}). \]<span class="eqno">(2.2.14)</span></div>
+<p><b>为什么这么走：</b>奇偶性把一半的计算省掉，但前提是区间对称且函数真有奇偶性。上下限交换的负号来自“有向”：从 <span class="tex">\(a\)</span> 到 <span class="tex">\(b\)</span> 与从 <span class="tex">\(b\)</span> 到 <span class="tex">\(a\)</span> 方向相反，面积带符号相抵。</p>
+</div>
+
+<div class="step"><b>第五步：变上限积分与链式法则。</b>
+<p>若上限是函数 <span class="tex">\(g(x)\)</span>，则</p>
+<div class="core eq tex" id="eq-2-2-15" data-eq="VARIABLE" data-cond="f 连续，g 可导">\[ \frac{\mathrm d}{\mathrm dx}\int_a^{g(x)}f(t)\,\mathrm dt=f(g(x))\,g'(x). \]<span class="eqno">(2.2.15)</span></div>
+<p>例：<span class="tex">\(\frac{\mathrm d}{\mathrm dx}\int_0^{x^2}\sin t\,\mathrm dt=\sin(x^2)\cdot2x\)</span>。核对：先积分得 <span class="tex">\(-\cos(x^2)+\cos0\)</span>，求导得 <span class="tex">\(\sin(x^2)\cdot2x\)</span>，一致。</p>
+<p><b>为什么这么走：</b>这是基本定理第一部分与链式法则的合用：外层是“面积函数”，内层是 <span class="tex">\(g(x)\)</span>。漏掉 <span class="tex">\(g'(x)\)</span> 是最常见的错误，和 L1-04 漏内层导数同源。</p>
+</div>
+
+<div class="key">定积分 = 黎曼和极限 = 有向面积；<span class="tex">\(A'(x)=f(x)\)</span>；<span class="tex">\(\int_a^b f=F(b)-F(a)\)</span>；线性、可加、交换变号、奇函数对称区间为 0；变上限求导要乘 <span class="tex">\(g'(x)\)</span>。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 2.12 · 变力做功</div>
+<p>力 <span class="tex">\(F(x)=3x\,\mathrm N\)</span> 沿 <span class="tex">\(x\)</span> 轴作用，物体从 <span class="tex">\(x=0\)</span> 移到 <span class="tex">\(x=2\,\mathrm m\)</span>。求功 <span class="tex">\(W=\int_0^2F\,\mathrm dx\)</span>。</p>
+<div class="core tex">\[ W=\int_0^2 3x\,\mathrm dx=\left.\frac{3x^2}{2}\right|_0^2=6\,\mathrm J. \]</div>
+<p><b>代数字核对：</b>力从 0 线性增到 <span class="tex">\(6\,\mathrm N\)</span>，平均力 <span class="tex">\(3\,\mathrm N\)</span>，位移 <span class="tex">\(2\,\mathrm m\)</span>，功 <span class="tex">\(3\cdot2=6\,\mathrm J\)</span>，与积分一致。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(F\)</span> 单位 N、<span class="tex">\(\mathrm dx\)</span> 单位 m，乘积单位 <span class="tex">\(\mathrm{N\cdot m}=\mathrm J\)</span>。<b>合理性：</b>功为正，因为力与位移同向；若力反向，积分会给负功。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>把定积分当“恒为正的面积”。</b>表现：<span class="tex">\(\int_{-1}^1x\,\mathrm dx\)</span> 写 1。纠正：奇函数在对称区间积分为 0；有向面积正负相抵。</li>
+<li><b>上下限代反。</b>表现：<span class="tex">\(\int_0^1x^2\)</span> 写成 <span class="tex">\(F(0)-F(1)\)</span>。纠正：永远是“上限减下限”。</li>
+<li><b>变上限求导漏链式。</b>表现：<span class="tex">\(\frac{\mathrm d}{\mathrm dx}\int_0^{x^2}\sin t\,\mathrm dt=\sin(x^2)\)</span>。纠正：还要乘 <span class="tex">\(2x\)</span>。</li>
+<li><b>对不连续函数直接用基本定理。</b>表现：<span class="tex">\(\int_{-1}^1\frac{\mathrm dx}{x^2}=-2\)</span>。纠正：被积函数在 0 无界，积分发散；基本定理前提不满足。</li>
+<li><b>黎曼和取点位置影响结果。</b>表现：用左端点算 <span class="tex">\(x^2\)</span> 的积分得 <span class="tex">\(0.285\)</span> 就说“面积是 0.285”。纠正：取点只影响有限 <span class="tex">\(n\)</span> 的近似，极限与取法无关。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>求 <span class="tex">\(\int_1^2(2x+1)\,\mathrm dx\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>找原函数 <span class="tex">\(x^2+x\)</span>，代上下限。</p>
+<p><span class="tex">\((4+2)-(1+1)=6-2=4\)</span>。</p>
+<p><b>核对：</b>被积函数在 <span class="tex">\([1,2]\)</span> 上从 3 增到 5，平均 4，区间长 1，面积 4，符合。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>求 <span class="tex">\(\int_{-1}^1x^3\,\mathrm dx\)</span>，并说明用了哪条性质。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b><span class="tex">\(x^3\)</span> 是奇函数，区间对称。</p>
+<p>由奇偶性，积分直接为 0。也可算出原函数 <span class="tex">\(x^4/4\)</span>，代值得 <span class="tex">\(1/4-1/4=0\)</span>，一致。</p>
+<p><b>说明：</b>这不是“巧合”，而是对称性：右半的正面积与左半的负面积相等。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em><span class="tex">\(\int_{-1}^1\dfrac{\mathrm dx}{x^2}\)</span> 能否用原函数 <span class="tex">\(-1/x\)</span> 直接算？结果说明什么？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>检查前提。</p>
+<p>若直接代：<span class="tex">\((-1/1)-(-1/(-1))=-1-1=-2\)</span>。但被积函数在 0 附近无界，区间跨过 0，积分按定义发散（<span class="tex">\(\int_0^1x^{-2}\mathrm dx=+\infty\)</span>）。</p>
+<p><b>说明：</b>基本定理要求被积函数在闭区间上连续；这里不满足，直接代原函数会得到荒谬的负值。此类积分必须按反常积分定义判断收敛性（L1-16）。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>定积分 = 黎曼和极限；基本定理 <span class="tex">\(\int_a^b f=F(b)-F(a)\)</span>。</p>
+<p><b>核心公式：</b><span class="tex">\(\int_0^1x^2=1/3\)</span>；<span class="tex">\(\int_a^b=-\int_b^a\)</span>；奇函数对称区间积分为 0；变上限求导乘 <span class="tex">\(g'\)</span>。</p>
+<p><b>一句话直觉：</b>面积函数的导数就是高度；积分与求导互逆，但有连续性前提。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L1-11">← L1-11 原函数与不定积分</a><a class="next" href="#L1-13">L1-13 换元积分法 →</a></nav>
+</section>

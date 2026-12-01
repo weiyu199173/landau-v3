@@ -1,0 +1,80 @@
+{
+  "id": "L1-25",
+  "title": "二阶常系数线性方程",
+  "chapter": "第 4 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol2/L1-25.html",
+  "source_anchor": "L1-25",
+  "page_anchors": [
+    "L1-25-a01",
+    "L1-25-a02"
+  ],
+  "marks": [
+    {
+      "anchor": "L1-25-a01",
+      "term_id": "term.l1-25.second-order-linear-ode",
+      "text": "二阶方程",
+      "nth": 0
+    },
+    {
+      "anchor": "L1-25-a02",
+      "term_id": "term.l1-25.characteristic-equation",
+      "text": "特征方程",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L1-25-ex1",
+      "mode": "insert",
+      "title": "算例 2.25 · 两相异实根",
+      "source_id": "src.course-text-ed1-vol02",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>解 <span class=\"tex\">\\(y''-3y'+2y=0\\)</span>，<span class=\"tex\">\\(y(0)=0\\)</span>、<span class=\"tex\">\\(y'(0)=1\\)</span>（<span class=\"tex\">\\(x\\)</span> 无量纲）。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p><b>特征方程：</b><span class=\"tex\">\\(\\lambda^2-3\\lambda+2=0\\)</span>，<span class=\"tex\">\\((\\lambda-1)(\\lambda-2)=0\\)</span>，<span class=\"tex\">\\(\\lambda_1=1\\)</span>、<span class=\"tex\">\\(\\lambda_2=2\\)</span>。</p>\n<div class=\"core tex\">\\[ y=C_1e^{x}+C_2e^{2x};\\quad y(0)=C_1+C_2=0,\\quad y'(0)=C_1+2C_2=1\\ \\Longrightarrow\\ C_2=1,\\ C_1=-1. \\]</div>\n<p><b>结果：</b><span class=\"tex\">\\(y=e^{2x}-e^{x}\\)</span>。<b>代数字核对：</b><span class=\"tex\">\\(y(0)=1-1=0\\)</span>；<span class=\"tex\">\\(y'=2e^{2x}-e^x\\)</span>，<span class=\"tex\">\\(y'(0)=2-1=1\\)</span>；代回方程：<span class=\"tex\">\\(y''=4e^{2x}-e^x\\)</span>，<span class=\"tex\">\\(y''-3y'+2y=(4e^{2x}-e^x)-3(2e^{2x}-e^x)+2(e^{2x}-e^x)=0\\)</span>，成立。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b>本算例 <span class=\"tex\">\\(x\\)</span> 无量纲。若 <span class=\"tex\">\\(x\\)</span> 是时间 <span class=\"tex\">\\(t\\)</span>（s），则 <span class=\"tex\">\\(\\lambda\\)</span> 的单位是 <span class=\"tex\">\\(\\mathrm{s^{-1}}\\)</span>，方程应写成 <span class=\"tex\">\\(y''-3\\,\\mathrm{s^{-1}}\\,y'+2\\,\\mathrm{s^{-2}}\\,y=0\\)</span>，系数带量纲，不能裸写。<b>适用条件：</b>常系数、<span class=\"tex\">\\(\\Delta&gt;0\\)</span>；本算例满足。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>合理性：</b><span class=\"tex\">\\(x=0.5\\)</span> 时 <span class=\"tex\">\\(y=e-e^{0.5}=2.7183-1.6487=1.0696\\)</span>；<span class=\"tex\">\\(e^{2x}\\)</span> 增长更快，故 <span class=\"tex\">\\(y&gt;0\\)</span> 且递增，符合两个正特征根。<b>特例检查：</b><span class=\"tex\">\\(x\\to-\\infty\\)</span> 时 <span class=\"tex\">\\(y\\to0\\)</span>（两项都衰减，<span class=\"tex\">\\(e^x\\)</span> 主导）；<span class=\"tex\">\\(x\\to+\\infty\\)</span> 时 <span class=\"tex\">\\(y\\sim e^{2x}\\to\\infty\\)</span>。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "特征根较大者",
+          "expr": "(3+Math.sqrt(1))/2",
+          "value": 2,
+          "tol": 0
+        },
+        {
+          "label": "y(0.5)",
+          "expr": "Math.exp(1)-Math.exp(0.5)",
+          "value": 1.0696,
+          "tol": 0.0001
+        },
+        {
+          "label": "代回方程",
+          "expr": "(4*Math.exp(1)-Math.exp(0.5))-3*(2*Math.exp(1)-Math.exp(0.5))+2*(Math.exp(1)-Math.exp(0.5))",
+          "value": 0,
+          "tol": 1e-12
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

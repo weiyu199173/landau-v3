@@ -1,0 +1,80 @@
+{
+  "id": "L1-17",
+  "title": "多元函数、偏导数与梯度",
+  "chapter": "第 3 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol2/L1-17.html",
+  "source_anchor": "L1-17",
+  "page_anchors": [
+    "L1-17-a01",
+    "L1-17-a02"
+  ],
+  "marks": [
+    {
+      "anchor": "L1-17-a01",
+      "term_id": "term.l1-17.partial-derivative",
+      "text": "偏导数",
+      "nth": 0
+    },
+    {
+      "anchor": "L1-17-a02",
+      "term_id": "term.l1-17.gradient",
+      "text": "梯度",
+      "nth": 1
+    }
+  ],
+  "examples": [
+    {
+      "id": "L1-17-ex1",
+      "mode": "insert",
+      "title": "算例 2.17 · 温度场的梯度",
+      "source_id": "src.course-text-ed1-vol02",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>温度场 <span class=\"tex\">\\(T(x,y)=x^2+2y^2\\)</span>（<span class=\"tex\">\\(x,y\\)</span> 以 m 计，<span class=\"tex\">\\(T\\)</span> 以 °C 计）。求点 <span class=\"tex\">\\((1,1)\\)</span> 处的梯度、最大升温方向与最大变化率；再求沿 <span class=\"tex\">\\((1,1)/\\sqrt2\\)</span> 方向的变化率。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<div class=\"core tex\">\\[ \\nabla T=(2x,4y)\\Big|_{(1,1)}=(2,4)\\ \\mathrm{^\\circ C/m},\\qquad |\\nabla T|=\\sqrt{2^2+4^2}=\\sqrt{20}=4.472\\ \\mathrm{^\\circ C/m}. \\]</div>\n<p><b>代数字核对：</b><span class=\"tex\">\\(T(1,1)=1+2=3\\ \\mathrm{^\\circ C}\\)</span>。<b>方向导数：</b>沿 <span class=\"tex\">\\(\\mathbf u=(1,1)/\\sqrt2\\)</span>，<span class=\"tex\">\\(D_{\\mathbf u}T=(2\\cdot1+4\\cdot1)/\\sqrt2=6/\\sqrt2=4.243\\ \\mathrm{^\\circ C/m}\\)</span>。它小于最大变化率 <span class=\"tex\">\\(4.472\\)</span>，符合“梯度方向取最大”。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\(\\partial T/\\partial x\\)</span> 的单位是 <span class=\"tex\">\\(\\mathrm{^\\circ C/m}\\)</span>；梯度是向量，分量都带同一单位；方向导数也是 <span class=\"tex\">\\(\\mathrm{^\\circ C/m}\\)</span>（因为 <span class=\"tex\">\\(\\mathbf u\\)</span> 无量纲）。<b>适用条件：</b><span class=\"tex\">\\(T\\)</span> 在该点可微；本算例是多项式，处处可微。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>特例检查：</b>取与梯度垂直的方向 <span class=\"tex\">\\(\\mathbf u=(2,-1)/\\sqrt5\\)</span>，此时 <span class=\"tex\">\\(D_{\\mathbf u}T=(2\\cdot2+4\\cdot(-1))/\\sqrt5=0\\)</span>——这正是“沿等值线走，温度不变”的数值验证。再用一个反例说明“垂直于等值线”不等于“随便取斜方向”：<span class=\"tex\">\\(\\mathbf u=(1,-1)/\\sqrt2\\)</span> 与梯度的点积为 <span class=\"tex\">\\(-2\\ne0\\)</span>，对应 <span class=\"tex\">\\(D=-1.414\\ \\mathrm{^\\circ C/m}\\)</span>；只有 <span class=\"tex\">\\(\\mathbf u\\)</span> 与 <span class=\"tex\">\\((2,-1)\\)</span> 平行时方向导数才为 0。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "|∇T|",
+          "expr": "Math.sqrt(20)",
+          "value": 4.472,
+          "tol": 0.001
+        },
+        {
+          "label": "方向导数",
+          "expr": "6/Math.sqrt(2)",
+          "value": 4.243,
+          "tol": 0.001
+        },
+        {
+          "label": "垂直方向导数",
+          "expr": "(2*2+4*(-1))/Math.sqrt(5)",
+          "value": 0,
+          "tol": 1e-12
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

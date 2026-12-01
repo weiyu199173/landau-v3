@@ -1,0 +1,136 @@
+<section class="lesson"><a class="anch" id="L0-20"></a>
+<header class="lesson-head">
+  <div class="no">第 20 课 · L0-20</div>
+  <h2><span class="pdf-anchor">PDFL0-20</span>矢量的概念、加减与分解</h2>
+  <div class="lm"><span>章 4 · 矢量与牛顿力学</span><span>建议 <b>2</b> 学时</span><span>前置：<b>L0-12 三角比、L0-17 坐标</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>上一章用坐标描述“在哪里”；这一节要描述“往哪个方向、多大”。用同样 100 N 的力拉一个箱子：绳子水平时，全部力气都用来让箱子前进；绳子与地面成 60° 时，只有一部分力推动箱子，另一部分把箱子往上提、减小地面支持力。力的大小没变，效果却变了，因为<b>力有方向</b>。只写“100 N”不足以描述它，必须同时给出方向。速度、加速度、位移也一样。这一节要建立的“矢量”语言，就是把“大小 + 方向”打包成一个对象，并且允许我们把它拆成互相垂直的分量来分别计算。<b>核心问题是：两个矢量怎样相加？一个矢量怎样拆成两个指定方向的分量？</b>不会分解，后面的斜面、抛体、圆周运动都无从下手。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="矢量" data-en="Vector">
+<summary>矢量 <span class="en">Vector</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>一支有长度、有朝向的箭头；平移箭头不改变它，旋转或伸缩才会。</p>
+<p><b>严谨定义：</b>具有大小与方向、并服从平行四边形加法法则的量。本书用粗体表示矢量（如 <span class="tex">\(\mathbf A\)</span>），其大小记作 <span class="tex">\(|\mathbf A|\)</span> 或 <span class="tex">\(A\)</span>；标量用斜体（如 <span class="tex">\(m\)</span>）。</p>
+<p><b>常见误解：</b>把“有方向的量”都叫矢量。仅有方向还不够，必须服从矢量加法（合成结果与顺序无关）；温度梯度虽有方向，但只有在其变换规律被确认后才按矢量处理。</p>
+<p class="tdef">一句话定义：大小与方向打包、按平行四边形法则相加的量。</p>
+</div>
+</details>
+
+<details class="term" data-term="分量" data-en="Component">
+<summary>分量 <span class="en">Component</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把箭头投影到几条互相垂直的轴上，每条轴上的“影子长度”。</p>
+<p><b>严谨定义：</b>在正交基 <span class="tex">\(\mathbf i,\mathbf j,\mathbf k\)</span> 下，<span class="tex">\(\mathbf A=A_x\mathbf i+A_y\mathbf j+A_z\mathbf k\)</span>；<span class="tex">\(A_x,A_y,A_z\)</span> 称为分量（带符号的标量）。大小 <span class="tex">\(|\mathbf A|=\sqrt{A_x^2+A_y^2+A_z^2}\)</span>。</p>
+<p><b>常见误解：</b>把分量当成“大小的一部分”，以为分量一定非负。分量可为负，负号表示沿该轴的反方向；大小则永远非负。</p>
+<p class="tdef">一句话定义：矢量沿各坐标轴的有向投影长度。</p>
+</div>
+</details>
+
+<details class="term" data-term="单位矢量" data-en="Unit Vector">
+<summary>单位矢量 <span class="en">Unit Vector</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>只保留方向、把长度缩成 1 的箭头；用来标记“某个方向”。</p>
+<p><b>严谨定义：</b>大小等于 1 的矢量，记作 <span class="tex">\(\hat{\mathbf A}=\mathbf A/|\mathbf A|\)</span>（<span class="tex">\(\mathbf A\ne\mathbf 0\)</span>）。坐标基矢量 <span class="tex">\(\mathbf i,\mathbf j,\mathbf k\)</span> 是三个互相垂直的单位矢量。</p>
+<p><b>常见误解：</b>以为单位矢量没有单位。它的大小是 1（无量纲的“1”），但仍指向某个物理方向；写法上常加“帽子”以区别于普通矢量。</p>
+<p class="tdef">一句话定义：长度为 1、只表示方向的矢量。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：位移的合成给出矢量加法。</b>
+<p>从 <span class="tex">\(O\)</span> 走到 <span class="tex">\(A\)</span>，再从 <span class="tex">\(A\)</span> 走到 <span class="tex">\(B\)</span>，总效果是从 <span class="tex">\(O\)</span> 到 <span class="tex">\(B\)</span>。把 <span class="tex">\(\overrightarrow{OA}\)</span> 与 <span class="tex">\(\overrightarrow{AB}\)</span> 首尾相接，第三边 <span class="tex">\(\overrightarrow{OB}\)</span> 就是和：</p>
+<div class="core eq tex" id="eq-1-4-1" data-eq="VECADD" data-cond="任意矢量">\[ \overrightarrow{OB}=\overrightarrow{OA}+\overrightarrow{AB} \]<span class="eqno">(1.4.1)</span></div>
+<p>交换相加顺序（先走另一条路再走这条），终点相同，所以矢量加法可交换。这个“三角形法则”与“平行四边形法则”等价：把两个箭头从同一点出发，补成平行四边形，对角线就是和。</p>
+<p><b>为什么这么走：</b>矢量的加法必须与“连续位移”的物理事实一致；定义不是随意选的。平行四边形法则之所以成立，是因为两次位移的顺序不影响最终位置。这也解释了为什么“大小相加”是错的：同方向才相加，反方向会相减。</p>
+</div>
+
+<div class="step"><b>第二步：用分量做加法。</b>
+<p>把每个矢量写成 <span class="tex">\(\mathbf A=(A_x,A_y)\)</span>、<span class="tex">\(\mathbf B=(B_x,B_y)\)</span>，则</p>
+<div class="core eq tex" id="eq-1-4-2" data-eq="COMPADD" data-cond="同一组正交基下">\[ \mathbf A+\mathbf B=(A_x+B_x,\ A_y+B_y) \]<span class="eqno">(1.4.2)</span></div>
+<p>减法同理，逐分量相减。<b>为什么这么走：</b>坐标轴互相垂直，沿 <span class="tex">\(x\)</span> 的位移与沿 <span class="tex">\(y\)</span> 的位移互不干扰，所以可以分别记账。把“几何加法”降级成“两个数相加”，这是坐标法最大的便利。</p>
+</div>
+
+<div class="step"><b>第三步：分解——把一个矢量拆到两个方向。</b>
+<p>设 <span class="tex">\(\mathbf A\)</span> 与 <span class="tex">\(x\)</span> 轴夹角 <span class="tex">\(\theta\)</span>，则</p>
+<div class="core eq tex" id="eq-1-4-3" data-eq="DECOMP" data-cond="θ 为与 x 轴正方向的夹角">\[ A_x=A\cos\theta,\qquad A_y=A\sin\theta \]<span class="eqno">(1.4.3)</span></div>
+<p>反过来，已知分量求大小与方向：<span class="tex">\(A=\sqrt{A_x^2+A_y^2}\)</span>，<span class="tex">\(\tan\theta=A_y/A_x\)</span>（结合象限定角）。</p>
+<p><b>为什么这么走：</b>分解就是把斜边拆成直角三角形的两条直角边；<span class="tex">\(\cos\)</span> 给“邻边”、<span class="tex">\(\sin\)</span> 给“对边”。注意这里的 <span class="tex">\(\theta\)</span> 必须从 <span class="tex">\(x\)</span> 轴量起；若从别的方向量，<span class="tex">\(\sin\)</span> 与 <span class="tex">\(\cos\)</span> 会对调。物理题里最常见的错误就是“角度取错基准”。</p>
+</div>
+
+<div class="step"><b>第四步：斜面上的重力分解。</b>
+<p>斜面倾角 <span class="tex">\(\theta\)</span>，物体受重力 <span class="tex">\(mg\)</span> 竖直向下。取沿斜面为 <span class="tex">\(x\)</span> 轴、垂直斜面为 <span class="tex">\(y\)</span> 轴。重力与斜面法线的夹角是 <span class="tex">\(\theta\)</span>，所以</p>
+<div class="core tex">\[ mg_{\parallel}=mg\sin\theta,\qquad mg_{\perp}=mg\cos\theta. \]</div>
+<p>沿斜面的分量 <span class="tex">\(mg\sin\theta\)</span> 推动物体下滑；垂直分量 <span class="tex">\(mg\cos\theta\)</span> 压紧斜面，决定支持力与摩擦力。</p>
+<p><b>为什么这么走：</b>画图时先找“重力与法线的夹角”。斜面倾角是斜面与水平面的夹角，而法线与竖直方向的夹角同样等于 <span class="tex">\(\theta\)</span>（两角的两边分别垂直）。所以沿斜面分量是 <span class="tex">\(mg\sin\theta\)</span>，不是 <span class="tex">\(mg\cos\theta\)</span>。<b>不要背“斜面用 sin 还是 cos”，每次画图确认夹角。</b></p>
+</div>
+
+<div class="step"><b>第五步：矢量不能直接比较大小以外的信息。</b>
+<p>两个矢量相等，要求大小与方向都相同；<span class="tex">\(\mathbf A=\mathbf B\)</span> 等价于 <span class="tex">\(A_x=B_x\)</span> 且 <span class="tex">\(A_y=B_y\)</span>。仅 <span class="tex">\(|\mathbf A|=|\mathbf B|\)</span> 只说明长度相同，方向可以不同。</p>
+<p><b>为什么这么走：</b>矢量的“相等”是逐分量相等，不是长度相等。物理里“速度大小相同”与“速度相同”是两句不同的话：前者只说明速率一样，后者还要求方向一致。第 23 课讲速度时会反复强调这个区别。</p>
+</div>
+
+<div class="key">矢量按平行四边形法则相加；坐标下逐分量相加；分解用 <span class="tex">\(A_x=A\cos\theta\)</span>、<span class="tex">\(A_y=A\sin\theta\)</span>；斜面重力分解为 <span class="tex">\(mg\sin\theta\)</span> 与 <span class="tex">\(mg\cos\theta\)</span>。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 1.20 · 斜向拉箱的力分解</div>
+<p>用 <span class="tex">\(F=100\,\mathrm N\)</span> 的力拉箱子，绳子与水平面成 <span class="tex">\(30^\circ\)</span>。求水平与竖直分量。</p>
+<p><span class="tex">\(F_x=F\cos30^\circ=100\cdot\frac{\sqrt3}{2}\approx86.6\,\mathrm N\)</span>；<span class="tex">\(F_y=F\sin30^\circ=100\cdot0.5=50\,\mathrm N\)</span>。</p>
+<p>检验大小：<span class="tex">\(\sqrt{86.6^2+50^2}=\sqrt{7500+2500}=\sqrt{10000}=100\,\mathrm N\)</span>，与原来一致。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(\cos,\sin\)</span> 无量纲，分量仍是 N。<b>合理性：</b>30° 时水平分量应大于竖直分量（86.6&gt;50），因为角更靠近水平；若角度改为 60°，两者互换，水平只剩 50 N，说明“同样的力，拉得更斜，推进效果更差”。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>把大小直接相加。</b>表现：3 N 与 4 N 的合力写成 7 N，不问夹角。纠正：同向才 7 N，垂直为 5 N，反向为 1 N。</li>
+<li><b>分量加负号时又取绝对值。</b>表现：向左的分量写成 <span class="tex">\(+3\)</span>。纠正：分量带符号，负号表示方向；大小才取绝对值。</li>
+<li><b>斜面分解把 sin/cos 对调。</b>表现：下滑分量写 <span class="tex">\(mg\cos\theta\)</span>。纠正：画图确认重力与法线夹角为 <span class="tex">\(\theta\)</span>，沿斜面分量为 <span class="tex">\(mg\sin\theta\)</span>。</li>
+<li><b>认为“速度大小相同”就是“速度相同”。</b>纠正：还要方向相同；矢量相等要逐分量相等。</li>
+<li><b>把“投影”直接当成“分量”。</b>表现：求沿某方向的分量时，直接把 <span class="tex">\(|\mathbf F|\)</span> 写上去，不看夹角。纠正：分量是 <span class="tex">\(|\mathbf F|\cos\theta\)</span>；只有 <span class="tex">\(\theta=0\)</span> 时投影才等于原长。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em><span class="tex">\(\mathbf A=(3,4)\)</span>、<span class="tex">\(\mathbf B=(1,-2)\)</span>，求 <span class="tex">\(\mathbf A+\mathbf B\)</span>、<span class="tex">\(\mathbf A-\mathbf B\)</span> 及各自大小。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>逐分量加减，再勾股求模。</p>
+<p><span class="tex">\(\mathbf A+\mathbf B=(4,2)\)</span>，大小 <span class="tex">\(\sqrt{16+4}=\sqrt{20}=2\sqrt5\approx4.472\)</span>。</p>
+<p><span class="tex">\(\mathbf A-\mathbf B=(2,6)\)</span>，大小 <span class="tex">\(\sqrt{4+36}=\sqrt{40}=2\sqrt{10}\approx6.325\)</span>。</p>
+<p>检验：<span class="tex">\(|\mathbf A|=5\)</span>、<span class="tex">\(|\mathbf B|=\sqrt5\approx2.236\)</span>；和的大小介于 <span class="tex">\(|5-2.236|=2.764\)</span> 与 7.236 之间，4.472 符合三角不等式。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>力 <span class="tex">\(F=50\,\mathrm N\)</span> 与水平成 <span class="tex">\(120^\circ\)</span>，求水平与竖直分量（竖直向上为正）。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>直接用 <span class="tex">\(\cos120^\circ=-1/2\)</span>、<span class="tex">\(\sin120^\circ=\sqrt3/2\)</span>，符号自然出现。</p>
+<p><span class="tex">\(F_x=50\cos120^\circ=-25\,\mathrm N\)</span>（向左）；<span class="tex">\(F_y=50\sin120^\circ=25\sqrt3\approx43.3\,\mathrm N\)</span>（向上）。</p>
+<p>检验：<span class="tex">\(25^2+(43.3)^2=625+1875=2500\)</span>，大小 50 N；方向在第二象限，与 120° 一致。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>斜面倾角 <span class="tex">\(\theta=0\)</span> 与 <span class="tex">\(\theta=90^\circ\)</span> 时，<span class="tex">\(mg\sin\theta\)</span> 与 <span class="tex">\(mg\cos\theta\)</span> 分别是多少？这符合直觉吗？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>代极端值，检查物理图像。</p>
+<p><span class="tex">\(\theta=0\)</span>（水平面）：<span class="tex">\(mg\sin0=0\)</span>（没有下滑趋势），<span class="tex">\(mg\cos0=mg\)</span>（全部压在地面上），符合。</p>
+<p><span class="tex">\(\theta=90^\circ\)</span>（竖直墙）：<span class="tex">\(mg\sin90=mg\)</span>（全部沿“斜面”下落），<span class="tex">\(mg\cos90=0\)</span>（不压墙面），也符合。</p>
+<p>两个极端正好交换 sin/cos 的角色，说明公式在边界处自洽；若把公式记反，极端检查会立刻暴露。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>矢量 = 大小 + 方向，按平行四边形法则相加；分量是沿坐标轴的有向投影。</p>
+<p><b>核心公式：</b><span class="tex">\(\mathbf A+\mathbf B=(A_x+B_x,A_y+B_y)\)</span>；<span class="tex">\(A_x=A\cos\theta,\ A_y=A\sin\theta\)</span>；<span class="tex">\(|\mathbf A|=\sqrt{A_x^2+A_y^2}\)</span>。</p>
+<p><b>一句话直觉：</b>斜着拉的力，只有“顺着目标方向”的那一部分在干活。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L0-19">← L0-19 参数方程与极坐标</a><a class="next" href="#L0-21">L0-21 矢量的分量、基与坐标变换 →</a></nav>
+</section>

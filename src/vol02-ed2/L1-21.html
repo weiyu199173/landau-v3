@@ -1,0 +1,202 @@
+<section class="lesson"><a class="anch" id="L1-21"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 3 章 · L1-21</span></div>
+  <h1>曲面积分、通量与散度</h1>
+  <p class="standfirst">L1-20 的环流是沿一条线累积的。这一节把累积的舞台换成一张曲面：先弄清曲面上一小片有多大，再问穿过它的“流量”，最后把边界上的流量换成内部每个点的冒出量。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-19 三重积分、L1-20 Green 公式</span>
+    <span>这一节解决：面积元 · 通量 · 散度 · 高斯定理</span>
+  </div>
+</header>
+
+<p class="lede">一张曲面的“大小”不是它投影到平面上的面积。球面投影成圆盘，半径 <span class="tex">\(R\)</span> 的球面面积 <span class="tex">\(4\pi R^2\)</span>，而它投到赤道面上的圆盘只有 <span class="tex">\(\pi R^2\)</span>——差了四倍。这四倍来自法向与竖直方向的夹角，也来自曲面被压扁的方式。算面积元，就是算这个“压扁率”。</p>
+
+<h2>参数方格被拉成什么样</h2>
+
+<p>曲面 <span class="tex">\(\Sigma\)</span> 由 <span class="tex">\(\mathbf r(u,v)=\bigl(x(u,v),y(u,v),z(u,v)\bigr)\)</span>、<span class="tex">\((u,v)\in D\)</span> 给出。在参数平面上取一个小矩形，边长 <span class="tex">\(\Delta u\)</span>、<span class="tex">\(\Delta v\)</span>。它被映到曲面上，成为一片小曲面；一阶近似下，这片小曲面是平行四边形，两条边是 <span class="tex">\(\mathbf r_u\Delta u\)</span> 与 <span class="tex">\(\mathbf r_v\Delta v\)</span>。</p>
+
+<p>平行四边形面积 = 两边叉积的模。于是面积元</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathrm dS=|\mathbf r_u\times\mathbf r_v|\,\mathrm du\,\mathrm dv,\qquad \iint_\Sigma f\,\mathrm dS=\iint_D f\bigl(\mathbf r(u,v)\bigr)\,|\mathbf r_u\times\mathbf r_v|\,\mathrm du\,\mathrm dv. \]</span>
+</div>
+
+<p>把这个因子叫伸缩率。它和 L1-13 换元时的 <span class="tex">\(|g'(u)|\)</span> 是同一件事：参数空间里的一小块，搬到曲面上被放大了 <span class="tex">\(|\mathbf r_u\times\mathbf r_v|\)</span> 倍。换成球面、柱面，这个因子各有各的样子，但没有一次可以不写。</p>
+
+<p>球面是最值得先算的。取半径 <span class="tex">\(R\)</span>，用极角 <span class="tex">\(\theta\)</span>（从北极量起）与方位角 <span class="tex">\(\varphi\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf r(\theta,\varphi)=R(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta),\qquad |\mathbf r_\theta\times\mathbf r_\varphi|=R^2\sin\theta. \]</span>
+</div>
+
+<p><span class="tex">\(\sin\theta\)</span> 这个因子有直接的几何读法。纬度 <span class="tex">\(\theta\)</span> 处的纬线圈半径是 <span class="tex">\(R\sin\theta\)</span>，周长 <span class="tex">\(2\pi R\sin\theta\)</span>；沿子午线走 <span class="tex">\(\mathrm d\theta\)</span> 的弧长是 <span class="tex">\(R\,\mathrm d\theta\)</span>。一圈周长乘以环带宽度，正是</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathrm dS=2\pi R\sin\theta\cdot R\,\mathrm d\theta=2\pi R^2\sin\theta\,\mathrm d\theta. \]</span>
+</div>
+
+<p>北极附近 <span class="tex">\(\sin\theta\approx0\)</span>，环带被挤成一点；赤道处 <span class="tex">\(\sin\theta=1\)</span>，环带最宽。把 <span class="tex">\(\theta\)</span> 从 0 积到 <span class="tex">\(\pi\)</span>，得 <span class="tex">\(2\pi R^2\cdot2=4\pi R^2\)</span>，球面积。这个积分里没有任何 <span class="tex">\(\varphi\)</span>，因为整圈转下来正好是一个周长。</p>
+
+<figure class="lab" id="fig-band">
+  <div class="lab-head"><span class="fig-no">图 3-13</span><h3>环带的宽度不是弧长，是弧长乘 sin θ</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="球面上的环带与它的面积"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-th2">极角 <span class="tex">\(\theta\)</span> <output id="o-th2">1.00</output></label><input id="s-th2" type="range" min="0.3" max="3" step="0.01" value="1" data-dp="2"></div>
+    <div class="readout" id="band-read">θ = 1.00　环带面积 1.3183　累计 3.5740　整球 12.5664</div>
+  </div>
+  <figcaption class="lab-foot"><p>球半径取 1，青色环带的角宽固定 <span class="tex">\(\Delta\theta=0.25\)</span>。环带面积 <span class="tex">\(2\pi(\cos(\theta-\Delta\theta/2)-\cos(\theta+\Delta\theta/2))\)</span>，等于 <span class="tex">\(4\pi\sin\theta\sin(\Delta\theta/2)\)</span>：<span class="tex">\(\theta=1\)</span> 时 1.3183，拖到赤道 <span class="tex">\(\theta=\pi/2\)</span> 最大 1.5667，再往南极滑又缩回去。整球的 12.5664 就是 <span class="tex">\(4\pi\)</span>。宽度那一段是弧长 <span class="tex">\(R\Delta\theta\)</span>，不是环带竖向的高度；差的就是 <span class="tex">\(\sin\theta\)</span>——靠近两极，同样的 <span class="tex">\(\Delta\theta\)</span> 只圈出很窄的一圈。</p></figcaption>
+</figure>
+
+<h2>通量：只算法向分量</h2>
+
+<p>给曲面选一个连续变化的单位法向量 <span class="tex">\(\mathbf n\)</span>，这叫定向。双侧曲面有两种定向，球面有外法向与内法向；换向，下面所有结果变号。莫比乌斯带只有一侧，谈不上连续定向，本卷不碰。</p>
+
+<p>向量场 <span class="tex">\(\mathbf F\)</span> 穿过面积元 <span class="tex">\(\mathrm dS\)</span> 的量是 <span class="tex">\(\mathbf F\cdot\mathbf n\,\mathrm dS\)</span>。点积只留下法向分量：沿着曲面擦过去的部分一滴也穿不过去。把整张曲面加起来，就是通量</p>
+
+<div class="eq">
+  <span class="tex">\[ \Phi=\iint_\Sigma\mathbf F\cdot\mathbf n\,\mathrm dS=\iint_D\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,\mathrm du\,\mathrm dv. \]</span>
+</div>
+
+<p>最后那个等号值得看一眼：<span class="tex">\(\mathbf n\,\mathrm dS=(\mathbf r_u\times\mathbf r_v)\mathrm du\,\mathrm dv\)</span>。叉积的模补上了面积元的伸缩，方向就是法向。所以算通量时不必先去归一化再乘回去，用叉积整体算更快——但要知道叉积的朝向由参数顺序决定，<span class="tex">\((u,v)\)</span> 换成 <span class="tex">\((v,u)\)</span> 就整体变号。</p>
+
+<p>流体的读法最直白：<span class="tex">\(\mathbf F\)</span> 是速度（m/s），<span class="tex">\(\mathrm dS\)</span> 是面积（<span class="tex">\(\mathrm{m^2}\)</span>），乘积是体积流量（<span class="tex">\(\mathrm{m^3/s}\)</span>）。垂直穿过时 <span class="tex">\(\mathbf F\cdot\mathbf n=|\mathbf F|\)</span>，通量最大；平行于曲面时为零。</p>
+
+<figure class="lab" id="fig-flux">
+  <div class="lab-head"><span class="fig-no">图 3-14</span><h3>球一大，冒出量按体积涨</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="径向场穿过球面的通量"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-flux">半径 <span class="tex">\(R\)</span> <output id="o-flux">1.00</output></label><input id="s-flux" type="range" min="0.5" max="2.5" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="flux-read">R = 1.00　面积 12.566　法向分量 1.00　通量 12.566</div>
+  </div>
+  <figcaption class="lab-foot"><p>场 <span class="tex">\(\mathbf F=(x,y,z)\)</span> 从原点向四面八方吹，箭头长度按它在球面上的法向分量 <span class="tex">\(R\)</span> 画。球面上处处 <span class="tex">\(\mathbf F\cdot\mathbf n=R\)</span>，面积 <span class="tex">\(4\pi R^2\)</span>，通量 <span class="tex">\(4\pi R^3\)</span>——注意是三次方，不是面积乘常数。<span class="tex">\(R=1\)</span> 时 12.566，<span class="tex">\(R=2\)</span> 时 100.531，半径翻倍通量翻八倍。这八倍不是巧合：球内体积也翻了八倍，而散度 <span class="tex">\(\nabla\cdot\mathbf F=3\)</span> 是常数。</p></figcaption>
+</figure>
+
+<h2>散度：单位体积冒出多少</h2>
+
+<p>把通量摊到体积上，得到每一点的“源强度”。定义</p>
+
+<div class="eq">
+  <span class="tex">\[ \nabla\cdot\mathbf F=P_x+Q_y+R_z. \]</span>
+</div>
+
+<p>名字叫散度，是个标量。它衡量场在一点往外冒的强弱：大于零像水龙头，小于零像排水口，等于零表示进出刚好相抵。<span class="tex">\(\mathbf F=(x,y,z)\)</span> 的散度是 <span class="tex">\(1+1+1=3\)</span>——三个方向各自均匀地往外撑，每个方向贡献 1。</p>
+
+<p>高斯定理把这件局部的事和整体连起来。设 <span class="tex">\(\Omega\)</span> 是闭区域，<span class="tex">\(\partial\Omega\)</span> 取外法向：</p>
+
+<div class="eq">
+  <span class="tex">\[ \oiint_{\partial\Omega}\mathbf F\cdot\mathbf n\,\mathrm dS=\iiint_\Omega\nabla\cdot\mathbf F\,\mathrm dV. \]</span>
+</div>
+
+<p>证明的路子和 Green 公式一模一样，只是升了一维。把 <span class="tex">\(\Omega\)</span> 切成小立方体：相邻两块的公共面上，外法向正好相反，通量大小相等、符号相反，成对抵消；切完只剩最外层。单个小立方体上，六个面的通量差可以用基本定理逐面算——右面减左面给 <span class="tex">\(P_x\)</span> 的体积分，上下给 <span class="tex">\(Q_y\)</span>，前后给 <span class="tex">\(R_z\)</span>。加起来求和取极限，就是上式。</p>
+
+<p>所以 Green 公式不是另一条定理。取三维场 <span class="tex">\((-y,x,0)\)</span>、让一切与 <span class="tex">\(z\)</span> 无关，高斯定理就退化成 <span class="tex">\(\oint_L=\iint_D(Q_x-P_y)\mathrm dA\)</span>。两条公式的共同骨架是：边界的累积 = 内部导数的累积。一维是两个端点，二维是一圈线，三维是一张闭曲面。</p>
+
+<h2>散度不认坐标轴</h2>
+
+<p><span class="tex">\(P_x+Q_y+R_z\)</span> 这个写法看起来绑死在 <span class="tex">\(x,y,z\)</span> 上。换一组轴，<span class="tex">\(P,Q,R\)</span> 都变，凭什么说散度还是同一个数？换一种定义就清楚了：</p>
+
+<div class="eq">
+  <span class="tex">\[ \nabla\cdot\mathbf F=\lim_{V\to0}\frac{1}{V}\oiint_{\partial V}\mathbf F\cdot\mathbf n\,\mathrm dS. \]</span>
+</div>
+
+<p>右边只用“一块小体积”“它的外法向”“穿出去的流量”，一个坐标都没提。它与 <span class="tex">\(P_x+Q_y+R_z\)</span> 相等，由高斯定理直接得到：对小球 <span class="tex">\(\oiint=\iiint\nabla\cdot\mathbf F\,\mathrm dV\approx(\nabla\cdot\mathbf F)V\)</span>，两边除以 <span class="tex">\(V\)</span> 取极限，缩到一点。</p>
+
+<p>这个定义不是装饰。物理里的守恒律必须与坐标架无关，而散度作为“源强度”出现在守恒律里，靠的正是这条定义。写 <span class="tex">\(\nabla\cdot\mathbf F\)</span> 时用的是最方便的那组坐标，算出来的数与坐标无关——两件事要分清。</p>
+
+<figure class="lab" id="fig-div">
+  <div class="lab-head"><span class="fig-no">图 3-15</span><h3>净流出除以体积，才收敛到散度</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="二维方框的净流出与散度"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-box">方框边长 <span class="tex">\(h\)</span> <output id="o-box">0.20</output></label><input id="s-box" type="range" min="0.06" max="0.9" step="0.02" value="0.2" data-dp="2"></div>
+    <div class="readout" id="div-read">h = 0.20　净流出 0.0880　净/面积 2.200　散度 2.000</div>
+  </div>
+  <figcaption class="lab-foot"><p>二维截面上的同一件事，看起来更清楚：场 <span class="tex">\(\mathbf F=(x^2,0)\)</span>，方框左边界 <span class="tex">\(x_1=1\)</span>、右边界 <span class="tex">\(x_2=1+h\)</span>。左侧流入 <span class="tex">\(x_1^2h\)</span>，右侧流出 <span class="tex">\(x_2^2h\)</span>，净流出 <span class="tex">\(h(x_2^2-x_1^2)=h^2(2+h)\)</span>，除以面积 <span class="tex">\(h^2\)</span> 得 <span class="tex">\(2+h\)</span>。<span class="tex">\(h=0.2\)</span> 时比值为 2.200，<span class="tex">\(h=0.06\)</span> 时 2.060——只有 <span class="tex">\(h\to0\)</span> 才落到散度 <span class="tex">\(2x_1=2\)</span>。净流出本身随 <span class="tex">\(h\)</span> 变小，比值却稳住，这是“先除体积再取极限”的意义所在。</p></figcaption>
+</figure>
+
+<h2>算例 2.21　球面的通量</h2>
+
+<p>速度场 <span class="tex">\(\mathbf F=(x,y,z)\)</span>，单位 m/s。求穿过半径 <span class="tex">\(R=2\ \mathrm m\)</span> 的球面、取外法向的通量，并换成体积流量。</p>
+
+<div class="eq">
+  <span class="tex">\[ \Phi=\oiint_{\partial B_R}\mathbf F\cdot\mathbf n\,\mathrm dS=R\cdot4\pi R^2=4\pi R^3=4\pi\cdot8=32\pi=100.531\ \mathrm{m^3/s}. \]</span>
+</div>
+
+<p>代数字核对：<span class="tex">\(32\pi=100.53096\)</span>。合理性：球面 <span class="tex">\(4\pi R^2=16\pi=50.265\ \mathrm{m^2}\)</span>，法向速度处处是 <span class="tex">\(R=2\ \mathrm{m/s}\)</span>，<span class="tex">\(2\times50.265=100.531\)</span>。高斯复核：<span class="tex">\(\nabla\cdot\mathbf F=3\ \mathrm{s^{-1}}\)</span>，球体积 <span class="tex">\(\frac43\pi R^3=\frac{32}{3}\pi=33.510\ \mathrm{m^3}\)</span>，乘 3 得 <span class="tex">\(32\pi\)</span>。</p>
+
+<p>量纲：<span class="tex">\(\mathbf F\)</span> 是 m/s，<span class="tex">\(\mathrm dS\)</span> 是 <span class="tex">\(\mathrm{m^2}\)</span>，通量 <span class="tex">\(\mathrm{m^3/s}\)</span>；散度 <span class="tex">\(P_x+Q_y+R_z\)</span> 单位 <span class="tex">\(\mathrm{s^{-1}}\)</span>，体元 <span class="tex">\(\mathrm{m^3}\)</span>，乘积相同。适用条件：曲面闭合、取外法向；<span class="tex">\(R=1\)</span> 时 <span class="tex">\(\Phi=4\pi\)</span>，<span class="tex">\(R\to0\)</span> 时通量趋于 0，公式在两端都自洽。</p>
+
+<h2>开口曲面：先补面，再减掉</h2>
+
+<p>高斯定理只对闭曲面成立。遇到半球、圆盘、柱侧面这类开口的曲面，标准动作是补一块面凑成闭合，用定理算总量，再减去补上去那块的通量。补的面通常挑得好算的：平面圆盘、坐标平面上的方块，或者场与法向垂直的面。</p>
+
+<p>上半球面 <span class="tex">\(x^2+y^2+z^2=R^2\)</span>、<span class="tex">\(z\ge0\)</span>、取外法向（朝上），场仍是 <span class="tex">\((x,y,z)\)</span>。补上底面圆盘 <span class="tex">\(z=0\)</span>、<span class="tex">\(x^2+y^2\le R^2\)</span>，法向朝下（<span class="tex">\(-z\)</span>），闭曲面就成形了。闭曲面的总通量是散度乘上半球体积：</p>
+
+<div class="eq">
+  <span class="tex">\[ 3\cdot\frac23\pi R^3=2\pi R^3. \]</span>
+</div>
+
+<p>底面上的通量是 <span class="tex">\((x,y,0)\cdot(0,0,-1)=0\)</span>，一分不差。所以上半球面自己的通量就是 <span class="tex">\(2\pi R^3\)</span>。直接核对：球面上 <span class="tex">\(\mathbf F\cdot\mathbf n=R\)</span>，上半球面积 <span class="tex">\(2\pi R^2\)</span>，乘积也是 <span class="tex">\(2\pi R^3\)</span>。</p>
+
+<p>不补面直接套高斯定理，会得到 <span class="tex">\(4\pi R^3\)</span>——那是整个球的通量，多了一倍。所以每写一次 <span class="tex">\(\iiint\nabla\cdot\mathbf F\,\mathrm dV\)</span>，先问一句：<span class="tex">\(\partial\Omega\)</span> 闭合吗？</p>
+
+<div class="wrong">
+  <span class="tag">面积元漏掉叉积的模</span>
+  <p>写 <span class="tex">\(\mathrm dS=\mathrm du\,\mathrm dv\)</span>，直接对参数平面求面积。</p>
+  <p>参数平面上的小矩形被映到曲面上会被拉伸。球面 <span class="tex">\(\theta,\varphi\)</span> 的伸缩率是 <span class="tex">\(R^2\sin\theta\)</span>，漏了它，赤道处的环带会被算成 <span class="tex">\(\mathrm d\theta\,\mathrm d\varphi\)</span>，整球面积积出 <span class="tex">\(2\pi^2R^2\)</span>，不是 <span class="tex">\(4\pi R^2\)</span>。验算办法：取一个已知的曲面（球、柱、斜平面）代进去，看积出来对不对。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">通量里用没归一化的叉积又乘了单位法向</span>
+  <p>写 <span class="tex">\(\Phi=\iint\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,|\mathbf r_u\times\mathbf r_v|\,\mathrm du\,\mathrm dv\)</span>。</p>
+  <p>要么用 <span class="tex">\(\mathbf F\cdot\mathbf n\,\mathrm dS\)</span>，<span class="tex">\(\mathbf n\)</span> 是单位向量；要么用 <span class="tex">\(\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\mathrm du\mathrm dv\)</span>，叉积不归一化。两套写法各自完整，混着用就把同一个伸缩因子乘了两遍。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">对开口曲面直接上高斯</span>
+  <p>半球面求通量，直接写 <span class="tex">\(\iiint3\,\mathrm dV=4\pi R^3\)</span>。</p>
+  <p>那是整个球的通量。半球开口，定理用不上；补上底面之后总量才是 <span class="tex">\(4\pi R^3\)</span>，而底面通量为 0，上半球面只有 <span class="tex">\(2\pi R^3\)</span>。差一倍，正好是“漏了半个球”。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把散度当向量或当通量</span>
+  <p>写“散度 <span class="tex">\(=4\pi R^3\)</span>”，或者说“散度指向外”。</p>
+  <p>散度是标量，单位是 <span class="tex">\(\mathrm{s^{-1}}\)</span>，量的是单位体积的净流出；通量是散度乘体积（或面积乘法向分量），单位 <span class="tex">\(\mathrm{m^3/s}\)</span>。<span class="tex">\(4\pi R^3\)</span> 是通量，不是散度，那边的散度是常数 3。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 <span class="tex">\(\mathbf F=(0,0,1)\)</span> 穿过 <span class="tex">\(z=0\)</span> 平面上单位正方形、法向取 <span class="tex">\(+z\)</span> 的通量。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>参数化 <span class="tex">\(\mathbf r(x,y)=(x,y,0)\)</span>，<span class="tex">\(0\le x,y\le1\)</span>，<span class="tex">\(\mathbf r_x\times\mathbf r_y=(0,0,1)\)</span>，模为 1。</p>
+    <p><span class="tex">\(\Phi=\int_0^1\!\!\int_0^1 1\,\mathrm dx\,\mathrm dy=1\)</span>。</p>
+    <p>核对：面积 <span class="tex">\(1\ \mathrm{m^2}\)</span>，法向速度 1，流量 1；取 <span class="tex">\(-z\)</span> 方向则结果为 <span class="tex">\(-1\)</span>。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 <span class="tex">\(\mathbf F=(x,y,z)\)</span> 穿过半径 <span class="tex">\(R\)</span> 的球面（外法向）的通量，并用高斯定理核对。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>直接算：球面上 <span class="tex">\(\mathbf n=(x,y,z)/R\)</span>，<span class="tex">\(\mathbf F\cdot\mathbf n=(x^2+y^2+z^2)/R=R\)</span>，面积 <span class="tex">\(4\pi R^2\)</span>，通量 <span class="tex">\(4\pi R^3\)</span>。</p>
+    <p>高斯：<span class="tex">\(\nabla\cdot\mathbf F=3\)</span>，体积 <span class="tex">\(\frac43\pi R^3\)</span>，乘积 <span class="tex">\(4\pi R^3\)</span>，一致。</p>
+    <p>特例：<span class="tex">\(R=1\)</span> 得 <span class="tex">\(4\pi=12.566\)</span>，<span class="tex">\(R=2\)</span> 得 <span class="tex">\(32\pi=100.531\)</span>，与算例 2.21 相同。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>上半球面 <span class="tex">\(z\ge0\)</span>、外法向朝上，场 <span class="tex">\(\mathbf F=(x,y,z)\)</span>。能否直接用高斯定理？正确做法与结果是什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>不能。曲面开口，高斯定理要求闭曲面。补底面圆盘 <span class="tex">\(z=0\)</span>、<span class="tex">\(x^2+y^2\le R^2\)</span>，法向取 <span class="tex">\(-z\)</span>，凑成闭合。</p>
+    <p>总通量 <span class="tex">\(=3\cdot\frac23\pi R^3=2\pi R^3\)</span>；底面 <span class="tex">\(\mathbf F\cdot\mathbf n=(x,y,0)\cdot(0,0,-1)=0\)</span>，贡献为零。所以上半球面通量 <span class="tex">\(=2\pi R^3\)</span>。</p>
+    <p>直接核对：<span class="tex">\(\mathbf F\cdot\mathbf n=R\)</span>，上半球面积 <span class="tex">\(2\pi R^2\)</span>，乘积 <span class="tex">\(2\pi R^3\)</span>。若漏掉补面这一步、直接用整球结果 <span class="tex">\(4\pi R^3\)</span>，就多算了一倍。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

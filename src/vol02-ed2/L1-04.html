@@ -1,0 +1,199 @@
+<section class="lesson"><a class="anch" id="L1-04"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 1 章 · L1-04</span></div>
+  <h1>四则运算的导数账本</h1>
+  <p class="standfirst">若每求一次导都要写一遍差商、约分、取极限，微积分只能当展览品。这一节把求导变成一套可以照着做的算术：和、积、商、复合，各有各的账法，每一笔都能追回定义。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-03 导数定义</span>
+    <span>这一节解决：和差 · 乘积 · 商 · 链式法则</span>
+  </div>
+</header>
+
+<p class="lede">先看四个式子，它们长得很不一样，求导的难点也各不相同：</p>
+
+<div class="eq">
+  <span class="tex">\[ x^2\sin x,\qquad \frac{x}{x^2+1},\qquad (3x+1)^5,\qquad \sin(x^2). \]</span>
+</div>
+
+<p>第一个是乘积，两个因子都在变；第二个是商，分母也在变；第三个是复合，外面五次方、里面一次式；第四个也是复合，但内外换了位置。四条法则正好对应这四种结构。背公式之前，先把每条法则为什么长这样弄清楚——尤其是乘积法则里那一项，和链式法则里那一乘。</p>
+
+<h2>和与数乘：极限可以逐项过</h2>
+
+<p>若 <span class="tex">\(f,g\)</span> 都在 <span class="tex">\(x\)</span> 处可导，<span class="tex">\(c\)</span> 是常数，则</p>
+
+<div class="eq">
+  <span class="tex">\[ (f\pm g)'=f'\pm g',\qquad (cf)'=cf'. \]</span>
+</div>
+
+<p>证明只需把差商拆开：</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac{(f+g)(x+h)-(f+g)(x)}{h}=\frac{f(x+h)-f(x)}{h}+\frac{g(x+h)-g(x)}{h}. \]</span>
+</div>
+
+<p>右边两个差商各自收敛到 <span class="tex">\(f'(x)\)</span> 与 <span class="tex">\(g'(x)\)</span>，极限的四则运算允许逐项取极限，于是和为 <span class="tex">\(f'+g'\)</span>。数乘更简单，常数因子可以直接提到极限外面。</p>
+
+<p>“逐项”这个动作有前提：两项都得收敛。<span class="tex">\(|x|+x\)</span> 在 <span class="tex">\(0\)</span> 处，<span class="tex">\(|x|\)</span> 不可导，法则用不了；直接算差商，左边是 <span class="tex">\(0\)</span>、右边是 <span class="tex">\(2\)</span>，和确实不可导。先把法则摆出来再检查前提，顺序不能倒。</p>
+
+<h2>乘积法则：多出来的那一项</h2>
+
+<p>目标是 <span class="tex">\((fg)'\)</span>。差商是</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac{f(x+h)g(x+h)-f(x)g(x)}{h}. \]</span>
+</div>
+
+<p>它不像和那样能直接拆成两个差商：第一项配的是 <span class="tex">\(g(x+h)\)</span>，第二项配的是 <span class="tex">\(g(x)\)</span>，配不上。办法是插入一项再减去同一项：</p>
+
+<div class="eq">
+  <span class="tex">\[ f(x+h)g(x+h)-f(x)g(x)=g(x+h)\big[f(x+h)-f(x)\big]+f(x)\big[g(x+h)-g(x)\big]. \]</span>
+</div>
+
+<p>右边展开正好回到左边，恒等。除以 <span class="tex">\(h\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \underbrace{\frac{f(x+h)-f(x)}{h}}_{\to f'(x)}\,g(x+h)+\underbrace{\frac{g(x+h)-g(x)}{h}}_{\to g'(x)}\,f(x). \]</span>
+</div>
+
+<p>第一项里 <span class="tex">\(g(x+h)\to g(x)\)</span>，因为可导必连续；第二项里 <span class="tex">\(f(x)\)</span> 与 <span class="tex">\(h\)</span> 无关，是常数。两块极限分别是 <span class="tex">\(f'(x)g(x)\)</span> 与 <span class="tex">\(f(x)g'(x)\)</span>，所以</p>
+
+<div class="eq">
+  <span class="tex">\[ (fg)'=f'g+fg'. \]</span>
+</div>
+
+<p>几何上更好记：矩形两边是 <span class="tex">\(f\)</span> 与 <span class="tex">\(g\)</span>，各自伸长一点，面积增量由两条长条和一个角落小方块组成。长条的面积是 <span class="tex">\(f\Delta g\)</span> 与 <span class="tex">\(g\Delta f\)</span>，小方块是 <span class="tex">\(\Delta f\Delta g\)</span>。除以 <span class="tex">\(h\)</span> 后，小方块是 <span class="tex">\(O(h)\)</span>，取极限消失。这就是“多一项”的来源——它不是修正项，是两条边同时变化时本来就有的两块。</p>
+
+<figure class="lab" id="fig-prod">
+  <div class="lab-head"><span class="fig-no">图 1-08</span><h3>两条长条，一个小方块</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="矩形面积增量分解为两条长条与角落小方块"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-hp">边长增量 <span class="tex">\(h\)</span> <output id="o-hp">0.40</output></label><input id="s-hp" type="range" min="0.02" max="1" step="0.02" value="0.4" data-dp="2"></div>
+    <div class="readout" id="prod-read">Δ(fg) = 1.76　两条长条 1.60　小方块 0.16　差商 4.40</div>
+  </div>
+  <figcaption class="lab-foot"><p>取 <span class="tex">\(f=g=x\)</span> 在 <span class="tex">\(x=2\)</span> 处，正方形边长 2，增量 <span class="tex">\(h\)</span>。右侧长条 <span class="tex">\(2h\)</span>、上方长条 <span class="tex">\(2h\)</span>、角落小方块 <span class="tex">\(h^2\)</span>，面积增量 <span class="tex">\(4h+h^2\)</span>。除以 <span class="tex">\(h\)</span> 得 <span class="tex">\(4+h\)</span>，读数里那个“差商”就是它。拖小 <span class="tex">\(h\)</span>，小方块占比越来越低，差商趋近 4——正是 <span class="tex">\((x^2)'=2x\)</span> 在 <span class="tex">\(x=2\)</span> 的值。若忘了交叉项，等于把角落那块白送了。</p></figcaption>
+</figure>
+
+<h2>商法则：分子顺序不能换</h2>
+
+<p>先处理倒数。由链式法则（下一段会证）或直接用定义都能得到</p>
+
+<div class="eq">
+  <span class="tex">\[ \left(\frac1g\right)'=-\frac{g'}{g^2}\quad(g\ne0). \]</span>
+</div>
+
+<p>再用乘积法则把 <span class="tex">\(\dfrac fg=f\cdot\dfrac1g\)</span> 展开：</p>
+
+<div class="eq">
+  <span class="tex">\[ \left(\frac fg\right)'=f'\cdot\frac1g+f\cdot\left(-\frac{g'}{g^2}\right)=\frac{f'g-fg'}{g^2}. \]</span>
+</div>
+
+<p>记忆的口诀是“分母乘分子导，减去分子乘分母导，再除以分母平方”。符号为什么是减？因为分母变大时，整个分数变小，贡献是负的。用 <span class="tex">\(f=1,\ g=x\)</span> 检验：<span class="tex">\((1/x)'=-1/x^2\)</span>，公式给出 <span class="tex">\((0\cdot x-1\cdot1)/x^2=-1/x^2\)</span>，一致。</p>
+
+<p>拿 <span class="tex">\(h(x)=\dfrac{x}{\sqrt{x^2+1}}\)</span> 走一遍，顺便让商与链式合练。分母写成 <span class="tex">\((x^2+1)^{1/2}\)</span>，其导数是 <span class="tex">\(\dfrac{x}{\sqrt{x^2+1}}\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ h'(x)=\frac{1\cdot\sqrt{x^2+1}-x\cdot\dfrac{x}{\sqrt{x^2+1}}}{x^2+1}
+  =\frac{(x^2+1)-x^2}{(x^2+1)^{3/2}}=\frac{1}{(x^2+1)^{3/2}}. \]</span>
+</div>
+
+<p><span class="tex">\(h'(1)=1/2^{3/2}=1/(2\sqrt2)\approx0.353553\)</span>。用差商核对：<span class="tex">\(h(1.001)=1.001/\sqrt{2.002001}\approx0.707460\)</span>，<span class="tex">\(h(1)\approx0.707107\)</span>，差 <span class="tex">\(0.000353\)</span>，除以 <span class="tex">\(0.001\)</span> 得 <span class="tex">\(0.353\)</span>。量纲上，若 <span class="tex">\(x\)</span> 无量纲，则 <span class="tex">\(h\)</span> 与 <span class="tex">\(h'\)</span> 都无量纲；当 <span class="tex">\(x\to+\infty\)</span> 时 <span class="tex">\(h\to1\)</span> 且增速变慢，导数应为正且递减，<span class="tex">\((x^2+1)^{-3/2}\)</span> 正合此意。</p>
+
+<h2>链式法则：变化率逐级相乘</h2>
+
+<p>复合函数是“函数的函数”：<span class="tex">\(y=f(u)\)</span>，而 <span class="tex">\(u=g(x)\)</span>。<span class="tex">\(x\)</span> 动一点，先经 <span class="tex">\(g\)</span> 放大成 <span class="tex">\(u\)</span> 的变化，再经 <span class="tex">\(f\)</span> 放大成 <span class="tex">\(y\)</span> 的变化。两级放大串起来，总放大倍数就是两个倍数相乘：</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac{\mathrm dy}{\mathrm dx}=f'(g(x))\,g'(x),\qquad\text{即}\qquad \frac{\mathrm dy}{\mathrm dx}=\frac{\mathrm dy}{\mathrm du}\cdot\frac{\mathrm du}{\mathrm dx}. \]</span>
+</div>
+
+<p>写成“分数约掉”只是记法。真要当分数约，得假设 <span class="tex">\(\Delta u\ne0\)</span>，可 <span class="tex">\(\Delta u\)</span> 完全可能在某些点上等于零。严格的走法是把可导改写成线性近似：</p>
+
+<div class="eq">
+  <span class="tex">\[ f(u+\Delta u)-f(u)=f'(u)\Delta u+r(\Delta u),\qquad \frac{r(\Delta u)}{\Delta u}\to0. \]</span>
+</div>
+
+<p>再对 <span class="tex">\(u=g(x)\)</span> 做同样的展开，两式代进去，除以 <span class="tex">\(\Delta x\)</span>，让 <span class="tex">\(\Delta x\to0\)</span>。即使 <span class="tex">\(\Delta u=0\)</span>，<span class="tex">\(r(0)=0\)</span>，式子仍然成立，不出现除以零。结论不变，但“约分证明”这块遮羞布被拿掉了。</p>
+
+<p>用法只有一句话：认准内层。<span class="tex">\(\sin(x^2)\)</span> 的内层是 <span class="tex">\(x^2\)</span>，外导 <span class="tex">\(\cos(x^2)\)</span>，内导 <span class="tex">\(2x\)</span>，结果是 <span class="tex">\(2x\cos(x^2)\)</span>。<span class="tex">\(e^{-x}\)</span> 的内层是 <span class="tex">\(-x\)</span>，外导 <span class="tex">\(e^{-x}\)</span>，内导 <span class="tex">\(-1\)</span>，结果是 <span class="tex">\(-e^{-x}\)</span>。<span class="tex">\((3x+1)^5\)</span> 的内层是 <span class="tex">\(3x+1\)</span>，外导 <span class="tex">\(5(3x+1)^4\)</span>，内导 3，结果是 <span class="tex">\(15(3x+1)^4\)</span>。</p>
+
+<figure class="lab" id="fig-chain">
+  <div class="lab-head"><span class="fig-no">图 1-09</span><h3>两级传动，倍数相乘</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="复合函数的两级变化率相乘"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-xc">输入 <span class="tex">\(x\)</span> <output id="o-xc">1.00</output></label><input id="s-xc" type="range" min="-2" max="2" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="chain-read">u = 2.00　du/dx = 2.00　dy/du = 0.354　dy/dx = 0.707</div>
+  </div>
+  <figcaption class="lab-foot"><p>取 <span class="tex">\(u=g(x)=x^2+1\)</span>、<span class="tex">\(y=f(u)=\sqrt u\)</span>，所以 <span class="tex">\(y=\sqrt{x^2+1}\)</span>。左段箭头标 <span class="tex">\(\mathrm du/\mathrm dx=2x\)</span>，右段标 <span class="tex">\(\mathrm dy/\mathrm du=1/(2\sqrt u)\)</span>，整条链的斜率是两者之积 <span class="tex">\(x/\sqrt{x^2+1}\)</span>。把 <span class="tex">\(x\)</span> 拖到 0，<span class="tex">\(u\)</span> 最小、左段倍数为零，整条链的斜率也为零；拖到 1，两级倍数分别是 2 与 0.354，乘出 0.707。哪一级卡住，整条链就卡住。</p></figcaption>
+</figure>
+
+<h2>合起来用，并用差商体检</h2>
+
+<p><span class="tex">\(F(x)=x^2\sin x\)</span>，乘积法则：</p>
+
+<div class="eq">
+  <span class="tex">\[ F'(x)=2x\sin x+x^2\cos x. \]</span>
+</div>
+
+<p><span class="tex">\(x=1\)</span> 时 <span class="tex">\(F'(1)=2\sin1+\cos1\approx2(0.84147)+0.54030=2.22324\)</span>。用 <span class="tex">\(h=10^{-4}\)</span> 的差商核对，得 <span class="tex">\(2.2232\)</span>，四位有效数字对得上。</p>
+
+<p><span class="tex">\(G(x)=(3x+1)^5\)</span>，链式法则给出 <span class="tex">\(G'(x)=15(3x+1)^4\)</span>。在 <span class="tex">\(x=1\)</span> 处 <span class="tex">\(15\times4^4=3840\)</span>，差商同样给出 <span class="tex">\(3840\)</span>。这种核对值得养成习惯：法则不是新定义，而是定义推出来的捷径，任何时候怀疑，回差商验一次就好。</p>
+
+<div class="wrong">
+  <span class="tag">把乘积的导数写成两个导数相乘</span>
+  <p><span class="tex">\((fg)'=f'g'\)</span>，看着对称，写起来也省事。</p>
+  <p>取 <span class="tex">\(f=g=x\)</span> 在 <span class="tex">\(x=1\)</span> 代入：左边 <span class="tex">\((x^2)'=2\)</span>，右边 <span class="tex">\(1\times1=1\)</span>，差着一倍。正确的账是 <span class="tex">\(f'g+fg'=1\cdot1+1\cdot1=2\)</span>。乘积法则是“先变一个、再变另一个”，两项都得记账；只记一项，等于假设另一个因子在变化过程中不动。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">链式法则漏掉内层导数</span>
+  <p><span class="tex">\(\sin(x^2)\)</span> 求导，写成 <span class="tex">\(\cos(x^2)\)</span>，理由是“<span class="tex">\(\sin\)</span> 的导数是 <span class="tex">\(\cos\)</span>”。</p>
+  <p>少了内层的 <span class="tex">\(2x\)</span>。检验很简单：<span class="tex">\(\sin(x^2)\)</span> 在 <span class="tex">\(0\)</span> 附近约等于 <span class="tex">\(x^2\)</span>，导数在 0 处应该是 0；而 <span class="tex">\(\cos0=1\)</span>，明显不对。正确结果 <span class="tex">\(2x\cos(x^2)\)</span> 在 0 处为 0。外导乘内导，一级都不能省。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 sin²x 的导数写成 2sin x</span>
+  <p>看到平方，就把指数拉下来，得 <span class="tex">\(2\sin x\)</span>。</p>
+  <p><span class="tex">\(\sin^2x\)</span> 是 <span class="tex">\((\sin x)^2\)</span>，外层是平方、内层是 <span class="tex">\(\sin x\)</span>：外导 <span class="tex">\(2\sin x\)</span>，内导 <span class="tex">\(\cos x\)</span>，乘起来是 <span class="tex">\(2\sin x\cos x=\sin2x\)</span>。用 <span class="tex">\(x=0\)</span> 检验：原函数在 0 附近像 <span class="tex">\(x^2\)</span>，导数应为 0；<span class="tex">\(2\sin0=0\)</span> 碰巧对，但用 <span class="tex">\(x=\pi/2\)</span> 一验，<span class="tex">\(2\sin(\pi/2)=2\)</span>，而真导数是 <span class="tex">\(\sin\pi=0\)</span>，立刻露馅。单点巧合不能当证明。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">在不可导点硬套法则</span>
+  <p>对 <span class="tex">\(f=g=|x|\)</span> 在 <span class="tex">\(x=0\)</span> 用乘积法则，得 <span class="tex">\(f'g+fg'=0\)</span>，于是宣布 <span class="tex">\((|x|^2)'=0\)</span>。</p>
+  <p>结论碰巧对（<span class="tex">\(|x|^2=x^2\)</span>，导数 <span class="tex">\(2x\)</span> 在 0 为 0），推理全错：<span class="tex">\(|x|\)</span> 在 0 不可导，<span class="tex">\(f'(0)\)</span> 与 <span class="tex">\(g'(0)\)</span> 根本不存在，法则的前提没满足。乘积可导不能反推每个因子可导；法则只是充分条件。用对了答案、用错了理由，在需要说明理由的场合一样不得分。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 <span class="tex">\(f(x)=x^3+2x\)</span> 与 <span class="tex">\(g(x)=x\sin x\)</span> 的导数。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(f'(x)=3x^2+2\)</span>（和法则与数乘）。</p>
+    <p><span class="tex">\(g'(x)=1\cdot\sin x+x\cos x=\sin x+x\cos x\)</span>（乘积法则）。</p>
+    <p>核对：<span class="tex">\(x=0\)</span> 时 <span class="tex">\(g'(0)=0\)</span>，与 <span class="tex">\(x\sin x\approx x^2\)</span> 在 0 附近一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 <span class="tex">\(y=\dfrac{x}{x^2+1}\)</span> 与 <span class="tex">\(y=\sin(x^2)\)</span> 的导数，并各取一点核对。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>前者用商法则：<span class="tex">\(\dfrac{1(x^2+1)-x(2x)}{(x^2+1)^2}=\dfrac{1-x^2}{(x^2+1)^2}\)</span>。在 <span class="tex">\(x=\pm1\)</span> 导数为 0，与原函数在这两点取极值（最大值 <span class="tex">\(1/2\)</span>）一致。</p>
+    <p>后者用链式：<span class="tex">\(\cos(x^2)\cdot2x=2x\cos(x^2)\)</span>。<span class="tex">\(x=0\)</span> 时为 0，与 <span class="tex">\(\sin(x^2)\approx x^2\)</span> 一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>说明乘积法则在 <span class="tex">\(f=g=|x|\)</span>、<span class="tex">\(x=0\)</span> 处为什么不能使用，并直接验证 <span class="tex">\((x^2)'\)</span> 在 0 的值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(|x|\)</span> 在 0 不可导（左右差商 <span class="tex">\(-1\)</span> 与 <span class="tex">\(+1\)</span>），法则要求两个因子都可导，前提不满足，不能写 <span class="tex">\((fg)'=f'g+fg'\)</span>。</p>
+    <p>但乘积 <span class="tex">\(|x|\cdot|x|=x^2\)</span> 处处可导，<span class="tex">\((x^2)'=2x\)</span>，在 0 为 0。这说明“乘积可导”推不出“每个因子可导”；法则的逆命题不成立。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

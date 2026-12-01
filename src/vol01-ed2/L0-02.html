@@ -1,0 +1,242 @@
+<section class="lesson"><a class="anch" id="L0-02"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 1 章 · L0-02</span></div>
+  <h1>球什么时候到 15 米</h1>
+  <p class="standfirst">竖直上抛的小球会两次经过 15 米，却永远到不了 25 米。方程在解之前，就已经把答案的个数说出来了。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-01 运算与符号</span>
+    <span>这一节解决：配方 · 求根公式 · 判别式 · 韦达定理</span>
+  </div>
+</header>
+
+<p class="lede">把球以 <span class="tex">\(20\,\mathrm{m/s}\)</span> 竖直上抛，取 <span class="tex">\(g=10\,\mathrm{m/s^2}\)</span>，高度随时间的变化是</p>
+
+<div class="eq">
+  <span class="tex">\[ h=20t-5t^2\quad(\mathrm m). \]</span>
+</div>
+
+<p>球什么时候经过 15 米？代进去，<span class="tex">\(15=20t-5t^2\)</span>，整理得 <span class="tex">\(5t^2-20t+15=0\)</span>。两个解，<span class="tex">\(t=1\,\mathrm s\)</span> 和 <span class="tex">\(t=3\,\mathrm s\)</span>：上升时经过一次，下落时再经过一次。这很合理。</p>
+
+<p>换成 25 米呢？方程变成 <span class="tex">\(5t^2-20t+25=0\)</span>。它没有实根。球最高只到 20 米，当然到不了 25 米。可如果只看方程，你怎么在动笔之前就知道“没有”？再换成 20 米，为什么恰好只有一个时刻？</p>
+
+<p>这三个问题指向同一件事：<em>方程的根有多少个，由系数的一个组合决定</em>。这一节先把配方这件事讲透，求根公式自然掉出来；然后用它回答球的问题，最后补一个不需求根就能读出两根之和、之积的工具。</p>
+
+<h2>配方：把一个和压成一个平方</h2>
+
+<p>先看一个具体的式子：<span class="tex">\(x^2+2x\)</span>。它离完全平方只差一个常数。因为 <span class="tex">\((x+1)^2=x^2+2x+1\)</span>，所以</p>
+
+<div class="eq">
+  <span class="tex">\[ x^2+2x=(x+1)^2-1. \]</span>
+</div>
+
+<p>几何上这件事很直白。<span class="tex">\(x^2\)</span> 是边长 <span class="tex">\(x\)</span> 的正方形，<span class="tex">\(2x\)</span> 是两个 <span class="tex">\(1\times x\)</span> 的细条。把两个细条分别贴到正方形的右边和下边，再在角落补一个 <span class="tex">\(1\times1\)</span> 的小方块，整体就成了边长 <span class="tex">\(x+1\)</span> 的大正方形。补上的那块是 <span class="tex">\(1^2\)</span>，所以要在外面减掉。</p>
+
+<figure class="lab" id="fig-comp">
+  <div class="lab-head"><span class="fig-no">图 1-05</span><h3>补一个角，正方形才合上</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="配方的面积示意"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-bq">一次项系数 <span class="tex">\(b\)</span> <output id="o-bq">2</output></label><input id="s-bq" type="range" min="0" max="6" step="0.5" value="2" data-dp="1"></div>
+    <div class="readout" id="comp-eq">16 + 8 + 1 = 25</div>
+  </div>
+  <figcaption class="lab-foot"><p>青色是 <span class="tex">\(x^2\)</span>（这里取 <span class="tex">\(x=4\)</span>），两个浅色细条各是 <span class="tex">\(\frac b2 x\)</span>，角落那一小块是 <span class="tex">\((\frac b2)^2\)</span>。拖动 <span class="tex">\(b\)</span>，看补上的角怎么变大。</p></figcaption>
+</figure>
+
+<p>把 <span class="tex">\(x\)</span> 换成一般情形。要配成完全平方，一次项系数的一半是关键：</p>
+
+<div class="eq">
+  <span class="tex">\[ x^2+bx=\left(x+\frac b2\right)^2-\frac{b^2}{4}. \]</span>
+  <span class="no">(1.3)</span>
+</div>
+
+<p>展开右边验证：<span class="tex">\((x+\frac b2)^2=x^2+bx+\frac{b^2}{4}\)</span>，减去 <span class="tex">\(\frac{b^2}{4}\)</span> 正好回到左边。没有魔法，只是“加了多少就减多少”。</p>
+
+<p>对一般的二次式 <span class="tex">\(ax^2+bx+c\)</span>，先除以 <span class="tex">\(a\)</span>（<span class="tex">\(a\ne0\)</span> 才能除），把二次项系数化成 1，再配方：</p>
+
+<div class="eq">
+  <span class="tex">\[ ax^2+bx+c=a\left[\left(x+\frac{b}{2a}\right)^2-\frac{b^2-4ac}{4a^2}\right]. \]</span>
+  <span class="no">(1.4)</span>
+</div>
+
+<p>方括号里是一个平方减去一个数。平方永远非负，所以整个式子的行为，全看后面那个数 <span class="tex">\(b^2-4ac\)</span> 的符号。这就是判别式的来历，不是凭空规定的。</p>
+
+<h2>求根公式是配方的直接结果</h2>
+
+<p>令 <span class="tex">\(ax^2+bx+c=0\)</span>。把上式两边除以 <span class="tex">\(a\)</span>，再把常数移到右边：</p>
+
+<div class="eq">
+  <span class="tex">\[ \left(x+\frac{b}{2a}\right)^2=\frac{b^2-4ac}{4a^2}. \]</span>
+</div>
+
+<p>右边分母 <span class="tex">\(4a^2&gt;0\)</span>，符号由分子决定。若 <span class="tex">\(b^2-4ac\ge0\)</span>，开方得</p>
+
+<div class="eq">
+  <span class="tex">\[ x+\frac{b}{2a}=\pm\frac{\sqrt{b^2-4ac}}{2a}, \]</span>
+</div>
+
+<p>移项就得到求根公式：</p>
+
+<div class="eq">
+  <span class="tex">\[ x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}. \]</span>
+  <span class="no">(1.5)</span>
+</div>
+
+<p>几个细节值得盯住。第一，<span class="tex">\(\pm\)</span> 不是两个公式，而是开方时正负两种可能，漏一个就丢一根。第二，分母是 <span class="tex">\(2a\)</span> 而不是 <span class="tex">\(a\)</span>，因为开方前左边是 <span class="tex">\(x+\frac{b}{2a}\)</span>，移项后要通分。第三，公式只在 <span class="tex">\(a\ne0\)</span> 且根号内非负时给出实根；条件不满足时硬套，得到的不是答案。</p>
+
+<p>把 <span class="tex">\(a=5,b=-20,c=15\)</span> 代进去：<span class="tex">\(\Delta=(-20)^2-4\cdot5\cdot15=400-300=100\)</span>，<span class="tex">\(t=(20\pm10)/10\)</span>，得 <span class="tex">\(1\)</span> 和 <span class="tex">\(3\)</span>。和前面的结果一致。</p>
+
+<h2>判别式在图上就是“碰不碰 x 轴”</h2>
+
+<p>把 <span class="tex">\(y=ax^2+bx+c\)</span> 画出来是一条抛物线。配方告诉我们顶点在 <span class="tex">\(x=-\frac{b}{2a}\)</span>，代入得顶点纵坐标 <span class="tex">\(-\frac{\Delta}{4a}\)</span>。于是判别式的三种情形，在图上就是三种位置关系。</p>
+
+<figure class="lab" id="fig-parabola">
+  <div class="lab-head"><span class="fig-no">图 1-06</span><h3>Δ 的符号，就是抛物线与 x 轴的关系</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 420" role="img" aria-label="抛物线与判别式"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-qa"><span class="tex">\(a\)</span> <output id="o-qa">1</output></label><input id="s-qa" type="range" min="-2" max="2" step="0.25" value="1" data-dp="2"></div>
+    <div class="ctrl"><label for="s-qb"><span class="tex">\(b\)</span> <output id="o-qb">−4</output></label><input id="s-qb" type="range" min="-8" max="8" step="0.5" value="-4" data-dp="1"></div>
+    <div class="ctrl"><label for="s-qc"><span class="tex">\(c\)</span> <output id="o-qc">3</output></label><input id="s-qc" type="range" min="-8" max="8" step="0.5" value="3" data-dp="1"></div>
+    <div class="readout" id="pq-read">Δ = 4　两根：1、3</div>
+  </div>
+  <figcaption class="lab-foot"><p>把 <span class="tex">\(c\)</span> 慢慢往上推，看两个交点怎样靠近、合并、消失。<span class="tex">\(a\)</span> 取负值时抛物线开口向下，但“碰不碰 x 轴”仍由 <span class="tex">\(\Delta\)</span> 决定。<span class="tex">\(a=0\)</span> 时它退化成一条直线，不再是二次方程。</p></figcaption>
+</figure>
+
+<p>三种情形分开说：</p>
+
+<ul>
+  <li><span class="tex">\(\Delta&gt;0\)</span>：顶点在 <span class="tex">\(x\)</span> 轴一侧，抛物线穿过去两次，两个不同实根。</li>
+  <li><span class="tex">\(\Delta=0\)</span>：顶点正好落在 <span class="tex">\(x\)</span> 轴上，抛物线只擦到一点，一个二重根。球到 20 米时就是这种情形，<span class="tex">\(t=2\,\mathrm s\)</span>，只此一次。</li>
+  <li><span class="tex">\(\Delta&lt;0\)</span>：整条抛物线悬在 <span class="tex">\(x\)</span> 轴上方或下方，不相交，没有实根。注意措辞：是“无实根”，不是“无解”；在复数范围内它仍有两个根，只是这一卷不讨论。</li>
+</ul>
+
+<div class="note"><p>“重根按一个算”这句话常让人误会。<span class="tex">\(\Delta=0\)</span> 时方程确实只有一个不同的根，但从因式分解看，它是 <span class="tex">\((x-r)^2=0\)</span>，同一个根出现了两次。后面讲振动、讲临界阻尼时会用到这个“两次”。</p></div>
+
+<h2>不需求根，也能知道两根的和与积</h2>
+
+<p>若 <span class="tex">\(x_1,x_2\)</span> 是 <span class="tex">\(ax^2+bx+c=0\)</span> 的两根，多项式可以写成</p>
+
+<div class="eq">
+  <span class="tex">\[ ax^2+bx+c=a(x-x_1)(x-x_2)=ax^2-a(x_1+x_2)x+ax_1x_2. \]</span>
+</div>
+
+<p>两个多项式逐项相等，比较一次项和常数项：</p>
+
+<div class="eq">
+  <span class="tex">\[ x_1+x_2=-\frac ba,\qquad x_1x_2=\frac ca. \]</span>
+  <span class="no">(1.6)</span>
+</div>
+
+<p>符号容易记反。用 <span class="tex">\(x^2-5x+6=0\)</span> 自检：根是 2 和 3，和是 5。公式给出 <span class="tex">\(-(-5)/1=5\)</span>，对；要是记成 <span class="tex">\(b/a\)</span>，就会得到 <span class="tex">\(-5\)</span>，立刻露馅。积是 6，公式给 <span class="tex">\(6/1=6\)</span>，也对。</p>
+
+<p>韦达定理的用处不是“再算一遍根”，而是<em>不解方程就能做判断</em>。比如已知一根是 2，求另一根：由和或积一步就能出。再比如判断两根同号还是异号：积为正同号，为负异号。这些在后面的电路、振动里很常用。</p>
+
+<h2>三种错，都只差一行</h2>
+
+<div class="wrong">
+  <span class="tag">除以未知数</span>
+  <p>解 <span class="tex">\(x^2=3x\)</span>，两边同除以 <span class="tex">\(x\)</span>，得 <span class="strike"><span class="tex">\(x=3\)</span></span>。</p>
+  <p>丢了一个根。<span class="tex">\(x=0\)</span> 时两边都是 0，凭什么不能除？因为除的 <span class="tex">\(x\)</span> 可能为零。正确做法是移项分解：<span class="tex">\(x^2-3x=x(x-3)=0\)</span>，两根 <span class="tex">\(0\)</span> 和 <span class="tex">\(3\)</span>。凡是“两边除以含未知数的式子”，先问它会不会是零。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">忘了 a≠0</span>
+  <p>对 <span class="tex">\(0\cdot x^2+2x-1=0\)</span> 套求根公式，分母 <span class="tex">\(2a=0\)</span>，<span class="strike">直接除爆</span>。</p>
+  <p>二次项系数为零，它根本不是二次方程，按一次方程解：<span class="tex">\(2x-1=0\)</span>，<span class="tex">\(x=1/2\)</span>。套公式前先看 <span class="tex">\(a\)</span>。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">判别式符号</span>
+  <p>把 <span class="tex">\(b^2-4ac\)</span> 写成 <span class="strike"><span class="tex">\(b^2+4ac\)</span></span>，或者 <span class="tex">\(b=-4\)</span> 时把 <span class="tex">\(b^2\)</span> 算成 <span class="tex">\(-16\)</span>。</p>
+  <p>先单独算 <span class="tex">\(b^2\)</span>，再算 <span class="tex">\(4ac\)</span>，最后相减。<span class="tex">\((-4)^2=16\)</span>，不是 <span class="tex">\(-16\)</span>。这一步慢一点，后面全省事。</p>
+</div>
+
+<h2>回到球：三种高度，三种答案</h2>
+
+<p>把目标高度记作 <span class="tex">\(H\)</span>，方程是 <span class="tex">\(5t^2-20t+H=0\)</span>，两边除以 5 得</p>
+
+<div class="eq">
+  <span class="tex">\[ t^2-4t+\frac H5=0,\qquad \Delta=16-\frac{4H}{5}. \]</span>
+</div>
+
+<figure class="lab" id="fig-toss">
+  <div class="lab-head"><span class="fig-no">图 1-07</span><h3>拖动目标高度，看交点怎样消失</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 350" role="img" aria-label="上抛高度曲线与目标高度"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-h">目标高度 <span class="tex">\(H\)</span> (m) <output id="o-h">15</output></label><input id="s-h" type="range" min="0" max="22" step="0.5" value="15" data-dp="1"></div>
+    <div class="ctrl"><label for="s-t">时刻 <span class="tex">\(t\)</span> (s) <output id="o-t">1</output></label><input id="s-t" type="range" min="0" max="4" step="0.05" value="1" data-dp="2"></div>
+    <button class="btn" id="btn-toss">播放上升下落</button>
+    <div class="readout" id="toss-read">Δ = 4　t = 1 s、3 s</div>
+  </div>
+  <figcaption class="lab-foot"><p>金色横线是目标高度，红点是球当前所在。<span class="tex">\(H=15\)</span> 时横线穿曲线两次；<span class="tex">\(H=20\)</span> 时只擦到顶点；<span class="tex">\(H=25\)</span> 时整条线悬空，没有交点。</p></figcaption>
+</figure>
+
+<p>三种情况对一遍数：</p>
+
+<ul>
+  <li><span class="tex">\(H=15\)</span>：<span class="tex">\(\Delta=16-12=4&gt;0\)</span>，<span class="tex">\(t=\dfrac{4\pm2}{2}\)</span>，得 <span class="tex">\(1\,\mathrm s\)</span> 和 <span class="tex">\(3\,\mathrm s\)</span>。</li>
+  <li><span class="tex">\(H=20\)</span>：<span class="tex">\(\Delta=16-16=0\)</span>，<span class="tex">\(t=2\,\mathrm s\)</span>，顶点，只有一个时刻。</li>
+  <li><span class="tex">\(H=25\)</span>：<span class="tex">\(\Delta=16-20=-4&lt;0\)</span>，无实根。球最高 20 米，确实到不了。</li>
+</ul>
+
+<p>顺带看一个量纲问题：<span class="tex">\(H/5\)</span> 里 <span class="tex">\(H\)</span> 的单位是米，5 来自 <span class="tex">\(\frac12g\)</span>，单位是 <span class="tex">\(\mathrm{m/s^2}\)</span>，所以 <span class="tex">\(H/5\)</span> 的单位是 <span class="tex">\(\mathrm{s^2}\)</span>，和 <span class="tex">\(t^2\)</span> 一致。方程里三项必须同量纲，否则相加没有意义。</p>
+
+<h2>算例：把 15 米那两个时刻算完整</h2>
+
+<p>方程 <span class="tex">\(5t^2-20t+15=0\)</span>，先除以 5 化简为 <span class="tex">\(t^2-4t+3=0\)</span>。这里 <span class="tex">\(a=1,b=-4,c=3\)</span>。</p>
+
+<p><span class="tex">\(\Delta=(-4)^2-4\cdot1\cdot3=16-12=4&gt;0\)</span>，所以有两个不同实根：</p>
+
+<div class="eq">
+  <span class="tex">\[ t=\frac{4\pm\sqrt4}{2}=\frac{4\pm2}{2}, \]</span>
+</div>
+
+<p>即 <span class="tex">\(t_1=1\,\mathrm s\)</span>，<span class="tex">\(t_2=3\,\mathrm s\)</span>。</p>
+
+<p>代回原式检验：<span class="tex">\(h(1)=20-5=15\,\mathrm m\)</span>，<span class="tex">\(h(3)=60-45=15\,\mathrm m\)</span>，都对。韦达检验：<span class="tex">\(t_1+t_2=4=-(-4)/1\)</span>，<span class="tex">\(t_1t_2=3=3/1\)</span>，也对。</p>
+
+<p>合理性检查：顶点时刻 <span class="tex">\(t=2\,\mathrm s\)</span>，最高 <span class="tex">\(h=20\,\mathrm m\)</span>。15 米在顶点下方 5 米，上升、下落各经过一次，所以两个解关于 <span class="tex">\(t=2\)</span> 对称。时间间隔 <span class="tex">\(3-1=2\,\mathrm s\)</span>，也确实对称。</p>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>解 <span class="tex">\(x^2-6x+8=0\)</span>，并用韦达定理检验。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>能分解就分解：<span class="tex">\(x^2-6x+8=(x-2)(x-4)\)</span>，所以 <span class="tex">\(x=2\)</span> 或 <span class="tex">\(x=4\)</span>。</p>
+    <p>检验：和 <span class="tex">\(6=-(-6)/1\)</span>，积 <span class="tex">\(8=8/1\)</span>，一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>解 <span class="tex">\(3x^2+2x-1=0\)</span>，并判断 <span class="tex">\(x=1/3\)</span> 是否为根。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>系数不整齐，直接套公式：<span class="tex">\(\Delta=2^2-4\cdot3\cdot(-1)=4+12=16\)</span>，<span class="tex">\(\sqrt\Delta=4\)</span>。</p>
+    <p><span class="tex">\(x=\dfrac{-2\pm4}{6}\)</span>，得 <span class="tex">\(x=1/3\)</span> 或 <span class="tex">\(x=-1\)</span>。</p>
+    <p>代入 <span class="tex">\(x=1/3\)</span>：<span class="tex">\(3(1/9)+2(1/3)-1=1/3+2/3-1=0\)</span>，是根。韦达：和 <span class="tex">\(1/3-1=-2/3=-b/a\)</span>，积 <span class="tex">\(-1/3=c/a\)</span>，一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span><span class="tex">\(k\)</span> 取何值时，<span class="tex">\(x^2+kx+9=0\)</span> 恰有一个实根？<span class="tex">\(k=0\)</span> 时呢？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>“恰有一个实根”对二次方程等价于 <span class="tex">\(\Delta=0\)</span>：<span class="tex">\(k^2-36=0\)</span>，所以 <span class="tex">\(k=\pm6\)</span>。</p>
+    <p>此时根为 <span class="tex">\(x=-k/2\)</span>：<span class="tex">\(k=6\)</span> 时 <span class="tex">\(x=-3\)</span>，<span class="tex">\(k=-6\)</span> 时 <span class="tex">\(x=3\)</span>。</p>
+    <p><span class="tex">\(k=0\)</span> 时 <span class="tex">\(\Delta=-36&lt;0\)</span>，无实根，不是“一个”。这个对照说明“恰好一个”既可能来自重根，也可能根本不发生，必须看判别式。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">物理</span><span>上抛 <span class="tex">\(h=20t-5t^2\)</span>。球在空中的总时间是多少？最高点多高？若目标高度换成 <span class="tex">\(H=18\,\mathrm m\)</span>，有几个时刻？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>落地 <span class="tex">\(h=0\)</span>：<span class="tex">\(20t-5t^2=5t(4-t)=0\)</span>，<span class="tex">\(t=0\)</span>（出手）或 <span class="tex">\(t=4\,\mathrm s\)</span>。</p>
+    <p>最高点在 <span class="tex">\(t=-b/(2a)=20/10=2\,\mathrm s\)</span>，高度 <span class="tex">\(h(2)=40-20=20\,\mathrm m\)</span>。</p>
+    <p><span class="tex">\(H=18\)</span>：<span class="tex">\(t^2-4t+3.6=0\)</span>，<span class="tex">\(\Delta=16-14.4=1.6&gt;0\)</span>，两根 <span class="tex">\(t=2\pm\sqrt{1.6}/2\approx2\pm0.632\)</span>，即约 <span class="tex">\(1.37\,\mathrm s\)</span> 与 <span class="tex">\(2.63\,\mathrm s\)</span>。还是在顶点两侧各一次。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

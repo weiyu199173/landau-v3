@@ -1,0 +1,155 @@
+<section class="lesson"><a class="anch" id="L0-19"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 3 章 · L0-19</span></div>
+  <h1>用两个数描述整条曲线</h1>
+  <p class="standfirst">雷达不报"横坐标多少、纵坐标多少"，它报"多远、哪个方向"。同一颗卫星，换个坐标系描述，方程能从三行缩成一行。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-13 单位圆、L0-17 坐标、L0-18 圆锥曲线</span>
+    <span>这一节解决：参数方程 · 极坐标 · 坐标互换</span>
+  </div>
+</header>
+
+<p class="lede">抛一颗石子。要知道它此刻在哪，最自然的办法不是画轨迹，而是说"出手后过了 0.8 秒"。</p>
+
+<p>时间一给，横坐标和纵坐标就都定了。这种"用一个量同时控制两个坐标"的写法，就是参数方程。</p>
+
+<h2>一个参数，两个坐标</h2>
+
+<p>圆是最好用的例子。单位圆上从 <span class="tex">\((1,0)\)</span> 出发、逆时针转过 <span class="tex">\(t\)</span> 的那个点，横坐标是 <span class="tex">\(\cos t\)</span>，纵坐标是 <span class="tex">\(\sin t\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ x=R\cos t,\qquad y=R\sin t. \]</span>
+</div>
+
+<p>把它俩平方相加，<span class="tex">\(\cos^2t+\sin^2t=1\)</span>，得到 <span class="tex">\(x^2+y^2=R^2\)</span>。参数 <span class="tex">\(t\)</span> 被消掉了，只剩轨迹的形状。</p>
+
+<p>两种写法各自留着不同的信息。<span class="tex">\(x^2+y^2=R^2\)</span> 只说得清"点在哪儿"，说不了"点走到第几步"；<span class="tex">\((R\cos t,R\sin t)\)</span> 把相位留着，所以算速度、算加速度、算什么时候到最高点，都得用它。做圆周运动时，位置、速度、加速度全是 <span class="tex">\(t\)</span> 的函数。</p>
+
+<p>椭圆同理：<span class="tex">\(x=a\cos t\)</span>、<span class="tex">\(y=b\sin t\)</span>，平方相加得 <span class="tex">\(x^2/a^2+y^2/b^2=1\)</span>。但这里的 <span class="tex">\(t\)</span> 不是极角，它只是一个记账用的参数，几何上是"辅助大圆上对应点的角度"。椭圆上真实的方向角要比 <span class="tex">\(t\)</span> 更陡或更缓，两者一般不等。这一点在极坐标里会再遇到。</p>
+
+<figure class="lab" id="fig-param">
+  <div class="lab-head"><span class="fig-no">图 3-15</span><h3>一个旋钮，两个读数</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="参数方程：参数 t 同时决定横坐标和纵坐标"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-tp">参数 <span class="tex">\(t\)</span> <output id="o-tp">45</output>°</label><input id="s-tp" type="range" min="0" max="360" step="5" value="45" data-dp="0"></div>
+    <div class="readout" id="par-read">x = 0.71　y = 0.71</div>
+  </div>
+  <figcaption class="lab-foot"><p>左边两条小曲线是 <span class="tex">\(x(t)=\cos t\)</span> 与 <span class="tex">\(y(t)=\sin t\)</span>，竖线是当前的 <span class="tex">\(t\)</span>。右边圆上那个点的横、纵坐标，正是两条曲线在这一刻的高度。参数走完一圈，点也绕完一圈。</p></figcaption>
+</figure>
+
+<h2>抛体：时间是最好的参数</h2>
+
+<p>初速 <span class="tex">\(v_0\)</span>、仰角 <span class="tex">\(\alpha\)</span>。横向没有力，匀速；纵向有重力，匀加速。于是</p>
+
+<div class="eq">
+  <span class="tex">\[ x=v_0\cos\alpha\,t,\qquad y=v_0\sin\alpha\,t-\frac12gt^2. \]</span>
+</div>
+
+<p>要求轨迹方程，就把 <span class="tex">\(t\)</span> 解出来代进去。从第一式得 <span class="tex">\(t=x/(v_0\cos\alpha)\)</span>，代入第二式：</p>
+
+<div class="eq">
+  <span class="tex">\[ y=x\tan\alpha-\frac{gx^2}{2v_0^2\cos^2\alpha}. \]</span>
+</div>
+
+<p>一条开口朝下的抛物线，和上一节的 <span class="tex">\(y^2=4px\)</span> 是同一条曲线，只是坐标系转了、移了。物理里几乎总是先用参数形式算过程，最后才消参看轨迹。</p>
+
+<p>消参这一步有前提：<span class="tex">\(\cos\alpha\ne0\)</span>。竖直上抛时 <span class="tex">\(\alpha=90^\circ\)</span>，<span class="tex">\(x\equiv0\)</span>，第一式根本解不出 <span class="tex">\(t\)</span>。硬除就得到无穷大。这种"除以零"的坑，在消参时特别常见——先看分母能不能为零，再动笔。</p>
+
+<h2>极坐标：多远，朝哪</h2>
+
+<p>直角坐标说"横走多少、竖走多少"，极坐标说"离原点多远、从正东逆时针转多少"。两个数照样定位一个点，只是换了一组基准。</p>
+
+<p>换算就是解一个直角三角形：</p>
+
+<div class="eq">
+  <span class="tex">\[ x=r\cos\theta,\qquad y=r\sin\theta. \]</span>
+</div>
+
+<p>反过来，<span class="tex">\(r=\sqrt{x^2+y^2}\)</span>，而角度不能只用 <span class="tex">\(\tan\theta=y/x\)</span> 定。<span class="tex">\(\tan\)</span> 的周期是 <span class="tex">\(\pi\)</span>，<span class="tex">\((1,1)\)</span> 和 <span class="tex">\((-1,-1)\)</span> 的比值相同，可它们方向正好相反。稳妥的写法是同时用两个投影：</p>
+
+<div class="eq">
+  <span class="tex">\[ \cos\theta=\frac{x}{r},\qquad \sin\theta=\frac{y}{r}. \]</span>
+</div>
+
+<p>两个符号一起看，象限就定死了。<span class="tex">\((1,\sqrt3)\)</span> 的 <span class="tex">\(r=2\)</span>，<span class="tex">\(\cos\theta=1/2\)</span>、<span class="tex">\(\sin\theta=\sqrt3/2\)</span>，落在第一象限，<span class="tex">\(\theta=\pi/3\)</span>。</p>
+
+<p>极坐标下的曲线往往短得让人不习惯。<span class="tex">\(r=R\)</span> 是圆——到原点距离恒定，就这么一句。<span class="tex">\(\theta=\theta_0\)</span> 是一条从原点出发的射线，不是整条直线，因为 <span class="tex">\(r\ge0\)</span> 只管一个方向。</p>
+
+<p>还有一类：<span class="tex">\(r=2\cos\theta\)</span>。两边乘 <span class="tex">\(r\)</span>，右边成了 <span class="tex">\(2r\cos\theta=2x\)</span>，左边是 <span class="tex">\(r^2=x^2+y^2\)</span>，于是</p>
+
+<div class="eq">
+  <span class="tex">\[ x^2+y^2=2x\quad\Longrightarrow\quad (x-1)^2+y^2=1. \]</span>
+</div>
+
+<p>圆心 <span class="tex">\((1,0)\)</span>、半径 1，过极点。极坐标一行，直角坐标两行，画出来是同一条线。</p>
+
+<figure class="lab" id="fig-polar">
+  <div class="lab-head"><span class="fig-no">图 3-16</span><h3>同一颗点，两套坐标</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="极坐标与直角坐标描述同一个点与同一个圆"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-pth">极角 <span class="tex">\(\theta\)</span> <output id="o-pth">45</output>°</label><input id="s-pth" type="range" min="-90" max="90" step="5" value="45" data-dp="0"></div>
+    <div class="readout" id="pol-read">r = 1.414　(x, y) = (1.00, 1.00)</div>
+  </div>
+  <figcaption class="lab-foot"><p>左图的网格是同心圆加射线，右图是方格，同一个点、同一个圆。圆在左图写成 <span class="tex">\(r=2\cos\theta\)</span>，在右图写成 <span class="tex">\((x-1)^2+y^2=1\)</span>。把 <span class="tex">\(\theta\)</span> 拖到 <span class="tex">\(90^\circ\)</span>，点缩回原点：那里 <span class="tex">\(r=0\)</span>，极角没有意义。</p></figcaption>
+</figure>
+
+<h2>选坐标系，看对称性</h2>
+
+<p>坐标不是真理，是描述工具。判据只有一条：让问题的对称性和坐标的对称性对上。</p>
+
+<p>圆绕原点旋转不变，极坐标就只用一个常数 <span class="tex">\(r=R\)</span>。方格没有旋转对称，所以同样的圆要写成 <span class="tex">\(x^2+y^2=R^2\)</span>，多一项。反过来，直线、平移、矩形区域在直角坐标里最省事，在极坐标里会变成一堆三角函数。</p>
+
+<p>椭圆是个有意思的例子。它的对称中心在原点时，直角坐标的 <span class="tex">\(x^2/a^2+y^2/b^2=1\)</span> 已经很整齐；可要是把极点挪到焦点上，它会变成</p>
+
+<div class="eq">
+  <span class="tex">\[ r=\frac{p}{1-e\cos\theta}, \]</span>
+</div>
+
+<p>一个常数加一个离心率，形状全在里面。行星轨道、彗星轨道都用这个式子，因为引力中心就在焦点上。这一条本卷不推导，第四卷讲轨道时会回到它。</p>
+
+<div class="wrong">
+  <span class="tag">用 tan 定角，不分象限</span>
+  <p>把 <span class="tex">\((-1,-1)\)</span> 代进 <span class="tex">\(\tan\theta=y/x=1\)</span>，得 <span class="tex">\(\theta=45^\circ\)</span>，于是写成 <span class="tex">\(( \sqrt2,\ 45^\circ)\)</span>。</p>
+  <p>代回去看：<span class="tex">\(r\cos45^\circ=\sqrt2\cdot\frac{\sqrt2}{2}=1\)</span>，是正的，可原来的横坐标是 <span class="tex">\(-1\)</span>。方向反了 <span class="tex">\(180^\circ\)</span>。正确答案是 <span class="tex">\(\theta=225^\circ\)</span>。只靠比值定角，永远分不清相差 <span class="tex">\(\pi\)</span> 的两个方向，必须回到 <span class="tex">\(x,y\)</span> 的符号。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 <span class="tex">\(r=2\cos\theta\)</span> 当余弦曲线画</span>
+  <p>看到 <span class="tex">\(\cos\)</span>，就按 <span class="tex">\(y=2\cos\theta\)</span> 的样子画一条波浪线。</p>
+  <p>这是把极坐标方程当成了直角坐标方程。<span class="tex">\(r\)</span> 是半径，不是高度。正确做法是逐点算：<span class="tex">\(\theta=0\)</span> 时 <span class="tex">\(r=2\)</span>，点在 <span class="tex">\((2,0)\)</span>；<span class="tex">\(\theta=60^\circ\)</span> 时 <span class="tex">\(r=1\)</span>，点在 <span class="tex">\((0.5,0.87)\)</span>；<span class="tex">\(\theta=90^\circ\)</span> 时 <span class="tex">\(r=0\)</span>，回到极点。连起来是一个过极点的圆，不是波。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">消参</span><span>把 <span class="tex">\(x=3\cos t\)</span>、<span class="tex">\(y=3\sin t\)</span> 化成直角坐标方程，并说明 <span class="tex">\(t\)</span> 的含义。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>平方相加：<span class="tex">\(x^2+y^2=9(\cos^2t+\sin^2t)=9\)</span>，半径 3 的圆。</p>
+    <p><span class="tex">\(t\)</span> 是从 <span class="tex">\((3,0)\)</span> 逆时针转过的角。这里圆心就在极点，所以参数角恰好等于极角；换成椭圆就不成立了。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">换算</span><span>把极坐标 <span class="tex">\((4,3\pi/4)\)</span> 换成直角坐标。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(\cos\frac{3\pi}{4}=-\frac{\sqrt2}{2}\)</span>、<span class="tex">\(\sin\frac{3\pi}{4}=\frac{\sqrt2}{2}\)</span>，所以 <span class="tex">\(x=-2\sqrt2\approx-2.828\)</span>，<span class="tex">\(y=2\sqrt2\approx2.828\)</span>。</p>
+    <p>回验：<span class="tex">\(r=\sqrt{8+8}=4\)</span>，点在第二象限，与 <span class="tex">\(135^\circ\)</span> 一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span><span class="tex">\(r=1\)</span> 与 <span class="tex">\(\theta=\pi/4\)</span> 在直角坐标下各是什么？有几个交点？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(r=1\)</span> 是单位圆；<span class="tex">\(\theta=\pi/4\)</span> 是射线 <span class="tex">\(y=x\)</span>（<span class="tex">\(x\ge0\)</span>）。</p>
+    <p>交点只有一个 <span class="tex">\((\frac{\sqrt2}{2},\frac{\sqrt2}{2})\)</span>。若把 <span class="tex">\(\theta=\pi/4\)</span> 当成整条直线，会多算出第三象限那个点，但它的极角是 <span class="tex">\(5\pi/4\)</span>，不在这条射线上。极坐标里 <span class="tex">\(\theta=\text{常数}\)</span> 永远是射线。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

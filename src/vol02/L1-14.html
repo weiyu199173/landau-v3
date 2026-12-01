@@ -1,0 +1,134 @@
+<section class="lesson"><a class="anch" id="L1-14"></a>
+<header class="lesson-head">
+  <div class="no">第 14 课 · L1-14</div>
+  <h2><span class="pdf-anchor">PDFL1-14</span>分部积分法</h2>
+  <div class="lm"><span>章 2 · 级数与积分</span><span>建议 <b>3</b> 学时</span><span>前置：<b>L1-04 乘积法则、L1-13 换元积分</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>L1-13 把复合函数纳入了积分表，但乘积型仍算不出来：<span class="tex">\(\int xe^x\,\mathrm dx\)</span>、<span class="tex">\(\int x\cos x\,\mathrm dx\)</span>、<span class="tex">\(\int\ln x\,\mathrm dx\)</span> 都不在表里。<b>第一个问题：乘积的求导公式能不能反过来读？</b><span class="tex">\((uv)'=u'v+uv'\)</span> 移项就给出 <span class="tex">\(\int uv'=uv-\int u'v\)</span>。<b>第二个问题：该把哪一部分当 <span class="tex">\(u\)</span>、哪一部分当 <span class="tex">\(v'\)</span>？</b>选错会把积分越做越复杂。<b>第三个问题：定积分的“边界项”怎么处理？</b>它不再只是常数，而要代上下限；某些情形下它会自动消失，某些情形下它正是主要贡献。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="分部积分法" data-en="Integration by Parts">
+<summary>分部积分法 <span class="en">Integration by Parts</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把“乘积的导数”反过来用，用一个边界项把不好积的部分换成好积的部分。</p>
+<p><b>严谨定义：</b>若 <span class="tex">\(u,v\)</span> 可导且导数连续，则 <span class="tex">\(\int u\,\mathrm dv=uv-\int v\,\mathrm du\)</span>；定积分形式为 <span class="tex">\(\int_a^b u\,\mathrm dv=[uv]_a^b-\int_a^b v\,\mathrm du\)</span>。</p>
+<p><b>常见误解：</b>以为分部积分总能算出闭式。它只是“把一个积分换成另一个”，新积分可能更容易，也可能更难；选错 <span class="tex">\(u\)</span> 时会更难。</p>
+<p class="tdef">一句话定义：乘积法则的积分版。</p>
+</div>
+</details>
+
+<details class="term" data-term="循环分部积分" data-en="Cyclic Integration by Parts">
+<summary>循环分部积分 <span class="en">Cyclic Integration by Parts</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>连续分部两次后，右边又出现了原来的积分；把它移到左边合并，就解出原积分。</p>
+<p><b>严谨定义：</b>若 <span class="tex">\(\int u\,\mathrm dv\)</span> 经两次分部化为 <span class="tex">\(I=A-\int u\,\mathrm dv\)</span>，则 <span class="tex">\(2I=A\)</span>，即 <span class="tex">\(I=A/2\)</span>。适用于 <span class="tex">\(e^{ax}\sin bx\)</span>、<span class="tex">\(e^{ax}\cos bx\)</span> 型。</p>
+<p><b>常见误解：</b>两次分部后忘了“右边是原积分”，继续往下做；或移项时把系数写成 <span class="tex">\(1/2\)</span> 的反面（应为两式相加得 2，所以除以 2）。</p>
+<p class="tdef">一句话定义：两次分部后回到自身，移项取半。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：把乘积法则移项。</b>
+<p>乘积法则（L1-04）给出 <span class="tex">\((uv)'=u'v+uv'\)</span>。把 <span class="tex">\(uv'\)</span> 留在左边，其余移到右边，再两边积分：</p>
+<div class="core tex">\[ \int uv'\,\mathrm dx=uv-\int u'v\,\mathrm dx. \]</div>
+<p>用微分记号写更紧凑：<span class="tex">\(\mathrm du=u'\mathrm dx\)</span>、<span class="tex">\(\mathrm dv=v'\mathrm dx\)</span>，于是</p>
+<div class="core eq tex" id="eq-2-2-18" data-eq="PARTS" data-cond="u, v 可导且导数连续">\[ \int u\,\mathrm dv=uv-\int v\,\mathrm du. \]<span class="eqno">(2.2.18)</span></div>
+<p><b>几何直观：</b>把 <span class="tex">\(u,v\)</span> 看成平面上一段曲线的两个坐标。矩形 <span class="tex">\(uv\)</span> 被曲线分成两块：一块是“<span class="tex">\(u\)</span> 方向累积”的 <span class="tex">\(\int u\,\mathrm dv\)</span>，另一块是“<span class="tex">\(v\)</span> 方向累积”的 <span class="tex">\(\int v\,\mathrm du\)</span>；两块面积之和正好是整个矩形 <span class="tex">\(uv\)</span>。这就是公式的几何内容：不是凭空移项，而是同一块矩形两种切法。</p>
+<p><b>为什么这一步合法：</b>对右边求导：<span class="tex">\((uv)'-\left(\int v\,\mathrm du\right)'=u'v+uv'-vu'=uv'\)</span>，恰好是被积式。所以右边的确是 <span class="tex">\(\int u\,\mathrm dv\)</span> 的一个原函数。</p>
+</div>
+
+<div class="step"><b>第二步：选 <span class="tex">\(u\)</span> 的顺序——对、反、幂、三、指。</b>
+<p>口诀的意思是：遇到乘积，优先把<b>对数</b>或<b>反三角</b>当 <span class="tex">\(u\)</span>（因为它们求导后会变成代数式，变简单），其次<b>幂函数</b>，再次<b>三角</b>，最后<b>指数</b>（因为指数求导、积分都不变形，适合当 <span class="tex">\(v'\)</span>）。</p>
+<p><b>例 1：</b><span class="tex">\(\int xe^x\,\mathrm dx\)</span>。取 <span class="tex">\(u=x\)</span>、<span class="tex">\(\mathrm dv=e^x\mathrm dx\)</span>，则 <span class="tex">\(\mathrm du=\mathrm dx\)</span>、<span class="tex">\(v=e^x\)</span>，得 <span class="tex">\(xe^x-\int e^x\mathrm dx=xe^x-e^x+C\)</span>。</p>
+<p><b>核对：</b>求导 <span class="tex">\((xe^x-e^x)'=e^x+xe^x-e^x=xe^x\)</span>，回到被积式。</p>
+<p><b>反面对照：</b>若取 <span class="tex">\(u=e^x\)</span>、<span class="tex">\(\mathrm dv=x\,\mathrm dx\)</span>，则 <span class="tex">\(v=x^2/2\)</span>，新积分 <span class="tex">\(\int (x^2/2)e^x\mathrm dx\)</span> 的次数反而升高。选错方向的标志就是“新积分比原积分更复杂”。</p>
+<p><b>为什么这么走：</b>分部积分把“求导”从 <span class="tex">\(u\)</span> 移到 <span class="tex">\(v\)</span> 之外：<span class="tex">\(u\)</span> 被求导、<span class="tex">\(v'\)</span> 被积分。因此应让 <span class="tex">\(u\)</span> 求导后变简单、<span class="tex">\(v'\)</span> 积分后不变复杂。</p>
+</div>
+
+<div class="step"><b>第三步：循环型——两次分部回到自身。</b>
+<p>求 <span class="tex">\(I=\int e^x\sin x\,\mathrm dx\)</span>。第一次取 <span class="tex">\(u=e^x\)</span>、<span class="tex">\(\mathrm dv=\sin x\,\mathrm dx\)</span>（<span class="tex">\(v=-\cos x\)</span>）：<span class="tex">\(I=-e^x\cos x+\int e^x\cos x\,\mathrm dx\)</span>。第二次对 <span class="tex">\(\int e^x\cos x\,\mathrm dx\)</span> 同样取 <span class="tex">\(u=e^x\)</span>、<span class="tex">\(\mathrm dv=\cos x\,\mathrm dx\)</span>（<span class="tex">\(v=\sin x\)</span>）：</p>
+<div class="core tex">\[ \int e^x\cos x\,\mathrm dx=e^x\sin x-\int e^x\sin x\,\mathrm dx=e^x\sin x-I. \]</div>
+<p>代回第一式：<span class="tex">\(I=-e^x\cos x+e^x\sin x-I\)</span>，移项得 <span class="tex">\(2I=e^x(\sin x-\cos x)\)</span>，故</p>
+<div class="core eq tex" id="eq-2-2-19" data-eq="v2-CYCLIC" data-cond="a=1, b=1 的循环型">\[ \int e^x\sin x\,\mathrm dx=\frac{e^x(\sin x-\cos x)}{2}+C. \]<span class="eqno">(2.2.19)</span></div>
+<p><b>核对：</b>求导 <span class="tex">\(\frac{e^x(\sin x-\cos x)+e^x(\cos x+\sin x)}{2}=\frac{2e^x\sin x}{2}=e^x\sin x\)</span>，正确。移项的系数是“<span class="tex">\(I\)</span> 与 <span class="tex">\(I\)</span> 相加得 <span class="tex">\(2I\)</span>”，所以除以 2，不是乘 2。</p>
+</div>
+
+<div class="step"><b>第四步：定积分的边界项。</b>
+<p>把公式两边从 <span class="tex">\(a\)</span> 积到 <span class="tex">\(b\)</span>，<span class="tex">\(uv\)</span> 这一项要代上下限：</p>
+<div class="core eq tex" id="eq-2-2-20" data-eq="PARTSDEF" data-cond="u, v 在 [a,b] 上有连续导数">\[ \int_a^b u\,\mathrm dv=[uv]_a^b-\int_a^b v\,\mathrm du. \]<span class="eqno">(2.2.20)</span></div>
+<p><b>例：</b><span class="tex">\(\int_0^1xe^x\,\mathrm dx=[xe^x]_0^1-\int_0^1e^x\mathrm dx=e-(e-1)=1\)</span>。<b>核对：</b>边界项 <span class="tex">\(1\cdot e-0\cdot e^0=e\)</span>，第二项 <span class="tex">\(e-1\)</span>，差为 1。数值上被积函数在 <span class="tex">\([0,1]\)</span> 上从 0 增到 <span class="tex">\(e\approx2.718\)</span>，平均约 1，区间长 1，积分约 1，合理。</p>
+<p><b>边界项何时消失：</b>若 <span class="tex">\(u(a)=u(b)=0\)</span>，或 <span class="tex">\(v\)</span> 在两端取同一值，则 <span class="tex">\([uv]_a^b=0\)</span>。例如 <span class="tex">\(\int_0^{\pi}x\sin x\,\mathrm dx\)</span> 若取 <span class="tex">\(u=x\)</span>、<span class="tex">\(v=-\cos x\)</span>，边界项为 <span class="tex">\([ -x\cos x]_0^\pi=\pi\)</span>，并不消失——所以不能默认它为零。</p>
+<p><b>为什么这么走：</b>定积分形式只是把不定积分形式“代端点”，但 <span class="tex">\(uv\)</span> 不再是可以并入常数 <span class="tex">\(C\)</span> 的项，而是两个具体数值之差。漏掉它，结果会差一个边界值。</p>
+</div>
+
+<div class="step"><b>第五步：适用范围与失败信号。</b>
+<p>分部积分不是万能的。它只把 <span class="tex">\(\int u\,\mathrm dv\)</span> 换成 <span class="tex">\(uv-\int v\,\mathrm du\)</span>；是否成功，取决于新积分是否更简单。三个典型判断：</p>
+<p><b>（i）多项式 × 指数/三角：</b>取多项式为 <span class="tex">\(u\)</span>，每分部一次降一次，有限次后多项式变成常数，可以收尾。</p>
+<p><b>（ii）对数/反三角单独出现：</b>把它们当 <span class="tex">\(u\)</span>、<span class="tex">\(\mathrm dv=\mathrm dx\)</span>。例如 <span class="tex">\(\int\ln x\,\mathrm dx=x\ln x-\int x\cdot\frac1x\mathrm dx=x\ln x-x+C\)</span>。</p>
+<p><b>（iii）<span class="tex">\(e^{x^2}\)</span> 这类：</b>取 <span class="tex">\(u=e^{x^2}\)</span>、<span class="tex">\(\mathrm dv=\mathrm dx\)</span> 得 <span class="tex">\(xe^{x^2}-\int2x^2e^{x^2}\mathrm dx\)</span>，次数升高，越做越难。这提示它没有初等原函数，应改用级数或数值方法（L1-10、L1-16）。</p>
+<p><b>为什么这么走：</b>判断标准只有一条——新积分是否落在已知表格或有限步可解。口诀是经验总结，不是定理；遇到口诀失效的情形，回到“求导后是否更简单”这条唯一标准。</p>
+</div>
+
+<div class="key">分部积分 = 乘积法则反读：<span class="tex">\(\int u\,\mathrm dv=uv-\int v\,\mathrm du\)</span>；定积分加边界项 <span class="tex">\([uv]_a^b\)</span>；选 <span class="tex">\(u\)</span> 按“对、反、幂、三、指”，标准是新积分更简单；循环型两次分部后移项取半。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 2.14 · 对数函数的积分</div>
+<p>求 <span class="tex">\(\int_1^2\ln x\,\mathrm dx\)</span>。</p>
+<p><b>分部：</b>取 <span class="tex">\(u=\ln x\)</span>、<span class="tex">\(\mathrm dv=\mathrm dx\)</span>，则 <span class="tex">\(\mathrm du=\mathrm dx/x\)</span>、<span class="tex">\(v=x\)</span>。</p>
+<div class="core tex">\[ \int_1^2\ln x\,\mathrm dx=[x\ln x]_1^2-\int_1^2x\cdot\frac{\mathrm dx}{x}=2\ln2-1=1.38629-1=0.38629. \]</div>
+<p><b>代数字核对：</b><span class="tex">\(\ln2=0.693147\)</span>，<span class="tex">\(2\ln2=1.386294\)</span>，减 1 得 <span class="tex">\(0.386294\)</span>。<b>合理性：</b><span class="tex">\(\ln x\)</span> 在 <span class="tex">\([1,2]\)</span> 上从 0 增到 0.6931，平均值约 <span class="tex">\(0.3863\)</span>，区间长 1，面积约 0.3863，与结果一致。<b>端点特例：</b><span class="tex">\(\ln1=0\)</span> 使下限处的边界项为 0；若从 <span class="tex">\(1/2\)</span> 积到 1，边界项含 <span class="tex">\(\ln(1/2)=-0.6931\)</span>，不能省略。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(\ln x\)</span> 要求 <span class="tex">\(x\)</span> 无量纲（对数量不能带单位）；若 <span class="tex">\(x\)</span> 是长度，应先写成 <span class="tex">\(\ln(x/x_0)\)</span>，<span class="tex">\(x_0\)</span> 为单位长度。<b>这也是本算例的适用条件：</b>数学上默认 <span class="tex">\(x&gt;0\)</span> 且无量纲。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>分部后符号写反。</b>表现：<span class="tex">\(\int u\mathrm dv=uv+\int v\mathrm du\)</span>。纠正：乘积法则移项带负号；用求导验证。</li>
+<li><b><span class="tex">\(u\)</span> 与 <span class="tex">\(v'\)</span> 选反。</b>表现：算 <span class="tex">\(\int xe^x\mathrm dx\)</span> 时取 <span class="tex">\(u=e^x\)</span>。纠正：新积分 <span class="tex">\(\int(x^2/2)e^x\mathrm dx\)</span> 更难；应取 <span class="tex">\(u=x\)</span>。</li>
+<li><b>循环型移项系数错。</b>表现：把 <span class="tex">\(2I=e^x(\sin x-\cos x)\)</span> 写成 <span class="tex">\(I=2e^x(\sin x-\cos x)\)</span>。纠正：系数是除以 2。</li>
+<li><b>定积分漏边界项。</b>表现：<span class="tex">\(\int_0^1xe^x\mathrm dx\)</span> 只写 <span class="tex">\(-\int_0^1e^x\mathrm dx=1-e\)</span>。纠正：还要加 <span class="tex">\([xe^x]_0^1=e\)</span>，结果为 1。</li>
+<li><b>默认边界项为零。</b>表现：<span class="tex">\(\int_0^\pi x\sin x\,\mathrm dx\)</span> 直接把 <span class="tex">\([-x\cos x]_0^\pi\)</span> 丢掉。纠正：该项等于 <span class="tex">\(\pi\)</span>，是主要贡献。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>求 <span class="tex">\(\int x\cos x\,\mathrm dx\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>取 <span class="tex">\(u=x\)</span>、<span class="tex">\(\mathrm dv=\cos x\,\mathrm dx\)</span>，<span class="tex">\(v=\sin x\)</span>。</p>
+<p><span class="tex">\(\int x\cos x\,\mathrm dx=x\sin x-\int\sin x\,\mathrm dx=x\sin x+\cos x+C\)</span>。</p>
+<p><b>核对：</b>求导得 <span class="tex">\(\sin x+x\cos x-\sin x=x\cos x\)</span>，正确。<b>特例：</b><span class="tex">\(x=0\)</span> 时右边为 <span class="tex">\(1+C\)</span>，不影响导数关系。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>求 <span class="tex">\(\int_0^{\pi/2}x\sin x\,\mathrm dx\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>取 <span class="tex">\(u=x\)</span>、<span class="tex">\(\mathrm dv=\sin x\,\mathrm dx\)</span>，<span class="tex">\(v=-\cos x\)</span>。</p>
+<p><span class="tex">\([-x\cos x]_0^{\pi/2}+\int_0^{\pi/2}\cos x\,\mathrm dx=0+\sin x\Big|_0^{\pi/2}=1\)</span>。</p>
+<p><b>核对：</b>边界项在 <span class="tex">\(\pi/2\)</span> 处为 <span class="tex">\(-(\pi/2)\cdot0=0\)</span>，在 0 处为 0，故边界项为 0；剩下 <span class="tex">\(\int\cos x=1\)</span>。<b>合理性：</b>被积函数从 0 升到 <span class="tex">\(\pi/2\approx1.571\)</span> 再回 0，主要在 <span class="tex">\([0.5,2]\)</span> 区间取正值，积分 1 与“平均约 0.64 × 长 1.571”一致。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>对 <span class="tex">\(\int e^{x^2}\,\mathrm dx\)</span> 用分部积分会得到什么？这说明什么？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>尝试：</b>取 <span class="tex">\(u=e^{x^2}\)</span>、<span class="tex">\(\mathrm dv=\mathrm dx\)</span>，得 <span class="tex">\(xe^{x^2}-\int2x^2e^{x^2}\mathrm dx\)</span>。新积分的被积函数次数更高。</p>
+<p><b>再试：</b>取 <span class="tex">\(u=1\)</span>、<span class="tex">\(\mathrm dv=e^{x^2}\mathrm dx\)</span> 则需要先知道 <span class="tex">\(e^{x^2}\)</span> 的原函数，循环回原点。</p>
+<p><b>说明：</b>分部积分只是“换一个积分”，并不保证换来的是初等函数。<span class="tex">\(e^{x^2}\)</span> 没有初等原函数，正确的处理是用幂级数逐项积分（L1-10）或数值积分，而不是反复分部。判断信号：分部一次后新积分比原积分更复杂，就应停手换方法。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>分部积分 = 乘积法则反读：<span class="tex">\(\int u\mathrm dv=uv-\int v\mathrm du\)</span>。</p>
+<p><b>核心公式：</b>定积分 <span class="tex">\(\int_a^b u\mathrm dv=[uv]_a^b-\int_a^b v\mathrm du\)</span>；循环型 <span class="tex">\(\int e^x\sin x\,\mathrm dx=\frac{e^x(\sin x-\cos x)}{2}+C\)</span>。</p>
+<p><b>一句话直觉：</b>用一个边界项换掉难积的部分；选 <span class="tex">\(u\)</span> 的标准是“求导后更简单”，不是背口诀。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L1-13">← L1-13 换元积分法</a><a class="next" href="#L1-15">L1-15 定积分的应用：面积、功、平均值 →</a></nav>
+</section>

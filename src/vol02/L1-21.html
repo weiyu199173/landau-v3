@@ -1,0 +1,129 @@
+<section class="lesson"><a class="anch" id="L1-21"></a>
+<header class="lesson-head">
+  <div class="no">第 21 课 · L1-21</div>
+  <h2><span class="pdf-anchor">PDFL1-21</span>曲面积分、通量与散度</h2>
+  <div class="lm"><span>章 3 · 多元微积分</span><span>建议 <b>4</b> 学时</span><span>前置：<b>L1-20 Green 公式、L1-19 三重积分</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>L1-20 的 Green 公式处理“平面区域内的环流”，但电场、流体、热流都是穿过曲面的。<b>第一个问题：穿过一张曲面的“流量”怎么算？</b>把曲面切成小片，每片的面积乘以“垂直于它的分量”，再累加——这就是通量。<b>第二个问题：通量与散度是什么关系？</b>高斯定理说：闭曲面上的总通量等于内部散度的体积分，结构和 Green 公式完全一样，只是升了一维。<b>第三个问题：散度为什么可以定义成“单位体积的净流出”？</b>这个定义不依赖坐标系，正是它成为物理量的原因。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="曲面积分" data-en="Surface Integral">
+<summary>曲面积分 <span class="en">Surface Integral</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把曲面切成小片，用每片的面积乘以该点的一个量，再累加。被积的是标量时用 <span class="tex">\(\mathrm dS\)</span>，被积的是法向分量时用 <span class="tex">\(\mathbf n\,\mathrm dS\)</span>。</p>
+<p><b>严谨定义：</b>曲面 <span class="tex">\(\mathbf r(u,v)\)</span> 的面积元 <span class="tex">\(\mathrm dS=|\mathbf r_u\times\mathbf r_v|\,\mathrm du\,\mathrm dv\)</span>；第一类 <span class="tex">\(\iint_\Sigma f\,\mathrm dS\)</span>，第二类（通量）<span class="tex">\(\iint_\Sigma\mathbf F\cdot\mathbf n\,\mathrm dS\)</span>。</p>
+<p><b>常见误解：</b>把 <span class="tex">\(\mathrm dS\)</span> 与 <span class="tex">\(\mathrm du\,\mathrm dv\)</span> 等同。参数平面上的小矩形被映到曲面上会被拉伸，倍数正是 <span class="tex">\(|\mathbf r_u\times\mathbf r_v|\)</span>。</p>
+<p class="tdef">一句话定义：曲面上的“面积 × 局部量”累积。</p>
+</div>
+</details>
+
+<details class="term" data-term="散度" data-en="Divergence">
+<summary>散度 <span class="en">Divergence</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>向量场在一点“往外冒”的强度，按单位体积计。</p>
+<p><b>严谨定义：</b><span class="tex">\(\nabla\cdot\mathbf F=P_x+Q_y+R_z\)</span>；等价地 <span class="tex">\(\nabla\cdot\mathbf F=\lim_{V\to0}\frac{1}{V}\oiint_{\partial V}\mathbf F\cdot\mathbf n\,\mathrm dS\)</span>，后一定义与坐标系无关。</p>
+<p><b>常见误解：</b>把散度当成“向量”。散度是标量；它是通量的体密度，不是通量本身。</p>
+<p class="tdef">一句话定义：单位体积的净流出量。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：曲面参数化与面积元。</b>
+<p>曲面 <span class="tex">\(\Sigma\)</span> 由 <span class="tex">\(\mathbf r(u,v)=(x,y,z)\)</span>、<span class="tex">\((u,v)\in D\)</span> 给出。在 <span class="tex">\((u,v)\)</span> 平面取小矩形 <span class="tex">\(\Delta u\times\Delta v\)</span>，它在曲面上映成一个小平行四边形，两条边向量为 <span class="tex">\(\mathbf r_u\Delta u\)</span> 与 <span class="tex">\(\mathbf r_v\Delta v\)</span>。平行四边形面积等于两边叉积的模：</p>
+<div class="core eq tex" id="eq-2-3-18" data-eq="SURF1" data-cond="r 光滑，r_u × r_v ≠ 0">\[ \mathrm dS=|\mathbf r_u\times\mathbf r_v|\,\mathrm du\,\mathrm dv,\qquad \iint_\Sigma f\,\mathrm dS=\iint_D f(\mathbf r(u,v))\,|\mathbf r_u\times\mathbf r_v|\,\mathrm du\,\mathrm dv. \]<span class="eqno">(2.3.18)</span></div>
+<p><b>几何直观：</b><span class="tex">\(\mathbf r_u\)</span>、<span class="tex">\(\mathbf r_v\)</span> 是曲面上的两个切向量；叉积垂直于曲面，其模等于它们张成的平行四边形面积。参数网格被“拉大”多少，面积元就乘多少。</p>
+<p><b>为什么这一步合法：</b>把曲面分成小片，每片近似为平行四边形（一阶近似），面积误差是高阶小量；求和取极限即得。这与 L1-13 换元时 <span class="tex">\(|\mathrm dx|\)</span> 被 <span class="tex">\(|g'|\mathrm du\)</span> 替换是同一个“伸缩因子”思想。</p>
+</div>
+
+<div class="step"><b>第二步：通量——只算法向分量。</b>
+<p>给曲面定向：选一个连续变化的单位法向量 <span class="tex">\(\mathbf n\)</span>。向量场 <span class="tex">\(\mathbf F\)</span> 穿过面积元 <span class="tex">\(\mathrm dS\)</span> 的通量为 <span class="tex">\(\mathbf F\cdot\mathbf n\,\mathrm dS\)</span>（只有垂直于曲面的分量能“穿过去”，沿曲面的分量只是“擦过去”）：</p>
+<div class="core eq tex" id="eq-2-3-19" data-eq="FLUX" data-cond="Σ 为双侧可定向曲面，n 为单位法向量">\[ \Phi=\iint_\Sigma\mathbf F\cdot\mathbf n\,\mathrm dS=\iint_D\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,\mathrm du\,\mathrm dv. \]<span class="eqno">(2.3.19)</span></div>
+<p><b>几何直观：</b>流量 = 速度 × 面积 × 夹角余弦。<span class="tex">\(\mathbf F\cdot\mathbf n=|\mathbf F|\cos\theta\)</span>，<span class="tex">\(\theta\)</span> 是场与法向的夹角。垂直穿过时通量最大，沿曲面流动时通量为 0。</p>
+<p><b>定向：</b>双侧曲面有两种定向（如球面的外法向与内法向），换向则通量变号。莫比乌斯带只有一侧，不可定向，本卷不讨论。参数化给出 <span class="tex">\(\mathbf r_u\times\mathbf r_v\)</span> 作为法向，换参数顺序会变号——<b>方向必须显式交代</b>。</p>
+</div>
+
+<div class="step"><b>第三步：散度与高斯定理。</b>
+<p>定义 <span class="tex">\(\nabla\cdot\mathbf F=P_x+Q_y+R_z\)</span>。若 <span class="tex">\(\Omega\)</span> 是闭区域，<span class="tex">\(\partial\Omega\)</span> 取外法向，则</p>
+<div class="core eq tex" id="eq-2-3-20" data-eq="GAUSS" data-cond="F 有连续偏导，∂Ω 取外法向">\[ \oiint_{\partial\Omega}\mathbf F\cdot\mathbf n\,\mathrm dS=\iiint_\Omega\nabla\cdot\mathbf F\,\mathrm dV. \]<span class="eqno">(2.3.20)</span></div>
+<p><b>为什么成立：</b>把 <span class="tex">\(\Omega\)</span> 切成小立方体。每个小立方体的六个面中，相邻两块共享的面方向相反、通量大小相等，<u>成对抵消</u>；只剩最外层的面。单个小立方体上的等式可由微积分基本定理逐面验证（<span class="tex">\(\iint_{\text{右}}-\iint_{\text{左}}=\iiint P_x\mathrm dV\)</span> 等）。求和取极限即得。</p>
+<p><b>几何直观：</b><span class="tex">\(\nabla\cdot\mathbf F\)</span> 是“单位体积的净流出”。源点（<span class="tex">\(\nabla\cdot\mathbf F&gt;0\)</span>）像水龙头，汇点（<span class="tex">\(&lt;0\)</span>）像排水口。闭曲面的总通量正是内部所有源与汇的净贡献。</p>
+<p><b>与 Green 的关系：</b>把二维的 <span class="tex">\(P,Q\)</span> 看成三维中 <span class="tex">\(R=0\)</span>、且场不随 <span class="tex">\(z\)</span> 变化，则高斯定理退化为 Green 公式。<b>所以 Green 不是另一条公式，而是高斯定理的二维特例</b>；两者都是“边界积分 = 内部导数积分”。</p>
+</div>
+
+<div class="step"><b>第四步：散度定义的坐标无关性。</b>
+<p>用 <span class="tex">\(\nabla\cdot\mathbf F=P_x+Q_y+R_z\)</span> 定义散度，看起来依赖坐标轴。但另一条定义</p>
+<div class="core eq tex" id="eq-2-3-21" data-eq="DIVDEF" data-cond="F 连续可微">\[ \nabla\cdot\mathbf F=\lim_{V\to0}\frac{1}{V}\oiint_{\partial V}\mathbf F\cdot\mathbf n\,\mathrm dS \]<span class="eqno">(2.3.21)</span></div>
+<p>只用“小体积”与“外法向通量”，与坐标选择无关。两者相等，可由高斯定理直接看出：对小球 <span class="tex">\(\oiint\mathbf F\cdot\mathbf n\,\mathrm dS=\iiint\nabla\cdot\mathbf F\,\mathrm dV\approx(\nabla\cdot\mathbf F)V\)</span>，除以 <span class="tex">\(V\)</span> 取极限。</p>
+<p><b>为什么这条定义重要：</b>物理定律（电荷守恒、能量守恒）必须与坐标系无关；散度作为“源强度”出现在这些定律中，正因为它有不依赖坐标的定义。<b>退化提醒：</b><span class="tex">\(V\to0\)</span> 时若 <span class="tex">\(\mathbf F\)</span> 在点处不连续（如点电荷的场），极限可能不存在或发散，这时要按分布意义处理，不能直接代公式。</p>
+</div>
+
+<div class="step"><b>第五步：一个必须会算的标准例。</b>
+<p>取 <span class="tex">\(\mathbf F=(x,y,z)\)</span>，则 <span class="tex">\(\nabla\cdot\mathbf F=1+1+1=3\)</span>。对半径 <span class="tex">\(R\)</span> 的球 <span class="tex">\(B_R\)</span>，外法向 <span class="tex">\(\mathbf n=(x,y,z)/R\)</span>，在球面上 <span class="tex">\(\mathbf F\cdot\mathbf n=(x^2+y^2+z^2)/R=R^2/R=R\)</span>。所以</p>
+<div class="core tex">\[ \oiint_{\partial B_R}\mathbf F\cdot\mathbf n\,\mathrm dS=R\cdot4\pi R^2=4\pi R^3,\qquad \iiint_{B_R}3\,\mathrm dV=3\cdot\frac{4}{3}\pi R^3=4\pi R^3. \]</div>
+<p>两条算法一致。<b>核对：</b><span class="tex">\(R=1\)</span> 时两边都是 <span class="tex">\(4\pi\approx12.566\)</span>；<span class="tex">\(R=2\)</span> 时都是 <span class="tex">\(32\pi\approx100.53\)</span>。<b>特例检查：</b>若把 <span class="tex">\(\mathbf F\)</span> 换成常向量 <span class="tex">\((0,0,1)\)</span>，则 <span class="tex">\(\nabla\cdot\mathbf F=0\)</span>，闭球面通量为 0——上半球“流入”与下半球“流出”恰好相抵，符合“无源”的直觉。</p>
+</div>
+
+<div class="key">面积元 <span class="tex">\(\mathrm dS=|\mathbf r_u\times\mathbf r_v|\mathrm du\mathrm dv\)</span>；通量 <span class="tex">\(\Phi=\iint_\Sigma\mathbf F\cdot\mathbf n\mathrm dS\)</span>，换向变号；散度 <span class="tex">\(\nabla\cdot\mathbf F=P_x+Q_y+R_z\)</span>，也等于单位体积净流出；高斯 <span class="tex">\(\oiint_{\partial\Omega}\mathbf F\cdot\mathbf n\mathrm dS=\iiint_\Omega\nabla\cdot\mathbf F\mathrm dV\)</span>，闭曲面取外法向；Green 是它的二维特例。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 2.21 · 球面的通量</div>
+<p>速度场 <span class="tex">\(\mathbf F=(x,y,z)\)</span>（单位 m/s），求穿过半径 <span class="tex">\(R=2\,\mathrm m\)</span> 的球面（外法向）的通量，并换算成体积流量。</p>
+<div class="core tex">\[ \Phi=\oiint\mathbf F\cdot\mathbf n\,\mathrm dS=4\pi R^3=4\pi\cdot8=32\pi=100.531\ \mathrm{m^3/s}. \]</div>
+<p><b>代数字核对：</b><span class="tex">\(32\pi=100.53096\)</span>。<b>合理性：</b>球面面积 <span class="tex">\(4\pi R^2=16\pi\approx50.265\ \mathrm{m^2}\)</span>，法向速度 <span class="tex">\(\mathbf F\cdot\mathbf n=R=2\ \mathrm{m/s}\)</span> 处处相同，流量 <span class="tex">\(=2\cdot50.265=100.53\ \mathrm{m^3/s}\)</span>，与结果一致。</p>
+<p><b>高斯复核：</b><span class="tex">\(\nabla\cdot\mathbf F=3\ \mathrm{s^{-1}}\)</span>，球体积 <span class="tex">\(\frac43\pi R^3=\frac{32}{3}\pi\approx33.510\ \mathrm{m^3}\)</span>，乘 3 得 <span class="tex">\(32\pi\)</span>，一致。<b>特例检查：</b><span class="tex">\(R=1\)</span> 时 <span class="tex">\(\Phi=4\pi\)</span>；<span class="tex">\(R=0\)</span> 时通量为 0（退化球面），公式仍自洽。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(\mathbf F\)</span> 是 m/s，<span class="tex">\(\mathrm dS\)</span> 是 m²，通量 m³/s；散度 <span class="tex">\(P_x+Q_y+R_z\)</span> 单位 s⁻¹，体元 m³，乘积也是 m³/s。<b>适用条件：</b>曲面闭合、取外法向；若半球面开口，必须补上底面才能用高斯定理（见练习 3）。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>面积元漏叉积模。</b>表现：<span class="tex">\(\mathrm dS=\mathrm du\mathrm dv\)</span>。纠正：必须乘 <span class="tex">\(|\mathbf r_u\times\mathbf r_v|\)</span>。</li>
+<li><b>通量用任意法向。</b>表现：把 <span class="tex">\(\mathbf F\cdot\mathbf n\)</span> 里的 <span class="tex">\(\mathbf n\)</span> 当成未归一化的 <span class="tex">\(\mathbf r_u\times\mathbf r_v\)</span> 却又不除模。纠正：<span class="tex">\(\mathbf n\)</span> 必须是单位向量；若用叉积，则 <span class="tex">\(\mathbf n\mathrm dS=(\mathbf r_u\times\mathbf r_v)\mathrm du\mathrm dv\)</span> 要整体使用。</li>
+<li><b>高斯定理用于非闭曲面。</b>表现：对半球面直接用 <span class="tex">\(\iiint\nabla\cdot\mathbf F\mathrm dV\)</span>。纠正：先补上底面形成闭曲面，再减去底面的通量。</li>
+<li><b>闭曲面取内法向。</b>表现：球面通量算出负值。纠正：高斯定理要求外法向；若题目给内法向，结果整体变号。</li>
+<li><b>把散度当向量或当通量。</b>表现：写“散度 <span class="tex">\(=4\pi R^3\)</span>”。纠正：散度是标量（单位体积通量），通量是它乘以体积（或面积）。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>求 <span class="tex">\(\mathbf F=(0,0,1)\)</span> 穿过 <span class="tex">\(z=0\)</span> 平面上单位正方形（法向 <span class="tex">\(+z\)</span>）的通量。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>参数化：</b><span class="tex">\(\mathbf r(x,y)=(x,y,0)\)</span>，<span class="tex">\(0\le x,y\le1\)</span>，<span class="tex">\(\mathbf r_x\times\mathbf r_y=(0,0,1)\)</span>。</p>
+<p><span class="tex">\(\Phi=\iint\mathbf F\cdot\mathbf n\,\mathrm dS=\int_0^1\int_0^11\,\mathrm dx\,\mathrm dy=1\)</span>。</p>
+<p><b>核对：</b>面积 1 m²，法向速度 1 单位，流量 1；量纲一致。<b>方向：</b>若取 <span class="tex">\(-z\)</span> 方向，结果为 <span class="tex">\(-1\)</span>。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>求 <span class="tex">\(\mathbf F=(x,y,z)\)</span> 穿过半径 <span class="tex">\(R\)</span> 的球面（外法向）的通量，并用高斯定理核对。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>直接：</b>球面上 <span class="tex">\(\mathbf n=(x,y,z)/R\)</span>，<span class="tex">\(\mathbf F\cdot\mathbf n=R\)</span>，面积 <span class="tex">\(4\pi R^2\)</span>，通量 <span class="tex">\(4\pi R^3\)</span>。</p>
+<p><b>高斯：</b><span class="tex">\(\nabla\cdot\mathbf F=3\)</span>，体积 <span class="tex">\(\frac43\pi R^3\)</span>，乘积 <span class="tex">\(4\pi R^3\)</span>，一致。</p>
+<p><b>特例：</b><span class="tex">\(R=1\)</span> 时 <span class="tex">\(4\pi\approx12.566\)</span>；<span class="tex">\(R=2\)</span> 时 <span class="tex">\(32\pi\approx100.53\)</span>，与算例 2.21 相同。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>上半球面 <span class="tex">\(x^2+y^2+z^2=R^2\)</span>、<span class="tex">\(z\ge0\)</span>，取外法向（朝上）。能否直接用高斯定理算 <span class="tex">\(\mathbf F=(x,y,z)\)</span> 通过它的通量？正确做法是什么？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>不能直接用。</b>高斯定理要求<u>闭曲面</u>；上半球面是开口的，单独用会漏掉底面。</p>
+<p><b>正确做法：</b>补上底面圆盘 <span class="tex">\(z=0\)</span>、<span class="tex">\(x^2+y^2\le R^2\)</span>，法向取 <span class="tex">\(-z\)</span>（外法向向下），组成闭曲面。由高斯定理，总通量 <span class="tex">\(=3\cdot\frac{2}{3}\pi R^3=2\pi R^3\)</span>（上半球的体积是 <span class="tex">\(\frac23\pi R^3\)</span>）。底面通量：<span class="tex">\(\mathbf F\cdot\mathbf n=(x,y,0)\cdot(0,0,-1)=0\)</span>，故底面贡献为 0。于是上半球面的通量 <span class="tex">\(=2\pi R^3\)</span>。</p>
+<p><b>直接核对：</b>球面上 <span class="tex">\(\mathbf F\cdot\mathbf n=R\)</span>，上半球面积 <span class="tex">\(2\pi R^2\)</span>，乘积 <span class="tex">\(2\pi R^3\)</span>，一致。</p>
+<p><b>说明：</b>“补面”是曲面积分最常见的技巧；补的那个面通量往往为 0（因为场与法向垂直）或容易算。若直接套高斯定理，会得到整体 <span class="tex">\(4\pi R^3\)</span> 的一半以外的错误值，必须显式说明曲面是否闭合。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b><span class="tex">\(\mathrm dS=|\mathbf r_u\times\mathbf r_v|\mathrm du\mathrm dv\)</span>；通量 <span class="tex">\(\Phi=\iint\mathbf F\cdot\mathbf n\mathrm dS\)</span>；散度 <span class="tex">\(\nabla\cdot\mathbf F=P_x+Q_y+R_z\)</span>。</p>
+<p><b>核心公式：</b>高斯 <span class="tex">\(\oiint_{\partial\Omega}\mathbf F\cdot\mathbf n\mathrm dS=\iiint_\Omega\nabla\cdot\mathbf F\mathrm dV\)</span>；球面 <span class="tex">\(\mathbf F=(x,y,z)\)</span> 的通量 <span class="tex">\(4\pi R^3\)</span>。</p>
+<p><b>一句话直觉：</b>通量只认法向分量；散度是“单位体积的净流出”，闭曲面总通量等于内部源汇的代数和。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L1-20">← L1-20 曲线积分、路径无关与 Green 公式</a><a class="next" href="#L1-22">L1-22 积分号下求导与含参积分 →</a></nav>
+</section>

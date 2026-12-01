@@ -1,0 +1,80 @@
+{
+  "id": "L1-05",
+  "title": "再导一次",
+  "chapter": "第 1 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol2/L1-05.html",
+  "source_anchor": "L1-05",
+  "page_anchors": [
+    "L1-05-a01",
+    "L1-05-a02"
+  ],
+  "marks": [
+    {
+      "anchor": "L1-05-a01",
+      "term_id": "term.l1-05.table-of-derivatives",
+      "text": "导数",
+      "nth": 0
+    },
+    {
+      "anchor": "L1-05-a02",
+      "term_id": "term.l1-05.higher-order-derivative",
+      "text": "高阶导数",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L1-05-ex1",
+      "mode": "insert",
+      "title": "算例 2.5 · 阻尼振荡的二阶导数",
+      "source_id": "src.course-text-ed1-vol02",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>设 <span class=\"tex\">\\(f(x)=e^{-x}\\sin x\\)</span>，求 <span class=\"tex\">\\(f'(x)\\)</span>、<span class=\"tex\">\\(f''(x)\\)</span>，并算 <span class=\"tex\">\\(f''(0)\\)</span>。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p>乘积法则：<span class=\"tex\">\\(f'=e^{-x}(\\cos x-\\sin x)\\)</span>。再求一次：</p>\n<div class=\"core tex\">\\[ f''=e^{-x}\\left[(-\\cos x+\\sin x)-(\\cos x-\\sin x)\\right]=-2e^{-x}\\cos x. \\]</div>\n<p>所以 <span class=\"tex\">\\(f''(0)=-2\\)</span>。</p>\n<p><b>差商核对：</b><span class=\"tex\">\\(f'(0)=1\\)</span>；<span class=\"tex\">\\(f'(0.01)=e^{-0.01}(\\cos0.01-\\sin0.01)\\approx0.99005(0.99995-0.0099998)\\approx0.98010\\)</span>。差商 <span class=\"tex\">\\((0.98010-1)/0.01=-1.990\\)</span>，与 <span class=\"tex\">\\(-2\\)</span> 相差约 <span class=\"tex\">\\(0.5\\%\\)</span>，误差随 <span class=\"tex\">\\(h\\)</span> 线性缩小。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\(e^{-x}\\)</span> 的指数必须无量纲，所以这里的 <span class=\"tex\">\\(x\\)</span> 是纯数；物理里应写成 <span class=\"tex\">\\(e^{-t/\\tau}\\sin\\omega t\\)</span>，<span class=\"tex\">\\(\\tau\\)</span> 的单位是 s，<span class=\"tex\">\\(\\omega\\)</span> 的单位是 <span class=\"tex\">\\(\\mathrm{s^{-1}}\\)</span>，指数与相位都无量纲。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>合理性：</b><span class=\"tex\">\\(f\\)</span> 在 0 附近像 <span class=\"tex\">\\(x\\)</span>（因 <span class=\"tex\">\\(\\sin x\\approx x\\)</span>），二阶导为负说明曲线向下弯，与 <span class=\"tex\">\\(\\sin x\\)</span> 在 0 处由增转减一致。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "f'(0.01)",
+          "expr": "Math.exp(-0.01)*(Math.cos(0.01)-Math.sin(0.01))",
+          "value": 0.9801,
+          "tol": 0.00001
+        },
+        {
+          "label": "二阶差商",
+          "expr": "(Math.exp(-0.01)*(Math.cos(0.01)-Math.sin(0.01))-1)/0.01",
+          "value": -1.99,
+          "tol": 0.001
+        },
+        {
+          "label": "f''(0)",
+          "expr": "-2*Math.exp(0)*Math.cos(0)",
+          "value": -2,
+          "tol": 1e-12
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

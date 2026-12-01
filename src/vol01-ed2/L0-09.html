@@ -1,0 +1,144 @@
+<section class="lesson"><a class="anch" id="L0-09"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 2 章 · L0-09</span></div>
+  <h1>最高点在对称轴上</h1>
+  <p class="standfirst">球升到 20 m 就往下掉，两秒钟到顶。二次函数的顶点只有一个公式，但真正容易出错的地方不在公式，在“你只有前 1 秒”的时候。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-02 配方、L0-07 平移</span>
+    <span>这一节解决：顶点 · 最值 · 观察窗口 · 对称</span>
+  </div>
+</header>
+
+<p class="lede">还是那个球，初速 20 m/s：<span class="tex">\(h=20t-5t^2\)</span>。它在什么时候最高？</p>
+
+<p>不用公式也能看出来。上升时速度是正的，下落时是负的，重力每秒减掉 10 m/s，所以 <span class="tex">\(20\)</span> 减到 <span class="tex">\(0\)</span> 花了 2 秒。那 2 秒就是到顶的时刻，高度 <span class="tex">\(h(2)=40-20=20\)</span> m。整个过程从 <span class="tex">\(t=0\)</span> 到 <span class="tex">\(t=4\)</span>，顶点正好在中间。</p>
+
+<p>这不是巧合。抛物线关于一条竖直线对称，两个零点 <span class="tex">\(0\)</span> 和 <span class="tex">\(4\)</span> 的中点 <span class="tex">\(2\)</span> 必然落在对称轴上，而对称轴穿过顶点。</p>
+
+<h2>配方只做一件事：把顶点露出来</h2>
+
+<p>对一般的 <span class="tex">\(y=ax^2+bx+c\)</span>，先提出 <span class="tex">\(a\)</span>，再把括号里配成完全平方：</p>
+
+<div class="eq">
+  <span class="tex">\[ y=a\left(x^2+\frac ba x\right)+c=a\left(x+\frac{b}{2a}\right)^2+c-\frac{b^2}{4a}
+     =a\left(x+\frac{b}{2a}\right)^2-\frac{\Delta}{4a}. \]</span>
+</div>
+
+<p>最后那个等号用了 <span class="tex">\(\Delta=b^2-4ac\)</span>，通分后 <span class="tex">\(c-\frac{b^2}{4a}=\frac{4ac-b^2}{4a}=-\frac{\Delta}{4a}\)</span>。</p>
+
+<p>现在结构一眼可见：一个平方项，加上一个常数。平方永远非负，所以</p>
+
+<ul>
+  <li><span class="tex">\(a&gt;0\)</span>：整式 <span class="tex">\(\ge-\frac{\Delta}{4a}\)</span>，最小值在平方项为零时取到，顶点是最低点。</li>
+  <li><span class="tex">\(a&lt;0\)</span>：平方项乘了负数，整式 <span class="tex">\(\le-\frac{\Delta}{4a}\)</span>，顶点是最高点。</li>
+</ul>
+
+<p>顶点坐标一次读出：<span class="tex">\(\left(-\frac{b}{2a},\ -\frac{\Delta}{4a}\right)\)</span>。不需要另外记“最大值公式”和“最小值公式”，那只是同一个式子在两种符号下的说法。</p>
+
+<figure class="lab" id="fig-parab">
+  <div class="lab-head"><span class="fig-no">图 2-06</span><h3>三个系数，一条抛物线，两个读数</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 400" role="img" aria-label="二次函数的顶点与判别式"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-pa"><span class="tex">\(a\)</span> <output id="o-pa">1</output></label><input id="s-pa" type="range" min="-3" max="3" step="0.25" value="1" data-dp="2"></div>
+    <div class="ctrl"><label for="s-pb"><span class="tex">\(b\)</span> <output id="o-pb">-4</output></label><input id="s-pb" type="range" min="-8" max="8" step="0.5" value="-4" data-dp="1"></div>
+    <div class="ctrl"><label for="s-pc"><span class="tex">\(c\)</span> <output id="o-pc">3</output></label><input id="s-pc" type="range" min="-6" max="8" step="0.5" value="3" data-dp="1"></div>
+    <div class="readout" id="par-read">顶点 (2, −1)　Δ = 4，与 x 轴交两点</div>
+  </div>
+  <figcaption class="lab-foot"><p>把 <span class="tex">\(a\)</span> 拖过 0，开口翻转，“顶”从谷底变成山峰，同一个顶点值从最小值变成最大值。把 <span class="tex">\(a\)</span> 调到很大，开口变窄，但顶点位置不动——<span class="tex">\(a\)</span> 只管宽窄和方向。</p></figcaption>
+</figure>
+
+<h2>顶点的横坐标为什么带负号</h2>
+
+<p>配方得到的是 <span class="tex">\(\left(x+\frac{b}{2a}\right)^2\)</span>。要让这个平方为零，得 <span class="tex">\(x=-\frac{b}{2a}\)</span>。负号来自“加号”，不是硬记的规则。</p>
+
+<p>用 <span class="tex">\(y=x^2-4x\)</span> 验一下。这里 <span class="tex">\(b=-4\)</span>，<span class="tex">\(-\frac{b}{2a}=-\frac{-4}{2}=2\)</span>。顶点在 <span class="tex">\(x=2\)</span>，代回去 <span class="tex">\(y=4-8=-4\)</span>。要是漏了负号写成 <span class="tex">\(-2\)</span>，代回去得 <span class="tex">\(4+8=12\)</span>，明显不是谷底——抛物线在 <span class="tex">\(x=\pm2\)</span> 处都等于 <span class="tex">\(12\)</span>，谷底在更低的 <span class="tex">\(-4\)</span>。</p>
+
+<p>这个例子还说明一件事：<b>对称轴是两根的中点</b>。若抛物线与 <span class="tex">\(x\)</span> 轴交于 <span class="tex">\(x_1,x_2\)</span>，则</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac{x_1+x_2}{2}=-\frac{b}{2a}\quad\Longleftrightarrow\quad x_1+x_2=-\frac ba. \]</span>
+</div>
+
+<p>右边正是韦达定理。第 2 课背过的那条“根之和等于 <span class="tex">\(-b/a\)</span>”，在这里露出了几何身份：它是两个零点连线的中点坐标。代数式不是凭空来的，它说的是对称轴在哪儿。</p>
+
+<h2>只有一段时间的时候</h2>
+
+<p>到这里为止都还简单。真正的坑在下一句：<b>如果只观察前 1 秒呢？</b></p>
+
+<p>顶点在 <span class="tex">\(t=2\)</span>，可你的窗口是 <span class="tex">\([0,1]\)</span>。这段时间里球一直在上升，还没到顶。<b>窗口内的最大值在右端点取到</b>，<span class="tex">\(h(1)=15\)</span> m。</p>
+
+<p>反过来，如果只观察最后 1 秒 <span class="tex">\([3,4]\)</span>，球已经在往下掉，最大值在左端点 <span class="tex">\(t=3\)</span> 取到，也是 <span class="tex">\(15\)</span> m。同一个 15 m，一个是因为还没到顶，一个是因为已经过顶。</p>
+
+<figure class="lab" id="fig-window">
+  <div class="lab-head"><span class="fig-no">图 2-07</span><h3>把观察窗口缩一缩，最高点会搬家</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="区间受限时二次函数的最值"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-wm">窗口左端 <span class="tex">\(t_1\)</span> <output id="o-wm">0</output></label><input id="s-wm" type="range" min="0" max="3.5" step="0.25" value="0" data-dp="2"></div>
+    <div class="ctrl"><label for="s-wn">窗口右端 <span class="tex">\(t_2\)</span> <output id="o-wn">4</output></label><input id="s-wn" type="range" min="0.5" max="4" step="0.25" value="4" data-dp="2"></div>
+    <div class="readout" id="win-read">窗口 [0, 4]　顶点在内，最高 20 m（t = 2）</div>
+  </div>
+  <figcaption class="lab-foot"><p>金色竖带是允许的时间段。顶点（红点）落在带子里时，最高就是 20 m；落在带子外面，最高只能到端点，读数会告诉你落在哪一端。</p></figcaption>
+</figure>
+
+<p>判断顺序只有一条：<b>先算顶点，再看顶点在不在窗口里。</b>在，取顶点值；不在，比较两个端点。跳过第一步直接代端点，会漏掉真正的峰；只算顶点不看窗口，会报出一个窗口外的答案。两种错都很常见。</p>
+
+<h2>篱笆问题：同一个结构换了件衣服</h2>
+
+<p>20 米篱笆围矩形，四面都用。设一边 <span class="tex">\(x\)</span>，另一边是 <span class="tex">\(10-x\)</span>（半周长是 10），面积</p>
+
+<div class="eq">
+  <span class="tex">\[ S(x)=x(10-x)=-x^2+10x\quad(\mathrm{m^2},\ 0&lt;x&lt;10). \]</span>
+</div>
+
+<p>顶点 <span class="tex">\(x=-\frac{10}{2\cdot(-1)}=5\)</span>，<span class="tex">\(S_{\max}=25\ \mathrm{m^2}\)</span>。<span class="tex">\(x=4\)</span> 时面积 24，确实小一点。两个端点趋近 0 和 10 时面积趋近 0，所以 25 是全局最大。</p>
+
+<p>这里 <span class="tex">\(x\)</span> 的定义域是开区间 <span class="tex">\((0,10)\)</span>，但顶点 5 在里面，所以最值照样取得到。要是题目改成“靠墙围，只用三面篱笆”，答案会变：设垂直墙的两边为 <span class="tex">\(x\)</span>，平行墙的一边为 <span class="tex">\(20-2x\)</span>，面积 <span class="tex">\(S=20x-2x^2\)</span>，顶点 <span class="tex">\(x=5\)</span>、另一边 10，面积 50 m²。结构没变，参数变了。</p>
+
+<div class="wrong">
+  <span class="tag">顶点公式漏负号</span>
+  <p>写成 <span class="tex">\(\frac{b}{2a}\)</span>。</p>
+  <p>拿 <span class="tex">\(y=x^2-4x\)</span> 验：正确顶点在 <span class="tex">\(x=2\)</span>，漏负号会算出 <span class="tex">\(-2\)</span>。代回去函数值比谷底高 16，一眼就知道错了。检验永远比记忆可靠。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">判别式当成“有没有极值”</span>
+  <p>说“<span class="tex">\(\Delta&lt;0\)</span> 所以没有最大值”。</p>
+  <p>判别式只管抛物线与 <span class="tex">\(x\)</span> 轴碰不碰，跟极值无关。二次函数在全体实数上永远有极值，顶点就在那儿，哪怕整条曲线悬在轴上方。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 <span class="tex">\(y=x^2-4x+7\)</span> 的顶点、对称轴、最小值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>配方：<span class="tex">\(y=(x-2)^2+3\)</span>。顶点 <span class="tex">\((2,3)\)</span>，对称轴 <span class="tex">\(x=2\)</span>，开口向上，最小值 3。</p>
+    <p>验：<span class="tex">\(x=2\)</span> 时 <span class="tex">\(4-8+7=3\)</span>；<span class="tex">\(x=1\)</span> 与 <span class="tex">\(x=3\)</span> 都得 4，关于 <span class="tex">\(x=2\)</span> 对称，对。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">应用</span><span><span class="tex">\(h(t)=20t-5t^2\)</span>，若只允许 <span class="tex">\(t\in[0,1]\)</span>，最高点多高？若 <span class="tex">\(t\in[3,4]\)</span> 呢？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>顶点 <span class="tex">\(t=2\)</span>。<span class="tex">\([0,1]\)</span> 上顶点在右侧，函数单调增，最大在 <span class="tex">\(t=1\)</span>：<span class="tex">\(h=15\)</span> m。</p>
+    <p><span class="tex">\([3,4]\)</span> 上顶点在左侧，函数单调减，最大在 <span class="tex">\(t=3\)</span>：<span class="tex">\(60-45=15\)</span> m。</p>
+    <p>都是 15 m，但一个还没到顶、一个已经过顶。数值巧合，原因不同。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">构造</span><span>写一个在 <span class="tex">\([0,2]\)</span> 上最大值在 <span class="tex">\(x=2\)</span> 取到的二次函数，再写一个最大值在 <span class="tex">\(x=0\)</span> 取到的。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>开口向上、顶点在区间左侧：<span class="tex">\(y=(x+1)^2\)</span>，在 <span class="tex">\([0,2]\)</span> 上单调增，最大在 <span class="tex">\(x=2\)</span>（值 9）。</p>
+    <p>开口向上、顶点在区间右侧：<span class="tex">\(y=(x-3)^2\)</span>，在 <span class="tex">\([0,2]\)</span> 上单调减，最大在 <span class="tex">\(x=0\)</span>（值 9）。</p>
+    <p>两题的关键都是把顶点挪到窗口外面，方向决定端点。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

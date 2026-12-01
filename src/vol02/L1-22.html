@@ -1,0 +1,134 @@
+<section class="lesson"><a class="anch" id="L1-22"></a>
+<header class="lesson-head">
+  <div class="no">第 22 课 · L1-22</div>
+  <h2><span class="pdf-anchor">PDFL1-22</span>积分号下求导与含参积分</h2>
+  <div class="lm"><span>章 3 · 多元微积分</span><span>建议 <b>3</b> 学时</span><span>前置：<b>L1-16 反常积分、L1-17 偏导数、L1-18 链式法则</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>很多函数不是用公式给出的，而是用积分定义的：<span class="tex">\(F(t)=\int_a^b f(x,t)\,\mathrm dx\)</span>。概率里的误差函数、物理里的响应函数都是这个样子。<b>第一个问题：这样的 <span class="tex">\(F(t)\)</span> 连续吗、可导吗？</b>若 <span class="tex">\(f\)</span> 对 <span class="tex">\((x,t)\)</span> 联合连续，答案是肯定的，证明要用一致连续性，而不是“看起来显然”。<b>第二个问题：能不能把求导搬到积分号里面？</b>在一定条件下可以，条件是 <span class="tex">\(f_t\)</span> 也连续；这一步的证明用中值定理加一致连续。<b>第三个问题：上下限也依赖 <span class="tex">\(t\)</span> 时怎么办？</b>这时会多出一个边界项，漏掉就错。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="含参积分" data-en="Integral with a Parameter">
+<summary>含参积分 <span class="en">Integral with a Parameter</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>积分里除了积分变量 <span class="tex">\(x\)</span>，还含一个“外部参数” <span class="tex">\(t\)</span>；对每个固定的 <span class="tex">\(t\)</span> 积出一个数，于是积分定义了一个关于 <span class="tex">\(t\)</span> 的函数。</p>
+<p><b>严谨定义：</b><span class="tex">\(F(t)=\int_a^b f(x,t)\,\mathrm dx\)</span>，<span class="tex">\(t\in[c,d]\)</span>。若 <span class="tex">\(f\)</span> 在矩形 <span class="tex">\([a,b]\times[c,d]\)</span> 上连续，则 <span class="tex">\(F\)</span> 在 <span class="tex">\([c,d]\)</span> 上连续。</p>
+<p><b>常见误解：</b>把 <span class="tex">\(t\)</span> 也当积分变量。积分时 <span class="tex">\(t\)</span> 是常数，积分变量只有 <span class="tex">\(x\)</span>。</p>
+<p class="tdef">一句话定义：用积分造出来的函数。</p>
+</div>
+</details>
+
+<details class="term" data-term="积分号下求导" data-en="Differentiation under the Integral Sign">
+<summary>积分号下求导 <span class="en">Differentiation under the Integral Sign</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>先对参数求偏导，再把偏导放进积分号里积；在满足条件时，这与“先积分再求导”结果相同。</p>
+<p><b>严谨定义：</b>若 <span class="tex">\(f\)</span> 与 <span class="tex">\(f_t\)</span> 在矩形上连续，则 <span class="tex">\(F'(t)=\int_a^b f_t(x,t)\,\mathrm dx\)</span>。上下限依赖 <span class="tex">\(t\)</span> 时要加边界项 <span class="tex">\(f(t,t)\)</span> 或 <span class="tex">\(-f(t,t)\)</span>。</p>
+<p><b>常见误解：</b>不检查条件就交换。无穷区间或 <span class="tex">\(f_t\)</span> 不连续时，交换可能给出完全错误的结果（见本课反例）。</p>
+<p class="tdef">一句话定义：在条件下，求导与积分可交换次序。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：连续性——用一致连续，不用“显然”。</b>
+<p>设 <span class="tex">\(f(x,t)\)</span> 在闭矩形 <span class="tex">\(R=[a,b]\times[c,d]\)</span> 上连续。闭矩形是有界闭集，连续函数在其上<b>一致连续</b>（L1-02 的定理从一元推广到多元，证明用有限覆盖）。于是对任意 <span class="tex">\(\varepsilon&gt;0\)</span>，存在 <span class="tex">\(\delta&gt;0\)</span>，只要 <span class="tex">\(|t-t_0|&lt;\delta\)</span>，就有 <span class="tex">\(|f(x,t)-f(x,t_0)|&lt;\varepsilon/(b-a)\)</span> 对<u>所有</u> <span class="tex">\(x\)</span> 同时成立。于是</p>
+<div class="core tex">\[ |F(t)-F(t_0)|\le\int_a^b|f(x,t)-f(x,t_0)|\,\mathrm dx&lt;\frac{\varepsilon}{b-a}(b-a)=\varepsilon. \]</div>
+<p>这正是 <span class="tex">\(\varepsilon\)</span>-<span class="tex">\(\delta\)</span> 语言：<span class="tex">\(\delta\)</span> 与 <span class="tex">\(x\)</span> 无关（一致），所以能把误差<b>一致地</b>压到 <span class="tex">\(\varepsilon/(b-a)\)</span>，再积分。若只逐点连续，<span class="tex">\(\delta\)</span> 会随 <span class="tex">\(x\)</span> 变，积分后就控制不住。</p>
+<div class="core eq tex" id="eq-2-3-22" data-eq="PARAMFUNC" data-cond="f 在闭矩形上连续">\[ F(t)=\int_a^b f(x,t)\,\mathrm dx\ \text{连续}. \]<span class="eqno">(2.3.22)</span></div>
+<p><b>为什么这条重要：</b>它保证了“参数取极限”与“积分”可以交换：<span class="tex">\(\lim_{t\to t_0}F(t)=\int_a^b\lim_{t\to t_0}f(x,t)\,\mathrm dx\)</span>。以后遇到含参积分求极限，先想这条。</p>
+</div>
+
+<div class="step"><b>第二步：积分号下求导——中值定理 + 一致连续。</b>
+<p>仍设 <span class="tex">\(f\)</span> 与 <span class="tex">\(f_t\)</span> 在 <span class="tex">\(R\)</span> 上连续。<b>先</b>算差商：</p>
+<div class="core tex">\[ \frac{F(t+h)-F(t)}{h}=\int_a^b\frac{f(x,t+h)-f(x,t)}{h}\,\mathrm dx=\int_a^b f_t(x,t+\theta_x h)\,\mathrm dx, \]</div>
+<p>最后一步对每个固定的 <span class="tex">\(x\)</span> 用一元中值定理（L1-06），<span class="tex">\(\theta_x\in(0,1)\)</span>。<b>注意 <span class="tex">\(\theta_x\)</span> 可能依赖 <span class="tex">\(x\)</span></b>，不能把它当成同一个数提到积分外——这是本步最容易出错的地方。</p>
+<p>再与目标 <span class="tex">\(\int_a^b f_t(x,t)\mathrm dx\)</span> 相减：</p>
+<div class="core tex">\[ \left|\frac{F(t+h)-F(t)}{h}-\int_a^b f_t(x,t)\mathrm dx\right|\le\int_a^b\left|f_t(x,t+\theta_xh)-f_t(x,t)\right|\mathrm dx. \]</div>
+<p>由 <span class="tex">\(f_t\)</span> 在 <span class="tex">\(R\)</span> 上一致连续，当 <span class="tex">\(h\to0\)</span> 时右边一致趋于 0。于是</p>
+<div class="core eq tex" id="eq-2-3-23" data-eq="PARAMDER" data-cond="f 与 f_t 在闭矩形上连续">\[ F'(t)=\int_a^b f_t(x,t)\,\mathrm dx. \]<span class="eqno">(2.3.23)</span></div>
+<p><b>为什么这一步合法：</b>两个关键点——中值定理把差商写成 <span class="tex">\(f_t\)</span> 的积分；一致连续保证无论 <span class="tex">\(\theta_x\)</span> 怎么依赖 <span class="tex">\(x\)</span>，<span class="tex">\(f_t\)</span> 的振幅都能被统一压小。缺任何一条，交换都可能失败。</p>
+</div>
+
+<div class="step"><b>第三步：上下限依赖参数时的边界项。</b>
+<p>若 <span class="tex">\(F(t)=\int_{a(t)}^{b(t)}f(x,t)\,\mathrm dx\)</span>，则求导时不仅被积函数要变，两个端点也在动。把 <span class="tex">\(F(t)\)</span> 看成 <span class="tex">\(G(b(t),a(t),t)\)</span>，用链式法则（L1-18）：</p>
+<div class="core eq tex" id="eq-2-3-24" data-eq="LEIBNIZ" data-cond="f, f_t 连续，a、b 可导">\[ F'(t)=\int_{a(t)}^{b(t)}f_t(x,t)\,\mathrm dx+f(b(t),t)\,b'(t)-f(a(t),t)\,a'(t). \]<span class="eqno">(2.3.24)</span></div>
+<p><b>几何直观：</b><span class="tex">\(F(t)\)</span> 是一块“会变形、端点也在移动”的区域下的面积。变化来自三部分：曲线本身升降（第一项）、右端点多扫出的一条（第二项）、左端点多扫出的一条（第三项，取负号）。</p>
+<p><b>为什么合法：</b>它就是微积分基本定理（L1-12）加链式法则：<span class="tex">\(\frac{\mathrm d}{\mathrm dt}\int_{a}^{b}f\mathrm dx=f(b)b'-f(a)a'\)</span>，再加上参数引起的 <span class="tex">\(\int f_t\)</span>。三项缺一不可；只写第一项是常见错误。</p>
+</div>
+
+<div class="step"><b>第四步：反例——条件不满足时交换会出错。</b>
+<p>考虑 <span class="tex">\(F(t)=\int_0^\infty\frac{\sin(tx)}{x}\,\mathrm dx\)</span>。对 <span class="tex">\(t&gt;0\)</span>，这个积分收敛且等于 <span class="tex">\(\pi/2\)</span>（狄利克雷积分，L1-16 提过同类条件收敛现象）；而 <span class="tex">\(F(0)=\int_0^\infty0\,\mathrm dx=0\)</span>。所以 <span class="tex">\(F\)</span> 在 <span class="tex">\(t=0\)</span> 处不连续，尽管对每个 <span class="tex">\(t&gt;0\)</span> 它都是常数。</p>
+<p>若贸然在积分号下求导：<span class="tex">\(F'(t)=\int_0^\infty\cos(tx)\,\mathrm dx\)</span>，这个积分对任何 <span class="tex">\(t\)</span> 都不收敛。公式给出的“导数”根本不存在，而真实的 <span class="tex">\(F'(t)=0\)</span>（<span class="tex">\(t&gt;0\)</span> 时为常数）。<b>错在哪里：</b>积分区间无穷，<span class="tex">\(f_t=\cos(tx)\)</span> 不被可积的控制函数压住（不满足“控制收敛”条件），所以一致连续的论证失效。</p>
+<p><b>这个反例说明：</b>“积分号下求导”不是恒等式，而是有条件的定理；条件里最容易被忽略的是<b>无穷区间的一致收敛/控制</b>。遇到无穷区间，先找控制函数（如 <span class="tex">\(|f_t|\le g\)</span> 且 <span class="tex">\(\int g&lt;\infty\)</span>），再交换。</p>
+</div>
+
+<div class="step"><b>第五步：一个可算的标准例。</b>
+<p>取 <span class="tex">\(F(t)=\int_0^\infty e^{-x}\cos(tx)\,\mathrm dx\)</span>（<span class="tex">\(t\)</span> 无量纲）。先算原积分：两次分部（L1-14）得</p>
+<div class="core tex">\[ F(t)=\frac{1}{1+t^2}\qquad(t\in\mathbb R). \]</div>
+<p><b>核对：</b><span class="tex">\(t=0\)</span> 时 <span class="tex">\(\int_0^\infty e^{-x}\mathrm dx=1\)</span>，公式给 1；<span class="tex">\(t=1\)</span> 时公式给 <span class="tex">\(1/2=0.5\)</span>，与直接计算 <span class="tex">\(\int_0^\infty e^{-x}\cos x\,\mathrm dx=1/2\)</span> 一致。</p>
+<p><b>用积分号下求导：</b><span class="tex">\(F'(t)=\int_0^\infty -x e^{-x}\sin(tx)\,\mathrm dx\)</span>，而 <span class="tex">\(\frac{\mathrm d}{\mathrm dt}\frac{1}{1+t^2}=-\frac{2t}{(1+t^2)^2}\)</span>。取 <span class="tex">\(t=1\)</span> 得 <span class="tex">\(-1/2\)</span>，即 <span class="tex">\(\int_0^\infty x e^{-x}\sin x\,\mathrm dx=1/2\)</span>。<b>控制函数：</b><span class="tex">\(|{-x}e^{-x}\sin(tx)|\le xe^{-x}\)</span>，而 <span class="tex">\(\int_0^\infty xe^{-x}\mathrm dx=1&lt;\infty\)</span>，条件满足，交换合法。</p>
+<p><b>为什么这个例子能成立：</b>它满足“被积函数与参数偏导都被可积函数控制”的条件；上一步的反例正缺这一点。两个例子并排看，条件的必要性就清楚了。</p>
+</div>
+
+<div class="key">含参积分 <span class="tex">\(F(t)=\int_a^b f(x,t)\mathrm dx\)</span>：<span class="tex">\(f\)</span> 连续 <span class="tex">\(\Rightarrow F\)</span> 连续；<span class="tex">\(f,f_t\)</span> 连续 <span class="tex">\(\Rightarrow F'(t)=\int f_t\mathrm dx\)</span>；上下限依赖 <span class="tex">\(t\)</span> 时加边界项 <span class="tex">\(f(b)b'-f(a)a'\)</span>；无穷区间需控制收敛，否则交换失效（<span class="tex">\(\int\sin(tx)/x\)</span> 是反例）。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 2.22 · 用积分号下求导算一个积分</div>
+<p>求 <span class="tex">\(I=\int_0^\infty x e^{-x}\sin x\,\mathrm dx\)</span>。</p>
+<p><b>造含参积分：</b>令 <span class="tex">\(F(t)=\int_0^\infty e^{-x}\cos(tx)\,\mathrm dx\)</span>，已知 <span class="tex">\(F(t)=1/(1+t^2)\)</span>。则 <span class="tex">\(F'(t)=-\int_0^\infty xe^{-x}\sin(tx)\,\mathrm dx\)</span>，故 <span class="tex">\(I=-F'(1)\)</span>。</p>
+<div class="core tex">\[ F'(t)=-\frac{2t}{(1+t^2)^2},\qquad I=-F'(1)=\frac{2}{4}=0.5. \]</div>
+<p><b>代数字核对：</b><span class="tex">\(F'(1)=-2/4=-0.5\)</span>，取负得 <span class="tex">\(0.5\)</span>。<b>直接验算：</b><span class="tex">\(\int_0^\infty xe^{-x}\sin x\,\mathrm dx=\left[-\frac{e^{-x}(x\sin x+x\cos x+\cos x)}{2}\right]_0^\infty\)</span>；<span class="tex">\(x\to\infty\)</span> 时指数压过多项式，边界值为 0；<span class="tex">\(x=0\)</span> 处为 <span class="tex">\(-1/2\)</span>，相减得 <span class="tex">\(1/2\)</span>，一致。</p>
+<p><b>合理性：</b>被积函数 <span class="tex">\(xe^{-x}\sin x\)</span> 在 <span class="tex">\(x=1\)</span> 附近取正峰约 0.31，随后振荡衰减；正负面积相抵后剩 0.5，量级合理。<b>特例：</b><span class="tex">\(t=0\)</span> 时 <span class="tex">\(F'(0)=0\)</span>，即 <span class="tex">\(\int xe^{-x}\sin(0)\,\mathrm dx=0\)</span>，自洽。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(x,t\)</span> 无量纲；若 <span class="tex">\(x\)</span> 以 s 计，则 <span class="tex">\(e^{-x}\)</span> 的指数需无量纲，<span class="tex">\(t\)</span> 的单位应为 s⁻¹，此时 <span class="tex">\(F(t)\)</span> 单位为 s，<span class="tex">\(I\)</span> 单位为 s。<b>适用条件：</b>交换求导的合法性由控制函数 <span class="tex">\(xe^{-x}\)</span> 保证（其积分有限）。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>不验证条件就交换。</b>表现：对 <span class="tex">\(\int_0^\infty\sin(tx)/x\,\mathrm dx\)</span> 直接求导。纠正：先找控制函数；找不到就不能交换。</li>
+<li><b>把 <span class="tex">\(f_t\)</span> 写成全导数。</b>表现：写 <span class="tex">\(\mathrm d/\mathrm dt\)</span> 代替 <span class="tex">\(\partial/\partial t\)</span>。纠正：积分时 <span class="tex">\(x\)</span> 是独立变量，只能对 <span class="tex">\(t\)</span> 求偏导。</li>
+<li><b>上下限依赖 <span class="tex">\(t\)</span> 时漏边界项。</b>表现：<span class="tex">\(F(t)=\int_0^t f(x,t)\mathrm dx\)</span> 只写 <span class="tex">\(\int_0^tf_t\mathrm dx\)</span>。纠正：还要加 <span class="tex">\(f(t,t)\)</span>（因为 <span class="tex">\(b'=1\)</span>）。</li>
+<li><b>把中值定理的 <span class="tex">\(\theta_x\)</span> 提到积分外。</b>表现：写 <span class="tex">\(f_t(x,t+\theta h)\)</span> 中的 <span class="tex">\(\theta\)</span> 与 <span class="tex">\(x\)</span> 无关。纠正：<span class="tex">\(\theta_x\)</span> 可能随 <span class="tex">\(x\)</span> 变，必须留在积分号内并用一致连续处理。</li>
+<li><b>把“连续”当“可导”。</b>表现：由 <span class="tex">\(F\)</span> 连续就断言 <span class="tex">\(F'\)</span> 存在。纠正：连续性只需 <span class="tex">\(f\)</span> 连续；可导需要 <span class="tex">\(f_t\)</span> 连续。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>设 <span class="tex">\(F(t)=\int_0^1e^{tx}\,\mathrm dx\)</span>，求 <span class="tex">\(F'(0)\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>直接积分：</b><span class="tex">\(F(t)=\frac{e^t-1}{t}\)</span>（<span class="tex">\(t\ne0\)</span>），<span class="tex">\(F(0)=1\)</span>。</p>
+<p><b>积分号下求导：</b><span class="tex">\(F'(t)=\int_0^1xe^{tx}\,\mathrm dx\)</span>，在 <span class="tex">\(t=0\)</span> 处为 <span class="tex">\(\int_0^1x\,\mathrm dx=1/2\)</span>。</p>
+<p><b>核对：</b>把 <span class="tex">\(F(t)\)</span> 在 0 附近展开，<span class="tex">\(e^t-1=t+t^2/2+t^3/6+\cdots\)</span>，除以 <span class="tex">\(t\)</span> 得 <span class="tex">\(1+t/2+t^2/6+\cdots\)</span>，一次项系数 <span class="tex">\(1/2\)</span>，与 <span class="tex">\(F'(0)\)</span> 一致。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>设 <span class="tex">\(F(t)=\int_0^t e^{-x^2}\,\mathrm dx\)</span>，求 <span class="tex">\(F'(t)\)</span>；若写成 <span class="tex">\(F(t)=\int_0^t e^{-t^2}\,\mathrm dx\)</span>，结果是否相同？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>第一式：</b>上限依赖 <span class="tex">\(t\)</span>，被积函数不含 <span class="tex">\(t\)</span>，由基本定理 <span class="tex">\(F'(t)=e^{-t^2}\)</span>。</p>
+<p><b>第二式：</b>被积函数是常数（对 <span class="tex">\(x\)</span> 而言），<span class="tex">\(F(t)=t e^{-t^2}\)</span>，求导得 <span class="tex">\(e^{-t^2}-2t^2e^{-t^2}=(1-2t^2)e^{-t^2}\)</span>，完全不同。</p>
+<p><b>说明：</b>两式的差别在于 <span class="tex">\(t\)</span> 出现在被积函数里还是只出现在上限。前者用基本定理，后者要用莱布尼茨公式（含 <span class="tex">\(f_t\)</span> 项）。<b>写题时务必看清 <span class="tex">\(t\)</span> 的位置。</b></p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>对 <span class="tex">\(F(t)=\int_0^\infty\frac{\sin(tx)}{x}\,\mathrm dx\)</span>，能否用积分号下求导？为什么？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>不能。</b>形式求导给出 <span class="tex">\(\int_0^\infty\cos(tx)\,\mathrm dx\)</span>，它对任何 <span class="tex">\(t\)</span> 都不收敛（被积函数不趋于 0，振荡项的积分无极限）。</p>
+<p><b>真实情况：</b>对 <span class="tex">\(t&gt;0\)</span>，<span class="tex">\(F(t)=\pi/2\)</span> 为常数，故 <span class="tex">\(F'(t)=0\)</span>；在 <span class="tex">\(t=0\)</span> 处 <span class="tex">\(F(0)=0\)</span>，函数不连续。</p>
+<p><b>原因：</b>区间无穷，且 <span class="tex">\(f_t=\cos(tx)\)</span> 没有可积的控制函数（<span class="tex">\(|\cos(tx)|\le1\)</span> 但常数 1 在 <span class="tex">\([0,\infty)\)</span> 上不可积）。条件不满足，交换失效。<b>正确做法：</b>先证明 <span class="tex">\(F(t)\)</span> 的表达式（用狄利克雷积分），再在 <span class="tex">\(t&gt;0\)</span> 内直接求导；<span class="tex">\(t=0\)</span> 单独讨论。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b><span class="tex">\(F(t)=\int_a^b f(x,t)\mathrm dx\)</span>；<span class="tex">\(f\)</span> 连续 <span class="tex">\(\Rightarrow F\)</span> 连续；<span class="tex">\(f,f_t\)</span> 连续 <span class="tex">\(\Rightarrow F'=\int f_t\mathrm dx\)</span>。</p>
+<p><b>核心公式：</b>莱布尼茨 <span class="tex">\(F'=\int_a^bf_t\mathrm dx+f(b)b'-f(a)a'\)</span>；控制收敛是无穷区间交换的前提。</p>
+<p><b>一句话直觉：</b>参数动一点，面积变三块：曲线升降、右端多扫、左端少扫。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L1-21">← L1-21 曲面积分、通量与散度</a><a class="next" href="#L1-23">L1-23 分离变量与三类解 →</a></nav>
+</section>

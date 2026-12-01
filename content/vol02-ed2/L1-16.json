@@ -1,0 +1,80 @@
+{
+  "id": "L1-16",
+  "title": "反常积分与 Γ 函数",
+  "chapter": "第 2 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol2/L1-16.html",
+  "source_anchor": "L1-16",
+  "page_anchors": [
+    "L1-16-a01",
+    "L1-16-a02"
+  ],
+  "marks": [
+    {
+      "anchor": "L1-16-a01",
+      "term_id": "term.l1-16.improper-integral",
+      "text": "反常积分",
+      "nth": 0
+    },
+    {
+      "anchor": "L1-16-a02",
+      "term_id": "term.l1-16.gamma-function",
+      "text": "Γ 函数",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L1-16-ex1",
+      "mode": "insert",
+      "title": "算例 2.16 · 收敛得有多慢",
+      "source_id": "src.course-text-ed1-vol02",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>验证 <span class=\"tex\">\\(\\int_1^\\infty x^{-3/2}\\,\\mathrm dx\\)</span> 收敛，并求其值；再估计截断到 <span class=\"tex\">\\(R=100\\)</span> 时的误差。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<div class=\"core tex\">\\[ \\int_1^R x^{-3/2}\\,\\mathrm dx=\\left[\\frac{x^{-1/2}}{-1/2}\\right]_1^R=2\\left(1-R^{-1/2}\\right)\\ \\longrightarrow\\ 2. \\]</div>\n<p><b>代数字核对：</b><span class=\"tex\">\\(R=100\\)</span> 时 <span class=\"tex\">\\(2(1-0.1)=1.8\\)</span>，误差 <span class=\"tex\">\\(0.2=2R^{-1/2}\\)</span>；<span class=\"tex\">\\(R=10^4\\)</span> 时 <span class=\"tex\">\\(2(1-0.01)=1.98\\)</span>，误差 <span class=\"tex\">\\(0.02\\)</span>。<b>误差估计是“上界”而不是“近似值”：</b>对任意 <span class=\"tex\">\\(R&gt;1\\)</span>，有 <span class=\"tex\">\\(0&lt;2-\\int_1^Rx^{-3/2}\\mathrm dx=2R^{-1/2}\\)</span>，即误差不超过 <span class=\"tex\">\\(2R^{-1/2}\\)</span>；这个界在 <span class=\"tex\">\\(R\\to\\infty\\)</span> 时趋于 0，所以收敛。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\(x\\)</span> 无量纲时积分无量纲；若 <span class=\"tex\">\\(x\\)</span> 以 m 计，<span class=\"tex\">\\(x^{-3/2}\\mathrm dx\\)</span> 的单位是 <span class=\"tex\">\\(\\mathrm m^{-3/2}\\cdot\\mathrm m=\\mathrm m^{-1/2}\\)</span>，结果 <span class=\"tex\">\\(2\\,\\mathrm m^{-1/2}\\)</span>。<b>适用条件：</b><span class=\"tex\">\\(p=3/2&gt;1\\)</span>，且积分从 1 开始；若从 0 开始，<span class=\"tex\">\\(\\int_0^1x^{-3/2}\\mathrm dx\\)</span> 发散（0 端 <span class=\"tex\">\\(p&gt;1\\)</span>），不能写同一个数。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>合理性：</b>被积函数 <span class=\"tex\">\\(x^{-3/2}\\)</span> 在 <span class=\"tex\">\\([1,\\infty)\\)</span> 上从 1 单调降到 0，尾巴面积有限，与 <span class=\"tex\">\\(p=3/2&gt;1\\)</span> 的判据一致。<b>对照：</b><span class=\"tex\">\\(\\int_1^\\infty x^{-1}\\mathrm dx\\)</span> 的截断值为 <span class=\"tex\">\\(\\ln R\\)</span>，<span class=\"tex\">\\(R=100\\)</span> 时 4.605，仍在增长，不收敛。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "截断 R=100",
+          "expr": "2*(1-100**-0.5)",
+          "value": 1.8,
+          "tol": 1e-9
+        },
+        {
+          "label": "尾部界 R=100",
+          "expr": "2*100**-0.5",
+          "value": 0.2,
+          "tol": 1e-9
+        },
+        {
+          "label": "截断 R=1e4",
+          "expr": "2*(1-1e4**-0.5)",
+          "value": 1.98,
+          "tol": 1e-9
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

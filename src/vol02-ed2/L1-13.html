@@ -1,0 +1,187 @@
+<section class="lesson"><a class="anch" id="L1-13"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 2 章 · L1-13</span></div>
+  <h1>换元积分法</h1>
+  <p class="standfirst">积分表只覆盖少数形状，遇到的却多是复合函数。链式法则在求导时把两个因子乘在一起，积分时若能把这两个因子重新认出来，复合函数就退回表内。这一节做这件事，并说清两处最容易翻车的地方：定积分换元要换限，开方要管符号。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-04 链式法则、L1-11 不定积分</span>
+    <span>这一节解决：反向链式 · 凑微分 · 换限 · 三角换元 · 换元的边界</span>
+  </div>
+</header>
+
+<p class="lede"><span class="tex">\(\displaystyle\int 2x\cos(x^2)\,\mathrm dx\)</span> 在 L1-11 的表里查不到——表里只有 <span class="tex">\(\cos u\)</span>，没有 <span class="tex">\(\cos(x^2)\)</span>。可是这个积分并不难，因为 <span class="tex">\(2x\)</span> 恰好是 <span class="tex">\(x^2\)</span> 的导数。有人已经替我们把内层导数乘好了。</p>
+
+<h2>把链式法则倒过来</h2>
+
+<p>设 <span class="tex">\(F'(u)=f(u)\)</span>，而 <span class="tex">\(u=g(x)\)</span>。对 <span class="tex">\(F(g(x))\)</span> 用链式法则：</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac{\mathrm d}{\mathrm dx}F(g(x))=F'(g(x))\,g'(x)=f(g(x))\,g'(x). \]</span>
+</div>
+
+<p>右边正是“外层函数乘内层导数”这个形状。它说明 <span class="tex">\(F(g(x))\)</span> 就是 <span class="tex">\(f(g(x))g'(x)\)</span> 的一个原函数，于是</p>
+
+<div class="eq">
+  <span class="tex">\[ \int f(g(x))\,g'(x)\,\mathrm dx=F(g(x))+C=\int f(u)\,\mathrm du,\qquad u=g(x). \]</span>
+</div>
+
+<p>形式上这就是把 <span class="tex">\(u=g(x)\)</span> 代进去、把 <span class="tex">\(\mathrm du=g'(x)\mathrm dx\)</span> 代进去。但它的依据不是“可以这样写”，而是上面那行求导：等式右边对 <span class="tex">\(x\)</span> 求导，确实回到左边的被积函数。所有换元都该用这一步自查。</p>
+
+<p>几何上，复合像两级传动。内层 <span class="tex">\(g\)</span> 把 <span class="tex">\(x\)</span> 轴上的位置搬到 <span class="tex">\(u\)</span> 轴，<span class="tex">\(g'(x)\)</span> 是这一点的传动比：<span class="tex">\(x\)</span> 走一小步 <span class="tex">\(\mathrm dx\)</span>，<span class="tex">\(u\)</span> 就走 <span class="tex">\(g'(x)\mathrm dx\)</span>。外层 <span class="tex">\(f\)</span> 只认 <span class="tex">\(u\)</span> 轴上的高度。积分不变，是因为“高度 × 宽度”在两边逐条相同——宽度的变化被 <span class="tex">\(g'\)</span> 精确记账。</p>
+
+<figure class="lab" id="fig-gear">
+  <div class="lab-head"><span class="fig-no">图 2-13</span><h3>内层把宽度按 <span class="tex">\(g'\)</span> 拉长</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="x 轴经 x 平方映射到 u 轴，宽度被拉长"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-gx">位置 <span class="tex">\(x\)</span> <output id="o-gx">0.80</output></label><input id="s-gx" type="range" min="0.2" max="1.9" step="0.02" value="0.8" data-dp="2"></div>
+    <div class="readout" id="gear-read">x = 0.80　g′ = 2x = 1.60　dx = 0.10 → du ≈ 0.170</div>
+  </div>
+  <figcaption class="lab-foot"><p>上面是 <span class="tex">\(u\)</span> 轴，下面是 <span class="tex">\(x\)</span> 轴，灰线把 <span class="tex">\(x\)</span> 映到 <span class="tex">\(u=x^2\)</span>。等距的 <span class="tex">\(x\)</span> 刻度在 <span class="tex">\(u\)</span> 轴上被越拉越开：靠近 2 的地方，同样的 <span class="tex">\(\Delta x\)</span> 换来的 <span class="tex">\(\Delta u\)</span> 大得多。金色短杠是当前位置的一小段 <span class="tex">\(\mathrm dx\)</span> 与它的像 <span class="tex">\(\mathrm du\)</span>，比值就是传动比 <span class="tex">\(2x\)</span>。积分换元换的正是这个宽度账本。</p></figcaption>
+</figure>
+
+<h2>凑微分：认出“外层 × 内层导数”</h2>
+
+<p>实际操作不必先写出 <span class="tex">\(g\)</span>，只要从被积式里认出“某个式子的导数”。看两个标准例。</p>
+
+<p><span class="tex">\(\displaystyle\int 2x\cos(x^2)\,\mathrm dx\)</span>：见到 <span class="tex">\(x^2\)</span> 就想它的导数 <span class="tex">\(2x\)</span>，正好在。取 <span class="tex">\(u=x^2\)</span>，<span class="tex">\(\mathrm du=2x\,\mathrm dx\)</span>，积分变成 <span class="tex">\(\int\cos u\,\mathrm du=\sin u+C=\sin(x^2)+C\)</span>。求导核对：<span class="tex">\(\cos(x^2)\cdot2x\)</span>，通过。</p>
+
+<p><span class="tex">\(\displaystyle\int\frac{\mathrm dx}{x\ln x}\)</span>：见到 <span class="tex">\(\ln x\)</span> 就想 <span class="tex">\(1/x\)</span>，也正好在。取 <span class="tex">\(u=\ln x\)</span>，<span class="tex">\(\mathrm du=\mathrm dx/x\)</span>，积分变成 <span class="tex">\(\int\frac{\mathrm du}{u}=\ln|u|+C=\ln|\ln x|+C\)</span>。求导核对：<span class="tex">\(\frac{1}{\ln x}\cdot\frac1x\)</span>，通过。</p>
+
+<p>反过来，<span class="tex">\(\int\cos(x^2)\,\mathrm dx\)</span> 就凑不出来：缺了 <span class="tex">\(2x\)</span> 这个因子，硬把 <span class="tex">\(u=x^2\)</span> 代进去会多出一个 <span class="tex">\(1/(2x)\)</span>，而 <span class="tex">\(x\)</span> 还在，换元没换干净。这个积分确实没有初等原函数，不是技巧不够。</p>
+
+<h2>定积分换元必须换限</h2>
+
+<p>把上面那条等式两边从 <span class="tex">\(a\)</span> 积到 <span class="tex">\(b\)</span>。左边用原函数 <span class="tex">\(F(g(x))\)</span> 代值，得 <span class="tex">\(F(g(b))-F(g(a))\)</span>；右边按 <span class="tex">\(u\)</span> 积，端点就是 <span class="tex">\(g(a)\)</span> 与 <span class="tex">\(g(b)\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \int_a^b f(g(x))\,g'(x)\,\mathrm dx=\int_{g(a)}^{g(b)}f(u)\,\mathrm du. \]</span>
+</div>
+
+<p>两个要点。第一，换限之后<b>不必回代</b>：右边算完就是答案，因为端点已经跟着变量换过了。若不换限而回代，也可以，但两条路不能混着走一半。</p>
+
+<p>第二，新下限永远是 <span class="tex">\(g(a)\)</span>，新上限永远是 <span class="tex">\(g(b)\)</span>，<b>不按数值大小重排</b>。若 <span class="tex">\(g\)</span> 递减，<span class="tex">\(g(a)&gt;g(b)\)</span>，上限比下限小，看起来别扭，但 <span class="tex">\(\mathrm du\)</span> 会自带一个负号，两边的负号正好抵消。手动再补一个负号，就错了两次。</p>
+
+<p>还有一个容易忽略的情形：若 <span class="tex">\(g(a)=g(b)\)</span>（内层先升后降），右边上下限相同、积分是 0，左边也确实为 0，正负面积相抵。公式照样成立，不必特殊处理。</p>
+
+<figure class="lab" id="fig-area2">
+  <div class="lab-head"><span class="fig-no">图 2-14</span><h3>换完变量，面积一分不少</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="换元前后两块面积相等"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-bx">上限 <span class="tex">\(b\)</span> <output id="o-bx">1.50</output></label><input id="s-bx" type="range" min="0.2" max="2" step="0.02" value="1.5" data-dp="2"></div>
+    <div class="readout" id="area2-read">b = 1.50　左 4.2439　右 4.2439</div>
+  </div>
+  <figcaption class="lab-foot"><p>左图是 <span class="tex">\(x e^{x^2}\)</span> 在 <span class="tex">\([0,b]\)</span> 下的面积，右图是换元后 <span class="tex">\(\frac12e^u\)</span> 在 <span class="tex">\([0,b^2]\)</span> 下的面积。横轴、纵轴、形状全都变了，两块面积却始终相等——读数里两个数永远一样。这就是换限的含义：端点跟着变量走（<span class="tex">\(0\to0\)</span>、<span class="tex">\(b\to b^2\)</span>），宽度账由 <span class="tex">\(\mathrm du\)</span> 补齐。</p></figcaption>
+</figure>
+
+<h2>三角换元与开方符号</h2>
+
+<p>遇到 <span class="tex">\(\sqrt{a^2-x^2}\)</span> 这类“平方差开根”，用 <span class="tex">\(x=a\sin\theta\)</span> 把根号消掉，靠的是 <span class="tex">\(1-\sin^2\theta=\cos^2\theta\)</span>。代价是必须写明 <span class="tex">\(\theta\)</span> 的范围。取 <span class="tex">\(\theta\in[-\pi/2,\pi/2]\)</span>，在这个区间上 <span class="tex">\(\cos\theta\ge0\)</span>，所以</p>
+
+<div class="eq">
+  <span class="tex">\[ \sqrt{a^2-x^2}=a\sqrt{1-\sin^2\theta}=a|\cos\theta|=a\cos\theta. \]</span>
+</div>
+
+<p>那个绝对值不能丢。若把 <span class="tex">\(\theta\)</span> 取在 <span class="tex">\([\pi/2,3\pi/2]\)</span>，<span class="tex">\(\cos\theta\le0\)</span>，开方后就必须写 <span class="tex">\(-a\cos\theta\)</span>。两种取法都对，只要范围与符号配套；错的是不写范围就写 <span class="tex">\(\cos\theta\)</span>。</p>
+
+<p>算 <span class="tex">\(\int_0^a\sqrt{a^2-x^2}\,\mathrm dx\)</span>：端点 <span class="tex">\(x=0\to\theta=0\)</span>，<span class="tex">\(x=a\to\theta=\pi/2\)</span>，<span class="tex">\(\mathrm dx=a\cos\theta\,\mathrm d\theta\)</span>，于是</p>
+
+<div class="eq">
+  <span class="tex">\[ \int_0^a\sqrt{a^2-x^2}\,\mathrm dx=a^2\int_0^{\pi/2}\cos^2\theta\,\mathrm d\theta=a^2\cdot\frac\pi4=\frac{\pi a^2}{4}. \]</span>
+</div>
+
+<p>结果一眼可验：<span class="tex">\(y=\sqrt{a^2-x^2}\)</span> 是圆的上半支，<span class="tex">\(x\)</span> 从 0 扫到 <span class="tex">\(a\)</span> 正好是四分之一圆，面积 <span class="tex">\(\pi a^2/4\)</span>。<span class="tex">\(a=1\)</span> 时是 0.7854；用中点法切四条粗算得 0.7960，差 1.3%，合理。</p>
+
+<figure class="lab" id="fig-circ">
+  <div class="lab-head"><span class="fig-no">图 2-15</span><h3>四分之一圆：换元之后一眼可验</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="四分之一圆与三角换元"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-rr">半径 <span class="tex">\(a\)</span> <output id="o-rr">1.20</output></label><input id="s-rr" type="range" min="0.6" max="1.8" step="0.02" value="1.2" data-dp="2"></div>
+    <div class="readout" id="circ-read">a = 1.20　面积 πa²/4 = 1.1310</div>
+  </div>
+  <figcaption class="lab-foot"><p>阴影是 <span class="tex">\(\int_0^a\sqrt{a^2-x^2}\,\mathrm dx\)</span>，也就是四分之一圆。拖 <span class="tex">\(a\)</span>，圆的半径和阴影一起变，读数始终是 <span class="tex">\(\pi a^2/4\)</span>。积分算出的结果与几何面积完全一致，这不是巧合：三角换元 <span class="tex">\(x=a\sin\theta\)</span> 把这一段圆弧重新参数化成 <span class="tex">\(\theta\)</span> 从 0 到 <span class="tex">\(\pi/2\)</span>，被积函数随之变成 <span class="tex">\(a^2\cos^2\theta\)</span>。</p></figcaption>
+</figure>
+
+<h2>换元的边界</h2>
+
+<p>公式要求被积式整体是 <span class="tex">\(f(g(x))g'(x)\)</span>。三种情形不满足，硬套就出错。</p>
+
+<p><b>缺内层导数。</b><span class="tex">\(\int\cos(x^2)\,\mathrm dx\)</span> 没有 <span class="tex">\(2x\)</span>，换元换不干净，原函数也不是初等函数。此时正确的回答是“积不出来”，而不是造一个 <span class="tex">\(\sin(x^2)\)</span>。</p>
+
+<p><b>内层不单调。</b>用 <span class="tex">\(u=x^2\)</span> 处理 <span class="tex">\(\int_{-1}^{1}x^2\,\mathrm dx\)</span>，同一个 <span class="tex">\(u\)</span> 对应 <span class="tex">\(x=\pm\sqrt u\)</span> 两支，不能混。要么拆成 <span class="tex">\([-1,0]\)</span> 与 <span class="tex">\([0,1]\)</span> 分别换元，要么直接用基本定理。</p>
+
+<p><b>换完还残留旧变量。</b>换元之后式子里若还有 <span class="tex">\(x\)</span>，说明 <span class="tex">\(\mathrm dx\)</span> 没换干净，或者 <span class="tex">\(g'\)</span> 没配平。这时候回头检查，不要继续往下算。</p>
+
+<p>这三条不是技巧不足，而是公式的前提。前提不满足时该做的是拆区间、配方、或者改用数值方法，而不是把公式硬压上去。</p>
+
+<h2>算例：换元后换限</h2>
+
+<p>求 <span class="tex">\(\displaystyle\int_0^2xe^{x^2}\,\mathrm dx\)</span>。取 <span class="tex">\(u=x^2\)</span>，<span class="tex">\(\mathrm du=2x\,\mathrm dx\)</span>，即 <span class="tex">\(x\,\mathrm dx=\mathrm du/2\)</span>。端点跟着换：<span class="tex">\(x=0\to u=0\)</span>，<span class="tex">\(x=2\to u=4\)</span>。</p>
+
+<div class="eq">
+  <span class="tex">\[ \int_0^2xe^{x^2}\,\mathrm dx=\frac12\int_0^4e^u\,\mathrm du=\frac12(e^4-1)=\frac{54.59815-1}{2}=26.7991. \]</span>
+</div>
+
+<p>回代复核：原函数是 <span class="tex">\(e^{x^2}/2\)</span>，代 2 与 0 得 <span class="tex">\((e^4-1)/2\)</span>，一致。合理性：被积函数从 0 单调增到 <span class="tex">\(2e^4\approx109.196\)</span>，平均值 <span class="tex">\(26.7991/2=13.3996\)</span>，落在两端之间且偏下，符合“凸增、面积多来自右端”的直觉。</p>
+
+<p>若忘了换限、把 <span class="tex">\(u\)</span> 的上限仍写成 2，会得 <span class="tex">\((e^2-1)/2\approx3.1945\)</span>，只有正确值的 11.9%。这个数看着不算离谱，所以错得特别隐蔽——必须靠换限这一步拦住。</p>
+
+<div class="wrong">
+  <span class="tag">漏掉内层导数</span>
+  <p>把 <span class="tex">\(\int\cos(x^2)\,\mathrm dx\)</span> 写成 <span class="tex">\(\sin(x^2)+C\)</span>。</p>
+  <p>求导一验：<span class="tex">\(\sin(x^2)\)</span> 的导数是 <span class="tex">\(2x\cos(x^2)\)</span>，多出 <span class="tex">\(2x\)</span>。被积式里没有这个因子，所以它不是原函数。这个积分没有初等表达式，只能写成特殊函数或数值算。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">定积分换元不换限</span>
+  <p><span class="tex">\(\int_0^2xe^{x^2}\mathrm dx\)</span> 换成 <span class="tex">\(u=x^2\)</span> 后，仍代 <span class="tex">\(u=0\)</span> 和 <span class="tex">\(u=2\)</span>。</p>
+  <p>端点必须映成 <span class="tex">\(0^2=0\)</span>、<span class="tex">\(2^2=4\)</span>。不换限得 3.1945，真值 26.7991，差八倍多。换元时把“旧端点、新端点”写在草稿上，比记口诀可靠。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">换限后按大小排序</span>
+  <p><span class="tex">\(u=1-x\)</span> 把 <span class="tex">\([0,1]\)</span> 映成 <span class="tex">\([0,1]\)</span> 倒过来，于是把新上下限写成 <span class="tex">\(0\)</span> 到 <span class="tex">\(1\)</span>。</p>
+  <p>新下限是 <span class="tex">\(g(0)=1\)</span>，新上限是 <span class="tex">\(g(1)=0\)</span>，应写 <span class="tex">\(\int_1^0\)</span>。上下限表示方向，不表示大小；写成 <span class="tex">\(\int_0^1\)</span> 会差一个负号。<span class="tex">\(\mathrm du=-\mathrm dx\)</span> 已经把这个负号记在账上了。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">三角换元不写范围</span>
+  <p>写 <span class="tex">\(\sqrt{a^2-x^2}=a\sin\theta\)</span>，或者写 <span class="tex">\(=a\cos\theta\)</span> 而不说明 <span class="tex">\(\theta\)</span> 在哪儿。</p>
+  <p><span class="tex">\(x=a\sin\theta\)</span> 才有 <span class="tex">\(a^2-x^2=a^2\cos^2\theta\)</span>，不是 <span class="tex">\(a^2\sin^2\theta\)</span>。而且 <span class="tex">\(\sqrt{\cos^2\theta}=|\cos\theta|\)</span>，正负由范围决定。不写 <span class="tex">\(\theta\in[-\pi/2,\pi/2]\)</span>，符号就没有依据。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 <span class="tex">\(\displaystyle\int(2x+1)^5\,\mathrm dx\)</span>。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取 <span class="tex">\(u=2x+1\)</span>，<span class="tex">\(\mathrm du=2\,\mathrm dx\)</span>：<span class="tex">\(\int u^5\frac{\mathrm du}{2}=\frac{u^6}{12}+C=\frac{(2x+1)^6}{12}+C\)</span>。</p>
+    <p>核对：求导得 <span class="tex">\(\frac{6(2x+1)^5\cdot2}{12}=(2x+1)^5\)</span>，通过。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 <span class="tex">\(\displaystyle\int_e^{e^2}\frac{\mathrm dx}{x\ln x}\)</span>。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取 <span class="tex">\(u=\ln x\)</span>，<span class="tex">\(\mathrm du=\mathrm dx/x\)</span>；端点 <span class="tex">\(x=e\to u=1\)</span>，<span class="tex">\(x=e^2\to u=2\)</span>。</p>
+    <p><span class="tex">\(\int_1^2\frac{\mathrm du}{u}=\ln2-\ln1=\ln2\approx0.6931\)</span>。</p>
+    <p>核对：原函数 <span class="tex">\(\ln|\ln x|\)</span> 在 <span class="tex">\(e^2\)</span> 处为 <span class="tex">\(\ln2\)</span>，在 <span class="tex">\(e\)</span> 处为 0，差 <span class="tex">\(\ln2\)</span>。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>用 <span class="tex">\(u=x^2\)</span> 直接算 <span class="tex">\(\int_{-1}^{1}x^2\,\mathrm dx\)</span> 会得到什么？错在哪里？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>若写 <span class="tex">\(\frac12\int_1^1\sqrt u\,\mathrm du=0\)</span>，错两处：被积式缺 <span class="tex">\(2x\)</span> 因子，不是“外层 × 内层导数”；且 <span class="tex">\(u=x^2\)</span> 在 <span class="tex">\([-1,1]\)</span> 上不单调，<span class="tex">\(x=\pm\sqrt u\)</span> 两支被混在一起，端点还都变成 1。</p>
+    <p>正确做法是拆成 <span class="tex">\([-1,0]\)</span> 与 <span class="tex">\([0,1]\)</span> 分别换元，或直接用基本定理得 <span class="tex">\(\frac{x^3}{3}\Big|_{-1}^{1}=\frac23\approx0.6667\)</span>。</p>
+    <p>换元不是换字母，是换一个可逆的参数化。区间上不单调，就必须分段。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

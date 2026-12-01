@@ -1,0 +1,110 @@
+{
+  "id": "L0-06",
+  "title": "两条直线什么时候不相交",
+  "chapter": "第 1 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/sample/L0-06.html",
+  "source_anchor": "L0-06",
+  "page_anchors": [
+    "L0-06-a01",
+    "L0-06-a02",
+    "L0-06-a03"
+  ],
+  "marks": [
+    {
+      "anchor": "L0-06-a01",
+      "term_id": "term.L0-06.determinant",
+      "text": "行列式",
+      "nth": 0
+    },
+    {
+      "anchor": "L0-06-a02",
+      "term_id": "term.L0-06.cramer",
+      "text": "克拉默法则",
+      "nth": 0
+    },
+    {
+      "anchor": "L0-06-a03",
+      "term_id": "term.L0-06.linear-system",
+      "text": "线性方程组",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L0-06-ex1",
+      "mode": "insert",
+      "title": "算例 1.6 · 两种原料的单价",
+      "source_id": "src.course-text-ed1",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。线性方程组见 Strang《Introduction to Linear Algebra》第 2 章；Cramer 法则见 5.3 节；3x+2y=38 等为教学取值。",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>方程组 <span class=\"tex\">\\(3x+2y=38\\)</span>、<span class=\"tex\">\\(x+4y=36\\)</span>，单价单位：元/kg（系数 3、2、1、4 的单位为 kg）。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p><span class=\"tex\">\\(D=3\\cdot4-1\\cdot2=12-2=10\\ne0\\)</span>，唯一解。</p>\n<p><span class=\"tex\">\\(D_x=38\\cdot4-36\\cdot2=152-72=80\\)</span>，<span class=\"tex\">\\(x=80/10=8\\)</span> 元/kg。</p>\n<p><span class=\"tex\">\\(D_y=3\\cdot36-1\\cdot38=108-38=70\\)</span>，<span class=\"tex\">\\(y=70/10=7\\)</span> 元/kg。</p>\n<p>检验：<span class=\"tex\">\\(3(8)+2(7)=24+14=38\\)</span>；<span class=\"tex\">\\(8+4(7)=8+28=36\\)</span>。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b>方程左边“元/kg × kg = 元”，右边是元，同量纲；<span class=\"tex\">\\(x,y\\)</span> 的单位是元/kg，<span class=\"tex\">\\(D_x,D_y\\)</span> 的单位是“元·(kg 系数)”，相除后剩元/kg，正确。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>合理性：</b>甲 8 元/kg、乙 7 元/kg，二者接近；若算出负数（如 <span class=\"tex\">\\(x=-2\\)</span>），说明方程或数据有误，因为单价不能为负。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "D",
+          "expr": "3*4-1*2",
+          "value": 10,
+          "tol": 1e-9
+        },
+        {
+          "label": "Dx",
+          "expr": "38*4-36*2",
+          "value": 80,
+          "tol": 1e-9
+        },
+        {
+          "label": "x",
+          "expr": "(38*4-36*2)/(3*4-1*2)",
+          "value": 8,
+          "tol": 1e-9
+        },
+        {
+          "label": "Dy",
+          "expr": "3*36-1*38",
+          "value": 70,
+          "tol": 1e-9
+        },
+        {
+          "label": "y",
+          "expr": "(3*36-1*38)/(3*4-1*2)",
+          "value": 7,
+          "tol": 1e-9
+        },
+        {
+          "label": "代回 1",
+          "expr": "3*8+2*7",
+          "value": 38,
+          "tol": 1e-9
+        },
+        {
+          "label": "代回 2",
+          "expr": "8+4*7",
+          "value": 36,
+          "tol": 1e-9
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

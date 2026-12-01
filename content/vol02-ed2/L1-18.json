@@ -1,0 +1,74 @@
+{
+  "id": "L1-18",
+  "title": "全微分与链式法则",
+  "chapter": "第 3 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol2/L1-18.html",
+  "source_anchor": "L1-18",
+  "page_anchors": [
+    "L1-18-a01",
+    "L1-18-a02"
+  ],
+  "marks": [
+    {
+      "anchor": "L1-18-a01",
+      "term_id": "term.l1-18.total-differential",
+      "text": "全微分",
+      "nth": 0
+    },
+    {
+      "anchor": "L1-18-a02",
+      "term_id": "term.l1-18.total-derivative",
+      "text": "全导数",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L1-18-ex1",
+      "mode": "insert",
+      "title": "算例 2.18 · 复合函数的全导数",
+      "source_id": "src.course-text-ed1-vol02",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>设 <span class=\"tex\">\\(z=x^2y+y^2\\)</span>，<span class=\"tex\">\\(x=t^2\\)</span>、<span class=\"tex\">\\(y=\\sin t\\)</span>（各量无量纲），求 <span class=\"tex\">\\(t=1\\)</span> 处的 <span class=\"tex\">\\(\\mathrm dz/\\mathrm dt\\)</span>。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p><b>链式：</b><span class=\"tex\">\\(f_x=2xy\\)</span>、<span class=\"tex\">\\(f_y=x^2+2y\\)</span>；<span class=\"tex\">\\(\\mathrm dx/\\mathrm dt=2t\\)</span>、<span class=\"tex\">\\(\\mathrm dy/\\mathrm dt=\\cos t\\)</span>。故</p>\n<div class=\"core tex\">\\[ \\frac{\\mathrm dz}{\\mathrm dt}=2xy\\cdot2t+(x^2+2y)\\cos t. \\]</div>\n<p><b>代数字：</b><span class=\"tex\">\\(t=1\\)</span> 时 <span class=\"tex\">\\(x=1\\)</span>、<span class=\"tex\">\\(y=\\sin1=0.8415\\)</span>、<span class=\"tex\">\\(\\cos1=0.5403\\)</span>，第一项 <span class=\"tex\">\\(2\\cdot1\\cdot0.8415\\cdot2=3.366\\)</span>，第二项 <span class=\"tex\">\\((1+1.683)\\cdot0.5403=1.450\\)</span>，和 <span class=\"tex\">\\(4.816\\)</span>。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b>本算例各量无量纲。<b>若 <span class=\"tex\">\\(t\\)</span> 以 s 计：</b><span class=\"tex\">\\(x=t^2\\)</span> 的单位是 <span class=\"tex\">\\(\\mathrm{s^2}\\)</span>，<span class=\"tex\">\\(z\\)</span> 的单位变为 <span class=\"tex\">\\(\\mathrm{s^4}\\)</span> 等，必须逐项核对，不能把不同量纲的量直接相加。<b>适用条件：</b><span class=\"tex\">\\(f\\)</span> 可微、<span class=\"tex\">\\(x,y\\)</span> 可导；多项式与三角函数都满足。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>直接代入核对：</b><span class=\"tex\">\\(z=t^4\\sin t+\\sin^2t\\)</span>，<span class=\"tex\">\\(\\mathrm dz/\\mathrm dt=4t^3\\sin t+t^4\\cos t+2\\sin t\\cos t\\)</span>；代 <span class=\"tex\">\\(t=1\\)</span> 得 <span class=\"tex\">\\(3.366+0.540+0.909=4.815\\)</span>，与链式结果差 <span class=\"tex\">\\(0.001\\)</span>（四舍五入误差），一致。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "链式结果",
+          "expr": "4*Math.sin(1)+(1+2*Math.sin(1))*Math.cos(1)",
+          "value": 4.8155,
+          "tol": 0.001
+        },
+        {
+          "label": "直接代入",
+          "expr": "4*Math.sin(1)+Math.cos(1)+2*Math.sin(1)*Math.cos(1)",
+          "value": 4.8155,
+          "tol": 0.001
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

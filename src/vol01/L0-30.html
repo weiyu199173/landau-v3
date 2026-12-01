@@ -1,0 +1,169 @@
+<section class="lesson"><a class="anch" id="L0-30"></a>
+<header class="lesson-head">
+  <div class="no">第 30 课 · L0-30</div>
+  <h2><span class="pdf-anchor">PDFL0-30</span>量纲分析与数量级估算</h2>
+  <div class="lm"><span>章 5 · 能量、振动与波</span><span>建议 <b>2</b> 学时</span><span>前置：<b>L0-25 能量、L0-27 圆周运动、L0-29 波</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>前面 29 节课都在“给定公式、代入数字”。可真实的研究常常相反：公式还没推出来，或者忘了，或者题目给的参数太多、根本不知从哪下手。这时有两种几乎不需要推导的检查工具。第一种是<b>量纲</b>：等号两边的单位必须一致，否则一定错；有时甚至能凭单位“猜出”公式的形状。第二种是<b>数量级估算</b>：把复杂问题里的次要因素粗暴地扔掉，只保留主导项，先算出“大概是多少”，再判断这个结果是否荒谬。这两种工具的共同点是：它们不能保证你答对，但能极快地排除大量错误。<b>核心问题是：单位能告诉我们多少信息？在没有精确公式时，怎样用几个已知量拼出一个可信的估计？</b>这一节也是第 1 卷的收口：把“算得对”升级为“知道自己在算什么”。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="量纲" data-en="Dimension">
+<summary>量纲 <span class="en">Dimension</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>一个物理量“由哪几种基本东西拼成”的骨架，比如速度是“长度 / 时间”。</p>
+<p><b>严谨定义：</b>物理量对基本量的幂次组合，记作 <span class="tex">\([Q]\)</span>。SI 中力学基本量纲为长度 <span class="tex">\(\mathrm L\)</span>、质量 <span class="tex">\(\mathrm M\)</span>、时间 <span class="tex">\(\mathrm T\)</span>；例如 <span class="tex">\([v]=\mathrm L\mathrm T^{-1}\)</span>、<span class="tex">\([F]=\mathrm M\mathrm L\mathrm T^{-2}\)</span>。</p>
+<p><b>常见误解：</b>把“量纲”与“单位”当成同一个东西。量纲是抽象的幂次结构，单位是具体刻度（m、cm、kg）；同一量纲可以有不同单位，换算时用单位，检查结构时用量纲。</p>
+<p class="tdef">一句话定义：物理量由基本量纲组成的幂次表达式。</p>
+</div>
+</details>
+
+<details class="term" data-term="量纲一致性" data-en="Dimensional Consistency">
+<summary>量纲一致性 <span class="en">Dimensional Consistency</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>不能把“米”和“秒”相加；等式两边必须“同种东西”。</p>
+<p><b>严谨定义：</b>物理方程中各项（相加项、等号两边）必须具有相同量纲。三角函数、指数、对数的自变量必须无量纲。</p>
+<p><b>常见误解：</b>以为“量纲一致就一定正确”。量纲一致只是必要条件，不是充分条件；一个错误公式乘上无量纲系数仍然量纲一致。</p>
+<p class="tdef">一句话定义：方程各项与两边量纲必须相同。</p>
+</div>
+</details>
+
+<details class="term" data-term="数量级估算" data-en="Order-of-Magnitude Estimate">
+<summary>数量级估算 <span class="en">Order-of-Magnitude Estimate</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>先算个“大概”，只求十倍数以内不错，不追求精确。</p>
+<p><b>严谨定义：</b>保留主导项、忽略次要项，用已知量拼出结果，并明确写出所忽略的因素及其可能影响。结果通常只保留 1 位有效数字。</p>
+<p><b>常见误解：</b>以为“估算就是瞎猜”。好的估算有清楚的物理依据、每一步都能说明“为什么这一项可以扔”，并且会给出误差范围或“可能偏大/偏小”的判断。</p>
+<p class="tdef">一句话定义：抓住主导项、放弃精度、求出可信数量级的方法。</p>
+</div>
+</details>
+
+<details class="term" data-term="无量纲常数" data-en="Dimensionless Constant">
+<summary>无量纲常数 <span class="en">Dimensionless Constant</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>纯数字，没有单位，比如 <span class="tex">\(2\pi\)</span>、<span class="tex">\(1/2\)</span>。</p>
+<p><b>严谨定义：</b>量纲为 1 的常数。量纲分析无法确定它们的值，只能确定公式的幂次结构；这些常数要靠实验、几何或更深的推理来定。</p>
+<p><b>常见误解：</b>以为量纲分析能推出“<span class="tex">\(E=\tfrac12mv^2\)</span> 中的 <span class="tex">\(1/2\)</span>”。它只能推出 <span class="tex">\(E\propto mv^2\)</span>，前面的系数必须另外确定。</p>
+<p class="tdef">一句话定义：量纲为 1、无法由量纲分析定值的数字因子。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：写出量纲，做“单位体检”。</b>
+<p>SI 力学三个基本量纲：<span class="tex">\(\mathrm L\)</span>（长度）、<span class="tex">\(\mathrm M\)</span>（质量）、<span class="tex">\(\mathrm T\)</span>（时间）。常用量的量纲：</p>
+<div class="core eq tex" id="eq-1-5-24" data-eq="DIMTABLE" data-cond="SI 力学基本量纲：L、M、T">\[ [v]=\mathrm L\mathrm T^{-1},\quad [a]=\mathrm L\mathrm T^{-2},\quad [F]=\mathrm M\mathrm L\mathrm T^{-2},\quad [E]=\mathrm M\mathrm L^2\mathrm T^{-2},\quad [p]=\mathrm M\mathrm L\mathrm T^{-1} \]<span class="eqno">(1.5.24)</span></div>
+<p>检查一个式子，比如 <a class="eqref" href="#eq-1-4-15">式 (1.4.15)</a> 给出的 <span class="tex">\(v^2=2ax\)</span>：左边 <span class="tex">\(\mathrm L^2\mathrm T^{-2}\)</span>，右边 <span class="tex">\(\mathrm L\mathrm T^{-2}\cdot\mathrm L=\mathrm L^2\mathrm T^{-2}\)</span>，一致。</p>
+<p><b>为什么这么走：</b>量纲来自“物理量是基本量的乘积”这一结构。加法的前提是“同类”，所以方程两边、相加各项必须同量纲。这是最便宜的自检：不需求解，只看单位。</p>
+<p><b>常见陷阱：</b>三角函数、指数、对数的自变量必须无量纲。写 <span class="tex">\(\cos(\omega t)\)</span> 可以（<span class="tex">\(\omega t\)</span> 是弧度），写 <span class="tex">\(\cos t\)</span> 就错（<span class="tex">\(t\)</span> 有秒的量纲）。同理 <span class="tex">\(e^{kx}\)</span> 要求 <span class="tex">\(kx\)</span> 无量纲。</p>
+</div>
+
+<div class="step"><b>第二步：用量纲“猜”公式的结构。</b>
+<p>例：单摆周期 <span class="tex">\(T\)</span> 可能依赖摆长 <span class="tex">\(L\)</span>、重力加速度 <span class="tex">\(g\)</span>、质量 <span class="tex">\(m\)</span>。设</p>
+<div class="core tex">\[ T=C\,L^{a}g^{b}m^{c}. \]</div>
+<p>量纲方程：<span class="tex">\(\mathrm T^1=\mathrm L^{a}(\mathrm L\mathrm T^{-2})^{b}\mathrm M^{c}\)</span>，即 <span class="tex">\(\mathrm L^{a+b}\mathrm T^{-2b}\mathrm M^{c}\)</span>。比较指数：</p>
+<div class="core tex">\[ a+b=0,\qquad -2b=1,\qquad c=0. \]</div>
+<p>解得 <span class="tex">\(b=-1/2\)</span>、<span class="tex">\(a=1/2\)</span>、<span class="tex">\(c=0\)</span>，于是 <span class="tex">\(T=C\sqrt{L/g}\)</span>。与第 28 课的小角度结果对照，<span class="tex">\(C=2\pi\)</span>。</p>
+<p><b>为什么这么走：</b>量纲分析只能定幂次，定不了 <span class="tex">\(C\)</span>。它的价值在于：如果依赖量选对了，结构就被钉死；如果选的依赖量有多余（这里 <span class="tex">\(m\)</span> 就被量纲排除了，因为没有任何量带 <span class="tex">\(\mathrm M\)</span> 可供抵消），会立刻暴露。</p>
+<p><b>重要的“猜不出来”情形：</b>若允许的依赖量不足以凑出目标量纲（例如还依赖振幅角 <span class="tex">\(\theta_0\)</span>，它是无量纲的，量纲分析无法给出它如何进入公式），则量纲分析失效。这正对应“单摆周期在大角度下依赖振幅”这一事实：无量纲参数的作用超出量纲分析能力。</p>
+</div>
+
+<div class="step"><b>第三步：数量级估算的流程。</b>
+<p>以一个具体问题示范：估算“雨滴从 <span class="tex">\(2\,\mathrm{km}\)</span> 高空落到地面，若没有空气阻力，落地速度是多少？”</p>
+<p>取 <span class="tex">\(g\approx10\,\mathrm{m/s^2}\)</span>、<span class="tex">\(h\approx2\times10^3\,\mathrm m\)</span>：</p>
+<div class="core tex">\[ v\approx\sqrt{2gh}\approx\sqrt{2\cdot10\cdot2\times10^3}=\sqrt{4\times10^4}\approx2\times10^2\,\mathrm{m/s}. \]</div>
+<p>即约 200 m/s。这个数值不合常理（比子弹还快、雨滴会砸死人），所以“忽略空气阻力”在这里严重失效。真实雨滴终端速度约 <span class="tex">\(9\,\mathrm{m/s}\)</span>，差距二十多倍。这个估算的价值不是给出正确答案，而是<b>证明某个近似不成立</b>。</p>
+<p><b>为什么这么走（估算的四步）：</b></p>
+<ol>
+<li>把问题化成“主导机制”：这里主导是重力加速。</li>
+<li>只保留能定出量纲的量：<span class="tex">\(g\)</span>、<span class="tex">\(h\)</span>；扔掉雨滴形状、空气黏度。</li>
+<li>算出一个数，只保留 1 位有效数字。</li>
+<li>用常识/其他知识反驳或接受它：200 m/s 与日常经验冲突，说明被扔掉的项（空气阻力）其实是主导项之一。</li>
+</ol>
+<p><b>误差的态度：</b>估算不追求 10% 精度，只求“量级对”。若结果与常识差 10 倍以上，通常意味着漏了主导项，而不是算错了一个系数。</p>
+</div>
+
+<div class="step"><b>第四步：量纲分析在力学里的两个实用结论。</b>
+<p>（1）<b>检查公式：</b>任何力学公式都可以逐项验纲。例如 <span class="tex">\(E_k=\tfrac12mv^2\)</span>：<span class="tex">\(\mathrm M(\mathrm L\mathrm T^{-1})^2=\mathrm M\mathrm L^2\mathrm T^{-2}\)</span>，与能量量纲一致；若误写成 <span class="tex">\(E_k=\tfrac12mv\)</span>，量纲变成 <span class="tex">\(\mathrm M\mathrm L\mathrm T^{-1}\)</span>，立刻露馅。</p>
+<p>（2）<b>判断“这个公式能不能描述那个现象”：</b>例如有人给出“波的频率 <span class="tex">\(f=v/\lambda\)</span>”，量纲为 <span class="tex">\((\mathrm L\mathrm T^{-1})/\mathrm L=\mathrm T^{-1}\)</span>，正确；若写成 <span class="tex">\(f=v\lambda\)</span>，量纲为 <span class="tex">\(\mathrm L^2\mathrm T^{-1}\)</span>，不是频率，必错。</p>
+<p><b>为什么这么走：</b>力学量大多是 <span class="tex">\(\mathrm L,\mathrm M,\mathrm T\)</span> 的幂次组合，幂次结构由定义决定，不随单位制改变（高斯制下电磁量量纲会变，第 6 卷再讲）。所以量纲检查是跨单位制通用的第一道筛子。</p>
+</div>
+
+<div class="step"><b>第五步：一个数不够时，用两个“上界”把可能性收窄。</b>
+<p>好的估算不只给一个孤零零的数，还会说清这个数<b>偏大还是偏小</b>。仍以雨滴为例，下面两个数都只能当上界用，方向必须交代清楚。</p>
+<ul>
+<li>上界之一（绝对上界）：若完全没有空气阻力，<span class="tex">\(v\approx200\,\mathrm{m/s}\)</span>；这是同一高度下落可能达到的最快值，任何真实雨滴都不会超过它。</li>
+<li>上界之二（阻力主导时的保守估计，以 <span class="tex">\(r=0.1\,\mathrm{mm}\)</span> 的微滴为例）：若阻力很快把速度限死，终端速度由“重力 = 阻力”定。用斯托克斯阻力 <span class="tex">\(6\pi\eta rv\)</span>（<span class="tex">\(\eta\approx1.8\times10^{-5}\,\mathrm{Pa\cdot s}\)</span>），平衡时 <span class="tex">\(v=\dfrac{2\rho g r^2}{9\eta}\)</span>（<span class="tex">\(\rho=10^3\,\mathrm{kg/m^3}\)</span> 是水滴密度）。代入：分子 <span class="tex">\(2\cdot10^3\cdot10\cdot(10^{-4})^2=2\times10^{-4}\)</span>，分母 <span class="tex">\(9\cdot1.8\times10^{-5}=1.62\times10^{-4}\)</span>，商 <span class="tex">\(v\approx1.2\,\mathrm{m/s}\)</span>。量纲：<span class="tex">\([\rho g r^2/\eta]=(\mathrm{kg\,m^{-3}})(\mathrm{m\,s^{-2}})(\mathrm{m^2})/(\mathrm{Pa\cdot s})=\mathrm{m\,s^{-1}}\)</span>，正确。<b>适用性检验：</b><span class="tex">\(\mathrm{Re}=\dfrac{\rho_{\text{air}}\,v\,(2r)}{\eta}\approx\dfrac{1.2\cdot1.2\cdot2\times10^{-4}}{1.8\times10^{-5}}\approx16\)</span>，已超出斯托克斯区（<span class="tex">\(\mathrm{Re}\lesssim1\)</span>）。雷诺数偏大意味着实际阻力比线性式更大；阻力更大则平衡速度更低，所以斯托克斯式给出的 1.2 m/s 是<b>偏大估计</b>——这颗微滴的真实终端速度还要低于它。它只能当上界用。</li>
+<li>结论：两个数都是上界，各自对应一种假想极端——“完全无阻力”与“阻力严格按线性律”。对 <span class="tex">\(0.1\,\mathrm{mm}\)</span> 的微滴，真实落速低于 1.2 m/s（约 1 m/s 或更小），自然也远低于 200 m/s。注意 1.2 m/s 只对这一个小尺寸成立：真实的毫米级雨滴落速约数 m/s，会高于 1.2 m/s。它描述的是特定尺寸微滴的一种保守估计，不是对“雨滴”这一整类物体普遍成立的通用值，也不能与 200 m/s 合成一个覆盖所有情形的范围。</li>
+</ul>
+<p><b>为什么这么走：</b>估算的目的不是精确，而是“把可能性收窄”。一个数配上一句“它为什么偏大、偏多少量级”，比一个看似精确的数更诚实，也更有用——它明确告诉你“哪些机制在起作用”。</p>
+<p><b>注意：</b>上面的斯托克斯公式属于第 2 卷之后的流体内容，此处只作为量级示范，不要求掌握推导；关键是看“怎样用已知量拼出一个可比对的数”。</p>
+</div>
+
+<div class="key">量纲一致性是方程的<b>必要条件</b>：各项与两边量纲必须相同，三角/指数/对数的自变量必须无量纲。量纲分析能定幂次结构、定不了无量纲系数。估算抓主导项、只留 1 位有效数字，并用常识检验；若结果与经验差 10 倍以上，多半是漏了主导项。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 1.30 · 三次验纲与一个估算</div>
+<p>（1）判断 <span class="tex">\(s=\tfrac12at^2\)</span> 是否量纲一致。</p>
+<p>（2）判断 <span class="tex">\(T=2\pi\sqrt{L/g}\)</span> 是否量纲一致。</p>
+<p>（3）估算：一个 <span class="tex">\(70\,\mathrm{kg}\)</span> 的人跑 <span class="tex">\(100\,\mathrm m\)</span> 用 <span class="tex">\(12\,\mathrm s\)</span>，平均动能约多少？与“一辆 1.5 t 汽车以 60 km/h 行驶”的动能相比如何？</p>
+<p><b>（1）</b><span class="tex">\([s]=\mathrm L\)</span>；<span class="tex">\([a t^2]=\mathrm L\mathrm T^{-2}\cdot\mathrm T^2=\mathrm L\)</span>，一致。</p>
+<p><b>（2）</b><span class="tex">\([L/g]=\mathrm L/(\mathrm L\mathrm T^{-2})=\mathrm T^2\)</span>，开方得 <span class="tex">\(\mathrm T\)</span>，一致。</p>
+<p><b>（3）</b>人的速率 <span class="tex">\(v=100/12\approx8.3\,\mathrm{m/s}\)</span>，<span class="tex">\(E_k=\tfrac12\cdot70\cdot(8.3)^2\approx\tfrac12\cdot70\cdot69\approx2.4\times10^3\,\mathrm J\)</span>。汽车：<span class="tex">\(60\,\mathrm{km/h}=16.7\,\mathrm{m/s}\)</span>，<span class="tex">\(E_k=\tfrac12\cdot1500\cdot(16.7)^2\approx\tfrac12\cdot1500\cdot279\approx2.1\times10^5\,\mathrm J\)</span>。</p>
+<div class="dim"><b>量纲检查：</b>（1）（2）已验；（3）<span class="tex">\(\mathrm{kg}(\mathrm{m/s})^2=\mathrm{kg\cdot m^2/s^2}=\mathrm J\)</span>，正确。<b>合理性：</b>人跑步动能约 2.4 kJ，汽车约 210 kJ，相差约 90 倍；汽车质量是人 20 多倍、速度约 2 倍，动能比约 <span class="tex">\(21\cdot2^2\approx85\)</span>，与 90 倍吻合。这个对比也解释了“为什么汽车刹车距离远大于人停下的距离”。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>把量纲一致当成“证明正确”。</b>纠正：它只是必要条件；<span class="tex">\(E=2mv^2\)</span> 也量纲一致，但系数错。</li>
+<li><b>三角函数里放有量纲的量。</b>表现：<span class="tex">\(\cos(t)\)</span>、<span class="tex">\(e^{x}\)</span>。纠正：先乘上 <span class="tex">\(\omega\)</span> 或 <span class="tex">\(k\)</span> 使其无量纲，再取函数。</li>
+<li><b>单位换算时把量纲也改了。</b>表现：认为“km/h 与 m/s 量纲不同”。纠正：量纲相同（都是 <span class="tex">\(\mathrm L\mathrm T^{-1}\)</span>），只是单位刻度不同；换算用 3.6。</li>
+<li><b>估算时保留过多位数。</b>表现：估算出“<span class="tex">\(v=203.7\,\mathrm{m/s}\)</span>”。纠正：主导项本身只有 1–2 位精度，结果写 <span class="tex">\(2\times10^2\,\mathrm{m/s}\)</span> 即可，多余位数是假精度。</li>
+<li><b>估算结果与常识冲突时，仍强行解释。</b>纠正：先检查是否漏了主导项（如阻力、摩擦、有限尺寸），不要为了保住公式而编理由。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>判断下列式子量纲是否一致：（a）<span class="tex">\(v^2=2ax\)</span>；（b）<span class="tex">\(F=mv^2/r\)</span>；（c）<span class="tex">\(T=2\pi\sqrt{m/k}\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>逐项写量纲，比较两边。</p>
+<p>（a）<span class="tex">\(\mathrm L^2\mathrm T^{-2}\)</span> = <span class="tex">\(\mathrm L\mathrm T^{-2}\cdot\mathrm L\)</span>，一致。</p>
+<p>（b）<span class="tex">\(\mathrm M\mathrm L\mathrm T^{-2}\)</span> = <span class="tex">\(\mathrm M(\mathrm L\mathrm T^{-1})^2/\mathrm L=\mathrm M\mathrm L\mathrm T^{-2}\)</span>，一致。</p>
+<p>（c）<span class="tex">\([m/k]=\mathrm M/(\mathrm M\mathrm T^{-2})=\mathrm T^2\)</span>，开方为 <span class="tex">\(\mathrm T\)</span>，一致。</p>
+<p>三式都通过体检，但这只说明“没写错单位”，不说明系数正确（如（c）的 <span class="tex">\(2\pi\)</span> 无法由量纲定出）。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>用量纲分析猜测：一个物体在重力场中下落，若只依赖 <span class="tex">\(g\)</span> 与下落高度 <span class="tex">\(h\)</span>，落地速度 <span class="tex">\(v\)</span> 的形式是什么？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>设 <span class="tex">\(v=Cg^a h^b\)</span>，比较量纲。</p>
+<p><span class="tex">\(\mathrm L\mathrm T^{-1}=\mathrm L^{a+b}\mathrm T^{-2a}\)</span>，故 <span class="tex">\(a+b=1\)</span>、<span class="tex">\(-2a=-1\)</span>，得 <span class="tex">\(a=1/2\)</span>、<span class="tex">\(b=1/2\)</span>。</p>
+<p>所以 <span class="tex">\(v=C\sqrt{gh}\)</span>；与第 25 课的 <span class="tex">\(v=\sqrt{2gh}\)</span> 对照，<span class="tex">\(C=\sqrt2\)</span>。</p>
+<p>说明：量纲分析给出结构，系数靠运动学或能量推导。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>为什么量纲分析推不出“单摆大角度时周期依赖振幅”？举一个它失效的例子。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>看“振幅”的量纲。</p>
+<p>振幅角 <span class="tex">\(\theta_0\)</span> 是无量纲数（弧度）。量纲分析只能处理有量纲的量，无法确定无量纲量如何进入公式，所以推不出 <span class="tex">\(T\)</span> 随 <span class="tex">\(\theta_0\)</span> 变化的规律（实际是 <span class="tex">\(T\approx T_0(1+\theta_0^2/16+\cdots)\)</span>，第 28 课已给误差量级）。</p>
+<p>另一个例子：流体阻力 <span class="tex">\(F\)</span> 依赖速度 <span class="tex">\(v\)</span>、尺寸 <span class="tex">\(L\)</span>、密度 <span class="tex">\(\rho\)</span>、黏度 <span class="tex">\(\eta\)</span>，量纲分析只能给出含无量纲组合（雷诺数）的形式，无法确定具体函数。</p>
+<p>结论：量纲分析是筛子，不是推导机器；无量纲参数、无量纲函数必须另行处理。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>量纲是物理量的基本量幂次结构；估算抓主导项、只求量级。</p>
+<p><b>核心公式：</b><span class="tex">\([F]=\mathrm M\mathrm L\mathrm T^{-2}\)</span>、<span class="tex">\([E]=\mathrm M\mathrm L^2\mathrm T^{-2}\)</span>；量纲方程比较指数定幂次；<span class="tex">\(v=\sqrt{2gh}\)</span> 型估算。</p>
+<p><b>一句话直觉：</b>单位对不上一定错；单位对上了不一定对；估算用来发现“这个近似根本不成立”。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L0-29">← L0-29 波：波长、频率、相位与叠加</a><a class="next" href="#glossary">卷末：术语 · 公式 · 自测 →</a><a class="next" href="../vol2/index.html">下一卷：第 2 卷 微积分与常微分方程 →</a></nav>
+</section>

@@ -1,0 +1,131 @@
+<section class="lesson"><a class="anch" id="L1-09"></a>
+<header class="lesson-head">
+  <div class="no">第 9 课 · L1-09</div>
+  <h2><span class="pdf-anchor">PDFL1-09</span>数项级数的收敛</h2>
+  <div class="lm"><span>章 2 · 级数与积分</span><span>建议 <b>3</b> 学时</span><span>前置：<b>L1-01 数列极限</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>L1-07 写 <span class="tex">\(e^x=1+x+x^2/2!+\cdots\)</span> 时，默认“无限多项相加”有意义，但没有定义。现在补上。<b>第一个问题：无限多项相加，凭什么能等于一个有限的数？</b>把 <span class="tex">\(\frac12+\frac14+\frac18+\cdots\)</span> 一直加下去，结果确实是 1；但把 <span class="tex">\(1+\frac12+\frac13+\frac14+\cdots\)</span> 加下去，却会超过任何预设的上界。<b>第二个问题：通项趋于 0，是否就保证级数收敛？</b>调和级数给出否定的答案，这是本课最重要的反例。<b>第三个问题：收敛的级数能不能随意重排、随意拆项？</b>答案取决于它是“绝对收敛”还是“条件收敛”。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="级数" data-en="Series">
+<summary>级数 <span class="en">Series</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把一列数按顺序无限加下去，记作 <span class="tex">\(\sum_{n=1}^\infty a_n\)</span>。</p>
+<p><b>严谨定义：</b>先定义部分和 <span class="tex">\(S_n=a_1+\cdots+a_n\)</span>；若数列 <span class="tex">\(\{S_n\}\)</span> 收敛到 <span class="tex">\(S\)</span>，就说级数收敛，和为 <span class="tex">\(S\)</span>；否则发散。级数不是一个“加完”的结果，而是一个部分和数列的极限。</p>
+<p><b>常见误解：</b>以为“无限加下去”总要停在某个数。调和级数说明它可以无界增长；几何级数说明它也可以收敛。收敛与否必须用定义或判据判断。</p>
+<p class="tdef">一句话定义：部分和数列的极限。</p>
+</div>
+</details>
+
+<details class="term" data-term="绝对收敛" data-en="Absolute Convergence">
+<summary>绝对收敛 <span class="en">Absolute Convergence</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把每一项都换成绝对值以后，级数仍然收敛；这种级数最“结实”，可以随意重排。</p>
+<p><b>严谨定义：</b><span class="tex">\(\sum |a_n|\)</span> 收敛时，称 <span class="tex">\(\sum a_n\)</span> 绝对收敛。绝对收敛必收敛（因为 <span class="tex">\(0\le a_n+|a_n|\le2|a_n|\)</span>，用比较判别）。</p>
+<p><b>常见误解：</b>把“收敛”与“绝对收敛”混为一谈。<span class="tex">\(\sum(-1)^{n+1}/n\)</span> 收敛但不绝对收敛，叫条件收敛。</p>
+<p class="tdef">一句话定义：绝对值级数也收敛。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：收敛的定义就是部分和数列的极限。</b>
+<p>记 <span class="tex">\(S_n=\sum_{k=1}^n a_k\)</span>。若 <span class="tex">\(\lim_{n\to\infty}S_n=S\)</span>（有限），则称级数收敛于 <span class="tex">\(S\)</span>，写作 <span class="tex">\(\sum_{k=1}^\infty a_k=S\)</span>。余项 <span class="tex">\(r_n=S-S_n=\sum_{k=n+1}^\infty a_k\)</span> 衡量“截断误差”。</p>
+<div class="core eq tex" id="eq-2-2-1" data-eq="SERIESDEF" data-cond="部分和数列收敛到有限值">\[ \sum_{k=1}^{\infty}a_k=S\ \Longleftrightarrow\ \lim_{n\to\infty}S_n=S. \]<span class="eqno">(2.2.1)</span></div>
+<p><b>为什么这么走：</b>“无限相加”没有直接的运算规则，唯一严格的入口是“先加有限项，再取极限”。这样每一步都是有限和，符合已学的运算；极限是否存在，则由 L1-01 的定义判断。后面所有判据都只是“判断 <span class="tex">\(S_n\)</span> 是否收敛”的快捷方式。</p>
+</div>
+
+<div class="step"><b>第二步：几何级数——能算出来的标准样本。</b>
+<p>设 <span class="tex">\(|r|&lt;1\)</span>，<span class="tex">\(S_n=a+ar+\cdots+ar^{n-1}=a\dfrac{1-r^n}{1-r}\)</span>。因 <span class="tex">\(r^n\to0\)</span>，得</p>
+<div class="core eq tex" id="eq-2-2-2" data-eq="GEOM" data-cond="|r|&lt;1">\[ \sum_{k=0}^{\infty}ar^k=\frac{a}{1-r}. \]<span class="eqno">(2.2.2)</span></div>
+<p><b>代数字：</b><span class="tex">\(a=1,r=1/2\)</span> 时和为 2（即 <span class="tex">\(1+\frac12+\frac14+\cdots=2\)</span>）；前 10 项和 <span class="tex">\(2(1-2^{-10})=1.998046\)</span>，误差 <span class="tex">\(2^{-10}=9.77\times10^{-4}\)</span>。若 <span class="tex">\(|r|\ge1\)</span>，通项不趋于 0（或恒为 ±a），级数发散。</p>
+<p><b>为什么这么走：</b>几何级数是唯一能写出部分和闭式的级数，因此它充当“标尺”：后面遇到复杂级数，常用比较判别把它压到某个几何级数上。记住它的收敛条件是 <span class="tex">\(|r|&lt;1\)</span>，不是 <span class="tex">\(r&lt;1\)</span>。</p>
+</div>
+
+<div class="step"><b>第三步：调和级数——通项趋于 0 却发散。</b>
+<p>把部分和按 <span class="tex">\(2\)</span> 的幂分段：</p>
+<div class="core tex">\[ S_{2^k}=1+\frac12+\left(\frac13+\frac14\right)+\left(\frac15+\cdots+\frac18\right)+\cdots+\left(\frac1{2^{k-1}+1}+\cdots+\frac1{2^k}\right). \]</div>
+<p>每一组（从第二组起）都有 <span class="tex">\(2^{j-1}\)</span> 项，每项不小于该组最后一项 <span class="tex">\(1/2^j\)</span>，故每组之和至少 <span class="tex">\(\frac12\)</span>。于是 <span class="tex">\(S_{2^k}\ge1+\frac k2\to\infty\)</span>，级数发散。</p>
+<div class="core eq tex" id="eq-2-2-3" data-eq="v2-HARMONIC" data-cond="p=1；发散的临界情形">\[ \sum_{n=1}^{\infty}\frac1n=+\infty. \]<span class="eqno">(2.2.3)</span></div>
+<p><b>为什么这么走：</b>这个证明没有估计误差，而是给出一个随 <span class="tex">\(k\)</span> 线性增长的下界。它同时说明“通项趋于 0”只是收敛的必要条件，不是充分条件；判断收敛必须看部分和增长得多快。</p>
+</div>
+
+<div class="step"><b>第四步：三个常用判据及其边界。</b>
+<p><b>比较判别：</b>若 <span class="tex">\(0\le a_n\le b_n\)</span> 且 <span class="tex">\(\sum b_n\)</span> 收敛，则 <span class="tex">\(\sum a_n\)</span> 收敛；若 <span class="tex">\(\sum a_n\)</span> 发散，则 <span class="tex">\(\sum b_n\)</span> 发散。<b>比值判别：</b>若 <span class="tex">\(\rho=\lim|a_{n+1}/a_n|\)</span>，则 <span class="tex">\(\rho&lt;1\)</span> 收敛、<span class="tex">\(\rho&gt;1\)</span> 发散、<span class="tex">\(\rho=1\)</span> 失效。<b><span class="tex">\(p\)</span> 级数：</b><span class="tex">\(\sum 1/n^p\)</span> 在 <span class="tex">\(p&gt;1\)</span> 收敛、<span class="tex">\(p\le1\)</span> 发散。</p>
+<div class="core eq tex" id="eq-2-2-4" data-eq="PSERIES" data-cond="p 为实数">\[ \sum_{n=1}^{\infty}\frac1{n^p}\ \text{收敛}\iff p&gt;1. \]<span class="eqno">(2.2.4)</span></div>
+<p><b>边界示例：</b><span class="tex">\(\sum1/n\)</span> 与 <span class="tex">\(\sum1/n^2\)</span> 的比值极限都是 <span class="tex">\(\rho=1\)</span>，一个发散一个收敛，说明 <span class="tex">\(\rho=1\)</span> 时比值判别真的不能下结论。</p>
+<p><b>为什么这么走：</b>比值判别比较的是“相邻项的缩小速度”；<span class="tex">\(p\)</span> 级数比较的是“项随 <span class="tex">\(n\)</span> 衰减的幂次”。两者都只给充分条件，边界情形必须换判据（比较、积分判别或直接看部分和）。</p>
+</div>
+
+<div class="step"><b>第五步：绝对收敛、条件收敛与重排。</b>
+<p><span class="tex">\(\sum(-1)^{n+1}/n^2\)</span> 绝对收敛（<span class="tex">\(\sum1/n^2\)</span> 收敛）；<span class="tex">\(\sum(-1)^{n+1}/n\)</span> 只是条件收敛，其和为 <span class="tex">\(\ln2\approx0.6931\)</span>。交错级数判别：若 <span class="tex">\(|a_n|\)</span> 单调递减趋于 0，则交错级数收敛，且误差不超过第一个被舍去的项。</p>
+<div class="core eq tex" id="eq-2-2-5" data-eq="ALT" data-cond="|a_n| 单调递减且趋于 0">\[ \left|S-\sum_{k=1}^{n}(-1)^{k+1}a_k\right|\le a_{n+1}. \]<span class="eqno">(2.2.5)</span></div>
+<p><b>重排的陷阱：</b>条件收敛级数重排后可以收敛到任何指定值（黎曼重排定理）。例如把 <span class="tex">\(1-\frac12+\frac13-\frac14+\cdots\)</span> 按“两正一负”重排，和变成 <span class="tex">\(\frac32\ln2\)</span>。绝对收敛级数则任意重排都不变。</p>
+<p><b>黎曼重排定理的证明要点（贪心法）：</b>记 <span class="tex">\(p_n=\frac{|a_n|+a_n}{2}\)</span>（正部）、<span class="tex">\(q_n=\frac{|a_n|-a_n}{2}\)</span>（负部的绝对值），则 <span class="tex">\(p_n,q_n\ge0\)</span> 且 <span class="tex">\(a_n=p_n-q_n\)</span>。<b>先证两个正项级数都发散：</b>若 <span class="tex">\(\sum p_n\)</span> 与 <span class="tex">\(\sum q_n\)</span> 都收敛，则 <span class="tex">\(\sum|a_n|=\sum(p_n+q_n)\)</span> 收敛，与条件收敛矛盾；若恰有一个收敛，则 <span class="tex">\(\sum a_n=\sum p_n-\sum q_n\)</span> 发散，也矛盾。所以 <span class="tex">\(\sum p_n=\sum q_n=+\infty\)</span>。<b>再构造：</b>给定目标 <span class="tex">\(L\)</span>，先按原顺序取正项，直到部分和首次超过 <span class="tex">\(L\)</span>；再按原顺序取负部，直到首次低于 <span class="tex">\(L\)</span>；如此交替。每一轮必然终止（因为两个和都发散）。<b>收尾一：确为原级数的一个重排。</b>正部子列与负部子列各自保序（每轮都“按原顺序取”），且每一项 <span class="tex">\(a_n\)</span> 恰好被取一次（正项归正部、负项归负部），所以拼起来是原级数的一个排列，不是另造一串数。<b>收尾二：ε-N 收尾。</b>设第 <span class="tex">\(k\)</span> 轮最后一个被取的项是 <span class="tex">\(a_{N_k}\)</span>，该轮的部分和只在上下两个停点之间单调移动，故该轮内所有 <span class="tex">\(N\)</span> 满足 <span class="tex">\(|S_N-L|\le|a_{N_k}|\)</span>。由 <span class="tex">\(N_k\to\infty\)</span> 与 <span class="tex">\(a_n\to0\)</span>，对任意 <span class="tex">\(\epsilon\gt0\)</span> 存在 <span class="tex">\(K\)</span>，当 <span class="tex">\(k\ge K\)</span> 时 <span class="tex">\(|a_{N_k}|\lt\epsilon\)</span>，此后所有部分和都满足 <span class="tex">\(|S_N-L|\lt\epsilon\)</span>。补上这两个收尾，“重排可改成任何值”的论证才闭合；文中只给证明要点，不做逐行形式化。</p>
+<p><b>为什么这么走：</b>绝对收敛时正项与负项各自贡献有限，重排只是把有限的两堆重新配对；条件收敛时正项和与负项和都发散，重排改变了“谁先抵消谁”，极限就变了。这条区别是自学中最容易忽略的。</p>
+</div>
+
+<div class="key">级数 = 部分和的极限；几何级数 <span class="tex">\(|r|&lt;1\)</span> 收敛于 <span class="tex">\(a/(1-r)\)</span>；调和级数发散（通项趋于 0 不够）；<span class="tex">\(p&gt;1\)</span> 才收敛；比值 <span class="tex">\(\rho=1\)</span> 失效；条件收敛不可随意重排。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 2.9 · 比值判别与部分和</div>
+<p>判断 <span class="tex">\(\sum_{n=0}^\infty \dfrac{2^n}{n!}\)</span> 是否收敛，并估前 10 项和。</p>
+<p>比值：<span class="tex">\(\dfrac{a_{n+1}}{a_n}=\dfrac{2^{n+1}/(n+1)!}{2^n/n!}=\dfrac{2}{n+1}\to0&lt;1\)</span>，故收敛。</p>
+<p>部分和（<span class="tex">\(n=0\)</span> 到 10）：</p>
+<div class="core tex">\[ 1+2+2+1.3333+0.6667+0.2667+0.0889+0.0254+0.00635+0.00141+0.00028=7.38899. \]</div>
+<p>和为 <span class="tex">\(e^2=7.38906\)</span>，误差 <span class="tex">\(6.2\times10^{-5}\)</span>。</p>
+<div class="dim"><b>量纲检查：</b>纯数级数；若 <span class="tex">\(2\)</span> 换成带单位的量，比值判别仍只看数值大小，但求和结果的单位要逐项核对。<b>合理性：</b>比值迅速变小，说明阶乘压倒了指数，收敛很快；10 项就达到 5 位有效数字。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>通项趋于 0 就判收敛。</b>表现：<span class="tex">\(\sum1/n\)</span> 说收敛。纠正：调和级数发散；通项趋于 0 只是必要条件。</li>
+<li><b>比值 <span class="tex">\(\rho=1\)</span></b> 时下结论。表现：<span class="tex">\(\sum1/n\)</span> 与 <span class="tex">\(\sum1/n^2\)</span> 都判“无法判断”就随便选一个。纠正：必须换判据，两者结论相反。</li>
+<li><b>把条件收敛级数当绝对收敛重排。</b>表现：把 <span class="tex">\(1-\frac12+\frac13-\cdots\)</span> 随意换序还说和不变。纠正：重排会改变和，甚至可得到任何值。</li>
+<li><b>把 <span class="tex">\(S_n\)</span></b> 与 <span class="tex">\(S\)</span> 混用。表现：算到 <span class="tex">\(n=100\)</span> 就说“和等于 0.69”。纠正：<span class="tex">\(S_{100}\)</span> 只是近似，误差要按余项估。</li>
+<li><b>几何级数条件写成 <span class="tex">\(r&lt;1\)</span></b>。纠正：必须 <span class="tex">\(|r|&lt;1\)</span>；<span class="tex">\(r=-2\)</span> 时通项不趋于 0。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>求 <span class="tex">\(\sum_{n=1}^\infty\dfrac{1}{n(n+1)}\)</span> 的和。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>裂项 <span class="tex">\(\frac1{n(n+1)}=\frac1n-\frac1{n+1}\)</span>。</p>
+<p><span class="tex">\(S_n=1-\frac1{n+1}\)</span>，故 <span class="tex">\(S_n\to1\)</span>，和为 1。</p>
+<p><b>核对：</b><span class="tex">\(S_{10}=10/11\approx0.9091\)</span>，误差 <span class="tex">\(1/11\approx0.0909\)</span>，与 <span class="tex">\(1/(n+1)\)</span> 的尾项一致。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>判断 <span class="tex">\(\sum(-1)^{n+1}/n\)</span> 的收敛类型，并给出 <span class="tex">\(n=10\)</span> 时的误差上界。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>先看绝对值级数，再看交错判别。</p>
+<p>绝对值级数是调和级数，发散；原级数由交错判别（<span class="tex">\(1/n\)</span> 单调递减趋于 0）收敛，故为条件收敛，和为 <span class="tex">\(\ln2\)</span>。</p>
+<p><span class="tex">\(S_{10}=1-\frac12+\frac13-\cdots-\frac1{10}\approx0.6456\)</span>；误差 <span class="tex">\(\le1/11\approx0.0909\)</span>。与真值 <span class="tex">\(0.6931\)</span> 的差约 <span class="tex">\(0.0475\)</span>，在界内。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>说明 <span class="tex">\(\sum(-1)^{n+1}/n\)</span> 重排后可以不同于 <span class="tex">\(\ln2\)</span>。给出“两正一负”重排的前几项与极限。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>条件收敛时正项和负项都发散，重排改变抵消顺序。</p>
+<p>取重排 <span class="tex">\(1+\frac13-\frac12+\frac15+\frac17-\frac14+\cdots\)</span>。每三个一组，可以证明部分和趋向 <span class="tex">\(\frac32\ln2\)</span>（标准结果，证明用到 <span class="tex">\(\sum1/(2k-1)\)</span> 与 <span class="tex">\(\sum1/(2k)\)</span> 的差）。</p>
+<p>数值核对：前 9 项 <span class="tex">\(=1+0.3333-0.5+0.2+0.1429-0.25+0.1111+0.0909-0.1667\approx0.9615\)</span>，已明显偏离 <span class="tex">\(\ln2=0.6931\)</span>；它趋向 <span class="tex">\(1.0397\)</span>（<span class="tex">\(1.5\ln2\)</span>），前 9 项距此极限还差约 <span class="tex">\(0.078\)</span>。</p>
+<p><b>教训：</b>条件收敛级数的“和”依赖求和顺序；绝对收敛级数才有无条件可交换性。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>级数收敛 = 部分和数列收敛；绝对收敛 = 绝对值级数收敛。</p>
+<p><b>核心公式：</b>几何级数 <span class="tex">\(a/(1-r)\)</span>（<span class="tex">\(|r|&lt;1\)</span>）；<span class="tex">\(\sum1/n^p\)</span> 在 <span class="tex">\(p&gt;1\)</span> 收敛；交错误差 <span class="tex">\(\le a_{n+1}\)</span>。</p>
+<p><b>一句话直觉：</b>部分和跑得多快决定收敛；通项趋于 0 只是入场券，不是通行证。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L1-08">← L1-08 泰勒展开的应用与余项估计</a><a class="next" href="#L1-10">L1-10 幂级数与逐项运算 →</a></nav>
+</section>

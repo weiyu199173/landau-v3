@@ -1,0 +1,80 @@
+{
+  "id": "L1-22",
+  "title": "积分号下求导与含参积分",
+  "chapter": "第 3 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol2/L1-22.html",
+  "source_anchor": "L1-22",
+  "page_anchors": [
+    "L1-22-a01",
+    "L1-22-a02"
+  ],
+  "marks": [
+    {
+      "anchor": "L1-22-a01",
+      "term_id": "term.l1-22.integral-with-a-parameter",
+      "text": "含参积分",
+      "nth": 0
+    },
+    {
+      "anchor": "L1-22-a02",
+      "term_id": "term.l1-22.differentiation-under-the-integral-sign",
+      "text": "积分号下求导",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L1-22-ex1",
+      "mode": "insert",
+      "title": "算例 2.22 · 用积分号下求导算一个积分",
+      "source_id": "src.course-text-ed1-vol02",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>求 <span class=\"tex\">\\(I=\\int_0^\\infty x e^{-x}\\sin x\\,\\mathrm dx\\)</span>。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p><b>造含参积分：</b>令 <span class=\"tex\">\\(F(t)=\\int_0^\\infty e^{-x}\\cos(tx)\\,\\mathrm dx\\)</span>，已知 <span class=\"tex\">\\(F(t)=1/(1+t^2)\\)</span>。则 <span class=\"tex\">\\(F'(t)=-\\int_0^\\infty xe^{-x}\\sin(tx)\\,\\mathrm dx\\)</span>，故 <span class=\"tex\">\\(I=-F'(1)\\)</span>。</p>\n<div class=\"core tex\">\\[ F'(t)=-\\frac{2t}{(1+t^2)^2},\\qquad I=-F'(1)=\\frac{2}{4}=0.5. \\]</div>\n<p><b>代数字核对：</b><span class=\"tex\">\\(F'(1)=-2/4=-0.5\\)</span>，取负得 <span class=\"tex\">\\(0.5\\)</span>。<b>直接验算：</b><span class=\"tex\">\\(\\int_0^\\infty xe^{-x}\\sin x\\,\\mathrm dx=\\left[-\\frac{e^{-x}(x\\sin x+x\\cos x+\\cos x)}{2}\\right]_0^\\infty\\)</span>；<span class=\"tex\">\\(x\\to\\infty\\)</span> 时指数压过多项式，边界值为 0；<span class=\"tex\">\\(x=0\\)</span> 处为 <span class=\"tex\">\\(-1/2\\)</span>，相减得 <span class=\"tex\">\\(1/2\\)</span>，一致。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\(x,t\\)</span> 无量纲；若 <span class=\"tex\">\\(x\\)</span> 以 s 计，则 <span class=\"tex\">\\(e^{-x}\\)</span> 的指数需无量纲，<span class=\"tex\">\\(t\\)</span> 的单位应为 s⁻¹，此时 <span class=\"tex\">\\(F(t)\\)</span> 单位为 s，<span class=\"tex\">\\(I\\)</span> 单位为 s。<b>适用条件：</b>交换求导的合法性由控制函数 <span class=\"tex\">\\(xe^{-x}\\)</span> 保证（其积分有限）。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>合理性：</b>被积函数 <span class=\"tex\">\\(xe^{-x}\\sin x\\)</span> 在 <span class=\"tex\">\\(x=1\\)</span> 附近取正峰约 0.31，随后振荡衰减；正负面积相抵后剩 0.5，量级合理。<b>特例：</b><span class=\"tex\">\\(t=0\\)</span> 时 <span class=\"tex\">\\(F'(0)=0\\)</span>，即 <span class=\"tex\">\\(\\int xe^{-x}\\sin(0)\\,\\mathrm dx=0\\)</span>，自洽。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "F'(1)",
+          "expr": "-2/((1+1)**2)",
+          "value": -0.5,
+          "tol": 1e-12
+        },
+        {
+          "label": "I 解析值",
+          "expr": "2/4",
+          "value": 0.5,
+          "tol": 0
+        },
+        {
+          "label": "I 数值积分",
+          "expr": "[...Array(2000).keys()].reduce((s,i)=>{const x=(i+0.5)*0.01;return s+x*Math.exp(-x)*Math.sin(x)*0.01},0)",
+          "value": 0.5,
+          "tol": 0.001
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

@@ -1,0 +1,80 @@
+{
+  "id": "L1-24",
+  "title": "一阶线性方程与积分因子",
+  "chapter": "第 4 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol2/L1-24.html",
+  "source_anchor": "L1-24",
+  "page_anchors": [
+    "L1-24-a01",
+    "L1-24-a02"
+  ],
+  "marks": [
+    {
+      "anchor": "L1-24-a01",
+      "term_id": "term.l1-24.first-order-linear-ode",
+      "text": "一阶线性方程",
+      "nth": 0
+    },
+    {
+      "anchor": "L1-24-a02",
+      "term_id": "term.l1-24.integrating-factor",
+      "text": "积分因子",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L1-24-ex1",
+      "mode": "insert",
+      "title": "算例 2.24 · 牛顿冷却",
+      "source_id": "src.course-text-ed1-vol02",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>一杯水初始 <span class=\"tex\">\\(100\\ \\mathrm{^\\circ C}\\)</span>，室温 <span class=\"tex\">\\(20\\ \\mathrm{^\\circ C}\\)</span>，冷却速率与温差成正比：<span class=\"tex\">\\(\\mathrm dT/\\mathrm dt=-k(T-20)\\)</span>，<span class=\"tex\">\\(k=0.1\\ \\mathrm{min^{-1}}\\)</span>。求 <span class=\"tex\">\\(T(t)\\)</span> 与 <span class=\"tex\">\\(t=10\\ \\mathrm{min}\\)</span> 时的温度。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p><b>化为标准形：</b><span class=\"tex\">\\(T'+kT=20k\\)</span>，<span class=\"tex\">\\(P=k\\)</span>，<span class=\"tex\">\\(Q=20k\\)</span>，<span class=\"tex\">\\(\\mu=e^{kt}\\)</span>。</p>\n<div class=\"core tex\">\\[ T=e^{-kt}\\left[\\int20k\\,e^{kt}\\mathrm dt+C\\right]=20+Ce^{-kt},\\qquad T(0)=100\\Rightarrow C=80. \\]</div>\n<p><b>结果：</b><span class=\"tex\">\\(T(t)=20+80e^{-0.1t}\\)</span>；<span class=\"tex\">\\(t=10\\)</span> 时 <span class=\"tex\">\\(T=20+80e^{-1}=20+29.4303=49.43\\ \\mathrm{^\\circ C}\\)</span>。</p>\n<p><b>代数字核对：</b><span class=\"tex\">\\(e^{-1}=0.367879\\)</span>，<span class=\"tex\">\\(80\\cdot0.367879=29.4303\\)</span>，加 20 得 <span class=\"tex\">\\(49.4303\\)</span>。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\(k\\)</span> 的 <span class=\"tex\">\\(\\mathrm{min^{-1}}\\)</span> 与 <span class=\"tex\">\\(t\\)</span> 的 <span class=\"tex\">\\(\\mathrm{min}\\)</span> 相乘无量纲；<span class=\"tex\">\\(Q=20k\\)</span> 的单位 <span class=\"tex\">\\(\\mathrm{^\\circ C/min}\\)</span>，与 <span class=\"tex\">\\(T'\\)</span> 一致。<b>适用条件：</b>环境温度恒定、<span class=\"tex\">\\(k\\)</span> 为常数（忽略辐射与蒸发等非线性效应）。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>合理性：</b>时间常数 <span class=\"tex\">\\(1/k=10\\ \\mathrm{min}\\)</span>，经过一个时间常数，剩余温差为初始的 <span class=\"tex\">\\(e^{-1}=36.8\\%\\)</span>，即 <span class=\"tex\">\\(80\\cdot0.368=29.4\\)</span>，与结果一致。<b>特例检查：</b><span class=\"tex\">\\(t\\to\\infty\\)</span> 时 <span class=\"tex\">\\(T\\to20\\ \\mathrm{^\\circ C}\\)</span>（趋于室温）；<span class=\"tex\">\\(t=0\\)</span> 时为 100。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "T(10)",
+          "expr": "20+80*Math.exp(-0.1*10)",
+          "value": 49.4303,
+          "tol": 0.0001
+        },
+        {
+          "label": "时间常数",
+          "expr": "1/0.1",
+          "value": 10,
+          "tol": 0
+        },
+        {
+          "label": "剩余温差比",
+          "expr": "Math.exp(-0.1*10)",
+          "value": 0.367879,
+          "tol": 0.000001
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

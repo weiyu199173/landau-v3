@@ -1,0 +1,178 @@
+<section class="lesson"><a class="anch" id="L1-25"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 4 章 · L1-25</span></div>
+  <h1>二阶常系数线性方程</h1>
+  <p class="standfirst"><span class="tex">\(mx''=-kx\)</span> 决定的是加速度，不是速度。要钉死一条轨迹，得同时知道“现在在哪”和“现在多快”——这解释了为什么二阶方程要两个初始条件、通解里要两个常数。剩下的事，全交给一个二次方程。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-24 一阶线性、L1-18 链式法则</span>
+    <span>这一节解决：解的结构 · 特征方程 · 三类根 · 两个初始条件</span>
+  </div>
+</header>
+
+<p class="lede">把 <span class="tex">\(y=e^{\lambda x}\)</span> 代进 <span class="tex">\(y''+py'+qy=0\)</span>，每一项都带同一个 <span class="tex">\(e^{\lambda x}\)</span>，约掉之后剩下 <span class="tex">\(\lambda^2+p\lambda+q=0\)</span>。微分方程就此变成一个二次方程——这是常系数情形最大的便宜，也是“特征方程”这个名字的来处。</p>
+
+<h2>为什么是两个常数</h2>
+
+<p>二阶方程相当于积分两次，每积一次冒出一个任意常数。所以齐次通解含两个常数。这不是约定，是阶数决定的：一阶一个，二阶两个，<span class="tex">\(n\)</span> 阶 <span class="tex">\(n\)</span> 个。</p>
+
+<p>更要紧的是这两个解必须线性无关。若 <span class="tex">\(y_2=ky_1\)</span>，那么 <span class="tex">\(C_1y_1+C_2y_2=(C_1+kC_2)y_1\)</span>，两个常数并成一个，覆盖不了全部初值。判据不能只看“比值不是常数”——<span class="tex">\(y_2/y_1\)</span> 在 <span class="tex">\(y_1\)</span> 有零点时根本没定义。稳的判据是朗斯基行列式</p>
+
+<div class="eq">
+  <span class="tex">\[ W(y_1,y_2)=y_1y_2'-y_1'y_2. \]</span>
+</div>
+
+<p>在区间上 <span class="tex">\(W\ne0\)</span> 就线性无关。对 <span class="tex">\(y''+py'+qy=0\)</span>，还有一条柳维尔公式：<span class="tex">\(W=W_0e^{-\int p\,\mathrm dx}\)</span>。指数恒正，所以 <span class="tex">\(W\)</span> 只要在一点非零，就处处非零——查一个点就够。</p>
+
+<p>结构上，非齐次方程的通解是“齐次通解 + 一个特解”：</p>
+
+<div class="eq">
+  <span class="tex">\[ y=C_1y_1+C_2y_2+y_p. \]</span>
+</div>
+
+<p>任意常数只属于齐次部分。把 <span class="tex">\(C\)</span> 乘到 <span class="tex">\(y_p\)</span> 上（写成 <span class="tex">\(Cy_p\)</span>）是错的：特解就是某一个具体函数，它没有自由度。</p>
+
+<h2>两个初始条件的来历</h2>
+
+<p>把二阶方程拆成一阶方程组：令 <span class="tex">\(u_1=y\)</span>、<span class="tex">\(u_2=y'\)</span>，则</p>
+
+<div class="eq">
+  <span class="tex">\[ u_1'=u_2,\qquad u_2'=f(x)-p(x)u_2-q(x)u_1. \]</span>
+</div>
+
+<p>未知量是一个二维向量 <span class="tex">\(\mathbf u=(y,y')\)</span>。存在唯一性定理要求给定整个向量的初值，也就是 <span class="tex">\(y(x_0)\)</span> 与 <span class="tex">\(y'(x_0)\)</span> 两个数。所以“两个初始条件”不是人为规定，是状态空间的维数：位置与速度一起才构成完整状态。</p>
+
+<p>弹簧振子最能说明问题。只告诉“现在在 <span class="tex">\(x=1\)</span>”，它可能正往上走、正往下走或静止，三条未来完全不同；再补一句“现在速度为 0”，轨迹才唯一。这就是从静止释放的那条。</p>
+
+<h2>特征方程与三类根</h2>
+
+<p>对 <span class="tex">\(y''+py'+qy=0\)</span>，试 <span class="tex">\(y=e^{\lambda x}\)</span>，代入后约去 <span class="tex">\(e^{\lambda x}\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \lambda^2+p\lambda+q=0,\qquad \Delta=p^2-4q. \]</span>
+</div>
+
+<p>符号最容易抄错，尤其一次项。稳妥的办法是老老实实代一遍，别凭记忆写。</p>
+
+<p>三类根必须分开写，不能合并：</p>
+
+<p>（a）<span class="tex">\(\Delta&gt;0\)</span>，两相异实根 <span class="tex">\(\lambda_1\ne\lambda_2\)</span>：<span class="tex">\(y=C_1e^{\lambda_1x}+C_2e^{\lambda_2x}\)</span>。</p>
+
+<p>（b）<span class="tex">\(\Delta=0\)</span>，重根 <span class="tex">\(\lambda=-p/2\)</span>：<span class="tex">\(y=(C_1+C_2x)e^{\lambda x}\)</span>。补上 <span class="tex">\(xe^{\lambda x}\)</span> 是为了凑第二个无关解，直接验算：<span class="tex">\(y=xe^{\lambda x}\)</span> 时 <span class="tex">\(y'=(1+\lambda x)e^{\lambda x}\)</span>、<span class="tex">\(y''=(2\lambda+\lambda^2x)e^{\lambda x}\)</span>，而重根给 <span class="tex">\(p=-2\lambda\)</span>、<span class="tex">\(q=\lambda^2\)</span>，代入 <span class="tex">\(y''-2\lambda y'+\lambda^2y\)</span> 恰好为零。</p>
+
+<p>（c）<span class="tex">\(\Delta&lt;0\)</span>，一对共轭复根 <span class="tex">\(\lambda=\alpha\pm i\beta\)</span>：<span class="tex">\(y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)\)</span>，其中 <span class="tex">\(\alpha=-p/2\)</span>、<span class="tex">\(\beta=\sqrt{4q-p^2}/2\)</span>。这一步用的是欧拉公式，L1-27 才补证；本课先用结论，并在此标明“尚未证明”。</p>
+
+<figure class="lab" id="fig-roots">
+  <div class="lab-head"><span class="fig-no">图 4-07</span><h3>一个判别式，三种形状</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="二阶常系数方程三类根对应的解曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-p">系数 <span class="tex">\(p\)</span>（<span class="tex">\(q=1\)</span>） <output id="o-p">3.00</output></label><input id="s-p" type="range" min="-1" max="4" step="0.05" value="3" data-dp="2"></div>
+    <div class="readout" id="roots-read">p = 3.00　Δ = 5.00　两相异实根 −0.382、−2.618　y(4) = 0.254</div>
+  </div>
+  <figcaption class="lab-foot"><p>固定 <span class="tex">\(q=1\)</span>、初值 <span class="tex">\(y(0)=1\)</span>、<span class="tex">\(y'(0)=0\)</span>，只让 <span class="tex">\(p\)</span> 走。<span class="tex">\(p&gt;2\)</span> 时两条实指数叠加，单调衰减，最多穿过横轴一次；<span class="tex">\(p=2\)</span> 是临界点，解形如 <span class="tex">\((1+x)e^{-x}\)</span>，衰减最快且仍不振荡；<span class="tex">\(2&gt;p&gt;0\)</span> 时变成衰减振荡，零点等距、幅度按 <span class="tex">\(e^{-px/2}\)</span> 缩小；<span class="tex">\(p=0\)</span> 等幅振荡（周期 <span class="tex">\(2\pi\)</span>）；<span class="tex">\(p&lt;0\)</span> 幅度反而长大。整张图只有一个参数在动，形状却换了四次身份。</p></figcaption>
+</figure>
+
+<p>重根情形值得单独看。这不是“答案长得丑”，而是一个解不够用。一个解只能提供一个自由度，遇到两个初始条件就会被迫令 <span class="tex">\(C_1=0\)</span>，然后 <span class="tex">\(y'(0)\)</span> 对不上。补上的 <span class="tex">\(xe^{\lambda x}\)</span> 恰好填了这个缺口。</p>
+
+<figure class="lab" id="fig-double">
+  <div class="lab-head"><span class="fig-no">图 4-08</span><h3>第二个解从哪里补进来</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="重根情形下第二个解的补充"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-c2">系数 <span class="tex">\(C_2\)</span> <output id="o-c2">0.00</output></label><input id="s-c2" type="range" min="-1.5" max="1.5" step="0.05" value="0" data-dp="2"></div>
+    <div class="readout" id="double-read">C₂ = 0.00　C₁ = 1.00　y′(0) = −1.00　y(2) = 0.135</div>
+  </div>
+  <figcaption class="lab-foot"><p>重根 <span class="tex">\(\lambda=-1\)</span>：<span class="tex">\(y=(1+C_2x)e^{-x}\)</span>。淡青两条是两个基解 <span class="tex">\(e^{-x}\)</span> 与 <span class="tex">\(xe^{-x}\)</span>，朱红是它们的组合。<span class="tex">\(C_2=0\)</span> 时只剩第一个解，初速度被锁死在 <span class="tex">\(-1\)</span>；把 <span class="tex">\(C_2\)</span> 拖到 1，<span class="tex">\(y'(0)\)</span> 变成 0——从静止出发的解。两条基解在 <span class="tex">\(x=0\)</span> 处的值分别是 1 和 0、斜率分别是 <span class="tex">\(-1\)</span> 和 1，朗斯基在原点等于 1，线性无关正是这样看出来的。</p></figcaption>
+</figure>
+
+<h2>实部管振幅，虚部管频率</h2>
+
+<p>复根情形把“振荡”和“增长/衰减”分给了两个参数。<span class="tex">\(\beta\)</span> 决定零点间距（<span class="tex">\(\pi/\beta\)</span>），<span class="tex">\(\alpha\)</span> 决定振幅的指数包络 <span class="tex">\(e^{\alpha x}\)</span>。<span class="tex">\(\alpha&lt;0\)</span> 包络收缩，<span class="tex">\(\alpha=0\)</span> 等幅，<span class="tex">\(\alpha&gt;0\)</span> 包络张开。</p>
+
+<p>这一条在下一课的阻尼振动里会反复用到：阻尼大小写在 <span class="tex">\(p\)</span> 里，进的是 <span class="tex">\(\alpha=-p/2\)</span>；固有频率写在 <span class="tex">\(q\)</span> 里，进的是 <span class="tex">\(\beta=\sqrt{4q-p^2}/2\)</span>。两者不混。</p>
+
+<figure class="lab" id="fig-env">
+  <div class="lab-head"><span class="fig-no">图 4-09</span><h3>包络是 e 的 αx，振荡在包里跑</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="复根解的振荡与指数包络"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-al">实部 <span class="tex">\(\alpha\)</span> <output id="o-al">-0.20</output></label><input id="s-al" type="range" min="-0.35" max="0.35" step="0.01" value="-0.2" data-dp="2"></div>
+    <div class="readout" id="env-read">α = −0.20　包络 e^(αx) 在 x = 6 处 0.301　周期 3.1416</div>
+  </div>
+  <figcaption class="lab-foot"><p><span class="tex">\(\beta=2\)</span> 固定，画 <span class="tex">\(y=e^{\alpha x}\cos(2x)\)</span> 与两条金色包络 <span class="tex">\(\pm e^{\alpha x}\)</span>。零点不动（<span class="tex">\(x=\pi/4+k\pi/2\)</span>），切线也不动，动的只是振幅。<span class="tex">\(\alpha=-0.2\)</span> 时 <span class="tex">\(x=6\)</span> 处包络已缩到 <span class="tex">\(e^{-1.2}=0.301\)</span>；拖到 0 得到等幅振荡；再往右，包络张开，振荡发散。真实方程里 <span class="tex">\(\alpha\)</span> 与 <span class="tex">\(\beta\)</span> 不独立：<span class="tex">\(\alpha=-p/2\)</span>、<span class="tex">\(\beta=\sqrt{4q-p^2}/2\)</span>，<span class="tex">\(p\)</span> 一动两个都动。</p></figcaption>
+</figure>
+
+<h2>算例 2.25　两相异实根</h2>
+
+<p>解 <span class="tex">\(y''-3y'+2y=0\)</span>，<span class="tex">\(y(0)=0\)</span>、<span class="tex">\(y'(0)=1\)</span>。</p>
+
+<p>特征方程 <span class="tex">\(\lambda^2-3\lambda+2=0\)</span>，即 <span class="tex">\((\lambda-1)(\lambda-2)=0\)</span>，<span class="tex">\(\lambda_1=1\)</span>、<span class="tex">\(\lambda_2=2\)</span>。于是 <span class="tex">\(y=C_1e^x+C_2e^{2x}\)</span>，代入初值：</p>
+
+<div class="eq">
+  <span class="tex">\[ C_1+C_2=0,\qquad C_1+2C_2=1\ \Longrightarrow\ C_2=1,\ C_1=-1. \]</span>
+</div>
+
+<p>结果 <span class="tex">\(y=e^{2x}-e^{x}\)</span>。核对：<span class="tex">\(y(0)=0\)</span>；<span class="tex">\(y'=2e^{2x}-e^x\)</span>，<span class="tex">\(y'(0)=1\)</span>；<span class="tex">\(y''=4e^{2x}-e^x\)</span>，代回 <span class="tex">\((4e^{2x}-e^x)-3(2e^{2x}-e^x)+2(e^{2x}-e^x)=0\)</span>。</p>
+
+<p>代数字：<span class="tex">\(x=0.5\)</span> 时 <span class="tex">\(y=e-e^{0.5}=2.71828-1.64872=1.0696\)</span>，为正且递增，符合两个正根。<span class="tex">\(x\to-\infty\)</span> 时两项都趋于 0，<span class="tex">\(e^x\)</span> 衰减慢、主导；<span class="tex">\(x\to+\infty\)</span> 时 <span class="tex">\(e^{2x}\)</span> 主导，<span class="tex">\(y\sim e^{2x}\)</span>。</p>
+
+<p>量纲：本算例 <span class="tex">\(x\)</span> 无量纲。若 <span class="tex">\(x\)</span> 是秒，则 <span class="tex">\(\lambda\)</span> 的单位是 <span class="tex">\(\mathrm{s^{-1}}\)</span>，方程得写成 <span class="tex">\(y''-3\,\mathrm{s^{-1}}\,y'+2\,\mathrm{s^{-2}}\,y=0\)</span>，系数带量纲，不能裸写数字。适用条件：常系数、<span class="tex">\(\Delta&gt;0\)</span>；本算例满足。</p>
+
+<div class="wrong">
+  <span class="tag">只给一个初始条件</span>
+  <p><span class="tex">\(y''-3y'+2y=0\)</span> 只给 <span class="tex">\(y(0)=0\)</span>，就写“特解 <span class="tex">\(y=C_1(e^{2x}-e^x)\)</span>”。</p>
+  <p>两个常数要两个条件。只给一个，解里还剩一个自由度，那不是特解。必须同时给 <span class="tex">\(y(0)\)</span> 与 <span class="tex">\(y'(0)\)</span>。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">重根只写一个解</span>
+  <p><span class="tex">\(y''-2y'+y=0\)</span>，写 <span class="tex">\(y=C_1e^x\)</span>。</p>
+  <p>应写 <span class="tex">\(y=(C_1+C_2x)e^x\)</span>。用一个解时 <span class="tex">\(y(0)=0,y'(0)=1\)</span> 会逼出 <span class="tex">\(C_1=0\)</span>，于是 <span class="tex">\(y\equiv0\)</span>，<span class="tex">\(y'(0)=0\ne1\)</span>，矛盾。这就证明一个解不够。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">复根丢掉指数因子</span>
+  <p><span class="tex">\(y''+2y'+5y=0\)</span> 写成 <span class="tex">\(C_1\cos2x+C_2\sin2x\)</span>。</p>
+  <p><span class="tex">\(\alpha=-1\)</span>、<span class="tex">\(\beta=2\)</span>，正确解是 <span class="tex">\(e^{-x}(C_1\cos2x+C_2\sin2x)\)</span>。丢掉的 <span class="tex">\(e^{-x}\)</span> 决定振幅衰减，是这类解最要紧的部分。<span class="tex">\(\alpha=0\)</span> 的特例（如 <span class="tex">\(y''+4y=0\)</span>）看不出来，正因如此才容易漏。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">特征方程系数抄错</span>
+  <p><span class="tex">\(y''-3y'+2y=0\)</span> 写成 <span class="tex">\(\lambda^2+3\lambda+2=0\)</span>。</p>
+  <p>一次项符号跟着 <span class="tex">\(p\)</span> 走：<span class="tex">\(p=-3\)</span> 就是 <span class="tex">\(\lambda^2-3\lambda+2=0\)</span>，根为 1 与 2。抄成 <span class="tex">\(+3\)</span> 会得 <span class="tex">\(-1,-2\)</span>，代回方程立刻不成立。逐项对照或直接代 <span class="tex">\(e^{\lambda x}\)</span> 算一遍最稳。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>解 <span class="tex">\(y''-y=0\)</span>，<span class="tex">\(y(0)=1\)</span>、<span class="tex">\(y'(0)=0\)</span>。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(\lambda^2-1=0\)</span>，<span class="tex">\(\lambda=\pm1\)</span>，<span class="tex">\(y=C_1e^x+C_2e^{-x}\)</span>。</p>
+    <p><span class="tex">\(C_1+C_2=1\)</span>，<span class="tex">\(C_1-C_2=0\)</span>，得 <span class="tex">\(C_1=C_2=1/2\)</span>，<span class="tex">\(y=\cosh x\)</span>。</p>
+    <p>核对：<span class="tex">\(y(0)=1\)</span>，<span class="tex">\(y'=\sinh x\)</span> 使 <span class="tex">\(y'(0)=0\)</span>，<span class="tex">\(y''=\cosh x=y\)</span>。若初值改为 <span class="tex">\(y(0)=0,y'(0)=1\)</span>，则得 <span class="tex">\(\sinh x\)</span>。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>解 <span class="tex">\(y''+4y=0\)</span>，<span class="tex">\(y(0)=1\)</span>、<span class="tex">\(y'(0)=0\)</span>；若改成 <span class="tex">\(y''+2y'+5y=0\)</span>、同样初值，解是什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>第一式：<span class="tex">\(\lambda=\pm2i\)</span>，<span class="tex">\(y=C_1\cos2x+C_2\sin2x\)</span>；<span class="tex">\(C_1=1\)</span>、<span class="tex">\(2C_2=0\)</span>，<span class="tex">\(y=\cos2x\)</span>，周期 <span class="tex">\(\pi\)</span>、振幅 1。</p>
+    <p>第二式：<span class="tex">\(\lambda=-1\pm2i\)</span>，<span class="tex">\(y=e^{-x}(C_1\cos2x+C_2\sin2x)\)</span>；<span class="tex">\(C_1=1\)</span>，<span class="tex">\(y'=e^{-x}[-C_1\cos2x-2C_1\sin2x-2C_2\sin2x+2C_2\cos2x]\)</span>，<span class="tex">\(y'(0)=-1+2C_2=0\)</span> 得 <span class="tex">\(C_2=0.5\)</span>。</p>
+    <p>故 <span class="tex">\(y=e^{-x}(\cos2x+0.5\sin2x)\)</span>。核对：<span class="tex">\(y(0)=1\)</span>，<span class="tex">\(y'(0)=-1+1=0\)</span>，<span class="tex">\(y''+2y'+5y=0\)</span> 由构建保证。两式差别只在 <span class="tex">\(e^{-x}\)</span> 与那个 0.5。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span><span class="tex">\(y''-2y'+y=0\)</span>，只用 <span class="tex">\(y=C_1e^x\)</span> 能满足 <span class="tex">\(y(0)=0\)</span>、<span class="tex">\(y'(0)=1\)</span> 吗？正确解是什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>不能。<span class="tex">\(y(0)=C_1=0\)</span> 逼出 <span class="tex">\(C_1=0\)</span>，于是 <span class="tex">\(y\equiv0\)</span>，<span class="tex">\(y'(0)=0\ne1\)</span>，矛盾。</p>
+    <p>通解 <span class="tex">\(y=(C_1+C_2x)e^x\)</span>。由 <span class="tex">\(y(0)=0\)</span> 得 <span class="tex">\(C_1=0\)</span>；<span class="tex">\(y'=C_2e^x+(C_1+C_2x)e^x\)</span>，<span class="tex">\(y'(0)=C_2=1\)</span>，故 <span class="tex">\(y=xe^x\)</span>。</p>
+    <p>核对：<span class="tex">\(y'=(1+x)e^x\)</span>，<span class="tex">\(y''=(2+x)e^x\)</span>，<span class="tex">\(y''-2y'+y=(2+x-2-2x+x)e^x=0\)</span>。重根时两个条件仍能唯一确定解，前提是通解里真有第二个独立解。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

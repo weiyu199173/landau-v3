@@ -1,0 +1,197 @@
+<section class="lesson"><a class="anch" id="L1-10"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 2 章 · L1-10</span></div>
+  <h1>幂级数：半径之内才算数</h1>
+  <p class="standfirst">上一节判的是数项级数，项里没有变量。这一节把 <span class="tex">\(x\)</span> 放进去：先问它对哪些 <span class="tex">\(x\)</span> 收敛，再问收敛范围内能不能逐项求导、逐项积分。答案是能——而这条许可，让 <span class="tex">\(\ln(1+x)\)</span> 这类展开不必每次回到泰勒公式。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-07 泰勒展开、L1-09 级数收敛</span>
+    <span>这一节解决：收敛半径 · 端点判定 · 逐项运算 · 系数唯一性</span>
+  </div>
+</header>
+
+<p class="lede">把 <span class="tex">\(x\)</span> 当数代进去，同一个级数会有三种下场。看这三个：</p>
+
+<div class="eq">
+  <span class="tex">\[ \sum_{n=0}^{\infty}x^n,\qquad \sum_{n=0}^{\infty}\frac{x^n}{n!},\qquad \sum_{n=0}^{\infty}n!\,x^n. \]</span>
+</div>
+
+<p><span class="tex">\(x=\frac12\)</span> 时，第一个收敛（和为 2），第二个收敛，第三个也收敛。换成 <span class="tex">\(x=2\)</span>：第一个变成 <span class="tex">\(1+2+4+\cdots\)</span>，发散；第二个仍然收敛；第三个从第二项起就爆炸。可见“幂级数收不收敛”不是一个是非题，答案取决于 <span class="tex">\(x\)</span> 落在哪里。</p>
+
+<h2>半径：项的倍率说了算</h2>
+
+<p>一般形式是 <span class="tex">\(\sum a_n(x-a)^n\)</span>，<span class="tex">\(a\)</span> 是展开中心。固定 <span class="tex">\(x\)</span> 后它就是个数项级数，直接上比值判别：</p>
+
+<div class="eq">
+  <span class="tex">\[ \left|\frac{a_{n+1}(x-a)^{n+1}}{a_n(x-a)^n}\right|=|x-a|\left|\frac{a_{n+1}}{a_n}\right|\;\longrightarrow\;|x-a|L. \]</span>
+</div>
+
+<p>只要 <span class="tex">\(|x-a|L&lt;1\)</span> 就收敛，于是收敛范围是一个以 <span class="tex">\(a\)</span> 为中心的开区间，半宽</p>
+
+<div class="eq">
+  <span class="tex">\[ R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|=\frac1L, \]</span>
+</div>
+
+<p>叫收敛半径。三个例子里，<span class="tex">\(\sum x^n\)</span> 的 <span class="tex">\(a_n=1\)</span>，<span class="tex">\(R=1\)</span>；<span class="tex">\(\sum x^n/n!\)</span> 的 <span class="tex">\(a_n=1/n!\)</span>，比值 <span class="tex">\(a_n/a_{n+1}=n+1\to\infty\)</span>，所以 <span class="tex">\(R=\infty\)</span>，全实轴收敛；<span class="tex">\(\sum n!\,x^n\)</span> 的 <span class="tex">\(a_n/a_{n+1}=1/(n+1)\to0\)</span>，所以 <span class="tex">\(R=0\)</span>，只在 <span class="tex">\(x=0\)</span> 这一点收敛。</p>
+
+<p><span class="tex">\(R=0\)</span> 不是怪例，它提醒一件事：<b>幂级数不一定有正半径</b>。系数涨得比任何指数都快时，除了中心，代什么数进去项都不趋于零。反过来 <span class="tex">\(R=\infty\)</span> 也不稀奇，阶乘在分母上时，任何固定的 <span class="tex">\(x\)</span> 最终都拦不住 <span class="tex">\(x^n/n!\to0\)</span>。</p>
+
+<p>这条公式只在下限存在时好算。若 <span class="tex">\(a_n\)</span> 摆动得厉害，比值没有极限，就得换根值判别或直接估。求出 <span class="tex">\(R\)</span> 只解决了一半问题——区间是开的，两个端点还没表态。</p>
+
+<figure class="lab" id="fig-bars">
+  <div class="lab-head"><span class="fig-no">图 2-04</span><h3>每一项都在乘同一个 <span class="tex">\(x\)</span></h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="幂级数各项大小随项数的变化"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-xp">代入值 <span class="tex">\(x\)</span> <output id="o-xp">0.80</output></label><input id="s-xp" type="range" min="0.2" max="1.8" step="0.02" value="0.8" data-dp="2"></div>
+    <div class="readout" id="bars-read">x = 0.80　第 1 项 0.800　第 30 项 4.1e−5</div>
+  </div>
+  <figcaption class="lab-foot"><p>每根柱子的高度是 <span class="tex">\(|x|^n/n\)</span>，纵轴取了对数，所以等比的缩小被画成等距的下降。<span class="tex">\(x&lt;1\)</span> 时柱子一路往下，级数收敛；把 <span class="tex">\(x\)</span> 拖过 1，柱子转成一路往上，通项都不趋于零，谈不上收敛。<span class="tex">\(x=1\)</span> 正好卡在中间：柱子按 <span class="tex">\(1/n\)</span> 慢慢矮下去，但矮得不够快（L1-09 的调和级数），照样发散。这条界线就是 <span class="tex">\(R=1\)</span>。</p></figcaption>
+</figure>
+
+<h2>端点：半径管不到的地方</h2>
+
+<p>半径只说 <span class="tex">\(|x-a|&lt;R\)</span> 内部的事。端点处 <span class="tex">\(|x-a|=R\)</span>，比值恰好等于 1，判别法失效，只能代进去当数项级数重新判。</p>
+
+<p><span class="tex">\(\sum x^n\)</span> 在 <span class="tex">\(x=1\)</span> 是 <span class="tex">\(1+1+\cdots\)</span>，发散；在 <span class="tex">\(x=-1\)</span> 是 <span class="tex">\(1-1+1-\cdots\)</span>，部分和在 1 和 0 之间跳，也发散。<span class="tex">\(\sum x^n/n\)</span> 的 <span class="tex">\(R\)</span> 同样是 1，可 <span class="tex">\(x=1\)</span> 是调和级数，发散；<span class="tex">\(x=-1\)</span> 是交错调和级数，收敛到 <span class="tex">\(-\ln2\)</span>。同一个半径，两个端点一个发散一个收敛。</p>
+
+<p>所以 <span class="tex">\(\ln(1+x)\)</span> 的展开只在 <span class="tex">\((-1,1]\)</span> 上成立，不是 <span class="tex">\((-1,1)\)</span>，也不是 <span class="tex">\([-1,1]\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}x^n,\qquad -1&lt;x\le1. \]</span>
+</div>
+
+<p>“半径之内绝对收敛、半径之外发散”这句话本身没错，但它对边界一字未提。做题时把端点写进区间，就等于替它做了判断——而判断是要证据的。</p>
+
+<h2>逐项积分：从几何级数里挤出 ln(1+x)</h2>
+
+<p>在 <span class="tex">\(|x|&lt;1\)</span> 内，几何级数是最听话的样本：</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac1{1+x}=\sum_{n=0}^{\infty}(-1)^nx^n,\qquad |x|&lt;1. \]</span>
+</div>
+
+<p>两边从 0 积到 <span class="tex">\(x\)</span>，左边是 <span class="tex">\(\ln(1+x)\)</span>，右边逐项积：</p>
+
+<div class="eq">
+  <span class="tex">\[ \ln(1+x)=\sum_{n=0}^{\infty}\frac{(-1)^n}{n+1}x^{n+1}=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots \]</span>
+</div>
+
+<p>这正是上一段的展开。同样从 <span class="tex">\(\dfrac1{1+x^2}=\sum(-1)^nx^{2n}\)</span> 积分，得</p>
+
+<div class="eq">
+  <span class="tex">\[ \arctan x=\sum_{n=0}^{\infty}\frac{(-1)^n}{2n+1}x^{2n+1},\qquad |x|\le1. \]</span>
+</div>
+
+<p>端点 <span class="tex">\(x=\pm1\)</span> 由交错判别单独通过，值分别是 <span class="tex">\(\pm\pi/4\)</span>——这条式子曾被用来算 <span class="tex">\(\pi\)</span>，只是收敛慢得让人着急（每项只降一个数量级的倒数）。</p>
+
+<p>逐项积分凭什么合法？因为积分是极限，逐项积分等于把“求和”与“取极限”交换。这个交换不是无条件成立的，但在 <span class="tex">\(|x|\le r&lt;R\)</span> 这样的闭子区间上，比值判别给出的控制与 <span class="tex">\(x\)</span> 无关，级数一致收敛，交换就合法。注意 <span class="tex">\(r&lt;R\)</span> 是严格的：端点不在任何这样的闭子区间里，所以端点处的逐项运算要另想办法。</p>
+
+<figure class="lab" id="fig-ln">
+  <div class="lab-head"><span class="fig-no">图 2-05</span><h3>十项够不够，看 <span class="tex">\(x\)</span> 离 1 多远</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="ln(1+x) 与其十项部分和"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-xl2">位置 <span class="tex">\(x\)</span> <output id="o-xl2">0.60</output></label><input id="s-xl2" type="range" min="0.05" max="0.98" step="0.01" value="0.6" data-dp="2"></div>
+    <div class="readout" id="ln-read">x = 0.60　S10 = 0.4698　真值 0.4700　误差 2.2e−4</div>
+  </div>
+  <figcaption class="lab-foot"><p>青线是真值 <span class="tex">\(\ln(1+x)\)</span>，朱红折线是级数取前十项。<span class="tex">\(x\)</span> 小的时候两条线几乎重合；越靠近右端的 1，红线越明显地往下掉——那里是需要无穷多项才补得回来的地方。读数给出误差，可以看着它一路变大。端点 <span class="tex">\(x=1\)</span> 就是 <span class="tex">\(\ln2\)</span>，十项只有 0.6456。</p></figcaption>
+</figure>
+
+<h2>逐项求导：分母的幂变成因子</h2>
+
+<p>对 <span class="tex">\(\sum x^n=1/(1-x)\)</span> 求导，左边逐项求导，右边照常：</p>
+
+<div class="eq">
+  <span class="tex">\[ \sum_{n=1}^{\infty}nx^{n-1}=\frac{1}{(1-x)^2},\qquad |x|&lt;1. \]</span>
+</div>
+
+<p>代 <span class="tex">\(x=\frac12\)</span>：左边 <span class="tex">\(1+1+\frac34+\frac12+\cdots\)</span>，右边 <span class="tex">\(1/(1/2)^2=4\)</span>。前十项和是 <span class="tex">\(3.977\)</span>，再加两项到 <span class="tex">\(3.993\)</span>。差得慢，是因为通项 <span class="tex">\(n/2^n\)</span> 只按多项式速度衰减。</p>
+
+<p>这条式子的用处是算“带权的和”。概率里求期望会遇到 <span class="tex">\(\sum n r^n\)</span> 这种形状，物理里求矩也是同一件事。求导把 <span class="tex">\(x^n\)</span> 前面的 <span class="tex">\(n\)</span> 拉了出来，正好是权重；而半径不变，因为乘一个 <span class="tex">\(n\)</span> 只相当于给系数添了因子 <span class="tex">\(n^{1/n}\to1\)</span>，不影响开方后的极限。</p>
+
+<p>合法性和积分一样，靠的是闭子区间上的一致收敛。在端点强行求导，可能得到一个发散级数：<span class="tex">\(\sum x^n\)</span> 在 <span class="tex">\(x=1\)</span> 已经发散，逐项求导得到的 <span class="tex">\(\sum n\)</span> 更不可能收敛。</p>
+
+<figure class="lab" id="fig-der">
+  <div class="lab-head"><span class="fig-no">图 2-06</span><h3>项数加上去，右端还是塌</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="求导所得级数的部分和与真值"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-nd">保留项数 <span class="tex">\(N\)</span> <output id="o-nd">6</output></label><input id="s-nd" type="range" min="1" max="15" step="1" value="6" data-dp="0"></div>
+    <div class="readout" id="der-read">N = 6　x=0.80 处 S = 10.58　真值 25.00</div>
+  </div>
+  <figcaption class="lab-foot"><p>青线是 <span class="tex">\(1/(1-x)^2\)</span>，朱红线是求导所得级数的前 <span class="tex">\(N\)</span> 项和。<span class="tex">\(N\)</span> 加大，整条红线往上抬，左半段很快贴合；可越靠近 <span class="tex">\(x=1\)</span>，塌得越狠，加多少项都补不上最后那一小段——那里是真值的极点。读数固定取 <span class="tex">\(x=0.8\)</span> 这一列，方便看 <span class="tex">\(N\)</span> 从 1 加到 15 时差距怎么缩。</p></figcaption>
+</figure>
+
+<h2>系数唯一，奇偶可作体检</h2>
+
+<p>如果两个幂级数在 <span class="tex">\(a\)</span> 的某个邻域内相等，那么逐次求导、每次令 <span class="tex">\(x=a\)</span>，就能一项一项把系数逼出来：<span class="tex">\(a_0=f(a)\)</span>，<span class="tex">\(a_1=f'(a)\)</span>，<span class="tex">\(a_2=f''(a)/2!\)</span>……所以<b>系数是唯一的</b>。这条性质的实际价值是：不管用泰勒公式、逐项积分还是代换得到同一个展开，系数必须一致；不一致，就说明某一步越界或算错了。</p>
+
+<p>它还给了一个免费的体检：奇函数的展开只有奇次项，偶函数只有偶次项（在对称区间上）。<span class="tex">\(\sin x\)</span> 只有 <span class="tex">\(x,x^3,x^5,\dots\)</span>，<span class="tex">\(\cos x\)</span> 只有 <span class="tex">\(1,x^2,x^4,\dots\)</span>，<span class="tex">\(e^x\)</span> 既非奇也非偶，奇偶项都有。要是算出的 <span class="tex">\(\sin x\)</span> 展开里冒出 <span class="tex">\(x^2\)</span>，不用检查过程，直接重算。</p>
+
+<h2>算例：用级数算 ln 1.1</h2>
+
+<p>取 <span class="tex">\(\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots\)</span>，代 <span class="tex">\(x=0.1\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ 0.1-0.005+0.0003333-0.000025+0.000002=0.0953103. \]</span>
+</div>
+
+<p>真值 <span class="tex">\(\ln1.1=0.09531018\)</span>，误差约 <span class="tex">\(1.5\times10^{-7}\)</span>，而下一项 <span class="tex">\(x^6/6=1.67\times10^{-7}\)</span>——误差正好被下一项夹住，交错级数的误差界在这里兑现。只有五项就拿到六位有效数字，原因是 <span class="tex">\(x=0.1\)</span> 离收敛边界 1 很远，每项都缩到十分之一以下。</p>
+
+<p>换成 <span class="tex">\(x=0.9\)</span>，同样的项数只能给到两位有效数字。级数的好坏不只取决于项数，还取决于“离边界多远”。这也是实际计算 <span class="tex">\(\ln\)</span> 时要把自变量先折算到 1 附近的原因。</p>
+
+<div class="wrong">
+  <span class="tag">在收敛区间外逐项求导</span>
+  <p>对 <span class="tex">\(\sum x^n\)</span> 逐项求导得 <span class="tex">\(\sum nx^{n-1}=1/(1-x)^2\)</span>，代 <span class="tex">\(x=2\)</span>，得“和是 1”。</p>
+  <p><span class="tex">\(x=2\)</span> 在 <span class="tex">\(R=1\)</span> 之外，左边的 <span class="tex">\(\sum n2^{n-1}\)</span> 发散，右边的 1 没有资格代表它。逐项运算的许可只在 <span class="tex">\(|x|&lt;R\)</span> 内有效；这条式子代超出范围的数，等号两边说的是两件不相干的事。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把端点并进区间</span>
+  <p>写出 <span class="tex">\(\ln(1+x)=\sum\frac{(-1)^{n+1}}{n}x^n\)</span>，然后标上 <span class="tex">\(-1\le x\le1\)</span>。</p>
+  <p><span class="tex">\(x=-1\)</span> 时右边是 <span class="tex">\(-\left(1+\frac12+\frac13+\cdots\right)\)</span>，调和级数，发散；左边是 <span class="tex">\(\ln0\)</span>，也不存在。正确区间是 <span class="tex">\((-1,1]\)</span>：左端点开，右端点闭。半径给出的是 <span class="tex">\((-1,1)\)</span>，两端各判一次才补全。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">1/(1−x) 代 x=2</span>
+  <p>算 <span class="tex">\(1+2+4+8+\cdots\)</span>，套公式 <span class="tex">\(1/(1-x)\)</span>，得 <span class="tex">\(-1\)</span>，于是说“这个正项级数的和是负的”。</p>
+  <p>公式的前提是 <span class="tex">\(|x|&lt;1\)</span>，<span class="tex">\(x=2\)</span> 时左边每一项都在变大，级数发散，右边那个 <span class="tex">\(-1\)</span> 是解析延拓意义上的值，不是这个和。正项级数不可能收敛到负数，这个矛盾本身就是越界的报警。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">两种方法算出不同系数还说都对</span>
+  <p>用泰勒公式得 <span class="tex">\(\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots\)</span>，用另一种办法得 <span class="tex">\(x-\frac{x^2}{2}+\frac{x^3}{2}-\cdots\)</span>，两个都留着。</p>
+  <p>同一邻域内幂级数展开唯一，系数不同必有一错。检查第三项：<span class="tex">\(\ln(1+x)\)</span> 的三阶导数是 <span class="tex">\(2/(1+x)^3\)</span>，在 0 处为 2，除以 <span class="tex">\(3!=6\)</span>，系数是 <span class="tex">\(1/3\)</span>。前一种对，后一种在某一步把阶乘漏了。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 <span class="tex">\(\displaystyle\sum_{n=0}^{\infty}\frac{x^n}{n!}\)</span> 的收敛半径。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(a_n=1/n!\)</span>，<span class="tex">\(R=\lim\left|\dfrac{a_n}{a_{n+1}}\right|=\lim(n+1)=\infty\)</span>。</p>
+    <p>所以对一切实数 <span class="tex">\(x\)</span> 收敛，和是 <span class="tex">\(e^x\)</span>，与 L1-07 的展开一致。半径无穷大也不代表“很快”：<span class="tex">\(x=10\)</span> 时要算到二十多项才像样。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>由 <span class="tex">\(\sum x^n=1/(1-x)\)</span> 逐项求导，求 <span class="tex">\(\sum nx^{n-1}\)</span> 的和，并代 <span class="tex">\(x=\frac12\)</span> 核对。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>两边求导：<span class="tex">\(\sum_{n\ge1}nx^{n-1}=\dfrac{1}{(1-x)^2}\)</span>，<span class="tex">\(|x|&lt;1\)</span>。</p>
+    <p>代 <span class="tex">\(x=\frac12\)</span>：左边 <span class="tex">\(1+1+\frac34+\frac12+\cdots\)</span>，右边 <span class="tex">\(4\)</span>。前十项和 <span class="tex">\(3.977\)</span>，加到十二项 <span class="tex">\(3.993\)</span>，与 4 的差按 <span class="tex">\(N/2^{N-1}\)</span> 的速度缩小。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span><span class="tex">\(\sum x^n/n\)</span> 在 <span class="tex">\(x=1\)</span> 与 <span class="tex">\(x=-1\)</span> 的行为有何不同？这说明什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(x=1\)</span>：<span class="tex">\(\sum1/n\)</span> 是调和级数，发散到无穷。<span class="tex">\(x=-1\)</span>：<span class="tex">\(\sum(-1)^n/n=-\ln2\)</span>，交错级数，条件收敛。</p>
+    <p>同一个收敛半径 <span class="tex">\(R=1\)</span>，两个端点结论相反，所以端点必须逐点判，不能由“半径内收敛”外推。收敛区间要写成 <span class="tex">\((-1,1)\)</span> 再逐个端点补判，最后才是 <span class="tex">\([-1,1)\)</span> 这样的完整答案。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

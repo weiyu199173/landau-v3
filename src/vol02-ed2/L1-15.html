@@ -1,0 +1,175 @@
+<section class="lesson"><a class="anch" id="L1-15"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 2 章 · L1-15</span></div>
+  <h1>定积分的应用：面积、功、平均值</h1>
+  <p class="standfirst">会算积分之后，该问它算什么。这一节只做一件事：把几何量和物理量写成“某个东西沿轴累积”，然后交给积分。面积是高度累积，体积是圆面积累积，功是力累积，平均值是把面积摊平。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-12 基本定理、L1-13 换元积分</span>
+    <span>这一节解决：两曲线面积 · 圆盘法 · 变力做功 · 平均值与中值定理</span>
+  </div>
+</header>
+
+<p class="lede">四件事看起来不同，写法却是同一句：把区间切成薄片，每片贡献“截面量 × 厚度”，再把薄片加起来。</p>
+
+<div class="eq">
+  <span class="tex">\[ A=\int_a^b h(x)\,\mathrm dx,\qquad V=\pi\int_a^b f(x)^2\,\mathrm dx,\qquad W=\int_a^b F(x)\,\mathrm dx. \]</span>
+</div>
+
+<p>第一式里 <span class="tex">\(h\)</span> 是竖条的高，第二式里 <span class="tex">\(\pi f^2\)</span> 是圆盘的面积，第三式里 <span class="tex">\(F\)</span> 是那一段的力。积分的角色没变，变的只是“截面量”是什么。</p>
+
+<h2>两曲线之间：先取差，再累积</h2>
+
+<p>设 <span class="tex">\(f(x)\ge g(x)\)</span> 在 <span class="tex">\([a,b]\)</span> 上处处成立。在 <span class="tex">\(x\)</span> 处取宽 <span class="tex">\(\mathrm dx\)</span> 的竖条，上端在 <span class="tex">\(f\)</span>、下端在 <span class="tex">\(g\)</span>，高是 <span class="tex">\(f(x)-g(x)\)</span>，面积是 <span class="tex">\([f(x)-g(x)]\mathrm dx\)</span>。累加：</p>
+
+<div class="eq">
+  <span class="tex">\[ A=\int_a^b\bigl[f(x)-g(x)\bigr]\,\mathrm dx. \]</span>
+</div>
+
+<p>为什么不能写成“<span class="tex">\(\int f+\int g\)</span>”？因为要的是两块之间的空隙，不是两块各自的面积。写成 <span class="tex">\(\int f-\int g\)</span> 在数值上对（线性性质），但它是对“有向面积”做减法；一旦某条曲线掉到轴下方，各自的有向面积会带负号，减出来的东西就不再是几何面积。稳妥的写法是先把差取出来，确认 <span class="tex">\(f-g\ge0\)</span>，再积分。</p>
+
+<p>如果两条曲线在区间内交叉，<span class="tex">\(f\ge g\)</span> 不成立，公式就得分段：先求交点，在每一段内判断谁在上，再各自积分。也可以写成 <span class="tex">\(\int_a^b|f-g|\mathrm dx\)</span>，但要算它还是得先分段。</p>
+
+<figure class="lab" id="fig-between">
+  <div class="lab-head"><span class="fig-no">图 2-19</span><h3>上下之差，逐条累加</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="两曲线之间的面积"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-bg">右端 <span class="tex">\(b\)</span> <output id="o-bg">0.70</output></label><input id="s-bg" type="range" min="0.2" max="1" step="0.01" value="0.7" data-dp="2"></div>
+    <div class="readout" id="between-read">b = 0.70　面积 0.1307</div>
+  </div>
+  <figcaption class="lab-foot"><p>上界是 <span class="tex">\(y=x\)</span>，下界是 <span class="tex">\(y=x^2\)</span>，两头在 <span class="tex">\(x=0\)</span> 与 <span class="tex">\(x=1\)</span> 处相交。阴影每一条竖条的高都是 <span class="tex">\(x-x^2\)</span>，累积起来就是 <span class="tex">\(\frac{b^2}{2}-\frac{b^3}{3}\)</span>。把 <span class="tex">\(b\)</span> 拖到 1，面积到最大值 <span class="tex">\(1/6\approx0.1667\)</span>；再往右两条曲线就会交换上下，这段公式也不再适用。</p></figcaption>
+</figure>
+
+<h2>旋转体：截面是圆</h2>
+
+<p>把 <span class="tex">\(y=f(x)\ge0\)</span> 绕 <span class="tex">\(x\)</span> 轴转一圈。在 <span class="tex">\(x\)</span> 处切一片厚 <span class="tex">\(\mathrm dx\)</span> 的薄片，它近似于半径 <span class="tex">\(f(x)\)</span>、厚 <span class="tex">\(\mathrm dx\)</span> 的圆盘，体积 <span class="tex">\(\pi f(x)^2\mathrm dx\)</span>。累加得圆盘法：</p>
+
+<div class="eq">
+  <span class="tex">\[ V=\pi\int_a^b f(x)^2\,\mathrm dx. \]</span>
+</div>
+
+<p>为什么可以近似成圆盘？真实薄片是圆台，两端半径是 <span class="tex">\(f(x)\)</span> 与 <span class="tex">\(f(x+\mathrm dx)\)</span>，体积被两个圆柱夹住：<span class="tex">\(\pi r_{\min}^2\mathrm dx\le\Delta V\le\pi r_{\max}^2\mathrm dx\)</span>。<span class="tex">\(f\)</span> 连续，两个半径之差趋于零，夹逼后误差是高阶小量。这和 L1-12 里“取法无关”是同一套逻辑。</p>
+
+<p>平方不能漏：截面是圆，面积是 <span class="tex">\(\pi r^2\)</span>，半径是 <span class="tex">\(f(x)\)</span>，所以是 <span class="tex">\(f^2\)</span>。写成 <span class="tex">\(\pi\int f\)</span> 不只是少个平方，量纲也错了——<span class="tex">\(\pi f\)</span> 是周长，不是面积。</p>
+
+<p>绕 <span class="tex">\(y\)</span> 轴转则换一种切法。此时薄片是薄壳，半径 <span class="tex">\(x\)</span>、周长 <span class="tex">\(2\pi x\)</span>、高 <span class="tex">\(f(x)\)</span>、厚 <span class="tex">\(\mathrm dx\)</span>，于是</p>
+
+<div class="eq">
+  <span class="tex">\[ V=2\pi\int_a^b x f(x)\,\mathrm dx\qquad(0\le a&lt;b). \]</span>
+</div>
+
+<p>两条公式不能混用：绕 <span class="tex">\(x\)</span> 轴切出的是圆盘，绕 <span class="tex">\(y\)</span> 轴切出的是圆环（壳层）。选错公式，答案会差一个 <span class="tex">\(x\)</span> 因子。</p>
+
+<figure class="lab" id="fig-solid">
+  <div class="lab-head"><span class="fig-no">图 2-20</span><h3>一片一片圆盘摞起来</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="旋转体与圆盘切片"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-vx">切片位置 <span class="tex">\(x\)</span> <output id="o-vx">2.40</output></label><input id="s-vx" type="range" min="0.2" max="4" step="0.04" value="2.4" data-dp="2"></div>
+    <div class="readout" id="solid-read">x = 2.40　半径 1.549　截面 πx = 7.540　已积体积 9.048</div>
+  </div>
+  <figcaption class="lab-foot"><p>曲线 <span class="tex">\(y=\sqrt x\)</span> 绕 <span class="tex">\(x\)</span> 轴转出的立体，画成上下对称的两支。金色椭圆是位置 <span class="tex">\(x\)</span> 处的圆盘切片，半径 <span class="tex">\(\sqrt x\)</span>，面积 <span class="tex">\(\pi x\)</span>。淡色区域是从 0 累积到 <span class="tex">\(x\)</span> 的体积 <span class="tex">\(\pi x^2/2\)</span>；拖到 <span class="tex">\(x=4\)</span>，它长到 <span class="tex">\(8\pi\approx25.13\)</span>。圆柱体积是一整块，旋转体是许多圆盘摞成，这就是 <span class="tex">\(\pi\int f^2\)</span> 的来源。</p></figcaption>
+</figure>
+
+<h2>变力做功：力—位移图下的面积</h2>
+
+<p>力沿 <span class="tex">\(x\)</span> 方向、大小随位置变，<span class="tex">\(F=F(x)\)</span>。把位移切成小段，每段上力近似不变，元功 <span class="tex">\(\mathrm dW=F(x)\mathrm dx\)</span>，累加：</p>
+
+<div class="eq">
+  <span class="tex">\[ W=\int_a^b F(x)\,\mathrm dx. \]</span>
+</div>
+
+<p>在 <span class="tex">\(x\)</span>-<span class="tex">\(F\)</span> 图上，这就是曲线与横轴之间的有向面积。力与位移同向时贡献正功，反向时贡献负功。不能直接用力乘总位移，因为力在变；只有在每一小段上把它当常数，才能乘出 <span class="tex">\(\mathrm dx\)</span>。三维情形要等 L1-20 的曲线积分。</p>
+
+<h2>平均值：把面积摊平</h2>
+
+<p>把 <span class="tex">\([a,b]\)</span> 上的面积重新铺成一个宽 <span class="tex">\(b-a\)</span>、高 <span class="tex">\(\bar f\)</span> 的矩形，要求面积不变：</p>
+
+<div class="eq">
+  <span class="tex">\[ \bar f=\frac{1}{b-a}\int_a^b f(x)\,\mathrm dx. \]</span>
+</div>
+
+<p>几何上就是“削峰填谷”：高出 <span class="tex">\(\bar f\)</span> 的部分切下来，正好填满低于 <span class="tex">\(\bar f\)</span> 的凹处。这和第一卷的平均速度是同一件事——总位移除以总时间；这里只是把离散的几段换成了连续累积。</p>
+
+<p>若 <span class="tex">\(f\)</span> 连续，则一定存在 <span class="tex">\(\xi\in[a,b]\)</span> 使 <span class="tex">\(f(\xi)=\bar f\)</span>。证明只用两句话：设 <span class="tex">\(m\)</span>、<span class="tex">\(M\)</span> 是最小值与最大值，由保号性 <span class="tex">\(m\le\bar f\le M\)</span>；再由介值定理，连续函数取遍中间一切值。注意结论只说“存在”：<span class="tex">\(\xi\)</span> 可能不唯一，也没有公式，更不能默认它在中点。</p>
+
+<figure class="lab" id="fig-avg">
+  <div class="lab-head"><span class="fig-no">图 2-21</span><h3>削峰填谷，铺成矩形</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="函数的平均值与等高矩形"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-av">区间右端 <span class="tex">\(a\)</span> <output id="o-av">2.40</output></label><input id="s-av" type="range" min="0.6" max="3.1416" step="0.02" value="2.4" data-dp="2"></div>
+    <div class="readout" id="avg-read">a = 2.40　平均值 0.7239　积分 1.7374</div>
+  </div>
+  <figcaption class="lab-foot"><p>曲线是 <span class="tex">\(\sin x\)</span>，阴影是 <span class="tex">\(\int_0^a\sin x\,\mathrm dx=1-\cos a\)</span>。金色虚线矩形宽 <span class="tex">\(a\)</span>、高等于平均值 <span class="tex">\((1-\cos a)/a\)</span>，它的面积与阴影完全相同——这正是“平均值”的定义。拖到 <span class="tex">\(a=\pi\)</span>，平均值是 <span class="tex">\(2/\pi\approx0.6366\)</span>；曲线在矩形上方的部分与下方空缺的部分一样大。</p></figcaption>
+</figure>
+
+<h2>算例：旋转体体积</h2>
+
+<p>曲线 <span class="tex">\(y=\sqrt x\)</span> 在 <span class="tex">\(0\le x\le4\ \mathrm m\)</span> 上绕 <span class="tex">\(x\)</span> 轴旋转，求体积。半径平方是 <span class="tex">\(x\)</span>，于是</p>
+
+<div class="eq">
+  <span class="tex">\[ V=\pi\int_0^4x\,\mathrm dx=\pi\left[\frac{x^2}{2}\right]_0^4=8\pi=25.1327\ \mathrm{m^3}. \]</span>
+</div>
+
+<p>合理性：同底同高的圆柱（半径 <span class="tex">\(2\ \mathrm m\)</span>、高 <span class="tex">\(4\ \mathrm m\)</span>）体积 <span class="tex">\(16\pi=50.265\ \mathrm{m^3}\)</span>。旋转体像尖头喇叭，端面半径从 0 长到 2，体积约为圆柱的一半，与 25.13 相符。退化检查：若 <span class="tex">\(f\)</span> 是常数 <span class="tex">\(R\)</span>，公式变成 <span class="tex">\(\pi R^2(b-a)\)</span>，正是圆柱。</p>
+
+<p>量纲：<span class="tex">\(f^2\)</span> 是 <span class="tex">\(\mathrm{m^2}\)</span>，乘 <span class="tex">\(\mathrm{dx}\)</span> 的 <span class="tex">\(\mathrm m\)</span>，得 <span class="tex">\(\mathrm{m^3}\)</span>。若曲线穿到轴下方，半径应取 <span class="tex">\(|f|\)</span>，而 <span class="tex">\(f^2\)</span> 自动处理了符号，公式不变。</p>
+
+<div class="wrong">
+  <span class="tag">面积写成两积分之和</span>
+  <p>求 <span class="tex">\(y=x\)</span> 与 <span class="tex">\(y=x^2\)</span> 之间的面积，写 <span class="tex">\(\int_0^1x\,\mathrm dx+\int_0^1x^2\,\mathrm dx=\frac12+\frac13=\frac56\)</span>。</p>
+  <p>两曲线之间是“上减下”，应为 <span class="tex">\(\int_0^1(x-x^2)\mathrm dx=\frac16\)</span>。相加得到的是两块各自到轴的面积之和，把空隙算了两遍还多算了外面。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">曲线交叉仍用单段</span>
+  <p><span class="tex">\(y=x\)</span> 与 <span class="tex">\(y=x^2\)</span> 在 <span class="tex">\([-1,1]\)</span> 上直接用 <span class="tex">\(\int_{-1}^{1}(x-x^2)\mathrm dx\)</span>。</p>
+  <p>交点把区间分成 <span class="tex">\([-1,0]\)</span> 与 <span class="tex">\([0,1]\)</span>，两段里谁在上并不相同：在 <span class="tex">\([-1,0]\)</span> 上 <span class="tex">\(x^2\ge x\)</span>。正确做法是分段取 <span class="tex">\(|x-x^2|\)</span>，或分别算 <span class="tex">\(\int_{-1}^0(x^2-x)+\int_0^1(x-x^2)\)</span>。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">旋转体漏平方</span>
+  <p>写 <span class="tex">\(V=\pi\int_0^4\sqrt x\,\mathrm dx\)</span>，得 <span class="tex">\(\frac{16\pi}{3}\)</span>。</p>
+  <p>截面是圆，面积 <span class="tex">\(\pi r^2\)</span>，半径 <span class="tex">\(r=\sqrt x\)</span>，所以被积函数是 <span class="tex">\(\pi x\)</span>，结果是 <span class="tex">\(8\pi\)</span>。漏平方等于把“周长”当“面积”用，量纲也从 <span class="tex">\(\mathrm{m^3}\)</span> 掉成 <span class="tex">\(\mathrm{m^2}\)</span>。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">平均值忘除以区间长</span>
+  <p>说 <span class="tex">\(\sin x\)</span> 在 <span class="tex">\([0,\pi]\)</span> 上的平均值是 <span class="tex">\(\int_0^\pi\sin x\,\mathrm dx=2\)</span>。</p>
+  <p>还要除以 <span class="tex">\(\pi-0\)</span>，平均值是 <span class="tex">\(2/\pi\approx0.6366\)</span>。量纲上也能看出：积分是“函数值 × 长度”，除以长度才回到函数值。忘了除，平均值会比函数的最大值 1 还大，显然荒谬。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 <span class="tex">\(y=x\)</span> 与 <span class="tex">\(y=x^2\)</span> 在 <span class="tex">\(0\le x\le1\)</span> 之间围成的面积。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>交点 <span class="tex">\(x=0,1\)</span>；区间内 <span class="tex">\(x&gt;x^2\)</span>，上界 <span class="tex">\(x\)</span>、下界 <span class="tex">\(x^2\)</span>。</p>
+    <p><span class="tex">\(A=\int_0^1(x-x^2)\mathrm dx=\frac12-\frac13=\frac16\approx0.1667\)</span>。</p>
+    <p>核对：<span class="tex">\(x=0.5\)</span> 处两曲线高 0.5 与 0.25，差 0.25；平均差约 0.167，区间长 1，面积 0.167。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span><span class="tex">\(y=x^2\)</span>（<span class="tex">\(0\le x\le1\)</span>）绕 <span class="tex">\(x\)</span> 轴旋转，求体积，并与同底同高的圆锥比较。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(V=\pi\int_0^1(x^2)^2\mathrm dx=\pi\int_0^1x^4\mathrm dx=\frac{\pi}{5}\approx0.6283\)</span>。</p>
+    <p>同底（半径 1）同高的圆锥是 <span class="tex">\(\pi/3\approx1.0472\)</span>。抛物面更瘦，因为 <span class="tex">\(x^2&lt;x\)</span> 在 <span class="tex">\((0,1)\)</span> 内成立，所以体积更小，符合预期。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>求 <span class="tex">\(y=x^3\)</span> 与 <span class="tex">\(x\)</span> 轴在 <span class="tex">\([-1,1]\)</span> 之间“围成的面积”。直接算 <span class="tex">\(\int_{-1}^{1}x^3\mathrm dx=0\)</span>，问题在哪？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>定积分给的是有向面积：<span class="tex">\(x^3\)</span> 在 <span class="tex">\([-1,0]\)</span> 为负、<span class="tex">\([0,1]\)</span> 为正，两块几何面积相等，相抵为 0。</p>
+    <p>几何面积应为 <span class="tex">\(\int_{-1}^{1}|x^3|\mathrm dx=2\int_0^1x^3\mathrm dx=2\cdot\frac14=\frac12\)</span>。</p>
+    <p>凡题目说“面积”，先看函数在区间内是否变号；变号就分段或取绝对值。定积分不是恒正的面积，这条在 L1-12 已经立过。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

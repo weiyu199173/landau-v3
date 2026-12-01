@@ -1,0 +1,74 @@
+{
+  "id": "L1-02",
+  "title": "在哪儿断，就在哪儿补",
+  "chapter": "第 1 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol2/L1-02.html",
+  "source_anchor": "L1-02",
+  "page_anchors": [
+    "L1-02-a01",
+    "L1-02-a02"
+  ],
+  "marks": [
+    {
+      "anchor": "L1-02-a01",
+      "term_id": "term.l1-02.limit-of-a-function",
+      "text": "极限",
+      "nth": 0
+    },
+    {
+      "anchor": "L1-02-a02",
+      "term_id": "term.l1-02.continuity",
+      "text": "连续",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L1-02-ex1",
+      "mode": "insert",
+      "title": "算例 2.2 · 有理化求极限",
+      "source_id": "src.course-text-ed1-vol02",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>求 <span class=\"tex\">\\(\\lim_{x\\to0}\\dfrac{\\sqrt{x+1}-1}{x}\\)</span>。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p>分子分母同乘 <span class=\"tex\">\\(\\sqrt{x+1}+1\\)</span>：</p>\n<div class=\"core tex\">\\[ \\frac{\\sqrt{x+1}-1}{x}=\\frac{(x+1)-1}{x(\\sqrt{x+1}+1)}=\\frac{1}{\\sqrt{x+1}+1}. \\]</div>\n<p>在 <span class=\"tex\">\\(x\\ne0\\)</span> 上恒等，令 <span class=\"tex\">\\(x\\to0\\)</span> 得极限 <span class=\"tex\">\\(\\dfrac{1}{2}\\)</span>。</p>\n<p><b>代数字：</b><span class=\"tex\">\\(x=0.01\\)</span> 时 <span class=\"tex\">\\(\\sqrt{1.01}=1.0049876\\)</span>，原式 <span class=\"tex\">\\(=0.0049876/0.01=0.498756\\)</span>；<span class=\"tex\">\\(x=10^{-6}\\)</span> 时约 <span class=\"tex\">\\(0.49999975\\)</span>，向 <span class=\"tex\">\\(0.5\\)</span> 收敛。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b>纯数学函数，<span class=\"tex\">\\(x\\)</span> 与 <span class=\"tex\">\\(\\sqrt{x+1}\\)</span> 都按纯数处理；若 <span class=\"tex\">\\(x\\)</span> 带单位，则 <span class=\"tex\">\\(x+1\\)</span> 本身不合法（不同量纲相加），必须先无量纲化。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>合理性：</b>用导数公式可独立核对：<span class=\"tex\">\\(\\left.\\frac{\\mathrm d}{\\mathrm dx}\\sqrt{x+1}\\right|_{x=0}=\\frac{1}{2\\sqrt1}=\\frac12\\)</span>，与极限一致（L1-03 会证明这条）。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "x=0.01 差商",
+          "expr": "(Math.sqrt(1.01)-1)/0.01",
+          "value": 0.498756,
+          "tol": 0.000001
+        },
+        {
+          "label": "x=1e-6 差商",
+          "expr": "(Math.sqrt(1.000001)-1)*1e6",
+          "value": 0.49999975,
+          "tol": 0.000001
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

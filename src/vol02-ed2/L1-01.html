@@ -1,0 +1,192 @@
+<section class="lesson"><a class="anch" id="L1-01"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 1 章 · L1-01</span></div>
+  <h1>越来越近，算不上一句话</h1>
+  <p class="standfirst">第一卷每次写到瞬时速度，都要在“平均速度”后面补一个括号：时间很短时近似相等。这一节把括号去掉——不是让 <span class="tex">\(\Delta t\)</span> 再小一点，而是给“想多小就多小”立一条能逐字检查的规矩。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L0-07 函数、L0-23 运动学</span>
+    <span>这一节解决：<span class="tex">\(\varepsilon\text{-}N\)</span> 定义 · 量词顺序 · 极限四则运算 · 单调有界</span>
+  </div>
+</header>
+
+<p class="lede">自由落体，位移 <span class="tex">\(s(t)=t^2\ \mathrm{m}\)</span>，<span class="tex">\(t\)</span> 以秒计。问 <span class="tex">\(t=1\ \mathrm{s}\)</span> 时的速度。从 <span class="tex">\(1\)</span> 到 <span class="tex">\(1+\Delta t\)</span>，平均速度是</p>
+
+<div class="eq">
+  <span class="tex">\[ \bar v=\frac{(1+\Delta t)^2-1}{\Delta t}=\frac{2\Delta t+\Delta t^2}{\Delta t}=2+\Delta t\ \mathrm{m/s}. \]</span>
+</div>
+
+<p>代三个数：<span class="tex">\(\Delta t=1\)</span> 得 <span class="tex">\(3\)</span>；<span class="tex">\(0.1\)</span> 得 <span class="tex">\(2.1\)</span>；<span class="tex">\(0.001\)</span> 得 <span class="tex">\(2.001\)</span>。趋势很扎眼，谁都能说“趋向 2”。可“趋向”是个日常词，它没有门槛：前三个数支持 2，前三十个数也支持 2，换成另一列数，前一百项都乖乖靠近 2，第一百零一项突然跳到别处，你凭什么排除这种可能？</p>
+
+<p>数学要的不是趋势，是保证。保证得写成一句谁都能逐字核对的话，这句话就是本节的主角。</p>
+
+<figure class="lab" id="fig-secant">
+  <div class="lab-head"><span class="fig-no">图 1-01</span><h3>割线往切线靠，靠的是什么</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="自由落体曲线的割线随间隔缩小而趋近切线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-dt">时间间隔 <span class="tex">\(\log_{10}\Delta t\)</span> <output id="o-dt">0</output></label><input id="s-dt" type="range" min="-2" max="0" step="0.05" value="0" data-dp="2"></div>
+    <div class="readout" id="sec-read">Δt = 1.00 s　平均速度 = 3.00 m/s　与 2 差 1.00</div>
+  </div>
+  <figcaption class="lab-foot"><p>青线是 <span class="tex">\(s=t^2\)</span>，朱红割线过 <span class="tex">\((1,1)\)</span> 和 <span class="tex">\((1+\Delta t,(1+\Delta t)^2)\)</span>，金色虚线是 <span class="tex">\(t=1\)</span> 处的切线，斜率 2。把滑块往右拖，<span class="tex">\(\Delta t\)</span> 每缩小十倍，割线与切线的夹角就小一截，但两者永远只差 <span class="tex">\(\Delta t\)</span> 这么多——差在变小，不等于差是零。图下方的读数只报“差多少”，不替你说“等于”。</p></figcaption>
+</figure>
+
+<h2>三个数看得出方向，看不出保证</h2>
+
+<p>把“越来越接近”当定义，会漏掉一类数列：它在无穷多个位置上捣乱，却总能让你看的那一段显得很乖。比如</p>
+
+<div class="eq">
+  <span class="tex">\[ a_n=\begin{cases}2, &amp; n\ \text{是完全平方数},\\[2pt] \dfrac1n, &amp; \text{其余}.\end{cases} \]</span>
+</div>
+
+<p>前几项是 <span class="tex">\(2,\ 2,\ \tfrac13,\ \tfrac14,\ 2,\ \tfrac16,\dots\)</span>，跳得厉害，可你要是只从第 5 项看到第 8 项，会觉得“在往 0 掉”。问题在于平方数有无穷多个，每隔一段就冒出一次 <span class="tex">\(2\)</span>。无论你把观察窗口推到多远，后面总还有一项离 0 差着 2。它不收敛。</p>
+
+<p>反过来，<span class="tex">\(a_n=1/n\)</span> 每一项都不等于 0，却规规矩矩地收敛到 0。所以“极限”既不是“最终等于”，也不是“看着像”。它说的是：<b>你报一个精度，我就能给出一个起点，从这起点往后，所有项都关在这个精度里。</b></p>
+
+<h2>把话说到能逐字检查</h2>
+
+<p>把上面那句话翻成符号：</p>
+
+<div class="eq">
+  <span class="tex">\[ \lim_{n\to\infty}a_n=L\quad\Longleftrightarrow\quad \forall\varepsilon&gt;0,\ \exists N\in\mathbb N,\ \forall n&gt;N:\ |a_n-L|&lt;\varepsilon. \]</span>
+</div>
+
+<p>念法是“对任意 <span class="tex">\(\varepsilon&gt;0\)</span>，存在 <span class="tex">\(N\)</span>，使得只要 <span class="tex">\(n&gt;N\)</span>，就有 <span class="tex">\(|a_n-L|&lt;\varepsilon\)</span>”。三个量词各有各的角色：<span class="tex">\(\varepsilon\)</span> 是挑剔者报出的允许误差，<span class="tex">\(N\)</span> 是应战者给出的起点，<span class="tex">\(n\)</span> 是此后任意一项。谁先谁后不能换，因为换的就是“谁依赖谁”。</p>
+
+<p><span class="tex">\(\varepsilon\)</span> 在前，意味着它可以任意小，而 <span class="tex">\(N\)</span> 允许随它往后挪：精度越苛刻，起点越远。这正是“锁住”的画面。如果写成 <span class="tex">\(\exists N\ \forall\varepsilon&gt;0\)</span>，那就是说存在一个固定的起点，从那里往后，数列与 <span class="tex">\(L\)</span> 的差小于任何正数。差是非负数，小于任何正数只能等于 0，于是所有 <span class="tex">\(n&gt;N\)</span> 的项都恰好等于 <span class="tex">\(L\)</span>。这把极限偷偷换成了“最终恒等”，<span class="tex">\(1/n\)</span> 立刻不合格。</p>
+
+<p>拿 <span class="tex">\(1/n\to0\)</span> 走一遍。要 <span class="tex">\(|1/n-0|=1/n&lt;\varepsilon\)</span>，解出 <span class="tex">\(n&gt;1/\varepsilon\)</span>，取 <span class="tex">\(N=\lceil1/\varepsilon\rceil\)</span> 就行。代数字：<span class="tex">\(\varepsilon=0.1\)</span> 时 <span class="tex">\(N=10\)</span>，从第 11 项起 <span class="tex">\(1/11\approx0.0909&lt;0.1\)</span>；<span class="tex">\(\varepsilon=0.01\)</span> 时 <span class="tex">\(N=100\)</span>，第 101 项是 <span class="tex">\(0.00990\)</span>；<span class="tex">\(\varepsilon=10^{-6}\)</span> 时 <span class="tex">\(N=10^6\)</span>。证明里没有“看图可知”，每一步都能被挑刺的人逐字核对。</p>
+
+<p>这套动作有固定次序：先算差，再解出 <span class="tex">\(n\)</span> 必须大于多少，把门槛取整成 <span class="tex">\(N\)</span>，最后用 <span class="tex">\(n&gt;N\)</span> 反推目标不等式。次序颠倒——先写 <span class="tex">\(N\)</span> 再凑差——十有八九会写出一个经不起代数的 <span class="tex">\(N\)</span>。</p>
+
+<figure class="lab" id="fig-epsn">
+  <div class="lab-head"><span class="fig-no">图 1-02</span><h3>精度带一收，起点就得往后退</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="数列的点落在极限的精度带内，起点随精度变化"></svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="选择数列">
+      <button type="button" id="q1" aria-pressed="true">1/n</button>
+      <button type="button" id="q2" aria-pressed="false">1+(−1)ⁿ/n</button>
+      <button type="button" id="q3" aria-pressed="false">(−1)ⁿ</button>
+    </div>
+    <div class="ctrl"><label for="s-eps">允许误差 <span class="tex">\(\varepsilon\)</span> <output id="o-eps">0.10</output></label><input id="s-eps" type="range" min="0.03" max="0.5" step="0.01" value="0.1" data-dp="2"></div>
+    <div class="readout" id="eps-read">ε = 0.10　N = 10　带内 30 项，带外 10 项</div>
+  </div>
+  <figcaption class="lab-foot"><p>横轴是 <span class="tex">\(n\)</span>，纵轴是 <span class="tex">\(a_n\)</span>，青色横带是 <span class="tex">\(L\pm\varepsilon\)</span>。朱红的点是 <span class="tex">\(n\le N\)</span> 中还在带外的项，它们不算违约；从金色竖线 <span class="tex">\(N\)</span> 往右，所有点必须在带内。把 <span class="tex">\(\varepsilon\)</span> 拖窄，看 <span class="tex">\(N\)</span> 怎么往右退。切到 <span class="tex">\((-1)^n\)</span>，无论带子多宽、<span class="tex">\(N\)</span> 取多大，线右侧总有点在外面——这时读数会直接说“无极限”，而不是硬凑一个 <span class="tex">\(N\)</span>。</p></figcaption>
+</figure>
+
+<h2>四则运算不是把 lim 搬进去</h2>
+
+<p>若 <span class="tex">\(\lim a_n=A\)</span>、<span class="tex">\(\lim b_n=B\)</span> 都存在，那么</p>
+
+<div class="eq">
+  <span class="tex">\[ \lim(a_n\pm b_n)=A\pm B,\qquad \lim(a_nb_n)=AB,\qquad \lim\frac{a_n}{b_n}=\frac AB\ (B\ne0). \]</span>
+</div>
+
+<p>前提是“都存在”，而且商的情形还要求分母的极限不为零。这个前提不是客套。看</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac{n^2-1}{n-1}=n+1\quad(n\ge2), \]</span>
+</div>
+
+<p>它发散到无穷。可要是硬套法则，写成 <span class="tex">\(\lim n^2/\lim n-\lim1/\cdots\)</span>，你就已经在拿两个无穷大做减法，得到的是没有定义的 <span class="tex">\(\infty-\infty\)</span>。化简之后真相是 <span class="tex">\(n+1\)</span>，根本没有极限可拆。</p>
+
+<p>法则为什么成立？本质是误差可以相加。若 <span class="tex">\(|a_n-A|&lt;\varepsilon/2\)</span>、<span class="tex">\(|b_n-B|&lt;\varepsilon/2\)</span>，则</p>
+
+<div class="eq">
+  <span class="tex">\[ |(a_n+b_n)-(A+B)|\le|a_n-A|+|b_n-B|&lt;\varepsilon. \]</span>
+</div>
+
+<p>乘积要多一步：收敛数列必有界，设 <span class="tex">\(|a_n|\le M\)</span>，于是</p>
+
+<div class="eq">
+  <span class="tex">\[ |a_nb_n-AB|\le|a_n||b_n-B|+|B||a_n-A|\le M|b_n-B|+|B||a_n-A|, \]</span>
+</div>
+
+<p>两块都能压小。看出法则的真正内容了吗？它不是“把符号搬进去”，而是“两个小误差乘上有界的系数，还是小”。有界这个条件一旦丢了，误差就可能被放大到无法控制。</p>
+
+<h2>不知道极限是多少，也能先知道它有</h2>
+
+<p>有一类数列，极限值一时算不出来，但可以先证明它一定存在：<b>单调且有界的数列必收敛</b>。这条准则本卷直接引用，证明要用实数完备性，超出范围；用法却极重要。</p>
+
+<p>典型例子是</p>
+
+<div class="eq">
+  <span class="tex">\[ a_n=\left(1+\frac1n\right)^n. \]</span>
+</div>
+
+<p>前几项：<span class="tex">\(2,\ 2.25,\ 2.370,\ 2.441,\ 2.488,\dots\)</span>，越往后越慢地往上爬，并且始终小于 3。单调递增、有上界，所以极限存在，记作 <span class="tex">\(e\approx2.71828\)</span>。注意这里的逻辑顺序：先知道它有一个极限，再谈这个极限等于几。要是反过来，先猜一个 <span class="tex">\(e\)</span> 再去证，等于把答案写进了前提。</p>
+
+<p>为什么“单调 + 有界”就够了？一条只朝一个方向走、又始终走不出盒子的路径，只能越来越贴近盒子里的某个位置。这是实数没有“洞”的直观版本，也是后面级数收敛、反常积分收敛、<span class="tex">\(\Gamma\)</span> 函数定义的总源头。</p>
+
+<h2>从 n 到 x：多了一侧</h2>
+
+<p>把 <span class="tex">\(n\to\infty\)</span> 换成 <span class="tex">\(x\to a\)</span>，得到函数极限的直觉版：<span class="tex">\(x\)</span> 足够靠近 <span class="tex">\(a\)</span>（但不等于 <span class="tex">\(a\)</span>）时，<span class="tex">\(f(x)\)</span> 可以任意靠近 <span class="tex">\(L\)</span>。差别在于，数列只从右边逼近——<span class="tex">\(n\)</span> 只能变大；函数可以从左右两侧来，也可以绕着来。两侧来的结果必须一致，才谈得上极限。</p>
+
+<p>举一个专门用来打直觉的例子：<span class="tex">\(f(x)=x\sin(1/x)\)</span>，补上 <span class="tex">\(f(0)=0\)</span>。<span class="tex">\(x\to0\)</span> 时 <span class="tex">\(\sin(1/x)\)</span> 在 <span class="tex">\(-1\)</span> 和 <span class="tex">\(1\)</span> 之间疯狂摆动，可它被 <span class="tex">\(x\)</span> 压着，整体仍然贴着 0。看图会觉得“抖成这样怎么可能有极限”，代定义却过得去：<span class="tex">\(|x\sin(1/x)-0|\le|x|\)</span>，取 <span class="tex">\(\delta=\varepsilon\)</span> 即可。</p>
+
+<p>下一节把“靠近”写成 <span class="tex">\(\varepsilon\text{-}\delta\)</span>，并处理另一件事：函数在 <span class="tex">\(a\)</span> 点有没有极限，与它在这点取什么值，是两码事。这条缝，就是连续与间断的分界线。</p>
+
+<div class="wrong">
+  <span class="tag">用前几项当证明</span>
+  <p>有人算到 <span class="tex">\(n=5\)</span>，看到 <span class="tex">\(a_5=2.488\)</span>，写下“所以极限是 <span class="tex">\(2.488\)</span>，或者差不多 <span class="tex">\(2.5\)</span>”。</p>
+  <p>把 <span class="tex">\(n=10\)</span> 代进去得 <span class="tex">\(2.594\)</span>，<span class="tex">\(n=100\)</span> 得 <span class="tex">\(2.705\)</span>，<span class="tex">\(n=1000\)</span> 得 <span class="tex">\(2.717\)</span>。数一直在动，只是动得越来越慢。前几项能告诉你“大概往哪儿走”，不能告诉你“走到哪儿停”。要停，得给 <span class="tex">\(N(\varepsilon)\)</span>，或者搬一条定理出来。</p>
+  <p>同样的毛病还有另一种表现：拿 <span class="tex">\(\varepsilon=0.1\)</span> 验证通过，就宣布极限成立。定义要求的是<em>任意</em> <span class="tex">\(\varepsilon\)</span>，你只验了一个，等于只挡住了对方的一招。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 N 写成不依赖 ε 的数</span>
+  <p>题目问“<span class="tex">\(\varepsilon=0.01\)</span> 时 <span class="tex">\(N\)</span> 取多少”，答 <span class="tex">\(N=10\)</span>。理由是 <span class="tex">\(1/10=0.1\)</span>，“已经很接近 0 了”。</p>
+  <p><span class="tex">\(0.1\)</span> 和 <span class="tex">\(0.01\)</span> 差一个数量级。对 <span class="tex">\(\varepsilon=0.01\)</span>，<span class="tex">\(N=10\)</span> 远远不够：第 11 项就是 <span class="tex">\(0.0909\)</span>，比允许误差大九倍。正确的是 <span class="tex">\(N=\lceil1/0.01\rceil=100\)</span>。<b><span class="tex">\(N\)</span> 是 <span class="tex">\(\varepsilon\)</span> 的函数，<span class="tex">\(\varepsilon\)</span> 一改，<span class="tex">\(N\)</span> 就得重算。</b>把它当成一个固定常数，是把“任意精度”读成了“某一精度”。</p>
+</div>
+
+<h2>一个要动手算的阈值</h2>
+
+<p>数列 <span class="tex">\(a_n=\dfrac{3n^2+n}{2n^2-1}\)</span>，先猜极限。分子分母同除 <span class="tex">\(n^2\)</span>：<span class="tex">\((3+1/n)/(2-1/n^2)\to3/2\)</span>。猜完不能算完，取 <span class="tex">\(\varepsilon=0.01\)</span> 验一次：</p>
+
+<div class="eq">
+  <span class="tex">\[ a_n-\frac32=\frac{2(3n^2+n)-3(2n^2-1)}{2(2n^2-1)}=\frac{2n+3}{4n^2-2}. \]</span>
+</div>
+
+<p>要求 <span class="tex">\(\dfrac{2n+3}{4n^2-2}&lt;0.01\)</span>，即 <span class="tex">\(4n^2-200n-302&gt;0\)</span>。解 <span class="tex">\(4n^2-200n-302=0\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ n=\frac{200+\sqrt{200^2+4\cdot4\cdot302}}{8}=\frac{200+\sqrt{44832}}{8}\approx\frac{200+211.74}{8}\approx51.47. \]</span>
+</div>
+
+<p>取 <span class="tex">\(N=52\)</span>。核对两头：<span class="tex">\(n=52\)</span> 时 <span class="tex">\(a_{52}=8164/5407\approx1.50989\)</span>，差 <span class="tex">\(0.00989&lt;0.01\)</span>；<span class="tex">\(n=51\)</span> 时 <span class="tex">\(a_{51}=7854/5201\approx1.51009\)</span>，差 <span class="tex">\(0.01009&gt;0.01\)</span>，正好卡在门槛外。再取 <span class="tex">\(\varepsilon=0.001\)</span>，同样算法得 <span class="tex">\(N=502\)</span>，<span class="tex">\(a_{502}\approx1.500999\)</span>，差约 <span class="tex">\(0.000999\)</span>。量纲：纯数列，各项无量纲；若把 <span class="tex">\(n\)</span> 看成第 <span class="tex">\(n\)</span> 个采样点，极限仍是纯数。</p>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用 <span class="tex">\(\varepsilon\text{-}N\)</span> 定义证明 <span class="tex">\(\lim\limits_{n\to\infty}\dfrac{2n+1}{n+3}=2\)</span>，并给出 <span class="tex">\(\varepsilon=0.01\)</span> 时的 <span class="tex">\(N\)</span>。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>先算差：<span class="tex">\(\left|\dfrac{2n+1}{n+3}-2\right|=\dfrac{|2n+1-2n-6|}{n+3}=\dfrac{5}{n+3}\)</span>。</p>
+    <p>要求 <span class="tex">\(\dfrac{5}{n+3}&lt;\varepsilon\)</span>，即 <span class="tex">\(n&gt;\dfrac5\varepsilon-3\)</span>，取 <span class="tex">\(N=\left\lceil\dfrac5\varepsilon-3\right\rceil\)</span>。</p>
+    <p><span class="tex">\(\varepsilon=0.01\)</span> 时 <span class="tex">\(N=\lceil497\rceil=497\)</span>。核对 <span class="tex">\(n=498\)</span>：<span class="tex">\(5/501\approx0.00998&lt;0.01\)</span>。检验趋势：<span class="tex">\(n=1\)</span> 时差 <span class="tex">\(1.25\)</span>，<span class="tex">\(n=10\)</span> 时差 <span class="tex">\(0.385\)</span>，单调下降。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 <span class="tex">\(a_n=\dfrac{n^2+1}{2n^2+n}\)</span> 的极限，并给出 <span class="tex">\(\varepsilon=0.001\)</span> 的 <span class="tex">\(N\)</span>。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>同除 <span class="tex">\(n^2\)</span>，猜极限 <span class="tex">\(\dfrac12\)</span>。算差：</p>
+    <p><span class="tex">\(\left|\dfrac{n^2+1}{2n^2+n}-\dfrac12\right|=\dfrac{|2n^2+2-2n^2-n|}{2(2n^2+n)}=\dfrac{n-2}{4n^2+2n}\)</span>（<span class="tex">\(n\ge2\)</span> 时为正）。</p>
+    <p>要求 <span class="tex">\((n-2)/(4n^2+2n)&lt;0.001\)</span>，即 <span class="tex">\(4n^2-998n+2000&gt;0\)</span>。解得 <span class="tex">\(n&gt;\dfrac{998+\sqrt{996004-32000}}8\approx247.5\)</span>，取 <span class="tex">\(N=248\)</span>。核对 <span class="tex">\(n=248\)</span>：<span class="tex">\(a_{248}=61505/123248\approx0.49900\)</span>，差约 <span class="tex">\(0.000998\)</span>，合格。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>证明 <span class="tex">\(a_n=(-1)^n\)</span> 没有极限，并说明错误量词顺序 <span class="tex">\(\exists N\ \forall\varepsilon&gt;0\)</span> 把定义改成了什么。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>反证。设 <span class="tex">\(\lim a_n=L\)</span>。取 <span class="tex">\(\varepsilon=0.5\)</span>，存在 <span class="tex">\(N\)</span>，使 <span class="tex">\(n&gt;N\)</span> 时 <span class="tex">\(|a_n-L|&lt;0.5\)</span>。取大于 <span class="tex">\(N\)</span> 的一个偶数 <span class="tex">\(n_1\)</span> 和一个奇数 <span class="tex">\(n_2\)</span>：<span class="tex">\(|1-L|&lt;0.5\)</span> 且 <span class="tex">\(|-1-L|&lt;0.5\)</span>。两式相加得</p>
+    <p><span class="tex">\(2=|1-(-1)|\le|1-L|+|L+1|&lt;1\)</span>，矛盾。</p>
+    <p>量词对比：正确写法 <span class="tex">\(\forall\varepsilon&gt;0\ \exists N\)</span> 允许 <span class="tex">\(N\)</span> 随 <span class="tex">\(\varepsilon\)</span> 变大。错误写法 <span class="tex">\(\exists N\ \forall\varepsilon&gt;0\)</span> 要求同一个 <span class="tex">\(N\)</span> 对一切 <span class="tex">\(\varepsilon\)</span> 有效，包括任意小的 <span class="tex">\(\varepsilon\)</span>，这等于要求从第 <span class="tex">\(N+1\)</span> 项起 <span class="tex">\(a_n\)</span> 与 <span class="tex">\(L\)</span> 完全相等，把“极限”强化成了“最终恒等”。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

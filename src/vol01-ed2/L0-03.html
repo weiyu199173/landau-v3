@@ -1,0 +1,214 @@
+<section class="lesson"><a class="anch" id="L0-03"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 1 章 · L0-03</span></div>
+  <h1>一根杆子的合格范围</h1>
+  <p class="standfirst">图纸上写 <span class="tex">\(500\pm1\)</span> mm。车间里量出 499.4 mm，算合格还是不合格？答案取决于“距离”怎么算。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-02 方程的根</span>
+    <span>这一节解决：绝对值 · 区间 · 符号表 · 三角不等式</span>
+  </div>
+</header>
+
+<p class="lede">车间里拿到一张图纸，标称长度 <span class="tex">\(L_0=500\,\mathrm{mm}\)</span>，旁边写着 <span class="tex">\(\pm1\,\mathrm{mm}\)</span>。检验员不会去解方程，他只量一下，然后看一眼量出来的数离 500 有多远。499.4 离 500 差 0.6，合格；502 差 2，超差。</p>
+
+<p>把这句话写成式子，就是 <span class="tex">\(|L-500|\le1\)</span>。绝对值在这里不是“把负号删掉”，而是“距离”。数轴上 <span class="tex">\(L\)</span> 到 500 的那一段距离不超过 1 毫米。</p>
+
+<p>于是有两个问题要回答：这段距离怎样翻译成 <span class="tex">\(L\)</span> 的取值范围？以及，为什么不等式两边同乘一个负数时，不等号要翻过来？第二个问题看着像规定，其实是数轴被翻了个面。</p>
+
+<h2>不等号说的是数轴上的位置</h2>
+
+<p><span class="tex">\(a&lt;b\)</span> 的意思是 <span class="tex">\(b-a&gt;0\)</span>，也就是 <span class="tex">\(b\)</span> 在 <span class="tex">\(a\)</span> 的右边。所有不等式都能这样读。<span class="tex">\(|x-a|\le r\)</span> 则是“<span class="tex">\(x\)</span> 到 <span class="tex">\(a\)</span> 的距离不超过 <span class="tex">\(r\)</span>”，在数轴上就是以 <span class="tex">\(a\)</span> 为中心、半径 <span class="tex">\(r\)</span> 的一段。</p>
+
+<figure class="lab" id="fig-interval">
+  <div class="lab-head"><span class="fig-no">图 1-08</span><h3>绝对值不等式就是一段区间</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 160" role="img" aria-label="绝对值不等式的区间表示"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-c">中心 <span class="tex">\(a\)</span> <output id="o-c">5</output></label><input id="s-c" type="range" min="-6" max="6" step="0.5" value="5" data-dp="1"></div>
+    <div class="ctrl"><label for="s-r">半径 <span class="tex">\(r\)</span> <output id="o-r">2</output></label><input id="s-r" type="range" min="0" max="6" step="0.25" value="2" data-dp="2"></div>
+    <div class="ctrl"><label for="s-x">测试点 <span class="tex">\(x\)</span> <output id="o-x">4.5</output></label><input id="s-x" type="range" min="-10" max="10" step="0.1" value="4.5" data-dp="1"></div>
+    <div class="seg" role="group" aria-label="不等号方向">
+      <button data-op="le" aria-pressed="true">≤</button>
+      <button data-op="lt" aria-pressed="false">&lt;</button>
+      <button data-op="ge" aria-pressed="false">≥</button>
+      <button data-op="gt" aria-pressed="false">&gt;</button>
+    </div>
+    <div class="readout" id="iv-read">|x − 5| ≤ 2　→　[3, 7]</div>
+  </div>
+  <figcaption class="lab-foot"><p>把 <span class="tex">\(r\)</span> 拖到 0，区间缩成一个点；切换成“&gt;”，阴影跑到区间外面。青点是测试点，它到中心的距离直接写在下面。</p></figcaption>
+</figure>
+
+<p>四种情形一次写清。设 <span class="tex">\(r\ge0\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ |x-a|\le r\iff a-r\le x\le a+r, \]</span>
+  <span class="tex">\[ |x-a|&lt;r\iff a-r&lt;x&lt;a+r, \]</span>
+</div>
+
+<div class="eq">
+  <span class="tex">\[ |x-a|\ge r\iff x\le a-r\ \text{或}\ x\ge a+r, \]</span>
+  <span class="tex">\[ |x-a|&gt;r\iff x&lt;a-r\ \text{或}\ x&gt;a+r. \]</span>
+</div>
+
+<p>前两种是“一段”，后两种是“两段”。区间写法里，含端点用方括号，不含用圆括号；<span class="tex">\(\pm\infty\)</span> 那侧永远用圆括号，因为无穷不是一个能取到的数。<span class="tex">\(x&gt;2\)</span> 写成 <span class="tex">\((2,+\infty)\)</span>，不能写 <span class="tex">\([2,+\infty)\)</span>。</p>
+
+<h2>乘一个负数，整条数轴翻面</h2>
+
+<p>“两边乘负数要变号”这句话，背起来容易，忘起来也容易。看图像就不会忘。乘以 <span class="tex">\(-1\)</span> 把每个数送到它的相反数：原来在左边的点跑到右边，原来在右边的跑到左边，整条数轴左右翻转。位置关系当然反过来。</p>
+
+<figure class="lab" id="fig-flip">
+  <div class="lab-head"><span class="fig-no">图 1-09</span><h3>乘 −1 是翻面，不是变小</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 120" role="img" aria-label="乘负数使不等号翻转"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-p">点 <span class="tex">\(p\)</span> <output id="o-p">−2</output></label><input id="s-p" type="range" min="-6" max="-0.5" step="0.5" value="-2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-q">点 <span class="tex">\(q\)</span> <output id="o-q">3</output></label><input id="s-q" type="range" min="0.5" max="6" step="0.5" value="3" data-dp="1"></div>
+    <button class="btn" id="btn-flip">乘以 −1</button>
+    <div class="readout" id="flip-read">p &lt; q　→　−p &gt; −q</div>
+  </div>
+  <figcaption class="lab-foot"><p>按一次“乘以 −1”，两个点会滑到各自的相反数位置，途中擦肩而过。不等号在它们交叉的一刻翻转。再按一次回到原处。</p></figcaption>
+</figure>
+
+<p>用代数写一遍也不难。设 <span class="tex">\(a&lt;b\)</span>，即 <span class="tex">\(b-a&gt;0\)</span>。两边乘负数 <span class="tex">\(c&lt;0\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ c(b-a)&lt;0\iff cb&lt;ca\iff ca&gt;cb. \]</span>
+</div>
+
+<p>所以 <span class="tex">\(a&lt;b\)</span> 且 <span class="tex">\(c&lt;0\)</span> 时，<span class="tex">\(ac&gt;bc\)</span>。不等号翻转来自 <span class="tex">\(c\)</span> 把正数变成负数，不是来自什么额外规则。解 <span class="tex">\(-2x&gt;6\)</span> 时，两边除以 <span class="tex">\(-2\)</span>，得 <span class="tex">\(x&lt;-3\)</span>。代 <span class="tex">\(x=-4\)</span> 检验：<span class="tex">\(-2(-4)=8&gt;6\)</span>，成立；要是忘了翻转写成 <span class="tex">\(x&gt;-3\)</span>，代 <span class="tex">\(x=0\)</span> 就露馅：左边 0，不大于 6。</p>
+
+<div class="note"><p>两边平方不是单调运算，不能随便用来解不等式。<span class="tex">\(x&lt;3\)</span> 平方得 <span class="tex">\(x^2&lt;9\)</span> 是错的：取 <span class="tex">\(x=-4\)</span>，<span class="tex">\(-4&lt;3\)</span> 成立，但 <span class="tex">\(16&lt;9\)</span> 不成立。平方会把负半轴翻上来，和乘负数一样改变了位置关系，而且不是简单翻转。</p></div>
+
+<h2>二次不等式：分解之后，符号分段</h2>
+
+<p>解 <span class="tex">\(x^2-5x+6&lt;0\)</span>，先分解成 <span class="tex">\((x-2)(x-3)&lt;0\)</span>。两个因子的零点 2 和 3 把数轴切成三段。乘积只在某个因子变号的地方改变符号，所以在每一段里符号不变。每段取一个测试点就够了。</p>
+
+<figure class="lab" id="fig-signchart">
+  <div class="lab-head"><span class="fig-no">图 1-10</span><h3>三段符号表，一次定全段</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 84" role="img" aria-label="二次不等式的数轴与解集"></svg>
+    <div id="chart" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:6px 4px 10px;font-family:var(--sans);font-size:12px"></div>
+  </div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-xt">测试点 <span class="tex">\(x\)</span> <output id="o-xt">0</output></label><input id="s-xt" type="range" min="-1" max="6" step="0.1" value="0" data-dp="1"></div>
+    <div class="seg" role="group" aria-label="不等号">
+      <button data-q="lt" aria-pressed="true">&lt; 0</button>
+      <button data-q="le" aria-pressed="false">≤ 0</button>
+      <button data-q="gt" aria-pressed="false">&gt; 0</button>
+      <button data-q="ge" aria-pressed="false">≥ 0</button>
+    </div>
+    <div class="readout" id="sc-read">解集 (2, 3)</div>
+  </div>
+  <figcaption class="lab-foot"><p>三段分别是 <span class="tex">\(x&lt;2\)</span>、<span class="tex">\(2&lt;x&lt;3\)</span>、<span class="tex">\(x&gt;3\)</span>，符号依次为 +、−、+。拖动测试点，看它落在哪一段、乘积取什么符号。端点 2、3 使乘积为零，是否算进解集，看原题是“&lt;”还是“≤”。</p></figcaption>
+</figure>
+
+<p>具体算一遍。取 <span class="tex">\(x=0\)</span>：<span class="tex">\((0-2)(0-3)=6&gt;0\)</span>，第一段为正。取 <span class="tex">\(x=2.5\)</span>：<span class="tex">\((0.5)(-0.5)=-0.25&lt;0\)</span>，第二段为负。取 <span class="tex">\(x=4\)</span>：<span class="tex">\((2)(1)=2&gt;0\)</span>，第三段为正。所以 <span class="tex">\((x-2)(x-3)&lt;0\)</span> 的解是 <span class="tex">\(2&lt;x&lt;3\)</span>，写成区间 <span class="tex">\((2,3)\)</span>。</p>
+
+<p>如果原题是 <span class="tex">\(\le0\)</span>，端点 2、3 使乘积等于零，也要算进去，解集变成 <span class="tex">\([2,3]\)</span>。一个方括号的差别，在物理里可能就是“恰好合格”与“超差”的差别，别随手丢。</p>
+
+<h2>三角不等式：绕路不会更近</h2>
+
+<p>从家到学校，直接走 1 公里；先绕去书店再走，总路程不会小于 1 公里。这就是三角不等式：</p>
+
+<div class="eq">
+  <span class="tex">\[ |a+b|\le|a|+|b|. \]</span>
+  <span class="no">(1.7)</span>
+</div>
+
+<p>等号什么时候成立？两段路方向一致的时候。代数上，要求 <span class="tex">\(ab\ge0\)</span>，即 <span class="tex">\(a,b\)</span> 同号或至少一个为零。一正一负会相互抵消，左边严格小于右边。取 <span class="tex">\(a=3,b=-5\)</span>：左边 <span class="tex">\(|3-5|=2\)</span>，右边 <span class="tex">\(3+5=8\)</span>，确实小。</p>
+
+<p>证明可以两边平方。因为两边都非负，平方不改变大小关系：</p>
+
+<div class="eq">
+  <span class="tex">\[ (|a|+|b|)^2-(a+b)^2=2(|ab|-ab)\ge0. \]</span>
+</div>
+
+<p>所以 <span class="tex">\((|a|+|b|)^2\ge(a+b)^2\)</span>，开方即得。等号要求 <span class="tex">\(|ab|=ab\)</span>，也就是 <span class="tex">\(ab\ge0\)</span>。这个不等式后面讲矢量加法时会以“两边之和大于第三边”的面貌再出现，现在先把它当一个可靠的工具存着。</p>
+
+<h2>把公差算成区间</h2>
+
+<p>回到车间。标称 500 mm，公差 <span class="tex">\(\pm1\)</span> mm，合格条件是 <span class="tex">\(|L-500|\le1\)</span>。按前面的等价式，直接写成</p>
+
+<div class="eq">
+  <span class="tex">\[ 500-1\le L\le500+1, \]</span>
+</div>
+
+<p>即 <span class="tex">\(499\,\mathrm{mm}\le L\le501\,\mathrm{mm}\)</span>，区间 <span class="tex">\([499,501]\)</span>。若把公差收紧到 <span class="tex">\(\pm0.2\)</span> mm，合格区间变成 <span class="tex">\([499.8,500.2]\)</span>。</p>
+
+<figure class="lab" id="fig-tol">
+  <div class="lab-head"><span class="fig-no">图 1-11</span><h3>量一个数，判合格不合格</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 150" role="img" aria-label="公差带与实测值"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-l0">标称 <span class="tex">\(L_0\)</span> (mm) <output id="o-l0">500</output></label><input id="s-l0" type="range" min="480" max="520" step="0.1" value="500" data-dp="1"></div>
+    <div class="ctrl"><label for="s-tol">公差 ± (mm) <output id="o-tol">1</output></label><input id="s-tol" type="range" min="0" max="2" step="0.05" value="1" data-dp="2"></div>
+    <div class="ctrl"><label for="s-lm">实测 <span class="tex">\(L\)</span> (mm) <output id="o-lm">499.5</output></label><input id="s-lm" type="range" min="480" max="520" step="0.1" value="499.5" data-dp="1"></div>
+    <div class="readout" id="tol-read">|L − 500| = 0.5　合格</div>
+  </div>
+  <figcaption class="lab-foot"><p>绿色带是合格区间，红竖线是实测值。把实测值拖出绿带，判定立刻翻转。若把公差改成 0.2，绿带会窄得几乎看不见——这就是“精加工”贵的原因。</p></figcaption>
+</figure>
+
+<p>这里有个单位陷阱。绝对值内 <span class="tex">\(L-500\)</span> 的两项都必须是毫米，比较的 1 也必须是毫米。如果有人把公差写成 <span class="tex">\(|L-500|\le1\,\mathrm m\)</span> 而 <span class="tex">\(L\)</span> 用毫米，合格区间会被放大一千倍，整批零件都“合格”。量纲不统一，不等式再对也没用。</p>
+
+<p>另一种常见误判是把“偏差”当成“比例”。500 mm 的杆偏差 1 mm 是 0.2%，50 mm 的杆偏差 1 mm 就是 2%。同样是 <span class="tex">\(\pm1\)</span> mm，对小零件宽松得多。图纸上写绝对公差还是相对公差，差别很大。</p>
+
+<h2>拿一个数代进去，错法自己会说话</h2>
+
+<div class="wrong">
+  <span class="tag">乘负数不变号</span>
+  <p>由 <span class="tex">\(-2x&gt;6\)</span> 得 <span class="strike"><span class="tex">\(x&gt;-3\)</span></span>。</p>
+  <p>两边除以 <span class="tex">\(-2\)</span>，方向翻转，得 <span class="tex">\(x&lt;-3\)</span>。代 <span class="tex">\(x=0\)</span>：左边 <span class="tex">\(0\)</span>，不大于 6，错法当场失效。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">两边平方</span>
+  <p>由 <span class="tex">\(x&lt;3\)</span> 推出 <span class="strike"><span class="tex">\(x^2&lt;9\)</span></span>。</p>
+  <p>取 <span class="tex">\(x=-4\)</span>，原不等式成立，平方后 <span class="tex">\(16&lt;9\)</span> 不成立。平方不是单调运算，解不等式不能这样用。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">绝对值当删负号</span>
+  <p>写 <span class="tex">\(|x|=-x\)</span> 对一切 <span class="tex">\(x\)</span> 成立。</p>
+  <p>只在 <span class="tex">\(x\le0\)</span> 时成立。<span class="tex">\(x=3\)</span> 时左边 3，右边 <span class="tex">\(-3\)</span>，差得远。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>解 <span class="tex">\(2x-5&gt;7\)</span>，并用区间表示。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>移项：<span class="tex">\(2x&gt;12\)</span>，除以正数 2，方向不变：<span class="tex">\(x&gt;6\)</span>。</p>
+    <p>解集 <span class="tex">\((6,+\infty)\)</span>。取 <span class="tex">\(x=7\)</span> 检验：<span class="tex">\(14-5=9&gt;7\)</span>，成立。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>解 <span class="tex">\(|3x-6|&lt;9\)</span>，并说明端点为什么取不到。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>拆成双侧：<span class="tex">\(-9&lt;3x-6&lt;9\)</span>。各边加 6：<span class="tex">\(-3&lt;3x&lt;15\)</span>。除以 3：<span class="tex">\(-1&lt;x&lt;5\)</span>。解集 <span class="tex">\((-1,5)\)</span>。</p>
+    <p>端点检验：<span class="tex">\(x=5\)</span> 时 <span class="tex">\(|15-6|=9\)</span>，不满足“小于 9”；<span class="tex">\(x=-1\)</span> 时 <span class="tex">\(|-9|=9\)</span>，也不满足。所以两端都排除。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>判断 <span class="tex">\(|a-b|\ge\bigl||a|-|b|\bigr|\)</span> 是否恒成立，并用 <span class="tex">\(a=3,b=-5\)</span> 检验。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>把 <span class="tex">\(a\)</span> 写成 <span class="tex">\((a-b)+b\)</span>，对 <span class="tex">\(a-b\)</span> 与 <span class="tex">\(b\)</span> 用三角不等式：<span class="tex">\(|a|\le|a-b|+|b|\)</span>，所以 <span class="tex">\(|a|-|b|\le|a-b|\)</span>。</p>
+    <p>交换 <span class="tex">\(a,b\)</span> 又得 <span class="tex">\(|b|-|a|\le|a-b|\)</span>。两者合起来就是 <span class="tex">\(\bigl||a|-|b|\bigr|\le|a-b|\)</span>，恒成立。</p>
+    <p>检验：<span class="tex">\(|3-(-5)|=8\)</span>，<span class="tex">\(\bigl||3|-|-5|\bigr|=|3-5|=2\)</span>，<span class="tex">\(8\ge2\)</span> 成立。等号只在两数同号或其中一个为零时出现；这里异号，所以严格不等。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">应用</span><span>某零件标称 <span class="tex">\(20.0\,\mathrm{mm}\)</span>，公差 <span class="tex">\(\pm0.05\,\mathrm{mm}\)</span>。写出合格区间；实测 19.94 mm 合格吗？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>合格条件 <span class="tex">\(|L-20.0|\le0.05\)</span>，即 <span class="tex">\(19.95\le L\le20.05\)</span>，区间 <span class="tex">\([19.95,20.05]\)</span> mm。</p>
+    <p>19.94 mm 的偏差是 <span class="tex">\(|19.94-20.0|=0.06&gt;0.05\)</span>，超差 0.01 mm，不合格。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

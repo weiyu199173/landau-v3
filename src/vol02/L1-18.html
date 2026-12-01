@@ -1,0 +1,132 @@
+<section class="lesson"><a class="anch" id="L1-18"></a>
+<header class="lesson-head">
+  <div class="no">第 18 课 · L1-18</div>
+  <h2><span class="pdf-anchor">PDFL1-18</span>全微分与链式法则</h2>
+  <div class="lm"><span>章 3 · 多元微积分</span><span>建议 <b>3</b> 学时</span><span>前置：<b>L1-17 偏导数、L1-04 链式法则</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>L1-17 的偏导只给出两条坐标轴方向的斜率，但曲面在一点附近到底被哪个平面“贴得最紧”？<b>第一个问题：什么叫可微？</b>不是“偏导存在”，而是“增量与一个线性式之差，比距离更高阶地小”。<b>第二个问题：当 <span class="tex">\(x,y\)</span> 又都依赖 <span class="tex">\(t\)</span> 时，<span class="tex">\(\mathrm dz/\mathrm dt\)</span> 怎么写？</b>要用链式法则，而且要把“树状图”上的每条路径都走一遍，不能漏分支。<b>第三个问题：隐函数 <span class="tex">\(F(x,y)=0\)</span> 的导数为什么是 <span class="tex">\(-F_x/F_y\)</span>？</b>这个“除法”有前提：<span class="tex">\(F_y\ne0\)</span>；否则公式失效，曲线可能根本没有唯一的切线。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="全微分" data-en="Total Differential">
+<summary>全微分 <span class="en">Total Differential</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把各个方向的微小变化按偏导数加权相加，得到函数值的“一阶近似变化”。</p>
+<p><b>严谨定义：</b>若 <span class="tex">\(\Delta f=f(x+\Delta x,y+\Delta y)-f(x,y)=A\Delta x+B\Delta y+o(\rho)\)</span>（<span class="tex">\(\rho=\sqrt{\Delta x^2+\Delta y^2}\)</span>），则称 <span class="tex">\(f\)</span> 可微，且 <span class="tex">\(A=f_x\)</span>、<span class="tex">\(B=f_y\)</span>，<span class="tex">\(\mathrm df=f_x\mathrm dx+f_y\mathrm dy\)</span>。</p>
+<p><b>常见误解：</b>以为“有偏导就有全微分”。反例见 L1-17：<span class="tex">\(x^2y/(x^2+y^2)\)</span> 在原点偏导存在却不可微。</p>
+<p class="tdef">一句话定义：增量减去线性主部，剩下 <span class="tex">\(o(\rho)\)</span>。</p>
+</div>
+</details>
+
+<details class="term" data-term="全导数" data-en="Total Derivative">
+<summary>全导数 <span class="en">Total Derivative</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>当所有自变量都随 <span class="tex">\(t\)</span> 变化时，函数沿一条曲线变化的变化率；它等于各偏导与各自“速度”的乘积之和。</p>
+<p><b>严谨定义：</b><span class="tex">\(z=f(x(t),y(t))\)</span> 时 <span class="tex">\(\frac{\mathrm dz}{\mathrm dt}=f_x\frac{\mathrm dx}{\mathrm dt}+f_y\frac{\mathrm dy}{\mathrm dt}\)</span>；多变量时对每条路径分别求和。</p>
+<p><b>常见误解：</b>把全导数与偏导数写成同一个符号。偏导是“固定其余变量”，全导数是“沿曲线走，所有变量一起动”。</p>
+<p class="tdef">一句话定义：沿一条路径把所有分支的贡献相加。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：可微的定义——线性主部加高阶小量。</b>
+<p>一元时 <span class="tex">\(\Delta y=f'(x)\Delta x+o(\Delta x)\)</span>。二元时把“线性主部”换成两个方向的加权和：</p>
+<div class="core eq tex" id="eq-2-3-4" data-eq="TOTAL" data-cond="A=f_x, B=f_y，且余项为 o(ρ)">\[ \Delta f=f_x\,\Delta x+f_y\,\Delta y+o(\rho),\qquad \mathrm df=f_x\,\mathrm dx+f_y\,\mathrm dy. \]<span class="eqno">(2.3.4)</span></div>
+<p><b>几何直观：</b>曲面在点 <span class="tex">\(P\)</span> 处的切平面是 <span class="tex">\(z=f(P)+f_x\,\Delta x+f_y\,\Delta y\)</span>。可微的意思是：曲面与切平面的竖直间隙，比水平距离 <span class="tex">\(\rho\)</span> 缩小得更快；换句话说，放大看曲面，它越来越像那张平面。</p>
+<p><b>为什么这个定义比“偏导存在”强：</b>偏导只保证两条坐标轴方向上的间隙是 <span class="tex">\(o(\Delta x)\)</span>；可微要求<u>所有</u>方向同时满足。用 <span class="tex">\(\rho\)</span> 而不是 <span class="tex">\(\Delta x\)</span> 或 <span class="tex">\(\Delta y\)</span>，正是为了把方向的影响一起算进去。</p>
+<p><b>可微的充分条件：</b>若 <span class="tex">\(f_x,f_y\)</span> 在点附近连续，则 <span class="tex">\(f\)</span> 可微。证明思路：把增量拆成两步，<span class="tex">\(\Delta f=[f(x+\Delta x,y+\Delta y)-f(x+\Delta x,y)]+[f(x+\Delta x,y)-f(x,y)]\)</span>；对每步用一元中值定理（L1-06），分别得 <span class="tex">\(f_y(x+\Delta x,\eta)\Delta y\)</span> 与 <span class="tex">\(f_x(\xi,y)\Delta x\)</span>；再由偏导连续，把系数换成 <span class="tex">\(f_y(P)\)</span>、<span class="tex">\(f_x(P)\)</span>，误差为 <span class="tex">\(o(\rho)\)</span>。这条证明的每一步都用了已讲过的定理，没有“显然”。</p>
+</div>
+
+<div class="step"><b>第二步：链式法则——沿树状图把所有路径走完。</b>
+<p>设 <span class="tex">\(z=f(x,y)\)</span>，而 <span class="tex">\(x=x(t)\)</span>、<span class="tex">\(y=y(t)\)</span>。给 <span class="tex">\(t\)</span> 一个增量 <span class="tex">\(\Delta t\)</span>，则 <span class="tex">\(\Delta x=x'(t)\Delta t+o(\Delta t)\)</span>、<span class="tex">\(\Delta y=y'(t)\Delta t+o(\Delta t)\)</span>。代入全微分：</p>
+<div class="core eq tex" id="eq-2-3-5" data-eq="CHAIN2" data-cond="f 可微，x(t)、y(t) 可导">\[ \frac{\mathrm dz}{\mathrm dt}=f_x\,\frac{\mathrm dx}{\mathrm dt}+f_y\,\frac{\mathrm dy}{\mathrm dt}. \]<span class="eqno">(2.3.5)</span></div>
+<p><b>树状图记法：</b>把 <span class="tex">\(z\)</span> 画在上层，<span class="tex">\(x,y\)</span> 在中层，<span class="tex">\(t\)</span> 在下层；从 <span class="tex">\(z\)</span> 到 <span class="tex">\(t\)</span> 有几条路径，就有几项。每条路径上的偏导与导数相乘，再相加。<b>二元两条路径，三项变量时三条路径。</b></p>
+<p><b>几何直观：</b><span class="tex">\(t\)</span> 是时间，<span class="tex">\((x(t),y(t))\)</span> 是平面上的一条轨迹，<span class="tex">\(z\)</span> 是这条轨迹上的高度。<span class="tex">\(\mathrm dz/\mathrm dt\)</span> 是“沿轨迹走时高度变化多快”，等于“东西方向坡度 × 东西速度 + 南北方向坡度 × 南北速度”。</p>
+<p><b>为什么这一步合法：</b>它就是全微分两边除以 <span class="tex">\(\Delta t\)</span> 再取极限；余项 <span class="tex">\(o(\rho)/\Delta t\to0\)</span>，因为 <span class="tex">\(\rho=O(\Delta t)\)</span>。这一步依赖 <span class="tex">\(f\)</span> 可微，而不只是偏导存在——这是本课与 L1-17 的关键区别。</p>
+</div>
+
+<div class="step"><b>第三步：多变量链式法则。</b>
+<p>若 <span class="tex">\(z=f(x,y)\)</span>，而 <span class="tex">\(x=x(s,t)\)</span>、<span class="tex">\(y=y(s,t)\)</span>，则对 <span class="tex">\(s\)</span> 求偏导：</p>
+<div class="core eq tex" id="eq-2-3-6" data-eq="CHAIN3" data-cond="f 可微，x、y 有连续偏导">\[ \frac{\partial z}{\partial s}=f_x\frac{\partial x}{\partial s}+f_y\frac{\partial y}{\partial s}. \]<span class="eqno">(2.3.6)</span></div>
+<p><b>例：</b><span class="tex">\(z=x^2+y^2\)</span>，<span class="tex">\(x=s+t\)</span>、<span class="tex">\(y=s-t\)</span>。则 <span class="tex">\(\partial z/\partial s=2x\cdot1+2y\cdot1=2(x+y)=4s\)</span>；<span class="tex">\(\partial z/\partial t=2x\cdot1+2y\cdot(-1)=2(x-y)=4t\)</span>。<b>核对：</b>直接代入得 <span class="tex">\(z=(s+t)^2+(s-t)^2=2s^2+2t^2\)</span>，对 <span class="tex">\(s\)</span> 求偏导正是 <span class="tex">\(4s\)</span>，对 <span class="tex">\(t\)</span> 正是 <span class="tex">\(4t\)</span>。</p>
+<p><b>为什么允许两种算法：</b>先代入再求导与先求导再代入，结果相同，因为两者都是“同一个复合函数的偏导”，由链式法则保证。这个一致性也是检验算错的好办法。</p>
+</div>
+
+<div class="step"><b>第四步：隐函数求导——公式与前提。</b>
+<p>设 <span class="tex">\(F(x,y)=0\)</span> 在点 <span class="tex">\(P\)</span> 附近确定了一个可导函数 <span class="tex">\(y=y(x)\)</span>。把它代回方程，对 <span class="tex">\(x\)</span> 求全导数：</p>
+<div class="core tex">\[ \frac{\mathrm d}{\mathrm dx}F(x,y(x))=F_x+F_y\,y'=0\quad\Longrightarrow\quad y'=-\frac{F_x}{F_y}. \]</div>
+<div class="core eq tex" id="eq-2-3-7" data-eq="IMPLICIT" data-cond="F 有连续偏导且 F_y ≠ 0">\[ \frac{\mathrm dy}{\mathrm dx}=-\frac{F_x}{F_y}\qquad(F_y\ne0). \]<span class="eqno">(2.3.7)</span></div>
+<p><b>为什么“除法”合法：</b>只有当 <span class="tex">\(F_y\ne0\)</span> 时，方程 <span class="tex">\(F_x+F_y y'=0\)</span> 才能唯一解出 <span class="tex">\(y'\)</span>；在几何上，<span class="tex">\(F_y\ne0\)</span> 保证曲线在该点不竖直，可以写成 <span class="tex">\(y=y(x)\)</span>。<b>退化情形必须单列：</b>若 <span class="tex">\(F_y=0\)</span> 而 <span class="tex">\(F_x\ne0\)</span>，曲线在该点有竖直切线，<span class="tex">\(\mathrm dy/\mathrm dx\)</span> 不存在（但 <span class="tex">\(\mathrm dx/\mathrm dy=0\)</span>）；若 <span class="tex">\(F_x=F_y=0\)</span>，公式给出 <span class="tex">\(0/0\)</span>，必须回到定义或画图判断（可能出现尖点、自交点）。</p>
+<p><b>例：</b><span class="tex">\(x^2+y^2=25\)</span>，<span class="tex">\(F=x^2+y^2-25\)</span>，<span class="tex">\(F_x=2x\)</span>、<span class="tex">\(F_y=2y\)</span>，故 <span class="tex">\(y'=-x/y\)</span>。在 <span class="tex">\((3,4)\)</span> 处 <span class="tex">\(y'=-3/4\)</span>。<b>核对：</b>圆的切线斜率与半径斜率 <span class="tex">\(4/3\)</span> 互为负倒数，乘积 <span class="tex">\(-1\)</span>，正确。<b>退化点：</b><span class="tex">\((5,0)\)</span> 处 <span class="tex">\(F_y=0\)</span>，切线竖直，<span class="tex">\(y'\)</span> 不存在，公式失效——必须显式指出，不能写 <span class="tex">\(-5/0\)</span>。</p>
+</div>
+
+<div class="step"><b>第五步：一阶微分形式不变性。</b>
+<p>无论 <span class="tex">\(x,y\)</span> 是自变量还是别的变量的函数，<span class="tex">\(\mathrm df=f_x\,\mathrm dx+f_y\,\mathrm dy\)</span> 的形式都一样。这条性质叫<b>一阶微分形式不变性</b>，它是换元积分（L1-13）与隐函数求导的共同基础。</p>
+<p><b>为什么成立：</b><span class="tex">\(f_x\)</span>、<span class="tex">\(f_y\)</span> 只与点有关，与 <span class="tex">\(x,y\)</span> 怎么依赖别的变量无关；<span class="tex">\(\mathrm dx\)</span>、<span class="tex">\(\mathrm dy\)</span> 则是各自的全微分。把链式法则代进去，<span class="tex">\(f_x\mathrm dx+f_y\mathrm dy\)</span> 恰好等于 <span class="tex">\(\mathrm df\)</span>。</p>
+<p><b>边界：</b>这条性质只对<b>一阶</b>微分成立；二阶微分 <span class="tex">\(\mathrm d^2f\)</span> 在变量替换下会多出 <span class="tex">\(f_x\,\mathrm d^2x\)</span> 这类项，形式会变。因此不能用“不变性”去推二阶公式。</p>
+</div>
+
+<div class="key">可微 = 增量有线性主部且余项 <span class="tex">\(o(\rho)\)</span>；<span class="tex">\(\mathrm df=f_x\mathrm dx+f_y\mathrm dy\)</span>；偏导连续 <span class="tex">\(\Rightarrow\)</span> 可微，反之不成立；链式法则按树状图逐路径求和；隐函数 <span class="tex">\(y'=-F_x/F_y\)</span> 仅在 <span class="tex">\(F_y\ne0\)</span> 时可用；一阶微分形式不变，二阶会变。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 2.18 · 复合函数的全导数</div>
+<p>设 <span class="tex">\(z=x^2y+y^2\)</span>，<span class="tex">\(x=t^2\)</span>、<span class="tex">\(y=\sin t\)</span>（各量无量纲），求 <span class="tex">\(t=1\)</span> 处的 <span class="tex">\(\mathrm dz/\mathrm dt\)</span>。</p>
+<p><b>链式：</b><span class="tex">\(f_x=2xy\)</span>、<span class="tex">\(f_y=x^2+2y\)</span>；<span class="tex">\(\mathrm dx/\mathrm dt=2t\)</span>、<span class="tex">\(\mathrm dy/\mathrm dt=\cos t\)</span>。故</p>
+<div class="core tex">\[ \frac{\mathrm dz}{\mathrm dt}=2xy\cdot2t+(x^2+2y)\cos t. \]</div>
+<p><b>代数字：</b><span class="tex">\(t=1\)</span> 时 <span class="tex">\(x=1\)</span>、<span class="tex">\(y=\sin1=0.8415\)</span>、<span class="tex">\(\cos1=0.5403\)</span>，第一项 <span class="tex">\(2\cdot1\cdot0.8415\cdot2=3.366\)</span>，第二项 <span class="tex">\((1+1.683)\cdot0.5403=1.450\)</span>，和 <span class="tex">\(4.816\)</span>。</p>
+<p><b>直接代入核对：</b><span class="tex">\(z=t^4\sin t+\sin^2t\)</span>，<span class="tex">\(\mathrm dz/\mathrm dt=4t^3\sin t+t^4\cos t+2\sin t\cos t\)</span>；代 <span class="tex">\(t=1\)</span> 得 <span class="tex">\(3.366+0.540+0.909=4.815\)</span>，与链式结果差 <span class="tex">\(0.001\)</span>（四舍五入误差），一致。</p>
+<div class="dim"><b>量纲检查：</b>本算例各量无量纲。<b>若 <span class="tex">\(t\)</span> 以 s 计：</b><span class="tex">\(x=t^2\)</span> 的单位是 <span class="tex">\(\mathrm{s^2}\)</span>，<span class="tex">\(z\)</span> 的单位变为 <span class="tex">\(\mathrm{s^4}\)</span> 等，必须逐项核对，不能把不同量纲的量直接相加。<b>适用条件：</b><span class="tex">\(f\)</span> 可微、<span class="tex">\(x,y\)</span> 可导；多项式与三角函数都满足。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>全微分漏项。</b>表现：<span class="tex">\(\mathrm df=f_x\mathrm dx\)</span>。纠正：二元要两项，三元要三项。</li>
+<li><b>把偏导存在当可微。</b>表现：对 L1-17 的反例直接写“可微”。纠正：必须验证 <span class="tex">\(\Delta f-\nabla f\cdot\Delta\mathbf r=o(\rho)\)</span>。</li>
+<li><b>链式漏分支。</b>表现：<span class="tex">\(z=f(x,y(s,t),t)\)</span> 时只写 <span class="tex">\(f_y y_t\)</span>。纠正：树状图上有几条路径就要几项，<span class="tex">\(z\)</span> 直接依赖 <span class="tex">\(t\)</span> 的那一支不能漏。</li>
+<li><b>隐函数求导漏负号。</b>表现：<span class="tex">\(y'=F_x/F_y\)</span>。纠正：从 <span class="tex">\(F_x+F_y y'=0\)</span> 移项得负号。</li>
+<li><b><span class="tex">\(F_y=0\)</span> 时硬除。</b>表现：圆 <span class="tex">\(x^2+y^2=25\)</span> 在 <span class="tex">\((5,0)\)</span> 写 <span class="tex">\(y'=-5/0\)</span>。纠正：该点切线竖直，<span class="tex">\(y'\)</span> 不存在；应改写 <span class="tex">\(\mathrm dx/\mathrm dy\)</span> 或说明退化。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>设 <span class="tex">\(z=x^2+y^3\)</span>，<span class="tex">\(x=\cos t\)</span>、<span class="tex">\(y=\sin t\)</span>，求 <span class="tex">\(\mathrm dz/\mathrm dt\)</span> 在 <span class="tex">\(t=0\)</span> 处的值。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>链式：</b><span class="tex">\(\mathrm dz/\mathrm dt=2x(-\sin t)+3y^2\cos t\)</span>。</p>
+<p>代 <span class="tex">\(t=0\)</span>：<span class="tex">\(x=1,y=0\)</span>，<span class="tex">\(\sin0=0\)</span>，故 <span class="tex">\(\mathrm dz/\mathrm dt=0+0=0\)</span>。</p>
+<p><b>核对：</b><span class="tex">\(z=\cos^2t+\sin^3t\)</span>，在 <span class="tex">\(t=0\)</span> 附近 <span class="tex">\(\cos^2t\approx1-t^2\)</span>、<span class="tex">\(\sin^3t\approx t^3\)</span>，<span class="tex">\(z\approx1-t^2+\cdots\)</span>，导数在 0 处为 0，一致。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>由 <span class="tex">\(x^2+y^2=25\)</span> 求 <span class="tex">\(\mathrm dy/\mathrm dx\)</span>，并求 <span class="tex">\((3,4)\)</span> 与 <span class="tex">\((5,0)\)</span> 两处的值（若存在）。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>公式：</b><span class="tex">\(F=x^2+y^2-25\)</span>，<span class="tex">\(F_x=2x\)</span>、<span class="tex">\(F_y=2y\)</span>，<span class="tex">\(y'=-x/y\)</span>。</p>
+<p><span class="tex">\((3,4)\)</span>：<span class="tex">\(y'=-3/4=-0.75\)</span>，切线斜率负，符合圆在右上象限的走向。</p>
+<p><span class="tex">\((5,0)\)</span>：<span class="tex">\(F_y=0\)</span>，<span class="tex">\(y'\)</span> 不存在（切线竖直 <span class="tex">\(x=5\)</span>）。<b>退化处理：</b>此处应改用 <span class="tex">\(\mathrm dx/\mathrm dy=-F_y/F_x=0\)</span>，说明曲线在 <span class="tex">\(y\)</span> 方向“瞬时不变”，切线竖直。</p>
+<p><b>说明：</b>同一个公式在 <span class="tex">\(F_y\ne0\)</span> 时可用，在 <span class="tex">\(F_y=0\)</span> 时失效；这正是红线“退化情形必须显式覆盖”的实例。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>曲线 <span class="tex">\(y^2=x^3\)</span> 在原点能否用 <span class="tex">\(y'=-F_x/F_y\)</span>？说明为什么不能，并描述曲线在原点附近的样子。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>公式：</b><span class="tex">\(F=y^2-x^3\)</span>，<span class="tex">\(F_x=-3x^2\)</span>、<span class="tex">\(F_y=2y\)</span>。在原点 <span class="tex">\(F_x=F_y=0\)</span>，得 <span class="tex">\(0/0\)</span>，公式失效。</p>
+<p><b>曲线形状：</b><span class="tex">\(y=\pm x^{3/2}\)</span>（<span class="tex">\(x\ge0\)</span>），两支在原点相会，形成尖点（cusp）。它不能写成原点附近唯一的 <span class="tex">\(y=y(x)\)</span>（上下两支），所以隐函数定理的前提不成立。</p>
+<p><b>说明：</b>这不是“算错”，而是“前提不满足”。遇到 <span class="tex">\(F_x=F_y=0\)</span>，必须画图或回到参数化判断，不能把公式强行代进去。尖点、自交点、竖直切线都属于这类退化情形。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>可微 = <span class="tex">\(\Delta f=f_x\Delta x+f_y\Delta y+o(\rho)\)</span>；<span class="tex">\(\mathrm df=f_x\mathrm dx+f_y\mathrm dy\)</span>；链式法则按树状图逐路径求和。</p>
+<p><b>核心公式：</b><span class="tex">\(\mathrm dz/\mathrm dt=f_x x'+f_y y'\)</span>；隐函数 <span class="tex">\(y'=-F_x/F_y\)</span>（<span class="tex">\(F_y\ne0\)</span>）。</p>
+<p><b>一句话直觉：</b>可微是“曲面局部像一张平面”；链式是“沿路径把所有坡度 × 速度加起来”；隐函数公式是“对恒等式求导后解出 <span class="tex">\(y'\)</span>”。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L1-17">← L1-17 多元函数、偏导数与梯度</a><a class="next" href="#L1-19">L1-19 多重积分 →</a></nav>
+</section>

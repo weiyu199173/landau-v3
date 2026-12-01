@@ -1,0 +1,220 @@
+<section class="lesson"><a class="anch" id="L1-16"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 2 章 · L1-16</span></div>
+  <h1>反常积分与 Γ 函数</h1>
+  <p class="standfirst">前四课的积分都默认两件事：区间有限，被积函数有界。这一节把两条都松开。松法只有一种——先截到有限处，算完再取极限。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-12 基本定理、L1-14 分部积分、L1-09 级数判据</span>
+    <span>这一节解决：无穷区间 · 瑕点 · p 判据 · Γ 函数与 √π</span>
+  </div>
+</header>
+
+<p class="lede"><span class="tex">\(\int_1^\infty x^{-2}\,\mathrm dx=1\)</span>：一条无限长的尾巴，面积是 1。<span class="tex">\(\int_0^1 x^{-1/2}\,\mathrm dx=2\)</span>：函数在 0 处顶到无穷，面积是 2。这两块面积都不是“算出来的”，是“极限存在”。</p>
+
+<h2>无穷的尾巴怎么量</h2>
+
+<p>先把上限换成有限的 <span class="tex">\(R\)</span>，这时是普通定积分，基本定理能用：</p>
+
+<div class="eq">
+  <span class="tex">\[ \int_1^R\frac{\mathrm dx}{x^2}=\left[-\frac1x\right]_1^R=1-\frac1R. \]</span>
+</div>
+
+<p>再让 <span class="tex">\(R\to\infty\)</span>：<span class="tex">\(1-1/R\to1\)</span>。于是把这个极限定义为反常积分的值，记 <span class="tex">\(\int_1^\infty x^{-2}\mathrm dx=1\)</span>。整个动作只有两步：截断，取极限。</p>
+
+<p>不能写成 <span class="tex">\(\left[-\frac1x\right]_1^\infty\)</span>。<span class="tex">\(\infty\)</span> 不是数，<span class="tex">\(F(\infty)\)</span> 没有定义；那行字能算出正确的 1，只是因为它恰好等价于取极限，并不是因为“代进去”合法。换一个例子就会露馅：<span class="tex">\(\int_{-1}^{1}\frac{\mathrm dx}{x^2}\)</span> 若照抄“代端点”，得 <span class="tex">\([-1/x]_{-1}^{1}=-1-1=-2\)</span>，面积成了负数。</p>
+
+<p>一般的幂函数要先算截断值。对 <span class="tex">\(p\ne1\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \int_1^R\frac{\mathrm dx}{x^p}=\frac{R^{1-p}-1}{1-p}. \]</span>
+</div>
+
+<p><span class="tex">\(R\to\infty\)</span> 时 <span class="tex">\(R^{1-p}\)</span> 要么趋于 0（<span class="tex">\(p&gt;1\)</span>），要么趋于无穷（<span class="tex">\(p&lt;1\)</span>），要么停在 1（<span class="tex">\(p=1\)</span>，此时公式退化，得 <span class="tex">\(\ln R\)</span>）。所以无穷端的判据是：</p>
+
+<div class="eq">
+  <span class="tex">\[ \int_1^\infty\frac{\mathrm dx}{x^p}\ \text{收敛}\iff p&gt;1. \]</span>
+</div>
+
+<p><span class="tex">\(p=1\)</span> 要单独说：<span class="tex">\(\int_1^R\mathrm dx/x=\ln R\to\infty\)</span>，发散。它正好卡在收敛与发散的分界线上，两边都不属于。</p>
+
+<figure class="lab" id="fig-tail">
+  <div class="lab-head"><span class="fig-no">图 2-22</span><h3>指数大一点，尾巴就收住</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="幂函数在无穷区间上的截断面积"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-pp">指数 <span class="tex">\(p\)</span> <output id="o-pp">1.50</output></label><input id="s-pp" type="range" min="0.4" max="3" step="0.05" value="1.5" data-dp="2"></div>
+    <div class="readout" id="tail-read">p = 1.50　到 R = 6 的面积 1.1835　极限 2.0000</div>
+  </div>
+  <figcaption class="lab-foot"><p>曲线 <span class="tex">\(y=x^{-p}\)</span>，阴影是从 1 积到 6 的面积 <span class="tex">\((1-6^{1-p})/(p-1)\)</span>。<span class="tex">\(p=1.5\)</span> 时截断面积 1.18，极限 <span class="tex">\(1/(p-1)=2\)</span>，尾巴只剩 0.82 的余量。把 <span class="tex">\(p\)</span> 往下拖：<span class="tex">\(p\to1^{+}\)</span> 时极限 <span class="tex">\(1/(p-1)\)</span> 一路涨到无穷，截断面积却仍停在 1.8 附近——截断值看不出发散，只有极限才看得出。<span class="tex">\(p\le1\)</span> 时曲线变红，极限不存在。<span class="tex">\(p=1\)</span> 时截断面积是 <span class="tex">\(\ln6=1.7918\)</span>，随 <span class="tex">\(R\)</span> 无界增长。</p></figcaption>
+</figure>
+
+<h2>尖峰也有面积</h2>
+
+<p>另一类越界发生在有限区间内。<span class="tex">\(\int_0^1 x^{-1/2}\mathrm dx\)</span> 的被积函数在 0 处趋于无穷，0 叫瑕点。同样的办法，把下限挪到 <span class="tex">\(\varepsilon&gt;0\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \int_\varepsilon^1x^{-1/2}\,\mathrm dx=2\left(1-\sqrt\varepsilon\right)\ \longrightarrow\ 2. \]</span>
+</div>
+
+<p>尖峰越来越窄，面积却稳定在 2。</p>
+
+<p>把 0 端的截断公式也写出来：<span class="tex">\(\int_\varepsilon^1x^{-p}\mathrm dx=\dfrac{1-\varepsilon^{1-p}}{1-p}\)</span>。<span class="tex">\(\varepsilon\to0^+\)</span> 时 <span class="tex">\(\varepsilon^{1-p}\to0\)</span> 当且仅当 <span class="tex">\(p&lt;1\)</span>。于是 0 端的判据与无穷端正好相反：</p>
+
+<div class="eq">
+  <span class="tex">\[ \int_0^1\frac{\mathrm dx}{x^p}\ \text{收敛}\iff p&lt;1. \]</span>
+</div>
+
+<p>同一个 <span class="tex">\(p\)</span>，<span class="tex">\(x\to\infty\)</span> 时要 <span class="tex">\(p&gt;1\)</span>，<span class="tex">\(x\to0\)</span> 时要 <span class="tex">\(p&lt;1\)</span>。理由很直接：<span class="tex">\(x^{-p}\)</span> 在无穷远处靠 <span class="tex">\(p\)</span> 大来压平，在 0 附近却靠 <span class="tex">\(p\)</span> 大来爆炸。两个端点的“好方向”必然相反。<span class="tex">\(p=1\)</span> 在两端都发散，是唯一被两边都排除的指数。</p>
+
+<p>具体一点：<span class="tex">\(\int_0^1\frac{\mathrm dx}{x}\)</span> 在 0 处无界，写成 <span class="tex">\(\ln1-\ln0\)</span> 就卡住了，只能写 <span class="tex">\(\lim_{\varepsilon\to0^+}(-\ln\varepsilon)=+\infty\)</span>。</p>
+
+<h2>比较：拿已知的幂去卡未知的</h2>
+
+<p>大多数被积函数不是纯幂，<span class="tex">\(p\)</span> 判据不能直接用。这时靠比较。若 <span class="tex">\(0\le f\le g\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \int g\ \text{收敛}\Rightarrow\int f\ \text{收敛},\qquad \int f\ \text{发散}\Rightarrow\int g\ \text{发散}. \]</span>
+</div>
+
+<p>方向只有这一种。面积单调加上“单调有界必收敛”（L1-01），就得到第一句；第二句是它的逆否命题。反过来用不成立：小函数的积分收敛，管不住大函数。</p>
+
+<p>逐点比较常常不好找界，于是用极限比较：若 <span class="tex">\(f,g\ge0\)</span> 且 <span class="tex">\(\lim_{x\to\infty}f/g=c\)</span>（<span class="tex">\(0&lt;c&lt;\infty\)</span>），则两者同敛散。它只看主部的幂次，等价于“两块面积只差一个有界倍数”。</p>
+
+<p>不能忘了“非负”这条。<span class="tex">\(\int_1^\infty\frac{\sin x}{x}\mathrm dx\)</span> 收敛——正负相消，值等于 <span class="tex">\(\frac{\pi}{2}\)</span> 减去一个有限项；但 <span class="tex">\(\int_1^\infty\frac{|\sin x|}{x}\mathrm dx\)</span> 发散，因为 <span class="tex">\(|\sin x|\)</span> 平均下来与 <span class="tex">\(1/x\)</span> 同阶。这就是“条件收敛”，与 L1-09 的 <span class="tex">\(\sum(-1)^{n+1}/n\)</span> 是同一类现象：收敛不等于绝对收敛，拆项、换序都不能随手做。</p>
+
+<p>还有一个容易漏的反例：<span class="tex">\(\int_2^\infty\frac{\mathrm dx}{x\ln x}\)</span>。它比 <span class="tex">\(1/x\)</span> 还小，看着该收敛。换元 <span class="tex">\(u=\ln x\)</span> 得 <span class="tex">\(\int_{\ln2}^\infty\frac{\mathrm du}{u}\)</span>，对数发散。多一个 <span class="tex">\(\ln x\)</span> 就换了答案，幂判据管不到它。</p>
+
+<h2>Γ 函数：把阶乘接着排下去</h2>
+
+<p>阶乘只对非负整数有定义：<span class="tex">\(0!=1,1!=1,2!=2,3!=6\)</span>。要在 <span class="tex">\(1!\)</span> 与 <span class="tex">\(2!\)</span> 之间插值，得找一个函数，既满足 <span class="tex">\(f(n+1)=n!\)</span>，又对实数处处有定义。欧拉给的答案是</p>
+
+<div class="eq">
+  <span class="tex">\[ \Gamma(s)=\int_0^\infty t^{s-1}e^{-t}\,\mathrm dt,\qquad s&gt;0. \]</span>
+</div>
+
+<p>先看它为什么只在 <span class="tex">\(s&gt;0\)</span> 有定义。<span class="tex">\(t\to\infty\)</span> 端由指数衰减兜底，任何幂都追不上 <span class="tex">\(e^{-t}\)</span>，这一端永远收敛。<span class="tex">\(t\to0\)</span> 端是瑕点，<span class="tex">\(t^{s-1}\)</span> 的幂次是 <span class="tex">\(p=1-s\)</span>，按 0 端判据要 <span class="tex">\(p&lt;1\)</span>，即 <span class="tex">\(s&gt;0\)</span>。所以定义域的下界不是随便挑的，正是刚学的那条判据。</p>
+
+<p>递推关系靠分部积分（L1-14）。取 <span class="tex">\(u=t^s\)</span>、<span class="tex">\(\mathrm dv=e^{-t}\mathrm dt\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \Gamma(s+1)=\int_0^\infty t^se^{-t}\mathrm dt=\bigl[-t^se^{-t}\bigr]_0^\infty+s\int_0^\infty t^{s-1}e^{-t}\mathrm dt=s\,\Gamma(s). \]</span>
+</div>
+
+<p>边界项两端都是 0，但理由不同：<span class="tex">\(t=0\)</span> 端因为 <span class="tex">\(s&gt;0\)</span>，<span class="tex">\(t^s\to0\)</span>；<span class="tex">\(t\to\infty\)</span> 端因为指数压倒幂。这不是“显然”，两端都得点名。再由 <span class="tex">\(\Gamma(1)=\int_0^\infty e^{-t}\mathrm dt=1\)</span>，反复用递推就得到 <span class="tex">\(\Gamma(n+1)=n!\)</span>。</p>
+
+<figure class="lab" id="fig-gamma">
+  <div class="lab-head"><span class="fig-no">图 2-23</span><h3>曲线下的面积就是阶乘</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="Γ 函数的被积函数与 Γ 曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-gm">参数 <span class="tex">\(s\)</span> <output id="o-gm">1.50</output></label><input id="s-gm" type="range" min="1" max="4.5" step="0.05" value="1.5" data-dp="2"></div>
+    <div class="readout" id="gamma-read">s = 1.50　Γ(s) = 0.8862　Γ(s+1) = 1.3293</div>
+  </div>
+  <figcaption class="lab-foot"><p>左图是 <span class="tex">\(t^{s-1}e^{-t}\)</span>，阴影面积就是 <span class="tex">\(\Gamma(s)\)</span>；右图是 <span class="tex">\(\Gamma(s)\)</span> 本身。把 <span class="tex">\(s\)</span> 拖到整数：<span class="tex">\(\Gamma(2)=1=1!\)</span>、<span class="tex">\(\Gamma(3)=2=2!\)</span>、<span class="tex">\(\Gamma(4)=6=3!\)</span>——右图的点正好落在阶乘上。非整数处也有值：<span class="tex">\(s=1.5\)</span> 时 <span class="tex">\(\Gamma=0.8862=\sqrt\pi/2\)</span>，<span class="tex">\(s=2.5\)</span> 时 <span class="tex">\(1.3293=3\sqrt\pi/4\)</span>。两个面板共用同一个 <span class="tex">\(s\)</span>，左图的面积与右图点的高度永远相等，这就是定义。</p></figcaption>
+</figure>
+
+<p>常见误解是把 <span class="tex">\(\Gamma(s+1)=s!\)</span> 用在非整数上，写 <span class="tex">\(\Gamma(1.5)=0.5!\)</span>。阶乘只对非负整数有定义，<span class="tex">\(0.5!\)</span> 不是数。对实数只有递推 <span class="tex">\(\Gamma(s+1)=s\Gamma(s)\)</span>，所以 <span class="tex">\(\Gamma(1.5)=0.5\Gamma(0.5)=0.5\sqrt\pi\approx0.8862\)</span>。</p>
+
+<h2>√π 从哪里来</h2>
+
+<p><span class="tex">\(\Gamma(1/2)\)</span> 是最有名的非整数值。令 <span class="tex">\(t=u^2\)</span>（<span class="tex">\(u&gt;0\)</span>，单调，满足 L1-13 的换元条件）：<span class="tex">\(\mathrm dt=2u\,\mathrm du\)</span>，<span class="tex">\(t^{-1/2}=1/u\)</span>，两个因子正好约掉一个：</p>
+
+<div class="eq">
+  <span class="tex">\[ \Gamma\!\left(\tfrac12\right)=\int_0^\infty t^{-1/2}e^{-t}\,\mathrm dt=2\int_0^\infty e^{-u^2}\,\mathrm du. \]</span>
+</div>
+
+<p>右边是高斯积分，值 <span class="tex">\(\sqrt\pi/2\approx0.886227\)</span>，于是 <span class="tex">\(\Gamma(1/2)=\sqrt\pi\approx1.772454\)</span>。这个积分的严格证明要把平方化成二重积分再换极坐标，工具在 L1-19，这一课先做数值核对。</p>
+
+<p>核对能核到什么程度：把 <span class="tex">\([0,6]\)</span> 上的 <span class="tex">\(e^{-u^2}\)</span> 用复合辛普森法求和。<span class="tex">\(u&gt;6\)</span> 时 <span class="tex">\(e^{-36}\approx2.3\times10^{-16}\)</span>，截掉的尾巴可以忽略。加密网格得到 <span class="tex">\(0.886227\)</span>，与 <span class="tex">\(\sqrt\pi/2\)</span> 前六位相同；一次用粗网格手算只得 <span class="tex">\(0.886207\)</span>，差 <span class="tex">\(2\times10^{-5}\)</span>。这个差不是算错，是离散误差——网格越密，它按 <span class="tex">\(h^2\)</span> 或 <span class="tex">\(h^4\)</span> 缩小，但不会自动变成零。</p>
+
+<figure class="lab" id="fig-gauss">
+  <div class="lab-head"><span class="fig-no">图 2-24</span><h3>一步一脚印，走到 √π</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="高斯积分与累计值趋近根号 π"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-gs">上限 <span class="tex">\(R\)</span> <output id="o-gs">3.00</output></label><input id="s-gs" type="range" min="0.5" max="4.5" step="0.05" value="3" data-dp="2"></div>
+    <div class="readout" id="gauss-read">R = 3.00　2∫₀^R = 1.772415　与 √π 差 3.9×10⁻⁵</div>
+  </div>
+  <figcaption class="lab-foot"><p>左图是 <span class="tex">\(e^{-u^2}\)</span>，阴影是 <span class="tex">\(\int_0^R e^{-u^2}\mathrm du\)</span>。右图把它乘 2 累积起来：<span class="tex">\(R=3\)</span> 时已经到 <span class="tex">\(1.772415\)</span>，离金色虚线 <span class="tex">\(\sqrt\pi=1.772454\)</span> 只差 <span class="tex">\(3.9\times10^{-5}\)</span>；再往右拖，差按指数速度塌下去。曲线永远碰不到虚线，但极限就是那个数——这也解释了为什么 <span class="tex">\(\Gamma(1/2)\)</span> 里有 <span class="tex">\(\pi\)</span>：换元把 <span class="tex">\(t\)</span> 的指数换成了 <span class="tex">\(u\)</span> 的平方，而圆的面积里正好有 <span class="tex">\(\pi\)</span>。</p></figcaption>
+</figure>
+
+<p>有了 <span class="tex">\(\Gamma(1/2)\)</span>，其余半整数靠递推一路推出来：</p>
+
+<div class="eq">
+  <span class="tex">\[ \Gamma\!\left(\tfrac32\right)=\tfrac12\sqrt\pi=0.886227,\qquad \Gamma\!\left(\tfrac52\right)=\tfrac32\cdot\tfrac12\sqrt\pi=\tfrac34\sqrt\pi=1.329340. \]</span>
+</div>
+
+<p>顺带看出定义域为什么不能延伸到 0：<span class="tex">\(s\to0^+\)</span> 时 <span class="tex">\(\Gamma(s)\to+\infty\)</span>，图 2-23 右图的曲线在 <span class="tex">\(s=1\)</span> 左边会掉下悬崖。<span class="tex">\(s\)</span> 取负整数时递推分母出现零，函数有极点，这些都不在本课范围。</p>
+
+<h2>算例 2.16　收敛得有多慢</h2>
+
+<p>验证 <span class="tex">\(\int_1^\infty x^{-3/2}\mathrm dx\)</span> 收敛并求值，再估计截断到 <span class="tex">\(R=100\)</span> 时的误差。</p>
+
+<div class="eq">
+  <span class="tex">\[ \int_1^R x^{-3/2}\,\mathrm dx=\left[\frac{x^{-1/2}}{-1/2}\right]_1^R=2\left(1-R^{-1/2}\right)\ \longrightarrow\ 2. \]</span>
+</div>
+
+<p>代数字：<span class="tex">\(R=100\)</span> 时 <span class="tex">\(2(1-0.1)=1.8\)</span>，误差 <span class="tex">\(0.2=2R^{-1/2}\)</span>；<span class="tex">\(R=10^4\)</span> 时 <span class="tex">\(2(1-0.01)=1.98\)</span>，误差 <span class="tex">\(0.02\)</span>。注意误差是上界而不是近似值：对任意 <span class="tex">\(R&gt;1\)</span> 都有 <span class="tex">\(0&lt;2-\int_1^Rx^{-3/2}\mathrm dx=2R^{-1/2}\)</span>，这个界随 <span class="tex">\(R\to\infty\)</span> 趋于 0，收敛由此得证。</p>
+
+<p>对照一个发散的例子：<span class="tex">\(\int_1^\infty x^{-1}\mathrm dx\)</span> 的截断值是 <span class="tex">\(\ln R\)</span>，<span class="tex">\(R=100\)</span> 时 4.605，还在稳步往上爬，没有停下来的意思。同样是“拖着长尾巴”，<span class="tex">\(p=3/2\)</span> 的尾巴面积有限，<span class="tex">\(p=1\)</span> 的没有。</p>
+
+<p>量纲检查：若 <span class="tex">\(x\)</span> 以 m 计，<span class="tex">\(x^{-3/2}\mathrm dx\)</span> 的单位是 <span class="tex">\(\mathrm m^{-3/2}\cdot\mathrm m=\mathrm m^{-1/2}\)</span>，结果 <span class="tex">\(2\ \mathrm m^{-1/2}\)</span>；<span class="tex">\(x\)</span> 无量纲时结果就是 2。适用条件写清：必须 <span class="tex">\(p=3/2&gt;1\)</span> 且从 1 起积。若从 0 起积，<span class="tex">\(\int_0^1x^{-3/2}\mathrm dx\)</span> 在 0 端 <span class="tex">\(p&gt;1\)</span> 发散，不能套同一个数。</p>
+
+<div class="wrong">
+  <span class="tag">把 ∞ 当成端点代入</span>
+  <p>写 <span class="tex">\(\int_1^\infty\frac{\mathrm dx}{x^2}=\left[-\frac1x\right]_1^\infty=0-(-1)=1\)</span>。</p>
+  <p>结果对，步骤不合法：<span class="tex">\(F(\infty)\)</span> 没有定义。正确写法是 <span class="tex">\(\lim_{R\to\infty}(1-1/R)=1\)</span>。同一个“代端点”的手法用在 <span class="tex">\(\int_{-1}^{1}x^{-2}\mathrm dx\)</span> 上会给出 <span class="tex">\(-2\)</span>，面积成负数，错误立刻现形。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">p 判据两端记反</span>
+  <p>说 <span class="tex">\(\int_0^1x^{-2}\mathrm dx\)</span> 收敛，理由是 <span class="tex">\(p=2&gt;1\)</span>。</p>
+  <p><span class="tex">\(p&gt;1\)</span> 是无穷端的收敛条件。0 端要 <span class="tex">\(p&lt;1\)</span>：<span class="tex">\(\int_\varepsilon^1x^{-2}\mathrm dx=\frac1\varepsilon-1\to\infty\)</span>，发散。记法：远处要降得快（<span class="tex">\(p\)</span> 大），近处要爆得慢（<span class="tex">\(p\)</span> 小）。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">比较判据反着用</span>
+  <p>由 <span class="tex">\(\frac{1}{x^2}\le\frac1x\)</span>（<span class="tex">\(x\ge1\)</span>）且 <span class="tex">\(\int_1^\infty x^{-2}\mathrm dx\)</span> 收敛，推出 <span class="tex">\(\int_1^\infty\frac{\mathrm dx}{x}\)</span> 也收敛。</p>
+  <p>方向错了。小函数收敛不能限制大函数；事实是 <span class="tex">\(\int_1^\infty\mathrm dx/x=\lim\ln R=\infty\)</span>。能用的只有“大收敛推小收敛、小发散推大发散”。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 Γ(s+1)=s! 用在实数上</span>
+  <p>写 <span class="tex">\(\Gamma(1.5)=0.5!\)</span>，再查阶乘表。</p>
+  <p>阶乘只对非负整数有定义。对实数只能递推：<span class="tex">\(\Gamma(1.5)=0.5\Gamma(0.5)=0.5\sqrt\pi\approx0.8862\)</span>。顺带一提，图 2-23 里 <span class="tex">\(s=1.5\)</span> 的读数正是这个数。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>判断 <span class="tex">\(\int_1^\infty\frac{\mathrm dx}{x^3}\)</span> 是否收敛，若收敛求值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(p=3&gt;1\)</span>，无穷端收敛。</p>
+    <p><span class="tex">\(\int_1^\infty x^{-3}\mathrm dx=\left[\frac{x^{-2}}{-2}\right]_1^\infty=0-\left(-\frac12\right)=\frac12\)</span>。</p>
+    <p>核对：截到 <span class="tex">\(R\)</span> 得 <span class="tex">\(\frac12(1-R^{-2})\)</span>，<span class="tex">\(R=10\)</span> 时为 0.495，误差 0.005；随 <span class="tex">\(R\)</span> 增大趋于 0.5。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>判断 <span class="tex">\(\int_0^1\frac{\mathrm dx}{\sqrt x}\)</span> 是否收敛，若收敛求值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>0 端是瑕点，<span class="tex">\(p=1/2&lt;1\)</span>，收敛。</p>
+    <p><span class="tex">\(\int_\varepsilon^1x^{-1/2}\mathrm dx=2(1-\sqrt\varepsilon)\to2\)</span>，故积分值为 2。</p>
+    <p>核对：<span class="tex">\(\varepsilon=10^{-4}\)</span> 时截断值 <span class="tex">\(2(1-0.01)=1.98\)</span>，误差 0.02，符合 <span class="tex">\(2\sqrt\varepsilon\)</span> 的量级。对照 <span class="tex">\(\int_0^1x^{-1}\mathrm dx\)</span> 发散，可见 <span class="tex">\(p=1\)</span> 是分界。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span><span class="tex">\(\int_2^\infty\frac{\mathrm dx}{x\ln x}\)</span> 收敛吗？它比 <span class="tex">\(\int_2^\infty\frac{\mathrm dx}{x}\)</span> 小，能否用比较判据直接得收敛？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>不能。比较判据可用的是“大收敛推小收敛”，而 <span class="tex">\(\int_2^\infty\mathrm dx/x\)</span> 本身发散，不能当“大函数收敛”的依据。事实上小函数也发散。</p>
+    <p>换元 <span class="tex">\(u=\ln x\)</span>，<span class="tex">\(\mathrm du=\mathrm dx/x\)</span>，下限 <span class="tex">\(\ln2\)</span>，得 <span class="tex">\(\int_{\ln2}^\infty\frac{\mathrm du}{u}\)</span>，对数发散，故原积分发散。</p>
+    <p>这个反例说明三点：比 <span class="tex">\(1/x\)</span> 小不保证收敛；<span class="tex">\(p\)</span> 判据只管纯幂，多一个 <span class="tex">\(\ln x\)</span> 就得单独判断；比较判据的方向不能反用。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

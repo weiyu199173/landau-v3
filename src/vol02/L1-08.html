@@ -1,0 +1,121 @@
+<section class="lesson"><a class="anch" id="L1-08"></a>
+<header class="lesson-head">
+  <div class="no">第 8 课 · L1-08</div>
+  <h2><span class="pdf-anchor">PDFL1-08</span>泰勒展开的应用与余项估计</h2>
+  <div class="lm"><span>章 1 · 极限与导数</span><span>建议 <b>3</b> 学时</span><span>前置：<b>L1-07 泰勒公式</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>上一节把函数换成了多项式，但真正的用处还没展开。三个问题：<b>①</b> 极限里的 <span class="tex">\(0/0\)</span> 型，能不能不用洛必达、直接用展开算？<b>②</b> 近似式后面那一串 <span class="tex">\(o(x^n)\)</span> 到底怎么用，为什么“等价无穷小不能随便相减”？<b>③</b> 物理里的小角近似、相对论修正，误差是多少？本节把泰勒展开当成一把“带误差刻度的尺子”，每量一次都读出误差。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="渐近记号" data-en="Asymptotic Notation">
+<summary>渐近记号 <span class="en">Asymptotic Notation</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b><span class="tex">\(o(x^n)\)</span> 表示“比 <span class="tex">\(x^n\)</span> 更快趋于 0 的剩余部分”；<span class="tex">\(O(x^n)\)</span> 表示“与 <span class="tex">\(x^n\)</span> 同阶或更小的有界部分”。</p>
+<p><b>严谨定义：</b>当 <span class="tex">\(x\to0\)</span>，若 <span class="tex">\(r(x)/x^n\to0\)</span>，记 <span class="tex">\(r=o(x^n)\)</span>；若存在常数 <span class="tex">\(C\)</span> 使 <span class="tex">\(|r(x)|\le C|x|^n\)</span>，记 <span class="tex">\(r=O(x^n)\)</span>。</p>
+<p><b>常见误解：</b>把 <span class="tex">\(o(x^2)\)</span> 当成“<span class="tex">\(x^3\)</span> 那一项”。它只描述量级，不含系数；要具体数值必须用余项。</p>
+<p class="tdef">一句话定义：只用“趋于零的快慢”描述剩余项的量级。</p>
+</div>
+</details>
+
+<details class="term" data-term="等价无穷小" data-en="Equivalent Infinitesimal">
+<summary>等价无穷小 <span class="en">Equivalent Infinitesimal</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>两个趋于 0 的量，比值趋于 1，就在乘除中可互相替换。</p>
+<p><b>严谨定义：</b><span class="tex">\(\alpha(x)\sim\beta(x)\)</span> 指 <span class="tex">\(\lim\alpha/\beta=1\)</span>。</p>
+<p><b>常见误解：</b>在加减中随意替换。经典反例：<span class="tex">\(\tan x-\sin x\)</span> 里若把两个都换成 <span class="tex">\(x\)</span>，得 0；实际是三阶量 <span class="tex">\(x^3/2\)</span>，比值极限 <span class="tex">\(1/2\)</span>。</p>
+<p class="tdef">一句话定义：乘除可换，加减不可换（除非保留到足够阶）。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：用展开算 <span class="tex">\(0/0\)</span> 极限。</b>
+<p><span class="tex">\(\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}-\cdots\)</span>，所以 <span class="tex">\(1-\cos x=\frac{x^2}{2}-\frac{x^4}{24}+\cdots\)</span>。除以 <span class="tex">\(x^2\)</span>：</p>
+<div class="core tex">\[ \frac{1-\cos x}{x^2}=\frac12-\frac{x^2}{24}+\cdots\ \longrightarrow\ \frac12. \]</div>
+<p>同理 <span class="tex">\(\frac{\sin x}{x}=1-\frac{x^2}{6}+\cdots\to1\)</span>。这两题在 L1-02 用三角变形做过，现在用展开一步到位，而且自动给出误差阶：第一题误差是 <span class="tex">\(O(x^2)\)</span>。</p>
+<p><b>为什么这么走：</b>极限只关心最低阶非零项，展开把“谁先出现”排成了队。分母是 <span class="tex">\(x^2\)</span>，就找分子里第一个 <span class="tex">\(x^2\)</span> 项；更高阶项除以 <span class="tex">\(x^2\)</span> 后仍趋于 0，不影响极限。这比反复变形更系统，也更容易避免漏项。</p>
+</div>
+
+<div class="step"><b>第二步：等价无穷小只能在乘除里换。</b>
+<p>常见等价：<span class="tex">\(\sin x\sim x\)</span>、<span class="tex">\(\tan x\sim x\)</span>、<span class="tex">\(1-\cos x\sim x^2/2\)</span>、<span class="tex">\(\ln(1+x)\sim x\)</span>、<span class="tex">\(e^x-1\sim x\)</span>。在乘除中替换是合法的，因为比值极限为 1；在加减中则可能把“首项相消后剩下的高阶项”整个丢掉。</p>
+<div class="core tex">\[ \tan x-\sin x=\left(x+\frac{x^3}{3}+\cdots\right)-\left(x-\frac{x^3}{6}+\cdots\right)=\frac{x^3}{2}+o(x^3). \]</div>
+<p>所以 <span class="tex">\(\lim_{x\to0}\frac{\tan x-\sin x}{x^3}=\frac12\)</span>，而“都换成 <span class="tex">\(x\)</span>”会得到 0，错得离谱。<b>正确做法：加减时至少展开到“相消后仍剩项”的那一阶。</b></p>
+<p><b>为什么这么走：</b>等价无穷小只保留“比值的主项”，相当于把函数截到一阶；两个一阶项相减会互相抵消，剩下的信息全在被截掉的高阶项里。展开到足够阶，就不会丢。</p>
+</div>
+
+<div class="step"><b>第三步：误差设计的完整流程。</b>
+<p>给定容差 <span class="tex">\(\delta\)</span>，要算 <span class="tex">\(f(x)\)</span> 到 <span class="tex">\(\delta\)</span>：<b>①</b> 选展开点与阶数；<b>②</b> 用余项公式写出上界 <span class="tex">\(M|x-a|^{n+1}/(n+1)!\)</span>；<b>③</b> 解出满足上界的 <span class="tex">\(n\)</span>；<b>④</b> 计算并报告误差。</p>
+<p>例：算 <span class="tex">\(e^{-1}\)</span> 到 <span class="tex">\(10^{-4}\)</span>。因 <span class="tex">\(|f^{(n+1)}|=e^{-\xi}\le1\)</span>，<span class="tex">\(|R_n|\le1/(n+1)!\)</span>。要求 <span class="tex">\(1/(n+1)!&lt;10^{-4}\)</span>：<span class="tex">\(n=6\)</span> 时 <span class="tex">\(1/7!\approx1.98\times10^{-4}\)</span> 不够，<span class="tex">\(n=7\)</span> 时 <span class="tex">\(1/8!\approx2.48\times10^{-5}\)</span> 够了。</p>
+<p><b>为什么这么走：</b>“误差设计”与“误差事后检查”是两件事。先算阶数，保证结果一次达标；事后检查只用于复核。报告里写“取七项”时，依据是 <span class="tex">\(1/8!\)</span>，不是“看起来差不多”。</p>
+</div>
+
+<div class="step"><b>第四步：物理里的展开与它的误差。</b>
+<p><b>小角近似：</b><span class="tex">\(\sin\theta\approx\theta\)</span>，误差 <span class="tex">\(\theta^3/6\)</span>。<span class="tex">\(\theta=0.1\,\mathrm{rad}\)</span> 时误差约 <span class="tex">\(1.67\times10^{-4}\)</span>；<span class="tex">\(\theta=0.5\,\mathrm{rad}\)</span> 时误差 <span class="tex">\(2.1\times10^{-2}\)</span>，约 <span class="tex">\(4\%\)</span>，已经不能算“小”。</p>
+<p><b>相对论修正：</b><span class="tex">\(\gamma=(1-\beta^2)^{-1/2}\)</span>，<span class="tex">\(\beta=v/c\)</span>。用 <span class="tex">\((1+x)^\alpha\)</span> 展开（<span class="tex">\(x=-\beta^2\)</span>，<span class="tex">\(\alpha=-1/2\)</span>）：</p>
+<div class="core eq tex" id="eq-2-1-24" data-eq="RELGAMMA" data-cond="|β|&lt;1，v&lt;c">\[ \gamma=1+\frac{\beta^2}{2}+\frac{3\beta^4}{8}+\cdots. \]<span class="eqno">(2.1.24)</span></div>
+<p><span class="tex">\(\beta=0.1\)</span> 时：真值 <span class="tex">\(\gamma=1/\sqrt{0.99}=1.0050378\)</span>；一阶修正 <span class="tex">\(1+0.005=1.005\)</span>，误差 <span class="tex">\(3.78\times10^{-5}\)</span>，恰是 <span class="tex">\(3\beta^4/8=3.75\times10^{-5}\)</span>。这个误差量级对应动能展开中的 <span class="tex">\(\frac{3}{8}mv^4/c^2\)</span> 项。</p>
+<p><b>为什么这么走：</b>物理近似必须写明“在什么速度范围内、误差多少”。同一个 <span class="tex">\(\beta=0.1\)</span>，一阶修正够用；<span class="tex">\(\beta=0.5\)</span> 时 <span class="tex">\(\beta^4=0.0625\)</span>，下一项 <span class="tex">\(0.0234\)</span>，一阶修正就明显不够。展开阶数与适用范围是绑定的。</p>
+</div>
+
+<div class="key">展开算极限：看最低阶非零项；等价无穷小只在乘除中替换；误差设计 = 余项上界解出阶数；小角近似误差 <span class="tex">\(\theta^3/6\)</span>，相对论 <span class="tex">\(\gamma\approx1+\beta^2/2\)</span> 的下一项是 <span class="tex">\(3\beta^4/8\)</span>。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 2.8 · 交错展开的精度</div>
+<p>算 <span class="tex">\(e^{-1}\)</span> 到 <span class="tex">\(10^{-4}\)</span>。</p>
+<p><span class="tex">\(e^{-1}=1-1+\frac1{2!}-\frac1{3!}+\frac1{4!}-\frac1{5!}+\frac1{6!}-\frac1{7!}+\cdots\)</span>。取到 <span class="tex">\(1/7!\)</span>：</p>
+<div class="core tex">\[ 1-1+0.5-0.166667+0.041667-0.008333+0.001389-0.000198=0.367857. \]</div>
+<p>真值 <span class="tex">\(0.3678794\)</span>，误差 <span class="tex">\(2.2\times10^{-5}\)</span>。下一项 <span class="tex">\(1/8!=2.48\times10^{-5}\)</span>，与误差同量级；若只取到 <span class="tex">\(1/6!\)</span>，部分和 <span class="tex">\(0.368056\)</span>，误差 <span class="tex">\(1.76\times10^{-4}\)</span>，超过容差。</p>
+<div class="dim"><b>量纲检查：</b>指数必须无量纲，<span class="tex">\(-1\)</span> 是纯数。<b>合理性：</b>交错级数的误差不超过下一项，这与“取到 <span class="tex">\(1/7!\)</span> 才达标”的判断完全一致；若用拉格朗日上界 <span class="tex">\(1/8!\)</span>，结论相同。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>用展开算极限却不写余项。</b>表现：只写前几项就等号连接。纠正：必须带 <span class="tex">\(o(x^n)\)</span> 或说明“高于 <span class="tex">\(x^n\)</span> 的项在极限中消失”。</li>
+<li><b>加减中替换等价无穷小。</b>表现：<span class="tex">\(\tan x-\sin x\to0\)</span>。纠正：展开到三阶，得 <span class="tex">\(x^3/2\)</span>。</li>
+<li><b>展开阶数与分母不匹配。</b>表现：分母 <span class="tex">\(x^4\)</span>，分子只展到二阶就说“高阶项可忽略”。纠正：分母阶数决定必须展到同阶。</li>
+<li><b>把 <span class="tex">\(o(x^2)\)</span></b> 当成数值误差。纠正：它只给量级，数值要用拉格朗日余项。</li>
+<li><b>大参数仍用局部展开。</b>表现：<span class="tex">\(\beta=0.5\)</span> 只用 <span class="tex">\(1+\beta^2/2\)</span> 还报“误差很小”。纠正：下一项 <span class="tex">\(3\beta^4/8\approx0.023\)</span>，误差已达 <span class="tex">\(2.3\%\)</span>。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>用展开求 <span class="tex">\(\lim_{x\to0}\dfrac{e^x-1-x}{x^2}\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b><span class="tex">\(e^x=1+x+\frac{x^2}{2}+o(x^2)\)</span>，故分子 <span class="tex">\(=\frac{x^2}{2}+o(x^2)\)</span>。</p>
+<p>除以 <span class="tex">\(x^2\)</span> 得 <span class="tex">\(\frac12+o(1)\to\frac12\)</span>。</p>
+<p><b>核对：</b><span class="tex">\(x=0.01\)</span> 时 <span class="tex">\((e^{0.01}-1-0.01)/10^{-4}\approx0.5017\)</span>，向 <span class="tex">\(0.5\)</span> 收敛。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>求 <span class="tex">\(\lim_{x\to0}\dfrac{\sin x-x}{x^3}\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b><span class="tex">\(\sin x=x-\frac{x^3}{6}+o(x^3)\)</span>，分子 <span class="tex">\(=-\frac{x^3}{6}+o(x^3)\)</span>。</p>
+<p>除以 <span class="tex">\(x^3\)</span> 得 <span class="tex">\(-\frac16\)</span>。</p>
+<p><b>核对：</b><span class="tex">\(x=0.1\)</span> 时 <span class="tex">\((\sin0.1-0.1)/0.001\approx-0.16658\)</span>，接近 <span class="tex">\(-0.16667\)</span>。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>用等价无穷小替换算 <span class="tex">\(\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}\)</span> 会得到什么错误结果？正确结果是多少？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>错误做法：</b><span class="tex">\(\tan x\sim x\)</span>、<span class="tex">\(\sin x\sim x\)</span>，相减得 0，于是错答 0。</p>
+<p><b>正确做法：</b>展开到三阶：<span class="tex">\(\tan x=x+\frac{x^3}{3}+o(x^3)\)</span>，<span class="tex">\(\sin x=x-\frac{x^3}{6}+o(x^3)\)</span>，相减得 <span class="tex">\(\frac{x^3}{2}+o(x^3)\)</span>，极限 <span class="tex">\(\frac12\)</span>。</p>
+<p><b>教训：</b>两个一阶项相减会抵消，必须保留到抵消后仍非零的那一阶；乘除可以直接换，加减不行。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b><span class="tex">\(o(x^n)\)</span> 描述趋于零快慢；<span class="tex">\(O(x^n)\)</span> 描述有界同阶。</p>
+<p><b>核心公式：</b><span class="tex">\(e^x-1-x\sim x^2/2\)</span>；<span class="tex">\(\sin x-x\sim-x^3/6\)</span>；<span class="tex">\(\tan x-\sin x\sim x^3/2\)</span>；<span class="tex">\(\gamma\approx1+\beta^2/2\)</span>。</p>
+<p><b>一句话直觉：</b>展开是带刻度的尺子；乘除可换等价无穷小，加减必须展到相消后的阶。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L1-07">← L1-07 泰勒展开与麦克劳林级数</a><a class="next" href="#L1-09">L1-09 数项级数的收敛 →</a></nav>
+</section>

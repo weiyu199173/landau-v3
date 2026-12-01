@@ -1,0 +1,80 @@
+{
+  "id": "L1-06",
+  "title": "山顶在哪儿",
+  "chapter": "第 1 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol2/L1-06.html",
+  "source_anchor": "L1-06",
+  "page_anchors": [
+    "L1-06-a01",
+    "L1-06-a02"
+  ],
+  "marks": [
+    {
+      "anchor": "L1-06-a01",
+      "term_id": "term.l1-06.mean-value-theorem",
+      "text": "中值定理",
+      "nth": 0
+    },
+    {
+      "anchor": "L1-06-a02",
+      "term_id": "term.l1-06.critical-point",
+      "text": "临界点",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L1-06-ex1",
+      "mode": "insert",
+      "title": "算例 2.6 · 线性近似的精度",
+      "source_id": "src.course-text-ed1-vol02",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>估 <span class=\"tex\">\\(\\sqrt{9.2}\\)</span>，并给出误差上界。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p>取 <span class=\"tex\">\\(a=9\\)</span>，<span class=\"tex\">\\(f(x)=\\sqrt x\\)</span>，<span class=\"tex\">\\(f(9)=3\\)</span>，<span class=\"tex\">\\(f'(9)=1/(2\\sqrt9)=1/6\\)</span>。线性近似：</p>\n<div class=\"core tex\">\\[ \\sqrt{9.2}\\approx3+\\frac16(0.2)=3.033333. \\]</div>\n<p>真值 <span class=\"tex\">\\(3.0331502\\)</span>，误差 <span class=\"tex\">\\(1.83\\times10^{-4}\\)</span>。</p>\n<p><b>误差上界：</b><span class=\"tex\">\\(f''(x)=-\\frac1{4x^{3/2}}\\)</span>，在 <span class=\"tex\">\\([9,9.2]\\)</span> 上 <span class=\"tex\">\\(|f''|\\le1/(4\\cdot9^{3/2})=1/108\\approx0.00926\\)</span>。故误差 <span class=\"tex\">\\(\\le\\frac12\\cdot\\frac1{108}\\cdot(0.2)^2=\\frac{0.02}{108}\\approx1.85\\times10^{-4}\\)</span>。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b>纯数学；若 <span class=\"tex\">\\(x\\)</span> 带 m，则 <span class=\"tex\">\\(\\sqrt x\\)</span> 的单位是 <span class=\"tex\">\\(\\mathrm{m^{1/2}}\\)</span>，近似式各项单位一致。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>合理性：</b>上界 <span class=\"tex\">\\(1.85\\times10^{-4}\\)</span> 与实测 <span class=\"tex\">\\(1.83\\times10^{-4}\\)</span> 几乎相等，说明在区间右端 <span class=\"tex\">\\(f''\\)</span> 取最大、误差主要由端点贡献。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "线性近似",
+          "expr": "3+0.2/6",
+          "value": 3.033333,
+          "tol": 0.000001
+        },
+        {
+          "label": "真值",
+          "expr": "Math.sqrt(9.2)",
+          "value": 3.0331502,
+          "tol": 1e-7
+        },
+        {
+          "label": "误差上界",
+          "expr": "0.5*(1/108)*0.2*0.2",
+          "value": 0.000185,
+          "tol": 0.000001
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

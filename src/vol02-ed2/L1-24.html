@@ -1,0 +1,169 @@
+<section class="lesson"><a class="anch" id="L1-24"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 4 章 · L1-24</span></div>
+  <h1>一阶线性方程与积分因子</h1>
+  <p class="standfirst"><span class="tex">\(y'+y=x\)</span> 拆不开：左边管 <span class="tex">\(y\)</span>，右边管 <span class="tex">\(x\)</span>，混在一处。但它的左边只差一个权重就能缝成 <span class="tex">\((\mu y)'\)</span>。找这个权重只用一次分离变量，而权重找对之后，方程就只剩一次积分。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-23 分离变量、L1-14 分部积分</span>
+    <span>这一节解决：标准形 · 积分因子 · 通解结构 · 存在区间</span>
+  </div>
+</header>
+
+<p class="lede">乘积求导展开是两项：<span class="tex">\((\mu y)'=\mu y'+\mu'y\)</span>。方程左边也是两项：<span class="tex">\(\mu y'+\mu Py\)</span>。两者只差一个条件 <span class="tex">\(\mu'=\mu P\)</span>——把“两项相加”变成“一项的导数”，这是整个方法的全部内容。</p>
+
+<h2>先化标准形</h2>
+
+<p>一阶线性方程的标准形是</p>
+
+<div class="eq">
+  <span class="tex">\[ y'+P(x)y=Q(x). \]</span>
+</div>
+
+<p>“线性”指 <span class="tex">\(y\)</span> 与 <span class="tex">\(y'\)</span> 都只以一次方出现，且系数只依赖 <span class="tex">\(x\)</span>。<span class="tex">\(y'+y^2=x\)</span> 不是线性的，<span class="tex">\(yy'=x\)</span> 也不是，<span class="tex">\(\sin y\)</span> 更不是。判断类型是第一步：类型错了，后面的公式全都不适用。</p>
+
+<p>若 <span class="tex">\(y'\)</span> 前有系数，先除。<span class="tex">\(2y'+4y=6\)</span> 要先化成 <span class="tex">\(y'+2y=3\)</span>，此时 <span class="tex">\(P=2\)</span>、<span class="tex">\(Q=3\)</span>。直接拿 <span class="tex">\(P=4\)</span> 去算，积分因子就成了 <span class="tex">\(e^{4x}\)</span>，代回去不成立。积分因子公式只对标准形成立，这一步没有捷径。</p>
+
+<p>线性方程有个结构上的好处：斜率 <span class="tex">\(f(x,y)=Q(x)-P(x)y\)</span> 对 <span class="tex">\(y\)</span> 是一次函数，所以“等斜率线”是直线，整族积分曲线彼此不相交、也不相切，形状被 <span class="tex">\(P,Q\)</span> 完全控制。</p>
+
+<h2>把两项缝成一项</h2>
+
+<p>要找一个正的 <span class="tex">\(\mu(x)\)</span>，使 <span class="tex">\(\mu y'+\mu Py=(\mu y)'\)</span>。右边展开是 <span class="tex">\(\mu y'+\mu'y\)</span>，逐项对照，只需</p>
+
+<div class="eq">
+  <span class="tex">\[ \mu'=\mu P\quad\Longrightarrow\quad\frac{\mu'}{\mu}=P(x)\quad\Longrightarrow\quad\ln\mu=\int P(x)\,\mathrm dx\quad\Longrightarrow\quad\mu=e^{\int P(x)\mathrm dx}. \]</span>
+</div>
+
+<p>这一步是分离变量（L1-23）。然后</p>
+
+<div class="eq">
+  <span class="tex">\[ (\mu y)'=\mu Q\quad\Longrightarrow\quad\mu y=\int\mu Q\,\mathrm dx+C\quad\Longrightarrow\quad y=e^{-\int P}\left[\int e^{\int P}Q\,\mathrm dx+C\right]. \]</span>
+</div>
+
+<p>指数上那个常数不用写。<span class="tex">\(\int P\,\mathrm dx\)</span> 本应带一个 <span class="tex">\(C_0\)</span>，但它只让 <span class="tex">\(\mu\)</span> 多一个因子 <span class="tex">\(e^{C_0}\)</span>；乘在方程两边后整体约掉。这是可以省常数的唯一理由，得说出来，不能默认。</p>
+
+<p>右边也要乘 <span class="tex">\(\mu\)</span>。写成 <span class="tex">\((\mu y)'=Q\)</span> 是漏乘，量纲立刻不对：<span class="tex">\(\mu y\)</span> 与 <span class="tex">\(Q\)</span> 的单位不同。</p>
+
+<figure class="lab" id="fig-if">
+  <div class="lab-head"><span class="fig-no">图 4-04</span><h3>所有解都挤向同一条直线</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="一阶线性方程的解族与特解"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-iy">初值 <span class="tex">\(y(0)\)</span> <output id="o-iy">1.00</output></label><input id="s-iy" type="range" min="-2" max="3" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="if-read">y(0) = 1.00　C = 2.00　y(2) = 1.271</div>
+  </div>
+  <figcaption class="lab-foot"><p><span class="tex">\(y'+y=x\)</span> 的解是 <span class="tex">\(y=x-1+Ce^{-x}\)</span>。金色虚线 <span class="tex">\(y=x-1\)</span> 是一个特解，朱红曲线是滑块选中的那条，淡青是一族。所有曲线在右边都贴着金线走：<span class="tex">\(Ce^{-x}\)</span> 按 <span class="tex">\(e^{-1}=0.3679\)</span> 每单位 <span class="tex">\(x\)</span> 衰减，<span class="tex">\(x=2\)</span> 时只剩 <span class="tex">\(2e^{-2}=0.2707\)</span>，<span class="tex">\(x=6\)</span> 时 0.005。左边反过来散开，因为 <span class="tex">\(e^{-x}\)</span> 在 <span class="tex">\(x&lt;0\)</span> 时放大。初值只决定 <span class="tex">\(C=y(0)+1\)</span>，不改变“最终挤向同一条线”这件事。</p></figcaption>
+</figure>
+
+<p>齐次特例：<span class="tex">\(Q=0\)</span> 时 <span class="tex">\(\int\mu Q=0\)</span>，通解退化成 <span class="tex">\(y=Ce^{-\int P}\)</span>，与 L1-23 分离变量的结果一致。非齐次时多出来的那一项 <span class="tex">\(e^{-\int P}\int\mu Q\,\mathrm dx\)</span> 是“被 <span class="tex">\(Q\)</span> 逼出来”的特解。</p>
+
+<h2>两个标准例</h2>
+
+<p>例 1：<span class="tex">\(y'+y=x\)</span>。<span class="tex">\(P=1\)</span>，<span class="tex">\(\mu=e^x\)</span>，<span class="tex">\((e^xy)'=xe^x\)</span>。分部积分得 <span class="tex">\(e^xy=e^x(x-1)+C\)</span>，故 <span class="tex">\(y=x-1+Ce^{-x}\)</span>。核对：<span class="tex">\(y'=1-Ce^{-x}\)</span>，<span class="tex">\(y'+y=1-Ce^{-x}+x-1+Ce^{-x}=x\)</span>。</p>
+
+<p>例 2：<span class="tex">\(y'-y=e^{2x}\)</span>。<span class="tex">\(P=-1\)</span>，<span class="tex">\(\mu=e^{-x}\)</span>，<span class="tex">\((e^{-x}y)'=e^{x}\)</span>，积分得 <span class="tex">\(e^{-x}y=e^x+C\)</span>，故 <span class="tex">\(y=e^{2x}+Ce^{x}\)</span>。核对：<span class="tex">\(y'=2e^{2x}+Ce^x\)</span>，减去 <span class="tex">\(y\)</span> 正好剩 <span class="tex">\(e^{2x}\)</span>。</p>
+
+<p>例 2 的符号最容易错：<span class="tex">\(P=-1\)</span>，所以 <span class="tex">\(\mu=e^{\int(-1)\mathrm dx}=e^{-x}\)</span>，不是 <span class="tex">\(e^{x}\)</span>。若写成 <span class="tex">\(e^x\)</span>，乘完左边是 <span class="tex">\(e^xy'-e^xy\)</span>，而 <span class="tex">\((e^xy)'=e^xy'+e^xy\)</span>，差一个符号，缝不上。</p>
+
+<h2>解只在区间上成立</h2>
+
+<p>公式要求 <span class="tex">\(P,Q\)</span> 在某个区间上连续，<span class="tex">\(\mu\)</span> 在其上为正。若 <span class="tex">\(P\)</span> 在某点断开，解的存在区间就被切断，不能跨过去。</p>
+
+<p><span class="tex">\(y'+\dfrac{y}{x}=1\)</span>（<span class="tex">\(x\ne0\)</span>）：<span class="tex">\(\mu=x\)</span>，<span class="tex">\((xy)'=x\)</span>，<span class="tex">\(xy=x^2/2+C\)</span>，<span class="tex">\(y=x/2+C/x\)</span>。这个表达式在 <span class="tex">\(x=0\)</span> 处无定义。初值若在 <span class="tex">\(x&gt;0\)</span>，解只能留在 <span class="tex">\((0,\infty)\)</span>；若在 <span class="tex">\(x&lt;0\)</span>，解在 <span class="tex">\((-\infty,0)\)</span>，两支的常数还可以不同。同一个公式在两段上是两个不同的解，不是“一个解的两个部分”。</p>
+
+<figure class="lab" id="fig-branch">
+  <div class="lab-head"><span class="fig-no">图 4-05</span><h3>一条公式，两支互不相干</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="解在间断点两侧分成两支"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-br">常数 <span class="tex">\(C\)</span> <output id="o-br">1.00</output></label><input id="s-br" type="range" min="-2" max="2" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="br-read">C = 1.00　y(1) = 1.500　y(−1) = −1.500</div>
+  </div>
+  <figcaption class="lab-foot"><p><span class="tex">\(y=x/2+C/x\)</span> 的图像。右支青色、左支朱红，竖直灰线是 <span class="tex">\(x=0\)</span> 这道墙。<span class="tex">\(C=1\)</span> 时 <span class="tex">\(y(1)=0.5+1=1.5\)</span>，<span class="tex">\(y(-1)=-0.5-1=-1.5\)</span>：同一公式、两个值，因为它们是两个解。把 <span class="tex">\(C\)</span> 拖到 0，两支并成直线 <span class="tex">\(y=x/2\)</span>，这是唯一能连到原点的情形。初值在哪一侧，解就活在哪一侧，跨不过间断点。</p></figcaption>
+</figure>
+
+<h2>算例 2.24　牛顿冷却</h2>
+
+<p>一杯水初始 <span class="tex">\(100\ \mathrm{^\circ C}\)</span>，室温 <span class="tex">\(20\ \mathrm{^\circ C}\)</span>，冷却速率与温差成正比：<span class="tex">\(\dfrac{\mathrm dT}{\mathrm dt}=-k(T-20)\)</span>，<span class="tex">\(k=0.1\ \mathrm{min^{-1}}\)</span>。求 <span class="tex">\(T(t)\)</span> 与 <span class="tex">\(t=10\ \mathrm{min}\)</span> 时的温度。</p>
+
+<p>化标准形：<span class="tex">\(T'+kT=20k\)</span>，<span class="tex">\(P=k\)</span>、<span class="tex">\(Q=20k\)</span>，<span class="tex">\(\mu=e^{kt}\)</span>。于是</p>
+
+<div class="eq">
+  <span class="tex">\[ T=e^{-kt}\left[\int20k\,e^{kt}\,\mathrm dt+C\right]=20+Ce^{-kt},\qquad T(0)=100\Rightarrow C=80. \]</span>
+</div>
+
+<p><span class="tex">\(T(t)=20+80e^{-0.1t}\)</span>。代 <span class="tex">\(t=10\)</span>：<span class="tex">\(e^{-1}=0.367879\)</span>，<span class="tex">\(80\times0.367879=29.4303\)</span>，加 20 得 <span class="tex">\(49.43\ \mathrm{^\circ C}\)</span>。</p>
+
+<p>合理性：时间常数 <span class="tex">\(1/k=10\ \mathrm{min}\)</span>，走完一个时间常数，剩余温差是初始的 <span class="tex">\(e^{-1}=36.8\%\)</span>，即 <span class="tex">\(80\times0.368=29.4\)</span>。特例检查：<span class="tex">\(t\to\infty\)</span> 时 <span class="tex">\(T\to20\)</span>（室温），<span class="tex">\(t=0\)</span> 时 100。</p>
+
+<p>量纲：<span class="tex">\(k\)</span> 的 <span class="tex">\(\mathrm{min^{-1}}\)</span> 乘 <span class="tex">\(t\)</span> 的 <span class="tex">\(\mathrm{min}\)</span> 无量纲，指数合法；<span class="tex">\(Q=20k\)</span> 的单位是 <span class="tex">\(\mathrm{^\circ C/min}\)</span>，与 <span class="tex">\(T'\)</span> 一致。适用条件：室温恒定、<span class="tex">\(k\)</span> 为常数（忽略辐射、蒸发等非线性效应）。</p>
+
+<figure class="lab" id="fig-cool">
+  <div class="lab-head"><span class="fig-no">图 4-06</span><h3>时间常数决定多快落到室温</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="牛顿冷却曲线与时间常数"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-k">速率 <span class="tex">\(k\)</span> <output id="o-k">0.10</output></label><input id="s-k" type="range" min="0.04" max="0.4" step="0.005" value="0.1" data-dp="3"></div>
+    <div class="readout" id="cool-read">k = 0.100　时间常数 10.0 min　T(10) = 49.43</div>
+  </div>
+  <figcaption class="lab-foot"><p><span class="tex">\(T(t)=20+80e^{-kt}\)</span>，金色虚线是室温 20。把 <span class="tex">\(k\)</span> 拖大，曲线更快地落到室温：时间常数 <span class="tex">\(1/k\)</span> 就是“剩余温差缩到 <span class="tex">\(1/e\)</span>”所需的时间。<span class="tex">\(k=0.1\)</span> 时 <span class="tex">\(1/k=10\ \mathrm{min}\)</span>，<span class="tex">\(T(10)=49.43\)</span>；<span class="tex">\(k=0.2\)</span> 时 <span class="tex">\(1/k=5\ \mathrm{min}\)</span>，<span class="tex">\(T(10)=30.83\)</span>。曲线左端始终从 100 出发，右端始终趋于 20——变的是中间的快慢，不是两端。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">忘记化标准形</span>
+  <p><span class="tex">\(2y'+4y=6\)</span>，直接取 <span class="tex">\(P=4\)</span>、<span class="tex">\(Q=6\)</span>。</p>
+  <p>先除以 2：<span class="tex">\(y'+2y=3\)</span>，<span class="tex">\(P=2\)</span>、<span class="tex">\(Q=3\)</span>。拿 <span class="tex">\(P=4\)</span> 算出的 <span class="tex">\(\mu=e^{4x}\)</span> 乘回去，左边是 <span class="tex">\(2e^{4x}y'+4e^{4x}y\)</span>，而 <span class="tex">\((e^{4x}y)'=e^{4x}y'+4e^{4x}y\)</span>，差了因子 2，缝不上。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">积分因子符号写反</span>
+  <p><span class="tex">\(P=1\)</span> 时取 <span class="tex">\(\mu=e^{-x}\)</span>。</p>
+  <p><span class="tex">\(\mu=e^{\int P}=e^{x}\)</span>。检验办法只有一条：乘完看左边是不是 <span class="tex">\((\mu y)'\)</span>。取 <span class="tex">\(e^{-x}\)</span> 得 <span class="tex">\(e^{-x}y'-e^{-x}y\)</span>，那是 <span class="tex">\((e^{-x}y)'\)</span> 加上错误的符号，后面全乱。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">通解漏乘 e 的负积分</span>
+  <p>写 <span class="tex">\(y=\int\mu Q\,\mathrm dx+C\)</span>。</p>
+  <p>由 <span class="tex">\(\mu y=\int\mu Q\,\mathrm dx+C\)</span>，还要整体乘 <span class="tex">\(e^{-\int P}\)</span>。漏掉它，<span class="tex">\(y\)</span> 的量纲和导数都不对，代回方程也不成立。记住结构：特解 <span class="tex">\(e^{-\int P}\int\mu Q\)</span> 加齐次解 <span class="tex">\(Ce^{-\int P}\)</span>。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">忽略存在区间</span>
+  <p>把 <span class="tex">\(y=x/2+C/x\)</span> 说成“<span class="tex">\(\mathbb R\)</span> 上的解”。</p>
+  <p><span class="tex">\(x=0\)</span> 是 <span class="tex">\(P=1/x\)</span> 的间断点，解只在 <span class="tex">\((0,\infty)\)</span> 或 <span class="tex">\((-\infty,0)\)</span> 上。两支的常数还可以不同。写“通解”时必须带上区间。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>解 <span class="tex">\(y'+2y=4\)</span>、<span class="tex">\(y(0)=1\)</span>。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(P=2\)</span>，<span class="tex">\(\mu=e^{2x}\)</span>，<span class="tex">\((e^{2x}y)'=4e^{2x}\)</span>。</p>
+    <p>积分：<span class="tex">\(e^{2x}y=2e^{2x}+C\)</span>，<span class="tex">\(y=2+Ce^{-2x}\)</span>；由 <span class="tex">\(y(0)=1\)</span> 得 <span class="tex">\(C=-1\)</span>，<span class="tex">\(y=2-e^{-2x}\)</span>。</p>
+    <p>核对：<span class="tex">\(y'=2e^{-2x}\)</span>，<span class="tex">\(y'+2y=2e^{-2x}+4-2e^{-2x}=4\)</span>，<span class="tex">\(y(0)=1\)</span>。<span class="tex">\(x\to\infty\)</span> 时 <span class="tex">\(y\to2\)</span>，趋于平衡解。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>解 <span class="tex">\(y'+\dfrac{y}{x}=x^2\)</span>（<span class="tex">\(x&gt;0\)</span>）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(\int\frac{\mathrm dx}{x}=\ln x\)</span>，<span class="tex">\(\mu=x\)</span>，<span class="tex">\((xy)'=x^3\)</span>。</p>
+    <p>积分：<span class="tex">\(xy=\frac{x^4}{4}+C\)</span>，<span class="tex">\(y=\frac{x^3}{4}+\frac{C}{x}\)</span>。</p>
+    <p>核对：<span class="tex">\(y'=\frac{3x^2}{4}-\frac{C}{x^2}\)</span>，<span class="tex">\(y'+\frac{y}{x}=\frac{3x^2}{4}-\frac{C}{x^2}+\frac{x^2}{4}+\frac{C}{x^2}=x^2\)</span>。区间 <span class="tex">\(x&gt;0\)</span>；初值若在负半轴，解支改为 <span class="tex">\(x&lt;0\)</span>，常数可以不同。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span><span class="tex">\(y'=y^2\)</span> 是线性方程吗？能用积分因子吗？强行把 <span class="tex">\(P\)</span> 当成 <span class="tex">\(-y\)</span> 会得到什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>不是线性：标准形要求 <span class="tex">\(y\)</span> 的系数只依赖 <span class="tex">\(x\)</span>，而 <span class="tex">\(-y^2\)</span> 含未知函数的二次项。</p>
+    <p>不能用。推导依赖 <span class="tex">\((\mu y)'=\mu y'+\mu'y\)</span> 正好配成 <span class="tex">\(\mu y'+\mu Py\)</span>；<span class="tex">\(y^2\)</span> 无法被 <span class="tex">\(\mu'y\)</span> 吸收。</p>
+    <p>硬写 <span class="tex">\(P=-y\)</span>，则 <span class="tex">\(\mu=e^{\int(-y)\mathrm dx}\)</span> 里含未知函数 <span class="tex">\(y\)</span>，积分因子本身就不是已知函数，整条推导失去意义。正确解法是分离变量：<span class="tex">\(y=-1/(x+C)\)</span>。</p>
+    <p>先判类型再选方法：线性用积分因子，可分离用分离变量。类型判错，后面全错。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

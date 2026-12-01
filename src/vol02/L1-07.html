@@ -1,0 +1,124 @@
+<section class="lesson"><a class="anch" id="L1-07"></a>
+<header class="lesson-head">
+  <div class="no">第 7 课 · L1-07</div>
+  <h2><span class="pdf-anchor">PDFL1-07</span>泰勒展开与麦克劳林级数</h2>
+  <div class="lm"><span>章 1 · 极限与导数</span><span>建议 <b>3</b> 学时</span><span>前置：<b>L1-05 高阶导数、L1-06 线性近似</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>L1-06 的线性近似只在展开点附近可靠，走远一点误差就按距离平方增长。<b>能不能用二次、三次、甚至 <span class="tex">\(n\)</span> 次多项式把曲线贴得更久？</b>要求不只是“值相等”，还要“斜率相等”“弯曲程度相等”。这引出泰勒展开：用一点处的各阶导数拼出一个多项式，使它与原函数在该点的前 <span class="tex">\(n\)</span> 阶导数全部相同。本节要回答：系数为什么带阶乘？余项怎么估？<span class="tex">\(e^x\)</span>、<span class="tex">\(\sin x\)</span>、<span class="tex">\(\ln(1+x)\)</span> 的展开式各自在什么范围内可用？</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="泰勒展开" data-en="Taylor Expansion">
+<summary>泰勒展开 <span class="en">Taylor Expansion</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把函数在一点附近“翻译”成一个多项式，项数越多、贴得越远。</p>
+<p><b>严谨定义：</b><span class="tex">\(f(x)=\sum_{k=0}^{n}\dfrac{f^{(k)}(a)}{k!}(x-a)^k+R_n(x)\)</span>，其中 <span class="tex">\(R_n\)</span> 是余项，衡量“截断到 <span class="tex">\(n\)</span> 阶”丢掉了多少。</p>
+<p><b>常见误解：</b>以为“展开式”一定等于原函数。只有在余项趋于 0 的范围内才相等；超出收敛范围，多项式与函数毫无关系。</p>
+<p class="tdef">一句话定义：用各阶导数在一点的值，构造局部最佳多项式。</p>
+</div>
+</details>
+
+<details class="term" data-term="余项" data-en="Remainder">
+<summary>余项 <span class="en">Remainder</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>多项式近似与真值之间的差；不知道它，就不知道近似能用几位。</p>
+<p><b>严谨定义：</b>拉格朗日余项 <span class="tex">\(R_n(x)=\dfrac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}\)</span>，<span class="tex">\(\xi\)</span> 介于 <span class="tex">\(a\)</span> 与 <span class="tex">\(x\)</span> 之间。</p>
+<p><b>常见误解：</b>把余项当成“可以忽略的小量”。它是一个具体的量，有符号、有上界；忽略前必须先估上界。</p>
+<p class="tdef">一句话定义：截断误差的精确表达式（中间点未知，但范围已知）。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：从“值相等”升级到“各阶导数相等”。</b>
+<p>设 <span class="tex">\(P_n(x)=\sum_{k=0}^n c_k(x-a)^k\)</span>。要求 <span class="tex">\(P_n^{(k)}(a)=f^{(k)}(a)\)</span>（<span class="tex">\(k=0,1,\dots,n\)</span>）。注意 <span class="tex">\((x-a)^k\)</span> 求 <span class="tex">\(k\)</span> 次导在 <span class="tex">\(x=a\)</span> 处等于 <span class="tex">\(k!\)</span>，低于 <span class="tex">\(k\)</span> 次导在 <span class="tex">\(a\)</span> 处为 0，高于 <span class="tex">\(k\)</span> 次导在 <span class="tex">\(a\)</span> 处仍为 0。因此 <span class="tex">\(P_n^{(k)}(a)=k!\,c_k\)</span>，得 <span class="tex">\(c_k=f^{(k)}(a)/k!\)</span>。</p>
+<div class="core eq tex" id="eq-2-1-20" data-eq="v2-TAYLOR" data-cond="f 在 a 的邻域内 n+1 阶可导">\[ f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k+R_n(x). \]<span class="eqno">(2.1.20)</span></div>
+<p><b>为什么带阶乘：</b>阶乘不是装饰，而是“求 <span class="tex">\(k\)</span> 次导后剩下的系数”。若漏掉 <span class="tex">\(k!\)</span>，<span class="tex">\(x^3\)</span> 项的系数就会与三阶导数对不上。用 <span class="tex">\(e^x\)</span> 检验：各阶导数都是 <span class="tex">\(e^x\)</span>，在 0 处都是 1，所以系数应为 <span class="tex">\(1/k!\)</span>，展开式 <span class="tex">\(1+x+x^2/2!+x^3/3!+\cdots\)</span>。</p>
+</div>
+
+<div class="step"><b>第二步：余项从哪里来。</b>
+<p>把 <span class="tex">\(R_n(x)=f(x)-P_n(x)\)</span> 看成“第 <span class="tex">\(n+1\)</span> 阶的信息”。反复用罗尔定理可以证明：存在 <span class="tex">\(\xi\)</span> 介于 <span class="tex">\(a\)</span> 与 <span class="tex">\(x\)</span> 之间，使</p>
+<div class="core eq tex" id="eq-2-1-21" data-eq="REMAINDER" data-cond="f 在 a 与 x 之间 n+1 阶可导">\[ R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}. \]<span class="eqno">(2.1.21)</span></div>
+<p><b>为什么这一步合法：</b>构造辅助函数 <span class="tex">\(g(t)=f(t)-P_n(t)-\kappa(t-a)^{n+1}\)</span>，选 <span class="tex">\(\kappa\)</span> 使 <span class="tex">\(g(x)=0\)</span>；则 <span class="tex">\(g(a)=g'(a)=\cdots=g^{(n)}(a)=0\)</span>，且 <span class="tex">\(g(x)=0\)</span>。对 <span class="tex">\(g\)</span> 反复用罗尔定理，得到 <span class="tex">\(g^{(n+1)}(\xi)=0\)</span>，解出 <span class="tex">\(\kappa=f^{(n+1)}(\xi)/(n+1)!\)</span>。整个过程只用“可导 + 端点相等”，没有任何“显然”。</p>
+<p><b>实用读法：</b>余项公式里的 <span class="tex">\(\xi\)</span> 不知道具体位置，但知道它在区间内；因此可以用 <span class="tex">\(|f^{(n+1)}|\le M\)</span> 把余项压成一个上界 <span class="tex">\(M|x-a|^{n+1}/(n+1)!\)</span>。这就是“近似能用几位”的依据。</p>
+</div>
+
+<div class="step"><b>第三步：三个基本展开式。</b>
+<p>在 <span class="tex">\(a=0\)</span>（麦克劳林）处：</p>
+<div class="core eq tex" id="eq-2-1-22" data-eq="MCLAURIN" data-cond="各自收敛范围内">\[ e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots,\qquad \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots, \]<span class="eqno">(2.1.22)</span></div>
+<div class="core tex">\[ \cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots,\qquad \ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots\ (|x|&lt;1). \]</div>
+<p><b>代数字核对：</b><span class="tex">\(e^{0.1}=1+0.1+0.005+0.0001667=1.1051667\)</span>，真值 <span class="tex">\(1.1051702\)</span>，误差 <span class="tex">\(3.5\times10^{-6}\)</span>；<span class="tex">\(\sin0.5=0.5-0.0208333+0.0002604=0.4794271\)</span>，真值 <span class="tex">\(0.4794255\)</span>，误差 <span class="tex">\(1.6\times10^{-6}\)</span>。</p>
+<p><b>为什么这么走：</b>三个式子的系数都来自“在 0 处求各阶导数”：<span class="tex">\(\sin\)</span> 的偶数阶导数在 0 为 0，所以只出现奇次项；<span class="tex">\(\cos\)</span> 只出现偶次项。这个结构不是巧合，而是奇偶性的直接结果。</p>
+</div>
+
+<div class="step"><b>第四步：收敛范围与端点。</b>
+<p><span class="tex">\(e^x\)</span>、<span class="tex">\(\sin x\)</span>、<span class="tex">\(\cos x\)</span> 的展开对所有 <span class="tex">\(x\)</span> 成立（余项随 <span class="tex">\(n\)</span> 趋于 0，因为阶乘增长快于幂）。<span class="tex">\(\ln(1+x)\)</span> 只在 <span class="tex">\(|x|&lt;1\)</span> 内成立；<span class="tex">\(x=1\)</span> 时变成交错调和级数，收敛到 <span class="tex">\(\ln2\)</span>；<span class="tex">\(x=-1\)</span> 时发散。<span class="tex">\((1+x)^\alpha\)</span> 的展开在 <span class="tex">\(|x|&lt;1\)</span> 内成立（<span class="tex">\(\alpha\)</span> 为任意实数）。</p>
+<div class="core eq tex" id="eq-2-1-23" data-eq="BINOMIAL" data-cond="|x|&lt;1，α 为任意实数">\[ (1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots. \]<span class="eqno">(2.1.23)</span></div>
+<p><b>为什么这么走：</b>“对所有 <span class="tex">\(x\)</span> 成立”与“只在 <span class="tex">\(|x|&lt;1\)</span> 成立”的差别，来自余项是否趋于 0。把 <span class="tex">\(x=2\)</span> 代进 <span class="tex">\(\ln(1+x)\)</span> 的展开得到 <span class="tex">\(2-2+8/3-\cdots\)</span>，各项越来越大，不可能收敛到 <span class="tex">\(\ln3\)</span>。判断范围是使用展开式的第一步，不能跳过。</p>
+</div>
+
+<div class="step"><b>第五步：用余项做精度设计。</b>
+<p>要算 <span class="tex">\(e^{-1}\)</span> 到 <span class="tex">\(10^{-4}\)</span>，需要几项？<span class="tex">\(e^{-1}=1-1+\frac1{2!}-\frac1{3!}+\cdots\)</span> 是交错且项单调递减的级数，误差不超过第一个被舍去的项。算到 <span class="tex">\(1/6!\)</span>（<span class="tex">\(n=6\)</span>）时，下一项 <span class="tex">\(1/7!=1/5040\approx1.98\times10^{-4}\)</span>，超过容差；算到 <span class="tex">\(1/7!\)</span>（<span class="tex">\(n=7\)</span>）时，下一项 <span class="tex">\(1/8!=2.48\times10^{-5}\)</span>，满足要求。</p>
+<p><b>代数字：</b><span class="tex">\(n=7\)</span> 的部分和 <span class="tex">\(0.3678571\)</span>，真值 <span class="tex">\(0.3678794\)</span>，误差 <span class="tex">\(2.2\times10^{-5}\)</span>，与“下一项”估计一致。<b>若用拉格朗日余项</b>，因 <span class="tex">\(|f^{(8)}|=e^{-\xi}\le1\)</span>，上界为 <span class="tex">\(1/8!=2.48\times10^{-5}\)</span>，同样够用。</p>
+<p><b>为什么这么走：</b>精度设计不是“多算几项保险”，而是先用余项公式算出所需阶数，再按阶数计算。这样既不会白算，也不会在报告里写出没有依据的“误差很小”。</p>
+</div>
+
+<div class="key">泰勒公式 <span class="tex">\(f=\sum f^{(k)}(a)(x-a)^k/k!+R_n\)</span>；拉格朗日余项 <span class="tex">\(R_n=f^{(n+1)}(\xi)(x-a)^{n+1}/(n+1)!\)</span>；<span class="tex">\(e^x,\sin x,\cos x\)</span> 全轴收敛，<span class="tex">\(\ln(1+x)\)</span> 与 <span class="tex">\((1+x)^\alpha\)</span> 只在 <span class="tex">\(|x|&lt;1\)</span> 内收敛（<span class="tex">\(\ln\)</span> 在 <span class="tex">\(x=1\)</span> 也收敛）。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 2.7 · 用三阶展开算 <span class="tex">\(\sin0.5\)</span></div>
+<p>取 <span class="tex">\(\sin x\approx x-\dfrac{x^3}{6}+\dfrac{x^5}{120}\)</span>（到五阶，共三项），代 <span class="tex">\(x=0.5\)</span>：</p>
+<div class="core tex">\[ 0.5-\frac{0.125}{6}+\frac{0.03125}{120}=0.5-0.0208333+0.0002604=0.4794271. \]</div>
+<p>真值 <span class="tex">\(\sin0.5=0.47942554\)</span>，误差 <span class="tex">\(1.5\times10^{-6}\)</span>。拉格朗日余项（截到五阶，<span class="tex">\(n=5\)</span>）：<span class="tex">\(|R_5|\le\dfrac{|x|^6}{6!}=\dfrac{0.015625}{720}=2.17\times10^{-5}\)</span>，远大于实测误差，但作为“保证上界”是合法的。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(x\)</span> 必须以弧度计，弧度无量纲，所以各项可以相加；若用角度，<span class="tex">\(0.5^\circ\)</span> 必须先换成 <span class="tex">\(0.00873\,\mathrm{rad}\)</span> 才能代入。<b>合理性：</b>三项之后误差已经是 <span class="tex">\(10^{-6}\)</span> 量级，说明 <span class="tex">\(0.5\)</span> 在收敛范围内且离 0 不算远。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>展开点与自变量混淆。</b>表现：在 <span class="tex">\(a=1\)</span> 展开却把 <span class="tex">\(x\)</span> 直接代入 <span class="tex">\((x-a)^k\)</span> 写成 <span class="tex">\(x^k\)</span>。纠正：永远是 <span class="tex">\((x-a)^k\)</span>，<span class="tex">\(a\)</span> 是展开点。</li>
+<li><b>阶数不够却宣称精度。</b>表现：用 <span class="tex">\(e^x\approx1+x\)</span> 算 <span class="tex">\(e^{0.1}\)</span> 说误差小于 <span class="tex">\(10^{-3}\)</span>。纠正：误差约 <span class="tex">\(x^2/2=0.005\)</span>；必须用余项估。</li>
+<li><b>在收敛范围外使用。</b>表现：用 <span class="tex">\(\ln(1+x)\)</span> 的级数代 <span class="tex">\(x=2\)</span>。纠正：<span class="tex">\(|x|&lt;1\)</span> 才成立；<span class="tex">\(x=2\)</span> 时级数发散。</li>
+<li><b>忽略余项符号。</b>表现：交错级数取部分和却按“下一项”估绝对误差。纠正：交错且项递减时误差不超过下一项的绝对值；非交错情形要用拉格朗日上界。</li>
+<li><b>把 <span class="tex">\(o(x^n)\)</span></b> 当具体误差。纠正：<span class="tex">\(o(x^n)\)</span> 只说明“比 <span class="tex">\(x^n\)</span> 更快趋于 0”，不给数值；要数值必须用余项。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>用三项展开算 <span class="tex">\(e^{0.2}\)</span>，并估误差。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b><span class="tex">\(e^{0.2}\approx1+0.2+\frac{0.04}{2}=1.22\)</span>。</p>
+<p>真值 <span class="tex">\(1.2214028\)</span>，误差 <span class="tex">\(1.40\times10^{-3}\)</span>。拉格朗日余项（<span class="tex">\(n=2\)</span>）：<span class="tex">\(|R_2|\le\dfrac{e^{0.2}(0.2)^3}{6}\approx\dfrac{1.2214\cdot0.008}{6}=1.63\times10^{-3}\)</span>，覆盖实测误差。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>用 <span class="tex">\(\ln(1+x)\)</span> 的前三项算 <span class="tex">\(\ln1.1\)</span>，并说明误差上界。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b><span class="tex">\(x=0.1\)</span>，<span class="tex">\(\ln1.1\approx0.1-0.005+\frac{0.001}{3}=0.0953333\)</span>。</p>
+<p>真值 <span class="tex">\(0.0953102\)</span>，误差 <span class="tex">\(2.31\times10^{-5}\)</span>。这是交错级数，下一项 <span class="tex">\(x^4/4=10^{-4}/4=2.5\times10^{-5}\)</span>，故误差不超过 <span class="tex">\(2.5\times10^{-5}\)</span>，与实测相符。</p>
+<div class="dim"><b>量纲：</b>对数的自变量必须无量纲，<span class="tex">\(1.1\)</span> 是纯数比值（如 <span class="tex">\(1.1=11\,\mathrm{m}/10\,\mathrm{m}\)</span>）。</div>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>把 <span class="tex">\(x=2\)</span> 代入 <span class="tex">\(\ln(1+x)=x-x^2/2+x^3/3-\cdots\)</span>，会得到什么？为什么不能说它等于 <span class="tex">\(\ln3\)</span>？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>思路：</b>逐项代入。</p>
+<p>得 <span class="tex">\(2-2+\frac83-\frac{16}{4}+\cdots=2-2+2.667-4+\cdots\)</span>，部分和在正负之间大幅摆动、绝对值越来越大，不收敛。</p>
+<p><b>原因：</b>该展开的收敛半径是 1（下一课用比值判别证明），<span class="tex">\(|x|=2&gt;1\)</span> 在收敛范围外；此时“多项式部分和”与 <span class="tex">\(\ln(1+x)\)</span> 没有任何逼近关系。正确做法是换展开点（如 <span class="tex">\(a=1\)</span> 展开 <span class="tex">\(\ln x\)</span>，令 <span class="tex">\(t=x-1=1\)</span> 仍越界）或直接用数值方法。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>泰勒多项式匹配 <span class="tex">\(f\)</span> 在 <span class="tex">\(a\)</span> 处的值与前 <span class="tex">\(n\)</span> 阶导数；系数 <span class="tex">\(f^{(k)}(a)/k!\)</span>。</p>
+<p><b>核心公式：</b>拉格朗日余项；<span class="tex">\(e^x,\sin x,\cos x\)</span> 展开；<span class="tex">\(\ln(1+x)\)</span> 与 <span class="tex">\((1+x)^\alpha\)</span> 的 <span class="tex">\(|x|&lt;1\)</span> 限制。</p>
+<p><b>一句话直觉：</b>项数越多贴得越远；先看收敛范围，再用余项定精度。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L1-06">← L1-06 导数的应用：极值、单调与线性近似</a><a class="next" href="#L1-08">L1-08 泰勒展开的应用与余项估计 →</a></nav>
+</section>
