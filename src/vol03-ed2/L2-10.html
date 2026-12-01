@@ -1,0 +1,239 @@
+<section class="lesson"><a class="anch" id="L2-10"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 2 章 · L2-10</span></div>
+  <h1>诺特定理（二）：平移、转动与动量、角动量</h1>
+  <p class="standfirst">冰面上两个人互推一把，各自滑开。没有人去推“他们的质心”，质心却沿着一条直线匀速走。你甚至指不出质心在哪儿，它只是两个位置按质量加权的平均。这条没人推却不停的直线，是空间平移对称记在账上的结果。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 5 学时</span>
+    <span>前置：L2-09 时间平移与能量、L0-20 矢量、L2-04 广义动量</span>
+    <span>这一节解决：循环坐标 · 总动量 · 总角动量 · 原点的选择 · 外场与对称破缺</span>
+  </div>
+</header>
+
+<p class="lede">上一课把时间平移换成了能量。同一套推导，把“整条路径沿时间挪”换成“整个系统在空间里挪”或者“整个系统转一个角”，就得到动量与角动量。公式长得不一样，骨架是同一副：变分让 <span class="tex">\(L\)</span> 不变，边界项把“不变的那个方向”记成一个数。</p>
+
+<h2>L 里没出现的那个字母</h2>
+
+<p>最省事的一条先看：<span class="tex">\(L\)</span> 的表达式里根本没出现的坐标。若 <span class="tex">\(\partial L/\partial q^a=0\)</span>，欧拉–拉格朗日方程左边第一项就没了：</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}=0\quad\Longrightarrow\quad p_a=\frac{\partial L}{\partial\dot q^a}=\text{常数}. \]</span>
+  <span class="no">(3.2.19)</span>
+</div>
+
+<p>这种坐标叫循环坐标，也叫可遗坐标。名字容易误会：循环坐标不是“周期性变化的坐标”。<span class="tex">\(\varphi\)</span> 可以一直转下去，转多少圈都行，<span class="tex">\(L\)</span> 完全不看它；反过来，一个坐标哪怕纹丝不动，只要 <span class="tex">\(L\)</span> 里出现它，就不是循环坐标。</p>
+
+<p>几何上很好懂：位形空间里沿着 <span class="tex">\(q^a\)</span> 这条线走，<span class="tex">\(L\)</span> 是平的，没有坡把系统往某个方向推，沿这个方向的动量就不会变。中心力问题里 <span class="tex">\(\varphi\)</span> 就是循环坐标，<span class="tex">\(p_\varphi=mr^2\dot\varphi\)</span> 守恒——这个量正是角动量。</p>
+
+<h2>整体平移：质心凭什么匀速</h2>
+
+<p>考虑 <span class="tex">\(N\)</span> 个质点，把全部质点同时平移 <span class="tex">\(\epsilon\mathbf a\)</span>（<span class="tex">\(\mathbf a\)</span> 是固定的单位方向）：</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf r_i\to\mathbf r_i+\epsilon\mathbf a,\qquad \delta\mathbf r_i=\epsilon\mathbf a,\qquad \delta\dot{\mathbf r}_i=0. \]</span>
+</div>
+
+<p>两个细节要交代清楚。第一，<span class="tex">\(\mathbf a\)</span> 固定、<span class="tex">\(\epsilon\)</span> 是常数，平移量不随时间变，所以速度不变，<span class="tex">\(\delta\dot{\mathbf r}_i=0\)</span>。第二，“<span class="tex">\(L\)</span> 在这一变换下不变”不是自动成立的。系统只靠内力时，<span class="tex">\(L\)</span> 只依赖相对位置 <span class="tex">\(\mathbf r_i-\mathbf r_j\)</span>，整体挪一下，所有相对位置都没变，<span class="tex">\(L\)</span> 自然不变；一旦有外场，挪动之后粒子相对外场的位置变了，<span class="tex">\(L\)</span> 一般就变。</p>
+
+<p>设 <span class="tex">\(L\)</span> 在这种平移下不变。真实路径上 E-L 成立，体积分为零；<span class="tex">\(\delta\dot{\mathbf r}_i=0\)</span>，速度那一项也贡献不了体积分。一阶变分只剩端点上的账：</p>
+
+<div class="eq">
+  <span class="tex">\[ \delta S=\left[\sum_i\frac{\partial L}{\partial\dot{\mathbf r}_i}\cdot\delta\mathbf r_i\right]_{t_1}^{t_2}=\epsilon\,\mathbf a\cdot\left[\sum_i\mathbf p_i\right]_{t_1}^{t_2}. \]</span>
+</div>
+
+<p>这里的 <span class="tex">\(\partial L/\partial\dot{\mathbf r}_i\)</span> 就是第 <span class="tex">\(i\)</span> 个质点的动量，笛卡尔坐标下等于 <span class="tex">\(m_i\dot{\mathbf r}_i\)</span>。对称性要求 <span class="tex">\(\delta S=0\)</span> 对任意 <span class="tex">\(\epsilon\)</span>、任意区间都成立，方括号就只能与时间无关：</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf P=\sum_i\mathbf p_i=\text{常矢量}. \]</span>
+  <span class="no">(3.2.20)</span>
+</div>
+
+<p>单坐标版本是：<span class="tex">\(L\)</span> 不显含某个笛卡尔坐标 <span class="tex">\(x\)</span>，则 <span class="tex">\(p_x\)</span> 守恒。整体平移是“所有质点一起挪”，单坐标平移是“只沿一个方向挪”，两者是同一件事的两个层级。</p>
+
+<p>均匀重力场是个好例子。竖直平移，粒子相对地面的高度变了，势能跟着变，<span class="tex">\(L\)</span> 不变这句话不成立，所以竖直方向的总动量不守恒——自由落体的动量确实在往下长。水平平移，高度没变，势能不变，水平总动量守恒。一个外场，允许两个方向的平移，禁止第三个。</p>
+
+<figure class="lab" id="fig-mom">
+  <div class="lab-head"><span class="fig-no">图 2-12</span><h3>弹簧在里面使劲，总动量只看外力</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="两质点弹簧系统在外力作用下的位置与总动量曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-f">外力 <span class="tex">\(F\)</span>（只作用在左滑块） <output id="o-f">0.0</output> N</label><input id="s-f" type="range" min="0" max="1" step="0.1" value="0" data-dp="1"></div>
+    <div class="ctrl"><label for="s-t">时刻 <span class="tex">\(t\)</span> <output id="o-t">1.00</output> s</label><input id="s-t" type="range" min="0" max="4" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="mom-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>两个滑块各 <span class="tex">\(1\ \mathrm{kg}\)</span>，中间一根 <span class="tex">\(k=2\ \mathrm{N/m}\)</span> 的弹簧，自然长度 <span class="tex">\(1\ \mathrm{m}\)</span>、初始被拉到 <span class="tex">\(1.4\ \mathrm{m}\)</span> 后松手，质心初速 <span class="tex">\(0.2\ \mathrm{m/s}\)</span>。上排是它们的实际位置，金圈是质心；下排是总动量 <span class="tex">\(P(t)\)</span>。<span class="tex">\(F=0\)</span> 时弹簧怎么伸缩都不影响 <span class="tex">\(P\)</span>，读数停在 <span class="tex">\(0.4\ \mathrm{kg\cdot m/s}\)</span>，下排是一条水平线；把 <span class="tex">\(F\)</span> 拉到 <span class="tex">\(1\ \mathrm{N}\)</span>，下排立刻变成斜线，斜率正好是 <span class="tex">\(F\)</span>。拖时间滑块看质心——它不理会弹簧，只按外力的账走。</p></figcaption>
+</figure>
+
+<h2>转动：叉乘的顺序不能反</h2>
+
+<p>无穷小转动用一个轴矢量 <span class="tex">\(\delta\boldsymbol\theta\)</span> 表示：方向沿转轴，由右手定则确定，大小就是转角。位置与速度的变分为</p>
+
+<div class="eq">
+  <span class="tex">\[ \delta\mathbf r_i=\delta\boldsymbol\theta\times\mathbf r_i,\qquad \delta\dot{\mathbf r}_i=\delta\boldsymbol\theta\times\dot{\mathbf r}_i. \]</span>
+  <span class="no">(3.2.21)</span>
+</div>
+
+<p>顺序写反，整个结果差一个负号。拿最简单的例子核一遍：绕 <span class="tex">\(z\)</span> 轴正转，<span class="tex">\(\delta\boldsymbol\theta=\delta\theta\,\hat z\)</span>；取 <span class="tex">\(x\)</span> 轴上的点 <span class="tex">\((1,0,0)\)</span>，它应该往 <span class="tex">\(+y\)</span> 方向动。<span class="tex">\(\hat z\times\hat x=\hat y\)</span>，所以 <span class="tex">\(\delta\boldsymbol\theta\times\mathbf r\)</span> 给出的确实是 <span class="tex">\(+y\)</span>。若写成 <span class="tex">\(\mathbf r\times\delta\boldsymbol\theta\)</span>，得到 <span class="tex">\(\hat x\times\hat z=-\hat y\)</span>，同一个“正转”变成了顺时针。叉乘不满足交换律，这一条没有商量的余地。</p>
+
+<p>把 <span class="tex">\(\delta L\)</span> 写开，位置项与速度项各一项：</p>
+
+<div class="eq">
+  <span class="tex">\[ \delta L=\sum_i\left[\frac{\partial L}{\partial\mathbf r_i}\cdot(\delta\boldsymbol\theta\times\mathbf r_i)+\mathbf p_i\cdot(\delta\boldsymbol\theta\times\dot{\mathbf r}_i)\right]. \]</span>
+</div>
+
+<p>用矢量恒等式 <span class="tex">\(\mathbf a\cdot(\mathbf b\times\mathbf c)=\mathbf b\cdot(\mathbf c\times\mathbf a)\)</span>，把 <span class="tex">\(\delta\boldsymbol\theta\)</span> 提到每一项的最前面：</p>
+
+<div class="eq">
+  <span class="tex">\[ \delta L=\delta\boldsymbol\theta\cdot\sum_i\left[\mathbf r_i\times\frac{\partial L}{\partial\mathbf r_i}+\dot{\mathbf r}_i\times\mathbf p_i\right]. \]</span>
+</div>
+
+<p>真实路径上 <span class="tex">\(\partial L/\partial\mathbf r_i=\dot{\mathbf p}_i\)</span>（E-L 的分量形式）。而 <span class="tex">\(\mathbf r\times\dot{\mathbf p}+\dot{\mathbf r}\times\mathbf p\)</span> 正好是 <span class="tex">\(\frac{\mathrm d}{\mathrm dt}(\mathbf r\times\mathbf p)\)</span>——叉乘也满足乘积法则，只是两项的先后不能随意换。于是整个方括号是一个全导数：</p>
+
+<div class="eq">
+  <span class="tex">\[ \delta L=\delta\boldsymbol\theta\cdot\frac{\mathrm d}{\mathrm dt}\sum_i(\mathbf r_i\times\mathbf p_i). \]</span>
+</div>
+
+<p>若 <span class="tex">\(L\)</span> 在转动下不变，<span class="tex">\(\delta L=0\)</span> 对任意 <span class="tex">\(\delta\boldsymbol\theta\)</span> 成立，括号里的矢量只能是与时间无关的常矢量：</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf J=\sum_i\mathbf r_i\times\mathbf p_i=\text{常矢量}. \]</span>
+  <span class="no">(3.2.22)</span>
+</div>
+
+<p>这里得泼一盆冷水：推导用的是“<span class="tex">\(L\)</span> 转动不变”。有外场时这句话可能不成立，<span class="tex">\(\mathbf J\)</span> 也就不守恒。沿 <span class="tex">\(z\)</span> 方向的均匀磁场、不在原点上的固定力，都会替空间挑出一个特殊方向；一旦有方向被挑出来，绕别的轴转，<span class="tex">\(L\)</span> 就会变。</p>
+
+<figure class="lab" id="fig-rot">
+  <div class="lab-head"><span class="fig-no">图 2-13</span><h3>转轴乘位置，还是位置乘转轴</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="俯视图中质点的转动变分方向，切换叉乘顺序后箭头反向"></svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="叉乘顺序">
+      <button type="button" id="r-ok" aria-pressed="true">δθ × r</button>
+      <button type="button" id="r-rev" aria-pressed="false">r × δθ</button>
+    </div>
+    <div class="ctrl"><label for="s-phi">质点方位角 <span class="tex">\(\varphi\)</span> <output id="o-phi">30</output> °</label><input id="s-phi" type="range" min="0" max="360" step="1" value="30" data-dp="0"></div>
+    <div class="ctrl"><label for="s-dth">转角 <span class="tex">\(\delta\theta\)</span> <output id="o-dth">0.35</output> rad</label><input id="s-dth" type="range" min="-0.6" max="0.6" step="0.01" value="0.35" data-dp="2"></div>
+    <div class="readout" id="rot-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>俯视图。质点取在半径 <span class="tex">\(1.0\ \mathrm{m}\)</span> 处（画成 140 px），细线是位置矢量，金色圆弧是正转方向。拖 <span class="tex">\(\delta\theta\)</span>：青色箭头 <span class="tex">\(\delta\mathbf r=\delta\boldsymbol\theta\times\mathbf r\)</span> 沿切向伸出，长度与 <span class="tex">\(\delta\theta\)</span> 成正比；拖 <span class="tex">\(\varphi\)</span> 让它绕圈，箭头始终垂直于位置矢量。切到 <span class="tex">\(r\times\delta\theta\)</span>，同一支箭头立刻反向，读数里两个分量同时变号。转角取得偏大是为了看得见，公式只用一阶。</p></figcaption>
+</figure>
+
+<h2>中心力与面积速度</h2>
+
+<p><span class="tex">\(V=V(r)\)</span> 时，拉格朗日量写成极坐标最省事：</p>
+
+<div class="eq">
+  <span class="tex">\[ L=\tfrac12m(\dot r^2+r^2\dot\varphi^2)-V(r),\qquad p_\varphi=mr^2\dot\varphi=\text{常量}=J_z. \]</span>
+  <span class="no">(3.2.23)</span>
+</div>
+
+<p><span class="tex">\(\varphi\)</span> 不出现，它是循环坐标，所以 <span class="tex">\(p_\varphi\)</span> 守恒。这个量有直接的几何意思：<span class="tex">\(\frac12r^2\dot\varphi\)</span> 是矢径在单位时间内扫过的面积，叫面积速度。于是 <span class="tex">\(J_z=2m\times\)</span>面积速度，角动量守恒就等于面积速度不变——这正是开普勒第二定律。</p>
+
+<p>核对一下比例：<span class="tex">\(r\)</span> 减半，<span class="tex">\(r^2\)</span> 变成四分之一，<span class="tex">\(\dot\varphi\)</span> 必须变成四倍，才能保住 <span class="tex">\(mr^2\dot\varphi\)</span>。花样滑冰收臂加速旋转是同一件事，只是那里是刚体，质量分布一起变，要用转动惯量替换 <span class="tex">\(mr^2\)</span>。</p>
+
+<h2>角动量必须先说清楚对哪一点</h2>
+
+<p><span class="tex">\(\mathbf J=\sum\mathbf r_i\times\mathbf p_i\)</span> 里的 <span class="tex">\(\mathbf r_i\)</span> 是从哪儿量的？必须先指定一个点 <span class="tex">\(O\)</span>，否则这个式子根本没法算。换一个原点 <span class="tex">\(O'\)</span>，设 <span class="tex">\(O'\)</span> 相对 <span class="tex">\(O\)</span> 的位置是 <span class="tex">\(\mathbf a\)</span>，则 <span class="tex">\(\mathbf r_i'=\mathbf r_i-\mathbf a\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf J'=\sum_i(\mathbf r_i-\mathbf a)\times\mathbf p_i=\mathbf J-\mathbf a\times\mathbf P. \]</span>
+</div>
+
+<p>多出来的那一项是 <span class="tex">\(\mathbf a\times\mathbf P\)</span>。只要总动量不为零，换原点就换角动量，差别还可能很大。只有在 <span class="tex">\(\mathbf P=0\)</span> 的参考系里（质心系、或者总动量为零的碰撞），角动量才与原点无关。所以“角动量守恒”这句话是不完整的，得说成“绕某一点的角动量守恒”。</p>
+
+<figure class="lab" id="fig-origin">
+  <div class="lab-head"><span class="fig-no">图 2-14</span><h3>同一个运动，换个原点角动量就没了</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="质点沿水平直线运动，两个原点下角动量不同"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-b">轨迹高度 <span class="tex">\(b\)</span> <output id="o-b">2.0</output> m</label><input id="s-b" type="range" min="0.5" max="3" step="0.1" value="2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-a">新原点高度 <span class="tex">\(a\)</span> <output id="o-a">0.0</output> m</label><input id="s-a" type="range" min="-1" max="4" step="0.1" value="0" data-dp="1"></div>
+    <div class="readout" id="org-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>质点沿水平线匀速前进，<span class="tex">\(p_x=3.0\ \mathrm{kg\cdot m/s}\)</span>，横坐标取 <span class="tex">\(2.4\ \mathrm{m}\)</span> 处。实心黑点是原点 <span class="tex">\(O\)</span>，空心金点是另一个原点 <span class="tex">\(O'\)</span>，两条细虚线是各自的力臂。拖 <span class="tex">\(b\)</span>：轨迹抬高，<span class="tex">\(J_O=-bp_x\)</span> 变大；拖 <span class="tex">\(a\)</span>：把 <span class="tex">\(O'\)</span> 提到和轨迹一样高，质点正好从 <span class="tex">\(O'\)</span> 头顶飞过，<span class="tex">\(J'\)</span> 读到 <span class="tex">\(0\)</span>。粒子没变、速度没变，只是换了记账的起点。</p></figcaption>
+</figure>
+
+<p>外场还会破坏转动对称，而且经常只破坏一部分。均匀重力场沿 <span class="tex">\(-z\)</span>：绕 <span class="tex">\(x\)</span> 轴转，重力方向跟着变，<span class="tex">\(L\)</span> 变，<span class="tex">\(J_x\)</span> 不守恒；绕 <span class="tex">\(z\)</span> 轴转，重力方向不动，<span class="tex">\(L\)</span> 不变，<span class="tex">\(J_z\)</span> 守恒。所以自由落体在水平面内仍然转得规矩，绕竖直轴的那一份角动量保得住。判断办法很朴素：看这个转动会不会改变外场的样子。</p>
+
+<h2>三条诺特荷，一副骨架</h2>
+
+<p>把三条推导并排看，结构完全一样：一个连续变换让 <span class="tex">\(L\)</span> 或 <span class="tex">\(S\)</span> 不变，边界项（或者被化成的全导数）给出一个守恒量。差别只在变分作用在哪个变量上。</p>
+
+<table>
+  <tbody><tr><th>变换</th><th>变分</th><th>守恒量</th></tr>
+  <tr><td>时间平移</td><td><span class="tex">\(\Delta q=-\epsilon\dot q\)</span></td><td><span class="tex">\(H=p_a\dot q^a-L\)</span></td></tr>
+  <tr><td>空间平移</td><td><span class="tex">\(\delta\mathbf r_i=\epsilon\mathbf a\)</span></td><td><span class="tex">\(\mathbf P=\sum_i\mathbf p_i\)</span></td></tr>
+  <tr><td>转动</td><td><span class="tex">\(\delta\mathbf r_i=\delta\boldsymbol\theta\times\mathbf r_i\)</span></td><td><span class="tex">\(\mathbf J=\sum_i\mathbf r_i\times\mathbf p_i\)</span></td></tr>
+</tbody></table>
+
+<p>时间平移的边界项直接就是守恒量；空间平移的边界项也是；转动稍微绕一点，体积分化成全导数，再读出常数。三条都是 <span class="tex">\(\delta S=0\)</span> 的推论，不是三条独立的假设。L2-18 会用泊松括号把“守恒量”写成更一般的代数判据，不必每次做变分。</p>
+
+<h3>算例 3.10 · 中心力场中的角动量守恒</h3>
+
+<p>质量 <span class="tex">\(m=0.50\ \mathrm{kg}\)</span> 的粒子在中心势中运动。某时刻 <span class="tex">\(r=2.0\ \mathrm{m}\)</span>、<span class="tex">\(\dot\varphi=3.0\ \mathrm{rad/s}\)</span>。</p>
+
+<div class="eq">
+  <span class="tex">\[ J_z=mr^2\dot\varphi=0.50\times(2.0)^2\times3.0=6.0\ \mathrm{kg\cdot m^2/s}. \]</span>
+</div>
+
+<p>若后来 <span class="tex">\(r\)</span> 收缩到 <span class="tex">\(1.0\ \mathrm{m}\)</span>，角动量守恒，<span class="tex">\(mr'^2\dot\varphi'=J_z\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \dot\varphi'=\frac{J_z}{mr'^2}=\frac{6.0}{0.50\times1.0^2}=12.0\ \mathrm{rad/s}. \]</span>
+</div>
+
+<p>核对：<span class="tex">\(r\)</span> 减半，<span class="tex">\(r^2\)</span> 减为四分之一，<span class="tex">\(\dot\varphi\)</span> 必须变四倍，<span class="tex">\(3.0\to12.0\)</span>，对得上。端点：<span class="tex">\(r\to0\)</span> 时 <span class="tex">\(\dot\varphi\to\infty\)</span>（只要角动量不为零），说明粒子落不到原点；中心力问题里那道离心势垒 <span class="tex">\(J_z^2/(2mr^2)\)</span> 会把它挡在外面。</p>
+
+<p>再核一次能量，这里容易想当然。转动动能 <span class="tex">\(T_\varphi=\frac12mr^2\dot\varphi^2=J_z^2/(2mr^2)\)</span>：<span class="tex">\(r=2.0\ \mathrm{m}\)</span> 时是 <span class="tex">\(36/(2\times0.5\times4)=9.0\ \mathrm{J}\)</span>；<span class="tex">\(r=1.0\ \mathrm{m}\)</span> 时是 <span class="tex">\(36/1=36\ \mathrm{J}\)</span>。收缩过程中转动动能涨了四倍，必须有外力做功。角动量守恒只保证 <span class="tex">\(J_z\)</span> 不变，完全不保证能量不变——没有外力，<span class="tex">\(r\)</span> 不会自己缩。</p>
+
+<p><b>量纲与条件。</b><span class="tex">\(mr^2\dot\varphi\)</span> 是 <span class="tex">\(\mathrm{kg\cdot m^2/s}\)</span>，与角动量同量纲；<span class="tex">\(J_z^2/(2mr^2)\)</span> 是 <span class="tex">\(\mathrm{J}\)</span>。适用条件是 <span class="tex">\(V=V(r)\)</span> 且没有其他外力矩。磁场里带电粒子的力矩不为零，<span class="tex">\(J_z\)</span> 就不守恒，别把中心力的结论直接搬过去。</p>
+
+<div class="wrong">
+  <span class="tag">把循环坐标的动量当成总动量</span>
+  <p>看到 <span class="tex">\(p_\varphi\)</span> 守恒，就说“总动量守恒”。<span class="tex">\(p_\varphi=mr^2\dot\varphi\)</span> 是一个角动量分量，单位是 <span class="tex">\(\mathrm{kg\cdot m^2/s}\)</span>；总动量 <span class="tex">\(\mathbf P=\sum m\dot{\mathbf r}\)</span> 是矢量，单位是 <span class="tex">\(\mathrm{kg\cdot m/s}\)</span>。两者连量纲都不一样。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">叉乘顺序写反</span>
+  <p>写成 <span class="tex">\(\delta\mathbf r=\mathbf r\times\delta\boldsymbol\theta\)</span>。顺序一反，等于反向转动，<span class="tex">\(\delta\mathbf r\)</span>、<span class="tex">\(\delta L\)</span> 全部变号，最后推出来的守恒量也跟着变号。用右手定则在一个具体点上核一遍，比背公式可靠。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">有外场还谈“总角动量守恒”</span>
+  <p>均匀重力场里说“总角动量守恒”。重力选了竖直方向，绕水平轴转，重力方向会变，<span class="tex">\(L\)</span> 不变这句话不成立。能保住的只有绕竖直轴的那一个分量。说守恒之前，先问一句：这个转动会不会改变外场。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>中心势 <span class="tex">\(V(r)\)</span> 中，写出 <span class="tex">\(L\)</span> 与 <span class="tex">\(p_\varphi\)</span>，并指出哪个坐标是循环坐标。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(L=\frac12m(\dot r^2+r^2\dot\varphi^2)-V(r)\)</span>；<span class="tex">\(p_\varphi=mr^2\dot\varphi\)</span>；<span class="tex">\(\varphi\)</span> 不出现，是循环坐标。</p>
+    <p>核对：<span class="tex">\(\partial L/\partial\varphi=0\)</span>，E-L 给 <span class="tex">\(\mathrm d p_\varphi/\mathrm dt=0\)</span>。物理上就是角动量守恒。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>两个质点通过中心势 <span class="tex">\(V(|\mathbf r_1-\mathbf r_2|)\)</span> 相互作用，没有外场。证明总动量守恒，并说明质心为什么匀速。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(L=\frac12m_1\dot{\mathbf r}_1^2+\frac12m_2\dot{\mathbf r}_2^2-V(|\mathbf r_1-\mathbf r_2|)\)</span>。把两粒子整体平移 <span class="tex">\(\epsilon\mathbf a\)</span>：<span class="tex">\(\mathbf r_1-\mathbf r_2\)</span> 不变，速度不变，<span class="tex">\(L\)</span> 不变。</p>
+    <p>由诺特定理，<span class="tex">\(\mathbf P=m_1\dot{\mathbf r}_1+m_2\dot{\mathbf r}_2\)</span> 守恒。质心 <span class="tex">\(\mathbf R=(m_1\mathbf r_1+m_2\mathbf r_2)/(m_1+m_2)\)</span> 的速度 <span class="tex">\(\dot{\mathbf R}=\mathbf P/(m_1+m_2)\)</span> 是常矢量，所以质心匀速直线运动。</p>
+    <p>要点：内力成对出现、和为零，与“整体平移不变”是同一件事的两种说法。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例·极端</span><span>均匀重力场（沿 <span class="tex">\(-z\)</span>）中，总角动量对原点守恒吗？对哪个轴的分量可能守恒？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>重力场选定了 <span class="tex">\(z\)</span> 方向。绕 <span class="tex">\(x\)</span> 或 <span class="tex">\(y\)</span> 轴转动时，重力方向跟着变，<span class="tex">\(L\)</span> 不再不变，<span class="tex">\(\mathbf J\)</span> 不守恒。</p>
+    <p>绕 <span class="tex">\(z\)</span> 轴转动时，重力方向不动，<span class="tex">\(L\)</span> 不变，<span class="tex">\(J_z\)</span> 守恒。物理上，重力对 <span class="tex">\(z\)</span> 轴的力矩为零：重力平行于 <span class="tex">\(z\)</span>，力臂的 <span class="tex">\(z\)</span> 分量产生不了绕 <span class="tex">\(z\)</span> 的力矩。</p>
+    <p>结论：外场只破坏一部分转动对称；守恒的是“绕外场方向的那一份角动量”。</p>
+  </div></details>
+</div>
+
+<p>前三章都在“无约束、或约束能写成位置等式”的范围里打转。要是约束力必须求出来，或者约束根本积不成位置等式——轮子只能滚不能滑、冰刀只能沿刀刃方向走——拉格朗日方法还怎么用？下一章处理这两件事。</p>
+
+
+
+
+</section>

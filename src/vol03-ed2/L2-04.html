@@ -1,0 +1,237 @@
+<section class="lesson"><a class="anch" id="L2-04"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 1 章 · L2-04</span></div>
+  <h1>欧拉–拉格朗日方程的两种推导</h1>
+  <p class="standfirst">两个质量挂在定滑轮两边，一个 <span class="tex">\(3.0\ \mathrm{kg}\)</span>，一个 <span class="tex">\(1.0\ \mathrm{kg}\)</span>。绳里的张力是多大？它不出现在任何一条约束方程里，也不出现在拉格朗日量里，却能被反推出来。这一节先把上一节“先接受”的那一步逐行补上，再看这套方程从另一条路怎么再推一遍。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L2-03 拉格朗日量、L2-02 速度变换、L1-18 链式法则</span>
+    <span>这一节解决：达朗贝尔原理 · 两条恒等式 · 惯性项改写 · 非保守力</span>
+  </div>
+</header>
+
+<p class="lede">上一课借用了两件东西：惯性项能写成 <span class="tex">\(\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}\)</span>，以及 <span class="tex">\(L=T-V\)</span> 能生成方程。第二件已经用谐振子和加速系钉死；第一件当时说“只用链式法则”，没写。现在补上，而且补得比“够用”多一点：两条恒等式在约束含时时仍然成立，这一点决定了这套方法能不能处理移动的约束。</p>
+
+<h2>把牛顿方程搬到约束面的切空间</h2>
+
+<p>牛顿方程是 <span class="tex">\(m_i\ddot{\mathbf r}_i=\mathbf F_i+\mathbf N_i\)</span>，<span class="tex">\(\mathbf F_i\)</span> 是主动力，<span class="tex">\(\mathbf N_i\)</span> 是约束力。移项，点乘虚位移，对全部质点求和：</p>
+
+<div class="eq">
+  <div class="no">(3.1.15)</div>
+  <span class="tex">\[ \sum_i(\mathbf F_i-m_i\ddot{\mathbf r}_i)\cdot\delta\mathbf r_i=0. \]</span>
+</div>
+
+<p>这个式子不是新假设，是牛顿方程与理想约束的直接组合：<span class="tex">\(\sum_i\mathbf N_i\cdot\delta\mathbf r_i=0\)</span>（L2-01），约束力那一项被划掉，剩下主动力与惯性项的虚功互相抵消。它常被叫<b>达朗贝尔原理</b>：把 <span class="tex">\(-m_i\ddot{\mathbf r}_i\)</span> 当成一种“惯性力”塞进力的账本，让动力学问题写成静力学的虚功平衡。</p>
+
+<p>“惯性力”这三个字要小心。它不是真实的相互作用，没有施力物体；它只是把加速度项搬到力那一边的记账工具。只有在非惯性系里，类似的东西才以可观测的惯性力出现（L2-03 的 <span class="tex">\(maX\)</span>）。</p>
+
+<p><b>几何读数。</b>在冻结时间的约束面上随便挪一点，真实运动与这个“挪动方向”的偏差，用主动力与惯性力的虚功来称。平衡条件说这个虚功为零——翻成几何语言：运动方程在约束面的切空间上的投影为零。约束力整体垂直于切空间，所以它在投影里连影子都没有。</p>
+
+<figure class="lab" id="fig-dal">
+  <div class="lab-head"><span class="fig-no">图 1-10</span><h3>张力可以很大，切向的账上却是零</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="单摆的主动力、约束力、惯性项与虚位移投影"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-dth">摆角 <span class="tex">\(\theta\)</span> <output id="o-dth">35</output> °</label><input id="s-dth" type="range" min="-80" max="80" step="1" value="35" data-dp="0"></div>
+    <div class="ctrl"><label for="s-dom">角速度 <span class="tex">\(\omega\)</span> <output id="o-dom">2</output> rad/s</label><input id="s-dom" type="range" min="0" max="4" step="0.1" value="2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-dn">假定的张力 <span class="tex">\(N\)</span> <output id="o-dn">12</output> N</label><input id="s-dn" type="range" min="0" max="40" step="0.5" value="12" data-dp="1"></div>
+    <div class="readout" id="dal-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青箭头是绳张力 <span class="tex">\(N\)</span>，朱红是重力的切向分量，金色 <span class="tex">\(\delta\mathbf r\)</span> 沿圆周切向。拖 <span class="tex">\(N\)</span>：径向的账（<span class="tex">\(mg\cos\theta+ml\omega^2\)</span> 与 <span class="tex">\(N\)</span> 是否相等）立刻失衡，读数第二行标红；但切向残差与 <span class="tex">\((F-ma)\cdot\delta r\)</span> 永远是 <span class="tex">\(0.000\)</span>。约束力垂直于 <span class="tex">\(\delta\mathbf r\)</span>，所以它再大也进不了切向方程。拖 <span class="tex">\(\theta\)</span> 到 <span class="tex">\(0\)</span>，切向分量消失，只剩张力托着向心需求。</p></figcaption>
+</figure>
+
+<h2>两条恒等式，含时约束也不破</h2>
+
+<p>由 <span class="tex">\(\mathbf r_i=\mathbf r_i(q,t)\)</span>，速度是</p>
+
+<div class="eq">
+  <span class="tex">\[ \dot{\mathbf r}_i=\sum_a\frac{\partial\mathbf r_i}{\partial q^a}\dot q^a+\frac{\partial\mathbf r_i}{\partial t}. \]</span>
+</div>
+
+<p><b>恒等式 1：</b>对 <span class="tex">\(\dot q^a\)</span> 求偏导。右边第二项不含 <span class="tex">\(\dot q\)</span>，第一项里只有 <span class="tex">\(\dot q^a\)</span> 那一个因子留下：</p>
+
+<div class="eq">
+  <div class="no">(3.1.16)</div>
+  <span class="tex">\[ \frac{\partial\dot{\mathbf r}_i}{\partial\dot q^a}=\frac{\partial\mathbf r_i}{\partial q^a}. \]</span>
+</div>
+
+<p><b>恒等式 2：</b>把 <span class="tex">\(\partial\mathbf r_i/\partial q^a\)</span> 对时间求全导。它是 <span class="tex">\(q\)</span> 与 <span class="tex">\(t\)</span> 的函数，所以</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac{\mathrm d}{\mathrm dt}\frac{\partial\mathbf r_i}{\partial q^a}=\sum_b\frac{\partial^2\mathbf r_i}{\partial q^a\partial q^b}\dot q^b+\frac{\partial^2\mathbf r_i}{\partial q^a\partial t}. \]</span>
+</div>
+
+<p>另一方面，<span class="tex">\(\partial\dot{\mathbf r}_i/\partial q^a\)</span> 把速度表达式对 <span class="tex">\(q^a\)</span> 求偏导，得到的正是同样的两个混合偏导。混合偏导可交换，两式相等：</p>
+
+<div class="eq">
+  <div class="no">(3.1.17)</div>
+  <span class="tex">\[ \frac{\mathrm d}{\mathrm dt}\frac{\partial\mathbf r_i}{\partial q^a}=\frac{\partial\dot{\mathbf r}_i}{\partial q^a}. \]</span>
+</div>
+
+<p>含时约束会不会破坏它们？不会。两条恒等式只用到 <span class="tex">\(\mathbf r_i(q,t)\)</span> 的偏导可交换，而 <span class="tex">\(\partial\mathbf r_i/\partial t\)</span> 在两边以同样的方式出现——它不含 <span class="tex">\(\dot q\)</span>，所以恒等式 1 不受影响；它对 <span class="tex">\(q^a\)</span> 的偏导在恒等式 2 的两边也各出现一次。真正会让它们失效的是 <span class="tex">\(\mathbf r_i\)</span> 不连续可微，或者坐标本身有奇点。</p>
+
+<figure class="lab" id="fig-ident">
+  <div class="lab-head"><span class="fig-no">图 1-11</span><h3>一根转动的杆，把两条恒等式摊开</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="转动直杆上珠子的位置、速度分解与两条恒等式的数值核对"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-is">珠子距离 <span class="tex">\(s\)</span> <output id="o-is">1</output> m</label><input id="s-is" type="range" min="0.3" max="1.5" step="0.05" value="1" data-dp="2"></div>
+    <div class="ctrl"><label for="s-id">径向速度 <span class="tex">\(\dot s\)</span> <output id="o-id">0.5</output> m/s</label><input id="s-id" type="range" min="-2" max="2" step="0.1" value="0.5" data-dp="1"></div>
+    <div class="ctrl"><label for="s-iom">杆的角速度 <span class="tex">\(\Omega\)</span> <output id="o-iom">1.2</output> rad/s</label><input id="s-iom" type="range" min="0" max="2" step="0.1" value="1.2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-it">时刻 <span class="tex">\(t\)</span> <output id="o-it">0.8</output> s</label><input id="s-it" type="range" min="0" max="3" step="0.05" value="0.8" data-dp="2"></div>
+    <div class="readout" id="ident-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>珠子穿在绕端点匀速转动的直杆上，位置 <span class="tex">\(\mathbf r=s(\cos\Omega t,\sin\Omega t)\)</span>。青色箭头沿杆，是 <span class="tex">\(\partial\mathbf r/\partial s\)</span>；红色箭头垂直杆，是 <span class="tex">\(\partial\dot{\mathbf r}/\partial s=\Omega\mathbf e_\varphi\)</span>；深色是合速度。读数把两条恒等式的两个分量并排列出，差恒为 <span class="tex">\(0.000\)</span>。把 <span class="tex">\(\Omega\)</span> 拖到 <span class="tex">\(0\)</span>，红箭头消失，第二条退化成 <span class="tex">\(0=0\)</span>；把 <span class="tex">\(\dot s\)</span> 拖到 <span class="tex">\(0\)</span>，合速度仍不为零——杆在转，珠子即使不沿杆滑也在动。</p></figcaption>
+</figure>
+
+<h2>惯性项改写成动能的偏导</h2>
+
+<p>把 <span class="tex">\(\delta\mathbf r_i=\sum_a(\partial\mathbf r_i/\partial q^a)\delta q^a\)</span> 代进 (3.1.15)，惯性项按 <span class="tex">\(a\)</span> 分组：</p>
+
+<div class="eq">
+  <span class="tex">\[ \sum_i m_i\ddot{\mathbf r}_i\cdot\delta\mathbf r_i =\sum_a\left[\sum_i m_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a}\right]\delta q^a. \]</span>
+</div>
+
+<p>处理方括号。用乘积法则拆开 <span class="tex">\(\frac{\mathrm d}{\mathrm dt}\big(m_i\dot{\mathbf r}_i\cdot\partial\mathbf r_i/\partial q^a\big)\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \sum_i m_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a} =\frac{\mathrm d}{\mathrm dt}\sum_i m_i\dot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a}-\sum_i m_i\dot{\mathbf r}_i\cdot\frac{\mathrm d}{\mathrm dt}\frac{\partial\mathbf r_i}{\partial q^a}. \]</span>
+</div>
+
+<p>第一项用恒等式 1，把 <span class="tex">\(\partial\mathbf r_i/\partial q^a\)</span> 换成 <span class="tex">\(\partial\dot{\mathbf r}_i/\partial\dot q^a\)</span>；第二项用恒等式 2，把全导换成 <span class="tex">\(\partial\dot{\mathbf r}_i/\partial q^a\)</span>。动能是 <span class="tex">\(T=\frac12\sum_i m_i\dot{\mathbf r}_i^2\)</span>，于是两个求和分别认出来：</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac{\mathrm d}{\mathrm dt}\sum_i m_i\dot{\mathbf r}_i\cdot\frac{\partial\dot{\mathbf r}_i}{\partial\dot q^a}=\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a},\qquad
+     \sum_i m_i\dot{\mathbf r}_i\cdot\frac{\partial\dot{\mathbf r}_i}{\partial q^a}=\frac{\partial T}{\partial q^a}. \]</span>
+</div>
+
+<p>合起来就是 L2-03 借用的那条：</p>
+
+<div class="eq">
+  <div class="no">(3.1.18)</div>
+  <span class="tex">\[ \sum_i m_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a} =\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}. \]</span>
+</div>
+
+<p>核对两个极端。自由粒子，<span class="tex">\(T=\frac12m\dot x^2\)</span>、<span class="tex">\(q=x\)</span>：右边是 <span class="tex">\(m\ddot x-0\)</span>，左边是 <span class="tex">\(m\ddot x\)</span>，一致。单摆，<span class="tex">\(T=\frac12ml^2\dot\theta^2\)</span>：右边 <span class="tex">\(\frac{\mathrm d}{\mathrm dt}(ml^2\dot\theta)=ml^2\ddot\theta\)</span>；左边是惯性项沿切向的投影，切向加速度为 <span class="tex">\(l\ddot\theta\)</span>，也是 <span class="tex">\(ml^2\ddot\theta\)</span>，一致。</p>
+
+<h2>组装：保守力与非保守力</h2>
+
+<p>把 (3.1.18) 与广义力 <span class="tex">\(Q_a=\sum_i\mathbf F_i\cdot\partial\mathbf r_i/\partial q^a\)</span> 放回虚功方程：</p>
+
+<div class="eq">
+  <span class="tex">\[ \sum_a\left[\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}-Q_a\right]\delta q^a=0. \]</span>
+</div>
+
+<p><span class="tex">\(\delta q^a\)</span> 独立，所以每个方括号为零。这句话为何成立，可以反证：若某个 <span class="tex">\(a\)</span> 的方括号不为零，就取一条只在那个方向上非零的虚位移（独立性与雅可比满秩保证它存在），整个求和就不为零，与虚功方程矛盾。</p>
+
+<p>若主动力保守，<span class="tex">\(Q_a=-\partial V/\partial q^a\)</span>，定义 <span class="tex">\(L=T-V\)</span>，得</p>
+
+<div class="eq">
+  <div class="no">(3.1.19)</div>
+  <span class="tex">\[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}-\frac{\partial L}{\partial q^a}=0,\qquad a=1,\dots,n. \]</span>
+</div>
+
+<p>若还有不能写进势能的部分，就把它留在右边：</p>
+
+<div class="eq">
+  <div class="no">(3.1.20)</div>
+  <span class="tex">\[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}-\frac{\partial L}{\partial q^a}=Q_a^{\mathrm{nc}}. \]</span>
+</div>
+
+<p>摩擦是最常见的 <span class="tex">\(Q_a^{\mathrm{nc}}\)</span>。它依赖运动方向，不是位置的函数，硬塞进 <span class="tex">\(V\)</span> 会在对 <span class="tex">\(\dot q\)</span> 求偏导时出错。一维阻尼振子的写法是 <span class="tex">\(L=\frac12m\dot x^2-\frac12kx^2\)</span>、<span class="tex">\(Q^{\mathrm{nc}}=-\gamma\dot x\)</span>，方程 <span class="tex">\(m\ddot x=-kx-\gamma\dot x\)</span>，阻尼项的量纲与 <span class="tex">\(kx\)</span> 一致，都是 N。</p>
+
+<h2>另一条路：让路径使作用量驻留</h2>
+
+<p>这一节走的是“牛顿方程 → 虚功 → 欧拉–拉格朗日”。第 2 章会走另一条：“路径使作用量 <span class="tex">\(S=\int L\,\mathrm dt\)</span> 取驻值 → 欧拉–拉格朗日”。两条路给出同一组方程，但第二种解释力更强：它不依赖“力”这个概念，直接把对称性变成守恒量（L2-09、L2-10）。</p>
+
+<p>为什么还要第二种？第一种推导的前提是主动力能写成 <span class="tex">\(-\nabla V\)</span>；第二种只要 <span class="tex">\(L\)</span> 存在，就能处理速度依赖的势（电磁场），也能走到场的拉格朗日密度。它是更普适的语言。两条路会在 L2-08 合拢。</p>
+
+<h2>算例：阿特伍德机，一个坐标给出全部运动</h2>
+
+<p>定滑轮两端挂 <span class="tex">\(m_1=3.0\ \mathrm{kg}\)</span> 与 <span class="tex">\(m_2=1.0\ \mathrm{kg}\)</span>，绳轻且不可伸长，滑轮无摩擦。取 <span class="tex">\(x\)</span> 为 <span class="tex">\(m_1\)</span> 向下的位移，则 <span class="tex">\(m_2\)</span> 向上位移 <span class="tex">\(x\)</span>。求加速度与绳张力。</p>
+
+<p><b>动能：</b>两质量速度大小都是 <span class="tex">\(\dot x\)</span>，<span class="tex">\(T=\frac12(m_1+m_2)\dot x^2\)</span>。<b>势能：</b><span class="tex">\(m_1\)</span> 下降 <span class="tex">\(x\)</span>，势能减 <span class="tex">\(m_1gx\)</span>；<span class="tex">\(m_2\)</span> 上升 <span class="tex">\(x\)</span>，势能加 <span class="tex">\(m_2gx\)</span>；故 <span class="tex">\(V=(m_2-m_1)gx\)</span>。</p>
+
+<div class="eq">
+  <span class="tex">\[ L=\frac12(m_1+m_2)\dot x^2+(m_1-m_2)gx. \]</span>
+</div>
+
+<p><b>方程：</b><span class="tex">\(\partial L/\partial\dot x=(m_1+m_2)\dot x\)</span>，<span class="tex">\(\mathrm d/\mathrm dt=(m_1+m_2)\ddot x\)</span>；<span class="tex">\(\partial L/\partial x=(m_1-m_2)g\)</span>。于是</p>
+
+<div class="eq">
+  <span class="tex">\[ \ddot x=\frac{m_1-m_2}{m_1+m_2}g=\frac{2.0}{4.0}\times9.8=4.9\ \mathrm{m/s^2}. \]</span>
+</div>
+
+<p><b>张力：</b>对 <span class="tex">\(m_2\)</span> 用牛顿方程 <span class="tex">\(T-m_2g=m_2a\)</span>，得 <span class="tex">\(T=1.0\times(9.8+4.9)=14.7\ \mathrm{N}\)</span>。<b>核对：</b>对 <span class="tex">\(m_1\)</span>，<span class="tex">\(m_1g-T=3.0\times9.8-14.7=14.7\)</span>，而 <span class="tex">\(m_1a=3.0\times4.9=14.7\)</span>，两边相等。</p>
+
+<p><b>端点检查：</b><span class="tex">\(m_1=m_2\)</span> 时 <span class="tex">\(a=0\)</span>、<span class="tex">\(T=mg=9.8\ \mathrm{N}\)</span>，平衡；<span class="tex">\(m_2\to0\)</span> 时 <span class="tex">\(a\to g\)</span>、<span class="tex">\(T\to0\)</span>，轻的一端自由落体，绳松弛。张力自始至终没进 <span class="tex">\(L\)</span>，却能从答案反推——L2-11 会用乘子法把约束力系统地求出来。</p>
+
+<figure class="lab" id="fig-atw">
+  <div class="lab-head"><span class="fig-no">图 1-12</span><h3>一个坐标，两种加速度公式</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="阿特伍德机与两种加速度公式随 m2 变化的曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-m2">质量 <span class="tex">\(m_2\)</span> <output id="o-m2">1</output> kg</label><input id="s-m2" type="range" min="0" max="5" step="0.1" value="1" data-dp="1"></div>
+    <div class="readout" id="atw-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左图是装置，右图是加速度随 <span class="tex">\(m_2\)</span> 的变化：青色是 <span class="tex">\(\frac{m_1-m_2}{m_1+m_2}g\)</span>，朱红虚线是把 <span class="tex">\(m_2\)</span> 的动能漏掉之后得到的 <span class="tex">\((1-\frac{m_2}{m_1})g\)</span>。拖 <span class="tex">\(m_2\)</span> 到 <span class="tex">\(3.0\ \mathrm{kg}\)</span>，两条线都过零，看不出差别；拖到 <span class="tex">\(1.0\ \mathrm{kg}\)</span>，正确值 <span class="tex">\(4.9\)</span>，错公式 <span class="tex">\(6.54\)</span>。特例检查要挑质量不等的地方做。</p></figcaption>
+</figure>
+
+<p><b>量纲与条件。</b><span class="tex">\((m_1-m_2)g/(m_1+m_2)\)</span> 是 m/s²，<span class="tex">\(T\)</span> 是 N。前提：绳不可伸长、滑轮无质量无摩擦。滑轮若有转动惯量 <span class="tex">\(I\)</span>，等效质量会增加 <span class="tex">\(I/R^2\)</span>，张力也跟着变，L2-14 处理。</p>
+
+<h2>常见错误清单</h2>
+
+<div class="wrong">
+  <span class="tag">把 <span class="tex">\(\mathrm d/\mathrm dt\)</span> 写成 <span class="tex">\(\partial/\partial t\)</span></span>
+  <p>表现：对 <span class="tex">\(\partial L/\partial\dot q\)</span> 只对显含的时间求导，把经过 <span class="tex">\(q,\dot q\)</span> 的依赖全漏了。例：单摆的 <span class="tex">\(ml^2\dot\theta\)</span> 若只对 <span class="tex">\(t\)</span> 求偏导会得 <span class="tex">\(0\)</span>，方程直接丢掉惯性项。</p>
+  <p>纠正：沿轨迹求全导，
+  <span class="tex">\(\frac{\mathrm d}{\mathrm dt}=\frac{\partial}{\partial t}+\dot q\frac{\partial}{\partial q}+\ddot q\frac{\partial}{\partial\dot q}\)</span>。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">忘记 <span class="tex">\(\partial T/\partial q\)</span></span>
+  <p>表现：在曲线坐标里只会写 <span class="tex">\(m\ddot q=Q\)</span>。极坐标的 <span class="tex">\(T=\frac12m(\dot r^2+r^2\dot\varphi^2)\)</span> 对 <span class="tex">\(r\)</span> 求偏导得 <span class="tex">\(mr\dot\varphi^2\)</span>，这一项给的是离心力。</p>
+  <p>纠正：曲线坐标下 <span class="tex">\(T\)</span> 依赖 <span class="tex">\(q\)</span>，这一项必须留。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把非保守力塞进 <span class="tex">\(V\)</span></span>
+  <p>表现：摩擦力写成 <span class="tex">\(V=\mu mgx\)</span>。摩擦依赖运动方向，不是位置的函数；这样写等于假设了一个只与位置有关的势，来回运动时会算出能量凭空增加。</p>
+  <p>纠正：写成 <span class="tex">\(Q^{\mathrm{nc}}=-\mu mg\,\mathrm{sgn}(\dot x)\)</span>，放在方程右边。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用极坐标 <span class="tex">\((r,\varphi)\)</span> 写出平面粒子的 <span class="tex">\(L\)</span>，推导 <span class="tex">\(r\)</span> 与 <span class="tex">\(\varphi\)</span> 的方程，并指出哪一项是离心力。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(T=\frac12m(\dot r^2+r^2\dot\varphi^2)\)</span>，<span class="tex">\(L=T-V(r)\)</span>。</p>
+    <p><b><span class="tex">\(r\)</span> 方程：</b><span class="tex">\(\partial L/\partial\dot r=m\dot r\)</span>，<span class="tex">\(\mathrm d/\mathrm dt=m\ddot r\)</span>；<span class="tex">\(\partial L/\partial r=mr\dot\varphi^2-V'(r)\)</span>。故</p>
+    <p><span class="tex">\(m\ddot r=mr\dot\varphi^2-V'(r)\)</span>，右边第一项是离心力。</p>
+    <p><b><span class="tex">\(\varphi\)</span> 方程：</b><span class="tex">\(\partial L/\partial\dot\varphi=mr^2\dot\varphi\)</span>，<span class="tex">\(\partial L/\partial\varphi=0\)</span>，故 <span class="tex">\(\mathrm d/\mathrm dt(mr^2\dot\varphi)=0\)</span>，角动量守恒。</p>
+    <p><b>说明：</b><span class="tex">\(\varphi\)</span> 是循环坐标，方程直接给出守恒量；这正是 L2-09、L2-10 要系统化的内容。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>一维阻尼振子 <span class="tex">\(m\ddot x=-kx-\gamma\dot x\)</span>。写出 <span class="tex">\(L\)</span> 与 <span class="tex">\(Q^{\mathrm{nc}}\)</span>，并验证方程。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(L=\frac12m\dot x^2-\frac12kx^2\)</span>，非保守广义力 <span class="tex">\(Q^{\mathrm{nc}}=-\gamma\dot x\)</span>。</p>
+    <p>代入 (3.1.20)：<span class="tex">\(\frac{\mathrm d}{\mathrm dt}(m\dot x)-\big(-kx\big)=-\gamma\dot x\)</span>，即 <span class="tex">\(m\ddot x+kx=-\gamma\dot x\)</span>，也就是 <span class="tex">\(m\ddot x=-kx-\gamma\dot x\)</span>，正确。</p>
+    <p><b>要点：</b><span class="tex">\(Q^{\mathrm{nc}}\)</span> 不能写进 <span class="tex">\(V\)</span>；否则把它当位置函数，会对 <span class="tex">\(\dot x\)</span> 求导出错。阻尼项的量纲是 N，与 <span class="tex">\(kx\)</span> 一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>若把阿特伍德机的绳长约束写成 <span class="tex">\(x_1+x_2=\ell\)</span> 后，直接令 <span class="tex">\(x_1=x\)</span>、<span class="tex">\(x_2=\ell-x\)</span>，再把 <span class="tex">\(x_2\)</span> 的动能忽略，会得到什么错误？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>若只写 <span class="tex">\(T=\frac12m_1\dot x^2\)</span>，漏掉 <span class="tex">\(m_2\)</span> 的动能 <span class="tex">\(\frac12m_2\dot x^2\)</span>，则 <span class="tex">\(L=\frac12m_1\dot x^2+(m_1-m_2)gx\)</span>，方程给 <span class="tex">\(m_1\ddot x=(m_1-m_2)g\)</span>，即 <span class="tex">\(a=(1-\frac{m_2}{m_1})g\)</span>。正确结果是 <span class="tex">\(\frac{(m_1-m_2)g}{m_1+m_2}\)</span>，两者不同。</p>
+    <p><b>错在哪：</b>约束 <span class="tex">\(x_2=\ell-x\)</span> 对时间求导给 <span class="tex">\(\dot x_2=-\dot x\)</span>，两质量速度大小相同，<span class="tex">\(m_2\)</span> 的动能不能丢。消约束时“位置”和“速度”都要代换，不能只代位置。</p>
+    <p><b>检验：</b><span class="tex">\(m_1=m_2\)</span> 时正确 <span class="tex">\(a=0\)</span>，错误公式也“碰巧”给 <span class="tex">\(0\)</span>。换 <span class="tex">\(m_1=3\)</span>、<span class="tex">\(m_2=1\)</span> 才看得出：正确 <span class="tex">\(4.9\ \mathrm{m/s^2}\)</span>，错误 <span class="tex">\(6.54\ \mathrm{m/s^2}\)</span>。这说明特例检查要选参数不等的情形。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

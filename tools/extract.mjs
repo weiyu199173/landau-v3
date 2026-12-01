@@ -26,6 +26,7 @@ const EXPECTED = { 1: 30, 2: 28, 3: 19, 4: 23, 5: 23, 6: 23, 7: 22, 8: 10 };
 const ED2_SOURCE_DIRS = {
   1: path.join(os.homedir(), 'Documents/Trae-CN/temp_20261128_01/landau/sample'),
   2: path.join(os.homedir(), 'Documents/Trae-CN/temp_20261128_01/landau/vol2'),
+  3: path.join(os.homedir(), 'Documents/Trae-CN/temp_20261128_01/landau/vol3'),
 };
 const args = process.argv.slice(2);
 const ED2 = args.includes('--ed2') || process.env.LANDAU_EDITION === '2';
@@ -36,7 +37,7 @@ if (!EXPECTED[vol]) {
   process.exit(1);
 }
 if (ED2 && !ED2_SOURCE_DIRS[vol]) {
-  console.error(`EXTRACT FAIL: 第二版目前只登记了第 1、2 卷，收到第 ${vol} 卷`);
+  console.error(`EXTRACT FAIL: 第二版目前只登记了第 1、2、3 卷，收到第 ${vol} 卷`);
   process.exit(1);
 }
 const VOL = String(vol).padStart(2, '0');

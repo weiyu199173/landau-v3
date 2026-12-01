@@ -1,0 +1,223 @@
+<section class="lesson"><a class="anch" id="L2-02"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 1 章 · L2-02</span></div>
+  <h1>广义坐标与位形空间</h1>
+  <p class="standfirst">篮球表面落了一只蚂蚁。要说出它在哪儿，你不必报三个坐标：到球心的距离已经被球本身定死，剩下离顶点多远、绕轴转到哪个方向，两个角就够了。约束做的事，就是把三个数压成两个数；这一节要做的，是把这个“压”写成能算的式子。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L2-01 约束与自由度、L0-20 矢量分解</span>
+    <span>这一节解决：参数化 · 位形空间 · 速度两项 · 雅可比秩</span>
+  </div>
+</header>
+
+<p class="lede">上一课末尾留下一句很省事的话：选一组独立的广义坐标，约束力就不必出场。可第一道坎马上来了——怎么选。平面单摆用摆角，球面摆用两个角，珠子在螺旋线上只用一个参数。它们单位不同、数目不同，手上的动作却是同一个：给约束面重新刻一道尺。</p>
+
+<h2>约束面不用解，刻上刻度就行</h2>
+
+<p>设系统有 <span class="tex">\(N\)</span> 个质点，本来是 <span class="tex">\(3N\)</span> 个笛卡尔坐标，外加 <span class="tex">\(k\)</span> 条彼此独立的完整约束。自由度为 <span class="tex">\(n=3N-k\)</span>。接下来不是逐条去解这 <span class="tex">\(k\)</span> 个方程，而是找 <span class="tex">\(n\)</span> 个参数 <span class="tex">\(q^1,\dots,q^n\)</span>，把每个质点的位置直接写成这些参数的函数：</p>
+
+<div class="eq">
+  <div class="no">(3.1.5)</div>
+  <span class="tex">\[ \mathbf r_i=\mathbf r_i(q^1,\dots,q^n,t),\qquad i=1,\dots,N. \]</span>
+</div>
+
+<p>平面单摆是最小的一座样品。取 <span class="tex">\(q=\theta\)</span>，绳与竖直向下的夹角，摆球位置写成</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf r=(l\sin\theta,\,-l\cos\theta). \]</span>
+</div>
+
+<p>约束 <span class="tex">\(x^2+y^2=l^2\)</span> 呢？代进去：<span class="tex">\(l^2\sin^2\theta+l^2\cos^2\theta=l^2\)</span>。约束没有被解掉，它是被自动满足了——右边恒等于 <span class="tex">\(l^2\)</span>，与 <span class="tex">\(\theta\)</span> 取什么值无关。</p>
+
+<p>球面摆要两个参数。<span class="tex">\(\theta\)</span> 仍与竖直向下量，<span class="tex">\(\varphi\)</span> 绕竖直轴转：</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf r=l(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ -\cos\theta). \]</span>
+</div>
+
+<p>代进 <span class="tex">\(x^2+y^2+z^2\)</span>，得 <span class="tex">\(l^2(\sin^2\theta\cos^2\varphi+\sin^2\theta\sin^2\varphi+\cos^2\theta)=l^2(\sin^2\theta+\cos^2\theta)=l^2\)</span>。两个参数，两个自由度，账正好平，没有一个多余。</p>
+
+<p>螺旋线上的珠子更省。三个坐标、两条约束，剩一个参数 <span class="tex">\(\varphi\)</span> 就够：</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf r=(a\cos\varphi,\ a\sin\varphi,\ c\varphi). \]</span>
+</div>
+
+<p><span class="tex">\(\varphi\)</span> 是角，转一圈，珠子既绕轴一周，又沿轴爬高 <span class="tex">\(2\pi c\)</span>。参数甚至连“长度”都不必是。</p>
+
+<p>这三件事的共同点：参数化不是解约束，而是把约束面自己的坐标写出来。此后约束方程不必再出现在方程组里，因为它已经写进了映射 <span class="tex">\(\mathbf r(q,t)\)</span> 里面。</p>
+
+<p><b>角度也是坐标，但量纲要当心。</b><span class="tex">\(\theta\)</span> 的单位是弧度，<span class="tex">\(\dot\theta\)</span> 是 rad/s；<span class="tex">\(x\)</span> 的单位是米，<span class="tex">\(\dot x\)</span> 是 m/s。同一个式子里每一项的量纲必须一致。弧度在量纲上算 <span class="tex">\(1\)</span>，所以 <span class="tex">\(l\theta\)</span> 是米、<span class="tex">\(l\dot\theta\)</span> 是 m/s，不会因为“角没有量纲”而乱套。但如果某个式子里同时冒出 <span class="tex">\(v\)</span> 与 <span class="tex">\(\dot\theta\)</span> 相加，那就一定写错了。</p>
+
+<h2>一个点，一个姿势</h2>
+
+<p>把 <span class="tex">\(n\)</span> 个广义坐标各当一根轴，得到一个 <span class="tex">\(n\)</span> 维空间。系统的一个位形是这里面一个点，一段运动是里面一条曲线。这个空间叫<b>位形空间</b>，记作 <span class="tex">\(\mathcal Q\)</span>。</p>
+
+<p>双摆是最好的例子。两根杆、两个角 <span class="tex">\((\theta_1,\theta_2)\)</span>，位形空间是一张平面。平面上一个点，唯一确定双摆的一个姿势；给定初始姿势，整套摆动就是平面上一条曲线。可回到真实空间去看：第二只摆球划出的轨迹是一团纠缠的线，既不周期，也很难一眼看出两个角各自在做什么。位形空间把“姿势”和“姿势画出来是什么样”拆开了。</p>
+
+<p>严格说，<span class="tex">\(\theta\)</span> 与 <span class="tex">\(\theta+2\pi\)</span> 是同一个姿势，所以这张平面要把对边粘起来，粘成一个环面。局部计算用平面就够，这个细节留到讲环面那类系统时再碰。</p>
+
+<figure class="lab" id="fig-cfg">
+  <div class="lab-head"><span class="fig-no">图 1-04</span><h3>左边一个点，右边一个姿势</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="双摆的位形平面与真实空间中的姿势对照"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-t1">第一杆角 <span class="tex">\(\theta_1\)</span> <output id="o-t1">120</output> °</label><input id="s-t1" type="range" min="-180" max="180" step="1" value="120" data-dp="0"></div>
+    <div class="ctrl"><label for="s-t2">第二杆角 <span class="tex">\(\theta_2\)</span> <output id="o-t2">20</output> °</label><input id="s-t2" type="range" min="-180" max="180" step="1" value="20" data-dp="0"></div>
+    <div class="readout" id="cfg-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>两个滑块分别拖 <span class="tex">\(\theta_1\)</span> 和 <span class="tex">\(\theta_2\)</span>。左边那个点在平面上走到哪儿，右边双摆就摆成什么样；读数给出第二只摆球在真实空间里的 <span class="tex">\((x,y)\)</span>。把 <span class="tex">\(\theta_2\)</span> 从 <span class="tex">\(-180^\circ\)</span> 拖到 <span class="tex">\(180^\circ\)</span>，右边第二根杆正好转完一圈，左边那个点却只是沿竖直方向上下移动——两个空间中“走一圈”的样子完全不同，这就是要把位形空间单独画出来的理由。</p></figcaption>
+</figure>
+
+<h2>速度为什么有两笔账</h2>
+
+<p>位置写成 <span class="tex">\(q\)</span> 的函数之后，速度就是对时间求导。链式法则给出两项（L1-18）：</p>
+
+<div class="eq">
+  <div class="no">(3.1.6)</div>
+  <span class="tex">\[ \dot{\mathbf r}_i=\sum_{a=1}^{n}\frac{\partial\mathbf r_i}{\partial q^a}\dot q^a+\frac{\partial\mathbf r_i}{\partial t}. \]</span>
+</div>
+
+<p>第一项逐个 <span class="tex">\(q^a\)</span> 求和：把约束面冻住，沿每个 <span class="tex">\(q\)</span> 方向走一步，速度各是多少。第二项只在约束面本身移动时出现：质点哪怕 <span class="tex">\(q\)</span> 一点没变，也会被面带着走。</p>
+
+<p>要看清这两项，得让第二项不等于零。珠子穿在一根水平金属丝上，丝整体以常速 <span class="tex">\(v\)</span> 竖直上升，珠子沿丝滑动，水平位置记为 <span class="tex">\(x\)</span>。取 <span class="tex">\(q=x\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf r=(x,\ vt),\qquad \dot{\mathbf r}=(\dot x,\ v). \]</span>
+</div>
+
+<p>这里 <span class="tex">\(\partial\mathbf r/\partial t=(0,v)\)</span>，不为零。动能因此分成两块：</p>
+
+<div class="eq">
+  <div class="no">(3.1.9)</div>
+  <span class="tex">\[ T=\frac12m(\dot x^2+v^2). \]</span>
+</div>
+
+<p>第二块 <span class="tex">\(v^2\)</span> 既不含 <span class="tex">\(x\)</span> 也不含 <span class="tex">\(\dot x\)</span>，所以它不会出现在 <span class="tex">\(x\)</span> 的方程里。但它绝不该被扔：金属丝在托着珠子往上走，对珠子做了功，能量账上必须记这一笔。L2-17 会拿这个例子说明，含时约束下哈密顿量并不等于机械能。</p>
+
+<figure class="lab" id="fig-wire">
+  <div class="lab-head"><span class="fig-no">图 1-05</span><h3>一根上升的丝，把速度拆成两截</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="水平金属丝上升时珠子的速度分解与动能"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-v">丝的速度 <span class="tex">\(v\)</span> <output id="o-v">1.5</output> m/s</label><input id="s-v" type="range" min="-3" max="3" step="0.1" value="1.5" data-dp="1"></div>
+    <div class="ctrl"><label for="s-xd">珠子的 <span class="tex">\(\dot x\)</span> <output id="o-xd">1</output> m/s</label><input id="s-xd" type="range" min="-3" max="3" step="0.1" value="1" data-dp="1"></div>
+    <div class="readout" id="wire-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖 <span class="tex">\(v\)</span>，金色箭头（<span class="tex">\(\partial\mathbf r/\partial t\)</span>）伸长或缩短，丝上下那几根虚线跟着挪位；拖 <span class="tex">\(\dot x\)</span>，看青色箭头。两个箭头从同一点出发，合成深色的总速度。读数把 <span class="tex">\(T\)</span> 的两块分开列：把 <span class="tex">\(v\)</span> 拖到 <span class="tex">\(0\)</span>，第二块归零，珠子退回成一维自由粒子；把 <span class="tex">\(\dot x\)</span> 拖到 <span class="tex">\(0\)</span>，珠子只跟着丝走，第一块归零。</p></figcaption>
+</figure>
+
+<p>把时间冻住，只让 <span class="tex">\(q\)</span> 变一点点，得到的是<b>虚位移</b>。<span class="tex">\(\delta t=0\)</span>，所以 <span class="tex">\(\partial\mathbf r_i/\partial t\)</span> 这一项整个不出现：</p>
+
+<div class="eq">
+  <div class="no">(3.1.7)</div>
+  <span class="tex">\[ \delta\mathbf r_i=\sum_{a=1}^{n}\frac{\partial\mathbf r_i}{\partial q^a}\delta q^a. \]</span>
+</div>
+
+<p>与真实位移对照：<span class="tex">\(\mathrm d\mathbf r_i=\dot{\mathbf r}_i\,\mathrm dt\)</span> 含两笔，<span class="tex">\(\delta\mathbf r_i\)</span> 只含一笔。这不是“小位移近似”，<span class="tex">\(\delta t=0\)</span> 是定义。L2-01 里“理想约束力不做虚功”用的正是 <span class="tex">\(\delta\mathbf r\)</span>；若换成真实位移，含时约束下会多出 <span class="tex">\(\mathbf N_i\cdot(\partial\mathbf r_i/\partial t)\,\mathrm dt\)</span> 这一项，而它一般不为零——电梯地板托着人上升，支持力做的功就在这一项里。L2-06 会把 <span class="tex">\(\delta\)</span> 与 <span class="tex">\(\mathrm d\)</span> 的差别单独讲一遍。</p>
+
+<h2>参数够不够，看雅可比</h2>
+
+<p>数出参数有几个，只说明“数目对”。真正的要求是：这 <span class="tex">\(n\)</span> 个参数之间不能藏着函数关系。</p>
+
+<p>把 (3.1.7) 看成一次矩阵乘法：<span class="tex">\(\delta\mathbf r\)</span> 是 <span class="tex">\(3N\)</span> 维向量，<span class="tex">\(\delta q\)</span> 是 <span class="tex">\(n\)</span> 维向量，中间那个矩阵的元是 <span class="tex">\(J_{ia}=\partial r_i/\partial q^a\)</span>。独立性要求：只有 <span class="tex">\(\delta q=0\)</span> 才能让所有 <span class="tex">\(\delta r_i=0\)</span>，也就是 <span class="tex">\(J\)</span> 的 <span class="tex">\(n\)</span> 列线性无关：</p>
+
+<div class="eq">
+  <div class="no">(3.1.8)</div>
+  <span class="tex">\[ \mathrm{rank}\,J=n,\qquad J_{ia}=\frac{\partial r_i}{\partial q^a}. \]</span>
+</div>
+
+<p>反例随手可造。单摆取 <span class="tex">\(q^1=\theta\)</span>、<span class="tex">\(q^2=2\theta\)</span>，两个参数满足 <span class="tex">\(q^2-2q^1=0\)</span>，雅可比两列成比例，秩只有 <span class="tex">\(1\)</span>。方程会凭空多出一个恒等式，变分的时候它被当成一条新约束，算出来的东西全错。</p>
+
+<p>能反解就满秩。写完 <span class="tex">\(\mathbf r(q)\)</span> 之后问一句：给我一组 <span class="tex">\(\mathbf r\)</span>，能不能唯一算出 <span class="tex">\(q\)</span>？能，就局部满秩。球面摆在 <span class="tex">\(\theta=0\)</span> 与 <span class="tex">\(\theta=180^\circ\)</span> 处做不到——所有经线在那里交于一点，方位角 <span class="tex">\(\varphi\)</span> 没有定义，雅可比退化。这是坐标的毛病，不是球的毛病：换一组坐标，奇点只会搬到别处，L2-13 的欧拉角也有同样的坑。</p>
+
+<figure class="lab" id="fig-jac">
+  <div class="lab-head"><span class="fig-no">图 1-06</span><h3>两列张成的平行四边形，面积就是秩</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="球面摆在不同参数组下雅可比两列的夹角与面积"></svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="参数组">
+      <button type="button" id="jac-a" aria-pressed="true">θ, φ</button>
+      <button type="button" id="jac-b" aria-pressed="false">θ, θ+φ</button>
+      <button type="button" id="jac-c" aria-pressed="false">θ, 2θ</button>
+    </div>
+    <div class="ctrl"><label for="s-jth">球面摆的 <span class="tex">\(\theta\)</span> <output id="o-jth">40</output> °</label><input id="s-jth" type="range" min="0" max="180" step="1" value="40" data-dp="0"></div>
+    <div class="readout" id="jac-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p><span class="tex">\(\theta\)</span> 从球的最低点量起。右边金线围出的平行四边形由雅可比的两列张成，面积正比于 <span class="tex">\(\sin\theta\)</span>。切到 <span class="tex">\((\theta,2\theta)\)</span>：红箭头与青箭头压在同一直线上，面积归零，秩掉到 1——两个参数其实只说了一件事。再把 <span class="tex">\(\theta\)</span> 拖到 <span class="tex">\(0\)</span> 或 <span class="tex">\(180^\circ\)</span>，任何一组参数的平行四边形都会塌掉，那是球坐标自己的极点，与参数选法无关。</p></figcaption>
+</figure>
+
+<h2>算例：球面摆的速度与动能</h2>
+
+<p>绳长 <span class="tex">\(l=1.2\ \mathrm{m}\)</span>，质量 <span class="tex">\(m=0.8\ \mathrm{kg}\)</span>。某时刻 <span class="tex">\(\theta=40^\circ\)</span>、<span class="tex">\(\dot\theta=0.50\ \mathrm{rad/s}\)</span>、<span class="tex">\(\varphi=0\)</span>、<span class="tex">\(\dot\varphi=2.0\ \mathrm{rad/s}\)</span>。求速度大小与动能。</p>
+
+<p>由 <span class="tex">\(\mathbf r=l(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ -\cos\theta)\)</span> 求导，两个切向分量互相垂直，平方直接相加：</p>
+
+<div class="eq">
+  <span class="tex">\[ v^2=l^2\big(\dot\theta^2+\sin^2\theta\,\dot\varphi^2\big). \]</span>
+</div>
+
+<p>代入：<span class="tex">\(\sin40^\circ=0.6428\)</span>，<span class="tex">\(\sin^2\theta=0.4132\)</span>；<span class="tex">\(\dot\theta^2=0.25\)</span>，<span class="tex">\(\sin^2\theta\,\dot\varphi^2=0.4132\times4=1.6528\)</span>。括号内 <span class="tex">\(0.25+1.6528=1.9028\)</span>，乘 <span class="tex">\(l^2=1.44\)</span> 得 <span class="tex">\(v^2=2.740\ \mathrm{m^2/s^2}\)</span>，<span class="tex">\(v=1.655\ \mathrm{m/s}\)</span>。</p>
+
+<p>动能 <span class="tex">\(T=\frac12mv^2=0.5\times0.8\times2.740=1.096\ \mathrm{J}\)</span>。</p>
+
+<p>端点检查。<span class="tex">\(\theta=0\)</span>（竖直向下）时 <span class="tex">\(\sin\theta=0\)</span>，<span class="tex">\(v=l|\dot\theta|\)</span>，方位角转得再快也不产生速度——球面摆退化成一维单摆；<span class="tex">\(\theta=90^\circ\)</span> 时 <span class="tex">\(v^2=l^2(\dot\theta^2+\dot\varphi^2)\)</span>，两个正交方向的切速度直接叠加。公式在两个端点都对，说明没有把因子放错。</p>
+
+<p><b>量纲与适用条件。</b><span class="tex">\(l\dot\theta\)</span> 是 m，<span class="tex">\(l\sin\theta\,\dot\varphi\)</span> 也是 m，平方和是 m²/s²，乘质量得 J。适用前提：绳长固定、忽略绳的转动惯量。绳若可伸长，<span class="tex">\(l=l(t)\)</span>，求导会多出 <span class="tex">\(\dot l\)</span> 的一项（练习 2）。</p>
+
+<h2>常见错误清单</h2>
+
+<div class="wrong">
+  <span class="tag">含时约束把 <span class="tex">\(\partial\mathbf r/\partial t\)</span> 丢了</span>
+  <p>表现：丝在上升，仍写 <span class="tex">\(T=\frac12m\dot x^2\)</span>。取 <span class="tex">\(m=0.5\ \mathrm{kg}\)</span>、<span class="tex">\(\dot x=1.0\ \mathrm{m/s}\)</span>、<span class="tex">\(v=2.0\ \mathrm{m/s}\)</span>，正确值是 <span class="tex">\(0.25\times(1+4)=1.25\ \mathrm{J}\)</span>，漏项只剩 <span class="tex">\(0.25\ \mathrm{J}\)</span>，差五倍；少掉的 <span class="tex">\(1.0\ \mathrm{J}\)</span> 正是丝托着珠子做的功。</p>
+  <p>纠正：先写 <span class="tex">\(\mathbf r(q,t)\)</span>，老老实实求导，速度是 <span class="tex">\((\dot x,v)\)</span>，两项都进动能。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">参数个数等于自由度，就以为独立</span>
+  <p>表现：单摆取 <span class="tex">\((\theta,2\theta)\)</span> 当两个坐标，或者球面摆取 <span class="tex">\((\theta,\theta+\varphi)\)</span> 而不检查。前者两列成比例，秩 1；后者一般秩 2，但在 <span class="tex">\(\theta=0\)</span> 处一起退化。</p>
+  <p>纠正：算雅可比秩，或者试着反解。“个数对”只是必要条件。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把虚位移写成真实位移</span>
+  <p>表现：<span class="tex">\(\delta\mathbf r=\dot{\mathbf r}\,\delta t\)</span>。这样写等于让时间也走，含时约束下会凭空多出 <span class="tex">\(\partial\mathbf r/\partial t\)</span> 那一项，理想约束力不做虚功的前提被破坏。</p>
+  <p>纠正：虚位移冻结时间，只保留 <span class="tex">\(\sum_a(\partial\mathbf r/\partial q^a)\delta q^a\)</span>。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>平面单摆取 <span class="tex">\(\theta\)</span> 为广义坐标，写出 <span class="tex">\(\mathbf r(\theta)\)</span> 与 <span class="tex">\(T(\theta,\dot\theta)\)</span>。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(\mathbf r=(l\sin\theta,\,-l\cos\theta)\)</span>，求导得 <span class="tex">\(\dot{\mathbf r}=(l\cos\theta\,\dot\theta,\ l\sin\theta\,\dot\theta)\)</span>，故</p>
+    <p><span class="tex">\(v^2=l^2\dot\theta^2(\cos^2\theta+\sin^2\theta)=l^2\dot\theta^2,\qquad T=\frac12ml^2\dot\theta^2\)</span>。</p>
+    <p><b>核对：</b>用弧长 <span class="tex">\(s=l\theta\)</span> 作坐标，<span class="tex">\(T=\frac12m\dot s^2=\frac12ml^2\dot\theta^2\)</span>，两者一致。绳长约束在参数化里自动满足，没有出现。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>若单摆的绳长按 <span class="tex">\(l(t)=l_0+ut\)</span> 缓慢变化（<span class="tex">\(u\)</span> 为常速），仍取 <span class="tex">\(\theta\)</span> 为广义坐标，重写 <span class="tex">\(T\)</span>。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="tex">\(\mathbf r=l(t)(\sin\theta,-\cos\theta)\)</span>，求导得</p>
+    <p><span class="tex">\(\dot{\mathbf r}=\dot l(\sin\theta,-\cos\theta)+l\dot\theta(\cos\theta,\sin\theta)\)</span>。</p>
+    <p>两项点积为零（一个沿绳、一个垂直绳），平方直接相加：</p>
+    <p><span class="tex">\(T=\frac12m\big(\dot l^2+l^2\dot\theta^2\big)=\frac12m\big(u^2+(l_0+ut)^2\dot\theta^2\big)\)</span>。</p>
+    <p><b>说明：</b><span class="tex">\(u^2\)</span> 项来自含时约束，不含 <span class="tex">\(\theta,\dot\theta\)</span>，不影响 <span class="tex">\(\theta\)</span> 的方程，但影响能量记账——拉绳的电机在做功。<b>端点：</b><span class="tex">\(u=0\)</span> 时回到 <span class="tex">\(\frac12ml_0^2\dot\theta^2\)</span>。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>球面摆取 <span class="tex">\(q^1=\theta\)</span>、<span class="tex">\(q^2=\theta+\varphi\)</span>。自由度还是 2 吗？雅可比秩是多少？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>自由度由系统本身决定，仍是 2；参数也仍是两个。要查的是这两列是否独立。由 <span class="tex">\(\varphi=q^2-q^1\)</span>，</p>
+    <p><span class="tex">\(\dfrac{\partial\mathbf r}{\partial q^1}=\dfrac{\partial\mathbf r}{\partial\theta}-\dfrac{\partial\mathbf r}{\partial\varphi},\qquad \dfrac{\partial\mathbf r}{\partial q^2}=\dfrac{\partial\mathbf r}{\partial\varphi}\)</span>。</p>
+    <p>在 <span class="tex">\(\theta\ne0\)</span> 处 <span class="tex">\(\partial\mathbf r/\partial\varphi\ne0\)</span>，而它与 <span class="tex">\(\partial\mathbf r/\partial\theta\)</span> 垂直，组合后两列一般线性无关，秩为 2。</p>
+    <p><b>结论：</b>这是一组合法坐标。但它在 <span class="tex">\(\theta=0\)</span> 处与 <span class="tex">\((\theta,\varphi)\)</span> 一样退化。换一组坐标不能消除球坐标的极点，只能把奇点挪个地方——独立性是局部性质。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

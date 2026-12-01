@@ -1,0 +1,104 @@
+{
+  "id": "L2-05",
+  "title": "第一批算例：单摆、双摆与旋转圆环",
+  "chapter": "第 1 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol3/L2-05.html",
+  "source_anchor": "L2-05",
+  "page_anchors": [
+    "L2-05-a01",
+    "L2-05-a02"
+  ],
+  "marks": [
+    {
+      "anchor": "L2-05-a01",
+      "term_id": "term.l2-05.cross-term",
+      "text": "交叉项",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-05-a02",
+      "term_id": "term.l2-05.bifurcation",
+      "text": "分叉",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L2-05-ex1",
+      "mode": "insert",
+      "title": "算例 3.5 · 双摆的小振动频率",
+      "source_id": "src.course-text-ed1-vol03",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>两根等长杆 <span class=\"tex\">\\(l=0.50\\ \\mathrm{m}\\)</span>，两个等质量 <span class=\"tex\">\\(m=0.20\\ \\mathrm{kg}\\)</span>，<span class=\"tex\">\\(g=9.8\\ \\mathrm{m/s^2}\\)</span>。求两个简正频率与周期。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<div class=\"core tex\">\\[ \\frac gl=\\frac{9.8}{0.50}=19.6\\ \\mathrm{s^{-2}},\\qquad \\omega_1=\\sqrt{(2-\\sqrt2)\\times19.6}=\\sqrt{11.48}=3.388\\ \\mathrm{rad/s}, \\]</div>\n<div class=\"core tex\">\\[ \\omega_2=\\sqrt{(2+\\sqrt2)\\times19.6}=\\sqrt{66.92}=8.180\\ \\mathrm{rad/s}. \\]</div>\n<p><b>周期：</b><span class=\"tex\">\\(T_1=2\\pi/\\omega_1=1.854\\ \\mathrm{s}\\)</span>，<span class=\"tex\">\\(T_2=2\\pi/\\omega_2=0.768\\ \\mathrm{s}\\)</span>。单摆周期 <span class=\"tex\">\\(2\\pi\\sqrt{l/g}=2\\pi/\\sqrt{19.6}=1.419\\ \\mathrm{s}\\)</span>；慢模比单摆慢、快模比单摆快，符合频率分裂。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\(g/l\\)</span> 是 s⁻²，开方得 rad/s；周期 s。<b>适用条件：</b>小振动、等质量等杆长；大振幅时非线性，频率依赖振幅，不能用这个公式。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>核对：</b><span class=\"tex\">\\(\\omega_1^2+\\omega_2^2=4g/l=78.4\\)</span>，<span class=\"tex\">\\(\\omega_1^2\\omega_2^2=(4-2)(g/l)^2=2(g/l)^2=2\\times19.6^2=768.3\\)</span>；由二次方程 <span class=\"tex\">\\(u^2-4(g/l)u+2(g/l)^2=0\\)</span> 的根之和与积，确实如此。<b>端点：</b><span class=\"tex\">\\(m_2\\to0\\)</span> 时 <span class=\"tex\">\\(\\omega_1\\to\\sqrt{g/l_1}\\)</span>、<span class=\"tex\">\\(\\omega_2\\to\\sqrt{g/l_2}\\)</span>，都有限；本题 <span class=\"tex\">\\(l_1=l_2=0.50\\ \\mathrm m\\)</span>，两者都趋于 <span class=\"tex\">\\(\\sqrt{19.6}\\approx4.43\\ \\mathrm{rad/s}\\)</span>。轻摆是被重摆末端驱动的受迫振子，共振条件是 <span class=\"tex\">\\(\\omega_d=\\sqrt{g/l_2}\\)</span>（轻摆自己的固有频率）；本题 <span class=\"tex\">\\(l_1=l_2=0.50\\ \\mathrm m\\)</span>，<span class=\"tex\">\\(\\omega_d=\\sqrt{g/l_1}=\\sqrt{g/l_2}\\approx4.43\\ \\mathrm{rad/s}\\)</span>，两个值重合，所以看不出区别；只有 <span class=\"tex\">\\(l_2\\to0\\)</span> 时快模才发散。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "ω1²",
+          "expr": "(2-Math.SQRT2)*19.6",
+          "value": 11.481414,
+          "tol": 0.00001
+        },
+        {
+          "label": "ω1",
+          "expr": "Math.sqrt((2-Math.SQRT2)*19.6)",
+          "value": 3.38842,
+          "tol": 0.0001
+        },
+        {
+          "label": "ω2",
+          "expr": "Math.sqrt((2+Math.SQRT2)*19.6)",
+          "value": 8.18038,
+          "tol": 0.0001
+        },
+        {
+          "label": "T1",
+          "expr": "2*Math.PI/Math.sqrt((2-Math.SQRT2)*19.6)",
+          "value": 1.85433,
+          "tol": 0.0001
+        },
+        {
+          "label": "T2",
+          "expr": "2*Math.PI/Math.sqrt((2+Math.SQRT2)*19.6)",
+          "value": 0.76808,
+          "tol": 0.0001
+        },
+        {
+          "label": "根之和",
+          "expr": "(2-Math.SQRT2)*19.6+(2+Math.SQRT2)*19.6",
+          "value": 78.4,
+          "tol": 1e-9
+        },
+        {
+          "label": "根之积",
+          "expr": "(2-Math.SQRT2)*19.6*(2+Math.SQRT2)*19.6",
+          "value": 768.32,
+          "tol": 1e-8
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

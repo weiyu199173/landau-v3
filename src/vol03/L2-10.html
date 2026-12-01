@@ -1,0 +1,167 @@
+<section class="lesson"><a class="anch" id="L2-10"></a>
+<header class="lesson-head">
+  <div class="no">第 10 课 · L2-10</div>
+  <h2><span class="pdf-anchor">PDFL2-10</span>诺特定理（二）：平移、转动与动量、角动量</h2>
+  <div class="lm"><span>章 2 · 最小作用量与对称性</span><span>建议 <b>5</b> 学时</span><span>前置：<b>L2-09 时间平移与能量、L0-20 矢量、L2-04 广义动量</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>L2-09 用时间平移推出了 <span class="tex">\(H\)</span> 守恒。诺特定理还有两条最常用的版本：<b>空间平移 → 总动量</b>，<b>转动 → 总角动量</b>。它们不是“背结论”，而是同一套边界项推导，只换对称变换的具体形式。</p>
+<p><b>第一个问题：</b>“系统在空间平移下不变”到底是什么意思？单个粒子在均匀势里平移，势不变，但粒子位置变了，这算对称吗？<b>第二个问题：</b>转动变分 <span class="tex">\(\delta\mathbf r=\delta\boldsymbol\theta\times\mathbf r\)</span> 的叉乘顺序为什么不能反？<b>第三个问题：</b>角动量对哪个点守恒？换一个原点还守恒吗？</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="循环坐标" data-en="Cyclic Coordinate">
+<summary>循环坐标 <span class="en">Cyclic Coordinate</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b><span class="tex">\(L\)</span> 里不出现的那个广义坐标。它对应的广义动量自动守恒。</p>
+<p><b>严谨定义：</b>若 <span class="tex">\(\partial L/\partial q^a=0\)</span>，称 <span class="tex">\(q^a\)</span> 为循环坐标；由 E-L，<span class="tex">\(\mathrm d p_a/\mathrm dt=0\)</span>。</p>
+<p><b>常见误解：</b>以为“坐标不出现”就是“物体不动”。循环坐标可以剧烈变化（例如中心力中的 <span class="tex">\(\varphi\)</span>），只是 <span class="tex">\(L\)</span> 不依赖它。</p>
+<p class="tdef">一句话定义：<span class="tex">\(L\)</span> 不显含、因而动量守恒的坐标。</p>
+</div>
+</details>
+
+<details class="term" data-term="总动量" data-en="Total Momentum">
+<summary>总动量 <span class="en">Total Momentum</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>所有质点动量的矢量和。系统整体平移不变时，它守恒。</p>
+<p><b>严谨定义：</b><span class="tex">\(\mathbf P=\sum_i\mathbf p_i=\sum_i m_i\dot{\mathbf r}_i\)</span>；空间平移对称（<span class="tex">\(L\)</span> 只依赖相对位置）给 <span class="tex">\(\mathrm d\mathbf P/\mathrm dt=0\)</span>。</p>
+<p><b>常见误解：</b>以为单个粒子的动量总守恒。只有 <span class="tex">\(L\)</span> 不依赖该粒子坐标时才是；有外力时总动量不守恒。</p>
+<p class="tdef">一句话定义：空间平移的诺特荷。</p>
+</div>
+</details>
+
+<details class="term" data-term="角动量" data-en="Angular Momentum">
+<summary>角动量 <span class="en">Angular Momentum</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>位置乘动量的叉积，衡量“绕某点转”的趋势。转动对称时它守恒。</p>
+<p><b>严谨定义：</b><span class="tex">\(\mathbf J=\sum_i\mathbf r_i\times\mathbf p_i\)</span>，原点 <span class="tex">\(O\)</span> 必须事先指定；换原点会改变 <span class="tex">\(\mathbf J\)</span>（若总动量不为零）。</p>
+<p><b>常见误解：</b>以为角动量守恒与原点无关。只有在总动量为零或质心系中，换原点才不改变角动量。</p>
+<p class="tdef">一句话定义：转动对称的诺特荷，<span class="tex">\(\mathbf r\times\mathbf p\)</span> 的求和。</p>
+</div>
+</details>
+
+<details class="term" data-term="中心力" data-en="Central Force">
+<summary>中心力 <span class="en">Central Force</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>力总指向（或背离）一个固定点，大小只依赖距离。行星、库仑力都是中心力。</p>
+<p><b>严谨定义：</b><span class="tex">\(\mathbf F(\mathbf r)=f(r)\,\hat{\mathbf r}\)</span>，等价于 <span class="tex">\(V=V(r)\)</span>。</p>
+<p><b>常见误解：</b>以为中心力一定“轨迹是圆”。中心力只保证角动量守恒与平面运动，轨迹可以是椭圆、抛物线、双曲线。</p>
+<p class="tdef">一句话定义：方向沿径向、大小只依赖 <span class="tex">\(r\)</span> 的力。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：循环坐标——最直接的一条。</b>
+<p>若 <span class="tex">\(L\)</span> 不显含 <span class="tex">\(q^a\)</span>，E-L 左边第一项为零：</p>
+<div class="core eq tex" id="eq-3-2-19" data-eq="v3-CYCLIC" data-cond="∂L/∂q^a=0">\[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}=0\quad\Longrightarrow\quad p_a=\text{常数}. \]<span class="eqno">(3.2.19)</span></div>
+<p><b>几何直观：</b>位形空间里，<span class="tex">\(L\)</span> 沿 <span class="tex">\(q^a\)</span> 方向“平坦”，没有力把它推离；于是沿这个方向的动量不变。中心力问题中 <span class="tex">\(\varphi\)</span> 是循环坐标，<span class="tex">\(p_\varphi=mr^2\dot\varphi\)</span> 守恒，就是角动量。</p>
+<p><b>注意：</b>循环坐标不是“没有运动”，而是“<span class="tex">\(L\)</span> 不看它”。<span class="tex">\(\varphi\)</span> 可以一直转，<span class="tex">\(L\)</span> 不变。</p>
+</div>
+
+<div class="step"><b>第二步：空间平移——总动量。</b>
+<p>考虑 <span class="tex">\(N\)</span> 个质点，把全部质点同时平移 <span class="tex">\(\epsilon\mathbf a\)</span>（<span class="tex">\(\mathbf a\)</span> 是单位方向）：</p>
+<div class="core tex">\[ \mathbf r_i\to\mathbf r_i+\epsilon\mathbf a,\qquad \delta\mathbf r_i=\epsilon\mathbf a,\qquad \delta\dot{\mathbf r}_i=0. \]</div>
+<p>若 <span class="tex">\(L\)</span> 在这一变换下不变（典型情形：<span class="tex">\(L\)</span> 只依赖相对位置 <span class="tex">\(\mathbf r_i-\mathbf r_j\)</span>，没有外场），则作用量的一阶变分只剩边界项：</p>
+<div class="core tex">\[ \delta S=\left[\sum_i\frac{\partial L}{\partial\dot{\mathbf r}_i}\cdot\delta\mathbf r_i\right]_{t_1}^{t_2} =\epsilon\mathbf a\cdot\left[\sum_i\mathbf p_i\right]_{t_1}^{t_2}. \]</div>
+<p><b>为什么只有边界项：</b>在真实路径上 E-L 成立，积分号内的项为零；<span class="tex">\(\delta\dot{\mathbf r}_i=0\)</span>，所以 <span class="tex">\(\partial L/\partial\dot{\mathbf r}_i\)</span> 那一项也没有体积分贡献。剩下的是端点处的动量流。</p>
+<p>对称性要求 <span class="tex">\(\delta S=0\)</span> 对任意 <span class="tex">\(\epsilon\)</span>、任意区间成立，于是</p>
+<div class="core eq tex" id="eq-3-2-20" data-eq="TRANSLATION" data-cond="L 在整体平移下不变">\[ \mathbf P=\sum_i\mathbf p_i=\text{常矢量}. \]<span class="eqno">(3.2.20)</span></div>
+<p><b>单坐标版本：</b>若 <span class="tex">\(L\)</span> 不显含某个笛卡尔坐标 <span class="tex">\(x\)</span>，则 <span class="tex">\(p_x\)</span> 守恒；这正是前面「循环坐标」那条推论的版本。整体平移对称是“所有粒子一起移”，单坐标平移是“只沿某个方向移”，两者是同一件事的不同层级。</p>
+</div>
+
+<div class="step"><b>第三步：转动——角动量。</b>
+<p>无穷小转动用轴矢量 <span class="tex">\(\delta\boldsymbol\theta\)</span> 表示（方向沿转轴，大小是转角）。位置与速度的变分为</p>
+<div class="core eq tex" id="eq-3-2-21" data-eq="ROTVAR" data-cond="无穷小转动，δθ 与 r 无关">\[ \delta\mathbf r_i=\delta\boldsymbol\theta\times\mathbf r_i,\qquad \delta\dot{\mathbf r}_i=\delta\boldsymbol\theta\times\dot{\mathbf r}_i. \]<span class="eqno">(3.2.21)</span></div>
+<p><b>叉乘顺序：</b><span class="tex">\(\delta\boldsymbol\theta\times\mathbf r\)</span> 是“转轴 × 位置”，给出速度方向；写成 <span class="tex">\(\mathbf r\times\delta\boldsymbol\theta\)</span> 会反号，等于反向转动。用右手定则核对：绕 <span class="tex">\(z\)</span> 轴正转，<span class="tex">\(\delta\boldsymbol\theta=\delta\theta\,\hat z\)</span>，在 <span class="tex">\(x\)</span> 轴上的点速度沿 <span class="tex">\(+y\)</span>，<span class="tex">\(\hat z\times\hat x=\hat y\)</span>，顺序正确。</p>
+<p>把 <span class="tex">\(\delta L\)</span> 写成两项：</p>
+<div class="core tex">\[ \delta L=\sum_i\left[\frac{\partial L}{\partial\mathbf r_i}\cdot(\delta\boldsymbol\theta\times\mathbf r_i)+\mathbf p_i\cdot(\delta\boldsymbol\theta\times\dot{\mathbf r}_i)\right]. \]</div>
+<p>用矢量恒等式 <span class="tex">\(\mathbf a\cdot(\mathbf b\times\mathbf c)=\mathbf b\cdot(\mathbf c\times\mathbf a)\)</span>：</p>
+<div class="core tex">\[ \delta L=\delta\boldsymbol\theta\cdot\sum_i\left[\mathbf r_i\times\frac{\partial L}{\partial\mathbf r_i}+\dot{\mathbf r}_i\times\mathbf p_i\right]. \]</div>
+<p>在真实路径上 <span class="tex">\(\partial L/\partial\mathbf r_i=\dot{\mathbf p}_i\)</span>（E-L 的分量形式），于是</p>
+<div class="core tex">\[ \delta L=\delta\boldsymbol\theta\cdot\frac{\mathrm d}{\mathrm dt}\sum_i(\mathbf r_i\times\mathbf p_i). \]</div>
+<p>若 <span class="tex">\(L\)</span> 在转动下不变，<span class="tex">\(\delta L=0\)</span> 对任意 <span class="tex">\(\delta\boldsymbol\theta\)</span> 成立，故</p>
+<div class="core eq tex" id="eq-3-2-22" data-eq="JCONS" data-cond="L 在空间转动下不变">\[ \mathbf J=\sum_i\mathbf r_i\times\mathbf p_i=\text{常矢量}. \]<span class="eqno">(3.2.22)</span></div>
+<p><b>为什么不是“角动量总守恒”：</b>推导用了“<span class="tex">\(L\)</span> 转动不变”。有外场（例如沿 <span class="tex">\(z\)</span> 的均匀磁场、固定原点外的力）时，<span class="tex">\(L\)</span> 转动不变不成立，<span class="tex">\(\mathbf J\)</span> 不守恒；但绕对称轴的分量可能仍守恒。</p>
+</div>
+
+<div class="step"><b>第四步：中心力——角动量守恒的具体形式。</b>
+<p><span class="tex">\(V=V(r)\)</span> 时，<span class="tex">\(L=\frac12m(\dot r^2+r^2\dot\varphi^2)-V(r)\)</span>。 <span class="tex">\(\varphi\)</span> 不出现，</p>
+<div class="core eq tex" id="eq-3-2-23" data-eq="CENTRAL" data-cond="中心势 V=V(r)">\[ p_\varphi=mr^2\dot\varphi=\text{常数}=J_z. \]<span class="eqno">(3.2.23)</span></div>
+<p><b>几何直观：</b><span class="tex">\(mr^2\dot\varphi\)</span> 是“面积速度”的两倍乘质量：<span class="tex">\(\frac12r^2\dot\varphi\)</span> 是矢径扫过面积的速率。角动量守恒就是开普勒第二定律（面积速度不变）。</p>
+<p><b>核对：</b><span class="tex">\(r\)</span> 减半时 <span class="tex">\(\dot\varphi\)</span> 变四倍，才能保持 <span class="tex">\(mr^2\dot\varphi\)</span> 不变；花样滑冰收臂加速旋转就是同一件事（那里是刚体，不是单质点）。</p>
+</div>
+
+<div class="step"><b>第五步：三条诺特荷的统一表格。</b>
+<p>把三条推导放在一起看，结构完全相同：一个连续变换 → <span class="tex">\(\delta L=0\)</span> 或 <span class="tex">\(\delta S=0\)</span> → 边界项/体积分给出守恒量。差别只在“变分作用于哪个变量”：</p>
+<ul>
+<li><b>时间平移：</b><span class="tex">\(\Delta q=-\epsilon\dot q\)</span>，边界项给 <span class="tex">\(H=p\dot q-L\)</span>。</li>
+<li><b>空间平移：</b><span class="tex">\(\delta\mathbf r=\epsilon\mathbf a\)</span>，边界项给 <span class="tex">\(\mathbf P=\sum\mathbf p\)</span>。</li>
+<li><b>转动：</b><span class="tex">\(\delta\mathbf r=\delta\boldsymbol\theta\times\mathbf r\)</span>，体积分化为全导数，给 <span class="tex">\(\mathbf J=\sum\mathbf r\times\mathbf p\)</span>。</li>
+</ul>
+<p>这三条是本卷的“对称性三件套”。L2-18 会用泊松括号把“守恒量”写成更一般的代数判据，不再逐条做变分。</p>
+<p><b>本课留下的问题：</b>前三章都在“无约束/完整约束”里打转。如果约束力需要求出来，或者约束根本不能积分成位置等式，拉格朗日方法还怎么用？下一章处理这两件事。</p>
+</div>
+
+<div class="key">循环坐标 <span class="tex">\(\partial L/\partial q^a=0\)</span> 给 <span class="tex">\(p_a\)</span> 守恒；整体空间平移对称给总动量 <span class="tex">\(\mathbf P=\sum\mathbf p_i\)</span> 守恒；转动对称给总角动量 <span class="tex">\(\mathbf J=\sum\mathbf r_i\times\mathbf p_i\)</span> 守恒。三条都从 <span class="tex">\(\delta S=0\)</span> 的边界项/全导数推出，不是独立假设。角动量必须指明原点；有外场时转动对称可能破缺。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 3.10 · 中心力场中的角动量守恒</div>
+<p>质量 <span class="tex">\(m=0.50\ \mathrm{kg}\)</span> 的粒子在中心势中运动。某时刻 <span class="tex">\(r=2.0\ \mathrm{m}\)</span>、<span class="tex">\(\dot\varphi=3.0\ \mathrm{rad/s}\)</span>。求角动量；若后来 <span class="tex">\(r\)</span> 收缩到 <span class="tex">\(1.0\ \mathrm{m}\)</span>，求 <span class="tex">\(\dot\varphi\)</span>。</p>
+<p><b>角动量：</b></p>
+<div class="core tex">\[ J_z=mr^2\dot\varphi=0.50\times(2.0)^2\times3.0=6.0\ \mathrm{kg\cdot m^2/s}. \]</div>
+<p><b>收缩后：</b><span class="tex">\(J_z\)</span> 守恒，<span class="tex">\(mr'^2\dot\varphi'=J_z\)</span>，故</p>
+<div class="core tex">\[ \dot\varphi'=\frac{J_z}{mr'^2}=\frac{6.0}{0.50\times1.0^2}=12.0\ \mathrm{rad/s}. \]</div>
+<p><b>核对：</b><span class="tex">\(r\)</span> 减半、<span class="tex">\(r^2\)</span> 减为四分之一，<span class="tex">\(\dot\varphi\)</span> 必须变四倍，<span class="tex">\(3.0\to12.0\)</span>，一致。<b>端点：</b><span class="tex">\(r\to0\)</span> 时 <span class="tex">\(\dot\varphi\to\infty\)</span>（若角动量非零），说明粒子不能真正落到原点；中心力问题中的离心势垒会阻止它（有效势 <span class="tex">\(J_z^2/(2mr^2)\)</span>）。</p>
+<p><b>能量核对：</b>转动动能 <span class="tex">\(T_\varphi=\frac12mr^2\dot\varphi^2=J_z^2/(2mr^2)\)</span>：<span class="tex">\(r=2\)</span> 时 <span class="tex">\(36/(2\times0.5\times4)=9.0\ \mathrm{J}\)</span>；<span class="tex">\(r=1\)</span> 时 <span class="tex">\(36/(1)=36\ \mathrm{J}\)</span>。收缩过程中转动动能增加，必须有外力做功；若没有外力，<span class="tex">\(r\)</span> 不会自己收缩。角动量守恒只说明 <span class="tex">\(J_z\)</span> 不变，不保证能量不变。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(mr^2\dot\varphi\)</span> 是 kg·m²/s，与角动量同量纲；<span class="tex">\(J_z^2/(2mr^2)\)</span> 是 J。<b>适用条件：</b><span class="tex">\(V=V(r)\)</span>、无其他外力矩；若有力矩（如磁场），<span class="tex">\(J_z\)</span> 不守恒。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>把循环坐标的动量当成“总动量”。</b>表现：<span class="tex">\(p_\varphi\)</span> 与 <span class="tex">\(\mathbf P\)</span> 混为一谈。纠正：<span class="tex">\(p_\varphi=mr^2\dot\varphi\)</span> 是角动量分量；总动量是 <span class="tex">\(\sum m\dot{\mathbf r}\)</span>。</li>
+<li><b>转动叉乘顺序写反。</b>表现：<span class="tex">\(\delta\mathbf r=\mathbf r\times\delta\boldsymbol\theta\)</span>。纠正：应为 <span class="tex">\(\delta\boldsymbol\theta\times\mathbf r\)</span>；顺序反了等于反向转动，守恒量的符号也会错。</li>
+<li><b>不指定原点就谈角动量。</b>表现：说“角动量守恒”，不说对哪一点。纠正：<span class="tex">\(\mathbf J=\sum\mathbf r\times\mathbf p\)</span> 依赖原点；换原点会多出 <span class="tex">\(\mathbf R\times\mathbf P\)</span>。</li>
+<li><b>有外场仍用转动对称。</b>表现：均匀重力场中谈“总角动量守恒”。纠正：重力场选定了方向，转动对称破缺；只有绕竖直轴的分量可能守恒。</li>
+<li><b>把“平移不变”理解成“<span class="tex">\(L\)</span> 与位置无关”。</b>表现：单粒子在均匀势中认为 <span class="tex">\(p\)</span> 守恒。纠正：均匀势 <span class="tex">\(V\)</span> 常数时确实 <span class="tex">\(p\)</span> 守恒；但若 <span class="tex">\(V\)</span> 随位置变，平移不变就不成立。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>中心势 <span class="tex">\(V(r)\)</span> 中，写出 <span class="tex">\(L\)</span> 与 <span class="tex">\(p_\varphi\)</span>，并说明哪个坐标是循环坐标。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><span class="tex">\(L=\frac12m(\dot r^2+r^2\dot\varphi^2)-V(r)\)</span>；<span class="tex">\(p_\varphi=mr^2\dot\varphi\)</span>；<span class="tex">\(\varphi\)</span> 不出现，是循环坐标。</p>
+<p><b>核对：</b><span class="tex">\(\partial L/\partial\varphi=0\)</span>，E-L 给 <span class="tex">\(\mathrm d p_\varphi/\mathrm dt=0\)</span>。物理上就是角动量守恒。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>两个质点通过中心势 <span class="tex">\(V(|\mathbf r_1-\mathbf r_2|)\)</span> 相互作用，无外场。证明总动量守恒，并说明质心为什么匀速。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><span class="tex">\(L=\frac12m_1\dot{\mathbf r}_1^2+\frac12m_2\dot{\mathbf r}_2^2-V(|\mathbf r_1-\mathbf r_2|)\)</span>。把两粒子整体平移 <span class="tex">\(\epsilon\mathbf a\)</span>，<span class="tex">\(\mathbf r_1-\mathbf r_2\)</span> 不变，<span class="tex">\(L\)</span> 不变。</p>
+<p>由诺特定理，<span class="tex">\(\mathbf P=m_1\dot{\mathbf r}_1+m_2\dot{\mathbf r}_2\)</span> 守恒。质心 <span class="tex">\(\mathbf R=(m_1\mathbf r_1+m_2\mathbf r_2)/(m_1+m_2)\)</span> 的速度 <span class="tex">\(\dot{\mathbf R}=\mathbf P/(m_1+m_2)\)</span> 为常矢量，故质心匀速直线运动。</p>
+<p><b>要点：</b>内力成对出现、和为零，是“整体平移不变”的另一种说法；两者等价。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>均匀重力场（沿 <span class="tex">\(-z\)</span>）中，总角动量对原点守恒吗？对哪个轴的分量可能守恒？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p>重力场选定了 <span class="tex">\(z\)</span> 方向，系统在绕 <span class="tex">\(x\)</span> 或 <span class="tex">\(y\)</span> 轴转动下不不变（重力方向会变），所以 <span class="tex">\(\mathbf J\)</span> 不守恒。</p>
+<p>绕 <span class="tex">\(z\)</span> 轴转动时，重力方向不变，<span class="tex">\(L\)</span> 不变，故 <span class="tex">\(J_z\)</span> 守恒。物理上，重力对 <span class="tex">\(z\)</span> 轴的力矩为零（重力平行于 <span class="tex">\(z\)</span>，力臂的 <span class="tex">\(z\)</span> 分量不产生绕 <span class="tex">\(z\)</span> 的力矩）。</p>
+<p><b>结论：</b>外场只破坏部分转动对称；守恒的是“绕外场方向的角动量分量”。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>循环坐标 <span class="tex">\(\partial L/\partial q=0\)</span>；总动量 <span class="tex">\(\mathbf P=\sum m\dot{\mathbf r}\)</span>；角动量 <span class="tex">\(\mathbf J=\sum\mathbf r\times\mathbf p\)</span>；中心力 <span class="tex">\(V=V(r)\)</span>。</p>
+<p><b>核心公式：</b><span class="tex">\(p_a=\text{const}\)</span>（循环）；<span class="tex">\(\mathbf P=\text{const}\)</span>（平移）；<span class="tex">\(\mathbf J=\text{const}\)</span>（转动）；<span class="tex">\(p_\varphi=mr^2\dot\varphi\)</span>（中心力）。</p>
+<p><b>一句话直觉：</b>对称变换让作用量“不动”，边界项就把“不动的方向”翻译成一个守恒量；平移给动量，转动给角动量。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L2-09">← L2-09 诺特定理（一）：时间平移与能量</a><a class="next" href="#L2-11">L2-11 完整约束与拉格朗日乘子 →</a></nav>
+</section>

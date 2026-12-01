@@ -1,0 +1,100 @@
+{
+  "id": "L2-03",
+  "title": "拉格朗日量：为什么是 T−V",
+  "chapter": "第 1 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol3/L2-03.html",
+  "source_anchor": "L2-03",
+  "page_anchors": [
+    "L2-03-a01",
+    "L2-03-a02",
+    "L2-03-a03",
+    "L2-03-a04"
+  ],
+  "marks": [
+    {
+      "anchor": "L2-03-a01",
+      "term_id": "term.l2-03.lagrangian",
+      "text": "拉格朗日量",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-03-a02",
+      "term_id": "term.l2-03.generalized-force",
+      "text": "广义力",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-03-a03",
+      "term_id": "term.l2-03.effective-potential",
+      "text": "等效势",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-03-a04",
+      "term_id": "term.l2-03.gauge-freedom",
+      "text": "规范自由度",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L2-03-ex1",
+      "mode": "insert",
+      "title": "算例 3.3 · 谐振子的两种符号：振荡与发散",
+      "source_id": "src.course-text-ed1-vol03",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>质量 <span class=\"tex\">\\(m=0.20\\ \\mathrm{kg}\\)</span>，弹簧常数 <span class=\"tex\">\\(k=5.0\\ \\mathrm{N/m}\\)</span>，初始 <span class=\"tex\">\\(x(0)=0.10\\ \\mathrm{m}\\)</span>、<span class=\"tex\">\\(\\dot x(0)=0\\)</span>。分别用 <span class=\"tex\">\\(L=T-V\\)</span> 与 <span class=\"tex\">\\(L_+=T+V\\)</span> 求 <span class=\"tex\">\\(t=1.0\\ \\mathrm{s}\\)</span> 的位置，并比较能量。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p><b>正确方程：</b><span class=\"tex\">\\(\\omega=\\sqrt{k/m}=\\sqrt{25}=5.0\\ \\mathrm{rad/s}\\)</span>，<span class=\"tex\">\\(x=0.10\\cos(5t)\\)</span>。在 <span class=\"tex\">\\(t=1.0\\ \\mathrm{s}\\)</span>：<span class=\"tex\">\\(5t=5\\ \\mathrm{rad}\\)</span>，<span class=\"tex\">\\(\\cos5=0.28366\\)</span>，<span class=\"tex\">\\(x=0.02837\\ \\mathrm{m}\\)</span>。能量 <span class=\"tex\">\\(E=\\frac12kx_0^2=0.5\\times5\\times0.01=0.025\\ \\mathrm{J}\\)</span>，守恒。</p>\n<p><b>错误方程：</b><span class=\"tex\">\\(m\\ddot x=+kx\\)</span>，<span class=\"tex\">\\(x=0.10\\cosh(5t)\\)</span>。在 <span class=\"tex\">\\(t=1.0\\ \\mathrm{s}\\)</span>：<span class=\"tex\">\\(\\cosh5=74.2099\\)</span>，<span class=\"tex\">\\(x=7.421\\ \\mathrm{m}\\)</span>。这个“能量” <span class=\"tex\">\\(\\frac12m\\dot x^2-\\frac12kx^2\\)</span> 也守恒，但等于 <span class=\"tex\">\\(-0.025\\ \\mathrm{J}\\)</span>，是负的，且位置无界。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\(k/m\\)</span> 是 s⁻²，<span class=\"tex\">\\(\\omega\\)</span> 是 rad/s；<span class=\"tex\">\\(kx_0^2\\)</span> 是 N·m = J。<b>适用条件：</b>小位移、线性弹簧、无阻尼；若弹簧非线性，<span class=\"tex\">\\(L=T-V\\)</span> 仍对，但 <span class=\"tex\">\\(V\\)</span> 要换成真实的势能函数。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>核对：</b>正确解在 <span class=\"tex\">\\(t=\\pi/10\\approx0.314\\ \\mathrm{s}\\)</span> 过零点，在 <span class=\"tex\">\\(t=\\pi/5\\approx0.628\\ \\mathrm{s}\\)</span> 到 <span class=\"tex\">\\(-0.1\\ \\mathrm{m}\\)</span>，周期 <span class=\"tex\">\\(1.257\\ \\mathrm{s}\\)</span>；错误解单调增大，永不回头。两者在 <span class=\"tex\">\\(t=0\\)</span> 附近前几阶展开相同（<span class=\"tex\">\\(0.1(1+\\frac12(5t)^2)\\)</span>），所以“短时间看不出差别”正是符号错误最危险的地方。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "x(1 s)",
+          "expr": "0.1*Math.cos(5)",
+          "value": 0.0283662,
+          "tol": 1e-7
+        },
+        {
+          "label": "振荡能量",
+          "expr": "0.5*5*0.1**2",
+          "value": 0.025,
+          "tol": 1e-12
+        },
+        {
+          "label": "错误解 x(1 s)",
+          "expr": "0.1*Math.cosh(5)",
+          "value": 7.420995,
+          "tol": 0.000001
+        },
+        {
+          "label": "错误解守恒量",
+          "expr": "0.5*5*0.1**2*(Math.sinh(5)**2-Math.cosh(5)**2)",
+          "value": -0.025,
+          "tol": 1e-12
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

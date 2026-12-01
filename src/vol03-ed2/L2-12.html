@@ -1,0 +1,289 @@
+<section class="lesson"><a class="anch" id="L2-12"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 3 章 · L2-12</span></div>
+  <h1>非完整约束：滚动圆盘与方法的边界</h1>
+  <p class="standfirst">一枚硬币立在桌上，手指一弹。它可以滚出一条弯线，却从不横着滑。你想用两个数记住它的位置，可回到出发点时，硬币自转了多少圈，取决于刚才绕的是哪条路。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 5 学时</span>
+    <span>前置：L2-02 广义坐标、L2-11 拉格朗日乘子</span>
+    <span>这一节解决：非完整性 · Frobenius 检验 · 滚动圆盘 · vakonomic 为什么错</span>
+  </div>
+</header>
+
+<p class="lede">L2-11 的乘子法有一个前提：约束能写成 <span class="tex">\(f(q,t)=0\)</span>。滚动圆盘不满足。轮心速度大小是 <span class="tex">\(R\dot\theta\)</span>，方向由朝向角 <span class="tex">\(\varphi\)</span> 决定，这是一个关于速度的等式；而且你怎么试，也积不出“某个坐标等于某个函数”。方法的边界就在这里，不在圆盘这个名字上。</p>
+
+<h2>先试一个能积分的</h2>
+
+<p>约束里出现 <span class="tex">\(\dot q\)</span>，不一定就是非完整。看这个：</p>
+
+<div class="eq">
+  <span class="tex">\[ \dot x-v(t)=0. \tag{3.3.5} \]</span>
+</div>
+
+<p>它含速度，却可以直接积分：</p>
+
+<div class="eq">
+  <span class="tex">\[ x(t)-\int_{t_0}^{t}v(s)\,\mathrm ds=x(t_0). \]</span>
+</div>
+
+<p>这是一个位置关系，只是写法带了导数。所以判据不是“式子里有没有点”，而是<b>能不能积成位置关系</b>。能积，就还是完整约束，可以消坐标；不能积，才进入非完整的地界。</p>
+
+<div class="def">
+  <span class="tag">非完整约束 · NONHOLONOMIC</span>
+  <p>对速度线性、写成 <span class="tex">\(\sum_b a_{ab}(q,t)\dot q^b+a_{a0}(q,t)=0\)</span>，却不存在函数 <span class="tex">\(F_a(q,t)\)</span> 使它在约束流形上等于常数。它限制的是“能往哪个方向走”，不是“能站在哪个位置”。冰刀只能沿刃滑、圆盘只能滚不能横滑，都属于这一类。</p>
+</div>
+
+<h2>滚动圆盘：四个坐标，两条约束，两个自由度</h2>
+
+<p>半径 <span class="tex">\(R\)</span> 的圆盘直立在水平面上，轮心坐标 <span class="tex">\((x,y)\)</span>，朝向角 <span class="tex">\(\varphi\)</span>（滚动方向与 <span class="tex">\(x\)</span> 轴的夹角），自转角 <span class="tex">\(\theta\)</span>。无滑动条件是接触点速度为零，等价于轮心速度沿着当前朝向、大小等于 <span class="tex">\(R\dot\theta\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ \dot x=R\dot\theta\cos\varphi,\qquad \dot y=R\dot\theta\sin\varphi. \tag{3.3.6} \]</span>
+</div>
+
+<p>怎么来的：轮缘相对轮心的线速度是 <span class="tex">\(R\dot\theta\)</span>，接触点不滑动，轮心速度就得与它等大反向地抵消，所以轮心速度大小是 <span class="tex">\(R\dot\theta\)</span>；方向沿 <span class="tex">\((\cos\varphi,\sin\varphi)\)</span>。分解到两轴，就是上式。</p>
+
+<p>四个坐标 <span class="tex">\(x,y,\varphi,\theta\)</span>，两条约束，账面上剩两个自由度。可这两个自由度不能像双摆那样写成两个广义坐标的函数。原因藏在约束本身：<span class="tex">\(\varphi\)</span> 是坐标，不是常数。你想把 <span class="tex">\(\dot\theta\)</span> 解成 <span class="tex">\(\dot x/(R\cos\varphi)\)</span> 再积分，<span class="tex">\(\varphi\)</span> 在路径上一直变，积出来的结果依赖路径。</p>
+
+<figure class="lab" id="fig-disk">
+  <div class="lab-head"><span class="fig-no">图 3-04</span><h3>轮心只能沿当前朝向走，横滑被划掉</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 420" role="img" aria-label="滚动圆盘的俯视图，速度沿朝向分解到两轴"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-phi">朝向角 <span class="tex">\(\varphi\)</span> <output id="o-phi">30</output> °</label><input id="s-phi" type="range" min="0" max="360" step="1" value="30" data-dp="0"></div>
+    <div class="ctrl"><label for="s-thd">自转角速度 <span class="tex">\(\dot\theta\)</span> <output id="o-thd">10.0</output> rad/s</label><input id="s-thd" type="range" min="0" max="20" step="0.5" value="10" data-dp="1"></div>
+    <div class="readout" id="disk-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>深色短棒是从上往下看的圆盘，青箭头是轮心速度，虚线把它拆到 <span class="tex">\(x,y\)</span> 两轴。朱红叉标出“横滑”方向：无滑动时这个分量被约束按死为零。拖动朝向角，看速度箭头怎样绕着圆盘转；不管转到哪，轮心速度始终沿棒的方向，两个约束读数都保持 <span class="tex">\(0\)</span>。</p></figcaption>
+</figure>
+
+<h2>同一对端点，两条路，两个自转角</h2>
+
+<p>约束积不出来，最直接的证据是路径依赖。让圆盘从 <span class="tex">\(A\)</span> 滚到 <span class="tex">\(B\)</span>，两点相距 <span class="tex">\(1.000\ \mathrm{m}\)</span>，半径 <span class="tex">\(R=0.10\ \mathrm{m}\)</span>。</p>
+
+<p>走直线，路程 <span class="tex">\(1.000\ \mathrm{m}\)</span>，无滑动要求路程等于 <span class="tex">\(R\theta\)</span>，所以</p>
+
+<div class="eq">
+  <span class="tex">\[ \theta_A=\frac{1.000}{0.10}=10.00\ \mathrm{rad}. \]</span>
+</div>
+
+<p>换一条路：先斜着走到一个高点，再斜着下来，回到同一个 <span class="tex">\(B\)</span>。设高点横向偏移 <span class="tex">\(0.50\ \mathrm{m}\)</span>、高度 <span class="tex">\(h\)</span>，两段各长 <span class="tex">\(\sqrt{0.50^2+h^2}\)</span>，总路程</p>
+
+<div class="eq">
+  <span class="tex">\[ s_B=2\sqrt{0.25+h^2}. \]</span>
+</div>
+
+<p>取 <span class="tex">\(h=0.30\ \mathrm{m}\)</span>，<span class="tex">\(s_B=2\sqrt{0.34}=1.166\ \mathrm{m}\)</span>，于是</p>
+
+<div class="eq">
+  <span class="tex">\[ \theta_B=\frac{1.166}{0.10}=11.66\ \mathrm{rad}. \]</span>
+</div>
+
+<p>起点、终点完全一样，自转角差了 <span class="tex">\(1.66\ \mathrm{rad}\)</span>。如果 <span class="tex">\(\theta\)</span> 真能写成 <span class="tex">\(x,y\)</span> 的函数，两条路必须给出同一个值；现在不是。那就说明：<b>不存在</b>这样的函数。圆盘的姿态里，有一部分信息不在“站在哪”，而在“怎么走到这”。</p>
+
+<figure class="lab" id="fig-path">
+  <div class="lab-head"><span class="fig-no">图 3-05</span><h3>端点相同，自转角不同：约束积不出来的证据</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 420" role="img" aria-label="从同一点到同一点的两条路径，圆盘自转角不同"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-h">绕行高度 <span class="tex">\(h\)</span> <output id="o-h">0.30</output> m</label><input id="s-h" type="range" min="0" max="0.70" step="0.01" value="0.30" data-dp="2"></div>
+    <div class="readout" id="path-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青色实线是直路，朱红虚线是绕行路，两条路的起点 <span class="tex">\(A\)</span>、终点 <span class="tex">\(B\)</span> 完全重合。拖动绕行高度：路程变长，自转角 <span class="tex">\(\theta=s/R\)</span> 跟着变大，而终点一步没动。把 <span class="tex">\(h\)</span> 拖回 <span class="tex">\(0\)</span>，两条路合拢，差值归零——这不是巧合，是“直滚时约束局部可积”的端点。</p></figcaption>
+</figure>
+
+<h2>Frobenius：把“积不出来”变成一个算式</h2>
+
+<p>路径依赖是直觉，还需要一个能逐点检验的判据。把第一条约束写成微分形式：</p>
+
+<div class="eq">
+  <span class="tex">\[ \omega=\mathrm dx-R\cos\varphi\,\mathrm d\theta. \]</span>
+</div>
+
+<p>如果存在函数 <span class="tex">\(F(x,\varphi,\theta)\)</span> 使 <span class="tex">\(\omega=\mathrm dF\)</span>，约束就积成了 <span class="tex">\(F=\text{常数}\)</span>，是完整约束。检验的办法是算外微分。逐项算：<span class="tex">\(\mathrm d(\mathrm dx)=0\)</span>，而 <span class="tex">\(\mathrm d(\cos\varphi\,\mathrm d\theta)=-\sin\varphi\,\mathrm d\varphi\wedge\mathrm d\theta\)</span>，负号与外层的负号抵消，得</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathrm d\omega=R\sin\varphi\,\mathrm d\varphi\wedge\mathrm d\theta, \]</span>
+</div>
+
+<p>再做楔积。把 <span class="tex">\(\omega=\mathrm dx-R\cos\varphi\,\mathrm d\theta\)</span> 代进去，含 <span class="tex">\(\mathrm d\theta\wedge\mathrm d\theta\)</span> 的那项为零，只剩</p>
+
+<div class="eq">
+  <span class="tex">\[ \omega\wedge\mathrm d\omega=R\sin\varphi\,\mathrm dx\wedge\mathrm d\varphi\wedge\mathrm d\theta. \tag{3.3.7} \]</span>
+</div>
+
+<p>只要 <span class="tex">\(\sin\varphi\neq0\)</span>，这个三形式就不为零，<span class="tex">\(\omega\)</span> 不是恰当形式，也就没有那样的 <span class="tex">\(F\)</span>。注意这不是“某一处为零就万事大吉”：<span class="tex">\(\varphi=0\)</span> 时系数确实为零，可只要允许 <span class="tex">\(\varphi\)</span> 在邻域里变，旁边立刻不为零。整片区域上积不出来。</p>
+
+<p>两个约束一起看，结论一样。允许的速度张成两个方向：</p>
+
+<div class="eq">
+  <span class="tex">\[ e_1=\partial_\varphi,\qquad e_2=R\cos\varphi\,\partial_x+R\sin\varphi\,\partial_y+\partial_\theta. \]</span>
+</div>
+
+<p><span class="tex">\(e_1\)</span> 是原地转向，<span class="tex">\(e_2\)</span> 是沿当前朝向纯滚。算它们的李括号：</p>
+
+<div class="eq">
+  <span class="tex">\[ [e_1,e_2]=-R\sin\varphi\,\partial_x+R\cos\varphi\,\partial_y. \]</span>
+</div>
+
+<p>这个结果既没有 <span class="tex">\(\partial_\theta\)</span> 分量，也没有 <span class="tex">\(\partial_\varphi\)</span> 分量。如果它能写成 <span class="tex">\(\alpha e_1+\beta e_2\)</span>，<span class="tex">\(\partial_\theta\)</span> 分量会逼出 <span class="tex">\(\beta=0\)</span>，接着 <span class="tex">\(x,y\)</span> 分量也必须是零；可它们不是。所以括号跑出了允许的方向，分布不闭合，两个约束一起也不可积。</p>
+
+<p>几何画面：圆盘先朝一个方向滚，再拐个弯滚回来。位置回到原处，朝向和自转角却回不到原值。可积的约束不会允许这种“绕一圈状态变了”的事发生。</p>
+
+<div class="wrong">
+  <span class="tag">把非完整约束硬积成位置关系</span>
+  <p>写下 <span class="tex">\(x=R\theta\cos\varphi\)</span>，把它代进 <span class="tex">\(L\)</span>，以为消掉了一个坐标。这个“积分”把 <span class="tex">\(\varphi\)</span> 当成了常数；真实运动里 <span class="tex">\(\varphi\)</span> 一直在变，积分结果依赖路径。代进去等于偷偷固定了一条路径，换一条路，答案就变了。图 3-05 里两条路终点相同、<span class="tex">\(\theta\)</span> 不同，正是这件事的算术版本。</p>
+</div>
+
+<h2>把 f 塞进作用量，会多出一个转向力矩</h2>
+
+<p>既然不能消坐标，能不能照 L2-11 的样子，把约束写成 <span class="tex">\(f=\dot x-R\dot\theta\cos\varphi=0\)</span>，直接对 <span class="tex">\(L+\lambda f\)</span> 全变分？形式上写得出来：</p>
+
+<div class="eq">
+  <span class="tex">\[ S'=\int\big[L+\lambda(\dot x-R\dot\theta\cos\varphi)\big]\mathrm dt. \]</span>
+</div>
+
+<p>但对 <span class="tex">\(x\)</span> 变分，<span class="tex">\(\partial f/\partial\dot x=1\)</span>，欧拉–拉格朗日方程会变成</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac{\mathrm d}{\mathrm dt}\Big(\frac{\partial L}{\partial\dot x}+\lambda\Big)-\frac{\partial L}{\partial x}=0, \]</span>
+</div>
+
+<p>展开就是 <span class="tex">\(m\ddot x+\dot\lambda=0\)</span>。多了一个 <span class="tex">\(\dot\lambda\)</span>：乘子的变化率直接进了力学方程。对 <span class="tex">\(\theta\)</span> 变分，会多出 <span class="tex">\(\lambda R\sin\varphi\,\dot\varphi\)</span> 与 <span class="tex">\(\dot\lambda R\cos\varphi\)</span> 两组项。这些项在真实滚动里都不该有。</p>
+
+<p>更明显的是 <span class="tex">\(\varphi\)</span> 的方程。<span class="tex">\(f\)</span> 里没有 <span class="tex">\(\dot\varphi\)</span>，但有 <span class="tex">\(\varphi\)</span>，全变分会给出</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot\varphi}-\frac{\partial L}{\partial\varphi}=\lambda\frac{\partial f}{\partial\varphi}=\lambda R\dot\theta\sin\varphi. \]</span>
+</div>
+
+<p>右边是一个绕竖直轴的广义力，也就是转向力矩。圆盘往哪拐，本该由外力或初始条件决定；理想的“不许横滑”约束不该给它任何转向力矩。多了这一项，圆盘会自己拐弯，轨迹和真实滚动分岔。这套错误做法有个名字：<b>vakonomic 动力学</b>，来自“变分公理”（variational axiomatic）。</p>
+
+<p>错在哪？d'Alembert 的虚功条件说的是：约束力对<b>虚位移</b>不做功，而虚位移要满足</p>
+
+<div class="eq">
+  <span class="tex">\[ \sum_b a_{ab}\,\delta q^b=0. \]</span>
+</div>
+
+<p>注意是 <span class="tex">\(\delta q\)</span>，不是 <span class="tex">\(\delta\dot q\)</span>。非完整约束只限制速度方向，速度的变分与虚位移不是同一回事；对 <span class="tex">\(L+\lambda f\)</span> 全变分，等于把 <span class="tex">\(\delta\dot q\)</span> 也按 <span class="tex">\(\delta q\)</span> 的规则处理，偷偷多加了一个条件。正确的方程是</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^b}-\frac{\partial L}{\partial q^b}=\sum_a\lambda_a a_{ab},\qquad \sum_b a_{ab}\dot q^b=0, \tag{3.3.8} \]</span>
+</div>
+
+<p>其中 <span class="tex">\(a_{ab}=\partial f_a/\partial\dot q^b\)</span>。对滚动圆盘，<span class="tex">\(a_x=1\)</span>、<span class="tex">\(a_\theta=-R\cos\varphi\)</span>、<span class="tex">\(a_\varphi=0\)</span>，所以 <span class="tex">\(Q_\varphi=0\)</span>。约束力与允许的速度正交：</p>
+
+<div class="eq">
+  <span class="tex">\[ Q\cdot\dot q=\lambda(\dot x-R\dot\theta\cos\varphi)=0. \]</span>
+</div>
+
+<p>与 L2-11 的差别只有一处：右边用 <span class="tex">\(a_{ab}\)</span>，没有 <span class="tex">\(f_a\)</span> 对 <span class="tex">\(q\)</span> 的偏导项，也没有 <span class="tex">\(\dot\lambda\)</span>。就这一处，足以让两条轨道在有限时间内分开。</p>
+
+<figure class="lab" id="fig-vak">
+  <div class="lab-head"><span class="fig-no">图 3-06</span><h3>vakonomic 多出来的，是一个转向力矩</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="真实约束力对朝向角的广义力为零，vakonomic 多出一个转向力矩"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-phi2">朝向角 <span class="tex">\(\varphi\)</span> <output id="o-phi2">45</output> °</label><input id="s-phi2" type="range" min="0" max="360" step="1" value="45" data-dp="0"></div>
+    <div class="ctrl"><label for="s-w2">自转角速度 <span class="tex">\(\dot\theta\)</span> <output id="o-w2">10.0</output> rad/s</label><input id="s-w2" type="range" min="0" max="20" step="0.5" value="10" data-dp="1"></div>
+    <div class="readout" id="vak-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青线标出真实方程的 <span class="tex">\(Q_\varphi=0\)</span>，朱红柱是 vakonomic 多出的 <span class="tex">\(\lambda R\dot\theta\sin\varphi\)</span>（作图取 <span class="tex">\(\lambda=1.0\ \mathrm{N\cdot s}\)</span>）。把朝向拖到 <span class="tex">\(0^\circ\)</span> 或 <span class="tex">\(180^\circ\)</span>，红柱缩到零，两套方程碰巧一致——这正是直滚时约束局部可积的位置；拖到 <span class="tex">\(90^\circ\)</span>，红柱最长，错误做法给圆盘的转向力矩最大。</p></figcaption>
+</figure>
+
+<h2>算例 3.12 · 直滚、斜滚与转动能</h2>
+
+<p>圆盘 <span class="tex">\(m=0.50\ \mathrm{kg}\)</span>、<span class="tex">\(R=0.10\ \mathrm{m}\)</span>，绕自身轴的转动惯量 <span class="tex">\(I=\frac12mR^2\)</span>。自转角速度 <span class="tex">\(\dot\theta=10\ \mathrm{rad/s}\)</span>，无滑动。</p>
+
+<p><b>第一步：轮心速度。</b>无滑动给出</p>
+
+<div class="eq">
+  <span class="tex">\[ v=R\dot\theta=0.10\times10=1.0\ \mathrm{m/s}, \]</span>
+</div>
+
+<p>与朝向 <span class="tex">\(\varphi\)</span> 无关。</p>
+
+<p><b>第二步：动能。</b><span class="tex">\(T=\frac12mv^2+\frac12I\dot\theta^2\)</span>。平动部分</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac12\times0.50\times1.0^2=0.25\ \mathrm{J}; \]</span>
+</div>
+
+<p>转动惯量 <span class="tex">\(I=\frac12\times0.50\times0.01=0.0025\ \mathrm{kg\cdot m^2}\)</span>，转动部分</p>
+
+<div class="eq">
+  <span class="tex">\[ \frac12\times0.0025\times100=0.125\ \mathrm{J}. \]</span>
+</div>
+
+<p>相加得</p>
+
+<div class="eq">
+  <span class="tex">\[ T=0.25+0.125=0.375\ \mathrm{J}. \]</span>
+</div>
+
+<p><b>第三步：换成斜滚 <span class="tex">\(\varphi=30^\circ\)</span>。</b>约束给</p>
+
+<div class="eq">
+  <span class="tex">\[ \dot x=1.0\times0.8660=0.866\ \mathrm{m/s},\qquad \dot y=1.0\times0.5=0.500\ \mathrm{m/s}. \]</span>
+</div>
+
+<p>速度大小 <span class="tex">\(\sqrt{0.866^2+0.5^2}=1.0\ \mathrm{m/s}\)</span>，动能仍是 <span class="tex">\(0.375\ \mathrm{J}\)</span>。无滑动约束只转动速度方向，不改变动能。</p>
+
+<p><b>第四步：Frobenius 数值核对。</b><span class="tex">\(\omega\wedge\mathrm d\omega=R\sin\varphi\,\mathrm dx\wedge\mathrm d\varphi\wedge\mathrm d\theta\)</span>。在 <span class="tex">\(\varphi=30^\circ\)</span> 处，系数</p>
+
+<div class="eq">
+  <span class="tex">\[ R\sin\varphi=0.10\times0.5=0.050\ \mathrm{m}, \]</span>
+</div>
+
+<p>不为零。在 <span class="tex">\(\varphi=0\)</span> 处系数为零，约束局部可积，正是直滚情形。判据随姿态变化，不是全局性质。</p>
+
+<p><b>量纲检查。</b><span class="tex">\(R\dot\theta\)</span> 是 m/s；<span class="tex">\(I\dot\theta^2\)</span> 是 <span class="tex">\(\mathrm{kg\cdot m^2/s^2}=\mathrm J\)</span>；<span class="tex">\(\omega\wedge\mathrm d\omega\)</span> 的系数 <span class="tex">\(R\sin\varphi\)</span> 是 m，乘三个微分后是 <span class="tex">\(\mathrm m^4\)</span>，判据只看它是否为零。<b>特例。</b><span class="tex">\(R\to0\)</span> 时约束退化，但转动能与平动能的比 <span class="tex">\(I\dot\theta^2/(mv^2)=\frac12\)</span> 不变，因为 <span class="tex">\(I\propto R^2\)</span> 与 <span class="tex">\(v^2\propto R^2\)</span> 同时消失。</p>
+
+<div class="note">
+  <p><b>“4 − 2 = 2”不等于“能写出两个全局坐标”。</b>自由度数是局部的：给定初始状态后，可以在附近用两个“准坐标”描述，比如沿当前朝向的位移与转角。换一条路径，准坐标的定义就变了，拼不成一个全局的 <span class="tex">\(q=q(u,v)\)</span>。非完整系统的位形空间仍是 4 维，约束只砍掉允许的速度方向。</p>
+</div>
+
+<p>见到 <span class="tex">\(\dot q\)</span> 就判非完整，会把 <span class="tex">\(\dot x=v(t)\)</span> 这类可积约束也划进去。先试着积分：能积成 <span class="tex">\(F(q)=\text{常数}\)</span>，就还是完整约束，可以照 L2-11 消坐标。判据是积分，不是有没有点。</p>
+
+<div class="wrong">
+  <span class="tag">对 L + λf 全变分，还把它当正确答案</span>
+  <p>得到含 <span class="tex">\(\dot\lambda\)</span> 的方程，看到“形式很整齐”就收工。那是 vakonomic，多出的 <span class="tex">\(\lambda R\dot\theta\sin\varphi\)</span> 是一个凭空的转向力矩。真实非完整方程用 <span class="tex">\(a_{ab}=\partial f/\partial\dot q^b\)</span>，右边没有 <span class="tex">\(\partial f/\partial q\)</span>，也没有 <span class="tex">\(\dot\lambda\)</span>。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>冰刀在平面上滑，刀刃方向与 <span class="tex">\(x\)</span> 轴夹角 <span class="tex">\(\varphi\)</span>，约束是“垂直刃方向速度为零”。写出普法夫形式，并用 <span class="tex">\(\omega\wedge\mathrm d\omega\)</span> 判断它是否可积。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>速度沿刃，垂直分量 <span class="tex">\(\dot x\sin\varphi-\dot y\cos\varphi=0\)</span>。刃方向单位矢 <span class="tex">\((\cos\varphi,\sin\varphi)\)</span>，法向 <span class="tex">\((-\sin\varphi,\cos\varphi)\)</span>，点积为零给出上式。普法夫形式</p>
+    <p><span class="tex">\(\omega=\sin\varphi\,\mathrm dx-\cos\varphi\,\mathrm dy\)</span>。</p>
+    <p>外微分：<span class="tex">\(\mathrm d\omega=\cos\varphi\,\mathrm d\varphi\wedge\mathrm dx+\sin\varphi\,\mathrm d\varphi\wedge\mathrm dy\)</span>。</p>
+    <p>三形式：<span class="tex">\(\omega\wedge\mathrm d\omega=(\sin^2\varphi+\cos^2\varphi)\,\mathrm dx\wedge\mathrm d\varphi\wedge\mathrm dy=\mathrm dx\wedge\mathrm d\varphi\wedge\mathrm dy\neq0\)</span>。不可积，是非完整约束。</p>
+    <p>自由度：3 个坐标 <span class="tex">\(x,y,\varphi\)</span> 减 1 个约束等于 2；位形空间仍是 3 维，不能用一个全局的“路径坐标”加 <span class="tex">\(\varphi\)</span> 参数化。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>圆盘以速度 <span class="tex">\(v\)</span> 沿半径 <span class="tex">\(r\)</span> 的圆行驶（<span class="tex">\(\varphi\)</span> 随时间均匀变化）。验证两个无滑动约束都满足，并给出 <span class="tex">\(\dot\theta\)</span> 与 <span class="tex">\(\dot\varphi\)</span> 的关系。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>运动学：轮心沿圆周，<span class="tex">\(\dot\varphi=v/r\)</span>；无滑动给 <span class="tex">\(R\dot\theta=v\)</span>，故 <span class="tex">\(\dot\theta=v/R\)</span>。</p>
+    <p>验证约束：取 <span class="tex">\(\varphi=\omega t\)</span>，<span class="tex">\(\dot x=v\cos\varphi\)</span>、<span class="tex">\(\dot y=v\sin\varphi\)</span>；约束右端 <span class="tex">\(R\dot\theta\cos\varphi=v\cos\varphi\)</span>、<span class="tex">\(R\dot\theta\sin\varphi=v\sin\varphi\)</span>，逐项相等。</p>
+    <p>数值：<span class="tex">\(R=0.10\ \mathrm{m}\)</span>、<span class="tex">\(r=1.0\ \mathrm{m}\)</span>、<span class="tex">\(v=1.0\ \mathrm{m/s}\)</span>，得 <span class="tex">\(\dot\theta=10\ \mathrm{rad/s}\)</span>、<span class="tex">\(\dot\varphi=1.0\ \mathrm{rad/s}\)</span>。转一圈用时 <span class="tex">\(2\pi\ \mathrm{s}\)</span>，圆盘自转 <span class="tex">\(10\times2\pi=20\pi\ \mathrm{rad}=10\)</span> 圈。</p>
+    <p>要点：约束被满足不等于可积。这条圆周运动恰恰展示了“绕一圈回来 <span class="tex">\(\theta\)</span> 变了 <span class="tex">\(20\pi\)</span>”，正是不可积的几何证据。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>约束 <span class="tex">\(\dot x-x\dot y=0\)</span> 是否可积？若把 <span class="tex">\(x\)</span> 看作时间函数代进去会怎样？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>普法夫形式 <span class="tex">\(\omega=\mathrm dx-x\,\mathrm dy\)</span>，外微分 <span class="tex">\(\mathrm d\omega=-\mathrm dx\wedge\mathrm dy\)</span>，于是</p>
+    <p><span class="tex">\(\omega\wedge\mathrm d\omega=(\mathrm dx-x\mathrm dy)\wedge(-\mathrm dx\wedge\mathrm dy)=0\)</span>。</p>
+    <p>可积。积分 <span class="tex">\(\mathrm dx/x=\mathrm dy\)</span> 给 <span class="tex">\(\ln|x|=y+C\)</span>，即 <span class="tex">\(x=Ce^y\)</span>，是完整约束。</p>
+    <p>“代进去”为什么危险：若先把 <span class="tex">\(x=\sin t\)</span> 代入，再解 <span class="tex">\(\dot y=\dot x/x=\cot t\)</span>，得到 <span class="tex">\(y=\ln\sin t\)</span>。这其实只对应 <span class="tex">\(x=Ce^y\)</span> 中 <span class="tex">\(C=1\)</span> 的那一条，<span class="tex">\(C\neq1\)</span> 的解被漏掉了。常数 <span class="tex">\(C\)</span> 由初值定，不能先假定某个坐标的时间历程再反推。约束是状态空间里的关系，这一点在非完整情形尤其要守住。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

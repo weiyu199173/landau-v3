@@ -1,0 +1,74 @@
+{
+  "id": "L2-12",
+  "title": "非完整约束：滚动圆盘与方法的边界",
+  "chapter": "第 3 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol3/L2-12.html",
+  "source_anchor": "L2-12",
+  "page_anchors": [
+    "L2-12-a01",
+    "L2-12-a02",
+    "L2-12-a03",
+    "L2-12-a04"
+  ],
+  "marks": [
+    {
+      "anchor": "L2-12-a01",
+      "term_id": "term.l2-12.vakonomic-dynamics",
+      "text": "vakonomic 动力学",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-12-a02",
+      "term_id": "term.l2-12.nonholonomic-constraint",
+      "text": "非完整约束",
+      "nth": 2
+    },
+    {
+      "anchor": "L2-12-a03",
+      "term_id": "term.l2-12.frobenius-integrability",
+      "text": "Frobenius",
+      "nth": 1
+    },
+    {
+      "anchor": "L2-12-a04",
+      "term_id": "term.l2-12.pfaffian-form",
+      "text": "普法夫形式",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L2-12-ex1",
+      "mode": "insert",
+      "title": "算例 3.12 · 直滚、斜滚与转动能",
+      "source_id": "src.course-text-ed1-vol03",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>圆盘 <span class=\"tex\">\\(m=0.50\\ \\mathrm{kg}\\)</span>、<span class=\"tex\">\\(R=0.10\\ \\mathrm{m}\\)</span>，绕自身轴的转动惯量 <span class=\"tex\">\\(I=\\frac12mR^2\\)</span>。自转角速度 <span class=\"tex\">\\(\\dot\\theta=10\\ \\mathrm{rad/s}\\)</span>，无滑动。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p><b>第一步：轮心速度。</b>无滑动给出 <span class=\"tex\">\\(v=R\\dot\\theta=0.10\\times10=1.0\\ \\mathrm{m/s}\\)</span>，与朝向 <span class=\"tex\">\\(\\varphi\\)</span> 无关。</p>\n<p><b>第二步：动能。</b><span class=\"tex\">\\(T=\\frac12mv^2+\\frac12I\\dot\\theta^2\\)</span>。平动部分 <span class=\"tex\">\\(\\frac12\\times0.50\\times1.0^2=0.25\\ \\mathrm{J}\\)</span>；<span class=\"tex\">\\(I=\\frac12\\times0.50\\times0.01=0.0025\\ \\mathrm{kg\\cdot m^2}\\)</span>，转动部分 <span class=\"tex\">\\(\\frac12\\times0.0025\\times100=0.125\\ \\mathrm{J}\\)</span>；</p>\n<div class=\"core tex\">\\[ T=0.25+0.125=0.375\\ \\mathrm{J}. \\]</div>\n<p><b>第三步：换成斜滚 <span class=\"tex\">\\(\\varphi=30^\\circ\\)</span>。</b>约束给 <span class=\"tex\">\\(\\dot x=1.0\\times0.8660=0.866\\ \\mathrm{m/s}\\)</span>、<span class=\"tex\">\\(\\dot y=1.0\\times0.5=0.500\\ \\mathrm{m/s}\\)</span>；速度大小 <span class=\"tex\">\\(\\sqrt{0.866^2+0.5^2}=1.0\\ \\mathrm{m/s}\\)</span>，动能仍是 <span class=\"tex\">\\(0.375\\ \\mathrm{J}\\)</span>。这说明<b>无滑动约束只转动速度方向，不改变动能</b>。</p>\n<p><b>第四步：Frobenius 数值核对。</b><span class=\"tex\">\\(\\omega\\wedge\\mathrm d\\omega=R\\sin\\varphi\\,\\mathrm dx\\wedge\\mathrm d\\varphi\\wedge\\mathrm d\\theta\\)</span>。在 <span class=\"tex\">\\(\\varphi=30^\\circ\\)</span> 处系数 <span class=\"tex\">\\(R\\sin\\varphi=0.10\\times0.5=0.050\\ \\mathrm{m}\\)</span>，不为零；在 <span class=\"tex\">\\(\\varphi=0\\)</span> 处系数为零，约束<b>局部</b>可积（正是直滚情形）。<b>判据随姿态变化，不是全局性质。</b></p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\(R\\dot\\theta\\)</span> 是 m/s；<span class=\"tex\">\\(I\\dot\\theta^2\\)</span> 是 kg·m²/s² = J；<span class=\"tex\">\\(\\omega\\wedge\\mathrm d\\omega\\)</span> 的系数 <span class=\"tex\">\\(R\\sin\\varphi\\)</span> 是 m，乘三个微分后是 m⁴，无量纲判据只看其是否为零。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>合理性：</b><span class=\"tex\">\\(v=R\\dot\\theta\\)</span> 在 <span class=\"tex\">\\(\\dot\\theta=0\\)</span> 时给 <span class=\"tex\">\\(v=0\\)</span>；<span class=\"tex\">\\(T\\)</span> 在 <span class=\"tex\">\\(\\dot\\theta=0\\)</span> 时为零。<b>特例：</b>把 <span class=\"tex\">\\(R\\to0\\)</span>，约束退化，转动能与平动能的比 <span class=\"tex\">\\(I\\dot\\theta^2/(mv^2)=\\frac12\\)</span> 不变——因为 <span class=\"tex\">\\(I\\propto R^2\\)</span> 与 <span class=\"tex\">\\(v^2\\propto R^2\\)</span> 同时消失。</div>"
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

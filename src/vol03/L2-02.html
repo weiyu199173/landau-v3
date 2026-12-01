@@ -1,0 +1,154 @@
+<section class="lesson"><a class="anch" id="L2-02"></a>
+<header class="lesson-head">
+  <div class="no">第 2 课 · L2-02</div>
+  <h2><span class="pdf-anchor">PDFL2-02</span>广义坐标与位形空间</h2>
+  <div class="lm"><span>章 1 · 从牛顿到拉格朗日</span><span>建议 <b>3</b> 学时</span><span>前置：<b>L2-01 约束与自由度、L0-20 矢量分解</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>L2-01 说“只要选一组独立广义坐标，约束就自动满足”，但没说怎么选。单摆可以直接用摆角 <span class="tex">\(\theta\)</span>；球面摆要用两个角；珠子在螺旋线上要用一个参数 <span class="tex">\(\varphi\)</span>。这些选择看起来各不相同，背后却是同一件事：<b>把约束面用一个或几个参数重新刻度。</b></p>
+<p><b>第一个问题：</b>给定约束，怎样写出“笛卡尔坐标作为参数的函数” <span class="tex">\(\mathbf r_i(q,t)\)</span>？<b>第二个问题：</b>坐标换了之后，速度 <span class="tex">\(\dot{\mathbf r}_i\)</span> 怎么用 <span class="tex">\(q,\dot q\)</span> 表示？如果约束还随时间变，会不会多出一项？<b>第三个问题：</b>怎样判断一组参数真的“独立”，而不是偷偷带了冗余？</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="广义坐标" data-en="Generalized Coordinates">
+<summary>广义坐标 <span class="en">Generalized Coordinates</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>给约束面刻度的参数。单摆用角度，珠子在丝上用弧长或参数，刚体用位置加三个角。它们不必是长度，可以是角、弧长、面积，甚至无量纲的比例。</p>
+<p><b>严谨定义：</b>一组 <span class="tex">\(n\)</span> 个参数 <span class="tex">\(q^1,\dots,q^n\)</span>，使得约束面上的每个位形都对应唯一一组 <span class="tex">\(q\)</span>，且 <span class="tex">\(\mathbf r_i=\mathbf r_i(q^1,\dots,q^n,t)\)</span>。要求映射的雅可比矩阵满秩（局部一一对应）。</p>
+<p><b>常见误解：</b>以为广义坐标必须有长度量纲。角度、弧长、无量纲参数都可以；方程的形式不依赖单位，但每一项的量纲必须一致。</p>
+<p class="tdef">一句话定义：给约束面刻度的独立参数。</p>
+</div>
+</details>
+
+<details class="term" data-term="位形空间" data-en="Configuration Space">
+<summary>位形空间 <span class="en">Configuration Space</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把每个广义坐标当成一根轴，系统当前的状态就是这 <span class="tex">\(n\)</span> 维空间里的一个点。运动就是一条曲线。</p>
+<p><b>严谨定义：</b>以 <span class="tex">\(q^1,\dots,q^n\)</span> 为坐标的空间，记作 <span class="tex">\(\mathcal Q\)</span>；系统的位形是 <span class="tex">\(\mathcal Q\)</span> 中的点，历史是 <span class="tex">\(\mathcal Q\)</span> 中的曲线 <span class="tex">\(q^a(t)\)</span>。</p>
+<p><b>常见误解：</b>把位形空间与“真实空间”混为一谈。双摆的位形空间是 2 维的 <span class="tex">\((\theta_1,\theta_2)\)</span> 平面，但摆球在真实空间里画的是复杂的曲线。</p>
+<p class="tdef">一句话定义：以广义坐标为轴的抽象空间。</p>
+</div>
+</details>
+
+<details class="term" data-term="完整约束" data-en="Holonomic Constraint">
+<summary>完整约束 <span class="en">Holonomic Constraint</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>能写成“位置必须满足某个等式”的约束。绳长固定、珠子在曲面上、杆长不变，都是完整约束。</p>
+<p><b>严谨定义：</b>可写成 <span class="tex">\(f_a(\mathbf r_1,\dots,\mathbf r_N,t)=0\)</span> 的约束；等价地，可用广义坐标消去，使约束自动满足。</p>
+<p><b>常见误解：</b>以为“含时的约束”就不是完整约束。含时约束 <span class="tex">\(f(\mathbf r,t)=0\)</span> 仍是完整的；非完整指的是“不能积成位置等式”的速度约束（L2-12）。</p>
+<p class="tdef">一句话定义：能写成位置等式的约束。</p>
+</div>
+</details>
+
+<details class="term" data-term="雅可比矩阵" data-en="Jacobian Matrix">
+<summary>雅可比矩阵 <span class="en">Jacobian Matrix</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>坐标变换的“局部伸缩表”。它记录每个 <span class="tex">\(q^a\)</span> 变化一点时，各个笛卡尔坐标分别变多少。</p>
+<p><b>严谨定义：</b>矩阵 <span class="tex">\(J_{ia}=\partial r_i/\partial q^a\)</span>（<span class="tex">\(i\)</span> 跑遍 <span class="tex">\(3N\)</span> 个笛卡尔分量，<span class="tex">\(a\)</span> 跑遍 <span class="tex">\(n\)</span> 个广义坐标）。满秩 <span class="tex">\(\mathrm{rank}\,J=n\)</span> 表示 <span class="tex">\(q\)</span> 局部独立。</p>
+<p><b>常见误解：</b>只看“参数个数”判断独立性。个数等于自由度还不够，雅可比必须满秩；否则参数之间有隐藏的函数关系。</p>
+<p class="tdef">一句话定义：坐标变换的偏导矩阵。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：把约束面参数化。</b>
+<p>设系统有 <span class="tex">\(N\)</span> 个质点，原本 <span class="tex">\(3N\)</span> 个笛卡尔坐标，<span class="tex">\(k\)</span> 条独立完整约束。自由度 <span class="tex">\(n=3N-k\)</span>。选 <span class="tex">\(n\)</span> 个参数 <span class="tex">\(q^1,\dots,q^n\)</span>，把每个质点的位置写成</p>
+<div class="core eq tex" id="eq-3-1-5" data-eq="PARAMR" data-cond="q 为独立广义坐标，映射局部一一">\[ \mathbf r_i=\mathbf r_i(q^1,\dots,q^n,t),\qquad i=1,\dots,N. \]<span class="eqno">(3.1.5)</span></div>
+<p><b>单摆例：</b>取 <span class="tex">\(q=\theta\)</span>，<span class="tex">\(\mathbf r=(l\sin\theta,\,-l\cos\theta)\)</span>。约束 <span class="tex">\(x^2+y^2=l^2\)</span> 自动成立，因为代入后 <span class="tex">\(l^2\sin^2\theta+l^2\cos^2\theta=l^2\)</span>。这就是“参数化”的意思：不是解约束，而是把约束面的刻度直接写出来。</p>
+<p><b>球面摆例：</b>取 <span class="tex">\(q^1=\theta\)</span>（与竖直向下方向的夹角）、<span class="tex">\(q^2=\varphi\)</span>（方位角），</p>
+<div class="core tex">\[ \mathbf r=l(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ -\cos\theta). \]</div>
+<p>代入 <span class="tex">\(x^2+y^2+z^2=l^2(\sin^2\theta+\cos^2\theta)=l^2\)</span>，约束自动满足。两个参数、两个自由度，没有多余。</p>
+</div>
+
+<div class="step"><b>第二步：速度变换——链式法则给出两项。</b>
+<p>对 <span class="tex">\(\mathbf r_i(q,t)\)</span> 求时间导数，用多元链式法则（L1-18）：</p>
+<div class="core eq tex" id="eq-3-1-6" data-eq="VELTRANS" data-cond="r_i 对 q 与 t 连续可微">\[ \dot{\mathbf r}_i=\sum_{a=1}^{n}\frac{\partial\mathbf r_i}{\partial q^a}\dot q^a+\frac{\partial\mathbf r_i}{\partial t}. \]<span class="eqno">(3.1.6)</span></div>
+<p><b>几何直观：</b>第一项是“在冻结的约束面上，沿各个 <span class="tex">\(q^a\)</span> 方向走”的速度；第二项是“约束面本身在动”带来的速度。约束固定时第二项为零；约束含时（例如金属丝在移动、圆环在膨胀）时它不为零，而且往往是最容易漏掉的一项。</p>
+<p><b>为什么这一步合法：</b>链式法则只要求偏导数存在；<span class="tex">\(q^a(t)\)</span> 是可微的路径。没有做任何“小位移近似”，这是恒等式，不是近似式。</p>
+</div>
+
+<div class="step"><b>第三步：虚位移——冻结时间，只留第一项。</b>
+<p>虚位移是同一时刻两条邻近路径的差，<span class="tex">\(\delta t=0\)</span>。因此 <span class="tex">\(\partial\mathbf r_i/\partial t\)</span> 这一项不出现：</p>
+<div class="core eq tex" id="eq-3-1-7" data-eq="VIRT" data-cond="δt=0，q 独立">\[ \delta\mathbf r_i=\sum_{a=1}^{n}\frac{\partial\mathbf r_i}{\partial q^a}\delta q^a. \]<span class="eqno">(3.1.7)</span></div>
+<p><b>对照：</b>真实位移 <span class="tex">\(\mathrm d\mathbf r_i=\dot{\mathbf r}_i\,\mathrm dt\)</span> 含两项；虚位移 <span class="tex">\(\delta\mathbf r_i\)</span> 只含第一项。这就是 L2-01 里“虚位移不是真实位移”的定量版本。L2-06 会把这件事讲成 <span class="tex">\(\delta\)</span> 与 <span class="tex">\(\mathrm d\)</span> 的区别。</p>
+<p><b>为什么重要：</b>理想约束条件 <span class="tex">\(\mathbf N_i\cdot\delta\mathbf r_i=0\)</span> 用的是虚位移；若误用真实位移，含时约束下会多出 <span class="tex">\(\mathbf N_i\cdot(\partial\mathbf r_i/\partial t)\mathrm dt\)</span>，那个项一般不为零（电梯支持力做功就是例子）。</p>
+</div>
+
+<div class="step"><b>第四步：独立性的判据——雅可比满秩。</b>
+<p>参数个数等于自由度，只是“数目对”。真正的独立要求：不存在非零的 <span class="tex">\(\delta q\)</span> 使所有 <span class="tex">\(\delta\mathbf r_i=0\)</span>。由式 (3.1.7)，这等价于矩阵 <span class="tex">\(J_{ia}=\partial r_i/\partial q^a\)</span> 的列向量线性无关，即</p>
+<div class="core eq tex" id="eq-3-1-8" data-eq="RANK" data-cond="n 个参数、3N 个笛卡尔分量">\[ \mathrm{rank}\,J=n,\qquad J_{ia}=\frac{\partial r_i}{\partial q^a}. \]<span class="eqno">(3.1.8)</span></div>
+<p><b>反例：</b>若取 <span class="tex">\(q^1=\theta\)</span>、<span class="tex">\(q^2=2\theta\)</span> 描述单摆，两个参数并不独立（<span class="tex">\(q^2-2q^1=0\)</span>），雅可比两列成比例，秩为 1。方程会多出一个恒等式，变分时给出伪约束。</p>
+<p><b>实用检查：</b>写出 <span class="tex">\(\mathbf r_i(q)\)</span> 后，看能不能反解出 <span class="tex">\(q\)</span>；能局部反解，就满秩。球面摆的 <span class="tex">\((\theta,\varphi)\)</span> 在 <span class="tex">\(\theta=0,\pi\)</span> 处方位角无定义，雅可比退化——这是坐标奇点，不是物理奇点，L2-13 的欧拉角也有同类问题。</p>
+</div>
+
+<div class="step"><b>第五步：含时约束的样板——移动金属丝上的珠子。</b>
+<p>一根竖直金属丝以速度 <span class="tex">\(v\)</span> 向上平移，位置 <span class="tex">\(y_w=vt\)</span>；珠子穿在丝上，只能沿水平方向相对丝滑动。取 <span class="tex">\(q=x\)</span>，则</p>
+<div class="core tex">\[ \mathbf r=(x,\ vt),\qquad \dot{\mathbf r}=(\dot x,\ v). \]</div>
+<p>这里 <span class="tex">\(\partial\mathbf r/\partial t=(0,v)\)</span> 不为零。动能</p>
+<div class="core eq tex" id="eq-3-1-9" data-eq="MOVEWIRE" data-cond="约束 y=vt 含时">\[ T=\frac12m(\dot x^2+v^2). \]<span class="eqno">(3.1.9)</span></div>
+<p><b>为什么不能丢掉 <span class="tex">\(v^2\)</span>：</b>它对 <span class="tex">\(x\)</span> 的方程没有影响（不含 <span class="tex">\(x,\dot x\)</span>），但对能量与哈密顿量有影响：它代表金属丝对珠子做功。L2-17 会用它说明“哈密顿量不必等于机械能”。</p>
+<p><b>对照：</b>若金属丝固定，<span class="tex">\(\partial\mathbf r/\partial t=0\)</span>，<span class="tex">\(T=\frac12m\dot x^2\)</span>，<span class="tex">\(v^2\)</span> 项消失。两项的差别正是“约束含时”四个字的全部内容。</p>
+</div>
+
+<div class="key">广义坐标把约束面重新刻度：<span class="tex">\(\mathbf r_i=\mathbf r_i(q,t)\)</span>；速度 <span class="tex">\(\dot{\mathbf r}_i=\sum_a(\partial\mathbf r_i/\partial q^a)\dot q^a+\partial\mathbf r_i/\partial t\)</span>，虚位移只保留第一项；独立性要求雅可比满秩；含时约束的 <span class="tex">\(\partial\mathbf r/\partial t\)</span> 不能丢。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 3.2 · 球面摆的速度与动能</div>
+<p>球面摆绳长 <span class="tex">\(l=1.2\ \mathrm{m}\)</span>，质量 <span class="tex">\(m=0.8\ \mathrm{kg}\)</span>。某时刻 <span class="tex">\(\theta=40^\circ\)</span>、<span class="tex">\(\dot\theta=0.50\ \mathrm{rad/s}\)</span>、<span class="tex">\(\varphi=0\)</span>、<span class="tex">\(\dot\varphi=2.0\ \mathrm{rad/s}\)</span>。求速度大小与动能。</p>
+<p><b>速度：</b>由 <span class="tex">\(\mathbf r=l(\sin\theta\cos\varphi,\sin\theta\sin\varphi,-\cos\theta)\)</span>，</p>
+<div class="core tex">\[ v^2=l^2\big(\dot\theta^2+\sin^2\theta\,\dot\varphi^2\big). \]</div>
+<p>代入：<span class="tex">\(\sin40^\circ=0.6428\)</span>，<span class="tex">\(\sin^2\theta=0.4132\)</span>；<span class="tex">\(\dot\theta^2=0.25\)</span>，<span class="tex">\(\sin^2\theta\,\dot\varphi^2=0.4132\times4=1.6528\)</span>；括号内 <span class="tex">\(1.9028\)</span>，乘 <span class="tex">\(l^2=1.44\)</span> 得 <span class="tex">\(v^2=2.740\ \mathrm{m^2/s^2}\)</span>，<span class="tex">\(v=1.655\ \mathrm{m/s}\)</span>。</p>
+<p><b>动能：</b><span class="tex">\(T=\frac12mv^2=0.5\times0.8\times2.740=1.096\ \mathrm{J}\)</span>。</p>
+<p><b>端点检查：</b><span class="tex">\(\theta=0\)</span>（竖直向下）时 <span class="tex">\(\sin\theta=0\)</span>，<span class="tex">\(v=l|\dot\theta|\)</span>，方位角转动不产生速度——球面摆退化成一维单摆；<span class="tex">\(\theta=90^\circ\)</span> 时 <span class="tex">\(v^2=l^2(\dot\theta^2+\dot\varphi^2)\)</span>，两个方向的切速度正交叠加。公式在两个端点都正确。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(l\dot\theta\)</span> 是 m；<span class="tex">\(l\sin\theta\dot\varphi\)</span> 也是 m；平方和是 m²/s²，乘 <span class="tex">\(m\)</span> 得 J。<b>适用条件：</b>绳长固定、忽略绳的转动惯量；若绳可伸长，<span class="tex">\(l=l(t)\)</span> 还要加 <span class="tex">\(\dot l\)</span> 项（见练习 2）。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>含时约束漏掉 <span class="tex">\(\partial\mathbf r/\partial t\)</span>。</b>表现：移动金属丝上仍写 <span class="tex">\(T=\frac12m\dot x^2\)</span>。纠正：速度是 <span class="tex">\((\dot x,v)\)</span>，动能多出 <span class="tex">\(\frac12mv^2\)</span>。</li>
+<li><b>把参数个数当独立性的充分条件。</b>表现：选 <span class="tex">\((\theta,2\theta)\)</span> 当两个坐标。纠正：检查雅可比秩；有隐藏关系就换参数。</li>
+<li><b>把广义坐标当成长度。</b>表现：角坐标的方程里混入 <span class="tex">\(m/s\)</span> 与 <span class="tex">\(rad/s\)</span> 而不检查量纲。纠正：每一项都要统一到同一量纲；角坐标的“广义速度”单位是 rad/s。</li>
+<li><b>在坐标奇点处强行用公式。</b>表现：球面摆在 <span class="tex">\(\theta=0\)</span> 处用 <span class="tex">\(\dot\varphi\)</span> 表示速度。纠正：那里方位角无定义，应换局部坐标或直接用笛卡尔分量。</li>
+<li><b>把虚位移写成真实位移。</b>表现：<span class="tex">\(\delta\mathbf r=\dot{\mathbf r}\,\delta t\)</span>。纠正：虚位移 <span class="tex">\(\delta t=0\)</span>，只保留 <span class="tex">\(\sum(\partial\mathbf r/\partial q)\delta q\)</span>。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>平面单摆取 <span class="tex">\(\theta\)</span> 为广义坐标，写出 <span class="tex">\(\mathbf r(\theta)\)</span> 与 <span class="tex">\(T(\theta,\dot\theta)\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><span class="tex">\(\mathbf r=(l\sin\theta,\,-l\cos\theta)\)</span>；<span class="tex">\(\dot{\mathbf r}=(l\cos\theta\,\dot\theta,\ l\sin\theta\,\dot\theta)\)</span>，故 <span class="tex">\(v^2=l^2\dot\theta^2\)</span>，<span class="tex">\(T=\frac12ml^2\dot\theta^2\)</span>。</p>
+<p><b>核对：</b>用弧长 <span class="tex">\(s=l\theta\)</span>，<span class="tex">\(T=\frac12m\dot s^2=\frac12ml^2\dot\theta^2\)</span>，一致。绳长约束自动满足。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>若单摆的绳长随时间按 <span class="tex">\(l(t)=l_0+ut\)</span> 缓慢变化（<span class="tex">\(u\)</span> 为常速），取 <span class="tex">\(\theta\)</span> 为广义坐标，重写 <span class="tex">\(T\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><span class="tex">\(\mathbf r=l(t)(\sin\theta,-\cos\theta)\)</span>，求导得 <span class="tex">\(\dot{\mathbf r}=\dot l(\sin\theta,-\cos\theta)+l\dot\theta(\cos\theta,\sin\theta)\)</span>。两项正交，故</p>
+<p><span class="tex">\(T=\frac12m\big(\dot l^2+l^2\dot\theta^2\big)=\frac12m\big(u^2+(l_0+ut)^2\dot\theta^2\big)\)</span>。</p>
+<p><b>说明：</b><span class="tex">\(u^2\)</span> 项来自含时约束；它不含 <span class="tex">\(\theta,\dot\theta\)</span>，不影响 <span class="tex">\(\theta\)</span> 的方程，但影响能量记账（拉绳的电机做功）。<b>端点：</b><span class="tex">\(u=0\)</span> 时回到 <span class="tex">\(\frac12ml_0^2\dot\theta^2\)</span>。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>取球面摆的坐标 <span class="tex">\(q^1=\theta\)</span>、<span class="tex">\(q^2=\theta+\varphi\)</span>，自由度仍是 2 吗？雅可比秩是多少？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>自由度仍是 2，但这组坐标在 <span class="tex">\(\theta=0\)</span> 附近不独立吗？</b>先算雅可比。由 <span class="tex">\(\mathbf r=l(\sin\theta\cos\varphi,\sin\theta\sin\varphi,-\cos\theta)\)</span>，<span class="tex">\(\varphi=q^2-q^1\)</span>，</p>
+<p><span class="tex">\(\partial\mathbf r/\partial q^1=\partial\mathbf r/\partial\theta-\partial\mathbf r/\partial\varphi\)</span>，<span class="tex">\(\partial\mathbf r/\partial q^2=\partial\mathbf r/\partial\varphi\)</span>，两列一般线性无关，秩为 2。</p>
+<p><b>结论：</b>这是一组合法坐标（只要 <span class="tex">\(\theta\ne0\)</span> 处 <span class="tex">\(\partial\mathbf r/\partial\varphi\ne0\)</span>）。但它在 <span class="tex">\(\theta=0\)</span> 处与 <span class="tex">\((\theta,\varphi)\)</span> 一样退化。<b>要点：</b>“独立”是局部性质，换一组坐标不能消除球坐标的极点奇点，只能换一个地方出问题。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>广义坐标是约束面的刻度；位形空间以 <span class="tex">\(q^a\)</span> 为轴；完整约束可写成 <span class="tex">\(f(q,t)=0\)</span>；独立性要求雅可比满秩。</p>
+<p><b>核心公式：</b><span class="tex">\(\mathbf r_i=\mathbf r_i(q,t)\)</span>；<span class="tex">\(\dot{\mathbf r}_i=\sum(\partial\mathbf r_i/\partial q^a)\dot q^a+\partial\mathbf r_i/\partial t\)</span>；<span class="tex">\(\delta\mathbf r_i=\sum(\partial\mathbf r_i/\partial q^a)\delta q^a\)</span>。</p>
+<p><b>一句话直觉：</b>换坐标就是把约束面重新刻度；速度有两项，虚位移只有一项，差别在“时间冻不冻结”。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L2-01">← L2-01 为什么重述力学：约束力与自由度</a><a class="next" href="#L2-03">L2-03 拉格朗日量：为什么是 T−V →</a></nav>
+</section>

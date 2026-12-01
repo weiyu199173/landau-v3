@@ -1,0 +1,87 @@
+{
+  "id": "L2-04",
+  "title": "欧拉–拉格朗日方程的两种推导",
+  "chapter": "第 1 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol3/L2-04.html",
+  "source_anchor": "L2-04",
+  "page_anchors": [
+    "L2-04-a01",
+    "L2-04-a02",
+    "L2-04-a03"
+  ],
+  "marks": [
+    {
+      "anchor": "L2-04-a01",
+      "term_id": "term.l2-04.d-alembert-s-principle",
+      "text": "达朗贝尔原理",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-04-a02",
+      "term_id": "term.l2-04.euler-lagrange-equation",
+      "text": "欧拉–拉格朗日",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-04-a03",
+      "term_id": "term.l2-04.non-conservative-generalized-force",
+      "text": "非保守广义力",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L2-04-ex1",
+      "mode": "insert",
+      "title": "算例 3.4 · 阿特伍德机：一个广义坐标给出全部运动",
+      "source_id": "src.course-text-ed1-vol03",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>定滑轮两端挂质量 <span class=\"tex\">\\(m_1=3.0\\ \\mathrm{kg}\\)</span> 与 <span class=\"tex\">\\(m_2=1.0\\ \\mathrm{kg}\\)</span>，绳轻且不可伸长，滑轮无摩擦。取 <span class=\"tex\">\\(x\\)</span> 为 <span class=\"tex\">\\(m_1\\)</span> 向下的位移（则 <span class=\"tex\">\\(m_2\\)</span> 向上位移 <span class=\"tex\">\\(x\\)</span>）。求加速度与绳张力。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p><b>动能：</b>两质量速度大小都是 <span class=\"tex\">\\(\\dot x\\)</span>，<span class=\"tex\">\\(T=\\frac12(m_1+m_2)\\dot x^2\\)</span>。<b>势能：</b><span class=\"tex\">\\(m_1\\)</span> 下降 <span class=\"tex\">\\(x\\)</span>，势能减 <span class=\"tex\">\\(m_1gx\\)</span>；<span class=\"tex\">\\(m_2\\)</span> 上升 <span class=\"tex\">\\(x\\)</span>，势能加 <span class=\"tex\">\\(m_2gx\\)</span>；故 <span class=\"tex\">\\(V=(m_2-m_1)gx\\)</span>。</p>\n<div class=\"core tex\">\\[ L=\\frac12(m_1+m_2)\\dot x^2+(m_1-m_2)gx. \\]</div>\n<p><b>方程：</b><span class=\"tex\">\\(\\partial L/\\partial\\dot x=(m_1+m_2)\\dot x\\)</span>，<span class=\"tex\">\\(\\mathrm d/\\mathrm dt=(m_1+m_2)\\ddot x\\)</span>；<span class=\"tex\">\\(\\partial L/\\partial x=(m_1-m_2)g\\)</span>。故</p>\n<div class=\"core tex\">\\[ \\ddot x=\\frac{m_1-m_2}{m_1+m_2}g=\\frac{2.0}{4.0}\\times9.8=4.9\\ \\mathrm{m/s^2}. \\]</div>\n<p><b>张力：</b>对 <span class=\"tex\">\\(m_2\\)</span> 用牛顿方程 <span class=\"tex\">\\(T-m_2g=m_2a\\)</span>，<span class=\"tex\">\\(T=1.0(9.8+4.9)=14.7\\ \\mathrm{N}\\)</span>。<b>核对：</b>对 <span class=\"tex\">\\(m_1\\)</span>，<span class=\"tex\">\\(m_1g-T=3.0\\times9.8-14.7=14.7=3.0\\times4.9\\)</span>，两边一致。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\((m_1-m_2)g/(m_1+m_2)\\)</span> 是 m/s²；<span class=\"tex\">\\(T\\)</span> 是 N。<b>适用条件：</b>绳不可伸长、滑轮无质量无摩擦；若滑轮有转动惯量，<span class=\"tex\">\\(T\\)</span> 会多一项 <span class=\"tex\">\\(I\\ddot x/R^2\\)</span>，L2-14 处理。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>端点检查：</b><span class=\"tex\">\\(m_1=m_2\\)</span> 时 <span class=\"tex\">\\(a=0\\)</span>、<span class=\"tex\">\\(T=mg=9.8\\ \\mathrm{N}\\)</span>，平衡；<span class=\"tex\">\\(m_2\\to0\\)</span> 时 <span class=\"tex\">\\(a\\to g\\)</span>、<span class=\"tex\">\\(T\\to0\\)</span>，轻的一端自由落体，绳松弛。<b>注意：</b>这里张力没出现在 <span class=\"tex\">\\(L\\)</span> 里，却能从牛顿方程反推出来；L2-11 会用乘子法系统求约束力。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "加速度",
+          "expr": "(3.0-1.0)/(3.0+1.0)*9.8",
+          "value": 4.9,
+          "tol": 1e-12
+        },
+        {
+          "label": "张力",
+          "expr": "1.0*(9.8+4.9)",
+          "value": 14.7,
+          "tol": 1e-9
+        },
+        {
+          "label": "m1 侧核对",
+          "expr": "3.0*9.8-1.0*(9.8+4.9)",
+          "value": 14.7,
+          "tol": 1e-9
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

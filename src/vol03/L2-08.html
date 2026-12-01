@@ -1,0 +1,142 @@
+<section class="lesson"><a class="anch" id="L2-08"></a>
+<header class="lesson-head">
+  <div class="no">第 8 课 · L2-08</div>
+  <h2><span class="pdf-anchor">PDFL2-08</span>从作用量原理推出欧拉–拉格朗日方程</h2>
+  <div class="lm"><span>章 2 · 最小作用量与对称性</span><span>建议 <b>3</b> 学时</span><span>前置：<b>L2-07 驻值原理、L2-04 欧拉–拉格朗日方程、L1-24 分部积分</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>L2-07 说真实路径使 <span class="tex">\(\delta S=0\)</span>，L2-04 从牛顿那边得到欧拉–拉格朗日方程。两条路必须给出同一组方程，否则力学就有两套互相矛盾的规则。本课从 <span class="tex">\(\delta S=0\)</span> 直接推出方程，并逐项说明每一步用了什么条件。</p>
+<p><b>第一个问题：</b>分部积分后，边界项为什么正好为零？如果端点不固定，会多出什么条件？<b>第二个问题：</b>“对任意 <span class="tex">\(\delta q\)</span> 积分都为零，所以被积函数为零”这句话，需要什么数学前提？<b>第三个问题：</b>如果有多个广义坐标，变分能不能只动其中一个？</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="分部积分" data-en="Integration by Parts">
+<summary>分部积分 <span class="en">Integration by Parts</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把“一个函数求导、另一个函数不动”的积分，换成“反过来”的积分，再加一个边界项。目的是把导数从 <span class="tex">\(\delta q\)</span> 身上移到 <span class="tex">\(\partial L/\partial\dot q\)</span> 身上。</p>
+<p><b>严谨定义：</b><span class="tex">\(\int u\,\mathrm dv=uv-\int v\,\mathrm du\)</span>；在变分法里取 <span class="tex">\(u=\partial L/\partial\dot q\)</span>、<span class="tex">\(\mathrm dv=\mathrm d(\delta q)\)</span>。</p>
+<p><b>常见误解：</b>忘记边界项。边界项不是“小量”，它是一阶变分的一部分；端点固定时才为零。</p>
+<p class="tdef">一句话定义：把导数在乘积中搬家的恒等变换。</p>
+</div>
+</details>
+
+<details class="term" data-term="变分法基本引理" data-en="Fundamental Lemma of Calculus of Variations">
+<summary>变分法基本引理 <span class="en">Fundamental Lemma</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>如果对所有“只在中间鼓一下、两端为零”的变分，积分都为零，那么被积函数必须处处为零。</p>
+<p><b>严谨定义：</b>若 <span class="tex">\(f(t)\)</span> 连续，且对一切紧支撑光滑 <span class="tex">\(\eta(t)\)</span> 有 <span class="tex">\(\int f\eta\,\mathrm dt=0\)</span>，则 <span class="tex">\(f\equiv0\)</span>。</p>
+<p><b>常见误解：</b>以为“积分整体为零”就能推出每点为零。必须是“对任意变分都为零”；只对一条变分为零，什么也推不出。</p>
+<p class="tdef">一句话定义：任意变分下积分为零 ⇒ 被积函数为零。</p>
+</div>
+</details>
+
+<details class="term" data-term="自然边界条件" data-en="Natural Boundary Condition">
+<summary>自然边界条件 <span class="en">Natural Boundary Condition</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>端点不固定时，作用量驻值自动要求端点处的广义动量满足某个条件；这不是事先指定的，是变分“自然”给出的。</p>
+<p><b>严谨定义：</b>若 <span class="tex">\(\delta q(t_1)\)</span>、<span class="tex">\(\delta q(t_2)\)</span> 自由，则边界项为零要求 <span class="tex">\(\partial L/\partial\dot q=0\)</span> 在端点成立。</p>
+<p><b>常见误解：</b>以为所有问题都必须固定端点。固定端点是标准做法；自由端点会给出自然边界条件，二者不能混。</p>
+<p class="tdef">一句话定义：自由端点自动产生的动量边界条件。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：从一阶变分出发。</b>
+<p>由 L2-06 的式 (3.2.9)：</p>
+<div class="core eq tex" id="eq-3-2-9" data-eq="DELS2" data-cond="L(q,q̇,t) 光滑、δq 端点固定">\[ \delta S=\int_{t_1}^{t_2}\left(\frac{\partial L}{\partial q^a}\delta q^a+\frac{\partial L}{\partial\dot q^a}\delta\dot q^a\right)\mathrm dt. \]<span class="eqno">(3.2.9)</span></div>
+<p>这里对 <span class="tex">\(a\)</span> 求和。用 <span class="tex">\(\delta\dot q^a=\mathrm d(\delta q^a)/\mathrm dt\)</span>（式 3.2.4），第二项变成</p>
+<div class="core tex">\[ \int_{t_1}^{t_2}\frac{\partial L}{\partial\dot q^a}\frac{\mathrm d(\delta q^a)}{\mathrm dt}\,\mathrm dt. \]</div>
+<p><b>为什么可以逐坐标处理：</b>变分 <span class="tex">\(\delta q^a\)</span> 是独立的；动 <span class="tex">\(\delta q^1\)</span> 时其他 <span class="tex">\(\delta q^b=0\)</span> 是允许的（L2-02 的雅可比满秩保证）。所以可以对每个 <span class="tex">\(a\)</span> 单独令系数为零。</p>
+</div>
+
+<div class="step"><b>第二步：分部积分，边界项消失。</b>
+<p>对每一项用 <span class="tex">\((uv)'=u'v+uv'\)</span>：</p>
+<div class="core eq tex" id="eq-3-2-10" data-eq="BYPARTS" data-cond="δq 可微、∂L/∂q̇ 可微">\[ \int_{t_1}^{t_2}\frac{\partial L}{\partial\dot q^a}\frac{\mathrm d(\delta q^a)}{\mathrm dt}\,\mathrm dt =\left[\frac{\partial L}{\partial\dot q^a}\delta q^a\right]_{t_1}^{t_2}-\int_{t_1}^{t_2}\frac{\mathrm d}{\mathrm dt}\left(\frac{\partial L}{\partial\dot q^a}\right)\delta q^a\,\mathrm dt. \]<span class="eqno">(3.2.10)</span></div>
+<p>端点固定 <span class="tex">\(\delta q^a(t_1)=\delta q^a(t_2)=0\)</span>，边界项为零。于是</p>
+<div class="core eq tex" id="eq-3-2-11" data-eq="DELSBOUND" data-cond="端点固定">\[ \delta S=\int_{t_1}^{t_2}\sum_a\left[\frac{\partial L}{\partial q^a}-\frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}\right]\delta q^a\,\mathrm dt. \]<span class="eqno">(3.2.11)</span></div>
+</div>
+
+<div class="step"><b>第三步：基本引理，把积分方程变成逐点方程。</b>
+<p>式 (3.2.11) 说：对一切允许的 <span class="tex">\(\delta q^a\)</span>，积分都为零。取一条只在某点附近鼓起的 <span class="tex">\(\delta q^a\)</span>（例如 <span class="tex">\(\eta_\epsilon(t)\)</span> 在 <span class="tex">\(|t-t_0|\lt \epsilon\)</span> 内为正、外面为零），若方括号在 <span class="tex">\(t_0\)</span> 处不为零，积分在小邻域内就近似为“方括号值 × 正常数”，不可能为零。故方括号处处为零：</p>
+<div class="core eq tex" id="eq-3-2-12" data-eq="LEMMA" data-cond="方括号连续、变分任意">\[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}-\frac{\partial L}{\partial q^a}=0,\qquad a=1,\dots,n. \]<span class="eqno">(3.2.12)</span></div>
+<p><b>为什么这一步合法：</b>基本引理要求方括号连续。若 <span class="tex">\(L\)</span> 分段光滑，方括号可能在折点跳变；此时方程在每段内部成立，折点处另加“角条件”（Weierstrass–Erdmann 条件），本卷不展开。</p>
+</div>
+
+<div class="step"><b>第四步：端点不固定时会怎样。</b>
+<p>若 <span class="tex">\(\delta q(t_1)\)</span>、<span class="tex">\(\delta q(t_2)\)</span> 自由，边界项不能丢。驻值要求</p>
+<div class="core eq tex" id="eq-3-2-13" data-eq="v3-NATBC" data-cond="端点坐标自由">\[ \left.\frac{\partial L}{\partial\dot q^a}\right|_{t_1}=0,\qquad \left.\frac{\partial L}{\partial\dot q^a}\right|_{t_2}=0. \]<span class="eqno">(3.2.13)</span></div>
+<p>这就是<b>自然边界条件</b>：端点处的广义动量为零。它常见于“自由端点的弹性杆”“固定总时间的路径”等问题。物理上，端点自由意味着端点可以随便选，系统会自动选到“端点不受力”的位形。</p>
+<p><b>对照：</b>固定端点是“强条件”，人为指定；自然边界条件是“弱条件”，由变分推出。两者不能同时强加，否则会过度约束。</p>
+</div>
+
+<div class="step"><b>第五步：与牛顿推导对照。</b>
+<p>L2-04 从 <span class="tex">\(\sum(\mathbf F_i-m_i\ddot{\mathbf r}_i)\cdot\delta\mathbf r_i=0\)</span> 得到同一组方程；本课从 <span class="tex">\(\delta\int L\,\mathrm dt=0\)</span> 得到它。两条路的共同前提是“<span class="tex">\(L=T-V\)</span>、约束理想”；不同点是：</p>
+<ul>
+<li><b>牛顿路：</b>以“力”为出发点，适合有明确主动力的系统；约束力必须先被理想性删掉。</li>
+<li><b>作用量路：</b>以“<span class="tex">\(L\)</span>”为出发点，不谈判力；适合场论、速度依赖势、对称性分析。</li>
+</ul>
+<p>两者在标准力学范围内完全等价。L2-09 起，作用量路的优势会显现：只要 <span class="tex">\(L\)</span> 有某种对称性，就有一个守恒量，不需要逐条写牛顿方程。</p>
+<p><b>本课留下的问题：</b>如果 <span class="tex">\(L\)</span> 不显含时间，会多出什么守恒量？如果 <span class="tex">\(L\)</span> 不显含某个坐标，又会怎样？下一课开始诺特定理。</p>
+</div>
+
+<div class="key">从 <span class="tex">\(\delta S=0\)</span> 出发，分部积分把 <span class="tex">\(\delta\dot q\)</span> 的导数移走，端点固定使边界项为零，基本引理给出 <span class="tex">\(\mathrm d/\mathrm dt(\partial L/\partial\dot q^a)-\partial L/\partial q^a=0\)</span>。端点自由时改为自然边界条件 <span class="tex">\(\partial L/\partial\dot q=0\)</span>。这与 L2-04 的牛顿推导等价。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 3.8 · 端点固定的谐振子路径与作用量</div>
+<p><span class="tex">\(L=\frac12(\dot q^2-q^2)\)</span>，<span class="tex">\(q(0)=0\)</span>、<span class="tex">\(q(\pi/2)=1\)</span>。求真实路径与作用量。</p>
+<p><b>方程：</b><span class="tex">\(\ddot q+q=0\)</span>，通解 <span class="tex">\(q=A\cos t+B\sin t\)</span>。端点：<span class="tex">\(q(0)=A=0\)</span>；<span class="tex">\(q(\pi/2)=B=1\)</span>。故 <span class="tex">\(q=\sin t\)</span>。</p>
+<p><b>作用量：</b><span class="tex">\(\dot q=\cos t\)</span>，</p>
+<div class="core tex">\[ S=\frac12\int_0^{\pi/2}(\cos^2t-\sin^2t)\,\mathrm dt=\frac12\int_0^{\pi/2}\cos2t\,\mathrm dt=\frac12\left[\frac12\sin2t\right]_0^{\pi/2}=0. \]</div>
+<p><b>核对：</b><span class="tex">\(S=0\)</span> 不是算错：动能与势能在四分之一周期内积分相等，正负抵消。这也说明作用量不是“累积能量”，不能拿它当正量。E-L 验证：<span class="tex">\(\partial L/\partial\dot q=\dot q\)</span>，<span class="tex">\(\mathrm d/\mathrm dt=\ddot q=-\sin t\)</span>；<span class="tex">\(\partial L/\partial q=-q=-\sin t\)</span>，两边相等。</p>
+<p><b>端点检查：</b><span class="tex">\(t=0\)</span> 时 <span class="tex">\(q=0\)</span>、<span class="tex">\(\dot q=1\)</span>；<span class="tex">\(t=\pi/2\)</span> 时 <span class="tex">\(q=1\)</span>、<span class="tex">\(\dot q=0\)</span>。动量在右端点为零，恰好也是自然边界条件的值；这不是巧合，<span class="tex">\(q(\pi/2)=1\)</span> 固定时强条件与自然条件兼容。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(\dot q^2\)</span> 与 <span class="tex">\(q^2\)</span> 同量纲（此处 <span class="tex">\(q\)</span> 无量纲），<span class="tex">\(L\)</span> 无量纲；若 <span class="tex">\(q\)</span> 是长度，<span class="tex">\(L\)</span> 需乘 <span class="tex">\(m\omega^2\)</span> 才有 J 的量纲。<b>适用条件：</b>端点固定、<span class="tex">\(L\)</span> 不显含时间；若 <span class="tex">\(L\)</span> 显含时间，方程形式不变，但作用量不再有简单守恒解释。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>分部积分符号错。</b>表现：写成 <span class="tex">\(+\int(\mathrm d/\mathrm dt\,\partial L/\partial\dot q)\delta q\)</span>。纠正：<span class="tex">\(\int p\,\delta\dot q=[p\delta q]-\int\dot p\,\delta q\)</span>，负号必须保留。</li>
+<li><b>忘记边界项。</b>表现：不讨论 <span class="tex">\([p\delta q]\)</span> 就直接令系数为零。纠正：端点固定才为零；自由端点给自然边界条件。</li>
+<li><b>把 <span class="tex">\(\delta q\)</span> 和 <span class="tex">\(\delta\dot q\)</span> 当两个独立变分。</b>表现：分别令 <span class="tex">\(\partial L/\partial q=0\)</span>、<span class="tex">\(\partial L/\partial\dot q=0\)</span>。纠正：它们通过 <span class="tex">\(\delta\dot q=\mathrm d(\delta q)/\mathrm dt\)</span> 联系，必须分部积分。</li>
+<li><b>对多坐标只动一个却忘记求和。</b>表现：只写 <span class="tex">\(a=1\)</span> 的方程。纠正：每个 <span class="tex">\(a\)</span> 独立，必须逐个写出。</li>
+<li><b>在折点处直接套方程。</b>表现：路径有尖角仍用 E-L。纠正：折点处需角条件；本卷假设路径分段光滑且不讨论折点。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>从 <span class="tex">\(\delta S=0\)</span> 推出自由粒子 <span class="tex">\(L=\frac12m\dot x^2\)</span> 的方程。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><span class="tex">\(\partial L/\partial x=0\)</span>，<span class="tex">\(\partial L/\partial\dot x=m\dot x\)</span>，故 <span class="tex">\(\mathrm d(m\dot x)/\mathrm dt=0\)</span>，<span class="tex">\(m\ddot x=0\)</span>。</p>
+<p><b>核对：</b>自由粒子匀速直线运动；<span class="tex">\(x\)</span> 是循环坐标，动量守恒，L2-10 会把这个结论一般化。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>若上题中右端点 <span class="tex">\(x(t_2)\)</span> 自由，求自然边界条件，并解释它的物理意义。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p>边界项 <span class="tex">\([m\dot x\,\delta x]\)</span> 在 <span class="tex">\(t_2\)</span> 处不为零，驻值要求 <span class="tex">\(m\dot x(t_2)=0\)</span>，即右端点速度为零。</p>
+<p><b>物理意义：</b>端点位置可自由选择时，作用量会自动选“端点动量为零”的路径。对自由粒子，这意味着它在终点停下；若要求它继续运动，就必须把终点位置固定住。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>取 <span class="tex">\(L=\dot q\)</span>（只含速度，不含坐标）。E-L 给出什么？作用量 <span class="tex">\(S\)</span> 只依赖端点，这说明什么？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><span class="tex">\(\partial L/\partial q=0\)</span>，<span class="tex">\(\partial L/\partial\dot q=1\)</span>，<span class="tex">\(\mathrm d(1)/\mathrm dt=0\)</span>，方程恒成立——任何路径都是“驻值路径”。</p>
+<p><span class="tex">\(S=\int\dot q\,\mathrm dt=q(t_2)-q(t_1)\)</span>，只依赖端点，与路径形状无关。这正是“<span class="tex">\(L\)</span> 是总时间导数”的退化情形：<span class="tex">\(L=\mathrm d(q)/\mathrm dt\)</span>，属于规范自由度，不携带动力学。</p>
+<p><b>要点：</b>并非所有 <span class="tex">\(L\)</span> 都给出唯一运动；<span class="tex">\(L\)</span> 线性于 <span class="tex">\(\dot q\)</span> 时，勒让德变换不可逆（L2-15），哈密顿方法也会退化。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>分部积分把导数从 <span class="tex">\(\delta q\)</span> 移到 <span class="tex">\(\partial L/\partial\dot q\)</span>；基本引理把积分方程变成逐点方程；自然边界条件是自由端点给出的 <span class="tex">\(\partial L/\partial\dot q=0\)</span>。</p>
+<p><b>核心公式：</b><span class="tex">\(\delta S=\int\sum_a[\partial L/\partial q^a-\mathrm d/\mathrm dt(\partial L/\partial\dot q^a)]\delta q^a\,\mathrm dt\)</span>；<span class="tex">\(\mathrm d/\mathrm dt(\partial L/\partial\dot q^a)-\partial L/\partial q^a=0\)</span>。</p>
+<p><b>一句话直觉：</b>让作用量“不动”的路径，正好满足欧拉–拉格朗日方程；边界项是端点有没有被固定的记账。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L2-07">← L2-07 最小作用量原理：路径的驻值</a><a class="next" href="#L2-09">L2-09 诺特定理（一）：时间平移与能量 →</a></nav>
+</section>

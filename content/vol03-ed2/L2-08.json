@@ -1,0 +1,87 @@
+{
+  "id": "L2-08",
+  "title": "从作用量原理推出欧拉–拉格朗日方程",
+  "chapter": "第 2 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol3/L2-08.html",
+  "source_anchor": "L2-08",
+  "page_anchors": [
+    "L2-08-a01",
+    "L2-08-a02",
+    "L2-08-a03"
+  ],
+  "marks": [
+    {
+      "anchor": "L2-08-a01",
+      "term_id": "term.l2-08.fundamental-lemma-of-calculus-of-variations",
+      "text": "变分法基本引理",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-08-a02",
+      "term_id": "term.l2-08.natural-boundary-condition",
+      "text": "自然边界条件",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-08-a03",
+      "term_id": "term.l2-08.integration-by-parts",
+      "text": "分部积分",
+      "nth": 1
+    }
+  ],
+  "examples": [
+    {
+      "id": "L2-08-ex1",
+      "mode": "insert",
+      "title": "算例 3.8 · 端点固定的谐振子路径与作用量",
+      "source_id": "src.course-text-ed1-vol03",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p><span class=\"tex\">\\(L=\\frac12(\\dot q^2-q^2)\\)</span>，<span class=\"tex\">\\(q(0)=0\\)</span>、<span class=\"tex\">\\(q(\\pi/2)=1\\)</span>。求真实路径与作用量。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p><b>方程：</b><span class=\"tex\">\\(\\ddot q+q=0\\)</span>，通解 <span class=\"tex\">\\(q=A\\cos t+B\\sin t\\)</span>。端点：<span class=\"tex\">\\(q(0)=A=0\\)</span>；<span class=\"tex\">\\(q(\\pi/2)=B=1\\)</span>。故 <span class=\"tex\">\\(q=\\sin t\\)</span>。</p>\n<p><b>作用量：</b><span class=\"tex\">\\(\\dot q=\\cos t\\)</span>，</p>\n<div class=\"core tex\">\\[ S=\\frac12\\int_0^{\\pi/2}(\\cos^2t-\\sin^2t)\\,\\mathrm dt=\\frac12\\int_0^{\\pi/2}\\cos2t\\,\\mathrm dt=\\frac12\\left[\\frac12\\sin2t\\right]_0^{\\pi/2}=0. \\]</div>\n<p><b>端点检查：</b><span class=\"tex\">\\(t=0\\)</span> 时 <span class=\"tex\">\\(q=0\\)</span>、<span class=\"tex\">\\(\\dot q=1\\)</span>；<span class=\"tex\">\\(t=\\pi/2\\)</span> 时 <span class=\"tex\">\\(q=1\\)</span>、<span class=\"tex\">\\(\\dot q=0\\)</span>。动量在右端点为零，恰好也是自然边界条件的值；这不是巧合，<span class=\"tex\">\\(q(\\pi/2)=1\\)</span> 固定时强条件与自然条件兼容。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\(\\dot q^2\\)</span> 与 <span class=\"tex\">\\(q^2\\)</span> 同量纲（此处 <span class=\"tex\">\\(q\\)</span> 无量纲），<span class=\"tex\">\\(L\\)</span> 无量纲；若 <span class=\"tex\">\\(q\\)</span> 是长度，<span class=\"tex\">\\(L\\)</span> 需乘 <span class=\"tex\">\\(m\\omega^2\\)</span> 才有 J 的量纲。<b>适用条件：</b>端点固定、<span class=\"tex\">\\(L\\)</span> 不显含时间；若 <span class=\"tex\">\\(L\\)</span> 显含时间，方程形式不变，但作用量不再有简单守恒解释。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>核对：</b><span class=\"tex\">\\(S=0\\)</span> 不是算错：动能与势能在四分之一周期内积分相等，正负抵消。这也说明作用量不是“累积能量”，不能拿它当正量。E-L 验证：<span class=\"tex\">\\(\\partial L/\\partial\\dot q=\\dot q\\)</span>，<span class=\"tex\">\\(\\mathrm d/\\mathrm dt=\\ddot q=-\\sin t\\)</span>；<span class=\"tex\">\\(\\partial L/\\partial q=-q=-\\sin t\\)</span>，两边相等。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "作用量 S",
+          "expr": "0.5*(Math.sin(Math.PI)/2-0)",
+          "value": 0,
+          "tol": 1e-12
+        },
+        {
+          "label": "右端点速度",
+          "expr": "Math.cos(Math.PI/2)",
+          "value": 0,
+          "tol": 1e-12
+        },
+        {
+          "label": "右端点位置",
+          "expr": "Math.sin(Math.PI/2)",
+          "value": 1,
+          "tol": 1e-12
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

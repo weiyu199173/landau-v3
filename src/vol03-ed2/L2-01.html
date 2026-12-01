@@ -1,0 +1,185 @@
+<section class="lesson"><a class="anch" id="L2-01"></a>
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 1 章 · L2-01</span></div>
+  <h1>为什么重述力学：约束力与自由度</h1>
+  <p class="standfirst">一根绳吊着摆球，绳长固定。你知道重力，也知道绳的方向，可绳里的张力是多大？它不在题目给定的条件里，它由“摆球不离开圆周”这件事反推出来。经典力学要重写，第一件事就是把这类“反推出来的力”从方程里请出去。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L0-24 牛顿三定律、L1-23 至 L1-26 微分方程</span>
+    <span>这一节解决：约束力 · 虚位移 · 理想约束 · 自由度计数</span>
+  </div>
+</header>
+
+<p class="lede">单摆：摆球质量 <span class="tex">\(m\)</span>，绳长 <span class="tex">\(l\)</span>，坐标 <span class="tex">\((x,y)\)</span>，取 <span class="tex">\(y\)</span> 向上。约束写成 <span class="tex">\(x^2+y^2=l^2\)</span>。受力只有两样，重力 <span class="tex">\((0,-mg)\)</span> 与绳张力 <span class="tex">\(T\)</span>，方向沿绳指向悬点 <span class="tex">\(-(x,y)/l\)</span>。牛顿方程排出来是</p>
+
+<div class="eq">
+  <span class="tex">\[ m\ddot x=-\frac{T}{l}x,\qquad m\ddot y=-mg-\frac{T}{l}y. \]</span>
+</div>
+
+<p>两个方程，未知量却是 <span class="tex">\(x,y,T\)</span> 三个。再加上约束，三个方程、三个未知量，账面上刚够。可真正动笔就会发现：<span class="tex">\(T\)</span> 的表达式里带着 <span class="tex">\(\dot x^2+\dot y^2\)</span>，每走一步都要先把它算出来再代回去；换个系统，比如双摆，切向方向随两个角一起变，这套“先解张力、再投影”的手艺几乎要重做一遍。</p>
+
+<p>麻烦不在数学，在问法。牛顿方程要求你逐个质点列出所有力，包括那些由约束临时决定的力。分析力学换了一个问法：<b>这个系统到底有几个能独立变的数？</b>把答案找出来，约束力根本不必出场。</p>
+
+<figure class="lab" id="fig-pend">
+  <div class="lab-head"><span class="fig-no">图 1-01</span><h3>张力不写进方程，也能算出来</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="单摆的切向加速度与绳张力随摆角变化"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-th">摆角 <span class="tex">\(\theta\)</span> <output id="o-th">30</output> °</label><input id="s-th" type="range" min="-75" max="75" step="1" value="30" data-dp="0"></div>
+    <div class="ctrl"><label for="s-th0">释放角 <span class="tex">\(\theta_0\)</span> <output id="o-th0">60</output> °</label><input id="s-th0" type="range" min="20" max="110" step="1" value="60" data-dp="0"></div>
+    <div class="readout" id="pend-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青点是摆球，朱红箭头是重力沿切向的分量，金色虚线是圆周轨道。切向加速度只由 <span class="tex">\(g\sin\theta\)</span> 决定，与张力无关；张力则要由径向的向心需求反推。把释放角拖过 <span class="tex">\(90^\circ\)</span>，看张力读数什么时候变成负数——那不是“绳在推”，是绳已经松了，约束失效。</p></figcaption>
+</figure>
+
+<h2>张力是结果，不是原因</h2>
+
+<p>把牛顿方程投影到圆周的切向，张力当场消失。切向单位矢量取 <span class="tex">\(\boldsymbol\tau=(-y,x)/l\)</span>，绳方向是 <span class="tex">\((x,y)/l\)</span>，两者点积为零。重力在切向的分量是 <span class="tex">\(-mg\,x/l\)</span>。令 <span class="tex">\(x=l\sin\theta\)</span>、<span class="tex">\(y=-l\cos\theta\)</span>（<span class="tex">\(\theta\)</span> 为绳与竖直向下的夹角），就得到</p>
+
+<div class="eq">
+  <span class="tex">\[ ml\ddot\theta=-mg\sin\theta\quad\Longrightarrow\quad \ddot\theta=-\frac{g}{l}\sin\theta. \]</span>
+</div>
+
+<p>这个方程里没有 <span class="tex">\(T\)</span>。它不是“解出 <span class="tex">\(T\)</span> 再消掉”的结果，而是一开始就选了一个 <span class="tex">\(T\)</span> 没有分量的方向。约束力垂直于允许的运动方向，所以它在切向的账本上记零。</p>
+
+<p>张力并没有消失，只是被挪到了另一个方向。径向的牛顿方程是</p>
+
+<div class="eq">
+  <span class="tex">\[ T-mg\cos\theta=m\frac{v^2}{l}. \]</span>
+</div>
+
+<p>若摆球从 <span class="tex">\(\theta_0\)</span> 静止释放，能量给 <span class="tex">\(v^2=2gl(\cos\theta-\cos\theta_0)\)</span>，代入得</p>
+
+<div class="eq">
+  <span class="tex">\[ T=mg\,(3\cos\theta-2\cos\theta_0). \]</span>
+</div>
+
+<p>用它核对两个特殊位置。<span class="tex">\(\theta=\theta_0\)</span> 时 <span class="tex">\(T=mg\cos\theta_0\)</span>，摆球刚释放、速度为零，只剩重力沿绳的分量；<span class="tex">\(\theta=0\)</span> 时 <span class="tex">\(T=mg(3-2\cos\theta_0)\)</span>，取 <span class="tex">\(\theta_0=60^\circ\)</span> 得 <span class="tex">\(T=2mg\)</span>，最低点张力是体重的两倍。这两个数都不是题目给的，是“保持圆周”这个条件逼出来的。</p>
+
+<p>所以张力是约束的产物。它的大小随运动状态变，方向由约束面定；把它当成一个预先知道的力，等于把结果塞进了条件。</p>
+
+<div class="note">
+  <p><b>一个容易被忽略的边界。</b>绳只能拉、不能推，<span class="tex">\(T\ge0\)</span>。取 <span class="tex">\(\theta_0=110^\circ\)</span>，在 <span class="tex">\(\theta=0\)</span> 处 <span class="tex">\(T=mg(3-2\cos110^\circ)\approx3.68mg\)</span>，看着没事；但在 <span class="tex">\(\theta=90^\circ\)</span> 附近 <span class="tex">\(T=mg(0-2\cos110^\circ)\approx0.68mg\)</span>，仍为正。真正会松绳的是“从水平以上释放、还没到最低点”的过程：只要某处算出 <span class="tex">\(T&lt;0\)</span>，绳就松了，圆周约束失效，之后的运动是抛体，不再服从单摆方程。</p>
+</div>
+
+<h2>把约束力整体删掉：虚功这一招</h2>
+
+<p>单摆的切向是肉眼可见的。双摆的切向、刚体滚动的瞬时转轴、珠子在旋转圆环上的切向，就没那么好指了。需要一条不靠几何灵感的规则。</p>
+
+<p>在某一时刻把系统从一个满足约束的位形，挪到一个邻近的、仍满足约束的位形，所产生的小位移叫<b>虚位移</b> <span class="tex">\(\delta\mathbf r_i\)</span>。它冻结时间，只动坐标；与真实位移 <span class="tex">\(\mathrm d\mathbf r_i=\mathbf v_i\,\mathrm dt\)</span> 是两回事。理想约束（无摩擦）的约束力 <span class="tex">\(\mathbf N_i\)</span> 垂直于约束面，于是</p>
+
+<div class="eq">
+  <span class="tex">\[ \mathbf N_i\cdot\delta\mathbf r_i=0,\qquad \sum_i\mathbf N_i\cdot\delta\mathbf r_i=0. \]</span>
+</div>
+
+<p>这句话常被误读成“约束力为零”。恰恰相反：斜面支持力可以很大，绳张力可以是体重的几倍，它们只是在允许的虚位移上不做功。正因为整体为零，写虚功方程时可以把约束力整项划掉，剩下的只有主动力与惯性项。L2-04 会沿这条路推出欧拉–拉格朗日方程。</p>
+
+<figure class="lab" id="fig-vwork">
+  <div class="lab-head"><span class="fig-no">图 1-02</span><h3>约束力与虚位移，什么时候点积为零</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="单摆的约束力与虚位移方向，以及有摩擦时虚功不为零"></svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="约束类型">
+      <button type="button" id="q-ideal" aria-pressed="true">理想约束</button>
+      <button type="button" id="q-fric" aria-pressed="false">有摩擦 μ=0.3</button>
+    </div>
+    <div class="ctrl"><label for="s-th2">摆角 <span class="tex">\(\theta\)</span> <output id="o-th2">35</output> °</label><input id="s-th2" type="range" min="5" max="80" step="1" value="35" data-dp="0"></div>
+    <div class="readout" id="vw-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>金色箭头是虚位移 <span class="tex">\(\delta\mathbf r\)</span>，沿圆周切向；青色箭头是约束力 <span class="tex">\(\mathbf N\)</span>，沿绳。理想情形下两者恒垂直，点积读数为 <span class="tex">\(0\)</span>。切到有摩擦，摩擦力沿切向，与虚位移平行，虚功不为零，这块能量不能再从方程里划掉——理想约束这一条前提，正是在这里失效的。</p></figcaption>
+</figure>
+
+<h2>自由度不是猜出来的，是数出来的</h2>
+
+<p>有 <span class="tex">\(N\)</span> 个质点，就有 <span class="tex">\(3N\)</span> 个笛卡尔坐标。每加一条<b>独立</b>的完整约束，位形空间降一维，所以</p>
+
+<div class="eq">
+  <span class="tex">\[ n=3N-k, \]</span>
+</div>
+
+<p>其中 <span class="tex">\(k\)</span> 只数独立约束。三维里一张曲面是二维（<span class="tex">\(3-1=2\)</span>），两张独立曲面交成一条曲线是一维（<span class="tex">\(3-2=1\)</span>）；两张曲面若相切或重合，第二条不再削维，不能算进 <span class="tex">\(k\)</span>。</p>
+
+<p>拿几个系统过一遍。平面单摆：两个坐标，绳长一条约束，<span class="tex">\(n=2-1=1\)</span>。空间单摆：三个坐标，同样只有绳长一条约束，<span class="tex">\(n=3-1=2\)</span>——球面是二维的，要两个角才能定位。想再砍到一维，得额外规定它只沿球面上的某条曲线走。</p>
+
+<p>这种“直觉上觉得是一维、实际是二维”的差错，靠 <span class="tex">\(3N-k\)</span> 逐项对账最稳。先把约束逐条写出来，再数它们是否独立，最后才做减法。</p>
+
+<figure class="lab" id="fig-dof">
+  <div class="lab-head"><span class="fig-no">图 1-03</span><h3>自由度账本：坐标数减去独立约束数</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="不同系统的坐标格与约束扣除，读出自由度"></svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="选择系统">
+      <button type="button" id="sys1" aria-pressed="true">平面单摆</button>
+      <button type="button" id="sys2" aria-pressed="false">空间单摆</button>
+      <button type="button" id="sys3" aria-pressed="false">平面双摆</button>
+      <button type="button" id="sys4" aria-pressed="false">空间双摆</button>
+      <button type="button" id="sys5" aria-pressed="false">螺旋线珠子</button>
+      <button type="button" id="sys6" aria-pressed="false">冗余约束</button>
+    </div>
+    <div class="readout" id="dof-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>每一格是一个坐标，被划掉的格子是一条独立约束，剩下的格数就是自由度。切到“冗余约束”：两条方程其实等价，只能划掉一格，另一格标金却不算数——这就是把 <span class="tex">\(k\)</span> 数大了的典型后果。空间刚体不在这本账上：它由连续多质点加内约束削到 6 维，要用另一套数法。</p></figcaption>
+</figure>
+
+<h2>一个带数的斜面</h2>
+
+<p>质量 <span class="tex">\(m=2.0\ \mathrm{kg}\)</span> 的滑块放在倾角 <span class="tex">\(\alpha=30^\circ\)</span> 的光滑斜面上，<span class="tex">\(g=9.8\ \mathrm{m/s^2}\)</span>。先沿斜面投影，支持力没有分量：</p>
+
+<div class="eq">
+  <span class="tex">\[ a=g\sin\alpha=9.8\times0.5=4.9\ \mathrm{m/s^2}. \]</span>
+</div>
+
+<p>再沿法向列平衡。法向没有加速度，所以 <span class="tex">\(N-mg\cos\alpha=0\)</span>：</p>
+
+<div class="eq">
+  <span class="tex">\[ N=mg\cos\alpha=2.0\times9.8\times0.8660=16.97\ \mathrm{N}. \]</span>
+</div>
+
+<p>端点检查：<span class="tex">\(\alpha=0^\circ\)</span> 时 <span class="tex">\(a=0\)</span>、<span class="tex">\(N=19.6\ \mathrm{N}=mg\)</span>，水平面上支持力正好托住重力；<span class="tex">\(\alpha=90^\circ\)</span> 时 <span class="tex">\(a=9.8\ \mathrm{m/s^2}\)</span>、<span class="tex">\(N=0\)</span>，竖直自由落体，支持力消失。两个端点都对，说明 <span class="tex">\(\sin\)</span> 与 <span class="tex">\(\cos\)</span> 没有放反。</p>
+
+<p>若斜面有摩擦，<span class="tex">\(a=g(\sin\alpha-\mu\cos\alpha)\)</span>。摩擦项之所以冒出来，是因为摩擦力沿切向，<span class="tex">\(\mathbf f\cdot\delta\mathbf r\ne0\)</span>，不再是理想约束，不能指望“投影自动消去”。</p>
+
+<div class="wrong">
+  <span class="tag">把支持力默认成重力</span>
+  <p>斜面上写 <span class="tex">\(N=mg=19.6\ \mathrm{N}\)</span>。这只在 <span class="tex">\(\alpha=0^\circ\)</span> 成立。垂直斜面方向没有加速度，方程是 <span class="tex">\(N=mg\cos\alpha\)</span>；到 <span class="tex">\(\alpha=90^\circ\)</span>，<span class="tex">\(N=0\)</span>，滑块已经贴着竖直面自由下落。</p>
+  <p>另一种常见写法是“滑块受重力、支持力、下滑力三个力”。下滑力是重力沿斜面的分量，不是新的力；把它单列，等于把同一个重力算了两遍。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把约束力不做功理解成约束力为零</span>
+  <p>“支持力不做功，所以支持力等于零。”前半句在理想约束下成立，后半句是另一回事。支持力仍然平衡法向的重力分量，只是它的方向与允许的位移垂直。约束力可以很大，做的虚功仍然是零。</p>
+</div>
+
+<h2>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>平面双摆（两个质点、两根不可伸长的杆）有几个自由度？若把每个质点都限制在同一条竖直平面内，答案变不变？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>空间情形：两个质点各 3 个坐标，<span class="tex">\(3N=6\)</span>；两根杆长各给一条完整约束，<span class="tex">\(k=2\)</span>，故 <span class="tex">\(n=6-2=4\)</span>。限制在一个竖直平面内时，每个质点少一个坐标，<span class="tex">\(D=4\)</span>，仍有两条约束，<span class="tex">\(n=4-2=2\)</span>。</p>
+    <p>“平面双摆”这个名称里已经藏了一条“两个质点共面”的约束，所以答案从 4 变 2。数自由度之前，先明确系统被限制在几维空间里。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>珠子穿在光滑螺旋线 <span class="tex">\(x=a\cos\varphi,\ y=a\sin\varphi,\ z=c\varphi\)</span> 上，只能沿丝滑动。自由度是多少？用 <span class="tex">\(\varphi\)</span> 表示速度大小。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>空间曲线由一个参数 <span class="tex">\(\varphi\)</span> 确定，三个坐标被两条独立约束联系，<span class="tex">\(n=3-2=1\)</span>。</p>
+    <p>求导：<span class="tex">\(\dot x=-a\sin\varphi\,\dot\varphi\)</span>、<span class="tex">\(\dot y=a\cos\varphi\,\dot\varphi\)</span>、<span class="tex">\(\dot z=c\dot\varphi\)</span>，于是</p>
+    <p><span class="tex">\(v^2=\dot x^2+\dot y^2+\dot z^2=(a^2+c^2)\dot\varphi^2\)</span>，即 <span class="tex">\(v=\sqrt{a^2+c^2}\,|\dot\varphi|\)</span>。</p>
+    <p>核对：<span class="tex">\(c=0\)</span> 退化为半径 <span class="tex">\(a\)</span> 的圆，<span class="tex">\(v=a|\dot\varphi|\)</span>；<span class="tex">\(a=0\)</span> 退化为竖直直线，<span class="tex">\(v=c|\dot\varphi|\)</span>。两个退化情形都与直观一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>“约束力总垂直于运动方向，所以约束力永不做功。”这句话对吗？给一个反例。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>不对。理想约束力垂直于<b>允许的虚位移</b>，但真实位移不一定沿虚位移方向，含时约束下尤其如此。</p>
+    <p>反例：电梯地板以速度 <span class="tex">\(v_0\)</span> 向上运动，人站在地板上。支持力向上，人的真实位移也向上，支持力做正功 <span class="tex">\(Nv_0t\)</span>。约束（脚不穿地板）是含时的；虚位移冻结电梯位置，支持力在虚位移上不做功，在真实位移上却做功。</p>
+    <p>两个命题差一个含时约束项 <span class="tex">\(\partial\mathbf r/\partial t\)</span>。“理想约束力不做虚功”成立，“约束力永不做功”不成立。</p>
+  </div></details>
+</div>
+
+
+
+
+</section>

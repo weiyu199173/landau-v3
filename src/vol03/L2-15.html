@@ -1,0 +1,143 @@
+<section class="lesson"><a class="anch" id="L2-15"></a>
+<header class="lesson-head">
+  <div class="no">第 15 课 · L2-15</div>
+  <h2><span class="pdf-anchor">PDFL2-15</span>勒让德变换：从速度到动量</h2>
+  <div class="lm"><span>章 4 · 哈密顿力学与相空间</span><span>建议 <b>4</b> 学时</span><span>前置：<b>L2-03 拉格朗日量、L2-04 欧拉–拉格朗日方程</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>L2-04 的欧拉–拉格朗日方程是<b>二阶</b>的：给 <span class="tex">\(q(0)\)</span> 与 <span class="tex">\(\dot q(0)\)</span>，解出 <span class="tex">\(q(t)\)</span>。二阶方程不好做几何解释——状态需要“位置 + 速度”两组数。哈密顿想把它们拆成两组<b>一阶</b>方程，用 <span class="tex">\((q,p)\)</span> 当坐标。</p>
+<p><b>第一个问题：</b>速度 <span class="tex">\(\dot q\)</span> 和动量 <span class="tex">\(p\)</span> 有什么区别，为什么后者更适合当坐标？<b>第二个问题：</b>怎么把 <span class="tex">\(L(q,\dot q)\)</span> 换成 <span class="tex">\(H(q,p)\)</span>，而且不丢信息？<b>第三个问题：</b>这个换法什么时候会失败？</p>
+<p><b>本课的落点：</b>勒让德变换给出 <span class="tex">\(H=p\dot q-L\)</span>。它是可逆的（对合变换），但要求 <span class="tex">\(L\)</span> 对 <span class="tex">\(\dot q\)</span> 是凸的。下一课用它推正则方程。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="共轭动量" data-en="Canonical Momentum">
+<summary>共轭动量 <span class="en">Canonical Momentum</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>由拉格朗日量定义出来的“动量”，不一定是 <span class="tex">\(m\dot x\)</span>。</p>
+<p><b>严谨定义：</b><span class="tex">\(p_b=\dfrac{\partial L}{\partial\dot q^b}\)</span>。</p>
+<p><b>常见误解：</b>以为 <span class="tex">\(p=m\dot x\)</span> 总成立。在电磁场里 <span class="tex">\(p=m\dot x+q\mathbf A\)</span>；在相对论里 <span class="tex">\(p=\gamma m\dot x\)</span>。</p>
+<p class="tdef">一句话定义：拉格朗日量对速度的偏导。</p>
+</div>
+</details>
+
+<details class="term" data-term="勒让德变换" data-en="Legendre Transform">
+<summary>勒让德变换 <span class="en">Legendre Transform</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把“用斜率描述曲线”换成“用截距描述曲线”，信息不丢。</p>
+<p><b>严谨定义：</b>对凸函数 <span class="tex">\(f(x)\)</span>，令 <span class="tex">\(p=f'(x)\)</span>、<span class="tex">\(g(p)=px-f(x)\)</span>；则 <span class="tex">\(g'(p)=x\)</span>，且对 <span class="tex">\(g\)</span> 再做一次变换回到 <span class="tex">\(f\)</span>。</p>
+<p><b>常见误解：</b>以为任何函数都能变换。非凸函数会出现多值，<span class="tex">\(p=f'(x)\)</span> 反解不唯一。</p>
+<p class="tdef">一句话定义：凸函数的“斜率–截距”对偶。</p>
+</div>
+</details>
+
+<details class="term" data-term="哈密顿量" data-en="Hamiltonian">
+<summary>哈密顿量 <span class="en">Hamiltonian</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>用动量当坐标时的“能量函数”，但不一定等于机械能。</p>
+<p><b>严谨定义：</b><span class="tex">\(H(q,p,t)=\sum_b p_b\dot q^b-L(q,\dot q,t)\)</span>，其中 <span class="tex">\(\dot q\)</span> 用 <span class="tex">\(p=\partial L/\partial\dot q\)</span> 反解。</p>
+<p><b>常见误解：</b>以为 <span class="tex">\(H=T+V\)</span> 永远成立。含时约束或速度相关势时会差一项（L2-17 专讲）。</p>
+<p class="tdef">一句话定义：<span class="tex">\(p\dot q-L\)</span> 的勒让德变换。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：为什么用动量而不用速度。</b>
+<p>在笛卡尔坐标、普通势场里 <span class="tex">\(p=m\dot q\)</span>，两者只差一个常数，用谁都行。但在下面三种情形里，<span class="tex">\(p\)</span> 才是“对”的变量：</p>
+<p>① <b>电磁场：</b><span class="tex">\(L=\frac12m\dot{\mathbf r}^2-q\phi+q\dot{\mathbf r}\cdot\mathbf A\)</span>，<span class="tex">\(\mathbf p=m\dot{\mathbf r}+q\mathbf A\)</span>，与速度差一个矢量势。② <b>相对论：</b><span class="tex">\(p=\gamma m\dot{\mathbf r}\)</span>，速度有上限，动量没有。③ <b>约束系统：</b>约束力会改变 <span class="tex">\(m\dot q\)</span>，但正则方程只用 <span class="tex">\(p\)</span> 与 <span class="tex">\(H\)</span>。</p>
+<p><b>更根本的理由：</b>哈密顿方程要写成“<span class="tex">\(\dot q=\partial H/\partial p\)</span>、<span class="tex">\(\dot p=-\partial H/\partial q\)</span>”这种对称形式。对称要求两个坐标地位相同，而 <span class="tex">\(q\)</span> 与 <span class="tex">\(p\)</span> 正好是一对共轭变量；<span class="tex">\(q\)</span> 与 <span class="tex">\(m\dot q\)</span> 不满足这个对偶关系。</p>
+</div>
+
+<div class="step"><b>第二步：一元勒让德变换。</b>
+<p>设 <span class="tex">\(f(x)\)</span> 严格凸（<span class="tex">\(f''\gt 0\)</span>）。定义</p>
+<div class="core eq tex" id="eq-3-4-1" data-eq="v3-LEGENDRE" data-cond="f 严格凸、f′ 可逆">\[ p=f'(x),\qquad g(p)=px-f(x). \]<span class="eqno">(3.4.1)</span></div>
+<p><b>关键性质：</b><span class="tex">\(\mathrm dg=p\,\mathrm dx+x\,\mathrm dp-\mathrm df=x\,\mathrm dp\)</span>（因为 <span class="tex">\(\mathrm df=f'\mathrm dx=p\,\mathrm dx\)</span>）。所以 <span class="tex">\(g'(p)=x\)</span>：<span class="tex">\(g\)</span> 的导数把 <span class="tex">\(p\)</span> 送回 <span class="tex">\(x\)</span>。再对 <span class="tex">\(g\)</span> 做一次变换，又回到 <span class="tex">\(f\)</span>——这叫<b>对合</b>。</p>
+<p><b>例子：</b><span class="tex">\(f(x)=\frac12ax^2\)</span>，<span class="tex">\(p=ax\)</span>，<span class="tex">\(g(p)=px-\frac12ax^2=p\cdot\frac pa-\frac12a\frac{p^2}{a^2}=\frac{p^2}{2a}\)</span>。抛物线变成抛物线，形式对称。</p>
+<p><b>几何读法：</b><span class="tex">\(g(p)\)</span> 是斜率为 <span class="tex">\(p\)</span> 的切线在 <span class="tex">\(y\)</span> 轴上的截距的相反数；知道所有切线就等价于知道曲线。</p>
+</div>
+
+<div class="step"><b>第三步：搬到力学——<span class="tex">\(H=p\dot q-L\)</span>。</b>
+<p>把 <span class="tex">\(x\to\dot q^b\)</span>、<span class="tex">\(f\to L\)</span>、<span class="tex">\(p\to p_b\)</span>，多元版本是</p>
+<div class="core eq tex" id="eq-3-4-2" data-eq="HAMILTON" data-cond="L 对 q̇ 严格凸">\[ H(q,p,t)=\sum_b p_b\dot q^b-L(q,\dot q,t),\qquad p_b=\frac{\partial L}{\partial\dot q^b}. \]<span class="eqno">(3.4.2)</span></div>
+<p><b>可逆性：</b>只要 <span class="tex">\(\partial^2L/\partial\dot q^b\partial\dot q^c\)</span> 正定（动能项的“质量矩阵”），<span class="tex">\(p=\partial L/\partial\dot q\)</span> 就能局部反解出 <span class="tex">\(\dot q(q,p,t)\)</span>，信息不丢。</p>
+<p><b>微分：</b></p>
+<div class="core eq tex" id="eq-3-4-3" data-eq="DH" data-cond="沿真实运动，p=∂L/∂q̇">\[ \mathrm dH=\sum_b\dot q^b\mathrm dp_b-\sum_b\frac{\partial L}{\partial q^b}\mathrm dq^b-\frac{\partial L}{\partial t}\mathrm dt. \]<span class="eqno">(3.4.3)</span></div>
+<p>这一步是下一课的种子：<span class="tex">\(\partial H/\partial p_b=\dot q^b\)</span>、<span class="tex">\(\partial H/\partial q^b=-\partial L/\partial q^b\)</span>、<span class="tex">\(\partial H/\partial t=-\partial L/\partial t\)</span>。</p>
+</div>
+
+<div class="step"><b>第四步：标准例子。</b>
+<p>非相对论粒子：<span class="tex">\(L=\frac12m\dot x^2-V(x)\)</span>。则 <span class="tex">\(p=m\dot x\)</span>，<span class="tex">\(\dot x=p/m\)</span>，</p>
+<div class="core eq tex" id="eq-3-4-4" data-eq="HSTANDARD" data-cond="V 不依赖速度">\[ H=\frac{p^2}{2m}+V(x). \]<span class="eqno">(3.4.4)</span></div>
+<p><b>相对论粒子：</b><span class="tex">\(L=-mc^2\sqrt{1-\dot x^2/c^2}-V\)</span>。则 <span class="tex">\(p=\gamma m\dot x\)</span>，</p>
+<div class="core eq tex" id="eq-3-4-5" data-eq="HREL" data-cond="狭义相对论、V 不依赖速度">\[ H=\sqrt{p^2c^2+m^2c^4}+V. \]<span class="eqno">(3.4.5)</span></div>
+<p><b>核对：</b><span class="tex">\(H^2-p^2c^2=m^2c^4\)</span>，与 <span class="tex">\(E^2-p^2c^2=m^2c^4\)</span> 一致。低速展开 <span class="tex">\(H\approx mc^2+\frac{p^2}{2m}+V\)</span>，多出的 <span class="tex">\(mc^2\)</span> 是静能。</p>
+</div>
+
+<div class="step"><b>第五步：变换失败的样子。</b>
+<p>若 <span class="tex">\(L\)</span> 对 <span class="tex">\(\dot q\)</span> 不是凸的，<span class="tex">\(p=\partial L/\partial\dot q\)</span> 可能不单调，反解多值或不存在。例：<span class="tex">\(L=\dot q^4\)</span> 在 <span class="tex">\(\dot q=0\)</span> 附近 <span class="tex">\(\partial^2L/\partial\dot q^2=12\dot q^2\)</span> 为零，<span class="tex">\(p=4\dot q^3\)</span> 可反解为 <span class="tex">\(\dot q=(p/4)^{1/3}\)</span>，于是 <span class="tex">\(H=p\dot q-\dot q^4=4\dot q^4-\dot q^4=3\dot q^4=3(p/4)^{4/3}=\dfrac{3p^{4/3}}{4^{4/3}}\approx0.4725\,p^{4/3}\)</span>（不是 <span class="tex">\(0.75\,p^{4/3}\)</span>）。<b>失效机制要说得准确：</b><span class="tex">\(p^{4/3}\)</span> 在 <span class="tex">\(p=0\)</span> <b>仍可微</b>（导数 <span class="tex">\((4/3)p^{1/3}\to0\)</span>），只是 <b>C¹ 而非 C²</b>：二阶导 <span class="tex">\(\propto p^{-2/3}\)</span> 在原点发散，所以 <span class="tex">\(\dot q=\partial H/\partial p\propto p^{1/3}\)</span> 在 <span class="tex">\(p=0\)</span> 不满足 Lipschitz 条件，正则方程解的唯一性失效。说“不可微”会把失败机制讲错。</p>
+<p><b>判据：</b>先算 <span class="tex">\(\partial^2L/\partial\dot q^2\)</span> 是否处处为正；为零或为负的点要单独处理（奇异拉格朗日量、规范约束）。<b>注意：</b>为零时 <span class="tex">\(H\)</span> 可能仍可微，失效的是 C² 与解的唯一性，不是可微性本身。</p>
+</div>
+
+<div class="key">勒让德变换 <span class="tex">\(p=f'(x)\)</span>、<span class="tex">\(g=px-f\)</span> 是凸函数的对偶，<span class="tex">\(g'=x\)</span> 且对合。力学版本 <span class="tex">\(H=\sum p_b\dot q^b-L\)</span>，要求 <span class="tex">\(L\)</span> 对 <span class="tex">\(\dot q\)</span> 严格凸（质量矩阵正定）。由此 <span class="tex">\(\partial H/\partial p_b=\dot q^b\)</span>、<span class="tex">\(\partial H/\partial q^b=-\partial L/\partial q^b\)</span>、<span class="tex">\(\partial H/\partial t=-\partial L/\partial t\)</span>。非相对论 <span class="tex">\(H=p^2/2m+V\)</span>；相对论 <span class="tex">\(H=\sqrt{p^2c^2+m^2c^4}+V\)</span>。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 3.15 · 谐振子的 <span class="tex">\(p\)</span> 与 <span class="tex">\(H\)</span></div>
+<p><span class="tex">\(m=0.50\ \mathrm{kg}\)</span>、<span class="tex">\(k=2.0\ \mathrm{N/m}\)</span>。某时刻 <span class="tex">\(x=0.10\ \mathrm{m}\)</span>、<span class="tex">\(\dot x=2.0\ \mathrm{m/s}\)</span>。求 <span class="tex">\(p\)</span>、<span class="tex">\(L\)</span>、<span class="tex">\(H\)</span>，并核对 <span class="tex">\(H=E\)</span>。</p>
+<p><b>第一步：动量。</b><span class="tex">\(p=m\dot x=0.50\times2.0=1.0\ \mathrm{kg\cdot m/s}\)</span>。</p>
+<p><b>第二步：拉格朗日量。</b><span class="tex">\(L=\frac12m\dot x^2-\frac12kx^2=0.50\times2.0^2\times\frac12-0.5\times2.0\times0.01=\frac12\times0.50\times4.0-0.010=1.000-0.010=0.990\ \mathrm{J}\)</span>。</p>
+<p><b>第三步：哈密顿量。</b><span class="tex">\(H=p\dot x-L=1.0\times2.0-0.990=2.000-0.990=1.010\ \mathrm{J}\)</span>。</p>
+<p><b>第四步：与能量核对。</b><span class="tex">\(E=T+V=\frac12mv^2+\frac12kx^2=1.000+0.010=1.010\ \mathrm{J}\)</span>，与 <span class="tex">\(H\)</span> 相同。</p>
+<p><b>第五步：换相对论公式做量纲对照。</b>取 <span class="tex">\(mc^2=1\)</span> 的能量单位、<span class="tex">\(\dot x=0.6c\)</span>：<span class="tex">\(\gamma=1.25\)</span>，<span class="tex">\(p=\gamma m\dot x=0.75\,mc\)</span>，<span class="tex">\(H=\gamma mc^2=1.25\,mc^2\)</span>。核对 <span class="tex">\(H^2-p^2c^2=1.5625-0.5625=1.000=(mc^2)^2\)</span>，与 <span class="tex">\(E^2-p^2c^2=m^2c^4\)</span> 一致。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(p\dot x\)</span> 是 (kg·m/s)(m/s)=kg·m²/s²=J；<span class="tex">\(H\)</span> 与 <span class="tex">\(L\)</span> 同量纲。<b>合理性：</b><span class="tex">\(H=E\)</span> 在这里成立，因为 <span class="tex">\(V\)</span> 不依赖速度、约束不含时——这两个条件缺一不可（L2-17 给反例）。<b>特例：</b><span class="tex">\(\dot x=0\)</span> 时 <span class="tex">\(L=-0.010\ \mathrm{J}\)</span>、<span class="tex">\(H=0.010\ \mathrm{J}\)</span>，<span class="tex">\(L\)</span> 可以取负，<span class="tex">\(H\)</span> 在这里为正。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>把 <span class="tex">\(H\)</span> 写成 <span class="tex">\(L\)</span> 的简单符号翻转。</b>表现：写 <span class="tex">\(H=T+V\)</span> 就完事。纠正：<span class="tex">\(H=p\dot q-L\)</span>；先算 <span class="tex">\(p\)</span> 再代入，含速度相关的项才不会被漏掉。</li>
+<li><b>以为 <span class="tex">\(p=m\dot q\)</span> 总成立。</b>表现：电磁场里直接用 <span class="tex">\(p=m\dot x\)</span>。纠正：用定义 <span class="tex">\(p=\partial L/\partial\dot q\)</span>，磁矢势会进来。</li>
+<li><b>忽略凸性。</b>表现：对 <span class="tex">\(L\propto|\dot q|\)</span> 也硬做变换。纠正：<span class="tex">\(\partial^2L/\partial\dot q^2\)</span> 为零或负时，变换多值或不可微。</li>
+<li><b>把 <span class="tex">\(H\)</span> 当“总能量”的别名。</b>表现：写“能量守恒所以 <span class="tex">\(H\)</span> 守恒”。纠正：<span class="tex">\(\mathrm dH/\mathrm dt=-\partial L/\partial t\)</span> 只在外显不含时为零；<span class="tex">\(H\)</span> 与 <span class="tex">\(E\)</span> 是两件事（L2-17）。</li>
+<li><b>把 <span class="tex">\(\dot q\)</span> 留在 <span class="tex">\(H\)</span> 里。</b>表现：<span class="tex">\(H(q,p)\)</span> 中仍有 <span class="tex">\(\dot q\)</span>。纠正：必须用 <span class="tex">\(p=\partial L/\partial\dot q\)</span> 把 <span class="tex">\(\dot q\)</span> 全部消掉。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>求 <span class="tex">\(f(x)=e^x\)</span> 的勒让德变换 <span class="tex">\(g(p)\)</span>，并验证 <span class="tex">\(g'(p)=\ln p\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><span class="tex">\(p=f'=e^x\)</span>，故 <span class="tex">\(x=\ln p\)</span>，<span class="tex">\(g=px-f=p\ln p-p\)</span>。</p>
+<p><span class="tex">\(g'=\ln p+1-1=\ln p=x\)</span>，验证通过。定义域 <span class="tex">\(p\gt 0\)</span>（<span class="tex">\(e^x\)</span> 的值域）。</p>
+<p><b>要点：</b><span class="tex">\(g\)</span> 的定义域不是全体实数，而是 <span class="tex">\(f'\)</span> 的值域；这一点在力学里对应“动量可达范围”。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>粒子在电磁场中 <span class="tex">\(L=\frac12m\dot{\mathbf r}^2-q\phi+q\dot{\mathbf r}\cdot\mathbf A\)</span>。求 <span class="tex">\(\mathbf p\)</span> 与 <span class="tex">\(H\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><span class="tex">\(\mathbf p=\partial L/\partial\dot{\mathbf r}=m\dot{\mathbf r}+q\mathbf A\)</span>，故 <span class="tex">\(\dot{\mathbf r}=(\mathbf p-q\mathbf A)/m\)</span>。</p>
+<p><span class="tex">\(H=\mathbf p\cdot\dot{\mathbf r}-L=\mathbf p\cdot\frac{\mathbf p-q\mathbf A}{m}-\frac12m\Big(\frac{\mathbf p-q\mathbf A}{m}\Big)^2+q\phi-q\frac{\mathbf p-q\mathbf A}{m}\cdot\mathbf A\)</span>。</p>
+<p>化简：平动项抵消后剩 <span class="tex">\(H=\frac{(\mathbf p-q\mathbf A)^2}{2m}+q\phi\)</span>。</p>
+<p><b>要点：</b><span class="tex">\(H\)</span> 里出现的是“机械动量” <span class="tex">\(\mathbf p-q\mathbf A\)</span>，而正则动量 <span class="tex">\(\mathbf p\)</span> 本身不直接进入动能。这是规范场里最常见的混淆点。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em><span class="tex">\(L=\frac12m\dot q^2-\frac12kq^2\)</span> 与 <span class="tex">\(L'=\frac12m\dot q^2+\frac12kq^2\)</span>（符号反了）分别给出什么 <span class="tex">\(H\)</span>？哪个对应真实振子？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p>两者 <span class="tex">\(p=m\dot q\)</span> 相同，<span class="tex">\(H=p\dot q-L=\frac{p^2}{2m}\pm\frac12kq^2\)</span>：<span class="tex">\(L\)</span> 给 <span class="tex">\(H=\frac{p^2}{2m}+\frac12kq^2\)</span>（正定，椭圆相轨道）；<span class="tex">\(L'\)</span> 给 <span class="tex">\(H=\frac{p^2}{2m}-\frac12kq^2\)</span>（双曲，轨道逃逸）。</p>
+<p><b>判据：</b>真实振子的 <span class="tex">\(H\)</span> 正定、相轨道闭合；符号反了会出现 <span class="tex">\(\ddot q=+(k/m)q\)</span> 的指数解。这正是 L2-03 “为什么是 <span class="tex">\(T-V\)</span>”的同一件事，只是换到 <span class="tex">\(H\)</span> 的语言。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b><span class="tex">\(p_b=\partial L/\partial\dot q^b\)</span>；<span class="tex">\(H=\sum p_b\dot q^b-L\)</span>；<span class="tex">\(g=px-f\)</span>。</p>
+<p><b>核心公式：</b><span class="tex">\(\partial H/\partial p_b=\dot q^b\)</span>、<span class="tex">\(\partial H/\partial q^b=-\partial L/\partial q^b\)</span>；<span class="tex">\(H=p^2/2m+V\)</span>（非相对论）。</p>
+<p><b>一句话直觉：</b>勒让德变换把“斜率”换成“截距”，信息不丢；<span class="tex">\(H\)</span> 是能量函数的候选，但要等 L2-17 才敢说它等于能量。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L2-14">← L2-14 刚体动力学：惯量张量、欧拉方程与陀螺</a><a class="next" href="#L2-16">L2-16 哈密顿正则方程与相空间 →</a></nav>
+</section>

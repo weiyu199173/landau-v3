@@ -1,0 +1,74 @@
+{
+  "id": "L2-14",
+  "title": "刚体动力学：惯量张量、欧拉方程与陀螺",
+  "chapter": "第 3 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol3/L2-14.html",
+  "source_anchor": "L2-14",
+  "page_anchors": [
+    "L2-14-a01",
+    "L2-14-a02",
+    "L2-14-a03",
+    "L2-14-a04"
+  ],
+  "marks": [
+    {
+      "anchor": "L2-14-a01",
+      "term_id": "term.l2-14.principal-axes",
+      "text": "主轴",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-14-a02",
+      "term_id": "term.l2-14.inertia-tensor",
+      "text": "惯量张量",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-14-a03",
+      "term_id": "term.l2-14.euler-s-equations",
+      "text": "欧拉方程",
+      "nth": 1
+    },
+    {
+      "anchor": "L2-14-a04",
+      "term_id": "term.l2-14.symmetric-top",
+      "text": "对称陀螺",
+      "nth": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "L2-14-ex1",
+      "mode": "insert",
+      "title": "算例 3.14 · 无力矩对称陀螺的进动周期",
+      "source_id": "src.course-text-ed1-vol03",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p>对称陀螺 <span class=\"tex\">\\(I_1=I_2=0.020\\ \\mathrm{kg\\cdot m^2}\\)</span>、<span class=\"tex\">\\(I_3=0.030\\ \\mathrm{kg\\cdot m^2}\\)</span>。初始 <span class=\"tex\">\\(\\omega_1=1.0\\ \\mathrm{rad/s}\\)</span>、<span class=\"tex\">\\(\\omega_2=0\\)</span>、<span class=\"tex\">\\(\\omega_3=6.0\\ \\mathrm{rad/s}\\)</span>，无外力矩。求进动频率、<span class=\"tex\">\\(t=0.5\\ \\mathrm{s}\\)</span> 的角速度分量与能量。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p><b>第一步：进动频率。</b><span class=\"tex\">\\(\\Omega=\\dfrac{I_3-I}{I}\\omega_3=\\dfrac{0.030-0.020}{0.020}\\times6.0=0.5\\times6.0=3.0\\ \\mathrm{rad/s}\\)</span>；周期 <span class=\"tex\">\\(2\\pi/3.0=2.094\\ \\mathrm{s}\\)</span>。</p>\n<p><b>第二步：<span class=\"tex\">\\(t=0.5\\ \\mathrm{s}\\)</span> 的分量。</b><span class=\"tex\">\\(\\Omega t=1.5\\ \\mathrm{rad}\\)</span>；<span class=\"tex\">\\(\\omega_1=1.0\\cos1.5=0.0707\\ \\mathrm{rad/s}\\)</span>、<span class=\"tex\">\\(\\omega_2=1.0\\sin1.5=0.9975\\ \\mathrm{rad/s}\\)</span>、<span class=\"tex\">\\(\\omega_3=6.0\\ \\mathrm{rad/s}\\)</span>。</p>\n<p><b>第三步：用欧拉方程核对。</b><span class=\"tex\">\\(I\\dot\\omega_1=(I-I_3)\\omega_2\\omega_3\\)</span>，即 <span class=\"tex\">\\(0.020\\times(-3.0\\times0.9975)=-0.05985\\)</span>，右边 <span class=\"tex\">\\((-0.010)\\times0.9975\\times6.0=-0.05985\\)</span>，相等。</p>\n<p><b>第四步：能量。</b><span class=\"tex\">\\(T=\\frac12\\times0.020\\times(0.0707^2+0.9975^2)+\\frac12\\times0.030\\times36\\)</span>；第一项 <span class=\"tex\">\\(0.010\\times(0.005+0.995)=0.010\\)</span>，第二项 <span class=\"tex\">\\(0.54\\)</span>；</p>\n<div class=\"core tex\">\\[ T=0.010+0.540=0.550\\ \\mathrm{J}. \\]</div>\n<p><b>第五步：能量守恒核对。</b><span class=\"tex\">\\(t=0\\)</span> 时 <span class=\"tex\">\\(T=\\frac12\\times0.020\\times1.0^2+0.540=0.010+0.540=0.550\\ \\mathrm{J}\\)</span>，与 <span class=\"tex\">\\(t=0.5\\)</span> 相同。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\(I\\omega^2\\)</span> 是 kg·m²·s⁻² = J；<span class=\"tex\">\\(\\Omega\\)</span> 是 rad/s。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>合理性：</b><span class=\"tex\">\\(I_3\\gt I\\)</span> 时 <span class=\"tex\">\\(\\Omega\\gt 0\\)</span>，横向矢量逆时针转；若 <span class=\"tex\">\\(I_3\\lt I\\)</span>（细长杆），<span class=\"tex\">\\(\\Omega\\lt 0\\)</span>，转向相反。<b>极限：</b><span class=\"tex\">\\(I_3=2I\\)</span>（薄圆盘）时 <span class=\"tex\">\\(\\Omega=\\omega_3\\)</span>，进动与自转同频；<span class=\"tex\">\\(I_3=I\\)</span>（球）时 <span class=\"tex\">\\(\\Omega=0\\)</span>，不摇头。</div>"
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

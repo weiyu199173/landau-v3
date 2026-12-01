@@ -1,0 +1,148 @@
+<section class="lesson"><a class="anch" id="L2-13"></a>
+<header class="lesson-head">
+  <div class="no">第 13 课 · L2-13</div>
+  <h2><span class="pdf-anchor">PDFL2-13</span>刚体运动学：欧拉角与角速度</h2>
+  <div class="lm"><span>章 3 · 约束、非完整与刚体</span><span>建议 <b>4</b> 学时</span><span>前置：<b>L2-02 广义坐标、L2-10 角动量、L2-12 非完整约束</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>刚体看起来简单——“形状不变”——但它有 6 个自由度：质心 3 个，姿态 3 个。质心部分 L2-01 已经处理过；姿态部分才是新东西。麻烦在于：<b>“转了多少”不是三个数能随便凑出来的</b>。有限转动不可交换，先绕 <span class="tex">\(x\)</span> 转 90° 再绕 <span class="tex">\(y\)</span> 转 90°，和反过来做，结果不同。</p>
+<p><b>第一个问题：</b>用哪三个角描述姿态，才能不重复、不遗漏？<b>第二个问题：</b>三个角的变化率 <span class="tex">\(\dot\varphi,\dot\theta,\dot\psi\)</span> 是不是角速度的三个分量？<b>第三个问题：</b>为什么角速度是<b>矢量</b>，而有限转动不是？</p>
+<p><b>本课的落点：</b>给出 ZXZ 欧拉角与角速度的合成式。下一课 L2-14 要把 <span class="tex">\(\boldsymbol\omega\)</span> 代进惯量张量，得到欧拉方程——所以这一课的符号约定必须一次定死。</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="欧拉角" data-en="Euler Angles">
+<summary>欧拉角 <span class="en">Euler Angles</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>用三个角把刚体的姿态“拧”出来：先绕竖直轴转（进动），再绕新的横轴点头（章动），最后绕自身轴自转。</p>
+<p><b>严谨定义：</b>本卷采用 <b>ZXZ</b> 约定：绕固定 <span class="tex">\(Z\)</span> 转 <span class="tex">\(\varphi\)</span>，绕节线 <span class="tex">\(N=Z\times z\)</span> 转 <span class="tex">\(\theta\)</span>，绕体轴 <span class="tex">\(z\)</span> 转 <span class="tex">\(\psi\)</span>。</p>
+<p><b>常见误解：</b>以为三个角就是“绕 <span class="tex">\(x,y,z\)</span> 各转一个”。那只在小转动时近似成立；有限转动不可交换。</p>
+<p class="tdef">一句话定义：把姿态拆成“进动–章动–自转”的三步。</p>
+</div>
+</details>
+
+<details class="term" data-term="节线" data-en="Line of Nodes">
+<summary>节线 <span class="en">Line of Nodes</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>固定水平面与刚体赤道面的交线。章动就是绕这条线点头。</p>
+<p><b>严谨定义：</b><span class="tex">\(N=Z\times z/|Z\times z|\)</span>，方向取“从 <span class="tex">\(Z\)</span> 转向 <span class="tex">\(z\)</span>”的右手方向。</p>
+<p><b>常见误解：</b>以为节线永远存在。当 <span class="tex">\(\theta=0\)</span> 或 <span class="tex">\(\pi\)</span> 时 <span class="tex">\(Z\parallel z\)</span>，节线退化——这就是万向节锁定。</p>
+<p class="tdef">一句话定义：两个“赤道面”的交线。</p>
+</div>
+</details>
+
+<details class="term" data-term="角速度矢量" data-en="Angular Velocity Vector">
+<summary>角速度矢量 <span class="en">Angular Velocity Vector</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>描述“此刻绕哪根轴、转多快”的矢量。方向是瞬时转轴，长度是转速。</p>
+<p><b>严谨定义：</b>对刚体上任意点，<span class="tex">\(\mathbf v=\boldsymbol\omega\times\mathbf r\)</span>（<span class="tex">\(\mathbf r\)</span> 相对转轴上一点）。它由三个欧拉角速度合成：<span class="tex">\(\boldsymbol\omega=\dot\varphi\hat Z+\dot\theta\hat N+\dot\psi\hat z\)</span>。</p>
+<p><b>常见误解：</b>以为 <span class="tex">\(\boldsymbol\omega=\dot\varphi+\dot\theta+\dot\psi\)</span>。三个角是绕不同轴的，必须按矢量相加。</p>
+<p class="tdef">一句话定义：瞬时转轴方向乘转速。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：刚体为什么是 6 个自由度。</b>
+<p>刚体的定义是“任意两点距离不变”。取三个不共线的点，距离固定后，第四个点的位置被三个距离约束住（到三点的距离给定 → 至多两个镜像位置，取连续分支后唯一）。所以刚体没有内部形变自由度，只剩整体位置与姿态：<b>3 个平动 + 3 个转动 = 6</b>。</p>
+<p><b>平动部分：</b>质心坐标 <span class="tex">\(\mathbf R\)</span>，动能 <span class="tex">\(\frac12M\dot{\mathbf R}^2\)</span>，与质点无异。<b>转动部分：</b>需要三个姿态角，且转动动能依赖姿态——这才是有别于质点的全部内容。</p>
+</div>
+
+<div class="step"><b>第二步：ZXZ 欧拉角的三步。</b>
+<p>固定系 <span class="tex">\(XYZ\)</span>，体系 <span class="tex">\(xyz\)</span>。姿态由三次转动得到：</p>
+<div class="core eq tex" id="eq-3-3-9" data-eq="EULERANG" data-cond="ZXZ 约定">\[ Z\xrightarrow{\ \varphi\ }N\xrightarrow{\ \theta\ }z,\qquad \text{再绕 }z\text{ 转 }\psi. \]<span class="eqno">(3.3.9)</span></div>
+<p><b>三步读法：</b>① 绕 <span class="tex">\(Z\)</span> 转 <span class="tex">\(\varphi\)</span>（进动），把 <span class="tex">\(X\)</span> 轴转到节线 <span class="tex">\(N\)</span>；② 绕 <span class="tex">\(N\)</span> 转 <span class="tex">\(\theta\)</span>（章动），把 <span class="tex">\(Z\)</span> 轴转到体轴 <span class="tex">\(z\)</span>；③ 绕 <span class="tex">\(z\)</span> 转 <span class="tex">\(\psi\)</span>（自转），定死体轴 <span class="tex">\(x,y\)</span> 的方位。</p>
+<p><b>取值范围：</b><span class="tex">\(0\le\theta\le\pi\)</span>，<span class="tex">\(\varphi,\psi\)</span> 各取 <span class="tex">\([0,2\pi)\)</span>。这样每个姿态恰好对应一组角（除 <span class="tex">\(\theta=0,\pi\)</span> 的退化点）。</p>
+</div>
+
+<div class="step"><b>第三步：体轴在固定系里的方向。</b>
+<p>由三步转动，可以直接读出 <span class="tex">\(z\)</span> 轴在 <span class="tex">\(XYZ\)</span> 中的方向：</p>
+<div class="core tex">\[ \hat z=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta). \]</div>
+<p><b>怎么读：</b><span class="tex">\(\theta\)</span> 是 <span class="tex">\(z\)</span> 与 <span class="tex">\(Z\)</span> 的夹角（<span class="tex">\(z\)</span> 分量 <span class="tex">\(\cos\theta\)</span>）；<span class="tex">\(\varphi\)</span> 是 <span class="tex">\(z\)</span> 在 <span class="tex">\(XY\)</span> 平面投影的方位角。节线 <span class="tex">\(N\)</span> 垂直于 <span class="tex">\(Z\)</span> 与 <span class="tex">\(z\)</span>，方向为 <span class="tex">\((-\sin\varphi,\cos\varphi,0)\)</span>（取右手向 <span class="tex">\(z\)</span> 的一侧）。</p>
+</div>
+
+<div class="step"><b>第四步：角速度的合成。</b>
+<p>三个角速度都是“绕某根轴的转动”，按矢量相加：</p>
+<div class="core eq tex" id="eq-3-3-10" data-eq="v3-OMEGA" data-cond="ZXZ 欧拉角">\[ \boldsymbol\omega=\dot\varphi\,\hat Z+\dot\theta\,\hat N+\dot\psi\,\hat z. \]<span class="eqno">(3.3.10)</span></div>
+<p><b>为什么能直接加：</b>角速度描述的是“瞬时转动”，两次无穷小转动可交换（一阶量），所以 <span class="tex">\(\boldsymbol\omega\mathrm dt\)</span> 是三个无穷小转动的矢量和。有限转动不能这样加，这正是“角速度是矢量、有限转动不是”的分界线。</p>
+<p><b>体轴分量：</b>把 <span class="tex">\(\hat Z,\hat N,\hat z\)</span> 投影到体系 <span class="tex">\(xyz\)</span>：</p>
+<div class="core eq tex" id="eq-3-3-11" data-eq="OMEGABODY" data-cond="ZXZ 约定，体轴分量">\[ \omega_x=\dot\varphi\sin\theta\sin\psi+\dot\theta\cos\psi,\quad \omega_y=\dot\varphi\sin\theta\cos\psi-\dot\theta\sin\psi,\quad \omega_z=\dot\varphi\cos\theta+\dot\psi. \]<span class="eqno">(3.3.11)</span></div>
+<p><b>推导：</b><span class="tex">\(\hat Z\)</span> 在体系里是 <span class="tex">\((\sin\theta\sin\psi,\ \sin\theta\cos\psi,\ \cos\theta)\)</span>；<span class="tex">\(\hat N\)</span> 是 <span class="tex">\((\cos\psi,\ -\sin\psi,\ 0)\)</span>；<span class="tex">\(\hat z\)</span> 是 <span class="tex">\((0,0,1)\)</span>。逐项乘 <span class="tex">\(\dot\varphi,\dot\theta,\dot\psi\)</span> 再相加即得上式。</p>
+</div>
+
+<div class="step"><b>第五步：<span class="tex">\(\dot{\boldsymbol\omega}\)</span> 在哪个系里求导都一样。</b>
+<p>一般矢量 <span class="tex">\(\mathbf A\)</span> 满足</p>
+<div class="core tex">\[ \Big(\frac{\mathrm d\mathbf A}{\mathrm dt}\Big)_{\text{space}}=\Big(\frac{\mathrm d\mathbf A}{\mathrm dt}\Big)_{\text{body}}+\boldsymbol\omega\times\mathbf A. \]</div>
+<p>把 <span class="tex">\(\mathbf A=\boldsymbol\omega\)</span> 代入，<span class="tex">\(\boldsymbol\omega\times\boldsymbol\omega=0\)</span>，所以</p>
+<div class="core eq tex" id="eq-3-3-12" data-eq="OMEGADOT" data-cond="对 ω 本身">\[ \Big(\frac{\mathrm d\boldsymbol\omega}{\mathrm dt}\Big)_{\text{space}}=\Big(\frac{\mathrm d\boldsymbol\omega}{\mathrm dt}\Big)_{\text{body}}. \]<span class="eqno">(3.3.12)</span></div>
+<p><b>用处：</b>L2-14 的欧拉方程写在体轴里，右边用 <span class="tex">\(\dot{\boldsymbol\omega}\)</span> 不必再补 <span class="tex">\(\boldsymbol\omega\times\boldsymbol\omega\)</span> 项；但角动量 <span class="tex">\(\mathbf J\)</span> 不是 <span class="tex">\(\boldsymbol\omega\)</span>，对 <span class="tex">\(\mathbf J\)</span> 求导时那一项不能丢。</p>
+</div>
+
+<div class="step"><b>第六步：万向节锁定。</b>
+<p>当 <span class="tex">\(\theta=0\)</span> 时 <span class="tex">\(Z\parallel z\)</span>，节线不存在，<span class="tex">\(\varphi\)</span> 与 <span class="tex">\(\psi\)</span> 都绕同一根轴 <span class="tex">\(Z=z\)</span> 转。代入上面的体轴分量式：<span class="tex">\(\omega_x=\dot\theta\cos\psi\)</span>、<span class="tex">\(\omega_y=-\dot\theta\sin\psi\)</span>、<span class="tex">\(\omega_z=\dot\varphi+\dot\psi\)</span>。可见只有 <span class="tex">\(\dot\theta\)</span>（作为横向分量的大小）与 <span class="tex">\(\omega_z=\dot\varphi+\dot\psi\)</span> 进入物理量，<b>差</b> <span class="tex">\(\dot\varphi-\dot\psi\)</span> 不出现——两个角退化为一个自由度。这不是数学瑕疵，而是真实的机械锁死：万向节在这个姿态失去一个转向能力。</p>
+</div>
+
+<div class="key">刚体 = 3 平动 + 3 转动。ZXZ 欧拉角：绕 <span class="tex">\(Z\)</span> 进动 <span class="tex">\(\varphi\)</span>，绕节线 <span class="tex">\(N\)</span> 章动 <span class="tex">\(\theta\)</span>，绕体轴 <span class="tex">\(z\)</span> 自转 <span class="tex">\(\psi\)</span>。<span class="tex">\(\boldsymbol\omega=\dot\varphi\hat Z+\dot\theta\hat N+\dot\psi\hat z\)</span>，体轴分量见上面的角速度式。<span class="tex">\(\boldsymbol\omega\)</span> 可加是因为无穷小转动可交换；有限转动不可加。对 <span class="tex">\(\boldsymbol\omega\)</span> 本身，空间与体系求导相同（<span class="tex">\(\boldsymbol\omega\times\boldsymbol\omega=0\)</span>）；对 <span class="tex">\(\mathbf J\)</span> 则要补 <span class="tex">\(\boldsymbol\omega\times\mathbf J\)</span>。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 3.13 · 一组欧拉角对应的角速度</div>
+<p>某时刻 <span class="tex">\(\theta=60^\circ\)</span>、<span class="tex">\(\psi=30^\circ\)</span>，角速度 <span class="tex">\(\dot\varphi=2.0\ \mathrm{rad/s}\)</span>、<span class="tex">\(\dot\theta=1.0\ \mathrm{rad/s}\)</span>、<span class="tex">\(\dot\psi=3.0\ \mathrm{rad/s}\)</span>。求 <span class="tex">\(\boldsymbol\omega\)</span> 的体轴分量与大小。</p>
+<p><b>第一步：代入上面的体轴分量式。</b><span class="tex">\(\sin\theta=0.8660\)</span>、<span class="tex">\(\cos\theta=0.5\)</span>、<span class="tex">\(\sin\psi=0.5\)</span>、<span class="tex">\(\cos\psi=0.8660\)</span>。</p>
+<p><b>第二步：逐项计算。</b></p>
+<div class="core tex">\[ \omega_x=2.0\times0.8660\times0.5+1.0\times0.8660=0.8660+0.8660=1.732\ \mathrm{rad/s}, \]</div>
+<div class="core tex">\[ \omega_y=2.0\times0.8660\times0.8660-1.0\times0.5=1.500-0.500=1.000\ \mathrm{rad/s}, \]</div>
+<div class="core tex">\[ \omega_z=2.0\times0.5+3.0=1.000+3.000=4.000\ \mathrm{rad/s}. \]</div>
+<p><b>第三步：大小。</b><span class="tex">\(|\boldsymbol\omega|=\sqrt{1.732^2+1.000^2+4.000^2}=\sqrt{3+1+16}=\sqrt{20}=4.472\ \mathrm{rad/s}\)</span>。</p>
+<p><b>第四步：特例核对。</b>若只自转（<span class="tex">\(\dot\varphi=\dot\theta=0\)</span>），上式给 <span class="tex">\(\omega_x=\omega_y=0\)</span>、<span class="tex">\(\omega_z=\dot\psi\)</span>，即 <span class="tex">\(\boldsymbol\omega=\dot\psi\hat z\)</span>；若只进动（<span class="tex">\(\dot\theta=\dot\psi=0\)</span>），给 <span class="tex">\(\boldsymbol\omega=\dot\varphi(\sin\theta\sin\psi,\sin\theta\cos\psi,\cos\theta)\)</span>，大小 <span class="tex">\(\dot\varphi\)</span>，方向沿 <span class="tex">\(Z\)</span>。<b>两个特例都与直觉一致。</b></p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(\dot\varphi\sin\theta\sin\psi\)</span> 是 rad/s，三项同量纲；<span class="tex">\(|\boldsymbol\omega|\)</span> 也是 rad/s（弧度本身无量纲，故也常写 s⁻¹）。<b>合理性：</b><span class="tex">\(\dot\theta=0\)</span> 时 <span class="tex">\(\omega\)</span> 仍不为零——说明“章动停住”不等于“刚体停住”。<b>极限：</b><span class="tex">\(\theta=0\)</span> 时 <span class="tex">\(\omega_x=\dot\theta\cos\psi\)</span>、<span class="tex">\(\omega_y=-\dot\theta\sin\psi\)</span>、<span class="tex">\(\omega_z=\dot\varphi+\dot\psi\)</span>，只剩 <span class="tex">\(\dot\varphi+\dot\psi\)</span> 的和。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>把 <span class="tex">\(\dot\varphi,\dot\theta,\dot\psi\)</span> 直接当 <span class="tex">\(\omega_x,\omega_y,\omega_z\)</span>。</b>表现：写 <span class="tex">\(\omega_z=\dot\psi\)</span>。纠正：只有纯自转且 <span class="tex">\(\dot\varphi=\dot\theta=0\)</span> 时才成立；一般情形用上面的体轴分量式。</li>
+<li><b>混用 ZXZ 与 ZYZ 公式。</b>表现：照抄另一本教材的 <span class="tex">\(\omega_x=\dot\varphi\sin\theta\cos\psi+\dots\)</span>。纠正：先确认约定（本卷是 ZXZ），再对公式做特例核对。</li>
+<li><b>把角速度当标量相加。</b>表现：<span class="tex">\(|\boldsymbol\omega|=\dot\varphi+\dot\theta+\dot\psi\)</span>。纠正：三个角速度绕不同轴，必须矢量相加再取模。</li>
+<li><b>以为 <span class="tex">\(\theta\)</span> 是“绕 <span class="tex">\(y\)</span> 的转角”。</b>表现：把章动轴写成体轴 <span class="tex">\(y\)</span>。纠正：章动绕节线 <span class="tex">\(N\)</span>，<span class="tex">\(N\)</span> 既非 <span class="tex">\(Y\)</span> 也非 <span class="tex">\(y\)</span>。</li>
+<li><b>忽略万向节锁定。</b>表现：在 <span class="tex">\(\theta=0\)</span> 处反解 <span class="tex">\(\varphi,\psi\)</span>。纠正：该点只有 <span class="tex">\(\varphi+\psi\)</span> 可观测，反解不唯一；数值积分要避开或换参数化。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>刚体绕体轴 <span class="tex">\(z\)</span> 以 <span class="tex">\(\dot\psi=5\ \mathrm{rad/s}\)</span> 自转，同时绕 <span class="tex">\(Z\)</span> 以 <span class="tex">\(\dot\varphi=2\ \mathrm{rad/s}\)</span> 进动，<span class="tex">\(\theta=45^\circ\)</span> 固定，<span class="tex">\(\dot\theta=0\)</span>，<span class="tex">\(\psi=0\)</span>。求体轴分量与 <span class="tex">\(|\boldsymbol\omega|\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p>代入体轴分量式：<span class="tex">\(\omega_x=2\sin45^\circ\sin0+0=0\)</span>；<span class="tex">\(\omega_y=2\sin45^\circ\cos0-0=2\times0.7071=1.414\ \mathrm{rad/s}\)</span>；<span class="tex">\(\omega_z=2\cos45^\circ+5=1.414+5=6.414\ \mathrm{rad/s}\)</span>。</p>
+<p><span class="tex">\(|\boldsymbol\omega|=\sqrt{0+2+41.14}=\sqrt{43.14}=6.568\ \mathrm{rad/s}\)</span>。</p>
+<p><b>核对：</b>若只自转，<span class="tex">\(|\omega|=5\)</span>；只进动，<span class="tex">\(|\omega|=2\)</span>。两者夹角为 <span class="tex">\(\theta=45^\circ\)</span>，合成大小应为 <span class="tex">\(\sqrt{5^2+2^2+2\times5\times2\cos45^\circ}=\sqrt{25+4+14.14}=\sqrt{43.14}=6.568\)</span>，一致。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>证明：当 <span class="tex">\(\theta=0\)</span> 时，只靠 <span class="tex">\(\boldsymbol\omega\)</span> 无法区分 <span class="tex">\(\dot\varphi\)</span> 与 <span class="tex">\(\dot\psi\)</span> 的分配。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p>在 <span class="tex">\(\theta=0\)</span> 处，<span class="tex">\(\sin\theta=0\)</span>、<span class="tex">\(\cos\theta=1\)</span>。体轴分量式化为 <span class="tex">\(\omega_x=\dot\theta\cos\psi\)</span>、<span class="tex">\(\omega_y=-\dot\theta\sin\psi\)</span>、<span class="tex">\(\omega_z=\dot\varphi+\dot\psi\)</span>。</p>
+<p>除 <span class="tex">\(\dot\theta\)</span> 外，只出现 <span class="tex">\(\dot\varphi+\dot\psi\)</span>；把 <span class="tex">\(\dot\varphi\to\dot\varphi+\delta\)</span>、<span class="tex">\(\dot\psi\to\dot\psi-\delta\)</span>，<span class="tex">\(\boldsymbol\omega\)</span> 不变。故 <span class="tex">\(\delta\)</span> 不可观测。</p>
+<p><b>物理：</b>两个转动共用同一根轴 <span class="tex">\(Z=z\)</span>，角速度只能记录总转速；<span class="tex">\(\varphi\)</span> 与 <span class="tex">\(\psi\)</span> 的“分配”只影响体轴绕自身轴的标记，不影响任何一点的速度。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>给定常角速度 <span class="tex">\(\boldsymbol\omega=(0,0,\omega_0)\)</span>（体轴分量恒定），是否一定对应“刚体绕固定轴匀速转”？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>不一定。</b><span class="tex">\(\boldsymbol\omega\)</span> 在体轴系恒定，只说明刚体相对惯性系作“定轴转动”当且仅当 <span class="tex">\(\boldsymbol\omega\)</span> 在惯性系也恒定。若刚体本身在进动，<span class="tex">\(\boldsymbol\omega\)</span> 的体轴分量可以恒定而在空间方向改变。</p>
+<p><b>例：</b>对称陀螺绕体轴 <span class="tex">\(z\)</span> 自转且 <span class="tex">\(\theta\)</span> 固定、<span class="tex">\(\dot\varphi\neq0\)</span>、<span class="tex">\(\dot\psi\)</span> 取适当值，可使 <span class="tex">\(\boldsymbol\omega=(0,0,\omega_0)\)</span> 在体系恒定，但空间中的 <span class="tex">\(\boldsymbol\omega\)</span> 随进动转动。此时每点速度仍由 <span class="tex">\(\boldsymbol\omega\times\mathbf r\)</span> 给出，但转轴在空间中扫出一个锥。</p>
+<p><b>判据：</b>“定轴”要在<b>空间系</b>看 <span class="tex">\(\boldsymbol\omega\)</span> 是否恒定；体轴分量恒定只说明“体坐标下的转轴固定”，两者不是一回事。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>ZXZ 欧拉角 <span class="tex">\((\varphi,\theta,\psi)\)</span>；<span class="tex">\(\boldsymbol\omega=\dot\varphi\hat Z+\dot\theta\hat N+\dot\psi\hat z\)</span>。</p>
+<p><b>核心公式：</b><span class="tex">\(\omega_x=\dot\varphi\sin\theta\sin\psi+\dot\theta\cos\psi\)</span>，<span class="tex">\(\omega_y=\dot\varphi\sin\theta\cos\psi-\dot\theta\sin\psi\)</span>，<span class="tex">\(\omega_z=\dot\varphi\cos\theta+\dot\psi\)</span>。</p>
+<p><b>一句话直觉：</b>三个角速度绕三根不同的轴，必须矢量相加；<span class="tex">\(\theta=0\)</span> 时两根轴合并，只剩 <span class="tex">\(\dot\varphi+\dot\psi\)</span>。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L2-12">← L2-12 非完整约束：滚动圆盘与方法的边界</a><a class="next" href="#L2-14">L2-14 刚体动力学：惯量张量、欧拉方程与陀螺 →</a></nav>
+</section>

@@ -62,6 +62,22 @@ const MARK_OVERRIDES = {
   'L1-26': { '阻尼振动': '阻尼', '受迫振动': '受迫' },
   'L1-27': { '共轭复数': '共轭' },
   'L1-28': { '通解特解奇解': '通解、特解、奇解', '收敛判据': '通项判据' },
+  // 第 3 卷：第一版词条名在第二版正文里换了说法
+  'L2-02': { '雅可比矩阵': '雅可比' },
+  'L2-04': { '欧拉–拉格朗日方程': '欧拉–拉格朗日' },
+  'L2-09': { '诺特定理': '诺特', '时间平移对称': '时间平移' },
+  'L2-11': { '拉格朗日乘子': '乘子' },
+  'L2-12': { 'Frobenius 条件': 'Frobenius' },
+  'L2-17': { '能量函数': '哈密顿量' },
+  'L2-19': { '作用量变量': '作用量' },
+};
+
+// 第一版有注解、第二版正文完全没有这个词的页：不硬凑词条，从该页释义表里剔除。
+const TERM_DROPS = {
+  'L2-05': ['质量度规'],
+  'L2-09': ['循环坐标'],
+  'L2-11': ['理想约束'],
+  'L2-19': ['哈密顿主函数'],
 };
 
 function fail(msg) {
@@ -213,18 +229,37 @@ function ed1Example(id) {
     checkPart = dimHtml.slice(cut + marker.length);
   } else {
     // 有些算例把“合理性/检验/特例检查”写在 .dim 前的一段里（如 L1-13、L1-17），按标签就地拆开。
-    const p = [...ex.querySelectorAll(':scope > p')].find(el => /<b>\s*(合理性|检验|特例|参数区间检查|直接代入核对)/.test(el.innerHTML));
-    if (!p) fail(`${id}: 第一版算例找不到“合理性/检验”段`);
-    const html = p.innerHTML;
-    const m = html.match(/<b>\s*(?:合理性|检验|特例|参数区间检查|直接代入核对)[^<]*<\/b>/);
-    if (!m) fail(`${id}: 第一版算例的检验段没有粗体标签`);
-    const at = html.indexOf(m[0]);
-    const before = html.slice(0, at).trim();
-    checkPart = html.slice(at);
-    checkHasLabel = true;
-    dimPart = dimHtml;
-    if (before) p.innerHTML = before;
-    else p.remove();
+    // 第 3 卷第一版算例的检验段有三种写法：.dim 里紧跟“合理性：”、独立成段（端点检查/核对/第 N 步核对）。
+    const dimCut = dimHtml.indexOf('合理性：');
+    const p = [...ex.querySelectorAll(':scope > p')].find(el => /^<b>\s*(合理性|检验|特例|参数区间检查|直接代入核对)/.test(el.innerHTML))
+      || [...ex.querySelectorAll(':scope > p')].find(el => /^(端点检查|核对|复核|能量核对|检验|特例)/.test(norm(el.textContent)))
+      || [...ex.querySelectorAll(':scope > p')].find(el => /^第[一二三四五六七八九]步[：:].*(核对|验算|检查)/.test(norm(el.textContent)));
+    if (dimCut >= 0) {
+      dimPart = dimHtml.slice(0, dimCut).trim();
+      checkPart = dimHtml.slice(dimCut).trim();
+      checkHasLabel = true;
+      if (p) p.remove();
+    } else if (p) {
+      const html = p.innerHTML;
+      const m = html.match(/<b>\s*(?:合理性|检验|特例|参数区间检查|直接代入核对)[^<]*<\/b>/);
+      if (m) {
+        const at = html.indexOf(m[0]);
+        const before = html.slice(0, at).trim();
+        checkPart = html.slice(at);
+        dimPart = dimHtml;
+        checkHasLabel = true;
+        if (before) p.innerHTML = before;
+        else p.remove();
+      } else {
+        // 检验段本身就是一段完整文字（没有粗体小标签），整段搬去 check。
+        checkPart = html;
+        dimPart = dimHtml;
+        checkHasLabel = true;
+        p.remove();
+      }
+    } else {
+      fail(`${id}: 第一版算例找不到“合理性/检验”段`);
+    }
   }
   // 正文块：保留 p 与公式 div 的原始顺序（第一版算例里公式常单独成 div.core）
   const blocks = [...ex.children]
@@ -239,7 +274,14 @@ for (const id of ids) {
   if (!fs.existsSync(ed2File)) fail(`${id}: 第二版源文不存在，先跑 npm run extract:ed${VOL === 1 ? '2' : 'vol' + VOL}`);
   const doc = new JSDOM(fs.readFileSync(ed2File, 'utf8')).window.document;
   const nodes = textNodes(doc);
-  const extracted = readJson(path.join(SRC, `${id}.terms.json`)).terms;
+  const termsFile = path.join(SRC, `${id}.terms.json`);
+  const termsDoc = readJson(termsFile);
+  const dropped = TERM_DROPS[id] || [];
+  if (dropped.length) {
+    termsDoc.terms = termsDoc.terms.filter(t => !dropped.includes(t.term));
+    fs.writeFileSync(termsFile, JSON.stringify(termsDoc, null, 2) + '\n', 'utf8');
+  }
+  const extracted = termsDoc.terms;
   const claimed = new Map();
   const chosen = [];
   for (const t of extracted) {

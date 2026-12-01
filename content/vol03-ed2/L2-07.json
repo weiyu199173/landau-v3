@@ -1,0 +1,94 @@
+{
+  "id": "L2-07",
+  "title": "最小作用量原理：路径的驻值",
+  "chapter": "第 2 章",
+  "source": "~/Documents/Trae-CN/temp_20261128_01/landau/vol3/L2-07.html",
+  "source_anchor": "L2-07",
+  "page_anchors": [
+    "L2-07-a01",
+    "L2-07-a02",
+    "L2-07-a03",
+    "L2-07-a04"
+  ],
+  "marks": [
+    {
+      "anchor": "L2-07-a01",
+      "term_id": "term.l2-07.action",
+      "text": "作用量",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-07-a02",
+      "term_id": "term.l2-07.principle-of-least-action",
+      "text": "最小作用量原理",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-07-a03",
+      "term_id": "term.l2-07.saddle-point",
+      "text": "鞍点",
+      "nth": 0
+    },
+    {
+      "anchor": "L2-07-a04",
+      "term_id": "term.l2-07.second-variation",
+      "text": "第二变分",
+      "nth": 1
+    }
+  ],
+  "examples": [
+    {
+      "id": "L2-07-ex1",
+      "mode": "insert",
+      "title": "算例 3.7 · 谐振子作用量的极大与极小",
+      "source_id": "src.course-text-ed1-vol03",
+      "self": false,
+      "kind": "textbook",
+      "source_note": "第一版教材数值算例；数值按第二版正文复核。",
+      "before_heading": "练习",
+      "parts": [
+        {
+          "part": "model",
+          "label": "① 题意与取值",
+          "html": "<p><span class=\"tex\">\\(m=1.0\\ \\mathrm{kg}\\)</span>、<span class=\"tex\">\\(\\omega=1.0\\ \\mathrm{rad/s}\\)</span>、<span class=\"tex\">\\(A=0.10\\ \\mathrm{m}\\)</span>，端点 <span class=\"tex\">\\(q(0)=q(T)=0\\)</span>。分别取 <span class=\"tex\">\\(T=2.0\\ \\mathrm{s}\\)</span> 与 <span class=\"tex\">\\(T=4.0\\ \\mathrm{s}\\)</span>，比较真实路径 <span class=\"tex\">\\(q=0\\)</span> 与试路径 <span class=\"tex\">\\(q=A\\sin(\\pi t/T)\\)</span> 的作用量。</p>"
+        },
+        {
+          "part": "solve",
+          "label": "② 求解",
+          "html": "<p><b><span class=\"tex\">\\(T=2.0\\ \\mathrm{s}\\)</span>：</b><span class=\"tex\">\\(\\pi^2/T=4.9348\\)</span>，<span class=\"tex\">\\(\\omega^2T=2.0\\)</span>，差 <span class=\"tex\">\\(2.9348\\)</span>；<span class=\"tex\">\\(A^2/4=0.0025\\)</span>；<span class=\"tex\">\\(S_{\\text{trial}}=0.007337\\ \\mathrm{J\\cdot s}\\gt 0=S_{\\text{cl}}\\)</span>。真实路径是极小。</p>\n<p><b><span class=\"tex\">\\(T=4.0\\ \\mathrm{s}\\)</span>：</b><span class=\"tex\">\\(\\pi^2/T=2.4674\\)</span>，<span class=\"tex\">\\(\\omega^2T=4.0\\)</span>，差 <span class=\"tex\">\\(-1.5326\\)</span>；<span class=\"tex\">\\(S_{\\text{trial}}=-0.003831\\ \\mathrm{J\\cdot s}\\lt 0=S_{\\text{cl}}\\)</span>。真实路径沿该方向是极大。</p>\n<p><b>临界点：</b><span class=\"tex\">\\(T=\\pi/\\omega=\\pi\\approx3.1416\\ \\mathrm{s}\\)</span>，方括号为零，二阶变分为零，二阶判据退化；同时出现零模（共轭点），边值问题的解不唯一。这是雅可比方程出现共轭点的第一个例子，第 5 卷的变分法会再用到。</p>"
+        },
+        {
+          "part": "dimension",
+          "label": "③ 量纲检查",
+          "html": "<div class=\"dim\"><b>量纲检查：</b><span class=\"tex\">\\(A^2/T\\)</span> 是 m²/s，乘 <span class=\"tex\">\\(m\\)</span> 得 J·s；<span class=\"tex\">\\(A^2\\omega^2T\\)</span> 也是 J·s。<b>适用条件：</b>谐振子、端点为零、试路径取第一阶正弦模；其他试路径会给出不同的二阶符号，但“非极小”的结论在 <span class=\"tex\">\\(T\\gt \\pi/\\omega\\)</span> 时已经由这一条方向证明。</div>"
+        },
+        {
+          "part": "check",
+          "label": "④ 合理性",
+          "html": "<div class=\"dim\"><b>核对：</b>两条试路径都满足端点，<span class=\"tex\">\\(\\sin0=\\sin\\pi=0\\)</span>；作用量差 <span class=\"tex\">\\(S_{\\text{trial}}-S_{\\text{cl}}\\)</span> 的符号随 <span class=\"tex\">\\(T\\)</span> 翻转，说明“最小”不是普遍性质。<b>端点 <span class=\"tex\">\\(T\\to0\\)</span>：</b>动能项 <span class=\"tex\">\\(\\pi^2/T\\to\\infty\\)</span> 占优，真实路径极小；<span class=\"tex\">\\(T\\to\\infty\\)</span>：势能项 <span class=\"tex\">\\(-\\omega^2T\\to-\\infty\\)</span> 占优，真实路径极大。</div>"
+        }
+      ],
+      "checks": [
+        {
+          "label": "T=2 作用量差",
+          "expr": "0.0025*(Math.PI**2/2-2)",
+          "value": 0.007337,
+          "tol": 0.000001
+        },
+        {
+          "label": "T=4 作用量差",
+          "expr": "0.0025*(Math.PI**2/4-4)",
+          "value": -0.0038315,
+          "tol": 0.000001
+        },
+        {
+          "label": "临界周期",
+          "expr": "Math.PI",
+          "value": 3.14159265,
+          "tol": 1e-8
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

@@ -1,0 +1,154 @@
+<section class="lesson"><a class="anch" id="L2-01"></a>
+<header class="lesson-head">
+  <div class="no">第 1 课 · L2-01</div>
+  <h2><span class="pdf-anchor">PDFL2-01</span>为什么重述力学：约束力与自由度</h2>
+  <div class="lm"><span>章 1 · 从牛顿到拉格朗日</span><span>建议 <b>3</b> 学时</span><span>前置：<b>L0-24 牛顿三定律、L1-23 至 L1-26 微分方程</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>第二卷用微分方程描述运动，但每一个方程都默认“力已知”。真实的力学问题里，力分成两类：重力、弹簧力这类由位置或速度给定的<b>主动力</b>；以及绳的张力、面的支持力、轨道的反作用力这类<b>约束力</b>。约束力的大小不是预先给定的，它恰好大到让物体不脱离约束——换句话说，它和运动本身耦合在一起。</p>
+<p><b>第一个问题：</b>单摆只有两个坐标 <span class="tex">\(x,y\)</span>，却受一条约束 <span class="tex">\(x^2+y^2=l^2\)</span>；牛顿方程是两个二阶方程，加上约束共三个方程，未知量却是 <span class="tex">\(x,y\)</span> 与张力 <span class="tex">\(T\)</span> 三个，为什么还能解？<b>第二个问题：</b>能不能不解张力，直接得到 <span class="tex">\(\theta\)</span> 的方程？<b>第三个问题：</b>“自由度”到底怎么数——是坐标个数减去约束条数吗？如果约束彼此不独立，会怎样？</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="约束" data-en="Constraint">
+<summary>约束 <span class="en">Constraint</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>对物体位置或速度的限制。珠子只能沿金属丝滑动，摆球只能在一个球面上运动，轮子只能在地面上滚动，这些都是约束。</p>
+<p><b>严谨定义：</b>若系统的坐标必须满足 <span class="tex">\(f_a(\mathbf r_1,\dots,\mathbf r_N,t)=0\)</span>（<span class="tex">\(a=1,\dots,k\)</span>），称为<b>完整约束</b>；若限制只写在速度上、不能积成位置的等式，称为<b>非完整约束</b>（L2-12 专讲）。</p>
+<p><b>常见误解：</b>把“约束”当成“力”。约束是对运动的几何/运动学限制；约束力是实现这个限制所需要的力。两者相关但不是一个东西。</p>
+<p class="tdef">一句话定义：对位置或速度的预先限制。</p>
+</div>
+</details>
+
+<details class="term" data-term="约束力" data-en="Constraint Force">
+<summary>约束力 <span class="en">Constraint Force</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>绳拉、面推、轨道挡的力。它不主动把物体推向哪里，只是在物体试图违反约束时把它按回约束面上。</p>
+<p><b>严谨定义：</b>约束力是约束施加的反作用力，其大小由“物体保持在约束面上”这一条件反过来决定，通常记为 <span class="tex">\(\mathbf N\)</span> 或 <span class="tex">\(\mathbf R\)</span>。理想约束下它垂直于约束面（或垂直于允许的虚位移）。</p>
+<p><b>常见误解：</b>以为约束力总等于重力或总沿法向。单摆的张力沿绳，但在运动过程中大小随速度变化；斜面上支持力沿法向，但大小不等于重力。</p>
+<p class="tdef">一句话定义：由约束反推出来的、使约束成立的反作用力。</p>
+</div>
+</details>
+
+<details class="term" data-term="自由度" data-en="Degree of Freedom">
+<summary>自由度 <span class="en">Degree of Freedom</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>要唯一确定系统当前位形，至少需要几个独立的数。</p>
+<p><b>严谨定义：</b>若 <span class="tex">\(N\)</span> 个质点、<span class="tex">\(k\)</span> 条独立完整约束，则自由度 <span class="tex">\(n=3N-k\)</span>。等价地，位形空间的维数。</p>
+<p><b>常见误解：</b>把“坐标个数”当自由度，或把不独立的约束也每条减一。冗余约束不减少自由度，例如两条方程其实同一条。</p>
+<p class="tdef">一句话定义：独立广义坐标的个数。</p>
+</div>
+</details>
+
+<details class="term" data-term="虚位移" data-en="Virtual Displacement">
+<summary>虚位移 <span class="en">Virtual Displacement</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>在<b>同一时刻</b>，把系统从一个满足约束的位形挪到另一个满足约束的邻近位形，所产生的小位移。时间冻结，只动坐标。</p>
+<p><b>严谨定义：</b>满足约束方程线性化条件 <span class="tex">\(\sum_i\nabla_i f_a\cdot\delta\mathbf r_i=0\)</span> 的无穷小位移 <span class="tex">\(\delta\mathbf r_i\)</span>；它不同于真实位移 <span class="tex">\(\mathrm d\mathbf r_i=\mathbf v_i\,\mathrm dt\)</span>。</p>
+<p><b>常见误解：</b>把虚位移当成“实际发生的一小段位移”。虚位移是几何上允许的假想挪动，不花时间，也不一定沿真实运动方向。</p>
+<p class="tdef">一句话定义：冻结时间、满足约束的假想小位移。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：单摆的牛顿方程——三个方程、三个未知量。</b>
+<p>摆球质量 <span class="tex">\(m\)</span>、绳长 <span class="tex">\(l\)</span>，坐标 <span class="tex">\((x,y)\)</span>，取 <span class="tex">\(y\)</span> 向上。约束是</p>
+<div class="core tex">\[ x^2+y^2=l^2. \]</div>
+<p>受力：重力 <span class="tex">\((0,-mg)\)</span>，绳张力沿绳指向悬点，单位方向 <span class="tex">\(-(x,y)/l\)</span>，大小为 <span class="tex">\(T\)</span>。牛顿方程是</p>
+<div class="core eq tex" id="eq-3-1-1" data-eq="PENDNEWT" data-cond="绳不可伸长、无摩擦">\[ m\ddot x=-\frac{T}{l}x,\qquad m\ddot y=-mg-\frac{T}{l}y. \]<span class="eqno">(3.1.1)</span></div>
+<p>三个未知量 <span class="tex">\(x,y,T\)</span>，三个方程（两个牛顿方程加一个约束），方程数与未知量数相同，所以原则上可解。但直接解要在每一步消去 <span class="tex">\(T\)</span>，而且 <span class="tex">\(T\)</span> 的表达式会越来越长。</p>
+<p><b>为什么这一步合法：</b>约束方程对时间求导两次，给出 <span class="tex">\(x\ddot x+y\ddot y+\dot x^2+\dot y^2=0\)</span>；把牛顿方程代入，就能解出 <span class="tex">\(T\)</span>。这是“联立求解”，不是“先假定 <span class="tex">\(T=mg\cos\theta\)</span>”——后者只在特定时刻成立。</p>
+</div>
+
+<div class="step"><b>第二步：沿切向投影，张力自动消失。</b>
+<p>把牛顿方程投影到圆周的切向。切向单位矢量 <span class="tex">\(\boldsymbol\tau=(-y,x)/l\)</span>，它与绳方向 <span class="tex">\((x,y)/l\)</span> 垂直，所以张力在切向的分量为零；重力在切向的分量是 <span class="tex">\(-mg\,\boldsymbol e_y\cdot\boldsymbol\tau=-mg\,x/l\)</span>。取 <span class="tex">\(\theta\)</span> 为绳与竖直向下方向的夹角，<span class="tex">\(x=l\sin\theta\)</span>、<span class="tex">\(y=-l\cos\theta\)</span>，则</p>
+<div class="core eq tex" id="eq-3-1-2" data-eq="PENDTAN" data-cond="理想绳约束，张力沿绳">\[ ml\ddot\theta=-mg\sin\theta\quad\Longrightarrow\quad\ddot\theta=-\frac{g}{l}\sin\theta. \]<span class="eqno">(3.1.2)</span></div>
+<p><b>几何直观：</b>约束力垂直于圆周，所以它在“允许的运动方向”上没有分量；只有沿着圆周的主动力分量能改变 <span class="tex">\(\dot\theta\)</span>。投影这一步，本质上是把牛顿方程限制在约束曲面的切空间里。</p>
+<p><b>核对：</b><span class="tex">\(\theta=0\)</span> 时右边为 0，单摆竖直下垂时没有切向力，平衡；<span class="tex">\(\theta=\pi/2\)</span> 时右边为 <span class="tex">\(-g/l\)</span>，水平位置重力全部沿切向，加速度最大；<span class="tex">\(\theta=\pi\)</span> 时右边为 0，最高点瞬时平衡（不稳定）。三个特殊角都对。</p>
+</div>
+
+<div class="step"><b>第三步：为什么“投影”可以推广——理想约束不做虚功。</b>
+<p>对单个质点，约束力 <span class="tex">\(\mathbf N\)</span> 垂直于约束面；约束面在一点附近的切平面由所有允许的虚位移 <span class="tex">\(\delta\mathbf r\)</span> 张成。于是</p>
+<div class="core eq tex" id="eq-3-1-3" data-eq="IDEALC" data-cond="理想（无摩擦）约束">\[ \mathbf N\cdot\delta\mathbf r=0\quad\text{对一切允许的 }\delta\mathbf r. \]<span class="eqno">(3.1.3)</span></div>
+<p>对多质点系统求和：<span class="tex">\(\sum_i\mathbf N_i\cdot\delta\mathbf r_i=0\)</span>。这就是<b>理想约束的定义。它的作用不是“约束力为零”，而是“约束力在允许的虚位移上不做功”，所以可以从虚功方程里整体删掉。</b></p>
+<p><b>为什么这一步重要：</b>它把“消去未知张力”从一次性的几何技巧，变成了一个可以系统执行的规则：写下虚功方程，约束力的项直接为零，剩下的只有主动力与惯性项。L2-04 正是沿这条路线推出欧拉–拉格朗日方程。</p>
+<p><b>反例提醒：</b>有摩擦的约束不是理想的。摩擦力沿切向，<span class="tex">\(\mathbf N\cdot\delta\mathbf r\ne0\)</span>（更准确地说，摩擦力 <span class="tex">\(\mathbf f\)</span> 与 <span class="tex">\(\delta\mathbf r\)</span> 平行），不能删掉。本卷除特别说明外都假设理想约束。</p>
+</div>
+
+<div class="step"><b>第四步：自由度怎么数。</b>
+<p>设 <span class="tex">\(N\)</span> 个质点，共 <span class="tex">\(3N\)</span> 个笛卡尔坐标；有 <span class="tex">\(k\)</span> 条<b>独立</b>完整约束。每条独立约束把位形空间降低一维，所以</p>
+<div class="core eq tex" id="eq-3-1-4" data-eq="DOF" data-cond="k 条完整约束相互独立">\[ n=3N-k. \]<span class="eqno">(3.1.4)</span></div>
+<p><b>几何直观：</b>三维空间里一张曲面是 2 维的（<span class="tex">\(3-1=2\)</span>）；两张独立曲面交成一条曲线，是 1 维的（<span class="tex">\(3-2=1\)</span>）。每加一条独立约束，就再削掉一维。若两条约束曲面实际上相切或重合，第二条不再削维，<span class="tex">\(k\)</span> 要按独立条数算。</p>
+<p><b>例：</b>平面双摆由两个质点组成，<span class="tex">\(3N=6\)</span>（若限定在平面内则 <span class="tex">\(2N=4\)</span>），两条杆长约束，自由度 <span class="tex">\(4-2=2\)</span>。空间中的刚体有 6 个自由度：3 个平动加 3 个转动；它不是“<span class="tex">\(3N-k\)</span> 数出来”的，而是把刚体看成连续多质点后，内部约束把 <span class="tex">\(3N\)</span> 削到 6。</p>
+</div>
+
+<div class="step"><b>第五步：从“手选投影方向”到“系统方法”。</b>
+<p>单摆的切向很容易看出来；但双摆的切向、刚体滚动的瞬时转轴、珠子在旋转圆环上的切向，都要逐点计算，而且投影方向随位形变化。每换一个系统就重做一次几何，这不是理论，是手艺。</p>
+<p>系统方法要做三件事：<b>①</b> 选一组独立的广义坐标 <span class="tex">\(q^a\)</span>，把约束自动满足（L2-02）；<b>②</b> 找一个标量函数 <span class="tex">\(L\)</span>，使运动方程由它求偏导得到（L2-03）；<b>③</b> 用变分原理证明这套方程与牛顿方程等价（L2-04 与 L2-08）。三步完成后，约束力不再出现在方程里，自由度自动成为方程的个数。</p>
+<p><b>本课留下的问题：</b>怎样选 <span class="tex">\(q^a\)</span>，才能保证约束自动满足、且不多不少？这是下一课的主题。</p>
+</div>
+
+<div class="key">约束力由“保持约束”反推，通常未知；理想约束满足 <span class="tex">\(\sum\mathbf N_i\cdot\delta\mathbf r_i=0\)</span>，可在虚功方程中整体删去。自由度 <span class="tex">\(n=3N-k\)</span>，<span class="tex">\(k\)</span> 只数独立完整约束。单摆沿切向投影得 <span class="tex">\(\ddot\theta=-(g/l)\sin\theta\)</span>，这是“消约束力”的第一个样板。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 3.1 · 斜面上的滑块：先消支持力，再算加速度</div>
+<p>质量 <span class="tex">\(m=2.0\ \mathrm{kg}\)</span> 的滑块放在倾角 <span class="tex">\(\alpha=30^\circ\)</span> 的光滑斜面上，<span class="tex">\(g=9.8\ \mathrm{m/s^2}\)</span>。求加速度与支持力，并用 <span class="tex">\(\alpha=0^\circ\)</span>、<span class="tex">\(90^\circ\)</span> 两个端值检查。</p>
+<p><b>沿斜面方向：</b>重力沿斜面的分量 <span class="tex">\(mg\sin\alpha\)</span>，支持力垂直斜面、沿斜面分量为 0，故</p>
+<div class="core tex">\[ a=g\sin\alpha=9.8\times0.5=4.9\ \mathrm{m/s^2}. \]</div>
+<p><b>垂直斜面方向：</b>加速度为 0，故 <span class="tex">\(N-mg\cos\alpha=0\)</span>，</p>
+<div class="core tex">\[ N=mg\cos\alpha=2.0\times9.8\times0.8660=16.97\ \mathrm{N}. \]</div>
+<p><b>端点检查：</b><span class="tex">\(\alpha=0^\circ\)</span>：<span class="tex">\(a=0\)</span>、<span class="tex">\(N=19.6\ \mathrm{N}=mg\)</span>，水平面上支持力等于重力；<span class="tex">\(\alpha=90^\circ\)</span>：<span class="tex">\(a=9.8\ \mathrm{m/s^2}\)</span>、<span class="tex">\(N=0\)</span>，竖直自由落体，支持力消失。两个端点都自洽，说明公式没有把 <span class="tex">\(\sin\)</span> 与 <span class="tex">\(\cos\)</span> 弄反。</p>
+<p><b>独立复核：</b>用约束 <span class="tex">\(y=x\tan\alpha\)</span> 对时间求导两次，得 <span class="tex">\(\ddot y=\ddot x\tan\alpha\)</span>；代入牛顿方程消去 <span class="tex">\(N\)</span>，同样得到 <span class="tex">\(a=g\sin\alpha\)</span>。<b>特例：</b>若斜面有摩擦，<span class="tex">\(a=g(\sin\alpha-\mu\cos\alpha)\)</span>，摩擦项来自约束力不再理想，不能用“沿斜面投影自动消去”的论证。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(g\sin\alpha\)</span> 是 m/s²；<span class="tex">\(mg\cos\alpha\)</span> 是 kg·m/s² = N。<b>适用条件：</b>光滑（理想）约束、滑块不脱离斜面；若 <span class="tex">\(a\)</span> 大到支持力为负，说明滑块会飞离斜面，约束假设失效。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>把支持力默认成 <span class="tex">\(mg\)</span>。</b>表现：斜面上写 <span class="tex">\(N=mg\)</span>。纠正：垂直斜面方向无加速度，<span class="tex">\(N=mg\cos\alpha\)</span>；<span class="tex">\(\alpha=90^\circ\)</span> 时为 0。</li>
+<li><b>用坐标个数当自由度。</b>表现：双摆写“4 个坐标，所以 4 个自由度”。纠正：每条独立完整约束减一维，平面双摆是 2 个自由度。</li>
+<li><b>把冗余约束也减掉。</b>表现：两条约束其实等价，却按 <span class="tex">\(k=2\)</span> 减。纠正：只数独立约束；判断独立性要看约束方程的雅可比矩阵秩。</li>
+<li><b>把“约束力不做功”理解成“约束力为零”。</b>表现：说“支持力不存在，所以滑块不受力”。纠正：约束力可以很大，只是它在允许的虚位移上不做功；它仍然改变法向的受力平衡。</li>
+<li><b>把虚位移当真实位移。</b>表现：用 <span class="tex">\(\delta\mathbf r=\mathbf v\,\mathrm dt\)</span> 代入理想约束条件。纠正：虚位移冻结时间，<span class="tex">\(\delta t=0\)</span>；真实位移含 <span class="tex">\(\mathrm dt\)</span>，两者在含时约束下甚至方向不同。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>平面双摆（两个质点、两根不可伸长的杆）有几个自由度？若把每个质点限制在一条固定的竖直平面内，答案是否改变？</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>空间情形：</b>两个质点各 3 个坐标，<span class="tex">\(3N=6\)</span>；两根杆长各给一条完整约束，<span class="tex">\(k=2\)</span>，故 <span class="tex">\(n=6-2=4\)</span>。但通常双摆被限制在一个竖直平面内，此时每个质点 2 个坐标，<span class="tex">\(2N=4\)</span>，<span class="tex">\(n=4-2=2\)</span>。</p>
+<p><b>说明：</b>“平面双摆”这个名称已经隐含了一条“两个质点都在同一竖直平面内”的约束（每个质点各一条），所以答案从 4 变 2。数自由度前必须先明确系统被限制在几维空间里。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>珠子穿在一条光滑螺旋线 <span class="tex">\(x=a\cos\varphi,\ y=a\sin\varphi,\ z=c\varphi\)</span> 上，只能沿丝滑动。它的自由度是多少？用 <span class="tex">\(\varphi\)</span> 表示速度大小。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>自由度：</b>空间曲线由 1 个参数 <span class="tex">\(\varphi\)</span> 确定，三个坐标被两条独立约束联系，<span class="tex">\(3-2=1\)</span>。</p>
+<p><b>速度：</b><span class="tex">\(\dot x=-a\sin\varphi\,\dot\varphi\)</span>、<span class="tex">\(\dot y=a\cos\varphi\,\dot\varphi\)</span>、<span class="tex">\(\dot z=c\dot\varphi\)</span>，故</p>
+<p><span class="tex">\(v^2=\dot x^2+\dot y^2+\dot z^2=(a^2+c^2)\dot\varphi^2\)</span>，<span class="tex">\(v=\sqrt{a^2+c^2}\,|\dot\varphi|\)</span>。</p>
+<p><b>核对：</b><span class="tex">\(c=0\)</span> 时退化为半径 <span class="tex">\(a\)</span> 的圆，<span class="tex">\(v=a|\dot\varphi|\)</span>；<span class="tex">\(a=0\)</span> 时退化为竖直直线，<span class="tex">\(v=c|\dot\varphi|\)</span>。两个退化情形都与直观一致。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>有人说：“约束力总是垂直于运动方向，所以约束力永不做功。”这句话对吗？给出一个反例。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b>不对。</b>理想约束力垂直于<b>允许的虚位移</b>，但真实位移不一定沿允许的虚位移方向，尤其在<b>含时约束</b>下。</p>
+<p><b>反例：</b>电梯地板以速度 <span class="tex">\(v_0\)</span> 向上运动，人站在地板上。支持力向上，人的真实位移也向上，支持力做正功 <span class="tex">\(Nv_0t\)</span>。约束（脚不穿地板）是含时的，虚位移冻结电梯位置，支持力在虚位移上不做功，但真实位移上做功。</p>
+<p><b>结论：</b>“理想约束力不做虚功”成立；“约束力永不做功”不成立。两者差一个含时约束项 <span class="tex">\(\partial\mathbf r/\partial t\)</span>，L2-02 与 L2-17 会反复用到这个区别。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>约束是对位置/速度的限制；约束力由“保持约束”反推；自由度 <span class="tex">\(n=3N-k\)</span>，<span class="tex">\(k\)</span> 只数独立完整约束；虚位移是冻结时间、满足约束的假想小位移。</p>
+<p><b>核心公式：</b>理想约束 <span class="tex">\(\sum\mathbf N_i\cdot\delta\mathbf r_i=0\)</span>；单摆 <span class="tex">\(\ddot\theta=-(g/l)\sin\theta\)</span>；斜面 <span class="tex">\(a=g\sin\alpha\)</span>、<span class="tex">\(N=mg\cos\alpha\)</span>。</p>
+<p><b>一句话直觉：</b>约束力垂直于允许的运动方向，所以在虚功里可以整体删掉；删掉之后，方程只由自由度决定。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#cover">← 卷首</a><a class="next" href="#L2-02">L2-02 广义坐标与位形空间 →</a></nav>
+</section>

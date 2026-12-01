@@ -1,0 +1,164 @@
+<section class="lesson"><a class="anch" id="L2-05"></a>
+<header class="lesson-head">
+  <div class="no">第 5 课 · L2-05</div>
+  <h2><span class="pdf-anchor">PDFL2-05</span>第一批算例：单摆、双摆与旋转圆环</h2>
+  <div class="lm"><span>章 1 · 从牛顿到拉格朗日</span><span>建议 <b>5</b> 学时</span><span>前置：<b>L2-04 欧拉–拉格朗日方程、L1-26 振动</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>L2-04 把方程推完了，但“会推”不等于“会用”。本课用三个系统练手，每个系统都带来一个新的看点：单摆检查“约束消失”的最简单情形；双摆检查“动能里的交叉项”会不会漏；旋转圆环检查“等效势”如何让平衡点分叉。</p>
+<p><b>第一个问题：</b>双摆的动能为什么有一个 <span class="tex">\(\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2)\)</span> 的交叉项，它从哪来？<b>第二个问题：</b>珠子在旋转圆环上，除了重力还有什么“力”？为什么转速超过临界值时，最低点反而变得不稳定？<b>第三个问题：</b>这些系统的 <span class="tex">\(L\)</span> 都不显含时间，是否意味着能量一定守恒？</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="交叉项" data-en="Cross Term">
+<summary>交叉项 <span class="en">Cross Term</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>动能展开后同时含两个不同广义速度的项，例如 <span class="tex">\(\dot\theta_1\dot\theta_2\)</span>。它不是任何一个质点单独的动能，而是两个运动“对齐”时的附加速度。</p>
+<p><b>严谨定义：</b><span class="tex">\(T=\frac12\sum_{ab}M_{ab}(q)\dot q^a\dot q^b\)</span>，<span class="tex">\(a\ne b\)</span> 的项就是交叉项；<span class="tex">\(M_{ab}\)</span> 是质量度规。</p>
+<p><b>常见误解：</b>以为动能总可以写成各坐标动能之和。只有在坐标正交（<span class="tex">\(M_{ab}\)</span> 对角）时才成立；双摆的 <span class="tex">\(\theta_1,\theta_2\)</span> 不正交。</p>
+<p class="tdef">一句话定义：两个广义速度同时出现时的动能耦合项。</p>
+</div>
+</details>
+
+<details class="term" data-term="分叉" data-en="Bifurcation">
+<summary>分叉 <span class="en">Bifurcation</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>参数慢慢变，平衡点的个数或稳定性突然改变。旋转圆环的转速超过临界值时，最低点从稳定变不稳定，旁边冒出一对新平衡点。</p>
+<p><b>严谨定义：</b>当控制参数 <span class="tex">\(\Omega\)</span> 经过临界值 <span class="tex">\(\Omega_c\)</span> 时，平衡解的数量或稳定性发生定性变化。</p>
+<p><b>常见误解：</b>以为“平衡点”必须受力为零且稳定。平衡只要求广义力为零；稳定性要看 <span class="tex">\(V_{\mathrm{eff}}''\)</span> 的符号。</p>
+<p class="tdef">一句话定义：参数跨过临界值时平衡结构的定性改变。</p>
+</div>
+</details>
+
+<details class="term" data-term="质量度规" data-en="Mass Metric">
+<summary>质量度规 <span class="en">Mass Metric</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把动能写成“广义速度的二次型”时，系数矩阵就是质量度规。它告诉你在位形空间里哪个方向“重”、哪个方向“轻”。</p>
+<p><b>严谨定义：</b><span class="tex">\(M_{ab}(q)=\sum_i m_i\frac{\partial\mathbf r_i}{\partial q^a}\cdot\frac{\partial\mathbf r_i}{\partial q^b}\)</span>，<span class="tex">\(T=\frac12\sum M_{ab}\dot q^a\dot q^b\)</span>。</p>
+<p><b>常见误解：</b>把 <span class="tex">\(M_{ab}\)</span> 当成常数矩阵。它一般依赖 <span class="tex">\(q\)</span>（例如双摆依赖 <span class="tex">\(\theta_1-\theta_2\)</span>），所以 <span class="tex">\(\partial T/\partial q\)</span> 不为零。</p>
+<p class="tdef">一句话定义：动能二次型的系数矩阵，随位形变化。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：单摆——最小可用的样板。</b>
+<p>取 <span class="tex">\(\theta\)</span> 为广义坐标，<span class="tex">\(T=\frac12ml^2\dot\theta^2\)</span>，<span class="tex">\(V=-mgl\cos\theta\)</span>（以悬点为势能零点）。于是</p>
+<div class="core eq tex" id="eq-3-1-21" data-eq="PENL" data-cond="绳长 l 固定、无摩擦">\[ L=\frac12ml^2\dot\theta^2+mgl\cos\theta. \]<span class="eqno">(3.1.21)</span></div>
+<p>E-L：<span class="tex">\(\partial L/\partial\dot\theta=ml^2\dot\theta\)</span>，<span class="tex">\(\mathrm d/\mathrm dt=ml^2\ddot\theta\)</span>；<span class="tex">\(\partial L/\partial\theta=-mgl\sin\theta\)</span>。故</p>
+<div class="core tex">\[ ml^2\ddot\theta=-mgl\sin\theta\quad\Longrightarrow\quad\ddot\theta=-\frac gl\sin\theta. \]</div>
+<p><b>小角近似：</b><span class="tex">\(\sin\theta\approx\theta\)</span>，得 <span class="tex">\(\ddot\theta=-(g/l)\theta\)</span>，角频率 <span class="tex">\(\omega=\sqrt{g/l}\)</span>，周期 <span class="tex">\(T=2\pi\sqrt{l/g}\)</span>。这与第二卷 L1-26 的简谐振动完全一致，说明拉格朗日方法在简单情形下没有“另写一套”。</p>
+<p><b>能量：</b><span class="tex">\(E=T+V=\frac12ml^2\dot\theta^2-mgl\cos\theta\)</span>。L2-09 会证明它守恒；这里先用“无耗散”直觉核对：<span class="tex">\(\mathrm dE/\mathrm dt=ml^2\dot\theta\ddot\theta+mgl\sin\theta\,\dot\theta=ml\dot\theta(l\ddot\theta+g\sin\theta)=0\)</span>，确实由方程保证。</p>
+</div>
+
+<div class="step"><b>第二步：双摆的几何与动能。</b>
+<p>两杆长 <span class="tex">\(l_1,l_2\)</span>，两质量 <span class="tex">\(m_1,m_2\)</span>，角 <span class="tex">\(\theta_1,\theta_2\)</span> 都从竖直向下量。第一个质点位置</p>
+<div class="core tex">\[ \mathbf r_1=(l_1\sin\theta_1,\,-l_1\cos\theta_1). \]</div>
+<p>第二个质点位置是 <span class="tex">\(\mathbf r_2=\mathbf r_1+(l_2\sin\theta_2,\,-l_2\cos\theta_2)\)</span>。速度</p>
+<div class="core tex">\[ \mathbf v_2=\mathbf v_1+l_2\dot\theta_2(\cos\theta_2,\sin\theta_2). \]</div>
+<p>平方时出现交叉项：</p>
+<div class="core tex">\[ v_2^2=l_1^2\dot\theta_1^2+l_2^2\dot\theta_2^2+2l_1l_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2). \]</div>
+<p><b>交叉项的来源：</b>两个速度矢量的夹角是 <span class="tex">\(\theta_1-\theta_2\)</span>（第一杆切向与第二杆切向的夹角），点积给出余弦。它不是数学事故，是几何事实：两个摆同向摆时速度相加，反向摆时速度相减。</p>
+<p>动能与势能：</p>
+<div class="core tex">\[ T=\frac12(m_1+m_2)l_1^2\dot\theta_1^2+\frac12m_2l_2^2\dot\theta_2^2+m_2l_1l_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2), \]</div>
+<div class="core tex">\[ V=-(m_1+m_2)gl_1\cos\theta_1-m_2gl_2\cos\theta_2. \]</div>
+<p>所以</p>
+<div class="core eq tex" id="eq-3-1-22" data-eq="DBLPENL" data-cond="两杆不可伸长、无摩擦、平面运动">\[ L=T-V=\frac12(m_1+m_2)l_1^2\dot\theta_1^2+\frac12m_2l_2^2\dot\theta_2^2+m_2l_1l_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2)+(m_1+m_2)gl_1\cos\theta_1+m_2gl_2\cos\theta_2. \]<span class="eqno">(3.1.22)</span></div>
+<p><b>核对：</b><span class="tex">\(m_2=0\)</span> 时只剩第一摆，<span class="tex">\(L=\frac12m_1l_1^2\dot\theta_1^2+m_1gl_1\cos\theta_1\)</span>，与单摆一致；<span class="tex">\(\theta_2\)</span> 固定为 0 时，交叉项变成 <span class="tex">\(m_2l_1l_2\dot\theta_1\dot 0=0\)</span>，第二摆退化为第一摆末端挂一个质点，动能多出 <span class="tex">\(\frac12m_2l_1^2\dot\theta_1^2\)</span>，已含在 <span class="tex">\(\frac12(m_1+m_2)l_1^2\dot\theta_1^2\)</span> 中。两个退化情形都对。</p>
+</div>
+
+<div class="step"><b>第三步：双摆的方程与小振动频率。</b>
+<p>对 <span class="tex">\(\theta_1\)</span> 用 E-L（过程见练习 2），得</p>
+<div class="core tex">\[ (m_1+m_2)l_1^2\ddot\theta_1+m_2l_1l_2\ddot\theta_2\cos(\theta_1-\theta_2)+m_2l_1l_2\dot\theta_2^2\sin(\theta_1-\theta_2)+(m_1+m_2)gl_1\sin\theta_1=0. \]</div>
+<p>对 <span class="tex">\(\theta_2\)</span>：</p>
+<div class="core tex">\[ m_2l_2^2\ddot\theta_2+m_2l_1l_2\ddot\theta_1\cos(\theta_1-\theta_2)-m_2l_1l_2\dot\theta_1^2\sin(\theta_1-\theta_2)+m_2gl_2\sin\theta_2=0. \]</div>
+<p>取 <span class="tex">\(m_1=m_2=m\)</span>、<span class="tex">\(l_1=l_2=l\)</span>，并在 <span class="tex">\(\theta_1=\theta_2=0\)</span> 附近线性化（<span class="tex">\(\cos\approx1\)</span>、<span class="tex">\(\sin\theta\approx\theta\)</span>、速度平方项为二阶小量）：</p>
+<div class="core tex">\[ 2l\ddot\theta_1+l\ddot\theta_2+2g\theta_1=0,\qquad l\ddot\theta_1+l\ddot\theta_2+g\theta_2=0. \]</div>
+<p>设 <span class="tex">\(\theta_{1,2}=A_{1,2}e^{i\omega t}\)</span>，得</p>
+<div class="core eq tex" id="eq-3-1-23" data-eq="DBLFREQ" data-cond="等质量等杆长、小振动">\[ \omega^2=\frac gl\,(2\pm\sqrt2),\qquad \omega_1\approx0.765\sqrt{\frac gl},\ \omega_2\approx1.848\sqrt{\frac gl}. \]<span class="eqno">(3.1.23)</span></div>
+<p><b>核对：</b>慢模 <span class="tex">\(\omega_1^2=(2-\sqrt2)g/l\approx0.586g/l\)</span>，比单摆 <span class="tex">\(g/l\)</span> 慢；快模 <span class="tex">\(\omega_2^2\approx3.414g/l\)</span>，比单摆快。双摆的两个频率一个低于、一个高于单摆，符合“耦合系统频率分裂”的直觉。<b>退化：</b><span class="tex">\(m_2\to0\)</span> 时两模都有限：<span class="tex">\(\omega_1\to\sqrt{g/l_1}\)</span>、<span class="tex">\(\omega_2\to\sqrt{g/l_2}\)</span>（本题等杆长，二者都趋于单摆频率）。轻摆变成被重摆驱动的受迫振子，共振条件是驱动频率 <span class="tex">\(\omega_d\)</span> 等于<b>轻摆自己的固有频率</b> <span class="tex">\(\sqrt{g/l_2}\)</span>（不是 <span class="tex">\(\sqrt{g/l_1}\)</span>）；这不是固有频率发散。只有 <span class="tex">\(l_2\to0\)</span> 时快模才 <span class="tex">\(\to\infty\)</span>。</p>
+</div>
+
+<div class="step"><b>第四步：旋转圆环上的珠子——等效势。</b>
+<p>半径 <span class="tex">\(a\)</span> 的圆环绕竖直直径以角速度 <span class="tex">\(\Omega\)</span> 匀速转动。珠子位置用 <span class="tex">\(\theta\)</span>（从最低点量起）。它到转轴的距离是 <span class="tex">\(a\sin\theta\)</span>，高度是 <span class="tex">\(-a\cos\theta\)</span>。速度有两个来源：沿圆环的 <span class="tex">\(a\dot\theta\)</span>，随圆环转动的 <span class="tex">\(a\Omega\sin\theta\)</span>，两者垂直，故</p>
+<div class="core tex">\[ T=\frac12ma^2(\dot\theta^2+\Omega^2\sin^2\theta),\qquad V=-mga\cos\theta. \]</div>
+<div class="core eq tex" id="eq-3-1-24" data-eq="HOOPL" data-cond="圆环匀速转动 Ω=常数">\[ L=\frac12ma^2\dot\theta^2+\frac12ma^2\Omega^2\sin^2\theta+mga\cos\theta. \]<span class="eqno">(3.1.24)</span></div>
+<p>把不含 <span class="tex">\(\dot\theta\)</span> 的项写成 <span class="tex">\(-V_{\mathrm{eff}}\)</span>：</p>
+<div class="core eq tex" id="eq-3-1-25" data-eq="HOOPVEFF" data-cond="Ω 为常数">\[ V_{\mathrm{eff}}(\theta)=-\frac12ma^2\Omega^2\sin^2\theta-mga\cos\theta. \]<span class="eqno">(3.1.25)</span></div>
+<p><b>几何直观：</b>转动把珠子“甩”向外，离心趋势相当于一个沿 <span class="tex">\(\theta\)</span> 方向把珠子推离最低点的力；重力把它拉回。 <span class="tex">\(V_{\mathrm{eff}}\)</span> 是这两种趋势的叠加。</p>
+<p><b>平衡：</b><span class="tex">\(V_{\mathrm{eff}}'=ma\sin\theta\,(g-a\Omega^2\cos\theta)=0\)</span>。解为 <span class="tex">\(\sin\theta=0\)</span>（<span class="tex">\(\theta=0\)</span> 或 <span class="tex">\(\pi\)</span>）以及 <span class="tex">\(\cos\theta=g/(a\Omega^2)\)</span>（仅当 <span class="tex">\(\Omega^2\ge g/a\)</span>）。</p>
+<div class="core eq tex" id="eq-3-1-26" data-eq="HOOPEQ" data-cond="Ω² &gt; g/a 时新平衡点存在">\[ \cos\theta_*=\frac{g}{a\Omega^2}. \]<span class="eqno">(3.1.26)</span></div>
+<p><b>稳定性：</b><span class="tex">\(V_{\mathrm{eff}}''\)</span> 在 <span class="tex">\(\theta=0\)</span> 为 <span class="tex">\(ma(g-a\Omega^2)\)</span>：<span class="tex">\(\Omega\lt \sqrt{g/a}\)</span> 时为正（稳定），超过临界值后为负（不稳定）。在 <span class="tex">\(\theta_*\)</span> 处</p>
+<div class="core eq tex" id="eq-3-1-27" data-eq="HOOPSTAB" data-cond="cosθ*=g/(aΩ²)，Ω²&gt;g/a">\[ V_{\mathrm{eff}}''(\theta_*)=ma^2\Omega^2\sin^2\theta_*>0, \]<span class="eqno">(3.1.27)</span></div>
+<p>故新平衡点稳定。这就是<b>分叉</b>：转速跨过 <span class="tex">\(\Omega_c=\sqrt{g/a}\)</span> 时，最低点失稳，一对对称的新平衡点出现。</p>
+</div>
+
+<div class="step"><b>第五步：数值核对与量纲。</b>
+<p>取 <span class="tex">\(a=0.20\ \mathrm{m}\)</span>、<span class="tex">\(\Omega=8.0\ \mathrm{rad/s}\)</span>、<span class="tex">\(m=0.10\ \mathrm{kg}\)</span>、<span class="tex">\(g=9.8\ \mathrm{m/s^2}\)</span>。临界角速度 <span class="tex">\(\Omega_c=\sqrt{9.8/0.20}=\sqrt{49}=7.0\ \mathrm{rad/s}\)</span>，<span class="tex">\(\Omega\gt \Omega_c\)</span>，应有新平衡点。</p>
+<div class="core tex">\[ \cos\theta_*=\frac{9.8}{0.20\times64}=\frac{9.8}{12.8}=0.7656,\qquad \theta_*=40.03^\circ. \]</div>
+<p><b>势能核对：</b><span class="tex">\(V_{\mathrm{eff}}(0)=-mga=-0.10\times9.8\times0.20=-0.196\ \mathrm{J}\)</span>；<span class="tex">\(V_{\mathrm{eff}}(\theta_*)=-0.2030\ \mathrm{J}\)</span>，比最低点低 <span class="tex">\(0.0070\ \mathrm{J}\)</span>，所以珠子确实愿意停在 <span class="tex">\(\theta_*\)</span>。<b>端点：</b><span class="tex">\(\Omega=7.0\lt \Omega_c\)</span> 时 <span class="tex">\(\cos\theta_*=1.001\gt 1\)</span>，无解，只有 <span class="tex">\(\theta=0\)</span> 稳定；<span class="tex">\(\Omega=8.0\)</span> 时两解 <span class="tex">\(\theta=\pm40.03^\circ\)</span>，对称。</p>
+<p><b>量纲：</b><span class="tex">\(a\Omega^2\)</span> 是 m/s²，与 <span class="tex">\(g\)</span> 同量纲，所以 <span class="tex">\(g/(a\Omega^2)\)</span> 无量纲，可以作余弦。<b>适用条件：</b><span class="tex">\(\Omega\)</span> 恒定（电机维持）；若 <span class="tex">\(\Omega=\Omega(t)\)</span>，<span class="tex">\(L\)</span> 显含时间，能量不守恒，L2-17 会处理。</p>
+</div>
+
+<div class="key">单摆 <span class="tex">\(L=\frac12ml^2\dot\theta^2+mgl\cos\theta\)</span>；双摆动能含交叉项 <span class="tex">\(m_2l_1l_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2)\)</span>，等质量等杆长小振动频率 <span class="tex">\(\omega^2=(g/l)(2\pm\sqrt2)\)</span>；旋转圆环 <span class="tex">\(V_{\mathrm{eff}}=-\frac12ma^2\Omega^2\sin^2\theta-mga\cos\theta\)</span>，临界 <span class="tex">\(\Omega_c=\sqrt{g/a}\)</span>，超过后 <span class="tex">\(\cos\theta_*=g/(a\Omega^2)\)</span> 处出现稳定平衡。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 3.5 · 双摆的小振动频率</div>
+<p>两根等长杆 <span class="tex">\(l=0.50\ \mathrm{m}\)</span>，两个等质量 <span class="tex">\(m=0.20\ \mathrm{kg}\)</span>，<span class="tex">\(g=9.8\ \mathrm{m/s^2}\)</span>。求两个简正频率与周期。</p>
+<div class="core tex">\[ \frac gl=\frac{9.8}{0.50}=19.6\ \mathrm{s^{-2}},\qquad \omega_1=\sqrt{(2-\sqrt2)\times19.6}=\sqrt{11.48}=3.388\ \mathrm{rad/s}, \]</div>
+<div class="core tex">\[ \omega_2=\sqrt{(2+\sqrt2)\times19.6}=\sqrt{66.92}=8.180\ \mathrm{rad/s}. \]</div>
+<p><b>周期：</b><span class="tex">\(T_1=2\pi/\omega_1=1.854\ \mathrm{s}\)</span>，<span class="tex">\(T_2=2\pi/\omega_2=0.768\ \mathrm{s}\)</span>。单摆周期 <span class="tex">\(2\pi\sqrt{l/g}=2\pi/\sqrt{19.6}=1.419\ \mathrm{s}\)</span>；慢模比单摆慢、快模比单摆快，符合频率分裂。</p>
+<p><b>核对：</b><span class="tex">\(\omega_1^2+\omega_2^2=4g/l=78.4\)</span>，<span class="tex">\(\omega_1^2\omega_2^2=(4-2)(g/l)^2=2(g/l)^2=2\times19.6^2=768.3\)</span>；由二次方程 <span class="tex">\(u^2-4(g/l)u+2(g/l)^2=0\)</span> 的根之和与积，确实如此。<b>端点：</b><span class="tex">\(m_2\to0\)</span> 时 <span class="tex">\(\omega_1\to\sqrt{g/l_1}\)</span>、<span class="tex">\(\omega_2\to\sqrt{g/l_2}\)</span>，都有限；本题 <span class="tex">\(l_1=l_2=0.50\ \mathrm m\)</span>，两者都趋于 <span class="tex">\(\sqrt{19.6}\approx4.43\ \mathrm{rad/s}\)</span>。轻摆是被重摆末端驱动的受迫振子，共振条件是 <span class="tex">\(\omega_d=\sqrt{g/l_2}\)</span>（轻摆自己的固有频率）；本题 <span class="tex">\(l_1=l_2=0.50\ \mathrm m\)</span>，<span class="tex">\(\omega_d=\sqrt{g/l_1}=\sqrt{g/l_2}\approx4.43\ \mathrm{rad/s}\)</span>，两个值重合，所以看不出区别；只有 <span class="tex">\(l_2\to0\)</span> 时快模才发散。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(g/l\)</span> 是 s⁻²，开方得 rad/s；周期 s。<b>适用条件：</b>小振动、等质量等杆长；大振幅时非线性，频率依赖振幅，不能用这个公式。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>漏掉双摆的交叉项。</b>表现：写 <span class="tex">\(T=\frac12(m_1+m_2)l_1^2\dot\theta_1^2+\frac12m_2l_2^2\dot\theta_2^2\)</span>。纠正：两速度不正交，必须加 <span class="tex">\(m_2l_1l_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2)\)</span>。</li>
+<li><b>把交叉项的余弦写成 <span class="tex">\(\cos\theta_1\cos\theta_2\)</span>。</b>表现：展开时用了错误的夹角。纠正：两杆切向的夹角是 <span class="tex">\(\theta_1-\theta_2\)</span>，点积给 <span class="tex">\(\cos(\theta_1-\theta_2)\)</span>。</li>
+<li><b>把旋转圆环的 <span class="tex">\(V_{\mathrm{eff}}\)</span> 符号写反。</b>表现：<span class="tex">\(V_{\mathrm{eff}}=+\frac12ma^2\Omega^2\sin^2\theta-mga\cos\theta\)</span>。纠正：离心趋势把珠子推离最低点，<span class="tex">\(V_{\mathrm{eff}}\)</span> 应随 <span class="tex">\(\theta\)</span> 增大而降低，故第一项为负。</li>
+<li><b>以为 <span class="tex">\(\theta=0\)</span> 永远稳定。</b>表现：忽略 <span class="tex">\(\Omega_c\)</span>。纠正：<span class="tex">\(V_{\mathrm{eff}}''(0)=ma(g-a\Omega^2)\)</span>，<span class="tex">\(\Omega\gt \sqrt{g/a}\)</span> 时失稳。</li>
+<li><b>大振幅仍用线性频率。</b>表现：单摆 <span class="tex">\(60^\circ\)</span> 用 <span class="tex">\(2\pi\sqrt{l/g}\)</span>。纠正：大振幅周期变长（非线性），线性公式只在 <span class="tex">\(\theta\ll1\)</span> 时可用。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>写出单摆的能量 <span class="tex">\(E\)</span>，用方程 <span class="tex">\(\ddot\theta=-(g/l)\sin\theta\)</span> 验证 <span class="tex">\(\mathrm dE/\mathrm dt=0\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><span class="tex">\(E=\frac12ml^2\dot\theta^2-mgl\cos\theta\)</span>。</p>
+<p><span class="tex">\(\mathrm dE/\mathrm dt=ml^2\dot\theta\ddot\theta+mgl\sin\theta\,\dot\theta=ml\dot\theta(l\ddot\theta+g\sin\theta)\)</span>；由方程 <span class="tex">\(l\ddot\theta=-g\sin\theta\)</span>，括号为零，故守恒。</p>
+<p><b>核对：</b><span class="tex">\(\theta=0\)</span>、<span class="tex">\(\dot\theta=\omega_0\)</span> 时 <span class="tex">\(E=\frac12ml^2\omega_0^2-mgl\)</span>；最高点 <span class="tex">\(\dot\theta=0\)</span>、<span class="tex">\(\theta=\theta_{\max}\)</span> 时 <span class="tex">\(E=-mgl\cos\theta_{\max}\)</span>，两者相等给出 <span class="tex">\(\omega_0^2=2(g/l)(1-\cos\theta_{\max})\)</span>。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>从双摆的 <span class="tex">\(L\)</span> 推导 <span class="tex">\(\theta_2\)</span> 的方程（双摆 <span class="tex">\(L\)</span> 给出的第二个 E-L 方程，即本课“双摆运动方程”的第二式），并检查 <span class="tex">\(m_2=0\)</span> 时它退化为什么。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><span class="tex">\(\partial L/\partial\dot\theta_2=m_2l_2^2\dot\theta_2+m_2l_1l_2\dot\theta_1\cos(\theta_1-\theta_2)\)</span>；对时间求导得 <span class="tex">\(m_2l_2^2\ddot\theta_2+m_2l_1l_2\ddot\theta_1\cos\Delta-m_2l_1l_2\dot\theta_1\sin\Delta(\dot\theta_1-\dot\theta_2)\)</span>。</p>
+<p><span class="tex">\(\partial L/\partial\theta_2=-m_2l_1l_2\dot\theta_1\dot\theta_2\sin\Delta+m_2gl_2\sin\theta_2\)</span>（注意 <span class="tex">\(\cos(\theta_1-\theta_2)\)</span> 对 <span class="tex">\(\theta_2\)</span> 求导给 <span class="tex">\(+\sin\Delta\)</span>，势能项给 <span class="tex">\(+m_2gl_2\sin\theta_2\)</span>）。</p>
+<p>相减：<span class="tex">\(m_2l_2^2\ddot\theta_2+m_2l_1l_2\ddot\theta_1\cos\Delta-m_2l_1l_2\dot\theta_1^2\sin\Delta+m_2gl_2\sin\theta_2=0\)</span>，即上面的第二式。</p>
+<p><b><span class="tex">\(m_2=0\)</span>：</b>整个方程除以 <span class="tex">\(m_2\)</span> 后变为 <span class="tex">\(l_2\ddot\theta_2+l_1\ddot\theta_1\cos\Delta-l_1\dot\theta_1^2\sin\Delta+g\sin\theta_2=0\)</span>，描述“无质量第二杆”的约束力平衡，不是独立的动力学方程；物理上第二摆不存在。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>旋转圆环取 <span class="tex">\(\Omega=\Omega_c=\sqrt{g/a}\)</span>，求 <span class="tex">\(V_{\mathrm{eff}}''(0)\)</span>，并说明为什么此时线性稳定性分析失效。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><span class="tex">\(V_{\mathrm{eff}}''(0)=ma(g-a\Omega_c^2)=ma(g-g)=0\)</span>。</p>
+<p>二阶导数为零，不能判断稳定/不稳定；要展开到四阶。<span class="tex">\(V_{\mathrm{eff}}(\theta)\)</span> 在 <span class="tex">\(\Omega=\Omega_c\)</span> 时为 <span class="tex">\(-mga[\cos\theta+\frac12\sin^2\theta]\)</span>。用 <span class="tex">\(\cos\theta\approx1-\theta^2/2+\theta^4/24\)</span>、<span class="tex">\(\sin^2\theta\approx\theta^2-\theta^4/3\)</span>，得 <span class="tex">\(V_{\mathrm{eff}}\approx-mga[1+\frac14\theta^4+O(\theta^6)]\)</span>，四阶系数为负，故 <span class="tex">\(\theta=0\)</span> 仍是稳定平衡（但恢复力是四阶小量，振动周期随振幅变化）。</p>
+<p><b>要点：</b><span class="tex">\(V_{\mathrm{eff}}''=0\)</span> 是临界情形，不能只看二阶导；这与 L1-06 的极值判别遇到 <span class="tex">\(f''=0\)</span> 时需看更高阶是同一件事。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b>交叉项来自两个速度矢量的点积；质量度规 <span class="tex">\(M_{ab}=\sum m_i(\partial\mathbf r_i/\partial q^a)\cdot(\partial\mathbf r_i/\partial q^b)\)</span>；分叉是参数跨临界值时平衡结构的定性变化。</p>
+<p><b>核心公式：</b>单摆 <span class="tex">\(L=\frac12ml^2\dot\theta^2+mgl\cos\theta\)</span>；双摆 <span class="tex">\(L\)</span> 见式 (3.1.22)；双摆小振动 <span class="tex">\(\omega^2=(g/l)(2\pm\sqrt2)\)</span>；旋转圆环 <span class="tex">\(V_{\mathrm{eff}}=-\frac12ma^2\Omega^2\sin^2\theta-mga\cos\theta\)</span>，<span class="tex">\(\cos\theta_*=g/(a\Omega^2)\)</span>。</p>
+<p><b>一句话直觉：</b>约束让坐标变少，动能变成广义速度的二次型；交叉项不能漏，等效势的符号决定平衡点在哪里。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L2-04">← L2-04 欧拉–拉格朗日方程的两种推导</a><a class="next" href="#L2-06">L2-06 变分法：δ 与 d 的区别 →</a></nav>
+</section>

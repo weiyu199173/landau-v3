@@ -1,0 +1,163 @@
+<section class="lesson"><a class="anch" id="L2-03"></a>
+<header class="lesson-head">
+  <div class="no">第 3 课 · L2-03</div>
+  <h2><span class="pdf-anchor">PDFL2-03</span>拉格朗日量：为什么是 T−V</h2>
+  <div class="lm"><span>章 1 · 从牛顿到拉格朗日</span><span>建议 <b>5</b> 学时</span><span>前置：<b>L2-02 广义坐标、L1-06 极值、L1-25 二阶线性方程</b></span></div>
+</header>
+
+<div class="lead"><span class="label">开场问题</span>
+<p>L2-02 解决了“用什么坐标”。现在的问题是：<b>用什么函数生成运动方程？</b>牛顿力学用矢量力 <span class="tex">\(\mathbf F\)</span>，每个质点三个分量；我们想要一个<b>标量</b> <span class="tex">\(L\)</span>，只依赖广义坐标、广义速度与时间，求它的偏导就能得到全部方程。</p>
+<p>最自然的候选是动能加势能 <span class="tex">\(T+V\)</span>，因为它是能量，大家熟悉。但正确的答案是 <b><span class="tex">\(L=T-V\)</span></b>。这一个减号不是“约定”，它决定运动是振荡还是指数发散。<b>本课要回答三件事：</b>① 减号从牛顿方程里怎么自然出现？② 若换成加号，方程会错成什么样，能不能用一个算例一眼看出？③ 有没有一个反直觉的判据，能在“没有重力、没有弹簧”的情形下也逼出这个减号？</p>
+</div>
+
+<h3>新概念注解</h3>
+<div class="terms">
+<details class="term" data-term="拉格朗日量" data-en="Lagrangian">
+<summary>拉格朗日量 <span class="en">Lagrangian</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>一个标量函数，等于动能减去势能；把它代进欧拉–拉格朗日方程，就能得到运动方程。</p>
+<p><b>严谨定义：</b><span class="tex">\(L(q,\dot q,t)=T(q,\dot q,t)-V(q,t)\)</span>，其中 <span class="tex">\(T\)</span> 是动能（对 <span class="tex">\(\dot q\)</span> 二次齐次，含时约束时还含一次项与零次项），<span class="tex">\(V\)</span> 是势能（只依赖 <span class="tex">\(q,t\)</span>）。更一般地，<span class="tex">\(L\)</span> 是使作用量取驻值的那个函数，不必写成 <span class="tex">\(T-V\)</span>（例如带电粒子在电磁场中）。</p>
+<p><b>常见误解：</b>把 <span class="tex">\(L\)</span> 当成能量。能量是 <span class="tex">\(T+V\)</span>；<span class="tex">\(L\)</span> 是 <span class="tex">\(T-V\)</span>，在转折点可以是负的。两者只在特定条件下通过勒让德变换相联系（L2-15 至 L2-17）。</p>
+<p class="tdef">一句话定义：生成运动方程的标量函数，标准情形为 <span class="tex">\(T-V\)</span>。</p>
+</div>
+</details>
+
+<details class="term" data-term="广义力" data-en="Generalized Force">
+<summary>广义力 <span class="en">Generalized Force</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把真实力按“广义坐标变化时物体怎么动”分解后，沿每个广义坐标方向的分量。</p>
+<p><b>严谨定义：</b><span class="tex">\(Q_a=\sum_i\mathbf F_i\cdot\partial\mathbf r_i/\partial q^a\)</span>。若 <span class="tex">\(\mathbf F_i=-\nabla_i V\)</span>，则 <span class="tex">\(Q_a=-\partial V/\partial q^a\)</span>。</p>
+<p><b>常见误解：</b>以为广义力一定有“力”的量纲。角坐标对应的广义力是力矩，单位是 N·m；无量纲坐标对应的广义力单位又不同。</p>
+<p class="tdef">一句话定义：真实力在广义坐标方向上的投影。</p>
+</div>
+</details>
+
+<details class="term" data-term="等效势" data-en="Effective Potential">
+<summary>等效势 <span class="en">Effective Potential</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>把动能里与坐标有关的部分移到势能一边，得到的“看起来像势能”的量。它让一维问题保留势能的直觉。</p>
+<p><b>严谨定义：</b>若 <span class="tex">\(L=\frac12m\dot q^2+\text{（与 }\dot q\text{ 线性或无关的项)}\)</span>，把不含量速度的部分记为 <span class="tex">\(-V_{\mathrm{eff}}(q)\)</span>，则 <span class="tex">\(m\ddot q=-V_{\mathrm{eff}}'(q)\)</span>。</p>
+<p><b>常见误解：</b>把等效势当成真实势能。等效势来自坐标系的加速或转动，不是物体间的相互作用能；换回惯性系它就消失。</p>
+<p class="tdef">一句话定义：由动能中的坐标依赖项折算出来的“假势能”。</p>
+</div>
+</details>
+
+<details class="term" data-term="规范自由度" data-en="Gauge Freedom">
+<summary>规范自由度 <span class="en">Gauge Freedom</span></summary>
+<div class="tbody">
+<p><b>通俗解释：</b>同一个运动可以由不同的 <span class="tex">\(L\)</span> 描述；两个 <span class="tex">\(L\)</span> 只要差一个“总时间导数”，就给出同一组方程。</p>
+<p><b>严谨定义：</b>若 <span class="tex">\(L'=L+\mathrm dF(q,t)/\mathrm dt\)</span>，则 <span class="tex">\(L'\)</span> 与 <span class="tex">\(L\)</span> 给出相同的欧拉–拉格朗日方程，因为 <span class="tex">\(\delta\int\mathrm dF/\mathrm dt\,\mathrm dt=[\delta F]_{\text{边界}}=0\)</span>（端点固定）。</p>
+<p><b>常见误解：</b>以为 <span class="tex">\(L\)</span> 唯一。加常数、加总时间导数都不改变物理；但随便加一个 <span class="tex">\(x\)</span> 的线性项通常会改变方程（见练习 2）。</p>
+<p class="tdef">一句话定义：<span class="tex">\(L\)</span> 不唯一，差一个总时间导数等价。</p>
+</div>
+</details>
+</div>
+
+<h3>正文讲解</h3>
+
+<div class="step"><b>第一步：从牛顿方程到“标量生成”的雏形。</b>
+<p>设第 <span class="tex">\(i\)</span> 个质点受主动力 <span class="tex">\(\mathbf F_i=-\nabla_iV\)</span>，约束理想。虚功原理（L2-01）说约束力不做虚功，所以</p>
+<div class="core tex">\[ \sum_i(m_i\ddot{\mathbf r}_i-\mathbf F_i)\cdot\delta\mathbf r_i=0. \]</div>
+<p>用虚位移的链式表示 <span class="tex">\(\delta\mathbf r_i=\sum_a(\partial\mathbf r_i/\partial q^a)\delta q^a\)</span>（式 3.1.6），把求和改写为对 <span class="tex">\(a\)</span> 的求和：</p>
+<div class="core tex">\[ \sum_a\left[\sum_i m_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a}-Q_a\right]\delta q^a=0,\qquad Q_a=\sum_i\mathbf F_i\cdot\frac{\partial\mathbf r_i}{\partial q^a}. \]</div>
+<p>由于 <span class="tex">\(\delta q^a\)</span> 独立，每个方括号都必须为零。下一步要把惯性项写成 <span class="tex">\(T\)</span> 的偏导；完整的恒等式推导放在 L2-04，这里先用结果：</p>
+<div class="core eq tex" id="eq-3-1-10" data-eq="INERTID" data-cond="T 对 q、q̇ 二次可微">\[ \sum_i m_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a} =\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}. \]<span class="eqno">(3.1.10)</span></div>
+<p><b>为什么先接受这个结果：</b>它的证明只用链式法则与 <span class="tex">\(\partial\dot{\mathbf r}_i/\partial\dot q^a=\partial\mathbf r_i/\partial q^a\)</span>，没有任何物理假设；L2-04 会逐行写出。现在把注意力放在减号上。</p>
+</div>
+
+<div class="step"><b>第二步：减号第一次出现——把 <span class="tex">\(Q_a\)</span> 写成势能梯度。</b>
+<p>若 <span class="tex">\(\mathbf F_i=-\nabla_iV\)</span>，则 <span class="tex">\(Q_a=-\partial V/\partial q^a\)</span>（链式法则）。代入方括号：</p>
+<div class="core tex">\[ \frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}+\frac{\partial V}{\partial q^a}=0. \]</div>
+<p>注意 <span class="tex">\(V\)</span> 不依赖 <span class="tex">\(\dot q\)</span>，所以 <span class="tex">\(\partial V/\partial\dot q^a=0\)</span>。于是可以把 <span class="tex">\(T\)</span> 与 <span class="tex">\(V\)</span> 合并进一个函数：定义</p>
+<div class="core eq tex" id="eq-3-1-11" data-eq="v3-LAGRANGE" data-cond="主动力保守、约束理想、V 不依赖 q̇">\[ L(q,\dot q,t)=T(q,\dot q,t)-V(q,t), \]<span class="eqno">(3.1.11)</span></div>
+<p>则方括号恰好是</p>
+<div class="core eq tex" id="eq-3-1-12" data-eq="v3-EL" data-cond="L=T−V，V 不依赖 q̇">\[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}-\frac{\partial L}{\partial q^a}=0,\qquad a=1,\dots,n. \]<span class="eqno">(3.1.12)</span></div>
+<p><b>减号的来源：</b><span class="tex">\(T\)</span> 的项在方程左边是“<span class="tex">\(+\partial V/\partial q\)</span>”，移到右边就是“<span class="tex">\(-\partial V/\partial q\)</span>”，正是恢复力的方向。把 <span class="tex">\(V\)</span> 写进 <span class="tex">\(L\)</span> 时取负号，才能让 <span class="tex">\(\partial L/\partial q=-\partial V/\partial q\)</span> 给出正确的符号。这不是审美选择，是符号账。</p>
+</div>
+
+<div class="step"><b>第三步：若硬用 <span class="tex">\(T+V\)</span>，方程会怎样。</b>
+<p>设 <span class="tex">\(L_+=T+V\)</span>。重复上面的计算，<span class="tex">\(\partial L_+/\partial q=\partial T/\partial q+\partial V/\partial q\)</span>，方程变成</p>
+<div class="core eq tex" id="eq-3-1-13" data-eq="PLUSSIGN" data-cond="错误构造，仅用于对照">\[ \frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}=\frac{\partial V}{\partial q^a}. \]<span class="eqno">(3.1.13)</span></div>
+<p>右边是 <span class="tex">\(+\partial V/\partial q\)</span>，相当于力 <span class="tex">\(+\nabla V\)</span>，与真实的 <span class="tex">\(-\nabla V\)</span> 方向相反。以一维谐振子 <span class="tex">\(T=\frac12m\dot x^2\)</span>、<span class="tex">\(V=\frac12kx^2\)</span> 为例：</p>
+<div class="core tex">\[ L=T-V\ \Rightarrow\ m\ddot x=-kx;\qquad L_+=T+V\ \Rightarrow\ m\ddot x=+kx. \]</div>
+<p><b>数值判据：</b>取 <span class="tex">\(m=0.2\ \mathrm{kg}\)</span>、<span class="tex">\(k=5\ \mathrm{N/m}\)</span>，则 <span class="tex">\(\omega=\sqrt{k/m}=5\ \mathrm{rad/s}\)</span>。从 <span class="tex">\(x(0)=0.1\ \mathrm{m}\)</span>、<span class="tex">\(\dot x(0)=0\)</span> 释放：正确方程给 <span class="tex">\(x=0.1\cos(5t)\)</span>，周期 <span class="tex">\(2\pi/5=1.257\ \mathrm{s}\)</span>，永远在 <span class="tex">\([-0.1,0.1]\)</span> 内；错误方程给 <span class="tex">\(x=0.1\cosh(5t)\)</span>，<span class="tex">\(t=1\ \mathrm{s}\)</span> 时 <span class="tex">\(x=0.1\cosh5=7.43\ \mathrm{m}\)</span>，<span class="tex">\(t=2\ \mathrm{s}\)</span> 时 <span class="tex">\(x=0.1\cosh10=1.1\times10^3\ \mathrm{m}\)</span>（约 1.1 km）。指数发散不是“另一种振荡”，而是完全不同的物理。</p>
+<p><b>结论：</b>减号不是可以随便改的约定；改号等价于把恢复力改成排斥力。任何“<span class="tex">\(L=T+V\)</span> 也能用”的说法，都必须先解释为什么谐振子不再振荡。</p>
+</div>
+
+<div class="step"><b>第四步：反直觉判据——加速系中的自由粒子。</b>
+<p>上面的判据依赖势能 <span class="tex">\(V\)</span>，容易让人觉得“减号只是为了把 <span class="tex">\(-\nabla V\)</span> 摆对”。但自由粒子没有势能，总该没有争议。把它放到一个<b>匀加速</b>的参考系里，减号仍然会被逼出来。</p>
+<p>设惯性系坐标 <span class="tex">\(x\)</span>，参考系以加速度 <span class="tex">\(a\)</span> 沿 <span class="tex">\(+x\)</span> 方向运动，坐标 <span class="tex">\(X\)</span> 满足 <span class="tex">\(x=X+\frac12at^2\)</span>。于是 <span class="tex">\(\dot x=\dot X+at\)</span>。惯性系中自由粒子 <span class="tex">\(L=\frac12m\dot x^2\)</span>，代入得</p>
+<div class="core tex">\[ L=\frac12m(\dot X+at)^2=\frac12m\dot X^2+mat\dot X+\frac12ma^2t^2. \]</div>
+<p>中间那项 <span class="tex">\(mat\dot X\)</span> 让人不舒服。注意它是总时间导数的一部分：</p>
+<div class="core tex">\[ \frac{\mathrm d}{\mathrm dt}(matX)=maX+mat\dot X. \]</div>
+<p>由规范自由度（<span class="tex">\(L\)</span> 加总导数不改变方程），减去这个总导数，并丢掉只含 <span class="tex">\(t\)</span> 的项 <span class="tex">\(\frac12ma^2t^2\)</span>（它也是总导数 <span class="tex">\(\frac{\mathrm d}{\mathrm dt}(\frac12ma^2t^3/3)\)</span>），得到等效拉格朗日量</p>
+<div class="core eq tex" id="eq-3-1-14" data-eq="ACCFRAME" data-cond="参考系以加速度 a 沿 +x 平移">\[ L_{\mathrm{eff}}=\frac12m\dot X^2-maX. \]<span class="eqno">(3.1.14)</span></div>
+<p>它的欧拉–拉格朗日方程是 <span class="tex">\(m\ddot X=-ma\)</span>：在加速系里，自由粒子受到一个大小为 <span class="tex">\(ma\)</span>、方向与加速度相反的惯性力。这个结果完全正确——电梯启动时你向后仰，就是它。</p>
+<p><b>减号在这里的角色：</b><span class="tex">\(L_{\mathrm{eff}}\)</span> 的形式是“动能减去 <span class="tex">\(maX\)</span>”。也就是说，<b>加速系给自由粒子造出了一个等效势 <span class="tex">\(V_{\mathrm{eff}}=maX\)</span></b>：参考系向 <span class="tex">\(+x\)</span> 加速，等效势沿 <span class="tex">\(+x\)</span> 升高，力指向 <span class="tex">\(-x\)</span>。若用 <span class="tex">\(T+V\)</span>，等效势变成 <span class="tex">\(-maX\)</span>，力指向 <span class="tex">\(+x\)</span>，粒子会“顺着加速度跑”，与所有加速系实验相反。</p>
+<p><b>这个判据为什么反直觉：</b>自由粒子在惯性系里没有势能，换一个参考系却“凭空”长出一个势能。势能不是物体之间的相互作用能，而是<b>参考系的选择</b>写进 <span class="tex">\(L\)</span> 的项。减号保证这个“凭空”的势能给出正确的惯性力方向；加号则给出相反方向。它不依赖任何具体的 <span class="tex">\(V\)</span>，所以比谐振子判据更根本。</p>
+</div>
+
+<div class="step"><b>第五步：<span class="tex">\(T-V\)</span> 的适用范围与规范自由度。</b>
+<p><b>适用：</b>主动力保守（或可写成速度无关势能）、约束理想、<span class="tex">\(V\)</span> 不依赖速度。此时 <span class="tex">\(L=T-V\)</span> 给出与牛顿方程完全等价的 <span class="tex">\(n\)</span> 个二阶方程。</p>
+<p><b>不适用：</b>有摩擦（非保守，需 <span class="tex">\(Q_a\)</span> 另行加入）、约束力不理想、势能依赖速度（如电磁场）。电磁场中 <span class="tex">\(L=\frac12m\mathbf v^2-q\phi+q\mathbf A\cdot\mathbf v\)</span>，<span class="tex">\(L\)</span> 不是简单的 <span class="tex">\(T-V\)</span>，但仍能生成洛伦兹力；这说明“<span class="tex">\(L=T-V\)</span>”是标准情形的公式，不是 <span class="tex">\(L\)</span> 的定义。</p>
+<p><b>规范自由度：</b><span class="tex">\(L\)</span> 不唯一。若 <span class="tex">\(L'=L+\mathrm dF(q,t)/\mathrm dt\)</span>，则 <span class="tex">\(\delta\int L'\mathrm dt=\delta\int L\mathrm dt+[\delta F]_{\text{端点}}=0\)</span>，方程不变。加常数、加线性于 <span class="tex">\(\dot q\)</span> 的总导数都属于这类。练习 2 会给出一个“看起来像加了 <span class="tex">\(cx\)</span>、其实不是总导数”的陷阱。</p>
+<p><b>本课留下的问题：</b>我们用了“虚功原理 + 惯性项恒等式”推出方程，但还没有证明这套方程与“路径使作用量取驻值”等价。下一课先把欧拉–拉格朗日方程从牛顿那边彻底推完，第 2 章再从作用量那边推一遍，两条路会在 L2-08 合拢。</p>
+</div>
+
+<div class="key">标准情形 <span class="tex">\(L=T-V\)</span>，不是 <span class="tex">\(T+V\)</span>：减号让 <span class="tex">\(\partial L/\partial q=-\partial V/\partial q\)</span> 给出恢复力；换成加号，谐振子变成指数发散。加速系中的自由粒子给出等效势 <span class="tex">\(V_{\mathrm{eff}}=maX\)</span>，这是不依赖具体势能的反直觉判据。<span class="tex">\(L\)</span> 有规范自由度，差一个总时间导数等价；但“随便加一项”通常改变物理。</div>
+
+<h3>数值算例</h3>
+<div class="example">
+<div class="et">算例 3.3 · 谐振子的两种符号：振荡与发散</div>
+<p>质量 <span class="tex">\(m=0.20\ \mathrm{kg}\)</span>，弹簧常数 <span class="tex">\(k=5.0\ \mathrm{N/m}\)</span>，初始 <span class="tex">\(x(0)=0.10\ \mathrm{m}\)</span>、<span class="tex">\(\dot x(0)=0\)</span>。分别用 <span class="tex">\(L=T-V\)</span> 与 <span class="tex">\(L_+=T+V\)</span> 求 <span class="tex">\(t=1.0\ \mathrm{s}\)</span> 的位置，并比较能量。</p>
+<p><b>正确方程：</b><span class="tex">\(\omega=\sqrt{k/m}=\sqrt{25}=5.0\ \mathrm{rad/s}\)</span>，<span class="tex">\(x=0.10\cos(5t)\)</span>。在 <span class="tex">\(t=1.0\ \mathrm{s}\)</span>：<span class="tex">\(5t=5\ \mathrm{rad}\)</span>，<span class="tex">\(\cos5=0.28366\)</span>，<span class="tex">\(x=0.02837\ \mathrm{m}\)</span>。能量 <span class="tex">\(E=\frac12kx_0^2=0.5\times5\times0.01=0.025\ \mathrm{J}\)</span>，守恒。</p>
+<p><b>错误方程：</b><span class="tex">\(m\ddot x=+kx\)</span>，<span class="tex">\(x=0.10\cosh(5t)\)</span>。在 <span class="tex">\(t=1.0\ \mathrm{s}\)</span>：<span class="tex">\(\cosh5=74.2099\)</span>，<span class="tex">\(x=7.421\ \mathrm{m}\)</span>。这个“能量” <span class="tex">\(\frac12m\dot x^2-\frac12kx^2\)</span> 也守恒，但等于 <span class="tex">\(-0.025\ \mathrm{J}\)</span>，是负的，且位置无界。</p>
+<p><b>核对：</b>正确解在 <span class="tex">\(t=\pi/10\approx0.314\ \mathrm{s}\)</span> 过零点，在 <span class="tex">\(t=\pi/5\approx0.628\ \mathrm{s}\)</span> 到 <span class="tex">\(-0.1\ \mathrm{m}\)</span>，周期 <span class="tex">\(1.257\ \mathrm{s}\)</span>；错误解单调增大，永不回头。两者在 <span class="tex">\(t=0\)</span> 附近前几阶展开相同（<span class="tex">\(0.1(1+\frac12(5t)^2)\)</span>），所以“短时间看不出差别”正是符号错误最危险的地方。</p>
+<div class="dim"><b>量纲检查：</b><span class="tex">\(k/m\)</span> 是 s⁻²，<span class="tex">\(\omega\)</span> 是 rad/s；<span class="tex">\(kx_0^2\)</span> 是 N·m = J。<b>适用条件：</b>小位移、线性弹簧、无阻尼；若弹簧非线性，<span class="tex">\(L=T-V\)</span> 仍对，但 <span class="tex">\(V\)</span> 要换成真实的势能函数。</div>
+</div>
+
+<h3>常见错误清单</h3>
+<ol class="errors">
+<li><b>把 <span class="tex">\(L\)</span> 当能量。</b>表现：写“拉格朗日量守恒，所以能量守恒”。纠正：<span class="tex">\(L\)</span> 一般不守恒；守恒的是 <span class="tex">\(H=p\dot q-L\)</span>（L2-09），标准情形才等于 <span class="tex">\(T+V\)</span>。</li>
+<li><b>用 <span class="tex">\(L=T+V\)</span>。</b>表现：为了“让能量出现”而加号。纠正：加号给出排斥力，谐振子指数发散；减号才对应 <span class="tex">\(-\nabla V\)</span>。</li>
+<li><b>以为 <span class="tex">\(L\)</span> 唯一。</b>表现：换一个 <span class="tex">\(L\)</span> 就说“物理变了”。纠正：差一个总时间导数 <span class="tex">\(\mathrm dF/\mathrm dt\)</span> 等价；但加的不是总导数就会变。</li>
+<li><b>在含时约束下仍写 <span class="tex">\(T=\frac12m\dot q^2\)</span>。</b>表现：移动金属丝上漏掉 <span class="tex">\(\frac12mv^2\)</span>。纠正：用式 (3.1.6)，把 <span class="tex">\(\partial\mathbf r/\partial t\)</span> 算进去。</li>
+<li><b>把 <span class="tex">\(V_{\mathrm{eff}}\)</span> 当真实势能。</b>表现：说“加速系里粒子真的受到了一个势场”。纠正：等效势来自参考系；换回惯性系它消失，只有惯性力是可观测的。</li>
+</ol>
+
+<h3>练习</h3>
+<div class="exercise">
+<p class="q"><em>基础</em>写出自由粒子在均匀重力场中的 <span class="tex">\(L\)</span>，求欧拉–拉格朗日方程，并说明为什么 <span class="tex">\(L\)</span> 可以取 <span class="tex">\(\frac12m\dot z^2-mgz\)</span> 而不是 <span class="tex">\(\frac12m\dot z^2+mgz\)</span>。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><span class="tex">\(L=\frac12m\dot z^2-mgz\)</span>（<span class="tex">\(z\)</span> 向上）。E-L：<span class="tex">\(\partial L/\partial\dot z=m\dot z\)</span>，<span class="tex">\(\mathrm d/\mathrm dt=m\ddot z\)</span>；<span class="tex">\(\partial L/\partial z=-mg\)</span>；故 <span class="tex">\(m\ddot z=-mg\)</span>，即 <span class="tex">\(\ddot z=-g\)</span>。</p>
+<p><b>符号：</b>势能 <span class="tex">\(V=mgz\)</span> 随高度增加；力应是 <span class="tex">\(-\mathrm dV/\mathrm dz=-mg\)</span>。用 <span class="tex">\(L=T-V\)</span> 自动给出这个符号；用 <span class="tex">\(T+V\)</span> 会得到 <span class="tex">\(m\ddot z=+mg\)</span>，石头往上飞。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>变形</em>设 <span class="tex">\(L=\frac12m\dot x^2\)</span>（自由粒子）。判断 <span class="tex">\(L_1=\frac12m\dot x^2+cx\)</span> 与 <span class="tex">\(L_2=\frac12m\dot x^2+cx+ct\dot x\)</span> 是否与 <span class="tex">\(L\)</span> 等价，并求各自的方程。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p><b><span class="tex">\(L_2\)</span>：</b><span class="tex">\(cx+ct\dot x=\mathrm d(ct\,x)/\mathrm dt\)</span>，所以 <span class="tex">\(L_2=L+\mathrm dF/\mathrm dt\)</span>，是规范变换。E-L 给出 <span class="tex">\(m\ddot x=0\)</span>，与自由粒子相同。</p>
+<p><b><span class="tex">\(L_1\)</span>：</b>若 <span class="tex">\(cx\)</span> 是总导数，必须存在 <span class="tex">\(F(x,t)\)</span> 使 <span class="tex">\(\mathrm dF/\mathrm dt=cx\)</span>，即 <span class="tex">\(F_t+F_x\dot x=cx\)</span> 对任意 <span class="tex">\(\dot x\)</span> 成立；这要求 <span class="tex">\(F_x=0\)</span>，于是 <span class="tex">\(F_t=cx\)</span>，但 <span class="tex">\(F\)</span> 不含 <span class="tex">\(x\)</span> 时 <span class="tex">\(F_t\)</span> 也不含 <span class="tex">\(x\)</span>，矛盾。故 <span class="tex">\(cx\)</span> 不是总导数。</p>
+<p><b><span class="tex">\(L_1\)</span> 方程：</b><span class="tex">\(\partial L_1/\partial x=c\)</span>，<span class="tex">\(\partial L_1/\partial\dot x=m\dot x\)</span>，得 <span class="tex">\(m\ddot x=c\)</span>，是恒定力，不是自由粒子。</p>
+<p><b>要点：</b>“加一个 <span class="tex">\(x\)</span> 的项”不等于“规范变换”；必须能写成 <span class="tex">\(\mathrm dF/\mathrm dt\)</span>。练习里的 <span class="tex">\(L_2\)</span> 才是。</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<p class="q"><em>反例/极端</em>在加速系判据中，若参考系以 <span class="tex">\(a=-g\)</span> 向下加速（自由落体电梯），求等效 <span class="tex">\(L\)</span> 与等效势，并解释“自由粒子在电梯里向上加速”。</p>
+<details class="sol"><summary>解答</summary><div class="sbody">
+<p>设惯性系 <span class="tex">\(z\)</span> 向上，电梯坐标 <span class="tex">\(Z\)</span>，<span class="tex">\(z=Z-\frac12gt^2\)</span>，<span class="tex">\(\dot z=\dot Z-gt\)</span>。<span class="tex">\(L=\frac12m(\dot Z-gt)^2\)</span>。减去总导数 <span class="tex">\(\mathrm d(-mgtZ)/\mathrm dt=-mgZ-mgt\dot Z\)</span>，丢掉纯时间项，得</p>
+<p><span class="tex">\(L_{\mathrm{eff}}=\frac12m\dot Z^2+mgZ\)</span>，等效势 <span class="tex">\(V_{\mathrm{eff}}=-mgZ\)</span>，E-L 给 <span class="tex">\(m\ddot Z=+mg\)</span>。</p>
+<p><b>解释：</b>电梯自己向下掉，里面的自由粒子相对电梯就向上加速。<span class="tex">\(V_{\mathrm{eff}}=-mgZ\)</span> 随 <span class="tex">\(Z\)</span> 增加而降低，力指向 <span class="tex">\(+Z\)</span>，正确。这里又一次看到：等效势的符号由参考系加速度决定，减号保证“力与加速度反向”。</p>
+</div></details>
+</div>
+
+<div class="flash"><div class="ft">本课速记卡</div>
+<p><b>定义：</b><span class="tex">\(L=T-V\)</span>；广义力 <span class="tex">\(Q_a=\sum\mathbf F_i\cdot\partial\mathbf r_i/\partial q^a\)</span>；等效势是把动能中坐标依赖项移到势能边；规范自由度 <span class="tex">\(L\to L+\mathrm dF/\mathrm dt\)</span>。</p>
+<p><b>核心公式：</b>欧拉–拉格朗日 <span class="tex">\(\mathrm d/\mathrm dt(\partial L/\partial\dot q^a)-\partial L/\partial q^a=0\)</span>；加速系 <span class="tex">\(L_{\mathrm{eff}}=\frac12m\dot X^2-maX\)</span>。</p>
+<p><b>一句话直觉：</b>减号让势能的梯度以恢复力的方向出现；加号会把恢复力变成排斥力。自由粒子在加速系里“凭空”获得 <span class="tex">\(maX\)</span> 的等效势，这是减号最硬的判据。</p>
+</div>
+
+<nav class="lesson-nav"><a href="#L2-02">← L2-02 广义坐标与位形空间</a><a class="next" href="#L2-04">L2-04 欧拉–拉格朗日方程的两种推导 →</a></nav>
+</section>
