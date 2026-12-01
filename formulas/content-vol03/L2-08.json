@@ -1,0 +1,851 @@
+[
+  {
+    "lesson": "L2-08",
+    "eq_id": "eq-3-2-8-01",
+    "title": "一阶变分：路径挪一点，只剩两项",
+    "question": "把 q 换成 q+δq 之后，作用量的变化 δS 里为什么只出现 ∂L/∂q 和 ∂L/∂q̇ 两项？",
+    "given": [
+      "拉格朗日量 L 只通过 q 与 q̇ 两个位置依赖路径",
+      "路径改形 q(t)→q(t)+δq(t)，速度同时变成 q̇+δq̇",
+      "两条路径首尾同点：δq(t₁)=δq(t₂)=0",
+      "δq 与 δq̇ 都是小量，只保留一阶"
+    ],
+    "unknown": ["作用量的一阶变化 δS 的表达式", "每一项由 L 的哪个偏导数提供"],
+    "tex": "\\delta S=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q^a}\\delta q^a+\\frac{\\partial L}{\\partial\\dot q^a}\\delta\\dot q^a\\right)\\mathrm dt.",
+    "symbols": [
+      { "sym": "S", "read": "S", "meaning": "作用量，L 对时间的积分", "unit": "J*s" },
+      { "sym": "q^a", "read": "q 的 a", "meaning": "第 a 个广义坐标", "unit": "m" },
+      { "sym": "\\delta q^a", "read": "delta q", "meaning": "两条路径在同一时刻的位置差", "unit": "m" },
+      { "sym": "\\delta\\dot q^a", "read": "delta q 点", "meaning": "两条路径在同一时刻的速度差", "unit": "m/s" },
+      { "sym": "\\frac{\\partial L}{\\partial\\dot q^a}", "read": "L 对 q 点的偏导", "meaning": "广义动量 p", "unit": "kg*m/s" }
+    ],
+    "steps": [
+      {
+        "no": "S1",
+        "tex": "q^a\\to q^a+\\delta q^a,\\qquad \\dot q^a\\to\\dot q^a+\\delta\\dot q^a",
+        "basis": "定义",
+        "note": "变分只改每一时刻的位置取值，时间刻度 t 一根都不动；速度随之改变 δq̇，它是被动跟着变的量。"
+      },
+      {
+        "no": "S2",
+        "tex": "L(q^a+\\delta q^a,\\dot q^a+\\delta\\dot q^a)=L+\\frac{\\partial L}{\\partial q^a}\\delta q^a+\\frac{\\partial L}{\\partial\\dot q^a}\\delta\\dot q^a+O(\\delta^2)",
+        "basis": "微积分基本定理",
+        "note": "把 L 看成 q 与 q̇ 的二元函数，在原点处作一阶展开；二次及更高次项含 δ 的平方，随 δ 变小而以更快速度变小，取一阶就够了。"
+      },
+      {
+        "no": "S3",
+        "tex": "S[q+\\delta q]-S[q]=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q^a}\\delta q^a+\\frac{\\partial L}{\\partial\\dot q^a}\\delta\\dot q^a\\right)\\mathrm dt",
+        "basis": "代数变形",
+        "note": "两条路径的作用量相减，L 本身那一项的积分完全相同，直接抵消；差的积分里只剩两个线性项。"
+      },
+      {
+        "no": "S4",
+        "tex": "\\frac{\\partial L}{\\partial q^a}\\delta q^a\\ \\text{与}\\ \\frac{\\partial L}{\\partial\\dot q^a}\\delta\\dot q^a\\ \\text{同量纲}",
+        "basis": "量纲检查",
+        "note": "∂L/∂q 是 J/m，乘 δq 的 m 得 J；∂L/∂q̇ 是 kg·m/s，乘 δq̇ 的 m/s 也得到 kg·m²/s² 即 J，两项可以相加。"
+      }
+    ],
+    "result": "\\delta S=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q^a}\\delta q^a+\\frac{\\partial L}{\\partial\\dot q^a}\\delta\\dot q^a\\right)\\mathrm dt",
+    "dimension": {
+      "check": "被积函数是能量，积分后是作用量",
+      "expr": "kg*m^2/s == J*s",
+      "note": "∂L/∂q·δq 的单位是 (J/m)·m=J；再乘 dt 的 s，整项为 J·s，正是作用量的单位。"
+    },
+    "reading": "变分进到 L 里只认两个入口：位置 q 与速度 q̇。每个入口配一个偏导数，再乘对应的小量。两项都还在积分号里，因为它们随时刻变化，不能当成常数提到外面。",
+    "pitfalls": [
+      {
+        "wrong": "把 δq 与 δq̇ 当成两个可以各自取值的独立小量。",
+        "why": "δq̇ 完全由 δq 决定，是同一个变分的两半；若当成独立，就会分别令两个偏导数为零，丢掉整条动力学。"
+      },
+      {
+        "wrong": "以为展开里还该出现一项 (∂L/∂t)δt。",
+        "why": "变分只挪位置、不挪时间刻度，δt=0，所以这一项不存在；端点时刻 t₁、t₂ 也是固定的。"
+      }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "一阶变分展开是标准内容，按课页符号给出中间步骤。" },
+    "example": {
+      "scenario": "取 L=½m q̇²−½k q²，m=1.0 kg、k=1.0 N/m，在 q=0.5 m、q̇=0.3 m/s 处给 δq=0.01 m、δq̇=0.02 m/s，核对一阶变化",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在某一确定的位形与速度上作一阶展开。",
+      "inputs": { "m": 1.0, "k": 1.0, "q": 0.5, "qdot": 0.3, "dq": 0.01, "dqdot": 0.02 },
+      "calc": [
+        { "no": "C1", "expr": "-1.0*0.5*0.01", "sig_figs": 3, "unit": "J", "note": "势能入口项 (∂L/∂q)δq，∂L/∂q=−kq=−0.5 N" },
+        { "no": "C2", "expr": "1.0*0.3*0.02", "sig_figs": 3, "unit": "J", "note": "动能入口项 (∂L/∂q̇)δq̇，∂L/∂q̇=m q̇=0.3 kg·m/s" },
+        { "no": "C3", "expr": "-1.0*0.5*0.01+1.0*0.3*0.02", "sig_figs": 3, "unit": "J", "note": "两项相加，得到一阶变化 δL" }
+      ],
+      "sig_figs": 3,
+      "reading": "势能项为 −5.0×10⁻³ J，动能项为 +6.0×10⁻³ J，合起来 δL≈+1.0×10⁻³ J。两项符号相反，说明同一次挪动会让势能与动能朝不同方向变。"
+    }
+  },
+  {
+    "lesson": "L2-08",
+    "eq_id": "eq-3-2-8-02",
+    "title": "变分与求导换顺序：δq̇ 就是 δq 的时间导数",
+    "question": "速度的变分 δq̇ 为什么不是新变量，而恰好等于位置变分 δq 对时间的导数？",
+    "given": [
+      "两条路径在同一时刻的位置差 δq(t)=q̃(t)−q(t)",
+      "时间刻度不动，两条路径共用同一个 t",
+      "两条路径的速度分别是 q̃̇ 与 q̇"
+    ],
+    "unknown": ["δq̇ 与 δq 之间的运算关系"],
+    "tex": "\\delta\\dot q^a=\\frac{\\mathrm d}{\\mathrm dt}\\,\\delta q^a.",
+    "symbols": [
+      { "sym": "\\delta q^a", "read": "delta q", "meaning": "两条路径的位置差", "unit": "m" },
+      { "sym": "\\delta\\dot q^a", "read": "delta q 点", "meaning": "两条路径的速度差", "unit": "m/s" },
+      { "sym": "\\tilde q^a", "read": "q 带波浪", "meaning": "被比较的那条邻近路径", "unit": "m" }
+    ],
+    "steps": [
+      {
+        "no": "S1",
+        "tex": "\\delta q^a(t)=\\tilde q^a(t)-q^a(t)",
+        "basis": "定义",
+        "note": "变分就是在同一时刻把两条路径的位置相减；减出来的是一个随 t 变化的普通函数。"
+      },
+      {
+        "no": "S2",
+        "tex": "\\delta\\dot q^a=\\dot{\\tilde q}^a-\\dot q^a",
+        "basis": "定义",
+        "note": "速度差按同样的方式定义：两条路径各自的速度相减。这里没有任何新的自由度。"
+      },
+      {
+        "no": "S3",
+        "tex": "\\delta\\dot q^a=\\frac{\\mathrm d}{\\mathrm dt}\\left(\\tilde q^a-q^a\\right)=\\frac{\\mathrm d}{\\mathrm dt}\\,\\delta q^a",
+        "basis": "微积分基本定理",
+        "note": "求导对减法逐项作用，导数等于各自导数之差；把 S1 的定义代回，就得到变分与求导可以交换顺序。"
+      },
+      {
+        "no": "S4",
+        "tex": "\\delta q^a(t_1)=\\delta q^a(t_2)=0\\ \\not\\Rightarrow\\ \\delta\\dot q^a(t_1)=\\delta\\dot q^a(t_2)=0",
+        "basis": "题设条件",
+        "note": "端点位置相同只钉住了 δq，钉不住它的导数；端点处两条路径仍可以有不同的斜率，这正是后面边界项需要单独处理的理由。"
+      }
+    ],
+    "result": "\\delta\\dot q^a=\\frac{\\mathrm d}{\\mathrm dt}\\,\\delta q^a",
+    "dimension": {
+      "check": "两边都是速度",
+      "expr": "m/s == m/s",
+      "note": "δq 是长度差，单位 m；对时间求一次导得 m/s，与速度差 δq̇ 同量纲。"
+    },
+    "reading": "这条等式是整段推导的关节：它把 δq 与 δq̇ 绑成一个量。正因为绑着，第二项积分不能直接令系数为零，必须先做分部积分把导数挪走。",
+    "pitfalls": [
+      {
+        "wrong": "把 δq̇ 当成与 δq 无关的第二个变分。",
+        "why": "若两者独立，就可以让 δq 为零而 δq̇ 非零，路径在空间上不连续；真实的路径改形不允许这样。"
+      },
+      {
+        "wrong": "由 δq(t₁)=δq(t₂)=0 推出 δq̇ 在端点也为零。",
+        "why": "函数在端点取零，斜率不必为零；δq=A sin(π(t−t₁)/(t₂−t₁)) 就是端点为零、端点斜率不为零的例子。"
+      }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "变分与微分交换是标准结论，用两条路径逐点相减的方式重述。" },
+    "example": {
+      "scenario": "取 δq=0.02 sin(πt/2) m，在 t=0.5 s 处比较解析导数与差商",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在指定时刻对同一个函数求导并与差商对照。",
+      "inputs": { "A": 0.02, "t": 0.5, "dt": 0.01 },
+      "calc": [
+        { "no": "C1", "expr": "0.02*Math.sin(Math.PI*0.5/2)", "sig_figs": 3, "unit": "m", "note": "t=0.5 s 处的位置变分 δq" },
+        { "no": "C2", "expr": "(0.02*Math.sin(Math.PI*0.505/2)-0.02*Math.sin(Math.PI*0.495/2))/0.01", "sig_figs": 3, "unit": "m/s", "note": "用步长 0.01 s 的差商近似导数" },
+        { "no": "C3", "expr": "0.02*(Math.PI/2)*Math.cos(Math.PI*0.5/2)", "sig_figs": 3, "unit": "m/s", "note": "解析求导得到的 δq̇，即公式右边" }
+      ],
+      "sig_figs": 3,
+      "reading": "δq≈0.0141 m；差商约 0.0222 m/s，解析导数约 0.0222 m/s，两者在三位有效数字上一致，说明 δq̇ 确实只是 δq 的导数。"
+    }
+  },
+  {
+    "lesson": "L2-08",
+    "eq_id": "eq-3-2-8-03",
+    "title": "乘积法则：把导数从 δq 身上挪走",
+    "question": "为什么处理 ∫p δq̇ dt 要先对乘积 p·δq 求导？这个乘积的导数由哪几块组成？",
+    "given": ["广义动量 p=∂L/∂q̇", "p 与 δq 都随 t 变化", "乘积求导法则 (fg)′=f′g+fg′"],
+    "unknown": ["(p δq)′ 的展开式"],
+    "tex": "\\big(p\\,\\delta q\\big)'=\\dot p\\,\\delta q+p\\,\\delta\\dot q.",
+    "symbols": [
+      { "sym": "p", "read": "p", "meaning": "广义动量 ∂L/∂q̇", "unit": "kg*m/s" },
+      { "sym": "\\dot p", "read": "p 点", "meaning": "广义动量对时间的导数", "unit": "kg*m/s^2" },
+      { "sym": "\\delta q", "read": "delta q", "meaning": "位置变分", "unit": "m" },
+      { "sym": "\\delta\\dot q", "read": "delta q 点", "meaning": "速度变分", "unit": "m/s" }
+    ],
+    "steps": [
+      {
+        "no": "S1",
+        "tex": "p\\equiv\\frac{\\partial L}{\\partial\\dot q}",
+        "basis": "定义",
+        "note": "把 ∂L/∂q̇ 整体记成一个字母 p，下面的式子就短了；它不是常数，随 q 与 q̇ 变化而随时间变化。"
+      },
+      {
+        "no": "S2",
+        "tex": "\\big(fg\\big)'=f'g+fg'",
+        "basis": "微积分基本定理",
+        "note": "两个函数的乘积求导，等于第一个的导数乘第二个，加上第一个乘第二个的导数；这是求导法则里唯一需要的东西。"
+      },
+      {
+        "no": "S3",
+        "tex": "\\big(p\\,\\delta q\\big)'=\\dot p\\,\\delta q+p\\,\\delta\\dot q",
+        "basis": "代数变形",
+        "note": "把 f=p、g=δq 代进去：f′=ṗ，g′=δq̇。右边出现 δq̇ 这一块，正好是原来那个难处理的因子，只是换了个位置。"
+      },
+      {
+        "no": "S4",
+        "tex": "\\big(t\\cdot t^2\\big)'=t^2+t\\cdot 2t=3t^2",
+        "basis": "数值代入",
+        "note": "取 p=t、δq=t² 检查：左边 (t³)′=3t²，右边 t²+t·2t=3t²，三块拼起来与直接求导一致。"
+      }
+    ],
+    "result": "\\big(p\\,\\delta q\\big)'=\\dot p\\,\\delta q+p\\,\\delta\\dot q",
+    "dimension": {
+      "check": "三项都是动量乘长度再除以时间",
+      "expr": "kg*m^2/s^2 == kg*m^2/s^2",
+      "note": "pδq 是 (kg·m/s)·m=kg·m²/s，对时间求导得 kg·m²/s²；右边 ṗδq 与 pδq̇ 分别是 (kg·m/s²)·m 与 (kg·m/s)·(m/s)，同为 kg·m²/s²。"
+    },
+    "reading": "乘积法则的作用是把 δq̇ 从被积函数里换出来：原来是一个带着 δq 导数的项，现在多出一个 ṗδq，而 pδq̇ 本身没变。真正换来的是下一步可以整体积分的那一项。",
+    "pitfalls": [
+      {
+        "wrong": "把乘积法则写成 (pδq)′=ṗ·δq̇。",
+        "why": "两个因子各求一次导就相乘，是把乘积法则当成了链式法则；正确的展开有四块补全：ṗδq+pδq̇。"
+      },
+      {
+        "wrong": "把 p 当常数，写成 (pδq)′=pδq̇。",
+        "why": "p=∂L/∂q̇ 沿路径随时间变化，ṗ 一般不为零；丢掉这一项等于假设动量守恒，而这一点恰恰是要证明的结论。"
+      }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "乘积法则是基础微积分内容，套上课页的 p 与 δq 记号。" },
+    "example": {
+      "scenario": "取 p=1+2t（单位 kg·m/s）、δq=0.05t² m，在 t=0.5 s 处核对乘积导数",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个指定时刻核对代数恒等式。",
+      "inputs": { "t": 0.5 },
+      "calc": [
+        { "no": "C1", "expr": "2*0.05*0.5**2", "sig_figs": 3, "unit": "kg*m^2/s^2", "note": "第一块 ṗδq，ṗ=2、δq=0.0125 m" },
+        { "no": "C2", "expr": "(1+2*0.5)*(0.1*0.5)", "sig_figs": 3, "unit": "kg*m^2/s^2", "note": "第二块 pδq̇，p=2、δq̇=0.05 m/s" },
+        { "no": "C3", "expr": "2*0.05*0.5**2+(1+2*0.5)*(0.1*0.5)", "sig_figs": 3, "unit": "kg*m^2/s^2", "note": "两块相加，即公式右边" }
+      ],
+      "sig_figs": 3,
+      "reading": "ṗδq=0.025 kg·m²/s²，pδq̇=0.100 kg·m²/s²，合计 0.125 kg·m²/s²；直接对 pδq=0.05t²+0.1t³ 求导，在 t=0.5 也得同一数值。"
+    }
+  },
+  {
+    "lesson": "L2-08",
+    "eq_id": "eq-3-2-8-04",
+    "title": "两边积分：左边还原成端点值之差",
+    "question": "把乘积法则从 t₁ 积到 t₂，左边的积分为什么等于两个端点上的 p·δq 之差？",
+    "given": ["乘积法则 (pδq)′=ṗδq+pδq̇", "积分区间 [t₁,t₂]", "被积函数在区间上连续"],
+    "unknown": ["[pδq] 与右边两个积分的关系"],
+    "tex": "\\big[p\\,\\delta q\\big]_{t_1}^{t_2}=\\int_{t_1}^{t_2}\\dot p\\,\\delta q\\,\\mathrm dt+\\int_{t_1}^{t_2}p\\,\\delta\\dot q\\,\\mathrm dt.",
+    "symbols": [
+      { "sym": "t_1,\\ t_2", "read": "t 一、t 二", "meaning": "积分的起止时刻", "unit": "s" },
+      { "sym": "\\big[p\\,\\delta q\\big]_{t_1}^{t_2}", "read": "方括号 p delta q", "meaning": "端点值之差 p(t₂)δq(t₂)−p(t₁)δq(t₁)", "unit": "kg*m^2/s" }
+    ],
+    "steps": [
+      {
+        "no": "S1",
+        "tex": "\\int_{t_1}^{t_2}\\big(p\\,\\delta q\\big)'\\,\\mathrm dt=\\big[p\\,\\delta q\\big]_{t_1}^{t_2}",
+        "basis": "微积分基本定理",
+        "note": "导数的积分就是原函数在两端取值之差；这一步把区间上的整体信息压缩成两个端点上的数。"
+      },
+      {
+        "no": "S2",
+        "tex": "\\int_{t_1}^{t_2}\\big(\\dot p\\,\\delta q+p\\,\\delta\\dot q\\big)\\mathrm dt=\\int_{t_1}^{t_2}\\dot p\\,\\delta q\\,\\mathrm dt+\\int_{t_1}^{t_2}p\\,\\delta\\dot q\\,\\mathrm dt",
+        "basis": "代数变形",
+        "note": "把 S1 右边的被积函数换成乘积法则的展开式，积分对加法逐项拆分，区间相同，可以直接拆成两个积分。"
+      },
+      {
+        "no": "S3",
+        "tex": "\\big[p\\,\\delta q\\big]_{t_1}^{t_2}=\\int_{t_1}^{t_2}\\dot p\\,\\delta q\\,\\mathrm dt+\\int_{t_1}^{t_2}p\\,\\delta\\dot q\\,\\mathrm dt",
+        "basis": "代数变形",
+        "note": "S1 与 S2 说的是同一个积分的两种写法，把两者连起来就得到这条等式；它是后面分部积分的出发式。"
+      },
+      {
+        "no": "S4",
+        "tex": "p=1+t,\\ \\delta q=0.1t,\\ [0,1]:\\quad 0.2=0.05+0.15",
+        "basis": "数值代入",
+        "note": "取具体函数检查：左端 p(1)δq(1)−p(0)δq(0)=2×0.1−0=0.2；右端两个积分分别是 0.05 与 0.15，加起来同样 0.2。"
+      }
+    ],
+    "result": "\\big[p\\,\\delta q\\big]_{t_1}^{t_2}=\\int_{t_1}^{t_2}\\dot p\\,\\delta q\\,\\mathrm dt+\\int_{t_1}^{t_2}p\\,\\delta\\dot q\\,\\mathrm dt",
+    "dimension": {
+      "check": "三项都是动量乘长度",
+      "expr": "kg*m^2/s == kg*m^2/s",
+      "note": "pδq 的单位是 (kg·m/s)·m=kg·m²/s；两个积分里 ṗδq dt 与 pδq̇ dt 分别是 (kg·m/s²)·m·s 与 (kg·m/s)·(m/s)·s，结果同为 kg·m²/s。"
+    },
+    "reading": "这一步把“导数在积分号里”换成了“端点上的两个数”。代价是右边多出一个 ∫ṗδq dt，但这个积分已经不含 δq 的导数，正是想要的形式。",
+    "pitfalls": [
+      {
+        "wrong": "把左边写成 pδq 本身，而不是两端取值之差。",
+        "why": "定积分的结果是一个数，必须带上端点；只写 pδq 还是 t 的函数，量纲和含义都不对。"
+      },
+      {
+        "wrong": "积分时把 ṗ 当成 p，得到 ∫pδq dt。",
+        "why": "乘积法则里那一块是 ṗ 乘 δq，ṗ 是 p 的时间导数；少求一次导会让量纲从 kg·m²/s 变成 kg·m²/s²·s 混不上，数值也不对。"
+      }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "牛顿–莱布尼茨公式的直接应用，数值检查用一次多项式与二次多项式。" },
+    "example": {
+      "scenario": "取 p=1+t kg·m/s、δq=0.1t m，区间 [0,1] s，分别算端点差与两个积分",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个固定区间上做定积分核对。",
+      "inputs": { "t1": 0.0, "t2": 1.0 },
+      "calc": [
+        { "no": "C1", "expr": "(1+1)*0.1-(1+0)*0", "sig_figs": 3, "unit": "kg*m^2/s", "note": "端点差 p(1)δq(1)−p(0)δq(0)" },
+        { "no": "C2", "expr": "1*0.1*1**2/2", "sig_figs": 3, "unit": "kg*m^2/s", "note": "∫ṗδq dt，ṗ=1、δq=0.1t" },
+        { "no": "C3", "expr": "0.1*(1*1+1**2/2)", "sig_figs": 3, "unit": "kg*m^2/s", "note": "∫pδq̇ dt，δq̇=0.1、p=1+t" },
+        { "no": "C4", "expr": "1*0.1*1**2/2+0.1*(1*1+1**2/2)", "sig_figs": 3, "unit": "kg*m^2/s", "note": "两个积分相加，即公式右边" }
+      ],
+      "sig_figs": 3,
+      "reading": "端点差为 0.200 kg·m²/s；两个积分分别为 0.050 与 0.150 kg·m²/s，合计 0.200，与左端一致。"
+    }
+  },
+  {
+    "lesson": "L2-08",
+    "eq_id": "eq-3-2-8-05",
+    "title": "移项得减号：分部积分公式",
+    "question": "∫p δq̇ dt = [pδq] − ∫ṗδq dt 里的减号从哪里来？能不能改成加号？",
+    "given": ["[pδq] = ∫ṗδq dt + ∫pδq̇ dt", "p 与 δq 分段连续可导"],
+    "unknown": ["把 ∫pδq̇ dt 单独解出来的表达式"],
+    "tex": "\\int_{t_1}^{t_2}p\\,\\delta\\dot q\\,\\mathrm dt=\\big[p\\,\\delta q\\big]_{t_1}^{t_2}-\\int_{t_1}^{t_2}\\dot p\\,\\delta q\\,\\mathrm dt.",
+    "symbols": [
+      { "sym": "p", "read": "p", "meaning": "广义动量 ∂L/∂q̇", "unit": "kg*m/s" },
+      { "sym": "\\delta\\dot q", "read": "delta q 点", "meaning": "速度变分", "unit": "m/s" },
+      { "sym": "\\dot p", "read": "p 点", "meaning": "广义动量的时间导数", "unit": "kg*m/s^2" }
+    ],
+    "steps": [
+      {
+        "no": "S1",
+        "tex": "\\int_{t_1}^{t_2}p\\,\\delta\\dot q\\,\\mathrm dt=\\big[p\\,\\delta q\\big]_{t_1}^{t_2}-\\int_{t_1}^{t_2}\\dot p\\,\\delta q\\,\\mathrm dt",
+        "basis": "代数变形",
+        "note": "把端点差等式里的 ∫ṗδq dt 挪到左边，被保留的是 ∫pδq̇ dt；移项改变符号，减号就是这样产生的。"
+      },
+      {
+        "no": "S2",
+        "tex": "p\\,\\delta\\dot q=\\frac{\\mathrm d}{\\mathrm dt}\\big(p\\,\\delta q\\big)-\\dot p\\,\\delta q",
+        "basis": "代数变形",
+        "note": "逐点看同一件事：把乘积导数拆开再移项，就得到被积函数的分部积分写法；把它积分一次即回到 S1。"
+      },
+      {
+        "no": "S3",
+        "tex": "p=t,\\ \\delta q=t^2,\\ [0,1]:\\quad \\int_0^1 2t^2\\,\\mathrm dt=\\frac23,\\quad 1-\\frac13=\\frac23",
+        "basis": "数值代入",
+        "note": "左边直接算是 2/3；右边端点差 [t³]₀¹=1，减去 ∫t²dt=1/3，同样得 2/3，减号必须保留。"
+      },
+      {
+        "no": "S4",
+        "tex": "\\big[t^3\\big]_0^1+\\int_0^1t^2\\,\\mathrm dt=\\frac43\\ne\\frac23",
+        "basis": "数值代入",
+        "note": "把减号误写成加号，同一组数会给出 4/3，与左边的 2/3 差了一倍；这组数就是判断符号是否写反的探针。"
+      }
+    ],
+    "result": "\\int_{t_1}^{t_2}p\\,\\delta\\dot q\\,\\mathrm dt=\\big[p\\,\\delta q\\big]_{t_1}^{t_2}-\\int_{t_1}^{t_2}\\dot p\\,\\delta q\\,\\mathrm dt",
+    "dimension": {
+      "check": "三项都是动量乘长度",
+      "expr": "kg*m^2/s == kg*m^2/s",
+      "note": "左边 pδq̇ dt 是 (kg·m/s)·(m/s)·s=kg·m²/s；右边端点差与 ∫ṗδq dt 同为单位 kg·m²/s。"
+    },
+    "reading": "分部积分不是新公式，只是乘积法则积分后再移项。它的作用单一：把时间导数从 δq 身上转到 p 身上，代价是出现一个负号和一个端点项。",
+    "pitfalls": [
+      {
+        "wrong": "把分部积分写成 ∫pδq̇ dt = [pδq] + ∫ṗδq dt。",
+        "why": "加号版本相当于把乘积法则的中间项符号抄错；用 p=t、δq=t² 代一遍，左边 2/3、加号版本 4/3，立刻对不上。"
+      },
+      {
+        "wrong": "把端点项写成 p(t₂)δq(t₂)+p(t₁)δq(t₁)。",
+        "why": "端点项是上限值减下限值，符号为一正一负；写成两项相加等于把下限的函数值也当成了正贡献。"
+      }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "分部积分公式的标准推导，配一组多项式核对符号。" },
+    "example": {
+      "scenario": "取 p=t kg·m/s、δq=t² m，区间 [0,1] s，核对分部积分两边",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个固定区间上比较两条算法。",
+      "inputs": { "t1": 0.0, "t2": 1.0 },
+      "calc": [
+        { "no": "C1", "expr": "2*1**3/3", "sig_figs": 3, "unit": "kg*m^2/s", "note": "左边直接积分 ∫t·2t dt" },
+        { "no": "C2", "expr": "1*1**2-0*0**2", "sig_figs": 3, "unit": "kg*m^2/s", "note": "端点差 [t·t²]₀¹" },
+        { "no": "C3", "expr": "1**3/3", "sig_figs": 3, "unit": "kg*m^2/s", "note": "∫ṗδq dt，ṗ=1、δq=t²" },
+        { "no": "C4", "expr": "1*1**2-1**3/3", "sig_figs": 3, "unit": "kg*m^2/s", "note": "端点差减去第二个积分，即公式右边" }
+      ],
+      "sig_figs": 3,
+      "reading": "左边 0.667 kg·m²/s；右边端点差 1.000 减去 0.333，得 0.667，两边一致，减号得到确认。"
+    }
+  },
+  {
+    "lesson": "L2-08",
+    "eq_id": "eq-3-2-8-06",
+    "title": "合到一处：一个积分加一个边界项",
+    "question": "把分部积分结果代回 δS，为什么积分里剩下一个方括号，而边界项留在积分号外面？",
+    "given": [
+      "δS=∫(∂L/∂q δq+∂L/∂q̇ δq̇)dt",
+      "∫pδq̇ dt=[pδq]−∫ṗδq dt",
+      "p=∂L/∂q̇"
+    ],
+    "unknown": ["δS 合并后的形式"],
+    "tex": "\\delta S=\\int_{t_1}^{t_2}\\left[\\frac{\\partial L}{\\partial q^a}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}\\right]\\delta q^a\\,\\mathrm dt+\\left[\\frac{\\partial L}{\\partial\\dot q^a}\\delta q^a\\right]_{t_1}^{t_2}.",
+    "symbols": [
+      { "sym": "\\delta S", "read": "delta S", "meaning": "作用量的一阶变化", "unit": "J*s" },
+      { "sym": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}", "read": "d dt L 对 q 点", "meaning": "广义动量的时间导数 ṗ", "unit": "kg*m/s^2" },
+      { "sym": "\\left[\\cdots\\right]_{t_1}^{t_2}", "read": "方括号端点", "meaning": "只在两个端点取值的边界项", "unit": "kg*m^2/s" }
+    ],
+    "steps": [
+      {
+        "no": "S1",
+        "tex": "\\delta S=\\int_{t_1}^{t_2}\\frac{\\partial L}{\\partial q^a}\\delta q^a\\,\\mathrm dt-\\int_{t_1}^{t_2}\\dot p\\,\\delta q^a\\,\\mathrm dt+\\big[p\\,\\delta q^a\\big]_{t_1}^{t_2}",
+        "basis": "代数变形",
+        "note": "把分部积分式代进 δS，第二项变成“边界差减一个积分”；原来的两项积分现在都还在积分号里，边界差单独站着。"
+      },
+      {
+        "no": "S2",
+        "tex": "p=\\frac{\\partial L}{\\partial\\dot q^a}\\ \\Longrightarrow\\ \\dot p=\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}",
+        "basis": "定义",
+        "note": "把 p 换回偏导数记号，并对整个偏导数求时间导数；这一步只是换名字，不改数值。"
+      },
+      {
+        "no": "S3",
+        "tex": "\\delta S=\\int_{t_1}^{t_2}\\left[\\frac{\\partial L}{\\partial q^a}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}\\right]\\delta q^a\\,\\mathrm dt+\\left[\\frac{\\partial L}{\\partial\\dot q^a}\\delta q^a\\right]_{t_1}^{t_2}",
+        "basis": "代数变形",
+        "note": "两个积分的区间相同，被积函数里都带同一个 δq，可以并进一个方括号；边界差不是积分，只能原样挂在后面。"
+      },
+      {
+        "no": "S4",
+        "tex": "\\left[\\frac{\\partial L}{\\partial q^a}-\\dot p\\right]\\delta q^a\\,\\mathrm dt\\sim \\mathrm J,\\qquad \\big[p\\,\\delta q^a\\big]\\sim \\mathrm{kg\\,m^2/s}",
+        "basis": "量纲检查",
+        "note": "方括号是 J/m，乘 δq 的 m 得 J，再乘 dt 的 s 得 J·s；边界项 pδq 是 kg·m²/s，也等于 J·s，两项可以相加。"
+      }
+    ],
+    "result": "\\delta S=\\int_{t_1}^{t_2}\\left[\\frac{\\partial L}{\\partial q^a}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}\\right]\\delta q^a\\,\\mathrm dt+\\left[\\frac{\\partial L}{\\partial\\dot q^a}\\delta q^a\\right]_{t_1}^{t_2}",
+    "dimension": {
+      "check": "两块都是作用量",
+      "expr": "kg*m^2/s == J*s",
+      "note": "积分项的方括号乘 δq 再乘 dt 得 J·s；边界项 pδq 是 kg·m²/s=J·s，两块同量纲，可以相加。"
+    },
+    "reading": "这一行是整段推导的中转站：内部信息全部装进方括号里，端点信息全部装进边界项。后面无非是对这两块分别下手——固定端点就扔边界项，端点自由就令边界项的系数为零。",
+    "pitfalls": [
+      {
+        "wrong": "把边界项也写进积分号里，写成 ∫[…+pδq]dt。",
+        "why": "边界项只在两个时刻取值，不含对 t 的积分；塞进积分号等于给它多乘了一个区间的长度。"
+      },
+      {
+        "wrong": "合并两个积分时把符号弄反，写成 ∂L/∂q+d/dt(∂L/∂q̇)。",
+        "why": "代进去的是 −∫ṗδq dt，方括号里必须是减号；写成加号会让后面的运动方程变成 mẍ=+kx 这类发散形式。"
+      }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "把一阶变分与分部积分拼接，标准教材步骤。" },
+    "example": {
+      "scenario": "取 m=1.0 kg、k=1.0 N/m，路径在 q=0.5 m、q̇=0.4 m/s、q̈=0.2 m/s²，变分 δq=0.01 m 在 0.5 s 内保持不变，分别算内部项与边界项",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一段给定时长内取常数变分做代数核对。",
+      "inputs": { "m": 1.0, "k": 1.0, "q": 0.5, "qdot": 0.4, "qddot": 0.2, "dq": 0.01, "T": 0.5 },
+      "calc": [
+        { "no": "C1", "expr": "(-1.0*0.5-1.0*0.2)*0.01*0.5", "sig_figs": 3, "unit": "J*s", "note": "内部项：方括号为 −kq−m q̈=−0.7 N，乘 δq 与时长" },
+        { "no": "C2", "expr": "1.0*0.4*0.01-1.0*0.3*0", "sig_figs": 3, "unit": "J*s", "note": "边界项：p(t₂)δq(t₂)−p(t₁)δq(t₁)，起点变分为零" },
+        { "no": "C3", "expr": "(-1.0*0.5-1.0*0.2)*0.01*0.5+(1.0*0.4*0.01-1.0*0.3*0)", "sig_figs": 3, "unit": "J*s", "note": "两项相加，得到 δS" }
+      ],
+      "sig_figs": 3,
+      "reading": "内部项约 −3.5×10⁻³ J·s，边界项 +4.0×10⁻³ J·s，δS≈+5×10⁻⁴ J·s。两块符号相反、量级相同，说明丢掉任何一块都会得到错误结论。"
+    }
+  },
+  {
+    "lesson": "L2-08",
+    "eq_id": "eq-3-2-8-07",
+    "title": "端点钉死：边界项归零，只剩对 a 的求和",
+    "question": "端点固定时，为什么边界项整块消失，δS 变成一个带求和号的积分？",
+    "given": ["两条路径端点同点：δq^a(t₁)=δq^a(t₂)=0", "n 个广义坐标彼此独立", "δS 原有形式含边界项 [p δq]"],
+    "unknown": ["固定端点下的 δS 表达式"],
+    "tex": "\\delta S=\\int_{t_1}^{t_2}\\sum_a\\left[\\frac{\\partial L}{\\partial q^a}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}\\right]\\delta q^a\\,\\mathrm dt.",
+    "symbols": [
+      { "sym": "\\sum_a", "read": "对 a 求和", "meaning": "遍历 a=1,…,n 的每个广义坐标", "unit": "无量纲" },
+      { "sym": "\\delta q^a(t_1)", "read": "delta q 在 t 一", "meaning": "起点处的变分，固定端点时为 0", "unit": "m" },
+      { "sym": "p", "read": "p", "meaning": "广义动量 ∂L/∂q̇", "unit": "kg*m/s" }
+    ],
+    "steps": [
+      {
+        "no": "S1",
+        "tex": "\\big[p\\,\\delta q^a\\big]_{t_1}^{t_2}=p(t_2)\\,\\delta q^a(t_2)-p(t_1)\\,\\delta q^a(t_1)=0",
+        "basis": "题设条件",
+        "note": "两个端点上的 δq 都被按成零，不管 p 取什么值，乘积都是零；边界项因此整块消失。"
+      },
+      {
+        "no": "S2",
+        "tex": "\\delta S=\\int_{t_1}^{t_2}\\left[\\frac{\\partial L}{\\partial q^a}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}\\right]\\delta q^a\\,\\mathrm dt",
+        "basis": "代数变形",
+        "note": "把为零的边界项从 δS 里去掉，只剩下内部积分；此时 δS=0 这句话的全部内容都压在这个积分上。"
+      },
+      {
+        "no": "S3",
+        "tex": "\\delta S=\\int_{t_1}^{t_2}\\sum_{a=1}^{n}\\left[\\frac{\\partial L}{\\partial q^a}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}\\right]\\delta q^a\\,\\mathrm dt",
+        "basis": "定义",
+        "note": "前面只写了单独一个 a；n 个坐标各自的贡献要逐个加起来，求和号就是这件事，每个 a 配自己的 δq^a。"
+      },
+      {
+        "no": "S4",
+        "tex": "\\delta q^1\\ne0,\\ \\delta q^2=\\cdots=\\delta q^n=0\\ \\text{可行}",
+        "basis": "题设条件",
+        "note": "广义坐标独立，可以把一个坐标单独鼓起来、其余取零；这一步为后面逐个令方括号为零提供了依据。"
+      }
+    ],
+    "result": "\\delta S=\\int_{t_1}^{t_2}\\sum_a\\left[\\frac{\\partial L}{\\partial q^a}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}\\right]\\delta q^a\\,\\mathrm dt",
+    "dimension": {
+      "check": "被积函数是能量，积分后是作用量",
+      "expr": "kg*m^2/s == J*s",
+      "note": "方括号是 kg·m/s²=J/m，乘 δq 的 m 得 J，再乘 dt 的 s 得 J·s；求和只是把同类项相加。"
+    },
+    "reading": "边界项为零不是恒等式，而是端点固定的条件带来的。一旦承认端点被钉死，δS=0 就只剩“对所有内部鼓包积出零”这一条信息，压力全部转移到方括号上。",
+    "pitfalls": [
+      {
+        "wrong": "说边界项为零是数学上必然的。",
+        "why": "p(t₂) 一般不 zero；边界项消失靠的是 δq(t₂)=0 这个端点条件；端点一放开，同样一项就活了。"
+      },
+      {
+        "wrong": "只对 a=1 写一条，忘了其余坐标。",
+        "why": "n 个广义坐标各自有独立的变分，δS 是 n 项之和；漏项等于解了一个维数更低的系统。"
+      }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "固定端点下的变分表达式，标准教材写法。" },
+    "example": {
+      "scenario": "设 n=2，两个方括号取 f₁=2.0 N、f₂=−1.0 N，变分 δq¹=0.01 m、δq²=−0.02 m，时长 1.0 s，核对求和",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定变分下做一次代数求和。",
+      "inputs": { "f1": 2.0, "f2": -1.0, "dq1": 0.01, "dq2": -0.02, "T": 1.0 },
+      "calc": [
+        { "no": "C1", "expr": "2.0*0.01*1.0", "sig_figs": 3, "unit": "J*s", "note": "第一个坐标的贡献 f₁δq¹Δt" },
+        { "no": "C2", "expr": "-1.0*(-0.02)*1.0", "sig_figs": 3, "unit": "J*s", "note": "第二个坐标的贡献 f₂δq²Δt" },
+        { "no": "C3", "expr": "2.0*0.01*1.0+(-1.0)*(-0.02)*1.0", "sig_figs": 3, "unit": "J*s", "note": "两项相加，即 δS" }
+      ],
+      "sig_figs": 3,
+      "reading": "两项都是 +0.02 J·s，合计 δS=+0.04 J·s。第二项里负负得正，说明方括号与变分各自的符号都会影响结果，不能只看绝对值。"
+    }
+  },
+  {
+    "lesson": "L2-08",
+    "eq_id": "eq-3-2-8-08",
+    "title": "基本引理：方括号只能处处为零，得到欧拉–拉格朗日方程",
+    "question": "为什么“对一切两端为零的变分都积出零”就能推出方括号处处为零，从而得到运动方程？",
+    "given": [
+      "δS 化成 ∫f_a(t)δq^a(t)dt 的形式，f_a 是方括号",
+      "δq^a 可在区间内部任取，两端为零",
+      "f_a 连续"
+    ],
+    "unknown": ["f_a(t) 在各时刻的取值", "每个广义坐标对应的一条运动方程"],
+    "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}-\\frac{\\partial L}{\\partial q^a}=0,\\qquad a=1,\\dots,n.",
+    "symbols": [
+      { "sym": "f_a", "read": "f 下标 a", "meaning": "第 a 条方括号函数", "unit": "kg*m/s^2" },
+      { "sym": "\\eta", "read": "eta", "meaning": "窄鼓包型的试验变分", "unit": "m" },
+      { "sym": "\\epsilon", "read": "epsilon", "meaning": "鼓包半宽", "unit": "s" },
+      { "sym": "L", "read": "L", "meaning": "拉格朗日量", "unit": "J" }
+    ],
+    "steps": [
+      {
+        "no": "S1",
+        "tex": "\\int_{t_1}^{t_2}f(t)\\,\\eta(t)\\,\\mathrm dt=0\\ \\ \\forall\\eta,\\ \\eta(t_1)=\\eta(t_2)=0\\ \\Longrightarrow\\ f(t)=0",
+        "basis": "题设条件",
+        "note": "这是变分法基本引理，作为已知结论使用；它要求 f 连续，并且结论是对区间内每个 t 都成立，而不只是积分整体为零。"
+      },
+      {
+        "no": "S2",
+        "tex": "\\eta(t)\\ge0,\\quad \\eta=0\\ (|t-t_0|\\ge\\epsilon),\\quad \\int_{t_1}^{t_2}\\eta\\,\\mathrm dt=A_\\epsilon>0",
+        "basis": "定义",
+        "note": "在 t₀ 附近造一个窄鼓包：里面取正值、外面为零；它的面积 A_ε 随 ε 缩小，但始终是正数。"
+      },
+      {
+        "no": "S3",
+        "tex": "\\int_{t_1}^{t_2}f\\,\\eta\\,\\mathrm dt\\approx f(t_0)\\,A_\\epsilon",
+        "basis": "微积分基本定理",
+        "note": "f 连续，鼓包很窄时整段上 f 几乎等于 f(t₀)，可以提到积分号外；剩下的是鼓包面积，正值。"
+      },
+      {
+        "no": "S4",
+        "tex": "f(t_0)\\ne0\\ \\Longrightarrow\\ f(t_0)A_\\epsilon\\ne0\\ \\text{与题设矛盾}",
+        "basis": "代数变形",
+        "note": "面积恒正，乘积的符号由 f(t₀) 决定；只要 f(t₀) 不为零，积分就不为零，与“对一切变分为零”冲突。"
+      },
+      {
+        "no": "S5",
+        "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}-\\frac{\\partial L}{\\partial q^a}=0,\\qquad a=1,\\dots,n",
+        "basis": "定义",
+        "note": "逐个坐标用引理，方括号在每个 t 都为零；把方括号按课页顺序写出，就是每个 a 一条的欧拉–拉格朗日方程。"
+      }
+    ],
+    "result": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}-\\frac{\\partial L}{\\partial q^a}=0,\\qquad a=1,\\dots,n",
+    "dimension": {
+      "check": "两项都是力",
+      "expr": "kg*m/s^2 == N",
+      "note": "∂L/∂q 是 J/m=kg·m/s²；d/dt(∂L/∂q̇) 是 (kg·m/s)/s=kg·m/s²，两项同为力，可以相减。"
+    },
+    "reading": "关键不在“积分等于零”，而在“对每一条变分都等于零”。只拿一条变分算出零，什么也推不出；换一条鼓包，位置一移，结论就得对每个时刻成立，方括号只能处处为零。",
+    "pitfalls": [
+      {
+        "wrong": "只取一条具体变分算出积分为零，就宣布方程成立。",
+        "why": "引理的强度来自“对所有变分”；单条变分只给一个数，不能排除 f 在某些时刻非零、只是加权后抵消。"
+      },
+      {
+        "wrong": "在 L 有折点、方括号跳变时直接令其为零。",
+        "why": "引理要求 f 连续；折点处方括号可以跳变，方程只在每段内部成立，折点要另加角条件。本卡假设路径分段光滑且不碰折点。"
+      }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "变分法基本引理的标准鼓包论证，按课页符号重排。" },
+    "example": {
+      "scenario": "取 m=1.0 kg、k=1.0 N/m 的谐振子，真实路径 q=sin t m，在 t=0.7 s 处核对两条边",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在指定时刻核对方程两边数值。",
+      "inputs": { "m": 1.0, "k": 1.0, "t": 0.7 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*(-Math.sin(0.7))", "sig_figs": 3, "unit": "N", "note": "∂L/∂q=−kq=−sin t" },
+        { "no": "C2", "expr": "1.0*(-Math.sin(0.7))", "sig_figs": 3, "unit": "N", "note": "d/dt(∂L/∂q̇)=m q̈=−sin t" },
+        { "no": "C3", "expr": "1.0*(-Math.sin(0.7))-1.0*(-Math.sin(0.7))", "sig_figs": 3, "unit": "N", "note": "两式相减，得到方程左边的残差" }
+      ],
+      "sig_figs": 3,
+      "reading": "两项都等于 −0.644 N，相减为 0，说明 q=sin t 确实满足方程。若路径换成 q=2 sin t，两项仍相等，方程照样成立——这正说明方程选出的是一族解，端点条件才把它挑成一条。"
+    }
+  },
+  {
+    "lesson": "L2-08",
+    "eq_id": "eq-3-2-8-09",
+    "title": "端点自由：自然边界条件自己长出来",
+    "question": "端点位置可以随便挑时，边界项不消失，它会额外要求端点上的动量取什么值？",
+    "given": [
+      "端点自由，δq^a(t₁)、δq^a(t₂) 可取任意值",
+      "内部鼓包与端点取值互不影响",
+      "δS 含边界项 p(t₂)δq(t₂)−p(t₁)δq(t₁)"
+    ],
+    "unknown": ["端点处必须满足的条件", "它与固定端点条件的关系"],
+    "tex": "\\left.\\frac{\\partial L}{\\partial\\dot q^a}\\right|_{t_1}=0,\\qquad \\left.\\frac{\\partial L}{\\partial\\dot q^a}\\right|_{t_2}=0.",
+    "symbols": [
+      { "sym": "\\left.\\frac{\\partial L}{\\partial\\dot q^a}\\right|_{t_1}", "read": "偏导在 t 一取值", "meaning": "起点处的广义动量", "unit": "kg*m/s" },
+      { "sym": "\\left.\\frac{\\partial L}{\\partial\\dot q^a}\\right|_{t_2}", "read": "偏导在 t 二取值", "meaning": "终点处的广义动量", "unit": "kg*m/s" },
+      { "sym": "\\delta q^a(t_2)", "read": "delta q 在 t 二", "meaning": "终点处的变分，自由端点时任意", "unit": "m" }
+    ],
+    "steps": [
+      {
+        "no": "S1",
+        "tex": "\\delta S=\\int_{t_1}^{t_2}f_a\\,\\delta q^a\\,\\mathrm dt+p_a(t_2)\\,\\delta q^a(t_2)-p_a(t_1)\\,\\delta q^a(t_1)",
+        "basis": "定义",
+        "note": "端点自由时 δS 分成三块：区间内部的积分，加上两个端点各一块；三块的系数彼此独立。"
+      },
+      {
+        "no": "S2",
+        "tex": "\\delta q^a(t_1)\\ \\text{任意},\\ \\delta q^a(t_2)\\ \\text{任意}\\ \\Longrightarrow\\ p_a(t_1)=0,\\ p_a(t_2)=0",
+        "basis": "代数变形",
+        "note": "内部怎么鼓不影响端点站哪儿，端点值可以单独变动；既然它们独立，每个端点项的系数都得为零，否则可以挑一个变分让 δS 不为零。"
+      },
+      {
+        "no": "S3",
+        "tex": "p_a=\\frac{\\partial L}{\\partial\\dot q^a}\\ \\Longrightarrow\\ \\left.\\frac{\\partial L}{\\partial\\dot q^a}\\right|_{t_1}=0,\\quad \\left.\\frac{\\partial L}{\\partial\\dot q^a}\\right|_{t_2}=0",
+        "basis": "定义",
+        "note": "把 p 换回偏导数记号，就得到自然边界条件；条件说的是端点动量，不是端点位置。"
+      },
+      {
+        "no": "S4",
+        "tex": "\\text{固定端点}\\ (\\delta q(t_2)=0)\\ \\text{与}\\ p(t_2)=0\\ \\text{不能同时强加}",
+        "basis": "题设条件",
+        "note": "端点一旦钉死，边界项里已经没有可变的 δq，再令 p(t₂)=0 就多出一条独立方程，一般无解；两类条件互斥，不能叠加。"
+      }
+    ],
+    "result": "\\left.\\frac{\\partial L}{\\partial\\dot q^a}\\right|_{t_1}=0,\\qquad \\left.\\frac{\\partial L}{\\partial\\dot q^a}\\right|_{t_2}=0",
+    "dimension": {
+      "check": "条件约束的是动量",
+      "expr": "kg*m/s == N*s",
+      "note": "∂L/∂q̇ 的单位是 (J/m)/(m/s)=kg·m/s，即 N·s；条件说这个量在端点取零。"
+    },
+    "reading": "自然边界条件不是额外假设，是驻值条件在端点自由时自己给出的。物理含义：终点位置可以自由挑，系统就挑到端点不受力的那个位置，因为那里作用量对该方向的变化不敏感。",
+    "pitfalls": [
+      {
+        "wrong": "在端点自由的问题里仍旧把边界项划掉。",
+        "why": "边界项没有理由为零，它恰恰是唯一能定出端点行为的信息；划掉它等于只解运动方程、丢掉端点条件。"
+      },
+      {
+        "wrong": "把自然边界条件与固定端点条件同时用上。",
+        "why": "固定端点让 δq(t₂)=0，端点项自动消失；再要求 p(t₂)=0 就多一条方程，通常与运动方程冲突，无解。"
+      }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "自然边界条件是标准变分结论，用自由粒子的例子核对。" },
+    "example": {
+      "scenario": "自由粒子 L=½m ẋ²，m=2.0 kg，起点固定、终点自由，终点时刻 t₂=1.5 s；先设匀速 0.4 m/s，看端点动量条件要求什么",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在终点时刻做一次动量核对。",
+      "inputs": { "m": 2.0, "v": 0.4, "t2": 1.5 },
+      "calc": [
+        { "no": "C1", "expr": "2.0*0.4", "sig_figs": 3, "unit": "kg*m/s", "note": "若以 0.4 m/s 匀速运动，终点动量 m ẋ" },
+        { "no": "C2", "expr": "0*1.5", "sig_figs": 3, "unit": "m", "note": "条件要求终点速度为 0，从静止起点出发的位移" },
+        { "no": "C3", "expr": "2.0*0", "sig_figs": 3, "unit": "kg*m/s", "note": "满足自然边界条件的终点动量，即公式右边" }
+      ],
+      "sig_figs": 3,
+      "reading": "若粒子以 0.4 m/s 匀速跑，终点动量为 0.80 kg·m/s，不满足条件；条件要求终点动量为零，于是整段运动只能静止，位移为零。想让粒子穿过终点继续跑，必须把终点位置钉住。"
+    }
+  },
+  {
+    "lesson": "L2-08",
+    "eq_id": "eq-3-2-8-10",
+    "title": "对账：端点固定的谐振子解出 q=sin t",
+    "question": "作用量这条路给出的真实路径，怎样和两个端点条件一起定出 q=sin t？",
+    "given": [
+      "L=½(q̇²−q²)，q 取无量纲（单位质量、单位频率）",
+      "端点 q(0)=0、q(π/2)=1",
+      "∂L/∂q=−q，∂L/∂q̇=q̇"
+    ],
+    "unknown": ["满足两端条件的真实路径 q(t)"],
+    "tex": "q=\\sin t.",
+    "symbols": [
+      { "sym": "q", "read": "q", "meaning": "广义坐标（算例中无量纲）", "unit": "无量纲" },
+      { "sym": "\\dot q", "read": "q 点", "meaning": "q 对时间的导数", "unit": "1/s" },
+      { "sym": "A,\\ B", "read": "A、B", "meaning": "通解里的两个待定常数", "unit": "无量纲" }
+    ],
+    "steps": [
+      {
+        "no": "S1",
+        "tex": "\\frac{\\partial L}{\\partial q}=-q,\\qquad \\frac{\\partial L}{\\partial\\dot q}=\\dot q",
+        "basis": "定义",
+        "note": "对 L 逐个求偏导：q 只出现在 −½q² 里，求导得 −q；q̇ 只出现在 ½q̇² 里，求导得 q̇。"
+      },
+      {
+        "no": "S2",
+        "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\big(\\dot q\\big)-(-q)=0\\ \\Longrightarrow\\ \\ddot q+q=0",
+        "basis": "代数变形",
+        "note": "把两个偏导代进欧拉–拉格朗日方程；d(q̇)/dt 就是 q̈，减去 −q 变成加 q，得到线性振动方程。"
+      },
+      {
+        "no": "S3",
+        "tex": "q=A\\cos t+B\\sin t",
+        "basis": "微积分基本定理",
+        "note": "q̈+q=0 的通解是正弦与余弦的组合，频率为 1；A、B 由端点决定，方程本身定不出来。"
+      },
+      {
+        "no": "S4",
+        "tex": "q(0)=A=0,\\qquad q\\!\\left(\\tfrac{\\pi}{2}\\right)=B=1",
+        "basis": "题设条件",
+        "note": "代入 t=0，cos0=1、sin0=0，只剩 A，故 A=0；代入 t=π/2，cos(π/2)=0、sin(π/2)=1，得 B=1。"
+      },
+      {
+        "no": "S5",
+        "tex": "q=\\sin t",
+        "basis": "代数变形",
+        "note": "把 A=0、B=1 代回通解，余弦项消失，只剩下一个正弦。"
+      }
+    ],
+    "result": "q=\\sin t",
+    "dimension": {
+      "check": "两边都是纯数",
+      "expr": "1 == 1",
+      "note": "本算例 q 取无量纲，sin t 也是纯数，振幅为 1。若 q 以米计，要写成 q=(1 m)sin t，两端才都是长度。"
+    },
+    "reading": "方程给出解的家族，端点条件从家族里挑出一条。两个端点、两个待定常数，正好对上；这也是为什么二阶方程需要两个条件。",
+    "pitfalls": [
+      {
+        "wrong": "把通解写成 q=Ae^{t}+Be^{−t}。",
+        "why": "方程是 q̈+q=0，特征根为 ±i，解是振荡的三角组合；写成实指数等于把方程看成了 q̈−q=0。"
+      },
+      {
+        "wrong": "用 q(0)=0 定出 A=0 后就收工，不再用第二个端点。",
+        "why": "B 还没定，而 B 控制振幅；不用 q(π/2)=1，得到的是一整族 sin 型路径，不是真实那一条。"
+      }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "谐振子端点问题的标准解，数值按课页算例。" },
+    "example": {
+      "scenario": "在 t=π/4 s 处核对 q=sin t 与 q̈+q=0",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在指定相位处核对函数值与方程残差。",
+      "inputs": { "t": 0.7853981633974483 },
+      "calc": [
+        { "no": "C1", "expr": "Math.cos(Math.PI/4)", "sig_figs": 3, "unit": "1/s", "note": "q̇=cos t 在 t=π/4 的值" },
+        { "no": "C2", "expr": "-Math.sin(Math.PI/4)+Math.sin(Math.PI/4)", "sig_figs": 3, "unit": "1/s^2", "note": "方程残差 q̈+q，q̈=−sin t、q=sin t" },
+        { "no": "C3", "expr": "Math.sin(Math.PI/4)", "sig_figs": 3, "unit": "无量纲", "note": "公式右边 q=sin t 的取值" }
+      ],
+      "sig_figs": 3,
+      "reading": "q̇≈0.707 s⁻¹，残差为 0，q≈0.707。三个数一起说明这条路径既满足方程，也满足端点（t=0 时 q=0，t=π/2 时 q=1）。"
+    }
+  },
+  {
+    "lesson": "L2-08",
+    "eq_id": "eq-3-2-8-11",
+    "title": "真实路径的作用量：动能与势能正好抵消",
+    "question": "沿 q=sin t 这条真实路径算作用量，为什么结果恰好是零？",
+    "given": [
+      "路径 q=sin t，q̇=cos t，t 从 0 到 π/2",
+      "L=½(q̇²−q²)，q 取无量纲",
+      "cos²t−sin²t=cos 2t"
+    ],
+    "unknown": ["沿真实路径的作用量 S"],
+    "tex": "S=\\frac12\\int_0^{\\pi/2}(\\cos^2t-\\sin^2t)\\,\\mathrm dt=\\frac12\\int_0^{\\pi/2}\\cos 2t\\,\\mathrm dt=\\frac12\\left[\\frac12\\sin 2t\\right]_0^{\\pi/2}=0.",
+    "symbols": [
+      { "sym": "S", "read": "S", "meaning": "作用量，L 在整段时间上的积分", "unit": "无量纲" },
+      { "sym": "\\dot q", "read": "q 点", "meaning": "路径的速度", "unit": "1/s" },
+      { "sym": "\\cos 2t", "read": "cos 2t", "meaning": "余弦的二倍角", "unit": "无量纲" }
+    ],
+    "steps": [
+      {
+        "no": "S1",
+        "tex": "\\dot q=\\cos t,\\qquad \\dot q^2-q^2=\\cos^2t-\\sin^2t",
+        "basis": "微积分基本定理",
+        "note": "对 q=sin t 求一次导得速度；把速度与位置分别平方后相减，就得到被积函数。"
+      },
+      {
+        "no": "S2",
+        "tex": "\\cos^2t-\\sin^2t=\\cos 2t",
+        "basis": "三角恒等式",
+        "note": "余弦二倍角公式把两个平方项合成一个随 2t 变化的余弦，被积函数一下子变简单。"
+      },
+      {
+        "no": "S3",
+        "tex": "S=\\frac12\\int_0^{\\pi/2}\\cos2t\\,\\mathrm dt=\\frac12\\left[\\frac12\\sin2t\\right]_0^{\\pi/2}",
+        "basis": "微积分基本定理",
+        "note": "∫cos2t dt 的原函数是 ½sin2t；把系数 ½ 提到前面，作用量变成端点值的组合。"
+      },
+      {
+        "no": "S4",
+        "tex": "S=\\frac12\\cdot\\frac12\\big(\\sin\\pi-\\sin0\\big)=0",
+        "basis": "数值代入",
+        "note": "上限 t=π/2 处 sinπ=0，下限 t=0 处 sin0=0，端点差为零，整条路径的作用量就是零。"
+      }
+    ],
+    "result": "S=\\frac12\\int_0^{\\pi/2}(\\cos^2t-\\sin^2t)\\,\\mathrm dt=0",
+    "dimension": {
+      "check": "两边都是纯数",
+      "expr": "1 == 1",
+      "note": "q 取无量纲时 q̇ 的单位为 1/s，t 以弧度计，L 与 S 都是纯数。若 q 以米计，L 要乘 mω² 才是焦耳，S 才带 J·s。"
+    },
+    "reading": "S=0 不是算错：四分之一周期里动能积分与势能积分相等，一正一负正好抵消。这也说明作用量不是“累积能量”，不能当成恒正量使用——真实路径的作用量可以是零，也可以是负数。",
+    "pitfalls": [
+      {
+        "wrong": "看到 S=0 就断定积分或路径算错。",
+        "why": "L 是动能减势能，两部分在 0 到 π/2 上的积分都是 π/4，相减后为零；数值抵消是物理事实，不是计算失误。"
+      },
+      {
+        "wrong": "把作用量当成能量对时间的累积，认为它必须为正。",
+        "why": "作用量是 L 的积分，而 L 不是总能量；总能量在此为常量 ½，作用量的符号由 L 的正负分布决定。"
+      }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "谐振子端点算例的标准积分，按课页步骤复算。" },
+    "example": {
+      "scenario": "分别算 ∫q̇² dt 与 ∫q² dt（0 到 π/2），再作差乘 ½ 得到作用量",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在固定区间上做定积分。",
+      "inputs": { "t1": 0.0, "t2": 1.5707963267948966 },
+      "calc": [
+        { "no": "C1", "expr": "(Math.PI/2)/2+Math.sin(Math.PI)/4", "sig_figs": 3, "unit": "无量纲", "note": "∫cos²t dt，等于 π/4" },
+        { "no": "C2", "expr": "(Math.PI/2)/2-Math.sin(Math.PI)/4", "sig_figs": 3, "unit": "无量纲", "note": "∫sin²t dt，等于 π/4" },
+        { "no": "C3", "expr": "0.5*((Math.PI/2)/2+Math.sin(Math.PI)/4-((Math.PI/2)/2-Math.sin(Math.PI)/4))", "sig_figs": 3, "unit": "无量纲", "note": "½(∫q̇²dt−∫q²dt)，即公式右边的作用量" }
+      ],
+      "sig_figs": 3,
+      "reading": "两个积分都是 0.785，差为零，作用量为 0。动能与势能各贡献一半、符号相反，这条真实路径的账正好轧平。"
+    }
+  }
+]

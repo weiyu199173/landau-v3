@@ -1,0 +1,1019 @@
+[
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-01",
+    "title": "把绳长写成一条位置方程",
+    "question": "“绳长保持不变”这句大白话，怎样写成一个可以直接代入运算的数学条件？",
+    "given": ["摆球在竖直平面内，坐标 (x,y)，悬点在原点", "绳长 l 固定", "y 轴向上"],
+    "unknown": ["约束的方程形式 f(q,t)=0", "被约束锁掉的坐标个数"],
+    "tex": "f(q,t)=0,\\qquad f=x^2+y^2-l^2=0.",
+    "symbols": [
+      { "sym": "f", "read": "f", "meaning": "约束函数，在允许的位置上取零", "unit": "m^2" },
+      { "sym": "x", "read": "x", "meaning": "摆球的水平坐标", "unit": "m" },
+      { "sym": "y", "read": "y", "meaning": "摆球的竖直坐标", "unit": "m" },
+      { "sym": "l", "read": "l", "meaning": "绳长", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "r^2=x^2+y^2", "basis": "定义", "note": "悬点在原点，摆球到悬点的距离平方就是两个坐标的平方和，这是勾股定理。" },
+      { "no": "S2", "tex": "x^2+y^2=l^2", "basis": "题设条件", "note": "绳不可伸长，摆球到悬点的距离恒等于 l，把 S1 的 r 换成 l。" },
+      { "no": "S3", "tex": "f=x^2+y^2-l^2=0", "basis": "代数变形", "note": "把 S2 的等号右端移到左边，得到“某个函数等于零”的标准形状，这就是 f(q,t)=0 里的 f。" },
+      { "no": "S4", "tex": "x\\dot x+y\\dot y=0", "basis": "微积分基本定理", "note": "把 S3 对时间求导，2 约掉；中间结果说明速度必须与位置矢量垂直，摆球只能沿圆周走。" },
+      { "no": "S5", "tex": "n=2-1=1", "basis": "题设条件", "note": "两个坐标、一条独立约束，只剩一个自由度；这正是后面能只用一个角描述摆球的理由。" }
+    ],
+    "result": "f=x^2+y^2-l^2=0",
+    "dimension": {
+      "check": "两项都是长度的平方",
+      "expr": "m^2 == m^2",
+      "note": "x²、y²、l² 都是 m²，相减仍有意义；f 本身带 m² 的单位，等式右边是纯数零，比较的是“是否为零”。"
+    },
+    "reading": "约束写成 f=0 而不是“y 等于某个根式”，是为了保留对称性：x 与 y 平起平坐，不用中途开根号、也不用选正负号。代价是方程多了一条，位置多留了一个坐标。",
+    "pitfalls": [
+      { "wrong": "把约束写成 x²+y²=l。", "why": "左边是 m²、右边是 m，量纲不等；必须写成 l²，或者写成开根号后的距离等于 l。" },
+      { "wrong": "认为 f=0 只锁住一个坐标就能随便挑一个消掉。", "why": "两个坐标被一条方程联系，消掉哪个都行，但消掉之后剩下的那个坐标的取值范围会变窄，选中角变量时要注意这一点。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "完整约束的写法是标准教材内容，本卡按课页符号给出逐步推导。" },
+    "example": {
+      "scenario": "取 l=0.50 m，摆球水平坐标 x=0.30 m，求竖直坐标并核对约束",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位置上核对约束方程。",
+      "inputs": { "l": 0.5, "x": 0.3 },
+      "calc": [
+        { "no": "C1", "expr": "0.3**2", "sig_figs": 1, "unit": "m^2", "note": "x²" },
+        { "no": "C2", "expr": "0.5**2-0.3**2", "sig_figs": 1, "unit": "m^2", "note": "由约束解出 y²=l²−x²" },
+        { "no": "C3", "expr": "0.3**2+0.4**2", "sig_figs": 1, "unit": "m^2", "note": "把 y=0.40 m 代回，x²+y² 应等于 l²" }
+      ],
+      "sig_figs": 2,
+      "reading": "y²=0.16 m²，取 y=0.40 m；回代得 0.09+0.16=0.25 m²，正好是 l²=0.25 m²，约束满足。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-02",
+    "title": "换成一个角，拉格朗日量立刻变短",
+    "question": "用摆角 θ 代替 x、y 之后，动能与势能各自变成什么样子？",
+    "given": ["x=l sinθ，y=−l cosθ", "质量 m、绳长 l、重力加速度 g", "y 轴向上，悬点在原点"],
+    "unknown": ["用 θ 与 θ̇ 写出的拉格朗日量 L"],
+    "tex": "L=\\frac12ml^2\\dot\\theta^2+mgl\\cos\\theta.",
+    "symbols": [
+      { "sym": "\\theta", "read": "theta", "meaning": "绳与竖直向下的夹角", "unit": "rad" },
+      { "sym": "\\dot\\theta", "read": "theta 点", "meaning": "角速度", "unit": "rad/s" },
+      { "sym": "L", "read": "L", "meaning": "拉格朗日量，动能减势能", "unit": "J" },
+      { "sym": "m", "read": "m", "meaning": "摆球质量", "unit": "kg" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathbf r=(l\\sin\\theta,\\,-l\\cos\\theta)", "basis": "题设条件", "note": "把约束解出来：用 θ 表示位置。θ=0 时摆球在最低点，y=−l。" },
+      { "no": "S2", "tex": "\\dot{\\mathbf r}=l(\\cos\\theta,\\,\\sin\\theta)\\,\\dot\\theta", "basis": "微积分基本定理", "note": "对时间求导，两个分量都带一个 θ̇；这是链式法则的直接结果。" },
+      { "no": "S3", "tex": "v^2=l^2\\dot\\theta^2(\\cos^2\\theta+\\sin^2\\theta)=l^2\\dot\\theta^2", "basis": "三角恒等式", "note": "两个分量平方相加，cos²+sin²=1，中间结果把速度平方化简成一个项。" },
+      { "no": "S4", "tex": "T=\\frac12ml^2\\dot\\theta^2", "basis": "定义", "note": "动能是 ½mv²，代入 S3 的速度平方。" },
+      { "no": "S5", "tex": "V=mgy=-mgl\\cos\\theta", "basis": "定义", "note": "重力势能取悬点为零，高度 y=−l cosθ，所以势能在最低点为 −mgl。" },
+      { "no": "S6", "tex": "L=T-V=\\frac12ml^2\\dot\\theta^2+mgl\\cos\\theta", "basis": "代数变形", "note": "动能减势能，两个负号相消，得到页面上的式子；只剩一个坐标和一个速度。" }
+    ],
+    "result": "L=\\frac12ml^2\\dot\\theta^2+mgl\\cos\\theta",
+    "dimension": {
+      "check": "两项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "½ml²θ̇² 是 kg·m²/s²；mgl cosθ 是 kg·(m/s²)·m，同为焦耳。"
+    },
+    "reading": "约束一解开，两个坐标就退场，方程里只剩 θ。也正因为 r 被固定成 l，径向的那些信息（包括绳张力）被一起丢掉了，需要另想办法补回来。",
+    "pitfalls": [
+      { "wrong": "把速度写成 lθ̇ 之外的 lθ̇²。", "why": "速度与角速度的关系是 v=lθ̇，量纲 m/s；写成 lθ̇² 量纲变成 m/s²，是加速度。" },
+      { "wrong": "把势能写成 +mgl cosθ 后仍按 L=T−V 直接相加。", "why": "V=mgy=−mgl cosθ 本身带负号，L=T−V 会把负号翻成正号；符号错一处，后面的运动方程就会多一个错误的恢复力。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "单摆的拉格朗日量是标准结果，本卡补出速度平方的中间步骤。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、l=0.50 m、g=9.8 m/s²，在 θ=30°、θ̇=2.0 rad/s 处算动能、势能与拉格朗日量",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的摆角与角速度上取值。",
+      "inputs": { "m": 0.2, "l": 0.5, "g": 9.8, "theta_deg": 30, "omega": 2 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*0.2*0.5**2*2**2", "sig_figs": 1, "unit": "J", "note": "动能 ½ml²θ̇²" },
+        { "no": "C2", "expr": "0.2*9.8*0.5*Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "−V，即 mgl cosθ" },
+        { "no": "C3", "expr": "0.5*0.2*0.5**2*2**2+0.2*9.8*0.5*Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "两项相加就是 L" }
+      ],
+      "sig_figs": 3,
+      "reading": "动能为 0.100 J，mgl cosθ≈0.849 J，两项相加得 L≈0.949 J；势能本身是 −0.849 J，所以拉格朗日量比动能大得多。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-03",
+    "title": "对 θ 用欧拉–拉格朗日方程",
+    "question": "把 L 代进欧拉–拉格朗日方程，会得到什么样的摆角方程？",
+    "given": ["L=½ml²θ̇²+mgl cosθ", "欧拉–拉格朗日方程 d/dt(∂L/∂θ̇)=∂L/∂θ", "m、l、g 为常数"],
+    "unknown": ["θ 的二阶微分方程"],
+    "tex": "ml^2\\ddot\\theta=-mgl\\sin\\theta\\quad\\Longrightarrow\\quad \\ddot\\theta=-\\frac{g}{l}\\sin\\theta.",
+    "symbols": [
+      { "sym": "\\ddot\\theta", "read": "theta 双点", "meaning": "角加速度", "unit": "1/s^2" },
+      { "sym": "g", "read": "g", "meaning": "重力加速度", "unit": "m/s^2" },
+      { "sym": "l", "read": "l", "meaning": "绳长", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\partial L}{\\partial\\dot\\theta}=ml^2\\dot\\theta", "basis": "定义", "note": "L 对 θ̇ 求偏导，只有第一项含 θ̇，系数 ½ 乘 2 得 1。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot\\theta}=ml^2\\ddot\\theta", "basis": "微积分基本定理", "note": "对时间求导，l 与 m 是常数，θ̇ 的导数就是 θ̈。" },
+      { "no": "S3", "tex": "\\frac{\\partial L}{\\partial\\theta}=-mgl\\sin\\theta", "basis": "定义", "note": "L 对 θ 求偏导，只有第二项含 θ，cosθ 的导数是 −sinθ。" },
+      { "no": "S4", "tex": "ml^2\\ddot\\theta=-mgl\\sin\\theta", "basis": "物理定律（欧拉–拉格朗日方程）", "note": "把 S2 与 S3 放进方程，两边相等；这就是页面括号里的第一个等式。" },
+      { "no": "S5", "tex": "\\ddot\\theta=-\\frac{g}{l}\\sin\\theta", "basis": "代数变形", "note": "两边除以 ml²，得到摆角方程的标准形式。" },
+      { "no": "S6", "tex": "\\ddot\\theta\\approx-\\frac{g}{l}\\theta,\\qquad \\omega_0=\\sqrt{\\frac{g}{l}}", "basis": "题设条件", "note": "小角时 sinθ≈θ，方程变成简谐振动，圆频率 √(g/l)；这是对一个极限情形的核对。" }
+    ],
+    "result": "\\ddot\\theta=-\\frac{g}{l}\\sin\\theta",
+    "dimension": {
+      "check": "两边都是角加速度",
+      "expr": "1/s^2 == (m/s^2)/m",
+      "note": "θ̈ 的单位是 1/s²；g/l 是 (m/s²)/m=1/s²，sinθ 无量纲，量纲一致。"
+    },
+    "reading": "方程本身没有错，但它只描述摆球“沿圆周怎么走”。绳张力垂直于圆周，恰好不在这个方程的账上；想知道绳子受多大力，就得换一种记账方式。",
+    "pitfalls": [
+      { "wrong": "在 ∂L/∂θ 里漏掉负号，写成 +mgl sinθ。", "why": "cosθ 的导数是 −sinθ；漏掉负号会让方程变成“倒立摆”，θ=0 从稳定平衡变成不稳定平衡。" },
+      { "wrong": "把 ml²θ̈ 写成 mlθ̈。", "why": "第一项系数是 ½ml²，对 θ̇ 求导后系数为 ml²；少一个 l，量纲就从力矩变成力。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "单摆方程的欧拉–拉格朗日推导是标准内容，本卡逐项求导。" },
+    "example": {
+      "scenario": "取 l=0.50 m、g=9.8 m/s²，在 θ=30° 处算角加速度",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定摆角处求瞬时角加速度。",
+      "inputs": { "l": 0.5, "g": 9.8, "theta_deg": 30 },
+      "calc": [
+        { "no": "C1", "expr": "9.8/0.5", "sig_figs": 2, "unit": "1/s^2", "note": "g/l" },
+        { "no": "C2", "expr": "Math.sin(30*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "sin30°" },
+        { "no": "C3", "expr": "-9.8/0.5*Math.sin(30*Math.PI/180)", "sig_figs": 3, "unit": "1/s^2", "note": "θ̈=−(g/l)sinθ" }
+      ],
+      "sig_figs": 3,
+      "reading": "g/l=19.6 s⁻²，sin30°=0.500，相乘得 θ̈≈−9.80 rad/s²；负号表示角加速度指向平衡位置。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-04",
+    "title": "给作用量加一项：乘子的入场券",
+    "question": "不解约束、也不消坐标，怎样让“必须满足约束”这件事进入变分原理？",
+    "given": ["原拉格朗日量 L(q,q̇,t)", "m 条完整约束 f_a(q,t)=0", "待定函数 λ_a(t)"],
+    "unknown": ["改造后的作用量 S′"],
+    "tex": "S'=\\int_{t_1}^{t_2}\\Big[L(q,\\dot q,t)+\\sum_{a=1}^{m}\\lambda_a(t)\\,f_a(q,t)\\Big]\\mathrm dt.",
+    "symbols": [
+      { "sym": "S'", "read": "S 撇", "meaning": "带约束项的改造作用量", "unit": "J*s" },
+      { "sym": "\\lambda_a", "read": "lambda a", "meaning": "第 a 条约束的拉格朗日乘子，是时间的函数", "unit": "N" },
+      { "sym": "f_a", "read": "f a", "meaning": "第 a 条约束函数", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "f_a(q,t)=0\\ \\Rightarrow\\ \\lambda_a f_a=0", "basis": "题设条件", "note": "在满足约束的路径上，每一项乘子项都为零，所以 S′ 与原来的 S 在约束面上取值相同。" },
+      { "no": "S2", "tex": "L_{\\mathrm{eff}}=L+\\sum_a\\lambda_a f_a", "basis": "定义", "note": "把被积函数记成一个“有效拉格朗日量”，后面变分时只对这个整体做运算。" },
+      { "no": "S3", "tex": "\\lambda_a\\ \\text{取大}\\ \\Rightarrow\\ L_{\\mathrm{eff}}\\ \\text{离开驻值}", "basis": "题设条件", "note": "路径一旦偏离约束面，f_a 不为零，乘子把它放大，驻值条件就把路径推回 f_a=0；这代替了“罚参数取极限”的做法。" },
+      { "no": "S4", "tex": "[\\lambda_a f_a]=\\mathrm N\\cdot\\mathrm m=\\mathrm J", "basis": "量纲检查", "note": "被积函数必须与 L 同为能量；若 f 取长度（m），λ 的单位就是 N；若 f 取长度平方（m²），λ 的单位就是 N/m。" },
+      { "no": "S5", "tex": "\\delta S'=\\delta_q S'+\\delta_\\lambda S'", "basis": "定义", "note": "变分分成两路：一路动坐标，一路动乘子；两路都要为零，才给出完整的方程组。" }
+    ],
+    "result": "S'=\\int_{t_1}^{t_2}\\Big[L+\\sum_{a=1}^{m}\\lambda_a f_a\\Big]\\mathrm dt",
+    "dimension": {
+      "check": "被积函数是能量，积分是作用量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "L 与 λ_a f_a 都必须是能量；对时间积分后是 J·s，与作用量同量纲。"
+    },
+    "reading": "这一项不是“加上一个力”，而是加上一条必须满足的账目。在约束面上它等于零，所以不改变物理；偏离约束面时它把路径拉回来，所以能强制执行约束。",
+    "pitfalls": [
+      { "wrong": "把 λ 当成常数，解出一个值就一直用。", "why": "λ 是 λ(t)，随运动变化；单摆的张力随摆角与角速度改变，把 λ 固定成常数等于假设绳子受力始终不变。" },
+      { "wrong": "认为加了 λf 项就等于给系统加了外力。", "why": "λf 只在偏离约束面时非零，作用是对路径的筛选；真正的约束力是后面算出的 λ∂f/∂q，两者不是同一个对象。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "第一类拉格朗日方程的乘子构造是标准内容，本卡按课页写法补出量纲与变分分解。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、l=0.50 m、θ=30°、θ̇=2.0 rad/s，约束取 f=r−l，比较加了约束项前后的被积函数",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在同一时刻比较两个被积函数的数值。",
+      "inputs": { "m": 0.2, "l": 0.5, "g": 9.8, "theta_deg": 30, "omega": 2, "lambda": -2.097, "dr": 0.01 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*0.2*0.5**2*2**2+0.2*9.8*0.5*Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "原来的 L" },
+        { "no": "C2", "expr": "-2.097*0.01", "sig_figs": 3, "unit": "J", "note": "偏离约束 0.01 m 时的 λf 项" },
+        { "no": "C3", "expr": "0.5*0.2*0.5**2*2**2+0.2*9.8*0.5*Math.cos(30*Math.PI/180)+(-2.097*0.01)", "sig_figs": 3, "unit": "J", "note": "加项后的被积函数" }
+      ],
+      "sig_figs": 3,
+      "reading": "约束面上 f=0，加项为零，被积函数仍是 0.949 J；偏离 0.01 m 时多出 −0.0210 J 的项，正是它把路径推回约束面。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-05",
+    "title": "对乘子变分：约束原样回来",
+    "question": "把 λ 也当作独立变量去变分，会额外得到什么方程？",
+    "given": ["S′ 的被积函数为 L+Σλ_a f_a", "λ_a(t) 与 q 彼此独立", "δλ_a(t) 在区间内部可任意取"],
+    "unknown": ["对 λ 变分得到的方程"],
+    "tex": "\\delta_{\\lambda}S'=\\int_{t_1}^{t_2}\\sum_a\\delta\\lambda_a\\,f_a(q,t)\\,\\mathrm dt=0.",
+    "symbols": [
+      { "sym": "\\delta\\lambda_a", "read": "delta lambda a", "meaning": "乘子的变分", "unit": "N" },
+      { "sym": "f_a", "read": "f a", "meaning": "约束函数", "unit": "m" },
+      { "sym": "S'", "read": "S 撇", "meaning": "改造作用量", "unit": "J*s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\lambda_a\\to\\lambda_a+\\delta\\lambda_a", "basis": "定义", "note": "只动乘子、不动坐标；λ_a 只出现在 λ_a f_a 这一项里，其余部分与 δλ 无关。" },
+      { "no": "S2", "tex": "\\delta_\\lambda S'=\\int_{t_1}^{t_2}\\sum_a\\delta\\lambda_a\\,f_a\\,\\mathrm dt", "basis": "代数变形", "note": "把变分代入，被积函数的变化就是 Σδλ_a f_a；L 里没有 λ，贡献为零。" },
+      { "no": "S3", "tex": "\\sum_a\\delta\\lambda_a\\,f_a=0\\ \\text{逐点成立}", "basis": "微积分基本定理", "note": "δλ_a(t) 在区间内部任意选，若积分恒为零，被积函数只能处处为零；这是变分法基本引理的用法。" },
+      { "no": "S4", "tex": "f_a(q,t)=0,\\qquad a=1,\\dots,m", "basis": "题设条件", "note": "因为 δλ_a 可独立任取，每条 f_a 都必须单独为零，于是 m 条约束全部回来。" }
+    ],
+    "result": "f_a(q,t)=0",
+    "dimension": {
+      "check": "δλ f 与能量同量纲",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "δλ_a f_a 要与 L 相加，必须是能量；δλ 与 λ 同单位，f 取长度时为 N·m=J。"
+    },
+    "reading": "这一路变分没有任何动力学，它只负责把“必须待在约束面上”这句话翻译成方程。约束有几个，就回来几条，不多不少。",
+    "pitfalls": [
+      { "wrong": "以为对 λ 变分也会得到运动方程。", "why": "λ 只以一次方出现在 λf 中，变分后只剩 f 本身，不含任何加速度或速度，得到的是约束而不是动力学。" },
+      { "wrong": "把 δλ 当成与 δq 相关的量。", "why": "乘子与坐标是彼此独立的变量，变分时各动各的；若把两者绑在一起，会丢掉这一路方程。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "乘子变分给出约束是标准推导，本卡补出引理用法。" },
+    "example": {
+      "scenario": "取 l=0.50 m，分别在约束面外与约束面上计算 f，看 δλ 的系数何时为零",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只比较两个确定位置上的约束函数值。",
+      "inputs": { "l": 0.5, "x": 0.3, "y_off": 0.45, "y_on": 0.4 },
+      "calc": [
+        { "no": "C1", "expr": "0.3**2+0.45**2", "sig_figs": 4, "unit": "m^2", "note": "约束面外的 x²+y²" },
+        { "no": "C2", "expr": "0.5**2", "sig_figs": 1, "unit": "m^2", "note": "l²" },
+        { "no": "C3", "expr": "0.3**2+0.45**2-0.5**2", "sig_figs": 3, "unit": "m^2", "note": "约束面外的 f" },
+        { "no": "C4", "expr": "0.3**2+0.4**2-0.5**2", "sig_figs": 1, "unit": "m^2", "note": "约束面上的 f" }
+      ],
+      "sig_figs": 1,
+      "reading": "面外 f=0.0425 m²，δλ 无论取多少都会被放大；面上 f=0，整项消失。变分要求处处为零，于是路径只能落在面上。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-06",
+    "title": "对坐标变分：乘子落到方程右边",
+    "question": "多出来的 λf 项，在坐标的欧拉–拉格朗日方程里变成什么？",
+    "given": ["S′ 的被积函数 L+Σλ_a f_a", "λ_a f_a 中不含 q̇", "δq^b 两端固定、内部任意"],
+    "unknown": ["含乘子的运动方程"],
+    "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^b}-\\frac{\\partial L}{\\partial q^b}=\\sum_{a=1}^{m}\\lambda_a\\frac{\\partial f_a}{\\partial q^b},\\qquad b=1,\\dots,n.",
+    "symbols": [
+      { "sym": "q^b", "read": "q b", "meaning": "第 b 个广义坐标", "unit": "随坐标而定" },
+      { "sym": "\\lambda_a", "read": "lambda a", "meaning": "第 a 条约束的乘子", "unit": "N" },
+      { "sym": "n", "read": "n", "meaning": "广义坐标个数", "unit": "无量纲" },
+      { "sym": "m", "read": "m", "meaning": "约束条数", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\delta_q\\int L\\,\\mathrm dt=\\int\\Big[\\frac{\\partial L}{\\partial q^b}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^b}\\Big]\\delta q^b\\,\\mathrm dt", "basis": "微积分基本定理", "note": "对 L 做通常的分部积分，端点处 δq=0，边界项消失。" },
+      { "no": "S2", "tex": "\\frac{\\partial}{\\partial q^b}\\sum_a\\lambda_a f_a=\\sum_a\\lambda_a\\frac{\\partial f_a}{\\partial q^b}", "basis": "定义", "note": "λ_a 与 q^b 无关，f_a 不含 q̇，所以对 q^b 求偏导只作用在 f_a 上，没有时间导数项。" },
+      { "no": "S3", "tex": "\\int\\Big[\\frac{\\partial L}{\\partial q^b}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^b}+\\sum_a\\lambda_a\\frac{\\partial f_a}{\\partial q^b}\\Big]\\delta q^b\\,\\mathrm dt=0", "basis": "代数变形", "note": "两部分的变分合在一起，δq^b 提到括号外，这是中间结果。" },
+      { "no": "S4", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^b}-\\frac{\\partial L}{\\partial q^b}=\\sum_a\\lambda_a\\frac{\\partial f_a}{\\partial q^b}", "basis": "微积分基本定理", "note": "δq^b 逐分量任意，括号里必须为零；移项即得页面上的方程。" },
+      { "no": "S5", "tex": "n+m\\ \\text{个方程},\\quad n+m\\ \\text{个未知量}", "basis": "题设条件", "note": "n 条运动方程加 m 条约束方程，未知量是 n 个坐标加 m 个乘子；两边数目相等，方程组封闭。" }
+    ],
+    "result": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^b}-\\frac{\\partial L}{\\partial q^b}=\\sum_{a=1}^{m}\\lambda_a\\frac{\\partial f_a}{\\partial q^b}",
+    "dimension": {
+      "check": "两边都是对 q^b 的广义力",
+      "expr": "kg*m^2/s^2 == N*m",
+      "note": "以 q^b 为角量为例，左边每项是力矩 N·m；λ 取 N、∂f/∂θ 取 m 时，右边同样是 N·m。"
+    },
+    "reading": "与无约束方程相比只多了右边一项，它的形状是“乘子乘以约束函数的梯度”。约束消失（λ=0）时，方程退化成原来的样子，这说明加项没有污染原有的动力学。",
+    "pitfalls": [
+      { "wrong": "对 λf 项也做分部积分，造出一个 d/dt(λ∂f/∂q̇)。", "why": "f 只含 q 与 t，不含 q̇，对 q̇ 的偏导为零；硬套分部积分会多出并不存在的项。" },
+      { "wrong": "把乘子项写到方程左边当成势能的一部分。", "why": "移项后它成为右边的广义约束力；写在左边会被误当成某个势的梯度，符号与解释都会出错。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "第一类拉格朗日方程是标准结果，本卡展开变分与分部积分。" },
+    "example": {
+      "scenario": "取单摆 m=0.20 kg、l=0.50 m、θ=30°、θ̇=2.0 rad/s，约束取 f=r−l，核对 θ 方程的左右两边",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定摆角处核对等式两边。",
+      "inputs": { "m": 0.2, "l": 0.5, "g": 9.8, "theta_deg": 30, "omega": 2, "theta_ddot": -9.8 },
+      "calc": [
+        { "no": "C1", "expr": "0.2*0.5**2*(-9.8)", "sig_figs": 2, "unit": "N*m", "note": "ml²θ̈" },
+        { "no": "C2", "expr": "0.2*9.8*0.5*Math.sin(30*Math.PI/180)", "sig_figs": 2, "unit": "N*m", "note": "mgl sinθ，即 −∂L/∂θ" },
+        { "no": "C3", "expr": "0.2*0.5**2*(-9.8)+0.2*9.8*0.5*Math.sin(30*Math.PI/180)", "sig_figs": 1, "unit": "N*m", "note": "左边两项之和" },
+        { "no": "C4", "expr": "-2.097*0", "sig_figs": 1, "unit": "N*m", "note": "右边 λ∂f/∂θ，f=r−l 不含 θ，梯度为零" }
+      ],
+      "sig_figs": 1,
+      "reading": "左边 −0.49+0.49=0，右边也是 0；θ 方程与无约束时完全一致，乘子只通过 r 方程提供张力信息。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-07",
+    "title": "乘子乘梯度才是约束力",
+    "question": "为什么说 λ 本身不是力，λ∇f 才是力？",
+    "given": ["约束面 f=0", "约束力沿约束面的法向", "广义坐标 q^b 与直角坐标的链式关系"],
+    "unknown": ["广义约束力 Q_b^c 的表达式"],
+    "tex": "Q_b^{\\mathrm c}=\\sum_a\\lambda_a\\frac{\\partial f_a}{\\partial q^b}.",
+    "symbols": [
+      { "sym": "Q_b^{\\mathrm c}", "read": "Q b c", "meaning": "第 b 个广义坐标上的约束力", "unit": "N" },
+      { "sym": "\\lambda_a", "read": "lambda a", "meaning": "第 a 条约束的乘子", "unit": "N" },
+      { "sym": "\\partial f_a/\\partial q^b", "read": "f a 对 q b 的偏导", "meaning": "约束函数在广义坐标中的梯度分量", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathbf F^{\\mathrm c}=\\lambda\\nabla f", "basis": "题设条件", "note": "光滑约束的约束力只能沿法向，法向就是 f 的梯度方向；λ 是沿这个方向的大小系数。" },
+      { "no": "S2", "tex": "\\delta W^{\\mathrm c}=\\mathbf F^{\\mathrm c}\\cdot\\delta\\mathbf r=\\lambda\\nabla f\\cdot\\delta\\mathbf r", "basis": "定义", "note": "约束力做的虚功等于力点乘虚位移，这是广义力的定义来源。" },
+      { "no": "S3", "tex": "\\delta f=\\nabla f\\cdot\\delta\\mathbf r=\\frac{\\partial f}{\\partial q^b}\\delta q^b", "basis": "微积分基本定理", "note": "约束函数的一阶变分用链式法则展开，把直角坐标的梯度换成广义坐标的偏导。" },
+      { "no": "S4", "tex": "\\delta W^{\\mathrm c}=\\lambda\\frac{\\partial f}{\\partial q^b}\\delta q^b", "basis": "代数变形", "note": "把 S3 代回 S2，虚功写成“广义力乘广义位移”的形状，括号里的系数就是 Q_b^c。" },
+      { "no": "S5", "tex": "Q_b^{\\mathrm c}=\\sum_a\\lambda_a\\frac{\\partial f_a}{\\partial q^b}", "basis": "定义", "note": "多条约束的贡献直接相加，因为虚功是标量、逐条累加。" },
+      { "no": "S6", "tex": "f=r-l:\\ \\lambda\\in\\mathrm N;\\qquad f=x^2+y^2-l^2:\\ \\lambda\\in\\mathrm{N/m}", "basis": "量纲检查", "note": "梯度的单位随 f 的写法改变，λ 的单位随之改变；两种写法乘出来的 λ∇f 都是 N，这才是物理上同一个力。" }
+    ],
+    "result": "Q_b^{\\mathrm c}=\\sum_a\\lambda_a\\frac{\\partial f_a}{\\partial q^b}",
+    "dimension": {
+      "check": "梯度乘乘子得到力",
+      "expr": "kg*m/s^2 == N",
+      "note": "f 取长度时 ∂f/∂q 无量纲、λ 取 N；f 取长度平方时 ∂f/∂q 带 m、λ 取 N/m，乘积仍是 N。"
+    },
+    "reading": "λ 的数值和单位都跟着 f 的写法变，唯一不变的是 λ∇f 这个矢量。约束面没变，法向的“长度”被乘子吸收掉了，所以换写法只换记账，不换力。",
+    "pitfalls": [
+      { "wrong": "把 λ 直接叫作张力。", "why": "只有取 f=r−l 时 λ 才在数值上等于 −T；取 f=x²+y²−l² 时 λ 的单位是 N/m，直接当张力会差一个 2l 因子。" },
+      { "wrong": "把 λ 乘上梯度的大小当成力的分量。", "why": "广义力是 λ∂f/∂q^b 这个分量，不是 λ 乘 |∇f|；在非直角坐标里两者并不相同。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "广义约束力的推导是标准内容，本卡用虚功补出链式法则一步。" },
+    "example": {
+      "scenario": "斜面上的珠子：m=0.20 kg、α=30°，约束 f=y−x tanα，求乘子与广义约束力",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定倾角上求力。",
+      "inputs": { "m": 0.2, "g": 9.8, "alpha_deg": 30 },
+      "calc": [
+        { "no": "C1", "expr": "0.2*9.8*Math.cos(30*Math.PI/180)**2", "sig_figs": 3, "unit": "N", "note": "乘子 λ=mg cos²α" },
+        { "no": "C2", "expr": "-0.2*9.8*Math.cos(30*Math.PI/180)**2*Math.tan(30*Math.PI/180)", "sig_figs": 3, "unit": "N", "note": "Q_x=λ∂f/∂x=−λ tanα" },
+        { "no": "C3", "expr": "0.2*9.8*Math.cos(30*Math.PI/180)**2", "sig_figs": 3, "unit": "N", "note": "Q_y=λ∂f/∂y=λ" },
+        { "no": "C4", "expr": "0.2*9.8*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "N", "note": "约束力大小 λ√(1+tan²α)=mg cosα" }
+      ],
+      "sig_figs": 4,
+      "reading": "λ=1.47 N，两个分量为 (−0.849, 1.47) N，合成大小 1.697 N，正好是斜面支持力 mg cosα。λ 与 N 差一个 cosα，来自 f 的写法。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-08",
+    "title": "保留 r，把约束挂成一项",
+    "question": "既想用极坐标的方便，又想留住绳长约束，拉格朗日量该写成什么样？",
+    "given": ["r 自悬点向下量，θ 自竖直向下量", "约束 f=r−l", "质量 m、重力加速度 g"],
+    "unknown": ["含乘子项的拉格朗日量"],
+    "tex": "L=\\frac12m(\\dot r^2+r^2\\dot\\theta^2)+mgr\\cos\\theta+\\lambda(r-l).",
+    "symbols": [
+      { "sym": "r", "read": "r", "meaning": "摆球到悬点的距离，现在也当成变量", "unit": "m" },
+      { "sym": "\\lambda", "read": "lambda", "meaning": "绳长约束的乘子", "unit": "N" },
+      { "sym": "\\dot r", "read": "r 点", "meaning": "径向速度", "unit": "m/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathbf r=(r\\sin\\theta,\\,-r\\cos\\theta)", "basis": "定义", "note": "极坐标表示位置：r 不再固定为 l，θ 从竖直向下量，所以竖直分量带负号。" },
+      { "no": "S2", "tex": "v^2=\\dot r^2+r^2\\dot\\theta^2", "basis": "微积分基本定理", "note": "对 S1 求导后平方相加，交叉项因两分量正交而消掉，得到极坐标速度平方的标准形式。" },
+      { "no": "S3", "tex": "T=\\frac12m(\\dot r^2+r^2\\dot\\theta^2)", "basis": "定义", "note": "动能是 ½mv²；与固定 r 的情形相比多出 ṙ² 这一项。" },
+      { "no": "S4", "tex": "V=mgy=-mgr\\cos\\theta", "basis": "定义", "note": "高度 y=−r cosθ，势能取悬点为零。" },
+      { "no": "S5", "tex": "L=T-V+\\lambda f=\\frac12m(\\dot r^2+r^2\\dot\\theta^2)+mgr\\cos\\theta+\\lambda(r-l)", "basis": "代数变形", "note": "动能减势能把负号翻正，再加上约束项 λ(r−l)，得到页面上的 L。" }
+    ],
+    "result": "L=\\frac12m(\\dot r^2+r^2\\dot\\theta^2)+mgr\\cos\\theta+\\lambda(r-l)",
+    "dimension": {
+      "check": "四项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "½mṙ²、½mr²θ̇²、mgr cosθ 都是焦耳；λ 取 N、r−l 取 m，λ(r−l) 也是焦耳。"
+    },
+    "reading": "r 被放回变量行列，约束改成最后一项。方程会多一条，但径向方程里直接出现 λ，绳张力从此留在账本上，不用另起牛顿定律。",
+    "pitfalls": [
+      { "wrong": "把速度平方只写成 r²θ̇²。", "why": "r 现在是变量，径向也允许运动，必须加上 ṙ²；漏掉它等于又偷偷把 r 固定了。" },
+      { "wrong": "把约束项写成 λ(r²−l²)。", "why": "两种写法都合法，但乘子的单位不同；本卡取 f=r−l，λ 的单位是 N，若换成平方形式必须同步改单位与数值。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "极坐标加乘子的拉格朗日量是标准写法，本卡按课页符号展开。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、r=0.50 m、θ=30°、ṙ=0、θ̇=2.0 rad/s、λ=−2.097 N，逐项算 L",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位形上算拉格朗日量。",
+      "inputs": { "m": 0.2, "r": 0.5, "theta_deg": 30, "omega": 2, "lambda": -2.097 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*0.2*(0**2+0.5**2*2**2)", "sig_figs": 1, "unit": "J", "note": "动能" },
+        { "no": "C2", "expr": "0.2*9.8*0.5*Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "−V=mgr cosθ" },
+        { "no": "C3", "expr": "-2.097*(0.5-0.5)", "sig_figs": 1, "unit": "J", "note": "约束项 λ(r−l)，此刻 r=l" },
+        { "no": "C4", "expr": "0.5*0.2*(0**2+0.5**2*2**2)+0.2*9.8*0.5*Math.cos(30*Math.PI/180)+(-2.097*(0.5-0.5))", "sig_figs": 3, "unit": "J", "note": "四项相加" }
+      ],
+      "sig_figs": 3,
+      "reading": "动能 0.100 J、−V≈0.849 J、约束项为 0，合计 L≈0.949 J；与只用 θ 的写法数值相同，说明加项没有改变约束面上的物理。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-09",
+    "title": "径向方程：乘子第一次露脸",
+    "question": "对 r 用欧拉–拉格朗日方程，λ 会以什么形式出现？",
+    "given": ["L=½m(ṙ²+r²θ̇²)+mgr cosθ+λ(r−l)", "∂f/∂r=1", "m、g 为常数"],
+    "unknown": ["r 方向的运动方程"],
+    "tex": "m\\ddot r-mr\\dot\\theta^2-mg\\cos\\theta=\\lambda.",
+    "symbols": [
+      { "sym": "\\ddot r", "read": "r 双点", "meaning": "径向加速度", "unit": "m/s^2" },
+      { "sym": "\\lambda", "read": "lambda", "meaning": "绳长约束的乘子", "unit": "N" },
+      { "sym": "\\dot\\theta", "read": "theta 点", "meaning": "角速度", "unit": "rad/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\partial L}{\\partial\\dot r}=m\\dot r", "basis": "定义", "note": "只有动能项含 ṙ，求偏导后系数 ½ 消掉。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot r}=m\\ddot r", "basis": "微积分基本定理", "note": "对时间求导，m 是常数。" },
+      { "no": "S3", "tex": "\\frac{\\partial L}{\\partial r}=mr\\dot\\theta^2+mg\\cos\\theta+\\lambda", "basis": "定义", "note": "三项各贡献一份：动能里的 r² 给 2mrθ̇² 再乘 ½，势能给 mg cosθ，约束项给 λ。" },
+      { "no": "S4", "tex": "m\\ddot r-(mr\\dot\\theta^2+mg\\cos\\theta+\\lambda)=0", "basis": "物理定律（欧拉–拉格朗日方程）", "note": "把 S2 与 S3 放进方程，得到页面括号前的原始形状。" },
+      { "no": "S5", "tex": "m\\ddot r-mr\\dot\\theta^2-mg\\cos\\theta=\\lambda", "basis": "代数变形", "note": "把括号里的三项移到左边，λ 单独留在右边；它就是径向的广义约束力。" },
+      { "no": "S6", "tex": "\\lambda=m(\\ddot r-r\\dot\\theta^2)-mg\\cos\\theta", "basis": "代数变形", "note": "反解出乘子，便于代入约束后直接读出张力，这是后面算例要用的中间结果。" }
+    ],
+    "result": "m\\ddot r-mr\\dot\\theta^2-mg\\cos\\theta=\\lambda",
+    "dimension": {
+      "check": "每一项都是力",
+      "expr": "kg*m/s^2 == N",
+      "note": "m r̈ 是 kg·m/s²；mrθ̇² 是 kg·m·(1/s²)；mg cosθ 是 N；右边的 λ 在 f=r−l 下也是 N。"
+    },
+    "reading": "径向方程第一次把 λ 明明白白写在等号右边。只要代入 r=l，这条方程就变成“张力等于多少”的代数式，不需要再去解微分方程。",
+    "pitfalls": [
+      { "wrong": "把 mrθ̇² 的符号写成正。", "why": "它是向心项，在方程里与 r̈ 反向；符号写反会让张力算大一倍。" },
+      { "wrong": "认为 λ 就是 m r̈。", "why": "λ 还包含向心项与重力径向分量；只有在 r 固定、θ̇=0、θ=90° 这种特殊情形下才只剩一部分。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "极坐标下的径向欧拉–拉格朗日方程是标准结果。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、l=0.50 m、θ=30°、θ̇=2.0 rad/s，且 r 固定（r̈=0），算 λ",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位形上求乘子。",
+      "inputs": { "m": 0.2, "l": 0.5, "g": 9.8, "theta_deg": 30, "omega": 2 },
+      "calc": [
+        { "no": "C1", "expr": "-0.2*0.5*2**2", "sig_figs": 1, "unit": "N", "note": "−mrθ̇²" },
+        { "no": "C2", "expr": "-0.2*9.8*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "N", "note": "−mg cosθ" },
+        { "no": "C3", "expr": "-0.2*0.5*2**2-0.2*9.8*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "N", "note": "λ=0−mrθ̇²−mg cosθ" }
+      ],
+      "sig_figs": 4,
+      "reading": "两项分别是 −0.400 N 与 −1.697 N，相加得 λ≈−2.097 N；负号说明乘子指向 r 减小的方向，即绳把球往回拉。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-10",
+    "title": "角向方程：乘子没有进来",
+    "question": "对 θ 用欧拉–拉格朗日方程，为什么方程里看不到 λ？",
+    "given": ["L=½m(ṙ²+r²θ̇²)+mgr cosθ+λ(r−l)", "约束 f=r−l 不含 θ", "r 现在是变量"],
+    "unknown": ["θ 方向的运动方程"],
+    "tex": "mr^2\\ddot\\theta+2mr\\dot r\\dot\\theta+mgr\\sin\\theta=0.",
+    "symbols": [
+      { "sym": "\\ddot\\theta", "read": "theta 双点", "meaning": "角加速度", "unit": "1/s^2" },
+      { "sym": "\\dot r", "read": "r 点", "meaning": "径向速度", "unit": "m/s" },
+      { "sym": "r", "read": "r", "meaning": "到悬点的距离", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\partial L}{\\partial\\dot\\theta}=mr^2\\dot\\theta", "basis": "定义", "note": "只有动能项含 θ̇，系数 ½ 乘 2 得 1。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}(mr^2\\dot\\theta)=mr^2\\ddot\\theta+2mr\\dot r\\dot\\theta", "basis": "微积分基本定理", "note": "r 也是时间的函数，乘积求导要分两项，这是与固定 r 情形的关键差别。" },
+      { "no": "S3", "tex": "\\frac{\\partial L}{\\partial\\theta}=-mgr\\sin\\theta", "basis": "定义", "note": "约束项 λ(r−l) 不含 θ，偏导为零；只剩势能项的贡献。" },
+      { "no": "S4", "tex": "mr^2\\ddot\\theta+2mr\\dot r\\dot\\theta+mgr\\sin\\theta=0", "basis": "物理定律（欧拉–拉格朗日方程）", "note": "把 S2 与 S3 代入并移项，右端为零，说明 θ 方向没有约束力。" },
+      { "no": "S5", "tex": "r=l,\\ \\dot r=0:\\quad ml^2\\ddot\\theta+mgl\\sin\\theta=0", "basis": "题设条件", "note": "代入约束后回到固定摆长的方程，作为核对；这一步说明加项没有改变角向动力学。" }
+    ],
+    "result": "mr^2\\ddot\\theta+2mr\\dot r\\dot\\theta+mgr\\sin\\theta=0",
+    "dimension": {
+      "check": "三项都是力矩",
+      "expr": "kg*m^2/s^2 == N*m",
+      "note": "mr²θ̈ 是 kg·m²/s²；2mrṙθ̇ 同样是 kg·m²/s²；mgr sinθ 是 N·m。"
+    },
+    "reading": "λ 不出现，是因为 f=r−l 与 θ 无关，梯度在 θ 方向的分量为零。张力垂直于圆周，本来就不该在角向账上留名。",
+    "pitfalls": [
+      { "wrong": "对 mr²θ̇ 求导时把 r 当成常数，只写 mr²θ̈。", "why": "r 是变量，乘积求导会多出 2mrṙθ̇；漏掉它会让角动量不再守恒的正确形式被破坏。" },
+      { "wrong": "认为 θ 方程里没有 λ 就说明 λ 可以随便取。", "why": "λ 由径向方程与约束共同定出；角向方程不出现 λ，不等于 λ 自由。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "极坐标角向方程是标准结果，本卡强调 r 为变量时的乘积求导。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、l=0.50 m、θ=30°、ṙ=0，代入约束后的角向方程各项",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位形上核对三项之和。",
+      "inputs": { "m": 0.2, "l": 0.5, "g": 9.8, "theta_deg": 30, "theta_ddot": -9.8 },
+      "calc": [
+        { "no": "C1", "expr": "0.2*0.5**2*(-9.8)", "sig_figs": 2, "unit": "N*m", "note": "ml²θ̈" },
+        { "no": "C2", "expr": "2*0.2*0.5*0*2", "sig_figs": 1, "unit": "N*m", "note": "2mrṙθ̇，此刻 ṙ=0" },
+        { "no": "C3", "expr": "0.2*9.8*0.5*Math.sin(30*Math.PI/180)", "sig_figs": 2, "unit": "N*m", "note": "mgl sinθ" },
+        { "no": "C4", "expr": "0.2*0.5**2*(-9.8)+2*0.2*0.5*0*2+0.2*9.8*0.5*Math.sin(30*Math.PI/180)", "sig_figs": 1, "unit": "N*m", "note": "三项之和" }
+      ],
+      "sig_figs": 1,
+      "reading": "三项为 −0.49、0、+0.49，加起来为零，方程成立；中间项为零只是因为此刻 ṙ=0，运动起来后它并不为零。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-11",
+    "title": "把约束代回，乘子变成张力的负值",
+    "question": "令 r=l、ṙ=r̈=0 之后，乘子 λ 等于多少？",
+    "given": ["径向方程 mr̈−mrθ̇²−mg cosθ=λ", "约束 r=l 恒定，故 ṙ=0、r̈=0", "约束取 f=r−l"],
+    "unknown": ["乘子 λ 的表达式"],
+    "tex": "\\lambda=-ml\\dot\\theta^2-mg\\cos\\theta,",
+    "symbols": [
+      { "sym": "\\lambda", "read": "lambda", "meaning": "绳长约束的乘子", "unit": "N" },
+      { "sym": "\\dot\\theta", "read": "theta 点", "meaning": "角速度", "unit": "rad/s" },
+      { "sym": "l", "read": "l", "meaning": "绳长", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "r=l,\\qquad \\dot r=0,\\qquad \\ddot r=0", "basis": "题设条件", "note": "绳长不变，r 被钉在 l 上，它的一阶与二阶时间导数都为零。" },
+      { "no": "S2", "tex": "0-ml\\dot\\theta^2-mg\\cos\\theta=\\lambda", "basis": "代数变形", "note": "把 S1 代入径向方程，r̈ 项与 rθ̇² 中的 r 分别取零与 l。" },
+      { "no": "S3", "tex": "\\lambda=-ml\\dot\\theta^2-mg\\cos\\theta", "basis": "代数变形", "note": "整理即得页面上的式子；两项都是负的，说明 λ 指向 r 减小的方向。" },
+      { "no": "S4", "tex": "T=-\\lambda=ml\\dot\\theta^2+mg\\cos\\theta", "basis": "定义", "note": "f=r−l 的梯度指向绳变长的方向，张力的方向相反，所以张力 T 等于 −λ；这是符号的来处，不是额外假设。" },
+      { "no": "S5", "tex": "\\lambda=-0.400-1.697=-2.097\\ \\mathrm{N}", "basis": "数值代入", "note": "用本节算例的数：mlθ̇²=0.400 N，mg cosθ=1.697 N，相加取负。" }
+    ],
+    "result": "\\lambda=-ml\\dot\\theta^2-mg\\cos\\theta",
+    "dimension": {
+      "check": "两项都是力",
+      "expr": "kg*m/s^2 == N",
+      "note": "mlθ̇² 是 kg·m·(1/s²)，mg cosθ 是 N；f=r−l 下 λ 与它们同为 N。"
+    },
+    "reading": "乘子把两项来源不同的力合在一起：一项是维持圆周运动所需的向心项，一项是重力沿绳的分量。两项何时同号、何时反号，决定了绳子会不会松。",
+    "pitfalls": [
+      { "wrong": "直接把 λ 的正负号当成张力的正负号。", "why": "f=r−l 下 λ=−T，符号正好相反；取 f=l−r 时又反过来，判据必须跟着 f 的定义一起看。" },
+      { "wrong": "把 r̈=0 也用到 θ 方程上。", "why": "r 固定只说明径向加速度为零，角加速度并不为零；θ̈ 仍由重力分量驱动。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "代约束求乘子是标准步骤，本卡补出符号来源。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、l=0.50 m、θ=30°、θ̇=2.0 rad/s，算乘子 λ",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位形上求乘子。",
+      "inputs": { "m": 0.2, "l": 0.5, "g": 9.8, "theta_deg": 30, "omega": 2 },
+      "calc": [
+        { "no": "C1", "expr": "-0.2*0.5*2**2", "sig_figs": 1, "unit": "N", "note": "−mlθ̇²" },
+        { "no": "C2", "expr": "-0.2*9.8*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "N", "note": "−mg cosθ" },
+        { "no": "C3", "expr": "-0.2*0.5*2**2-0.2*9.8*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "N", "note": "λ 的两项之和" }
+      ],
+      "sig_figs": 4,
+      "reading": "λ=−0.400−1.697=−2.097 N；取相反号得张力 T=2.097 N，与后面的牛顿验算一致。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-12",
+    "title": "张力的表达式：向心项加重力径向项",
+    "question": "绳中张力由哪两部分组成？每一部分各是什么物理来源？",
+    "given": ["径向指向悬点为正", "圆周运动向心加速度 lθ̇²", "重力沿绳向外的分量 mg cosθ"],
+    "unknown": ["张力 T 的表达式"],
+    "tex": "T=ml\\dot\\theta^2+mg\\cos\\theta.",
+    "symbols": [
+      { "sym": "T", "read": "T", "meaning": "绳中张力", "unit": "N" },
+      { "sym": "\\theta", "read": "theta", "meaning": "绳与竖直向下的夹角", "unit": "rad" },
+      { "sym": "m", "read": "m", "meaning": "摆球质量", "unit": "kg" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "a_{\\mathrm r}=l\\dot\\theta^2", "basis": "物理定律（圆周运动）", "note": "摆球沿半径 l 的圆周走，向心加速度大小是 v²/l=lθ̇²，方向指向悬点。" },
+      { "no": "S2", "tex": "T-mg\\cos\\theta=ml\\dot\\theta^2", "basis": "物理定律（牛顿第二定律）", "note": "径向取指向悬点为正：张力向内，重力径向分量向外，合力等于质量乘向心加速度。" },
+      { "no": "S3", "tex": "T=ml\\dot\\theta^2+mg\\cos\\theta", "basis": "代数变形", "note": "把重力项移到右边，得到张力的两项结构。" },
+      { "no": "S4", "tex": "T=-\\lambda", "basis": "定义", "note": "取 f=r−l 时乘子与张力的数值相反，这条关系把乘子法与牛顿投影两种算法接上。" },
+      { "no": "S5", "tex": "\\theta=90^\\circ:\\ T=ml\\dot\\theta^2", "basis": "题设条件", "note": "摆到水平位置，重力没有径向分量，张力只剩向心项；这可以作为端点核对。" }
+    ],
+    "result": "T=ml\\dot\\theta^2+mg\\cos\\theta",
+    "dimension": {
+      "check": "两项都是力",
+      "expr": "kg*m/s^2 == N",
+      "note": "mlθ̇² 是 kg·m/s²，mg cosθ 是 N，相加仍是 N。"
+    },
+    "reading": "第一项随速度平方增长，是绳子被“甩出去”的趋势；第二项是重力沿绳的分量。最低点两项同向最大，绳子最容易断；摆到水平以上第二项变负，张力可能小于零。",
+    "pitfalls": [
+      { "wrong": "把张力写成恒定值 mg。", "why": "只有静止悬挂时 T=mg；运动时向心项不可省，最低点可达到 mg(3−2cosθ₀)。" },
+      { "wrong": "把重力径向分量写成 mg sinθ。", "why": "θ 从竖直向下量，绳与重力方向的夹角就是 θ，径向分量是 mg cosθ；sinθ 是切向分量。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "单摆张力公式是标准结果，本卡把牛顿投影与乘子法接起来。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、l=0.50 m、θ=30°、θ̇=2.0 rad/s，算绳张力",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位形上求张力。",
+      "inputs": { "m": 0.2, "l": 0.5, "g": 9.8, "theta_deg": 30, "omega": 2 },
+      "calc": [
+        { "no": "C1", "expr": "0.2*0.5*2**2", "sig_figs": 1, "unit": "N", "note": "向心项 mlθ̇²" },
+        { "no": "C2", "expr": "0.2*9.8*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "N", "note": "重力径向项 mg cosθ" },
+        { "no": "C3", "expr": "0.2*0.5*2**2+0.2*9.8*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "N", "note": "张力 T" }
+      ],
+      "sig_figs": 4,
+      "reading": "向心项 0.400 N，重力项 1.697 N，张力约 2.097 N，比重力 1.96 N 大一点。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-13",
+    "title": "算例第一步：向心项的具体数值",
+    "question": "把质量、绳长、角速度代进 mlθ̇²，得到多少牛顿？",
+    "given": ["m=0.20 kg", "l=0.50 m", "θ̇=2.0 rad/s"],
+    "unknown": ["向心项的数值"],
+    "tex": "ml\\dot\\theta^2=0.20\\times0.50\\times4.0=0.400\\ \\mathrm{N},",
+    "symbols": [
+      { "sym": "m", "read": "m", "meaning": "摆球质量", "unit": "kg" },
+      { "sym": "l", "read": "l", "meaning": "绳长", "unit": "m" },
+      { "sym": "\\dot\\theta", "read": "theta 点", "meaning": "角速度", "unit": "rad/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\dot\\theta^2=(2.0)^2=4.0\\ \\mathrm{s^{-2}}", "basis": "数值代入", "note": "先把角速度平方算出来，避免在长式子里出错。" },
+      { "no": "S2", "tex": "ml=0.20\\times0.50=0.100\\ \\mathrm{kg\\cdot m}", "basis": "数值代入", "note": "质量乘绳长，单位是 kg·m；这个乘积在转动问题里反复出现。" },
+      { "no": "S3", "tex": "ml\\dot\\theta^2=0.100\\times4.0=0.400\\ \\mathrm{N}", "basis": "数值代入", "note": "两个中间结果相乘；kg·m 乘 s⁻² 正好是 N。" },
+      { "no": "S4", "tex": "[ml\\dot\\theta^2]=\\mathrm{kg\\cdot m\\cdot s^{-2}}=\\mathrm N", "basis": "量纲检查", "note": "结果单位是牛顿，与张力同量纲，说明这个乘积确实是一项力。" }
+    ],
+    "result": "ml\\dot\\theta^2=0.400\\ \\mathrm{N}",
+    "dimension": {
+      "check": "乘积是力",
+      "expr": "kg*m/s^2 == N",
+      "note": "m 是 kg，l 是 m，θ̇² 是 1/s²，三者相乘为 kg·m/s²。"
+    },
+    "reading": "0.400 N 只占张力的一小部分；在这个例子里重力径向项更大。速度再大一些，这一项会按平方迅速追上。",
+    "pitfalls": [
+      { "wrong": "把 θ̇=2.0 直接乘进去而不平方。", "why": "公式里是 θ̇²，漏掉平方会让结果变成 0.200 N，少一半。" },
+      { "wrong": "把 ml 的单位当成 kg/m。", "why": "l 是长度，单位 m，与质量相乘是 kg·m；写成 kg/m 会让量纲检查失败。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "按课页算例数值逐步复算。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、l=0.50 m、θ̇=2.0 rad/s，分步算向心项",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做一次确定的数值乘法。",
+      "inputs": { "m": 0.2, "l": 0.5, "omega": 2 },
+      "calc": [
+        { "no": "C1", "expr": "2**2", "sig_figs": 2, "unit": "1/s^2", "note": "θ̇²" },
+        { "no": "C2", "expr": "0.2*0.5", "sig_figs": 2, "unit": "kg*m", "note": "ml" },
+        { "no": "C3", "expr": "0.2*0.5*2**2", "sig_figs": 3, "unit": "N", "note": "向心项" }
+      ],
+      "sig_figs": 3,
+      "reading": "θ̇²=4.0 s⁻²，ml=0.100 kg·m，相乘得 0.400 N，与课页数值一致。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-14",
+    "title": "算例第二步：重力沿绳的分量",
+    "question": "mg cosθ 在这个位形下等于多少牛顿？",
+    "given": ["m=0.20 kg，g=9.8 m/s²", "θ=30°，cos30°≈0.8660"],
+    "unknown": ["重力径向分量的数值"],
+    "tex": "mg\\cos\\theta=0.20\\times9.8\\times0.8660=1.697\\ \\mathrm{N}.",
+    "symbols": [
+      { "sym": "m", "read": "m", "meaning": "摆球质量", "unit": "kg" },
+      { "sym": "\\theta", "read": "theta", "meaning": "绳与竖直向下的夹角", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\cos30^\\circ=0.8660", "basis": "三角恒等式", "note": "30° 的余弦是 √3/2，取四位小数 0.8660。" },
+      { "no": "S2", "tex": "mg=0.20\\times9.8=1.96\\ \\mathrm{N}", "basis": "数值代入", "note": "先算整个重力，它是一个常用的参照量。" },
+      { "no": "S3", "tex": "mg\\cos\\theta=1.96\\times0.8660=1.697\\ \\mathrm{N}", "basis": "数值代入", "note": "把重力乘上余弦；四位有效数字保留到 1.697。" },
+      { "no": "S4", "tex": "[mg\\cos\\theta]=\\mathrm N", "basis": "量纲检查", "note": "mg 是力，cosθ 无量纲，乘积仍是力。" }
+    ],
+    "result": "mg\\cos\\theta=1.697\\ \\mathrm{N}",
+    "dimension": {
+      "check": "力乘纯数仍是力",
+      "expr": "kg*m/s^2 == N",
+      "note": "m 是 kg、g 是 m/s²，mg 为 N；cosθ 无量纲。"
+    },
+    "reading": "这一项比重力小一点，因为 θ=30° 时绳并不竖直。θ=0 时它等于 mg，θ=90° 时它降为零。",
+    "pitfalls": [
+      { "wrong": "用 sin30° 代替 cos30°。", "why": "θ 从竖直方向量，重力沿绳的分量是 cosθ；用 sin 得到 0.98 N，正好是切向分量。" },
+      { "wrong": "把 cos30° 取成 0.5。", "why": "0.5 是 sin30°；cos30°≈0.866，两者在 30° 处相差很大。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "按课页算例数值逐步复算。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、g=9.8 m/s²、θ=30°，分步算重力径向分量",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做一次确定的数值乘法。",
+      "inputs": { "m": 0.2, "g": 9.8, "theta_deg": 30 },
+      "calc": [
+        { "no": "C1", "expr": "Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "cos30°" },
+        { "no": "C2", "expr": "0.2*9.8", "sig_figs": 3, "unit": "N", "note": "mg" },
+        { "no": "C3", "expr": "0.2*9.8*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "N", "note": "mg cosθ" }
+      ],
+      "sig_figs": 4,
+      "reading": "mg=1.96 N，cos30°=0.866，相乘得 1.697 N；这是张力里较大的那一项。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-15",
+    "title": "算例第三步：两项相加得张力",
+    "question": "0.400 N 与 1.697 N 相加，张力是多少？该保留几位？",
+    "given": ["向心项 0.400 N", "重力径向项 1.697 N"],
+    "unknown": ["张力 T 的数值"],
+    "tex": "T=0.400+1.697=2.097\\ \\mathrm{N}\\approx2.10\\ \\mathrm{N}.",
+    "symbols": [
+      { "sym": "T", "read": "T", "meaning": "绳中张力", "unit": "N" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "T=0.400+1.697", "basis": "数值代入", "note": "两项同向，直接相加；它们都沿绳指向悬点。" },
+      { "no": "S2", "tex": "T=2.097\\ \\mathrm{N}", "basis": "数值代入", "note": "精确到毫牛的结果是 2.097 N。" },
+      { "no": "S3", "tex": "T\\approx2.10\\ \\mathrm{N}", "basis": "数值代入", "note": "按三位有效数字取舍；保留 2.097 N 也可以，但末位已经不可靠。" },
+      { "no": "S4", "tex": "T(\\theta=\\theta_0,\\ \\dot\\theta=0)=mg\\cos\\theta_0", "basis": "题设条件", "note": "端点核对：静止在 θ₀ 时向心项为零，张力退回重力径向分量。" }
+    ],
+    "result": "T=0.400+1.697=2.097\\ \\mathrm{N}",
+    "dimension": {
+      "check": "两项都是力，相加仍是力",
+      "expr": "kg*m/s^2 == N",
+      "note": "0.400 与 1.697 都已经是牛顿，和也按牛顿记。"
+    },
+    "reading": "两项相加就是全部张力，没有第三种来源。乘子法给出的这个数，稍后会用牛顿定律与 λ 的符号各验一次，三条路必须落在同一个值上。",
+    "pitfalls": [
+      { "wrong": "把两项相减。", "why": "向心项与重力径向项在 θ<90° 时都指向悬点一侧，应当相加；相减会得到 1.297 N，与径向力平衡不符。" },
+      { "wrong": "把 2.097 N 写成 2.0970 N 并声称五位有效。", "why": "输入 0.20、0.50、2.0 都只有两到三位有效数字，结果不可能有五位的精度。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "按课页算例数值相加并说明取舍。" },
+    "example": {
+      "scenario": "把 0.400 N 与 1.697 N 相加，并给出三位有效数字的写法",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做一次确定的加法。",
+      "inputs": { "T1": 0.4, "T2": 1.697 },
+      "calc": [
+        { "no": "C1", "expr": "0.4+1.697", "sig_figs": 4, "unit": "N", "note": "四项有效数字的和" },
+        { "no": "C2", "expr": "Math.round((0.4+1.697)*100)/100", "sig_figs": 3, "unit": "N", "note": "按三位有效数字取舍" }
+      ],
+      "expected_no": "C1",
+      "sig_figs": 4,
+      "reading": "精确和是 2.097 N，三位有效数字写作 2.10 N；两个写法都不影响后面与 mg=1.96 N 的比较。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-16",
+    "title": "算例第四步：张力与重力之比",
+    "question": "张力比重力大多少？这个比值说明了什么？",
+    "given": ["T=2.097 N", "mg=0.20×9.8=1.96 N"],
+    "unknown": ["比值 T/(mg)"],
+    "tex": "\\frac{T}{mg}=\\frac{2.097}{1.96}=1.070,",
+    "symbols": [
+      { "sym": "T", "read": "T", "meaning": "绳中张力", "unit": "N" },
+      { "sym": "mg", "read": "m g", "meaning": "摆球重力", "unit": "N" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "mg=0.20\\times9.8=1.96\\ \\mathrm{N}", "basis": "数值代入", "note": "先算出比较的基准，即摆球静止时绳承受的力。" },
+      { "no": "S2", "tex": "\\frac{T}{mg}=\\frac{2.097}{1.96}", "basis": "定义", "note": "两个同单位的力相除，得到一个纯数，与单位选择无关。" },
+      { "no": "S3", "tex": "\\frac{T}{mg}=1.070", "basis": "数值代入", "note": "四位有效数字的结果是 1.070。" },
+      { "no": "S4", "tex": "\\frac{T-mg}{mg}=0.070=7.0\\%", "basis": "代数变形", "note": "把比值减一，得到相对超出量：张力比重力大约多百分之七。" }
+    ],
+    "result": "\\frac{T}{mg}=1.070",
+    "dimension": {
+      "check": "两个力之比是纯数",
+      "expr": "1 == 1",
+      "note": "分子分母同为 N，约掉后无量纲。"
+    },
+    "reading": "比值大于一，说明摆球在运动，绳子除了托住重力还要提供向心加速度。比值只比一大百分之七，是因为这个例子的角速度还不算大。",
+    "pitfalls": [
+      { "wrong": "把比值写成 1.07 kg。", "why": "两个力相除是纯数，没有单位；带上 kg 说明把力与质量混为一谈。" },
+      { "wrong": "认为张力永远大于重力。", "why": "θ 超过 90° 后重力径向分量变成负的，张力可能小于 mg，甚至变成负值（绳松）。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "按课页算例做比值并解释。" },
+    "example": {
+      "scenario": "取 T=2.097 N、mg=1.96 N，算比值与超出百分比",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做一次确定的除法。",
+      "inputs": { "T": 2.097, "mg": 1.96 },
+      "calc": [
+        { "no": "C1", "expr": "0.2*9.8", "sig_figs": 3, "unit": "N", "note": "mg" },
+        { "no": "C2", "expr": "2.097/(0.2*9.8)", "sig_figs": 4, "unit": "无量纲", "note": "T/mg" },
+        { "no": "C3", "expr": "(2.097/(0.2*9.8)-1)*100", "sig_figs": 2, "unit": "%", "note": "相对超出百分比" }
+      ],
+      "expected_no": "C2",
+      "sig_figs": 4,
+      "reading": "mg=1.96 N，T/mg=1.070，超出约 7.0%；张力确实比重力大，但幅度不大。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-17",
+    "title": "算例第五步：用乘子核对符号",
+    "question": "取 f=r−l 时，乘子 λ 的数值是多少？它与张力的符号为什么相反？",
+    "given": ["f=r−l，∂f/∂r=+1", "r=l、r̈=0", "T=2.097 N"],
+    "unknown": ["乘子 λ 的数值"],
+    "tex": "\\lambda=-ml\\dot\\theta^2-mg\\cos\\theta=-0.400-1.697=-2.097\\ \\mathrm{N}.",
+    "symbols": [
+      { "sym": "\\lambda", "read": "lambda", "meaning": "f=r−l 下的乘子", "unit": "N" },
+      { "sym": "f", "read": "f", "meaning": "约束函数 r−l", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\partial f}{\\partial r}=1", "basis": "定义", "note": "f=r−l 对 r 的偏导是 1，梯度指向 r 增大的方向，也就是绳变长的方向。" },
+      { "no": "S2", "tex": "Q_r^{\\mathrm c}=\\lambda", "basis": "定义", "note": "广义约束力就是 λ 乘 1；它沿 r 增大的方向为正。" },
+      { "no": "S3", "tex": "T=-\\lambda", "basis": "物理定律（牛顿第三定律）", "note": "张力把摆球拉向悬点，即 r 减小的方向，与 f 的梯度相反，所以数值上 T=−λ。" },
+      { "no": "S4", "tex": "\\lambda=-0.400-1.697=-2.097\\ \\mathrm{N}", "basis": "数值代入", "note": "把本节算例的两项代入并取负号。" },
+      { "no": "S5", "tex": "T=-\\lambda=2.097\\ \\mathrm{N}", "basis": "代数变形", "note": "取相反号回到张力，与相加那一步的结果一致。" }
+    ],
+    "result": "\\lambda=-2.097\\ \\mathrm{N}",
+    "dimension": {
+      "check": "f 取长度时乘子是力",
+      "expr": "kg*m/s^2 == N",
+      "note": "∂f/∂r 无量纲，λ 与 Q_r 同为 N；换成 f=x²+y²−l² 时单位会变成 N/m。"
+    },
+    "reading": "λ 的负号不是算错，而是记账方向：梯度朝“绳变长”，张力朝“绳变短”。物理力始终是 λ∇f，方向由梯度与 λ 的符号共同决定。",
+    "pitfalls": [
+      { "wrong": "看到 λ=−2.097 N 就说绳子在推摆球。", "why": "负号只表示乘子沿梯度的反方向；物理上张力仍是把球拉向悬点，大小 2.097 N。" },
+      { "wrong": "换成 f=x²+y²−l² 后仍写 λ=−2.097 N。", "why": "那种写法下 λ 的单位是 N/m；数值虽然也是 −2.097（因为 2l=1.00 m），单位不能写成 N。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "按课页算例核对乘子符号。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、l=0.50 m、θ=30°、θ̇=2.0 rad/s，算 f=r−l 下的 λ，并换算平方约束下的乘子",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位形上算乘子。",
+      "inputs": { "m": 0.2, "l": 0.5, "g": 9.8, "theta_deg": 30, "omega": 2 },
+      "calc": [
+        { "no": "C1", "expr": "-0.2*0.5*2**2", "sig_figs": 1, "unit": "N", "note": "−mlθ̇²" },
+        { "no": "C2", "expr": "-0.2*9.8*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "N", "note": "−mg cosθ" },
+        { "no": "C3", "expr": "-0.2*0.5*2**2-0.2*9.8*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "N", "note": "λ（f=r−l）" },
+        { "no": "C4", "expr": "(-0.2*0.5*2**2-0.2*9.8*Math.cos(30*Math.PI/180))/(2*0.5)", "sig_figs": 4, "unit": "N/m", "note": "换 f=x²+y²−l² 后的乘子" }
+      ],
+      "expected_no": "C3",
+      "sig_figs": 4,
+      "reading": "λ=−2.097 N；换写法后 λ′=−2.097 N/m。数值碰巧相同，是因为 2l=1.00 m，单位却完全不同。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-18",
+    "title": "算例第六步：换牛顿定律独立验算",
+    "question": "不拉格朗日、只用径向牛顿方程，能否得到同一个张力？",
+    "given": ["径向指圆心为正", "T−mg cosθ=mlθ̇²", "m=0.20 kg、l=0.50 m、θ=30°、θ̇=2.0 rad/s"],
+    "unknown": ["张力 T"],
+    "tex": "T=1.697+0.400=2.097\\ \\mathrm{N}.",
+    "symbols": [
+      { "sym": "T", "read": "T", "meaning": "绳中张力", "unit": "N" },
+      { "sym": "a_{\\mathrm r}", "read": "a r", "meaning": "向心加速度", "unit": "m/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "a_{\\mathrm r}=l\\dot\\theta^2=0.50\\times4.0=2.0\\ \\mathrm{m/s^2}", "basis": "物理定律（圆周运动）", "note": "先算向心加速度；它只由绳长与角速度决定。" },
+      { "no": "S2", "tex": "ma_{\\mathrm r}=0.20\\times2.0=0.400\\ \\mathrm{N}", "basis": "物理定律（牛顿第二定律）", "note": "质量乘向心加速度，正是径向所需的合力。" },
+      { "no": "S3", "tex": "mg\\cos\\theta=1.697\\ \\mathrm{N}", "basis": "数值代入", "note": "重力沿绳向外的分量，前面已经算过。" },
+      { "no": "S4", "tex": "T=mg\\cos\\theta+ma_{\\mathrm r}=1.697+0.400", "basis": "代数变形", "note": "径向合力由张力与重力分量合成，移项解出张力。" },
+      { "no": "S5", "tex": "T=2.097\\ \\mathrm{N}", "basis": "数值代入", "note": "结果与乘子法给出的 2.097 N 相同，两条独立路径互证。" }
+    ],
+    "result": "T=2.097\\ \\mathrm{N}",
+    "dimension": {
+      "check": "三项都是力",
+      "expr": "kg*m/s^2 == N",
+      "note": "mg cosθ 是 N，ma_r 是 kg·m/s²=N，相加仍是 N。"
+    },
+    "reading": "乘子法与牛顿投影在这里给出同一个数，说明加约束项没有改变动力学，只是把张力从“另算”变成“顺带解出”。这也是检查符号是否写反的好办法。",
+    "pitfalls": [
+      { "wrong": "把径向方程写成 T+mg cosθ=mlθ̇²。", "why": "重力径向分量指向绳外，与张力反向，应取减号；写成加号会把张力算成 1.297 N。" },
+      { "wrong": "把向心加速度写成 lθ̇。", "why": "向心加速度是 lθ̇²，量纲 m/s²；lθ̇ 的量纲是 m/s，是速度。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "牛顿径向验算是标准做法，本卡按算例数值复算。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、l=0.50 m、θ=30°、θ̇=2.0 rad/s，用径向牛顿方程算张力",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位形上求张力。",
+      "inputs": { "m": 0.2, "l": 0.5, "theta_deg": 30, "omega": 2 },
+      "calc": [
+        { "no": "C1", "expr": "0.2*0.5*2**2", "sig_figs": 1, "unit": "N", "note": "ma_r=mlθ̇²" },
+        { "no": "C2", "expr": "0.2*9.8*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "N", "note": "mg cosθ" },
+        { "no": "C3", "expr": "0.2*9.8*Math.cos(30*Math.PI/180)+0.2*0.5*2**2", "sig_figs": 4, "unit": "N", "note": "T=mg cosθ+ma_r" }
+      ],
+      "sig_figs": 4,
+      "reading": "ma_r=0.400 N，重力分量 1.697 N，相加得 2.097 N；与乘子法、相加那一步三方一致。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-19",
+    "title": "双摆的两条刚性约束",
+    "question": "两根杆都不可伸长时，四个坐标要受几条方程限制？",
+    "given": ["两个质点的位置 r₁、r₂，共 4 个坐标", "杆长 l₁、l₂", "杆的端点分别在悬点与前一质点上"],
+    "unknown": ["两条约束方程的写法", "剩下的自由度"],
+    "tex": "f_1=|\\mathbf r_1|^2-l_1^2=0,\\qquad f_2=|\\mathbf r_2-\\mathbf r_1|^2-l_2^2=0.",
+    "symbols": [
+      { "sym": "\\mathbf r_1", "read": "r 一", "meaning": "第一个质点的位置矢量", "unit": "m" },
+      { "sym": "\\mathbf r_2", "read": "r 二", "meaning": "第二个质点的位置矢量", "unit": "m" },
+      { "sym": "l_1", "read": "l 一", "meaning": "第一根杆的长度", "unit": "m" },
+      { "sym": "l_2", "read": "l 二", "meaning": "第二根杆的长度", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathbf r_1=(x_1,y_1),\\qquad \\mathbf r_2=(x_2,y_2)", "basis": "定义", "note": "两个质点各有两个坐标，一共 4 个；先把它们逐个写清楚。" },
+      { "no": "S2", "tex": "f_1=x_1^2+y_1^2-l_1^2=0", "basis": "题设条件", "note": "第一根杆一端在原点，另一端在 r₁，长度固定为 l₁，这是第一个约束。" },
+      { "no": "S3", "tex": "f_2=(x_2-x_1)^2+(y_2-y_1)^2-l_2^2=0", "basis": "题设条件", "note": "第二根杆两端分别在 r₁ 与 r₂，长度固定为 l₂，这是第二个约束。" },
+      { "no": "S4", "tex": "\\nabla_1 f_1=2\\mathbf r_1,\\quad \\nabla_1 f_2=-2(\\mathbf r_2-\\mathbf r_1),\\quad \\nabla_2 f_2=2(\\mathbf r_2-\\mathbf r_1)", "basis": "定义", "note": "分别对 r₁ 与 r₂ 求梯度；第二个约束同时对两个质点都有梯度，这是双摆的特点。" },
+      { "no": "S5", "tex": "4-2=2\\ \\text{个自由度}", "basis": "题设条件", "note": "四个坐标减两条独立约束，剩两个自由度，正好是两个摆角；约束的梯度在约束面上不为零，乘子有定义。" }
+    ],
+    "result": "f_1=|\\mathbf r_1|^2-l_1^2=0,\\qquad f_2=|\\mathbf r_2-\\mathbf r_1|^2-l_2^2=0",
+    "dimension": {
+      "check": "各项都是长度的平方",
+      "expr": "m^2 == m^2",
+      "note": "|r₁|²、|r₂−r₁|²、l₁²、l₂² 都是 m²。"
+    },
+    "reading": "两条约束配两个乘子，方程数从 4 条变成 6 条，未知量也从 4 个变成 6 个。保留下来的两个乘子，正好对应两根杆各自的拉力。",
+    "pitfalls": [
+      { "wrong": "把第二根杆的约束写成 |r₂|²−l₂²=0。", "why": "第二根杆不是从悬点量起；写成 |r₂| 等于让第二个球到悬点距离固定，那是另一种机构。" },
+      { "wrong": "认为 4 个坐标减 2 条约束就是 4 个自由度。", "why": "每条独立约束削掉一维，两条削掉两维，剩下 2 个；减法的方向不能弄反。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "双摆约束的写法是标准内容，本卡补出梯度与计数。" },
+    "example": {
+      "scenario": "取 l₁=0.50 m、l₂=0.40 m，r₁=(0.30,0.40) m、r₂=(0.70,0.40) m，核对两条约束",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位形上核对约束。",
+      "inputs": { "l1": 0.5, "l2": 0.4, "x1": 0.3, "y1": 0.4, "x2": 0.7, "y2": 0.4 },
+      "calc": [
+        { "no": "C1", "expr": "0.3**2+0.4**2", "sig_figs": 1, "unit": "m^2", "note": "|r₁|²" },
+        { "no": "C2", "expr": "0.5**2", "sig_figs": 1, "unit": "m^2", "note": "l₁²" },
+        { "no": "C3", "expr": "(0.7-0.3)**2+(0.4-0.4)**2", "sig_figs": 1, "unit": "m^2", "note": "|r₂−r₁|²" },
+        { "no": "C4", "expr": "0.4**2", "sig_figs": 1, "unit": "m^2", "note": "l₂²" }
+      ],
+      "sig_figs": 2,
+      "reading": "0.09+0.16=0.25=l₁²，0.16+0=0.16=l₂²，两条约束都满足；这个位形下第一根杆斜放、第二根杆水平。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-20",
+    "title": "第一个质点的方程：两根杆都拉它",
+    "question": "第一个质点同时受重力和两根杆的力，方程右边的各项从哪里来？",
+    "given": ["f₁=|r₁|²−l₁²，f₂=|r₂−r₁|²−l₂²", "重力沿 −ŷ 方向", "两个乘子 λ₁、λ₂"],
+    "unknown": ["m₁r̈₁ 的方程"],
+    "tex": "m_1\\ddot{\\mathbf r}_1=-m_1g\\hat y+2\\lambda_1\\mathbf r_1-2\\lambda_2(\\mathbf r_2-\\mathbf r_1),",
+    "symbols": [
+      { "sym": "m_1", "read": "m 一", "meaning": "第一个质点质量", "unit": "kg" },
+      { "sym": "\\lambda_1", "read": "lambda 一", "meaning": "第一根杆的乘子", "unit": "N/m" },
+      { "sym": "\\lambda_2", "read": "lambda 二", "meaning": "第二根杆的乘子", "unit": "N/m" },
+      { "sym": "\\hat y", "read": "y 帽", "meaning": "竖直向上的单位矢量", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "L=\\frac12m_1\\dot{\\mathbf r}_1^2+\\frac12m_2\\dot{\\mathbf r}_2^2-m_1gy_1-m_2gy_2+\\lambda_1f_1+\\lambda_2f_2", "basis": "定义", "note": "两个质点的动能、重力势能，再加两条约束项；y₁、y₂ 是竖直坐标。" },
+      { "no": "S2", "tex": "\\frac{\\partial f_1}{\\partial\\mathbf r_1}=2\\mathbf r_1", "basis": "定义", "note": "第一个约束只含 r₁，梯度就是 2r₁。" },
+      { "no": "S3", "tex": "\\frac{\\partial f_2}{\\partial\\mathbf r_1}=-2(\\mathbf r_2-\\mathbf r_1)", "basis": "定义", "note": "第二个约束对 r₁ 求梯度，链式法则带出负号；这一项与作用在 m₂ 上的力方向相反。" },
+      { "no": "S4", "tex": "-\\frac{\\partial V}{\\partial\\mathbf r_1}=-m_1g\\hat y", "basis": "物理定律（重力）", "note": "势能对坐标的负梯度是力，重力竖直向下。" },
+      { "no": "S5", "tex": "m_1\\ddot{\\mathbf r}_1=-m_1g\\hat y+2\\lambda_1\\mathbf r_1-2\\lambda_2(\\mathbf r_2-\\mathbf r_1)", "basis": "物理定律（欧拉–拉格朗日方程）", "note": "把 S2、S3、S4 的贡献合成，左边是 m₁r̈₁，右边是重力加两根杆的约束力。" }
+    ],
+    "result": "m_1\\ddot{\\mathbf r}_1=-m_1g\\hat y+2\\lambda_1\\mathbf r_1-2\\lambda_2(\\mathbf r_2-\\mathbf r_1)",
+    "dimension": {
+      "check": "每一项都是力",
+      "expr": "kg*m/s^2 == N",
+      "note": "f 取长度平方时 λ 的单位是 N/m，乘上 2r（单位 m）得 N；重力项也是 N。"
+    },
+    "reading": "第一个质点被两根杆同时拉扯：λ₁ 的项沿 r₁ 方向，λ₂ 的项沿 r₂−r₁ 的反方向。两个乘子各管一根杆，互不混淆。",
+    "pitfalls": [
+      { "wrong": "把第二根杆对 m₁ 的力写成 +2λ₂(r₂−r₁)。", "why": "杆对两端的力方向相反；对 m₁ 的力指向 r₁，所以是负号，这也保证两力之和为零。" },
+      { "wrong": "认为 λ 的单位是 N。", "why": "约束写成 |r|²−l² 时梯度带长度，λ 的单位是 N/m；力是 λ 乘梯度，才是 N。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "双摆第一类拉格朗日方程是标准结果，本卡逐项给出梯度来源。" },
+    "example": {
+      "scenario": "双摆竖直悬挂并在该瞬时静止：m₁=0.30 kg、m₂=0.20 kg、l₁=0.50 m、l₂=0.40 m，求 λ₁",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位形上做力平衡。",
+      "inputs": { "m1": 0.3, "m2": 0.2, "l1": 0.5, "l2": 0.4, "g": 9.8, "lambda2": -2.45 },
+      "calc": [
+        { "no": "C1", "expr": "0.3*9.8", "sig_figs": 2, "unit": "N", "note": "m₁ 的重力" },
+        { "no": "C2", "expr": "2*2.45*0.4", "sig_figs": 2, "unit": "N", "note": "第二根杆对 m₁ 的力，等于 m₂ 的重力" },
+        { "no": "C3", "expr": "0.3*9.8+2*2.45*0.4", "sig_figs": 2, "unit": "N", "note": "第一根杆需要托住的总重" },
+        { "no": "C4", "expr": "-(0.3*9.8+2*2.45*0.4)/(2*0.5)", "sig_figs": 3, "unit": "N/m", "note": "λ₁=−总重/(2l₁)" }
+      ],
+      "sig_figs": 3,
+      "reading": "第一根杆要托住 2.94+1.96=4.90 N，故 λ₁=−4.90 N/m；负号表示 2λ₁r₁ 指向悬点，与 r₁ 方向相反。"
+    }
+  },
+  {
+    "lesson": "L2-11",
+    "eq_id": "eq-3-3-11-21",
+    "title": "第二个质点的方程：只有第二根杆拉它",
+    "question": "第二根杆的力为什么在两个质点的方程里成对出现？",
+    "given": ["f₂=|r₂−r₁|²−l₂²", "重力沿 −ŷ", "乘子 λ₂"],
+    "unknown": ["m₂r̈₂ 的方程"],
+    "tex": "m_2\\ddot{\\mathbf r}_2=-m_2g\\hat y+2\\lambda_2(\\mathbf r_2-\\mathbf r_1).",
+    "symbols": [
+      { "sym": "m_2", "read": "m 二", "meaning": "第二个质点质量", "unit": "kg" },
+      { "sym": "\\lambda_2", "read": "lambda 二", "meaning": "第二根杆的乘子", "unit": "N/m" },
+      { "sym": "\\mathbf r_2-\\mathbf r_1", "read": "r 二减 r 一", "meaning": "从第一质点到第二质点的矢量", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\partial f_2}{\\partial\\mathbf r_2}=2(\\mathbf r_2-\\mathbf r_1)", "basis": "定义", "note": "对 r₂ 求梯度，方向沿第二根杆由 m₁ 指向 m₂。" },
+      { "no": "S2", "tex": "\\frac{\\partial f_1}{\\partial\\mathbf r_2}=0", "basis": "定义", "note": "第一根杆的约束不含 r₂，对第二个质点不直接施力。" },
+      { "no": "S3", "tex": "m_2\\ddot{\\mathbf r}_2=-m_2g\\hat y+2\\lambda_2(\\mathbf r_2-\\mathbf r_1)", "basis": "物理定律（欧拉–拉格朗日方程）", "note": "重力加唯一的约束力项，得到页面上的方程。" },
+      { "no": "S4", "tex": "\\big[2\\lambda_2(\\mathbf r_2-\\mathbf r_1)\\big]_{m_1}=-\\big[2\\lambda_2(\\mathbf r_2-\\mathbf r_1)\\big]_{m_2}", "basis": "物理定律（牛顿第三定律）", "note": "同一个量在前一方程里带负号、在这里带正号，两力等大反向，是杆的内力。" },
+      { "no": "S5", "tex": "\\lambda_2=-\\frac{m_2g}{2l_2}", "basis": "题设条件", "note": "竖直悬挂且静止时，两式联立给出乘子；这是对结果的端点核对。" }
+    ],
+    "result": "m_2\\ddot{\\mathbf r}_2=-m_2g\\hat y+2\\lambda_2(\\mathbf r_2-\\mathbf r_1)",
+    "dimension": {
+      "check": "两项都是力",
+      "expr": "kg*m/s^2 == N",
+      "note": "λ₂ 在平方约束下取 N/m，乘 2(r₂−r₁) 的长度后是 N；重力项也是 N。"
+    },
+    "reading": "第二根杆只连接两个质点，所以它的力在两条方程里各出现一次、方向相反。把两条方程相加，这对内力正好抵消，剩下的是整体受重力。",
+    "pitfalls": [
+      { "wrong": "认为第二根杆对 m₂ 的力等于 m₂g。", "why": "只有在竖直静止这种特殊位形下才成立；一般位形下杆力还有提供加速度的分量。" },
+      { "wrong": "把两条方程里的 λ₂ 项写成同向。", "why": "同向会让内力凭空给整体加速；两个质点系统的内力之和必须为零。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "双摆第二方程与内力配对是标准内容。" },
+    "example": {
+      "scenario": "同一竖直悬挂位形：m₂=0.20 kg、l₂=0.40 m，求 λ₂ 与杆力",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位形上做力平衡。",
+      "inputs": { "m2": 0.2, "l2": 0.4, "g": 9.8 },
+      "calc": [
+        { "no": "C1", "expr": "0.2*9.8", "sig_figs": 3, "unit": "N", "note": "m₂ 的重力" },
+        { "no": "C2", "expr": "2*0.4", "sig_figs": 1, "unit": "m", "note": "梯度因子 2l₂" },
+        { "no": "C3", "expr": "-0.2*9.8/(2*0.4)", "sig_figs": 3, "unit": "N/m", "note": "λ₂=−m₂g/(2l₂)" },
+        { "no": "C4", "expr": "2*0.2*9.8/(2*0.4)*0.4", "sig_figs": 3, "unit": "N", "note": "杆力大小 |2λ₂l₂|" }
+      ],
+      "sig_figs": 3,
+      "reading": "λ₂=−2.45 N/m，杆力大小 1.96 N，正好等于 m₂g；负号使 2λ₂(r₂−r₁) 指向悬点一侧，把第二个球托住。"
+    }
+  }
+]

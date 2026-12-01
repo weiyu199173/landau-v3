@@ -1,0 +1,419 @@
+[
+  {
+    "lesson": "L1-14",
+    "eq_id": "eq-2-2-14-01",
+    "title": "分部积分：把乘积法则移项",
+    "question": "∫xe^x dx 既查不到表，也没有内层导数，凭什么能算？",
+    "given": ["u、v 都可导", "乘积法则 (uv)'=u'v+uv'", "要求 ∫uv' dx"],
+    "unknown": ["∫uv'dx 的表达式", "换来的是更简单还是更难的积分"],
+    "tex": "\\int uv'\\,\\mathrm dx=uv-\\int u'v\\,\\mathrm dx",
+    "symbols": [
+      { "sym": "u", "read": "优", "meaning": "被求导的那一个因子", "unit": "按具体函数定" },
+      { "sym": "v'", "read": "v 撇", "meaning": "被积分的那一个因子", "unit": "按具体函数定" },
+      { "sym": "uv", "read": "u 乘 v", "meaning": "边界项", "unit": "u 与 v 之积" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "(uv)'=u'v+uv'", "basis": "定义（乘积法则）", "note": "乘积长大分成两份：一份来自 u 变，一份来自 v 变。" },
+      { "no": "S2", "tex": "uv'=(uv)'-u'v", "basis": "代数变形", "note": "把 u'v 移到右边，单独留下 uv'；这是移项，等式两边仍然相等。" },
+      { "no": "S3", "tex": "\\int uv'\\,\\mathrm dx=uv-\\int u'v\\,\\mathrm dx", "basis": "微积分基本定理", "note": "两边同时求不定积分；(uv)' 的积分回到 uv，另一个积分留在右边，于是出现负号。" },
+      { "no": "S4", "tex": "\\int xe^x\\,\\mathrm dx=xe^x-\\int e^x\\,\\mathrm dx=xe^x-e^x+C", "basis": "数值代入", "note": "取 u=x、v'=e^x：u 求导得 1，v' 积分得 e^x，新积分 ∫e^x dx 立即可算。" }
+    ],
+    "result": "\\int uv'\\,\\mathrm dx=uv-\\int u'v\\,\\mathrm dx",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "取 u、v 都无量纲时两边是纯数；带单位时 uv 与 ∫uv'dx 同为 u·v 的量纲。"
+    },
+    "reading": "公式只保证“换一个积分”，不保证换来的一定能算；判断标准是新积分是否更简单。",
+    "pitfalls": [
+      { "wrong": "写成 ∫uv'dx=uv+∫u'v dx。", "why": "乘积法则移项带负号；用加号时求导核对会多出 2e^x 一类的项，立刻对不上。" },
+      { "wrong": "把 uv 当成常数丢掉。", "why": "uv 是边界项，对 x 并不恒定；丢掉它等于把乘积法则里 (uv)' 的贡献整块抹掉。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是分部积分的基本公式，不是竞赛原题。" },
+    "example": {
+      "scenario": "用分部积分计算 ∫xe^x dx，并在 x=2 处核对原函数",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随 x 变化。",
+      "inputs": { "x": 2 },
+      "calc": [
+        { "no": "C1", "expr": "Math.E**2", "sig_figs": 5, "unit": "无量纲", "note": "e²" },
+        { "no": "C2", "expr": "Math.E**2*(2-1)", "sig_figs": 5, "unit": "无量纲", "note": "原函数 e^x(x-1) 在 x=2 处的值" },
+        { "no": "C3", "expr": "2*Math.E**2", "sig_figs": 5, "unit": "无量纲", "note": "求导核对：xe^x 在 x=2 处" }
+      ],
+      "sig_figs": 5,
+      "reading": "原函数值 7.38906；它的导数在被积式处是 14.7781，即 2e²，与 xe^x 一致。"
+    }
+  },
+  {
+    "lesson": "L1-14",
+    "eq_id": "eq-2-2-14-02",
+    "title": "微分写法：∫u dv = uv - ∫v du",
+    "question": "把分部积分写成微分形式，使用时省掉了什么步骤？",
+    "given": ["u、v 可微", "du=u'dx，dv=v'dx", "分部积分已成立"],
+    "unknown": ["微分形式的公式", "它为什么与导数形式等价"],
+    "tex": "\\int u\\,\\mathrm dv=uv-\\int v\\,\\mathrm du",
+    "symbols": [
+      { "sym": "\\mathrm du", "read": "d u", "meaning": "u 的微分 u'dx", "unit": "与 u 相同" },
+      { "sym": "\\mathrm dv", "read": "d v", "meaning": "v 的微分 v'dx", "unit": "与 v 相同" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathrm du=u'\\,\\mathrm dx,\\qquad \\mathrm dv=v'\\,\\mathrm dx", "basis": "定义（微分）", "note": "微分把导数与自变量增量打包成一个记号；积分号内的 dx 由它吸收。" },
+      { "no": "S2", "tex": "\\int uv'\\,\\mathrm dx=\\int u\\,\\mathrm dv", "basis": "代数变形", "note": "把 v'dx 整体替换成 dv，左边的写法就短了一截。" },
+      { "no": "S3", "tex": "\\int u'v\\,\\mathrm dx=\\int v\\,\\mathrm du", "basis": "代数变形", "note": "同理把 u'dx 换成 du；两项替换方向一致，等式仍成立。" },
+      { "no": "S4", "tex": "\\int u\\,\\mathrm dv=uv-\\int v\\,\\mathrm du", "basis": "代数变形", "note": "把 S2、S3 代回导数形式，得到微分形式；选 u 与 dv 时可以只看“谁好求导、谁好积分”。" }
+    ],
+    "result": "\\int u\\,\\mathrm dv=uv-\\int v\\,\\mathrm du",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "两边是同一个积分等式；纯数算例中记作无量纲，带单位时各项同为 u·v 的量纲。"
+    },
+    "reading": "微分形式把“选 u 与选 dv”摆到明面上：u 要越求导越简单，dv 要能积出来且不变复杂。",
+    "pitfalls": [
+      { "wrong": "把 dv 当成 v 的导数。", "why": "dv 是微分，等于 v'dx，比导数多一个 dx；混淆会让积分号里多出或缺少一个 dx。" },
+      { "wrong": "换 u、dv 时不重算 du、v。", "why": "四项必须配套：选定 u 与 dv 之后，du 由 u 求导得到，v 由 dv 积分得到，缺一项公式就用不了。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是分部积分的微分记号写法，不是竞赛原题。" },
+    "example": {
+      "scenario": "用微分形式计算 ∫ln x dx，并在 x=2 处核对",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随 x 变化。",
+      "inputs": { "x": 2 },
+      "calc": [
+        { "no": "C1", "expr": "Math.log(2)", "sig_figs": 6, "unit": "无量纲", "note": "ln 2" },
+        { "no": "C2", "expr": "2*Math.log(2)-2", "sig_figs": 6, "unit": "无量纲", "note": "原函数 x ln x - x 在 x=2 处" },
+        { "no": "C3", "expr": "Math.log(2)+1-1", "sig_figs": 6, "unit": "无量纲", "note": "求导核对：ln x + x·(1/x) - 1 = ln x" }
+      ],
+      "sig_figs": 6,
+      "reading": "原函数在 2 处是 -0.613706；求导核对回到 ln2=0.693147，说明常数项与线性项都配平了。"
+    }
+  },
+  {
+    "lesson": "L1-14",
+    "eq_id": "eq-2-2-14-03",
+    "title": "一个矩形，两种切法",
+    "question": "为什么 ∫u dv 与 ∫v du 相加恰好等于 uv？",
+    "given": ["u、v 为正，随参数同步变化", "矩形面积 uv", "曲线 v=v(u) 把矩形切成两块"],
+    "unknown": ["两块面积之和", "边界项为什么必须出现"],
+    "tex": "\\int u\\,\\mathrm dv+\\int v\\,\\mathrm du=uv",
+    "symbols": [
+      { "sym": "uv", "read": "u 乘 v", "meaning": "整块矩形的面积", "unit": "平方米（m²）" },
+      { "sym": "\\int v\\,\\mathrm du", "read": "v 对 u 的积分", "meaning": "曲线下方那块面积", "unit": "平方米（m²）" },
+      { "sym": "\\int u\\,\\mathrm dv", "read": "u 对 v 的积分", "meaning": "曲线左上方那块面积", "unit": "平方米（m²）" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "S_{\\text{下}}=\\int_0^{u}v(u')\\,\\mathrm du'", "basis": "定义（面积）", "note": "曲线下方那块，竖条高度是 v，宽是 du，累加就是 ∫v du。" },
+      { "no": "S2", "tex": "S_{\\text{上}}=\\int_0^{v}u(v')\\,\\mathrm dv'", "basis": "定义（面积）", "note": "左上方那块改横切：横条长度是 u，高是 dv，累加就是 ∫u dv。" },
+      { "no": "S3", "tex": "S_{\\text{下}}+S_{\\text{上}}=uv", "basis": "代数变形", "note": "两块拼起来正好铺满整个矩形，不重不漏；矩形面积是横边乘纵边。" },
+      { "no": "S4", "tex": "\\int u\\,\\mathrm dv=uv-\\int v\\,\\mathrm du", "basis": "代数变形", "note": "移项即得分部积分；边界项 uv 不是零碎，而是矩形右上角那一整块面积。" }
+    ],
+    "result": "\\int u\\,\\mathrm dv+\\int v\\,\\mathrm du=uv",
+    "dimension": {
+      "check": "[\\mathrm m]\\cdot[\\mathrm m]=\\mathrm m^2",
+      "expr": "m^2 == m*m",
+      "note": "u、v 都取长度，两块积分与矩形面积同为平方米。"
+    },
+    "reading": "两块面积一个算不动就换另一个，代价是把整块矩形减掉；这就是边界项的几何来历。",
+    "pitfalls": [
+      { "wrong": "把 uv 并入积分常数。", "why": "uv 随参数变化，不是常数；把它当常数吞掉，等于让两块面积之和不再守恒。" },
+      { "wrong": "认为两块面积可以随意取一块。", "why": "取哪一块由被积式决定：要给 ∫u dv 定价，就必须知道 ∫v du 或直接算出 uv，二者缺一不可。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是分部积分的面积解释，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 v=u²、u=1.1，分别算两块面积与矩形面积",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随右上角位置 u 变化。",
+      "inputs": { "u": 1.1 },
+      "calc": [
+        { "no": "C1", "expr": "1.1**3/3", "sig_figs": 4, "unit": "m^2", "note": "下块 ∫_0^u v du = u³/3" },
+        { "no": "C2", "expr": "2*1.1**3/3", "sig_figs": 4, "unit": "m^2", "note": "左上块 ∫_0^v u dv = 2u³/3" },
+        { "no": "C3", "expr": "1.1**3/3+2*1.1**3/3", "sig_figs": 4, "unit": "m^2", "note": "两块相加，应为 u³" }
+      ],
+      "sig_figs": 4,
+      "reading": "两块是 0.4437 与 0.8873，和 1.331；矩形面积 u³=1.33100，一分不差。"
+    }
+  },
+  {
+    "lesson": "L1-14",
+    "eq_id": "eq-2-2-14-04",
+    "title": "单独的对数：让 dv=dx 一步算完",
+    "question": "ln x 没有现成原函数，为什么一次分部就能积出来？",
+    "given": ["u=ln x，dv=dx", "du=dx/x，v=x", "x>0"],
+    "unknown": ["∫ln x dx", "这个选择的依据"],
+    "tex": "\\int\\ln x\\,\\mathrm dx=x\\ln x-\\int x\\cdot\\frac1x\\,\\mathrm dx=x\\ln x-x+C",
+    "symbols": [
+      { "sym": "\\ln x", "read": "ln x", "meaning": "自然对数", "unit": "无量纲" },
+      { "sym": "x", "read": "艾克斯", "meaning": "自变量，取正", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "u=\\ln x,\\qquad \\mathrm dv=\\mathrm dx", "basis": "题设条件", "note": "对数求导后变成 1/x，代数化；剩下的 dx 当 dv，积分得 v=x，不变复杂。" },
+      { "no": "S2", "tex": "\\mathrm du=\\frac{\\mathrm dx}{x},\\qquad v=x", "basis": "代数变形", "note": "对 u 求微分、对 dv 求原函数，四项配齐才可以套公式。" },
+      { "no": "S3", "tex": "\\int\\ln x\\,\\mathrm dx=x\\ln x-\\int x\\cdot\\frac{\\mathrm dx}{x}", "basis": "代数变形（分部积分）", "note": "代入后第二项里 x 与 1/x 相乘，约成 1；新积分只剩 ∫dx。" },
+      { "no": "S4", "tex": "x\\ln x-\\int 1\\,\\mathrm dx=x\\ln x-x+C", "basis": "微积分基本定理", "note": "∫dx=x，整理得结果；求导核对：ln x+1-1=ln x，通过。" }
+    ],
+    "result": "\\int\\ln x\\,\\mathrm dx=x\\ln x-x+C",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "ln x 无量纲，x 也无量纲，各项都是纯数；若 x 带单位，对数必须对无量纲比值取，另行说明。"
+    },
+    "reading": "看不见 v' 的乘积也能分部：把 dv 取成 dx，等于给被积式补一个因子 1。",
+    "pitfalls": [
+      { "wrong": "取 u=1、dv=ln x dx。", "why": "v 需要 ln x 的原函数，而它正是要求的东西；这样选等于原地绕圈。" },
+      { "wrong": "把 ∫x·(1/x)dx 算成 x。", "why": "x·(1/x)=1，积分是 x，但前面还带着负号与 x ln x；漏掉负号会得 2x ln x 一类的错式。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是分部积分处理单独对数的标准算例，不是竞赛原题。" },
+    "example": {
+      "scenario": "用原函数 x ln x - x 计算 x=1.5 处的值并核对导数",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随 x 变化。",
+      "inputs": { "x": 1.5 },
+      "calc": [
+        { "no": "C1", "expr": "Math.log(1.5)", "sig_figs": 5, "unit": "无量纲", "note": "ln 1.5" },
+        { "no": "C2", "expr": "1.5*Math.log(1.5)-1.5", "sig_figs": 5, "unit": "无量纲", "note": "原函数值" },
+        { "no": "C3", "expr": "1.5*Math.log(1.5)", "sig_figs": 5, "unit": "无量纲", "note": "分项 ln x 在 x=1.5 处" }
+      ],
+      "sig_figs": 5,
+      "reading": "ln1.5=0.405465，乘 1.5 得 0.608198，减 1.5 得 -0.891802；原函数在 x=1 附近取零，随后转负。"
+    }
+  },
+  {
+    "lesson": "L1-14",
+    "eq_id": "eq-2-2-14-05",
+    "title": "循环型第一步：指数乘正弦",
+    "question": "算 I=∫e^x sin x dx，第一次分部之后得到什么？",
+    "given": ["u=e^x，dv=sin x dx", "du=e^x dx，v=-cos x", "记 I=∫e^x sin x dx"],
+    "unknown": ["第一次分部后的表达式", "新积分与 I 的关系"],
+    "tex": "I=-e^x\\cos x+\\int e^x\\cos x\\,\\mathrm dx",
+    "symbols": [
+      { "sym": "I", "read": "艾", "meaning": "待求的积分", "unit": "无量纲" },
+      { "sym": "e^x", "read": "e 的 x 次方", "meaning": "指数因子", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "u=e^x,\\qquad \\mathrm dv=\\sin x\\,\\mathrm dx", "basis": "题设条件", "note": "指数求导积分都不变形，留作 u；正弦好积分，取作 dv。" },
+      { "no": "S2", "tex": "\\mathrm du=e^x\\,\\mathrm dx,\\qquad v=-\\cos x", "basis": "代数变形", "note": "sin x 的原函数是 -cos x，负号来自求导 (cos x)'=-sin x；这一步的符号最容易丢。" },
+      { "no": "S3", "tex": "I=uv-\\int v\\,\\mathrm du=-e^x\\cos x-\\int(-\\cos x)e^x\\,\\mathrm dx", "basis": "代数变形（分部积分）", "note": "代入后第二项是“负负得正”：两个负号相乘，把 ∫e^x cos x dx 前的符号化为正。" },
+      { "no": "S4", "tex": "I=-e^x\\cos x+\\int e^x\\cos x\\,\\mathrm dx", "basis": "代数变形", "note": "整理得到新积分；被积函数从正弦换成余弦，次数没有升高，值得继续分部。" }
+    ],
+    "result": "I=-e^x\\cos x+\\int e^x\\cos x\\,\\mathrm dx",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "e^x 与三角函数都无量纲，各项为纯数；带单位时 e 的指数必须无量纲。"
+    },
+    "reading": "第一次分部把正弦换成余弦，问题没有解决但换了形态；第二次分部会把它换回正弦本身。",
+    "pitfalls": [
+      { "wrong": "取 v=cos x。", "why": "cos x 求导是 -sin x，不是 sin x；v 必须是 sin x 的原函数，即 -cos x。" },
+      { "wrong": "第二次分部时改取 u=sin x 一类的因子。", "why": "两次分部要把指数留在 u 的位置，才能回到 I；换来换去会让两个积分都变复杂，收不了尾。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是循环型分部积分的第一步，不是竞赛原题。" },
+    "example": {
+      "scenario": "在 x=1 处核对第一步的数值",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随 x 变化。",
+      "inputs": { "x": 1 },
+      "calc": [
+        { "no": "C1", "expr": "Math.E*Math.cos(1)", "sig_figs": 5, "unit": "无量纲", "note": "e^x cos x 在 x=1 处" },
+        { "no": "C2", "expr": "-(Math.E*Math.cos(1))", "sig_figs": 5, "unit": "无量纲", "note": "边界项 -e^x cos x" },
+        { "no": "C3", "expr": "Math.E*Math.sin(1)", "sig_figs": 5, "unit": "无量纲", "note": "最终原函数的导数应回到 e^x sin x" }
+      ],
+      "sig_figs": 5,
+      "reading": "边界项为 -1.46869；最终 I 在 x=1 处是 0.409331，两者的差正好是剩余的余弦积分。"
+    }
+  },
+  {
+    "lesson": "L1-14",
+    "eq_id": "eq-2-2-14-06",
+    "title": "循环型第二步：余弦积分回落到 I",
+    "question": "对 ∫e^x cos x dx 再分部一次，为什么会重新出现 I？",
+    "given": ["u=e^x，dv=cos x dx", "du=e^x dx，v=sin x", "已知 I=∫e^x sin x dx"],
+    "unknown": ["∫e^x cos x dx 与 I 的关系"],
+    "tex": "\\int e^x\\cos x\\,\\mathrm dx=e^x\\sin x-\\int e^x\\sin x\\,\\mathrm dx=e^x\\sin x-I",
+    "symbols": [
+      { "sym": "I", "read": "艾", "meaning": "原来的正弦积分", "unit": "无量纲" },
+      { "sym": "e^x\\sin x", "read": "e 的 x 次方乘 sin x", "meaning": "新的边界项", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "u=e^x,\\qquad \\mathrm dv=\\cos x\\,\\mathrm dx", "basis": "题设条件", "note": "仍然让指数当 u，三角函数当 dv；两次分部保持同一分工。" },
+      { "no": "S2", "tex": "\\mathrm du=e^x\\,\\mathrm dx,\\qquad v=\\sin x", "basis": "代数变形", "note": "cos x 的原函数是 sin x，这一次没有负号。" },
+      { "no": "S3", "tex": "\\int e^x\\cos x\\,\\mathrm dx=e^x\\sin x-\\int e^x\\sin x\\,\\mathrm dx", "basis": "代数变形（分部积分）", "note": "代入公式，第二项正好是原来的 I；符号为负，来自分部积分公式本身。" },
+      { "no": "S4", "tex": "=e^x\\sin x-I", "basis": "定义", "note": "把 I 的记号代进去；这一步之后，新积分不再是新东西，方程可以解出 I。" }
+    ],
+    "result": "\\int e^x\\cos x\\,\\mathrm dx=e^x\\sin x-I",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "各项都是无量纲纯数；带单位时 e^x 必须无量纲，结果与 I 同量纲。"
+    },
+    "reading": "第二次分部不是为了算出新积分，而是为了把问题折回原来的 I，形成一个关于 I 的方程。",
+    "pitfalls": [
+      { "wrong": "把第二项写成 +I。", "why": "分部积分公式带负号，第二项是 -∫e^x sin x dx=-I；写成加号会让后面的移项方向全错。" },
+      { "wrong": "以为再分部一次就能直接算出余弦积分。", "why": "第二次分部只是把余弦积分换成“边界项减 I”；真正的收尾是把 I 移到同一边解方程。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是循环型分部积分的第二步，不是竞赛原题。" },
+    "example": {
+      "scenario": "在 x=1 处核对 e^x sin x - I 的数值",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随 x 变化。",
+      "inputs": { "x": 1 },
+      "calc": [
+        { "no": "C1", "expr": "Math.E*Math.sin(1)", "sig_figs": 6, "unit": "无量纲", "note": "边界项 e^x sin x" },
+        { "no": "C2", "expr": "Math.E*(Math.sin(1)-Math.cos(1))/2", "sig_figs": 6, "unit": "无量纲", "note": "I 在 x=1 处的值" },
+        { "no": "C3", "expr": "Math.E*Math.sin(1)-Math.E*(Math.sin(1)-Math.cos(1))/2", "sig_figs": 6, "unit": "无量纲", "note": "边界项减 I" }
+      ],
+      "sig_figs": 6,
+      "reading": "边界项 2.28736，减去 I=0.409331 得 1.87803；这与 e^x(sin x+cos x)/2 的值一致。"
+    }
+  },
+  {
+    "lesson": "L1-14",
+    "eq_id": "eq-2-2-14-07",
+    "title": "循环型收尾：移项得 2I，再除以 2",
+    "question": "把 I 的方程解出来，为什么系数是 1/2 而不是 2？",
+    "given": ["I=-e^x cos x+e^x sin x-I", "同类项可以合并", "要求 I 的显式表达"],
+    "unknown": ["I 的表达式", "移项时系数怎样变化"],
+    "tex": "I=\\frac{e^x(\\sin x-\\cos x)}{2}+C",
+    "symbols": [
+      { "sym": "I", "read": "艾", "meaning": "待求的积分", "unit": "无量纲" },
+      { "sym": "C", "read": "西", "meaning": "不定积分的任意常数", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "I=-e^x\\cos x+e^x\\sin x-I", "basis": "代数变形", "note": "把第一步与第二步的结果串起来：外层边界项相加，右边出现一个 -I。" },
+      { "no": "S2", "tex": "I+I=e^x(\\sin x-\\cos x)", "basis": "代数变形", "note": "把右边的 -I 移到左边；左边原本有一个 I，再加一个，成为 2I。" },
+      { "no": "S3", "tex": "2I=e^x(\\sin x-\\cos x)", "basis": "代数变形", "note": "左边合并成 2I，右边是两项边界项之差；这一步只是合并同类项。" },
+      { "no": "S4", "tex": "I=\\frac{e^x(\\sin x-\\cos x)}{2}+C", "basis": "代数变形", "note": "两边除以 2；不定积分再补常数 C。求导核对：导数等于 e^x sin x，正好是被积函数。" }
+    ],
+    "result": "I=\\frac{e^x(\\sin x-\\cos x)}{2}+C",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "各项无量纲；除以 2 是纯数运算，不改变量纲。"
+    },
+    "reading": "解方程这一步最容易写成乘 2：左边是两份 I 相加，要还原成一份，必须除以 2。",
+    "pitfalls": [
+      { "wrong": "写 I=2e^x(sin x-cos x)。", "why": "2I 除以 2 才是 I；写成乘 2 等于把方程解反，求导会得到 4e^x sin x。" },
+      { "wrong": "忘记补常数 C。", "why": "这是不定积分，原函数有一整族；丢掉 C 只能得到其中一个代表。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是循环型分部积分的收尾结果，不是竞赛原题。" },
+    "example": {
+      "scenario": "在 x=1 处验算原函数值与导数",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随 x 变化。",
+      "inputs": { "x": 1 },
+      "calc": [
+        { "no": "C1", "expr": "Math.E*(Math.sin(1)-Math.cos(1))/2", "sig_figs": 6, "unit": "无量纲", "note": "原函数在 x=1 处" },
+        { "no": "C2", "expr": "Math.E*Math.sin(1)", "sig_figs": 6, "unit": "无量纲", "note": "被积函数在 x=1 处" },
+        { "no": "C3", "expr": "2*Math.E*(Math.sin(1)-Math.cos(1))/2", "sig_figs": 6, "unit": "无量纲", "note": "两倍原函数，用于核对 2I" }
+      ],
+      "sig_figs": 6,
+      "reading": "原函数 0.409331，两倍是 0.818661；被积函数 2.28736，两者不是同一个量，别把 2I 与 I 混看。"
+    }
+  },
+  {
+    "lesson": "L1-14",
+    "eq_id": "eq-2-2-14-08",
+    "title": "定积分分部：边界项要代上下限",
+    "question": "把分部积分用到定积分上，uv 那一项为什么不能直接写成 uv？",
+    "given": ["u、v 在 [a,b] 上可微", "u'、v' 连续", "要求 ∫_a^b u dv"],
+    "unknown": ["定积分形式的公式", "边界项怎样计算"],
+    "tex": "\\int_a^b u\\,\\mathrm dv=\\Big[uv\\Big]_a^b-\\int_a^b v\\,\\mathrm du",
+    "symbols": [
+      { "sym": "\\Big[uv\\Big]_a^b", "read": "uv 竖线 a 到 b", "meaning": "边界项，代两端相减", "unit": "u 与 v 之积" },
+      { "sym": "a,b", "read": "艾、比", "meaning": "积分下限与上限", "unit": "与自变量相同" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\int_a^b u\\,\\mathrm dv=\\Big[uv\\Big]_a^b-\\int_a^b v\\,\\mathrm du", "basis": "微积分基本定理", "note": "对微分形式两边在 [a,b] 上积分；uv 是原函数，必须按基本定理代两端。" },
+      { "no": "S2", "tex": "\\Big[uv\\Big]_a^b=u(b)v(b)-u(a)v(a)", "basis": "定义（代值）", "note": "上限代入减下限代入；两项都是数，不再是函数。" },
+      { "no": "S3", "tex": "\\int_0^1xe^x\\,\\mathrm dx=\\Big[xe^x\\Big]_0^1-\\int_0^1e^x\\,\\mathrm dx", "basis": "题设条件", "note": "取 u=x、dv=e^x dx；边界项是 1·e-0·1=e，剩余积分是 e-1。" },
+      { "no": "S4", "tex": "e-(e-1)=1", "basis": "数值代入", "note": "两块相减得 1；被积函数在 [0,1] 上从 0 增到 e，平均值约 1，与结果自洽。" }
+    ],
+    "result": "\\int_a^b u\\,\\mathrm dv=\\Big[uv\\Big]_a^b-\\int_a^b v\\,\\mathrm du",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "纯数算例中各项无量纲；带单位时边界项与两个积分同为 u·v 的量纲。"
+    },
+    "reading": "边界项常常是全部贡献：∫_0^π x sin x dx 里剩余积分恰为零，π 全靠边界项给出。",
+    "pitfalls": [
+      { "wrong": "把边界项写成 uv 而不代上下限。", "why": "定积分的结果必须是数；留着 u(x)v(x) 是函数，没有完成代值，量纲也可能对不上。" },
+      { "wrong": "看到边界项复杂就默认它为零。", "why": "只有 u(a)=u(b)=0 或 v(a)=v(b) 时才为零；一般情形它可能正是答案的主体，丢掉会得零或错值。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是定积分形式的分部积分，不是竞赛原题。" },
+    "example": {
+      "scenario": "计算 ∫_0^1 xe^x dx，分别给出边界项与剩余积分",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做两次代值。",
+      "inputs": { "a": 0, "b": 1 },
+      "calc": [
+        { "no": "C1", "expr": "Math.E", "sig_figs": 6, "unit": "无量纲", "note": "边界项 e" },
+        { "no": "C2", "expr": "Math.E-1", "sig_figs": 6, "unit": "无量纲", "note": "剩余积分 ∫_0^1 e^x dx" },
+        { "no": "C3", "expr": "Math.E-(Math.E-1)", "sig_figs": 1, "unit": "无量纲", "note": "两者相减" }
+      ],
+      "sig_figs": 6,
+      "reading": "边界项 2.71828，剩余 1.71828，差 1；边界项与剩余项同量级，谁也不能丢。"
+    }
+  },
+  {
+    "lesson": "L1-14",
+    "eq_id": "eq-2-2-14-09",
+    "title": "对数函数在 [1,2] 上的定积分",
+    "question": "∫_1^2 ln x dx 的边界项为什么只算上限就够了？",
+    "given": ["u=ln x，dv=dx", "du=dx/x，v=x", "下限 x=1 处 ln1=0"],
+    "unknown": ["积分的精确值", "下限项何时可以不算"],
+    "tex": "\\int_1^2\\ln x\\,\\mathrm dx=\\Big[x\\ln x\\Big]_1^2-\\int_1^2x\\cdot\\frac{\\mathrm dx}{x}=2\\ln2-1=1.386294-1=0.386294",
+    "symbols": [
+      { "sym": "\\ln2", "read": "ln 2", "meaning": "2 的自然对数", "unit": "无量纲" },
+      { "sym": "2\\ln2", "read": "二倍 ln2", "meaning": "边界项的值", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "u=\\ln x,\\qquad \\mathrm dv=\\mathrm dx,\\qquad \\mathrm du=\\frac{\\mathrm dx}{x},\\qquad v=x", "basis": "题设条件", "note": "对数当 u，dx 当 dv；四项配齐后套定积分分部公式。" },
+      { "no": "S2", "tex": "\\Big[x\\ln x\\Big]_1^2=2\\ln2-1\\cdot\\ln1=2\\ln2", "basis": "定义（代值）", "note": "上限代 2 得 2ln2；下限代 1 得 1·ln1=0，所以下限项自动消失。" },
+      { "no": "S3", "tex": "\\int_1^2x\\cdot\\frac{\\mathrm dx}{x}=\\int_1^2\\mathrm dx=1", "basis": "微积分基本定理", "note": "被积式里 x 与 1/x 约成 1，积分就是区间长度 1。" },
+      { "no": "S4", "tex": "\\int_1^2\\ln x\\,\\mathrm dx=2\\ln2-1", "basis": "代数变形", "note": "边界项减剩余项；这一步的负号来自公式，不是来自上下限。" },
+      { "no": "S5", "tex": "2\\ln2-1=1.386294-1=0.386294", "basis": "数值代入", "note": "ln2≈0.693147，两倍是 1.386294，减 1 得 0.386294；ln x 在 [1,2] 上平均值约 0.386，与面积一致。" }
+    ],
+    "result": "\\int_1^2\\ln x\\,\\mathrm dx=2\\ln2-1=0.386294",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "ln x 无量纲，区间长 1 无量纲，结果为纯数。"
+    },
+    "reading": "下限处 ln1=0，边界项下端归零；若从 1/2 积到 1，下端含 ln(1/2)=-0.6931，就必须算进去。",
+    "pitfalls": [
+      { "wrong": "把边界项算成 2ln2-1 再减 1。", "why": "边界项只是 [x ln x]，下端是 0；那个 1 来自剩余积分 ∫dx，两项要分开记，重复减会得 2ln2-2。" },
+      { "wrong": "把 ln x 的原函数记成 1/x。", "why": "1/x 是 ln x 的导数，方向相反；原函数是 x ln x - x，求导核对才能确认。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是定积分分部的算例，不是竞赛原题；数值由脚本复算。" },
+    "example": {
+      "scenario": "分项核对边界项、剩余积分与最终结果",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做确定的数值计算。",
+      "inputs": { "a": 1, "b": 2 },
+      "calc": [
+        { "no": "C1", "expr": "2*Math.log(2)", "sig_figs": 7, "unit": "无量纲", "note": "边界项 2ln2" },
+        { "no": "C2", "expr": "2*Math.log(2)-1", "sig_figs": 7, "unit": "无量纲", "note": "减剩余积分 1" },
+        { "no": "C3", "expr": "2*Math.log(2)-1-0.386294", "sig_figs": 3, "unit": "无量纲", "note": "与六位小数的差，约在四舍五入范围" }
+      ],
+      "sig_figs": 7,
+      "reading": "边界项 1.386294，减 1 得 0.386294；与手写六位小数相差约 4×10⁻⁷，只是四舍五入。"
+    }
+  }
+]

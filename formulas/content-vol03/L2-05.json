@@ -1,0 +1,1982 @@
+[
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-01",
+    "title": "单摆的拉格朗日量：一个角装下全部运动",
+    "question": "为什么单摆只需要一个角 θ 和一个角速度 θ̇ 就能写全动能与势能？",
+    "given": ["绳长 l、摆球质量 m，摆角 θ 从竖直向下量起", "悬点取为势能零点，摆球高度是 −l cosθ", "摆球沿半径 l 的圆周运动，速率是 l|θ̇|"],
+    "unknown": ["动能 T", "势能 V", "拉格朗日量 L=T−V"],
+    "tex": "T=\\frac12ml^2\\dot\\theta^2,\\qquad V=-mgl\\cos\\theta,\\qquad L=\\frac12ml^2\\dot\\theta^2+mgl\\cos\\theta.",
+    "symbols": [
+      { "sym": "m", "read": "m", "meaning": "摆球质量", "unit": "kg" },
+      { "sym": "l", "read": "l", "meaning": "绳长", "unit": "m" },
+      { "sym": "\\theta", "read": "theta", "meaning": "绳与竖直向下方向的夹角", "unit": "rad" },
+      { "sym": "\\dot\\theta", "read": "theta 一点", "meaning": "角速度，θ 对时间的一阶导数", "unit": "1/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "v=l\\dot\\theta\\ \\Longrightarrow\\ T=\\frac12m(l\\dot\\theta)^2=\\frac12ml^2\\dot\\theta^2", "basis": "定义", "note": "圆周运动的速率等于半径乘角速度，代入动能的定义 ½mv²，得到只含 θ̇ 的动能。" },
+      { "no": "S2", "tex": "y=-l\\cos\\theta\\ \\Longrightarrow\\ V=mgy=-mgl\\cos\\theta", "basis": "题设条件", "note": "竖直方向向下取负，摆球高度就是 −l cosθ；θ=0 时高度最低，势能也最低。" },
+      { "no": "S3", "tex": "L=T-V=\\frac12ml^2\\dot\\theta^2-\\left(-mgl\\cos\\theta\\right)=\\frac12ml^2\\dot\\theta^2+mgl\\cos\\theta", "basis": "定义", "note": "拉格朗日量是动能减势能；减一个负数变成加，所以余弦项前是正号，这是后面求导出负号正弦的来源。" }
+    ],
+    "result": "L=\\frac12ml^2\\dot\\theta^2+mgl\\cos\\theta",
+    "dimension": {
+      "check": "三项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "ml²θ̇² 是 kg·m²/s²；mgl 是 kg·m/s²·m，两者同为焦耳，可以相加减。"
+    },
+    "reading": "两个标量函数装下了单摆的全部力学信息：往后只需求一个未知函数 θ(t)。麻烦的操作（受力分解）被换成了机械的偏导运算。",
+    "pitfalls": [
+      { "wrong": "把势能写成 +mgl cosθ。", "why": "θ 从竖直向下量，最低点势能应最小；θ=0 时 cosθ=1，只有取负号才能让最低点势能最低。" },
+      { "wrong": "把动能写成 ½ml²θ̇。", "why": "动能必须含速度的平方，量纲是 kg·m²/s²；写成一次方会得到 kg·m²/s，不是能量。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "单摆拉格朗日量属标准教材内容，本卡按课页符号重排并补齐中间结果。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、l=0.50 m，在摆角 30°、角速度 1.0 rad/s 的位置核对 T、V、L",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的摆角与角速度上做瞬时核对。",
+      "inputs": { "m": 0.2, "l": 0.5, "g": 9.8, "theta_deg": 30, "omega": 1.0 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*0.2*0.5**2*1.0**2", "sig_figs": 3, "unit": "J", "note": "动能 ½ml²θ̇²" },
+        { "no": "C2", "expr": "-0.2*9.8*0.5*Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "势能 −mgl cosθ" },
+        { "no": "C3", "expr": "0.5*0.2*0.5**2*1.0**2+0.2*9.8*0.5*Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "L=T−V，余弦项变号相加" }
+      ],
+      "sig_figs": 3,
+      "reading": "T≈0.0250 J，V≈−0.849 J，L≈0.874 J；L 的数值远大于 T，因为悬点选作势能零点，摆球一直在零点下方。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-02",
+    "title": "欧拉–拉格朗日方程：余弦求导出正弦",
+    "question": "从 L 出发机械地做两次偏导，为什么方程里出现的是 sinθ 而不是 cosθ？",
+    "given": ["L=½ml²θ̇²+mgl cosθ", "θ 是唯一的广义坐标"],
+    "unknown": ["θ 的运动方程"],
+    "tex": "ml^2\\ddot\\theta=-mgl\\sin\\theta\\quad\\Longrightarrow\\quad \\ddot\\theta=-\\frac gl\\sin\\theta.",
+    "symbols": [
+      { "sym": "\\theta", "read": "theta", "meaning": "摆角", "unit": "rad" },
+      { "sym": "\\ddot\\theta", "read": "theta 双点", "meaning": "角加速度", "unit": "1/s^2" },
+      { "sym": "g", "read": "g", "meaning": "重力加速度", "unit": "m/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\partial L}{\\partial\\dot\\theta}=ml^2\\dot\\theta", "basis": "微积分基本定理", "note": "只有第一项含 θ̇，对它求偏导得 ml²θ̇；系数 ml² 是常数，原样保留。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot\\theta}=ml^2\\ddot\\theta", "basis": "微积分基本定理", "note": "再对时间求一次导；这里出现角加速度，方程左边就成了含 θ̈ 的项。" },
+      { "no": "S3", "tex": "\\frac{\\partial L}{\\partial\\theta}=-mgl\\sin\\theta", "basis": "微积分基本定理", "note": "cosθ 的导数是 −sinθ；势能项的系数 mgl 原样搬下来，于是得到一个恢复力矩形式的项。" },
+      { "no": "S4", "tex": "ml^2\\ddot\\theta-\\left(-mgl\\sin\\theta\\right)=0\\ \\Longrightarrow\\ \\ddot\\theta=-\\frac gl\\sin\\theta", "basis": "代数变形", "note": "欧拉–拉格朗日方程是 d/dt(∂L/∂θ̇)−∂L/∂θ=0；把负号整理好，两边再除以 ml²。" }
+    ],
+    "result": "\\ddot\\theta=-\\frac gl\\sin\\theta",
+    "dimension": {
+      "check": "两边都是角加速度",
+      "expr": "1/s^2 == (m/s^2)/m",
+      "note": "θ̈ 的单位是 1/s²；g/l 是 (m/s²)/m=1/s²，sinθ 无量纲，两边一致。"
+    },
+    "reading": "整条推导只有求导和除法，没有任何受力分析。恢复力来自势能对 θ 的导数，所以它必然指向 θ=0，负号是势能形状给的。",
+    "pitfalls": [
+      { "wrong": "把 ∂L/∂θ 写成 +mgl sinθ。", "why": "L 里是 +mgl cosθ，余弦求导自带负号；漏掉负号会让方程变成排斥而非恢复。" },
+      { "wrong": "对时间求导时把 l、m 也求导。", "why": "杆长与质量是常数，导数为零；只有 θ̇ 随时间变化，求导后变成 θ̈。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "标准推导，按课页变量重写并显式写出偏导与时间导数。" },
+    "example": {
+      "scenario": "取 l=1.0 m、g=9.8 m/s²，在 θ=10° 处计算角加速度与切向加速度",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定摆角处求瞬时量。",
+      "inputs": { "l": 1.0, "g": 9.8, "theta_deg": 10 },
+      "calc": [
+        { "no": "C1", "expr": "-9.8/1.0*Math.sin(10*Math.PI/180)", "sig_figs": 3, "unit": "1/s^2", "note": "角加速度 θ̈" },
+        { "no": "C2", "expr": "1.0*(-9.8/1.0*Math.sin(10*Math.PI/180))", "sig_figs": 3, "unit": "m/s^2", "note": "切向加速度 lθ̈" },
+        { "no": "C3", "expr": "-9.8*Math.sin(10*Math.PI/180)", "sig_figs": 3, "unit": "m/s^2", "note": "切向加速度的另一算法 g sinθ，应与 C2 相同" }
+      ],
+      "sig_figs": 3,
+      "reading": "θ̈≈−1.70 rad/s²，切向加速度≈−1.70 m/s²；负号表示指向平衡位置，正是恢复力的方向。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-03",
+    "title": "小角近似：周期只认杆长和重力",
+    "question": "为什么小振幅单摆的周期既不问质量、也不问振幅？",
+    "given": ["θ 很小且以弧度计，sinθ≈θ", "方程 θ̈=−(g/l)sinθ"],
+    "unknown": ["角频率 ω", "周期 T0"],
+    "tex": "\\omega=\\sqrt{\\frac gl},\\qquad T_0=2\\pi\\sqrt{\\frac lg}.",
+    "symbols": [
+      { "sym": "\\omega", "read": "omega", "meaning": "角频率", "unit": "1/s" },
+      { "sym": "T_0", "read": "T 零", "meaning": "小振幅周期", "unit": "s" },
+      { "sym": "g", "read": "g", "meaning": "重力加速度", "unit": "m/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\sin\\theta\\approx\\theta\\ \\Longrightarrow\\ \\ddot\\theta+\\frac gl\\theta=0", "basis": "三角恒等式", "note": "把 sinθ 换成 θ 后，方程变成未知函数与其二阶导数的线性组合，这是简谐振动的标志形式。" },
+      { "no": "S2", "tex": "\\ddot\\theta+\\omega^2\\theta=0\\ \\Longrightarrow\\ \\omega^2=\\frac gl,\\quad \\omega=\\sqrt{\\frac gl}", "basis": "定义", "note": "与简谐振动标准形式逐项对照，θ 前的系数就是 ω²；开方取正根。" },
+      { "no": "S3", "tex": "T_0=\\frac{2\\pi}{\\omega}=2\\pi\\sqrt{\\frac lg}", "basis": "代数变形", "note": "周期与角频率的关系是 T0=2π/ω；把 ω 的倒数写成 √(l/g)。" }
+    ],
+    "result": "\\omega=\\sqrt{\\frac gl},\\qquad T_0=2\\pi\\sqrt{\\frac lg}",
+    "dimension": {
+      "check": "角频率的单位",
+      "expr": "1/s == 1/s",
+      "note": "g/l 是 (m/s²)/m=1/s²，开方得 1/s；2π 无量纲，周期单位为 s。"
+    },
+    "reading": "质量在方程两边被消掉了，振幅在近似里被丢掉了，所以周期只剩 l 与 g 两个量决定。这不是巧合，而是小角近似的直接后果。",
+    "pitfalls": [
+      { "wrong": "把 θ 用角度值直接代入 sinθ≈θ。", "why": "该近似只在弧度制下成立；用角度会让 30° 变成 30，结果差 57 倍。" },
+      { "wrong": "认为摆球越重周期越长。", "why": "质量同时出现在惯性项与重力项，两边约掉；周期与 m 无关。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "小角近似的标准结果，按课页符号列出。" },
+    "example": {
+      "scenario": "取 l=1.0 m、g=9.8 m/s² 的单摆，计算角频率与周期",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只由杆长与重力加速度算出频率与周期。",
+      "inputs": { "l": 1.0, "g": 9.8 },
+      "calc": [
+        { "no": "C1", "expr": "Math.sqrt(9.8/1.0)", "sig_figs": 3, "unit": "1/s", "note": "角频率 ω" },
+        { "no": "C2", "expr": "2*Math.PI*Math.sqrt(1.0/9.8)", "sig_figs": 3, "unit": "s", "note": "周期 T0=2π√(l/g)" },
+        { "no": "C3", "expr": "2*Math.PI/Math.sqrt(9.8/1.0)", "sig_figs": 3, "unit": "s", "note": "用 T0=2π/ω 复算周期，应与 C2 相同" }
+      ],
+      "sig_figs": 3,
+      "reading": "ω≈3.13 rad/s，T0≈2.01 s；两种算法得到同一个周期，说明 ω 与 T0 的关系自洽。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-04",
+    "title": "能量守恒的账面核对：导数能提出公因子",
+    "question": "为什么 dE/dt 能整理成 mlθ̇(lθ̈+g sinθ)，从而由运动方程立刻得到零？",
+    "given": ["E=½ml²θ̇²−mgl cosθ", "运动方程 lθ̈=−g sinθ"],
+    "unknown": ["dE/dt 的表达式", "dE/dt 与运动方程的关系"],
+    "tex": "\\frac{\\mathrm dE}{\\mathrm dt}=ml^2\\dot\\theta\\ddot\\theta+mgl\\sin\\theta\\,\\dot\\theta=ml\\dot\\theta\\,(l\\ddot\\theta+g\\sin\\theta).",
+    "symbols": [
+      { "sym": "E", "read": "E", "meaning": "总机械能", "unit": "J" },
+      { "sym": "\\dot\\theta", "read": "theta 一点", "meaning": "角速度", "unit": "1/s" },
+      { "sym": "\\ddot\\theta", "read": "theta 双点", "meaning": "角加速度", "unit": "1/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac12ml^2\\dot\\theta^2\\right)=ml^2\\dot\\theta\\ddot\\theta", "basis": "微积分基本定理", "note": "对 ½θ̇² 求导得 θ̇θ̈，系数 ml² 不动；这一步说明动能变化率正比于角速度。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\left(-mgl\\cos\\theta\\right)=mgl\\sin\\theta\\,\\dot\\theta", "basis": "微积分基本定理", "note": "余弦的导数是负正弦，再乘内层导数 θ̇；两个负号抵消，结果为正。" },
+      { "no": "S3", "tex": "\\frac{\\mathrm dE}{\\mathrm dt}=ml^2\\dot\\theta\\ddot\\theta+mgl\\sin\\theta\\,\\dot\\theta=ml\\dot\\theta\\left(l\\ddot\\theta+g\\sin\\theta\\right)", "basis": "代数变形", "note": "两项都含 θ̇，提出 mlθ̇，剩下括号里恰好是运动方程左边的两倍比例。" },
+      { "no": "S4", "tex": "l\\ddot\\theta+g\\sin\\theta=0\\ \\Longrightarrow\\ \\frac{\\mathrm dE}{\\mathrm dt}=0", "basis": "题设条件", "note": "运动方程给出括号为零，于是能量对时间的导数为零，能量守恒得到核对。" }
+    ],
+    "result": "\\frac{\\mathrm dE}{\\mathrm dt}=ml\\dot\\theta\\left(l\\ddot\\theta+g\\sin\\theta\\right)=0",
+    "dimension": {
+      "check": "两边都是功率",
+      "expr": "kg*m^2/s^3 == W",
+      "note": "ml²θ̇θ̈ 是 kg·m²/s³；mgl sinθ θ̇ 是 kg·m²/s³，与瓦特相同。"
+    },
+    "reading": "括号里的组合正是运动方程，所以能量守恒不是额外假设，而是同一条方程的另一种写法。这个核对方式在复杂系统里同样可用。",
+    "pitfalls": [
+      { "wrong": "把势能项的导数写成 −mgl sinθ θ̇。", "why": "d(−cosθ)/dt=+sinθ·θ̇，两个负号相消；只写一个负号会让两项无法合成公因子。" },
+      { "wrong": "把 E 中的动能写成 ½ml²θ̇。", "why": "求导会得到 ½ml²θ̈，与 ml²θ̇θ̈ 差一个因子，公因子提不出来，守恒核对也就失效。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "能量守恒核对属标准练习，按课页表达式补齐中间步骤。" },
+    "example": {
+      "scenario": "取 m=0.20 kg、l=0.50 m、θ=30°，在 θ̇=1.0 rad/s、θ̈=−4.9 rad/s² 的瞬间核对 dE/dt",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定角度与角速度的瞬时状态上核对变化率。",
+      "inputs": { "m": 0.2, "l": 0.5, "g": 9.8, "theta_deg": 30, "omega": 1.0, "alpha": -4.9 },
+      "calc": [
+        { "no": "C1", "expr": "0.2*0.5**2*1.0*(-4.9)", "sig_figs": 3, "unit": "W", "note": "动能项 ml²θ̇θ̈" },
+        { "no": "C2", "expr": "0.2*9.8*0.5*Math.sin(30*Math.PI/180)*1.0", "sig_figs": 3, "unit": "W", "note": "势能项 mgl sinθ·θ̇" },
+        { "no": "C3", "expr": "0.2*0.5*1.0*(0.5*(-4.9)+9.8*Math.sin(30*Math.PI/180))", "sig_figs": 3, "unit": "W", "note": "提出公因子 mlθ̇ 后的整体" }
+      ],
+      "sig_figs": 3,
+      "reading": "动能项≈−0.245 W，势能项≈+0.490 W，合计≈+0.245 W；若 θ̈ 改取运动方程给出的 −9.8 rad/s²，括号为零，合计恰好为零。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-05",
+    "title": "双摆第一球：一条杆只给一个圆",
+    "question": "第一个球的位置怎么用两个角中的一个写出来？",
+    "given": ["两杆长 l1、l2，两质量 m1、m2", "两角 θ1、θ2 都从竖直向下量", "悬点为原点，y 轴向上，故向下为负"],
+    "unknown": ["第一个球的位置矢量 r1"],
+    "tex": "\\mathbf r_1=(l_1\\sin\\theta_1,\\,-l_1\\cos\\theta_1).",
+    "symbols": [
+      { "sym": "l_1", "read": "l 一", "meaning": "上杆长度", "unit": "m" },
+      { "sym": "\\theta_1", "read": "theta 一", "meaning": "上杆与竖直向下方向的夹角", "unit": "rad" },
+      { "sym": "\\mathbf r_1", "read": "r 一", "meaning": "第一个球的位置矢量", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "x_1=l_1\\sin\\theta_1", "basis": "定义", "note": "把杆长投影到水平方向；θ1=0 时水平分量为零，与竖直下垂一致。" },
+      { "no": "S2", "tex": "y_1=-l_1\\cos\\theta_1", "basis": "定义", "note": "杆长在竖直方向的投影带负号，因为悬点上方为正、摆球在下方；θ1=0 时 y1=−l1。" },
+      { "no": "S3", "tex": "x_1^2+y_1^2=l_1^2\\left(\\sin^2\\theta_1+\\cos^2\\theta_1\\right)=l_1^2", "basis": "三角恒等式", "note": "两式平方相加得 l1²，说明这个点始终落在以悬点为心、半径 l1 的圆上，位置写法没有漏项。" }
+    ],
+    "result": "\\mathbf r_1=(l_1\\sin\\theta_1,\\,-l_1\\cos\\theta_1)",
+    "dimension": {
+      "check": "两个分量都是长度",
+      "expr": "m == m",
+      "note": "l1 以米计，sinθ1、cosθ1 无量纲，两个分量都是米。"
+    },
+    "reading": "第一个球只受一条杆约束，位置由单个角决定；它的轨迹是一个圆。第二个球才会出现两条杆叠加的麻烦。",
+    "pitfalls": [
+      { "wrong": "把竖直分量写成 +l1 cosθ1。", "why": "悬点取在上方、y 轴向上，摆球在下方，纵坐标必须为负；写正号会把最低点搬到最高点。" },
+      { "wrong": "把水平分量写成 l1 cosθ1。", "why": "θ=0 时应无水平位移，只有 sin 满足这一点；用 cos 会让静止下垂的摆出现横向偏移。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "双摆几何属标准内容，按课页符号给出。" },
+    "example": {
+      "scenario": "取 l1=0.50 m，在 θ1=30° 处求第一个球的坐标并核对到悬点的距离",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定摆角处求坐标。",
+      "inputs": { "l1": 0.5, "theta1_deg": 30 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*Math.sin(30*Math.PI/180)", "sig_figs": 3, "unit": "m", "note": "水平坐标 x1" },
+        { "no": "C2", "expr": "-0.5*Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "m", "note": "竖直坐标 y1" },
+        { "no": "C3", "expr": "Math.sqrt((0.5*Math.sin(30*Math.PI/180))**2+(-0.5*Math.cos(30*Math.PI/180))**2)", "sig_figs": 3, "unit": "m", "note": "到悬点的距离，应等于 l1" }
+      ],
+      "sig_figs": 3,
+      "reading": "x1≈0.250 m，y1≈−0.433 m，距离≈0.500 m，正好等于杆长，位置公式自洽。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-06",
+    "title": "双摆第二球：两段位移首尾相接",
+    "question": "第二个球的位置为什么是两个矢量的和，而不是一个角的函数？",
+    "given": ["r1=(l1 sinθ1, −l1 cosθ1)", "下杆长 l2，角 θ2 同样从竖直向下量"],
+    "unknown": ["第二个球的位置矢量 r2"],
+    "tex": "\\mathbf r_2=\\mathbf r_1+(l_2\\sin\\theta_2,\\,-l_2\\cos\\theta_2).",
+    "symbols": [
+      { "sym": "\\mathbf r_2", "read": "r 二", "meaning": "第二个球的位置矢量", "unit": "m" },
+      { "sym": "l_2", "read": "l 二", "meaning": "下杆长度", "unit": "m" },
+      { "sym": "\\theta_2", "read": "theta 二", "meaning": "下杆与竖直向下方向的夹角", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "x_2=l_1\\sin\\theta_1+l_2\\sin\\theta_2", "basis": "题设条件", "note": "第二个球挂在第一个球上，水平坐标要把两段杆的横向投影相加。" },
+      { "no": "S2", "tex": "y_2=-l_1\\cos\\theta_1-l_2\\cos\\theta_2", "basis": "题设条件", "note": "竖直方向同样相加，两项都带负号，因为两段都从各自悬点向下。" },
+      { "no": "S3", "tex": "\\mathbf r_2=(x_1+x_{\\mathrm{rel}},\\,y_1+y_{\\mathrm{rel}})=\\mathbf r_1+(l_2\\sin\\theta_2,\\,-l_2\\cos\\theta_2)", "basis": "定义", "note": "写成矢量和，就得到图上那条折线；这也说明 θ1 与 θ2 各自独立出现。" }
+    ],
+    "result": "\\mathbf r_2=\\mathbf r_1+(l_2\\sin\\theta_2,\\,-l_2\\cos\\theta_2)",
+    "dimension": {
+      "check": "位置矢量相加",
+      "expr": "m == m",
+      "note": "两项都是长度矢量，相加仍是长度，符合位移叠加。"
+    },
+    "reading": "位置本身不难，两个角各自贡献一段位移。困难全部转移到速度上：两段位移的方向都随时间改变，求导时方向也要跟着变。",
+    "pitfalls": [
+      { "wrong": "把 θ2 也按悬点量，写成 r2=(l2 sinθ2, −l2 cosθ2)。", "why": "下杆的起点是第一个球，不是悬点；漏掉 r1 会让第二个球脱离上杆。" },
+      { "wrong": "认为 r2 只依赖 θ2。", "why": "上杆的摆角改变时，第二个球整体随之平移；r2 同时依赖 θ1 与 θ2。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "双摆位置叠加属标准几何，按课页符号写出。" },
+    "example": {
+      "scenario": "取 l1=0.50 m、l2=0.40 m，在 θ1=30°、θ2=60° 处求第二个球的坐标与到悬点的距离",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一组确定的两个摆角处求位置。",
+      "inputs": { "l1": 0.5, "l2": 0.4, "theta1_deg": 30, "theta2_deg": 60 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*Math.sin(30*Math.PI/180)+0.4*Math.sin(60*Math.PI/180)", "sig_figs": 3, "unit": "m", "note": "水平坐标 x2" },
+        { "no": "C2", "expr": "-0.5*Math.cos(30*Math.PI/180)-0.4*Math.cos(60*Math.PI/180)", "sig_figs": 3, "unit": "m", "note": "竖直坐标 y2" },
+        { "no": "C3", "expr": "Math.sqrt((0.5*Math.sin(30*Math.PI/180)+0.4*Math.sin(60*Math.PI/180))**2+(-0.5*Math.cos(30*Math.PI/180)-0.4*Math.cos(60*Math.PI/180))**2)", "sig_figs": 3, "unit": "m", "note": "到悬点的距离" }
+      ],
+      "sig_figs": 3,
+      "reading": "x2≈0.596 m，y2≈−0.633 m，距离≈0.870 m；这个距离小于 l1+l2=0.90 m，因为两杆没有拉直成一条线。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-07",
+    "title": "第一个球的速度：切向，且垂直于杆",
+    "question": "第一个球的速度为什么可以写成 l1θ̇1 乘一个单位方向？",
+    "given": ["r1=(l1 sinθ1, −l1 cosθ1)", "θ1 随时间变化，l1 不变"],
+    "unknown": ["速度矢量 v1"],
+    "tex": "\\mathbf v_1=l_1\\dot\\theta_1(\\cos\\theta_1,\\,\\sin\\theta_1),",
+    "symbols": [
+      { "sym": "\\mathbf v_1", "read": "v 一", "meaning": "第一个球的速度矢量", "unit": "m/s" },
+      { "sym": "\\dot\\theta_1", "read": "theta 一 一点", "meaning": "上杆的角速度", "unit": "1/s" },
+      { "sym": "l_1", "read": "l 一", "meaning": "上杆长度", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\left(l_1\\sin\\theta_1\\right)=l_1\\cos\\theta_1\\,\\dot\\theta_1", "basis": "微积分基本定理", "note": "正弦求导得余弦，链式法则再乘上 θ̇1；l1 是常数，不参与求导。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\left(-l_1\\cos\\theta_1\\right)=l_1\\sin\\theta_1\\,\\dot\\theta_1", "basis": "微积分基本定理", "note": "负余弦求导得正正弦，再乘 θ̇1；两个分量合起来就是速度矢量。" },
+      { "no": "S3", "tex": "\\mathbf v_1=l_1\\dot\\theta_1(\\cos\\theta_1,\\,\\sin\\theta_1)", "basis": "代数变形", "note": "两个分量都含公因子 l1θ̇1，提到括号外；括号内的矢量长度是 1，方向沿切向。" },
+      { "no": "S4", "tex": "\\mathbf v_1\\cdot(l_1\\sin\\theta_1,\\,-l_1\\cos\\theta_1)=l_1^2\\dot\\theta_1(\\sin\\theta_1\\cos\\theta_1-\\cos\\theta_1\\sin\\theta_1)=0", "basis": "三角恒等式", "note": "速度与位置矢量点积为零，说明速度确实沿切向、垂直于杆。" }
+    ],
+    "result": "\\mathbf v_1=l_1\\dot\\theta_1(\\cos\\theta_1,\\,\\sin\\theta_1)",
+    "dimension": {
+      "check": "速度的量纲",
+      "expr": "m/s == m/s",
+      "note": "l1θ̇1 是 m·(1/s)=m/s，方向矢量无量纲，整体为速度。"
+    },
+    "reading": "速度大小是 l1|θ̇1|，方向沿圆周切向。这个结论在双摆里会被复用：第二个球的速度就是这个矢量再加上下杆自己的贡献。",
+    "pitfalls": [
+      { "wrong": "把速度写成 l1θ̇1(sinθ1, −cosθ1)。", "why": "那是位置方向，不是速度方向；速度应由位置求导得到，是余弦与正弦组合。" },
+      { "wrong": "求导时忘掉 θ̇1。", "why": "θ1 是时间的函数，链式法则必须补上角速度；漏掉 θ̇1 会让速度变成与角速度无关的量。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "位置求导得速度属标准运算，按课页变量写出。" },
+    "example": {
+      "scenario": "取 l1=0.50 m，在 θ1=30°、θ̇1=2.0 rad/s 处求第一个球的速度",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定角度与角速度的瞬时状态求速度。",
+      "inputs": { "l1": 0.5, "theta1_deg": 30, "omega1": 2.0 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*2.0*Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "m/s", "note": "水平分量 v1x" },
+        { "no": "C2", "expr": "0.5*2.0*Math.sin(30*Math.PI/180)", "sig_figs": 3, "unit": "m/s", "note": "竖直分量 v1y" },
+        { "no": "C3", "expr": "0.5*2.0", "sig_figs": 3, "unit": "m/s", "note": "速度大小 l1θ̇1" }
+      ],
+      "sig_figs": 3,
+      "reading": "v1≈(0.866, 0.500) m/s，大小 1.00 m/s；方向与位置矢量 (−0.250, −0.433) 的点积为零，确为切向。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-08",
+    "title": "第二个球的速度：两段速度相加",
+    "question": "为什么第二个球的速度是 v1 再加一段下杆的切向速度？",
+    "given": ["r2=r1+(l2 sinθ2, −l2 cosθ2)", "两个角都随时间变化"],
+    "unknown": ["速度矢量 v2"],
+    "tex": "\\mathbf v_2=\\mathbf v_1+l_2\\dot\\theta_2(\\cos\\theta_2,\\,\\sin\\theta_2).",
+    "symbols": [
+      { "sym": "\\mathbf v_2", "read": "v 二", "meaning": "第二个球的速度矢量", "unit": "m/s" },
+      { "sym": "\\dot\\theta_2", "read": "theta 二 一点", "meaning": "下杆的角速度", "unit": "1/s" },
+      { "sym": "l_2", "read": "l 二", "meaning": "下杆长度", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\mathrm d\\mathbf r_1}{\\mathrm dt}=\\mathbf v_1", "basis": "定义", "note": "第一段对时间求导，就是第一个球的速度，已经单独算出。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}(l_2\\sin\\theta_2,\\,-l_2\\cos\\theta_2)=l_2\\dot\\theta_2(\\cos\\theta_2,\\,\\sin\\theta_2)", "basis": "微积分基本定理", "note": "第二段与第一段同型：正弦给余弦、负余弦给正弦，各乘 θ̇2。" },
+      { "no": "S3", "tex": "\\mathbf v_2=\\mathbf v_1+l_2\\dot\\theta_2(\\cos\\theta_2,\\,\\sin\\theta_2)", "basis": "题设条件", "note": "位置是两段之和，导数就是两段速度之和；两个速度方向一般不同，所以必须按矢量相加。" }
+    ],
+    "result": "\\mathbf v_2=\\mathbf v_1+l_2\\dot\\theta_2(\\cos\\theta_2,\\,\\sin\\theta_2)",
+    "dimension": {
+      "check": "速度叠加",
+      "expr": "m/s == m/s",
+      "note": "两项都是速度矢量，相加仍是速度；l2θ̇2 的单位是 m/s。"
+    },
+    "reading": "这个式子是双摆动能里余弦项的源头：两个速度方向不同，平方时必然出现交叉项。",
+    "pitfalls": [
+      { "wrong": "把两项速度大小直接相加写成 l1θ̇1+l2θ̇2。", "why": "两个速度方向不同，只有方向相同时才能加大小；一般情况下必须按矢量相加。" },
+      { "wrong": "认为 v2 与 v1 同向。", "why": "下杆的切向由 θ2 决定，与上杆切向差一个角度 θ1−θ2；方向一般不同。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "双摆速度叠加属标准推导，按课页符号写出。" },
+    "example": {
+      "scenario": "取 l1=0.50 m、l2=0.40 m、θ1=30°、θ2=60°、θ̇1=2.0 rad/s、θ̇2=−1.5 rad/s，求第二个球的速度",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一组确定的瞬时状态下求速度。",
+      "inputs": { "l1": 0.5, "l2": 0.4, "theta1_deg": 30, "theta2_deg": 60, "omega1": 2.0, "omega2": -1.5 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*2.0*Math.cos(30*Math.PI/180)+0.4*(-1.5)*Math.cos(60*Math.PI/180)", "sig_figs": 3, "unit": "m/s", "note": "水平分量 v2x" },
+        { "no": "C2", "expr": "0.5*2.0*Math.sin(30*Math.PI/180)+0.4*(-1.5)*Math.sin(60*Math.PI/180)", "sig_figs": 3, "unit": "m/s", "note": "竖直分量 v2y" },
+        { "no": "C3", "expr": "Math.sqrt((0.5*2.0*Math.cos(30*Math.PI/180)+0.4*(-1.5)*Math.cos(60*Math.PI/180))**2+(0.5*2.0*Math.sin(30*Math.PI/180)+0.4*(-1.5)*Math.sin(60*Math.PI/180))**2)", "sig_figs": 3, "unit": "m/s", "note": "速度大小" }
+      ],
+      "sig_figs": 3,
+      "reading": "v2≈(0.566, −0.0196) m/s，大小≈0.566 m/s；两个速度几乎垂直，所以合速度比 1.0 m/s 小很多。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-09",
+    "title": "平方多出的两倍点积：夹角就是 θ1−θ2",
+    "question": "为什么两个速度平方时会多出一项余弦，而余弦里是两角之差？",
+    "given": ["v1=l1θ̇1(cosθ1, sinθ1)", "v2 的另一段是 l2θ̇2(cosθ2, sinθ2)"],
+    "unknown": ["交叉项 2v1·(第二段速度) 的化简结果"],
+    "tex": "2\\mathbf v_1\\cdot l_2\\dot\\theta_2(\\cos\\theta_2,\\,\\sin\\theta_2) =2l_1l_2\\dot\\theta_1\\dot\\theta_2(\\cos\\theta_1\\cos\\theta_2+\\sin\\theta_1\\sin\\theta_2) =2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2).",
+    "symbols": [
+      { "sym": "\\theta_1-\\theta_2", "read": "theta 一 减 theta 二", "meaning": "两杆切向之间的夹角", "unit": "rad" },
+      { "sym": "\\dot\\theta_1", "read": "theta 一 一点", "meaning": "上杆角速度", "unit": "1/s" },
+      { "sym": "\\dot\\theta_2", "read": "theta 二 一点", "meaning": "下杆角速度", "unit": "1/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathbf v_1\\cdot l_2\\dot\\theta_2(\\cos\\theta_2,\\,\\sin\\theta_2)=l_1l_2\\dot\\theta_1\\dot\\theta_2\\left(\\cos\\theta_1\\cos\\theta_2+\\sin\\theta_1\\sin\\theta_2\\right)", "basis": "定义", "note": "点积按分量相乘再相加：两个矢量的标量系数相乘，方向矢量的对应分量相乘。" },
+      { "no": "S2", "tex": "\\cos\\theta_1\\cos\\theta_2+\\sin\\theta_1\\sin\\theta_2=\\cos(\\theta_1-\\theta_2)", "basis": "三角恒等式", "note": "这是余弦的差角公式；两个方向矢量的点积只剩夹角余弦，正是“方向差多少”的量度。" },
+      { "no": "S3", "tex": "2\\mathbf v_1\\cdot l_2\\dot\\theta_2(\\cos\\theta_2,\\,\\sin\\theta_2)=2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)", "basis": "代数变形", "note": "平方展开 (v1+u)² 里的两倍点积，把 S2 代回即得。" }
+    ],
+    "result": "2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)",
+    "dimension": {
+      "check": "交叉项是速度平方",
+      "expr": "m^2/s^2 == m^2/s^2",
+      "note": "l1l2θ̇1θ̇2 是 m·m·(1/s)·(1/s)=m²/s²，余弦无量纲。"
+    },
+    "reading": "余弦项不是展开时多写的，它记录了两个速度方向的夹角。两杆同向时余弦为正、动能变大；反向时余弦为负、动能变小。",
+    "pitfalls": [
+      { "wrong": "把交叉项写成 2l1l2θ̇1θ̇2。", "why": "两个切向一般不平行，点积必须带夹角余弦；直接写 1 等于假设两杆始终同向。" },
+      { "wrong": "把余弦写成 cos(θ1+θ2)。", "why": "差角公式对应的是两个方向矢量分量的组合，夹角本身就是 θ1−θ2。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "点积与差角公式属标准三角内容，按课页表达式重组。" },
+    "example": {
+      "scenario": "取 l1=0.50 m、l2=0.40 m、θ1=30°、θ2=60°、θ̇1=2.0 rad/s、θ̇2=−1.5 rad/s，核对交叉项",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定角度与角速度下核对一项代数式。",
+      "inputs": { "l1": 0.5, "l2": 0.4, "theta1_deg": 30, "theta2_deg": 60, "omega1": 2.0, "omega2": -1.5 },
+      "calc": [
+        { "no": "C1", "expr": "Math.cos(30*Math.PI/180)*Math.cos(60*Math.PI/180)+Math.sin(30*Math.PI/180)*Math.sin(60*Math.PI/180)", "sig_figs": 3, "unit": "1", "note": "两个方向矢量的点积" },
+        { "no": "C2", "expr": "Math.cos((30-60)*Math.PI/180)", "sig_figs": 3, "unit": "1", "note": "差角余弦，应与 C1 相同" },
+        { "no": "C3", "expr": "2*0.5*0.4*2.0*(-1.5)*Math.cos((30-60)*Math.PI/180)", "sig_figs": 3, "unit": "m^2/s^2", "note": "交叉项数值" }
+      ],
+      "sig_figs": 3,
+      "reading": "C1 与 C2 都≈0.866，验证差角公式；交叉项≈−1.04 m²/s²，负号来自 θ̇2 与余弦的乘积。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-10",
+    "title": "第二个球的速率平方：三项各就各位",
+    "question": "把 v2 平方，得到的三项分别对应什么？",
+    "given": ["v2=v1+l2θ̇2(cosθ2, sinθ2)", "v1²=l1²θ̇1²", "交叉项=2l1l2θ̇1θ̇2cos(θ1−θ2)"],
+    "unknown": ["v2² 的完整表达式"],
+    "tex": "v_2^2=l_1^2\\dot\\theta_1^2+l_2^2\\dot\\theta_2^2+2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2),",
+    "symbols": [
+      { "sym": "v_2^2", "read": "v 二 平方", "meaning": "第二个球速率的平方", "unit": "m^2/s^2" },
+      { "sym": "\\theta_1-\\theta_2", "read": "theta 一 减 theta 二", "meaning": "两切向夹角", "unit": "rad" },
+      { "sym": "l_2", "read": "l 二", "meaning": "下杆长度", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "v_2^2=\\mathbf v_2\\cdot\\mathbf v_2=\\mathbf v_1\\cdot\\mathbf v_1+2\\mathbf v_1\\cdot\\mathbf u+\\mathbf u\\cdot\\mathbf u,\\quad \\mathbf u=l_2\\dot\\theta_2(\\cos\\theta_2,\\,\\sin\\theta_2)", "basis": "代数变形", "note": "把矢量平方按 (a+b)² 展开成三块：前项平方、两倍点积、后项平方。" },
+      { "no": "S2", "tex": "\\mathbf v_1\\cdot\\mathbf v_1=l_1^2\\dot\\theta_1^2,\\qquad \\mathbf u\\cdot\\mathbf u=l_2^2\\dot\\theta_2^2", "basis": "三角恒等式", "note": "每个方向矢量的长度都是 1，所以平方后只剩标量系数的平方，正弦余弦平方和为一。" },
+      { "no": "S3", "tex": "v_2^2=l_1^2\\dot\\theta_1^2+l_2^2\\dot\\theta_2^2+2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)", "basis": "代数变形", "note": "把 S2 的两项与已知交叉项合并，得到完整形式；三项单位一致，都是速度平方。" }
+    ],
+    "result": "v_2^2=l_1^2\\dot\\theta_1^2+l_2^2\\dot\\theta_2^2+2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)",
+    "dimension": {
+      "check": "三项都是速度平方",
+      "expr": "m^2/s^2 == m^2/s^2",
+      "note": "每一项都是长度平方乘角速度平方，单位 m²/s²；余弦项也同样。"
+    },
+    "reading": "三项的结构值得记住：两段各自的速率平方，加一个由方向夹角决定的干涉项。这个形状在耦合振动、分子振动里反复出现。",
+    "pitfalls": [
+      { "wrong": "只写两项平方，把交叉项当作高阶小量丢掉。", "why": "交叉项与两项平方同阶，都是长度平方乘角速度平方；丢掉它会让动能随夹角的变化完全消失。" },
+      { "wrong": "把交叉项写成 2l1l2θ̇1θ̇2 而丢掉余弦。", "why": "两个切向不平行，点积必须带夹角余弦；θ1=θ2 时余弦为 1，两项叠加最大。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "矢量平方展开属标准运算，按课页表达式整理。" },
+    "example": {
+      "scenario": "取 l1=0.50 m、l2=0.40 m、θ1=30°、θ2=60°、θ̇1=2.0 rad/s、θ̇2=−1.5 rad/s，核对 v2²",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定瞬时状态下计算速度平方。",
+      "inputs": { "l1": 0.5, "l2": 0.4, "theta1_deg": 30, "theta2_deg": 60, "omega1": 2.0, "omega2": -1.5 },
+      "calc": [
+        { "no": "C1", "expr": "0.5**2*2.0**2", "sig_figs": 3, "unit": "m^2/s^2", "note": "第一项 l1²θ̇1²" },
+        { "no": "C2", "expr": "0.4**2*(-1.5)**2", "sig_figs": 3, "unit": "m^2/s^2", "note": "第二项 l2²θ̇2²" },
+        { "no": "C3", "expr": "0.5**2*2.0**2+0.4**2*(-1.5)**2+2*0.5*0.4*2.0*(-1.5)*Math.cos((30-60)*Math.PI/180)", "sig_figs": 3, "unit": "m^2/s^2", "note": "三项之和，即 v2²" }
+      ],
+      "sig_figs": 3,
+      "reading": "第一项 1.00、第二项 0.360、交叉项 −1.04，合计 0.321 m²/s²；与由分量算出的 0.566²≈0.320 相符。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-11",
+    "title": "双摆动能：两个质量各管一段",
+    "question": "为什么动能里第一段带 (m1+m2)，第二段只带 m2？",
+    "given": ["v1²=l1²θ̇1²", "v2²=l1²θ̇1²+l2²θ̇2²+2l1l2θ̇1θ̇2cos(θ1−θ2)", "T=½m1v1²+½m2v2²"],
+    "unknown": ["双摆的动能 T"],
+    "tex": "T=\\frac12(m_1+m_2)l_1^2\\dot\\theta_1^2+\\frac12m_2l_2^2\\dot\\theta_2^2 +m_2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2),",
+    "symbols": [
+      { "sym": "T", "read": "T", "meaning": "双摆总动能", "unit": "J" },
+      { "sym": "m_1", "read": "m 一", "meaning": "上球质量", "unit": "kg" },
+      { "sym": "m_2", "read": "m 二", "meaning": "下球质量", "unit": "kg" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "T=\\frac12m_1v_1^2+\\frac12m_2v_2^2", "basis": "定义", "note": "两个质点各自的动能相加；这里没有转动惯量，因为两球都当作点质量。" },
+      { "no": "S2", "tex": "T=\\frac12m_1l_1^2\\dot\\theta_1^2+\\frac12m_2\\left(l_1^2\\dot\\theta_1^2+l_2^2\\dot\\theta_2^2+2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)\\right)", "basis": "代数变形", "note": "把 v2² 整段代入，第二项展开成三块，各自保留 m2 系数。" },
+      { "no": "S3", "tex": "T=\\frac12(m_1+m_2)l_1^2\\dot\\theta_1^2+\\frac12m_2l_2^2\\dot\\theta_2^2+m_2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)", "basis": "代数变形", "note": "合并含 θ̇1² 的两项得 (m1+m2)；交叉项的 ½ 与 2 相乘为 1，所以系数只剩 m2。" }
+    ],
+    "result": "T=\\frac12(m_1+m_2)l_1^2\\dot\\theta_1^2+\\frac12m_2l_2^2\\dot\\theta_2^2+m_2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)",
+    "dimension": {
+      "check": "三项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "每项都是质量乘长度平方乘角速度平方，单位 kg·m²/s²，即焦耳。"
+    },
+    "reading": "上球一动，下球必须跟着动，所以 θ̇1² 前面是两者质量之和；下杆的摆动只由 m2 承担。质量比因此决定了两个模的耦合强弱。",
+    "pitfalls": [
+      { "wrong": "把第一项写成 ½m1l1²θ̇1²。", "why": "下球的速度里也含 l1θ̇1；上杆摆动会带着下球整体平移，所以这一项要计入 m2。" },
+      { "wrong": "把交叉项系数写成 ½m2l1l2。", "why": "v2² 展开的两倍点积是 2，乘 ½m2 后恰好为 1；再留一个 ½ 会使交叉项小一半。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "双摆动能属标准结果，按课页符号整理系数。" },
+    "example": {
+      "scenario": "取 m1=0.20 kg、m2=0.10 kg、l1=0.50 m、l2=0.40 m，在 θ1=30°、θ2=60°、θ̇1=2.0 rad/s、θ̇2=−1.5 rad/s 处算动能",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定瞬时状态下算动能。",
+      "inputs": { "m1": 0.2, "m2": 0.1, "l1": 0.5, "l2": 0.4, "theta1_deg": 30, "theta2_deg": 60, "omega1": 2.0, "omega2": -1.5 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*(0.2+0.1)*0.5**2*2.0**2", "sig_figs": 3, "unit": "J", "note": "第一项 ½(m1+m2)l1²θ̇1²" },
+        { "no": "C2", "expr": "0.5*0.1*0.4**2*(-1.5)**2", "sig_figs": 3, "unit": "J", "note": "第二项 ½m2l2²θ̇2²" },
+        { "no": "C3", "expr": "0.5*(0.2+0.1)*0.5**2*2.0**2+0.5*0.1*0.4**2*(-1.5)**2+0.1*0.5*0.4*2.0*(-1.5)*Math.cos((30-60)*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "三项之和即 T" }
+      ],
+      "sig_figs": 3,
+      "reading": "三项分别是 0.150、0.0180、−0.0520 J，合计 T≈0.116 J；交叉项为负，说明此时两杆反向摆，动能被抵消一部分。"
+    }
+  }
+,
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-12",
+    "title": "双摆势能：两个高度各算一次",
+    "question": "为什么势能里 (m1+m2) 配 l1，而 l2 只配 m2？",
+    "given": ["上球高度 −l1 cosθ1", "下球高度比上球再低 l2 cosθ2", "重力势能以悬点为零点"],
+    "unknown": ["双摆的势能 V"],
+    "tex": "V=-(m_1+m_2)gl_1\\cos\\theta_1-m_2gl_2\\cos\\theta_2.",
+    "symbols": [
+      { "sym": "V", "read": "V", "meaning": "总重力势能", "unit": "J" },
+      { "sym": "m_1", "read": "m 一", "meaning": "上球质量", "unit": "kg" },
+      { "sym": "\\theta_2", "read": "theta 二", "meaning": "下杆摆角", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "h_1=-l_1\\cos\\theta_1", "basis": "题设条件", "note": "上球到悬点的竖直距离是 l1cosθ1，悬点在上方，故高度取负。" },
+      { "no": "S2", "tex": "h_2=h_1-l_2\\cos\\theta_2=-l_1\\cos\\theta_1-l_2\\cos\\theta_2", "basis": "题设条件", "note": "下球挂在上球之下，再低一段 l2cosθ2；所以两段余弦都要出现。" },
+      { "no": "S3", "tex": "V=m_1gh_1+m_2gh_2=-(m_1+m_2)gl_1\\cos\\theta_1-m_2gl_2\\cos\\theta_2", "basis": "代数变形", "note": "按质量分别记账再合并：l1 那段被两个球共用，所以配 (m1+m2)；l2 只有下球走。" }
+    ],
+    "result": "V=-(m_1+m_2)gl_1\\cos\\theta_1-m_2gl_2\\cos\\theta_2",
+    "dimension": {
+      "check": "两项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "质量乘重力加速度乘长度，单位 kg·m²/s²，即焦耳。"
+    },
+    "reading": "势能的两个系数与动能的 (m1+m2)、m2 完全对应，不是巧合：它们记录的都是“谁必须跟着这一段动”。",
+    "pitfalls": [
+      { "wrong": "把 l1 那段写成 −m1gl1 cosθ1。", "why": "上球与下球都处在这一段的下方，两者都随 θ1 升降；漏掉 m2 会让势能对 θ1 的导数偏小。" },
+      { "wrong": "把 l2 那段系数写成 (m1+m2)。", "why": "l2 只改变下球的高度，上球不受影响；系数只能是 m2。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "双摆势能属标准几何，按课页符号写出。" },
+    "example": {
+      "scenario": "取 m1=0.20 kg、m2=0.10 kg、l1=0.50 m、l2=0.40 m，在 θ1=30°、θ2=60° 处算势能",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一组确定的两个摆角处算势能。",
+      "inputs": { "m1": 0.2, "m2": 0.1, "l1": 0.5, "l2": 0.4, "theta1_deg": 30, "theta2_deg": 60 },
+      "calc": [
+        { "no": "C1", "expr": "-(0.2+0.1)*9.8*0.5*Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "l1 段贡献" },
+        { "no": "C2", "expr": "-0.1*9.8*0.4*Math.cos(60*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "l2 段贡献" },
+        { "no": "C3", "expr": "-(0.2+0.1)*9.8*0.5*Math.cos(30*Math.PI/180)-0.1*9.8*0.4*Math.cos(60*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "总势能" }
+      ],
+      "sig_figs": 3,
+      "reading": "两段分别贡献 −1.27 J 与 −0.196 J，合计 V≈−1.47 J；负号表示摆球都在悬点下方。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-13",
+    "title": "把 L 写全：三项动能、两项余弦",
+    "question": "把 T 与 V 拼成 L=T−V 时，符号如何逐项分配？",
+    "given": ["T 的完整表达式", "V 的完整表达式", "L=T−V"],
+    "unknown": ["双摆拉格朗日量的完整形式"],
+    "tex": "\\begin{aligned} L={}&\\frac12(m_1+m_2)l_1^2\\dot\\theta_1^2+\\frac12m_2l_2^2\\dot\\theta_2^2 +m_2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)\\\\ &+(m_1+m_2)gl_1\\cos\\theta_1+m_2gl_2\\cos\\theta_2. \\end{aligned}",
+    "symbols": [
+      { "sym": "L", "read": "L", "meaning": "拉格朗日量", "unit": "J" },
+      { "sym": "\\cos(\\theta_1-\\theta_2)", "read": "cos theta 一 减 theta 二", "meaning": "两个切向的夹角余弦", "unit": "1" },
+      { "sym": "g", "read": "g", "meaning": "重力加速度", "unit": "m/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "L=T-V", "basis": "定义", "note": "拉格朗日量的定义就是动能减势能；这一步先摆好账本，符号留待下一步逐个处理。" },
+      { "no": "S2", "tex": "T=\\frac12(m_1+m_2)l_1^2\\dot\\theta_1^2+\\frac12m_2l_2^2\\dot\\theta_2^2+m_2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)", "basis": "题设条件", "note": "动能三项原样搬入 L，系数与符号都不变。" },
+      { "no": "S3", "tex": "-V=+(m_1+m_2)gl_1\\cos\\theta_1+m_2gl_2\\cos\\theta_2", "basis": "代数变形", "note": "V 的两项都带负号，减去它就整体变正；这是后面对 θ 求导出现 +sinθ 的原因。" },
+      { "no": "S4", "tex": "L=\\frac12(m_1+m_2)l_1^2\\dot\\theta_1^2+\\frac12m_2l_2^2\\dot\\theta_2^2+m_2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)+(m_1+m_2)gl_1\\cos\\theta_1+m_2gl_2\\cos\\theta_2", "basis": "代数变形", "note": "把 S2 与 S3 相加，得到五个并列项；动能项含 θ̇，势能项只含 θ。" }
+    ],
+    "result": "L=\\frac12(m_1+m_2)l_1^2\\dot\\theta_1^2+\\frac12m_2l_2^2\\dot\\theta_2^2+m_2l_1l_2\\dot\\theta_1\\dot\\theta_2\\cos(\\theta_1-\\theta_2)+(m_1+m_2)gl_1\\cos\\theta_1+m_2gl_2\\cos\\theta_2",
+    "dimension": {
+      "check": "五项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "动能项是 kg·m²/s²，势能项是 kg·m/s²·m，量纲相同，可以并列相加。"
+    },
+    "reading": "写全之后，方程的两条来源一目了然：动能项贡献 θ̈ 与离心项，势能项贡献恢复力。之后只需对两个坐标各做一次欧拉–拉格朗日运算。",
+    "pitfalls": [
+      { "wrong": "把 L 写成 T+V。", "why": "拉格朗日量是动能减势能；写成加号会让势能变成“倒扣”，最低点反而变成不稳定平衡。" },
+      { "wrong": "把势能项的余弦写成 sin。", "why": "高度由 cosθ 给出；对 θ 求导后才变成 sinθ，不能提前把余弦换热。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "双摆拉格朗日量属标准结果，按课页表达式整理。" },
+    "example": {
+      "scenario": "取 m1=0.20 kg、m2=0.10 kg、l1=0.50 m、l2=0.40 m，在 θ1=30°、θ2=60°、θ̇1=2.0 rad/s、θ̇2=−1.5 rad/s 处算 L",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定瞬时状态下算拉格朗日量。",
+      "inputs": { "m1": 0.2, "m2": 0.1, "l1": 0.5, "l2": 0.4, "theta1_deg": 30, "theta2_deg": 60, "omega1": 2.0, "omega2": -1.5 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*(0.2+0.1)*0.5**2*2.0**2+0.5*0.1*0.4**2*(-1.5)**2+0.1*0.5*0.4*2.0*(-1.5)*Math.cos((30-60)*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "动能三项之和" },
+        { "no": "C2", "expr": "(0.2+0.1)*9.8*0.5*Math.cos(30*Math.PI/180)+0.1*9.8*0.4*Math.cos(60*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "−V，即两个正的势能项" },
+        { "no": "C3", "expr": "0.5*(0.2+0.1)*0.5**2*2.0**2+0.5*0.1*0.4**2*(-1.5)**2+0.1*0.5*0.4*2.0*(-1.5)*Math.cos((30-60)*Math.PI/180)+(0.2+0.1)*9.8*0.5*Math.cos(30*Math.PI/180)+0.1*9.8*0.4*Math.cos(60*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "L=T−V 的完整和" }
+      ],
+      "sig_figs": 3,
+      "reading": "T≈0.116 J，−V≈1.47 J，L≈1.59 J；L 主要是势能贡献，因为两个摆都垂在悬点下方很远。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-14",
+    "title": "对 θ1 求方程：乘积求导留下离心项",
+    "question": "对 θ1 做欧拉–拉格朗日运算，为什么最后剩下一个 θ̇2² 的正弦项？",
+    "given": ["L 的完整表达式", "交叉项含 cos(θ1−θ2)，对 θ1 与对时间都要小心"],
+    "unknown": ["θ1 的运动方程"],
+    "tex": "(m_1+m_2)l_1^2\\ddot\\theta_1+m_2l_1l_2\\ddot\\theta_2\\cos(\\theta_1-\\theta_2) +m_2l_1l_2\\dot\\theta_2^2\\sin(\\theta_1-\\theta_2)+(m_1+m_2)gl_1\\sin\\theta_1=0.",
+    "symbols": [
+      { "sym": "\\ddot\\theta_1", "read": "theta 一 双点", "meaning": "上杆角加速度", "unit": "1/s^2" },
+      { "sym": "\\Delta", "read": "Delta", "meaning": "记 Δ=θ1−θ2，两杆夹角", "unit": "rad" },
+      { "sym": "m_2", "read": "m 二", "meaning": "下球质量", "unit": "kg" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\partial L}{\\partial\\dot\\theta_1}=(m_1+m_2)l_1^2\\dot\\theta_1+m_2l_1l_2\\dot\\theta_2\\cos(\\theta_1-\\theta_2)", "basis": "微积分基本定理", "note": "两项含 θ̇1：第一项线性，交叉项只把 θ̇1 当一次因子，余弦对 θ̇1 求偏导时为常数。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot\\theta_1}=(m_1+m_2)l_1^2\\ddot\\theta_1+m_2l_1l_2\\ddot\\theta_2\\cos\\Delta-m_2l_1l_2\\dot\\theta_2\\sin\\Delta\\,(\\dot\\theta_1-\\dot\\theta_2)", "basis": "微积分基本定理", "note": "交叉项是乘积 θ̇2·cosΔ，要对两部分分别求导：θ̈2 一项，余弦求导再带出 Δ̇=θ̇1−θ̇2。" },
+      { "no": "S3", "tex": "\\frac{\\partial L}{\\partial\\theta_1}=-m_2l_1l_2\\dot\\theta_1\\dot\\theta_2\\sin\\Delta-(m_1+m_2)gl_1\\sin\\theta_1", "basis": "微积分基本定理", "note": "对 θ1 求偏导：交叉项的余弦给出负正弦，势能项的余弦同样给出负正弦，两个负号都保留。" },
+      { "no": "S4", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot\\theta_1}-\\frac{\\partial L}{\\partial\\theta_1}=0\\ \\Longrightarrow\\ (m_1+m_2)l_1^2\\ddot\\theta_1+m_2l_1l_2\\ddot\\theta_2\\cos\\Delta+m_2l_1l_2\\dot\\theta_2^2\\sin\\Delta+(m_1+m_2)gl_1\\sin\\theta_1=0", "basis": "代数变形", "note": "相减时 −m2l1l2θ̇1θ̇2sinΔ 与 ∂L/∂θ1 中的同类项抵消，只剩 θ̇2² 那一个正弦项，这就是离心项。" }
+    ],
+    "result": "(m_1+m_2)l_1^2\\ddot\\theta_1+m_2l_1l_2\\ddot\\theta_2\\cos(\\theta_1-\\theta_2)+m_2l_1l_2\\dot\\theta_2^2\\sin(\\theta_1-\\theta_2)+(m_1+m_2)gl_1\\sin\\theta_1=0",
+    "dimension": {
+      "check": "四项都是力矩",
+      "expr": "kg*m^2/s^2 == N*m",
+      "note": "质量乘长度平方乘角加速度是 kg·m²/s²；势能项是质量乘重力加速度乘长度，同为 N·m。"
+    },
+    "reading": "方程里三项来源清楚：惯性（两个 θ̈）、离心（θ̇2² 一项）、重力恢复。交叉项的 θ̇1θ̇2 部分在相减中互相抵消，这是拉格朗日方法自动完成的对账。",
+    "pitfalls": [
+      { "wrong": "对交叉项求导时只写 θ̈2cosΔ。", "why": "cosΔ 依赖时间，乘积求导要再加一项 −θ̇2 sinΔ·Δ̇；漏掉它就没有离心项。" },
+      { "wrong": "把 ∂L/∂θ1 里的势能项写成 +(m1+m2)gl1 sinθ1。", "why": "L 中是 +cosθ1，对 θ1 求导得 −sinθ1；符号写反会让重力变成推开平衡位置。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "双摆运动方程属标准结果，本卡补出乘积求导的每一步。" },
+    "example": {
+      "scenario": "取 m1=m2=1.0 kg、l1=l2=1.0 m、θ1=0.30 rad、θ2=0.10 rad、θ̇1=0.50、θ̇2=−0.30 rad/s、θ̈1=−1.0、θ̈2=0.50 rad/s²，核对 θ1 方程的左边",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的瞬时状态上核对表达式。",
+      "inputs": { "m1": 1.0, "m2": 1.0, "l1": 1.0, "l2": 1.0, "theta1": 0.3, "theta2": 0.1, "omega1": 0.5, "omega2": -0.3, "alpha1": -1.0, "alpha2": 0.5 },
+      "calc": [
+        { "no": "C1", "expr": "(1.0+1.0)*1.0**2*(-1.0)", "sig_figs": 3, "unit": "N*m", "note": "惯性项 (m1+m2)l1²θ̈1" },
+        { "no": "C2", "expr": "1.0*1.0*1.0*0.50*Math.cos(0.30-0.10)+1.0*1.0*1.0*0.30**2*Math.sin(0.30-0.10)", "sig_figs": 3, "unit": "N*m", "note": "耦合项与离心项之和" },
+        { "no": "C3", "expr": "(1.0+1.0)*1.0**2*(-1.0)+1.0*1.0*1.0*0.50*Math.cos(0.30-0.10)+1.0*1.0*1.0*0.30**2*Math.sin(0.30-0.10)+(1.0+1.0)*9.8*1.0*Math.sin(0.30)", "sig_figs": 3, "unit": "N*m", "note": "四项之和，即方程左边" }
+      ],
+      "sig_figs": 3,
+      "reading": "惯性项 −2.00、耦合与离心项 0.508、重力项 5.79，左边≈4.30 N·m；这个状态并不满足方程，但每一项都算得出来，说明表达式可用。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-15",
+    "title": "对 θ2 求方程：离心项换成 θ̇1²",
+    "question": "对 θ2 做同样的运算，为什么离心项的角速度因子变成了 θ̇1²？",
+    "given": ["L 的完整表达式", "交叉项对 θ2 的偏导与对 θ1 不同号"],
+    "unknown": ["θ2 的运动方程"],
+    "tex": "m_2l_2^2\\ddot\\theta_2+m_2l_1l_2\\ddot\\theta_1\\cos(\\theta_1-\\theta_2) -m_2l_1l_2\\dot\\theta_1^2\\sin(\\theta_1-\\theta_2)+m_2gl_2\\sin\\theta_2=0.",
+    "symbols": [
+      { "sym": "\\ddot\\theta_2", "read": "theta 二 双点", "meaning": "下杆角加速度", "unit": "1/s^2" },
+      { "sym": "\\dot\\theta_1", "read": "theta 一 一点", "meaning": "上杆角速度", "unit": "1/s" },
+      { "sym": "g", "read": "g", "meaning": "重力加速度", "unit": "m/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\partial L}{\\partial\\dot\\theta_2}=m_2l_2^2\\dot\\theta_2+m_2l_1l_2\\dot\\theta_1\\cos\\Delta", "basis": "微积分基本定理", "note": "含 θ̇2 的也是两项：下杆自身项与交叉项；交叉项里 θ̇1 当常数。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot\\theta_2}=m_2l_2^2\\ddot\\theta_2+m_2l_1l_2\\ddot\\theta_1\\cos\\Delta-m_2l_1l_2\\dot\\theta_1\\sin\\Delta\\,(\\dot\\theta_1-\\dot\\theta_2)", "basis": "微积分基本定理", "note": "交叉项仍是乘积，余弦求导给出 −sinΔ·Δ̇；注意这次前面乘的是 θ̇1。" },
+      { "no": "S3", "tex": "\\frac{\\partial L}{\\partial\\theta_2}=+m_2l_1l_2\\dot\\theta_1\\dot\\theta_2\\sin\\Delta-m_2gl_2\\sin\\theta_2", "basis": "微积分基本定理", "note": "θ2 在 Δ 中带负号，对 θ2 求导多一个负号，所以交叉项这里是正正弦；势能项仍是负正弦。" },
+      { "no": "S4", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot\\theta_2}-\\frac{\\partial L}{\\partial\\theta_2}=0\\ \\Longrightarrow\\ m_2l_2^2\\ddot\\theta_2+m_2l_1l_2\\ddot\\theta_1\\cos\\Delta-m_2l_1l_2\\dot\\theta_1^2\\sin\\Delta+m_2gl_2\\sin\\theta_2=0", "basis": "代数变形", "note": "相减后含 θ̇1θ̇2 的两项抵消，留下 −m2l1l2θ̇1²sinΔ，这就是下杆感受到的离心项。" }
+    ],
+    "result": "m_2l_2^2\\ddot\\theta_2+m_2l_1l_2\\ddot\\theta_1\\cos(\\theta_1-\\theta_2)-m_2l_1l_2\\dot\\theta_1^2\\sin(\\theta_1-\\theta_2)+m_2gl_2\\sin\\theta_2=0",
+    "dimension": {
+      "check": "四项都是力矩",
+      "expr": "kg*m^2/s^2 == N*m",
+      "note": "每项都是质量乘长度平方乘角加速度或角速度平方，单位与 N·m 相同。"
+    },
+    "reading": "两个方程结构对称：各自有一个惯性项、一个耦合项、一个离心项、一个重力项。差别只在离心项用的是对方角速度的平方，符号也随 Δ 的求导方向改变。",
+    "pitfalls": [
+      { "wrong": "把离心项写成 +m2l1l2θ̇1²sinΔ。", "why": "∂L/∂θ2 带着正号，而 d/dt 项带着负号，相减后应为负；符号错了会把离心力变成向心汇聚。" },
+      { "wrong": "把 ∂L/∂θ2 中的势能项符号记成与 θ1 方程相同。", "why": "θ2 只出现在第二段势能里，系数是 m2gl2，不是 (m1+m2)gl1；两者不能混用。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "第二个运动方程属标准结果，本卡补出乘积求导细节。" },
+    "example": {
+      "scenario": "取 m2=1.0 kg、l1=l2=1.0 m、θ1=0.30 rad、θ2=0.10 rad、θ̇1=0.50 rad/s、θ̈1=−1.0、θ̈2=0.50 rad/s²，核对 θ2 方程的左边",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的瞬时状态上核对表达式。",
+      "inputs": { "m2": 1.0, "l1": 1.0, "l2": 1.0, "theta1": 0.3, "theta2": 0.1, "omega1": 0.5, "alpha1": -1.0, "alpha2": 0.5 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*1.0**2*0.50", "sig_figs": 3, "unit": "N*m", "note": "下杆惯性项 m2l2²θ̈2" },
+        { "no": "C2", "expr": "-1.0*1.0*1.0*1.0*Math.cos(0.30-0.10)-1.0*1.0*1.0*0.50**2*Math.sin(0.30-0.10)", "sig_figs": 3, "unit": "N*m", "note": "耦合项与离心项之和" },
+        { "no": "C3", "expr": "1.0*1.0**2*0.50-1.0*1.0*1.0*1.0*Math.cos(0.30-0.10)-1.0*1.0*1.0*0.50**2*Math.sin(0.30-0.10)+1.0*9.8*1.0*Math.sin(0.10)", "sig_figs": 3, "unit": "N*m", "note": "四项之和，即方程左边" }
+      ],
+      "sig_figs": 3,
+      "reading": "惯性项 0.500、耦合与离心项 −1.03、重力项 0.978，左边≈0.449 N·m；数值不为零，说明这组状态不是解，但各项含义清楚。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-16",
+    "title": "等长等质量的线性化：两条方程一起变简单",
+    "question": "在小角、等长等质量的条件下，两个方程会简化成什么样子？",
+    "given": ["m1=m2=m，l1=l2=l", "θ1、θ2 都很小，cos(θ1−θ2)≈1、sinθ≈θ", "θ̇² 是二次小量，可以丢开"],
+    "unknown": ["线性化后的两个运动方程"],
+    "tex": "2l\\ddot\\theta_1+l\\ddot\\theta_2+2g\\theta_1=0,\\qquad l\\ddot\\theta_1+l\\ddot\\theta_2+g\\theta_2=0.",
+    "symbols": [
+      { "sym": "l", "read": "l", "meaning": "两根杆的公共长度", "unit": "m" },
+      { "sym": "\\theta_1", "read": "theta 一", "meaning": "上杆小摆角", "unit": "rad" },
+      { "sym": "\\theta_2", "read": "theta 二", "meaning": "下杆小摆角", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "m_1=m_2=m,\\quad l_1=l_2=l\\ \\Longrightarrow\\ (2m)l^2\\ddot\\theta_1+ml^2\\ddot\\theta_2\\cos\\Delta+(2m)gl\\sin\\theta_1=0", "basis": "题设条件", "note": "把等长等质量代进 θ1 方程，离心项含 θ̇2²，属二次小量，先放在一边。" },
+      { "no": "S2", "tex": "\\cos\\Delta\\approx1,\\quad \\sin\\theta_1\\approx\\theta_1\\ \\Longrightarrow\\ 2l\\ddot\\theta_1+l\\ddot\\theta_2+2g\\theta_1=0", "basis": "三角恒等式", "note": "余弦取 1，正弦取角本身，整式再除以公因子 ml，得到第一条线性方程。" },
+      { "no": "S3", "tex": "ml^2\\ddot\\theta_2+ml^2\\ddot\\theta_1\\cos\\Delta+mg l\\sin\\theta_2=0\\ \\Longrightarrow\\ l\\ddot\\theta_1+l\\ddot\\theta_2+g\\theta_2=0", "basis": "题设条件", "note": "θ2 方程同样处理：离心项 −ml²θ̇1²sinΔ 为二次小量，余弦取 1、正弦取角，再除以 ml。" }
+    ],
+    "result": "2l\\ddot\\theta_1+l\\ddot\\theta_2+2g\\theta_1=0,\\qquad l\\ddot\\theta_1+l\\ddot\\theta_2+g\\theta_2=0",
+    "dimension": {
+      "check": "每项都是加速度",
+      "expr": "m/s^2 == m/s^2",
+      "note": "lθ̈ 是 m/s²；gθ 中 θ 无量纲，也是 m/s²，三项可以相加。"
+    },
+    "reading": "线性化只做两件事：余弦换成 1、正弦换成角，再把含角速度平方的项当二次小量放开。得到的是一组常系数线性方程，可以用同一频率试探解。",
+    "pitfalls": [
+      { "wrong": "线性化时把 sinθ 换成 sinθ0 这样的常数。", "why": "这里平衡位置是 θ=0，正弦在零点附近展开的首项就是 θ 本身；换成常数会把振动变成受迫平移。" },
+      { "wrong": "保留 θ̇² 的离心项。", "why": "小振动中角速度与振幅同阶，θ̇² 是振幅的二次小量，与 θ 的一次项相比可以放开，否则方程不再是线性的。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "对称双摆线性化属标准结果，按课页条件整理。" },
+    "example": {
+      "scenario": "取 l=0.50 m、g=9.8 m/s²，用慢模（θ2=√2 θ1、ω²=(2−√2)g/l）取 θ1=0.050 rad，核对两条线性方程",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定振幅的振动状态上核对方程残差。",
+      "inputs": { "l": 0.5, "g": 9.8, "theta1": 0.05 },
+      "calc": [
+        { "no": "C1", "expr": "-(2-Math.sqrt(2))*9.8/0.5*0.05", "sig_figs": 3, "unit": "1/s^2", "note": "慢模角加速度 θ̈1=−ω²θ1" },
+        { "no": "C2", "expr": "2*0.5*(-(2-Math.sqrt(2))*9.8/0.5*0.05)+0.5*(-(2-Math.sqrt(2))*9.8/0.5*0.05*Math.sqrt(2))+2*9.8*0.05", "sig_figs": 3, "unit": "m/s^2", "note": "第一条方程的左边" },
+        { "no": "C3", "expr": "0.5*(-(2-Math.sqrt(2))*9.8/0.5*0.05)+0.5*(-(2-Math.sqrt(2))*9.8/0.5*0.05*Math.sqrt(2))+9.8*0.05*Math.sqrt(2)", "sig_figs": 3, "unit": "m/s^2", "note": "第二条方程的左边" }
+      ],
+      "sig_figs": 3,
+      "reading": "θ̈1≈−0.574 rad/s²，两条方程的左边都落到 10⁻¹⁶ 的浮点零附近，说明这个慢模确实满足线性化方程。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-17",
+    "title": "同频试探解：把微分方程变成代数方程",
+    "question": "设两个角按同一频率振动，为什么方程会变成一组线性代数式？",
+    "given": ["2lθ̈1+lθ̈2+2gθ1=0", "lθ̈1+lθ̈2+gθ2=0", "试探解 θ1=A1e^{iωt}、θ2=A2e^{iωt}"],
+    "unknown": ["振幅 A1、A2 满足的代数方程"],
+    "tex": "(2g-2l\\omega^2)A_1-l\\omega^2A_2=0,\\qquad -l\\omega^2A_1+(g-l\\omega^2)A_2=0.",
+    "symbols": [
+      { "sym": "A_1", "read": "A 一", "meaning": "上杆振幅", "unit": "rad" },
+      { "sym": "A_2", "read": "A 二", "meaning": "下杆振幅", "unit": "rad" },
+      { "sym": "\\omega", "read": "omega", "meaning": "公共角频率", "unit": "1/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\theta_j=A_je^{i\\omega t}\\ \\Longrightarrow\\ \\ddot\\theta_j=-\\omega^2\\theta_j", "basis": "定义", "note": "指数函数每求一次时间导就乘 iω，求两次得 −ω²；振幅只是常数。" },
+      { "no": "S2", "tex": "2l(-\\omega^2)A_1+l(-\\omega^2)A_2+2gA_1=0\\ \\Longrightarrow\\ (2g-2l\\omega^2)A_1-l\\omega^2A_2=0", "basis": "代数变形", "note": "代入第一条方程，公共因子 e^{iωt} 不为零可约去，剩下的就是 A1、A2 的线性组合。" },
+      { "no": "S3", "tex": "l(-\\omega^2)A_1+l(-\\omega^2)A_2+gA_2=0\\ \\Longrightarrow\\ -l\\omega^2A_1+(g-l\\omega^2)A_2=0", "basis": "代数变形", "note": "第二条方程同样代入，把 A2 的系数合并成 g−lω²。" }
+    ],
+    "result": "(2g-2l\\omega^2)A_1-l\\omega^2A_2=0,\\qquad -l\\omega^2A_1+(g-l\\omega^2)A_2=0",
+    "dimension": {
+      "check": "系数都是加速度",
+      "expr": "1/s^2 == 1/s^2",
+      "note": "g 与 lω² 都是 m/s²；乘以无量纲振幅后仍是加速度量纲，与方程其余项一致。"
+    },
+    "reading": "微分方程被换成了两张“账”：每张都是 A1、A2 的齐次线性组合。有非零解的条件就是系数行列式为零，下一步据此求 ω。",
+    "pitfalls": [
+      { "wrong": "把二阶导写成 +ω²θ。", "why": "e^{iωt} 求两次导是 (iω)²=−ω²；符号错了会让频率变成虚数，解变成指数增长。" },
+      { "wrong": "认为 A1、A2 必须相等。", "why": "两个振幅由方程耦合决定，一般比值不为 1；只有特殊模才恰好同号或反号。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "简正模试探解属标准方法，按课页符号写出。" },
+    "example": {
+      "scenario": "取 l=0.50 m、g=9.8 m/s²，用慢模 ω²=11.481 s⁻² 核对两个系数与振幅比",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定频率上核对代数系数。",
+      "inputs": { "l": 0.5, "g": 9.8, "omega2": 11.481 },
+      "calc": [
+        { "no": "C1", "expr": "2*9.8-2*0.5*11.481", "sig_figs": 3, "unit": "m/s^2", "note": "A1 的系数 2g−2lω²" },
+        { "no": "C2", "expr": "0.5*11.481", "sig_figs": 3, "unit": "m/s^2", "note": "A2 前的系数大小 lω²" },
+        { "no": "C3", "expr": "(2*9.8-2*0.5*11.481)/(0.5*11.481)", "sig_figs": 3, "unit": "1", "note": "由第一式得 A2/A1" }
+      ],
+      "sig_figs": 3,
+      "reading": "两个系数是 8.12 与 5.74 m/s²，比值 1.41；把这两个数代回第一式，A1、A2 的组合恰好为零。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-18",
+    "title": "换成无量纲 u：方程里只剩一个参数",
+    "question": "为什么把 lω²/g 记成 u 之后，方程组只依赖一个数？",
+    "given": ["(2g−2lω²)A1−lω²A2=0", "−lω²A1+(g−lω²)A2=0", "记 u=lω²/g"],
+    "unknown": ["以 u 为参数的方程组"],
+    "tex": "2(1-u)A_1-uA_2=0,\\qquad -uA_1+(1-u)A_2=0.",
+    "symbols": [
+      { "sym": "u", "read": "u", "meaning": "无量纲频率平方 u=lω²/g", "unit": "1" },
+      { "sym": "A_1", "read": "A 一", "meaning": "上杆振幅", "unit": "rad" },
+      { "sym": "A_2", "read": "A 二", "meaning": "下杆振幅", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "u=\\frac{l\\omega^2}{g}\\ \\Longrightarrow\\ l\\omega^2=ug", "basis": "定义", "note": "把频率平方乘以杆长再除以重力加速度，得到一个纯数；它是频率与单摆频率之比的平方。" },
+      { "no": "S2", "tex": "(2g-2ug)A_1-ugA_2=0\\ \\Longrightarrow\\ 2(1-u)A_1-uA_2=0", "basis": "代数变形", "note": "两式同除以 g（g 不为零），系数全部化成 u 的组合。" },
+      { "no": "S3", "tex": "-ugA_1+(g-ug)A_2=0\\ \\Longrightarrow\\ -uA_1+(1-u)A_2=0", "basis": "代数变形", "note": "第二条同样除以 g；现在两个方程的系数只由 u 一个数决定。" }
+    ],
+    "result": "2(1-u)A_1-uA_2=0,\\qquad -uA_1+(1-u)A_2=0",
+    "dimension": {
+      "check": "u 是无量纲数",
+      "expr": "1 == 1",
+      "note": "lω² 的单位是 m/s²，除以 g 后无量纲，所以整组系数都是纯数。"
+    },
+    "reading": "这一步把“多少赫兹”翻译成“是单摆频率的几倍”。往后所有结果都只与 u 有关，杆长与重力只通过 u 的组合出现。",
+    "pitfalls": [
+      { "wrong": "把 u 定义成 ω²/(g/l) 的反比。", "why": "若写成 g/(lω²)，后面的根会取倒数，频率数值全错；u 的定义要与方程系数逐项对应。" },
+      { "wrong": "除 g 时只除第一项。", "why": "等式两边所有项都要同除 g；漏除会让系数量纲不一致，u 也不再是纯数。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "无量纲化属标准技巧，按课页定义整理。" },
+    "example": {
+      "scenario": "取 l=0.50 m、g=9.8 m/s²、ω²=11.481 s⁻²，算 u 与第一式的两个系数",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做频率到无量纲数的换算。",
+      "inputs": { "l": 0.5, "g": 9.8, "omega2": 11.481 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*11.481/9.8", "sig_figs": 3, "unit": "1", "note": "无量纲参数 u" },
+        { "no": "C2", "expr": "2*(1-0.5*11.481/9.8)", "sig_figs": 3, "unit": "1", "note": "A1 的系数 2(1−u)" },
+        { "no": "C3", "expr": "2*(1-0.5*11.481/9.8)/(0.5*11.481/9.8)", "sig_figs": 3, "unit": "1", "note": "A2/A1=2(1−u)/u" }
+      ],
+      "sig_figs": 3,
+      "reading": "u≈0.586、2(1−u)≈0.828，比值≈1.41；慢模的 u 小于 1，所以两个振幅同号。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-19",
+    "title": "行列式为零：二次方程给出两个频率",
+    "question": "为什么“有非零振幅”这个要求会变成一个关于 u 的二次方程？",
+    "given": ["2(1−u)A1−uA2=0", "−uA1+(1−u)A2=0"],
+    "unknown": ["u 的两个根"],
+    "tex": "2(1-u)^2-u^2=0\\quad\\Longrightarrow\\quad 2-4u+u^2=0\\quad\\Longrightarrow\\quad u=2\\pm\\sqrt2.",
+    "symbols": [
+      { "sym": "u", "read": "u", "meaning": "无量纲频率平方", "unit": "1" },
+      { "sym": "A_1", "read": "A 一", "meaning": "上杆振幅", "unit": "rad" },
+      { "sym": "A_2", "read": "A 二", "meaning": "下杆振幅", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\begin{vmatrix}2(1-u)&-u\\\\-u&1-u\\end{vmatrix}=0\\ \\Longrightarrow\\ 2(1-u)^2-u^2=0", "basis": "代数变形", "note": "两个齐次方程要有非零解，系数行列式必须为零；对角元相乘减副对角元相乘，负负得正。" },
+      { "no": "S2", "tex": "2(1-2u+u^2)-u^2=0\\ \\Longrightarrow\\ u^2-4u+2=0", "basis": "代数变形", "note": "展开平方并合并同类项：2u²−u² 得 u²，一次项只有 −4u。" },
+      { "no": "S3", "tex": "u=\\frac{4\\pm\\sqrt{16-8}}{2}=2\\pm\\sqrt2", "basis": "代数变形", "note": "套二次方程求根公式，判别式 16−8=8，开方得 2√2，两边除以 2 后简化为 2±√2。" }
+    ],
+    "result": "u=2\\pm\\sqrt2",
+    "dimension": {
+      "check": "u 是纯数",
+      "expr": "1 == 1",
+      "note": "行列式各项都是纯数，根自然也是纯数，符合 u 的定义。"
+    },
+    "reading": "两个根对应两个简正模：小的 2−√2≈0.586 是慢模，大的 2+√2≈3.414 是快模。根的和为 4、积为 2，可作为后面核对。",
+    "pitfalls": [
+      { "wrong": "把行列式写成 2(1−u)²+u²=0。", "why": "副对角元是 −u 与 −u，乘积为 +u²，但行列式里要相减，所以是 −u²；写加号会没有实根。" },
+      { "wrong": "求根时把 2±√2 写成 1±√2。", "why": "分子是 4±2√2，除以 2 才得 2±√2；漏除 2 会让频率平方小一半。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "双摆频率方程属标准结果，按课页步骤写出。" },
+    "example": {
+      "scenario": "由 u²−4u+2=0 求两个根，并核对根与系数的关系",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做纯数的代数核对。",
+      "inputs": {},
+      "calc": [
+        { "no": "C1", "expr": "2-Math.sqrt(2)", "sig_figs": 3, "unit": "1", "note": "慢模的 u" },
+        { "no": "C2", "expr": "2+Math.sqrt(2)", "sig_figs": 3, "unit": "1", "note": "快模的 u" },
+        { "no": "C3", "expr": "(2-Math.sqrt(2))+(2+Math.sqrt(2))", "sig_figs": 3, "unit": "1", "note": "两根之和，应等于 4" }
+      ],
+      "sig_figs": 3,
+      "reading": "两根为 0.586 与 3.41，和恰为 4；这与 u²−4u+2=0 的一次项系数相符，求根没有算错。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-20",
+    "title": "频率回到有量纲：两个模的比值固定",
+    "question": "把 u 换回 ω 之后，为什么两个频率之比与杆长、重力都无关？",
+    "given": ["u=2±√2", "u=lω²/g"],
+    "unknown": ["两个简正频率 ω1、ω2"],
+    "tex": "\\omega^2=\\frac gl\\,(2\\pm\\sqrt2),\\qquad \\omega_1\\approx0.765\\sqrt{\\frac gl},\\qquad \\omega_2\\approx1.848\\sqrt{\\frac gl}.",
+    "symbols": [
+      { "sym": "\\omega_1", "read": "omega 一", "meaning": "慢模角频率", "unit": "1/s" },
+      { "sym": "\\omega_2", "read": "omega 二", "meaning": "快模角频率", "unit": "1/s" },
+      { "sym": "\\sqrt{g/l}", "read": "根号 g 比 l", "meaning": "同长单摆的角频率", "unit": "1/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\omega^2=\\frac{g}{l}u=\\frac gl\\left(2\\pm\\sqrt2\\right)", "basis": "代数变形", "note": "由 u 的定义反解，把 u 的两个值直接代入，得到两个频率平方。" },
+      { "no": "S2", "tex": "\\omega=\\sqrt{\\frac gl}\\,\\sqrt{2\\pm\\sqrt2}", "basis": "代数变形", "note": "开方时把 √(g/l) 单独提出来，剩下的 √(2±√2) 是纯数，两个模共用同一个尺度因子。" },
+      { "no": "S3", "tex": "\\sqrt{2-\\sqrt2}=0.7654,\\qquad \\sqrt{2+\\sqrt2}=1.8478", "basis": "数值代入", "note": "两个纯数因子算出来分别是 0.765 与 1.848；它们的比值只由数字决定。" }
+    ],
+    "result": "\\omega^2=\\frac gl\\,(2\\pm\\sqrt2),\\qquad \\omega_1\\approx0.765\\sqrt{\\frac gl},\\qquad \\omega_2\\approx1.848\\sqrt{\\frac gl}",
+    "dimension": {
+      "check": "角频率的量纲",
+      "expr": "1/s == 1/s",
+      "note": "√(g/l) 的单位是 1/s，乘纯数因子后仍是 1/s。"
+    },
+    "reading": "两个频率都正比于 √(g/l)，比值 1.848/0.765≈2.414 是固定的。换杆长只改变整体快慢，不改变两个模的相对高低。",
+    "pitfalls": [
+      { "wrong": "把 2±√2 当成 ω 而不是 ω²。", "why": "u 的定义里含 ω²；直接把 2±√2 当频率会漏掉开方，数值差一个量级。" },
+      { "wrong": "认为慢模对应 2+√2。", "why": "2−√2≈0.586 更小，开方后也更小；慢模对应减号，快模对应加号。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "双摆简正频率属标准结果，按课页表达式整理。" },
+    "example": {
+      "scenario": "取 l=0.50 m、g=9.8 m/s²，算两个简正频率",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只由杆长与重力加速度算频率。",
+      "inputs": { "l": 0.5, "g": 9.8 },
+      "calc": [
+        { "no": "C1", "expr": "Math.sqrt((2-Math.sqrt(2))*9.8/0.5)", "sig_figs": 3, "unit": "1/s", "note": "慢模 ω1" },
+        { "no": "C2", "expr": "Math.sqrt((2+Math.sqrt(2))*9.8/0.5)", "sig_figs": 3, "unit": "1/s", "note": "快模 ω2" },
+        { "no": "C3", "expr": "Math.sqrt((2+Math.sqrt(2))*9.8/0.5)/Math.sqrt((2-Math.sqrt(2))*9.8/0.5)", "sig_figs": 3, "unit": "1", "note": "频率比，应与单纯数比值相同" }
+      ],
+      "sig_figs": 3,
+      "reading": "ω1≈3.39 rad/s、ω2≈8.18 rad/s，比值 2.41；与 √(2+√2)/√(2−√2)=2.414 一致。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-21",
+    "title": "振幅比：慢模同相、快模反相",
+    "question": "两个模的振幅比各是多少，为什么一个是正、一个是负？",
+    "given": ["2(1−u)A1−uA2=0", "u1=2−√2、u2=2+√2"],
+    "unknown": ["两个模的振幅比 A2/A1"],
+    "tex": "\\frac{A_2}{A_1}=\\frac{2(1-u)}{u}.",
+    "symbols": [
+      { "sym": "A_2/A_1", "read": "A 二 比 A 一", "meaning": "下杆与上杆的振幅比", "unit": "1" },
+      { "sym": "u", "read": "u", "meaning": "无量纲频率平方", "unit": "1" },
+      { "sym": "A_1", "read": "A 一", "meaning": "上杆振幅", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "2(1-u)A_1=uA_2\\ \\Longrightarrow\\ \\frac{A_2}{A_1}=\\frac{2(1-u)}{u}", "basis": "代数变形", "note": "把 −uA2 移到右边，两边再除以 uA1；u 不为零，可以放心除。" },
+      { "no": "S2", "tex": "u=2-\\sqrt2:\\quad \\frac{A_2}{A_1}=\\frac{2(1-0.5858)}{0.5858}=\\frac{0.8284}{0.5858}=1.414", "basis": "数值代入", "note": "慢模的 1−u 为正，比值取正号，两杆同向摆动。" },
+      { "no": "S3", "tex": "u=2+\\sqrt2:\\quad \\frac{A_2}{A_1}=\\frac{2(1-3.414)}{3.414}=\\frac{-4.828}{3.414}=-1.414", "basis": "数值代入", "note": "快模的 1−u 为负，比值取负号，两杆反向摆动。" }
+    ],
+    "result": "\\frac{A_2}{A_1}=\\frac{2(1-u)}{u}",
+    "dimension": {
+      "check": "振幅比是纯数",
+      "expr": "1 == 1",
+      "note": "两个振幅同为角度量，比值无量纲；u 也是纯数，右边确实是纯数。"
+    },
+    "reading": "慢模两个摆同向，快模两个摆反向，幅度都比 1 大一点（√2）。这两条振动图样就是双摆最基本的两个“节拍”。",
+    "pitfalls": [
+      { "wrong": "把比值写成 u/[2(1−u)]。", "why": "那是 A1/A2；题目问的是 A2/A1，倒数会让大小关系颠倒。" },
+      { "wrong": "对两个模都用同一个符号。", "why": "1−u 在 u>1 时变号，快模的振幅比必为负；符号正是反相振动的标记。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "振幅比属标准结果，按课页公式给出两个模的数值。" },
+    "example": {
+      "scenario": "分别对慢模与快模计算振幅比 A2/A1",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做纯数的比值计算。",
+      "inputs": {},
+      "calc": [
+        { "no": "C1", "expr": "2*(1-(2-Math.sqrt(2)))/(2-Math.sqrt(2))", "sig_figs": 3, "unit": "1", "note": "慢模振幅比" },
+        { "no": "C2", "expr": "2*(1-(2+Math.sqrt(2)))/(2+Math.sqrt(2))", "sig_figs": 3, "unit": "1", "note": "快模振幅比" }
+      ],
+      "sig_figs": 3,
+      "reading": "慢模比值≈+1.41，快模比值≈−1.41；绝对值同为 √2，符号相反，正好对应同相与反相两种图样。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-22",
+    "title": "算例起点：先把 g/l 算成一个数",
+    "question": "为什么数值算例第一步不是直接算 ω，而是先算 g/l？",
+    "given": ["两根等长杆 l=0.50 m", "两个等质量 m=0.20 kg", "g=9.8 m/s²"],
+    "unknown": ["公共因子 g/l"],
+    "tex": "\\frac gl=\\frac{9.8}{0.50}=19.6\\ \\mathrm{s^{-2}}.",
+    "symbols": [
+      { "sym": "g", "read": "g", "meaning": "重力加速度", "unit": "m/s^2" },
+      { "sym": "l", "read": "l", "meaning": "杆长", "unit": "m" },
+      { "sym": "g/l", "read": "g 比 l", "meaning": "同长单摆角频率的平方", "unit": "1/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "l=0.50\\ \\mathrm{m},\\quad g=9.8\\ \\mathrm{m/s^2}", "basis": "题设条件", "note": "先抄下两个已知量，并把单位统一到米与秒。" },
+      { "no": "S2", "tex": "\\frac gl=\\frac{9.8}{0.50}=19.6", "basis": "数值代入", "note": "19.6 就是同长单摆角频率的平方；两个模的频率都从它乘一个纯数因子得到。" },
+      { "no": "S3", "tex": "\\left[\\frac gl\\right]=\\frac{\\mathrm{m/s^2}}{\\mathrm m}=\\mathrm{s^{-2}}", "basis": "量纲检查", "note": "单位是 1/s²，与 ω² 相同；这一步确认后面开方能得到 1/s。" }
+    ],
+    "result": "\\frac gl=19.6\\ \\mathrm{s^{-2}}",
+    "dimension": {
+      "check": "g/l 是角频率平方",
+      "expr": "m/s^2/m == 1/s^2",
+      "note": "重力加速度除以长度，单位化为 1/s²，正是 ω² 的量纲。"
+    },
+    "reading": "把公共因子单独算出来，后面两个模只需各乘一个纯数（0.586 与 3.414），算术错误容易定位。",
+    "pitfalls": [
+      { "wrong": "把 l=0.50 m 当成 50 cm 直接写 50。", "why": "g 的单位是 m/s²，长度必须用米；用厘米会让 g/l 小 100 倍，频率小 10 倍。" },
+      { "wrong": "认为 g/l 本身就是角频率。", "why": "g/l 的单位是 1/s²，是角频率的平方；开方之后才是 1/s。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "数值链起点，按课页算例 3.5 的输入复算。" },
+    "example": {
+      "scenario": "取 l=0.50 m、g=9.8 m/s²，算公共因子与同长单摆频率作参照",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做常数除法。",
+      "inputs": { "l": 0.5, "g": 9.8 },
+      "calc": [
+        { "no": "C1", "expr": "9.8/0.5", "sig_figs": 3, "unit": "1/s^2", "note": "g/l" },
+        { "no": "C2", "expr": "Math.sqrt(9.8/0.5)", "sig_figs": 3, "unit": "1/s", "note": "同长单摆的角频率 √(g/l)" },
+        { "no": "C3", "expr": "2*Math.PI/Math.sqrt(9.8/0.5)", "sig_figs": 3, "unit": "s", "note": "同长单摆的周期" }
+      ],
+      "sig_figs": 3,
+      "reading": "g/l=19.6 s⁻²，单摆频率 4.43 rad/s、周期 1.42 s；双摆的两个模将围绕这个尺度分裂。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-23",
+    "title": "慢模频率平方：乘上 2−√2",
+    "question": "慢模的 ω² 为什么是 19.6 乘 0.5858？",
+    "given": ["g/l=19.6 s⁻²", "慢模因子 2−√2"],
+    "unknown": ["ω1²"],
+    "tex": "\\omega_1^2=(2-\\sqrt2)\\times19.6=0.585786\\times19.6=11.481\\ \\mathrm{s^{-2}},",
+    "symbols": [
+      { "sym": "\\omega_1^2", "read": "omega 一 平方", "meaning": "慢模角频率平方", "unit": "1/s^2" },
+      { "sym": "2-\\sqrt2", "read": "二减根号二", "meaning": "慢模的无量纲因子", "unit": "1" },
+      { "sym": "g/l", "read": "g 比 l", "meaning": "公共尺度", "unit": "1/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "2-\\sqrt2=2-1.414214=0.585786", "basis": "数值代入", "note": "先用三位以上有效数字把因子算出来；这个数小于 1，所以慢模比同长单摆还慢。" },
+      { "no": "S2", "tex": "\\omega_1^2=0.585786\\times19.6=11.481", "basis": "数值代入", "note": "因子乘公共尺度，得到慢模的频率平方；单位随 g/l 一起继承。" },
+      { "no": "S3", "tex": "\\left[\\omega_1^2\\right]=\\mathrm{s^{-2}}", "basis": "量纲检查", "note": "纯数乘 1/s² 仍是 1/s²，与下一步开方得到的 1/s 衔接。" }
+    ],
+    "result": "\\omega_1^2=11.481\\ \\mathrm{s^{-2}}",
+    "dimension": {
+      "check": "频率平方",
+      "expr": "1/s^2 == 1/s^2",
+      "note": "纯数因子乘 g/l，量纲保持 1/s²。"
+    },
+    "reading": "0.586 这个因子说明慢模比单摆慢：两根杆一起慢慢晃，下杆几乎跟着上杆走。",
+    "pitfalls": [
+      { "wrong": "把因子取成 2+√2。", "why": "那是快模；用错因子会把 66.9 当成 11.5，后面的周期全错。" },
+      { "wrong": "先把 19.6 开方再乘因子。", "why": "因子里也含开方关系，正确顺序是先乘再开方；否则相当于多开了一次方。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例 3.5 的慢模第一步，按课页数值复算。" },
+    "example": {
+      "scenario": "由 g/l=19.6 s⁻² 与慢模因子 2−√2 计算 ω1²",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做乘法。",
+      "inputs": { "g_over_l": 19.6 },
+      "calc": [
+        { "no": "C1", "expr": "2-Math.sqrt(2)", "sig_figs": 3, "unit": "1", "note": "慢模因子" },
+        { "no": "C2", "expr": "(2-Math.sqrt(2))*19.6", "sig_figs": 3, "unit": "1/s^2", "note": "ω1²" }
+      ],
+      "sig_figs": 3,
+      "reading": "因子 0.586，乘积 11.5 s⁻²；比单摆的 19.6 s⁻² 小，符合“慢模更慢”。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-24",
+    "title": "慢模频率：开方得 3.39 rad/s",
+    "question": "为什么慢模角频率是 3.388 rad/s 而不是 11.481？",
+    "given": ["ω1²=11.481 s⁻²"],
+    "unknown": ["ω1"],
+    "tex": "\\omega_1=\\sqrt{11.481}=3.388\\ \\mathrm{rad/s}.",
+    "symbols": [
+      { "sym": "\\omega_1", "read": "omega 一", "meaning": "慢模角频率", "unit": "1/s" },
+      { "sym": "\\omega_1^2", "read": "omega 一 平方", "meaning": "慢模角频率平方", "unit": "1/s^2" },
+      { "sym": "\\mathrm{rad}", "read": "rad", "meaning": "弧度，无量纲", "unit": "1" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\omega_1=\\sqrt{\\omega_1^2}=\\sqrt{11.481}", "basis": "定义", "note": "角频率取平方根，因为 ω² 是它的平方；正根对应物理上的振动频率。" },
+      { "no": "S2", "tex": "\\sqrt{11.481}=3.388", "basis": "数值代入", "note": "3.388²≈11.48，回乘可以立刻核对开方是否算对。" },
+      { "no": "S3", "tex": "\\left[\\omega_1\\right]=\\sqrt{\\mathrm{s^{-2}}}=\\mathrm{s^{-1}}=\\mathrm{rad/s}", "basis": "量纲检查", "note": "开方后单位是 1/s；弧度无量纲，写成 rad/s 只是提醒这是角速度。" }
+    ],
+    "result": "\\omega_1=\\sqrt{11.481}=3.388\\ \\mathrm{rad/s}",
+    "dimension": {
+      "check": "角频率",
+      "expr": "1/s == 1/s",
+      "note": "11.481 的单位是 1/s²，开方后是 1/s。"
+    },
+    "reading": "慢模每秒转过约 3.39 弧度，即每 1.85 秒一个完整周期，比同长单摆的 1.42 秒慢。",
+    "pitfalls": [
+      { "wrong": "把 11.481 直接当成 ω。", "why": "11.481 是 ω²，单位 1/s²；直接当频率会让所有周期小 3.4 倍。" },
+      { "wrong": "开方后忘记核对平方。", "why": "3.388²=11.48 应回到原值；不核对时小数点错位很难发现。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例 3.5 的慢模第二步，按课页数值复算。" },
+    "example": {
+      "scenario": "由 ω1²=11.481 s⁻² 求慢模角频率与周期",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做开方与周期换算。",
+      "inputs": { "omega1_sq": 11.481 },
+      "calc": [
+        { "no": "C1", "expr": "Math.sqrt(11.481)", "sig_figs": 3, "unit": "1/s", "note": "慢模角频率" },
+        { "no": "C2", "expr": "2*Math.PI/Math.sqrt(11.481)", "sig_figs": 3, "unit": "s", "note": "慢模周期 2π/ω1" }
+      ],
+      "sig_figs": 3,
+      "reading": "ω1≈3.39 rad/s，周期≈1.85 s；两个数互为 2π 关系，可以互查。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-25",
+    "title": "快模频率平方：乘上 2+√2",
+    "question": "快模的 ω² 为什么比单摆大得多？",
+    "given": ["g/l=19.6 s⁻²", "快模因子 2+√2"],
+    "unknown": ["ω2²"],
+    "tex": "\\omega_2^2=(2+\\sqrt2)\\times19.6=3.414214\\times19.6=66.919\\ \\mathrm{s^{-2}},",
+    "symbols": [
+      { "sym": "\\omega_2^2", "read": "omega 二 平方", "meaning": "快模角频率平方", "unit": "1/s^2" },
+      { "sym": "2+\\sqrt2", "read": "二加根号二", "meaning": "快模的无量纲因子", "unit": "1" },
+      { "sym": "g/l", "read": "g 比 l", "meaning": "公共尺度", "unit": "1/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "2+\\sqrt2=2+1.414214=3.414214", "basis": "数值代入", "note": "因子大于 1，说明快模比同长单摆还要快；两杆反向摆动时恢复力更强。" },
+      { "no": "S2", "tex": "\\omega_2^2=3.414214\\times19.6=66.919", "basis": "数值代入", "note": "乘上公共尺度得到快模的频率平方，约为慢模的 5.8 倍。" },
+      { "no": "S3", "tex": "\\left[\\omega_2^2\\right]=\\mathrm{s^{-2}}", "basis": "量纲检查", "note": "纯数与 1/s² 相乘，单位不变，下一步开方得 1/s。" }
+    ],
+    "result": "\\omega_2^2=66.919\\ \\mathrm{s^{-2}}",
+    "dimension": {
+      "check": "频率平方",
+      "expr": "1/s^2 == 1/s^2",
+      "note": "与慢模同样，是纯数乘 g/l，量纲 1/s²。"
+    },
+    "reading": "两个模的频率平方之比是 66.9/11.5≈5.8，比值 2.41 的平方。这个数只由 2±√2 决定。",
+    "pitfalls": [
+      { "wrong": "把快模因子当成 2−√2。", "why": "那会得到 11.5 而不是 66.9；两个因子只差一个符号，最容易抄错。" },
+      { "wrong": "把 66.919 当成 ω2。", "why": "它是 ω2²，单位 1/s²；快模角频率要开方才是 8.18 rad/s。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例 3.5 的快模第一步，按课页数值复算。" },
+    "example": {
+      "scenario": "由 g/l=19.6 s⁻² 与快模因子 2+√2 计算 ω2²",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做乘法。",
+      "inputs": { "g_over_l": 19.6 },
+      "calc": [
+        { "no": "C1", "expr": "2+Math.sqrt(2)", "sig_figs": 3, "unit": "1", "note": "快模因子" },
+        { "no": "C2", "expr": "(2+Math.sqrt(2))*19.6", "sig_figs": 3, "unit": "1/s^2", "note": "ω2²" }
+      ],
+      "sig_figs": 3,
+      "reading": "因子 3.41，乘积 66.9 s⁻²；与慢模的 11.5 s⁻² 相差约 5.8 倍。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-26",
+    "title": "快模频率：开方得 8.18 rad/s",
+    "question": "快模每秒摆几次？",
+    "given": ["ω2²=66.919 s⁻²"],
+    "unknown": ["ω2"],
+    "tex": "\\omega_2=\\sqrt{66.919}=8.180\\ \\mathrm{rad/s}.",
+    "symbols": [
+      { "sym": "\\omega_2", "read": "omega 二", "meaning": "快模角频率", "unit": "1/s" },
+      { "sym": "\\omega_2^2", "read": "omega 二 平方", "meaning": "快模角频率平方", "unit": "1/s^2" },
+      { "sym": "T_2", "read": "T 二", "meaning": "快模周期", "unit": "s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\omega_2=\\sqrt{\\omega_2^2}=\\sqrt{66.919}", "basis": "定义", "note": "与慢模同一步骤：频率是频率平方的正平方根。" },
+      { "no": "S2", "tex": "\\sqrt{66.919}=8.180", "basis": "数值代入", "note": "8.180²≈66.91，回乘核对开方。" },
+      { "no": "S3", "tex": "\\left[\\omega_2\\right]=\\mathrm{s^{-1}}=\\mathrm{rad/s}", "basis": "量纲检查", "note": "单位从 1/s² 降到 1/s，与角速度一致。" }
+    ],
+    "result": "\\omega_2=\\sqrt{66.919}=8.180\\ \\mathrm{rad/s}",
+    "dimension": {
+      "check": "角频率",
+      "expr": "1/s == 1/s",
+      "note": "66.919 s⁻² 开方为 8.180 s⁻¹。"
+    },
+    "reading": "快模每秒转 8.18 弧度，周期约 0.768 秒，比慢模快 2.41 倍。两个摆反向摆动就是这种快节奏。",
+    "pitfalls": [
+      { "wrong": "把开方结果写成 8.180 rad/s²。", "why": "开方后单位是 1/s，不是 1/s²；写成角加速度会让后续周期换算错一个量级。" },
+      { "wrong": "用 ω2=66.9/8.18 之类的凑数。", "why": "频率只能由 ω² 开方得到，不能由其他频率倒推；凑数会破坏与 2+√2 的对应。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例 3.5 的快模第二步，按课页数值复算。" },
+    "example": {
+      "scenario": "由 ω2²=66.919 s⁻² 求快模角频率与周期",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做开方与周期换算。",
+      "inputs": { "omega2_sq": 66.919 },
+      "calc": [
+        { "no": "C1", "expr": "Math.sqrt(66.919)", "sig_figs": 3, "unit": "1/s", "note": "快模角频率" },
+        { "no": "C2", "expr": "2*Math.PI/Math.sqrt(66.919)", "sig_figs": 3, "unit": "s", "note": "快模周期 2π/ω2" }
+      ],
+      "sig_figs": 3,
+      "reading": "ω2≈8.18 rad/s，周期≈0.768 s；与慢模的 1.85 s 相比，快 2.41 倍。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-27",
+    "title": "两个周期：1.85 秒与 0.77 秒",
+    "question": "为什么两个模的周期之比等于两个频率之比的倒数，而且这个比值是固定的？",
+    "given": ["ω1=3.388 rad/s", "ω2=8.180 rad/s"],
+    "unknown": ["两个周期 T1、T2"],
+    "tex": "T_1=\\frac{2\\pi}{3.388}=1.854\\ \\mathrm{s},\\qquad T_2=\\frac{2\\pi}{8.180}=0.768\\ \\mathrm{s}.",
+    "symbols": [
+      { "sym": "T_1", "read": "T 一", "meaning": "慢模周期", "unit": "s" },
+      { "sym": "T_2", "read": "T 二", "meaning": "快模周期", "unit": "s" },
+      { "sym": "2\\pi", "read": "二 pi", "meaning": "一整圈的弧度", "unit": "1" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "T_1=\\frac{2\\pi}{\\omega_1}=\\frac{6.2832}{3.388}=1.854", "basis": "定义", "note": "周期是一整圈 2π 除以角频率；把慢模频率代进去。" },
+      { "no": "S2", "tex": "T_2=\\frac{2\\pi}{\\omega_2}=\\frac{6.2832}{8.180}=0.768", "basis": "定义", "note": "快模同样处理，分母更大所以周期更短。" },
+      { "no": "S3", "tex": "\\frac{T_1}{T_2}=\\frac{\\omega_2}{\\omega_1}=2.414", "basis": "代数变形", "note": "2π 在比值中约掉，周期比就是频率比的倒数；2.414 与 1+√2 相符。" }
+    ],
+    "result": "T_1=1.854\\ \\mathrm{s},\\qquad T_2=0.768\\ \\mathrm{s}",
+    "dimension": {
+      "check": "周期是时间",
+      "expr": "1/(1/s) == s",
+      "note": "2π 无量纲，除以 1/s 得 s。"
+    },
+    "reading": "慢模约 1.85 秒一次，快模约 0.77 秒一次。两者叠加时，包络的拍频由两者之差决定，这正是“两个节拍”的来源。",
+    "pitfalls": [
+      { "wrong": "把周期写成 T=ω/(2π)。", "why": "周期与频率互为倒数，2π/ω 才是周期；写反会让慢模只有 0.54 秒。" },
+      { "wrong": "用 ω=3.388 直接当周期。", "why": "3.388 的单位是 1/s，不是秒；物理量纲不对，数值也不对。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例 3.5 的周期换算，按课页数值复算。" },
+    "example": {
+      "scenario": "由 ω1=3.388、ω2=8.180 rad/s 算两个周期并核对比值",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做常数除法。",
+      "inputs": { "omega1": 3.388, "omega2": 8.18 },
+      "calc": [
+        { "no": "C1", "expr": "2*Math.PI/3.388", "sig_figs": 3, "unit": "s", "note": "慢模周期" },
+        { "no": "C2", "expr": "2*Math.PI/8.180", "sig_figs": 3, "unit": "s", "note": "快模周期" },
+        { "no": "C3", "expr": "(2*Math.PI/3.388)/(2*Math.PI/8.180)", "sig_figs": 3, "unit": "1", "note": "周期比 T1/T2" }
+      ],
+      "sig_figs": 3,
+      "reading": "T1≈1.85 s、T2≈0.768 s，比值 2.41；比值与杆长无关，只由 1+√2 决定。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-28",
+    "title": "根与系数对账：和是 4g/l，积是 2(g/l)²",
+    "question": "怎样用二次方程的根与系数关系，一次性核对两个频率平方都对？",
+    "given": ["u²−4u+2=0", "u=ω²/(g/l)"],
+    "unknown": ["以 ω² 为未知量的方程", "两根之和与两根之积"],
+    "tex": "(\\omega^2)^2-4\\frac gl\\,\\omega^2+2\\left(\\frac gl\\right)^2=0.",
+    "symbols": [
+      { "sym": "\\omega^2", "read": "omega 平方", "meaning": "待求的频率平方", "unit": "1/s^2" },
+      { "sym": "g/l", "read": "g 比 l", "meaning": "公共尺度", "unit": "1/s^2" },
+      { "sym": "u", "read": "u", "meaning": "u=ω²/(g/l)", "unit": "1" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "u=\\frac{\\omega^2}{g/l}\\ \\Longrightarrow\\ u^2-4u+2=0\\ \\Longrightarrow\\ \\frac{(\\omega^2)^2}{(g/l)^2}-4\\frac{\\omega^2}{g/l}+2=0", "basis": "代数变形", "note": "把 u 的表达式代回无量纲方程，得到含 ω² 的分式形式。" },
+      { "no": "S2", "tex": "(\\omega^2)^2-4\\frac gl\\,\\omega^2+2\\left(\\frac gl\\right)^2=0", "basis": "代数变形", "note": "两边同乘 (g/l)²，分母清掉，得到一个以 ω² 为未知量的二次方程。" },
+      { "no": "S3", "tex": "\\omega_1^2+\\omega_2^2=4\\frac gl=78.40,\\qquad \\omega_1^2\\omega_2^2=2\\left(\\frac gl\\right)^2=768.32", "basis": "代数变形", "note": "由根与系数关系直接读出和与积，不必再解方程。" },
+      { "no": "S4", "tex": "11.481+66.919=78.400,\\qquad 11.481\\times66.919=768.3", "basis": "数值代入", "note": "把前面算出的两个 ω² 相加、相乘，与 S3 的两个数相符，整条数值链自洽。" }
+    ],
+    "result": "(\\omega^2)^2-4\\frac gl\\,\\omega^2+2\\left(\\frac gl\\right)^2=0",
+    "dimension": {
+      "check": "三项都是 1/s⁴",
+      "expr": "1/s^4 == 1/s^4",
+      "note": "(ω²)² 是 1/s⁴；(g/l)ω² 与 (g/l)² 也都是 1/s⁴，三项可相加。"
+    },
+    "reading": "根与系数关系提供了一个不依赖开方的核对：和、积都对，两个频率平方就不可能同时错。这是数值算例收尾最省力的检查。",
+    "pitfalls": [
+      { "wrong": "把根之和写成 −4g/l。", "why": "方程是 x²−4(g/l)x+2(g/l)²=0，一次项系数为负，根之和是 +4(g/l)。" },
+      { "wrong": "把根之积写成 2(g/l)。", "why": "常数项是 2(g/l)²，量纲为 1/s⁴；写成 2(g/l) 会让积的量纲变成 1/s²，与两根之积不符。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "根与系数核对属标准代数操作，按课页数值链复算。" },
+    "example": {
+      "scenario": "用 g/l=19.6 s⁻² 与两个已算出的 ω² 核对和与积",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做纯数值核对。",
+      "inputs": { "g_over_l": 19.6, "omega1_sq": 11.481, "omega2_sq": 66.919 },
+      "calc": [
+        { "no": "C1", "expr": "4*19.6", "sig_figs": 3, "unit": "1/s^2", "note": "根之和的预期值 4g/l" },
+        { "no": "C2", "expr": "2*19.6**2", "sig_figs": 3, "unit": "1/s^4", "note": "根之积的预期值 2(g/l)²" },
+        { "no": "C3", "expr": "11.481*66.919", "sig_figs": 3, "unit": "1/s^4", "note": "两个 ω² 的实际乘积" }
+      ],
+      "sig_figs": 3,
+      "reading": "C1=78.4 与 11.481+66.919 相符；C2=768.3 与 C3=768.3 相符，两个频率平方都通过核对。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-29",
+    "title": "旋转圆环的动能：两个垂直方向各走各的",
+    "question": "珠子同时沿环滑动、又跟着环绕轴转，为什么速度平方可以把两项直接相加？",
+    "given": ["环半径 a，绕竖直轴以角速度 Ω 匀速转动", "珠子在环上位置角 θ，从最低点量起", "沿环滑动速度 aθ̇，随环转动速度 aΩ sinθ"],
+    "unknown": ["动能 T", "势能 V"],
+    "tex": "T=\\frac12ma^2(\\dot\\theta^2+\\Omega^2\\sin^2\\theta),\\qquad V=-mga\\cos\\theta.",
+    "symbols": [
+      { "sym": "a", "read": "a", "meaning": "圆环半径", "unit": "m" },
+      { "sym": "\\Omega", "read": "Omega", "meaning": "环绕竖直轴的角速度", "unit": "1/s" },
+      { "sym": "\\theta", "read": "theta", "meaning": "珠子相对最低点的位置角", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "v_{\\parallel}=a\\dot\\theta", "basis": "定义", "note": "珠子沿环滑动，速度沿圆周切线，大小是半径乘角速度。" },
+      { "no": "S2", "tex": "v_{\\perp}=a\\Omega\\sin\\theta", "basis": "定义", "note": "珠子到转轴的距离是 a sinθ，随环一起转动时走的是水平圆，速率等于距离乘 Ω。" },
+      { "no": "S3", "tex": "v^2=v_{\\parallel}^2+v_{\\perp}^2=a^2\\dot\\theta^2+a^2\\Omega^2\\sin^2\\theta\\ \\Longrightarrow\\ T=\\frac12ma^2\\left(\\dot\\theta^2+\\Omega^2\\sin^2\\theta\\right)", "basis": "物理定律（速度合成）", "note": "两个方向互相垂直：一个沿环切线，一个绕竖直轴；垂直矢量的平方和等于模方，再乘 ½m。" },
+      { "no": "S4", "tex": "V=mg\\,(-a\\cos\\theta)=-mga\\cos\\theta", "basis": "题设条件", "note": "θ 从最低点量起，高度是 −a cosθ；θ=0 时最低，势能最小。" }
+    ],
+    "result": "T=\\frac12ma^2(\\dot\\theta^2+\\Omega^2\\sin^2\\theta),\\qquad V=-mga\\cos\\theta",
+    "dimension": {
+      "check": "两项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "ma²θ̇² 与 ma²Ω² 都是 kg·m²/s²；mga 是 kg·m²/s²，同为焦耳。"
+    },
+    "reading": "Ω 的项只在 θ 远离最低点时出现：珠子转到赤道附近，离轴最远、随环走的速度最大。这解释了后面等效势能里的正弦平方。",
+    "pitfalls": [
+      { "wrong": "把两个速度大小直接相加写成 aθ̇+aΩ sinθ。", "why": "两个方向垂直，速度要按矢量合成；直接加大小会得到错误的速率，动能偏大。" },
+      { "wrong": "把随环转动的速度写成 aΩ。", "why": "珠子到转轴的距离是 a sinθ，不是半径 a；只有在赤道处才等于 aΩ。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "旋转圆环属标准约束系统，按课页符号写出。" },
+    "example": {
+      "scenario": "取 m=0.10 kg、a=0.20 m、Ω=8.0 rad/s，在 θ=40°、θ̇=1.0 rad/s 处算动能与势能",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定位置与滑动速度下算能量。",
+      "inputs": { "m": 0.1, "a": 0.2, "Omega": 8.0, "theta_deg": 40, "theta_dot": 1.0 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*0.1*0.2**2*1.0**2", "sig_figs": 3, "unit": "J", "note": "沿环滑动贡献的动能" },
+        { "no": "C2", "expr": "0.5*0.1*0.2**2*8.0**2*Math.sin(40*Math.PI/180)**2", "sig_figs": 3, "unit": "J", "note": "随环转动贡献的动能" },
+        { "no": "C3", "expr": "0.5*0.1*0.2**2*1.0**2+0.5*0.1*0.2**2*8.0**2*Math.sin(40*Math.PI/180)**2", "sig_figs": 3, "unit": "J", "note": "动能合计" }
+      ],
+      "sig_figs": 3,
+      "reading": "滑动贡献只有 0.0020 J，转动贡献 0.0529 J，合计 T≈0.0549 J；转动项占绝对多数，因为 Ω 很大。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-30",
+    "title": "旋转圆环的 L：动能减势能后余弦变正",
+    "question": "把 T 与 V 拼成 L 时，为什么余弦项从负变正，而 Ω 项保持正号？",
+    "given": ["T=½ma²(θ̇²+Ω²sin²θ)", "V=−mga cosθ"],
+    "unknown": ["拉格朗日量 L"],
+    "tex": "L=\\frac12ma^2\\dot\\theta^2+\\frac12ma^2\\Omega^2\\sin^2\\theta+mga\\cos\\theta.",
+    "symbols": [
+      { "sym": "L", "read": "L", "meaning": "拉格朗日量", "unit": "J" },
+      { "sym": "\\Omega", "read": "Omega", "meaning": "环的转动角速度", "unit": "1/s" },
+      { "sym": "a", "read": "a", "meaning": "环半径", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "L=T-V=\\frac12ma^2\\dot\\theta^2+\\frac12ma^2\\Omega^2\\sin^2\\theta+mga\\cos\\theta", "basis": "定义", "note": "动能两项照搬；势能带负号，减它就整体变正，所以余弦项为正。" },
+      { "no": "S2", "tex": "\\frac{\\partial L}{\\partial\\dot\\theta}=ma^2\\dot\\theta,\\qquad \\frac{\\partial L}{\\partial\\theta}=ma^2\\Omega^2\\sin\\theta\\cos\\theta-mga\\sin\\theta", "basis": "微积分基本定理", "note": "Ω 项与势能项都只含 θ，对 θ 求导时分别给出 sinθcosθ 与 −sinθ，为下一步方程做准备。" },
+      { "no": "S3", "tex": "ma^2\\ddot\\theta=ma^2\\Omega^2\\sin\\theta\\cos\\theta-mga\\sin\\theta", "basis": "物理定律（欧拉–拉格朗日方程）", "note": "d/dt(∂L/∂θ̇)−∂L/∂θ=0；两边约去 ma 后得到环上珠子的运动方程。" }
+    ],
+    "result": "L=\\frac12ma^2\\dot\\theta^2+\\frac12ma^2\\Omega^2\\sin^2\\theta+mga\\cos\\theta",
+    "dimension": {
+      "check": "三项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "每项都是质量乘长度平方乘角速度平方，或质量乘重力加速度乘长度，同为焦耳。"
+    },
+    "reading": "L 里唯一含 θ̇ 的只有第一项，其余两项只依赖位置。这种“一个动能项、一个纯位置项”的形状，正好可以整体打包成等效势能。",
+    "pitfalls": [
+      { "wrong": "把 L 写成 ½ma²θ̇²+½ma²Ω²sin²θ−mga cosθ。", "why": "势能项要取负，V 本身已是负值，减它变正；写负号会让最低点变成不稳定。" },
+      { "wrong": "认为 Ω²sin²θ 项也含 θ̇。", "why": "Ω 是环的固定转速，不含时间导数；这一项是纯位置函数，属于等效势能而非动能。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "旋转圆环的拉格朗日量属标准结果，按课页符号写出。" },
+    "example": {
+      "scenario": "取 m=0.10 kg、a=0.20 m、Ω=8.0 rad/s，在 θ=40°、θ̇=1.0 rad/s 处算 L",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定状态上算拉格朗日量。",
+      "inputs": { "m": 0.1, "a": 0.2, "Omega": 8.0, "theta_deg": 40, "theta_dot": 1.0 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*0.1*0.2**2*1.0**2", "sig_figs": 3, "unit": "J", "note": "含 θ̇ 的第一项" },
+        { "no": "C2", "expr": "0.5*0.1*0.2**2*8.0**2*Math.sin(40*Math.PI/180)**2", "sig_figs": 3, "unit": "J", "note": "Ω²sin²θ 项" },
+        { "no": "C3", "expr": "0.5*0.1*0.2**2*1.0**2+0.5*0.1*0.2**2*8.0**2*Math.sin(40*Math.PI/180)**2+0.1*9.8*0.2*Math.cos(40*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "三项之和即 L" }
+      ],
+      "sig_figs": 3,
+      "reading": "三项分别为 0.0020、0.0529、0.150 J，L≈0.205 J；正的余弦项最大，因为珠子在最低点附近时势能本来就高。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-31",
+    "title": "等效势能：把 Ω 项挪到势能一边",
+    "question": "为什么可以把 ½ma²Ω²sin²θ 改写成势能的一部分？",
+    "given": ["L=½ma²θ̇²+½ma²Ω²sin²θ+mga cosθ", "L 中只有第一项含 θ̇"],
+    "unknown": ["等效势能 V_eff"],
+    "tex": "V_{\\mathrm{eff}}(\\theta)=-\\frac12ma^2\\Omega^2\\sin^2\\theta-mga\\cos\\theta.",
+    "symbols": [
+      { "sym": "V_{\\mathrm{eff}}", "read": "V eff", "meaning": "等效势能", "unit": "J" },
+      { "sym": "\\theta", "read": "theta", "meaning": "位置角", "unit": "rad" },
+      { "sym": "\\Omega", "read": "Omega", "meaning": "环的转速", "unit": "1/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "L=\\frac12ma^2\\dot\\theta^2+\\left(\\frac12ma^2\\Omega^2\\sin^2\\theta+mga\\cos\\theta\\right)", "basis": "代数变形", "note": "把 L 分成两块：唯一含 θ̇ 的动能项，与只含 θ 的位置项。" },
+      { "no": "S2", "tex": "L=\\frac12ma^2\\dot\\theta^2-V_{\\mathrm{eff}}(\\theta)", "basis": "定义", "note": "按拉格朗日量的标准形状对照，位置项的相反数就定义为等效势能；这样珠子的运动等价于在一维势场中滑动。" },
+      { "no": "S3", "tex": "V_{\\mathrm{eff}}(\\theta)=-\\frac12ma^2\\Omega^2\\sin^2\\theta-mga\\cos\\theta", "basis": "代数变形", "note": "把 S1 括号里的两项整体取负，Ω 项由正变负，余弦项由正变负。" }
+    ],
+    "result": "V_{\\mathrm{eff}}(\\theta)=-\\frac12ma^2\\Omega^2\\sin^2\\theta-mga\\cos\\theta",
+    "dimension": {
+      "check": "两项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "ma²Ω² 是 kg·m²/s²；mga 相同，取负后仍为能量。"
+    },
+    "reading": "这一步把“转动带来的离心趋势”翻译成了一个向外的势：Ω 越大，越想把珠子推到 θ≠0 的位置。原来的转动动能被吸收进势能，问题降成一维。",
+    "pitfalls": [
+      { "wrong": "把 Ω 项留在动能里，认为它含速度。", "why": "Ω 是环的固定转速，不含 θ 的时间导数；它与位置有关，属于势能而不是动能。" },
+      { "wrong": "取负时只改余弦项的符号。", "why": "两项都在同一个括号里，整体取负；只改一项会使 V_eff 的极值位置偏移。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "等效势能属标准技巧，按课页结果补齐取负的步骤。" },
+    "example": {
+      "scenario": "取 m=0.10 kg、a=0.20 m、Ω=8.0 rad/s，在 θ=40° 处算等效势能",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定角度上算等效势能。",
+      "inputs": { "m": 0.1, "a": 0.2, "Omega": 8.0, "theta_deg": 40 },
+      "calc": [
+        { "no": "C1", "expr": "-0.5*0.1*0.2**2*8.0**2*Math.sin(40*Math.PI/180)**2", "sig_figs": 3, "unit": "J", "note": "转动项对 V_eff 的贡献" },
+        { "no": "C2", "expr": "-0.1*9.8*0.2*Math.cos(40*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "重力项对 V_eff 的贡献" },
+        { "no": "C3", "expr": "-0.5*0.1*0.2**2*8.0**2*Math.sin(40*Math.PI/180)**2-0.1*9.8*0.2*Math.cos(40*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "V_eff 合计" }
+      ],
+      "sig_figs": 3,
+      "reading": "两项为 −0.0529 与 −0.150 J，合计 V_eff≈−0.203 J；比最低点的 −0.196 J 还低，说明 40° 附近确实更受偏爱。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-32",
+    "title": "等效势能的导数：两个因子各管一种平衡",
+    "question": "V_eff 求导后为什么能分解成 sinθ 与 (g−aΩ²cosθ) 的乘积？",
+    "given": ["V_eff=−½ma²Ω²sin²θ−mga cosθ", "平衡点满足 V_eff′=0"],
+    "unknown": ["V_eff 对 θ 的导数"],
+    "tex": "V_{\\mathrm{eff}}'=-ma^2\\Omega^2\\sin\\theta\\cos\\theta+mga\\sin\\theta =ma\\sin\\theta\\,(g-a\\Omega^2\\cos\\theta).",
+    "symbols": [
+      { "sym": "V_{\\mathrm{eff}}'", "read": "V eff 撇", "meaning": "等效势能对 θ 的导数", "unit": "J" },
+      { "sym": "\\theta", "read": "theta", "meaning": "位置角", "unit": "rad" },
+      { "sym": "a", "read": "a", "meaning": "环半径", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\mathrm d}{\\mathrm d\\theta}\\left(-\\frac12ma^2\\Omega^2\\sin^2\\theta\\right)=-ma^2\\Omega^2\\sin\\theta\\cos\\theta", "basis": "微积分基本定理", "note": "sin²θ 求导得 2sinθcosθ；系数 ½ 与 2 相乘为 1，负号保留。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm d\\theta}\\left(-mga\\cos\\theta\\right)=+mga\\sin\\theta", "basis": "微积分基本定理", "note": "负余弦求导得正正弦；这一项代表重力把珠子往最低点拉。" },
+      { "no": "S3", "tex": "V_{\\mathrm{eff}}'=-ma^2\\Omega^2\\sin\\theta\\cos\\theta+mga\\sin\\theta=ma\\sin\\theta\\left(g-a\\Omega^2\\cos\\theta\\right)", "basis": "代数变形", "note": "两项都含 sinθ，提出 ma sinθ 后括号里只剩 g−aΩ²cosθ，于是零点被分成两组。" }
+    ],
+    "result": "V_{\\mathrm{eff}}'=ma\\sin\\theta\\left(g-a\\Omega^2\\cos\\theta\\right)",
+    "dimension": {
+      "check": "能量对角度的导数仍是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "角度用弧度、无量纲，所以 dV/dθ 与 V 同为焦耳；括号中 g 与 aΩ² 同为 m/s²。"
+    },
+    "reading": "乘积形式把平衡条件拆成两个独立因子：sinθ=0 给出最低点与最高点，第二个因子给出两个对称的侧向平衡点。",
+    "pitfalls": [
+      { "wrong": "把 sin²θ 的导数写成 2sinθ。", "why": "链式法则还要乘内层导数 cosθ；漏掉 cosθ 会让侧向平衡点的位置全错。" },
+      { "wrong": "把负余弦的导数写成 −sinθ。", "why": "d(cosθ)/dθ=−sinθ，前面还有负号，两个负号相消得 +sinθ；符号错会让括号变成 g+aΩ²cosθ。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "等效势能求导属标准运算，按课页结果写出中间项。" },
+    "example": {
+      "scenario": "取 m=0.10 kg、a=0.20 m、Ω=8.0 rad/s，在 θ=20° 处算 V_eff′",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定角度上算导数。",
+      "inputs": { "m": 0.1, "a": 0.2, "Omega": 8.0, "theta_deg": 20 },
+      "calc": [
+        { "no": "C1", "expr": "-0.1*0.2**2*8.0**2*Math.sin(20*Math.PI/180)*Math.cos(20*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "转动项求导的贡献" },
+        { "no": "C2", "expr": "0.1*9.8*0.2*Math.sin(20*Math.PI/180)", "sig_figs": 3, "unit": "J", "note": "重力项求导的贡献" },
+        { "no": "C3", "expr": "0.1*0.2*Math.sin(20*Math.PI/180)*(9.8-0.2*8.0**2*Math.cos(20*Math.PI/180))", "sig_figs": 3, "unit": "J", "note": "用乘积形式算，应与前两项之和相同" }
+      ],
+      "sig_figs": 3,
+      "reading": "两项为 −0.0823 与 0.0670，合计≈−0.0152 J；乘积形式给出同一数值，说明分解正确。负值表示 θ 还要继续增大。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-33",
+    "title": "侧向平衡点：余弦等于 g/(aΩ²)",
+    "question": "为什么只有当转速足够快时，才存在 θ≠0 的平衡位置？",
+    "given": ["V_eff′=ma sinθ(g−aΩ²cosθ)", "平衡点满足 V_eff′=0"],
+    "unknown": ["侧向平衡点的角度 θ*"],
+    "tex": "\\cos\\theta_*=\\frac{g}{a\\Omega^2},",
+    "symbols": [
+      { "sym": "\\theta_*", "read": "theta 星", "meaning": "侧向平衡位置角", "unit": "rad" },
+      { "sym": "\\Omega", "read": "Omega", "meaning": "环的转速", "unit": "1/s" },
+      { "sym": "a", "read": "a", "meaning": "环半径", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "ma\\sin\\theta\\left(g-a\\Omega^2\\cos\\theta\\right)=0\\ \\Longrightarrow\\ \\sin\\theta=0\\ \\text{或}\\ g-a\\Omega^2\\cos\\theta=0", "basis": "代数变形", "note": "乘积为零，至少一个因子为零；这给出两类平衡点。" },
+      { "no": "S2", "tex": "\\sin\\theta=0\\ \\Longrightarrow\\ \\theta=0\\ (\\text{最低点}),\\ \\theta=\\pi\\ (\\text{最高点})", "basis": "三角恒等式", "note": "第一类平衡点与转速无关，永远存在：最低点与最高点。" },
+      { "no": "S3", "tex": "g-a\\Omega^2\\cos\\theta=0\\ \\Longrightarrow\\ \\cos\\theta_*=\\frac{g}{a\\Omega^2}", "basis": "代数变形", "note": "第二类平衡点要求余弦等于 g/(aΩ²)；余弦不超过 1，所以只有 aΩ²≥g 时才有解。" }
+    ],
+    "result": "\\cos\\theta_*=\\frac{g}{a\\Omega^2}",
+    "dimension": {
+      "check": "右边是无量纲数",
+      "expr": "1 == 1",
+      "note": "g 与 aΩ² 都是 m/s²，比值为纯数，正好落在余弦的取值范围。"
+    },
+    "reading": "转速越快，右边越小，θ* 越大、越接近水平；转速刚好等于临界值时 θ*=0，新平衡点与最低点重合。",
+    "pitfalls": [
+      { "wrong": "认为 θ=π 也是稳定平衡。", "why": "最高点虽然满足 V_eff′=0，但二阶导为负，是倒立的不稳定点；平衡与稳定是两件事。" },
+      { "wrong": "把条件写成 aΩ²≤g 才有侧向平衡。", "why": "需要 cosθ*=g/(aΩ²)≤1，即 aΩ²≥g；转速太慢时右侧大于 1，没有解。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "侧向平衡属标准结果，按课页公式写出分类讨论。" },
+    "example": {
+      "scenario": "取 a=0.20 m、Ω=8.0 rad/s、g=9.8 m/s²，判断侧向平衡是否存在",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只用常数判断平衡点条件。",
+      "inputs": { "a": 0.2, "Omega": 8.0, "g": 9.8 },
+      "calc": [
+        { "no": "C1", "expr": "0.2*8.0**2", "sig_figs": 3, "unit": "m/s^2", "note": "aΩ²，与 g 比较" },
+        { "no": "C2", "expr": "9.8/(0.2*8.0**2)", "sig_figs": 3, "unit": "1", "note": "cosθ*" },
+        { "no": "C3", "expr": "0.2*8.0**2-9.8", "sig_figs": 3, "unit": "m/s^2", "note": "aΩ²−g，为正说明有侧向解" }
+      ],
+      "sig_figs": 3,
+      "reading": "aΩ²=12.8 m/s² 大于 g=9.8 m/s²，差 3.00；cosθ*≈0.766 落在 (−1,1) 内，侧向平衡点存在。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-34",
+    "title": "二阶导：判断平衡点站不站得住",
+    "question": "为什么稳定性要看 V_eff 的二阶导，而不是一阶导？",
+    "given": ["V_eff′=ma sinθ(g−aΩ²cosθ)", "平衡点处一阶导为零"],
+    "unknown": ["V_eff 的二阶导"],
+    "tex": "V_{\\mathrm{eff}}''=ma\\left[g\\cos\\theta-a\\Omega^2(\\cos^2\\theta-\\sin^2\\theta)\\right].",
+    "symbols": [
+      { "sym": "V_{\\mathrm{eff}}''", "read": "V eff 双撇", "meaning": "等效势能对 θ 的二阶导", "unit": "J" },
+      { "sym": "\\theta", "read": "theta", "meaning": "位置角", "unit": "rad" },
+      { "sym": "g", "read": "g", "meaning": "重力加速度", "unit": "m/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\mathrm d}{\\mathrm d\\theta}\\left[ma\\sin\\theta\\left(g-a\\Omega^2\\cos\\theta\\right)\\right]=ma\\cos\\theta\\left(g-a\\Omega^2\\cos\\theta\\right)+ma\\sin\\theta\\left(a\\Omega^2\\sin\\theta\\right)", "basis": "微积分基本定理", "note": "乘积求导：sinθ 求导给 cosθ，括号求导给 aΩ²sinθ；两项都要保留。" },
+      { "no": "S2", "tex": "=ma\\left[g\\cos\\theta-a\\Omega^2\\cos^2\\theta+a\\Omega^2\\sin^2\\theta\\right]", "basis": "代数变形", "note": "展开括号，把 ma 提到外面；两个 Ω 项一负一正，来源分别是 cosθ 与 sinθ 的导数。" },
+      { "no": "S3", "tex": "V_{\\mathrm{eff}}''=ma\\left[g\\cos\\theta-a\\Omega^2\\left(\\cos^2\\theta-\\sin^2\\theta\\right)\\right]", "basis": "代数变形", "note": "后两项合并成 −aΩ²(cos²θ−sin²θ)；二阶导为正说明势能是凹的、平衡稳定。" }
+    ],
+    "result": "V_{\\mathrm{eff}}''=ma\\left[g\\cos\\theta-a\\Omega^2\\left(\\cos^2\\theta-\\sin^2\\theta\\right)\\right]",
+    "dimension": {
+      "check": "二阶导仍是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "对无量纲角求两次导不改变量纲，仍是焦耳。"
+    },
+    "reading": "一阶导为零只说明“平坦”，是极大还是极小要看二阶导的正负。二阶导为正像碗底，为负像山顶。",
+    "pitfalls": [
+      { "wrong": "认为一阶导为零就是稳定平衡。", "why": "最高点也满足一阶导为零，但它是山顶；必须再看二阶导的符号。" },
+      { "wrong": "对括号求导时漏掉 aΩ²sinθ。", "why": "括号 g−aΩ²cosθ 依赖 θ，其导数为 +aΩ²sinθ；漏掉这一项会让二阶导在侧向平衡点算出零。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "稳定性判据属标准内容，按课页公式补出乘积求导。" },
+    "example": {
+      "scenario": "取 m=0.10 kg、a=0.20 m、Ω=8.0 rad/s，分别在 θ=0 与 θ=40.04° 处算 V_eff″",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在两个确定角度上算二阶导。",
+      "inputs": { "m": 0.1, "a": 0.2, "Omega": 8.0, "theta_star_deg": 40.04 },
+      "calc": [
+        { "no": "C1", "expr": "0.1*0.2*(9.8*Math.cos(0)-0.2*8.0**2*(Math.cos(0)**2-Math.sin(0)**2))", "sig_figs": 3, "unit": "J", "note": "θ=0 处的二阶导" },
+        { "no": "C2", "expr": "0.1*0.2*(9.8*Math.cos(40.04*Math.PI/180)-0.2*8.0**2*(Math.cos(40.04*Math.PI/180)**2-Math.sin(40.04*Math.PI/180)**2))", "sig_figs": 3, "unit": "J", "note": "θ=40.04° 处的二阶导" }
+      ],
+      "sig_figs": 3,
+      "reading": "最低点二阶导 −0.060 J，为负，已失稳；侧向点二阶导 +0.106 J，为正，稳定。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-35",
+    "title": "最低点的稳定条件：g 与 aΩ² 比大小",
+    "question": "为什么转速一快，最低点就从稳定变成不稳定？",
+    "given": ["V_eff″=ma[g cosθ−aΩ²(cos²θ−sin²θ)]", "θ=0 处 cos0=1、sin0=0"],
+    "unknown": ["最低点处的二阶导"],
+    "tex": "V_{\\mathrm{eff}}''(0)=ma(g-a\\Omega^2).",
+    "symbols": [
+      { "sym": "V_{\\mathrm{eff}}''(0)", "read": "V eff 双撇 零", "meaning": "最低点处的二阶导", "unit": "J" },
+      { "sym": "a\\Omega^2", "read": "a Omega 平方", "meaning": "转速带来的离心加速度", "unit": "m/s^2" },
+      { "sym": "g", "read": "g", "meaning": "重力加速度", "unit": "m/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\cos0=1,\\quad \\sin0=0\\ \\Longrightarrow\\ \\cos^2 0-\\sin^2 0=1", "basis": "三角恒等式", "note": "在最低点把三角函数的特殊值代入，括号里只剩两个常数项。" },
+      { "no": "S2", "tex": "V_{\\mathrm{eff}}''(0)=ma\\left[g\\cdot1-a\\Omega^2\\cdot1\\right]=ma(g-a\\Omega^2)", "basis": "代数变形", "note": "二阶导变成两个加速度之差乘质量与半径；正负完全由 g 与 aΩ² 的大小决定。" },
+      { "no": "S3", "tex": "a\\Omega^2<g\\ \\Rightarrow\\ V_{\\mathrm{eff}}''(0)>0\\ (\\text{稳定}),\\qquad a\\Omega^2>g\\ \\Rightarrow\\ V_{\\mathrm{eff}}''(0)<0\\ (\\text{失稳})", "basis": "量纲检查", "note": "两个加速度同量纲可比大小；越过临界值后二阶导变号，最低点从碗底变成山顶。" }
+    ],
+    "result": "V_{\\mathrm{eff}}''(0)=ma(g-a\\Omega^2)",
+    "dimension": {
+      "check": "二阶导是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "ma 乘加速度差，单位 kg·m/s²·m=J，与势能同量纲。"
+    },
+    "reading": "g 想把珠子留在最低点，转动想把珠子甩出去。两者拔河，谁大就决定最低点稳不稳。",
+    "pitfalls": [
+      { "wrong": "认为最低点永远稳定。", "why": "转速足够快时离心趋势超过重力，二阶导变负，最低点失稳，珠子会跑到侧面。" },
+      { "wrong": "把二阶导写成 ma(g+aΩ²)。", "why": "cos²θ 项带负号，θ=0 时为 −aΩ²；写成加号会得出“越转越稳”的错误结论。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "最低点稳定性属标准结果，按课页公式代入特殊值。" },
+    "example": {
+      "scenario": "取 m=0.10 kg、a=0.20 m，比较 Ω=8.0 与 Ω=6.0 rad/s 时最低点的二阶导",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只比较两个转速下的常数。",
+      "inputs": { "m": 0.1, "a": 0.2, "g": 9.8, "Omega1": 8.0, "Omega2": 6.0 },
+      "calc": [
+        { "no": "C1", "expr": "0.1*0.2*(9.8-0.2*8.0**2)", "sig_figs": 3, "unit": "J", "note": "Ω=8.0 时的二阶导" },
+        { "no": "C2", "expr": "0.1*0.2*(9.8-0.2*6.0**2)", "sig_figs": 3, "unit": "J", "note": "Ω=6.0 时的二阶导" }
+      ],
+      "sig_figs": 3,
+      "reading": "Ω=8.0 时二阶导 −0.060 J，最低点失稳；Ω=6.0 时 +0.052 J，最低点仍稳定。分界在 Ω≈7.0 rad/s。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-36",
+    "title": "临界转速：让二阶导刚好归零",
+    "question": "临界角速度为什么是 √(g/a)，它对应什么几何位置？",
+    "given": ["V_eff″(0)=ma(g−aΩ²)", "临界时最低点由稳定转为失稳"],
+    "unknown": ["临界角速度 Ωc"],
+    "tex": "\\Omega_c=\\sqrt{\\frac ga},",
+    "symbols": [
+      { "sym": "\\Omega_c", "read": "Omega c", "meaning": "临界角速度", "unit": "1/s" },
+      { "sym": "g", "read": "g", "meaning": "重力加速度", "unit": "m/s^2" },
+      { "sym": "a", "read": "a", "meaning": "环半径", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "ma(g-a\\Omega^2)=0\\ \\Longrightarrow\\ g=a\\Omega^2", "basis": "代数变形", "note": "临界时二阶导为零，最低点恰好从碗底变平；m 与 a 不为零，可以约去。" },
+      { "no": "S2", "tex": "\\Omega^2=\\frac ga\\ \\Longrightarrow\\ \\Omega=\\pm\\sqrt{\\frac ga}", "basis": "代数变形", "note": "开方得到两个符号的解，负号只是反向旋转，物理频率取正。" },
+      { "no": "S3", "tex": "\\Omega_c=\\sqrt{\\frac ga}", "basis": "定义", "note": "取正根作为临界转速；超过它，侧向平衡点才从 θ=0 分出来。" }
+    ],
+    "result": "\\Omega_c=\\sqrt{\\frac ga}",
+    "dimension": {
+      "check": "临界转速是角速度",
+      "expr": "1/s == 1/s",
+      "note": "g/a 是 (m/s²)/m=1/s²，开方得 1/s。"
+    },
+    "reading": "临界转速只由半径决定：环越大，临界转速越低。这个式子与单摆频率 √(g/l) 同形，只是把杆长换成了环半径。",
+    "pitfalls": [
+      { "wrong": "把 Ωc 写成 g/a。", "why": "g/a 的单位是 1/s²，是 Ω²；漏掉开方会让临界转速大一个量级。" },
+      { "wrong": "认为临界转速与珠子质量有关。", "why": "m 在方程两边被约掉；临界点只由几何与重力决定。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "临界转速属标准结果，按课页公式补出开方步骤。" },
+    "example": {
+      "scenario": "取 a=0.20 m 与 a=0.50 m，分别算临界角速度",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只由半径算临界转速。",
+      "inputs": { "g": 9.8, "a1": 0.2, "a2": 0.5 },
+      "calc": [
+        { "no": "C1", "expr": "9.8/0.2", "sig_figs": 3, "unit": "1/s^2", "note": "g/a，即 Ωc²" },
+        { "no": "C2", "expr": "Math.sqrt(9.8/0.2)", "sig_figs": 3, "unit": "1/s", "note": "a=0.20 m 的临界转速" },
+        { "no": "C3", "expr": "Math.sqrt(9.8/0.5)", "sig_figs": 3, "unit": "1/s", "note": "a=0.50 m 的临界转速" }
+      ],
+      "sig_figs": 3,
+      "reading": "a=0.20 m 时 Ωc=7.00 rad/s；半径增大到 0.50 m，临界转速降到 4.43 rad/s，符合“环大则易失稳”。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-37",
+    "title": "侧向平衡点的二阶导：一定是正的",
+    "question": "为什么侧向平衡点一旦存在，就一定是稳定的？",
+    "given": ["V_eff″=ma[g cosθ−aΩ²(cos²θ−sin²θ)]", "平衡条件 g=aΩ²cosθ*"],
+    "unknown": ["V_eff″(θ*)"],
+    "tex": "V_{\\mathrm{eff}}''(\\theta_*)=ma^2\\Omega^2\\sin^2\\theta_*>0,",
+    "symbols": [
+      { "sym": "V_{\\mathrm{eff}}''(\\theta_*)", "read": "V eff 双撇 星", "meaning": "侧向平衡点的二阶导", "unit": "J" },
+      { "sym": "\\theta_*", "read": "theta 星", "meaning": "侧向平衡角", "unit": "rad" },
+      { "sym": "\\Omega", "read": "Omega", "meaning": "环的转速", "unit": "1/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "g=a\\Omega^2\\cos\\theta_*\\ \\Longrightarrow\\ ma\\,g\\cos\\theta_*=ma^2\\Omega^2\\cos^2\\theta_*", "basis": "题设条件", "note": "用平衡条件把 g 换掉，让二阶导只含 a、Ω 与 θ*；两边同乘 ma cosθ*。" },
+      { "no": "S2", "tex": "V_{\\mathrm{eff}}''(\\theta_*)=ma^2\\Omega^2\\cos^2\\theta_*-ma^2\\Omega^2\\left(\\cos^2\\theta_*-\\sin^2\\theta_*\\right)", "basis": "代数变形", "note": "代入后第一项与第二项里的 cos² 完全相同，相减即消。" },
+      { "no": "S3", "tex": "V_{\\mathrm{eff}}''(\\theta_*)=ma^2\\Omega^2\\sin^2\\theta_*>0", "basis": "代数变形", "note": "只剩一个平方项，除非 θ*=0 否则严格为正；平方非负，所以侧向平衡点稳定。" }
+    ],
+    "result": "V_{\\mathrm{eff}}''(\\theta_*)=ma^2\\Omega^2\\sin^2\\theta_*>0",
+    "dimension": {
+      "check": "二阶导是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "ma²Ω² 是 kg·m²/s²，sin²θ* 无量纲，结果仍为焦耳。"
+    },
+    "reading": "这个结论很干净：只要侧向平衡点存在（θ*≠0），它就是稳定的。原最低点让位给它，这就是常说的分岔。",
+    "pitfalls": [
+      { "wrong": "代入后忘了第二项里的 sin²θ*。", "why": "cos²−sin² 展开后 cos² 与第一项相消，但 −(−sin²)=+sin² 要留下，正是它给出正值。" },
+      { "wrong": "认为 θ* 处的二阶导可能为零。", "why": "θ*≠0 时 sinθ*≠0，平方严格为正；只有临界点 θ*=0 时二阶导才刚好为零。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "分岔后的稳定性属标准结果，按课页公式补出代入过程。" },
+    "example": {
+      "scenario": "取 m=0.10 kg、a=0.20 m、Ω=8.0 rad/s、θ*=40.04°，算侧向平衡点的二阶导",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定平衡角上算二阶导。",
+      "inputs": { "m": 0.1, "a": 0.2, "Omega": 8.0, "theta_star_deg": 40.04 },
+      "calc": [
+        { "no": "C1", "expr": "0.1*0.2**2*8.0**2", "sig_figs": 3, "unit": "J", "note": "系数 ma²Ω²" },
+        { "no": "C2", "expr": "0.1*0.2**2*8.0**2*Math.sin(40.04*Math.PI/180)**2", "sig_figs": 3, "unit": "J", "note": "V_eff″(θ*)" }
+      ],
+      "sig_figs": 3,
+      "reading": "系数 0.256 J，乘 sin²θ*=0.414 后得 0.106 J，为正；与在 40.04° 直接代入二阶导公式的结果一致。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-38",
+    "title": "算例：0.20 米环的临界转速 7.0",
+    "question": "半径 0.20 米的环，转多快会让最低点失稳？",
+    "given": ["a=0.20 m", "g=9.8 m/s²", "Ωc=√(g/a)"],
+    "unknown": ["临界角速度 Ωc"],
+    "tex": "\\Omega_c=\\sqrt{\\frac{9.8}{0.20}}=\\sqrt{49}=7.0\\ \\mathrm{rad/s}.",
+    "symbols": [
+      { "sym": "\\Omega_c", "read": "Omega c", "meaning": "临界角速度", "unit": "1/s" },
+      { "sym": "a", "read": "a", "meaning": "环半径", "unit": "m" },
+      { "sym": "g", "read": "g", "meaning": "重力加速度", "unit": "m/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac ga=\\frac{9.8}{0.20}=49", "basis": "数值代入", "note": "先把 g 除以半径，得到临界转速的平方；49 恰好是完全平方。" },
+      { "no": "S2", "tex": "\\Omega_c=\\sqrt{49}=7.0", "basis": "数值代入", "note": "开方得 7.0 rad/s；因为 49 是完全平方，这里是精确值。" },
+      { "no": "S3", "tex": "\\Omega=8.0\\ \\mathrm{rad/s}>7.0\\ \\mathrm{rad/s}", "basis": "题设条件", "note": "题给转速超过临界值，因此最低点失稳，应该能找到侧向平衡点。" }
+    ],
+    "result": "\\Omega_c=7.0\\ \\mathrm{rad/s}",
+    "dimension": {
+      "check": "临界转速是角速度",
+      "expr": "1/s == 1/s",
+      "note": "49 的单位是 1/s²，开方后为 1/s。"
+    },
+    "reading": "7.0 rad/s 约合每秒 1.1 圈。题设的 8.0 rad/s 已经越过这条线，珠子会离开最低点。",
+    "pitfalls": [
+      { "wrong": "把 49 当成 Ωc。", "why": "49 是 Ωc²，单位 1/s²；直接当转速会让临界值大 7 倍。" },
+      { "wrong": "用 Ω=8.0 去和 49 比较。", "why": "要比较的是 Ω 与 Ωc=7.0；拿 Ω 和 Ω² 比较等于量纲不对，结论没有意义。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例输入与课页一致，数值复算。" },
+    "example": {
+      "scenario": "取 a=0.20 m、g=9.8 m/s²，算临界转速并与题给 8.0 rad/s 比较",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做常数开方。",
+      "inputs": { "a": 0.2, "g": 9.8, "Omega": 8.0 },
+      "calc": [
+        { "no": "C1", "expr": "9.8/0.20", "sig_figs": 3, "unit": "1/s^2", "note": "Ωc²" },
+        { "no": "C2", "expr": "Math.sqrt(9.8/0.20)", "sig_figs": 3, "unit": "1/s", "note": "Ωc" },
+        { "no": "C3", "expr": "8.0-Math.sqrt(9.8/0.20)", "sig_figs": 3, "unit": "1/s", "note": "题给转速超出临界值的量" }
+      ],
+      "sig_figs": 3,
+      "reading": "Ωc=7.00 rad/s，题给 8.0 rad/s 超出 1.00 rad/s，确实进入了失稳区。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-39",
+    "title": "算例：侧向平衡角的余弦 0.766",
+    "question": "转速 8.0 rad/s 时，新的平衡位置在哪个角度？",
+    "given": ["a=0.20 m、Ω=8.0 rad/s、g=9.8 m/s²", "cosθ*=g/(aΩ²)"],
+    "unknown": ["cosθ*"],
+    "tex": "\\cos\\theta_*=\\frac{9.8}{0.20\\times64}=\\frac{9.8}{12.8}=0.7656,",
+    "symbols": [
+      { "sym": "\\cos\\theta_*", "read": "cos theta 星", "meaning": "侧向平衡角的余弦", "unit": "1" },
+      { "sym": "a\\Omega^2", "read": "a Omega 平方", "meaning": "离心加速度", "unit": "m/s^2" },
+      { "sym": "g", "read": "g", "meaning": "重力加速度", "unit": "m/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\Omega^2=8.0^2=64,\\qquad a\\Omega^2=0.20\\times64=12.8", "basis": "数值代入", "note": "先算分母：半径乘转速平方，得到离心加速度，单位 m/s²。" },
+      { "no": "S2", "tex": "\\cos\\theta_*=\\frac{g}{a\\Omega^2}=\\frac{9.8}{12.8}=0.7656", "basis": "数值代入", "note": "重力加速度除以离心加速度；比值小于 1，说明侧向平衡点存在。" },
+      { "no": "S3", "tex": "0<0.7656<1", "basis": "量纲检查", "note": "两个加速度之比为纯数，落在余弦允许的区间内，角度有解。" }
+    ],
+    "result": "\\cos\\theta_*=0.7656",
+    "dimension": {
+      "check": "余弦是纯数",
+      "expr": "1 == 1",
+      "note": "9.8 m/s² 除以 12.8 m/s²，单位相消，结果是纯数。"
+    },
+    "reading": "0.766 的余弦对应约 40°，珠子停在离最低点 40° 的位置，绕轴画出一个水平圆。",
+    "pitfalls": [
+      { "wrong": "把分母写成 aΩ，漏掉平方。", "why": "离心加速度是 aΩ²；用 aΩ 会让分母小 8 倍，余弦大于 1，得出“无解”的错误结论。" },
+      { "wrong": "把 g 与 aΩ² 的位置写反。", "why": "平衡条件给出 cosθ*=g/(aΩ²)；写反后余弦大于 1，同样无解。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例数值与课页一致，按公式复算。" },
+    "example": {
+      "scenario": "取 a=0.20 m、Ω=8.0 rad/s、g=9.8 m/s²，算侧向平衡角的余弦",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做常数除法。",
+      "inputs": { "a": 0.2, "Omega": 8.0, "g": 9.8 },
+      "calc": [
+        { "no": "C1", "expr": "0.20*8.0**2", "sig_figs": 3, "unit": "m/s^2", "note": "分母 aΩ²" },
+        { "no": "C2", "expr": "9.8/(0.20*8.0**2)", "sig_figs": 3, "unit": "1", "note": "cosθ*" }
+      ],
+      "sig_figs": 3,
+      "reading": "分母 12.8 m/s²，比值 0.766；落在 0 与 1 之间，平衡角存在。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-40",
+    "title": "算例：把余弦换回角度 40.0°",
+    "question": "余弦 0.7656 对应的角度是多少，为什么有两个解？",
+    "given": ["cosθ*=0.7656", "θ* 是珠子相对最低点的角度"],
+    "unknown": ["θ*（以度表示）"],
+    "tex": "\\theta_*=\\arccos0.7656=40.04^\\circ.",
+    "symbols": [
+      { "sym": "\\theta_*", "read": "theta 星", "meaning": "侧向平衡角", "unit": "deg" },
+      { "sym": "\\arccos", "read": "arccos", "meaning": "反余弦函数", "unit": "1" },
+      { "sym": "0.7656", "read": "零点七六五六", "meaning": "前面算出的余弦值", "unit": "1" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\theta_*=\\arccos0.7656=0.6988\\ \\mathrm{rad}", "basis": "定义", "note": "反余弦给出主值，单位是弧度；0.6988 弧度就是唯一落在 0 到 π 之间的解。" },
+      { "no": "S2", "tex": "0.6988\\times\\frac{180^\\circ}{\\pi}=40.04^\\circ", "basis": "数值代入", "note": "弧度换度：乘 180 除以 π，得到 40.04°。" },
+      { "no": "S3", "tex": "\\theta_*=\\pm40.04^\\circ", "basis": "题设条件", "note": "环的左右两侧对称，同一个余弦对应 ±θ*，两个位置都在同一个水平圆上。" }
+    ],
+    "result": "\\theta_*=40.04^\\circ",
+    "dimension": {
+      "check": "角度是无量纲量",
+      "expr": "1 == 1",
+      "note": "弧度与度都是角度的单位，物理上无量纲；写成度只是为了读数方便。"
+    },
+    "reading": "40° 说明珠子停在半高偏上的位置。转速再快，余弦更小、角度更大，珠子会继续往赤道方向爬。",
+    "pitfalls": [
+      { "wrong": "用计算器算出 0.6988 就当成角度值。", "why": "0.6988 是弧度；直接写成 0.70° 会差 57 倍。" },
+      { "wrong": "只写 +40.04° 而落下对称解。", "why": "余弦是偶函数，±θ* 都满足平衡条件，两个位置关于竖直轴对称。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例角度换算，按课页数值复算。" },
+    "example": {
+      "scenario": "由 cosθ*=0.7656 求弧度与度数两种表示",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做反三角函数换算。",
+      "inputs": { "cos_theta": 0.7656 },
+      "calc": [
+        { "no": "C1", "expr": "Math.acos(0.7656)", "sig_figs": 3, "unit": "rad", "note": "反余弦的弧度值" },
+        { "no": "C2", "expr": "Math.acos(0.7656)*180/Math.PI", "sig_figs": 3, "unit": "deg", "note": "换成度" },
+        { "no": "C3", "expr": "Math.cos(Math.acos(0.7656))", "sig_figs": 3, "unit": "1", "note": "回代余弦，应回到 0.766" }
+      ],
+      "sig_figs": 3,
+      "reading": "0.699 rad 即 40.0°，回代余弦得 0.766，与输入一致，说明角度没有算错。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-41",
+    "title": "算例：最低点的等效势能 −0.196 J",
+    "question": "最低点的等效势能为什么只剩重力那一项？",
+    "given": ["V_eff=−½ma²Ω²sin²θ−mga cosθ", "θ=0 处 sin0=0、cos0=1"],
+    "unknown": ["V_eff(0)"],
+    "tex": "V_{\\mathrm{eff}}(0)=-mga=-0.10\\times9.8\\times0.20=-0.1960\\ \\mathrm{J}.",
+    "symbols": [
+      { "sym": "V_{\\mathrm{eff}}(0)", "read": "V eff 零", "meaning": "最低点的等效势能", "unit": "J" },
+      { "sym": "m", "read": "m", "meaning": "珠子质量", "unit": "kg" },
+      { "sym": "a", "read": "a", "meaning": "环半径", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\sin0=0\\ \\Longrightarrow\\ -\\frac12ma^2\\Omega^2\\sin^2 0=0", "basis": "三角恒等式", "note": "最低点在转轴上，随环转动的速度为零，所以转动项整项消失。" },
+      { "no": "S2", "tex": "\\cos0=1\\ \\Longrightarrow\\ V_{\\mathrm{eff}}(0)=-mga", "basis": "代数变形", "note": "只剩重力项，且因 cos0=1 取到最负值。" },
+      { "no": "S3", "tex": "V_{\\mathrm{eff}}(0)=-0.10\\times9.8\\times0.20=-0.1960\\ \\mathrm{J}", "basis": "数值代入", "note": "三个数相乘，单位 kg·m²/s²，即焦耳。" }
+    ],
+    "result": "V_{\\mathrm{eff}}(0)=-0.1960\\ \\mathrm{J}",
+    "dimension": {
+      "check": "等效势能是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "mga 是 kg·m/s²·m，即焦耳。"
+    },
+    "reading": "−0.196 J 是一个基准数。后面要比较侧向平衡点的势能是否更低，就以它为参照。",
+    "pitfalls": [
+      { "wrong": "认为最低点的等效势能包含转动项。", "why": "θ=0 时 sinθ=0，珠子正好在转轴上，没有随环转动的速度，转动项为零。" },
+      { "wrong": "把结果写成 +0.196 J。", "why": "θ 从最低点量起，高度为负，势能必须是负值；写正号会让比较的基准颠倒。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例数值与课页一致，按公式复算。" },
+    "example": {
+      "scenario": "取 m=0.10 kg、a=0.20 m、g=9.8 m/s²，算最低点的等效势能",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在 θ=0 这个位置算势能。",
+      "inputs": { "m": 0.1, "a": 0.2, "g": 9.8 },
+      "calc": [
+        { "no": "C1", "expr": "-0.10*9.8*0.20", "sig_figs": 3, "unit": "J", "note": "V_eff(0)" },
+        { "no": "C2", "expr": "0.5*0.10*0.20**2*8.0**2", "sig_figs": 3, "unit": "J", "note": "转动项的系数 ½ma²Ω²，用于后面比较" }
+      ],
+      "sig_figs": 3,
+      "reading": "最低点势能 −0.196 J；转动项系数只有 0.128 J，说明在 θ=0 处转动完全没有贡献。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-42",
+    "title": "侧向平衡点的势能：化成两个常数项",
+    "question": "把平衡条件代进 V_eff，为什么能化成 −½ma²Ω²−½mg²/Ω²？",
+    "given": ["V_eff(θ*)=−½ma²Ω²sin²θ*−mga cosθ*", "cosθ*=g/(aΩ²)，sin²θ*=1−cos²θ*"],
+    "unknown": ["V_eff(θ*) 的化简形式"],
+    "tex": "V_{\\mathrm{eff}}(\\theta_*)=-\\frac12ma^2\\Omega^2\\sin^2\\theta_*-mga\\cos\\theta_*.",
+    "symbols": [
+      { "sym": "V_{\\mathrm{eff}}(\\theta_*)", "read": "V eff 星", "meaning": "侧向平衡点的等效势能", "unit": "J" },
+      { "sym": "\\cos\\theta_*", "read": "cos theta 星", "meaning": "平衡角的余弦 g/(aΩ²)", "unit": "1" },
+      { "sym": "\\Omega", "read": "Omega", "meaning": "环的转速", "unit": "1/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\cos\\theta_*=\\frac{g}{a\\Omega^2}\\ \\Longrightarrow\\ \\sin^2\\theta_*=1-\\frac{g^2}{a^2\\Omega^4}", "basis": "三角恒等式", "note": "把余弦的平方用平衡条件替换，正弦平方由平方和为一得到。" },
+      { "no": "S2", "tex": "-\\frac12ma^2\\Omega^2\\sin^2\\theta_*=-\\frac12ma^2\\Omega^2+\\frac{mg^2}{2\\Omega^2}", "basis": "代数变形", "note": "第一项展开成两个常数：−½ma²Ω² 与 +½mg²/Ω²，a² 与 Ω⁴ 在第二项里约掉。" },
+      { "no": "S3", "tex": "-mga\\cos\\theta_*=-mga\\cdot\\frac{g}{a\\Omega^2}=-\\frac{mg^2}{\\Omega^2}", "basis": "代数变形", "note": "第二项同样化成常数，a 约掉；它恰好是 S2 中正项的两倍。" },
+      { "no": "S4", "tex": "V_{\\mathrm{eff}}(\\theta_*)=-\\frac12ma^2\\Omega^2-\\frac{mg^2}{2\\Omega^2}", "basis": "代数变形", "note": "两个 mg²/Ω² 项合并：+½ 与 −1 得 −½，剩下一个很紧凑的负值。" }
+    ],
+    "result": "V_{\\mathrm{eff}}(\\theta_*)=-\\frac12ma^2\\Omega^2-\\frac{mg^2}{2\\Omega^2}",
+    "dimension": {
+      "check": "两项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "ma²Ω² 是 kg·m²/s²；mg²/Ω² 是 kg·m²/s²，两项同为焦耳。"
+    },
+    "reading": "化简后与角度无关，只剩转速与几何。这个形式便于快速判断：Ω 越大，第二项越小，总势能越接近 −½ma²Ω²。",
+    "pitfalls": [
+      { "wrong": "把 sin²θ* 直接当成 1。", "why": "θ*≠0 时 sin²θ*<1；取 1 相当于假设珠子在赤道，势能会算得偏低。" },
+      { "wrong": "两个 mg²/Ω² 项合并时把系数算成 −3/2。", "why": "+1/2 与 −1 相加是 −1/2；符号相反要相减，不能直接相加绝对值。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "平衡点势能的化简属标准代数，按课页公式补出中间项。" },
+    "example": {
+      "scenario": "取 m=0.10 kg、a=0.20 m、Ω=8.0 rad/s、g=9.8 m/s²，用化简式计算 V_eff(θ*)",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做常数代入。",
+      "inputs": { "m": 0.1, "a": 0.2, "Omega": 8.0, "g": 9.8 },
+      "calc": [
+        { "no": "C1", "expr": "-0.5*0.1*0.2**2*8.0**2", "sig_figs": 3, "unit": "J", "note": "第一项 −½ma²Ω²" },
+        { "no": "C2", "expr": "-0.5*0.1*9.8**2/8.0**2", "sig_figs": 3, "unit": "J", "note": "第二项 −½mg²/Ω²" },
+        { "no": "C3", "expr": "-0.5*0.1*0.2**2*8.0**2-0.5*0.1*9.8**2/8.0**2", "sig_figs": 3, "unit": "J", "note": "两项之和" }
+      ],
+      "sig_figs": 3,
+      "reading": "两项为 −0.128 J 与 −0.0750 J，合计 −0.203 J；比最低点的 −0.196 J 更低，所以侧向位置更受偏爱。"
+    }
+  },
+  {
+    "lesson": "L2-05",
+    "eq_id": "eq-3-1-5-43",
+    "title": "算例：侧向势能 −0.203 J，确实更低",
+    "question": "把两项分别算出来，为什么新平衡点的势能比最低点低 7 毫焦？",
+    "given": ["½ma²Ω²=0.1280 J", "sin²θ*=1−0.7656²=0.4138", "mga=0.1960 J、cosθ*=0.7656"],
+    "unknown": ["V_eff(θ*) 的数值"],
+    "tex": "V_{\\mathrm{eff}}(\\theta_*)=-0.0530-0.1501=-0.2030\\ \\mathrm{J}.",
+    "symbols": [
+      { "sym": "V_{\\mathrm{eff}}(\\theta_*)", "read": "V eff 星", "meaning": "侧向平衡点势能", "unit": "J" },
+      { "sym": "\\sin^2\\theta_*", "read": "sin 平方 theta 星", "meaning": "1 减余弦平方", "unit": "1" },
+      { "sym": "mga", "read": "m g a", "meaning": "重力势能尺度", "unit": "J" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac12ma^2\\Omega^2=0.5\\times0.10\\times0.04\\times64=0.1280,\\qquad \\sin^2\\theta_*=1-0.7656^2=0.4138", "basis": "数值代入", "note": "先算转动项的系数与正弦平方；两个数都是纯算术，先写清楚再相乘。" },
+      { "no": "S2", "tex": "-\\frac12ma^2\\Omega^2\\sin^2\\theta_*=-0.1280\\times0.4138=-0.0530", "basis": "数值代入", "note": "第一项是负的转动贡献，因为 V_eff 里 Ω 项带负号。" },
+      { "no": "S3", "tex": "-mga\\cos\\theta_*=-0.1960\\times0.7656=-0.1501", "basis": "数值代入", "note": "第二项是重力贡献，同样为负；两项数量级接近，都与转动有关。" },
+      { "no": "S4", "tex": "V_{\\mathrm{eff}}(\\theta_*)=-0.0530-0.1501=-0.2030", "basis": "数值代入", "note": "相加得 −0.2030 J，比最低点的 −0.1960 J 低约 0.007 J。" }
+    ],
+    "result": "V_{\\mathrm{eff}}(\\theta_*)=-0.0530-0.1501=-0.2030\\ \\mathrm{J}",
+    "dimension": {
+      "check": "两项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "−0.0530 J 与 −0.1501 J 都是焦耳，直接相加。"
+    },
+    "reading": "−0.203 J 比 −0.196 J 低 7 毫焦，差距虽小但符号明确：新的侧向位置确实是势能的更低的谷，珠子愿意待在那里。",
+    "pitfalls": [
+      { "wrong": "把 sina 平方算成 1+0.7656²=1.59。", "why": "正弦平方等于 1 减余弦平方；写成加号会得到大于 1 的数，违背平方和关系。" },
+      { "wrong": "把两项相减而不是相加。", "why": "V_eff 是两项之和，两项都带负号；相减会把 0.097 J 当成结果，与二阶导的结论矛盾。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例收尾，数值与课页一致。" },
+    "example": {
+      "scenario": "取 m=0.10 kg、a=0.20 m、Ω=8.0 rad/s、g=9.8 m/s²、cosθ*=0.7656，逐项算 V_eff(θ*)",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定的平衡角上算势能。",
+      "inputs": { "m": 0.1, "a": 0.2, "Omega": 8.0, "g": 9.8, "cos_theta": 0.7656 },
+      "calc": [
+        { "no": "C1", "expr": "-0.5*0.1*0.2**2*8.0**2*(1-0.7656**2)", "sig_figs": 3, "unit": "J", "note": "转动项 −½ma²Ω²sin²θ*" },
+        { "no": "C2", "expr": "-0.1*9.8*0.2*0.7656", "sig_figs": 3, "unit": "J", "note": "重力项 −mga cosθ*" },
+        { "no": "C3", "expr": "-0.5*0.1*0.2**2*8.0**2*(1-0.7656**2)-0.1*9.8*0.2*0.7656", "sig_figs": 3, "unit": "J", "note": "两项之和" }
+      ],
+      "sig_figs": 3,
+      "reading": "两项为 −0.0530 J 与 −0.150 J，合计 −0.203 J；与最低点 −0.196 J 相比低 7 毫焦，侧向平衡点确实更稳定。"
+    }
+  }
+]

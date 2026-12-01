@@ -1,0 +1,778 @@
+[
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-01",
+    "title": "ZXZ 三次转动：进动、章动、自转",
+    "question": "怎样用三个角把刚体从标准姿态拧到任意姿态？三次转动各自定下什么？",
+    "given": ["固定系 XYZ 与体系 xyz 的原点都放在质心", "第一次绕固定轴 Z 转 φ，叫进动", "第二次绕节线 N 转 θ，叫章动", "第三次绕体轴 z 转 ψ，叫自转"],
+    "unknown": ["三次转动的几何含义", "Z 与 z 的夹角由哪个角给出"],
+    "tex": "Z\\xrightarrow{\\ \\varphi\\ }N\\xrightarrow{\\ \\theta\\ }z,\\qquad \\text{再绕 }z\\text{ 转 }\\psi. \\tag{3.3.9}",
+    "symbols": [
+      { "sym": "\\varphi", "read": "phi", "meaning": "进动角，绕固定轴 Z 的转角", "unit": "rad" },
+      { "sym": "\\theta", "read": "theta", "meaning": "章动角，Z 与 z 的夹角", "unit": "rad" },
+      { "sym": "\\psi", "read": "psi", "meaning": "自转角，绕体轴 z 的转角", "unit": "rad" },
+      { "sym": "N", "read": "N", "meaning": "节线，固定水平面 XY 与刚体赤道面 xy 的交线", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "R(\\varphi,\\theta,\\psi)=R_z(\\psi)\\,R_{N}(\\theta)\\,R_{Z}(\\varphi)", "basis": "定义", "note": "三次转动依次作用：先绕固定轴 Z，再绕当时已经定下的节线 N，最后绕体轴 z。写成矩阵乘积时，最右边的因子最先作用。" },
+      { "no": "S2", "tex": "Z\\xrightarrow{\\ \\varphi\\ }N,\\qquad N\\perp Z,\\ N\\in XY\\ \\text{平面}", "basis": "定义", "note": "进动只改变竖直轴周围的方位，节线是固定水平面与刚体赤道面的交线，因此一定躺在 XY 平面里，并与 Z 垂直。" },
+      { "no": "S3", "tex": "N\\xrightarrow{\\ \\theta\\ }z,\\qquad \\angle(Z,z)=\\theta", "basis": "题设条件", "note": "章动绕节线把 Z 掰到体轴 z 上，于是 Z 与 z 的夹角正是 θ；θ=0 时两轴重合。" },
+      { "no": "S4", "tex": "0\\le\\theta\\le\\pi,\\qquad \\varphi,\\psi\\in[0,2\\pi)", "basis": "题设条件", "note": "θ 只表示夹角，取到 π 就覆盖全部可能；φ、ψ 是整圈转动，取 [0,2π) 后每个姿态基本只对应一组角，例外是 θ=0 与 θ=π 两个退化姿态。" }
+    ],
+    "result": "Z\\xrightarrow{\\ \\varphi\\ }N\\xrightarrow{\\ \\theta\\ }z,\\qquad \\text{再绕 }z\\text{ 转 }\\psi.",
+    "dimension": {
+      "check": "三个角都是纯数",
+      "expr": "1 == 1",
+      "note": "弧度本身无量纲，三次转动只改变方向，不携带长度、质量或时间量纲。"
+    },
+    "reading": "三个角不是三个独立方向的转角：第二、三次转动的轴是转出来的。先有 φ 才有节线 N，先有 θ 才把节线横过来对准体轴 z，最后 ψ 只在赤道面里分配 x、y 的方位。",
+    "pitfalls": [
+      { "wrong": "把三次转动当成绕固定的 x、y、z 各转一个角。", "why": "第二、三次转动的轴依赖前面转出的结果：N 由 φ 决定，z 由 φ、θ 共同决定；三根轴不是事先固定的一组。" },
+      { "wrong": "以为三个角可以任意调换先后。", "why": "有限转动不交换，换顺序得到的是另一个姿态；只有无穷小转动在一阶上才可以互换。" },
+      { "wrong": "把 θ 的取值范围取成 0 到 2π。", "why": "θ 是两根轴的夹角，取到 π 已覆盖全部夹角，再增大只是把同一个姿态重新数一遍。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "ZXZ 欧拉角是刚体运动学的标准参数化，本卡按课页符号逐步说明。" },
+    "example": {
+      "scenario": "取 φ=40°、θ=60°、ψ=30°，检查三次转动后体轴 z 的方向：竖直分量与水平分量各是多少",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定姿态上做几何核对。",
+      "inputs": { "phi_deg": 40, "theta_deg": 60, "psi_deg": 30 },
+      "calc": [
+        { "no": "C1", "expr": "Math.cos(60*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "z 与 Z 夹角的余弦，即竖直分量" },
+        { "no": "C2", "expr": "Math.sin(60*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "z 在 XY 平面内投影的长度" },
+        { "no": "C3", "expr": "Math.sin(60*Math.PI/180)*Math.cos(40*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "投影在 X 方向的分解，等于 sinθcosφ" }
+      ],
+      "sig_figs": 3,
+      "reading": "竖直分量 0.500，投影长度 0.866，沿 X 方向 0.663；三者满足 0.663²+0.556²+0.500²≈1，说明方向余弦没有配错。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-02",
+    "title": "体轴 z 在固定系里的三个方向余弦",
+    "question": "转了三次之后，体轴 z 指向固定系的哪个方向？",
+    "given": ["θ 是体轴 z 与 Z 的夹角", "z 在 XY 平面上的投影方位角是 φ", "ẑ 是单位矢量"],
+    "unknown": ["ẑ 在固定系 XYZ 中的三个分量"],
+    "tex": "\\hat z=(\\sin\\theta\\cos\\varphi,\\ \\sin\\theta\\sin\\varphi,\\ \\cos\\theta).",
+    "symbols": [
+      { "sym": "\\hat z", "read": "z 帽", "meaning": "体轴 z 方向的单位矢量", "unit": "无量纲" },
+      { "sym": "\\theta", "read": "theta", "meaning": "z 与 Z 的夹角", "unit": "rad" },
+      { "sym": "\\varphi", "read": "phi", "meaning": "z 的水平投影相对 X 轴的方位角", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\hat z\\cdot\\hat Z=\\cos\\theta", "basis": "定义", "note": "两个单位矢量的点积等于夹角余弦；除以 1 后竖直分量就是 cosθ。" },
+      { "no": "S2", "tex": "|\\hat z_\\perp|=\\sqrt{1-\\cos^2\\theta}=\\sin\\theta", "basis": "三角恒等式", "note": "单位矢量总长为 1，竖直分量拿走 cosθ 后，落在 XY 平面内的剩余长度是 sinθ。" },
+      { "no": "S3", "tex": "\\hat z_\\perp=\\sin\\theta\\,(\\cos\\varphi,\\ \\sin\\varphi,\\ 0)", "basis": "定义", "note": "水平投影的方位角由进动角 φ 给出，方向就是水平面里的单位矢量 (cosφ, sinφ, 0)，再乘上长度 sinθ。" },
+      { "no": "S4", "tex": "\\hat z=(\\sin\\theta\\cos\\varphi,\\ \\sin\\theta\\sin\\varphi,\\ \\cos\\theta)", "basis": "代数变形", "note": "竖直部分加水平部分。核对模：sin²θcos²φ+sin²θsin²φ+cos²θ=sin²θ+cos²θ=1。" }
+    ],
+    "result": "\\hat z=(\\sin\\theta\\cos\\varphi,\\ \\sin\\theta\\sin\\varphi,\\ \\cos\\theta)",
+    "dimension": {
+      "check": "单位矢量的分量是纯数",
+      "expr": "1 == 1",
+      "note": "三个分量都是正弦或余弦的乘积，没有量纲；平方和恒为 1。"
+    },
+    "reading": "这个式子是后面所有分量的起点：θ 决定“抬多高”，φ 决定“朝哪个方位”。ψ 不出现在这里，因为绕自己的轴自转不改变 z 的指向。",
+    "pitfalls": [
+      { "wrong": "把水平投影写成 cosθ(cosφ, sinφ, 0)。", "why": "cosθ 是竖直分量，水平长度是 sinθ；两者互换会让 θ=0 时出现水平分量，而那时 z 应当严格竖直。" },
+      { "wrong": "认为 φ 是 z 与 X 轴的夹角。", "why": "φ 是 z 的投影与 X 轴的夹角，不是 z 本身与 X 轴的夹角；后者还要经过 θ 的折算。" },
+      { "wrong": "把 ψ 也塞进 ẑ 的分量里。", "why": "第三次转动绕的就是 z 轴，z 方向在自转中保持不变，所以 ψ 不可能出现在 ẑ 中。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "方向余弦是球坐标与欧拉角的公共结果，按课页角度符号给出。" },
+    "example": {
+      "scenario": "取 θ=60°、φ=40°，写出 ẑ 的三个分量并核对单位长度",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定姿态上求方向余弦。",
+      "inputs": { "theta_deg": 60, "phi_deg": 40 },
+      "calc": [
+        { "no": "C1", "expr": "Math.sin(60*Math.PI/180)*Math.cos(40*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "x 分量 sinθcosφ" },
+        { "no": "C2", "expr": "Math.sin(60*Math.PI/180)*Math.sin(40*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "y 分量 sinθsinφ" },
+        { "no": "C3", "expr": "Math.cos(60*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "z 分量 cosθ" },
+        { "no": "C4", "expr": "0.663**2+0.557**2+0.5**2", "sig_figs": 3, "unit": "无量纲", "note": "三分量平方和，应为 1" }
+      ],
+      "sig_figs": 3,
+      "reading": "三个分量是 0.663、0.557、0.500，平方和约 1.000；θ 从 60° 往 0 走时，前两个分量一起变小，z 抬向 Z 轴。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-03",
+    "title": "节线方向：Z 与 z 的叉积再除以 sinθ",
+    "question": "节线指向哪里？为什么单位矢量是 (−sinφ, cosφ, 0)？",
+    "given": ["节线同时垂直于 Z 与 z", "方向取 Z×z", "Z=(0,0,1)，ẑ=(sinθcosφ, sinθsinφ, cosθ)"],
+    "unknown": ["节线的单位矢量 N̂"],
+    "tex": "\\hat N=(-\\sin\\varphi,\\ \\cos\\varphi,\\ 0).",
+    "symbols": [
+      { "sym": "\\hat N", "read": "N 帽", "meaning": "节线方向的单位矢量", "unit": "无量纲" },
+      { "sym": "\\hat Z", "read": "Z 帽", "meaning": "固定竖直轴的单位矢量", "unit": "无量纲" },
+      { "sym": "\\varphi", "read": "phi", "meaning": "进动角", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\hat Z\\times\\hat z=\\big|\\hat Z\\big|\\big|\\hat z\\big|\\sin\\theta\\,\\hat N=\\sin\\theta\\,\\hat N", "basis": "定义", "note": "叉积的模是两矢量夹角的正弦；方向按右手规则同时垂直于 Z 与 z，正是节线方向。" },
+      { "no": "S2", "tex": "\\hat Z\\times\\hat z=(0\\cdot\\cos\\theta-1\\cdot\\sin\\theta\\sin\\varphi,\\ 1\\cdot\\sin\\theta\\cos\\varphi-0\\cdot\\cos\\theta,\\ 0\\cdot\\sin\\theta\\sin\\varphi-0\\cdot\\sin\\theta\\cos\\varphi)", "basis": "定义", "note": "按 (a_yb_z−a_zb_y, a_zb_x−a_xb_z, a_xb_y−a_yb_x) 逐分量代入 Z=(0,0,1)。" },
+      { "no": "S3", "tex": "\\hat Z\\times\\hat z=(-\\sin\\theta\\sin\\varphi,\\ \\sin\\theta\\cos\\varphi,\\ 0)", "basis": "代数变形", "note": "把 S2 里含 0 的项收掉，剩下两项都带公因子 sinθ。" },
+      { "no": "S4", "tex": "\\hat N=\\frac{\\hat Z\\times\\hat z}{\\sin\\theta}=(-\\sin\\varphi,\\ \\cos\\varphi,\\ 0)", "basis": "代数变形", "note": "除以模 sinθ（在 θ≠0 处）得到单位矢量，与 φ 无关的 sinθ 被约掉。" },
+      { "no": "S5", "tex": "\\hat N\\cdot\\hat Z=0,\\qquad \\hat N\\cdot\\hat z=0,\\qquad |\\hat N|=\\sin^2\\varphi+\\cos^2\\varphi=1", "basis": "三角恒等式", "note": "前两个点积为零说明 N 同时垂直于两根轴；模为 1 说明归一化正确。" }
+    ],
+    "result": "\\hat N=(-\\sin\\varphi,\\ \\cos\\varphi,\\ 0)",
+    "dimension": {
+      "check": "单位矢量的分量是纯数",
+      "expr": "1 == 1",
+      "note": "N̂ 的三个分量都是正弦或余弦，模为 1，无量纲。"
+    },
+    "reading": "节线只由 φ 决定：只要进动角定了，节线在水平面里的方位就定了；θ 只改变 z 抬起的角度，不改变节线的方位。θ=0 时叉积为零，节线失去定义。",
+    "pitfalls": [
+      { "wrong": "直接把叉积 (−sinθsinφ, sinθcosφ, 0) 当作单位矢量。", "why": "叉积的模是 sinθ，不是 1；不除以 sinθ 会让 N̂ 在 θ 很小时长度趋零，与“单位方向”矛盾。" },
+      { "wrong": "把方向取成 ẑ×Ẑ，得到 (sinφ, −cosφ, 0)。", "why": "两种取法都垂直于两轴，但指向相反；符号约定一变，后面 ω 分量里 ψ 的正负号也跟着变，必须前后统一。" },
+      { "wrong": "认为节线在 θ=0 时仍然存在。", "why": "θ=0 时 Z 与 z 重合，两平面平行，叉积为零，节线缩成一个方向未定的退化情形。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "节线定义与叉积写法是标准内容，本卡补足逐分量中间步骤。" },
+    "example": {
+      "scenario": "取 φ=40°、θ=60°，求节线单位矢量并核对它与 Z、z 都垂直",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定姿态上做垂直性核对。",
+      "inputs": { "phi_deg": 40, "theta_deg": 60 },
+      "calc": [
+        { "no": "C1", "expr": "-Math.sin(40*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "N̂ 的 x 分量 −sinφ" },
+        { "no": "C2", "expr": "Math.cos(40*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "N̂ 的 y 分量 cosφ" },
+        { "no": "C3", "expr": "(-Math.sin(40*Math.PI/180))*0.663+Math.cos(40*Math.PI/180)*0.557", "sig_figs": 3, "unit": "无量纲", "note": "N̂ 与 ẑ 的点积，应为 0" }
+      ],
+      "sig_figs": 3,
+      "reading": "N̂=(−0.643, 0.766, 0)，与 Z 的点积天然为零；与 ẑ 的点积约 −0.426+0.427≈0，垂直性成立。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-04",
+    "title": "角速度是矢量：三个角速度直接相加",
+    "question": "三个角的导数凭什么能当矢量相加，而三个角本身不能？",
+    "given": ["三个转动分别绕 Ẑ、N̂、ẑ", "无穷小转动在一阶上可交换", "角速度定义为转角对时间的导数"],
+    "unknown": ["合角速度 ω 的矢量表达式"],
+    "tex": "\\boldsymbol\\omega=\\dot\\varphi\\,\\hat Z+\\dot\\theta\\,\\hat N+\\dot\\psi\\,\\hat z. \\tag{3.3.10}",
+    "symbols": [
+      { "sym": "\\boldsymbol\\omega", "read": "omega", "meaning": "刚体的瞬时角速度", "unit": "rad/s" },
+      { "sym": "\\dot\\varphi", "read": "phi 点", "meaning": "进动角速度", "unit": "rad/s" },
+      { "sym": "\\dot\\theta", "read": "theta 点", "meaning": "章动角速度", "unit": "rad/s" },
+      { "sym": "\\dot\\psi", "read": "psi 点", "meaning": "自转角速度", "unit": "rad/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\Delta\\boldsymbol\\theta=\\Delta\\varphi\\,\\hat Z+\\Delta\\theta\\,\\hat N+\\Delta\\psi\\,\\hat z+O(\\Delta^2)", "basis": "定义", "note": "把三个转角都取得很小。一阶上三段转动可以任意排序相加，二阶项来自两次转动不对易的残留。" },
+      { "no": "S2", "tex": "\\frac{\\Delta\\boldsymbol\\theta}{\\Delta t}=\\dot\\varphi\\,\\hat Z+\\dot\\theta\\,\\hat N+\\dot\\psi\\,\\hat z+O(\\Delta)", "basis": "代数变形", "note": "两边同除以 Δt，三个差商分别趋于对应的角速度；二阶项变成 O(Δ)，随 Δ 一起变小。" },
+      { "no": "S3", "tex": "\\boldsymbol\\omega=\\lim_{\\Delta t\\to0}\\frac{\\Delta\\boldsymbol\\theta}{\\Delta t}=\\dot\\varphi\\,\\hat Z+\\dot\\theta\\,\\hat N+\\dot\\psi\\,\\hat z", "basis": "微积分基本定理", "note": "取极限后 O(Δ) 项消失，剩下三项之和；这就是角速度可以按平行四边形相加的根据。" },
+      { "no": "S4", "tex": "R_z(90^\\circ)R_x(90^\\circ)\\neq R_x(90^\\circ)R_z(90^\\circ)", "basis": "题设条件", "note": "有限转动没有“除以 ε 再取极限”这一步，二阶项保留下来，两个 90° 换顺序停在两个不同姿态。" }
+    ],
+    "result": "\\boldsymbol\\omega=\\dot\\varphi\\,\\hat Z+\\dot\\theta\\,\\hat N+\\dot\\psi\\,\\hat z",
+    "dimension": {
+      "check": "每一项都是角速度",
+      "expr": "1/s == 1/s",
+      "note": "三个角速度的单位都是 rad/s，弧度无量纲，故记作 1/s；单位矢量不改变量纲。"
+    },
+    "reading": "能相加的不是三个角，而是三个角速度。角是有限转动，次序有影响；角速度是瞬时量，取极限后二阶差别被抹平，才成为真正的矢量。",
+    "pitfalls": [
+      { "wrong": "把 |ω| 写成 φ̇+θ̇+ψ̇。", "why": "三根轴方向不同，必须先按矢量合成再取模；三个数直接相加会把方向信息全丢掉。" },
+      { "wrong": "认为既然 ω 能加，三个有限转角也能加。", "why": "可加性只在 Δt→0 的一阶成立；有限转动带着二阶项，换顺序就换姿态。" },
+      { "wrong": "把 ω 的三个体轴分量直接认成 φ̇、θ̇、ψ̇。", "why": "三个角速度矢量斜穿过体轴，每个分量都是三者的混合；只有纯自转等特殊情形才一一对应。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "角速度合成是标准结论，本卡把“为何可加”的一阶论证写全。" },
+    "example": {
+      "scenario": "取 θ=60°、ψ=30°，三个角速度 2.0、1.0、3.0 rad/s，比较矢量合成的模与三个数直接相加",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定姿态上比较两种加法。",
+      "inputs": { "dphi": 2.0, "dtheta": 1.0, "dpsi": 3.0, "theta_deg": 60, "psi_deg": 30 },
+      "calc": [
+        { "no": "C1", "expr": "2.0*Math.sin(60*Math.PI/180)*Math.sin(30*Math.PI/180)+1.0*Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "rad/s", "note": "合成矢量的 x 分量" },
+        { "no": "C2", "expr": "2.0*Math.sin(60*Math.PI/180)*Math.cos(30*Math.PI/180)-1.0*Math.sin(30*Math.PI/180)", "sig_figs": 3, "unit": "rad/s", "note": "合成矢量的 y 分量" },
+        { "no": "C3", "expr": "Math.sqrt(1.732**2+1.000**2+4.000**2)", "sig_figs": 3, "unit": "rad/s", "note": "矢量先合成再取模" },
+        { "no": "C4", "expr": "2.0+1.0+3.0", "sig_figs": 3, "unit": "rad/s", "note": "错误做法：三个模直接相加" }
+      ],
+      "sig_figs": 3,
+      "reading": "正确的模是 4.47 rad/s，直接相加得 6.00 rad/s；差出来的部分正是三根轴之间的夹角造成的。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-05",
+    "title": "同一条节线换成体坐标：分量是 (cosψ, −sinψ, 0)",
+    "question": "节线在固定系里是 (−sinφ, cosφ, 0)，换到体轴当坐标架，分量怎么变？",
+    "given": ["自转绕 z 轴转 ψ", "节线在体赤道面内，因此与体轴 z 垂直", "体轴 x 由 N 与 ẑ×N 组合而成，与 N 的夹角是 ψ"],
+    "unknown": ["N̂ 在体轴 x、y、z 上的分量"],
+    "tex": "\\hat N_{\\text{体}}=(\\cos\\psi,\\ -\\sin\\psi,\\ 0).",
+    "symbols": [
+      { "sym": "\\hat N_{\\text{体}}", "read": "N 帽 体", "meaning": "节线单位矢量在体坐标下的分量", "unit": "无量纲" },
+      { "sym": "\\psi", "read": "psi", "meaning": "自转角", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\hat N_{\\text{体}}\\cdot\\hat z_{\\text{体}}=\\hat N\\cdot\\hat z=0", "basis": "定义", "note": "节线垂直于体轴，所以第三个分量是 0；这一步把三维问题压到赤道面里的二维。" },
+      { "no": "S2", "tex": "\\hat x=\\cos\\psi\\,\\hat N+\\sin\\psi\\,(\\hat z\\times\\hat N)", "basis": "定义", "note": "自转完成后，体轴 x 在赤道面内相对节线转过 ψ；与 N 点积得 cosψ，故 N 的 x 分量为 cosψ。" },
+      { "no": "S3", "tex": "\\hat y=\\hat z\\times\\hat x=-\\sin\\psi\\,\\hat N+\\cos\\psi\\,(\\hat z\\times\\hat N)", "basis": "代数变形", "note": "用 ẑ×(ẑ×N)=−N 把叉积展开；与 N 点积得 −sinψ，故 N 的 y 分量为 −sinψ。" },
+      { "no": "S4", "tex": "\\hat N_{\\text{体}}=(\\cos\\psi,\\ -\\sin\\psi,\\ 0)", "basis": "代数变形", "note": "把两个点积与 S1 的零拼成三分量。核对模：cos²ψ+sin²ψ=1。" }
+    ],
+    "result": "\\hat N_{\\text{体}}=(\\cos\\psi,\\ -\\sin\\psi,\\ 0)",
+    "dimension": {
+      "check": "单位矢量的分量是纯数",
+      "expr": "1 == 1",
+      "note": "三个分量都是正弦或余弦，模为 1，无量纲。"
+    },
+    "reading": "节线的体分量只随 ψ 转，不再显含 φ 与 θ。原因是换到体坐标后，φ 与 θ 的转动已经被吸收进坐标架本身，只剩自转留下的相对方位。",
+    "pitfalls": [
+      { "wrong": "写成 (cosψ, sinψ, 0)。", "why": "体轴 y 与 N 的夹角是 90°+ψ，点积为 −sinψ；符号写反会让 ω_y 里的 θ̇ 项符号也跟着错。" },
+      { "wrong": "认为节线的体分量还依赖 φ 与 θ。", "why": "体坐标架已经跟着 φ、θ 一起转过去，N 相对体轴的方位只剩自转角 ψ 这一个参数。" },
+      { "wrong": "把第三个分量写成 cosθ。", "why": "N 与体轴 z 严格垂直，第三分量只能是 0；cosθ 是 Z 与 z 的点积，属于另一条矢量。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "节线的体分量是标准结果，本卡用两条点积把符号定死。" },
+    "example": {
+      "scenario": "取 ψ=30°，写出节线的体分量，并核对它与体轴 z 垂直",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定自转角上做投影核对。",
+      "inputs": { "psi_deg": 30 },
+      "calc": [
+        { "no": "C1", "expr": "Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "体轴 x 上的分量" },
+        { "no": "C2", "expr": "-Math.sin(30*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "体轴 y 上的分量" },
+        { "no": "C3", "expr": "0.866**2+(-0.500)**2", "sig_figs": 3, "unit": "无量纲", "note": "赤道面内两分量的平方和，应为 1" }
+      ],
+      "sig_figs": 3,
+      "reading": "体分量是 (0.866, −0.500, 0)，平方和为 1.000；第三分量为零保证它与体轴 z 垂直。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-06",
+    "title": "叉积 ẑ×N̂ 的 z 分量：化简后正好是 sinθ",
+    "question": "算 Ẑ 的体分量时冒出的 (ẑ×N̂)_z，为什么等于 sinθ？",
+    "given": ["ẑ=(sinθcosφ, sinθsinφ, cosθ)", "N̂=(−sinφ, cosφ, 0)", "Ẑ·N̂=0，因为节线垂直于 Z"],
+    "unknown": ["(ẑ×N̂) 的 z 分量"],
+    "tex": "(\\hat z\\times\\hat N)_z=\\hat z_x\\hat N_y-\\hat z_y\\hat N_x=\\sin\\theta\\cos^2\\varphi+\\sin\\theta\\sin^2\\varphi=\\sin\\theta,",
+    "symbols": [
+      { "sym": "\\hat z", "read": "z 帽", "meaning": "体轴 z 的单位矢量", "unit": "无量纲" },
+      { "sym": "\\hat N", "read": "N 帽", "meaning": "节线单位矢量", "unit": "无量纲" },
+      { "sym": "\\theta", "read": "theta", "meaning": "章动角", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\hat Z\\cdot\\hat x=\\sin\\psi\\,(\\hat z\\times\\hat N)_z", "basis": "定义", "note": "体轴 x 是 N 与 ẑ×N 的组合；Ẑ 与 N 的点积为零，只剩含 sinψ 的那一项，所以 Ẑ 的 x 分量完全由这个叉积的 z 分量决定。" },
+      { "no": "S2", "tex": "\\hat z\\times\\hat N=(-\\hat z_z\\hat N_y,\\ \\hat z_z\\hat N_x,\\ \\hat z_x\\hat N_y-\\hat z_y\\hat N_x)", "basis": "定义", "note": "按叉积分量公式展开；因为 N 的 z 分量为 0，前两个分量只剩 −ẑ_z N̂_y 与 ẑ_z N̂_x。" },
+      { "no": "S3", "tex": "(\\hat z\\times\\hat N)_z=\\sin\\theta\\cos\\varphi\\cdot\\cos\\varphi-\\sin\\theta\\sin\\varphi\\cdot(-\\sin\\varphi)", "basis": "代数变形", "note": "代入 ẑ_x=sinθcosφ、ẑ_y=sinθsinφ、N̂_x=−sinφ、N̂_y=cosφ，注意第二个负号来自 N̂_x。" },
+      { "no": "S4", "tex": "=\\sin\\theta(\\cos^2\\varphi+\\sin^2\\varphi)=\\sin\\theta", "basis": "三角恒等式", "note": "提出公因子 sinθ 后，括号里是同一个角的正余弦平方和，等于 1。" }
+    ],
+    "result": "(\\hat z\\times\\hat N)_z=\\sin\\theta",
+    "dimension": {
+      "check": "叉积分量是纯数",
+      "expr": "1 == 1",
+      "note": "两个单位矢量的叉积仍是纯数矢量，其分量无量纲。"
+    },
+    "reading": "这个 sinθ 不是硬凑出来的：ẑ 与 N̂ 垂直，叉积长度是 1，它的 z 分量恰好等于两轴张角的正弦。它随后乘 sinψ，成为 Ẑ 在体轴 x 上的分量。",
+    "pitfalls": [
+      { "wrong": "把 (ẑ×N̂)_z 写成 cosθ。", "why": "cosθ 是 Z 与 z 的点积；叉积的 z 分量走的是另一条路径，结果带 sinθ，θ=0 时它为零才符合节线退化的图像。" },
+      { "wrong": "把 N̂ 的 z 分量当成 cosθ。", "why": "N 落在固定水平面 XY 内，第三分量严格为 0；写成 cosθ 会让展开式多出两项。" },
+      { "wrong": "漏掉 N̂_x=−sinφ 的负号。", "why": "漏负号会把两项变成相减，化简结果变成 sinθ(cos²φ−sin²φ)，与 sinθ 不符。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "叉积展开是课页给出的中间步骤，本卡补上逐项代入。" },
+    "example": {
+      "scenario": "取 θ=60°、φ=40°，算 (ẑ×N̂)_z 与叉积矢量的长度",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定姿态上核对叉积的模。",
+      "inputs": { "theta_deg": 60, "phi_deg": 40 },
+      "calc": [
+        { "no": "C1", "expr": "Math.sin(60*Math.PI/180)*Math.cos(40*Math.PI/180)**2+Math.sin(60*Math.PI/180)*Math.sin(40*Math.PI/180)**2", "sig_figs": 3, "unit": "无量纲", "note": "按 S3 逐项相加" },
+        { "no": "C2", "expr": "Math.sin(60*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "化简结果 sinθ，应与 C1 相同" },
+        { "no": "C3", "expr": "Math.sqrt((Math.cos(60*Math.PI/180)*Math.cos(40*Math.PI/180))**2+(Math.cos(60*Math.PI/180)*Math.sin(40*Math.PI/180))**2+Math.sin(60*Math.PI/180)**2)", "sig_figs": 3, "unit": "无量纲", "note": "整个叉积矢量的长度，应为 1" }
+      ],
+      "sig_figs": 3,
+      "reading": "两种算法都给 0.866；叉积矢量长度 1.000，说明 ẑ 与 N̂ 确实垂直，叉积只是纯转动 90° 的结果。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-07",
+    "title": "固定竖直轴 Z 在体坐标里的三个分量",
+    "question": "固定的 Z 轴，站在体坐标里看，指向哪里？",
+    "given": ["Ẑ=(0,0,1)", "ẑ_体=(0,0,1)，N̂_体=(cosψ, −sinψ, 0)", "x̂_z=sinθsinψ，ŷ_z=sinθcosψ"],
+    "unknown": ["Ẑ 在体轴 x、y、z 上的分量"],
+    "tex": "\\hat Z_{\\text{体}}=(\\sin\\theta\\sin\\psi,\\ \\sin\\theta\\cos\\psi,\\ \\cos\\theta).",
+    "symbols": [
+      { "sym": "\\hat Z_{\\text{体}}", "read": "Z 帽 体", "meaning": "固定轴 Z 在体坐标下的分量", "unit": "无量纲" },
+      { "sym": "\\theta", "read": "theta", "meaning": "章动角", "unit": "rad" },
+      { "sym": "\\psi", "read": "psi", "meaning": "自转角", "unit": "rad" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\hat Z_{\\text{体}}=(\\hat Z\\cdot\\hat x,\\ \\hat Z\\cdot\\hat y,\\ \\hat Z\\cdot\\hat z)", "basis": "定义", "note": "一个矢量在体坐标下的分量，就是它与三根体轴的点积；因为 Ẑ=(0,0,1)，这也等于三根体轴各自的 z 分量。" },
+      { "no": "S2", "tex": "\\hat Z\\cdot\\hat z=\\cos\\theta", "basis": "定义", "note": "Z 与 z 的夹角就是 θ，点积直接给出第三个分量。" },
+      { "no": "S3", "tex": "\\hat Z\\cdot\\hat x=\\sin\\psi\\,(\\hat z\\times\\hat N)_z=\\sin\\theta\\sin\\psi", "basis": "代数变形", "note": "体轴 x 中与 N 平行的部分与 Z 垂直，只剩 sinψ 乘叉积的 z 分量；代入 sinθ 得第一个分量。" },
+      { "no": "S4", "tex": "\\hat Z\\cdot\\hat y=\\sin\\theta\\cos\\psi", "basis": "代数变形", "note": "体轴 y 是 ẑ×x̂，展开后与 x 的情形只差一个 cosψ 与 sinψ 的交换，得到第二个分量。" },
+      { "no": "S5", "tex": "\\hat Z_{\\text{体}}\\cdot\\hat z_{\\text{体}}=\\cos\\theta,\\qquad |\\hat Z_{\\text{体}}|^2=\\sin^2\\theta(\\sin^2\\psi+\\cos^2\\psi)+\\cos^2\\theta=1", "basis": "三角恒等式", "note": "两个核对：与体轴 z 的点积回到 cosθ，模为 1；说明换坐标架没有改变长度与夹角。" }
+    ],
+    "result": "\\hat Z_{\\text{体}}=(\\sin\\theta\\sin\\psi,\\ \\sin\\theta\\cos\\psi,\\ \\cos\\theta)",
+    "dimension": {
+      "check": "单位矢量的分量是纯数",
+      "expr": "1 == 1",
+      "note": "三个分量都是正弦或余弦，模为 1；旋转矩阵不改变矢量的长度。"
+    },
+    "reading": "把 Ẑ_体 与 ẑ_体=(0,0,1) 对照看：同样的 cosθ 出现在第三位，前两位是 sinθ 乘上自转角的分配。这与 ẑ 的固定分量结构对称，只是 sinψ 与 cosψ 互换了位置。",
+    "pitfalls": [
+      { "wrong": "把 Ẑ_体 与 ẑ 的固定分量混为一谈。", "why": "两者是不同坐标架下的表示：ẑ 的固定分量前两位是 sinθcosφ、sinθsinφ，含 φ；Ẑ_体 的前两位含 ψ。" },
+      { "wrong": "把前两个分量写成 (sinθcosψ, sinθsinψ)。", "why": "体坐标里与节线相对方位的分配由 ψ 决定，且 x、y 的顺序是 sinψ 在前、cosψ 在后；写反会让 ω_y 与 ω_x 互换。" },
+      { "wrong": "认为 Ẑ_体 的第三分量是 sinθ。", "why": "第三分量是 Z 与 z 的夹角余弦，等于 cosθ；θ=0 时它应为 1，正好对上。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "Z 轴的体分量是标准结果，本卡用点积与模两条核对固定符号。" },
+    "example": {
+      "scenario": "取 θ=60°、ψ=30°，写出 Ẑ 的体分量并核对模",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定姿态上求方向余弦。",
+      "inputs": { "theta_deg": 60, "psi_deg": 30 },
+      "calc": [
+        { "no": "C1", "expr": "Math.sin(60*Math.PI/180)*Math.sin(30*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "体轴 x 上的分量" },
+        { "no": "C2", "expr": "Math.sin(60*Math.PI/180)*Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "无量纲", "note": "体轴 y 上的分量" },
+        { "no": "C3", "expr": "0.433**2+0.750**2+0.5**2", "sig_figs": 3, "unit": "无量纲", "note": "三分量平方和，应为 1" }
+      ],
+      "sig_figs": 3,
+      "reading": "体分量是 (0.433, 0.750, 0.500)，平方和约 1.000；第三分量 0.500 与 ẑ 的固定分量第三位一致，两个方向余弦互为镜像。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-08",
+    "title": "体轴分量公式：三个角速度的投影账本",
+    "question": "把 ω 的三段分别投到体轴上，ω_x、ω_y、ω_z 各由哪些项组成？",
+    "given": ["ω=φ̇Ẑ+θ̇N̂+ψ̇ẑ", "Ẑ_体=(sinθsinψ, sinθcosψ, cosθ)", "N̂_体=(cosψ, −sinψ, 0)", "ẑ_体=(0,0,1)"],
+    "unknown": ["ω_x、ω_y、ω_z 的表达式"],
+    "tex": "\\omega_x=\\dot\\varphi\\sin\\theta\\sin\\psi+\\dot\\theta\\cos\\psi,\\quad \\omega_y=\\dot\\varphi\\sin\\theta\\cos\\psi-\\dot\\theta\\sin\\psi,\\quad \\omega_z=\\dot\\varphi\\cos\\theta+\\dot\\psi. \\tag{3.3.11}",
+    "symbols": [
+      { "sym": "\\omega_x", "read": "omega x", "meaning": "角速度在体轴 x 上的分量", "unit": "rad/s" },
+      { "sym": "\\omega_y", "read": "omega y", "meaning": "角速度在体轴 y 上的分量", "unit": "rad/s" },
+      { "sym": "\\omega_z", "read": "omega z", "meaning": "角速度在体轴 z 上的分量", "unit": "rad/s" },
+      { "sym": "\\dot\\varphi", "read": "phi 点", "meaning": "进动角速度", "unit": "rad/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\boldsymbol\\omega_{\\text{体}}=\\dot\\varphi\\,(\\sin\\theta\\sin\\psi,\\ \\sin\\theta\\cos\\psi,\\ \\cos\\theta)+\\dot\\theta\\,(\\cos\\psi,\\ -\\sin\\psi,\\ 0)+\\dot\\psi\\,(0,0,1)", "basis": "题设条件", "note": "把三个单位矢量全部换到体坐标，再逐项乘上对应的角速度；自转项只落在第三位。" },
+      { "no": "S2", "tex": "\\omega_x=\\dot\\varphi\\sin\\theta\\sin\\psi+\\dot\\theta\\cos\\psi", "basis": "代数变形", "note": "读第一列：进动给 φ̇sinθsinψ，章动给 θ̇cosψ，自转不给 x 分量。" },
+      { "no": "S3", "tex": "\\omega_y=\\dot\\varphi\\sin\\theta\\cos\\psi-\\dot\\theta\\sin\\psi", "basis": "代数变形", "note": "读第二列：进动给 φ̇sinθcosψ，章动的 N̂ 第二分量是 −sinψ，于是出现负号。" },
+      { "no": "S4", "tex": "\\omega_z=\\dot\\varphi\\cos\\theta+0+\\dot\\psi", "basis": "代数变形", "note": "读第三列：进动沿体轴的投影是 φ̇cosθ，章动没有 z 分量，自转全额加上。" },
+      { "no": "S5", "tex": "\\dot\\varphi=\\dot\\theta=0\\ \\Rightarrow\\ \\boldsymbol\\omega=(0,0,\\dot\\psi);\\qquad \\dot\\theta=\\dot\\psi=0\\ \\Rightarrow\\ \\boldsymbol\\omega=\\dot\\varphi\\,\\hat Z_{\\text{体}}", "basis": "题设条件", "note": "两个特例核对：纯自转时 ω 沿体轴 z；纯进动时 ω 的体分量正是 Ẑ_体，长度等于 φ̇。" }
+    ],
+    "result": "\\omega_x=\\dot\\varphi\\sin\\theta\\sin\\psi+\\dot\\theta\\cos\\psi,\\quad \\omega_y=\\dot\\varphi\\sin\\theta\\cos\\psi-\\dot\\theta\\sin\\psi,\\quad \\omega_z=\\dot\\varphi\\cos\\theta+\\dot\\psi",
+    "dimension": {
+      "check": "每一项都是角速度",
+      "expr": "1/s == 1/s",
+      "note": "φ̇、θ̇、ψ̇ 都是 rad/s，正弦余弦是纯数，三项同量纲。"
+    },
+    "reading": "三行里只有 ω_z 含 ψ̇，而 ω_z 还额外背着 φ̇cosθ：进动的角速度矢量斜穿过体轴，在三个方向上都有投影。只有纯自转时才可以把 ψ̇ 直接当 ω_z。",
+    "pitfalls": [
+      { "wrong": "把 ω_z 写成 ψ̇。", "why": "进动矢量与体轴 z 的夹角是 θ，投影为 φ̇cosθ；只要 θ≠0 且 φ̇≠0，这一项就不能丢。" },
+      { "wrong": "把 ω_x 里的 θ̇ 项写成 −θ̇sinψ。", "why": "θ̇ 的体分量是 (cosψ, −sinψ, 0)，x 分量是 cosψ，负号属于 y 分量。" },
+      { "wrong": "认为三个角的导数与三个分量一一对应。", "why": "每行都是三项混合；θ=60°、ψ=30° 时 ω_x 里 φ̇ 与 θ̇ 的贡献可以相等，谁也不能单独读出来。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "体轴分量公式是刚体运动学的核心结果，本卡把三个投影逐条列出。" },
+    "example": {
+      "scenario": "取 θ=60°、ψ=30°，φ̇=2.0、θ̇=1.0、ψ̇=3.0 rad/s，算三个体轴分量",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定姿态与角速度下求分量。",
+      "inputs": { "theta_deg": 60, "psi_deg": 30, "dphi": 2.0, "dtheta": 1.0, "dpsi": 3.0 },
+      "calc": [
+        { "no": "C1", "expr": "2.0*Math.sin(60*Math.PI/180)*Math.sin(30*Math.PI/180)+1.0*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "rad/s", "note": "ω_x=φ̇sinθsinψ+θ̇cosψ" },
+        { "no": "C2", "expr": "2.0*Math.sin(60*Math.PI/180)*Math.cos(30*Math.PI/180)-1.0*Math.sin(30*Math.PI/180)", "sig_figs": 4, "unit": "rad/s", "note": "ω_y=φ̇sinθcosψ−θ̇sinψ" },
+        { "no": "C3", "expr": "2.0*Math.cos(60*Math.PI/180)+3.0", "sig_figs": 4, "unit": "rad/s", "note": "ω_z=φ̇cosθ+ψ̇" }
+      ],
+      "sig_figs": 4,
+      "reading": "三个分量是 1.732、1.000、4.000 rad/s；ω_z 比 ψ̇ 大 1.000，多出来的正是进动沿体轴的投影。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-09",
+    "title": "同一个矢量的变化率：两个坐标架差一个 ω×A",
+    "question": "同一根矢量，在空间系与体坐标里各算一次变化率，为什么结果不一样？差多少？",
+    "given": ["空间系 XYZ 固定不动", "体系 xyz 随刚体以角速度 ω 转动", "A 是任意矢量，在体坐标下的分量记作 A_i"],
+    "unknown": ["两个系里变化率的关系式"],
+    "tex": "\\Big(\\frac{\\mathrm d\\mathbf A}{\\mathrm dt}\\Big)_{\\text{space}}=\\Big(\\frac{\\mathrm d\\mathbf A}{\\mathrm dt}\\Big)_{\\text{body}}+\\boldsymbol\\omega\\times\\mathbf A.",
+    "symbols": [
+      { "sym": "\\mathbf A", "read": "A", "meaning": "任意矢量", "unit": "随 A 而定" },
+      { "sym": "\\boldsymbol\\omega", "read": "omega", "meaning": "体系相对空间系的角速度", "unit": "rad/s" },
+      { "sym": "\\hat e_i", "read": "e i", "meaning": "体坐标的三根基矢量", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathbf A=\\sum_{i=1}^{3}A_i\\,\\hat e_i", "basis": "定义", "note": "把 A 用体坐标的基矢量展开；A_i 是体坐标里的三个分量，基矢量 e_i 跟着刚体一起转。" },
+      { "no": "S2", "tex": "\\Big(\\frac{\\mathrm d\\mathbf A}{\\mathrm dt}\\Big)_{\\text{space}}=\\sum_i\\dot A_i\\,\\hat e_i+\\sum_i A_i\\,\\dot{\\hat e}_i", "basis": "微积分基本定理", "note": "对乘积逐项求导。第一项是体坐标里看到的变化率，第二项来自基矢量本身的转动。" },
+      { "no": "S3", "tex": "\\dot{\\hat e}_i=\\boldsymbol\\omega\\times\\hat e_i", "basis": "物理定律（刚体转动）", "note": "体基矢量只随刚体转，端点做圆周运动，速度为 ω×e_i；这一步把几何转动换成叉积。" },
+      { "no": "S4", "tex": "\\sum_i A_i\\,(\\boldsymbol\\omega\\times\\hat e_i)=\\boldsymbol\\omega\\times\\sum_i A_i\\hat e_i=\\boldsymbol\\omega\\times\\mathbf A", "basis": "代数变形", "note": "叉积对第二个因子线性，可以把求和搬进叉积；再用 S1 收回 A。" },
+      { "no": "S5", "tex": "\\Big(\\frac{\\mathrm d\\mathbf A}{\\mathrm dt}\\Big)_{\\text{space}}=\\Big(\\frac{\\mathrm d\\mathbf A}{\\mathrm dt}\\Big)_{\\text{body}}+\\boldsymbol\\omega\\times\\mathbf A", "basis": "代数变形", "note": "把 S2 的两项对号入座：第一项正是体坐标变化率，第二项是补上的转动项。" }
+    ],
+    "result": "\\Big(\\frac{\\mathrm d\\mathbf A}{\\mathrm dt}\\Big)_{\\text{space}}=\\Big(\\frac{\\mathrm d\\mathbf A}{\\mathrm dt}\\Big)_{\\text{body}}+\\boldsymbol\\omega\\times\\mathbf A",
+    "dimension": {
+      "check": "以长度矢量为例，两边都是速度",
+      "expr": "m/s == m/s",
+      "note": "A 取长度时，dA/dt 是 m/s；ω×A 是 (1/s)·m = m/s，两项可加。"
+    },
+    "reading": "差别全部来自基矢量在转。若刚体不转，ω=0，两个变化率相等；若 A 跟着刚体一起转、体分量不变，空间系看到的变化率就等于 ω×A。",
+    "pitfalls": [
+      { "wrong": "把体坐标里 A_i 的导数直接当成空间系的变化率。", "why": "体分量不变只说明 A 跟着刚体转，空间系里它仍以 ω×A 在改变方向。" },
+      { "wrong": "把 ω×A 写成 ωA 或 A×ω。", "why": "这是一个叉积，结果仍与 A 垂直；写成数乘丢掉了方向，交换因子顺序还会整体反号。" },
+      { "wrong": "认为这个式子对所有矢量都给出“两系变化率相同”。", "why": "只有当 A 与 ω 平行时叉积才为零；一般矢量在两系里的变化率不同。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "转动坐标架下的求导公式是标准结果，本卡按乘积法则逐步展开。" },
+    "example": {
+      "scenario": "取体轴 x 方向的单位矢量 A=(1,0,0)，体分量不变，体系以 ω=(0,0,2.0) rad/s 绕 z 转，求空间系看到的变化率",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个瞬时姿态上求变化率。",
+      "inputs": { "omega_z": 2.0 },
+      "calc": [
+        { "no": "C1", "expr": "0.0*0.0-2.0*0.0", "sig_figs": 1, "unit": "rad/s", "note": "ω×A 的 x 分量" },
+        { "no": "C2", "expr": "2.0*1.0-0.0*0.0", "sig_figs": 1, "unit": "rad/s", "note": "ω×A 的 y 分量" },
+        { "no": "C3", "expr": "Math.sqrt(0.0**2+2.0**2+0.0**2)", "sig_figs": 3, "unit": "rad/s", "note": "空间系变化率的大小 |ω×A|" }
+      ],
+      "sig_figs": 3,
+      "reading": "空间系看到 A 以 2.0 rad/s 的速度转向 y 方向，大小等于 ω；这正是体分量不变时唯一剩下的那一项。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-10",
+    "title": "ω 自己的变化率：两个系里算出来相同",
+    "question": "角速度的导数要不要在两个坐标架之间换算？",
+    "given": ["空间系与体系变化率差 ω×A", "把 A 换成 ω", "叉积 ω×ω 为零"],
+    "unknown": ["dω/dt 在两个系中的关系"],
+    "tex": "\\Big(\\frac{\\mathrm d\\boldsymbol\\omega}{\\mathrm dt}\\Big)_{\\text{space}}=\\Big(\\frac{\\mathrm d\\boldsymbol\\omega}{\\mathrm dt}\\Big)_{\\text{body}}. \\tag{3.3.12}",
+    "symbols": [
+      { "sym": "\\boldsymbol\\omega", "read": "omega", "meaning": "刚体角速度", "unit": "rad/s" },
+      { "sym": "\\dot{\\boldsymbol\\omega}", "read": "omega 点", "meaning": "角速度对时间的变化率", "unit": "rad/s^2" },
+      { "sym": "\\mathbf J", "read": "J", "meaning": "角动量，用来说明反例", "unit": "kg*m^2/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\Big(\\frac{\\mathrm d\\boldsymbol\\omega}{\\mathrm dt}\\Big)_{\\text{space}}=\\Big(\\frac{\\mathrm d\\boldsymbol\\omega}{\\mathrm dt}\\Big)_{\\text{body}}+\\boldsymbol\\omega\\times\\boldsymbol\\omega", "basis": "题设条件", "note": "把转动求导公式里的 A 直接换成 ω；这一步只是代换，还没有做化简。" },
+      { "no": "S2", "tex": "(\\boldsymbol\\omega\\times\\boldsymbol\\omega)_x=\\omega_y\\omega_z-\\omega_z\\omega_y=0", "basis": "定义", "note": "逐分量看：第一分量是两个相同乘积相减。y、z 分量同理，三个分量全为零。" },
+      { "no": "S3", "tex": "\\boldsymbol\\omega\\times\\boldsymbol\\omega=0", "basis": "代数变形", "note": "叉积对两个因子反对称，两个因子相同时结果必为零；与 ω 是否随时间变化无关。" },
+      { "no": "S4", "tex": "\\Big(\\frac{\\mathrm d\\boldsymbol\\omega}{\\mathrm dt}\\Big)_{\\text{space}}=\\Big(\\frac{\\mathrm d\\boldsymbol\\omega}{\\mathrm dt}\\Big)_{\\text{body}}", "basis": "代数变形", "note": "把零代回 S1，两个变化率相等；写在体轴里的 ω̇ 可以直接当空间系的导数用。" },
+      { "no": "S5", "tex": "\\mathbf J\\neq\\lambda\\boldsymbol\\omega\\ \\Longrightarrow\\ \\boldsymbol\\omega\\times\\mathbf J\\neq0", "basis": "题设条件", "note": "换成角动量就不行：惯量张量一般不是单位矩阵的倍数，J 与 ω 不平行，叉积项必须保留。" }
+    ],
+    "result": "\\Big(\\frac{\\mathrm d\\boldsymbol\\omega}{\\mathrm dt}\\Big)_{\\text{space}}=\\Big(\\frac{\\mathrm d\\boldsymbol\\omega}{\\mathrm dt}\\Big)_{\\text{body}}",
+    "dimension": {
+      "check": "两边都是角加速度",
+      "expr": "1/s^2 == 1/s^2",
+      "note": "ω 是 1/s，对时间再求导是 1/s²；叉积 ω×ω 也是 1/s²，但值为零。"
+    },
+    "reading": "这条式子省掉了一次坐标换算：写体轴下的转动方程时，右边用 ω̇ 不必再补 ω×ω。它成立的特殊之处在于被求导的矢量恰好就是转动本身。",
+    "pitfalls": [
+      { "wrong": "把这个结论套到角动量 J 上。", "why": "J 一般不与 ω 平行，ω×J 不为零；对 J 求导时那一项必须保留。" },
+      { "wrong": "认为 ω×ω=0 是因为 ω 是常矢量。", "why": "ω 完全可以在空间与体坐标里都变化；叉积为零只因两个因子是同一根矢量。" },
+      { "wrong": "认为两个变化率相等就意味着 ω 在空间里方向不变。", "why": "相等只说明两个导数数值相同；ω 是否恒定要看导数本身是否为零。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "ω 的导数在两系中相等是标准结论，本卡补上分量论证与反例。" },
+    "example": {
+      "scenario": "取某时刻 ω 的体分量为 (1.0, 2.0, 3.0) rad/s，核对 ω×ω 的三个分量都为零",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个瞬时角速度上做叉积核对。",
+      "inputs": { "wx": 1.0, "wy": 2.0, "wz": 3.0 },
+      "calc": [
+        { "no": "C1", "expr": "2.0*3.0-3.0*2.0", "sig_figs": 1, "unit": "rad/s^2", "note": "ω×ω 的 x 分量" },
+        { "no": "C2", "expr": "3.0*1.0-1.0*3.0", "sig_figs": 1, "unit": "rad/s^2", "note": "ω×ω 的 y 分量" },
+        { "no": "C3", "expr": "Math.sqrt(0.5**2+(-1.0)**2+2.0**2)", "sig_figs": 3, "unit": "rad/s^2", "note": "另设体分量导数 (0.5, −1.0, 2.0)，两系共有的 |dω/dt|" }
+      ],
+      "sig_figs": 3,
+      "reading": "叉积的两个分量严格为零；|dω/dt| 约 2.29 rad/s²，在两个坐标架里数值相同，差别只在分量的排布。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-11",
+    "title": "θ=0：两根轴并成一根，只剩和角速度",
+    "question": "章动角归零时，体轴分量退化成什么样子？",
+    "given": ["θ=0，Z 与 z 重合", "sinθ=0，cosθ=1", "体轴分量公式 (3.3.11)"],
+    "unknown": ["θ=0 时 ω 的三个体分量"],
+    "tex": "\\omega_x=\\dot\\theta\\cos\\psi,\\qquad \\omega_y=-\\dot\\theta\\sin\\psi,\\qquad \\omega_z=\\dot\\varphi+\\dot\\psi.",
+    "symbols": [
+      { "sym": "\\theta", "read": "theta", "meaning": "章动角，此时为 0", "unit": "rad" },
+      { "sym": "\\dot\\varphi", "read": "phi 点", "meaning": "进动角速度", "unit": "rad/s" },
+      { "sym": "\\dot\\psi", "read": "psi 点", "meaning": "自转角速度", "unit": "rad/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\sin\\theta=0,\\qquad \\cos\\theta=1", "basis": "三角恒等式", "note": "把 θ=0 代入三角函数，作为后续逐项化简的准备；此时两轴重合，节线失去定义。" },
+      { "no": "S2", "tex": "\\omega_x=\\dot\\varphi\\cdot0\\cdot\\sin\\psi+\\dot\\theta\\cos\\psi=\\dot\\theta\\cos\\psi", "basis": "数值代入", "note": "进动项含 sinθ 因子，整项消失；横向只剩章动贡献。" },
+      { "no": "S3", "tex": "\\omega_y=\\dot\\varphi\\cdot0\\cdot\\cos\\psi-\\dot\\theta\\sin\\psi=-\\dot\\theta\\sin\\psi", "basis": "数值代入", "note": "同样只剩章动项，符号由 N̂ 的第二分量给出。" },
+      { "no": "S4", "tex": "\\omega_z=\\dot\\varphi\\cdot1+\\dot\\psi=\\dot\\varphi+\\dot\\psi", "basis": "数值代入", "note": "进动与自转绕的是同一根轴 Z=z，两个角速度只能以和的形式出现。" }
+    ],
+    "result": "\\omega_x=\\dot\\theta\\cos\\psi,\\qquad \\omega_y=-\\dot\\theta\\sin\\psi,\\qquad \\omega_z=\\dot\\varphi+\\dot\\psi",
+    "dimension": {
+      "check": "每一项都是角速度",
+      "expr": "1/s == 1/s",
+      "note": "三个角速度同为 rad/s，正弦余弦是纯数，逐项量纲一致。"
+    },
+    "reading": "退化后 ψ 只出现在横向分量的分配里，沿轴方向只认两个角速度的和。这不是公式的瑕疵，而是两根轴真的并成了一根：只靠 ω 已经分不出 φ 与 ψ 各转了多少。",
+    "pitfalls": [
+      { "wrong": "认为 θ=0 时 ω 也等于零。", "why": "只要 φ̇ 与 ψ̇ 之和不为零，刚体仍在绕 Z=z 转；章动停住不等于刚体停住。" },
+      { "wrong": "认为横向分量 ω_x、ω_y 在 θ=0 时也消失。", "why": "它们来自 θ̇，与 sinθ 无关；只要章动还在进行，横向分量就存在。" },
+      { "wrong": "试图用这组式子反解 φ̇ 与 ψ̇ 各自的大小。", "why": "式子只含 φ̇+ψ̇，两个未知量只有一个方程；分配方式在运动学上不可观测。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "θ=0 的退化是欧拉角的固有特征，按课页结果逐项代入。" },
+    "example": {
+      "scenario": "取 θ=0、ψ=30°，φ̇=2.0、θ̇=1.0、ψ̇=3.0 rad/s，算三个体分量",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在给定退化姿态上求分量。",
+      "inputs": { "theta_deg": 0, "psi_deg": 30, "dphi": 2.0, "dtheta": 1.0, "dpsi": 3.0 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*Math.cos(30*Math.PI/180)", "sig_figs": 3, "unit": "rad/s", "note": "ω_x=θ̇cosψ" },
+        { "no": "C2", "expr": "-1.0*Math.sin(30*Math.PI/180)", "sig_figs": 3, "unit": "rad/s", "note": "ω_y=−θ̇sinψ" },
+        { "no": "C3", "expr": "2.0+3.0", "sig_figs": 3, "unit": "rad/s", "note": "ω_z=φ̇+ψ̇" }
+      ],
+      "sig_figs": 3,
+      "reading": "三个分量是 0.866、−0.500、5.000 rad/s；横向分量大小 1.000 就是 |θ̇|，沿轴分量 5.000 只认两个角速度的和。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-12",
+    "title": "退化处的角速度大小：只认和，不认分配",
+    "question": "两根轴重合时，|ω| 由哪些量决定？为什么 φ̇−ψ̇ 不出现？",
+    "given": ["ω_x=θ̇cosψ", "ω_y=−θ̇sinψ", "ω_z=φ̇+ψ̇"],
+    "unknown": ["|ω|² 的表达式"],
+    "tex": "|\\boldsymbol\\omega|^2=\\dot\\theta^2+(\\dot\\varphi+\\dot\\psi)^2,",
+    "symbols": [
+      { "sym": "|\\boldsymbol\\omega|", "read": "omega 模", "meaning": "角速度的大小", "unit": "rad/s" },
+      { "sym": "\\dot\\theta", "read": "theta 点", "meaning": "章动角速度", "unit": "rad/s" },
+      { "sym": "\\dot\\varphi+\\dot\\psi", "read": "phi 点加 psi 点", "meaning": "沿重合轴的总角速度", "unit": "rad/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "|\\boldsymbol\\omega|^2=\\omega_x^2+\\omega_y^2+\\omega_z^2", "basis": "定义", "note": "模的平方等于三个正交分量平方和，与坐标架的选择无关。" },
+      { "no": "S2", "tex": "\\omega_x^2+\\omega_y^2=\\dot\\theta^2\\cos^2\\psi+\\dot\\theta^2\\sin^2\\psi=\\dot\\theta^2", "basis": "三角恒等式", "note": "把两个横向分量平方后相加，ψ 的分配被恒等式抹平，只剩 θ̇²。" },
+      { "no": "S3", "tex": "|\\boldsymbol\\omega|^2=\\dot\\theta^2+(\\dot\\varphi+\\dot\\psi)^2", "basis": "代数变形", "note": "把 S2 的横向平方和与沿轴的平方相加，得到两项之和。" },
+      { "no": "S4", "tex": "\\dot\\varphi\\to\\dot\\varphi+\\delta,\\quad \\dot\\psi\\to\\dot\\psi-\\delta\\ \\Longrightarrow\\ |\\boldsymbol\\omega|\\ \\text{不变}", "basis": "题设条件", "note": "保持和不变、把 δ 在两者之间搬来搬去，|ω| 一字不变：分配方式在运动学上不可观测。" }
+    ],
+    "result": "|\\boldsymbol\\omega|^2=\\dot\\theta^2+(\\dot\\varphi+\\dot\\psi)^2",
+    "dimension": {
+      "check": "两边都是角速度平方",
+      "expr": "1/s^2 == 1/s^2",
+      "note": "θ̇² 与 (φ̇+ψ̇)² 都是 (rad/s)²，弧度无量纲，记作 1/s²。"
+    },
+    "reading": "两项结构很干净：一项管“轴在点头”，一项管“绕轴自转”。ψ 只影响横向分量朝哪个方向分，不影响大小；φ̇ 与 ψ̇ 之间只有和能进入物理量。",
+    "pitfalls": [
+      { "wrong": "写成 |ω|²=θ̇²+(φ̇−ψ̇)²。", "why": "两根轴同向，两个角速度同号相加；写成差相当于默认它们反向，θ=0 处没有这个负号。" },
+      { "wrong": "把 |ω| 写成 |θ̇|+|φ̇+ψ̇|。", "why": "两项对应互相垂直的方向，模应按勾股定理合成，不是绝对值相加。" },
+      { "wrong": "认为横向分量的大小随 ψ 变化。", "why": "ψ 只把固定大小的横向矢量在体轴 x、y 之间旋转，平方和始终是 θ̇²。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "退化姿态的角速度大小是课页给出的结果，本卡补上平方和化简。" },
+    "example": {
+      "scenario": "取 θ̇=1.0、φ̇=2.0、ψ̇=3.0 rad/s，算 |ω|²，再验证把分配改成 4.0 与 1.0 结果不变",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只比较两种角速度分配下的模。",
+      "inputs": { "dtheta": 1.0, "dphi": 2.0, "dpsi": 3.0 },
+      "calc": [
+        { "no": "C1", "expr": "1.0**2+(2.0+3.0)**2", "sig_figs": 3, "unit": "rad/s^2", "note": "|ω|²，按原分配" },
+        { "no": "C2", "expr": "Math.sqrt(1.0**2+5.0**2)", "sig_figs": 3, "unit": "rad/s", "note": "|ω|" },
+        { "no": "C3", "expr": "1.0**2+(4.0+1.0)**2", "sig_figs": 3, "unit": "rad/s^2", "note": "把和拆成 4.0 与 1.0，结果应不变" }
+      ],
+      "sig_figs": 3,
+      "reading": "两种分配都给 |ω|²=26.0，|ω|≈5.10 rad/s；改变的只是 φ̇ 与 ψ̇ 的账面分配，刚体的实际转动一点没变。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-13",
+    "title": "算例：ω_x 里两项恰好相等",
+    "question": "θ=60°、ψ=30°、φ̇=2.0、θ̇=1.0 rad/s 时，ω_x 的数值怎样一步步算出来？",
+    "given": ["θ=60°，ψ=30°", "φ̇=2.0 rad/s，θ̇=1.0 rad/s，ψ̇=3.0 rad/s", "ω_x=φ̇sinθsinψ+θ̇cosψ"],
+    "unknown": ["ω_x 的数值"],
+    "tex": "\\omega_x=2.0\\times0.8660\\times0.5+1.0\\times0.8660=0.8660+0.8660=1.732\\ \\mathrm{rad/s},",
+    "symbols": [
+      { "sym": "\\omega_x", "read": "omega x", "meaning": "角速度的体轴 x 分量", "unit": "rad/s" },
+      { "sym": "\\sin\\theta", "read": "sin theta", "meaning": "章动角的正弦，取 0.8660", "unit": "无量纲" },
+      { "sym": "\\cos\\psi", "read": "cos psi", "meaning": "自转角余弦，取 0.8660", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\sin\\theta=0.8660,\\quad \\cos\\psi=0.8660,\\quad \\sin\\psi=0.5", "basis": "数值代入", "note": "先备好三角函数值：60° 的正弦与 30° 的余弦都是 √3/2，30° 的正弦是 1/2。" },
+      { "no": "S2", "tex": "\\dot\\varphi\\sin\\theta\\sin\\psi=2.0\\times0.8660\\times0.5=0.8660", "basis": "数值代入", "note": "进动的贡献：2.0 乘 0.8660 再乘 0.5，得 0.8660 rad/s。" },
+      { "no": "S3", "tex": "\\dot\\theta\\cos\\psi=1.0\\times0.8660=0.8660", "basis": "数值代入", "note": "章动的贡献：θ̇ 乘 cosψ，数值上正好也是 0.8660。" },
+      { "no": "S4", "tex": "\\omega_x=0.8660+0.8660=1.732\\ \\mathrm{rad/s}", "basis": "数值代入", "note": "两项同号相加，得到 1.732 rad/s；这个数在下一步平方时会变成 3.000。" }
+    ],
+    "result": "\\omega_x=1.732\\ \\mathrm{rad/s}",
+    "dimension": {
+      "check": "角速度乘纯数仍是角速度",
+      "expr": "1/s == 1/s",
+      "note": "φ̇、θ̇ 是 rad/s，sinθ、sinψ、cosψ 无量纲，结果保持 rad/s。"
+    },
+    "reading": "两项相等是取值的巧合：φ̇ 比 θ̇ 大一倍，而 sinθsinψ=0.4330 正好是 cosψ 的一半，两个因子互相补上。巧合不能当成普遍规律。",
+    "pitfalls": [
+      { "wrong": "把 sinθ 取成 cosθ=0.5。", "why": "这会让进动项变成 0.500，两项不再相等，ω_x 偏小；θ=60° 的正弦是 0.8660。" },
+      { "wrong": "认为 ω_x 只由进动决定。", "why": "章动绕节线转，节线与体轴 x 的夹角余弦就是 cosψ，θ̇ 在 x 方向有 0.8660 的投影。" },
+      { "wrong": "把结果的单位写成 m/s。", "why": "角速度的单位是 rad/s，写成 m/s 会把量纲从 1/s 变成长度除以时间。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例数值取自课页，本卡把每一步乘积单独列出。" },
+    "example": {
+      "scenario": "同一组数据：θ=60°、ψ=30°、φ̇=2.0、θ̇=1.0 rad/s，分项核对 ω_x",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一组固定角度与角速度上做数值代入。",
+      "inputs": { "theta_deg": 60, "psi_deg": 30, "dphi": 2.0, "dtheta": 1.0 },
+      "calc": [
+        { "no": "C1", "expr": "2.0*Math.sin(60*Math.PI/180)*Math.sin(30*Math.PI/180)", "sig_figs": 4, "unit": "rad/s", "note": "进动项" },
+        { "no": "C2", "expr": "1.0*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "rad/s", "note": "章动项" },
+        { "no": "C3", "expr": "0.8660+0.8660", "sig_figs": 4, "unit": "rad/s", "note": "两项相加" }
+      ],
+      "sig_figs": 4,
+      "reading": "两项各 0.8660，合计 1.732 rad/s；这也是后面求模时第一个平方项的来源。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-14",
+    "title": "算例：ω_y 是两个数相减",
+    "question": "同一组数据下，ω_y 为什么是相减，结果为什么正好是 1.000 rad/s？",
+    "given": ["θ=60°，ψ=30°", "φ̇=2.0 rad/s，θ̇=1.0 rad/s", "ω_y=φ̇sinθcosψ−θ̇sinψ"],
+    "unknown": ["ω_y 的数值"],
+    "tex": "\\omega_y=2.0\\times0.8660\\times0.8660-1.0\\times0.5=1.500-0.500=1.000\\ \\mathrm{rad/s},",
+    "symbols": [
+      { "sym": "\\omega_y", "read": "omega y", "meaning": "角速度的体轴 y 分量", "unit": "rad/s" },
+      { "sym": "\\cos\\psi", "read": "cos psi", "meaning": "自转角余弦，取 0.8660", "unit": "无量纲" },
+      { "sym": "\\sin\\psi", "read": "sin psi", "meaning": "自转角正弦，取 0.5", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\dot\\varphi\\sin\\theta\\cos\\psi=2.0\\times0.8660\\times0.8660=1.500", "basis": "数值代入", "note": "进动项：0.8660 乘 0.8660 得 0.7500，再乘 2.0 得 1.500 rad/s。" },
+      { "no": "S2", "tex": "\\dot\\theta\\sin\\psi=1.0\\times0.5=0.500", "basis": "数值代入", "note": "章动项：θ̇ 乘 sinψ。N̂ 的 y 分量带负号，所以这一项要从进动项里减掉。" },
+      { "no": "S3", "tex": "\\omega_y=1.500-0.500=1.000\\ \\mathrm{rad/s}", "basis": "数值代入", "note": "两项相减恰好得整 1.000 rad/s；这个数在下一次平方时仍为 1.000。" }
+    ],
+    "result": "\\omega_y=1.000\\ \\mathrm{rad/s}",
+    "dimension": {
+      "check": "角速度乘纯数仍是角速度",
+      "expr": "1/s == 1/s",
+      "note": "两项都是 rad/s，相减后单位不变。"
+    },
+    "reading": "ω_y 的两项一正一负，因为节线的体分量在 y 方向是 −sinψ。符号不是约定出来的装饰：它决定了 ω_y 是 1.000 还是 2.000。",
+    "pitfalls": [
+      { "wrong": "把减号写成加号，得 2.000 rad/s。", "why": "N̂_体=(cosψ, −sinψ, 0)，y 分量天生带负号；改符号会让 |ω| 变成 √21≈4.58，与课页数值不符。" },
+      { "wrong": "把 sinψ 与 cosψ 在两项里互换。", "why": "进动项用 cosψ，章动项用 sinψ；互换后得 2.0×0.8660×0.5−1.0×0.8660=0，ω_y 整个消失。" },
+      { "wrong": "认为 1.000 是巧合、可以四舍五入成 1。", "why": "1.500−0.500 精确等于 1.000；它参与平方后是 1.000，写成 1 只是同一个数的写法。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例数值取自课页，本卡把负号来源写清。" },
+    "example": {
+      "scenario": "同一组数据：θ=60°、ψ=30°、φ̇=2.0、θ̇=1.0 rad/s，分项核对 ω_y",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一组固定角度与角速度上做数值代入。",
+      "inputs": { "theta_deg": 60, "psi_deg": 30, "dphi": 2.0, "dtheta": 1.0 },
+      "calc": [
+        { "no": "C1", "expr": "2.0*Math.sin(60*Math.PI/180)*Math.cos(30*Math.PI/180)", "sig_figs": 4, "unit": "rad/s", "note": "进动项" },
+        { "no": "C2", "expr": "-1.0*Math.sin(30*Math.PI/180)", "sig_figs": 4, "unit": "rad/s", "note": "章动项，带负号" },
+        { "no": "C3", "expr": "1.500-0.500", "sig_figs": 4, "unit": "rad/s", "note": "两项相加（第二项为负）" }
+      ],
+      "sig_figs": 4,
+      "reading": "1.500 与 −0.500 合成 1.000 rad/s；若把符号弄反会得到 2.000，平方项也从 1.000 变成 4.000。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-15",
+    "title": "算例：ω_z 是进动投影加自转",
+    "question": "ω_z 里为什么要加一个 φ̇cosθ，而不能直接取 ψ̇？",
+    "given": ["θ=60°，cosθ=0.5", "φ̇=2.0 rad/s，ψ̇=3.0 rad/s", "ω_z=φ̇cosθ+ψ̇"],
+    "unknown": ["ω_z 的数值"],
+    "tex": "\\omega_z=2.0\\times0.5+3.0=1.000+3.000=4.000\\ \\mathrm{rad/s}.",
+    "symbols": [
+      { "sym": "\\omega_z", "read": "omega z", "meaning": "角速度的体轴 z 分量", "unit": "rad/s" },
+      { "sym": "\\cos\\theta", "read": "cos theta", "meaning": "章动角余弦，取 0.5", "unit": "无量纲" },
+      { "sym": "\\dot\\psi", "read": "psi 点", "meaning": "自转角速度", "unit": "rad/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\dot\\varphi\\cos\\theta=2.0\\times0.5=1.000", "basis": "数值代入", "note": "进动角速度矢量与体轴 z 的夹角是 θ，投影是 φ̇cosθ，得 1.000 rad/s。" },
+      { "no": "S2", "tex": "\\dot\\psi=3.0", "basis": "题设条件", "note": "自转就绕体轴 z，整段落在 z 分量上，不打折扣。" },
+      { "no": "S3", "tex": "\\omega_z=1.000+3.000=4.000\\ \\mathrm{rad/s}", "basis": "数值代入", "note": "两段同向相加，得 4.000 rad/s；它占 |ω|² 里的 16.00。" }
+    ],
+    "result": "\\omega_z=4.000\\ \\mathrm{rad/s}",
+    "dimension": {
+      "check": "两项都是角速度",
+      "expr": "1/s == 1/s",
+      "note": "φ̇cosθ 与 ψ̇ 同为 rad/s，可直接相加。"
+    },
+    "reading": "ω_z 比 ψ̇ 大 1.000，多出来的正是进动沿体轴的投影。只有 θ=0（两轴重合）时 cosθ=1 才让投影全额进入，而那时 φ̇ 与 ψ̇ 又只能以和的形式出现。",
+    "pitfalls": [
+      { "wrong": "把 ω_z 直接写成 ψ̇=3.0。", "why": "进动矢量斜着穿过体轴，在 z 上有 φ̇cosθ=1.000 的投影；丢掉它会让 |ω| 从 4.472 降到 4.123。" },
+      { "wrong": "把 cosθ 取成 sinθ=0.8660。", "why": "投影用的是与 z 轴夹角的余弦；用正弦会得 1.732+3.0=4.732，量级明显偏大。" },
+      { "wrong": "认为 θ=90° 时 ω_z 只剩 φ̇。", "why": "θ=90° 时 cosθ=0，进动投影为零，ω_z 只剩 ψ̇；这是投影为零，不是投影变成 φ̇。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例数值取自课页，本卡把投影因子的来历写清。" },
+    "example": {
+      "scenario": "同一组数据：θ=60°、φ̇=2.0、ψ̇=3.0 rad/s，分项核对 ω_z",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一组固定角度与角速度上做数值代入。",
+      "inputs": { "theta_deg": 60, "dphi": 2.0, "dpsi": 3.0 },
+      "calc": [
+        { "no": "C1", "expr": "2.0*Math.cos(60*Math.PI/180)", "sig_figs": 4, "unit": "rad/s", "note": "进动在体轴 z 上的投影" },
+        { "no": "C2", "expr": "1.000+3.0", "sig_figs": 4, "unit": "rad/s", "note": "投影与自转相加" },
+        { "no": "C3", "expr": "2.0*Math.cos(90*Math.PI/180)+3.0", "sig_figs": 4, "unit": "rad/s", "note": "对照：θ=90° 时投影为零" }
+      ],
+      "sig_figs": 4,
+      "reading": "θ=60° 得 4.000 rad/s，θ=90° 只剩 3.000 rad/s；差别全部来自 cosθ 这个投影因子。"
+    }
+  },
+  {
+    "lesson": "L2-13",
+    "eq_id": "eq-3-3-13-16",
+    "title": "算例收尾：三个分量合成角速度大小",
+    "question": "已知三个体分量，角速度的大小是多少？为什么不能把三个数直接相加？",
+    "given": ["ω_x=1.732 rad/s", "ω_y=1.000 rad/s", "ω_z=4.000 rad/s", "三个体轴互相垂直"],
+    "unknown": ["|ω|"],
+    "tex": "|\\boldsymbol\\omega|=\\sqrt{1.732^2+1.000^2+4.000^2}=\\sqrt{3+1+16}=\\sqrt{20}=4.472\\ \\mathrm{rad/s}.",
+    "symbols": [
+      { "sym": "|\\boldsymbol\\omega|", "read": "omega 模", "meaning": "角速度的大小", "unit": "rad/s" },
+      { "sym": "\\omega_x", "read": "omega x", "meaning": "体轴 x 分量", "unit": "rad/s" },
+      { "sym": "\\omega_y", "read": "omega y", "meaning": "体轴 y 分量", "unit": "rad/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "|\\boldsymbol\\omega|^2=\\omega_x^2+\\omega_y^2+\\omega_z^2", "basis": "定义", "note": "体轴构成正交单位基，矢量的模平方等于三个分量平方和，与坐标架的朝向无关。" },
+      { "no": "S2", "tex": "1.732^2=3.000,\\qquad 1.000^2=1.000,\\qquad 4.000^2=16.00", "basis": "数值代入", "note": "逐项平方：1.732 是 √3 的近似，平方回到 3.000；4.000 的平方是 16.00。" },
+      { "no": "S3", "tex": "|\\boldsymbol\\omega|^2=3.000+1.000+16.00=20.00", "basis": "数值代入", "note": "三项相加得 20.00 (rad/s)²。" },
+      { "no": "S4", "tex": "|\\boldsymbol\\omega|=\\sqrt{20.00}=4.472\\ \\mathrm{rad/s}", "basis": "数值代入", "note": "开方得 4.472 rad/s。" },
+      { "no": "S5", "tex": "\\dot\\varphi+\\dot\\theta+\\dot\\psi=2.0+1.0+3.0=6.0\\neq4.472", "basis": "量纲检查", "note": "三个角速度的模直接相加得 6.0 rad/s，与 4.472 不符；原因是三根轴方向不同，必须先矢量合成。" }
+    ],
+    "result": "|\\boldsymbol\\omega|=4.472\\ \\mathrm{rad/s}",
+    "dimension": {
+      "check": "两边都是角速度",
+      "expr": "1/s == 1/s",
+      "note": "平方和再开方保持 rad/s；弧度无量纲，也可写作 s⁻¹。"
+    },
+    "reading": "4.472 rad/s 比任何单个分量都大，却比三个数相加的 6.0 小。前者是勾股合成，后者把方向信息当成了长度硬加。",
+    "pitfalls": [
+      { "wrong": "把三个分量直接相加，得 6.732 或 6.0 当作 |ω|。", "why": "分量沿互相垂直的轴，模应按平方和开方；直接相加相当于默认三根轴同向。" },
+      { "wrong": "把 1.732² 算成 3.464。", "why": "1.732×2 才是 3.464；平方是 1.732×1.732≈3.000，写错会让 |ω| 变成 √21.46≈4.63。" },
+      { "wrong": "认为 |ω| 必须等于 √(φ̇²+θ̇²+ψ̇²)。", "why": "三个角速度并不沿体轴，φ̇ 与 θ̇ 斜穿体轴；只有三者恰好正交时才有这种简单形式。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "算例数值取自课页，本卡把平方与开方拆成独立步骤。" },
+    "example": {
+      "scenario": "取 (1.732, 1.000, 4.000) rad/s 三个体分量，求 |ω|，并与三个数直接相加对照",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一组固定分量上求模。",
+      "inputs": { "wx": 1.732, "wy": 1.0, "wz": 4.0 },
+      "calc": [
+        { "no": "C1", "expr": "1.732**2+1.000**2+4.000**2", "sig_figs": 3, "unit": "rad/s^2", "note": "模的平方，即三个分量平方和" },
+        { "no": "C2", "expr": "Math.sqrt(1.732**2+1.000**2+4.000**2)", "sig_figs": 4, "unit": "rad/s", "note": "|ω|" },
+        { "no": "C3", "expr": "1.732+1.000+4.000", "sig_figs": 4, "unit": "rad/s", "note": "错误做法：分量直接相加" }
+      ],
+      "sig_figs": 3,
+      "reading": "模约 4.472 rad/s，分量直接相加得 6.732 rad/s；两者之差说明方向不能当长度加。"
+    }
+  }
+]

@@ -1,0 +1,337 @@
+[
+  {
+    "lesson": "L1-20",
+    "eq_id": "eq-2-3-20-01",
+    "title": "第一类曲线积分：把曲线拉直再乘线密度",
+    "question": "铁丝弯成曲线 C，线密度 f 随位置变化，总质量怎样写成参数 t 的定积分？",
+    "given": ["曲线 C 由 r(t)=(x(t),y(t)) 给出，a≤t≤b", "f 在 C 上连续", "弧长元 ds=|r'(t)|dt"],
+    "unknown": ["∫_C f ds 的参数形式", "弧长元为什么恒为正"],
+    "tex": "\\int_C f\\,\\mathrm ds=\\int_a^b f\\bigl(x(t),y(t)\\bigr)\\sqrt{x'^{2}+y'^{2}}\\,\\mathrm dt",
+    "symbols": [
+      { "sym": "\\mathrm ds", "read": "d s", "meaning": "弧长元，曲线上一小段的长度", "unit": "米（m）" },
+      { "sym": "f", "read": "艾弗", "meaning": "曲线上的线密度", "unit": "千克每米（kg/m）" },
+      { "sym": "t", "read": "提", "meaning": "描述曲线的参数", "unit": "无量纲（参数）" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathrm ds=|\\mathbf r'(t)|\\,\\mathrm dt=\\sqrt{x'^{2}+y'^{2}}\\,\\mathrm dt", "basis": "定义（弧长元）", "note": "把曲线切成小段，第 k 段长度近似为 |r'(t_k)|Δt；令分割变细取极限，得到弧长元等于参数速度乘参数增量，它非负。" },
+      { "no": "S2", "tex": "\\int_C f\\,\\mathrm ds=\\lim_{\\Delta t\\to0}\\sum_k f\\bigl(x(t_k),y(t_k)\\bigr)\\,|\\mathbf r'(t_k)|\\,\\Delta t", "basis": "定义（分割求和取极限）", "note": "第一类积分定义为每个小段的密度乘长度再相加；f 与 |r'| 连续，保证这个和式的极限与分割方式无关。" },
+      { "no": "S3", "tex": "\\int_C f\\,\\mathrm ds=\\int_a^b f\\bigl(x(t),y(t)\\bigr)\\sqrt{x'^{2}+y'^{2}}\\,\\mathrm dt", "basis": "微积分基本定理", "note": "S2 的求和正是定积分定义中的黎曼和，被积函数连续，所以极限就等于区间 [a,b] 上的定积分。" },
+      { "no": "S4", "tex": "\\int_C(x+y)\\,\\mathrm ds=\\int_0^1 2t\\sqrt2\\,\\mathrm dt=\\sqrt2\\approx1.414", "basis": "数值代入", "note": "取 f=x+y，C 为 y=x 从 (0,0) 到 (1,1)：x=t、y=t 时 x+y=2t，x'=y'=1 给出伸缩因子 √2，积出 √2。" },
+      { "no": "S5", "tex": "t\\mapsto b+a-t:\\quad \\int_b^a f\\sqrt{x'^{2}+y'^{2}}\\,(-\\mathrm dt)=\\int_a^b f\\sqrt{x'^{2}+y'^{2}}\\,\\mathrm dt", "basis": "代数变形", "note": "反向走时积分限颠倒出一个负号，dt 也变号，两个负号相消，数值不变；第一类积分只认曲线这条几何对象。" }
+    ],
+    "result": "\\int_C f\\,\\mathrm ds=\\int_a^b f\\bigl(x(t),y(t)\\bigr)\\sqrt{x'^{2}+y'^{2}}\\,\\mathrm dt",
+    "dimension": {
+      "check": "[\\mathrm{kg/m}]\\cdot[\\mathrm m]=[\\mathrm{kg}]",
+      "expr": "kg/m*m == kg",
+      "note": "线密度乘弧长得质量；若取 f=1，积分给出弧长，单位为米。"
+    },
+    "reading": "ds 是参数速度乘参数增量，永远为正；dx 可正可负。判断一个积分属于哪一类，只看被积的是 f ds 还是点积。",
+    "pitfalls": [
+      { "wrong": "把 ∫_C(x+y)dx 当成第一类积分。", "why": "第一类必须用 ds=√(x'²+y'²)dt；dx=x'dt 会随方向变号，与第一类积分方向无关的性质相冲突。" },
+      { "wrong": "把 ds 直接写成 dt。", "why": "漏掉伸缩因子 |r'(t)|，同一个几何长度会因为参数走得快慢不同被算成不同的数。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是本节引入第一类曲线积分的定义式，不是竞赛原题；数值由脚本复算。" },
+    "example": {
+      "scenario": "线段 y=x 从 (0,0) 到 (1,1)，线密度 f=x+y，求 ∫_C f ds",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只沿曲线参数 t 从 0 走到 1。",
+      "inputs": { "span": 1.4142135623730951 },
+      "calc": [
+        { "no": "C1", "expr": "Math.sqrt(1**2+1**2)", "sig_figs": 4, "unit": "无量纲", "note": "伸缩因子 |r'|=√2" },
+        { "no": "C2", "expr": "2*Math.sqrt(2)", "sig_figs": 4, "unit": "kg/m", "note": "t=1 处被积式 f|r'|=2√2" },
+        { "no": "C3", "expr": "Math.sqrt(2)", "sig_figs": 4, "unit": "kg", "note": "积分值 √2" }
+      ],
+      "sig_figs": 4,
+      "reading": "总质量 1.414 kg；线段长 1.414 m，密度从 0 线性增到 2 kg/m、平均 1 kg/m，两笔账一致。"
+    }
+  },
+  {
+    "lesson": "L1-20",
+    "eq_id": "eq-2-3-20-02",
+    "title": "第二类曲线积分：点积把方向记进账本",
+    "question": "力 F=(P,Q) 沿曲线做功，为什么参数化后被积式是 Px'+Qy'，而不是 |F|·|r'|？",
+    "given": ["向量场 F=(P,Q) 在 C 上连续", "C 由 r(t)=(x(t),y(t)) 给出，a≤t≤b", "位移元 dr=(dx,dy)"],
+    "unknown": ["W=∫_C F·dr 的参数形式", "路径反向时 W 如何变化"],
+    "tex": "W=\\int_C\\mathbf F\\cdot\\mathrm d\\mathbf r=\\int_C P\\,\\mathrm dx+Q\\,\\mathrm dy=\\int_a^b\\left[P\\,x'+Q\\,y'\\right]\\mathrm dt",
+    "symbols": [
+      { "sym": "W", "read": "达不流", "meaning": "力沿曲线做的功", "unit": "焦耳（J）" },
+      { "sym": "P,Q", "read": "屁、扣", "meaning": "力在 x、y 方向的分量", "unit": "牛（N）" },
+      { "sym": "\\mathrm d\\mathbf r", "read": "d r", "meaning": "沿曲线的位移元", "unit": "米（m）" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "W=\\int_C\\mathbf F\\cdot\\mathrm d\\mathbf r", "basis": "定义（功）", "note": "功是力与位移元的点积沿曲线的累积；点积只留下沿切线的分量，与运动垂直的那部分力不做功。" },
+      { "no": "S2", "tex": "\\mathbf F\\cdot\\mathrm d\\mathbf r=(P,Q)\\cdot(\\mathrm dx,\\mathrm dy)=P\\,\\mathrm dx+Q\\,\\mathrm dy", "basis": "代数变形", "note": "把点积按分量展开，得到两个坐标方向的账目；dx 与 dy 是同一段位移的两个投影。" },
+      { "no": "S3", "tex": "\\mathrm dx=x'(t)\\,\\mathrm dt,\\qquad \\mathrm dy=y'(t)\\,\\mathrm dt", "basis": "微积分基本定理", "note": "链式法则把坐标微分换成参数微分；x'、y' 正是切向量的两个分量，位移元沿切线。" },
+      { "no": "S4", "tex": "W=\\int_a^b\\left[P\\bigl(x(t),y(t)\\bigr)x'(t)+Q\\bigl(x(t),y(t)\\bigr)y'(t)\\right]\\mathrm dt", "basis": "微积分基本定理", "note": "三式合并，曲线积分化为参数区间上的一元定积分；被积函数是连续函数的乘积之和，可积。" },
+      { "no": "S5", "tex": "W_{-C}=\\int_{-C}\\mathbf F\\cdot\\mathrm d\\mathbf r=-\\int_C\\mathbf F\\cdot\\mathrm d\\mathbf r=-W_C", "basis": "定义", "note": "反向走时 dr 整体变号，同一个点积逐点取负，积分随之变号；这是与第一类积分的关键差别。" }
+    ],
+    "result": "W=\\int_a^b\\left[P\\,x'+Q\\,y'\\right]\\mathrm dt",
+    "dimension": {
+      "check": "[\\mathrm N]\\cdot[\\mathrm m]=[\\mathrm J]",
+      "expr": "N*m == J",
+      "note": "力的分量乘坐标增量得功；Px' 中 x' 无量纲，量纲仍是 N，再乘 dt 并不改变总量纲。"
+    },
+    "reading": "参数化之后，被积式是两个分量各自乘自己的速度投影，再相加；这正是点积在参数语言下的样子。",
+    "pitfalls": [
+      { "wrong": "把被积式写成 |F|√(x'²+y'²)。", "why": "那是 |F|·|dr|，等于 F 与位移的模长之积，丢掉了夹角；只有当力处处与路径同向时才与点积相等。" },
+      { "wrong": "认为路径反向时功不变。", "why": "第二类积分的位移元带方向，反向即整体取负；功的符号表示能量是被取走还是被送出。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是第二类曲线积分（做功）的定义式，不是竞赛原题。" },
+    "example": {
+      "scenario": "F=(-y,x) 沿抛物线 y=x² 从 (0,0) 到 (1,1) 做功",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只沿曲线参数 t 从 0 走到 1。",
+      "inputs": { "t_mid": 0.5 },
+      "calc": [
+        { "no": "C1", "expr": "-(0.5**2)+0.5*(2*0.5)", "sig_figs": 3, "unit": "N", "note": "t=0.5 处被积式 −t²+2t²" },
+        { "no": "C2", "expr": "-(1**2)+1*(2*1)", "sig_figs": 3, "unit": "N", "note": "t=1 处被积式" },
+        { "no": "C3", "expr": "1/3", "sig_figs": 4, "unit": "J", "note": "∫₀¹t²dt 的积分值" }
+      ],
+      "sig_figs": 4,
+      "reading": "沿抛物线做功 0.3333 J；沿直线 y=x 走同一对端点得 0 J，两条路的功不同，说明这个场不路径无关。"
+    }
+  },
+  {
+    "lesson": "L1-20",
+    "eq_id": "eq-2-3-20-03",
+    "title": "四个条件说的是同一件事",
+    "question": "路径无关、闭路积分为零、P_y=Q_x、存在势函数，这四条凭什么彼此等价？",
+    "given": ["区域 D 单连通（没有洞）", "P,Q 在 D 内有连续偏导", "A、B 是 D 内两点，C 是 D 内闭路"],
+    "unknown": ["四条条件之间的相互推出", "单连通这一条为什么不能省"],
+    "tex": "\\text{(i)}\\int_A^B P\\mathrm dx+Q\\mathrm dy\\ \\text{只依赖端点};\\ \\text{(ii)}\\oint_C P\\mathrm dx+Q\\mathrm dy=0;\\ \\text{(iii)}P_y=Q_x;\\ \\text{(iv)}\\exists\\varphi:\\mathrm d\\varphi=P\\mathrm dx+Q\\mathrm dy",
+    "symbols": [
+      { "sym": "\\varphi", "read": "斐", "meaning": "势函数，等值线是等势线", "unit": "焦耳（J）" },
+      { "sym": "P_y", "read": "P 下标 y", "meaning": "P 对 y 的偏导", "unit": "牛每米（N/m）" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\oint_{C_1-C_2}=\\int_{C_1}-\\int_{C_2}=0\\ \\Longrightarrow\\ \\int_{C_1}=\\int_{C_2}", "basis": "代数变形", "note": "从 A 到 B 的两条路 C₁、C₂ 拼成一个闭路；闭路积分为零就等价于两条路的积分相等，(i) 与 (ii) 互相推出。" },
+      { "no": "S2", "tex": "\\mathrm d\\varphi=P\\mathrm dx+Q\\mathrm dy\\ \\Longrightarrow\\ \\varphi_x=P,\\ \\varphi_y=Q\\ \\Longrightarrow\\ P_y=\\varphi_{xy}=\\varphi_{yx}=Q_x", "basis": "微积分基本定理", "note": "势函数存在时两个偏导就是 P、Q；二阶混合偏导连续，所以求导次序可以交换，得到 P_y=Q_x，(iv) 推出 (iii)。" },
+      { "no": "S3", "tex": "\\varphi(x,y)=\\int_{x_0}^{x}P(s,y)\\,\\mathrm ds+g(y),\\qquad \\varphi_y=\\int_{x_0}^{x}P_y\\,\\mathrm ds+g'(y)=Q", "basis": "微积分基本定理", "note": "反过来由 P_y=Q_x 造 φ：先对 x 积分，g(y) 是积分常数；再用 φ_y=Q 解出 g'，其中 P_y 可换成 Q_x，于是 g' 只依赖 y，可以积出。" },
+      { "no": "S4", "tex": "\\oint\\frac{-y\\,\\mathrm dx+x\\,\\mathrm dy}{x^{2}+y^{2}}=2\\pi\\ne0,\\qquad P_y=Q_x=\\frac{y^{2}-x^{2}}{(x^{2}+y^{2})^{2}}", "basis": "题设条件", "note": "去掉原点的平面上，这个场满足 P_y=Q_x 却绕单位圆积出 2π；区域有洞，闭路套着洞缩不成一点，S3 的构造失败，单连通不能省。" },
+      { "no": "S5", "tex": "\\int_A^B\\mathbf F\\cdot\\mathrm d\\mathbf r=\\varphi(B)-\\varphi(A)", "basis": "定义", "note": "四条条件合起来就是一句话：功等于势差；挑夫走直坡或绕山腰，重力做的功都只由两端高度差决定。" }
+    ],
+    "result": "\\text{(i)}\\Leftrightarrow\\text{(ii)}\\Leftrightarrow\\text{(iii)}\\Leftrightarrow\\text{(iv)}\\quad(D\\ \\text{单连通})",
+    "dimension": {
+      "check": "[\\mathrm N/\\mathrm m]=[\\mathrm N/\\mathrm m]",
+      "expr": "N/m == N/m",
+      "note": "P_y 与 Q_x 都是力对长度的变化率，单位相同才能比较；势函数 φ 与 Pdx 同量纲，为 J。"
+    },
+    "reading": "等价是在单连通区域上说的。判据 P_y=Q_x 只查局部，洞属于整体信息，它躲在条件之外，必须单独排查。",
+    "pitfalls": [
+      { "wrong": "只验证 P_y=Q_x 就宣布路径无关。", "why": "在去掉原点的平面上，反例场处处满足这条等式，绕洞一圈的积分却是 2π；单连通不成立时判据失效。" },
+      { "wrong": "把 P_y=Q_x 写成 P_x=Q_y。", "why": "求导的对象与变量写反了；用 F=(-y,x) 核对：P_y=-1、Q_x=1，正确写法立刻暴露这个场不满足条件。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是路径无关的四条等价条件，不是竞赛原题。" },
+    "example": {
+      "scenario": "用 F=(2xy,x²) 核对 P_y=Q_x，并写出势函数在一点的值",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在固定点 (1.5,2) 处取值。",
+      "inputs": { "x": 1.5, "y": 2 },
+      "calc": [
+        { "no": "C1", "expr": "2*1.5", "sig_figs": 3, "unit": "N/m", "note": "P_y=2x 在 x=1.5 处" },
+        { "no": "C2", "expr": "2*1.5", "sig_figs": 3, "unit": "N/m", "note": "Q_x=2x，与 P_y 相等" },
+        { "no": "C3", "expr": "1.5**2*2", "sig_figs": 4, "unit": "J", "note": "势函数 φ=x²y 在该点的值" }
+      ],
+      "sig_figs": 4,
+      "reading": "两个偏导都是 3 N/m，条件成立；φ=x²y 在 (1.5,2) 处等于 4.5 J，从原点到该点的功就是这个数。"
+    }
+  },
+  {
+    "lesson": "L1-20",
+    "eq_id": "eq-2-3-20-04",
+    "title": "Green 公式：边界一圈换成内部每点的旋转",
+    "question": "为什么边界上的环流恰好等于区域内 Q_x−P_y 的面积分？",
+    "given": ["D 的边界 L 分段光滑、简单闭合，取正向（沿 L 走时 D 在左手边）", "P,Q 在 D 内有连续偏导", "D 可剖分为有限个参数矩形"],
+    "unknown": ["∮_L Pdx+Qdy 与 ∬_D(Q_x−P_y)dA 的关系", "正向如何确定"],
+    "tex": "\\oint_L P\\,\\mathrm dx+Q\\,\\mathrm dy=\\iint_D\\left(Q_x-P_y\\right)\\mathrm dA",
+    "symbols": [
+      { "sym": "\\oint_L", "read": "沿 L 的环路积分", "meaning": "绕边界正向走一圈的累积", "unit": "焦耳（J）" },
+      { "sym": "Q_x-P_y", "read": "扣 x 减 屁 y", "meaning": "二维旋度，每点绕圈的强度", "unit": "牛每米（N/m）" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "D=\\bigcup_k D_k,\\qquad \\oint_L=\\sum_k\\oint_{\\partial D_k}\\ (\\text{内部边两两抵消})", "basis": "定义（剖分）", "note": "把 D 切成小矩形网格，每个小格边界取同一转向；两个相邻小格在公共边上行走方向相反，积分值大小相等、符号相反，逐对相消，只剩最外圈。" },
+      { "no": "S2", "tex": "\\oint_{\\partial D_k}P\\,\\mathrm dx=-\\iint_{D_k}P_y\\,\\mathrm dA,\\qquad \\oint_{\\partial D_k}Q\\,\\mathrm dy=\\iint_{D_k}Q_x\\,\\mathrm dA", "basis": "微积分基本定理", "note": "单个小矩形上，P 这一项只有上下两条水平边有贡献，两条边的差用一元基本定理写成一个积分；Q 的账目同理落在左右两条竖边上。" },
+      { "no": "S3", "tex": "\\oint_{\\partial D_k}P\\,\\mathrm dx+Q\\,\\mathrm dy=\\iint_{D_k}\\left(Q_x-P_y\\right)\\mathrm dA", "basis": "代数变形", "note": "把 S2 的两条等式相加，被积函数合并成 Q_x−P_y；这一步逐格成立，不依赖格子大小。" },
+      { "no": "S4", "tex": "\\sum_k\\iint_{D_k}\\left(Q_x-P_y\\right)\\mathrm dA=\\iint_D\\left(Q_x-P_y\\right)\\mathrm dA", "basis": "定义（可加性）", "note": "二重积分对区域可加；令网格的最大边长趋于零，右边按定义收敛到这个面积分，左边正是 S1 的外圈积分。" },
+      { "no": "S5", "tex": "\\text{顺时针}:\\ \\oint_{-L}=-\\oint_L", "basis": "题设条件", "note": "正向由“区域在左手边”确定，外边界就是逆时针；改取顺时针，整个环流变号，等式两边同时变号，公式仍成立。" }
+    ],
+    "result": "\\oint_L P\\,\\mathrm dx+Q\\,\\mathrm dy=\\iint_D\\left(Q_x-P_y\\right)\\mathrm dA",
+    "dimension": {
+      "check": "[\\mathrm N/\\mathrm m]\\cdot[\\mathrm m^{2}]=[\\mathrm N\\cdot\\mathrm m]",
+      "expr": "N/m*m^2 == N*m",
+      "note": "旋度是每单位面积的环流，乘面积得总环流；与左边力乘位移的量纲一致。"
+    },
+    "reading": "Green 公式把一整圈的账换成一整片的账：局部每点的旋转强度按面积累加，正是边界上的环流。",
+    "pitfalls": [
+      { "wrong": "把被积函数写成 P_y−Q_x。", "why": "符号反了。用单位圆上的 F=(−y,x) 核对：正确结果是 2π，写成 P_y−Q_x 会得 −2π。" },
+      { "wrong": "对有洞区域只用外圈积分。", "why": "内边界必须单独加一项并取顺时针，否则区域不在左手边，公共边抵消的论证不成立，结果会多出洞的环流。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是 Green 公式的标准形式，不是竞赛原题。" },
+    "example": {
+      "scenario": "F=(−y,x) 在单位圆盘上核对两边：旋度 2，面积 π",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在单位圆盘上做面积分。",
+      "inputs": { "R": 1 },
+      "calc": [
+        { "no": "C1", "expr": "1-(-1)", "sig_figs": 2, "unit": "N/m", "note": "Q_x−P_y=1−(−1)" },
+        { "no": "C2", "expr": "Math.PI*1**2", "sig_figs": 5, "unit": "m^2", "note": "圆盘面积 πR²" },
+        { "no": "C3", "expr": "2*Math.PI", "sig_figs": 5, "unit": "J", "note": "旋度乘面积" }
+      ],
+      "sig_figs": 5,
+      "reading": "面积分给出 6.2832 J；与沿单位圆直接参数化算出的环流 2π 完全一致。"
+    }
+  },
+  {
+    "lesson": "L1-20",
+    "eq_id": "eq-2-3-20-05",
+    "title": "小矩形上的两条账：各管一个分量",
+    "question": "在单个小矩形上，为什么 P dx 只等于 −∬P_y dA，而 Q 单独给出 +∬Q_x dA？",
+    "given": ["矩形边为 x₁≤x≤x₂、y₁≤y≤y₂", "P,Q 有连续偏导", "矩形边界取逆时针"],
+    "unknown": ["两个分量各自的等式", "两个符号不同的来源"],
+    "tex": "\\oint_{\\text{矩形}}P\\,\\mathrm dx=-\\iint P_y\\,\\mathrm dA,\\qquad \\oint_{\\text{矩形}}Q\\,\\mathrm dy=\\iint Q_x\\,\\mathrm dA",
+    "symbols": [
+      { "sym": "P_y", "read": "P 下标 y", "meaning": "P 沿 y 方向的变化率", "unit": "牛每米（N/m）" },
+      { "sym": "x_1,x_2", "read": "x 一、x 二", "meaning": "矩形左右两条边的横坐标", "unit": "米（m）" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\oint P\\,\\mathrm dx=\\int_{x_1}^{x_2}P(x,y_1)\\,\\mathrm dx-\\int_{x_1}^{x_2}P(x,y_2)\\,\\mathrm dx", "basis": "定义（曲线积分）", "note": "两条竖边上 dx=0，不贡献；底边沿 +x 方向走，顶边沿 −x 方向走，所以第二项带负号。" },
+      { "no": "S2", "tex": "=-\\int_{x_1}^{x_2}\\left[P(x,y_2)-P(x,y_1)\\right]\\mathrm dx=-\\int_{x_1}^{x_2}\\!\\int_{y_1}^{y_2}P_y\\,\\mathrm dy\\,\\mathrm dx", "basis": "微积分基本定理", "note": "对固定的 x，括号里是 P 在 y 方向上两个端点之差，用一元基本定理写成 P_y 的积分；外层再对 x 积分。" },
+      { "no": "S3", "tex": "\\oint Q\\,\\mathrm dy=\\int_{y_1}^{y_2}Q(x_2,y)\\,\\mathrm dy-\\int_{y_1}^{y_2}Q(x_1,y)\\,\\mathrm dy=\\iint Q_x\\,\\mathrm dA", "basis": "微积分基本定理", "note": "水平边上 dy=0，不贡献；右边沿 +y、左边沿 −y，右端减左端正好是正的 x 方向增量，符号落在 Q_x 前。" },
+      { "no": "S4", "tex": "\\oint_{\\text{矩形}}P\\,\\mathrm dx+Q\\,\\mathrm dy=\\iint\\left(Q_x-P_y\\right)\\mathrm dA", "basis": "代数变形", "note": "两条等式相加，就是小矩形上的 Green 公式；把它对网格求和，即得对整个区域的形式。" },
+      { "no": "S5", "tex": "P=-\\tfrac y2,\\ Q=\\tfrac x2:\\quad \\oint=\\int_{\\text{右}}\\tfrac x2\\,\\mathrm dy+\\int_{\\text{顶}}\\left(-\\tfrac y2\\right)\\mathrm dx=\\tfrac12+\\tfrac12=1", "basis": "数值代入", "note": "取单位正方形：底边 y=0 使两项都为零，左边 x=0 也为零；右边 ∫₀¹(1/2)dy 得 1/2，顶边从 x=1 走到 0 得 ∫₁⁰(−1/2)dx=1/2，合计 1。" }
+    ],
+    "result": "\\oint_{\\text{矩形}}P\\,\\mathrm dx=-\\iint P_y\\,\\mathrm dA,\\qquad \\oint_{\\text{矩形}}Q\\,\\mathrm dy=\\iint Q_x\\,\\mathrm dA",
+    "dimension": {
+      "check": "[\\mathrm m/\\mathrm m]\\cdot[\\mathrm m^{2}]=[\\mathrm m^{2}]",
+      "expr": "m/m*m^2 == m*m",
+      "note": "把 P、Q 当作坐标函数时 P_y 无量纲，乘面积得面积；若它们是力分量，两边同时换成 N/m 乘 m² 与 N 乘 m，比值不变。"
+    },
+    "reading": "P 的账记在水平边上、符号为负；Q 的账记在竖直边上、符号为正。两条账一合，旋度 Q_x−P_y 就出来了。",
+    "pitfalls": [
+      { "wrong": "把 P 的等式也写成正号。", "why": "底边沿 +x、顶边沿 −x，两条边的贡献相减，结果落在 P_y 前带负号；把符号抹平会让两项抵消方向出错。" },
+      { "wrong": "认为 P 项也有竖直边的贡献。", "why": "竖直边上 dx=0，P dx 这一项在整条边上恒为零，写进去只会添乱。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是 Green 公式在单个矩形上的分量形式，不是竞赛原题。" },
+    "example": {
+      "scenario": "在单位正方形上对 P=−y/2、Q=x/2 分别核两条账",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在单位正方形上做面积分。",
+      "inputs": { "side": 1 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*1", "sig_figs": 2, "unit": "m^2", "note": "右边 ∫(x/2)dy 的贡献" },
+        { "no": "C2", "expr": "0.5*1", "sig_figs": 2, "unit": "m^2", "note": "顶边 ∫(−y/2)dx 的贡献" },
+        { "no": "C3", "expr": "0.5*1+0.5*1", "sig_figs": 2, "unit": "m^2", "note": "两条边合计" },
+        { "no": "C4", "expr": "1*1", "sig_figs": 2, "unit": "m^2", "note": "面积分一侧 ∬1dA" }
+      ],
+      "sig_figs": 2,
+      "reading": "旋度 Q_x−P_y=1/2+1/2=1，面积 1 m²，面积分给 1 m²；边界上两项相加也是 1 m²，两条账对上。"
+    }
+  },
+  {
+    "lesson": "L1-20",
+    "eq_id": "eq-2-3-20-06",
+    "title": "面积就是环流：把 P、Q 选成 −y/2 与 x/2",
+    "question": "怎样用绕边界走一圈的线积分量出一块区域的面积？",
+    "given": ["L 是 D 的正向边界", "D 的面积为 A", "P,Q 有连续偏导"],
+    "unknown": ["A 用 ∮_L 表示的形式", "为什么偏偏选这一对 P、Q"],
+    "tex": "A=\\iint_D\\mathrm dA=\\frac12\\oint_L\\left(x\\,\\mathrm dy-y\\,\\mathrm dx\\right)",
+    "symbols": [
+      { "sym": "A", "read": "诶", "meaning": "区域 D 的面积", "unit": "平方米（m²）" },
+      { "sym": "L", "read": "艾尔", "meaning": "D 的正向边界", "unit": "米（m）" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "P=-\\frac y2,\\qquad Q=\\frac x2", "basis": "题设条件", "note": "这对分量的选取标准只有一条：让旋度变成常数 1，于是面积分退化成面积本身。" },
+      { "no": "S2", "tex": "Q_x-P_y=\\frac12-\\left(-\\frac12\\right)=1", "basis": "代数变形", "note": "Q 对 x 求导得 1/2，P 对 y 求导得 −1/2，相减等于 1；两个 1/2 来自这个刻意的选法。" },
+      { "no": "S3", "tex": "\\oint_L\\left(-\\frac y2\\,\\mathrm dx+\\frac x2\\,\\mathrm dy\\right)=\\iint_D 1\\,\\mathrm dA=A", "basis": "微积分基本定理", "note": "把 S2 代进 Green 公式右边，被积函数是 1，面积分就是面积；左边是同一条边界上的线积分。" },
+      { "no": "S4", "tex": "A=\\frac12\\oint_L\\left(x\\,\\mathrm dy-y\\,\\mathrm dx\\right)", "basis": "代数变形", "note": "两边乘 2 并整理系数，把 1/2 提到积分号外；这就是用边界量面积的公式。" },
+      { "no": "S5", "tex": "x=\\cos t,\\ y=\\sin t:\\quad \\frac12\\int_0^{2\\pi}\\left(\\cos^{2}t+\\sin^{2}t\\right)\\mathrm dt=\\frac12\\cdot2\\pi=\\pi", "basis": "三角恒等式", "note": "单位圆上 x dy−y dx=(cos²t+sin²t)dt=dt，积分给 2π，乘 1/2 得 π，与圆的面积一致。" },
+      { "no": "S6", "tex": "A_{\\text{椭圆}}=\\frac12\\int_0^{2\\pi}ab\\,\\mathrm dt=\\pi ab", "basis": "数值代入", "note": "椭圆 x=a cos t、y=b sin t 给出 x dy−y dx=ab dt；a=2、b=3 时面积为 6π≈18.85。" }
+    ],
+    "result": "A=\\frac12\\oint_L\\left(x\\,\\mathrm dy-y\\,\\mathrm dx\\right)",
+    "dimension": {
+      "check": "[\\mathrm m]\\cdot[\\mathrm m]=[\\mathrm m^{2}]",
+      "expr": "m^2 == m*m",
+      "note": "坐标乘坐标增量得面积；公式没有额外单位系数，1/2 是纯数。"
+    },
+    "reading": "面积可以只由边界读出，不必知道内部形状；曲线自交时得到的是算了重数的代数面积，不是几何面积。",
+    "pitfalls": [
+      { "wrong": "把公式写成 ½∮(x dy+y dx)。", "why": "第二项应是减号。用单位圆核对：x dy+y dx 积出 0，量不出面积；减号才让两项合成 cos²+sin²=1。" },
+      { "wrong": "对自交曲线直接使用这个公式并称为面积。", "why": "自交部分会按绕行重数带符号累加，结果可能偏小甚至为零；用之前要把区域拆成若干简单闭曲线。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是用 Green 公式导出面积公式，不是竞赛原题。" },
+    "example": {
+      "scenario": "用面积公式量单位圆与椭圆（a=2、b=3）",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在固定曲线上做线积分。",
+      "inputs": { "a": 2, "b": 3 },
+      "calc": [
+        { "no": "C1", "expr": "Math.PI*1**2", "sig_figs": 5, "unit": "m^2", "note": "单位圆的面积 π" },
+        { "no": "C2", "expr": "Math.PI*2*3", "sig_figs": 5, "unit": "m^2", "note": "椭圆面积 πab" },
+        { "no": "C3", "expr": "Math.PI*3**2", "sig_figs": 5, "unit": "m^2", "note": "半径 3 的圆 9π" }
+      ],
+      "sig_figs": 5,
+      "reading": "三块面积分别为 3.1416、18.850、28.274 m²，都只用了边界上的积分，没有对内部取点。"
+    }
+  },
+  {
+    "lesson": "L1-20",
+    "eq_id": "eq-2-3-20-07",
+    "title": "算例：单位圆上的 2π 与 Green 复核",
+    "question": "F=(−y,x) 绕单位圆逆时针一圈做功多少？直接参数化与 Green 公式给的结果一致吗？",
+    "given": ["场 F=(−y,x)，单位 N，坐标以 m 计", "路径为单位圆，逆时针", "区域为单位圆盘"],
+    "unknown": ["环流 ∮F·dr 的值", "Green 公式的复核结果"],
+    "tex": "\\oint(-y\\,\\mathrm dx+x\\,\\mathrm dy)=\\int_0^{2\\pi}\\left(\\sin^{2}t+\\cos^{2}t\\right)\\mathrm dt=2\\pi=6.2832\\ \\mathrm J",
+    "symbols": [
+      { "sym": "t", "read": "提", "meaning": "圆心角，从 x 轴正向量起", "unit": "弧度（rad）" },
+      { "sym": "P=-y,\\ Q=x", "read": "屁、扣", "meaning": "场的两个分量", "unit": "牛（N）" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "x=\\cos t,\\quad y=\\sin t,\\qquad 0\\le t\\le2\\pi", "basis": "题设条件", "note": "单位圆的标准参数化；t 从 0 增到 2π 时逆时针绕行一圈，与正向一致。" },
+      { "no": "S2", "tex": "\\mathrm dx=-\\sin t\\,\\mathrm dt,\\qquad \\mathrm dy=\\cos t\\,\\mathrm dt", "basis": "微积分基本定理", "note": "对参数求导再乘 dt；两个微分都带 dt，代入后被积式变成只含 t 的一元函数。" },
+      { "no": "S3", "tex": "-y\\,\\mathrm dx+x\\,\\mathrm dy=-\\sin t\\,(-\\sin t\\,\\mathrm dt)+\\cos t\\,(\\cos t\\,\\mathrm dt)", "basis": "代数变形", "note": "把 x、y 与两个微分逐项代入；−y=−sin t，x=cos t，负负得正，两项都变成正号。" },
+      { "no": "S4", "tex": "=\\left(\\sin^{2}t+\\cos^{2}t\\right)\\mathrm dt=\\mathrm dt", "basis": "三角恒等式", "note": "同角平方和恒等于 1，被积函数整条压成 1；这一步让积分与 t 的具体位置无关。" },
+      { "no": "S5", "tex": "\\oint=\\int_0^{2\\pi}\\mathrm dt=2\\pi=6.2832\\ \\mathrm J", "basis": "微积分基本定理", "note": "常数 1 在一整圈上的积分就是区间长度 2π；单位是 N·m，即焦耳。" },
+      { "no": "S6", "tex": "Q_x-P_y=1-(-1)=2,\\qquad \\iint_D2\\,\\mathrm dA=2\\cdot\\pi=2\\pi", "basis": "数值代入", "note": "Green 复核：旋度为常数 2，圆盘面积 π，面积分给 2π，与直接参数化的结果相同。" },
+      { "no": "S7", "tex": "|\\mathbf F|=1\\ \\mathrm N,\\quad \\oint_L\\ \\text{长度}\\ 2\\pi\\ \\mathrm m\\ \\Rightarrow\\ 1\\times2\\pi=6.283\\ \\mathrm J", "basis": "量纲检查", "note": "圆上每点场与切线同向、大小恒为 1 N，功等于力乘周长；三种算法给出同一个数。" }
+    ],
+    "result": "\\oint_C\\mathbf F\\cdot\\mathrm d\\mathbf r=2\\pi\\ \\mathrm J",
+    "dimension": {
+      "check": "[\\mathrm N]\\cdot[\\mathrm m]=[\\mathrm J]",
+      "expr": "N*m == J",
+      "note": "被积式是力乘坐标增量；换到面积分一侧是 N/m 乘 m²，同样得 J。"
+    },
+    "reading": "2π 不是巧合：场在圆上处处与切线同向，功就是力乘周长；Green 公式把同一笔账换成了旋度乘面积。",
+    "pitfalls": [
+      { "wrong": "把 dx 写成 sin t dt。", "why": "x=cos t 的导数是 −sin t，漏掉负号会让被积式变成 −sin²+cos²，积分得 0，与实际环流不符。" },
+      { "wrong": "顺时针绕行仍写 2π。", "why": "顺时针时积分变号，结果为 −2π；方向是第二类积分的一部分，不能随手改。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是课本算例 2.20 的环流计算，不是竞赛原题。" },
+    "example": {
+      "scenario": "同一场沿半径 R 的圆逆时针一圈，比较 R=1 与 R=2",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在两个固定圆上做线积分。",
+      "inputs": { "R1": 1, "R2": 2 },
+      "calc": [
+        { "no": "C1", "expr": "2*Math.PI*1**2", "sig_figs": 5, "unit": "J", "note": "R=1 的环流 2πR²" },
+        { "no": "C2", "expr": "Math.PI*2**2", "sig_figs": 5, "unit": "m^2", "note": "R=2 的圆盘面积 4π" },
+        { "no": "C3", "expr": "2*Math.PI*2**2", "sig_figs": 5, "unit": "J", "note": "R=2 的环流，等于旋度 2 乘面积" }
+      ],
+      "sig_figs": 5,
+      "reading": "R=1 得 6.2832 J，R=2 得 25.133 J；半径翻倍、环流变四倍，因为旋度不变而面积变四倍。"
+    }
+  }
+]

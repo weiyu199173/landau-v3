@@ -1,0 +1,1194 @@
+[
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-01",
+"title": "dq：时间走一步，坐标跟着变",
+"question": "钉住同一条真实路径，只把时间推进一小会儿，坐标会变多少？",
+"given": ["真实路径 q(t) 在每时刻有确定值", "时间从 t 走到 t+dt，dt 是小的正数", "路径本身不换，只让时间前进"],
+"unknown": ["坐标增量 dq 与 dt 的关系"],
+"tex": "\\mathrm dq=\\dot q\\,\\mathrm dt.",
+"symbols": [
+  { "sym": "q", "read": "q", "meaning": "广义坐标，随时刻变化的值", "unit": "m" },
+  { "sym": "\\dot q", "read": "q 点", "meaning": "坐标对时间的导数，即速度", "unit": "m/s" },
+  { "sym": "\\mathrm dq", "read": "d q", "meaning": "沿同一条路径、时间前进 dt 引起的坐标改变", "unit": "m" },
+  { "sym": "\\mathrm dt", "read": "d t", "meaning": "时间的一小步", "unit": "s" }
+],
+"steps": [
+  { "no": "S1", "tex": "q=q(t)", "basis": "定义", "note": "先只盯一条路径：每个时刻 t 对应唯一一个坐标值，q 是 t 的一元函数。" },
+  { "no": "S2", "tex": "\\dot q=\\frac{\\mathrm dq}{\\mathrm dt}", "basis": "定义", "note": "速度就是坐标对时间的变化率，这是导数的定义，不是新假设。" },
+  { "no": "S3", "tex": "\\mathrm dq=\\dot q\\,\\mathrm dt", "basis": "代数变形", "note": "把 S2 的两边同乘 dt。它说的是一阶近似：dt 很小时，高阶项比 dt 更快趋零。" }
+],
+"result": "\\mathrm dq=\\dot q\\,\\mathrm dt",
+"dimension": {
+  "check": "速度乘时间是长度",
+  "expr": "m/s*s == m",
+  "note": "q̇ 的单位是 m/s，乘 dt 的 s 得 m，与 dq 同量纲。"
+},
+"reading": "dq 只描述一件事：在同一条路径上多走 dt。它衡量的是时间方向上的前进量，与“换成另一条路径”完全无关。",
+"pitfalls": [
+  { "wrong": "把 dq 当成两条路径之间的差。", "why": "两条路径的差要固定时刻再相减，那个差叫 δq；dq 里只有一个时刻在动，路径没换。" },
+  { "wrong": "认为 dq=q̇dt 是精确等式。", "why": "严格写是 dq=q̇dt+½q̈dt²+…；保留到一阶才得到这个式子，dt 越小误差越小。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "微分的定义式，按课页记号给出。" },
+"example": {
+  "scenario": "取 q(t)=t²（单位 m），在 t=1.0 s 处比较 dt=0.10 s 与 dt=0.010 s 时的 dq",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在 t=1.0 s 这一点比较两个固定步长的增量。",
+  "inputs": { "t": 1.0, "dt1": 0.1, "dt2": 0.01 },
+  "calc": [
+    { "no": "C1", "expr": "2*1.0*0.10", "sig_figs": 2, "unit": "m", "note": "dq=q̇dt，q̇=2t=2.0 m/s，dt=0.10 s" },
+    { "no": "C2", "expr": "(1.0+0.10)**2-1.0**2", "sig_figs": 2, "unit": "m", "note": "真实增量 q(t+dt)−q(t)=0.21 m" },
+    { "no": "C3", "expr": "2*1.0*0.010", "sig_figs": 2, "unit": "m", "note": "步长缩小十倍后的 dq=0.020 m，真实增量 0.0201 m" }
+  ],
+  "sig_figs": 2,
+  "reading": "dt=0.10 时 dq=0.20 m、真实增量 0.21 m，差 0.01 m；dt=0.010 时差缩小到 0.0001 m。一阶近似随步长变小而变准。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-02",
+"title": "用路径族把“变分”说清楚",
+"question": "怎样用一个参数把“另一条邻近路径”写进公式，而不是只靠画图？",
+"given": ["真实路径 q(t)", "一个实数参数 α 标记第几条路径", "α=0 应还原真实路径"],
+"unknown": ["路径族的写法与它必须满足的条件"],
+"tex": "q=q(t,\\alpha),\\qquad q(t,0)=q(t),",
+"symbols": [
+  { "sym": "\\alpha", "read": "alpha", "meaning": "标记路径族里第几条路径的实数参数", "unit": "1" },
+  { "sym": "q(t,\\alpha)", "read": "q t alpha", "meaning": "第 α 条路径在时刻 t 的坐标", "unit": "m" }
+],
+"steps": [
+  { "no": "S1", "tex": "q=q(t,\\alpha)", "basis": "定义", "note": "把坐标看成两个自变量的函数：t 决定时刻，α 决定选哪条路径。" },
+  { "no": "S2", "tex": "q(t,0)=q(t)", "basis": "题设条件", "note": "约定 α=0 那一条就是真实路径，这条约定让变分可以围绕真实路径做比较。" },
+  { "no": "S3", "tex": "\\alpha=\\text{某个定值}\\ \\Rightarrow\\ q\\ \\text{是一条曲线的坐标}", "basis": "定义", "note": "α 每取一个定值，t 逐个变化，就描出一条普通曲线；路径族是许多条曲线叠在一起。" },
+  { "no": "S4", "tex": "q(t_1,\\alpha)=q(t_1),\\qquad q(t_2,\\alpha)=q(t_2)", "basis": "题设条件", "note": "若再要求 α 变化时两端点不动，这一族路径的两端就钉在同一点上，后面的边界项才有资格为零。" }
+],
+"result": "q=q(t,\\alpha),\\qquad q(t,0)=q(t)",
+"dimension": {
+  "check": "两边都是长度",
+  "expr": "m == m",
+  "note": "α 是无量纲标签，q(t,α) 仍是坐标，单位 m。"
+},
+"reading": "路径族的写法把“换路径”变成“改一个数 α”。α=0 是真路径，α 偏离 0 就得到邻近路径；α 本身不带单位，只负责编号。",
+"pitfalls": [
+  { "wrong": "把 α 也当成时间或坐标。", "why": "α 只是路径的编号，固定 α 之后它就不再变化；t 才是沿路径走的变量。" },
+  { "wrong": "忘记要求 q(t,0)=q(t)。", "why": "不钉住 α=0 这一条，参数化的基准就漂了，后面把真实路径算出来的一阶项会整体错位。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "路径族参数化是变分法的标准写法。" },
+"example": {
+  "scenario": "取 q(t,α)=½sin πt+αt(1−t)，在 t=0.5 处看 α=0 与 α=0.3 两条路径的差",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在一个固定时刻比较两条路径。",
+  "inputs": { "t": 0.5, "alpha": 0.3 },
+  "calc": [
+    { "no": "C1", "expr": "0.5*Math.sin(Math.PI*0.5)", "sig_figs": 3, "unit": "m", "note": "真实路径 α=0 在 t=0.5 的值" },
+    { "no": "C2", "expr": "0.5*Math.sin(Math.PI*0.5)+0.3*0.5*(1-0.5)", "sig_figs": 3, "unit": "m", "note": "α=0.3 那条路径在同一时刻的值" },
+    { "no": "C3", "expr": "0.3*0.5*(1-0.5)", "sig_figs": 3, "unit": "m", "note": "两者相减，即该时刻的路径差" }
+  ],
+  "sig_figs": 3,
+  "reading": "两条路径在 t=0.5 处相差 0.075 m；端点 t=0 与 t=1 处 t(1−t)=0，两条路径重合，说明 α 变化没有动端点。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-03",
+"title": "δq 与 dq：两个方向的偏导",
+"question": "在 q(t,α) 这张参数曲面上，δq 与 dq 各自对应哪个方向的改变？",
+"given": ["q=q(t,α) 光滑", "α=0 是真实路径", "t 与 α 是两个独立的自变量"],
+"unknown": ["δq 与 dq 的表达式"],
+"tex": "\\delta q(t)=\\left.\\frac{\\partial q(t,\\alpha)}{\\partial\\alpha}\\right|_{\\alpha=0}\\mathrm d\\alpha,\\qquad \\mathrm dq(t)=\\left.\\frac{\\partial q(t,\\alpha)}{\\partial t}\\right|_{\\alpha=0}\\mathrm dt.",
+"symbols": [
+  { "sym": "\\delta q", "read": "delta q", "meaning": "同一时刻两条路径的坐标差，等时变分", "unit": "m" },
+  { "sym": "\\mathrm d\\alpha", "read": "d alpha", "meaning": "路径编号的一小步", "unit": "1" },
+  { "sym": "\\mathrm dq", "read": "d q", "meaning": "沿真实路径时间前进引起的坐标改变", "unit": "m" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\mathrm dq\\big|_{\\text{全}}=\\frac{\\partial q}{\\partial t}\\mathrm dt+\\frac{\\partial q}{\\partial\\alpha}\\mathrm d\\alpha", "basis": "定义", "note": "二元函数的全微分由两个方向各自贡献相加，两个偏导彼此独立。" },
+  { "no": "S2", "tex": "\\mathrm dq=\\left.\\frac{\\partial q}{\\partial t}\\right|_{\\alpha=0}\\mathrm dt=\\dot q\\,\\mathrm dt", "basis": "定义", "note": "只让时间动、α 不动，取时间方向那一项；α=0 处的 ∂q/∂t 就是速度。" },
+  { "no": "S3", "tex": "\\delta q=\\left.\\frac{\\partial q}{\\partial\\alpha}\\right|_{\\alpha=0}\\mathrm d\\alpha", "basis": "定义", "note": "只让路径编号动、t 不动，取 α 方向那一项；这就是同一时刻的路径差。" },
+  { "no": "S4", "tex": "\\delta q\\ \\text{不含}\\ \\mathrm dt,\\qquad \\mathrm dq\\ \\text{不含}\\ \\mathrm d\\alpha", "basis": "代数变形", "note": "两项各自只带一个微分，混不进对方；这是两个独立方向，不是同一方向的两种长短。" }
+],
+"result": "\\delta q(t)=\\left.\\frac{\\partial q}{\\partial\\alpha}\\right|_{\\alpha=0}\\mathrm d\\alpha,\\qquad \\mathrm dq(t)=\\left.\\frac{\\partial q}{\\partial t}\\right|_{\\alpha=0}\\mathrm dt",
+"dimension": {
+  "check": "两边都是长度",
+  "expr": "m == m",
+  "note": "∂q/∂α 的单位是 m（α 无量纲），乘无量纲的 dα 仍是 m；∂q/∂t 是 m/s，乘 dt 的 s 也是 m。"
+},
+"reading": "两个符号量的是两件不同的事：δ 沿“换路径”方向，d 沿“时间前进”方向。把它们当成同一个量，后面所有边界项都会错。",
+"pitfalls": [
+  { "wrong": "把 δq 写成 q̇dt。", "why": "δq 与 dt 无关；写成 q̇dt 等于说换路径就是沿原路径走一步，端点条件也对不上。" },
+  { "wrong": "认为 δq 是 dq 的一部分，可以直接相加。", "why": "两者是相互垂直的两个方向上的改变；要相加必须另立全变分 Δ，且那时还得补上时间平移那一段。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "等时变分与微分的定义式，按课页给出。" },
+"example": {
+  "scenario": "取 q(t,α)=½sin πt+αsin2πt+¼α²t，在 t=0.30、α=0、dα=0.10、dt=0.10 处分别算 δq 与 dq",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在给定 (t,α) 点算两个方向的增量。",
+  "inputs": { "t": 0.3, "dalpha": 0.1, "dt": 0.1 },
+  "calc": [
+    { "no": "C1", "expr": "Math.sin(2*Math.PI*0.30)*0.10", "sig_figs": 3, "unit": "m", "note": "δq=(sin2πt+½αt)dα，α=0 处为 0.9511×0.10" },
+    { "no": "C2", "expr": "(0.5*Math.PI*Math.cos(Math.PI*0.30))*0.10", "sig_figs": 3, "unit": "m", "note": "dq=q̇dt，α=0 处 q̇=½πcosπt=0.9232 m/s" },
+    { "no": "C3", "expr": "Math.sin(2*Math.PI*0.30)*0.10/((0.5*Math.PI*Math.cos(Math.PI*0.30))*0.10)", "sig_figs": 3, "unit": "1", "note": "同一组步长下两者之比，说明它们不是同一个数" }
+  ],
+  "sig_figs": 3,
+  "reading": "δq≈0.0951 m，dq≈0.0923 m，两者之比约 1.03，数值接近但来源不同：一个由 dα 决定，一个由 dt 决定。图 2-01 的读数栏也是这两项各算各的。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-04",
+"title": "δq̇：先对时间求导，再对 α 变分",
+"question": "速度的变分 δq̇ 按定义该怎么写？",
+"given": ["q=q(t,α) 光滑", "变分定义为对 α 求偏导后乘 dα", "q̇ 表示 ∂q/∂t"],
+"unknown": ["δq̇ 的表达式"],
+"tex": "\\delta\\dot q=\\left.\\frac{\\partial}{\\partial\\alpha}\\left(\\frac{\\partial q}{\\partial t}\\right)\\right|_{\\alpha=0}\\mathrm d\\alpha.",
+"symbols": [
+  { "sym": "\\delta\\dot q", "read": "delta q 点", "meaning": "速度的变分，即两条路径速度之差", "unit": "m/s" },
+  { "sym": "\\partial/\\partial\\alpha", "read": "偏 alpha", "meaning": "固定 t，只对路径编号求偏导", "unit": "1" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\dot q(t,\\alpha)=\\frac{\\partial q(t,\\alpha)}{\\partial t}", "basis": "定义", "note": "先按速度的定义，把第 α 条路径的速度写成对 t 的偏导，此时 α 当常数。" },
+  { "no": "S2", "tex": "\\delta\\dot q=\\left.\\frac{\\partial\\dot q}{\\partial\\alpha}\\right|_{\\alpha=0}\\mathrm d\\alpha", "basis": "定义", "note": "再把变分的定义套到 q̇ 上：固定 t，对 α 求偏导，乘 dα。" },
+  { "no": "S3", "tex": "\\delta\\dot q=\\left.\\frac{\\partial}{\\partial\\alpha}\\left(\\frac{\\partial q}{\\partial t}\\right)\\right|_{\\alpha=0}\\mathrm d\\alpha", "basis": "代数变形", "note": "把 S1 的 q̇ 代进 S2，得到一个二阶偏导，先 t 后 α。" }
+],
+"result": "\\delta\\dot q=\\left.\\frac{\\partial}{\\partial\\alpha}\\left(\\frac{\\partial q}{\\partial t}\\right)\\right|_{\\alpha=0}\\mathrm d\\alpha",
+"dimension": {
+  "check": "速度的变分仍是速度",
+  "expr": "m/s == m/s",
+  "note": "∂²q/∂α∂t 的单位是 m/(1·s)=m/s，乘无量纲 dα 后不变。"
+},
+"reading": "δq̇ 记录的是“换一条路径后速度变了多少”。写成二阶偏导后，它的意义清楚了：在参数曲面上先沿 t 走、再沿 α 走。",
+"pitfalls": [
+  { "wrong": "把 δq̇ 直接写成 d(δq)/dt 而不加说明。", "why": "两者相等需要混合偏导连续；在没验证光滑性之前，δq̇ 的原始定义就是先 t 后 α 的这个偏导。" },
+  { "wrong": "把 δq̇ 当成 δq 除以 dt。", "why": "δq 与 dt 无关，δq̇ 也不是它的时间变化率；两者的联系要经过 d(δq)/dt 这个换序结果。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "速度变分的定义式，按课页给出。" },
+"example": {
+  "scenario": "取 q(t,α)=½sin πt+αsin2πt+¼α²t，在 t=0.30、α=0、dα=0.10 处算 δq̇",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在给定参数点求速度变分。",
+  "inputs": { "t": 0.3, "dalpha": 0.1 },
+  "calc": [
+    { "no": "C1", "expr": "2*Math.PI*Math.cos(2*Math.PI*0.30)", "sig_figs": 3, "unit": "1/s", "note": "∂²q/∂α∂t=2πcos2πt+½α，α=0 处为 1.9021" },
+    { "no": "C2", "expr": "2*Math.PI*Math.cos(2*Math.PI*0.30)*0.10", "sig_figs": 3, "unit": "m/s", "note": "乘 dα=0.10 得 δq̇" },
+    { "no": "C3", "expr": "0.5*Math.PI*Math.cos(Math.PI*0.30)", "sig_figs": 3, "unit": "m/s", "note": "同一时刻的 q̇=½πcosπt，作为比较" }
+  ],
+  "sig_figs": 3,
+  "reading": "δq̇≈−0.194 m/s，同点速度 q̇≈0.923 m/s。变分带来的速度改变约为速度的两成，这个路径族不算“很小”的变分。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-05",
+"title": "d(δq)/dt：先变分，再对时间求导",
+"question": "如果先把路径差算出来，再让这个差随时间变化，会得到什么？",
+"given": ["q=q(t,α) 光滑", "δq 由对 α 求偏导得到", "d/dt 只对 t 求导，α 固定"],
+"unknown": ["d(δq)/dt 的表达式"],
+"tex": "\\frac{\\mathrm d}{\\mathrm dt}(\\delta q)=\\frac{\\partial}{\\partial t}\\left(\\frac{\\partial q}{\\partial\\alpha}\\right)\\Big|_{\\alpha=0}\\mathrm d\\alpha.",
+"symbols": [
+  { "sym": "\\frac{\\mathrm d}{\\mathrm dt}", "read": "d dt", "meaning": "沿 t 方向求导，α 固定", "unit": "1/s" },
+  { "sym": "\\delta q", "read": "delta q", "meaning": "等时变分，同一时刻的路径差", "unit": "m" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\delta q=\\left.\\frac{\\partial q}{\\partial\\alpha}\\right|_{\\alpha=0}\\mathrm d\\alpha", "basis": "定义", "note": "先把等时变分写出来，它是 t 的函数：每个时刻的路径差不一样。" },
+  { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}(\\delta q)=\\frac{\\mathrm d}{\\mathrm dt}\\left(\\left.\\frac{\\partial q}{\\partial\\alpha}\\right|_{\\alpha=0}\\right)\\mathrm d\\alpha", "basis": "微积分基本定理", "note": "dα 是常数，可以提到导数外面；求导只落在 t 的依赖上。" },
+  { "no": "S3", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\left.\\frac{\\partial q}{\\partial\\alpha}\\right|_{\\alpha=0}=\\left.\\frac{\\partial}{\\partial t}\\left(\\frac{\\partial q}{\\partial\\alpha}\\right)\\right|_{\\alpha=0}", "basis": "定义", "note": "t 与 α 是独立坐标，把对 t 的全导数写成偏导，得到一个二阶偏导，先 α 后 t。" },
+  { "no": "S4", "tex": "\\frac{\\mathrm d}{\\mathrm dt}(\\delta q)=\\left.\\frac{\\partial^2q}{\\partial t\\,\\partial\\alpha}\\right|_{\\alpha=0}\\mathrm d\\alpha", "basis": "代数变形", "note": "合并 S2 与 S3，得到换序公式的另一半。" }
+],
+"result": "\\frac{\\mathrm d}{\\mathrm dt}(\\delta q)=\\left.\\frac{\\partial^2q}{\\partial t\\,\\partial\\alpha}\\right|_{\\alpha=0}\\mathrm d\\alpha",
+"dimension": {
+  "check": "路径差的时间变化率是速度",
+  "expr": "m/s == m/s",
+  "note": "δq 单位 m，对 t 求导得 m/s；右边的二阶偏导也是速度量纲。"
+},
+"reading": "这条路与 δq̇ 只差两个偏导的先后次序。次序能不能换，取决于 q(t,α) 够不够光滑。",
+"pitfalls": [
+  { "wrong": "把 d(δq)/dt 与 δq̇ 直接画等号而不说明条件。", "why": "等号需要混合偏导连续；路径有尖点时两者可以不相等，必须分段处理。" },
+  { "wrong": "求导时忘了 dα 是常数。", "why": "dα 只标记路径间距，不随 t 变化；把它也拿去求导会多出一项。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "换序公式的另一半，按课页给出。" },
+"example": {
+  "scenario": "仍取 q(t,α)=½sin πt+αsin2πt+¼α²t，在 t=0.30、α=0、dα=0.10 处算 d(δq)/dt",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在给定参数点求路径差的导数。",
+  "inputs": { "t": 0.3, "dalpha": 0.1 },
+  "calc": [
+    { "no": "C1", "expr": "Math.sin(2*Math.PI*0.30)", "sig_figs": 3, "unit": "1", "note": "∂q/∂α=sin2πt+½αt，α=0 处为 0.9511" },
+    { "no": "C2", "expr": "2*Math.PI*Math.cos(2*Math.PI*0.30)*0.10", "sig_figs": 3, "unit": "m/s", "note": "对 t 再求导并乘 dα，得 d(δq)/dt" },
+    { "no": "C3", "expr": "2*Math.PI*Math.cos(2*Math.PI*0.30)*0.10-2*Math.PI*Math.cos(2*Math.PI*0.30)*0.10", "sig_figs": 1, "unit": "m/s", "note": "与先 t 后 α 的结果相减，差为零" }
+  ],
+  "sig_figs": 3,
+  "reading": "d(δq)/dt≈−0.194 m/s，与 δq̇ 逐位相同，差为 0；在这个光滑的路径族上两种次序给同一个数。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-06",
+"title": "混合偏导可以交换：Clairaut 条件",
+"question": "先对 t 后对 α，与先对 α 后对 t，为什么给出同一个二阶偏导？",
+"given": ["q(t,α) 在区域内有连续的二阶混合偏导", "t 与 α 是独立变量"],
+"unknown": ["两个混合偏导之间的关系"],
+"tex": "\\frac{\\partial^2q}{\\partial t\\,\\partial\\alpha}=\\frac{\\partial^2q}{\\partial\\alpha\\,\\partial t},",
+"symbols": [
+  { "sym": "\\partial^2q/\\partial t\\,\\partial\\alpha", "read": "偏方 q 偏 t 偏 alpha", "meaning": "先对 α 求导再对 t 求导的二阶偏导", "unit": "m/s" },
+  { "sym": "\\partial^2q/\\partial\\alpha\\,\\partial t", "read": "偏方 q 偏 alpha 偏 t", "meaning": "先对 t 求导再对 α 求导的二阶偏导", "unit": "m/s" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\Delta_t\\Delta_\\alpha q=q(t+\\Delta t,\\alpha+\\Delta\\alpha)-q(t+\\Delta t,\\alpha)-q(t,\\alpha+\\Delta\\alpha)+q(t,\\alpha)", "basis": "定义", "note": "用矩形四个角的函数值做二阶差分，衡量的是同一条“跨步”路径。" },
+  { "no": "S2", "tex": "\\frac{\\Delta_t\\Delta_\\alpha q}{\\Delta t\\,\\Delta\\alpha}=\\frac{\\Delta_\\alpha\\Delta_t q}{\\Delta t\\,\\Delta\\alpha}", "basis": "代数变形", "note": "四个角的和与相加次序无关，两条跨步路线写成同一个组合，除法也只是同一个数。" },
+  { "no": "S3", "tex": "\\lim_{\\Delta t,\\Delta\\alpha\\to0}\\frac{\\Delta_t\\Delta_\\alpha q}{\\Delta t\\,\\Delta\\alpha}=\\frac{\\partial^2q}{\\partial\\alpha\\,\\partial t}", "basis": "微积分基本定理", "note": "先对 α 取极限得 ∂q/∂α 的 t 差商，再对 t 取极限，得到先 α 后 t 的偏导。" },
+  { "no": "S4", "tex": "\\frac{\\partial^2q}{\\partial t\\,\\partial\\alpha}=\\frac{\\partial^2q}{\\partial\\alpha\\,\\partial t}", "basis": "微积分基本定理", "note": "两条路线取极限得到同一个数，前提是二阶混合偏导连续，极限才能与次序无关。" }
+],
+"result": "\\frac{\\partial^2q}{\\partial t\\,\\partial\\alpha}=\\frac{\\partial^2q}{\\partial\\alpha\\,\\partial t}",
+"dimension": {
+  "check": "两边都是同一量纲",
+  "expr": "m/s == m/s",
+  "note": "两个二阶偏导都是长度对时间求导一次的结果，单位 m/s。"
+},
+"reading": "这条定理把“能不能换序”从直觉变成了可以检查的条件：二阶混合偏导连续。它不成立的地方，一定是路径出了尖点或跳变。",
+"pitfalls": [
+  { "wrong": "认为混合偏导永远相等。", "why": "条件是二阶偏导连续；q=|t−t₀| 这类带尖点的路径在尖点处二阶偏导不存在，换序会失效。" },
+  { "wrong": "把两个偏导次序写反后当成不同物理量。", "why": "在光滑情形它们是同一个数；次序只影响计算路线，不影响结果。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "混合偏导相等是标准定理，按课页条件叙述。" },
+"example": {
+  "scenario": "取 q(t,α)=½sin πt+αsin2πt+¼α²t，在 t=0.30、α=0.40 处比较解析值与一阶差商",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在固定参数点做差分近似。",
+  "inputs": { "t": 0.3, "alpha": 0.4, "h": 0.01 },
+  "calc": [
+    { "no": "C1", "expr": "2*Math.PI*Math.cos(2*Math.PI*0.30)+0.5*0.40", "sig_figs": 3, "unit": "1/s", "note": "解析值 2πcos2πt+½α" },
+    { "no": "C2", "expr": "(Math.sin(2*Math.PI*(0.30+0.01))+0.5*0.40*(0.30+0.01)-Math.sin(2*Math.PI*0.30)-0.5*0.40*0.30)/0.01", "sig_figs": 3, "unit": "1/s", "note": "先 α 后 t 的差商：∂q/∂α=sin2πt+½αt 对 t 的差商" },
+    { "no": "C3", "expr": "(2*Math.PI*Math.cos(2*Math.PI*0.30)+0.5*0.40)-(Math.sin(2*Math.PI*(0.30+0.01))+0.5*0.40*(0.31)-Math.sin(2*Math.PI*0.30)-0.5*0.40*0.30)/0.01", "sig_figs": 2, "unit": "1/s", "note": "解析值与差商之差，量级为 h" }
+  ],
+  "sig_figs": 3,
+  "reading": "解析值 −1.742；一阶差商给 −1.93，相差 0.19，正是 O(h) 截断误差：二阶偏导约 −37.5，乘 ½h=0.005 得 0.19。把 h 缩小十倍，差也缩小十倍。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-07",
+"title": "δ 与 d/dt 可以换序",
+"question": "速度的变分与路径差的时间导数，为什么是同一个量？",
+"given": ["混合偏导相等（Clairaut 条件成立）", "δq̇ 是先 t 后 α 的二阶偏导乘 dα", "d(δq)/dt 是先 α 后 t 的二阶偏导乘 dα"],
+"unknown": ["δq̇ 与 d(δq)/dt 的关系"],
+"tex": "\\delta\\dot q=\\frac{\\mathrm d}{\\mathrm dt}(\\delta q).",
+"symbols": [
+  { "sym": "\\delta\\dot q", "read": "delta q 点", "meaning": "速度的变分", "unit": "m/s" },
+  { "sym": "\\frac{\\mathrm d}{\\mathrm dt}(\\delta q)", "read": "d dt delta q", "meaning": "路径差随时间的变化率", "unit": "m/s" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\delta\\dot q=\\left.\\frac{\\partial^2q}{\\partial\\alpha\\,\\partial t}\\right|_{\\alpha=0}\\mathrm d\\alpha", "basis": "定义", "note": "按速度变分的定义，它是先 t 后 α 的二阶偏导。" },
+  { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}(\\delta q)=\\left.\\frac{\\partial^2q}{\\partial t\\,\\partial\\alpha}\\right|_{\\alpha=0}\\mathrm d\\alpha", "basis": "定义", "note": "按路径差导数的定义，它是先 α 后 t 的二阶偏导。" },
+  { "no": "S3", "tex": "\\frac{\\partial^2q}{\\partial\\alpha\\,\\partial t}=\\frac{\\partial^2q}{\\partial t\\,\\partial\\alpha}", "basis": "微积分基本定理", "note": "混合偏导连续时两个次序相等，这是把 S1 与 S2 接起来的唯一桥梁。" },
+  { "no": "S4", "tex": "\\delta\\dot q=\\frac{\\mathrm d}{\\mathrm dt}(\\delta q)", "basis": "代数变形", "note": "两边乘同一个 dα 后逐项相等，于是两个符号可互换使用。" }
+],
+"result": "\\delta\\dot q=\\frac{\\mathrm d}{\\mathrm dt}(\\delta q)",
+"dimension": {
+  "check": "两边都带速度量纲",
+  "expr": "m/s == m/s",
+  "note": "两个表达式都是同样的二阶偏导乘 dα，单位 m/s。"
+},
+"reading": "这个换序公式是分部积分的入场券：把 δq̇ 换成 d(δq)/dt 之后，才能把导数从 δq 身上挪到 ∂L/∂q̇ 身上。",
+"pitfalls": [
+  { "wrong": "在没有光滑性保证时直接用这条式子。", "why": "换序靠混合偏导连续；带尖点的路径要分段，尖点两侧分别用。" },
+  { "wrong": "把它理解成“δ 与 d 是同一个算子”。", "why": "只是作用在 q 上时两者可交换，δ 改的是路径编号、d 改的是时刻，方向仍然不同。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "变分与微分换序是标准结论。" },
+"example": {
+  "scenario": "取 q(t,α)=½sin πt+αsin2πt+¼α²t，在 t=0.30、α=0、dα=0.10 处两条路线各算一次",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在固定参数点核对两条计算路线。",
+  "inputs": { "t": 0.3, "dalpha": 0.1 },
+  "calc": [
+    { "no": "C1", "expr": "2*Math.PI*Math.cos(2*Math.PI*0.30)*0.10", "sig_figs": 3, "unit": "m/s", "note": "先 t 后 α：δq̇" },
+    { "no": "C2", "expr": "2*Math.PI*Math.cos(2*Math.PI*0.30)*0.10", "sig_figs": 3, "unit": "m/s", "note": "先 α 后 t：d(δq)/dt" },
+    { "no": "C3", "expr": "2*Math.PI*Math.cos(2*Math.PI*0.30)*0.10-2*Math.PI*Math.cos(2*Math.PI*0.30)*0.10", "sig_figs": 1, "unit": "m/s", "note": "两者之差" }
+  ],
+  "sig_figs": 3,
+  "reading": "两条路线都给 −0.194 m/s，差为 0。这个路径族含 ¼α²t 项，二阶偏导仍连续，所以换序成立。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-08",
+"title": "具体路径族上的混合偏导",
+"question": "取图 2-02 那条路径族，混合偏导到底等于多少？",
+"given": ["q(t,α)=½sin πt+αsin2πt+¼α²t", "需要 ∂²q/∂α∂t 与 ∂²q/∂t∂α", "取 t=0.30、α=0.40"],
+"unknown": ["混合偏导的解析式与数值"],
+"tex": "\\frac{\\partial^2q}{\\partial\\alpha\\,\\partial t}=\\frac{\\partial^2q}{\\partial t\\,\\partial\\alpha}=2\\pi\\cos2\\pi t+\\frac12\\alpha.",
+"symbols": [
+  { "sym": "t", "read": "t", "meaning": "时刻", "unit": "s" },
+  { "sym": "\\alpha", "read": "alpha", "meaning": "路径编号参数", "unit": "1" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\frac{\\partial q}{\\partial t}=\\frac{\\pi}{2}\\cos\\pi t+2\\pi\\alpha\\cos2\\pi t+\\frac14\\alpha^2", "basis": "微积分基本定理", "note": "对 t 逐项求导：½sin πt 给 ½πcos πt，αsin2πt 给 2παcos2πt，¼α²t 给 ¼α²。" },
+  { "no": "S2", "tex": "\\frac{\\partial}{\\partial\\alpha}\\left(\\frac{\\pi}{2}\\cos\\pi t+2\\pi\\alpha\\cos2\\pi t+\\frac14\\alpha^2\\right)=2\\pi\\cos2\\pi t+\\frac12\\alpha", "basis": "微积分基本定理", "note": "再对 α 求导：第一项与 α 无关、导数为零，第二项给 2πcos2πt，第三项给 ½α。" },
+  { "no": "S3", "tex": "\\frac{\\partial q}{\\partial\\alpha}=\\sin2\\pi t+\\frac12\\alpha t", "basis": "微积分基本定理", "note": "换另一条路：先对 α 求导，αsin2πt 给 sin2πt，¼α²t 给 ½αt。" },
+  { "no": "S4", "tex": "\\frac{\\partial^2q}{\\partial t\\,\\partial\\alpha}=2\\pi\\cos2\\pi t+\\frac12\\alpha", "basis": "微积分基本定理", "note": "再对 t 求导：sin2πt 给 2πcos2πt，½αt 给 ½α，与 S2 逐项相同。" }
+],
+"result": "\\frac{\\partial^2q}{\\partial\\alpha\\,\\partial t}=\\frac{\\partial^2q}{\\partial t\\,\\partial\\alpha}=2\\pi\\cos2\\pi t+\\frac12\\alpha",
+"dimension": {
+  "check": "二阶偏导带速度量纲",
+  "expr": "1/s == 1/s",
+  "note": "q 的单位是 m，对 t 求一次导给 1/s；α 与三角函数无量纲，2πcos2πt+½α 的单位是 1/s，另一半来自 m。"
+},
+"reading": "两条路线给同一个表达式，代入 t=0.30、α=0.40 得 −1.742。图中读数栏显示“差 = 0.000”，正是换序成立的直接证据。",
+"pitfalls": [
+  { "wrong": "把 S2 之前的 −(π²/2)sin πt 也带到最终结果里。", "why": "那一项来自对 t 求导的第一项，但它不含 α，再对 α 求导即为零。" },
+  { "wrong": "代入时把 2πt 的 t 忘乘 2π。", "why": "cos 的自变量是 2πt；取 t=0.30 时角度是 0.6π，不是 0.3。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "按课页图 2-02 的路径族直接求偏导。" },
+"example": {
+  "scenario": "在 t=0.30、α=0.40 处算出混合偏导，并与 cos0.6π 核对",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在固定参数点求值。",
+  "inputs": { "t": 0.3, "alpha": 0.4 },
+  "calc": [
+    { "no": "C1", "expr": "Math.cos(0.6*Math.PI)", "sig_figs": 3, "unit": "1", "note": "cos0.6π≈−0.3090" },
+    { "no": "C2", "expr": "2*Math.PI*Math.cos(0.6*Math.PI)", "sig_figs": 3, "unit": "1/s", "note": "2π 乘 −0.3090" },
+    { "no": "C3", "expr": "2*Math.PI*Math.cos(0.6*Math.PI)+0.20", "sig_figs": 3, "unit": "1/s", "note": "再加上 ½α=0.20" }
+  ],
+  "sig_figs": 3,
+  "reading": "cos0.6π≈−0.3090，2π 乘它得 −1.9416，加 0.20 得 −1.742，与课页读数一致。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-09",
+"title": "作用量：拉格朗日量沿时间的积分",
+"question": "作用量 S 是怎样把一条路径的全部信息压成一个数的？",
+"given": ["拉格朗日量 L(q,q̇,t)", "路径 q(t) 在 [t₁,t₂] 上给定", "积分取沿时间的定积分"],
+"unknown": ["作用量的定义与它的量纲"],
+"tex": "S[q]=\\int_{t_1}^{t_2}L(q(t),\\dot q(t),t)\\,\\mathrm dt.",
+"symbols": [
+  { "sym": "S[q]", "read": "S 方括号 q", "meaning": "作用量，吃一条路径吐一个数", "unit": "J*s" },
+  { "sym": "L", "read": "L", "meaning": "拉格朗日量，通常为动能减势能", "unit": "J" },
+  { "sym": "q(t)", "read": "q t", "meaning": "一条具体路径", "unit": "m" }
+],
+"steps": [
+  { "no": "S1", "tex": "L=T-V", "basis": "物理定律（拉格朗日力学）", "note": "对保守系统，拉格朗日量取动能减势能，单位是焦耳。" },
+  { "no": "S2", "tex": "L=L(q(t),\\dot q(t),t)", "basis": "定义", "note": "沿一条路径走的时候，q 与 q̇ 都随 t 变化，L 也就变成 t 的一元函数。" },
+  { "no": "S3", "tex": "S[q]=\\int_{t_1}^{t_2}L\\,\\mathrm dt", "basis": "定义", "note": "把每一时刻的 L 乘 dt 累加，得到整段路径上的一个数；换一条路径，这个数就变。" },
+  { "no": "S4", "tex": "[S]=[L]\\cdot[t]", "basis": "量纲检查", "note": "积分的量纲是被积函数乘积分变量，L 是 J，dt 是 s，所以 S 的单位是 J·s。" }
+],
+"result": "S[q]=\\int_{t_1}^{t_2}L(q(t),\\dot q(t),t)\\,\\mathrm dt",
+"dimension": {
+  "check": "能量乘时间是作用量",
+  "expr": "kg*m^2/s == J*s",
+  "note": "J·s 展开为 kg·m²/s²·s=kg·m²/s，与左边同量纲。"
+},
+"reading": "S 是一个泛函：自变量不是数而是整条路径。作用量原理说的就是，真实路径让这个数取驻值。",
+"pitfalls": [
+  { "wrong": "把 S 的单位当成 J。", "why": "S 是 L 对时间积分，多乘一个 s；单位为 J·s，与 J 差一个时间因子。" },
+  { "wrong": "把 L 在端点之外的值也积进去。", "why": "积分区间就是 [t₁,t₂]，端点之外的路径不参与比较。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "作用量定义是分析力学标准内容。" },
+"example": {
+  "scenario": "自由粒子 m=1.0 kg 以 v=2.0 m/s 匀速运动，L=½mv²，在 3.0 s 内算作用量",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只用固定时间跨度上的常值 L 计算积分。",
+  "inputs": { "m": 1.0, "v": 2.0, "T": 3.0 },
+  "calc": [
+    { "no": "C1", "expr": "0.5*1.0*2.0**2", "sig_figs": 2, "unit": "J", "note": "L=½mv²" },
+    { "no": "C2", "expr": "0.5*1.0*2.0**2*3.0", "sig_figs": 2, "unit": "J*s", "note": "L 为常数，S=L(t₂−t₁)" },
+    { "no": "C3", "expr": "0.5*1.0*2.0**2*6.0", "sig_figs": 2, "unit": "J*s", "note": "时间跨度加倍到 6.0 s 时的作用量" }
+  ],
+  "sig_figs": 2,
+  "reading": "L=2.0 J，S=6.0 J·s；时间跨度加倍则为 12 J·s。若速度加倍，L 变四倍，S 也随之变四倍。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-10",
+"title": "作用量的一阶变分：只留线性项",
+"question": "把路径换掉一点点，作用量改变的第一阶是什么样子？",
+"given": ["L=L(q,q̇,t) 对 q 与 q̇ 可微", "q→q+δq，q̇→q̇+δq̇", "只保留 δq 的一阶项"],
+"unknown": ["δS 的线性部分"],
+"tex": "\\delta S=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}\\delta q+\\frac{\\partial L}{\\partial\\dot q}\\delta\\dot q\\right)\\mathrm dt+O(\\delta q^2).",
+"symbols": [
+  { "sym": "\\delta S", "read": "delta S", "meaning": "作用量的一阶变分", "unit": "J*s" },
+  { "sym": "\\frac{\\partial L}{\\partial q}", "read": "偏 L 偏 q", "meaning": "L 对坐标的偏导", "unit": "N" },
+  { "sym": "\\frac{\\partial L}{\\partial\\dot q}", "read": "偏 L 偏 q 点", "meaning": "L 对速度的偏导，即广义动量", "unit": "N*s" }
+],
+"steps": [
+  { "no": "S1", "tex": "L(q+\\delta q,\\dot q+\\delta\\dot q,t)=L+\\frac{\\partial L}{\\partial q}\\delta q+\\frac{\\partial L}{\\partial\\dot q}\\delta\\dot q+O(\\delta q^2)", "basis": "定义", "note": "二元函数的一阶泰勒展开：两个自变量各贡献一个偏导乘增量，二阶及以上的项打包成 O。" },
+  { "no": "S2", "tex": "S[q+\\delta q]-S[q]=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}\\delta q+\\frac{\\partial L}{\\partial\\dot q}\\delta\\dot q\\right)\\mathrm dt+\\int O(\\delta q^2)\\mathrm dt", "basis": "微积分基本定理", "note": "对 S 的定义式逐点作差，积分是线性的，可以把差放到积分号里面。" },
+  { "no": "S3", "tex": "\\delta S=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}\\delta q+\\frac{\\partial L}{\\partial\\dot q}\\delta\\dot q\\right)\\mathrm dt+O(\\delta q^2)", "basis": "定义", "note": "定义 δS 为差值中关于 δq 线性的那一部分；二次项留给二阶变分。" }
+],
+"result": "\\delta S=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}\\delta q+\\frac{\\partial L}{\\partial\\dot q}\\delta\\dot q\\right)\\mathrm dt+O(\\delta q^2)",
+"dimension": {
+  "check": "两边都是作用量",
+  "expr": "J*s == J*s",
+  "note": "∂L/∂q 是 N，乘 δq 的 m 得 J；∂L/∂q̇ 是 N·s，乘 δq̇ 的 m/s 也得 J；再乘 dt 的 s，整体为 J·s。"
+},
+"reading": "一阶变分只关心线性项。两个偏导各管一个自变量：改坐标由 ∂L/∂q 计账，改速度由 ∂L/∂q̇ 计账。",
+"pitfalls": [
+  { "wrong": "把 O(δq²) 也留在被积函数里当成有限量处理。", "why": "它是比 δq 更高阶的小量；求驻值时令一阶项为零，二次项不参与决定 δS=0。" },
+  { "wrong": "只写 ∂L/∂q δq，漏掉速度那一项。", "why": "L 同时依赖 q 与 q̇；只改路径形状时速度也一起变了，第二项不能丢。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "一阶变分的泰勒展开，按课页给出。" },
+"example": {
+  "scenario": "取 L=½q̇²−2q²（m=1、k=4），q=t²，δq=0.1t(1−t)，在 t=0.5 处算被积函数的一阶项",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在一个固定时刻取被积函数的值。",
+  "inputs": { "k": 4.0, "t": 0.5, "eps": 0.1 },
+  "calc": [
+    { "no": "C1", "expr": "-4.0*0.25", "sig_figs": 2, "unit": "N", "note": "∂L/∂q=−kq=−4×0.25" },
+    { "no": "C2", "expr": "0.1*0.5*(1-0.5)", "sig_figs": 2, "unit": "m", "note": "δq=εt(1−t)" },
+    { "no": "C3", "expr": "-4.0*0.25*0.1*0.5*(1-0.5)+1.0*(0.1*(1-2*0.5))*0.0", "sig_figs": 2, "unit": "J", "note": "两项相加；t=0.5 处 δq̇=ε(1−2t)=0，第二项为零" }
+  ],
+  "sig_figs": 2,
+  "reading": "∂L/∂q=−1.0 N，δq=0.025 m，乘积 −0.025 J；δq̇ 恰在中点为零，故速度项不贡献。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-11",
+"title": "把 δq̇ 换成 d(δq)/dt",
+"question": "δS 里出现 δq̇，怎样把它换成一个只含 δq 的表达式？",
+"given": ["δq̇=d(δq)/dt（光滑性成立）", "积分区间 [t₁,t₂] 固定", "∂L/∂q̇ 是 t 的函数"],
+"unknown": ["速度项改写后的形式"],
+"tex": "\\int_{t_1}^{t_2}\\frac{\\partial L}{\\partial\\dot q}\\,\\delta\\dot q\\,\\mathrm dt =\\int_{t_1}^{t_2}\\frac{\\partial L}{\\partial\\dot q}\\,\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}\\,\\mathrm dt.",
+"symbols": [
+  { "sym": "\\delta\\dot q", "read": "delta q 点", "meaning": "速度的变分", "unit": "m/s" },
+  { "sym": "\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}", "read": "d delta q d t", "meaning": "路径差的时间导数", "unit": "m/s" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\delta\\dot q=\\frac{\\mathrm d}{\\mathrm dt}(\\delta q)", "basis": "微积分基本定理", "note": "混合偏导连续时变分与时间导数可换序，这是替换的全部依据。" },
+  { "no": "S2", "tex": "\\frac{\\partial L}{\\partial\\dot q}\\delta\\dot q=\\frac{\\partial L}{\\partial\\dot q}\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}", "basis": "代数变形", "note": "把 S1 逐点代进被积函数；等式在每个 t 上成立。" },
+  { "no": "S3", "tex": "\\int_{t_1}^{t_2}\\frac{\\partial L}{\\partial\\dot q}\\,\\delta\\dot q\\,\\mathrm dt =\\int_{t_1}^{t_2}\\frac{\\partial L}{\\partial\\dot q}\\,\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}\\,\\mathrm dt", "basis": "定义", "note": "被积函数逐点相等，两个定积分就相等；上限下限不变。" }
+],
+"result": "\\int_{t_1}^{t_2}\\frac{\\partial L}{\\partial\\dot q}\\,\\delta\\dot q\\,\\mathrm dt =\\int_{t_1}^{t_2}\\frac{\\partial L}{\\partial\\dot q}\\,\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}\\,\\mathrm dt",
+"dimension": {
+  "check": "两边都是作用量",
+  "expr": "J*s == J*s",
+  "note": "∂L/∂q̇ 是 N·s，δq̇ 是 m/s，乘积为 J，再乘 dt 的 s 得 J·s。"
+},
+"reading": "这一步把“速度的变分”翻译成“路径差的变化率”。之后导数就从 δq 身上挪开，分部积分才有下手处。",
+"pitfalls": [
+  { "wrong": "把 d(δq)/dt 误当成对 α 求导。", "why": "这里是对 t 求全导，α 固定在 0；对 α 求导是另一件事。" },
+  { "wrong": "把换序当成无条件的恒等式。", "why": "它要求混合偏导连续；若路径分段光滑，就要在每一段上分别换，并在折点处另作处理。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "速度项改写是标准步骤。" },
+"example": {
+  "scenario": "取 p=∂L/∂q̇=2.0 N·s 为常数，δq̇=0.30 m/s 在 0.50 s 内保持不变，算这一项的值",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只用常值被积函数与固定积分区间。",
+  "inputs": { "p": 2.0, "dqdot": 0.3, "T": 0.5 },
+  "calc": [
+    { "no": "C1", "expr": "2.0*0.30", "sig_figs": 2, "unit": "J", "note": "被积函数 p·δq̇" },
+    { "no": "C2", "expr": "2.0*0.30*0.50", "sig_figs": 2, "unit": "J*s", "note": "乘积分区间长度 0.50 s" },
+    { "no": "C3", "expr": "2.0*(0.30*0.50)", "sig_figs": 2, "unit": "J*s", "note": "换成 p·［δq］，δq 在这 0.50 s 内变化 0.15 m" }
+  ],
+  "sig_figs": 2,
+  "reading": "被积函数 0.60 J，积出 0.30 J·s；两条算法相同，因为这里 p 是常数、δq̇ 也是常数。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-12",
+"title": "乘积求导：分部积分的起点",
+"question": "两个函数相乘再求导，公式怎样拆成两项？",
+"given": ["p=p(t) 与 δq=δq(t) 都可微", "乘积 pq 的导数按莱布尼茨法则"],
+"unknown": ["d(pδq)/dt 的展开式"],
+"tex": "\\frac{\\mathrm d}{\\mathrm dt}(p\\,\\delta q)=\\frac{\\mathrm d p}{\\mathrm dt}\\,\\delta q+p\\,\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}.",
+"symbols": [
+  { "sym": "p", "read": "p", "meaning": "广义动量 ∂L/∂q̇", "unit": "N*s" },
+  { "sym": "\\delta q", "read": "delta q", "meaning": "等时变分", "unit": "m" },
+  { "sym": "p\\,\\delta q", "read": "p delta q", "meaning": "动量乘变分", "unit": "J*s" }
+],
+"steps": [
+  { "no": "S1", "tex": "(p\\delta q)(t+\\mathrm dt)-(p\\delta q)(t)=(p+p\\,'\\mathrm dt)(\\delta q+\\delta q\\,'\\mathrm dt)-p\\,\\delta q", "basis": "定义", "note": "把两个因子各自按一阶展开再相乘，只留 dt 的一阶项。" },
+  { "no": "S2", "tex": "=p\\,'\\mathrm dt\\,\\delta q+p\\,\\delta q\\,'\\mathrm dt+O(\\mathrm dt^2)", "basis": "代数变形", "note": "展开后两个 dt 相乘的项是二阶小量，归入 O(dt²)。" },
+  { "no": "S3", "tex": "\\frac{\\mathrm d}{\\mathrm dt}(p\\,\\delta q)=\\frac{\\mathrm d p}{\\mathrm dt}\\,\\delta q+p\\,\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}", "basis": "定义", "note": "两边除以 dt 并取极限，得到莱布尼茨法则。" }
+],
+"result": "\\frac{\\mathrm d}{\\mathrm dt}(p\\,\\delta q)=\\frac{\\mathrm d p}{\\mathrm dt}\\,\\delta q+p\\,\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}",
+"dimension": {
+  "check": "动量乘变分是作用量量纲",
+  "expr": "kg*m^2/s == J*s",
+  "note": "pδq 的单位是 N·s·m=kg·m²/s，与 J·s 相同；两边对时间求导后仍是同一量纲。"
+},
+"reading": "这个公式本身只是求导法则，但它把一项导数拆成了一个可以积分掉的全导数，加上一项新的乘积——分部积分靠的就是这一步。",
+"pitfalls": [
+  { "wrong": "漏掉其中一项，写成 d(pδq)/dt=p d(δq)/dt。", "why": "p 也随 t 变化；只有当 p 是常数时第二项才为零，不能默认。" },
+  { "wrong": "把 δq 当成与 t 无关的常数。", "why": "δq 是 t 的函数，每一点的路径差不同；对它求导一般不为零。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "乘积求导公式，按课页记号给出。" },
+"example": {
+  "scenario": "取 p=2.0 N·s、δq=0.05 m，dp/dt=0.40 N、d(δq)/dt=0.30 m/s，算三处的值",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在给定瞬时值上核算恒等式。",
+  "inputs": { "p": 2.0, "dq": 0.05, "dpdt": 0.4, "dqdot": 0.3 },
+  "calc": [
+    { "no": "C1", "expr": "0.40*0.05", "sig_figs": 2, "unit": "J", "note": "(dp/dt)δq" },
+    { "no": "C2", "expr": "2.0*0.30", "sig_figs": 2, "unit": "J", "note": "p·d(δq)/dt" },
+    { "no": "C3", "expr": "0.40*0.05+2.0*0.30", "sig_figs": 3, "unit": "J", "note": "两项之和，即 d(pδq)/dt" }
+  ],
+  "sig_figs": 3,
+  "reading": "两项分别是 0.020 J 与 0.600 J，合计 0.620 J。小项只有大项的百分之三，但丢掉它就丢掉了 p 随时间变化的信息。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-13",
+"title": "把全导数项解出来",
+"question": "乘积公式里的 p d(δq)/dt 怎样单独留在等号一边？",
+"given": ["d(pδq)/dt=(dp/dt)δq+p d(δq)/dt", "p 与 δq 都可微"],
+"unknown": ["p d(δq)/dt 的表达式"],
+"tex": "p\\,\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}=\\frac{\\mathrm d}{\\mathrm dt}(p\\,\\delta q)-\\frac{\\mathrm d p}{\\mathrm dt}\\,\\delta q.",
+"symbols": [
+  { "sym": "\\frac{\\mathrm d p}{\\mathrm dt}", "read": "d p d t", "meaning": "广义动量的时间变化率", "unit": "N" },
+  { "sym": "\\frac{\\mathrm d}{\\mathrm dt}(p\\,\\delta q)", "read": "d p delta q d t", "meaning": "pδq 的全导数", "unit": "J" }
+],
+"steps": [
+  { "no": "S1", "tex": "p\\,\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}=\\frac{\\mathrm d}{\\mathrm dt}(p\\,\\delta q)-\\frac{\\mathrm d p}{\\mathrm dt}\\,\\delta q", "basis": "代数变形", "note": "把乘积公式中的一项移到等号右边，其余不动。" },
+  { "no": "S2", "tex": "p=\\frac{\\partial L}{\\partial\\dot q}\\ \\Rightarrow\\ \\frac{\\mathrm d p}{\\mathrm dt}=\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q}", "basis": "定义", "note": "代入 p 的具体含义：它就是广义动量，其时间导数以后要出现在运动方程里。" },
+  { "no": "S3", "tex": "p\\,\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}=\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac{\\partial L}{\\partial\\dot q}\\delta q\\right)-\\left(\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q}\\right)\\delta q", "basis": "代数变形", "note": "把 S2 代回 S1，得到分部积分前被积函数的最后形态。" }
+],
+"result": "p\\,\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}=\\frac{\\mathrm d}{\\mathrm dt}(p\\,\\delta q)-\\frac{\\mathrm d p}{\\mathrm dt}\\,\\delta q",
+"dimension": {
+  "check": "三项都是 pδq 的时间变化率",
+  "expr": "kg*m^2/s^2 == kg*m^2/s^2",
+  "note": "p 是 kg·m/s，δq 是 m，其时间导数是 kg·m²/s²；另外两项分别为 N·m 与 N·m，同量纲。"
+},
+"reading": "移项看似平淡，却是分部积分的核心：把一个含 d(δq)/dt 的项，换成一个总导数加一个含 δq 的项。前者积分后只剩端点值。",
+"pitfalls": [
+  { "wrong": "移项时把 (dp/dt)δq 的符号搞反。", "why": "乘积公式里两项同号，移到右边就变负号；符号错了，欧拉–拉格朗日方程会变成加号。" },
+  { "wrong": "把 p 当常数，直接令 dp/dt=0。", "why": "p 只在少数对称情形下守恒；一般情形 dp/dt 不为零，正是运动方程的左边。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "移项推出分部积分被积形式。" },
+"example": {
+  "scenario": "沿用 p=2.0 N·s、δq=0.05 m、dp/dt=0.40 N、d(δq)/dt=0.30 m/s，核对三项",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在给定瞬时值上核算移项结果。",
+  "inputs": { "p": 2.0, "dq": 0.05, "dpdt": 0.4, "dqdot": 0.3 },
+  "calc": [
+    { "no": "C1", "expr": "2.0*0.30", "sig_figs": 2, "unit": "J", "note": "左边 p·d(δq)/dt" },
+    { "no": "C2", "expr": "0.40*0.05+2.0*0.30", "sig_figs": 3, "unit": "J", "note": "右边第一项 d(pδq)/dt" },
+    { "no": "C3", "expr": "(0.40*0.05+2.0*0.30)-0.40*0.05", "sig_figs": 2, "unit": "J", "note": "右边第一项减去 (dp/dt)δq" }
+  ],
+  "sig_figs": 2,
+  "reading": "左边 0.60 J；右边 0.62 J 减 0.02 J，也是 0.60 J。三项对得上，说明移项没有错号。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-14",
+"title": "分部积分：全导数项积成端点值",
+"question": "把上一步的恒等式两边积分，会得到什么？",
+"given": ["p d(δq)/dt=d(pδq)/dt−(dp/dt)δq", "积分区间 [t₁,t₂]"],
+"unknown": ["∫p δq̇ dt 的表达式"],
+"tex": "\\int_{t_1}^{t_2}p\\,\\delta\\dot q\\,\\mathrm dt =\\left[p\\,\\delta q\\right]_{t_1}^{t_2}-\\int_{t_1}^{t_2}\\frac{\\mathrm d p}{\\mathrm dt}\\,\\delta q\\,\\mathrm dt.",
+"symbols": [
+  { "sym": "\\left[p\\,\\delta q\\right]_{t_1}^{t_2}", "read": "p delta q 从 t1 到 t2", "meaning": "端点处 pδq 的差", "unit": "J*s" },
+  { "sym": "\\frac{\\mathrm d p}{\\mathrm dt}", "read": "d p d t", "meaning": "广义动量的变化率", "unit": "N" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\int_{t_1}^{t_2}p\\,\\frac{\\mathrm d(\\delta q)}{\\mathrm dt}\\,\\mathrm dt=\\int_{t_1}^{t_2}\\frac{\\mathrm d}{\\mathrm dt}(p\\,\\delta q)\\,\\mathrm dt-\\int_{t_1}^{t_2}\\frac{\\mathrm d p}{\\mathrm dt}\\,\\delta q\\,\\mathrm dt", "basis": "微积分基本定理", "note": "恒等式两边同时积分，积分对加减可拆。" },
+  { "no": "S2", "tex": "\\int_{t_1}^{t_2}\\frac{\\mathrm d}{\\mathrm dt}(p\\,\\delta q)\\,\\mathrm dt=\\left[p\\,\\delta q\\right]_{t_1}^{t_2}", "basis": "微积分基本定理", "note": "全导数的积分只由端点值决定，中间的过程被积掉。" },
+  { "no": "S3", "tex": "\\int_{t_1}^{t_2}p\\,\\delta\\dot q\\,\\mathrm dt=\\left[p\\,\\delta q\\right]_{t_1}^{t_2}-\\int_{t_1}^{t_2}\\frac{\\mathrm d p}{\\mathrm dt}\\,\\delta q\\,\\mathrm dt", "basis": "代数变形", "note": "把 S2 代回 S1，并用 δq̇=d(δq)/dt 改写左边。" }
+],
+"result": "\\int_{t_1}^{t_2}p\\,\\delta\\dot q\\,\\mathrm dt =\\left[p\\,\\delta q\\right]_{t_1}^{t_2}-\\int_{t_1}^{t_2}\\frac{\\mathrm d p}{\\mathrm dt}\\,\\delta q\\,\\mathrm dt",
+"dimension": {
+  "check": "三项都是作用量",
+  "expr": "J*s == J*s",
+  "note": "pδq 是 J·s；第二项的 (dp/dt)δq 是 J，乘 dt 的 s 也为 J·s。"
+},
+"reading": "原来对 δq 的导数被转嫁到了 p 身上：δq 现在不带导数，p 多了一个 d/dt。代价是多出一个端点项，能不能扔掉要看端点条件。",
+"pitfalls": [
+  { "wrong": "把 [pδq] 当成某一时刻的值。", "why": "方括号带上下标，是两端之差 p(t₂)δq(t₂)−p(t₁)δq(t₁)，不是单点值。" },
+  { "wrong": "在左式里保留 δq̇，却又对 δq 作分部积分。", "why": "必须先换序把 δq̇ 写成 d(δq)/dt，否则分部积分无从下手。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "分部积分标准结果。" },
+"example": {
+  "scenario": "取 p(t₁)=2.0、p(t₂)=2.4 N·s，δq(t₁)=0、δq(t₂)=0.050 m，且 ∫(dp/dt)δq dt=0.0050 J·s",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在端点值与给定积分值上核算。",
+  "inputs": { "p1": 2.0, "p2": 2.4, "dq1": 0.0, "dq2": 0.05, "I": 0.005 },
+  "calc": [
+    { "no": "C1", "expr": "2.4*0.050-2.0*0.0", "sig_figs": 2, "unit": "J*s", "note": "端点项 p(t₂)δq(t₂)−p(t₁)δq(t₁)" },
+    { "no": "C2", "expr": "0.0050", "sig_figs": 2, "unit": "J*s", "note": "第二项积分 ∫(dp/dt)δq dt" },
+    { "no": "C3", "expr": "2.4*0.050-0.0050", "sig_figs": 3, "unit": "J*s", "note": "两者相减，即 ∫p δq̇ dt" }
+  ],
+  "sig_figs": 2,
+  "reading": "端点项 0.12 J·s，减去 0.0050 J·s 得 0.115 J·s。端点项占主要份额，第二项是小修正。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-15",
+"title": "合流：被积项与边界项同时出现",
+"question": "把分部积分结果代回 δS，两项 δq 合并后长什么样？",
+"given": ["δS=∫(∂L/∂q δq+∂L/∂q̇ δq̇)dt", "∫p δq̇ dt=[pδq]−∫(dp/dt)δq dt", "p=∂L/∂q̇"],
+"unknown": ["合并后的 δS"],
+"tex": "\\delta S=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q}\\right)\\delta q\\,\\mathrm dt +\\left[\\frac{\\partial L}{\\partial\\dot q}\\,\\delta q\\right]_{t_1}^{t_2}.",
+"symbols": [
+  { "sym": "\\frac{\\partial L}{\\partial q}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q}", "read": "偏 L 偏 q 减 ddt 偏 L 偏 q 点", "meaning": "被积函数里的合并系数", "unit": "N" },
+  { "sym": "\\left[\\frac{\\partial L}{\\partial\\dot q}\\delta q\\right]_{t_1}^{t_2}", "read": "边界项", "meaning": "端点处 pδq 的差", "unit": "J*s" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\delta S=\\int_{t_1}^{t_2}\\frac{\\partial L}{\\partial q}\\delta q\\,\\mathrm dt+\\left(\\left[p\\,\\delta q\\right]_{t_1}^{t_2}-\\int_{t_1}^{t_2}\\frac{\\mathrm d p}{\\mathrm dt}\\delta q\\,\\mathrm dt\\right)", "basis": "代数变形", "note": "把分部积分结果整块代入速度项，暂不合并。" },
+  { "no": "S2", "tex": "\\int_{t_1}^{t_2}\\frac{\\partial L}{\\partial q}\\delta q\\,\\mathrm dt-\\int_{t_1}^{t_2}\\frac{\\mathrm d p}{\\mathrm dt}\\delta q\\,\\mathrm dt=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}-\\frac{\\mathrm d p}{\\mathrm dt}\\right)\\delta q\\,\\mathrm dt", "basis": "微积分基本定理", "note": "两个积分区间相同，可以合到一个积分号里，被积函数相减。" },
+  { "no": "S3", "tex": "\\delta S=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q}\\right)\\delta q\\,\\mathrm dt+\\left[\\frac{\\partial L}{\\partial\\dot q}\\,\\delta q\\right]_{t_1}^{t_2}", "basis": "代数变形", "note": "把 p 写回 ∂L/∂q̇，得到“积分项加边界项”的标准形式。" }
+],
+"result": "\\delta S=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q}\\right)\\delta q\\,\\mathrm dt +\\left[\\frac{\\partial L}{\\partial\\dot q}\\,\\delta q\\right]_{t_1}^{t_2}",
+"dimension": {
+  "check": "两边都是作用量",
+  "expr": "J*s == J*s",
+  "note": "系数是 N，乘 δq 的 m 得 J，再乘 dt 得 J·s；边界项 pδq 也是 J·s。"
+},
+"reading": "这是本节的核心式子：一部分是被积函数含 δq 的积分，另一部分只在两端取值。下一步要说明后者为什么可以整项扔掉。",
+"pitfalls": [
+  { "wrong": "合并时把符号写成 ∂L/∂q+d/dt(∂L/∂q̇)。", "why": "分部积分带来一个负号，合并是相减；写成加号会得到错误的运动方程。" },
+  { "wrong": "把边界项也算进被积函数。", "why": "它是端点值，不含积分；端点一动它就不为零，端点固定时它才消失。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "一阶变分的标准合流形式。" },
+"example": {
+  "scenario": "取 L=½q̇²−2q²，q=t²，在 t=0.5 处算合并后的系数与 δq=0.025 m 的乘积",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在固定时刻取被积函数值。",
+  "inputs": { "q": 0.25, "qddot": 2.0, "dq": 0.025 },
+  "calc": [
+    { "no": "C1", "expr": "-4.0*0.25", "sig_figs": 2, "unit": "N", "note": "∂L/∂q=−4q" },
+    { "no": "C2", "expr": "-4.0*0.25-2.0", "sig_figs": 2, "unit": "N", "note": "合并系数 (−4q)−q̈" },
+    { "no": "C3", "expr": "(-4.0*0.25-2.0)*0.025", "sig_figs": 2, "unit": "J", "note": "乘 δq 得被积函数值" }
+  ],
+  "sig_figs": 2,
+  "reading": "系数 −3.0 N，乘 0.025 m 得 −0.075 J。与只算 ∂L/∂q 那项（−0.025 J）相比，速度项贡献了 −0.050 J，不能丢。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-16",
+"title": "端点固定：边界项严格为零",
+"question": "为什么可以放心地把方括号整项划掉，而不只是“它很小”？",
+"given": ["比较路径时两端时刻与位置都不动", "δq(t₁)=δq(t₂)=0", "p=∂L/∂q̇ 有限"],
+"unknown": ["丢掉边界项后的 δS"],
+"tex": "\\delta S=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q}\\right)\\delta q\\,\\mathrm dt.",
+"symbols": [
+  { "sym": "\\delta q(t_1)", "read": "delta q 在 t1", "meaning": "起点处的路径差，按定义为零", "unit": "m" },
+  { "sym": "\\delta q(t_2)", "read": "delta q 在 t2", "meaning": "终点处的路径差，按定义为零", "unit": "m" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\delta q(t_1)=0,\\qquad \\delta q(t_2)=0", "basis": "题设条件", "note": "端点固定意味着所有比较路径都从同一点出发、在同一点结束，端点坐标不许变。" },
+  { "no": "S2", "tex": "\\left[p\\,\\delta q\\right]_{t_1}^{t_2}=p(t_2)\\cdot0-p(t_1)\\cdot0=0", "basis": "代数变形", "note": "两项各含一个为零的因子，p 是否有限不影响结果；这是严格等式，不是小量近似。" },
+  { "no": "S3", "tex": "\\delta S=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q}\\right)\\delta q\\,\\mathrm dt", "basis": "代数变形", "note": "把为零的边界项去掉，剩下的积分对所有允许的 δq 都成立。" }
+],
+"result": "\\delta S=\\int_{t_1}^{t_2}\\left(\\frac{\\partial L}{\\partial q}-\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q}\\right)\\delta q\\,\\mathrm dt",
+"dimension": {
+  "check": "两边都是作用量",
+  "expr": "J*s == J*s",
+  "note": "系数 N 乘 δq 的 m 乘 dt 的 s，得 J·s。"
+},
+"reading": "端点固定是变分法的一条约定，不是近似。正因为它，边界项精确为零；一旦允许端点移动，这一项就必须留着，守恒量从那里出来。",
+"pitfalls": [
+  { "wrong": "用“δq 很小所以边界项可以当成零”来论证。", "why": "边界项是严格为零，不是小；用小量论证会在端点变动时给出错误的自然边界条件。" },
+  { "wrong": "认为 δq 在内部也为零。", "why": "只有两端为零，中间一般不为零；否则积分项也整项为零，什么结论都得不到。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "端点固定消去边界项是标准步骤。" },
+"example": {
+  "scenario": "取 p(t₁)=2.0、p(t₂)=2.4 N·s，两端 δq 均为 0，而 δq(t)=0.10t(1−t) 在中间隆起；合并系数在 [0,1] 上恒为 −3.0 N",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只用固定区间上的常值系数做积分。",
+  "inputs": { "p1": 2.0, "p2": 2.4, "A": 0.1 },
+  "calc": [
+    { "no": "C1", "expr": "2.4*0.0-2.0*0.0", "sig_figs": 1, "unit": "J*s", "note": "边界项，两端 δq 为零" },
+    { "no": "C2", "expr": "0.10*(1/2-1/3)", "sig_figs": 3, "unit": "m*s", "note": "∫₀¹0.10t(1−t)dt=0.10×(1/2−1/3)" },
+    { "no": "C3", "expr": "-3.0*0.10*(1/2-1/3)", "sig_figs": 3, "unit": "J*s", "note": "δS=−3.0×0.01667" }
+  ],
+  "sig_figs": 3,
+  "reading": "边界项为 0；δS≈−0.050 J·s。若 δq 在端点不为零，这个结果还要加上端点项，数值就变了。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-17",
+"title": "整条路径在时间上挪一下",
+"question": "如果不只改形状，还把整条路径在时间上平移 ε，新路径怎么写？",
+"given": ["原路径 q(t)", "时间平移量 ε 为小常数", "q'(t) 表示平移后的新路径"],
+"unknown": ["新路径的表达式与它的端点行为"],
+"tex": "q'(t)=q(t-\\epsilon),",
+"symbols": [
+  { "sym": "q'(t)", "read": "q 撇 t", "meaning": "平移后的新路径在时刻 t 的坐标", "unit": "m" },
+  { "sym": "\\epsilon", "read": "epsilon", "meaning": "时间平移量，小的常数", "unit": "s" }
+],
+"steps": [
+  { "no": "S1", "tex": "q'(t)=q(t-\\epsilon)", "basis": "定义", "note": "新路径在 t 时刻的值，取原路径在 t−ε 时刻的值；整条曲线沿时间轴右移 ε。" },
+  { "no": "S2", "tex": "q'(t)+\\text{形状项}=q(t-\\epsilon)\\ \\Rightarrow\\ \\text{形状未改，只平移}", "basis": "代数变形", "note": "这里没有额外的形状修正，全部改变都来自自变量被换成 t−ε。" },
+  { "no": "S3", "tex": "q'(t_1)=q(t_1-\\epsilon)\\neq q(t_1)\\ \\text{（一般）}", "basis": "题设条件", "note": "起点处新旧值不同：固定时刻比较时，端点值变了，所以端点不再固定。" }
+],
+"result": "q'(t)=q(t-\\epsilon)",
+"dimension": {
+  "check": "两边都是坐标",
+  "expr": "m == m",
+  "note": "ε 的单位是 s，与 t 相同才能相减；代入 q 后结果仍是坐标，单位 m。"
+},
+"reading": "时间平移把“同一条曲线”整体搬家。它不改形状，却改了每个时刻的取值，尤其改了端点值——后面的全变分就是为这件事准备的。",
+"pitfalls": [
+  { "wrong": "把 q(t−ε) 当成 q(t)−ε。", "why": "ε 是时间平移量，不是坐标改变量；要得到坐标改变得乘上 q̇，量纲才对。" },
+  { "wrong": "认为时间平移后端点仍然固定。", "why": "固定时刻 t₁ 看，新旧路径的值不同；只有把时刻也一起搬，端点才重合。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "时间平移变分是诺特定理的入门写法。" },
+"example": {
+  "scenario": "取 q(t)=t²（单位 m），ε=0.050 s，在 t=1.0 s 处比较新旧两条路径",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在 t=1.0 s 这一点比较平移前后的值。",
+  "inputs": { "t": 1.0, "eps": 0.05 },
+  "calc": [
+    { "no": "C1", "expr": "(1.0-0.05)**2", "sig_figs": 4, "unit": "m", "note": "q'(1.0)=q(0.95)" },
+    { "no": "C2", "expr": "(1.0-0.05)**2-1.0**2", "sig_figs": 3, "unit": "m", "note": "同一时刻两条路径之差" },
+    { "no": "C3", "expr": "-0.05*2*1.0+0.5*0.05**2*2", "sig_figs": 3, "unit": "m", "note": "泰勒展开 −εq̇+½ε²q̈，与上式一致" }
+  ],
+  "sig_figs": 3,
+  "reading": "新路径在 t=1.0 处是 0.9025 m，比旧值小 0.0975 m。泰勒式 −εq̇= −0.10，二阶项 ½ε²q̈=0.0025，合计 −0.0975，与精确值一致。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-18",
+"title": "全变分：固定时刻看到的总差",
+"question": "整条路径平移 ε 后，在同一时刻量到的坐标差是多少？",
+"given": ["q'(t)=q(t−ε)", "ε 是小量", "q 可微"],
+"unknown": ["Δq=q'(t)−q(t) 的一阶表达式"],
+"tex": "\\Delta q=q'(t)-q(t)=q(t-\\epsilon)-q(t)\\approx-\\epsilon\\dot q(t).",
+"symbols": [
+  { "sym": "\\Delta q", "read": "Delta q", "meaning": "全变分，含形状与时间平移的总差", "unit": "m" },
+  { "sym": "\\dot q", "read": "q 点", "meaning": "原路径的速度", "unit": "m/s" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\Delta q=q(t-\\epsilon)-q(t)", "basis": "定义", "note": "全变分的定义：固定时刻 t，新旧两条路径的值相减。" },
+  { "no": "S2", "tex": "q(t-\\epsilon)=q(t)-\\epsilon\\dot q(t)+\\frac{\\epsilon^2}{2}\\ddot q(t)+\\cdots", "basis": "微积分基本定理", "note": "把 q 在 t 处作泰勒展开，自变量偏移是 −ε，一阶项系数为 −ε。" },
+  { "no": "S3", "tex": "\\Delta q=-\\epsilon\\dot q(t)+O(\\epsilon^2)", "basis": "代数变形", "note": "两式相减，q(t) 抵消；保留一阶项得到 −εq̇，二阶项归入 O(ε²)。" }
+],
+"result": "\\Delta q=q'(t)-q(t)=q(t-\\epsilon)-q(t)\\approx-\\epsilon\\dot q(t)",
+"dimension": {
+  "check": "两边都是长度",
+  "expr": "m == m",
+  "note": "ε 是 s，q̇ 是 m/s，乘积为 m，与 Δq 同量纲。"
+},
+"reading": "Δq 与 δq 的关键差别在端点：δq 在两端为零，而 Δq(t₁)=−εq̇(t₁) 一般不为零。把 Δq 当 δq 用，边界项就被错误地扔掉了。",
+"pitfalls": [
+  { "wrong": "把 Δq 写成 +εq̇。", "why": "新路径取的是更早时刻的值，q(t−ε) 比 q(t) 小（q̇>0 时），符号应为负。" },
+  { "wrong": "把 Δq 当成 δq，认为它在端点为零。", "why": "Δq 含时间平移，端点值随 q̇ 改变；是否为零要看 q̇ 在端点是否为零，通常不是。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "全变分的时间平移版本，按课页给出。" },
+"example": {
+  "scenario": "取 q(t)=sin(πt/2)，ε=0.020 s，在 t=0.5 s 处比较一阶近似与精确差",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在 t=0.5 s 这一点做瞬时比较。",
+  "inputs": { "t": 0.5, "eps": 0.02 },
+  "calc": [
+    { "no": "C1", "expr": "0.5*Math.PI*Math.cos(0.5*Math.PI*0.5)", "sig_figs": 3, "unit": "m/s", "note": "q̇=(π/2)cos(πt/2)" },
+    { "no": "C2", "expr": "-0.02*0.5*Math.PI*Math.cos(0.5*Math.PI*0.5)", "sig_figs": 3, "unit": "m", "note": "一阶近似 −εq̇" },
+    { "no": "C3", "expr": "Math.sin(0.5*Math.PI*(0.5-0.02))-Math.sin(0.5*Math.PI*0.5)", "sig_figs": 3, "unit": "m", "note": "精确差 q(t−ε)−q(t)" }
+  ],
+  "sig_figs": 3,
+  "reading": "q̇≈1.11 m/s，一阶近似给 −0.0222 m；精确差为 −0.0226 m，二阶项约 −3.5×10⁻⁴ m，符合 ½ε²q̈ 的估计。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-19",
+"title": "全变分 = 形状差 + 时间平移",
+"question": "既有形状改变又有时间平移时，固定时刻看到的差该怎么拆？",
+"given": ["新路径写成 q'(t)=q(t+δt)+δq形状(t)", "δq形状 只改形状、不动时间参数", "δt 是时间参数的平移量"],
+"unknown": ["全变分 Δq 的分解式"],
+"tex": "\\Delta q=\\delta q+\\dot q\\,\\delta t.",
+"symbols": [
+  { "sym": "\\Delta q", "read": "Delta q", "meaning": "全变分，固定时刻的总差", "unit": "m" },
+  { "sym": "\\delta q", "read": "delta q", "meaning": "同一时刻的形状差", "unit": "m" },
+  { "sym": "\\delta t", "read": "delta t", "meaning": "时间参数的平移量", "unit": "s" }
+],
+"steps": [
+  { "no": "S1", "tex": "q'(t)=q(t+\\delta t)+\\delta q_{\\text{形状}}(t)", "basis": "定义", "note": "把新路径拆成两部分：先把时间参数挪 δt，再在同一时刻加一个纯形状修正。" },
+  { "no": "S2", "tex": "q(t+\\delta t)-q(t)=\\dot q\\,\\delta t+O(\\delta t^2)", "basis": "微积分基本定理", "note": "对时间平移这一小段作一阶泰勒展开，系数就是原路径的速度。" },
+  { "no": "S3", "tex": "\\Delta q=\\left[\\dot q\\,\\delta t+O(\\delta t^2)\\right]+\\delta q_{\\text{形状}}", "basis": "代数变形", "note": "把 S2 代回 S1 再减去 q(t)，得到两个来源相加。" },
+  { "no": "S4", "tex": "\\Delta q=\\delta q+\\dot q\\,\\delta t", "basis": "代数变形", "note": "令 δq 表示形状差，保留一阶项，得到全变分的分解式。" }
+],
+"result": "\\Delta q=\\delta q+\\dot q\\,\\delta t",
+"dimension": {
+  "check": "三项都是长度",
+  "expr": "m == m",
+  "note": "δq 与 Δq 是 m；q̇ 是 m/s，乘 δt 的 s 也是 m。"
+},
+"reading": "两项量纲相同、含义不同：一项说曲线形状变了多少，另一项说整条曲线搬家搬了多远。分开记，边界项才不会被误扔。",
+"pitfalls": [
+  { "wrong": "把 Δq 直接当成 δq 塞进 δS 的公式。", "why": "δ 的规则依赖端点为 0；Δ 在端点一般不为零，代进去会丢掉端点项。" },
+  { "wrong": "把 δt 当成时间坐标的变化去积进 dq。", "why": "δt 是变分参数的方向，不是沿真实路径流逝的时间；它不进入 dq=q̇dt。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "全变分分解是标准结果。" },
+"example": {
+  "scenario": "取 δq=0.030 m、q̇=1.111 m/s、δt=−0.020 s，拆出两项并求和",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在给定瞬时值上做分解。",
+  "inputs": { "dq": 0.03, "qdot": 1.111, "dt": -0.02 },
+  "calc": [
+    { "no": "C1", "expr": "1.111*(-0.020)", "sig_figs": 3, "unit": "m", "note": "时间平移项 q̇δt" },
+    { "no": "C2", "expr": "0.030+1.111*(-0.020)", "sig_figs": 3, "unit": "m", "note": "Δq=δq+q̇δt" },
+    { "no": "C3", "expr": "0.030+1.111*(-0.020)-0.030", "sig_figs": 2, "unit": "m", "note": "总差减去形状差，得到平移项" }
+  ],
+  "sig_figs": 3,
+  "reading": "形状项 0.030 m，平移项 −0.0222 m，总差 0.00778 m。两项方向相反，合计只有形状项的约四分之一。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-20",
+"title": "弧长泛函：把长度写成积分",
+"question": "一条曲线 y(x) 的总长度，怎样写成对 x 的积分？",
+"given": ["曲线写成单值函数 y=y(x)", "区间 [x₀,x₁]", "每小段用勾股定理求长"],
+"unknown": ["弧长泛函 S[y]"],
+"tex": "S[y]=\\int_{x_0}^{x_1}\\sqrt{1+y'^2}\\,\\mathrm dx.",
+"symbols": [
+  { "sym": "y'", "read": "y 撇", "meaning": "dy/dx，曲线斜率", "unit": "1" },
+  { "sym": "\\sqrt{1+y'^2}", "read": "根号一加 y 撇方", "meaning": "每单位横坐标对应的弧长", "unit": "1" },
+  { "sym": "S[y]", "read": "S 方括号 y", "meaning": "曲线的弧长", "unit": "m" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\mathrm ds=\\sqrt{\\mathrm dx^2+\\mathrm dy^2}", "basis": "定义", "note": "把一小段弧看成直角三角形的斜边，两条直角边是 dx 与 dy。" },
+  { "no": "S2", "tex": "\\mathrm ds=\\sqrt{1+\\left(\\frac{\\mathrm dy}{\\mathrm dx}\\right)^2}\\,\\mathrm dx=\\sqrt{1+y'^2}\\,\\mathrm dx", "basis": "代数变形", "note": "从根号里提出 dx，dy/dx 就是斜率 y'。" },
+  { "no": "S3", "tex": "S[y]=\\int_{x_0}^{x_1}\\sqrt{1+y'^2}\\,\\mathrm dx", "basis": "定义", "note": "把所有小段累加，取极限就是定积分。" },
+  { "no": "S4", "tex": "[S]=[\\mathrm dx]=\\mathrm m", "basis": "量纲检查", "note": "被积函数 y' 无量纲，根号无量纲，只有 dx 带长度单位。" }
+],
+"result": "S[y]=\\int_{x_0}^{x_1}\\sqrt{1+y'^2}\\,\\mathrm dx",
+"dimension": {
+  "check": "被积函数无量纲，积分给长度",
+  "expr": "m == m",
+  "note": "1+y'² 是纯数，开方仍是纯数；乘 dx 的 m 得到 m。"
+},
+"reading": "这里 x 扮演“时间”的角色，y 是“坐标”，被积函数 √(1+y'²) 就是拉格朗日量。它不显含 y，这个特点让方程一积分就出来。",
+"pitfalls": [
+  { "wrong": "写成 √(1+y²) 或 √(1+y'′²)。", "why": "弧长增量由斜率 y' 决定，不是由函数值 y 决定；写成 y 会让量纲多出一个 m。" },
+  { "wrong": "把 S 的单位当成 m²。", "why": "根号无量纲，只乘一个 dx，所以是一次方；若写成 ∬ 才是面积。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "弧长公式是标准微积分结果。" },
+"example": {
+  "scenario": "取曲线 y=x²/2（y'=x），在 [0,1] 上求弧长，并核对被积函数在 x=0、0.5、1 的值",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只对固定区间做定积分。",
+  "inputs": { "a": 0.0, "b": 1.0 },
+  "calc": [
+    { "no": "C1", "expr": "Math.sqrt(1+0.5**2)", "sig_figs": 3, "unit": "1", "note": "x=0.5 处 √(1+y'²)=√1.25" },
+    { "no": "C2", "expr": "Math.sqrt(1+1**2)", "sig_figs": 3, "unit": "1", "note": "x=1 处 √2" },
+    { "no": "C3", "expr": "0.5*(1*Math.sqrt(2)+Math.log(1+Math.sqrt(2)))", "sig_figs": 4, "unit": "m", "note": "∫₀¹√(1+x²)dx=½[x√(1+x²)+arsinh x]" }
+  ],
+  "sig_figs": 3,
+  "reading": "被积函数从 1 涨到 1.414；总弧长 1.148 m，比两端点之间的直线距离 1.118 m 长，弯曲使路程增加。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-21",
+"title": "对 y' 求偏导：根号怎么求导",
+"question": "被积函数 √(1+y'²) 对 y' 的偏导是多少？",
+"given": ["L=√(1+y'²)", "y' 是 L 的第二个自变量", "链式法则可用"],
+"unknown": ["∂L/∂y'"],
+"tex": "\\frac{\\partial L}{\\partial y'}=\\frac{y'}{\\sqrt{1+y'^2}}.",
+"symbols": [
+  { "sym": "L", "read": "L", "meaning": "被积函数 √(1+y'²)", "unit": "1" },
+  { "sym": "y'", "read": "y 撇", "meaning": "斜率，L 的自变量", "unit": "1" }
+],
+"steps": [
+  { "no": "S1", "tex": "L=(1+y'^2)^{1/2}", "basis": "定义", "note": "把根号写成 ½ 次幂，方便套链式法则。" },
+  { "no": "S2", "tex": "\\frac{\\partial L}{\\partial y'}=\\frac12(1+y'^2)^{-1/2}\\cdot2y'", "basis": "微积分基本定理", "note": "外层是 u^{1/2} 求导给 ½u^{−1/2}，内层 1+y'² 对 y' 求导给 2y'。" },
+  { "no": "S3", "tex": "\\frac{2y'}{2\\sqrt{1+y'^2}}=\\frac{y'}{\\sqrt{1+y'^2}}", "basis": "代数变形", "note": "½ 与 2 约掉，负指数写成根号在分母。" }
+],
+"result": "\\frac{\\partial L}{\\partial y'}=\\frac{y'}{\\sqrt{1+y'^2}}",
+"dimension": {
+  "check": "两边都是纯数",
+  "expr": "1 == 1",
+  "note": "y' 与根号都无量纲，比值无量纲；它相当于“斜率的函数”。"
+},
+"reading": "这个偏导只依赖斜率，不依赖坐标 y。它是欧拉–拉格朗日方程里出现的那一项，后面要证明它沿曲线为常数。",
+"pitfalls": [
+  { "wrong": "写成 ∂L/∂y'=1/(2√(1+y'²))。", "why": "漏掉内层导数 2y'；用 y'=0 一试，正确结果应为 0，这个错式给 ½。" },
+  { "wrong": "把 y' 当成常数不与 y 区分。", "why": "在拉格朗日量里 y 与 y' 是两个独立自变量，求偏导时另一个当常数。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "根号求导是标准计算。" },
+"example": {
+  "scenario": "分别取 y'=0、0.5、2，算 ∂L/∂y'",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只对三个固定斜率求值。",
+  "inputs": { "s1": 0.0, "s2": 0.5, "s3": 2.0 },
+  "calc": [
+    { "no": "C1", "expr": "0.5/Math.sqrt(1+0.5**2)", "sig_figs": 3, "unit": "1", "note": "y'=0.5" },
+    { "no": "C2", "expr": "2.0/Math.sqrt(1+2.0**2)", "sig_figs": 3, "unit": "1", "note": "y'=2" },
+    { "no": "C3", "expr": "2.0/Math.sqrt(1+2.0**2)-0.5/Math.sqrt(1+0.5**2)", "sig_figs": 3, "unit": "1", "note": "两者之差" }
+  ],
+  "sig_figs": 3,
+  "reading": "斜率 0.5 时偏导 0.447，斜率 2 时 0.894；斜率越大该值越接近 1，但永远达不到 1。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-22",
+"title": "欧拉–拉格朗日方程：括号里的量守恒",
+"question": "把 L 与它的偏导代进欧拉–拉格朗日方程，会得到什么？",
+"given": ["L=√(1+y'²) 不显含 y", "欧拉–拉格朗日方程 ∂L/∂y−d/dx(∂L/∂y')=0", "∂L/∂y'=y'/√(1+y'²)"],
+"unknown": ["y 满足的微分方程"],
+"tex": "\\frac{\\mathrm d}{\\mathrm dx}\\left(\\frac{y'}{\\sqrt{1+y'^2}}\\right)=0.",
+"symbols": [
+  { "sym": "\\frac{\\mathrm d}{\\mathrm dx}", "read": "d dx", "meaning": "对横坐标求全导", "unit": "1/m" },
+  { "sym": "\\frac{y'}{\\sqrt{1+y'^2}}", "read": "y 撇除根号", "meaning": "∂L/∂y'，被守恒的量", "unit": "1" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\frac{\\partial L}{\\partial y}-\\frac{\\mathrm d}{\\mathrm dx}\\left(\\frac{\\partial L}{\\partial y'}\\right)=0", "basis": "物理定律（最小作用量原理）", "note": "驻值条件给出一条方程，形式与质点情形相同，只是把 t 换成了 x。" },
+  { "no": "S2", "tex": "\\frac{\\partial L}{\\partial y}=0", "basis": "定义", "note": "L=√(1+y'²) 里没有 y 本身，对 y 求偏导为零。" },
+  { "no": "S3", "tex": "\\frac{\\mathrm d}{\\mathrm dx}\\left(\\frac{\\partial L}{\\partial y'}\\right)=0", "basis": "代数变形", "note": "把 S2 代入 S1，方程只剩全导数一项。" },
+  { "no": "S4", "tex": "\\frac{\\mathrm d}{\\mathrm dx}\\left(\\frac{y'}{\\sqrt{1+y'^2}}\\right)=0", "basis": "代数变形", "note": "把 ∂L/∂y' 的具体表达式代进去，得到括号内为常数的结论。" }
+],
+"result": "\\frac{\\mathrm d}{\\mathrm dx}\\left(\\frac{y'}{\\sqrt{1+y'^2}}\\right)=0",
+"dimension": {
+  "check": "全导数量纲是 1/长度",
+  "expr": "1/m == 1/m",
+  "note": "括号内无量纲，对 x 求导得 1/m；等式右边 0 与它同量纲。"
+},
+"reading": "因为 L 不显含 y，方程自动退化成一个守恒律：括号里的量沿曲线不变。这是“循环坐标对应守恒量”的最简单例子。",
+"pitfalls": [
+  { "wrong": "把 ∂L/∂y 也算进去，得到非零项。", "why": "L 里只有 y'，没有 y；误加一项会让方程变成二阶非线性方程，直线就不再是解。" },
+  { "wrong": "把 d/dx 当作偏导 ∂/∂x。", "why": "这里是对 x 的全导数，括号里通过 y'(x) 依赖 x；用偏导会漏掉链式项。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "欧拉–拉格朗日方程用于弧长泛函是标准结果。" },
+"example": {
+  "scenario": "直线 y=x 的 y'/√(1+y'²)=1/√2 应为常数；抛物线 y=x²/2 的同一量随 x 变化，不是解",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在两个固定 x 处取值比较。",
+  "inputs": { "x1": 0.0, "x2": 1.0 },
+  "calc": [
+    { "no": "C1", "expr": "1/Math.sqrt(1+1**2)", "sig_figs": 3, "unit": "1", "note": "直线在任意 x 处的值" },
+    { "no": "C2", "expr": "0.0/Math.sqrt(1+0.0**2)", "sig_figs": 1, "unit": "1", "note": "抛物线在 x=0 处的值（y'=0）" },
+    { "no": "C3", "expr": "1.0/Math.sqrt(1+1.0**2)", "sig_figs": 3, "unit": "1", "note": "抛物线在 x=1 处的值（y'=1）" }
+  ],
+  "sig_figs": 3,
+  "reading": "直线的量恒为 0.707；抛物线从 0 变到 0.707，全导数不为零，所以抛物线不满足方程。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-23",
+"title": "解出斜率：y' 只能是常数",
+"question": "括号里等于常数 C，怎样解出 y' 本身？",
+"given": ["y'/√(1+y'²)=C", "C 是常数，|C|<1", "取斜率为正的那一支"],
+"unknown": ["y' 关于 C 的表达式"],
+"tex": "\\frac{y'}{\\sqrt{1+y'^2}}=C\\quad\\Longrightarrow\\quad y'=\\frac{C}{\\sqrt{1-C^2}}.",
+"symbols": [
+  { "sym": "C", "read": "C", "meaning": "由端点决定的常数", "unit": "1" },
+  { "sym": "y'", "read": "y 撇", "meaning": "曲线斜率", "unit": "1" }
+],
+"steps": [
+  { "no": "S1", "tex": "\\frac{y'^2}{1+y'^2}=C^2", "basis": "代数变形", "note": "两边平方，去掉根号与分母中的根式。" },
+  { "no": "S2", "tex": "y'^2(1-C^2)=C^2", "basis": "代数变形", "note": "两边乘 1+y'²，把含 y'² 的项并到一边。" },
+  { "no": "S3", "tex": "y'=\\pm\\frac{C}{\\sqrt{1-C^2}}", "basis": "代数变形", "note": "开方得到两个符号；斜率连续变化时不能中途换支，取定其中一支。" },
+  { "no": "S4", "tex": "y'=\\frac{C}{\\sqrt{1-C^2}}=\\text{常数}", "basis": "题设条件", "note": "C 由两端点决定，是常数；所以 y' 是常数，曲线是直线。" }
+],
+"result": "\\frac{y'}{\\sqrt{1+y'^2}}=C\\quad\\Longrightarrow\\quad y'=\\frac{C}{\\sqrt{1-C^2}}",
+"dimension": {
+  "check": "两边都是纯数",
+  "expr": "1 == 1",
+  "note": "C 与 √(1−C²) 都无量纲，比值 y' 也是纯数。"
+},
+"reading": "解出常数斜率，就等于证明了曲线是直线。两端点一旦定下，直线唯一，C 也随之定下；|C| 必须小于 1，否则根号无意义。",
+"pitfalls": [
+  { "wrong": "漏写 |C|<1 的条件。", "why": "y'/√(1+y'²) 的绝对值永远小于 1；C 超出这个范围说明假设有误，根号会变成虚数。" },
+  { "wrong": "在区间中途从正支换到负支。", "why": "y' 连续时不能跳支；换支意味着斜率跳变，曲线出现折角，不再是光滑极值曲线。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "由守恒量解出常数斜率，是标准代数步骤。" },
+"example": {
+  "scenario": "取 C=0.6 与 C=1/√2，分别算 y'",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只对两个常数值求斜率。",
+  "inputs": { "C1": 0.6 },
+  "calc": [
+    { "no": "C1", "expr": "0.6/Math.sqrt(1-0.6**2)", "sig_figs": 3, "unit": "1", "note": "C=0.6 时 y'=0.6/0.8" },
+    { "no": "C2", "expr": "(1/Math.sqrt(2))/Math.sqrt(1-0.5)", "sig_figs": 3, "unit": "1", "note": "C=1/√2 时 y'=1" },
+    { "no": "C3", "expr": "(1/Math.sqrt(2))/Math.sqrt(1-0.5)-0.6/Math.sqrt(1-0.6**2)", "sig_figs": 3, "unit": "1", "note": "两者之差" }
+  ],
+  "sig_figs": 3,
+  "reading": "C=0.6 给斜率 0.75；C=1/√2 给斜率 1，正是从 (0,0) 到 (1,1) 的直线。末端点决定了取哪个 C。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-24",
+"title": "直线的弧长：√2 米",
+"question": "从 (0,0) 到 (1,1) 的直线，长度是多少？",
+"given": ["直线 y=x，斜率 y'=1", "区间 [0,1]", "弧长泛函 S=∫√(1+y'²)dx"],
+"unknown": ["直线的弧长"],
+"tex": "S_{\\text{直}}=\\int_0^1\\sqrt2\\,\\mathrm dx=\\sqrt2=1.41421\\ \\mathrm{m}.",
+"symbols": [
+  { "sym": "S_{\\text{直}}", "read": "S 直", "meaning": "直线的弧长", "unit": "m" },
+  { "sym": "\\sqrt2", "read": "根号二", "meaning": "斜率 1 时的被积函数值", "unit": "1" }
+],
+"steps": [
+  { "no": "S1", "tex": "y=x\\ \\Longrightarrow\\ y'=1", "basis": "定义", "note": "直线斜率处处为 1，与 x 无关。" },
+  { "no": "S2", "tex": "\\sqrt{1+y'^2}=\\sqrt{1+1}=\\sqrt2", "basis": "代数变形", "note": "被积函数退化成常数 √2，不再随 x 变。" },
+  { "no": "S3", "tex": "S_{\\text{直}}=\\int_0^1\\sqrt2\\,\\mathrm dx=\\sqrt2\\,(1-0)", "basis": "微积分基本定理", "note": "常数提到积分号外，区间长度是 1。" },
+  { "no": "S4", "tex": "S_{\\text{直}}=\\sqrt2=1.41421\\ \\mathrm{m}", "basis": "数值代入", "note": "√2 取到五位小数。" }
+],
+"result": "S_{\\text{直}}=\\int_0^1\\sqrt2\\,\\mathrm dx=\\sqrt2=1.41421\\ \\mathrm{m}",
+"dimension": {
+  "check": "被积函数无量纲，结果带长度",
+  "expr": "m == m",
+  "note": "√2 是纯数，乘 dx 的 m 后积分给 m。"
+},
+"reading": "直线长度等于横纵坐标差构成的正方形对角线：√(1²+1²)=√2。这个数与勾股定理一致，是最容易核对的基准值。",
+"pitfalls": [
+  { "wrong": "把长度写成 1 m。", "why": "1 m 是横向跨度；曲线是斜的，实际路程按对角线算，比 1 m 长。" },
+  { "wrong": "把 √2 当成被积函数的平方。", "why": "√(1+y'²) 已经是长度元系数，再平方就变成面积量纲。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "直线弧长是勾股定理的直接结果。" },
+"example": {
+  "scenario": "比较 (0,0) 到 (1,1) 的直线与一条横向跨度 2 m、同样斜率 1 的直线长度",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只对固定区间积分。",
+  "inputs": { "L": 1.0 },
+  "calc": [
+    { "no": "C1", "expr": "Math.sqrt(1+1**2)", "sig_figs": 3, "unit": "1", "note": "被积函数 √2" },
+    { "no": "C2", "expr": "Math.sqrt(1+1**2)*1.0", "sig_figs": 6, "unit": "m", "note": "乘区间长度 1.0 m" },
+    { "no": "C3", "expr": "Math.sqrt(1+1**2)*2.0", "sig_figs": 6, "unit": "m", "note": "横向跨度加倍后的长度" }
+  ],
+  "sig_figs": 6,
+  "reading": "√2=1.41421 m；跨度加倍则为 2.82843 m。长度与横向跨度成正比，因为斜率不变。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-25",
+"title": "抛物线的弧长：一个标准原函数",
+"question": "把 y=x² 代入弧长公式，积分怎样算出来？",
+"given": ["抛物线 y=x²，斜率 y'=2x", "区间 [0,1]", "标准原函数 ∫√(1+u²)du"],
+"unknown": ["抛物线弧长的解析式"],
+"tex": "S_{\\text{抛}}=\\int_0^1\\sqrt{1+4x^2}\\,\\mathrm dx =\\frac14\\left[2x\\sqrt{1+4x^2}+\\operatorname{arsinh}(2x)\\right]_0^1.",
+"symbols": [
+  { "sym": "\\operatorname{arsinh}", "read": "ar shin", "meaning": "反双曲正弦，arsinh u=ln(u+√(1+u²))", "unit": "1" },
+  { "sym": "u", "read": "u", "meaning": "换元变量 u=2x", "unit": "1" }
+],
+"steps": [
+  { "no": "S1", "tex": "y=x^2\\ \\Longrightarrow\\ y'=2x,\\qquad \\sqrt{1+y'^2}=\\sqrt{1+4x^2}", "basis": "定义", "note": "先算斜率，再代入弧长被积函数。" },
+  { "no": "S2", "tex": "\\int\\sqrt{1+u^2}\\,\\mathrm du=\\frac12\\left[u\\sqrt{1+u^2}+\\operatorname{arsinh}u\\right]", "basis": "微积分基本定理", "note": "这是 √(1+u²) 的标准原函数，可以求导验证。" },
+  { "no": "S3", "tex": "u=2x,\\ \\mathrm du=2\\,\\mathrm dx\\ \\Longrightarrow\\ \\int\\sqrt{1+4x^2}\\,\\mathrm dx=\\frac12\\cdot\\frac12\\left[2x\\sqrt{1+4x^2}+\\operatorname{arsinh}(2x)\\right]", "basis": "代数变形", "note": "换元后多出一个 ½ 的因子（du=2dx），与标准原函数前的 ½ 相乘得 ¼。" },
+  { "no": "S4", "tex": "S_{\\text{抛}}=\\frac14\\left[2x\\sqrt{1+4x^2}+\\operatorname{arsinh}(2x)\\right]_0^1", "basis": "微积分基本定理", "note": "把上下限 0 与 1 写到方括号外，准备代入。" }
+],
+"result": "S_{\\text{抛}}=\\int_0^1\\sqrt{1+4x^2}\\,\\mathrm dx =\\frac14\\left[2x\\sqrt{1+4x^2}+\\operatorname{arsinh}(2x)\\right]_0^1",
+"dimension": {
+  "check": "原函数带长度",
+  "expr": "m == m",
+  "note": "arsinh 无量纲，2x√(1+4x²) 中 x 是 m，整体为 m；乘 ¼ 仍是 m。"
+},
+"reading": "换元是这一步的关键：被积函数里出现 2x 而不是 u，必须把 dx 也换掉，多出的因子 ½ 不能丢。原函数两项量纲都是长度，可以相加。",
+"pitfalls": [
+  { "wrong": "把 arsinh(2x) 写成 arcsin(2x)。", "why": "√(1+u²) 的原函数用反双曲正弦；反三角 arcsin 来自 √(1−u²)，两者只差一个符号却完全不同。" },
+  { "wrong": "换元后漏掉 du=2dx 的因子 2。", "why": "漏掉会让结果差一倍；把 x=1 代入与数值积分对比立刻能发现。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "抛物线弧长是标准积分，按课页给出。" },
+"example": {
+  "scenario": "在 x=1 处代入原函数，先算两项再合并",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只在固定端点代入求值。",
+  "inputs": { "x": 1.0 },
+  "calc": [
+    { "no": "C1", "expr": "2*1.0*Math.sqrt(1+4*1.0**2)", "sig_figs": 6, "unit": "m", "note": "第一项 2x√(1+4x²)=2√5" },
+    { "no": "C2", "expr": "Math.log(2+Math.sqrt(5))", "sig_figs": 6, "unit": "1", "note": "第二项 arsinh2" },
+    { "no": "C3", "expr": "(2*1.0*Math.sqrt(1+4*1.0**2)+Math.log(2+Math.sqrt(5)))/4", "sig_figs": 6, "unit": "m", "note": "两项相加后除以 4" }
+  ],
+  "sig_figs": 6,
+  "reading": "第一项 4.47214 m，第二项 1.44364，相加 5.91578，除以 4 得 1.47894 m。下限 x=0 时两项都为零。"
+}
+},
+{
+"lesson": "L2-06",
+"eq_id": "eq-3-2-6-26",
+"title": "算例 3.6 收尾：抛物线比直线长多少",
+"question": "抛物线弧长 1.47894 m 比直线的 1.41421 m 长多少？",
+"given": ["S直=√2=1.41421 m", "S抛=¼[2√5+arsinh2]", "同一起点与终点"],
+"unknown": ["抛物线弧长的数值与超出量"],
+"tex": "S_{\\text{抛}}=1.47894\\ \\mathrm{m}.",
+"symbols": [
+  { "sym": "S_{\\text{抛}}", "read": "S 抛", "meaning": "抛物线 y=x² 的弧长", "unit": "m" },
+  { "sym": "\\Delta S", "read": "Delta S", "meaning": "比直线多出的长度", "unit": "m" }
+],
+"steps": [
+  { "no": "S1", "tex": "2\\sqrt5=2\\times2.23607=4.47214", "basis": "数值代入", "note": "先把第一项在 x=1 处的值算出来。" },
+  { "no": "S2", "tex": "\\operatorname{arsinh}2=\\ln(2+\\sqrt5)=1.44364", "basis": "数值代入", "note": "第二项用反双曲正弦的对数表达式。" },
+  { "no": "S3", "tex": "S_{\\text{抛}}=\\frac{4.47214+1.44364}{4}=\\frac{5.91578}{4}=1.47894\\ \\mathrm{m}", "basis": "数值代入", "note": "两项相加后除以 4。" },
+  { "no": "S4", "tex": "\\Delta S=1.47894-1.41421=0.06473\\ \\mathrm{m}", "basis": "代数变形", "note": "与直线长度作差，得到超出的部分。" }
+],
+"result": "S_{\\text{抛}}=1.47894\\ \\mathrm{m}",
+"dimension": {
+  "check": "两边都是长度",
+  "expr": "m == m",
+  "note": "原函数两项都是 m，除以纯数 4 后仍为 m。"
+},
+"reading": "抛物线在区间内始终位于直线下方（x²≤x），先向下弯再回到终点，路程自然更长。长出 0.0647 m，约占直线长度的 4.6%。",
+"pitfalls": [
+  { "wrong": "说抛物线长度小于直线，因为它“在下面”。", "why": "弧长只看路径长度，不看围出的面积；弯曲路径总比端点直线长。" },
+  { "wrong": "把 5.91578 直接当成弧长。", "why": "原函数外面还有因子 ¼，忘了除会让结果大四倍。" }
+],
+"source": { "type": "self", "ref": "自编", "note": "课页算例 3.6 的数值收尾。" },
+"example": {
+  "scenario": "把两条曲线的长度与超出的比例一起算出来",
+  "source_type": "self",
+  "source_ref": "自编",
+  "time_anchor": null,
+  "time_note": "本算例不含时间变量，只比较两个固定长度值。",
+  "inputs": { "a": 0.0, "b": 1.0 },
+  "calc": [
+    { "no": "C1", "expr": "Math.sqrt(2)", "sig_figs": 6, "unit": "m", "note": "直线长度" },
+    { "no": "C2", "expr": "(2*Math.sqrt(5)+Math.log(2+Math.sqrt(5)))/4-Math.sqrt(2)", "sig_figs": 3, "unit": "m", "note": "超出的长度" },
+    { "no": "C3", "expr": "(2*Math.sqrt(5)+Math.log(2+Math.sqrt(5)))/4", "sig_figs": 6, "unit": "m", "note": "抛物线弧长" }
+  ],
+  "sig_figs": 6,
+  "reading": "直线 1.41421 m，抛物线 1.47894 m，长出 0.0647 m。把弯曲参数从 0 调大，长度单调上升，最小值落在直线处。"
+}
+}
+]

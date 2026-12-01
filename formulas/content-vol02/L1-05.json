@@ -1,0 +1,609 @@
+[
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-01",
+    "title": "二阶导数：对导数再做一次差商",
+    "question": "位置 s=t² 的一阶导是 2t，速度自己还在变，怎样量它变化的快慢？",
+    "given": ["f 在 a 附近可导", "f' 也在 a 附近有定义", "h≠0"],
+    "unknown": ["f''(a) 的定义", "f'' 存在比 f' 存在多要求什么"],
+    "tex": "f''(x)=\\lim_{h\\to0}\\frac{f'(x+h)-f'(x)}{h}",
+    "symbols": [
+      { "sym": "f''(x)", "read": "f 两撇 x", "meaning": "导数的导数，二阶导数", "unit": "f 的单位除以 x 单位的平方" },
+      { "sym": "f'(x+h)", "read": "f 撇在 x 加 h 处", "meaning": "邻近点的导数值", "unit": "f 的单位除以 x 的单位" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "f'\\ \\text{是一个新函数}", "basis": "定义（导函数）", "note": "把每个点的导数值收集起来，得到一个新函数 f'。它和 f 一样，可以问「它变化得多快」。" },
+      { "no": "S2", "tex": "\\frac{f'(x+h)-f'(x)}{h}", "basis": "定义（对 f' 写差商）", "note": "把求导的动作原样重做一遍：取邻近点的导数值相减，除以 h。h≠0 时这是普通除法。" },
+      { "no": "S3", "tex": "f''(x)=\\lim_{h\\to0}\\frac{f'(x+h)-f'(x)}{h}", "basis": "定义（二阶导数）", "note": "让 h 趋向 0，得到 f' 的导数。整个动作与一阶导完全同构，只是被求导的对象换成了 f'。" },
+      { "no": "S4", "tex": "f''\\ \\text{存在}\\ \\Longrightarrow\\ f'\\ \\text{在} \\ x\\ \\text{处可导}", "basis": "定义", "note": "门槛高了一级：f 可导推不出 f' 可导。x|x| 的导数是 2|x|，在 0 处左右导数不等，二阶导数就不存在。" }
+    ],
+    "result": "f''(x)=\\lim_{h\\to0}\\frac{f'(x+h)-f'(x)}{h}",
+    "dimension": {
+      "check": "[\\mathrm{m}]/[\\mathrm{s}^{2}]=\\mathrm{m/s^{2}}",
+      "expr": "m/s^2 == m/s^2",
+      "note": "以位移对时间为例：速度的增量以 m/s 计，除以以秒计的时间，得 m/s²，正是加速度单位。"
+    },
+    "reading": "物理读法最直接：位置求导得速度，速度再求导得加速度。几何读法要绕一步：二阶导描述的是切线斜率的走向，不是曲线的高度。",
+    "pitfalls": [
+      { "wrong": "把 f''(x) 读成 f(x) 的平方。", "why": "两撇表示求导两次，与乘方是两回事；f(x)=x² 时 f''=2，而 [f(x)]²=x⁴。" },
+      { "wrong": "认为 f 处处可导，f'' 就自动存在。", "why": "每多求一次导，就多一道「上一阶导数可导」的门槛；x|x| 就是一阶可导、二阶不可导的例子。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是二阶导数的定义，不是竞赛原题。" },
+    "example": {
+      "scenario": "对 s=t²，以 1991-07-03 15:23 为计时零点，比较 t=1 s 与 t=2 s 的速度",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": "1991-07-03T15:23:07+08:00",
+      "time_note": "以 1991-07-03 15:23 为计时零点（刻意选定），比较 t=1 s 与 t=2 s 两个时刻的速度；差值只依赖时间差，与零点日期无关。",
+      "inputs": { "t1": 1, "t2": 2 },
+      "calc": [
+        { "no": "C1", "expr": "2*1", "sig_figs": 1, "unit": "m/s", "note": "t=1 s 的速度" },
+        { "no": "C2", "expr": "2*2", "sig_figs": 1, "unit": "m/s", "note": "t=2 s 的速度" },
+        { "no": "C3", "expr": "(2*2-2*1)/(2-1)", "sig_figs": 1, "unit": "m/s^2", "note": "速度差除以时间差" }
+      ],
+      "sig_figs": 2,
+      "reading": "速度从 2 m/s 涨到 4 m/s，1 s 内涨了 2 m/s，加速度 2 m/s²；这个 2 与 s=t² 的二阶导数值一致。"
+    }
+  },
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-02",
+    "title": "和差化积：把正弦之差变成乘积",
+    "question": "sin(x+h)−sin x 为什么能写成一个余弦乘一个正弦？",
+    "given": ["和差化积公式", "角度 x 与 h", "h 是待趋向 0 的增量"],
+    "unknown": ["正弦之差的乘积形式", "取极限时要用到的因子"],
+    "tex": "\\sin(x+h)-\\sin x=2\\cos\\left(x+\\frac h2\\right)\\sin\\frac h2",
+    "symbols": [
+      { "sym": "x", "read": "艾克斯", "meaning": "求导的位置，以弧度计", "unit": "弧度（rad），无量纲" },
+      { "sym": "h", "read": "艾尺", "meaning": "角度的增量", "unit": "弧度（rad），无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\sin A-\\sin B=2\\cos\\frac{A+B}{2}\\sin\\frac{A-B}{2}", "basis": "三角恒等式（和差化积）", "note": "正弦之差可以化成「余弦乘正弦」。这个公式对任意 A、B 都成立，不需要任何小量假设。" },
+      { "no": "S2", "tex": "A=x+h,\\quad B=x", "basis": "题设条件", "note": "把两个角对应到公式里的 A 与 B：较大的角是 x+h，较小的角是 x。" },
+      { "no": "S3", "tex": "\\frac{A+B}{2}=x+\\frac h2,\\qquad \\frac{A-B}{2}=\\frac h2", "basis": "代数变形", "note": "两角和的一半出现 h/2，两角差的一半正好是 h/2。两个因子都只含 h 的一次式。" },
+      { "no": "S4", "tex": "\\sin(x+h)-\\sin x=2\\cos\\left(x+\\frac h2\\right)\\sin\\frac h2", "basis": "代数变形", "note": "把 S3 代回 S1。结构变了：原来是两个正弦相减，现在是一个与 x 有关的余弦乘一个只与 h 有关的正弦。" }
+    ],
+    "result": "\\sin(x+h)-\\sin x=2\\cos\\left(x+\\frac h2\\right)\\sin\\frac h2",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "x 与 h 以弧度计，正弦、余弦都取纯数值，两边无量纲。"
+    },
+    "reading": "这一步不是化简，而是「换形状」：把差换成积。积的形状才能让除以 h 之后拆成一个有限的余弦和一个标准极限。",
+    "pitfalls": [
+      { "wrong": "把公式记成 2sin((A+B)/2)cos((A−B)/2)。", "why": "那是余弦之差或正弦之和的形状；正弦之差对应的是余弦乘正弦，正弦与余弦的角色不能互换。" },
+      { "wrong": "认为和差化积只在小 h 时成立。", "why": "它是恒等式，对任意 A、B 都成立；小 h 只在后面取极限时才用到。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是正弦差的和差化积，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 x=0.9、h=0.001，核对两边相等",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随角度 x 与增量 h 变化。",
+      "inputs": { "x": 0.9, "h": 0.001 },
+      "calc": [
+        { "no": "C1", "expr": "Math.sin(0.901)-Math.sin(0.9)", "sig_figs": 4, "unit": "无量纲", "note": "左边的差" },
+        { "no": "C2", "expr": "2*Math.cos(0.9+0.0005)*Math.sin(0.0005)", "sig_figs": 4, "unit": "无量纲", "note": "右边的积" },
+        { "no": "C3", "expr": "Math.sin(0.901)-Math.sin(0.9)-2*Math.cos(0.9+0.0005)*Math.sin(0.0005)", "sig_figs": 1, "unit": "无量纲", "note": "两边的差" }
+      ],
+      "sig_figs": 4,
+      "reading": "左边与右边都约 6.216×10⁻⁴，差在 10⁻¹⁷ 量级，只是浮点舍入。"
+    }
+  },
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-03",
+    "title": "正弦的差商：配出 sin(h/2)/(h/2)",
+    "question": "把正弦之差除以 h 之后，怎样把第二个因子凑成 sin t/t 的标准形？",
+    "given": ["sin(x+h)−sin x=2cos(x+h/2)sin(h/2)", "h≠0", "sin t/t 在 t 趋向 0 时趋向 1"],
+    "unknown": ["差商的分解形式", "取极限后的结果"],
+    "tex": "\\frac{\\sin(x+h)-\\sin x}{h}=\\cos\\left(x+\\frac h2\\right)\\cdot\\frac{\\sin(h/2)}{h/2}",
+    "symbols": [
+      { "sym": "h", "read": "艾尺", "meaning": "角度的增量，趋向 0", "unit": "弧度（rad），无量纲" },
+      { "sym": "\\sin(h/2)/(h/2)", "read": "正弦 h 半 除以 h 半", "meaning": "标准极限的载体", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\sin(x+h)-\\sin x}{h}=\\frac{2\\cos\\left(x+\\frac h2\\right)\\sin\\frac h2}{h}", "basis": "题设条件", "note": "把和差化积的结果整体除以 h，分子是两个因子的乘积。" },
+      { "no": "S2", "tex": "\\frac{2\\sin\\frac h2}{h}=\\frac{\\sin(h/2)}{h/2}", "basis": "代数变形", "note": "把 2/h 拆成 1/(h/2)：分子分母同除以 2，比值不变。这一步是为了把第二个因子凑成标准形。" },
+      { "no": "S3", "tex": "\\frac{\\sin(x+h)-\\sin x}{h}=\\cos\\left(x+\\frac h2\\right)\\cdot\\frac{\\sin(h/2)}{h/2}", "basis": "代数变形", "note": "把 S2 代回 S1，差商变成两个因子的乘积：一个余弦，一个标准形。" },
+      { "no": "S4", "tex": "\\lim_{h\\to0}\\frac{\\sin(h/2)}{h/2}=1", "basis": "题设条件（夹逼结果）", "note": "令 t=h/2，t 也趋向 0；由余弦与 1 夹逼，这个比值趋向 1。它不依赖 x。" },
+      { "no": "S5", "tex": "(\\sin x)'=\\cos x", "basis": "定义（导数是差商的极限）", "note": "第一个因子因为余弦连续而趋向 cos x，第二个因子趋向 1，乘积是 cos x。这就是正弦的导数。" }
+    ],
+    "result": "\\frac{\\sin(x+h)-\\sin x}{h}=\\cos\\left(x+\\frac h2\\right)\\cdot\\frac{\\sin(h/2)}{h/2}\\ \\longrightarrow\\ \\cos x",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "x 与 h 以弧度计，比值 sin(h/2)/(h/2) 是纯数，乘余弦仍无量纲。"
+    },
+    "reading": "关键在于把 h 改造成 h/2。只要把分子里的 2 与分母的 h 配成同一个 h/2 的倍数，标准极限就能直接用。",
+    "pitfalls": [
+      { "wrong": "把 2sin(h/2)/h 直接写成 2sin(h/2)/h 就停手。", "why": "这样看不出标准形，取极限时容易误认为它趋向 2；应化成 sin(h/2)/(h/2)。" },
+      { "wrong": "把第一个因子 cos(x+h/2) 直接当常数 cos x。", "why": "它随 h 变，只是由于余弦连续才趋向 cos x；严格做法是先取极限再代。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是正弦导数的推导，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 x=0.9、h=0.001，比较差商与 cos 0.9",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随角度 x 与增量 h 变化。",
+      "inputs": { "x": 0.9, "h": 0.001 },
+      "calc": [
+        { "no": "C1", "expr": "(Math.sin(0.901)-Math.sin(0.9))/0.001", "sig_figs": 4, "unit": "无量纲", "note": "差商" },
+        { "no": "C2", "expr": "Math.cos(0.9)", "sig_figs": 5, "unit": "无量纲", "note": "导数值" },
+        { "no": "C3", "expr": "Math.cos(0.9+0.0005)*Math.sin(0.0005)/0.0005", "sig_figs": 4, "unit": "无量纲", "note": "用分解式复算" }
+      ],
+      "sig_figs": 5,
+      "reading": "差商 0.6216，cos0.9=0.62161；分解式给出同样的数，第二个因子已非常接近 1。"
+    }
+  },
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-04",
+    "title": "余弦的差商：多出来的那个负号",
+    "question": "对余弦做同样的推导，负号是从哪一步出现的？",
+    "given": ["余弦差化积公式", "h≠0", "同一个标准极限 sin(t)/t 趋向 1"],
+    "unknown": ["余弦差商的分解", "余弦的导数"],
+    "tex": "\\cos(x+h)-\\cos x=-2\\sin\\left(x+\\frac h2\\right)\\sin\\frac h2\\quad\\Longrightarrow\\quad(\\cos x)'=-\\sin x",
+    "symbols": [
+      { "sym": "x", "read": "艾克斯", "meaning": "求导的位置，以弧度计", "unit": "弧度（rad），无量纲" },
+      { "sym": "h", "read": "艾尺", "meaning": "角度的增量", "unit": "弧度（rad），无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\cos A-\\cos B=-2\\sin\\frac{A+B}{2}\\sin\\frac{A-B}{2}", "basis": "三角恒等式（和差化积）", "note": "余弦之差化成「负二倍正弦乘正弦」。负号是公式自带的，来自余弦在 0 附近是偶函数、先升后降。" },
+      { "no": "S2", "tex": "\\cos(x+h)-\\cos x=-2\\sin\\left(x+\\frac h2\\right)\\sin\\frac h2", "basis": "题设条件", "note": "把 A=x+h、B=x 代入，得到与正弦情形几乎一样的形状，只多一个负号。" },
+      { "no": "S3", "tex": "\\frac{\\cos(x+h)-\\cos x}{h}=-\\sin\\left(x+\\frac h2\\right)\\cdot\\frac{\\sin(h/2)}{h/2}", "basis": "代数变形", "note": "除以 h 并把 2/h 配成 1/(h/2)，与正弦情形同一套动作；负号整体留在前面。" },
+      { "no": "S4", "tex": "(\\cos x)'=-\\sin x", "basis": "定义（导数是差商的极限）", "note": "h 趋向 0 时，第一个因子趋向 sin x，第二个因子趋向 1，乘起来是 −sin x。" },
+      { "no": "S5", "tex": "x=\\frac{\\pi}{2}:\\ \\cos\\ \\text{下降最陡},\\ (\\cos)'=-1=-\\sin\\frac{\\pi}{2}", "basis": "数值代入", "note": "在 π/2 处余弦从正变负，下降最快，导数为 −1；正好等于 −sin(π/2)，符号与数值都对上。" }
+    ],
+    "result": "(\\cos x)'=-\\sin x",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "余弦与正弦都取纯数值，导数无量纲。"
+    },
+    "reading": "两条三角函数的导数只差一个符号和一个函数名。符号不是背出来的，用 x=π/2 代一次就能判断：余弦在那里下降，导数必须为负。",
+    "pitfalls": [
+      { "wrong": "把 (cos x)' 写成 sin x。", "why": "在 x=π/2 处余弦下降最快，导数应为 −1；写成 sin(π/2)=1 符号反了。" },
+      { "wrong": "用 x=0 这一点判断余弦导数的符号。", "why": "x=0 处 −sin0=0，看不出正负；要换一个导数不为零的点，比如 π/2。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是余弦导数的推导，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 x=π/2、h=0.001，核对差商接近 −1",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随角度 x 与增量 h 变化。",
+      "inputs": { "x": 1.5707963, "h": 0.001 },
+      "calc": [
+        { "no": "C1", "expr": "(Math.cos(Math.PI/2+0.001)-Math.cos(Math.PI/2))/0.001", "sig_figs": 5, "unit": "无量纲", "note": "差商" },
+        { "no": "C2", "expr": "-Math.sin(Math.PI/2)", "sig_figs": 1, "unit": "无量纲", "note": "导数值" },
+        { "no": "C3", "expr": "Math.cos(Math.PI/2)", "sig_figs": 1, "unit": "无量纲", "note": "该点的函数值" }
+      ],
+      "sig_figs": 5,
+      "reading": "差商 −0.9999998，导数 −1；余弦在 π/2 处高度为 0，正在最快地往下走。"
+    }
+  },
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-05",
+    "title": "指数函数的差商：提出一个与 x 无关的因子",
+    "question": "a^(x+h)−a^x 除以 h，为什么能写成 a^x 乘一个只跟底数有关的因子？",
+    "given": ["a>0，a≠1", "指数律 a^(x+h)=a^x·a^h", "h≠0"],
+    "unknown": ["差商的分解形式", "那个与 x 无关的因子是什么"],
+    "tex": "\\frac{a^{x+h}-a^{x}}{h}=a^{x}\\cdot\\frac{a^{h}-1}{h}",
+    "symbols": [
+      { "sym": "a", "read": "艾", "meaning": "指数函数的底数，取正数", "unit": "无量纲" },
+      { "sym": "h", "read": "艾尺", "meaning": "指数上的增量", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "a^{x+h}=a^{x}\\cdot a^{h}", "basis": "代数变形（指数律）", "note": "同底数相乘，指数相加。这一步把 x 与 h 分开，是整条推导的入口。" },
+      { "no": "S2", "tex": "a^{x+h}-a^{x}=a^{x}\\big(a^{h}-1\\big)", "basis": "代数变形（提取公因子）", "note": "两项都含 a^x，提出来之后括号里只剩 a^h−1，与 x 无关。" },
+      { "no": "S3", "tex": "\\frac{a^{x+h}-a^{x}}{h}=a^{x}\\cdot\\frac{a^{h}-1}{h}", "basis": "代数变形", "note": "除以 h 时，a^x 与 h 无关，可以放在分式外面；剩下的因子只跟底数 a 与增量 h 有关。" },
+      { "no": "S4", "tex": "L(a)=\\lim_{h\\to0}\\frac{a^{h}-1}{h}", "basis": "定义（把极限命名为 L(a)）", "note": "这个极限存在且只依赖 a。a=2、h=0.001 时它约 0.6934，接近 ln 2；a 取 2.71828 时同法得到的值已经非常接近 1。" }
+    ],
+    "result": "\\frac{a^{x+h}-a^{x}}{h}=a^{x}\\cdot\\frac{a^{h}-1}{h}",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "指数函数的自变量与函数值都必须是纯数；a^h−1 除以 h 无量纲。"
+    },
+    "reading": "这一步的价值是把「随 x 变的部分」与「只随底数变的部分」分开。求导的难点因此被压缩成一个数 L(a)，与 x 无关。",
+    "pitfalls": [
+      { "wrong": "把 a^(x+h) 写成 a^x+a^h。", "why": "指数运算是相乘不是相加；写成加号会让整个差商的结构崩掉。" },
+      { "wrong": "把 a^x 也一起除以 h。", "why": "a^x 与 h 无关，是常数因子，应当留在分式外面；跟着除会让结果少一个 a^x。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是指数函数求导的准备，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 a=2 与 a=e，在 h=0.001 下估算 L(a)",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随底数与增量 h 变化。",
+      "inputs": { "h": 0.001, "a": 2 },
+      "calc": [
+        { "no": "C1", "expr": "(2**0.001-1)/0.001", "sig_figs": 4, "unit": "无量纲", "note": "a=2 时的 L(a)" },
+        { "no": "C2", "expr": "Math.log(2)", "sig_figs": 4, "unit": "无量纲", "note": "作对照的 ln 2" },
+        { "no": "C3", "expr": "(Math.E**0.001-1)/0.001", "sig_figs": 4, "unit": "无量纲", "note": "a=e 时的 L(a)" }
+      ],
+      "sig_figs": 4,
+      "reading": "a=2 给 0.6934，与 ln2≈0.6931 很接近；a=e 给 1.0005，几乎就是 1。"
+    }
+  },
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-06",
+    "title": "e 的定义：把常数因子消成 1",
+    "question": "为什么偏偏选 e 作底数，指数函数的导数就等于它自己？",
+    "given": ["(a^x)'=a^x·L(a)，L(a)=lim(a^h−1)/h", "L(a) 随 a 单调递增", "存在唯一的 a 使 L(a)=1"],
+    "unknown": ["L(a) 与 ln a 的关系", "e 的定义方式"],
+    "tex": "(a^{x})'=a^{x}\\ln a,\\qquad (e^{x})'=e^{x}",
+    "symbols": [
+      { "sym": "e", "read": "伊", "meaning": "使 L(a)=1 的那个底数，约 2.71828", "unit": "无量纲" },
+      { "sym": "\\ln a", "read": "艾尔的自然对数", "meaning": "以 e 为底的对数", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "(a^{x})'=a^{x}L(a),\\qquad L(a)=\\lim_{h\\to0}\\frac{a^{h}-1}{h}", "basis": "定义（L(a) 是差商的极限）", "note": "指数差商里的 a^x 与 h 无关，求导后留在外面，剩下的极限记成 L(a)，它只依赖底数。底数稍小于 e 时 L 小于 1，稍大于 e 时 L 大于 1。" },
+      { "no": "S2", "tex": "L(a)=\\ln a", "basis": "定义（自然对数的底 e 由 L(e)=1 定出）", "note": "把使 L(a)=1 的底数定义为 e，则一般底数的因子就是 ln a。这一步是定义，不是推导出来的巧合。" },
+      { "no": "S3", "tex": "(a^{x})'=a^{x}\\ln a", "basis": "代数变形", "note": "把 L(a)=ln a 代回 (a^x)'=a^x·L(a)，得到一般底数的导数公式。" },
+      { "no": "S4", "tex": "(e^{x})'=e^{x}\\ln e=e^{x}", "basis": "数值代入", "note": "取 a=e，ln e=1，常数因子被消成 1，导数等于函数本身。这正是 e 的特殊之处。" }
+    ],
+    "result": "(a^{x})'=a^{x}\\ln a,\\qquad (e^{x})'=e^{x}",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "指数函数的底数、指数与函数值都是纯数；ln a 无量纲。"
+    },
+    "reading": "e 不是「约等于 2.718 的某个数」，而是「让指数函数导数等于自身」的那个底数。定义在先，数值在后。",
+    "pitfalls": [
+      { "wrong": "把 (e^x)' 写成 x e^{x−1}。", "why": "那是幂函数 x^n 的规则，要求指数是常数、底数在变；e^x 恰好相反，底数固定、指数在变。" },
+      { "wrong": "认为 (a^x)'=a^x 对任意底数成立。", "why": "只有 a=e 时那个因子才是 1；一般底数要乘 ln a，比如 a=2 时是 2^x ln2。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是指数函数导数与 e 的定义，不是竞赛原题。" },
+    "example": {
+      "scenario": "在 x=1 处比较 2^x 与 e^x 的导数",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随底数与自变量变化。",
+      "inputs": { "x": 1 },
+      "calc": [
+        { "no": "C1", "expr": "2**1*Math.log(2)", "sig_figs": 5, "unit": "无量纲", "note": "2^x 的导数" },
+        { "no": "C2", "expr": "Math.E**1", "sig_figs": 5, "unit": "无量纲", "note": "e^x 的导数，等于函数值" },
+        { "no": "C3", "expr": "Math.E**1*1", "sig_figs": 5, "unit": "无量纲", "note": "用 e^x ln e 复算" }
+      ],
+      "sig_figs": 5,
+      "reading": "2^x 的导数是 1.38629，比函数值 2 小；e^x 的导数 2.71828 与函数值完全相同。"
+    }
+  },
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-07",
+    "title": "ln x 的导数：从 e^y=x 反解",
+    "question": "直接对 ln x 写差商不好算，怎样借指数关系把它的导数求出来？",
+    "given": ["y=ln x，即 e^y=x", "e^y 可导", "链式法则可用", "x>0"],
+    "unknown": ["y' 的表达式", "为什么结果恰好是 1/x"],
+    "tex": "e^{y}\\cdot y'=1\\quad\\Longrightarrow\\quad y'=\\frac1{e^{y}}=\\frac1x",
+    "symbols": [
+      { "sym": "y", "read": "歪", "meaning": "ln x 的值，也是 e 的指数", "unit": "无量纲纯数" },
+      { "sym": "y'", "read": "y 撇", "meaning": "ln x 对 x 的导数", "unit": "1 除以 x 的单位" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "y=\\ln x\\ \\Longleftrightarrow\\ e^{y}=x", "basis": "定义（对数与指数互为反函数）", "note": "把对数式改写成指数式。这样左边是复合函数 e^{y(x)}，右边是简单的一次式 x，两边都容易求导。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dx}e^{y}=e^{y}\\cdot y'", "basis": "题设条件（链式法则）", "note": "e^y 是 y 的函数，y 又是 x 的函数，两层复合；外导 e^y，内导 y'，相乘。" },
+      { "no": "S3", "tex": "e^{y}\\cdot y'=1", "basis": "题设条件", "note": "右边 x 对 x 求导是 1，于是两边相等。这是关于 y' 的一次方程。" },
+      { "no": "S4", "tex": "y'=\\frac{1}{e^{y}}=\\frac1x", "basis": "代数变形", "note": "两边除以 e^y（它恒为正，不为零），再把 e^y 换回 x，得到 1/x。" },
+      { "no": "S5", "tex": "x=2:\\ y'=\\frac12,\\quad \\frac{\\ln2.001-\\ln2}{0.001}\\approx0.499875", "basis": "数值代入", "note": "在 x=2 处导数 1/2；用差商核对，得到 0.499875，与 0.5 相差约 2.5×10⁻⁴。" }
+    ],
+    "result": "(\\ln x)'=\\frac1x\\quad(x>0)",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "对数的自变量必须是纯数，ln x 无量纲，导数也无量纲。"
+    },
+    "reading": "这条路合法，靠的是链式法则与 e^y 可导。它也顺手解释了定义域：e^y 永远为正，所以 ln x 只在 x>0 上有定义。",
+    "pitfalls": [
+      { "wrong": "把 e^y 对 x 求导写成 e^y。", "why": "e^y 是复合函数，还要乘内层导数 y'；漏掉 y' 就得不到方程，也无法解出 1/x。" },
+      { "wrong": "在 x<0 处直接用 ln x。", "why": "实数范围内 ln x 只对正数有定义；负半轴要写成 ln|x|，那是另一条公式。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是对数函数导数的隐式求法，不是竞赛原题。" },
+    "example": {
+      "scenario": "在 x=2 处用 h=0.001 的差商核对 1/x",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 2, "h": 0.001 },
+      "calc": [
+        { "no": "C1", "expr": "1/2", "sig_figs": 1, "unit": "无量纲", "note": "导数值" },
+        { "no": "C2", "expr": "(Math.log(2.001)-Math.log(2))/0.001", "sig_figs": 6, "unit": "无量纲", "note": "差商" },
+        { "no": "C3", "expr": "Math.log(2.001)-Math.log(2)", "sig_figs": 4, "unit": "无量纲", "note": "对数的增量" }
+      ],
+      "sig_figs": 6,
+      "reading": "差商 0.499875，与 0.5 差 2.5×10⁻⁴；h 再缩小，差会按 h 线性缩小。"
+    }
+  },
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-08",
+    "title": "带绝对值的对数：负半轴也成立",
+    "question": "ln|x| 在 x<0 时也能求导吗？为什么导数仍然是 1/x？",
+    "given": ["x≠0", "x>0 时 (ln x)'=1/x", "x<0 时 |x|=−x"],
+    "unknown": ["负半轴的导数", "两侧能否合并成一式"],
+    "tex": "(\\ln|x|)'=\\frac1x\\quad(x\\ne0)",
+    "symbols": [
+      { "sym": "|x|", "read": "x 的绝对值", "meaning": "去掉符号后的自变量", "unit": "与 x 相同" },
+      { "sym": "x", "read": "艾克斯", "meaning": "自变量，可为负", "unit": "无量纲纯数" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "x>0:\\ (\\ln|x|)'=(\\ln x)'=\\frac1x", "basis": "题设条件", "note": "正半轴上 |x|=x，函数就是 ln x，导数已经算过，等于 1/x。" },
+      { "no": "S2", "tex": "x<0:\\ \\ln|x|=\\ln(-x)", "basis": "代数变形", "note": "负半轴上 |x|=−x，而 −x 是正数，可以取对数；把绝对值拆开，函数变成复合形式。" },
+      { "no": "S3", "tex": "\\big(\\ln(-x)\\big)'=\\frac{1}{-x}\\cdot(-1)=\\frac1x", "basis": "题设条件（链式法则）", "note": "外层是对数，导数 1/(−x)；内层 −x 的导数是 −1；两者相乘，两个负号抵消，仍得 1/x。" },
+      { "no": "S4", "tex": "(\\ln|x|)'=\\frac1x\\quad(x\\ne0)", "basis": "定义（分段结果合并）", "note": "两侧表达式相同，可以合并成一式，只把 x=0 排除。x=0 处对数没有定义，导数自然也谈不上。" }
+    ],
+    "result": "(\\ln|x|)'=\\frac1x\\quad(x\\ne0)",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "ln|x| 的自变量必须无量纲，函数值与导数都是纯数。"
+    },
+    "reading": "负半轴的导数仍是正的：|x| 在那边等于 −x，x 增大时 |x| 减小，但 ln|x| 仍随 x 增大而增大，因为 −x 在变小、对数在减，最终复合出正的 1/x。",
+    "pitfalls": [
+      { "wrong": "认为 x<0 时 (ln|x|)'=−1/x。", "why": "链式里内层 −x 的导数是 −1，与外层的 1/(−x) 相乘抵消，结果仍是 1/x，符号没有翻。" },
+      { "wrong": "在 x=0 处也写这条公式。", "why": "ln|x| 在 0 处无定义，公式的适用范围必须写明 x≠0。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是带绝对值对数的导数，不是竞赛原题。" },
+    "example": {
+      "scenario": "在 x=−2 处用差商核对 1/x",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": -2, "h": 0.001 },
+      "calc": [
+        { "no": "C1", "expr": "1/(-2)", "sig_figs": 1, "unit": "无量纲", "note": "导数值" },
+        { "no": "C2", "expr": "(Math.log(2.001)-Math.log(2))/(-0.001)", "sig_figs": 5, "unit": "无量纲", "note": "差商，注意 x 从 −2 变为 −2.001" },
+        { "no": "C3", "expr": "Math.log(2.001)-Math.log(2)", "sig_figs": 4, "unit": "无量纲", "note": "对数的增量，为正" }
+      ],
+      "sig_figs": 5,
+      "reading": "导数是 −0.5；x 减少 0.001 时 ln|x| 增加约 5×10⁻⁴，比值 −0.499875，符号与数值都对上。"
+    }
+  },
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-09",
+    "title": "导数表（上）：幂、根号、正切",
+    "question": "幂函数、根号与正切的导数各是什么？它们之间有共同的来源吗？",
+    "given": ["(x^n)'=nx^{n−1} 对实数指数成立", "√x=x^{1/2}", "tan x=sin x/cos x"],
+    "unknown": ["三条导数公式", "根号公式与幂公式的关系"],
+    "tex": "(x^{n})'=nx^{n-1},\\quad (\\sqrt x)'=\\frac1{2\\sqrt x},\\quad (\\tan x)'=\\frac1{\\cos^{2}x}",
+    "symbols": [
+      { "sym": "n", "read": "恩", "meaning": "幂指数，可取实数", "unit": "无量纲" },
+      { "sym": "\\tan x", "read": "正切 x", "meaning": "正弦除以余弦", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "(x^{n})'=nx^{n-1}", "basis": "定义（幂函数求导）", "note": "指数搬到前面当系数，原来的指数减一。这条对实数指数也成立，只要函数在那里有定义。" },
+      { "no": "S2", "tex": "(\\sqrt x)'=\\big(x^{1/2}\\big)'=\\frac12x^{-1/2}=\\frac{1}{2\\sqrt x}", "basis": "代数变形", "note": "把根号写成二分之一次幂，直接套 S1，再化回根号形式。这正是 n=1/2 的特例。" },
+      { "no": "S3", "tex": "(\\tan x)'=\\frac{(\\sin x)'\\cos x-\\sin x(\\cos x)'}{\\cos^{2}x}", "basis": "题设条件（商法则）", "note": "正切是正弦除以余弦，用商法则；分子是「分母乘分子导，减去分子乘分母导」。" },
+      { "no": "S4", "tex": "=\\frac{\\cos^{2}x+\\sin^{2}x}{\\cos^{2}x}=\\frac{1}{\\cos^{2}x}", "basis": "三角恒等式", "note": "代入 (sin x)'=cos x 与 (cos x)'=−sin x，减负得加；分子用 cos²+sin²=1，化简为 1/cos²x。" },
+      { "no": "S5", "tex": "x=4:\\ (\\sqrt x)'=\\frac14,\\qquad (x^{3})'=48", "basis": "数值代入", "note": "在 x=4 处，根号导数是 1/(2·2)=1/4；三次幂的导数是 3·16=48，都可以用差商复核。" }
+    ],
+    "result": "(x^{n})'=nx^{n-1},\\quad (\\sqrt x)'=\\frac1{2\\sqrt x},\\quad (\\tan x)'=\\frac1{\\cos^{2}x}",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "三条公式都以纯数 x 为自变量，函数值与导数无量纲。"
+    },
+    "reading": "这张表不是三条互不相干的规则：根号是幂的特例，正切是商的推论。记住来源，就不必单独背。",
+    "pitfalls": [
+      { "wrong": "把 (√x)' 写成 1/√x。", "why": "套 n=1/2 得 ½x^{−1/2}，系数 ½ 不能丢；在 x=4 处真值是 0.25，写成 1/2 会差一倍。" },
+      { "wrong": "把 (tan x)' 写成 1/cos x。", "why": "商法则化简后分母是 cos²x，不是 cos x；在 x=0 处真值为 1，而 1/cos0 也是 1，要用别的点才能验出差别。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是基本导数表的第一部分，不是竞赛原题。" },
+    "example": {
+      "scenario": "在 x=4 与 x=0.5 处核对这三条公式",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 4, "t": 0.5 },
+      "calc": [
+        { "no": "C1", "expr": "1/(2*Math.sqrt(4))", "sig_figs": 1, "unit": "无量纲", "note": "根号在 x=4 的导数" },
+        { "no": "C2", "expr": "3*4**2", "sig_figs": 2, "unit": "无量纲", "note": "x³ 在 x=4 的导数" },
+        { "no": "C3", "expr": "1/Math.cos(0.5)**2", "sig_figs": 5, "unit": "无量纲", "note": "正切在 x=0.5 的导数" }
+      ],
+      "sig_figs": 5,
+      "reading": "根号导数 0.25，三次幂导数 48，正切导数 1.29845；三个数都能用差商在对应点复核。"
+    }
+  },
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-10",
+    "title": "导数表（下）：指数、对数与三角函数",
+    "question": "把前面算过的导数排成一张表，每条公式的成立范围是什么？",
+    "given": ["(a^x)'=a^x ln a", "(e^x)'=e^x", "(ln x)'=1/x", "(sin x)'=cos x", "(cos x)'=−sin x"],
+    "unknown": ["五条公式的汇总", "各自的定义域限制"],
+    "tex": "(a^{x})'=a^{x}\\ln a,\\quad (e^{x})'=e^{x},\\quad (\\ln x)'=\\frac1x,\\quad (\\sin x)'=\\cos x,\\quad (\\cos x)'=-\\sin x",
+    "symbols": [
+      { "sym": "a", "read": "艾", "meaning": "正底数，不等于 1", "unit": "无量纲" },
+      { "sym": "\\ln x", "read": "自然对数 x", "meaning": "以 e 为底的对数", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "(a^{x})'=a^{x}\\ln a,\\qquad (e^{x})'=e^{x}", "basis": "题设条件", "note": "两条都来自差商分解 a^x(a^h−1)/h；后者是前者在 a=e 时的特例，系数 ln e=1。" },
+      { "no": "S2", "tex": "(\\ln x)'=\\frac1x", "basis": "题设条件", "note": "由 e^y=x 两边求导得到，只在 x>0 上成立。这是五条里唯一带定义域限制的。" },
+      { "no": "S3", "tex": "(\\sin x)'=\\cos x,\\qquad (\\cos x)'=-\\sin x", "basis": "题设条件", "note": "两条都由和差化积加标准极限得到；余弦那条多一个负号，来自差化积公式本身。" },
+      { "no": "S4", "tex": "x=0:\\ (\\sin x)'=1,\\quad (e^{x})'=1", "basis": "数值代入", "note": "在 0 处正弦上升最快，余弦取 1；指数函数高度为 1，斜率也为 1。两个数都是 1，可以互相印证。" },
+      { "no": "S5", "tex": "x=\\frac{\\pi}{2}:\\ (\\cos x)'=-1", "basis": "数值代入", "note": "在 π/2 处余弦下降最快，导数为 −1；与 −sin(π/2) 一致，说明负号不是多余的。" }
+    ],
+    "result": "(a^{x})'=a^{x}\\ln a,\\ (e^{x})'=e^{x},\\ (\\ln x)'=\\frac1x,\\ (\\sin x)'=\\cos x,\\ (\\cos x)'=-\\sin x",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "五条公式都以纯数为自变量，函数值与导数无量纲。"
+    },
+    "reading": "表的作用是把重复劳动做一次。每一条都能回差商复算，遇到记不准的符号，代一个点就能判断。",
+    "pitfalls": [
+      { "wrong": "把 (ln x)' 写成 1/(x ln a)。", "why": "那是 log_a x 的导数；自然对数的底是 e，ln e=1，分母只剩 x。" },
+      { "wrong": "在 x<0 处使用 (ln x)'=1/x。", "why": "ln x 只在 x>0 上有定义；负半轴要用 ln|x|，公式写成 1/x 才继续成立。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是基本导数表的第二部分，不是竞赛原题。" },
+    "example": {
+      "scenario": "取几个点核对表中的几条公式",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 2 },
+      "calc": [
+        { "no": "C1", "expr": "Math.cos(0)", "sig_figs": 1, "unit": "无量纲", "note": "正弦在 0 处的导数" },
+        { "no": "C2", "expr": "Math.E**2*Math.log(Math.E)", "sig_figs": 5, "unit": "无量纲", "note": "e^x 在 x=2 的导数" },
+        { "no": "C3", "expr": "1/2", "sig_figs": 1, "unit": "无量纲", "note": "ln x 在 x=2 的导数" },
+        { "no": "C4", "expr": "-Math.sin(Math.PI/2)", "sig_figs": 1, "unit": "无量纲", "note": "余弦在 π/2 的导数" }
+      ],
+      "sig_figs": 5,
+      "reading": "四个值是 1、7.38906、0.5、−1；每个都能用差商在同一点复核。"
+    }
+  },
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-11",
+    "title": "高阶导数的周期规律",
+    "question": "正弦每求导一次，图像就平移四分之一周期；这个规律怎样写成公式？",
+    "given": ["(sin x)'=cos x", "(cos x)'=−sin x", "每求导一次相位提前 π/2"],
+    "unknown": ["sin x 的 n 阶导数", "e^x 与 x^n 的 n 阶导数"],
+    "tex": "(\\sin x)^{(n)}=\\sin\\left(x+\\frac{n\\pi}{2}\\right),\\qquad (e^{x})^{(n)}=e^{x},\\qquad (x^{n})^{(n)}=n!",
+    "symbols": [
+      { "sym": "n", "read": "恩", "meaning": "求导的次数，正整数", "unit": "无量纲" },
+      { "sym": "n!", "read": "n 的阶乘", "meaning": "1 到 n 全部整数的乘积", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "n=1:\\ \\sin\\left(x+\\frac{\\pi}{2}\\right)=\\cos x", "basis": "三角恒等式", "note": "把 n=1 代进公式，正弦加 π/2 的相位正好变成余弦，与逐次求导的结果一致。" },
+      { "no": "S2", "tex": "n=2:\\ \\sin(x+\\pi)=-\\sin x", "basis": "三角恒等式", "note": "再求一次导，(cos x)'=−sin x；公式给出 sin(x+π)=−sin x，两边相同。" },
+      { "no": "S3", "tex": "(\\sin x)^{(n)}=\\sin\\left(x+\\frac{n\\pi}{2}\\right)", "basis": "定义（逐次求导的规律）", "note": "每求导一次，相位就加 π/2；四次一循环，回到原函数。这不是巧合，而是 sin 与 cos 互相转换的必然结果。" },
+      { "no": "S4", "tex": "(e^{x})^{(n)}=e^{x}", "basis": "题设条件", "note": "e^x 的导数等于自身，所以无论求多少次导，函数都不变。" },
+      { "no": "S5", "tex": "(x^{n})^{(n)}=n!,\\qquad (x^{n})^{(n+1)}=0", "basis": "定义（幂函数逐次求导）", "note": "每求一次导指数减一，系数依次是 n、n−1、…、1，乘起来是 n!；再求一次导就只剩 0。" }
+    ],
+    "result": "(\\sin x)^{(n)}=\\sin\\left(x+\\frac{n\\pi}{2}\\right),\\quad (e^{x})^{(n)}=e^{x},\\quad (x^{n})^{(n)}=n!",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "自变量与函数值都是纯数，各阶导数无量纲。"
+    },
+    "reading": "这三条规律在展开里会反复用到：正弦的相位每步转 90°，指数函数原地不动，多项式求够次数就归零。",
+    "pitfalls": [
+      { "wrong": "把 (sin x)^(n) 写成 sin(x+nπ)。", "why": "每求导一次相位只加 π/2，不是 π；写成 nπ 会让两次求导就回到 sin x，与事实不符。" },
+      { "wrong": "把 (x^n)^(n) 写成 x^0=1。", "why": "求 n 次导后得到的是常数 n!，不是 1；只有 n=1 时两者才相同。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是高阶导数的规律汇总，不是竞赛原题。" },
+    "example": {
+      "scenario": "核对 sin x 的二阶导数与 x³ 的三阶导数",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量与求导次数变化。",
+      "inputs": { "x": 0.5, "n": 2 },
+      "calc": [
+        { "no": "C1", "expr": "Math.sin(0.5+Math.PI)", "sig_figs": 6, "unit": "无量纲", "note": "公式给出的二阶导数" },
+        { "no": "C2", "expr": "-Math.sin(0.5)", "sig_figs": 6, "unit": "无量纲", "note": "逐次求导的结果" },
+        { "no": "C3", "expr": "3*2*1", "sig_figs": 1, "unit": "无量纲", "note": "x³ 的三阶导数 3!" }
+      ],
+      "sig_figs": 6,
+      "reading": "两边都是 −0.479426；x³ 的三阶导数是 6，与 3! 一致。"
+    }
+  },
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-12",
+    "title": "一阶导：e^{−x}sin x 的乘积求导",
+    "question": "两个因子都含 x，其中一个还是复合的，f'(x) 该怎样组织？",
+    "given": ["f(x)=e^{−x}sin x", "(e^{−x})'=−e^{−x}", "(sin x)'=cos x"],
+    "unknown": ["f'(x) 的表达式", "x=0 处的导数值"],
+    "tex": "f'(x)=e^{-x}(\\cos x-\\sin x)",
+    "symbols": [
+      { "sym": "e^{-x}", "read": "e 的负 x 次方", "meaning": "指数衰减因子", "unit": "无量纲（x 为纯数）" },
+      { "sym": "\\cos x-\\sin x", "read": "余弦减正弦", "meaning": "三角函数因子求导后的组合", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "f'(x)=\\big(e^{-x}\\big)'\\sin x+e^{-x}\\big(\\sin x\\big)'", "basis": "题设条件（乘积法则）", "note": "两个因子分别求导，另一个保持不动；两项相加。" },
+      { "no": "S2", "tex": "\\big(e^{-x}\\big)'=e^{-x}\\cdot(-1)=-e^{-x}", "basis": "题设条件（链式法则）", "note": "外层是 e 的幂，导数仍是 e^{−x}；内层 −x 的导数是 −1；两者相乘得 −e^{−x}。" },
+      { "no": "S3", "tex": "f'(x)=-e^{-x}\\sin x+e^{-x}\\cos x", "basis": "代数变形", "note": "把两块代入 S1，得到两项，都含公因子 e^{−x}。" },
+      { "no": "S4", "tex": "f'(x)=e^{-x}(\\cos x-\\sin x)", "basis": "代数变形（提取公因子）", "note": "提出 e^{−x}，括号里是 cos x−sin x。这样写便于再求一次导，也便于看符号。" },
+      { "no": "S5", "tex": "f'(0)=e^{0}(1-0)=1", "basis": "数值代入", "note": "x=0 时 e^0=1，cos0−sin0=1，导数为 1；用 h=0.01 的差商核对，f'(0.01) 约 0.98010，与 1 相差约 0.02。" }
+    ],
+    "result": "f'(x)=e^{-x}(\\cos x-\\sin x)",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "e^{−x} 的指数必须无量纲，所以 x 是纯数；函数值与导数都无量纲。"
+    },
+    "reading": "这道题的技术点只有两个：乘积法则与 e^{−x} 的链式。两项都含 e^{−x}，提出来之后括号里的结构变得清楚。",
+    "pitfalls": [
+      { "wrong": "把 (e^{−x})' 写成 e^{−x}。", "why": "内层 −x 的导数是 −1，必须乘上去；漏掉会让第一项的符号反掉。" },
+      { "wrong": "把 f'(x) 写成 e^{−x}(cos x+sin x)。", "why": "第一项带负号，提出 e^{−x} 后括号里应是 cos x−sin x；写成加号会让 x=0 处的值仍对，但别处都错。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是乘积与链式合用的求导，不是竞赛原题。" },
+    "example": {
+      "scenario": "在 x=0 与 x=0.01 处核对 f'",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 0 },
+      "calc": [
+        { "no": "C1", "expr": "Math.exp(0)*(Math.cos(0)-Math.sin(0))", "sig_figs": 1, "unit": "无量纲", "note": "f'(0)" },
+        { "no": "C2", "expr": "Math.exp(-0.01)*(Math.cos(0.01)-Math.sin(0.01))", "sig_figs": 5, "unit": "无量纲", "note": "f'(0.01)" },
+        { "no": "C3", "expr": "(Math.exp(-0.01)*Math.sin(0.01)-0)/0.01", "sig_figs": 4, "unit": "无量纲", "note": "用差商估算 f'(0)" }
+      ],
+      "sig_figs": 5,
+      "reading": "f'(0)=1，f'(0.01)≈0.98010；差商给 0.9900，与 1 相差约 0.01，量级与 h 相当。"
+    }
+  },
+  {
+    "lesson": "L1-05",
+    "eq_id": "eq-2-1-5-13",
+    "title": "二阶导：再乘一次，括号合并",
+    "question": "对 e^{−x}(cos x−sin x) 再求一次导，为什么能化成 −2e^{−x}cos x？",
+    "given": ["f'(x)=e^{−x}(cos x−sin x)", "乘积法则", "三角函数的导数已知"],
+    "unknown": ["f''(x) 的表达式", "f''(0) 的值"],
+    "tex": "f''(x)=e^{-x}\\big[-(\\cos x-\\sin x)+(-\\sin x-\\cos x)\\big]=-2e^{-x}\\cos x",
+    "symbols": [
+      { "sym": "f''(x)", "read": "f 两撇 x", "meaning": "二阶导数", "unit": "无量纲" },
+      { "sym": "-2e^{-x}\\cos x", "read": "负二 e 的负 x 次方余弦 x", "meaning": "合并后的结果", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "f''(x)=\\big(e^{-x}\\big)'(\\cos x-\\sin x)+e^{-x}(\\cos x-\\sin x)'", "basis": "题设条件（乘积法则）", "note": "把 f' 看成两个因子之积，再求一次导；第一块对指数因子求导，第二块对括号求导。" },
+      { "no": "S2", "tex": "\\big(e^{-x}\\big)'=-e^{-x},\\qquad (\\cos x-\\sin x)'=-\\sin x-\\cos x", "basis": "定义（基本导数）", "note": "指数因子的导数带负号；括号里两项分别求导，余弦给 −sin，正弦给 cos，前面的减号使 cos 项变负。" },
+      { "no": "S3", "tex": "f''(x)=-e^{-x}(\\cos x-\\sin x)+e^{-x}(-\\sin x-\\cos x)", "basis": "代数变形", "note": "把 S2 的两块代进 S1，得到两项，都含 e^{−x}。" },
+      { "no": "S4", "tex": "=e^{-x}\\big[(\\sin x-\\cos x)-(\\sin x+\\cos x)\\big]=-2e^{-x}\\cos x", "basis": "代数变形（合并同类项）", "note": "括号里 sin x 与 −sin x 抵消，−cos x 与 −cos x 相加得 −2cos x；提出 e^{−x} 后得到最终形式。" },
+      { "no": "S5", "tex": "f''(0)=-2e^{0}\\cos0=-2", "basis": "数值代入", "note": "x=0 时 e^0=1、cos0=1，二阶导数为 −2。用差商核对：(f'(0.01)−f'(0))/0.01≈−1.990，与 −2 差约 0.5%。" }
+    ],
+    "result": "f''(x)=-2e^{-x}\\cos x,\\qquad f''(0)=-2",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "指数因子的自变量无量纲，整条式子是纯数。"
+    },
+    "reading": "两次求导都只用了乘积法则加基本导数，没有任何新工具。化简时把 sin x 项抵消，是这道题最省事的一步。",
+    "pitfalls": [
+      { "wrong": "把 (cos x−sin x)' 写成 −sin x+cos x。", "why": "括号里第二项是 −sin x，求导后是 −cos x，不是 +cos x；符号一错，最终就合不出 −2cos x。" },
+      { "wrong": "合并括号时把 −cos x 与 +cos x 抵消，得 0。", "why": "(cos x−sin x) 提出负号后是 −cos x+sin x，与第二块的 −sin x−cos x 相加，cos 项是两个负的，不会抵消。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是二阶导数的完整算例，不是竞赛原题。" },
+    "example": {
+      "scenario": "在 x=0 处用差商核对 f''(0)=−2",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 0, "h": 0.01 },
+      "calc": [
+        { "no": "C1", "expr": "-2*Math.exp(0)*Math.cos(0)", "sig_figs": 1, "unit": "无量纲", "note": "f''(0)" },
+        { "no": "C2", "expr": "Math.exp(-0.01)*(Math.cos(0.01)-Math.sin(0.01))", "sig_figs": 5, "unit": "无量纲", "note": "f'(0.01)" },
+        { "no": "C3", "expr": "(Math.exp(-0.01)*(Math.cos(0.01)-Math.sin(0.01))-1)/0.01", "sig_figs": 4, "unit": "无量纲", "note": "差商估算 f''(0)" }
+      ],
+      "sig_figs": 4,
+      "reading": "公式给 −2，差商给 −1.990；误差约 0.5%，随 h 线性缩小，方向也对。"
+    }
+  }
+]

@@ -1,0 +1,387 @@
+[
+  {
+    "lesson": "L1-22",
+    "eq_id": "eq-2-3-22-01",
+    "title": "含参积分：t 是积分时不许动的那个字母",
+    "question": "F(t)=∫_a^b f(x,t)dx 里，t 与 x 各扮演什么角色？",
+    "given": ["f 在矩形 [a,b]×[c,d] 上有定义", "固定 t 后 f 对 x 连续", "t 在 [c,d] 上取值"],
+    "unknown": ["F 怎样由积分定义出来", "求导时该用偏导还是全导数"],
+    "tex": "F(t)=\\int_a^b f(x,t)\\,\\mathrm dx,\\qquad t\\in[c,d]",
+    "symbols": [
+      { "sym": "x", "read": "艾克斯", "meaning": "积分变量，积完就消失", "unit": "无量纲（示例中）" },
+      { "sym": "t", "read": "提", "meaning": "参数，积分时当常数", "unit": "无量纲（示例中）" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "t=t_0:\\quad F(t_0)=\\int_a^b f(x,t_0)\\,\\mathrm dx", "basis": "定义（定积分）", "note": "固定一个 t₀，被积函数就只是 x 的一元函数，积分得到一个数；x 在这步之后不再出现。" },
+      { "no": "S2", "tex": "t\\mapsto F(t)", "basis": "定义（函数）", "note": "让 t 在 [c,d] 上跑动，每个 t 对应一个数，积分因此定义了一个新函数；这个函数没有初等表达式，只有积分形式。" },
+      { "no": "S3", "tex": "[a,b]\\times[c,d]\\ \\text{上}\\ f\\ \\text{连续}", "basis": "题设条件", "note": "矩形是闭且有界的，f 在其上连续；这条前提后面要用来保证一致连续，缺了它连续性就未必成立。" },
+      { "no": "S4", "tex": "\\frac{\\partial f}{\\partial t}(x,t)\\ \\text{而\\ 非}\\ \\frac{\\mathrm df}{\\mathrm dt}", "basis": "定义（偏导）", "note": "积分时 x 与 t 是独立变量，只有 t 在动，所以对 t 求偏导；写成全导数等于默认 x 也随 t 变，会凭空多出一项。" },
+      { "no": "S5", "tex": "F(t)=\\int_0^1e^{tx}\\,\\mathrm dx:\\quad F(0)=1,\\ F(1)=e-1\\approx1.718", "basis": "数值代入", "note": "t=0 时被积函数恒为 1，积出 1；t=1 时积分 e^x 得 e−1；两个数说明 F 确实随 t 变。" }
+    ],
+    "result": "F(t)=\\int_a^b f(x,t)\\,\\mathrm dx",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "示例取 f 无量纲；若 f 带单位，F 的单位是 f 的单位乘区间长度 b−a。"
+    },
+    "reading": "含参积分是“一族定积分”：每个 t 取值给一个数，连起来才是一条曲线；求导要在参数方向上做。",
+    "pitfalls": [
+      { "wrong": "把 t 也当成积分变量，写成 ∫_a^b f(x,t)d(t)。", "why": "积分变量是 x，dt 在这里没有意义；t 在积分过程中是常数，只能出现在被积函数里。" },
+      { "wrong": "对 t 求全导数 d/dt。", "why": "x 与 t 独立，全导数会多出 f_x·x'(t) 这一项，而 x 根本没有随 t 变化。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是含参积分的定义，不是竞赛原题。" },
+    "example": {
+      "scenario": "F(t)=∫_0^1 e^{tx}dx，在 t=0、1、2 处取值",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，t 只是积分参数，取几个固定值。",
+      "inputs": { "t1": 0, "t2": 1, "t3": 2 },
+      "calc": [
+        { "no": "C1", "expr": "Math.exp(0)", "sig_figs": 2, "unit": "无量纲", "note": "t=0 时积分值 1" },
+        { "no": "C2", "expr": "Math.E-1", "sig_figs": 4, "unit": "无量纲", "note": "t=1 时 e−1" },
+        { "no": "C3", "expr": "(Math.E**2-1)/2", "sig_figs": 5, "unit": "无量纲", "note": "t=2 时 (e²−1)/2" }
+      ],
+      "sig_figs": 5,
+      "reading": "三个值是 1、1.7183、3.1945，随 t 增大而上升；每个值都是一次独立的定积分。"
+    }
+  },
+  {
+    "lesson": "L1-22",
+    "eq_id": "eq-2-3-22-02",
+    "title": "一致连续：δ 不随 x 变，误差才能一起压小",
+    "question": "为什么要求 |f(x,t)−f(x,t₀)| 对所有 x 同时小于 ε/(b−a)？",
+    "given": ["f 在闭矩形 [a,b]×[c,d] 上连续", "给定 ε>0", "t₀ 是 [c,d] 内一点"],
+    "unknown": ["δ 的选取依据", "为什么 δ 必须与 x 无关"],
+    "tex": "|f(x,t)-f(x,t_0)|<\\frac{\\varepsilon}{b-a}\\quad\\text{对所有 }x\\in[a,b]\\text{ 同时成立}",
+    "symbols": [
+      { "sym": "\\varepsilon", "read": "艾普西龙", "meaning": "允许的积分误差", "unit": "无量纲（示例中）" },
+      { "sym": "\\delta", "read": "德尔塔", "meaning": "参数允许的偏移，只依赖 ε", "unit": "与 t 相同" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "f\\ \\text{在闭矩形}\\ [a,b]\\times[c,d]\\ \\text{上一致连续}", "basis": "题设条件", "note": "闭矩形有界闭，其上的连续函数一致连续；这是一致连续性定理，靠有限覆盖证明。" },
+      { "no": "S2", "tex": "\\forall\\varepsilon>0\\ \\exists\\delta>0:\\ |t-t_0|<\\delta\\ \\Rightarrow\\ |f(x,t)-f(x,t_0)|<\\frac{\\varepsilon}{b-a}\\ (\\forall x)", "basis": "定义（一致连续）", "note": "δ 只由 ε 决定，与 x 无关；这正是“同时”两个字的含义，也是整条论证的支点。" },
+      { "no": "S3", "tex": "\\text{门槛取}\\ \\frac{\\varepsilon}{b-a}\\ \\text{而不取}\\ \\varepsilon", "basis": "代数变形", "note": "后面要把误差沿区间积分，相当于乘上长度 b−a；先除好，乘完正好得到 ε，预算不留缺口。" },
+      { "no": "S4", "tex": "\\text{只有逐点连续}:\\ \\delta=\\delta(\\varepsilon,x)", "basis": "题设条件", "note": "逐点连续允许每个 x 有自己的 δ_x；无穷多个 δ_x 可能没有正下界，取不到公共步长，误差合起来就压不住。" },
+      { "no": "S5", "tex": "b-a=1,\\ \\varepsilon=0.01,\\ f=e^{tx},\\ t_0=0:\\quad e^{t}-1<0.01\\ \\Longrightarrow\\ t<\\ln1.01\\approx0.00995", "basis": "数值代入", "note": "把这个门槛用到具体函数上：最大误差出现在 x=1 处，解出 t 的上界约 0.00995，与 ε 同阶。" }
+    ],
+    "result": "|f(x,t)-f(x,t_0)|<\\frac{\\varepsilon}{b-a}\\ (\\forall x)",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "不等式两边都是同一个函数在两个参数处的差，量纲相同；ε 与 b−a 之比要与它可比。"
+    },
+    "reading": "一致连续的关键不是“每点都连续”，而是“一个 δ 管住全部 x”；少了这一条，误差就没有公共的压缩步长。",
+    "pitfalls": [
+      { "wrong": "让每个 x 各自带一个 δ_x 就往积分里代。", "why": "积分要对整个区间同时估计；δ_x 可以任意小且没有正下界，凑不出一个统一适用的 δ。" },
+      { "wrong": "门槛取 ε 而不是 ε/(b−a)。", "why": "积分后误差会被长度 b−a 放大；取 ε 只能得到 (b−a)ε，关不住总精度。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是含参积分连续性证明中的一致误差界，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 b−a=1、ε=0.01、f=e^{tx}，求允许的 t 偏移",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，t 只是积分参数。",
+      "inputs": { "epsilon": 0.01 },
+      "calc": [
+        { "no": "C1", "expr": "0.01/1", "sig_figs": 2, "unit": "无量纲", "note": "一致误差门槛 ε/(b−a)" },
+        { "no": "C2", "expr": "Math.exp(0.009)-1", "sig_figs": 3, "unit": "无量纲", "note": "t=0.009 时的最大逐点误差" },
+        { "no": "C3", "expr": "0.01-(Math.exp(0.009)-1)", "sig_figs": 2, "unit": "无量纲", "note": "离门槛还剩多少余量" }
+      ],
+      "sig_figs": 3,
+      "reading": "门槛 0.01，t=0.009 时最大误差 0.00904，还余 0.00096；t 再大一点就越界。"
+    }
+  },
+  {
+    "lesson": "L1-22",
+    "eq_id": "eq-2-3-22-03",
+    "title": "把误差积出来：长度乘一致界",
+    "question": "怎样由逐点误差界推出 |F(t)−F(t₀)|<ε，从而证明 F 连续？",
+    "given": ["一致误差界对所有 x 成立", "积分区间长度 b−a>0", "F(t)=∫_a^b f(x,t)dx"],
+    "unknown": ["F 在 t₀ 处的连续性", "界里为什么出现 b−a"],
+    "tex": "|F(t)-F(t_0)|\\le\\int_a^b|f(x,t)-f(x,t_0)|\\,\\mathrm dx<\\frac{\\varepsilon}{b-a}(b-a)=\\varepsilon",
+    "symbols": [
+      { "sym": "F(t)-F(t_0)", "read": "F 的差", "meaning": "两个参数取值下的积分之差", "unit": "与 F 相同" },
+      { "sym": "b-a", "read": "b 减 a", "meaning": "积分区间的长度", "unit": "与 x 相同" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "F(t)-F(t_0)=\\int_a^b\\left[f(x,t)-f(x,t_0)\\right]\\mathrm dx", "basis": "代数变形", "note": "两个积分区间相同，可以合并成一个积分；这是定积分对 integrand 的线性性质。" },
+      { "no": "S2", "tex": "\\left|\\int_a^b g(x)\\,\\mathrm dx\\right|\\le\\int_a^b|g(x)|\\,\\mathrm dx", "basis": "代数变形", "note": "取绝对值进积分只会放大；正负抵消被去掉后，得到的是上界而不是等号。" },
+      { "no": "S3", "tex": "\\int_a^b|f(x,t)-f(x,t_0)|\\,\\mathrm dx<\\int_a^b\\frac{\\varepsilon}{b-a}\\,\\mathrm dx", "basis": "题设条件", "note": "被积函数在每一点都小于同一门槛，积分保持严格不等号；这个门槛与 x 无关，所以能整体代进去。" },
+      { "no": "S4", "tex": "\\int_a^b\\frac{\\varepsilon}{b-a}\\,\\mathrm dx=\\frac{\\varepsilon}{b-a}(b-a)=\\varepsilon", "basis": "微积分基本定理", "note": "常数在长度 b−a 上积分就是常数乘长度；分母与长度正好相消，剩下 ε。" },
+      { "no": "S5", "tex": "\\forall\\varepsilon>0\\ \\exists\\delta>0:\\ |t-t_0|<\\delta\\Rightarrow|F(t)-F(t_0)|<\\varepsilon", "basis": "定义（连续）", "note": "S4 给出所需的 δ 存在性，于是 F 在 t₀ 连续；t₀ 在 [c,d] 中任取，所以 F 在整个区间上连续。" },
+      { "no": "S6", "tex": "\\lim_{t\\to t_0}F(t)=\\int_a^b\\lim_{t\\to t_0}f(x,t)\\,\\mathrm dx", "basis": "定义", "note": "连续性的等价说法：极限可以搬进积分号；以后遇到含参积分求极限，先查这一条是否可用。" }
+    ],
+    "result": "|F(t)-F(t_0)|<\\varepsilon\\ \\Longrightarrow\\ F\\ \\text{在}\\ [c,d]\\ \\text{上连续}",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "两边都是同量纲的差；ε 与被估计量同单位才能比较。"
+    },
+    "reading": "证明只做了一件事：把逐点的界沿着区间累加。累加会乘上长度，所以门槛要提前除以长度。",
+    "pitfalls": [
+      { "wrong": "写成 |∫g|≤∫|g| 后就直接说小于 ε。", "why": "还差最后一步：常数门槛乘区间长度才等于 ε；漏掉这步，界里仍留着 b−a。" },
+      { "wrong": "把门槛 ε/(b−a) 在积分时当成 ε 用。", "why": "常数积分要乘区间长度；把分母丢掉会得到 (b−a)ε，比允许的误差大 b−a 倍。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是含参积分连续性定理的估计，不是竞赛原题。" },
+    "example": {
+      "scenario": "b−a=1、ε=0.01、t 偏移 0.009，核对实际误差与上界",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，t 只是积分参数。",
+      "inputs": { "dt": 0.009 },
+      "calc": [
+        { "no": "C1", "expr": "0.01/1*1", "sig_figs": 2, "unit": "无量纲", "note": "一致界乘区间长度" },
+        { "no": "C2", "expr": "(Math.exp(0.009)-1)/0.009", "sig_figs": 5, "unit": "无量纲", "note": "∫₀¹e^{0.009x}dx 的值" },
+        { "no": "C3", "expr": "(Math.exp(0.009)-1)/0.009-1", "sig_figs": 3, "unit": "无量纲", "note": "实际误差 |F(t)−F(0)|" }
+      ],
+      "sig_figs": 3,
+      "reading": "上界 0.01，实际误差 0.00451，没有超界；界偏松，但足以证明连续性。"
+    }
+  },
+  {
+    "lesson": "L1-22",
+    "eq_id": "eq-2-3-22-04",
+    "title": "差商搬进积分号：θ 依赖 x 的那一步",
+    "question": "把差商写成积分后，为什么不能把中值定理里的 θ 提到积分号外？",
+    "given": ["f_t 在矩形 R 上连续", "h≠0 且 t+h 仍在 [c,d] 内", "对每个固定的 x 使用一元中值定理"],
+    "unknown": ["差商的积分表示", "θ 为什么不能当作常数"],
+    "tex": "\\frac{F(t+h)-F(t)}{h}=\\int_a^b\\frac{f(x,t+h)-f(x,t)}{h}\\,\\mathrm dx=\\int_a^b f_t(x,t+\\theta_x h)\\,\\mathrm dx",
+    "symbols": [
+      { "sym": "h", "read": "艾尺", "meaning": "参数的增量，非零", "unit": "与 t 相同" },
+      { "sym": "\\theta_x", "read": "西塔 下标 x", "meaning": "中值点位置，0<θ_x<1，可随 x 变", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{F(t+h)-F(t)}{h}=\\frac1h\\int_a^b\\left[f(x,t+h)-f(x,t)\\right]\\mathrm dx", "basis": "代数变形", "note": "把 F 的定义代进去；积分对 t 是线性的，两个积分之差可以合并，h≠0 保证除以 h 合法。" },
+      { "no": "S2", "tex": "=\\int_a^b\\frac{f(x,t+h)-f(x,t)}{h}\\,\\mathrm dx", "basis": "代数变形", "note": "常数 1/h 可以搬进积分号；此时被积函数正好是一个差商，只是 x 被当作常数。" },
+      { "no": "S3", "tex": "f(x,t+h)-f(x,t)=f_t(x,t+\\theta_x h)\\,h,\\qquad \\theta_x\\in(0,1)", "basis": "微积分基本定理", "note": "固定 x 后这是 t 的一元函数，在 t 与 t+h 之间用中值定理；中值点是某个 t+θ_x h，只能保证落在区间内。" },
+      { "no": "S4", "tex": "\\int_a^b f_t(x,t+\\theta_xh)\\,\\mathrm dx\\ \\ne\\ f_t(\\xi,t+\\theta h)\\,(b-a)", "basis": "代数变形", "note": "把 θ 提成与 x 无关的数，等于换掉了被积函数；即使 f_t 连续，平均值也未必等于某一点的值乘长度，两边一般不等。" },
+      { "no": "S5", "tex": "\\frac{F(t+h)-F(t)}{h}=\\int_a^b f_t(x,t+\\theta_x h)\\,\\mathrm dx", "basis": "代数变形", "note": "合法的写法是把 θ_x 留在积分号内；下一步只能靠 f_t 的一致连续性整体压小误差，不能提取。" },
+      { "no": "S6", "tex": "f(x,t)=x^{2}+t,\\ h=0.1:\\quad \\frac{F(1.1)-F(1)}{0.1}=1", "basis": "数值代入", "note": "这个例子里 f_t≡1 与 θ_x 无关，差商恒等于 1；换一个 f_t 随 x 变的函数，θ_x 的分布就会影响积分值。" }
+    ],
+    "result": "\\frac{F(t+h)-F(t)}{h}=\\int_a^b f_t(x,t+\\theta_x h)\\,\\mathrm dx",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "差商与 f_t 的积分同量纲；除以 h 与乘 h 在两边对称出现。"
+    },
+    "reading": "中值定理是逐点用的，每点给一个 θ_x；它们没有理由相同，把它们合并成一个数，等于偷偷换掉了被积函数。",
+    "pitfalls": [
+      { "wrong": "写 ∫f_t(x,t+θh)dx=f_t(ξ,t+θh)(b−a)，把 θ 当成与 x 无关。", "why": "θ 来自逐点中值定理，可以随 x 变化；把 θ_x 统一，等于对每个 x 用了同一个中值点，这一步没有依据。" },
+      { "wrong": "在 S1 里把 h 直接约掉。", "why": "被积函数里 f(x,t+h)−f(x,t) 自带一个 h 的因子，约掉要落在差商上；h 为零时不能除，必须写明 h≠0。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是积分号下求导证明中的差商变形，不是竞赛原题。" },
+    "example": {
+      "scenario": "f(x,t)=x²+t、区间 [0,1]，h=0.1 时算差商",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，t 只是积分参数。",
+      "inputs": { "h": 0.1 },
+      "calc": [
+        { "no": "C1", "expr": "1/3+1.1", "sig_figs": 5, "unit": "无量纲", "note": "F(1.1) 的值" },
+        { "no": "C2", "expr": "1/3+1", "sig_figs": 5, "unit": "无量纲", "note": "F(1) 的值" },
+        { "no": "C3", "expr": "(1/3+1.1-(1/3+1))/0.1", "sig_figs": 3, "unit": "无量纲", "note": "差商" }
+      ],
+      "sig_figs": 3,
+      "reading": "F(t)=1/3+t 是线性的，差商恒为 1；正因为 f_t=1 与 x 无关，这个例子看不出 θ_x 的麻烦。"
+    }
+  },
+  {
+    "lesson": "L1-22",
+    "eq_id": "eq-2-3-22-05",
+    "title": "差商与目标之差：只剩一块可压的误差",
+    "question": "为什么交换求导的误差只取决于 f_t 的一致连续性？",
+    "given": ["差商已写成 ∫_a^b f_t(x,t+θ_x h)dx", "f_t 在矩形 R 上一致连续", "目标积分为 ∫_a^b f_t(x,t)dx"],
+    "unknown": ["误差的积分表达式", "h→0 时误差的去向"],
+    "tex": "\\left|\\frac{F(t+h)-F(t)}{h}-\\int_a^b f_t(x,t)\\,\\mathrm dx\\right|\\le\\int_a^b\\left|f_t(x,t+\\theta_xh)-f_t(x,t)\\right|\\mathrm dx",
+    "symbols": [
+      { "sym": "\\theta_x h", "read": "西塔 x 乘 h", "meaning": "中值点相对 t 的偏移", "unit": "与 t 相同" },
+      { "sym": "f_t", "read": "f 下标 t", "meaning": "f 对参数的偏导", "unit": "与 f 相同除以 t 的单位" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{F(t+h)-F(t)}{h}-\\int_a^b f_t(x,t)\\mathrm dx=\\int_a^b\\left[f_t(x,t+\\theta_xh)-f_t(x,t)\\right]\\mathrm dx", "basis": "代数变形", "note": "两项积分区间相同，合并成一个积分；被积函数变成两个 f_t 之差，误差全部集中在这一块里。" },
+      { "no": "S2", "tex": "\\left|\\int_a^b g\\,\\mathrm dx\\right|\\le\\int_a^b|g|\\,\\mathrm dx", "basis": "代数变形", "note": "取绝对值进积分只会把数放大；这一步把有正有负的抵消去掉了，得到可靠的上界。" },
+      { "no": "S3", "tex": "|\\theta_xh|\\le|h|<\\delta\\ \\Longrightarrow\\ |f_t(x,t+\\theta_xh)-f_t(x,t)|<\\frac{\\varepsilon}{b-a}\\ (\\forall x)", "basis": "题设条件", "note": "θ_x 在 (0,1) 内，偏移不超过 |h|；f_t 一致连续给出的 δ 与 x 无关，所以不管 θ_x 怎么变都管用。" },
+      { "no": "S4", "tex": "\\int_a^b\\left|f_t(x,t+\\theta_xh)-f_t(x,t)\\right|\\mathrm dx<\\frac{\\varepsilon}{b-a}(b-a)=\\varepsilon", "basis": "微积分基本定理", "note": "被积函数处处小于同一门槛，积分得门槛乘长度，正好是 ε；误差被压到任意小。" },
+      { "no": "S5", "tex": "\\lim_{h\\to0}\\frac{F(t+h)-F(t)}{h}=\\int_a^b f_t(x,t)\\,\\mathrm dx", "basis": "定义（导数）", "note": "h→0 时误差消失，差商的极限存在且等于目标积分；这就是把求导搬进积分号。" },
+      { "no": "S6", "tex": "b-a=1,\\ \\varepsilon=0.002:\\quad \\text{误差}<0.002", "basis": "数值代入", "note": "取具体门槛时，只要 |h| 小于 f_t 一致连续给出的 δ，误差就小于千分之二；门槛与 h 的具体值无关。" }
+    ],
+    "result": "\\left|\\frac{F(t+h)-F(t)}{h}-\\int_a^b f_t\\,\\mathrm dx\\right|<\\varepsilon",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "两项都是 f_t 的积分，量纲相同；相减与取绝对值都不改变单位。"
+    },
+    "reading": "误差不是靠“h 很小”这种模糊说法压住的，而是靠 f_t 在整块矩形上有一个公共的 δ；θ_x 随 x 变也不影响这个结论。",
+    "pitfalls": [
+      { "wrong": "认为只要 f_t 逐点连续就能交换。", "why": "逐点连续给出的 δ 依赖 x，误差积分里没有一个统一的界；必须用矩形上的一致连续性。" },
+      { "wrong": "把误差写成 f_t 在某个中值点处的值乘长度。", "why": "θ_x 依赖 x，积分号内是两个不同点的 f_t 相减；换成单点值需要额外的中值定理，而这里只需要上界。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是积分号下求导的误差估计，不是竞赛原题。" },
+    "example": {
+      "scenario": "F(t)=∫₀¹e^{tx}dx，在 t=1 处比较差商与目标导数",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，t 只是积分参数。",
+      "inputs": { "h": 0.01 },
+      "calc": [
+        { "no": "C1", "expr": "(Math.exp(1.01)-1)/1.01", "sig_figs": 6, "unit": "无量纲", "note": "F(1.01) 的值" },
+        { "no": "C2", "expr": "((Math.exp(1.01)-1)/1.01-(Math.E-1))/0.01", "sig_figs": 6, "unit": "无量纲", "note": "h=0.01 的差商" },
+        { "no": "C3", "expr": "1", "sig_figs": 1, "unit": "无量纲", "note": "目标 ∫₀¹xe^{x}dx=1" },
+        { "no": "C4", "expr": "Math.abs(((Math.exp(1.01)-1)/1.01-(Math.E-1))/0.01-1)", "sig_figs": 2, "unit": "无量纲", "note": "差商与目标的差" }
+      ],
+      "sig_figs": 6,
+      "reading": "差商约 1.0036，目标 1，误差 0.0036；h 再小十倍，误差也按同样比例缩小。"
+    }
+  },
+  {
+    "lesson": "L1-22",
+    "eq_id": "eq-2-3-22-06",
+    "title": "把求导搬进积分号：F′(t)=∫f_t dx",
+    "question": "在什么条件下，含参积分可以对 t 求导并把导数搬进积分号？",
+    "given": ["f 与 f_t 都在矩形 R 上连续", "h≠0 且 h→0", "不等式误差界成立"],
+    "unknown": ["F′(t) 的表达式", "两条前提各管什么"],
+    "tex": "F'(t)=\\int_a^b f_t(x,t)\\,\\mathrm dx=\\int_a^b\\frac{\\partial f}{\\partial t}(x,t)\\,\\mathrm dx",
+    "symbols": [
+      { "sym": "F'(t)", "read": "F 撇", "meaning": "含参积分对参数的导数", "unit": "与 F 相同除以 t 的单位" },
+      { "sym": "f_t", "read": "f 下标 t", "meaning": "被积函数对参数的偏导", "unit": "与 f 相同除以 t 的单位" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "F'(t)=\\lim_{h\\to0}\\frac{F(t+h)-F(t)}{h}", "basis": "定义（导数）", "note": "导数是差商的极限；先把差商算出来，才轮到讨论极限。" },
+      { "no": "S2", "tex": "\\frac{F(t+h)-F(t)}{h}=\\int_a^b f_t(x,t)\\,\\mathrm dx+R(h),\\qquad |R(h)|<\\varepsilon\\ (|h|<\\delta)", "basis": "代数变形", "note": "把差商拆成目标积分加余项；S6 之前的估计已经说明余项可以被任意压小。" },
+      { "no": "S3", "tex": "|h|<\\delta\\ \\Longrightarrow\\ \\left|\\frac{F(t+h)-F(t)}{h}-\\int_a^b f_t\\,\\mathrm dx\\right|<\\varepsilon", "basis": "题设条件", "note": "f_t 在闭矩形上一致连续，δ 只依赖 ε；这一步是整个定理成立的核心。" },
+      { "no": "S4", "tex": "\\lim_{h\\to0}R(h)=0", "basis": "定义（极限）", "note": "对任给的 ε 都能找到 δ，所以余项随 h 趋于零；差商的极限就是目标积分。" },
+      { "no": "S5", "tex": "F'(t)=\\int_a^b f_t(x,t)\\,\\mathrm dx", "basis": "代数变形", "note": "S1 与 S4 合并即得；两条前提各管一段：中值定理负责把差商换成 f_t 的积分，一致连续负责把余项压到零。" },
+      { "no": "S6", "tex": "F(t)=\\int_0^1e^{tx}\\mathrm dx:\\quad F'(0)=\\int_0^1x\\,\\mathrm dx=\\frac12", "basis": "数值代入", "note": "对 t 求偏导得 x e^{tx}，代 t=0 只剩 x；积分得 1/2，与直接积出 (e^t−1)/t 再求导的结果相同。" }
+    ],
+    "result": "F'(t)=\\int_a^b\\frac{\\partial f}{\\partial t}(x,t)\\,\\mathrm dx",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "两边都是 f 的变化率对 x 的积分；若 x 以 s 计、f 无量纲，F 与 F′ 分别带 s 与纯数。"
+    },
+    "reading": "交换不是恒等式，而是一条有前提的定理：被积函数与它的偏导都要足够规矩。缺一条，右边的积分可能根本不存在。",
+    "pitfalls": [
+      { "wrong": "把 f_t 写成全导数 df/dt。", "why": "积分时 x 固定，只有 t 在动；全导数默认 x 也随 t 变，会多出 f_x x′(t) 一项。" },
+      { "wrong": "不检查 f_t 的连续性就交换。", "why": "余项要靠一致连续压小；f_t 若在矩形上不连续，误差没有公共界，交换失去依据。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是积分号下求导（莱布尼茨法则的常限情形），不是竞赛原题。" },
+    "example": {
+      "scenario": "F(t)=∫₀¹e^{tx}dx，用积分号下求导算 F′(0)，并与差商核对",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，t 只是积分参数。",
+      "inputs": { "h": 0.001 },
+      "calc": [
+        { "no": "C1", "expr": "0.5", "sig_figs": 2, "unit": "无量纲", "note": "∫₀¹x dx 的值" },
+        { "no": "C2", "expr": "((Math.exp(0.001)-1)/0.001-1)/0.001", "sig_figs": 4, "unit": "无量纲", "note": "h=0.001 的差商" },
+        { "no": "C3", "expr": "Math.abs(((Math.exp(0.001)-1)/0.001-1)/0.001-0.5)", "sig_figs": 2, "unit": "无量纲", "note": "与 1/2 的偏差" }
+      ],
+      "sig_figs": 4,
+      "reading": "差商 0.50017，与 1/2 相差 0.00017；h 缩小十倍，偏差也按同样比例缩小。"
+    }
+  },
+  {
+    "lesson": "L1-22",
+    "eq_id": "eq-2-3-22-07",
+    "title": "端点也动：多出来的两根竖条",
+    "question": "上下限都随 t 变时，F′(t) 为什么会多出两个边界项？",
+    "given": ["F(t)=∫_{a(t)}^{b(t)} f(x,t)dx", "a、b 可微，f 与 f_t 连续", "a(t)≤b(t)"],
+    "unknown": ["F′(t) 的三项式", "两个边界项的符号来源"],
+    "tex": "F'(t)=\\int_{a(t)}^{b(t)}f_t(x,t)\\,\\mathrm dx+f\\bigl(b(t),t\\bigr)b'(t)-f\\bigl(a(t),t\\bigr)a'(t)",
+    "symbols": [
+      { "sym": "b'(t)", "read": "b 撇", "meaning": "上限移动的速度", "unit": "与 x 相同除以 t 的单位" },
+      { "sym": "f(b(t),t)", "read": "f 在右端点", "meaning": "上限处被积函数的值", "unit": "与 f 相同" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "F(t)=G\\bigl(a(t),b(t),t\\bigr),\\qquad G(u,v,t)=\\int_u^v f(x,t)\\,\\mathrm dx", "basis": "定义（三元函数）", "note": "把上下限当成独立的自变量，先造一个三元函数 G；端点随 t 动的部分交给链式法则处理。" },
+      { "no": "S2", "tex": "F'(t)=G_u\\,a'(t)+G_v\\,b'(t)+G_t", "basis": "微积分基本定理", "note": "三元复合函数求导：三个中间变量各贡献一项，系数是 G 对它们的偏导。" },
+      { "no": "S3", "tex": "G_v=f\\bigl(b(t),t\\bigr),\\qquad G_u=-f\\bigl(a(t),t\\bigr),\\qquad G_t=\\int_{a(t)}^{b(t)}f_t(x,t)\\,\\mathrm dx", "basis": "微积分基本定理", "note": "对上限求偏导由基本定理给端点值；对下限求偏导要给负号，因为下限增大让积分变小；对 t 求偏导就是 f_t 的积分。" },
+      { "no": "S4", "tex": "F'(t)=\\int_{a(t)}^{b(t)}f_t(x,t)\\,\\mathrm dx+f\\bigl(b(t),t\\bigr)b'(t)-f\\bigl(a(t),t\\bigr)a'(t)", "basis": "代数变形", "note": "把 S3 代进 S2；三项依次是内部升降、右端扫出的一条、左端让出的一条。" },
+      { "no": "S5", "tex": "a\\ \\text{不动}:\\quad F'(t)=\\int_a^{b(t)}f_t\\,\\mathrm dx+f\\bigl(b(t),t\\bigr)b'(t)", "basis": "题设条件", "note": "下限为常数时 a′=0，第三项消失；只写第一项会漏掉端点扫出的那块面积。" },
+      { "no": "S6", "tex": "F(t)=\\int_0^t\\left(x^{2}+t\\right)\\mathrm dx,\\ t=1:\\quad F(1)=\\frac13+1=\\frac43", "basis": "数值代入", "note": "先积出 F(t)=t³/3+t²；t=1 时 F=4/3，供下一步核对。" },
+      { "no": "S7", "tex": "F'(1)=\\int_0^1 1\\,\\mathrm dx+f(1,1)\\cdot1=1+2=3", "basis": "数值代入", "note": "f_t=1 的积分为 1，右端点 f(1,1)=2 乘 b′=1 得 2，合计 3；直接对 t³/3+t² 求导得 t²+2t，在 t=1 处也是 3。" }
+    ],
+    "result": "F'(t)=\\int_{a(t)}^{b(t)}f_t\\,\\mathrm dx+f(b(t),t)b'(t)-f(a(t),t)a'(t)",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "三项都是 f 乘“参数对 t 的变化率”，量纲与 F′ 一致；f_t dx 与 f·b′ 都带 f 除以 t 单位的量纲。"
+    },
+    "reading": "面积变化有三个来源：曲线本身升降、右端扫出一条、左端让出一条；后两条只在端点移动时出现，左边那条带负号。",
+    "pitfalls": [
+      { "wrong": "只写 ∫f_t dx，漏掉两个边界项。", "why": "端点移动会扫出新面积；F(t)=∫₀^t(x²+t)dx 在 t=1 处，漏项会得 1 而不是 3。" },
+      { "wrong": "把下限项的符号也写成正。", "why": "下限增大让区间变短、积分变小，贡献必须是 −f(a,t)a′(t)；符号丢了下限一动结果就错。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是含参积分的一般求导法则，不是竞赛原题。" },
+    "example": {
+      "scenario": "F(t)=∫₀^t(x²+t)dx，在 t=1 处用三项式求导并直接核对",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，t 只是积分参数。",
+      "inputs": { "t": 1 },
+      "calc": [
+        { "no": "C1", "expr": "1**3/3+1**2", "sig_figs": 4, "unit": "无量纲", "note": "F(1) 的值" },
+        { "no": "C2", "expr": "1+(1**2+1)", "sig_figs": 3, "unit": "无量纲", "note": "三项式：内部 1 加右端 2" },
+        { "no": "C3", "expr": "1**2+2*1", "sig_figs": 2, "unit": "无量纲", "note": "直接对 t³/3+t² 求导" }
+      ],
+      "sig_figs": 4,
+      "reading": "三项式给 3，直接求导给 3；右端扫出的那一项 2 比内部的 1 还大，漏掉它结果会差到三倍。"
+    }
+  },
+  {
+    "lesson": "L1-22",
+    "eq_id": "eq-2-3-22-08",
+    "title": "算例：借含参积分算出 ∫₀^∞ xe^{−x}sin x dx",
+    "question": "怎样用一个已知的含参积分，把 ∫₀^∞ xe^{−x}sin x dx 一次算出来？",
+    "given": ["F(t)=∫₀^∞ e^{−x}cos(tx)dx=1/(1+t²)", "控制函数 xe^{−x}，其积分等于 1", "t 取在 [0,2] 内"],
+    "unknown": ["F′(t) 的两种算法", "目标积分在 t=1 的值"],
+    "tex": "F'(t)=-\\int_0^{\\infty}xe^{-x}\\sin(tx)\\,\\mathrm dx,\\qquad F'(t)=-\\frac{2t}{(1+t^{2})^{2}}",
+    "symbols": [
+      { "sym": "F(t)", "read": "F", "meaning": "已知的含参积分", "unit": "秒（s，x 以 s 计时）" },
+      { "sym": "I", "read": "艾", "meaning": "待求的积分，等于 −F′(1)", "unit": "秒（s，x 以 s 计时）" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "F(t)=\\int_0^{\\infty}e^{-x}\\cos(tx)\\,\\mathrm dx=\\frac{1}{1+t^{2}}", "basis": "题设条件", "note": "这个闭式由两次分部积分得到，指数因子保证收敛；把它当作已知的出发点。" },
+      { "no": "S2", "tex": "F'(t)=\\int_0^{\\infty}\\frac{\\partial}{\\partial t}\\left[e^{-x}\\cos(tx)\\right]\\mathrm dx=-\\int_0^{\\infty}xe^{-x}\\sin(tx)\\,\\mathrm dx", "basis": "微积分基本定理", "note": "对 t 求偏导把 cos(tx) 变成 −x sin(tx)；交换求导与积分的依据在 S6，那里给出可积的控制函数。" },
+      { "no": "S3", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{1}{1+t^{2}}=-\\frac{2t}{(1+t^{2})^{2}}", "basis": "代数变形", "note": "对闭式求导：把 1+t² 看成 u，用链式法则得 −u′/u²，其中 u′=2t。" },
+      { "no": "S4", "tex": "-\\int_0^{\\infty}xe^{-x}\\sin(tx)\\,\\mathrm dx=-\\frac{2t}{(1+t^{2})^{2}}", "basis": "代数变形", "note": "S2 与 S3 算的是同一个 F′(t)，两式相等；把待求积分孤立出来，只需在 t=1 处取值。" },
+      { "no": "S5", "tex": "t=1:\\quad I=\\int_0^{\\infty}xe^{-x}\\sin x\\,\\mathrm dx=\\frac{2\\cdot1}{(1+1)^{2}}=\\frac12=0.5", "basis": "数值代入", "note": "代入 t=1，右边是 2/4；左边正是目标积分，注意两个负号相消。" },
+      { "no": "S6", "tex": "\\left|-xe^{-x}\\sin(tx)\\right|\\le xe^{-x},\\qquad \\int_0^{\\infty}xe^{-x}\\,\\mathrm dx=1<\\infty", "basis": "题设条件", "note": "控制函数与 t 无关且可积，交换才站得住；没有这样一条上界，形式求导可能给出不收敛的积分。" },
+      { "no": "S7", "tex": "\\left[-\\frac{e^{-x}(x\\sin x+x\\cos x+\\cos x)}{2}\\right]_0^{\\infty}=0-\\left(-\\frac12\\right)=\\frac12", "basis": "数值代入", "note": "直接分部核对：x→∞ 时指数压过多项式，上端为 0；x=0 处括号里只剩 cos0=1，代入得 1/2。" }
+    ],
+    "result": "\\int_0^{\\infty}xe^{-x}\\sin x\\,\\mathrm dx=\\frac12",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "x 按纯数处理时结果无量纲；若 x 以秒计，则 t 的单位是 s⁻¹，F 与 I 都带秒。"
+    },
+    "reading": "求导把 cos 变成 sin，恰好凑出待求的积分；一个已经算好的含参积分，等于一整族积分的结果。",
+    "pitfalls": [
+      { "wrong": "把符号写成 I=+F′(1)。", "why": "F′(t) 里带着负号，I 是 −F′(1)；漏掉负号会得到 −0.5，与直接分部积分的结果冲突。" },
+      { "wrong": "不检查控制函数就交换。", "why": "无穷区间上的交换需要与 t 无关的可积上界；本例的上界是 xe^{−x}，它的积分等于 1，条件成立。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是课本算例 2.22 的含参积分算法，不是竞赛原题。" },
+    "example": {
+      "scenario": "用 F′(t)=−2t/(1+t²)² 计算 t=1 与 t=2 处的积分值",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，t 只是积分参数。",
+      "inputs": { "t1": 1, "t2": 2 },
+      "calc": [
+        { "no": "C1", "expr": "2*1/(1+1**2)**2", "sig_figs": 2, "unit": "无量纲", "note": "t=1 处的目标积分" },
+        { "no": "C2", "expr": "2*2/(1+2**2)**2", "sig_figs": 3, "unit": "无量纲", "note": "t=2 处的同类积分" },
+        { "no": "C3", "expr": "2*0.5/(1+0.5**2)**2", "sig_figs": 2, "unit": "无量纲", "note": "t=0.5 处的同类积分" }
+      ],
+      "sig_figs": 3,
+      "reading": "t=1 得 0.5，t=2 得 0.16，t=0.5 得 0.64；参数越大，乘积相消越强，积分值越小。"
+    }
+  }
+]

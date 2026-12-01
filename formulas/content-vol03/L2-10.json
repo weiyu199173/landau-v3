@@ -1,0 +1,632 @@
+[
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-01",
+    "title": "L 里没出现的坐标：它的共轭动量守恒",
+    "question": "拉格朗日量不显含某个坐标 qᵃ，为什么它的共轭动量 p_a 就是常数？",
+    "given": ["拉格朗日量 L(q, q̇, t)", "该坐标满足 ∂L/∂qᵃ=0（L 的表达式里不出现 qᵃ）", "真实路径满足欧拉–拉格朗日方程"],
+    "unknown": ["p_a 随时间的演化", "p_a 的物理含义"],
+    "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}=0\\quad\\Longrightarrow\\quad p_a=\\frac{\\partial L}{\\partial\\dot q^a}=\\text{常数}.",
+    "symbols": [
+      { "sym": "q^a", "read": "q a", "meaning": "第 a 个广义坐标", "unit": "随坐标而定" },
+      { "sym": "\\dot q^a", "read": "q a 点", "meaning": "对应的广义速度", "unit": "随坐标而定" },
+      { "sym": "p_a", "read": "p a", "meaning": "与 qᵃ 共轭的广义动量", "unit": "随坐标而定" },
+      { "sym": "L", "read": "L", "meaning": "拉格朗日量，量纲是能量", "unit": "J" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}-\\frac{\\partial L}{\\partial q^a}=0", "basis": "物理定律（欧拉–拉格朗日方程）", "note": "每个广义坐标配一条方程，左边两项分别是动量项与力项。" },
+      { "no": "S2", "tex": "\\frac{\\partial L}{\\partial q^a}=0", "basis": "题设条件", "note": "L 的表达式里根本没有 qᵃ，对它求偏导当然为零。这条坐标就叫循环坐标。" },
+      { "no": "S3", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}=0", "basis": "代数变形", "note": "把 S2 代进 S1，力项整项消失，只剩动量项等于零。" },
+      { "no": "S4", "tex": "p_a\\equiv\\frac{\\partial L}{\\partial\\dot q^a}", "basis": "定义", "note": "这个偏导数就叫 qᵃ 的共轭动量；笛卡尔坐标下它就是 m q̇。" },
+      { "no": "S5", "tex": "p_a=\\text{常数}", "basis": "微积分基本定理", "note": "一个量的时间导数在整个区间上为零，它就与时间无关。注意这是由对称性直接读出的结论，不必解运动方程。" }
+    ],
+    "result": "p_a=\\frac{\\partial L}{\\partial\\dot q^a}=\\text{常数}",
+    "dimension": {
+      "check": "共轭动量在笛卡尔坐标下就是动量",
+      "expr": "kg*m/s == N*s",
+      "note": "p_a 的量纲随坐标选取而变；取 q 为长度时它是 kg·m/s，与冲量 N·s 同量纲。"
+    },
+    "reading": "循环坐标不等于“周期性变化的坐标”。φ 可以一直转下去，L 完全不看它，就守恒；反过来，一个坐标纹丝不动，只要 L 里出现它，就不是循环坐标。守恒不是解方程解出来的，是从 L 的形状里直接读出来的。",
+    "pitfalls": [
+      { "wrong": "把循环坐标理解成“随时间周期变化的坐标”。", "why": "循环坐标的判据只有一条：L 的表达式中不出现它。φ 在中心力问题里一直增大，照样是循环坐标。" },
+      { "wrong": "认为 ∂L/∂qᵃ=0 就说明 qᵃ 也是常数。", "why": "守恒的是共轭动量 p_a，不是坐标本身；自由粒子的 x 是循环坐标，x 却随时间线性增大。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "循环坐标与共轭动量守恒是分析力学标准内容，按课页符号给出推导。" },
+    "example": {
+      "scenario": "质量 m=2.0 kg 的粒子在只与 y 有关的势场中运动，x 是循环坐标；比较两个时刻的 p_x",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只比较两个确定状态下同一个偏导数的数值。",
+      "inputs": { "m": 2.0, "vx": 3.0 },
+      "calc": [
+        { "no": "C1", "expr": "2.0*3.0", "sig_figs": 2, "unit": "kg*m/s", "note": "较早时刻的 p_x=m·v_x" },
+        { "no": "C2", "expr": "2.0*3.0", "sig_figs": 2, "unit": "kg*m/s", "note": "较晚时刻的 p_x，x 方向没有力，v_x 未变" },
+        { "no": "C3", "expr": "6.0-6.0", "sig_figs": 1, "unit": "kg*m/s", "note": "两个时刻之差为零，符合守恒" }
+      ],
+      "sig_figs": 2,
+      "expected_no": "C1",
+      "reading": "p_x 在两个时刻都是 6.0 kg·m/s，差值为零。粒子在 y 方向被势场加速，x 方向的动量却一点没动，因为 L 里没有 x。"
+    }
+  },
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-02",
+    "title": "整体平移：位置变、速度不变",
+    "question": "把 N 个质点同时平移一小段，为什么位置有变分而速度的变分为零？",
+    "given": ["N 个质点，位置 r_i", "固定单位方向 a，平移量 ε 为常数", "变换 r_i → r_i + εa"],
+    "unknown": ["δr_i 与 δṙ_i", "平移后质点间相对位置的变化"],
+    "tex": "\\mathbf r_i\\to\\mathbf r_i+\\epsilon\\mathbf a,\\qquad \\delta\\mathbf r_i=\\epsilon\\mathbf a,\\qquad \\delta\\dot{\\mathbf r}_i=0.",
+    "symbols": [
+      { "sym": "\\mathbf r_i", "read": "r i", "meaning": "第 i 个质点的位置矢量", "unit": "m" },
+      { "sym": "\\epsilon", "read": "epsilon", "meaning": "平移的无穷小长度参数", "unit": "m" },
+      { "sym": "\\mathbf a", "read": "a", "meaning": "固定的单位方向矢量", "unit": "无量纲" },
+      { "sym": "\\delta\\mathbf r_i", "read": "delta r i", "meaning": "位置的变分", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathbf r_i'=\\mathbf r_i+\\epsilon\\mathbf a", "basis": "定义", "note": "所有质点用同一个 ε、同一个 a 挪动，这就是“整体”平移。" },
+      { "no": "S2", "tex": "\\delta\\mathbf r_i=\\mathbf r_i'-\\mathbf r_i=\\epsilon\\mathbf a", "basis": "定义", "note": "变分就是新位置减旧位置，直接得到 εa；它与 i 无关，每个质点挪得一样多。" },
+      { "no": "S3", "tex": "\\dot{\\mathbf r}_i'=\\frac{\\mathrm d}{\\mathrm dt}(\\mathbf r_i+\\epsilon\\mathbf a)=\\dot{\\mathbf r}_i", "basis": "微积分基本定理", "note": "ε 与 a 都不随时间变，它们的导数项为零，所以速度完全不变。" },
+      { "no": "S4", "tex": "\\delta\\dot{\\mathbf r}_i=\\dot{\\mathbf r}_i'-\\dot{\\mathbf r}_i=0", "basis": "代数变形", "note": "速度的变分为零。这是整体平移区别于一般变分的关键：位置动了，速度没动。" },
+      { "no": "S5", "tex": "\\mathbf r_i'-\\mathbf r_j'=(\\mathbf r_i+\\epsilon\\mathbf a)-(\\mathbf r_j+\\epsilon\\mathbf a)=\\mathbf r_i-\\mathbf r_j", "basis": "代数变形", "note": "每对质点的相对位置不变。这就是只靠内力时 L 在整体平移下不变的根源。" }
+    ],
+    "result": "\\delta\\mathbf r_i=\\epsilon\\mathbf a,\\qquad \\delta\\dot{\\mathbf r}_i=0",
+    "dimension": {
+      "check": "变分是长度，εa 也是长度",
+      "expr": "m == m",
+      "note": "ε 的单位是 m，a 是无量纲单位矢量，乘积仍是 m，与 δr_i 同量纲。"
+    },
+    "reading": "整体平移只改位置的起点，不改速度，也不改质点之间的相对位置。所以由相对位置构成的相互作用部分对平移“无感”；一旦有外场，相对外场的位置变了，L 就会变，这层对称性也就断了。",
+    "pitfalls": [
+      { "wrong": "认为整体平移时速度也跟着变分。", "why": "平移量 εa 与时间无关，求导后为零；若让 ε 随时间变，那就不是整体平移，而是换参考系了。" },
+      { "wrong": "把“L 在平移下不变”当成自动成立。", "why": "只有 L 只依赖相对位置、没有外场时才成立；均匀重力场里竖直平移会改变高度与势能，L 就变了。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "整体平移的变分是诺特定理标准推导的第一步，按课页符号复述。" },
+    "example": {
+      "scenario": "两个质点整体沿 x 方向平移 ε=0.05 m，比较平移前后的速度与间距",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只比较平移前后两个确定状态。",
+      "inputs": { "eps": 0.05, "ax": 1.0, "v1": 2.0, "d": 1.4 },
+      "calc": [
+        { "no": "C1", "expr": "0.05*1.0", "sig_figs": 1, "unit": "m", "note": "位置变分大小 |δr|=ε|a|" },
+        { "no": "C2", "expr": "1.4-1.4", "sig_figs": 1, "unit": "m", "note": "质点间距的变化，两个位置同时挪，差为零" },
+        { "no": "C3", "expr": "2.0-2.0", "sig_figs": 1, "unit": "m/s", "note": "速度变分，ε 与 a 不随时间变，故为零" }
+      ],
+      "sig_figs": 1,
+      "reading": "每个质点都挪了 0.05 m，间距变化为 0，速度变化为 0。位置动了而速度没动，正是整体平移的签名。"
+    }
+  },
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-03",
+    "title": "作用的变分只剩端点上的账",
+    "question": "既然整体平移让每个质点都动了，为什么 δS 只由两个端点时刻的动量决定？",
+    "given": ["L 在整体平移下不变", "真实路径满足 E-L 方程", "δr_i=εa，δṙ_i=0"],
+    "unknown": ["作用量的一阶变分 δS"],
+    "tex": "\\delta S=\\left[\\sum_i\\frac{\\partial L}{\\partial\\dot{\\mathbf r}_i}\\cdot\\delta\\mathbf r_i\\right]_{t_1}^{t_2}=\\epsilon\\,\\mathbf a\\cdot\\left[\\sum_i\\mathbf p_i\\right]_{t_1}^{t_2}.",
+    "symbols": [
+      { "sym": "S", "read": "S", "meaning": "作用量，L 对时间的积分", "unit": "J*s" },
+      { "sym": "\\mathbf p_i", "read": "p i", "meaning": "第 i 个质点的动量 ∂L/∂ṙ_i", "unit": "kg*m/s" },
+      { "sym": "t_1,\\ t_2", "read": "t 一、t 二", "meaning": "路径的起止时刻", "unit": "s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\delta S=\\int_{t_1}^{t_2}\\sum_i\\left(\\frac{\\partial L}{\\partial\\mathbf r_i}\\cdot\\delta\\mathbf r_i+\\frac{\\partial L}{\\partial\\dot{\\mathbf r}_i}\\cdot\\delta\\dot{\\mathbf r}_i\\right)\\mathrm dt", "basis": "定义", "note": "作用量对路径取一阶变分，位置项与速度项各来一项。" },
+      { "no": "S2", "tex": "\\int_{t_1}^{t_2}\\sum_i\\frac{\\partial L}{\\partial\\dot{\\mathbf r}_i}\\cdot\\delta\\dot{\\mathbf r}_i\\,\\mathrm dt=\\left[\\sum_i\\mathbf p_i\\cdot\\delta\\mathbf r_i\\right]_{t_1}^{t_2}-\\int_{t_1}^{t_2}\\sum_i\\dot{\\mathbf p}_i\\cdot\\delta\\mathbf r_i\\,\\mathrm dt", "basis": "微积分基本定理", "note": "对速度项做分部积分，把对时间的导数从 δṙ 挪到 ∂L/∂ṙ 上，代价是多出一个端点项。" },
+      { "no": "S3", "tex": "\\frac{\\partial L}{\\partial\\mathbf r_i}-\\dot{\\mathbf p}_i=0", "basis": "物理定律（欧拉–拉格朗日方程）", "note": "真实路径上两条被积项正好抵消，体积分整体为零。" },
+      { "no": "S4", "tex": "\\delta S=\\left[\\sum_i\\mathbf p_i\\cdot\\delta\\mathbf r_i\\right]_{t_1}^{t_2}", "basis": "代数变形", "note": "体积分消失后，只剩 S2 里的端点项。" },
+      { "no": "S5", "tex": "\\delta S=\\epsilon\\,\\mathbf a\\cdot\\left[\\sum_i\\mathbf p_i\\right]_{t_1}^{t_2}", "basis": "题设条件", "note": "代入 δr_i=εa，公共因子 ε 与常矢量 a 可以从求和号里提出来。" }
+    ],
+    "result": "\\delta S=\\epsilon\\,\\mathbf a\\cdot\\left[\\sum_i\\mathbf p_i\\right]_{t_1}^{t_2}",
+    "dimension": {
+      "check": "两边都是作用量",
+      "expr": "kg*m^2/s == J*s",
+      "note": "ε 是 m，a 无量纲，P 是 kg·m/s，乘积 m·kg·m/s=kg·m²/s，与 J·s 同量纲。"
+    },
+    "reading": "整条路径都动了，但变分只在端点留下痕迹。原因不是速度快慢，而是分部积分把体内的贡献转成了端点账；而真实路径又让体内的账刚好结平。对称性是否成立，就看这笔端点账等不等于零。",
+    "pitfalls": [
+      { "wrong": "看到 δṙ_i=0 就认为速度项完全不进 δS。", "why": "速度项在分部积分后变成端点项，端点项恰恰是最后留下的部分；漏掉分部积分就得不到守恒量。" },
+      { "wrong": "把端点项的上下限写成同一个时刻。", "why": "方括号表示 t₂ 的值减 t₁ 的值；只有两个时刻的动量相等时它才为零。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "作用量变分的端点项是诺特定理的标准中间结果。" },
+    "example": {
+      "scenario": "取 ε=0.02 m、a 沿 x 方向，单质点在 t₁ 时 P=3.0 kg·m/s、t₂ 时 P=5.0 kg·m/s（外力沿 x 作用），比较两端的端点项",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只比较两个确定时刻的动量数值。",
+      "inputs": { "eps": 0.02, "P1": 3.0, "P2": 5.0 },
+      "calc": [
+        { "no": "C1", "expr": "0.02*3.0", "sig_figs": 2, "unit": "J*s", "note": "t₁ 端的贡献 εa·P₁" },
+        { "no": "C2", "expr": "0.02*5.0", "sig_figs": 2, "unit": "J*s", "note": "t₂ 端的贡献 εa·P₂" },
+        { "no": "C3", "expr": "0.02*5.0-0.02*3.0", "sig_figs": 1, "unit": "J*s", "note": "端点项之差，即 δS；不为零说明平移对称被外力破坏" }
+      ],
+      "sig_figs": 2,
+      "reading": "两端分别是 0.06 与 0.10 J·s，δS=0.04 J·s，不为零。若撤掉外力、动量保持不变，两端的数相同，δS 恒为零，守恒量才成立。"
+    }
+  },
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-04",
+    "title": "总动量守恒：端点账对任意区间都为零",
+    "question": "为什么整体平移对称性给出的是“总动量不变”，而不是某个质点的动量不变？",
+    "given": ["L 在整体平移下不变，δS=0", "δS=εa·[P]_{t₁}^{t₂} 对任意 ε、任意区间成立", "p_i=∂L/∂ṙ_i，笛卡尔坐标下为 m_i ṙ_i"],
+    "unknown": ["总动量 P 的时间依赖", "质心速度"],
+    "tex": "\\mathbf P=\\sum_i\\mathbf p_i=\\text{常矢量}.",
+    "symbols": [
+      { "sym": "\\mathbf P", "read": "P", "meaning": "系统总动量", "unit": "kg*m/s" },
+      { "sym": "\\mathbf p_i", "read": "p i", "meaning": "第 i 个质点的动量", "unit": "kg*m/s" },
+      { "sym": "M", "read": "M", "meaning": "系统总质量 Σm_i", "unit": "kg" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\delta S=\\epsilon\\,\\mathbf a\\cdot\\left[\\mathbf P\\right]_{t_1}^{t_2}=0", "basis": "题设条件", "note": "平移对称要求 δS 对任意 ε、任意 a、任意时间区间都为零。" },
+      { "no": "S2", "tex": "\\mathbf a\\cdot\\left(\\mathbf P(t_2)-\\mathbf P(t_1)\\right)=0\\quad\\text{对任意}\\ \\mathbf a", "basis": "代数变形", "note": "ε 可正可负且不为零，两边除以 ε；剩下的等式对每个方向 a 都成立。" },
+      { "no": "S3", "tex": "\\mathbf P(t_2)-\\mathbf P(t_1)=0", "basis": "代数变形", "note": "一个矢量与所有方向的点积都为零，这个矢量只能是零矢量。" },
+      { "no": "S4", "tex": "\\mathbf P(t_2)=\\mathbf P(t_1)\\ \\text{对任意}\\ t_1,t_2", "basis": "微积分基本定理", "note": "两个任意时刻的数值都相同，说明 P 与时间无关，是常矢量。" },
+      { "no": "S5", "tex": "\\dot{\\mathbf R}=\\frac{\\mathbf P}{M}=\\text{常矢量}", "basis": "定义", "note": "质心 R=Σm_i r_i/M，其速度等于总动量除以总质量；P 恒定，质心就匀速直线运动。" }
+    ],
+    "result": "\\mathbf P=\\sum_i\\mathbf p_i=\\text{常矢量}",
+    "dimension": {
+      "check": "总动量是动量",
+      "expr": "kg*m/s == N*s",
+      "note": "Σp_i 的单位是 kg·m/s，与冲量 N·s 同量纲。"
+    },
+    "reading": "守恒的是所有质点动量之和，单个质点的动量可以变。内力总是成对出现、和为零，所以只有外力能改变 P；而“没有外场”正是整体平移不改变 L 的条件。质心速度与内力无关，这就是冰面上两人互推后质心仍走直线的原因。",
+    "pitfalls": [
+      { "wrong": "认为整体平移对称意味着每个质点的动量都守恒。", "why": "对称性只约束求和后的 P；弹簧两端质点的动量各自振荡，总和才不变。" },
+      { "wrong": "把有外场时的 P 也当成守恒量。", "why": "外场会挑出特殊方向、破坏平移不变；此时 dP/dt 等于合外力，自由落体的竖直动量就在增大。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "总动量守恒由空间平移对称导出，是标准结论。" },
+    "example": {
+      "scenario": "光滑水平面上 m₁=2.0 kg、v₁=3.0 m/s 与静止的 m₂=1.0 kg 发生一维弹性碰撞，比较碰撞前后的总动量",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只比较碰撞前后两个确定状态的总动量。",
+      "inputs": { "m1": 2.0, "m2": 1.0, "u1": 3.0, "u2": 0.0 },
+      "calc": [
+        { "no": "C1", "expr": "2.0*3.0+1.0*0.0", "sig_figs": 2, "unit": "kg*m/s", "note": "碰前总动量" },
+        { "no": "C2", "expr": "2.0*1.0+1.0*4.0", "sig_figs": 2, "unit": "kg*m/s", "note": "碰后速度 1.0 与 4.0 m/s，总动量" },
+        { "no": "C3", "expr": "2.0*1.0+1.0*4.0-(2.0*3.0+1.0*0.0)", "sig_figs": 1, "unit": "kg*m/s", "note": "碰前后之差" }
+      ],
+      "sig_figs": 2,
+      "expected_no": "C2",
+      "reading": "碰前碰后总动量都是 6.0 kg·m/s，差值为零。质心速度 6.0/3.0=2.0 m/s，碰撞全程保持不变，尽管两球速度都变了。"
+    }
+  },
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-05",
+    "title": "无穷小转动：位置与速度的变分",
+    "question": "绕轴转一个无穷小角，位置和速度各自怎么变？叉乘的左右顺序为什么不能换？",
+    "given": ["无穷小转角矢量 δθ，方向沿转轴、大小是转角、按右手定则定向", "质点位置 r_i，速度 ṙ_i", "δθ 与时间无关"],
+    "unknown": ["δr_i 与 δṙ_i", "变分的分量形式"],
+    "tex": "\\delta\\mathbf r_i=\\delta\\boldsymbol\\theta\\times\\mathbf r_i,\\qquad \\delta\\dot{\\mathbf r}_i=\\delta\\boldsymbol\\theta\\times\\dot{\\mathbf r}_i.",
+    "symbols": [
+      { "sym": "\\delta\\boldsymbol\\theta", "read": "delta theta", "meaning": "无穷小转动矢量，方向沿转轴", "unit": "rad" },
+      { "sym": "\\mathbf r_i", "read": "r i", "meaning": "质点相对转轴原点的位置", "unit": "m" },
+      { "sym": "\\times", "read": "叉乘", "meaning": "矢量叉乘，结果垂直于两个因子", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\left|\\delta\\mathbf r_i\\right|=\\delta\\theta\\,r_i\\sin\\alpha", "basis": "定义", "note": "α 是位置矢量与转轴的夹角。绕轴转 δθ 后，质点沿垂直于轴的方向移动这么多，这正是叉乘的模。" },
+      { "no": "S2", "tex": "\\delta\\mathbf r_i\\perp\\mathbf r_i,\\qquad \\delta\\mathbf r_i\\perp\\delta\\boldsymbol\\theta", "basis": "定义", "note": "位移既要垂直于半径（不改变到轴的距离），又要垂直于转轴（在转动平面内），叉乘恰好同时满足这两条。" },
+      { "no": "S3", "tex": "\\delta\\boldsymbol\\theta=\\delta\\theta\\,\\hat z,\\ \\mathbf r=(1,0,0)\\ \\Longrightarrow\\ \\delta\\mathbf r=\\delta\\theta\\,\\hat z\\times\\hat x=\\delta\\theta\\,\\hat y", "basis": "代数变形", "note": "用最简的点核对方向：绕 z 轴正转，x 轴上的点应当往 +y 走，叉乘给出的正是 +y。" },
+      { "no": "S4", "tex": "\\mathbf r\\times\\delta\\boldsymbol\\theta=\\hat x\\times\\delta\\theta\\hat z=-\\delta\\theta\\,\\hat y", "basis": "代数变形", "note": "同样的量把顺序写反就得到 −y，等于同一个动作变成顺时针。叉乘不满足交换律，顺序固定为“转角在前、位置在后”。" },
+      { "no": "S5", "tex": "\\delta\\dot{\\mathbf r}_i=\\frac{\\mathrm d}{\\mathrm dt}(\\delta\\mathbf r_i)=\\delta\\boldsymbol\\theta\\times\\dot{\\mathbf r}_i", "basis": "微积分基本定理", "note": "δθ 与时间无关，求导只作用在 r_i 上，于是速度的变分是同一个叉乘形式。" }
+    ],
+    "result": "\\delta\\mathbf r_i=\\delta\\boldsymbol\\theta\\times\\mathbf r_i,\\qquad \\delta\\dot{\\mathbf r}_i=\\delta\\boldsymbol\\theta\\times\\dot{\\mathbf r}_i",
+    "dimension": {
+      "check": "叉乘结果与位置同量纲",
+      "expr": "m == m",
+      "note": "δθ 以弧度计、无量纲，叉乘位置后仍是 m，与 δr_i 同量纲。"
+    },
+    "reading": "无穷小转动的位移是“转轴叉乘位置”，不是“位置叉乘转轴”。用右手定则在 x 轴上的点核一次就能分辨：前者给出 +y，后者给出 −y。速度的变分形式与位置完全平行，因为 δθ 不随时间变。",
+    "pitfalls": [
+      { "wrong": "写成 δr= r×δθ。", "why": "顺序反了等于反向转动，δr、δL 全部变号，最后读出的守恒量也跟着变号；用右手定则在一个具体点上核一遍即可分辨。" },
+      { "wrong": "认为无穷小转角 δθ 是矢量就可以随意当普通矢量加减。", "why": "有限转动不满足矢量加法（转序有关），只有一阶无穷小转动才可用轴矢量表示；本式只保留一阶。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "无穷小转动的变分形式是标准运动学结果，按课页符号给出并加方向核对。" },
+    "example": {
+      "scenario": "质点在半径 1.0 m、方位角 30° 处，绕 z 轴转 δθ=0.35 rad，计算位移的大小与两个分量",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位置上做瞬时运动学核算。",
+      "inputs": { "r": 1.0, "phi_deg": 30, "dtheta": 0.35 },
+      "calc": [
+        { "no": "C1", "expr": "0.35*1.0", "sig_figs": 2, "unit": "m", "note": "位移大小 |δr|=δθ·r（位置与转轴垂直，sinα=1）" },
+        { "no": "C2", "expr": "-0.35*1.0*Math.sin(30*Math.PI/180)", "sig_figs": 2, "unit": "m", "note": "δx=−δθ·y" },
+        { "no": "C3", "expr": "0.35*1.0*Math.cos(30*Math.PI/180)", "sig_figs": 2, "unit": "m", "note": "δy=+δθ·x" }
+      ],
+      "sig_figs": 2,
+      "reading": "位移大小 0.35 m，分量为 (−0.175, 0.303) m；合起来模长仍是 0.35 m，方向沿切向，与位置矢量垂直。"
+    }
+  },
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-06",
+    "title": "δL 展开：位置项加动量项",
+    "question": "把转动变分代进 L 的一阶变分，会得到哪两项？",
+    "given": ["δr_i=δθ×r_i，δṙ_i=δθ×ṙ_i", "L 依赖所有 r_i 与 ṙ_i", "p_i=∂L/∂ṙ_i"],
+    "unknown": ["δL 的两项结构"],
+    "tex": "\\delta L=\\sum_i\\left[\\frac{\\partial L}{\\partial\\mathbf r_i}\\cdot(\\delta\\boldsymbol\\theta\\times\\mathbf r_i)+\\mathbf p_i\\cdot(\\delta\\boldsymbol\\theta\\times\\dot{\\mathbf r}_i)\\right].",
+    "symbols": [
+      { "sym": "\\delta L", "read": "delta L", "meaning": "L 的一阶变分", "unit": "J" },
+      { "sym": "\\partial L/\\partial\\mathbf r_i", "read": "L 对 r i 的偏导", "meaning": "与位置共轭的“力”项", "unit": "N" },
+      { "sym": "\\mathbf p_i", "read": "p i", "meaning": "动量 ∂L/∂ṙ_i", "unit": "kg*m/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\delta L=\\sum_i\\left(\\frac{\\partial L}{\\partial\\mathbf r_i}\\cdot\\delta\\mathbf r_i+\\frac{\\partial L}{\\partial\\dot{\\mathbf r}_i}\\cdot\\delta\\dot{\\mathbf r}_i\\right)", "basis": "微积分基本定理", "note": "多元函数的一阶变分等于各偏导乘对应变分再求和；这里每个质点有两组变量。" },
+      { "no": "S2", "tex": "\\delta\\mathbf r_i=\\delta\\boldsymbol\\theta\\times\\mathbf r_i,\\qquad \\delta\\dot{\\mathbf r}_i=\\delta\\boldsymbol\\theta\\times\\dot{\\mathbf r}_i", "basis": "题设条件", "note": "把转动变分代入 S1 的两个空位。" },
+      { "no": "S3", "tex": "\\frac{\\partial L}{\\partial\\dot{\\mathbf r}_i}=\\mathbf p_i", "basis": "定义", "note": "速度的偏导就是动量，第二项因此写成 p_i·(δθ×ṙ_i)。" },
+      { "no": "S4", "tex": "\\delta L=\\sum_i\\left[\\frac{\\partial L}{\\partial\\mathbf r_i}\\cdot(\\delta\\boldsymbol\\theta\\times\\mathbf r_i)+\\mathbf p_i\\cdot(\\delta\\boldsymbol\\theta\\times\\dot{\\mathbf r}_i)\\right]", "basis": "代数变形", "note": "逐项合并，得到位置项与速度项并列的形状。两项都含 δθ，但夹在叉乘的中间。" }
+    ],
+    "result": "\\delta L=\\sum_i\\left[\\frac{\\partial L}{\\partial\\mathbf r_i}\\cdot(\\delta\\boldsymbol\\theta\\times\\mathbf r_i)+\\mathbf p_i\\cdot(\\delta\\boldsymbol\\theta\\times\\dot{\\mathbf r}_i)\\right]",
+    "dimension": {
+      "check": "每一项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "∂L/∂r 是 N、δr 是 m，点积为 J；p 是 kg·m/s，δṙ 是 m/s，点积也是 J。"
+    },
+    "reading": "δL 的两项分别盯住位置与速度。位置项量的是“转动会不会把质点挪到势不同的地方”，速度项量的是“转动会不会改变速度的方向”。在有外场时位置项通常不为零，这正是角动量不守恒的来源。",
+    "pitfalls": [
+      { "wrong": "只保留位置项，认为速度项可以直接丢掉。", "why": "速度项一般不为零（有磁场时广义动量与速度不平行）；它和位置项最后一起合成全导数，丢掉就得不到 J。" },
+      { "wrong": "把 δL 写成两个标量相乘的顺序颠倒，例如 (δθ×r)·∂L/∂r。", "why": "点积可交换，这一处交换无害；真正不能换的是叉乘内部的顺序，那会改变正负号。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "δL 的两项展开是诺特定理推导的标准中间步。" },
+    "example": {
+      "scenario": "取 m=1.0 kg，质点在 (1.0,0,0) m 处、速度沿 +y、大小 2.0 m/s；沿 +y 的均匀外场给出 ∂L/∂r=(0,3.0,0) N；绕 z 轴转 δθ=0.1 rad",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定位形上做瞬时核算。",
+      "inputs": { "m": 1.0, "x": 1.0, "v": 2.0, "Fy": 3.0, "dtheta": 0.1 },
+      "calc": [
+        { "no": "C1", "expr": "0.1*1.0", "sig_figs": 1, "unit": "m", "note": "位移变分大小，方向沿 +y" },
+        { "no": "C2", "expr": "3.0*0.1", "sig_figs": 2, "unit": "J", "note": "位置项 ∂L/∂r·δr=(0,3,0)·(0,0.1,0)" },
+        { "no": "C3", "expr": "3.0*0.1+0.0", "sig_figs": 2, "unit": "J", "note": "速度项 p·δṙ 为零（δṙ 垂直于速度，p 与速度平行），故 δL 只剩位置项" }
+      ],
+      "sig_figs": 2,
+      "reading": "δL=0.30 J，不为零。外场沿 y 选了特殊方向，绕 z 转会把质点挪到势不同的位置，因此这个转动不是对称性，J_z 不守恒。"
+    }
+  },
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-07",
+    "title": "把 δθ 提到最前面：两项合成一个方括号",
+    "question": "怎样把夹在叉乘中间的 δθ 提出来，变成一个点乘？",
+    "given": ["δL=Σ[∂L/∂r_i·(δθ×r_i)+p_i·(δθ×ṙ_i)]", "标量三重积的轮换恒等式 a·(b×c)=b·(c×a)"],
+    "unknown": ["以 δθ 为公共因子的 δL 形式"],
+    "tex": "\\delta L=\\delta\\boldsymbol\\theta\\cdot\\sum_i\\left[\\mathbf r_i\\times\\frac{\\partial L}{\\partial\\mathbf r_i}+\\dot{\\mathbf r}_i\\times\\mathbf p_i\\right].",
+    "symbols": [
+      { "sym": "\\delta\\boldsymbol\\theta", "read": "delta theta", "meaning": "无穷小转动矢量", "unit": "rad" },
+      { "sym": "\\mathbf r_i\\times\\partial L/\\partial\\mathbf r_i", "read": "r 叉乘 L 对 r 的偏导", "meaning": "第 i 个质点受到的力矩", "unit": "N*m" },
+      { "sym": "\\dot{\\mathbf r}_i\\times\\mathbf p_i", "read": "r 点叉乘 p", "meaning": "速度与动量的叉乘", "unit": "kg*m^2/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathbf a\\cdot(\\mathbf b\\times\\mathbf c)=\\mathbf b\\cdot(\\mathbf c\\times\\mathbf a)", "basis": "代数变形", "note": "标量三重积在三个因子循环轮换时不变号；交换任意两个因子则变号。这条恒等式是提出 δθ 的工具。" },
+      { "no": "S2", "tex": "\\frac{\\partial L}{\\partial\\mathbf r_i}\\cdot(\\delta\\boldsymbol\\theta\\times\\mathbf r_i)=\\delta\\boldsymbol\\theta\\cdot\\left(\\mathbf r_i\\times\\frac{\\partial L}{\\partial\\mathbf r_i}\\right)", "basis": "代数变形", "note": "取 a=∂L/∂r_i、b=δθ、c=r_i，直接套 S1，δθ 被移到最前面。" },
+      { "no": "S3", "tex": "\\mathbf p_i\\cdot(\\delta\\boldsymbol\\theta\\times\\dot{\\mathbf r}_i)=\\delta\\boldsymbol\\theta\\cdot(\\dot{\\mathbf r}_i\\times\\mathbf p_i)", "basis": "代数变形", "note": "取 a=p_i、b=δθ、c=ṙ_i，同样把 δθ 提前；注意叉乘内两项的先后由恒等式决定，不能随手交换。" },
+      { "no": "S4", "tex": "\\delta L=\\delta\\boldsymbol\\theta\\cdot\\sum_i\\left[\\mathbf r_i\\times\\frac{\\partial L}{\\partial\\mathbf r_i}+\\dot{\\mathbf r}_i\\times\\mathbf p_i\\right]", "basis": "代数变形", "note": "δθ 与 i 无关，是从求和号外提出来的常矢量，剩下的方括号是一个与 i 有关的矢量和。" }
+    ],
+    "result": "\\delta L=\\delta\\boldsymbol\\theta\\cdot\\sum_i\\left[\\mathbf r_i\\times\\frac{\\partial L}{\\partial\\mathbf r_i}+\\dot{\\mathbf r}_i\\times\\mathbf p_i\\right]",
+    "dimension": {
+      "check": "δθ 无量纲，括号是力矩，点乘后是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "r×∂L/∂r 是 N·m（即 kg·m²/s²），ṙ×p 同为 kg·m²/s²，两者相加仍是能量量纲。"
+    },
+    "reading": "提出 δθ 之后，δL 变成“转角矢量点乘某个矢量”。这一步把“转动方向的选择”与“系统本身的响应”分离：括号里只描述系统，δθ 只描述我们转哪根轴。后面把括号化成全导数，守恒量就从括号里读出来。",
+    "pitfalls": [
+      { "wrong": "在轮换时把叉乘两项的顺序也一起换掉，写成 r_i×∂L/∂r_i 与 p_i×ṙ_i 相加。", "why": "恒等式只允许整体轮换，ṙ×p 换成 p×ṙ 会差一个负号，两项相消的结构就被破坏。" },
+      { "wrong": "认为 δθ·[ ] 中 δθ 可以按分量随意分配。", "why": "δθ 确实是常矢量，但一旦对任意 δθ 都要求 δL=0，方括号整体必须为零；按分量分配正是得到三个分量方程的依据。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "标量三重积轮换是矢量代数标准恒等式，本卡按课页推导重排。" },
+    "example": {
+      "scenario": "沿用 r=(1.0,0,0) m、∂L/∂r=(0,3.0,0) N、δθ=0.1 ẑ 的位形，先算方括号再点乘 δθ",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定位形上比较两种算法。",
+      "inputs": { "x": 1.0, "Fy": 3.0, "dtheta": 0.1 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*3.0", "sig_figs": 2, "unit": "N*m", "note": "方括号的 z 分量 r×∂L/∂r，即力矩" },
+        { "no": "C2", "expr": "0.1*3.0", "sig_figs": 2, "unit": "J", "note": "δθ 点乘方括号" },
+        { "no": "C3", "expr": "3.0*0.1", "sig_figs": 2, "unit": "J", "note": "直接由位置项算 δL，与 C2 相同" }
+      ],
+      "sig_figs": 2,
+      "reading": "两条路径都给出 0.30 J，说明轮换恒等式没有引入符号错误。方括号的物理身份是“力矩”，δθ 点乘力矩就是转动做的虚功。"
+    }
+  },
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-08",
+    "title": "方括号是一个全导数",
+    "question": "为什么 r×∂L/∂r+ṙ×p 恰好等于 d/dt(r×p)？",
+    "given": ["真实路径上 ∂L/∂r_i=ṗ_i", "p_i=∂L/∂ṙ_i", "叉乘满足乘积法则"],
+    "unknown": ["方括号与角动量时间导数的关系"],
+    "tex": "\\delta L=\\delta\\boldsymbol\\theta\\cdot\\frac{\\mathrm d}{\\mathrm dt}\\sum_i(\\mathbf r_i\\times\\mathbf p_i).",
+    "symbols": [
+      { "sym": "\\dot{\\mathbf p}_i", "read": "p i 点", "meaning": "动量对时间的导数，即力", "unit": "N" },
+      { "sym": "\\mathbf r_i\\times\\mathbf p_i", "read": "r i 叉乘 p i", "meaning": "第 i 个质点对原点的角动量", "unit": "kg*m^2/s" },
+      { "sym": "\\frac{\\mathrm d}{\\mathrm dt}", "read": "d dt", "meaning": "对时间求全导数", "unit": "1/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\partial L}{\\partial\\mathbf r_i}=\\dot{\\mathbf p}_i", "basis": "物理定律（欧拉–拉格朗日方程）", "note": "把 E-L 方程移项，位置偏导等于动量对时间的导数。这一步只对真实路径成立。" },
+      { "no": "S2", "tex": "\\mathbf r_i\\times\\frac{\\partial L}{\\partial\\mathbf r_i}+\\dot{\\mathbf r}_i\\times\\mathbf p_i=\\mathbf r_i\\times\\dot{\\mathbf p}_i+\\dot{\\mathbf r}_i\\times\\mathbf p_i", "basis": "题设条件", "note": "把 S1 代进方括号的第一项，方括号变成两项之和。" },
+      { "no": "S3", "tex": "\\frac{\\mathrm d}{\\mathrm dt}(\\mathbf r_i\\times\\mathbf p_i)=\\dot{\\mathbf r}_i\\times\\mathbf p_i+\\mathbf r_i\\times\\dot{\\mathbf p}_i", "basis": "微积分基本定理", "note": "乘积法则对叉乘同样成立，但两项的先后要保留：叉乘不交换，写反会差负号。" },
+      { "no": "S4", "tex": "\\delta L=\\delta\\boldsymbol\\theta\\cdot\\sum_i\\frac{\\mathrm d}{\\mathrm dt}(\\mathbf r_i\\times\\mathbf p_i)", "basis": "代数变形", "note": "S2 与 S3 右边逐项相同，整个方括号就是一个全导数。" },
+      { "no": "S5", "tex": "\\delta L=\\delta\\boldsymbol\\theta\\cdot\\frac{\\mathrm d}{\\mathrm dt}\\sum_i(\\mathbf r_i\\times\\mathbf p_i)", "basis": "代数变形", "note": "求和与求导可交换，把 d/dt 提到求和号外，得到以角动量为被求导对象的形状。" }
+    ],
+    "result": "\\delta L=\\delta\\boldsymbol\\theta\\cdot\\frac{\\mathrm d}{\\mathrm dt}\\sum_i(\\mathbf r_i\\times\\mathbf p_i)",
+    "dimension": {
+      "check": "δθ 无量纲，dJ/dt 是能量量纲",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "J 是 kg·m²/s，对时间求导得 kg·m²/s²，与 L 的能量量纲一致。"
+    },
+    "reading": "转动这一路比平移多绕一步：平移的变分直接就是端点项，转动的变分要先化成全导数，再从中读出被求导的对象。被求导的对象 r×p 正是角动量，于是“L 转动不变”就等价于“角动量不随时间变”。",
+    "pitfalls": [
+      { "wrong": "把乘积法则写成 d/dt(r×p)=ṙ×p−r×ṗ。", "why": "叉乘求导没有负号，只有两项顺序之别；负号是交换因子才出现的，写成减号会让结果差一倍。" },
+      { "wrong": "在非真实路径上也用 ∂L/∂r=ṗ。", "why": "这条等式就是运动方程，只在真实路径成立；诺特定理正是在真实路径上比较对称变换前后的作用量。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "角动量的全导数形式是诺特定理转动版本的标准一步。" },
+    "example": {
+      "scenario": "质点位于 r=(1.0,0,0) m，受沿 +y 的恒力 3.0 N，计算 dJ_z/dt 与 δθ=0.1 时的 δL",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定位形上求瞬时变化率。",
+      "inputs": { "x": 1.0, "Fy": 3.0, "dtheta": 0.1 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*3.0-0.0*0.0", "sig_figs": 2, "unit": "N*m", "note": "r×ṗ 的 z 分量 = x·F_y − y·F_x，即力矩" },
+        { "no": "C2", "expr": "0.1*3.0", "sig_figs": 2, "unit": "J", "note": "δL=δθ·dJ/dt" },
+        { "no": "C3", "expr": "3.0*0.1", "sig_figs": 2, "unit": "J", "note": "由位置项直接算，作为核对" }
+      ],
+      "sig_figs": 2,
+      "reading": "dJ_z/dt=3.0 N·m，δL=0.30 J。力矩不为零意味着 J_z 在变，转动不是对称性；两条算法给出同一个 δL，说明全导数这步没写错符号。"
+    }
+  },
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-09",
+    "title": "总角动量守恒：绕定点的一组方程",
+    "question": "L 在转动下不变，为什么得到的是整个矢量 J 不变，而不只是一个分量？",
+    "given": ["δL=δθ·dJ/dt", "L 在任意转动下不变，δL=0", "J=Σr_i×p_i 是对固定原点定义的"],
+    "unknown": ["J 的时间依赖与分量形式"],
+    "tex": "\\mathbf J=\\sum_i\\mathbf r_i\\times\\mathbf p_i=\\text{常矢量}.",
+    "symbols": [
+      { "sym": "\\mathbf J", "read": "J", "meaning": "系统对原点 O 的总角动量", "unit": "kg*m^2/s" },
+      { "sym": "\\mathbf r_i", "read": "r i", "meaning": "从原点 O 量起的位置", "unit": "m" },
+      { "sym": "\\mathbf p_i", "read": "p i", "meaning": "第 i 个质点的动量", "unit": "kg*m/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\delta L=\\delta\\boldsymbol\\theta\\cdot\\frac{\\mathrm d\\mathbf J}{\\mathrm dt}=0\\quad\\text{对任意}\\ \\delta\\boldsymbol\\theta", "basis": "题设条件", "note": "转动对称要求 δL 对任意转角矢量都为零。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d\\mathbf J}{\\mathrm dt}=0", "basis": "代数变形", "note": "一个矢量与所有方向点积都为零，它只能是零矢量；三个分量方程同时成立。" },
+      { "no": "S3", "tex": "\\mathbf J=\\text{常矢量}", "basis": "微积分基本定理", "note": "导数为零意味着 J 与时间无关，三个分量各自守恒。" },
+      { "no": "S4", "tex": "J_z=\\sum_i(x_i p_{yi}-y_i p_{xi})", "basis": "定义", "note": "把叉乘按分量写开，z 分量是 x p_y − y p_x；另两个分量形式相同但脚标轮换。" },
+      { "no": "S5", "tex": "\\mathbf J=\\text{常矢量}\\ \\Longleftarrow\\ L\\ \\text{在转动下不变}", "basis": "题设条件", "note": "箭头只能从右往左读：没有外场挑选特殊方向时成立。有外场时转动对称被破坏，J 一般不再守恒。" }
+    ],
+    "result": "\\mathbf J=\\sum_i\\mathbf r_i\\times\\mathbf p_i=\\text{常矢量}",
+    "dimension": {
+      "check": "两边都是角动量",
+      "expr": "kg*m^2/s == kg*m^2/s",
+      "note": "r 是 m、p 是 kg·m/s，叉乘得 kg·m²/s，与 J 同量纲。"
+    },
+    "reading": "转动的对称性比平移强一点：转角可以是任意方向，所以得到的是矢量的三个分量一起守恒。但这个结论有前提——外场不能挑出特殊方向。均匀重力场只保住绕竖直轴的那一份，J_x 与 J_y 都会变。",
+    "pitfalls": [
+      { "wrong": "认为只要系统没外力就一定有 J 守恒。", "why": "判据是 L 在转动下不变，不是“没有外力”；均匀磁场、偏离原点的固定力都会破坏转动对称。" },
+      { "wrong": "把 J 写成 Σp_i×r_i。", "why": "顺序反了会差一个负号，等于把角动量的方向整个翻转；r 在前、p 在后是定义。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "转动对称导出总角动量守恒，是标准诺特定理结果。" },
+    "example": {
+      "scenario": "两个质量各 1.0 kg 的质点分别位于 (±1.0,0,0) m，速度分别为 (0,2.0,0) 与 (0,−2.0,0) m/s，求对原点的 J_z",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定状态下把两个质点的角动量相加。",
+      "inputs": { "m": 1.0, "x1": 1.0, "v1": 2.0, "x2": -1.0, "v2": -2.0 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*(1.0*2.0-0.0*0.0)", "sig_figs": 2, "unit": "kg*m^2/s", "note": "第一个质点的 J_z=x p_y − y p_x" },
+        { "no": "C2", "expr": "1.0*(-1.0*-2.0-0.0*0.0)", "sig_figs": 2, "unit": "kg*m^2/s", "note": "第二个质点的 J_z" },
+        { "no": "C3", "expr": "1.0*(1.0*2.0)+1.0*(-1.0*-2.0)", "sig_figs": 2, "unit": "kg*m^2/s", "note": "两质点同向绕原点转，角动量相加" }
+      ],
+      "sig_figs": 2,
+      "reading": "两个质点各贡献 2.0，总 J_z=4.0 kg·m²/s。它们的总动量 Σp=0，系统对原点整体静止，却仍在转动，角动量不为零。"
+    }
+  },
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-10",
+    "title": "中心力下的极坐标：p_φ 就是 J_z",
+    "question": "为什么 V=V(r) 时，极坐标里的 φ 是循环坐标，而它的共轭动量就是角动量？",
+    "given": ["中心势 V=V(r)，只依赖到原点的距离", "极坐标 (r, φ)，速度平方 v²=ṙ²+r²φ̇²"],
+    "unknown": ["极坐标下的 L", "p_φ 的表达式与守恒性"],
+    "tex": "L=\\tfrac12m(\\dot r^2+r^2\\dot\\varphi^2)-V(r),\\qquad p_\\varphi=mr^2\\dot\\varphi=\\text{常量}=J_z.",
+    "symbols": [
+      { "sym": "r", "read": "r", "meaning": "到原点的距离", "unit": "m" },
+      { "sym": "\\varphi", "read": "phi", "meaning": "极角", "unit": "rad" },
+      { "sym": "p_\\varphi", "read": "p phi", "meaning": "与 φ 共轭的广义动量，即 J_z", "unit": "kg*m^2/s" },
+      { "sym": "V(r)", "read": "V r", "meaning": "中心势能", "unit": "J" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathbf r=r(\\cos\\varphi,\\ \\sin\\varphi)", "basis": "定义", "note": "把平面位置写成极坐标形式，两个自由度 r 与 φ。" },
+      { "no": "S2", "tex": "\\dot{\\mathbf r}=\\dot r(\\cos\\varphi,\\ \\sin\\varphi)+r\\dot\\varphi(-\\sin\\varphi,\\ \\cos\\varphi)", "basis": "微积分基本定理", "note": "对时间求导，链式法则产生两项：径向速度与切向速度。" },
+      { "no": "S3", "tex": "\\dot{\\mathbf r}^2=\\dot r^2+r^2\\dot\\varphi^2", "basis": "三角恒等式", "note": "两个方向互相垂直，交叉项含 cosφsinφ−sinφcosφ=0，平方和用 sin²+cos²=1 化简。" },
+      { "no": "S4", "tex": "L=\\tfrac12m(\\dot r^2+r^2\\dot\\varphi^2)-V(r)", "basis": "定义", "note": "动能是 ½m v²，势能只依赖 r；L 表达式中确实不出现 φ。" },
+      { "no": "S5", "tex": "\\frac{\\partial L}{\\partial\\varphi}=0\\ \\Longrightarrow\\ \\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot\\varphi}=0", "basis": "物理定律（欧拉–拉格朗日方程）", "note": "φ 是循环坐标，对应的 E-L 方程直接给出共轭动量守恒。" },
+      { "no": "S6", "tex": "p_\\varphi=\\frac{\\partial L}{\\partial\\dot\\varphi}=mr^2\\dot\\varphi", "basis": "定义", "note": "对 φ̇ 求偏导，½m r²φ̇² 给出 m r²φ̇；这个组合正好是 J_z。" }
+    ],
+    "result": "L=\\tfrac12m(\\dot r^2+r^2\\dot\\varphi^2)-V(r),\\qquad p_\\varphi=mr^2\\dot\\varphi=\\text{常量}=J_z",
+    "dimension": {
+      "check": "两边都是角动量",
+      "expr": "kg*m^2/s == kg*m^2/s",
+      "note": "m 是 kg、r² 是 m²、φ̇ 是 1/s，乘积 kg·m²/s，与角动量同量纲。"
+    },
+    "reading": "φ 不出现，是因为中心势对转动没有偏好。p_φ=m r²φ̇ 就是角动量的 z 分量，而 ½r²φ̇ 是矢径单位时间扫过的面积，所以角动量守恒等价于面积速度不变，这就是开普勒第二定律的内容。",
+    "pitfalls": [
+      { "wrong": "把 p_φ 当成总动量。", "why": "p_φ 的单位是 kg·m²/s，是角动量分量；总动量 P=Σmṙ 的单位是 kg·m/s，两者连量纲都不同。" },
+      { "wrong": "把极坐标动能写成 ½m(ṙ²+r²φ̇²) 时漏掉 r²，写成 ½m(ṙ²+φ̇²)。", "why": "切向速度是 rφ̇，不是 φ̇；漏掉 r 会让量纲从 m²/s² 变成 1/s²，量纲检查立刻暴露。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "中心力极坐标拉格朗日量与 p_φ 守恒是标准结果。" },
+    "example": {
+      "scenario": "m=0.50 kg 的粒子在中心势中，某时刻 r=2.0 m、φ̇=3.0 rad/s，计算 J_z、转动动能与面积速度",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定瞬时状态求值。",
+      "inputs": { "m": 0.5, "r": 2.0, "phidot": 3.0 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*2.0**2*3.0", "sig_figs": 2, "unit": "kg*m^2/s", "note": "J_z=m r² φ̇" },
+        { "no": "C2", "expr": "0.5*0.5*2.0**2*3.0**2", "sig_figs": 3, "unit": "J", "note": "转动动能 ½m r²φ̇²" },
+        { "no": "C3", "expr": "2*0.5*(0.5*2.0**2*3.0)", "sig_figs": 2, "unit": "kg*m^2/s", "note": "先算面积速度 ½r²φ̇=6.0 m²/s，再用 J_z=2m×面积速度复原，与 C1 一致" }
+      ],
+      "sig_figs": 2,
+      "reading": "J_z=6.0 kg·m²/s，转动动能 9.0 J，面积速度 6.0 m²/s。三个数满足 J_z=2m×面积速度=2×0.5×6.0。"
+    }
+  },
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-11",
+    "title": "换原点：角动量差一个 a×P",
+    "question": "角动量必须先说清楚对哪一点，换个原点会差多少？",
+    "given": ["原点 O，位置 r_i", "新原点 O′ 相对 O 的位置 a", "新位置 r_i′=r_i−a"],
+    "unknown": ["J′ 与 J 的关系", "两者相等的条件"],
+    "tex": "\\mathbf J'=\\sum_i(\\mathbf r_i-\\mathbf a)\\times\\mathbf p_i=\\mathbf J-\\mathbf a\\times\\mathbf P.",
+    "symbols": [
+      { "sym": "\\mathbf J", "read": "J", "meaning": "对原点 O 的总角动量", "unit": "kg*m^2/s" },
+      { "sym": "\\mathbf J'", "read": "J 撇", "meaning": "对新原点 O′ 的总角动量", "unit": "kg*m^2/s" },
+      { "sym": "\\mathbf a", "read": "a", "meaning": "O′ 相对 O 的位置矢量", "unit": "m" },
+      { "sym": "\\mathbf P", "read": "P", "meaning": "系统总动量", "unit": "kg*m/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathbf r_i'=\\mathbf r_i-\\mathbf a", "basis": "定义", "note": "从新原点量起的位置，等于旧位置减去原点偏移；a 是 O′ 在旧坐标系里的位置。" },
+      { "no": "S2", "tex": "\\mathbf J'=\\sum_i\\mathbf r_i'\\times\\mathbf p_i=\\sum_i(\\mathbf r_i-\\mathbf a)\\times\\mathbf p_i", "basis": "定义", "note": "角动量的定义不变，只是每个位置都换成相对新原点的位置。" },
+      { "no": "S3", "tex": "\\mathbf J'=\\sum_i\\mathbf r_i\\times\\mathbf p_i-\\sum_i\\mathbf a\\times\\mathbf p_i", "basis": "代数变形", "note": "叉乘对加法有分配律；a 与 i 无关，可以从第二个求和号里提出来。" },
+      { "no": "S4", "tex": "\\mathbf J'=\\mathbf J-\\mathbf a\\times\\mathbf P", "basis": "定义", "note": "第一项就是 J，第二项里的 Σp_i 就是总动量 P，得到修正项 a×P。" },
+      { "no": "S5", "tex": "\\mathbf P=0\\ \\Longrightarrow\\ \\mathbf J'=\\mathbf J", "basis": "题设条件", "note": "总动量为零的参考系里修正项消失，角动量与原点选择无关；质心系与总动量为零的碰撞属于这种情形。" }
+    ],
+    "result": "\\mathbf J'=\\mathbf J-\\mathbf a\\times\\mathbf P",
+    "dimension": {
+      "check": "修正项也是角动量",
+      "expr": "kg*m^2/s == kg*m^2/s",
+      "note": "a 是 m、P 是 kg·m/s，叉乘得 kg·m²/s，与 J 同量纲，可以直接相减。"
+    },
+    "reading": "角动量不是系统的内禀标签，它依赖你选哪个点做账。只要总动量不为零，换个原点数值就会变，差别是 a×P。所以“角动量守恒”这句话要补上“绕哪一点”；只有总动量为零时才可以省掉这个限定。",
+    "pitfalls": [
+      { "wrong": "说“角动量守恒”而不指定参考点。", "why": "总动量不为零时换原点角动量就变；质点匀速直线运动对轨迹上一点角动量为零，对旁边一点却不为零。" },
+      { "wrong": "把修正项写成 P×a。", "why": "叉乘反序会差一个负号，修正方向整个相反；用二维特例代入具体数值一验即可分辨。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "角动量的原点变换是标准结果，本卡按课页符号展开。" },
+    "example": {
+      "scenario": "质点沿水平线运动，p_x=3.0 kg·m/s，轨迹高度 b=2.0 m；把原点 O′ 抬到与轨迹同高（a=2.0 m），比较两个原点下的 J_z",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只比较两个确定原点下的同一状态。",
+      "inputs": { "px": 3.0, "b": 2.0, "a": 2.0 },
+      "calc": [
+        { "no": "C1", "expr": "-2.0*3.0", "sig_figs": 2, "unit": "kg*m^2/s", "note": "对原点 O 的 J_z=−b·p_x" },
+        { "no": "C2", "expr": "-3.0*2.0", "sig_figs": 2, "unit": "kg*m^2/s", "note": "修正项 a×P 的 z 分量 = −a·p_x" },
+        { "no": "C3", "expr": "-2.0*3.0-(-3.0*2.0)", "sig_figs": 1, "unit": "kg*m^2/s", "note": "J′=J−a×P" }
+      ],
+      "sig_figs": 2,
+      "reading": "对 O 是 −6.0 kg·m²/s，对新原点 O′ 是 0：质点正好从 O′ 头顶飞过，力臂为零。粒子与速度都没变，只是记账的起点换了。"
+    }
+  },
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-12",
+    "title": "算例：中心力场中的角动量数值",
+    "question": "已知 m、r、φ̇，怎样一步步算出 J_z 并核对量纲？",
+    "given": ["m=0.50 kg", "r=2.0 m", "φ̇=3.0 rad/s"],
+    "unknown": ["J_z=mr²φ̇ 的数值"],
+    "tex": "J_z=mr^2\\dot\\varphi=0.50\\times(2.0)^2\\times3.0=6.0\\ \\mathrm{kg\\cdot m^2/s}.",
+    "symbols": [
+      { "sym": "J_z", "read": "J z", "meaning": "角动量的 z 分量", "unit": "kg*m^2/s" },
+      { "sym": "m", "read": "m", "meaning": "粒子质量", "unit": "kg" },
+      { "sym": "r", "read": "r", "meaning": "到中心距离", "unit": "m" },
+      { "sym": "\\dot\\varphi", "read": "phi 点", "meaning": "角速度", "unit": "rad/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "J_z=mr^2\\dot\\varphi", "basis": "定义", "note": "中心力下 φ 的共轭动量，等于径向距离平方乘角速度再乘质量。" },
+      { "no": "S2", "tex": "r^2=(2.0)^2=4.0\\ \\mathrm{m^2}", "basis": "数值代入", "note": "先把长度平方算出来，避免后面数字混在一起。" },
+      { "no": "S3", "tex": "mr^2=0.50\\times4.0=2.0\\ \\mathrm{kg\\cdot m^2}", "basis": "数值代入", "note": "这一项就是质点对中心的转动惯量；对单个质点它等于 m r²。" },
+      { "no": "S4", "tex": "J_z=2.0\\times3.0=6.0\\ \\mathrm{kg\\cdot m^2/s}", "basis": "数值代入", "note": "转动惯量乘角速度，得到角动量。" },
+      { "no": "S5", "tex": "\\mathrm{kg\\cdot m^2\\cdot s^{-1}}", "basis": "量纲检查", "note": "kg 乘 m² 乘 s⁻¹，与角动量量纲一致；不是 kg·m/s。" }
+    ],
+    "result": "J_z=6.0\\ \\mathrm{kg\\cdot m^2/s}",
+    "dimension": {
+      "check": "质量乘长度平方乘角速度是角动量",
+      "expr": "kg*m^2/s == kg*m^2/s",
+      "note": "kg·m²·s⁻¹ 与角动量同量纲；rad 无量纲，不影响结果。"
+    },
+    "reading": "6.0 kg·m²/s 这个数本身不含方向信息，方向沿 z 轴、由转动的右手定则确定。旁边还可以顺手算出转动动能 9.0 J 与面积速度 6.0 m²/s，三者由同一条守恒律串起来。",
+    "pitfalls": [
+      { "wrong": "把 J_z 的单位写成 kg·m/s。", "why": "kg·m/s 是线动量；角动量多一个长度因子，是 kg·m²/s，量纲检查能立刻分辨。" },
+      { "wrong": "把 r² 算成 2r=4.0 却当成 r² 用错位。", "why": "r=2.0 时 r²=4.0 与 2r 巧合相等，换成 r=3.0 就会区分；平方不能写成乘二。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "按课页算例 3.10 的数值重排计算步骤。" },
+    "example": {
+      "scenario": "用 m=0.50 kg、r=2.0 m、φ̇=3.0 rad/s 复算 J_z，并顺带核对转动惯量与面积速度",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在确定状态下做乘法核算。",
+      "inputs": { "m": 0.5, "r": 2.0, "phidot": 3.0 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*2.0**2", "sig_figs": 2, "unit": "kg*m^2", "note": "转动惯量 m r²" },
+        { "no": "C2", "expr": "0.5*2.0**2*3.0", "sig_figs": 2, "unit": "kg*m^2/s", "note": "J_z=转动惯量×角速度" },
+        { "no": "C3", "expr": "2*0.5*(0.5*2.0**2*3.0)", "sig_figs": 2, "unit": "kg*m^2/s", "note": "由 J_z=2m×面积速度重算一遍，作为核对" }
+      ],
+      "sig_figs": 2,
+      "reading": "转动惯量 2.0 kg·m²，J_z=6.0 kg·m²/s，面积速度 6.0 m²/s；三者互相自洽，说明 m、r²、φ̇ 的位置都没放错。"
+    }
+  },
+  {
+    "lesson": "L2-10",
+    "eq_id": "eq-3-2-10-13",
+    "title": "半径收缩到一半，角速度涨到四倍",
+    "question": "角动量不变而半径减半，角速度会变成多少？",
+    "given": ["J_z=6.0 kg·m²/s 保持不变", "m=0.50 kg", "新半径 r′=1.0 m"],
+    "unknown": ["新的角速度 φ̇′"],
+    "tex": "\\dot\\varphi'=\\frac{J_z}{mr'^2}=\\frac{6.0}{0.50\\times1.0^2}=12.0\\ \\mathrm{rad/s}.",
+    "symbols": [
+      { "sym": "\\dot\\varphi'", "read": "phi 点撇", "meaning": "半径收缩后的角速度", "unit": "rad/s" },
+      { "sym": "r'", "read": "r 撇", "meaning": "收缩后的半径", "unit": "m" },
+      { "sym": "J_z", "read": "J z", "meaning": "守恒的角动量", "unit": "kg*m^2/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "mr'^2\\dot\\varphi'=J_z", "basis": "物理定律（角动量守恒）", "note": "中心力下 J_z 不随时间变，新状态必须满足同一条守恒式。" },
+      { "no": "S2", "tex": "\\dot\\varphi'=\\frac{J_z}{mr'^2}", "basis": "代数变形", "note": "两边除以 m r′²，把未知的角速度解出来。" },
+      { "no": "S3", "tex": "mr'^2=0.50\\times(1.0)^2=0.50\\ \\mathrm{kg\\cdot m^2}", "basis": "数值代入", "note": "新的转动惯量；半径减半，它变成原来的四分之一。" },
+      { "no": "S4", "tex": "\\dot\\varphi'=\\frac{6.0}{0.50}=12.0\\ \\mathrm{rad/s}", "basis": "数值代入", "note": "分子不变、分母变小，角速度随之变大。" },
+      { "no": "S5", "tex": "\\frac{\\dot\\varphi'}{\\dot\\varphi}=\\frac{12.0}{3.0}=4", "basis": "代数变形", "note": "核对比例：半径减半使 r² 减为四分之一，角速度必须变为四倍才能保住乘积。" }
+    ],
+    "result": "\\dot\\varphi'=\\frac{J_z}{mr'^2}=12.0\\ \\mathrm{rad/s}",
+    "dimension": {
+      "check": "角动量除以转动惯量是角速度",
+      "expr": "1/s == 1/s",
+      "note": "(kg·m²/s)/(kg·m²)=1/s，与 rad/s 同量纲，rad 无量纲。"
+    },
+    "reading": "结果 12.0 rad/s，正好是原来的四倍。这是“r² 出现在分母”的直接后果，与花样滑冰收臂加速是同一件事，只是那里转动惯量由质量分布决定。注意角动量守恒不保证能量守恒：转动动能会从 9.0 J 涨到 36.0 J，多出来的部分必须由外力做功提供。",
+    "pitfalls": [
+      { "wrong": "认为半径减半角速度也减半。", "why": "守恒的是 m r²φ̇，r² 与 φ̇ 成反比；r 减半使 r² 变为四分之一，φ̇ 必须变为四倍。" },
+      { "wrong": "认为角动量守恒就顺带保证能量守恒。", "why": "转动动能是 J_z²/(2mr²)，随 r 变化；没有外力，r 根本不会自己收缩，收缩过程必然有外力做功。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "按课页算例 3.10 的第二问重排计算与比例核对。" },
+    "example": {
+      "scenario": "J_z=6.0 kg·m²/s、m=0.50 kg，半径由 2.0 m 收缩到 1.0 m，计算新角速度与两处转动动能",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只比较收缩前后两个确定状态。",
+      "inputs": { "J": 6.0, "m": 0.5, "r2": 1.0, "r1": 2.0 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*1.0**2", "sig_figs": 2, "unit": "kg*m^2", "note": "新转动惯量 m r′²" },
+        { "no": "C2", "expr": "6.0/(0.5*1.0**2)", "sig_figs": 2, "unit": "rad/s", "note": "新角速度 J_z/(m r′²)" },
+        { "no": "C3", "expr": "3.0*(2.0/1.0)**2", "sig_figs": 2, "unit": "rad/s", "note": "比例核对：φ̇′=φ̇(r/r′)²" }
+      ],
+      "sig_figs": 2,
+      "reading": "新角速度 12.0 rad/s，两条算法一致；转动动能从 9.0 J 升到 36.0 J，增加 27 J。角动量守住了，能量没有守住，差额正是外力在收缩过程中做的功。"
+    }
+  }
+]

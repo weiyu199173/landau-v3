@@ -1,0 +1,52 @@
+[
+  {
+    "lesson": "L1-28",
+    "eq_id": "eq-2-4-28-01",
+    "title": "分部积分算 ∫₀¹ xe^{-x}dx，并用求导回验",
+    "question": "定积分 ∫₀¹ xe^{-x}dx 的值是多少，怎样确认原函数没有算错？",
+    "given": ["被积函数 x e^{-x}，积分区间 [0,1]", "分部积分公式 ∫u dv=uv-∫v du", "e^{-x} 的原函数是 -e^{-x}"],
+    "unknown": ["原函数", "定积分的值", "数值大小"],
+    "tex": "\\int_0^1 xe^{-x}\\,\\mathrm dx=\\left[-(x+1)e^{-x}\\right]_0^1=-2e^{-1}+1=1-\\frac{2}{e}=0.2642",
+    "symbols": [
+      { "sym": "u", "read": "u", "meaning": "分部积分中取作求导的那一半，这里取 x", "unit": "无量纲" },
+      { "sym": "\\mathrm dv", "read": "dv", "meaning": "取作积分的那一半，这里取 e^{-x}dx", "unit": "无量纲" },
+      { "sym": "e", "read": "伊", "meaning": "自然常数，约 2.71828", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "u=x,\\quad \\mathrm dv=e^{-x}\\mathrm dx\\ \\Longrightarrow\\ \\mathrm du=\\mathrm dx,\\ v=-e^{-x}", "basis": "题设条件", "note": "分部积分要选一个因子求导、一个因子积分。取 u=x 后 du 只剩常数，积分会变简单；v 由 e^{-x} 积分得 -e^{-x}，负号不能丢。" },
+      { "no": "S2", "tex": "\\int xe^{-x}\\mathrm dx=uv-\\int v\\,\\mathrm du=-xe^{-x}+\\int e^{-x}\\mathrm dx", "basis": "定义", "note": "套用分部积分公式，两个负号相乘使第二项变成加号；剩下的积分仍是初等函数。" },
+      { "no": "S3", "tex": "\\int xe^{-x}\\mathrm dx=-xe^{-x}-e^{-x}=-(x+1)e^{-x}", "basis": "代数变形", "note": "∫e^{-x}dx=-e^{-x}，与前面的 -xe^{-x} 合并，提出公因子 -e^{-x}。" },
+      { "no": "S4", "tex": "\\left[-(x+1)e^{-x}\\right]_0^1=-2e^{-1}-(-1)=1-\\frac{2}{e}", "basis": "微积分基本定理", "note": "上限 x=1 给 -2e^{-1}，下限 x=0 给 -(1)e^{0}=-1；相减时注意减去负数等于加 1。" },
+      { "no": "S5", "tex": "1-\\frac{2}{e}=1-0.73576=0.26424", "basis": "数值代入", "note": "2/e≈0.7358，被 1 减去得 0.2642；结果为正，与面积在 x 轴上方一致。" },
+      { "no": "S6", "tex": "\\frac{\\mathrm d}{\\mathrm dx}\\left[-(x+1)e^{-x}\\right]=-e^{-x}+(x+1)e^{-x}=xe^{-x}", "basis": "微积分基本定理", "note": "把原函数求导回去，正好回到被积函数；这是三步验算里的“代回”，一步就能筛掉符号与系数错误。" }
+    ],
+    "result": "\\int_0^1 xe^{-x}\\,\\mathrm dx=1-\\frac{2}{e}\\approx0.2642",
+    "dimension": {
+      "check": "被积函数与结果同为纯数",
+      "expr": "1 == 1",
+      "note": "x 与 e^{-x} 都无量纲，被积函数无量纲，乘上无量纲区间长度 dx 后仍是纯数，所以积分值是纯数。"
+    },
+    "reading": "结果 0.2642 夹在两端点函数值 0 与 0.3679 之间，量级上说得通；求导回验则保证了符号与系数没有出错。",
+    "pitfalls": [
+      { "wrong": "取 v=e^{-x}，把 ∫e^{-x}dx 当成 e^{-x}。", "why": "e^{-x} 的原函数是 -e^{-x}，负号来自内层系数 -1；漏掉它会让整个结果差一个符号。" },
+      { "wrong": "代入下限时写成 -(-1)=-1 之外的处理，直接把 0 代进去得 0。", "why": "下限处 (x+1)e^{-x}=(0+1)·1=1，不是 0；下限值是 -1，相减后才出现常数 1。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是分部积分的标准算例，不是竞赛原题；数值由脚本复算。" },
+    "example": {
+      "scenario": "分别算上限值、下限值与差值，并用端点值估计面积范围",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在区间 [0,1] 上算一个定积分。",
+      "inputs": { "a": 0, "b": 1 },
+      "calc": [
+        { "no": "C1", "expr": "-(1+1)*Math.exp(-1)", "sig_figs": 4, "unit": "无量纲", "note": "上限 x=1 的原函数值" },
+        { "no": "C2", "expr": "-(0+1)*Math.exp(0)", "sig_figs": 1, "unit": "无量纲", "note": "下限 x=0 的原函数值" },
+        { "no": "C3", "expr": "-(1+1)*Math.exp(-1)-(-(0+1)*Math.exp(0))", "sig_figs": 4, "unit": "无量纲", "note": "上限减下限" },
+        { "no": "C4", "expr": "Math.exp(-1)", "sig_figs": 4, "unit": "无量纲", "note": "右端点函数值，作为面积上界参考" }
+      ],
+      "sig_figs": 4,
+      "reading": "上限值 -0.7358、下限值 -1，差值 0.2642；右端点函数值 0.3679，面积确实小于这个矩形高度。"
+    }
+  }
+]

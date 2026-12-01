@@ -1,0 +1,1276 @@
+[
+ {
+  "lesson": "L1-16",
+  "eq_id": "eq-2-2-16-01",
+  "title": "无穷的尾巴怎么量：先截断，再取极限",
+  "question": "∫_1^∞ dx/x² 这条无限长的尾巴，面积凭什么是一个有限的数？",
+  "given": [
+   "被积函数 1/x²，x≥1",
+   "上限先换成有限的 R",
+   "R 最后趋于无穷"
+  ],
+  "unknown": [
+   "截断积分的值",
+   "极限是否存在"
+  ],
+  "tex": "\\int_1^R\\frac{\\mathrm dx}{x^2}=\\left[-\\frac1x\\right]_1^R=1-\\frac1R",
+  "symbols": [
+   {
+    "sym": "R",
+    "read": "艾尔",
+    "meaning": "临时上限，取有限值",
+    "unit": "无量纲"
+   },
+   {
+    "sym": "1-\\frac1R",
+    "read": "一减 R 分之一",
+    "meaning": "截断到 R 的面积",
+    "unit": "无量纲"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "\\int_1^R\\frac{\\mathrm dx}{x^2}",
+    "basis": "定义（截断）",
+    "note": "先把上限换成有限数 R；此时区间有限、被积函数有界，基本定理可以直接用。"
+   },
+   {
+    "no": "S2",
+    "tex": "\\int x^{-2}\\,\\mathrm dx=-x^{-1}+C",
+    "basis": "定义（原函数）",
+    "note": "x^{-2} 的原函数是 -x^{-1}；求导核对：(-1/x)'=1/x²，符号正确。"
+   },
+   {
+    "no": "S3",
+    "tex": "\\left[-\\frac1x\\right]_1^R=-\\frac1R-(-1)=1-\\frac1R",
+    "basis": "微积分基本定理",
+    "note": "上限代 R 得 -1/R，下限代 1 得 -1；两个负号相减得到 1-1/R。"
+   },
+   {
+    "no": "S4",
+    "tex": "\\lim_{R\\to\\infty}\\left(1-\\frac1R\\right)=1",
+    "basis": "定义（极限）",
+    "note": "R 变大时 1/R 趋于 0，截断面积从下方逼近 1；把这个极限定义为反常积分的值。"
+   },
+   {
+    "no": "S5",
+    "tex": "\\int_1^\\infty\\frac{\\mathrm dx}{x^2}=1",
+    "basis": "定义",
+    "note": "极限存在且有限，所以称这个反常积分收敛，值为 1；不能写成 [-1/x]_1^∞，因为 ∞ 不是数。"
+   }
+  ],
+  "result": "\\int_1^\\infty\\frac{\\mathrm dx}{x^2}=1",
+  "dimension": {
+   "check": "1=1",
+   "expr": "1 == 1",
+   "note": "x 按纯数处理，结果为纯数；若 x 以 m 计，x^{-2}dx 的单位是 m^{-1}，结果带 m^{-1}。"
+  },
+  "reading": "无限长的区间可以有有限的面积，条件是尾巴掉得足够快；这里 1/x² 正好够快。",
+  "pitfalls": [
+   {
+    "wrong": "直接写 [-1/x]_1^∞=0-(-1)=1。",
+    "why": "F(∞) 没有定义，代进去不合法；结果虽然对，步骤不能当作证明，换个例子就会露馅。"
+   },
+   {
+    "wrong": "认为区间无限长，面积一定无限大。",
+    "why": "面积是累积量，取决于被积函数衰减多快；1/x² 的尾巴面积有限，1/x 的尾巴面积才是无限的。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是无穷区间上反常积分的截断算法，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "取 R=10、100、1000，观察截断面积怎样逼近 1",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": null,
+   "time_note": "本算例不含时间变量，只随截断上限 R 变化。",
+   "inputs": {
+    "R": 10
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "1-1/10",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "R=10 的截断面积"
+    },
+    {
+     "no": "C2",
+     "expr": "1-1/100",
+     "sig_figs": 2,
+     "unit": "无量纲",
+     "note": "R=100"
+    },
+    {
+     "no": "C3",
+     "expr": "1-1/1000",
+     "sig_figs": 3,
+     "unit": "无量纲",
+     "note": "R=1000"
+    }
+   ],
+   "sig_figs": 3,
+   "reading": "三个值是 0.9、0.99、0.999，每次只补上一位 9；离 1 的差就是 1/R，随 R 缩小。"
+  }
+ },
+ {
+  "lesson": "L1-16",
+  "eq_id": "eq-2-2-16-02",
+  "title": "幂函数的截断公式：指数决定尾巴的形状",
+  "question": "∫_1^R dx/x^p 对一般的 p 有没有统一的闭式？",
+  "given": [
+   "p≠1",
+   "x≥1，R>1",
+   "被积函数 x^{-p}"
+  ],
+  "unknown": [
+   "截断积分的闭式",
+   "p=1 为什么要单独处理"
+  ],
+  "tex": "\\int_1^R\\frac{\\mathrm dx}{x^p}=\\frac{R^{1-p}-1}{1-p}",
+  "symbols": [
+   {
+    "sym": "p",
+    "read": "屁",
+    "meaning": "幂指数，待定实数",
+    "unit": "无量纲"
+   },
+   {
+    "sym": "R^{1-p}",
+    "read": "R 的一减 p 次方",
+    "meaning": "上限处的幂值",
+    "unit": "无量纲"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "\\int x^{-p}\\,\\mathrm dx=\\frac{x^{1-p}}{1-p}+C\\qquad(p\\ne1)",
+    "basis": "定义（原函数）",
+    "note": "幂函数求积分时指数加一、再除以新指数；p≠1 保证分母非零。"
+   },
+   {
+    "no": "S2",
+    "tex": "\\int_1^R x^{-p}\\,\\mathrm dx=\\frac{R^{1-p}}{1-p}-\\frac{1}{1-p}",
+    "basis": "微积分基本定理",
+    "note": "上限代 R、下限代 1；1 的任何次幂都是 1，所以下限项就是 1/(1-p)。"
+   },
+   {
+    "no": "S3",
+    "tex": "=\\frac{R^{1-p}-1}{1-p}",
+    "basis": "代数变形",
+    "note": "两项同分母，直接合并；分子是上限值与 1 之差。"
+   },
+   {
+    "no": "S4",
+    "tex": "p=1:\\quad \\int_1^R\\frac{\\mathrm dx}{x}=\\ln R",
+    "basis": "定义（原函数）",
+    "note": "p=1 时上面的分母为零，公式退化；此时原函数是对数，截断值是 ln R。"
+   }
+  ],
+  "result": "\\int_1^R\\frac{\\mathrm dx}{x^p}=\\frac{R^{1-p}-1}{1-p}\\quad(p\\ne1)",
+  "dimension": {
+   "check": "1=1",
+   "expr": "1 == 1",
+   "note": "x 与 R 按纯数处理；带单位时须先化成无量纲比值再取幂，否则幂运算没有意义。"
+  },
+  "reading": "闭式把“截断面积怎样随 R 变”压成一个幂 R^{1-p}；p 与 1 的大小关系决定这个幂是衰减还是增长。",
+  "pitfalls": [
+   {
+    "wrong": "对 p=1 也套这个闭式。",
+    "why": "p=1 时分母为零，闭式没有定义；那一列的截断面积是对数 ln R，而不是幂函数。"
+   },
+   {
+    "wrong": "把指数写成 1-p 的分母写成 p-1。",
+    "why": "分母必须与指数配套：指数加一是 1-p，除以的也应是 1-p；符号写反会让整个结果差一个负号。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是幂函数在无穷端截断的通用闭式，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "取 R=6，分别算 p=1.5 与 p=2 的截断面积",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": null,
+   "time_note": "本算例不含时间变量，只随指数 p 与上限 R 变化。",
+   "inputs": {
+    "R": 6
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "(6**-0.5-1)/(-0.5)",
+     "sig_figs": 5,
+     "unit": "无量纲",
+     "note": "p=1.5 的截断面积"
+    },
+    {
+     "no": "C2",
+     "expr": "(6**-1-1)/(-1)",
+     "sig_figs": 4,
+     "unit": "无量纲",
+     "note": "p=2 的截断面积"
+    },
+    {
+     "no": "C3",
+     "expr": "2-1.183503419072274",
+     "sig_figs": 4,
+     "unit": "无量纲",
+     "note": "p=1.5 的极限 2 减去截断值，即剩余尾巴"
+    }
+   ],
+   "sig_figs": 5,
+   "reading": "p=1.5 截断到 6 得 1.1835，极限是 2，还差 0.8165；p=2 截断值 0.8333，极限是 1。"
+  }
+ },
+ {
+  "lesson": "L1-16",
+  "eq_id": "eq-2-2-16-03",
+  "title": "无穷端的判据：p 大于 1 才收得住",
+  "question": "同样是幂函数，为什么只有 p>1 时 ∫_1^∞ dx/x^p 才收敛？",
+  "given": [
+   "截断式 (R^{1-p}-1)/(1-p)",
+   "R→∞",
+   "p 为实数"
+  ],
+  "unknown": [
+   "收敛的充要条件",
+   "p=1 属于哪一类"
+  ],
+  "tex": "\\int_1^\\infty\\frac{\\mathrm dx}{x^p}\\ \\text{收敛}\\iff p>1",
+  "symbols": [
+   {
+    "sym": "p",
+    "read": "屁",
+    "meaning": "幂指数",
+    "unit": "无量纲"
+   },
+   {
+    "sym": "R^{1-p}",
+    "read": "R 的一减 p 次方",
+    "meaning": "随 R 变化的幂",
+    "unit": "无量纲"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "p>1:\\quad 1-p<0\\ \\Longrightarrow\\ R^{1-p}\\to0",
+    "basis": "代数变形",
+    "note": "负指数表示倒数；R 变大时 R 的负次幂趋于 0，截断式因此趋于 -1/(1-p)。"
+   },
+   {
+    "no": "S2",
+    "tex": "p>1:\\quad \\frac{R^{1-p}-1}{1-p}\\to\\frac{-1}{1-p}=\\frac{1}{p-1}",
+    "basis": "定义（极限）",
+    "note": "极限存在且有限，所以收敛，值为 1/(p-1)；p 越接近 1，这个值越大。"
+   },
+   {
+    "no": "S3",
+    "tex": "p<1:\\quad 1-p>0\\ \\Longrightarrow\\ R^{1-p}\\to\\infty",
+    "basis": "代数变形",
+    "note": "正幂随 R 无界增长，截断值也无限增大，极限不存在，积分发散。"
+   },
+   {
+    "no": "S4",
+    "tex": "p=1:\\quad \\int_1^R\\frac{\\mathrm dx}{x}=\\ln R\\to\\infty",
+    "basis": "定义（原函数）",
+    "note": "分界线上是慢速发散；它不属于收敛，也不属于幂律发散，而是对数发散。"
+   }
+  ],
+  "result": "\\int_1^\\infty\\frac{\\mathrm dx}{x^p}\\ \\text{收敛}\\iff p>1,\\qquad \\text{值为}\\ \\frac{1}{p-1}",
+  "dimension": {
+   "check": "1=1",
+   "expr": "1 == 1",
+   "note": "判据只比较指数，与量纲无关；结果 1/(p-1) 在 x 无量纲时是纯数。"
+  },
+  "reading": "无穷远处要“降得快”才收得住，所以 p 要大；p=1 正好卡在门槛上，是慢速发散。",
+  "pitfalls": [
+   {
+    "wrong": "说 p=1 时也收敛，因为 1/x 看着很小。",
+    "why": "看着小不等于面积有限；ln R 无界增长，任意精度都关不住，收敛性必须看极限存在与否。"
+   },
+   {
+    "wrong": "把判据写成 p≥1。",
+    "why": "p=1 时积分发散，等号不能加；收敛与发散的分界点只归发散那一侧。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是无穷区间 p 判据，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "取 p=1.5、p=2、p=0.5，比较极限与截断值",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": null,
+   "time_note": "本算例不含时间变量，只随指数 p 变化。",
+   "inputs": {
+    "R": 100
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "1/(1.5-1)",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "p=1.5 的收敛值"
+    },
+    {
+     "no": "C2",
+     "expr": "1/(2-1)",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "p=2 的收敛值"
+    },
+    {
+     "no": "C3",
+     "expr": "100**0.5",
+     "sig_figs": 3,
+     "unit": "无量纲",
+     "note": "p=0.5 截断到 100 的值，仍随 R 增长"
+    }
+   ],
+   "sig_figs": 3,
+   "reading": "p=1.5 收敛到 2，p=2 收敛到 1；p=0.5 截断到 100 已到 10，再放大 R 还会继续长。"
+  }
+ },
+ {
+  "lesson": "L1-16",
+  "eq_id": "eq-2-2-16-04",
+  "title": "尖峰也有面积：0 端的截断",
+  "question": "x^{-1/2} 在 0 处顶到无穷，为什么它在 [0,1] 上的面积仍是有限的 2？",
+  "given": [
+   "被积函数 x^{-1/2}，0<x≤1",
+   "下限先换成 ε>0",
+   "ε 最后趋于 0 正"
+  ],
+  "unknown": [
+   "截断积分的值",
+   "尖峰面积是否有极限"
+  ],
+  "tex": "\\int_\\varepsilon^1x^{-1/2}\\,\\mathrm dx=2\\left(1-\\sqrt\\varepsilon\\right)\\ \\longrightarrow\\ 2",
+  "symbols": [
+   {
+    "sym": "\\varepsilon",
+    "read": "艾普西龙",
+    "meaning": "临时下限，取小的正数",
+    "unit": "无量纲"
+   },
+   {
+    "sym": "\\sqrt\\varepsilon",
+    "read": "根号 ε",
+    "meaning": "下限处的幂值",
+    "unit": "无量纲"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "\\int_\\varepsilon^1x^{-1/2}\\,\\mathrm dx",
+    "basis": "定义（截断）",
+    "note": "先把瑕点 0 挪开，下限换成正数 ε；此时被积函数在 [ε,1] 上有界。"
+   },
+   {
+    "no": "S2",
+    "tex": "\\int x^{-1/2}\\,\\mathrm dx=2x^{1/2}+C",
+    "basis": "定义（原函数）",
+    "note": "指数 -1/2 加一得 1/2，再除以 1/2 相当于乘 2；求导核对：2·(1/2)x^{-1/2}=x^{-1/2}。"
+   },
+   {
+    "no": "S3",
+    "tex": "\\Big[2\\sqrt x\\Big]_\\varepsilon^1=2-2\\sqrt\\varepsilon",
+    "basis": "微积分基本定理",
+    "note": "上限代 1 得 2，下限代 ε 得 2√ε，相减即截断面积。"
+   },
+   {
+    "no": "S4",
+    "tex": "\\lim_{\\varepsilon\\to0^+}2\\left(1-\\sqrt\\varepsilon\\right)=2",
+    "basis": "定义（极限）",
+    "note": "ε 趋零时 √ε 也趋零，截断面积从下方逼近 2；尖峰越来越窄，面积却稳定。"
+   }
+  ],
+  "result": "\\int_0^1x^{-1/2}\\,\\mathrm dx=2",
+  "dimension": {
+   "check": "1=1",
+   "expr": "1 == 1",
+   "note": "x 按纯数处理；若 x 以 m 计，x^{-1/2}dx 的单位是 m^{1/2}，结果带 m^{1/2}。"
+  },
+  "reading": "无界不等于面积无限：x^{-1/2} 在 0 附近爆得够慢，累加起来的面积收在 2。",
+  "pitfalls": [
+   {
+    "wrong": "直接把下限代 0，写 2√0=0。",
+    "why": "0 处被积函数无界，不能直接代入；必须先把下限截到 ε，算完再取极限，否则步骤不合法。"
+   },
+   {
+    "wrong": "把原函数写成 -2√x。",
+    "why": "x^{-1/2} 的原函数是 2√x；负号版本求导得 -x^{-1/2}，符号相反。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是 0 端反常积分的截断算例，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "取 ε=0.01 与 ε=0.0001，观察截断面积逼近 2",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": null,
+   "time_note": "本算例不含时间变量，只随截断下限 ε 变化。",
+   "inputs": {
+    "eps": 0.01
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "2*(1-Math.sqrt(0.01))",
+     "sig_figs": 2,
+     "unit": "无量纲",
+     "note": "ε=0.01 的截断面积"
+    },
+    {
+     "no": "C2",
+     "expr": "2*(1-Math.sqrt(0.0001))",
+     "sig_figs": 3,
+     "unit": "无量纲",
+     "note": "ε=0.0001"
+    },
+    {
+     "no": "C3",
+     "expr": "2-2*(1-Math.sqrt(0.0001))",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "离 2 还差 2√ε"
+    }
+   ],
+   "sig_figs": 3,
+   "reading": "ε=0.01 时 1.8，ε=0.0001 时 1.98；缺口 2√ε 每次缩十倍，ε 缩一百倍，缺口缩十倍。"
+  }
+ },
+ {
+  "lesson": "L1-16",
+  "eq_id": "eq-2-2-16-05",
+  "title": "0 端的判据：p 小于 1 才收得住",
+  "question": "同一个幂函数移到 0 附近，收敛条件为什么与无穷端相反？",
+  "given": [
+   "被积函数 x^{-p}，0<x≤1",
+   "截断式 (1-ε^{1-p})/(1-p)",
+   "p 为实数"
+  ],
+  "unknown": [
+   "0 端收敛的充要条件",
+   "p=1 的行为"
+  ],
+  "tex": "\\int_0^1\\frac{\\mathrm dx}{x^p}\\ \\text{收敛}\\iff p<1",
+  "symbols": [
+   {
+    "sym": "\\varepsilon^{1-p}",
+    "read": "ε 的一减 p 次方",
+    "meaning": "下限处的幂值",
+    "unit": "无量纲"
+   },
+   {
+    "sym": "p",
+    "read": "屁",
+    "meaning": "幂指数",
+    "unit": "无量纲"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "\\int_\\varepsilon^1x^{-p}\\,\\mathrm dx=\\frac{1-\\varepsilon^{1-p}}{1-p}\\qquad(p\\ne1)",
+    "basis": "微积分基本定理",
+    "note": "原函数仍是 x^{1-p}/(1-p)；上限代 1 得 1，下限代 ε 得 ε^{1-p}。"
+   },
+   {
+    "no": "S2",
+    "tex": "p<1:\\quad 1-p>0\\ \\Longrightarrow\\ \\varepsilon^{1-p}\\to0",
+    "basis": "代数变形",
+    "note": "正幂在 ε 趋零时趋于 0，截断式趋近 1/(1-p)，极限有限。"
+   },
+   {
+    "no": "S3",
+    "tex": "p>1:\\quad 1-p<0\\ \\Longrightarrow\\ \\varepsilon^{1-p}=\\varepsilon^{-(p-1)}\\to\\infty",
+    "basis": "代数变形",
+    "note": "负幂在 ε 趋零时无界增长，截断值也发散；这正是 0 附近爆得太快的表现。"
+   },
+   {
+    "no": "S4",
+    "tex": "p=1:\\quad \\int_\\varepsilon^1\\frac{\\mathrm dx}{x}=-\\ln\\varepsilon\\to\\infty",
+    "basis": "定义（原函数）",
+    "note": "p=1 时两端都用对数，ε 趋零时 -ln ε 无界增长；它同样属于发散。"
+   }
+  ],
+  "result": "\\int_0^1\\frac{\\mathrm dx}{x^p}\\ \\text{收敛}\\iff p<1",
+  "dimension": {
+   "check": "1=1",
+   "expr": "1 == 1",
+   "note": "判据只涉及指数；x 无量纲时结果为纯数。"
+  },
+  "reading": "0 附近要“爆得慢”才收得住，所以 p 要小；同一个 p 在两端的好方向必然相反。",
+  "pitfalls": [
+   {
+    "wrong": "说 ∫_0^1 x^{-2}dx 收敛，理由是 p=2>1。",
+    "why": "p>1 是无穷端的条件；0 端要 p<1。这里截断值是 1/ε-1，ε→0 时发散到无穷。"
+   },
+   {
+    "wrong": "把 p=1 归入收敛一侧。",
+    "why": "-ln ε 无界增长；p=1 是两端都发散的那一个指数，两个判据都把它排除在外。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是 0 端反常积分的 p 判据，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "取 p=0.5 与 p=2，比较 0 端截断面积的行为",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": null,
+   "time_note": "本算例不含时间变量，只随指数 p 与截断下限变化。",
+   "inputs": {
+    "eps": 0.01
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "1/(1-0.5)",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "p=0.5 的收敛值 1/(1-0.5)=2"
+    },
+    {
+     "no": "C2",
+     "expr": "1/0.01-1",
+     "sig_figs": 3,
+     "unit": "无量纲",
+     "note": "p=2 在 ε=0.01 处的截断值"
+    },
+    {
+     "no": "C3",
+     "expr": "1/0.0001-1",
+     "sig_figs": 5,
+     "unit": "无量纲",
+     "note": "p=2 在 ε=0.0001 处的截断值，继续暴涨"
+    }
+   ],
+   "sig_figs": 5,
+   "reading": "p=0.5 收在 2；p=2 在 ε=0.01 时已到 99，ε 再缩一百倍就上万，没有停下来的意思。"
+  }
+ },
+ {
+  "lesson": "L1-16",
+  "eq_id": "eq-2-2-16-06",
+  "title": "比较判据：拿已知的幂去卡未知的函数",
+  "question": "被积函数不是纯幂时，怎样判断它的反常积分收不收敛？",
+  "given": [
+   "0≤f≤g 在区间上成立",
+   "∫g 收敛",
+   "两个积分都在同一区间上"
+  ],
+  "unknown": [
+   "∫f 的收敛性",
+   "判据为什么只有一个方向"
+  ],
+  "tex": "\\int g\\ \\text{收敛}\\Rightarrow\\int f\\ \\text{收敛},\\qquad \\int f\\ \\text{发散}\\Rightarrow\\int g\\ \\text{发散}",
+  "symbols": [
+   {
+    "sym": "f",
+    "read": "艾弗",
+    "meaning": "较小的被积函数",
+    "unit": "按具体函数定"
+   },
+   {
+    "sym": "g",
+    "read": "吉",
+    "meaning": "较大的被积函数",
+    "unit": "与 f 相同"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "0\\le f(x)\\le g(x)",
+    "basis": "题设条件",
+    "note": "先确认两个函数都非负；有正有负时不能直接比较，否则正负相消会骗人。"
+   },
+   {
+    "no": "S2",
+    "tex": "\\int_0^R f\\le\\int_0^R g",
+    "basis": "代数变形（保号性）",
+    "note": "逐点不等式沿区间积分仍然成立；左端的截断面积被右端卡住。"
+   },
+   {
+    "no": "S3",
+    "tex": "R\\mapsto\\int_0^R f\\ \\text{单调不减且有上界}",
+    "basis": "定义（单调有界）",
+    "note": "被积函数非负，截断面积随 R 增大只增不减；又被 ∫g 的收敛值封顶，所以极限存在。"
+   },
+   {
+    "no": "S4",
+    "tex": "\\int g<\\infty\\Rightarrow\\int f\\ \\text{收敛}",
+    "basis": "定义（收敛）",
+    "note": "单调有界必有极限，这就是第一句；第二句是它的逆否命题，逻辑上等价。"
+   }
+  ],
+  "result": "\\int g\\ \\text{收敛}\\Rightarrow\\int f\\ \\text{收敛}",
+  "dimension": {
+   "check": "1=1",
+   "expr": "1 == 1",
+   "note": "比较的是同一区间上的两个积分，量纲相同才能逐点比较。"
+  },
+  "reading": "方向只有一个：大函数收得住，小函数必然收得住；小函数发散管不住大函数。",
+  "pitfalls": [
+   {
+    "wrong": "由 ∫f 收敛推出 ∫g 收敛。",
+    "why": "小函数面积有限，大函数的面积可能无限；1/(x²+1) 收敛推不出 1/x 收敛。"
+   },
+   {
+    "wrong": "对变号的函数直接用逐点比较。",
+    "why": "不等式对负值会反向，面积也可能正负相消；判据的前提是非负，缺了它结论不成立。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是反常积分的比较判据，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "用 1/x² 卡住 1/(x²+1)，并核对两个积分的值",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": null,
+   "time_note": "本算例不含时间变量，只在无穷区间上比较。",
+   "inputs": {
+    "a": 1
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "Math.PI/4",
+     "sig_figs": 6,
+     "unit": "无量纲",
+     "note": "∫_1^∞ dx/(x²+1)=π/4"
+    },
+    {
+     "no": "C2",
+     "expr": "1/(2-1)",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "∫_1^∞ dx/x²=1"
+    },
+    {
+     "no": "C3",
+     "expr": "1-Math.PI/4",
+     "sig_figs": 4,
+     "unit": "无量纲",
+     "note": "两者的差，非负"
+    }
+   ],
+   "sig_figs": 6,
+   "reading": "小函数的面积 0.785398 确实小于大函数的 1；逐点 1/(x²+1)<1/x²，积分也保持这个大小关系。"
+  }
+ },
+ {
+  "lesson": "L1-16",
+  "eq_id": "eq-2-2-16-07",
+  "title": "Γ 函数：把阶乘接着排下去",
+  "question": "阶乘只对整数有定义，能不能找一个对实数都有定义、且在整数处等于阶乘的函数？",
+  "given": [
+   "t>0，s>0",
+   "被积函数 t^{s-1}e^{-t}",
+   "积分区间 (0,∞)"
+  ],
+  "unknown": [
+   "Γ(s) 的定义",
+   "为什么定义域是 s>0"
+  ],
+  "tex": "\\Gamma(s)=\\int_0^\\infty t^{s-1}e^{-t}\\,\\mathrm dt,\\qquad s>0",
+  "symbols": [
+   {
+    "sym": "\\Gamma(s)",
+    "read": "伽马 括号 s",
+    "meaning": "阶乘的连续插值",
+    "unit": "无量纲"
+   },
+   {
+    "sym": "s",
+    "read": "艾斯",
+    "meaning": "函数的参数",
+    "unit": "无量纲"
+   },
+   {
+    "sym": "t",
+    "read": "提",
+    "meaning": "积分变量",
+    "unit": "无量纲"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "\\Gamma(s)=\\int_0^\\infty t^{s-1}e^{-t}\\,\\mathrm dt",
+    "basis": "定义",
+    "note": "用一个带参数的积分定义新函数；参数 s 只出现在幂次里，不参与积分。"
+   },
+   {
+    "no": "S2",
+    "tex": "t\\to\\infty:\\quad t^{s-1}e^{-t}\\to0",
+    "basis": "题设条件",
+    "note": "指数衰减比任何幂都快，无穷端的积分对每个 s 都收敛，不需要额外条件。"
+   },
+   {
+    "no": "S3",
+    "tex": "t\\to0:\\quad t^{s-1}=t^{-(1-s)}",
+    "basis": "代数变形",
+    "note": "0 端是瑕点，幂次写成负指数形式，指数为 1-s；按 0 端判据要 1-s<1。"
+   },
+   {
+    "no": "S4",
+    "tex": "1-s<1\\iff s>0",
+    "basis": "代数变形",
+    "note": "解出 s>0；这正是定义域下界的来历，不是人为规定。"
+   },
+   {
+    "no": "S5",
+    "tex": "\\Gamma(1)=\\int_0^\\infty e^{-t}\\,\\mathrm dt=1",
+    "basis": "微积分基本定理",
+    "note": "s=1 时幂次为零，只剩 e^{-t}；原函数 -e^{-t}，上限端趋于 0，下限端为 -1，差为 1。"
+   }
+  ],
+  "result": "\\Gamma(s)=\\int_0^\\infty t^{s-1}e^{-t}\\,\\mathrm dt,\\qquad s>0",
+  "dimension": {
+   "check": "1=1",
+   "expr": "1 == 1",
+   "note": "t 与 s 都按纯数处理；若 t 带单位，e^{-t} 要求 t 无量纲，须先做变量替换。"
+  },
+  "reading": "这个积分在整数处给出阶乘，在非整数处给出新的值；它把离散的阶乘连成一条曲线。",
+  "pitfalls": [
+   {
+    "wrong": "把 Γ(s) 直接当成 s!。",
+    "why": "正确的对应是 Γ(s+1)=s!；Γ(s) 本身比 s! 低一阶，Γ(4)=6=3!，不是 4!=24。"
+   },
+   {
+    "wrong": "认为 s 可以取任意实数。",
+    "why": "0 端收敛要求 s>0；s≤0 时 t^{s-1} 在 0 附近爆得太快，积分发散。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是欧拉 Γ 函数的积分定义，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "在整数点核对 Γ(1) 到 Γ(4) 与阶乘的对应",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": null,
+   "time_note": "本算例不含时间变量，只随参数 s 变化。",
+   "inputs": {
+    "s": 4
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "1",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "Γ(1)=0!"
+    },
+    {
+     "no": "C2",
+     "expr": "2",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "Γ(3)=2=2!"
+    },
+    {
+     "no": "C3",
+     "expr": "6",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "Γ(4)=6=3!"
+    }
+   ],
+   "sig_figs": 1,
+   "reading": "Γ(1)=1、Γ(3)=2、Γ(4)=6，与 0!、2!、3! 对齐；参数比阶乘的编号大一，所以关系是 Γ(n+1)=n!。"
+  }
+ },
+ {
+  "lesson": "L1-16",
+  "eq_id": "eq-2-2-16-08",
+  "title": "递推关系：一次分部积分降一阶",
+  "question": "Γ(s+1) 与 Γ(s) 之间为什么差一个因子 s？",
+  "given": [
+   "s>0",
+   "u=t^s，dv=e^{-t}dt",
+   "边界项在两端都为零"
+  ],
+  "unknown": [
+   "Γ(s+1) 与 Γ(s) 的关系",
+   "边界项为什么两端都消失"
+  ],
+  "tex": "\\Gamma(s+1)=\\int_0^\\infty t^se^{-t}\\,\\mathrm dt=\\bigl[-t^se^{-t}\\bigr]_0^\\infty+s\\int_0^\\infty t^{s-1}e^{-t}\\,\\mathrm dt=s\\,\\Gamma(s)",
+  "symbols": [
+   {
+    "sym": "\\Gamma(s+1)",
+    "read": "伽马 s 加一",
+    "meaning": "参数大一阶的值",
+    "unit": "无量纲"
+   },
+   {
+    "sym": "s\\Gamma(s)",
+    "read": "s 乘 Γ(s)",
+    "meaning": "递推后的结果",
+    "unit": "无量纲"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "u=t^s,\\qquad \\mathrm dv=e^{-t}\\,\\mathrm dt",
+    "basis": "题设条件",
+    "note": "把幂函数当 u，指数当 dv；这是分部积分的标准分工。"
+   },
+   {
+    "no": "S2",
+    "tex": "\\mathrm du=st^{s-1}\\,\\mathrm dt,\\qquad v=-e^{-t}",
+    "basis": "代数变形",
+    "note": "幂函数求导降一次并带下因子 s；指数积分仍是 -e^{-t}，负号要留。"
+   },
+   {
+    "no": "S3",
+    "tex": "\\bigl[-t^se^{-t}\\bigr]_0^\\infty=0",
+    "basis": "题设条件",
+    "note": "t→∞ 端指数压倒幂，趋于 0；t=0 端因为 s>0，t^s 趋于 0；两端理由不同，都要点名。"
+   },
+   {
+    "no": "S4",
+    "tex": "\\Gamma(s+1)=0+s\\int_0^\\infty t^{s-1}e^{-t}\\,\\mathrm dt",
+    "basis": "微积分基本定理（分部积分）",
+    "note": "边界项消失后，剩下的积分正是 Γ(s) 的定义，前面带因子 s。"
+   },
+   {
+    "no": "S5",
+    "tex": "\\Gamma(s+1)=s\\Gamma(s)",
+    "basis": "代数变形",
+    "note": "把 Γ(s) 的记号代回去；配合 Γ(1)=1，反复使用就得到 Γ(n+1)=n!。"
+   }
+  ],
+  "result": "\\Gamma(s+1)=s\\,\\Gamma(s)",
+  "dimension": {
+   "check": "1=1",
+   "expr": "1 == 1",
+   "note": "s 是纯数因子，两边都是无量纲；递推不改变量纲。"
+  },
+  "reading": "递推把参数往下降一阶，同时乘上当前的 s；从 Γ(1)=1 出发，整数处的阶乘就一路排下去。",
+  "pitfalls": [
+   {
+    "wrong": "写 Γ(s+1)=(s+1)Γ(s)。",
+    "why": "求导 t^s 出来的是 s·t^{s-1}，因子是 s 而不是 s+1；代 s=1 检验，Γ(2)=1·Γ(1)=1，不是 2。"
+   },
+   {
+    "wrong": "把边界项直接划掉，不说明两端为什么为零。",
+    "why": "t=0 端靠 s>0，t→∞ 端靠指数衰减；不点名就等于假设了一个没有验证的极限。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是 Γ 函数的递推关系，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "从 Γ(1)=1 出发，用递推算 Γ(2)、Γ(3)、Γ(4)",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": null,
+   "time_note": "本算例不含时间变量，只随参数 s 变化。",
+   "inputs": {
+    "Gamma1": 1
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "1*1",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "Γ(2)=1·Γ(1)"
+    },
+    {
+     "no": "C2",
+     "expr": "2*1",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "Γ(3)=2·Γ(2)"
+    },
+    {
+     "no": "C3",
+     "expr": "3*2",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "Γ(4)=3·Γ(3)"
+    }
+   ],
+   "sig_figs": 1,
+   "reading": "1、1、2、6 逐级乘上 1、2、3；这正是 0!、1!、2!、3!，递推把阶乘接了出来。"
+  }
+ },
+ {
+  "lesson": "L1-16",
+  "eq_id": "eq-2-2-16-09",
+  "title": "√π 从哪里来：换元把幂变成平方",
+  "question": "Γ(1/2) 为什么等于 √π，而不是某个有理数？",
+  "given": [
+   "Γ(1/2)=∫_0^∞ t^{-1/2}e^{-t}dt",
+   "换元 t=u²，u>0",
+   "高斯积分 ∫_0^∞ e^{-u²}du=√π/2"
+  ],
+  "unknown": [
+   "Γ(1/2) 的表达式",
+   "换元后因子为什么正好约掉"
+  ],
+  "tex": "\\Gamma\\!\\left(\\tfrac12\\right)=\\int_0^\\infty t^{-1/2}e^{-t}\\,\\mathrm dt=2\\int_0^\\infty e^{-u^2}\\,\\mathrm du",
+  "symbols": [
+   {
+    "sym": "u",
+    "read": "优",
+    "meaning": "换元后的变量，u>0",
+    "unit": "无量纲"
+   },
+   {
+    "sym": "e^{-u^2}",
+    "read": "e 的负 u 平方",
+    "meaning": "高斯型被积函数",
+    "unit": "无量纲"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "t=u^2,\\qquad \\mathrm dt=2u\\,\\mathrm du",
+    "basis": "代数变形",
+    "note": "u>0 时 t=u² 单调可逆，满足换元条件；宽度账是 2u du。"
+   },
+   {
+    "no": "S2",
+    "tex": "t^{-1/2}=(u^2)^{-1/2}=\\frac1u",
+    "basis": "代数变形",
+    "note": "u>0 保证平方开根取正号，根号等于 u 而不是 |u|。"
+   },
+   {
+    "no": "S3",
+    "tex": "t^{-1/2}\\,\\mathrm dt=\\frac1u\\cdot2u\\,\\mathrm du=2\\,\\mathrm du",
+    "basis": "代数变形",
+    "note": "1/u 与 2u 相乘，u 正好约掉；只剩常数因子 2，换元干净收尾。"
+   },
+   {
+    "no": "S4",
+    "tex": "t=0\\to u=0,\\qquad t\\to\\infty\\to u\\to\\infty",
+    "basis": "题设条件",
+    "note": "端点跟着变量走；两端都映到 0 与无穷，区间形状不变。"
+   },
+   {
+    "no": "S5",
+    "tex": "\\Gamma\\!\\left(\\tfrac12\\right)=2\\int_0^\\infty e^{-u^2}\\,\\mathrm du=2\\cdot\\frac{\\sqrt\\pi}{2}=\\sqrt\\pi",
+    "basis": "定义",
+    "note": "高斯积分值为 √π/2≈0.886227，乘 2 得 √π≈1.772454。"
+   }
+  ],
+  "result": "\\Gamma\\!\\left(\\tfrac12\\right)=\\sqrt\\pi",
+  "dimension": {
+   "check": "1=1",
+   "expr": "1 == 1",
+   "note": "t 与 u 都按纯数处理；√π 是纯数，与 Γ 的无量纲一致。"
+  },
+  "reading": "换元把 t 的一次幂换成 u 的平方，而高斯积分里出现 π，是因为它的严格证明要绕过圆的面积。",
+  "pitfalls": [
+   {
+    "wrong": "把 ∫_0^∞e^{-u²}du 记成 √π。",
+    "why": "这是半轴上的积分，值是 √π/2；整个实轴上的积分才是 √π，漏掉 1/2 会让结果差一倍。"
+   },
+   {
+    "wrong": "换元后忘记乘 2u du。",
+    "why": "只把 t 换成 u² 而不换 dt，积分里会缺因子 2u，1/u 也约不掉，结果完全变样。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是 Γ(1/2)=√π 的换元推导，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "用 √π 的数值核对 2∫e^{-u²}du 的结果",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": null,
+   "time_note": "本算例不含时间变量，只做常数核对。",
+   "inputs": {
+    "half": 0.5
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "Math.sqrt(Math.PI)",
+     "sig_figs": 7,
+     "unit": "无量纲",
+     "note": "√π"
+    },
+    {
+     "no": "C2",
+     "expr": "2*(Math.sqrt(Math.PI)/2)",
+     "sig_figs": 7,
+     "unit": "无量纲",
+     "note": "2 乘高斯积分 √π/2"
+    },
+    {
+     "no": "C3",
+     "expr": "Math.sqrt(Math.PI)-2*(Math.sqrt(Math.PI)/2)",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "两者之差，应为零"
+    }
+   ],
+   "sig_figs": 7,
+   "reading": "√π=1.772454，与 2 乘 0.886227 完全相等；换元把系数 2 与高斯积分的 1/2 正好配平。",
+   "expected_no": "C1"
+  }
+ },
+ {
+  "lesson": "L1-16",
+  "eq_id": "eq-2-2-16-10",
+  "title": "半整数：靠递推一路推上去",
+  "question": "Γ(3/2) 与 Γ(5/2) 怎样从 Γ(1/2)=√π 推出来？",
+  "given": [
+   "Γ(1/2)=√π",
+   "递推 Γ(s+1)=sΓ(s)",
+   "s 取 1/2 与 3/2"
+  ],
+  "unknown": [
+   "Γ(3/2)、Γ(5/2) 的值",
+   "半整数处的系数规律"
+  ],
+  "tex": "\\Gamma\\!\\left(\\tfrac32\\right)=\\tfrac12\\sqrt\\pi=0.886227,\\qquad \\Gamma\\!\\left(\\tfrac52\\right)=\\tfrac32\\cdot\\tfrac12\\sqrt\\pi=\\tfrac34\\sqrt\\pi=1.329340",
+  "symbols": [
+   {
+    "sym": "\\Gamma(\\tfrac32)",
+    "read": "伽马 二分之三",
+    "meaning": "s=1.5 处的值",
+    "unit": "无量纲"
+   },
+   {
+    "sym": "\\Gamma(\\tfrac52)",
+    "read": "伽马 二分之五",
+    "meaning": "s=2.5 处的值",
+    "unit": "无量纲"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "\\Gamma\\!\\left(\\tfrac32\\right)=\\tfrac12\\,\\Gamma\\!\\left(\\tfrac12\\right)",
+    "basis": "定义（递推关系）",
+    "note": "在 Γ(s+1)=sΓ(s) 里取 s=1/2；参数从 3/2 降到 1/2，前面留下因子 1/2。"
+   },
+   {
+    "no": "S2",
+    "tex": "=\\tfrac12\\sqrt\\pi",
+    "basis": "代数变形",
+    "note": "代入 Γ(1/2)=√π；数值上 0.5×1.772454=0.886227。"
+   },
+   {
+    "no": "S3",
+    "tex": "\\Gamma\\!\\left(\\tfrac52\\right)=\\tfrac32\\,\\Gamma\\!\\left(\\tfrac32\\right)",
+    "basis": "定义（递推关系）",
+    "note": "再降一次，取 s=3/2；这次因子是 3/2。"
+   },
+   {
+    "no": "S4",
+    "tex": "=\\tfrac32\\cdot\\tfrac12\\sqrt\\pi=\\tfrac34\\sqrt\\pi",
+    "basis": "代数变形",
+    "note": "两个分数相乘得 3/4；数值上 0.75×1.772454=1.329340。"
+   }
+  ],
+  "result": "\\Gamma\\!\\left(\\tfrac32\\right)=\\tfrac12\\sqrt\\pi,\\qquad \\Gamma\\!\\left(\\tfrac52\\right)=\\tfrac34\\sqrt\\pi",
+  "dimension": {
+   "check": "1=1",
+   "expr": "1 == 1",
+   "note": "全是纯数；递推只乘纯数因子，量纲不变。"
+  },
+  "reading": "半整数的值都由 √π 乘一串分数得到；分数的分子是 1、3、5，分母都是 2 的幂。",
+  "pitfalls": [
+   {
+    "wrong": "写 Γ(3/2)=1.5!。",
+    "why": "阶乘只对非负整数有定义，1.5! 不是数；只能写递推 Γ(3/2)=(1/2)Γ(1/2)。"
+   },
+   {
+    "wrong": "把 Γ(5/2) 算成 (5/2)√π。",
+    "why": "递推要把沿途的因子都乘上：(3/2)(1/2)=3/4，漏掉 1/2 会让结果大一倍。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是半整数 Γ 值的递推算例，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "用 √π 计算 Γ(3/2) 与 Γ(5/2) 的数值",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": null,
+   "time_note": "本算例不含时间变量，只做常数运算。",
+   "inputs": {
+    "sqrt_pi": 1.7724538509
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "Math.sqrt(Math.PI)/2",
+     "sig_figs": 7,
+     "unit": "无量纲",
+     "note": "Γ(3/2)"
+    },
+    {
+     "no": "C2",
+     "expr": "3*Math.sqrt(Math.PI)/4",
+     "sig_figs": 7,
+     "unit": "无量纲",
+     "note": "Γ(5/2)"
+    },
+    {
+     "no": "C3",
+     "expr": "(3*Math.sqrt(Math.PI)/4)/(Math.sqrt(Math.PI)/2)",
+     "sig_figs": 2,
+     "unit": "无量纲",
+     "note": "两者之比，应为 3/2"
+    }
+   ],
+   "sig_figs": 7,
+   "reading": "0.886227 与 1.329340；比值 1.5，正是递推里那一步的因子 3/2。"
+  }
+ },
+ {
+  "lesson": "L1-16",
+  "eq_id": "eq-2-2-16-11",
+  "title": "截断误差：收敛得有多慢",
+  "question": "∫_1^∞ x^{-3/2}dx 收敛到 2，截断到 R=100 时还差多少？",
+  "given": [
+   "被积函数 x^{-3/2}，x≥1",
+   "指数 p=3/2>1",
+   "截断到有限上限 R"
+  ],
+  "unknown": [
+   "截断积分的闭式",
+   "截断误差与 R 的关系"
+  ],
+  "tex": "\\int_1^R x^{-3/2}\\,\\mathrm dx=\\left[\\frac{x^{-1/2}}{-1/2}\\right]_1^R=2\\left(1-R^{-1/2}\\right)\\ \\longrightarrow\\ 2",
+  "symbols": [
+   {
+    "sym": "R",
+    "read": "艾尔",
+    "meaning": "截断上限",
+    "unit": "无量纲"
+   },
+   {
+    "sym": "2R^{-1/2}",
+    "read": "二倍 R 的负二分之一",
+    "meaning": "截断误差",
+    "unit": "无量纲"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "\\int x^{-3/2}\\,\\mathrm dx=\\frac{x^{-1/2}}{-1/2}+C=-2x^{-1/2}+C",
+    "basis": "定义（原函数）",
+    "note": "指数加一得 -1/2，除以 -1/2 等于乘 -2；求导核对：-2·(-1/2)x^{-3/2}=x^{-3/2}。"
+   },
+   {
+    "no": "S2",
+    "tex": "\\int_1^R x^{-3/2}\\,\\mathrm dx=-2R^{-1/2}+2",
+    "basis": "微积分基本定理",
+    "note": "上限代 R 得 -2R^{-1/2}，下限代 1 得 -2；两者相减得 2-2R^{-1/2}。"
+   },
+   {
+    "no": "S3",
+    "tex": "=2\\left(1-R^{-1/2}\\right)",
+    "basis": "代数变形",
+    "note": "提出公因子 2；R=1 时值为零，与上限等于下限一致。"
+   },
+   {
+    "no": "S4",
+    "tex": "2-\\int_1^Rx^{-3/2}\\,\\mathrm dx=2R^{-1/2}\\to0",
+    "basis": "定义（极限）",
+    "note": "误差是一个明确的界，随 R 增大趋于零；这同时证明了极限存在且等于 2。"
+   }
+  ],
+  "result": "\\int_1^\\infty x^{-3/2}\\,\\mathrm dx=2,\\qquad \\text{误差}=2R^{-1/2}",
+  "dimension": {
+   "check": "1=1",
+   "expr": "1 == 1",
+   "note": "x 按纯数处理，结果为纯数 2；若 x 以 m 计，x^{-3/2}dx 的单位是 m^{-1/2}。"
+  },
+  "reading": "误差按 R^{-1/2} 缩小，比 1/R 慢；这是 p 只比 1 大一点点的代价——尾巴还很长，只是面积有限。",
+  "pitfalls": [
+   {
+    "wrong": "把误差当成近似值写成 2R^{-1/2}。",
+    "why": "它是剩余面积的准确表达式，不是近似；R=100 时正好是 0.2，可以与真值核对。"
+   },
+   {
+    "wrong": "从 0 起积也套这个结果。",
+    "why": "0 端指数 3/2>1，按 0 端判据发散；本式只在从 1 起积、p>1 时成立。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是反常积分收敛速度的算例，不是竞赛原题；数值由脚本复算。"
+  },
+  "example": {
+   "scenario": "取 R=100 与 R=10000，计算截断值与误差",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": null,
+   "time_note": "本算例不含时间变量，只随截断上限 R 变化。",
+   "inputs": {
+    "R": 100
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "2*(1-1/Math.sqrt(100))",
+     "sig_figs": 2,
+     "unit": "无量纲",
+     "note": "R=100 的截断值"
+    },
+    {
+     "no": "C2",
+     "expr": "2*(1-1/Math.sqrt(10000))",
+     "sig_figs": 3,
+     "unit": "无量纲",
+     "note": "R=10000 的截断值"
+    },
+    {
+     "no": "C3",
+     "expr": "2/Math.sqrt(100)",
+     "sig_figs": 1,
+     "unit": "无量纲",
+     "note": "R=100 的误差 2R^{-1/2}"
+    }
+   ],
+   "sig_figs": 3,
+   "reading": "R=100 时 1.8，误差 0.2；R 放大一百倍得 1.98，误差 0.02；误差按 R^{-1/2} 缩小十倍。"
+  }
+ }
+]

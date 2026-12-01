@@ -1,0 +1,1484 @@
+[
+ {
+  "lesson": "L1-26",
+  "eq_id": "eq-2-4-26-01",
+  "title": "三个力写进一条方程：mx''=−kx−cx'+F₀cosωt",
+  "question": "弹簧振子同时受弹力、摩擦和外力，牛顿第二定律写出来是哪几项？",
+  "given": [
+   "质量 m 的振子，位移 x(t)",
+   "弹簧劲度 k，阻尼系数 c，外力幅值 F₀、角频率 ω",
+   "各力共线"
+  ],
+  "unknown": [
+   "完整的运动方程",
+   "每一项力的方向与符号"
+  ],
+  "tex": "mx''=-kx-cx'+F_0\\cos\\omega t",
+  "symbols": [
+   {
+    "sym": "m",
+    "read": "艾姆",
+    "meaning": "振子质量",
+    "unit": "千克（kg）"
+   },
+   {
+    "sym": "k",
+    "read": "开",
+    "meaning": "弹簧劲度系数",
+    "unit": "牛每米（N/m）"
+   },
+   {
+    "sym": "c",
+    "read": "西",
+    "meaning": "阻尼系数，阻力与速度成正比的比例",
+    "unit": "牛秒每米（N·s/m）"
+   },
+   {
+    "sym": "F_0",
+    "read": "艾弗零",
+    "meaning": "外力幅值",
+    "unit": "牛（N）"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "\\sum F=ma=mx''",
+    "basis": "物理定律（牛顿第二定律）",
+    "note": "先把合力写成质量乘加速度。加速度是位移对时间的二阶导数，所以方程的左边是 mx''，量纲是力。"
+   },
+   {
+    "no": "S2",
+    "tex": "F_s=-kx",
+    "basis": "物理定律（胡克定律）",
+    "note": "弹簧力与位移反向：x>0 时弹簧被拉长，力指回平衡位置；x<0 时反过来。负号就是这个“指回”的代数表达。"
+   },
+   {
+    "no": "S3",
+    "tex": "F_d=-cx'",
+    "basis": "物理定律",
+    "note": "线性阻尼与速度反向，大小与速率成正比。x'>0 时阻力为负，x'<0 时阻力为正；系数 c>0 保证它总是耗能。"
+   },
+   {
+    "no": "S4",
+    "tex": "F_{\\text{ext}}=F_0\\cos\\omega t",
+    "basis": "题设条件",
+    "note": "外力按固定角频率 ω 正弦变化，幅值 F₀ 是常数。它不依赖 x 或 x'，所以在方程里是已知的驱动项。"
+   },
+   {
+    "no": "S5",
+    "tex": "mx''=-kx-cx'+F_0\\cos\\omega t",
+    "basis": "代数变形",
+    "note": "把三个力相加等于 ma。移项不是必须的，但下一步要把所有含 x 的项归到左边，先保持这个未整理的形式便于看清每个力的来源。"
+   }
+  ],
+  "result": "mx''=-kx-cx'+F_0\\cos\\omega t",
+  "dimension": {
+   "check": "[\\mathrm{kg}][\\mathrm{m}/\\mathrm{s^2}]=[\\mathrm{N}]",
+   "expr": "kg*m/s^2 == N",
+   "note": "左边是质量乘加速度，单位 kg·m/s²，正是 N；弹力 kx、阻力 cx'、外力 F₀ 也都是 N，四项才能相加。"
+  },
+  "reading": "方程左边只有一个惯性项，右边三个力各有来处：弹力把它拉回、阻力把它拖慢、外力按自己的节奏推。后面所有解的形状都由这三项的相对大小决定。",
+  "pitfalls": [
+   {
+    "wrong": "把阻力写成 +cx'。",
+    "why": "阻力必须与速度反向；写成正号等于给系统持续注入能量，振动会越摆越大，与摩擦的物理事实相反。"
+   },
+   {
+    "wrong": "把弹力写成 +kx。",
+    "why": "x>0 时弹簧被拉长，恢复力指向 x=0，应为负；正号会让平衡位置变成排斥点。"
+   },
+   {
+    "wrong": "把外力写成 F₀cosωx。",
+    "why": "外力是时间的函数，频率 ω 乘的是 t 而不是位移 x；写成 x 之后方程不再是受迫振动。"
+   }
+  ],
+  "source": {
+   "type": "contest",
+   "ref": "CPhO 2020 复赛 第 3 题",
+   "note": "第37届中国物理学会全国中学生物理竞赛（2020）复赛第3题的回路方程求导后为 L i″+(R−R0)i′+i/C=0，与本式逐项对应（自由振动，F0=0）；数值算例自编。"
+  },
+  "example": {
+   "scenario": "取 m=0.5 kg、k=8 N/m、c=2 N·s/m、F₀=1 N、ω=2 rad/s，用稳态解在 t=0 处核对三项力",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": "1991-07-03T15:23:07+08:00",
+   "time_note": "以 1991-07-03 15:23 作为演化起点（刻意选定）；t=0 就取在该时刻，稳态振幅与相位由此刻的受力核对。",
+   "inputs": {
+    "m": 0.5,
+    "k": 8,
+    "c": 2,
+    "F0": 1,
+    "omega": 2
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "2/Math.sqrt(208)",
+     "sig_figs": 5,
+     "unit": "m",
+     "note": "稳态振幅 A=f₀/√D"
+    },
+    {
+     "no": "C2",
+     "expr": "Math.atan(2/3)",
+     "sig_figs": 5,
+     "unit": "rad",
+     "note": "相位 θ=arctan(2γω/(ω₀²−ω²))"
+    },
+    {
+     "no": "C3",
+     "expr": "2/Math.sqrt(208)*Math.cos(Math.atan(2/3))",
+     "sig_figs": 5,
+     "unit": "m",
+     "note": "t=0 时的位移 x=Acosθ"
+    },
+    {
+     "no": "C4",
+     "expr": "-0.5*2/Math.sqrt(208)*4*Math.cos(Math.atan(2/3))",
+     "sig_figs": 5,
+     "unit": "N",
+     "note": "惯性项 mx''，t=0 时"
+    },
+    {
+     "no": "C5",
+     "expr": "-8*(2/Math.sqrt(208)*Math.cos(Math.atan(2/3)))-2*(2/Math.sqrt(208)*2*Math.sin(Math.atan(2/3)))+1",
+     "sig_figs": 5,
+     "unit": "N",
+     "note": "右边三项 −kx−cx'+F₀ 之和"
+    }
+   ],
+   "sig_figs": 5,
+   "reading": "t=0 时惯性项 −0.23077 N，右边三项合计 −0.23077 N；两边相等，说明稳态解确实满足这条受力方程。"
+  }
+ },
+ {
+  "lesson": "L1-26",
+  "eq_id": "eq-2-4-26-02",
+  "title": "化成标准形：2γ 里的 2 是故意留的",
+  "question": "为什么阻尼项要写成 2γx'，而不是直接写 γx'？γ、ω₀、f₀ 各等于什么？",
+  "given": [
+   "方程 mx''=−kx−cx'+F₀cosωt",
+   "质量 m>0",
+   "要求所有含 x 的项系数为常数"
+  ],
+  "unknown": [
+   "标准形的三个参数",
+   "2γ 写法带来的便利"
+  ],
+  "tex": "x''+2\\gamma x'+\\omega_0^2x=f_0\\cos\\omega t,\\qquad \\gamma=\\frac{c}{2m},\\quad \\omega_0=\\sqrt{\\frac{k}{m}},\\quad f_0=\\frac{F_0}{m}",
+  "symbols": [
+   {
+    "sym": "\\gamma",
+    "read": "伽马",
+    "meaning": "阻尼率，振幅衰减的快慢",
+    "unit": "每秒（s⁻¹）"
+   },
+   {
+    "sym": "\\omega_0",
+    "read": "欧米伽零",
+    "meaning": "无阻尼固有角频率",
+    "unit": "弧度每秒（rad/s）"
+   },
+   {
+    "sym": "f_0",
+    "read": "艾弗零",
+    "meaning": "单位质量的驱动力幅值",
+    "unit": "米每二次方秒（m/s²）"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "x''+\\frac{c}{m}x'+\\frac{k}{m}x=\\frac{F_0}{m}\\cos\\omega t",
+    "basis": "代数变形",
+    "note": "方程两边同除以 m。这一步把惯性项系数化为 1，与一阶线性方程化标准形的动作相同。"
+   },
+   {
+    "no": "S2",
+    "tex": "2\\gamma=\\frac{c}{m}\\ \\Longrightarrow\\ \\gamma=\\frac{c}{2m}",
+    "basis": "定义",
+    "note": "把 x' 的系数记成 2γ 而不是 γ。这个 2 不是笔误：只有写成 2γ，特征方程的根才是 −γ±√(γ²−ω₀²)，实部干净地等于 −γ。"
+   },
+   {
+    "no": "S3",
+    "tex": "\\omega_0^2=\\frac{k}{m}\\ \\Longrightarrow\\ \\omega_0=\\sqrt{\\frac{k}{m}}",
+    "basis": "定义",
+    "note": "把 x 的系数记成 ω₀²。ω₀ 是无阻尼时系统自己的角频率，由 k 与 m 决定，与外力无关。"
+   },
+   {
+    "no": "S4",
+    "tex": "f_0=\\frac{F_0}{m}",
+    "basis": "定义",
+    "note": "右端也除以 m，得到单位质量上的驱动力幅值。这样方程三项都是加速度，量纲统一。"
+   },
+   {
+    "no": "S5",
+    "tex": "[\\gamma]=\\frac{\\mathrm{kg/s}}{\\mathrm{kg}}=\\mathrm{s^{-1}},\\quad [\\omega_0^2]=\\mathrm{s^{-2}},\\quad [f_0]=\\mathrm{m/s^2}",
+    "basis": "量纲检查",
+    "note": "c 的单位 N·s/m 就是 kg/s，除以 2m 得 s⁻¹；k/m 得 s⁻²；F₀/m 得 m/s²。四项同为加速度，方程量纲自洽。"
+   }
+  ],
+  "result": "x''+2\\gamma x'+\\omega_0^2x=f_0\\cos\\omega t",
+  "dimension": {
+   "check": "[\\mathrm{s^{-2}}]=[\\mathrm{s^{-2}}]",
+   "expr": "1/s^2 == 1/s^2",
+   "note": "x''、2γx'、ω₀²x 三项都是 m/s²；右端 f₀cosωt 也是 m/s²。γ 单独是 s⁻¹，ω₀ 也是 s⁻¹。"
+  },
+  "reading": "标准形把物理参数收进三个量：γ 管耗能，ω₀ 管自身节奏，f₀ 管外力强度。后面比较的从来不是 m、k、c，而是 γ 与 ω₀。",
+  "pitfalls": [
+   {
+    "wrong": "把 γ 直接取成 c。",
+    "why": "c 的单位是 kg/s，γ 的单位是 s⁻¹，差一个质量；取错之后 γ 与 ω₀ 无法比较，三种阻尼档位全部判错。"
+   },
+   {
+    "wrong": "把系数写成 γx'，然后照抄 −γ±√(γ²−ω₀²)。",
+    "why": "特征根会变成 −γ/2±√(γ²/4−ω₀²)，到处多出 1/2；写成 2γ 正是为了让公式干净。"
+   },
+   {
+    "wrong": "把 f₀ 当成 F₀。",
+    "why": "f₀=F₀/m 是加速度幅值；若直接用 F₀，右端量纲是 N，与左边的 m/s² 不齐。"
+   }
+  ],
+  "source": {
+   "type": "contest",
+   "ref": "CPhO 2020 复赛 第 3 题",
+   "note": "第37届中国物理学会全国中学生物理竞赛（2020）复赛第3题的方程两边除以 L，得 i″+2γi′+ω0²i=0，其中 2γ=(R−R0)/L、ω0²=1/(LC)，正是本式的标准形；数值算例自编。"
+  },
+  "example": {
+   "scenario": "取 m=0.5 kg、k=8 N/m、c=2 N·s/m、F₀=1 N，算 γ、ω₀、f₀",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": "1991-07-03T15:23:07+08:00",
+   "time_note": "以 1991-07-03 15:23 作为演化起点（刻意选定）；三个参数由该时刻的装置状态确定，不随时间改变。",
+   "inputs": {
+    "m": 0.5,
+    "k": 8,
+    "c": 2,
+    "F0": 1
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "2/(2*0.5)",
+     "sig_figs": 2,
+     "unit": "1/s",
+     "note": "γ=c/(2m)"
+    },
+    {
+     "no": "C2",
+     "expr": "Math.sqrt(8/0.5)",
+     "sig_figs": 2,
+     "unit": "1/s",
+     "note": "ω₀=√(k/m)"
+    },
+    {
+     "no": "C3",
+     "expr": "8/0.5",
+     "sig_figs": 2,
+     "unit": "1/s^2",
+     "note": "ω₀²"
+    },
+    {
+     "no": "C4",
+     "expr": "1/0.5",
+     "sig_figs": 2,
+     "unit": "m/s^2",
+     "note": "f₀=F₀/m"
+    },
+    {
+     "no": "C5",
+     "expr": "2*2",
+     "sig_figs": 2,
+     "unit": "1/s",
+     "note": "2γ=c/m，与 x' 的原系数一致"
+    }
+   ],
+   "sig_figs": 2,
+   "reading": "γ=2 s⁻¹、ω₀=4 rad/s、f₀=2 m/s²。因为 γ<ω₀，系统处于欠阻尼；驱动频率 ω=2 rad/s 只有固有频率的一半。"
+  }
+ },
+ {
+  "lesson": "L1-26",
+  "eq_id": "eq-2-4-26-03",
+  "title": "自由振动的三种结局：欠阻尼、临界阻尼、过阻尼",
+  "question": "没有外力时，γ 与 ω₀ 的大小关系怎样分出三种完全不同的停法？",
+  "given": [
+   "标准形 x''+2γx'+ω₀²x=0",
+   "f₀=0，即自由振动",
+   "γ>0、ω₀>0"
+  ],
+  "unknown": [
+   "三种情形下的通解",
+   "判据与阻尼频率 ω_d"
+  ],
+  "tex": "\\begin{cases}\\gamma<\\omega_0:\\ x=e^{-\\gamma t}\\left(C_1\\cos\\omega_d t+C_2\\sin\\omega_d t\\right),\\quad \\omega_d=\\sqrt{\\omega_0^2-\\gamma^2};\\\\[2pt] \\gamma=\\omega_0:\\ x=(C_1+C_2t)e^{-\\gamma t};\\\\[2pt] \\gamma>\\omega_0:\\ x=C_1e^{\\lambda_1t}+C_2e^{\\lambda_2t},\\quad \\lambda_{1,2}=-\\gamma\\pm\\sqrt{\\gamma^2-\\omega_0^2}.\\end{cases}",
+  "symbols": [
+   {
+    "sym": "\\gamma",
+    "read": "伽马",
+    "meaning": "阻尼率",
+    "unit": "s⁻¹"
+   },
+   {
+    "sym": "\\omega_0",
+    "read": "欧米伽零",
+    "meaning": "无阻尼固有角频率",
+    "unit": "rad/s"
+   },
+   {
+    "sym": "\\omega_d",
+    "read": "欧米伽 d",
+    "meaning": "欠阻尼时的实际角频率",
+    "unit": "rad/s"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "\\lambda^2+2\\gamma\\lambda+\\omega_0^2=0",
+    "basis": "题设条件",
+    "note": "自由振动时 f₀=0，方程仍是常系数齐次；把指数试解代入，得到特征方程。这里 p=2γ、q=ω₀²。"
+   },
+   {
+    "no": "S2",
+    "tex": "\\Delta=(2\\gamma)^2-4\\omega_0^2=4\\left(\\gamma^2-\\omega_0^2\\right)",
+    "basis": "代数变形",
+    "note": "判别式提出因子 4。Δ 的符号完全由 γ²−ω₀² 决定，所以判型只需比较 γ 与 ω₀，不必比较 Δ 与零的大小两次。"
+   },
+   {
+    "no": "S3",
+    "tex": "\\gamma<\\omega_0:\\ \\lambda=-\\gamma\\pm i\\omega_d,\\quad \\omega_d=\\sqrt{\\omega_0^2-\\gamma^2}",
+    "basis": "代数变形",
+    "note": "Δ<0 时两根是共轭复数，实部都是 −γ。把虚部记成 ω_d，通解写成 e^{−γt} 乘两个三角函数的组合；包络按 e^{−γt} 收缩。"
+   },
+   {
+    "no": "S4",
+    "tex": "\\gamma=\\omega_0:\\ \\lambda=-\\gamma\\ (\\text{重根}),\\quad x=(C_1+C_2t)e^{-\\gamma t}",
+    "basis": "代数变形",
+    "note": "Δ=0 时只有一个根，一个解不够用；补上 t e^{−γt} 作为第二个无关解。代入可验证 t e^{−γt} 确实满足重根情形的方程。"
+   },
+   {
+    "no": "S5",
+    "tex": "\\gamma>\\omega_0:\\ \\lambda_{1,2}=-\\gamma\\pm\\sqrt{\\gamma^2-\\omega_0^2}",
+    "basis": "代数变形",
+    "note": "Δ>0 时两根都是负实数：平方根小于 γ，所以 −γ±√(γ²−ω₀²) 都小于零。通解是两个衰减指数相加。"
+   },
+   {
+    "no": "S6",
+    "tex": "T_d=\\frac{2\\pi}{\\omega_d}>\\frac{2\\pi}{\\omega_0}",
+    "basis": "题设条件",
+    "note": "欠阻尼时 ω_d<ω₀，周期被拉长；摩擦既削振幅又拖慢节奏。三档都趋于零，差别在于路上是否穿零、来回几次。"
+   }
+  ],
+  "result": "\\gamma<\\omega_0:\\ \\omega_d=\\sqrt{\\omega_0^2-\\gamma^2};\\quad \\gamma=\\omega_0:\\ (C_1+C_2t)e^{-\\gamma t};\\quad \\gamma>\\omega_0:\\ C_1e^{\\lambda_1t}+C_2e^{\\lambda_2t}",
+  "dimension": {
+   "check": "[\\mathrm{s^{-1}}]=[\\mathrm{s^{-1}}]",
+   "expr": "1/s == 1/s",
+   "note": "γ、ω₀、ω_d 都是 s⁻¹；γ² 与 ω₀² 都是 s⁻²，判别式与根的量纲一致。"
+  },
+  "reading": "三种停法不是三种公式技巧，而是同一个判别式的三个分支。γ 越大，振荡越先被压死；到 γ=ω₀ 时刚好不穿零；再大就连一次都不穿。",
+  "pitfalls": [
+   {
+    "wrong": "看到 Δ>0 就说“振幅大、会振荡”。",
+    "why": "在振动里 Δ>0 对应 γ>ω₀，是过阻尼，两个负实指数，根本不振荡；振荡对应的是 Δ<0。"
+   },
+   {
+    "wrong": "临界阻尼只写 x=C₁e^{−γt}。",
+    "why": "重根时一个解只提供一个自由度，无法同时对上两个初值；必须补上 C₂t e^{−γt}。"
+   },
+   {
+    "wrong": "把 ω_d 写成 √(γ²−ω₀²)。",
+    "why": "欠阻尼的前提是 γ<ω₀，根号内应为 ω₀²−γ² 才是实数；写反会得到虚数频率。"
+   }
+  ],
+  "source": {
+   "type": "contest",
+   "ref": "CPhO 2020 复赛 第 3 题",
+   "note": "第37届中国物理学会全国中学生物理竞赛（2020）复赛第3问(2)(3)要求按阻尼大小分谐振与 RLC 阻尼振荡，并求频率，正是本式的三种情形；数值算例自编。"
+  },
+  "example": {
+   "scenario": "取 ω₀=1 rad/s、γ=0.3 s⁻¹，初值 x(0)=1、x'(0)=0，计算 ω_d、T_d 与 x(5)",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": "1991-07-03T15:23:07+08:00",
+   "time_note": "以 1991-07-03 15:23 作为演化起点（刻意选定）；t=5 s 是从该时刻起算的演化时间，初值取在 t=0。",
+   "inputs": {
+    "omega0": 1,
+    "gamma": 0.3,
+    "t": 5
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "Math.sqrt(1-0.3**2)",
+     "sig_figs": 5,
+     "unit": "1/s",
+     "note": "ω_d=√(ω₀²−γ²)"
+    },
+    {
+     "no": "C2",
+     "expr": "2*Math.PI/Math.sqrt(1-0.3**2)",
+     "sig_figs": 5,
+     "unit": "s",
+     "note": "阻尼周期 T_d=2π/ω_d"
+    },
+    {
+     "no": "C3",
+     "expr": "Math.exp(-0.3*5)",
+     "sig_figs": 4,
+     "unit": "无量纲",
+     "note": "t=5 时的包络 e^{−γt}"
+    },
+    {
+     "no": "C4",
+     "expr": "Math.exp(-0.3*5)*(Math.cos(Math.sqrt(1-0.3**2)*5)+0.3/Math.sqrt(1-0.3**2)*Math.sin(Math.sqrt(1-0.3**2)*5))",
+     "sig_figs": 3,
+     "unit": "m",
+     "note": "x(5)，含初速度修正项"
+    },
+    {
+     "no": "C5",
+     "expr": "Math.exp(-1.5)",
+     "sig_figs": 4,
+     "unit": "无量纲",
+     "note": "包络在 t=5 的值，与 C3 对照"
+    }
+   ],
+   "sig_figs": 4,
+   "reading": "ω_d=0.9539 rad/s，周期 6.587 s，比无阻尼的 2π 长；t=5 s 时 x≈−0.0573 m，包络已缩到 0.2231。"
+  }
+ },
+ {
+  "lesson": "L1-26",
+  "eq_id": "eq-2-4-26-04",
+  "title": "代进三角试解：把受迫方程拆成两个代数方程",
+  "question": "为什么可以猜 x_p=a cosωt+b sinωt？代入后 a、b 满足什么方程？",
+  "given": [
+   "受迫方程 x''+2γx'+ω₀²x=f₀cosωt",
+   "驱动项与试解同频率 ω",
+   "γ>0"
+  ],
+  "unknown": [
+   "a、b 满足的线性方程组",
+   "试解为什么取同频三角形式"
+  ],
+  "tex": "a(\\omega_0^2-\\omega^2)+2\\gamma\\omega b=f_0,\\qquad b(\\omega_0^2-\\omega^2)-2\\gamma\\omega a=0",
+  "symbols": [
+   {
+    "sym": "a",
+    "read": "a",
+    "meaning": "余弦分量的系数",
+    "unit": "米（m）"
+   },
+   {
+    "sym": "b",
+    "read": "b",
+    "meaning": "正弦分量的系数",
+    "unit": "米（m）"
+   },
+   {
+    "sym": "\\omega",
+    "read": "欧米伽",
+    "meaning": "驱动角频率",
+    "unit": "rad/s"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "x_p=a\\cos\\omega t+b\\sin\\omega t",
+    "basis": "题设条件",
+    "note": "可以这样猜的理由：方程常系数、右端是单一频率的余弦；对三角试解求导只会在 cos 与 sin 之间互换并带出 ω，频率不会改变，所以同频试解有机会对上右端。"
+   },
+   {
+    "no": "S2",
+    "tex": "x_p'=-a\\omega\\sin\\omega t+b\\omega\\cos\\omega t,\\qquad x_p''=-a\\omega^2\\cos\\omega t-b\\omega^2\\sin\\omega t",
+    "basis": "微积分基本定理",
+    "note": "逐项求导两次。一阶导数把 cos 变成 sin、sin 变成 cos；二阶导数再换回来，并多出 ω²。"
+   },
+   {
+    "no": "S3",
+    "tex": "\\left[a(\\omega_0^2-\\omega^2)+2\\gamma\\omega b-f_0\\right]\\cos\\omega t+\\left[b(\\omega_0^2-\\omega^2)-2\\gamma\\omega a\\right]\\sin\\omega t=0",
+    "basis": "代数变形",
+    "note": "把 x_p、x_p'、x_p'' 代进左边，按 cos 与 sin 分组。阻尼项 2γx' 的 cos 来自 b、sin 来自 −a，这是两个方程耦合的来源。"
+   },
+   {
+    "no": "S4",
+    "tex": "a(\\omega_0^2-\\omega^2)+2\\gamma\\omega b=f_0",
+    "basis": "代数变形",
+    "note": "cos 与 sin 在整段区间上线性无关，两组系数必须分别为零；把 −f₀ 移到右边，得到第一个方程。"
+   },
+   {
+    "no": "S5",
+    "tex": "b(\\omega_0^2-\\omega^2)-2\\gamma\\omega a=0",
+    "basis": "代数变形",
+    "note": "sin 的系数为零给出第二个方程。两个未知量、两个方程，系数矩阵的行列式正是 D，γ>0 时不为零，所以 a、b 唯一。"
+   }
+  ],
+  "result": "a(\\omega_0^2-\\omega^2)+2\\gamma\\omega b=f_0,\\qquad b(\\omega_0^2-\\omega^2)-2\\gamma\\omega a=0",
+  "dimension": {
+   "check": "[\\mathrm{s^{-2}}][\\mathrm{m}]=[\\mathrm{m/s^2}]",
+   "expr": "1/s^2*m == m/s^2",
+   "note": "ω₀²−ω² 与 2γω 都是 s⁻²，乘 a 或 b 得 m/s²；右端 f₀ 也是 m/s²，两边同量纲。"
+  },
+  "reading": "受迫振动最难的部分被三角试解化解成二元一次方程组。耦合项 2γωb 与 −2γωa 来自阻尼，把余弦与正弦绑在一起，这也是相位滞后出现的原因。",
+  "pitfalls": [
+   {
+    "wrong": "只猜 a cosωt，不带 sin 项。",
+    "why": "阻尼项 x' 会把余弦变成正弦，若试解没有正弦分量，代入后 sin 的系数无法消掉，方程对不上。"
+   },
+   {
+    "wrong": "收集 cos 项时把阻尼贡献写成 −2γωb。",
+    "why": "x' 的余弦来自 bωcosωt，乘 2γ 后是 +2γωb；符号由求导决定，写反会让 a、b 解错。"
+   },
+   {
+    "wrong": "认为 cos 与 sin 的系数可以只让一个为零。",
+    "why": "cosωt 与 sinωt 线性无关，整段区间上恒为零要求两组系数同时为零；只让一组为零，另一组仍会留下残项。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是受迫振动稳态试解的比较系数结果，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "取 ω₀=4 rad/s、γ=2 s⁻¹、ω=2 rad/s、f₀=2 m/s²，解出 a、b 并回代两个方程",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": "1991-07-03T15:23:07+08:00",
+   "time_note": "以 1991-07-03 15:23 作为演化起点（刻意选定）；参数在该时刻取定，a、b 是稳态解不随时间改变的系数。",
+   "inputs": {
+    "omega0": 4,
+    "gamma": 2,
+    "omega": 2,
+    "f0": 2
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "16-4",
+     "sig_figs": 2,
+     "unit": "1/s^2",
+     "note": "ω₀²−ω²"
+    },
+    {
+     "no": "C2",
+     "expr": "12**2+4*4*4",
+     "sig_figs": 3,
+     "unit": "1/s^4",
+     "note": "D=(ω₀²−ω²)²+4γ²ω²"
+    },
+    {
+     "no": "C3",
+     "expr": "2*12/208",
+     "sig_figs": 5,
+     "unit": "m",
+     "note": "a=f₀(ω₀²−ω²)/D"
+    },
+    {
+     "no": "C4",
+     "expr": "2*2*2*2/208",
+     "sig_figs": 5,
+     "unit": "m",
+     "note": "b=2f₀γω/D"
+    },
+    {
+     "no": "C5",
+     "expr": "(2*12/208)*12+2*2*2*(2*2*2*2/208)",
+     "sig_figs": 2,
+     "unit": "m/s^2",
+     "note": "第一个方程左边，应等于 f₀=2"
+    }
+   ],
+   "sig_figs": 5,
+   "reading": "a=0.11538 m、b=0.07692 m；第一个方程左边 1.3846+0.6154=2.0000，正好是 f₀。第二个方程 0.9231−0.9231=0 也成立。"
+  }
+ },
+ {
+  "lesson": "L1-26",
+  "eq_id": "eq-2-4-26-05",
+  "title": "合成一个正弦：振幅 A 与滞后角 θ",
+  "question": "a cosωt+b sinωt 怎样并成 A cos(ωt−θ)？A 与 θ 各由什么决定？",
+  "given": [
+   "a=f₀(ω₀²−ω²)/D",
+   "b=2f₀γω/D",
+   "D=(ω₀²−ω²)²+4γ²ω²"
+  ],
+  "unknown": [
+   "稳态振幅 A",
+   "滞后角 θ 的公式与象限"
+  ],
+  "tex": "x_p=A\\cos(\\omega t-\\theta),\\qquad A=\\frac{f_0}{\\sqrt{(\\omega_0^2-\\omega^2)^2+4\\gamma^2\\omega^2}},\\qquad \\tan\\theta=\\frac{2\\gamma\\omega}{\\omega_0^2-\\omega^2}",
+  "symbols": [
+   {
+    "sym": "A",
+    "read": "A",
+    "meaning": "稳态振幅",
+    "unit": "米（m）"
+   },
+   {
+    "sym": "\\theta",
+    "read": "西塔",
+    "meaning": "位移落后于驱动力的相位角",
+    "unit": "弧度（rad）"
+   },
+   {
+    "sym": "D",
+    "read": "D",
+    "meaning": "分母，总阻抗的平方",
+    "unit": "s⁻⁴"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "a=\\frac{f_0(\\omega_0^2-\\omega^2)}{D},\\qquad b=\\frac{2f_0\\gamma\\omega}{D}",
+    "basis": "代数变形",
+    "note": "把上一式的二元一次方程组解出来：行列式就是 D，分子分别是 f₀(ω₀²−ω²) 与 2f₀γω。a、b 同号还是异号由分母 ω₀²−ω² 的符号决定。"
+   },
+   {
+    "no": "S2",
+    "tex": "A=\\sqrt{a^2+b^2}=\\frac{f_0\\sqrt{(\\omega_0^2-\\omega^2)^2+4\\gamma^2\\omega^2}}{D}",
+    "basis": "三角恒等式",
+    "note": "同频余弦与正弦的叠加仍是同频余弦，振幅是系数平方和的平方根。分子里的根号正好等于 √D，与分母约掉一个 √D。"
+   },
+   {
+    "no": "S3",
+    "tex": "A=\\frac{f_0}{\\sqrt{(\\omega_0^2-\\omega^2)^2+4\\gamma^2\\omega^2}}",
+    "basis": "代数变形",
+    "note": "约去 √D 后得到振幅公式。γ>0 时分母恒正，振幅永远有限；ω=ω₀ 时分母只剩 2γω，不为零。"
+   },
+   {
+    "no": "S4",
+    "tex": "\\tan\\theta=\\frac{b}{a}=\\frac{2\\gamma\\omega}{\\omega_0^2-\\omega^2}",
+    "basis": "三角恒等式",
+    "note": "把 A cos(ωt−θ) 展开成 A cosθ cosωt+A sinθ sinωt，与 a cosωt+b sinωt 对照，得 a=A cosθ、b=A sinθ，相除即得正切。"
+   },
+   {
+    "no": "S5",
+    "tex": "\\theta=\\operatorname{atan2}\\left(2\\gamma\\omega,\\ \\omega_0^2-\\omega^2\\right)\\in[0,\\pi]",
+    "basis": "三角恒等式",
+    "note": "正切只给出相差 π 的两个候选，象限要靠 a、b 的符号。ω<ω₀ 时分母为正，θ 在第一象限；ω>ω₀ 时分母为负，θ 落到第二象限，位移几乎与力反相。"
+   }
+  ],
+  "result": "A=\\frac{f_0}{\\sqrt{(\\omega_0^2-\\omega^2)^2+4\\gamma^2\\omega^2}},\\qquad \\tan\\theta=\\frac{2\\gamma\\omega}{\\omega_0^2-\\omega^2}",
+  "dimension": {
+   "check": "[\\mathrm{m/s^2}]\\,[\\mathrm{s^2}]=[\\mathrm{m}]",
+   "expr": "m/s^2*s^2 == m",
+   "note": "f₀ 是 m/s²，分母的根号是 s⁻²，相除得 m；正切的两个自变量同为 s⁻²，比值无量纲。"
+  },
+  "reading": "振幅只由分母的大小决定，相位只由分母的符号与阻尼项决定。共振不是“分母为零”，而是分母被压到最小；这一步先要看清楚谁在分母里。",
+  "pitfalls": [
+   {
+    "wrong": "把 θ 直接写成 arctan(2γω/(ω₀²−ω²)) 并取主值。",
+    "why": "ω>ω₀ 时反正切主值为负，而滞后角应在 [0,π]；必须按 a、b 的符号把角修到第二象限。"
+   },
+   {
+    "wrong": "把振幅写成 f₀/D。",
+    "why": "a²+b² 的平方根带出 √D，与 D 约掉后分母只剩一个 √D；写成 D 会把振幅算小一个 √D 倍。"
+   },
+   {
+    "wrong": "认为 γ=0、ω=ω₀ 时 A 只是很大。",
+    "why": "此时分母恰为零，同频三角试解不存在；解的形状要改成 t sinω₀t，而不是把有限公式取极限当答案。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是受迫振动稳态解的振幅相位形式，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "取 ω₀=1 rad/s、γ=0.2 s⁻¹、ω=0.8 rad/s、f₀=1 m/s²，算 A 与 θ",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": "1991-07-03T15:23:07+08:00",
+   "time_note": "以 1991-07-03 15:23 作为演化起点（刻意选定）；A 与 θ 是稳态参数，在该时刻之后长期不变。",
+   "inputs": {
+    "omega0": 1,
+    "gamma": 0.2,
+    "omega": 0.8,
+    "f0": 1
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "(1-0.64)**2+4*0.2**2*0.64",
+     "sig_figs": 4,
+     "unit": "1/s^4",
+     "note": "D 的值"
+    },
+    {
+     "no": "C2",
+     "expr": "1/Math.sqrt(0.232)",
+     "sig_figs": 4,
+     "unit": "m",
+     "note": "A=f₀/√D"
+    },
+    {
+     "no": "C3",
+     "expr": "Math.atan(0.32/0.36)",
+     "sig_figs": 4,
+     "unit": "rad",
+     "note": "θ=arctan(2γω/(ω₀²−ω²))"
+    },
+    {
+     "no": "C4",
+     "expr": "Math.atan(0.32/0.36)*180/Math.PI",
+     "sig_figs": 4,
+     "unit": "°",
+     "note": "换成角度"
+    },
+    {
+     "no": "C5",
+     "expr": "Math.sqrt(0.36**2+0.32**2)",
+     "sig_figs": 4,
+     "unit": "1/s^2",
+     "note": "√D 的数值，用于核对 A"
+    }
+   ],
+   "sig_figs": 4,
+   "reading": "D=0.232，√D=0.4817，A=2.076 m；tanθ=0.8889，θ=0.7266 rad=41.6°。因 ω<ω₀，θ 在第一象限，位移落后但不到直角。"
+  }
+ },
+ {
+  "lesson": "L1-26",
+  "eq_id": "eq-2-4-26-06",
+  "title": "把振幅平方看成 u=ω² 的二次函数：顶点在哪",
+  "question": "要找振幅的最大值，为什么先令 u=ω²，把分母写成开口向上的抛物线？",
+  "given": [
+   "A²=f₀²/D",
+   "D=(ω₀²−ω²)²+4γ²ω²",
+   "ω≥0，令 u=ω²"
+  ],
+  "unknown": [
+   "D 作为 u 的二次函数",
+   "使 D 最小的 u 值"
+  ],
+  "tex": "D(u)=u^2+(4\\gamma^2-2\\omega_0^2)u+\\omega_0^4,\\qquad u_*=\\omega_0^2-2\\gamma^2",
+  "symbols": [
+   {
+    "sym": "u",
+    "read": "u",
+    "meaning": "驱动频率的平方 ω²",
+    "unit": "s⁻²"
+   },
+   {
+    "sym": "D",
+    "read": "D",
+    "meaning": "振幅平方的分母",
+    "unit": "s⁻⁴"
+   },
+   {
+    "sym": "u_*",
+    "read": "u 星",
+    "meaning": "D 取最小值的 u",
+    "unit": "s⁻²"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "A^2=\\frac{f_0^2}{D},\\qquad u=\\omega^2",
+    "basis": "代数变形",
+    "note": "振幅最大等价于分母最小。分母里 ω 只以 ω² 的形式出现，所以把 ω² 整体记成 u，问题就降成单变量 u 的二次函数。"
+   },
+   {
+    "no": "S2",
+    "tex": "D=(\\omega_0^2-u)^2+4\\gamma^2u",
+    "basis": "代数变形",
+    "note": "把 D 里的 ω² 全换成 u。第一项是完全平方，第二项是线性的 4γ²u；没有 u 的三次或四次项。"
+   },
+   {
+    "no": "S3",
+    "tex": "D=u^2-2\\omega_0^2u+\\omega_0^4+4\\gamma^2u",
+    "basis": "代数变形",
+    "note": "展开完全平方，常数项是 ω₀⁴；把两个一次项合并，得到 u 的二次多项式。"
+   },
+   {
+    "no": "S4",
+    "tex": "D(u)=u^2+(4\\gamma^2-2\\omega_0^2)u+\\omega_0^4",
+    "basis": "代数变形",
+    "note": "合并同类项，写出标准二次形式。一次项系数是 4γ²−2ω₀²，可以为正也可以为负，这正是峰有无的分界。"
+   },
+   {
+    "no": "S5",
+    "tex": "u_*=-\\frac{4\\gamma^2-2\\omega_0^2}{2}=\\omega_0^2-2\\gamma^2",
+    "basis": "微积分基本定理",
+    "note": "对 u 求导令其为零：2u+(4γ²−2ω₀²)=0。二阶导数为 2>0，开口向上，所以这个驻点就是最小值点，对应振幅的最大值。"
+   }
+  ],
+  "result": "D(u)=u^2+(4\\gamma^2-2\\omega_0^2)u+\\omega_0^4,\\qquad u_*=\\omega_0^2-2\\gamma^2",
+  "dimension": {
+   "check": "[\\mathrm{s^{-4}}]=[\\mathrm{s^{-4}}]",
+   "expr": "1/s^4 == 1/s^4",
+   "note": "u²、u 项系数乘 u、常数项 ω₀⁴ 都是 s⁻⁴；D 与 A² 的分母同量纲。"
+  },
+  "reading": "把 ω 换成 u 之后，求共振峰就是求抛物线顶点。顶点位置 u*=ω₀²−2γ² 一旦为负，峰就落到物理区间 ω≥0 之外。",
+  "pitfalls": [
+   {
+    "wrong": "直接对 ω 求导，把 ω² 当普通变量。",
+    "why": "D 里出现的是 ω² 与 ω⁴；对 ω 求导会多出因子 2ω，驻点方程变复杂，还容易漏掉 ω=0 这个端点。"
+   },
+   {
+    "wrong": "把 u* 写成 ω₀²−γ²。",
+    "why": "一次项系数是 4γ²−2ω₀²，顶点横坐标要除以 2 再取负，得 ω₀²−2γ²；漏掉因子 2 会让峰的位置偏移。"
+   },
+   {
+    "wrong": "认为顶点一定在物理区间内。",
+    "why": "u 是 ω²，必须非负；u*<0 时最小值落在端点 u=0，振幅在 ω=0 处最大，内部没有峰。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是共振峰位置的二次函数推导，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "取 ω₀=4 rad/s、γ=2 s⁻¹、f₀=2 m/s²，比较 u*=8 与 u=4 处的 D 和振幅",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": "1991-07-03T15:23:07+08:00",
+   "time_note": "以 1991-07-03 15:23 作为演化起点（刻意选定）；D 与振幅只由该时刻设定的装置参数决定。",
+   "inputs": {
+    "omega0": 4,
+    "gamma": 2,
+    "f0": 2
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "4*2**2-2*4**2",
+     "sig_figs": 2,
+     "unit": "1/s^2",
+     "note": "一次项系数 4γ²−2ω₀²"
+    },
+    {
+     "no": "C2",
+     "expr": "4**2-2*2**2",
+     "sig_figs": 2,
+     "unit": "1/s^2",
+     "note": "顶点 u*=ω₀²−2γ²"
+    },
+    {
+     "no": "C3",
+     "expr": "8**2-16*8+256",
+     "sig_figs": 3,
+     "unit": "1/s^4",
+     "note": "D(u*) 的最小值"
+    },
+    {
+     "no": "C4",
+     "expr": "2/Math.sqrt(192)",
+     "sig_figs": 5,
+     "unit": "m",
+     "note": "u*=8 处的振幅 A_max"
+    },
+    {
+     "no": "C5",
+     "expr": "2/Math.sqrt(208)",
+     "sig_figs": 5,
+     "unit": "m",
+     "note": "u=4（即 ω=2）处的振幅"
+    }
+   ],
+   "sig_figs": 5,
+   "reading": "D 从 208 降到 192，振幅从 0.13868 m 抬到 0.14434 m；峰确实在 u=8，即 ω=2.828 rad/s，比 ω₀=4 小。"
+  }
+ },
+ {
+  "lesson": "L1-26",
+  "eq_id": "eq-2-4-26-07",
+  "title": "共振峰：ω_r 与 A_max 的公式，以及它存在的条件",
+  "question": "共振频率为什么不是 ω₀？峰值多大？在什么条件下峰才真的存在？",
+  "given": [
+   "u*=ω₀²−2γ² 使 D 最小",
+   "A=f₀/√D",
+   "要求 ω_r>0"
+  ],
+  "unknown": [
+   "共振频率 ω_r",
+   "峰值 A_max",
+   "峰存在的判别条件"
+  ],
+  "tex": "\\omega_r=\\sqrt{\\omega_0^2-2\\gamma^2},\\qquad A_{\\max}=\\frac{f_0}{2\\gamma\\sqrt{\\omega_0^2-\\gamma^2}}",
+  "symbols": [
+   {
+    "sym": "\\omega_r",
+    "read": "欧米伽 r",
+    "meaning": "位移共振角频率",
+    "unit": "rad/s"
+   },
+   {
+    "sym": "A_{\\max}",
+    "read": "A 最大",
+    "meaning": "稳态振幅的峰值",
+    "unit": "米（m）"
+   },
+   {
+    "sym": "\\gamma",
+    "read": "伽马",
+    "meaning": "阻尼率",
+    "unit": "s⁻¹"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "u_*=\\omega_0^2-2\\gamma^2",
+    "basis": "题设条件",
+    "note": "上一式给出的顶点横坐标。共振频率就是使分母最小的驱动频率，先把 u* 取正平方根。"
+   },
+   {
+    "no": "S2",
+    "tex": "\\omega_r=\\sqrt{u_*}=\\sqrt{\\omega_0^2-2\\gamma^2}",
+    "basis": "定义",
+    "note": "u=ω²，且 ω≥0，所以 ω_r 是 u* 的非负平方根。它比 ω₀ 小，差值由 2γ² 决定。"
+   },
+   {
+    "no": "S3",
+    "tex": "D(u_*)=\\omega_0^4-\\left(\\omega_0^2-2\\gamma^2\\right)^2=4\\gamma^2\\left(\\omega_0^2-\\gamma^2\\right)",
+    "basis": "代数变形",
+    "note": "把 u* 代回 D，用平方差化简：ω₀⁴−(ω₀²−2γ²)²=(2γ²)(2ω₀²−2γ²)=4γ²(ω₀²−γ²)。"
+   },
+   {
+    "no": "S4",
+    "tex": "A_{\\max}=\\frac{f_0}{\\sqrt{4\\gamma^2(\\omega_0^2-\\gamma^2)}}=\\frac{f_0}{2\\gamma\\sqrt{\\omega_0^2-\\gamma^2}}",
+    "basis": "代数变形",
+    "note": "分母开根号，2γ 与 √(ω₀²−γ²) 都为正，直接提出。γ 越小，峰值越高；γ→0 时峰值发散。"
+   },
+   {
+    "no": "S5",
+    "tex": "u_*>0\\ \\Longleftrightarrow\\ \\gamma<\\frac{\\omega_0}{\\sqrt2}",
+    "basis": "题设条件",
+    "note": "ω_r 必须是正实数，所以要求 ω₀²−2γ²>0。若这条不成立，D 在 u≥0 上单调上升，振幅在端点 ω=0 处最大，值为 f₀/ω₀²，内部没有峰。"
+   }
+  ],
+  "result": "\\omega_r=\\sqrt{\\omega_0^2-2\\gamma^2},\\qquad A_{\\max}=\\frac{f_0}{2\\gamma\\sqrt{\\omega_0^2-\\gamma^2}}",
+  "dimension": {
+   "check": "[\\mathrm{m/s^2}]\\,[\\mathrm{s}]\\,[\\mathrm{s}]=[\\mathrm{m}]",
+   "expr": "m/s^2*s*s == m",
+   "note": "f₀ 是 m/s²，2γ 是 s⁻¹，√(ω₀²−γ²) 也是 s⁻¹，分母相乘为 s⁻²，相除得 m。"
+  },
+  "reading": "共振峰的位置被阻尼往左拉，高度被阻尼往下压。γ 大到 ω₀/√2 时峰贴到 ω=0；再大，曲线全程下降，“共振”这个词就不再适用。",
+  "pitfalls": [
+   {
+    "wrong": "把 ω_r 写成 ω₀。",
+    "why": "位移共振在 √(ω₀²−2γ²)，比 ω₀ 小；ω₀ 处相位恰好滞后 90°，那是相位共振与速度共振的位置，不是振幅峰。"
+   },
+   {
+    "wrong": "在任意 γ 下都套 A_max 公式。",
+    "why": "γ≥ω₀/√2 时根号内 ω₀²−2γ²≤0，内部峰不存在；最大值在端点 ω=0，应改用 f₀/ω₀²。"
+   },
+   {
+    "wrong": "把 A_max 的分母写成 2γ√(ω₀²−2γ²)。",
+    "why": "D(u*) 化简后是 4γ²(ω₀²−γ²)，根号里是 ω₀²−γ²，不是 ω₀²−2γ²；两个根号的含义不同。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是位移共振频率与峰值的公式，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "取 ω₀=4 rad/s、γ=2 s⁻¹、f₀=2 m/s²，算 ω_r、A_max 与端点 A(0)",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": "1991-07-03T15:23:07+08:00",
+   "time_note": "以 1991-07-03 15:23 作为演化起点（刻意选定）；共振参数由该时刻的 m、k、c、F₀ 决定。",
+   "inputs": {
+    "omega0": 4,
+    "gamma": 2,
+    "f0": 2
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "Math.sqrt(16-8)",
+     "sig_figs": 5,
+     "unit": "rad/s",
+     "note": "ω_r=√(ω₀²−2γ²)"
+    },
+    {
+     "no": "C2",
+     "expr": "2/(2*2*Math.sqrt(16-4))",
+     "sig_figs": 5,
+     "unit": "m",
+     "note": "A_max=f₀/(2γ√(ω₀²−γ²))"
+    },
+    {
+     "no": "C3",
+     "expr": "2/16",
+     "sig_figs": 3,
+     "unit": "m",
+     "note": "端点 A(0)=f₀/ω₀²"
+    },
+    {
+     "no": "C4",
+     "expr": "4/Math.sqrt(2)",
+     "sig_figs": 5,
+     "unit": "rad/s",
+     "note": "峰存在的边界 ω₀/√2"
+    },
+    {
+     "no": "C5",
+     "expr": "(2/(2*2*Math.sqrt(16-4)))/(2/16)",
+     "sig_figs": 5,
+     "unit": "无量纲",
+     "note": "峰值与端点值之比"
+    }
+   ],
+   "sig_figs": 5,
+   "reading": "ω_r=2.8284 rad/s，A_max=0.14434 m，端点只有 0.125 m；比值 1.1547，内部峰确实更高。γ=2 小于边界 2.828，峰存在。"
+  }
+ },
+ {
+  "lesson": "L1-26",
+  "eq_id": "eq-2-4-26-08",
+  "title": "无阻尼共振：多乘一个 t，振幅按线性增长",
+  "question": "γ=0、ω=ω₀ 时同频试解失效，为什么改猜 t sinω₀t 就能对上 f₀cosω₀t？",
+  "given": [
+   "方程 x''+ω₀²x=f₀cosω₀t",
+   "γ=0，驱动频率等于固有频率",
+   "同频三角试解的分母为零"
+  ],
+  "unknown": [
+   "共振时的特解形式",
+   "系数 C 的取值"
+  ],
+  "tex": "x=\\frac{f_0}{2\\omega_0}\\,t\\sin\\omega_0 t",
+  "symbols": [
+   {
+    "sym": "\\omega_0",
+    "read": "欧米伽零",
+    "meaning": "固有角频率",
+    "unit": "rad/s"
+   },
+   {
+    "sym": "f_0",
+    "read": "艾弗零",
+    "meaning": "单位质量驱动力幅值",
+    "unit": "m/s²"
+   },
+   {
+    "sym": "C",
+    "read": "西",
+    "meaning": "待定系数 f₀/(2ω₀)",
+    "unit": "m/s"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "\\omega=\\omega_0,\\ \\gamma=0\\ \\Longrightarrow\\ D=0",
+    "basis": "题设条件",
+    "note": "把参数代进 D=(ω₀²−ω²)²+4γ²ω²，两项同时为零，分母消失。同频试解 a cosωt+b sinωt 的系数矩阵退化，解不出来。"
+   },
+   {
+    "no": "S2",
+    "tex": "x_p=C\\,t\\sin\\omega_0 t",
+    "basis": "题设条件",
+    "note": "为什么多乘一个 t：cosω₀t 与 sinω₀t 已经是齐次方程的解，直接拿来当试解会被左端消成零；乘 t 把它们提升为与齐次解线性无关的新函数，左端才会留下与 cosω₀t 同频的残项。"
+   },
+   {
+    "no": "S3",
+    "tex": "x_p'=C\\left(\\sin\\omega_0t+\\omega_0t\\cos\\omega_0t\\right)",
+    "basis": "微积分基本定理",
+    "note": "用乘积求导：t 的导数是 1，sinω₀t 的导数是 ω₀cosω₀t，两项相加。"
+   },
+   {
+    "no": "S4",
+    "tex": "x_p''=C\\left(2\\omega_0\\cos\\omega_0t-\\omega_0^2t\\sin\\omega_0t\\right)",
+    "basis": "微积分基本定理",
+    "note": "再求一次导：sin 项给出 ω₀cos，t cos 项给出 ω₀cos 与 −ω₀²t sin，合并得 2ω₀cos 减去 ω₀²t sin。"
+   },
+   {
+    "no": "S5",
+    "tex": "x_p''+\\omega_0^2x_p=2C\\omega_0\\cos\\omega_0t",
+    "basis": "代数变形",
+    "note": "代入左边，含 t sinω₀t 的两项符号相反、系数相同，正好抵消；只剩 2Cω₀cosω₀t。乘 t 的作用就是让左端留下这个残项。"
+   },
+   {
+    "no": "S6",
+    "tex": "2C\\omega_0=f_0\\ \\Longrightarrow\\ C=\\frac{f_0}{2\\omega_0}",
+    "basis": "代数变形",
+    "note": "让残项等于右端 f₀cosω₀t，比较系数得 C。于是 x_p=(f₀/(2ω₀))t sinω₀t，振幅随时间线性增长。"
+   }
+  ],
+  "result": "x=\\frac{f_0}{2\\omega_0}\\,t\\sin\\omega_0 t",
+  "dimension": {
+   "check": "[\\mathrm{m/s^2}]\\,[\\mathrm{s}]\\,[\\mathrm{s}]=[\\mathrm{m}]",
+   "expr": "m/s^2/(1/s)*s == m",
+   "note": "f₀/ω₀ 是 m/s，再乘 t 的 s 得 m，与位移同量纲。"
+  },
+  "reading": "共振不是“振幅瞬间无穷”，而是振幅按 t 的一次方长。数学上无界，物理上先失效的是弹簧的线性假设，而不是这条式子本身。",
+  "pitfalls": [
+   {
+    "wrong": "把共振特解写成 A cos(ω₀t−θ)。",
+    "why": "这正是齐次解的形状，代入左边得零，对不上右端的 f₀cosω₀t；必须多乘一个 t 才能产生同频残项。"
+   },
+   {
+    "wrong": "系数取 C=f₀/ω₀。",
+    "why": "求导两次后残项是 2Cω₀cosω₀t，比较系数时要把 2ω₀ 一起除，所以 C=f₀/(2ω₀)。"
+   },
+   {
+    "wrong": "说无阻尼共振时振幅立刻变成无穷大。",
+    "why": "解里振幅是 (f₀/(2ω₀))t，按时间线性增长；无穷只在 t→∞ 的极限中出现，不是某一时刻的取值。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是无阻尼共振的特解，不是竞赛原题。"
+  },
+  "example": {
+   "scenario": "取 ω₀=2 rad/s、f₀=1 m/s²，算系数 C 与 t=1、t=3 处的位移，并核对残项",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": "1991-07-03T15:23:07+08:00",
+   "time_note": "以 1991-07-03 15:23 作为演化起点（刻意选定）；t=1 s 与 t=3 s 都从该时刻起算，振幅随起点后的时间线性增长。",
+   "inputs": {
+    "omega0": 2,
+    "f0": 1
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "1/(2*2)",
+     "sig_figs": 2,
+     "unit": "m/s",
+     "note": "系数 C=f₀/(2ω₀)"
+    },
+    {
+     "no": "C2",
+     "expr": "0.25*Math.sin(2)",
+     "sig_figs": 4,
+     "unit": "m",
+     "note": "t=1 s 时的位移"
+    },
+    {
+     "no": "C3",
+     "expr": "2*0.25*2*Math.cos(2)",
+     "sig_figs": 3,
+     "unit": "m/s^2",
+     "note": "左端残项 2Cω₀cosω₀t"
+    },
+    {
+     "no": "C4",
+     "expr": "Math.cos(2)",
+     "sig_figs": 3,
+     "unit": "m/s^2",
+     "note": "右端 f₀cosω₀t，应与 C3 相同"
+    },
+    {
+     "no": "C5",
+     "expr": "0.25*3*Math.sin(6)",
+     "sig_figs": 4,
+     "unit": "m",
+     "note": "t=3 s 时的位移"
+    }
+   ],
+   "sig_figs": 4,
+   "reading": "C=0.25 m/s；t=1 s 时 x=0.2273 m，t=3 s 时 x=−0.2096 m。包络 0.25t 在长，振荡仍在 sin 的控制下换向。"
+  }
+ },
+ {
+  "lesson": "L1-26",
+  "eq_id": "eq-2-4-26-09",
+  "title": "算例：m=0.5 kg、k=8 N/m、c=2 N·s/m 的稳态振幅",
+  "question": "驱动力 1.0cos(2.0t) N 作用下，稳态振幅与相位各是多少？",
+  "given": [
+   "m=0.5 kg、k=8 N/m、c=2 N·s/m",
+   "F₀=1.0 N、ω=2.0 rad/s",
+   "只求稳态（t≫1/γ）"
+  ],
+  "unknown": [
+   "ω₀、γ、f₀",
+   "A 与 θ 的数值"
+  ],
+  "tex": "A=\\frac{2}{\\sqrt{(16-4)^2+4\\cdot4\\cdot4}}=\\frac{2}{\\sqrt{144+64}}=\\frac{2}{\\sqrt{208}}=0.1387\\ \\mathrm{m},\\qquad \\theta=\\arctan\\frac{8}{12}=0.5880\\ \\mathrm{rad}=33.7^\\circ",
+  "symbols": [
+   {
+    "sym": "A",
+    "read": "A",
+    "meaning": "稳态振幅",
+    "unit": "米（m）"
+   },
+   {
+    "sym": "\\theta",
+    "read": "西塔",
+    "meaning": "位移滞后于驱动力的相位",
+    "unit": "弧度（rad）"
+   },
+   {
+    "sym": "\\omega",
+    "read": "欧米伽",
+    "meaning": "驱动角频率",
+    "unit": "rad/s"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "\\omega_0^2=\\frac{k}{m}=16\\ \\mathrm{s^{-2}},\\quad \\gamma=\\frac{c}{2m}=2\\ \\mathrm{s^{-1}},\\quad f_0=\\frac{F_0}{m}=2\\ \\mathrm{m/s^2}",
+    "basis": "数值代入",
+    "note": "先把三个参数算齐：16 s⁻²、2 s⁻¹、2 m/s²。驱动频率 ω=2 rad/s 也一并记下。"
+   },
+   {
+    "no": "S2",
+    "tex": "D=(16-4)^2+4\\cdot4\\cdot4=144+64=208",
+    "basis": "数值代入",
+    "note": "代进 D 的两项：第一项 (ω₀²−ω²)²=12²=144，第二项 4γ²ω²=4·4·4=64，合计 208。"
+   },
+   {
+    "no": "S3",
+    "tex": "A=\\frac{2}{\\sqrt{208}}=0.1387\\ \\mathrm{m}",
+    "basis": "数值代入",
+    "note": "分子是 f₀=2，分母是 √208≈14.422；相除得 0.1387 m。"
+   },
+   {
+    "no": "S4",
+    "tex": "\\tan\\theta=\\frac{2\\gamma\\omega}{\\omega_0^2-\\omega^2}=\\frac{8}{12}",
+    "basis": "数值代入",
+    "note": "分子 2·2·2=8，分母 16−4=12。两者同为正，θ 在第一象限。"
+   },
+   {
+    "no": "S5",
+    "tex": "\\theta=\\arctan\\frac{2}{3}=0.5880\\ \\mathrm{rad}=33.7^\\circ",
+    "basis": "三角恒等式",
+    "note": "因为 ω=2<ω₀=4，分母为正，反正切主值就是答案，不需要再加 π；位移落后于力约三分之一弧度。"
+   }
+  ],
+  "result": "A=0.1387\\ \\mathrm{m},\\qquad \\theta=0.5880\\ \\mathrm{rad}=33.7^\\circ",
+  "dimension": {
+   "check": "[\\mathrm{m/s^2}]\\,[\\mathrm{s^2}]=[\\mathrm{m}]",
+   "expr": "m/s^2*s^2 == m",
+   "note": "f₀ 除以 √D，D 的单位是 s⁻⁴，开根号是 s⁻²，相除得 m；正切的两个自变量同为 s⁻²，比值无量纲。"
+  },
+  "reading": "本例的驱动频率只有固有频率的一半，振幅 0.1387 m 比峰值 0.1443 m 小百分之四；相位 33.7° 说明位移已经明显落后，但还没到 90°。",
+  "pitfalls": [
+   {
+    "wrong": "把 c=2 直接当成 γ。",
+    "why": "γ=c/(2m)=2/(1.0)=2 s⁻¹；c 的单位是 kg/s，γ 的单位是 s⁻¹，两者差一个质量。用 c 会让 D 的第二项算成 4·4·4=64 之外的错误值。"
+   },
+   {
+    "wrong": "把 θ 写成 arctan(12/8)。",
+    "why": "正切的分子是 2γω、分母是 ω₀²−ω²；写反得到的是余角 56.3°，相位落后被算大了。"
+   },
+   {
+    "wrong": "把 0.1387 m 当成峰值。",
+    "why": "峰值在 ω_r=2.828 rad/s，A_max=0.1443 m；ω=2 处只是峰值左侧的一个点。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是受迫阻尼振子的数值算例，不是竞赛原题；数值由脚本复算。"
+  },
+  "example": {
+   "scenario": "用上面的参数复算 A、θ 与 √D，并换成角度",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": "1991-07-03T15:23:07+08:00",
+   "time_note": "以 1991-07-03 15:23 作为演化起点（刻意选定）；参数在该时刻取定，稳态振幅与相位在此后长期保持。",
+   "inputs": {
+    "omega0": 4,
+    "gamma": 2,
+    "omega": 2,
+    "f0": 2
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "16-4",
+     "sig_figs": 2,
+     "unit": "1/s^2",
+     "note": "ω₀²−ω²"
+    },
+    {
+     "no": "C2",
+     "expr": "12**2+4*4*4",
+     "sig_figs": 3,
+     "unit": "1/s^4",
+     "note": "D"
+    },
+    {
+     "no": "C3",
+     "expr": "2/Math.sqrt(208)",
+     "sig_figs": 5,
+     "unit": "m",
+     "note": "A"
+    },
+    {
+     "no": "C4",
+     "expr": "Math.atan(8/12)",
+     "sig_figs": 5,
+     "unit": "rad",
+     "note": "θ 的弧度值"
+    },
+    {
+     "no": "C5",
+     "expr": "Math.atan(8/12)*180/Math.PI",
+     "sig_figs": 4,
+     "unit": "°",
+     "note": "θ 的角度值"
+    }
+   ],
+   "sig_figs": 5,
+   "reading": "D=208，A=0.13868 m，θ=0.58800 rad=33.69°。三个量与手算一致，相位落在第一象限符合 ω<ω₀。"
+  }
+ },
+ {
+  "lesson": "L1-26",
+  "eq_id": "eq-2-4-26-10",
+  "title": "把数代回去：−0.4615+4(0.1538)+16(0.1154)=2",
+  "question": "稳态解在 t=0 处的三项数值相加，为什么正好等于驱动力幅值 f₀=2？",
+  "given": [
+   "A=0.138675 m，θ=0.588003 rad",
+   "a=A cosθ=0.115385 m，b=A sinθ=0.076923 m",
+   "ω₀²=16 s⁻²，2γ=4 s⁻¹，f₀=2 m/s²"
+  ],
+  "unknown": [
+   "t=0 处的 x、x'、x''",
+   "三项之和是否等于 f₀"
+  ],
+  "tex": "-0.4615+4(0.1538)+16(0.1154)=-0.4615+0.6154+1.8462=2.0000",
+  "symbols": [
+   {
+    "sym": "a",
+    "read": "a",
+    "meaning": "余弦分量 A cosθ",
+    "unit": "米（m）"
+   },
+   {
+    "sym": "b",
+    "read": "b",
+    "meaning": "正弦分量 A sinθ",
+    "unit": "米（m）"
+   },
+   {
+    "sym": "\\omega",
+    "read": "欧米伽",
+    "meaning": "驱动角频率",
+    "unit": "rad/s"
+   }
+  ],
+  "steps": [
+   {
+    "no": "S1",
+    "tex": "a=A\\cos\\theta=0.138675\\times0.832050=0.115385\\ \\mathrm{m}",
+    "basis": "三角恒等式",
+    "note": "稳态解写成 x=A cos(ωt−θ)；令 t=0，余弦变成 cos(−θ)=cosθ，所以 x(0)=a=A cosθ。"
+   },
+   {
+    "no": "S2",
+    "tex": "b=A\\sin\\theta=0.138675\\times0.554700=0.076923\\ \\mathrm{m}",
+    "basis": "三角恒等式",
+    "note": "把 x 展开成 a cosωt+b sinωt，正弦系数是 b=A sinθ。这两个数与上一式解出的 a、b 一致。"
+   },
+   {
+    "no": "S3",
+    "tex": "x(0)=a,\\qquad x'(0)=b\\omega=0.153846\\ \\mathrm{m/s},\\qquad x''(0)=-a\\omega^2=-0.461538\\ \\mathrm{m/s^2}",
+    "basis": "微积分基本定理",
+    "note": "对 x=a cosωt+b sinωt 求导：一阶导在 t=0 只剩 bω；二阶导只剩 −aω²。正弦项与余弦项在原点各自只贡献一项。"
+   },
+   {
+    "no": "S4",
+    "tex": "-0.461538+4\\times0.153846+16\\times0.115385=-0.461538+0.615385+1.846154",
+    "basis": "数值代入",
+    "note": "把三项分别代入 x''+2γx'+ω₀²x：惯性项 −0.461538，阻尼项 4×0.153846=0.615385，弹性项 16×0.115385=1.846154。"
+   },
+   {
+    "no": "S5",
+    "tex": "-0.461538+0.615385+1.846154=2.000001\\approx f_0",
+    "basis": "代数变形",
+    "note": "三项相加为 2.000001，与 f₀=2 在有效数字内相等。这说明前面算出的 A、θ 确实让稳态解满足方程，而不只是形式上凑出来的。"
+   }
+  ],
+  "result": "-0.4615+4(0.1538)+16(0.1154)=2.0000=f_0",
+  "dimension": {
+   "check": "[\\mathrm{m/s^2}]=[\\mathrm{m/s^2}]",
+   "expr": "m/s^2 == m/s^2",
+   "note": "三项分别是 x''、2γx'、ω₀²x，单位都是 m/s²；右端 f₀ 也是 m/s²，逐项相加合法。"
+  },
+  "reading": "数值核对是最后一道关口：公式推得再顺，代回去三项加不成 f₀ 就说明中间某个符号或系数错了。这里三项恰好补齐，稳态解闭环。",
+  "pitfalls": [
+   {
+    "wrong": "把 t=0 处的 x'' 写成 −bω²。",
+    "why": "x=a cosωt+b sinωt 的二阶导是 −aω²cosωt−bω²sinωt；t=0 时 sin 项为零，只剩 −aω²。"
+   },
+   {
+    "wrong": "阻尼项用 2γx'(0)=2×0.1538。",
+    "why": "本例 2γ=4 s⁻¹，不是 2；系数已在标准形中定好，代数值时不能把 2γ 再当成 2。"
+   },
+   {
+    "wrong": "看到 2.000001 就说方程不精确成立。",
+    "why": "A 与 θ 是有限位小数的近似值，末位差 1 属于舍入；用精确表达式代回时三项严格等于 2。"
+   }
+  ],
+  "source": {
+   "type": "self",
+   "ref": "自编",
+   "note": "本式是稳态解的数值回代核对，不是竞赛原题；数值由脚本复算。"
+  },
+  "example": {
+   "scenario": "用 A=2/√208、θ=arctan(2/3) 复算 t=0 处的 x、x'、x'' 与三项之和",
+   "source_type": "self",
+   "source_ref": "自编",
+   "time_anchor": "1991-07-03T15:23:07+08:00",
+   "time_note": "以 1991-07-03 15:23 作为演化起点（刻意选定）；t=0 就取在该时刻，三项受力在此刻核对。",
+   "inputs": {
+    "omega0": 4,
+    "gamma": 2,
+    "omega": 2,
+    "f0": 2
+   },
+   "calc": [
+    {
+     "no": "C1",
+     "expr": "(2/Math.sqrt(208))*Math.cos(Math.atan(2/3))",
+     "sig_figs": 5,
+     "unit": "m",
+     "note": "a=A cosθ=x(0)"
+    },
+    {
+     "no": "C2",
+     "expr": "(2/Math.sqrt(208))*Math.sin(Math.atan(2/3))",
+     "sig_figs": 5,
+     "unit": "m",
+     "note": "b=A sinθ"
+    },
+    {
+     "no": "C3",
+     "expr": "-4*((2/Math.sqrt(208))*Math.cos(Math.atan(2/3)))",
+     "sig_figs": 5,
+     "unit": "m/s^2",
+     "note": "惯性项 x''(0)=−aω²"
+    },
+    {
+     "no": "C4",
+     "expr": "4*(2*((2/Math.sqrt(208))*Math.sin(Math.atan(2/3))))",
+     "sig_figs": 5,
+     "unit": "m/s^2",
+     "note": "阻尼项 2γx'(0)=4bω"
+    },
+    {
+     "no": "C5",
+     "expr": "16*((2/Math.sqrt(208))*Math.cos(Math.atan(2/3)))",
+     "sig_figs": 5,
+     "unit": "m/s^2",
+     "note": "弹性项 ω₀²x(0)=16a"
+    },
+    {
+     "no": "C6",
+     "expr": "-4*((2/Math.sqrt(208))*Math.cos(Math.atan(2/3)))+4*(2*((2/Math.sqrt(208))*Math.sin(Math.atan(2/3))))+16*((2/Math.sqrt(208))*Math.cos(Math.atan(2/3)))",
+     "sig_figs": 5,
+     "unit": "m/s^2",
+     "note": "三项之和，应等于 f₀=2"
+    }
+   ],
+   "sig_figs": 5,
+   "reading": "a=0.11538 m、b=0.07692 m；三项 −0.46154、0.61538、1.84615 相加为 2.0000，与 f₀ 相等，稳态解通过了回代核对。"
+  }
+ }
+]

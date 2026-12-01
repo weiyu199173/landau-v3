@@ -1,0 +1,677 @@
+[
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-01",
+    "title": "达朗贝尔原理：把惯性项搬进力的账本",
+    "question": "牛顿方程本身没有多余的话，为什么点乘虚位移再求和，就得到一条能躲开约束力的方程？",
+    "given": ["第 i 个质点的牛顿方程 m_i r̈_i = F_i + N_i，F_i 是主动力，N_i 是约束力", "约束理想：约束力在虚位移上不做功，N_i·δr_i = 0", "δr_i 是冻结时间、只改变坐标的虚位移"],
+    "unknown": ["主动力与惯性项在虚位移上的总虚功"],
+    "tex": "\\sum_i(\\mathbf F_i-m_i\\ddot{\\mathbf r}_i)\\cdot\\delta\\mathbf r_i=0.",
+    "symbols": [
+      { "sym": "\\mathbf F_i", "read": "F i", "meaning": "第 i 个质点受到的主动力", "unit": "N" },
+      { "sym": "\\mathbf N_i", "read": "N i", "meaning": "第 i 个质点受到的约束力", "unit": "N" },
+      { "sym": "m_i", "read": "m i", "meaning": "第 i 个质点的质量", "unit": "kg" },
+      { "sym": "\\ddot{\\mathbf r}_i", "read": "r i 双点", "meaning": "第 i 个质点的加速度", "unit": "m/s^2" },
+      { "sym": "\\delta\\mathbf r_i", "read": "delta r i", "meaning": "满足约束的虚位移", "unit": "m" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "m_i\\ddot{\\mathbf r}_i=\\mathbf F_i+\\mathbf N_i", "basis": "物理定律（牛顿第二定律）", "note": "对每个质点写牛顿第二定律：合力分成主动力与约束力两块，加速度乘质量等于两块之和。" },
+      { "no": "S2", "tex": "\\mathbf F_i+\\mathbf N_i-m_i\\ddot{\\mathbf r}_i=0", "basis": "代数变形", "note": "把 m_i r̈_i 移到左边，方程右边为零；这一步只是移项，没有引入新假设。" },
+      { "no": "S3", "tex": "(\\mathbf F_i-m_i\\ddot{\\mathbf r}_i)\\cdot\\delta\\mathbf r_i+\\mathbf N_i\\cdot\\delta\\mathbf r_i=0", "basis": "题设条件", "note": "对第 i 个质点的方程点乘同一个虚位移 δr_i，把一个矢量方程压成一个标量方程。" },
+      { "no": "S4", "tex": "\\mathbf N_i\\cdot\\delta\\mathbf r_i=0", "basis": "题设条件", "note": "理想约束的约束力垂直于冻结时间的允许位移方向，点乘为零；逐质点成立。" },
+      { "no": "S5", "tex": "\\sum_i(\\mathbf F_i-m_i\\ddot{\\mathbf r}_i)\\cdot\\delta\\mathbf r_i=0", "basis": "代数变形", "note": "把全部质点的标量方程相加，约束力项逐项为零，只剩主动力与惯性项的虚功之和为零。" }
+    ],
+    "result": "\\sum_i(\\mathbf F_i-m_i\\ddot{\\mathbf r}_i)\\cdot\\delta\\mathbf r_i=0",
+    "dimension": {
+      "check": "每一项都是力乘长度，即功",
+      "expr": "N*m == J",
+      "note": "F_i 与 m_i r̈_i 都是力，δr_i 是长度；N·m 与 J 同量纲。"
+    },
+    "reading": "这条式子不是新物理，是牛顿方程加理想约束的直接后果。它的用处在于：约束力项已经整项为零，方程里只剩主动力和加速度，而加速度又可以用广义坐标写出来。课页把它叫达朗贝尔原理，把 −m_i r̈_i 当成“惯性力”记账，但这只是记账工具，没有施力物体。",
+    "pitfalls": [
+      { "wrong": "认为 −m_i r̈_i 是一种真实的力。", "why": "它没有施力物体，只是把加速度项移到力那一侧的写法；真实可观测的惯性力只出现在非惯性系里。" },
+      { "wrong": "把真实位移 dr_i 当成虚位移 δr_i。", "why": "δr_i 冻结时间、只由坐标变分生成；含时约束下 dr_i 还含 ∂r_i/∂t dt 项，约束力在 dr_i 上的功一般不为零。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "达朗贝尔原理是分析力学标准内容，按课页符号重排并补出中间步骤。" },
+    "example": {
+      "scenario": "光滑斜面倾角 α=30°，滑块质量 m=2.0 kg，沿斜面加速度 4.9 m/s²，取沿斜面向下的虚位移 δs=0.010 m，逐项核对虚功",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的斜面位置上核对虚功各项。",
+      "inputs": { "m": 2.0, "alpha_deg": 30, "a": 4.9, "ds": 0.01, "N": 16.97 },
+      "calc": [
+        { "no": "C1", "expr": "2.0*9.8*Math.sin(30*Math.PI/180)", "sig_figs": 2, "unit": "N", "note": "主动力沿斜面的分量 mg sinα" },
+        { "no": "C2", "expr": "(9.8-2.0*4.9)*0.010", "sig_figs": 1, "unit": "J", "note": "主动力与惯性项的虚功之和 (mg sinα − m a)δs" },
+        { "no": "C3", "expr": "16.97*0.010*Math.cos(Math.PI/2)", "sig_figs": 1, "unit": "J", "note": "约束力虚功 N·δr，支持力与 δs 垂直，为零" }
+      ],
+      "sig_figs": 1,
+      "reading": "主动力沿斜面的分量是 9.8 N，恰好等于质量乘加速度 2.0×4.9 N，两项相消，虚功为 0 J；约束力项也是 0 J。三行合起来正是达朗贝尔原理的账面。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-02",
+    "title": "速度的两段账：坐标在动，框架也在动",
+    "question": "位置写成 r_i = r_i(q,t) 之后，速度为什么有两项，而不是只有 Σ(∂r/∂q)q̇ 这一项？",
+    "given": ["坐标变换 r_i = r_i(q^1,…,q^n,t)，n 个广义坐标", "约束可以显含时间，∂r_i/∂t 一般不为零"],
+    "unknown": ["速度 ṙ_i 用广义坐标与广义速度表示的表达式"],
+    "tex": "\\dot{\\mathbf r}_i=\\sum_a\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\dot q^a+\\frac{\\partial\\mathbf r_i}{\\partial t}.",
+    "symbols": [
+      { "sym": "q^a", "read": "q a", "meaning": "第 a 个广义坐标", "unit": "无量纲" },
+      { "sym": "\\dot q^a", "read": "q a 点", "meaning": "第 a 个广义速度", "unit": "1/s" },
+      { "sym": "\\dot{\\mathbf r}_i", "read": "r i 点", "meaning": "第 i 个质点的速度", "unit": "m/s" },
+      { "sym": "\\partial\\mathbf r_i/\\partial t", "read": "r i 对 t 偏导", "meaning": "固定全部 q、只让时间走时位置的变化率", "unit": "m/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathbf r_i=\\mathbf r_i(q^1,\\dots,q^n,t)", "basis": "定义", "note": "把每个质点的位置写成 n 个广义坐标与时间的函数；约束已在这条变换里被消掉。" },
+      { "no": "S2", "tex": "\\mathrm d\\mathbf r_i=\\sum_a\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\,\\mathrm dq^a+\\frac{\\partial\\mathbf r_i}{\\partial t}\\,\\mathrm dt", "basis": "微积分基本定理", "note": "多变量函数的全微分：每个自变量贡献一项，系数是对应的偏导数。" },
+      { "no": "S3", "tex": "\\frac{\\mathrm d\\mathbf r_i}{\\mathrm dt}=\\sum_a\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\frac{\\mathrm dq^a}{\\mathrm dt}+\\frac{\\partial\\mathbf r_i}{\\partial t}", "basis": "代数变形", "note": "两边同除以 dt；dq^a/dt 就是 q̇^a，dt/dt 就是 1。" },
+      { "no": "S4", "tex": "\\dot{\\mathbf r}_i=\\sum_a\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\dot q^a+\\frac{\\partial\\mathbf r_i}{\\partial t}", "basis": "定义", "note": "把 dr_i/dt 记成 ṙ_i、dq^a/dt 记成 q̇^a，就得到速度的两段分解。" }
+    ],
+    "result": "\\dot{\\mathbf r}_i=\\sum_a\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\dot q^a+\\frac{\\partial\\mathbf r_i}{\\partial t}",
+    "dimension": {
+      "check": "两边都是速度",
+      "expr": "m/s == m/s",
+      "note": "∂r/∂q 的量纲是长度（q 取无量纲），乘 q̇ 的 1/s 得 m/s；∂r/∂t 也是 m/s。"
+    },
+    "reading": "第一段 Σ(∂r/∂q)q̇ 是质点在“当前这套坐标网格”里滑动贡献的速度；第二段 ∂r/∂t 是网格本身在动、质点即使不动也被带着走的速度。约束不显含时间时第二段为零，速度就只剩第一段。",
+    "pitfalls": [
+      { "wrong": "写速度时漏掉 ∂r_i/∂t。", "why": "含时约束（例如转动杆、伸缩摆）下网格自己在动，只留 Σ(∂r/∂q)q̇ 会把杆带着质点转的那部分速度丢掉。" },
+      { "wrong": "认为 ṙ_i 里含 q̈。", "why": "速度只依赖 q 与 q̇，不含加速度；q̈ 要到再对时间求一次导才出现。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "速度分解是分析力学标准的第一步，按课页记号给出。" },
+    "example": {
+      "scenario": "珠子穿在绕端点匀速转动的直杆上，位置 r = s(cosΩt, sinΩt)；取 s=1.0 m、ṡ=0.5 m/s、Ω=1.2 rad/s、t=0.80 s，核对速度的两段分解",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，是把 t=0.80 s 当作一个固定的几何位形来读速度分量，不对时刻做选取。",
+      "inputs": { "s": 1.0, "sdot": 0.5, "Omega": 1.2, "t": 0.8 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*Math.cos(1.2*0.8)+1.0*1.2*(-Math.sin(1.2*0.8))", "sig_figs": 3, "unit": "m/s", "note": "x 分量：滑杆项 (∂r/∂s)ṡ 加框架项 ∂r/∂t" },
+        { "no": "C2", "expr": "0.5*Math.sin(1.2*0.8)+1.0*1.2*Math.cos(1.2*0.8)", "sig_figs": 3, "unit": "m/s", "note": "y 分量，同样两段相加" },
+        { "no": "C3", "expr": "Math.sqrt(0.696**2+1.098**2)", "sig_figs": 3, "unit": "m/s", "note": "合速度大小，即式右边的模" }
+      ],
+      "sig_figs": 3,
+      "reading": "沿杆滑动那一段是 ṡ=0.50 m/s，框架带着转那一段是 sΩ=1.20 m/s，两段互相垂直，合速度约 1.30 m/s。若丢掉 ∂r/∂t，只剩沿杆的 0.50 m/s，与“杆在转”直接矛盾。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-03",
+    "title": "恒等式 1：速度对广义速度求偏导，退回位置偏导",
+    "question": "∂ṙ_i/∂q̇^a 这个导数看起来要对整条速度式动手，为什么结果只剩 ∂r_i/∂q^a？",
+    "given": ["ṙ_i = Σ_b (∂r_i/∂q^b)q̇^b + ∂r_i/∂t", "∂r_i/∂q^b 与 ∂r_i/∂t 只依赖 q 与 t，不含 q̇"],
+    "unknown": ["∂ṙ_i/∂q̇^a"],
+    "tex": "\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial\\dot q^a}=\\frac{\\partial\\mathbf r_i}{\\partial q^a}.",
+    "symbols": [
+      { "sym": "\\partial\\dot{\\mathbf r}_i/\\partial\\dot q^a", "read": "r i 点对 q a 点偏导", "meaning": "固定 q、t，只把 q̇^a 当变量的偏导数", "unit": "m" },
+      { "sym": "\\partial\\mathbf r_i/\\partial q^a", "read": "r i 对 q a 偏导", "meaning": "固定其余 q 与 t 时位置随 q^a 的变化率", "unit": "m" },
+      { "sym": "\\dot q^a", "read": "q a 点", "meaning": "第 a 个广义速度", "unit": "1/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\dot{\\mathbf r}_i=\\sum_b\\frac{\\partial\\mathbf r_i}{\\partial q^b}\\dot q^b+\\frac{\\partial\\mathbf r_i}{\\partial t}", "basis": "题设条件", "note": "从速度的两段分解出发，这是本步要处理的表达式。" },
+      { "no": "S2", "tex": "\\frac{\\partial}{\\partial\\dot q^a}\\frac{\\partial\\mathbf r_i}{\\partial t}=0", "basis": "微积分基本定理", "note": "∂r_i/∂t 是 q 与 t 的函数，和 q̇ 无关，对 q̇^a 求偏导得零。" },
+      { "no": "S3", "tex": "\\frac{\\partial}{\\partial\\dot q^a}\\sum_b\\frac{\\partial\\mathbf r_i}{\\partial q^b}\\dot q^b=\\sum_b\\frac{\\partial\\mathbf r_i}{\\partial q^b}\\frac{\\partial\\dot q^b}{\\partial\\dot q^a}", "basis": "代数变形", "note": "系数 ∂r_i/∂q^b 与 q̇ 无关，可以当作常数提到偏导外面；剩下的偏导只作用在 q̇^b 上。" },
+      { "no": "S4", "tex": "\\frac{\\partial\\dot q^b}{\\partial\\dot q^a}=\\delta^b_a", "basis": "定义", "note": "各个广义速度彼此独立：b=a 时导数为 1，b≠a 时为 0；δ^b_a 就是干这件事的符号。" },
+      { "no": "S5", "tex": "\\sum_b\\frac{\\partial\\mathbf r_i}{\\partial q^b}\\delta^b_a=\\frac{\\partial\\mathbf r_i}{\\partial q^a}", "basis": "代数变形", "note": "求和里只有 b=a 那一项留下，其余全被零因子杀掉，剩下位置对 q^a 的偏导。" }
+    ],
+    "result": "\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial\\dot q^a}=\\frac{\\partial\\mathbf r_i}{\\partial q^a}",
+    "dimension": {
+      "check": "两边是同一个偏导数",
+      "expr": "m == m",
+      "note": "两边都是“位置对一个无量纲坐标”的偏导，单位都是长度。"
+    },
+    "reading": "这条恒等式说的是：速度式里 q̇ 只以一次方线性出现，所以对 q̇^a 求偏导，等于把那个 q̇^a 的系数原样抄下来，系数正是 ∂r_i/∂q^a。∂r_i/∂t 不含 q̇，完全不参与。含时约束不破坏它，因为它只要求偏导能交换与系数与 q̇ 无关。",
+    "pitfalls": [
+      { "wrong": "求偏导时把 ∂r_i/∂q^b 也当成含 q̇ 的量一起求导。", "why": "∂r_i/∂q^b 是 q 与 t 的函数，不含 q̇；对它求 ∂/∂q̇ 得零，多算会多出根本不存在的项。" },
+      { "wrong": "以为含时约束会让这条恒等式多出一个 ∂r_i/∂t 项。", "why": "∂r_i/∂t 与 q̇ 无关，对 q̇^a 的偏导就是零，所以它不进入结果。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "分析力学中的两条基本恒等式之一，按课页顺序补出中间步骤。" },
+    "example": {
+      "scenario": "同一根转动杆：r = s(cosΩt, sinΩt)，取 Ω=1.2 rad/s、t=0.80 s，核对 ∂ṙ/∂ṡ 与 ∂r/∂s",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，把 t=0.80 s 当作固定位形读取两个分量，不做时刻求值。",
+      "inputs": { "Omega": 1.2, "t": 0.8 },
+      "calc": [
+        { "no": "C1", "expr": "Math.cos(1.2*0.8)", "sig_figs": 3, "unit": "无量纲", "note": "∂ṙ/∂ṡ 的 x 分量" },
+        { "no": "C2", "expr": "Math.sin(1.2*0.8)", "sig_figs": 3, "unit": "无量纲", "note": "∂ṙ/∂ṡ 的 y 分量" },
+        { "no": "C3", "expr": "Math.sqrt(0.573**2+0.819**2)", "sig_figs": 3, "unit": "无量纲", "note": "两个分量的模，应等于 1" }
+      ],
+      "sig_figs": 3,
+      "reading": "∂ṙ/∂ṡ = (0.573, 0.819)，与 ∂r/∂s 是同一个矢量，模为 1。也就是说速度对广义速度的敏感度，正好是位置对广义坐标的敏感度。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-04",
+    "title": "恒等式 2 的前一半：把位置偏导对时间求全导",
+    "question": "∂r_i/∂q^a 只是 q 与 t 的函数，它随时间的变化为什么有两项？",
+    "given": ["∂r_i/∂q^a 是 q^1,…,q^n 与 t 的函数", "q^b 随时间变化，变化率是 q̇^b", "混合偏导连续，可以交换次序"],
+    "unknown": ["d/dt(∂r_i/∂q^a) 的展开式"],
+    "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\sum_b\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial q^b}\\dot q^b+\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial t}.",
+    "symbols": [
+      { "sym": "\\partial^2\\mathbf r_i/\\partial q^a\\partial q^b", "read": "r i 对 q a q b 的二阶偏导", "meaning": "先对 q^a、再对 q^b 求偏导", "unit": "m" },
+      { "sym": "\\partial^2\\mathbf r_i/\\partial q^a\\partial t", "read": "r i 对 q a 与 t 的混合偏导", "meaning": "先对 q^a、再对 t 求偏导", "unit": "m/s" },
+      { "sym": "\\dot q^b", "read": "q b 点", "meaning": "第 b 个广义速度", "unit": "1/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\mathbf g\\equiv\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\mathbf g(q^1,\\dots,q^n,t)", "basis": "定义", "note": "给这个偏导起个名字 g；它是一个以 q 与 t 为自变量的矢量函数。" },
+      { "no": "S2", "tex": "\\mathrm d\\mathbf g=\\sum_b\\frac{\\partial\\mathbf g}{\\partial q^b}\\,\\mathrm dq^b+\\frac{\\partial\\mathbf g}{\\partial t}\\,\\mathrm dt", "basis": "微积分基本定理", "note": "对 g 写全微分：每个广义坐标一项，加上显含时间的一项。" },
+      { "no": "S3", "tex": "\\frac{\\mathrm d\\mathbf g}{\\mathrm dt}=\\sum_b\\frac{\\partial\\mathbf g}{\\partial q^b}\\dot q^b+\\frac{\\partial\\mathbf g}{\\partial t}", "basis": "代数变形", "note": "两边同除以 dt，dq^b/dt 写成 q̇^b。" },
+      { "no": "S4", "tex": "\\frac{\\partial\\mathbf g}{\\partial q^b}=\\frac{\\partial^2\\mathbf r_i}{\\partial q^b\\partial q^a}=\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial q^b}", "basis": "微积分基本定理", "note": "把 g 的定义代回，并用混合偏导可交换，把次序写成对 q^a 先求的形式。" },
+      { "no": "S5", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\sum_b\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial q^b}\\dot q^b+\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial t}", "basis": "代数变形", "note": "把 S4 的两个二阶偏导代回 S3，得到最终展开。" }
+    ],
+    "result": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\sum_b\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial q^b}\\dot q^b+\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial t}",
+    "dimension": {
+      "check": "两边都是“位置偏导的时间变化率”",
+      "expr": "m/s == m/s",
+      "note": "二阶偏导对 q 的量纲是长度，乘 q̇ 的 1/s 得 m/s；混合偏导对 t 的项也是 m/s。"
+    },
+    "reading": "第二项 ∂²r_i/∂q^a∂t 就是含时约束的痕迹：网格自身随时间变形时，位置偏导也在变，这一项必须留。若约束不显含时间，第二项为零，展开退化成 Σ_b(∂²r/∂q^a∂q^b)q̇^b。",
+    "pitfalls": [
+      { "wrong": "只留 Σ_b(∂²r/∂q^a∂q^b)q̇^b，把 ∂²r/∂q^a∂t 项划掉。", "why": "只要约束显含时间，这一项就不为零；丢掉它会让含时约束下的方程少一块，与数值核对不符。" },
+      { "wrong": "把 d/dt 写成 ∂/∂t。", "why": "g 通过 q^b 隐式依赖时间，全导要加上 Σ_b(∂g/∂q^b)q̇^b；只用偏导会把坐标变化那一半漏掉。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "第二条恒等式的展开，标准链式法则应用。" },
+    "example": {
+      "scenario": "转动杆上 r = s(cosΩt, sinΩt)，取 Ω=1.2 rad/s、t=0.80 s，逐项核对 d/dt(∂r/∂s)",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个固定位形上核对两个分量，不做时刻求值。",
+      "inputs": { "Omega": 1.2, "t": 0.8 },
+      "calc": [
+        { "no": "C1", "expr": "1.2*(-Math.sin(1.2*0.8))", "sig_figs": 3, "unit": "1/s", "note": "x 分量：q=s 只有一个坐标，∂²r/∂s² 项为零，只剩混合偏导项" },
+        { "no": "C2", "expr": "1.2*Math.cos(1.2*0.8)", "sig_figs": 3, "unit": "1/s", "note": "y 分量" },
+        { "no": "C3", "expr": "Math.sqrt(0.983**2+0.688**2)", "sig_figs": 3, "unit": "1/s", "note": "模，应等于 Ω" }
+      ],
+      "sig_figs": 3,
+      "reading": "结果是 (−0.983, 0.688)，模 1.20，正好等于 Ω。这条杆的 ∂r/∂s 与 s 无关，所以 ∂²r/∂s² 项为零，全部变化来自 ∂²r/∂s∂t。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-05",
+    "title": "恒等式 2：两种求导次序给出同一个结果",
+    "question": "d/dt(∂r_i/∂q^a) 与 ∂ṙ_i/∂q^a 是两条不同的路径，为什么结果相等？",
+    "given": ["d/dt(∂r_i/∂q^a) = Σ_b(∂²r_i/∂q^a∂q^b)q̇^b + ∂²r_i/∂q^a∂t", "ṙ_i = Σ_b(∂r_i/∂q^b)q̇^b + ∂r_i/∂t", "混合偏导连续，可交换次序"],
+    "unknown": ["∂ṙ_i/∂q^a"],
+    "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial q^a}.",
+    "symbols": [
+      { "sym": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}", "read": "d dt 位置偏导", "meaning": "沿轨迹对位置偏导求全导", "unit": "m/s" },
+      { "sym": "\\partial\\dot{\\mathbf r}_i/\\partial q^a", "read": "r i 点对 q a 偏导", "meaning": "固定 q̇ 与 t，速度随 q^a 的变化率", "unit": "m/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\sum_b\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial q^b}\\dot q^b+\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial t}", "basis": "微积分基本定理", "note": "把位置偏导对时间求全导，展开成对 q 和对 t 两块。" },
+      { "no": "S2", "tex": "\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial q^a}=\\sum_b\\frac{\\partial}{\\partial q^a}\\left(\\frac{\\partial\\mathbf r_i}{\\partial q^b}\\right)\\dot q^b+\\frac{\\partial}{\\partial q^a}\\frac{\\partial\\mathbf r_i}{\\partial t}", "basis": "代数变形", "note": "把速度式对 q^a 求偏导；q̇^b 与 q^a 独立，当常数留在系数外面。" },
+      { "no": "S3", "tex": "\\frac{\\partial}{\\partial q^a}\\frac{\\partial\\mathbf r_i}{\\partial q^b}=\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial q^b},\\qquad \\frac{\\partial}{\\partial q^a}\\frac{\\partial\\mathbf r_i}{\\partial t}=\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial t}", "basis": "微积分基本定理", "note": "两个偏导都换成混合偏导的写法，次序统一成先对 q^a。" },
+      { "no": "S4", "tex": "\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial q^a}=\\sum_b\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial q^b}\\dot q^b+\\frac{\\partial^2\\mathbf r_i}{\\partial q^a\\partial t}", "basis": "代数变形", "note": "把 S3 代回 S2，得到与 S1 逐项相同的表达式。" },
+      { "no": "S5", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial q^a}", "basis": "题设条件", "note": "两个表达式都对 q 与 t 混合偏导，混合偏导连续时可交换次序，因此两者相等。" }
+    ],
+    "result": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial q^a}",
+    "dimension": {
+      "check": "两边都是速度对坐标的偏导",
+      "expr": "m/s == m/s",
+      "note": "两边量纲都是 m/s；恒等式说的是值相等，不是量纲巧合。"
+    },
+    "reading": "这条恒等式让“先对时间求导再对坐标求偏导”和“先对坐标求偏导再对时间求导”自由交换。它成立只需混合偏导连续，与约束是否含时无关，所以含时约束下照样能用。真正会失效的情形是 r_i 不连续可微，或坐标本身出现奇点。",
+    "pitfalls": [
+      { "wrong": "认为含时约束会破坏这条等式。", "why": "∂²r/∂q^a∂t 在两边各出现一次、形式相同，互相抵消为同一项；含时只改变项的值，不破坏相等。" },
+      { "wrong": "把 ∂/∂q^a 作用到 q̇^b 上。", "why": "在偏导 ∂/∂q^a 里 q̇ 与 q 是独立变量，q̇^b 当常数；对它求导得零，多算会凭空多出项。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "第二条基本恒等式，按课页推导补出两条路径的逐项对照。" },
+    "example": {
+      "scenario": "转动杆 r = s(cosΩt, sinΩt)，取 Ω=1.2 rad/s、t=0.80 s，比较两条路径算出的结果",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在固定位形上比较两个矢量，不做时刻求值。",
+      "inputs": { "Omega": 1.2, "t": 0.8 },
+      "calc": [
+        { "no": "C1", "expr": "-1.2*Math.sin(1.2*0.8)", "sig_figs": 3, "unit": "1/s", "note": "路径一：d/dt(∂r/∂s) 的 x 分量" },
+        { "no": "C2", "expr": "1.2*Math.cos(1.2*0.8)", "sig_figs": 3, "unit": "1/s", "note": "路径二：∂ṙ/∂s 的 y 分量" },
+        { "no": "C3", "expr": "-1.2*Math.sin(1.2*0.8)-(-1.2*Math.sin(1.2*0.8))", "sig_figs": 1, "unit": "1/s", "note": "两条路径 x 分量之差" }
+      ],
+      "sig_figs": 1,
+      "reading": "两条路径给出的矢量都是 Ω(−sin, cos)φ 方向、模 1.20，差为 0。数值上恒等式成立，且这个 0 不依赖 Ω 是否为零。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-06",
+    "title": "把惯性项按广义坐标分组",
+    "question": "Σ m_i r̈_i·δr_i 是对质点数求和的，怎样把它改写成对广义坐标求和的账本？",
+    "given": ["虚位移 δr_i = Σ_a(∂r_i/∂q^a)δq^a", "各广义坐标的变分 δq^a 彼此独立", "惯性项 Σ_i m_i r̈_i·δr_i 需要按 a 归并"],
+    "unknown": ["惯性项用广义坐标变分表示的系数"],
+    "tex": "\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\delta\\mathbf r_i =\\sum_a\\left[\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\right]\\delta q^a.",
+    "symbols": [
+      { "sym": "\\delta q^a", "read": "delta q a", "meaning": "第 a 个广义坐标的变分", "unit": "无量纲" },
+      { "sym": "\\partial\\mathbf r_i/\\partial q^a", "read": "r i 对 q a 偏导", "meaning": "位置随 q^a 的变化率", "unit": "m" },
+      { "sym": "m_i\\ddot{\\mathbf r}_i", "read": "m i r i 双点", "meaning": "第 i 个质点的惯性力项", "unit": "N" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\delta\\mathbf r_i=\\sum_a\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\delta q^a", "basis": "定义", "note": "虚位移冻结时间，只由各广义坐标的变分线性叠加而成。" },
+      { "no": "S2", "tex": "\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\delta\\mathbf r_i=\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\sum_a\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\delta q^a", "basis": "题设条件", "note": "把 S1 的虚位移代进惯性项，点乘对求和号是线性的，可以逐项分配。" },
+      { "no": "S3", "tex": "=\\sum_i\\sum_a\\left(m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\right)\\delta q^a", "basis": "代数变形", "note": "交换求和次序，并把与 i 无关的 δq^a 挪到内层点积的右边。" },
+      { "no": "S4", "tex": "=\\sum_a\\left[\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\right]\\delta q^a", "basis": "代数变形", "note": "先对 i 求和，把每个 a 的系数收进方括号；方括号里只含 a，与 δq^a 分离。" }
+    ],
+    "result": "\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\delta\\mathbf r_i =\\sum_a\\left[\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\right]\\delta q^a",
+    "dimension": {
+      "check": "两边都是功",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "m r̈ 是力，乘 ∂r/∂q 的长度得 J；再乘无量纲的 δq^a 仍是 J。"
+    },
+    "reading": "这一步只是换账本：原来按质点编号记账，现在按广义坐标编号记账。方括号里的量是“沿 q^a 方向的广义惯性力”，它由全部质点共同贡献。下一步要把这个方括号改写成动能的偏导。",
+    "pitfalls": [
+      { "wrong": "把 δq^a 留在对 i 的求和里面，导致同一个 δq^a 被重复计数。", "why": "δq^a 与质点编号 i 无关，应当提到内层求和之外；留在里面会让系数被乘以质点数。" },
+      { "wrong": "把 δr_i 换成真实位移 dr_i 来代换。", "why": "这里用的是冻结时间的虚位移；真实位移含 ∂r_i/∂t dt 项，代进去会多出与本题无关的项。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "惯性项的广义坐标改写，标准教材步骤。" },
+    "example": {
+      "scenario": "单摆 l=1.0 m、m=1.0 kg，在 θ=30°、θ̇=2.0 rad/s、θ̈=−4.90 rad/s² 处，取 δθ=0.010，核算惯性项",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的摆角位形上核算虚功。",
+      "inputs": { "m": 1.0, "l": 1.0, "theta_ddot": -4.9, "dtheta": 0.01 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*1.0**2*(-4.9)", "sig_figs": 2, "unit": "J", "note": "方括号：m l²θ̈，即广义惯性力" },
+        { "no": "C2", "expr": "1.0*1.0*0.010", "sig_figs": 1, "unit": "m", "note": "虚位移的大小 l δθ" },
+        { "no": "C3", "expr": "-4.9*0.010", "sig_figs": 2, "unit": "J", "note": "惯性项虚功，转移账本前后同一个值" }
+      ],
+      "sig_figs": 2,
+      "reading": "方括号给出 −4.9 J（按 δθ 计），乘 δθ=0.010 得 −0.049 J；另一条路用 δr=lδθ 直接算 m r̈·δr 也得 −0.049 J，两条账本一致。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-07",
+    "title": "乘积法则：把一个导数拆成两项",
+    "question": "方括号 Σ m_i r̈_i·∂r_i/∂q^a 里同时有加速度与位置偏导，怎样把加速度降成一阶？",
+    "given": ["乘积的导数法则 d(fg)/dt = ḟg + fġ", "方括号 = Σ_i m_i r̈_i·(∂r_i/∂q^a)", "质量 m_i 是常数"],
+    "unknown": ["方括号的另一种写法，只含速度和一阶时间导数"],
+    "tex": "\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a} =\\frac{\\mathrm d}{\\mathrm dt}\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}-\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}.",
+    "symbols": [
+      { "sym": "\\dot{\\mathbf r}_i", "read": "r i 点", "meaning": "第 i 个质点的速度", "unit": "m/s" },
+      { "sym": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}", "read": "d dt 位置偏导", "meaning": "位置偏导的随时间全导", "unit": "m/s" },
+      { "sym": "m_i", "read": "m i", "meaning": "质点质量，常数", "unit": "kg" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\left(m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\right)=m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}+m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}", "basis": "微积分基本定理", "note": "点积对时间求导，用乘积法则：一项是速度求导出加速度，另一项是位置偏导求导。" },
+      { "no": "S2", "tex": "m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\frac{\\mathrm d}{\\mathrm dt}\\left(m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\right)-m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}", "basis": "代数变形", "note": "把 S1 移项，解出含加速度的项；加速度被换成一个全导数减一项。" },
+      { "no": "S3", "tex": "\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\frac{\\mathrm d}{\\mathrm dt}\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}-\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}", "basis": "代数变形", "note": "对全部质点求和；导数与求和交换次序，因为求和只是有限项相加。" },
+      { "no": "S4", "tex": "q^a=x,\\ \\mathbf r_i=x\\,\\mathbf e_x\\ \\Longrightarrow\\ \\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial x}=0", "basis": "题设条件", "note": "直角坐标且约束不显含时间时，位置偏导是常矢量，第二项为零；曲线坐标或含时约束下它一般不为零，必须保留。" }
+    ],
+    "result": "\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a} =\\frac{\\mathrm d}{\\mathrm dt}\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}-\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}",
+    "dimension": {
+      "check": "每一项都是广义力量纲",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "m r̈·∂r/∂q 是 kg·m/s²·m；m ṙ·d(∂r/∂q)/dt 是 kg·m/s·m/s，两者都是 J。"
+    },
+    "reading": "这一拆把二阶导数 r̈ 换掉了一半：第一项整体是一个全时间导数，第二项只含一阶导数。代价是多出一个“位置偏导的时间导”，而它恰好可以用两条恒等式认成动能的偏导，这是下一张卡的工作。",
+    "pitfalls": [
+      { "wrong": "拆乘积法则时把 m_i 也放进导数。", "why": "m_i 是常数，d(m_i ṙ)/dt = m_i r̈；把质量当变量会导致多出 ṁ_i ṙ 这样不存在的项。" },
+      { "wrong": "以为第二项总为零可以删掉。", "why": "曲线坐标或含时约束下 d(∂r/∂q)/dt 不为零；删掉它，单摆方程就退化成自由粒子。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "乘积法则拆解，标准推导步骤。" },
+    "example": {
+      "scenario": "转动杆上质量 m=1.0 kg 的珠子，s=1.0 m、ṡ=0.50 m/s、s̈=0.30 m/s²、Ω=1.2 rad/s，核对三项",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的杆位形上核算各项，不对时刻求值。",
+      "inputs": { "m": 1.0, "s": 1.0, "sdot": 0.5, "sddot": 0.3, "Omega": 1.2 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*0.3", "sig_figs": 1, "unit": "J", "note": "第一项：d/dt(m ṙ·∂r/∂s) = m s̈" },
+        { "no": "C2", "expr": "1.0*1.0*1.2**2", "sig_figs": 3, "unit": "J", "note": "第二项：m s Ω²，即 m ṙ·d(∂r/∂s)/dt" },
+        { "no": "C3", "expr": "0.3-1.44", "sig_figs": 2, "unit": "J", "note": "两项相减，应等于左边 m(s̈ − sΩ²)" }
+      ],
+      "sig_figs": 2,
+      "reading": "第一项 0.3，第二项 1.44，差为 −1.14；直接算左边 m(s̈−sΩ²)=1.0×(0.3−1.44)=−1.14，一致。第二项不为零，正是杆在转动造成的，删不得。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-08",
+    "title": "认出两个求和：它们就是动能的偏导",
+    "question": "拆出来的两个 Σ m_i ṙ_i·(偏导) 与动能 T 有什么关系？",
+    "given": ["T = ½Σ_i m_i ṙ_i²", "T 依赖 q 与 q̇", "恒等式 1：∂ṙ_i/∂q̇^a = ∂r_i/∂q^a", "恒等式 2：d/dt(∂r_i/∂q^a) = ∂ṙ_i/∂q^a"],
+    "unknown": ["两个求和与 ∂T/∂q̇^a、∂T/∂q^a 的对应关系"],
+    "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial\\dot q^a}=\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a},\\qquad \\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial q^a}=\\frac{\\partial T}{\\partial q^a}.",
+    "symbols": [
+      { "sym": "T", "read": "T", "meaning": "系统总动能", "unit": "J" },
+      { "sym": "\\partial T/\\partial\\dot q^a", "read": "T 对 q a 点偏导", "meaning": "动能对广义速度的偏导，量纲是动量型", "unit": "kg*m/s" },
+      { "sym": "\\partial T/\\partial q^a", "read": "T 对 q a 偏导", "meaning": "动能对广义坐标的偏导，量纲是力型", "unit": "N" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "T=\\frac12\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\dot{\\mathbf r}_i", "basis": "定义", "note": "动能写成速度点乘自己再乘质量的一半，这是本步唯一要用的定义。" },
+      { "no": "S2", "tex": "\\frac{\\partial T}{\\partial\\dot q^a}=\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial\\dot q^a}", "basis": "微积分基本定理", "note": "对 q̇^a 求偏导，链式法则给出 Σ m ṙ·∂ṙ/∂q̇；½ 与平方求导得到的 2 相消。" },
+      { "no": "S3", "tex": "\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial\\dot q^a}=\\frac{\\partial\\mathbf r_i}{\\partial q^a}\\ \\Longrightarrow\\ \\frac{\\partial T}{\\partial\\dot q^a}=\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}", "basis": "题设条件", "note": "用恒等式 1 把 ∂ṙ/∂q̇ 换成 ∂r/∂q，左边这个求和正是乘积法则拆出的第一项。" },
+      { "no": "S4", "tex": "\\frac{\\partial T}{\\partial q^a}=\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial q^a}", "basis": "微积分基本定理", "note": "对 q^a 求偏导，链式法则结构相同；这里不能用恒等式 1，因为求导变量是 q 而不是 q̇。" },
+      { "no": "S5", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial q^a}", "basis": "题设条件", "note": "用恒等式 2 把 d/dt(∂r/∂q) 换成 ∂ṙ/∂q，于是第二个求和 Σ_i m_i ṙ_i·d/dt(∂r_i/∂q^a) 正好是 ∂T/∂q^a。" },
+      { "no": "S6", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial\\dot q^a}=\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a},\\qquad \\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial q^a}=\\frac{\\partial T}{\\partial q^a}", "basis": "代数变形", "note": "把 S3 与 S5 的结果分别代入两个求和，得到两个认领关系。" }
+    ],
+    "result": "\\frac{\\mathrm d}{\\mathrm dt}\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial\\dot q^a}=\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a},\\qquad \\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\dot{\\mathbf r}_i}{\\partial q^a}=\\frac{\\partial T}{\\partial q^a}",
+    "dimension": {
+      "check": "两边都是广义力量纲",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "第二个等式的两边都是 J（能量对无量纲坐标求偏导）；第一个等式两边再对时间求导也是 J。"
+    },
+    "reading": "两个求和不是新东西，就是动能对两个自变量的偏导。这一步是整条推导的枢纽：它把“力学的求和”翻译成“一个标量函数 T 的偏导”，从此方程只需知道 T 的形式，不必再追每个质点的受力。",
+    "pitfalls": [
+      { "wrong": "对 q^a 求偏导时也用恒等式 1，写成 ∂ṙ/∂q = ∂r/∂q。", "why": "恒等式 1 说的是对 q̇ 求偏导；对 q 求偏导的是恒等式 2（先对时间全导），两者不同。" },
+      { "wrong": "认为 ∂T/∂q^a 恒为零。", "why": "笛卡尔坐标且约束不显含时间时才为零；极坐标里 ∂T/∂r = m r φ̇²，正是离心力那一项。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "两条恒等式认领动能偏导，标准推导。" },
+    "example": {
+      "scenario": "极坐标下的平面粒子，m=1.0 kg、r=0.50 m、ṙ=1.0 m/s、φ̇=2.0 rad/s、r̈=−1.0 m/s²，分别核对对 ṙ 与对 r 的两个认领",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的位形与速度上核算偏导，不对时刻求值。",
+      "inputs": { "m": 1.0, "r": 0.5, "rdot": 1.0, "phidot": 2.0, "rddot": -1.0 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*1.0", "sig_figs": 1, "unit": "kg*m/s", "note": "∂T/∂ṙ = m ṙ" },
+        { "no": "C2", "expr": "1.0*(-1.0)", "sig_figs": 1, "unit": "N", "note": "再对时间求导：d/dt(∂T/∂ṙ) = m r̈" },
+        { "no": "C3", "expr": "1.0*0.5*2.0**2", "sig_figs": 1, "unit": "N", "note": "∂T/∂r = m r φ̇²" }
+      ],
+      "sig_figs": 1,
+      "reading": "∂T/∂ṙ=1.0 kg·m/s，其时间导数为 −1.0 N；∂T/∂r=2.0 N。两个求和确实被 T 的两个偏导认领，且量纲一个动量、一个力。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-09",
+    "title": "惯性项的最终形态：一个全导数减一个偏导",
+    "question": "把前两步拼起来，惯性项投影到底等于什么？",
+    "given": ["方括号 = d/dt Σ m_i ṙ_i·∂r_i/∂q^a − Σ m_i ṙ_i·d/dt(∂r_i/∂q^a)", "第一项 = d/dt(∂T/∂q̇^a)", "第二项 = ∂T/∂q^a"],
+    "unknown": ["Σ_i m_i r̈_i·∂r_i/∂q^a 的表达式"],
+    "tex": "\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a} =\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}.",
+    "symbols": [
+      { "sym": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}", "read": "d dt T 对 q a 点", "meaning": "动能对广义速度的偏导再对时间求全导", "unit": "N" },
+      { "sym": "\\partial T/\\partial q^a", "read": "T 对 q a 偏导", "meaning": "动能对广义坐标的偏导", "unit": "N" },
+      { "sym": "\\ddot{\\mathbf r}_i", "read": "r i 双点", "meaning": "第 i 个质点的加速度", "unit": "m/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a} =\\frac{\\mathrm d}{\\mathrm dt}\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}-\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}", "basis": "题设条件", "note": "从乘积法则拆出的两项表达式出发。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}", "basis": "微积分基本定理", "note": "用恒等式 1 把 ∂r/∂q 换成 ∂ṙ/∂q̇，第一项求和就是 ∂T/∂q̇，外面的时间导数照抄。" },
+      { "no": "S3", "tex": "\\sum_i m_i\\dot{\\mathbf r}_i\\cdot\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial\\mathbf r_i}{\\partial q^a}=\\frac{\\partial T}{\\partial q^a}", "basis": "微积分基本定理", "note": "用恒等式 2 把全导换成 ∂ṙ/∂q，第二项求和正是 ∂T/∂q。" },
+      { "no": "S4", "tex": "\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a} =\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}", "basis": "代数变形", "note": "把 S2、S3 代回 S1，得到最终形态。" },
+      { "no": "S5", "tex": "q=x,\\ T=\\tfrac12m\\dot x^2\\ \\Rightarrow\\ m\\ddot x-0=m\\ddot x", "basis": "题设条件", "note": "一维自由粒子核对：右边只剩全导数，左边就是 mẍ，两端相同。" }
+    ],
+    "result": "\\sum_i m_i\\ddot{\\mathbf r}_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a} =\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}",
+    "dimension": {
+      "check": "两边都是广义力",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "左边 m r̈·∂r/∂q 是 J（坐标无量纲），右边 T 的偏导再求导也是 J。"
+    },
+    "reading": "这条等式是本节的中心结果，也是上一课直接引用的那一步。它的意义是：惯性项完全由标量 T 决定。极坐标下的 ∂T/∂r = m r φ̇² 会给出离心力，说明第二项不能随意删。",
+    "pitfalls": [
+      { "wrong": "写成 d/dt(∂T/∂q^a) − ∂T/∂q̇^a，把两个偏导的位置对调。", "why": "必须是时间导数作用在 ∂T/∂q̇ 上；对调后量纲虽然仍对，但在自由粒子情形给出 0 而不是 mẍ。" },
+      { "wrong": "认为 ∂T/∂q^a 只是能量对位置的偏导所以必为零。", "why": "笛卡尔坐标才是零；极坐标或含时约束下它非零，代表离心力一类效应。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "欧拉–拉格朗日方程推导的核心一步，标准结果。" },
+    "example": {
+      "scenario": "极坐标平面粒子，m=1.0 kg、r=0.50 m、φ̇=2.0 rad/s、r̈=−1.0 m/s²，核算 r 方程两边的三项",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的位形与加速度上核算，不做时刻求值。",
+      "inputs": { "m": 1.0, "r": 0.5, "phidot": 2.0, "rddot": -1.0 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*(-1.0)", "sig_figs": 1, "unit": "N", "note": "d/dt(∂T/∂ṙ) = m r̈" },
+        { "no": "C2", "expr": "1.0*0.5*2.0**2", "sig_figs": 1, "unit": "N", "note": "∂T/∂r = m r φ̇²" },
+        { "no": "C3", "expr": "-1.0-2.0", "sig_figs": 2, "unit": "N", "note": "两项相减，应等于左边 m(r̈ − rφ̇²)" }
+      ],
+      "sig_figs": 2,
+      "reading": "右边是 −1.0−2.0=−3.0 N；左边直接算 m(r̈−rφ̇²)=1.0×(−1.0−2.0)=−3.0 N，一致。第二项 2.0 N 就是离心力，删掉会得到 −1.0 N 的错误值。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-10",
+    "title": "组装虚功方程：每个方括号独立为零",
+    "question": "把惯性项与广义力放回虚功方程后，为什么可以逐项令其为零？",
+    "given": ["惯性项投影 = d/dt(∂T/∂q̇^a) − ∂T/∂q^a", "广义力 Q_a = Σ_i F_i·∂r_i/∂q^a", "各 δq^a 独立，坐标变换的雅可比满秩"],
+    "unknown": ["每个广义坐标方向的运动方程"],
+    "tex": "\\sum_a\\left[\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}-Q_a\\right]\\delta q^a=0.",
+    "symbols": [
+      { "sym": "Q_a", "read": "Q a", "meaning": "第 a 个广义力", "unit": "J" },
+      { "sym": "\\delta q^a", "read": "delta q a", "meaning": "第 a 个广义坐标的变分", "unit": "无量纲" },
+      { "sym": "T", "read": "T", "meaning": "系统总动能", "unit": "J" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\sum_i\\mathbf F_i\\cdot\\delta\\mathbf r_i=\\sum_aQ_a\\,\\delta q^a,\\qquad Q_a=\\sum_i\\mathbf F_i\\cdot\\frac{\\partial\\mathbf r_i}{\\partial q^a}", "basis": "定义", "note": "主动力的虚功按广义坐标归并，系数 Q_a 就是广义力。" },
+      { "no": "S2", "tex": "\\sum_i(\\mathbf F_i-m_i\\ddot{\\mathbf r}_i)\\cdot\\delta\\mathbf r_i=0", "basis": "题设条件", "note": "取达朗贝尔原理的虚功方程作为出发点，约束力项已被划掉。" },
+      { "no": "S3", "tex": "\\sum_aQ_a\\delta q^a-\\sum_a\\left[\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}\\right]\\delta q^a=0", "basis": "代数变形", "note": "分别代入主动力虚功与惯性项投影，两项都按 a 归并。" },
+      { "no": "S4", "tex": "\\sum_a\\left[\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}-Q_a\\right]\\delta q^a=0", "basis": "代数变形", "note": "合并成同一个求和，把方括号提到 δq^a 前面。" },
+      { "no": "S5", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}-Q_a=0,\\qquad a=1,\\dots,n", "basis": "题设条件", "note": "若某个方括号不为零，就取只在该方向非零的虚位移（独立性保证存在），求和不为零，与虚功方程矛盾；故每个方括号为零。" }
+    ],
+    "result": "\\sum_a\\left[\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}-Q_a\\right]\\delta q^a=0",
+    "dimension": {
+      "check": "每个方括号是广义力，乘变分是功",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "d/dt(∂T/∂q̇) 与 ∂T/∂q、Q_a 都是 J（坐标无量纲），乘无量纲变分仍是 J。"
+    },
+    "reading": "虚功方程的“对所有虚位移都为零”被独立性拆成了 n 条标量方程。这里没有用任何新物理：独立性来自约束的雅可比满秩，反证只需构造一条只沿某个 a 方向的虚位移。",
+    "pitfalls": [
+      { "wrong": "由 Σ A_a δq^a = 0 直接断言每个 A_a = 0 而不提独立性。", "why": "若 δq^a 之间存在隐藏约束，A_a 可以全不为零而求和为零；必须用独立性或满秩条件。" },
+      { "wrong": "把 Q_a 写成 Σ_i F_i·∂r_i/∂t。", "why": "广义力用位置对广义坐标的偏导 ∂r_i/∂q^a，不是对时间的偏导；后者是另一种量（与能量变化率相关）。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "虚功方程到运动方程的组装，标准分析力学内容。" },
+    "example": {
+      "scenario": "一维阻尼振子 m=1.0 kg、k=10 N/m、γ=2.0 kg/s，取 x=0.10 m、ẋ=0.50 m/s、ẍ=−2.0 m/s²、δx=0.020 m，核对方括号与总虚功",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的位置与速度上核对代数关系。",
+      "inputs": { "m": 1.0, "k": 10, "gamma": 2.0, "x": 0.1, "xdot": 0.5, "xddot": -2.0, "dx": 0.02 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*(-2.0)", "sig_figs": 1, "unit": "N", "note": "d/dt(∂T/∂ẋ) = mẍ" },
+        { "no": "C2", "expr": "10*0.1+2.0*0.5", "sig_figs": 2, "unit": "N", "note": "−Q = kx + γẋ，因为 Q = −kx − γẋ" },
+        { "no": "C3", "expr": "(-2.0+2.0)*0.020", "sig_figs": 1, "unit": "J", "note": "方括号为零，乘 δx 后总虚功为零" }
+      ],
+      "sig_figs": 1,
+      "reading": "mẍ=−2.0 N，而 kx+γẋ=2.0 N，方括号 −2.0+2.0=0；乘 δx=0.020 m 得总虚功 0 J。方括号确实逐项为零，不是碰巧相加为零。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-11",
+    "title": "保守力：拉格朗日量 L=T−V 生成方程",
+    "question": "主动力能写成势能的负梯度时，运动方程怎样只用 L=T−V 表达？",
+    "given": ["Q_a = −∂V/∂q^a，势能 V 只依赖 q", "定义 L = T − V", "T 只依赖 q 与 q̇，V 只依赖 q"],
+    "unknown": ["用 L 写出的运动方程"],
+    "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}-\\frac{\\partial L}{\\partial q^a}=0,\\qquad a=1,\\dots,n.",
+    "symbols": [
+      { "sym": "L", "read": "L", "meaning": "拉格朗日量 T−V", "unit": "J" },
+      { "sym": "V", "read": "V", "meaning": "势能，只依赖广义坐标", "unit": "J" },
+      { "sym": "\\dot q^a", "read": "q a 点", "meaning": "第 a 个广义速度", "unit": "1/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}=Q_a", "basis": "题设条件", "note": "从上一个组装结果出发，每个方向一条方程。" },
+      { "no": "S2", "tex": "Q_a=-\\frac{\\partial V}{\\partial q^a}", "basis": "物理定律（保守力）", "note": "保守力是势能的负梯度；V 只依赖坐标，不含速度。" },
+      { "no": "S3", "tex": "\\frac{\\partial L}{\\partial\\dot q^a}=\\frac{\\partial T}{\\partial\\dot q^a},\\qquad \\frac{\\partial L}{\\partial q^a}=\\frac{\\partial T}{\\partial q^a}-\\frac{\\partial V}{\\partial q^a}", "basis": "代数变形", "note": "V 与 q̇ 无关，对 q̇ 的偏导为零；对 q 的偏导则要减去 ∂V/∂q。" },
+      { "no": "S4", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}-\\frac{\\partial L}{\\partial q^a}=\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}+\\frac{\\partial V}{\\partial q^a}", "basis": "代数变形", "note": "把 S3 的两个关系代进去，注意 ∂V/∂q 那项带负号被减，翻转成正号。" },
+      { "no": "S5", "tex": "=\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}-Q_a=0", "basis": "题设条件", "note": "用 Q_a = −∂V/∂q 回代，正好是 S1 的方程，故用 L 写出的表达式为零。" }
+    ],
+    "result": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}-\\frac{\\partial L}{\\partial q^a}=0,\\qquad a=1,\\dots,n",
+    "dimension": {
+      "check": "每一项都是广义力，整体为零",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "T 与 V 都是 J，对无量纲坐标求偏导仍是 J；右边为零，零可带任意量纲。"
+    },
+    "reading": "方程的形状与牛顿第二定律完全不同：不再出现力与加速度的矢量，只出现一个标量函数 L 对两个自变量的偏导。V 只依赖 q，所以 ∂V/∂q̇=0，这一条是 L=T−V 能成立的关键；若势能依赖速度，这一步就要改。",
+    "pitfalls": [
+      { "wrong": "把 L 写成 T+V。", "why": "保守力对应 Q_a=−∂V/∂q，要让 ∂L/∂q 里出现 −∂V/∂q，L 必须是 T−V；写成 T+V 会得到反号的恢复力。" },
+      { "wrong": "认为 L 的量纲可以是任意的。", "why": "L 必须与 T 同为 J，否则 ∂L/∂q̇ 与 ∂L/∂q 的量纲无法相加为零，量纲检查立刻暴露。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "保守系的欧拉–拉格朗日方程，标准教材结果。" },
+    "example": {
+      "scenario": "一维谐振子 m=1.0 kg、k=10 N/m，取 x=0.10 m、ẋ=0.50 m/s、ẍ=−1.0 m/s²，核对两项",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的位移上核对偏导数值。",
+      "inputs": { "m": 1.0, "k": 10, "x": 0.1, "xddot": -1.0 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*(-1.0)", "sig_figs": 1, "unit": "N", "note": "d/dt(∂L/∂ẋ) = mẍ" },
+        { "no": "C2", "expr": "-(10*0.1)", "sig_figs": 1, "unit": "N", "note": "∂L/∂x = −kx" },
+        { "no": "C3", "expr": "-1.0-(-1.0)", "sig_figs": 1, "unit": "N", "note": "两项相减，方程左边为零" }
+      ],
+      "sig_figs": 1,
+      "reading": "mẍ=−1.0 N，−kx=−1.0 N，差为 0，方程成立。这也说明 L 里的势能项确实以 −kx 的形式进入 ∂L/∂x，符号没写反。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-12",
+    "title": "非保守力：留在方程右边",
+    "question": "摩擦力这类不能写进势能的力，在拉格朗日方程里放在哪里？",
+    "given": ["L = T − V，V 只依赖坐标", "存在不能写成 −∂V/∂q 的广义力 Q_a^nc", "保守部分仍由 L 承担"],
+    "unknown": ["含非保守力时的运动方程"],
+    "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}-\\frac{\\partial L}{\\partial q^a}=Q_a^{\\mathrm{nc}}.",
+    "symbols": [
+      { "sym": "Q_a^{\\mathrm{nc}}", "read": "Q a n c", "meaning": "第 a 个非保守广义力", "unit": "J" },
+      { "sym": "L", "read": "L", "meaning": "拉格朗日量 T−V", "unit": "J" },
+      { "sym": "\\gamma", "read": "gamma", "meaning": "阻尼系数", "unit": "kg/s" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "Q_a=Q_a^{\\mathrm{c}}+Q_a^{\\mathrm{nc}},\\qquad Q_a^{\\mathrm{c}}=-\\frac{\\partial V}{\\partial q^a}", "basis": "定义", "note": "把广义力拆成能写进势能的保守部分与剩下的非保守部分。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}=Q_a^{\\mathrm{c}}+Q_a^{\\mathrm{nc}}", "basis": "题设条件", "note": "组装好的方程对总的广义力成立，右边暂时保留两项。" },
+      { "no": "S3", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}-\\frac{\\partial L}{\\partial q^a}=Q_a^{\\mathrm{c}}", "basis": "代数变形", "note": "把保守部分搬进 L：左边换成 L 的表达式，右边只剩保守广义力。" },
+      { "no": "S4", "tex": "Q_a^{\\mathrm{c}}=-\\frac{\\partial V}{\\partial q^a}\\ \\Rightarrow\\ \\text{左边}=\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial T}{\\partial\\dot q^a}-\\frac{\\partial T}{\\partial q^a}+\\frac{\\partial V}{\\partial q^a}", "basis": "代数变形", "note": "展开 L 的偏导，确认左边正好等于惯性项减去保守广义力，移项后保守项对消。" },
+      { "no": "S5", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}-\\frac{\\partial L}{\\partial q^a}=Q_a^{\\mathrm{nc}}", "basis": "代数变形", "note": "把 Q_a^nc 移到右边，得到最终形式；L 里只放保守部分。" }
+    ],
+    "result": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot q^a}-\\frac{\\partial L}{\\partial q^a}=Q_a^{\\mathrm{nc}}",
+    "dimension": {
+      "check": "两边都是广义力",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "L 与 T 都是 J，对无量纲坐标的偏导仍是 J；Q_a^nc 也是 J。"
+    },
+    "reading": "非保守力不是“被丢掉”，而是被搬到等式右边当一个源项。这样做的前提是它真的不能写成 −∂V/∂q：摩擦力依赖运动方向，不是位置的函数，硬塞进 V 会在对 q 求偏导时给出错误的力。",
+    "pitfalls": [
+      { "wrong": "把摩擦力写成势能 V=μmgx 放进 L。", "why": "摩擦依赖运动方向（符号随 ẋ 翻转），不是位置的单值函数；塞进 V 会让来回运动时能量凭空增加。" },
+      { "wrong": "把 Q_a^nc 也一起并进 L，得到 L=T−V+∫Q^nc dq。", "why": "对 q 的积分在路径不可积时不存在；只有保守力才有这样的势函数。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "含非保守广义力的拉格朗日方程，标准写法。" },
+    "example": {
+      "scenario": "一维阻尼振子 m=1.0 kg、k=10 N/m、γ=2.0 kg/s，取 x=0.10 m、ẋ=0.50 m/s、ẍ=−2.0 m/s²，核对左右两边",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的位置与速度上核对代数关系。",
+      "inputs": { "m": 1.0, "k": 10, "gamma": 2.0, "x": 0.1, "xdot": 0.5, "xddot": -2.0 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*(-2.0)", "sig_figs": 1, "unit": "N", "note": "d/dt(∂L/∂ẋ) = mẍ" },
+        { "no": "C2", "expr": "-(10*0.1)", "sig_figs": 1, "unit": "N", "note": "∂L/∂x = −kx" },
+        { "no": "C3", "expr": "-2.0-(-1.0)", "sig_figs": 1, "unit": "N", "note": "方程左边 mẍ − (−kx)" },
+        { "no": "C4", "expr": "-2.0*0.5", "sig_figs": 1, "unit": "N", "note": "右边 Q^nc = −γẋ" }
+      ],
+      "sig_figs": 1,
+      "reading": "左边是 −2.0+1.0=−1.0 N，右边是 −γẋ=−1.0 N，两边相等。若把摩擦塞进 V，∂V/∂x 会变成 μmg 的常数，与 −γẋ 依赖速度的事实冲突。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-13",
+    "title": "阿特伍德机：一个坐标写出整个拉格朗日量",
+    "question": "两个质量挂在定滑轮两边，绳不可伸长，为什么只用一个坐标就能写出 L？",
+    "given": ["m₁=3.0 kg、m₂=1.0 kg，绳轻且不可伸长，滑轮无摩擦", "取 x 为 m₁ 向下的位移，则 m₂ 向上位移也是 x", "两质量速度大小都等于 ẋ"],
+    "unknown": ["系统的拉格朗日量 L(x, ẋ)"],
+    "tex": "L=\\frac12(m_1+m_2)\\dot x^2+(m_1-m_2)gx.",
+    "symbols": [
+      { "sym": "x", "read": "x", "meaning": "m₁ 向下的位移，同时是 m₂ 向上的位移", "unit": "m" },
+      { "sym": "\\dot x", "read": "x 点", "meaning": "两质量的共同速率", "unit": "m/s" },
+      { "sym": "m_1,m_2", "read": "m 一、m 二", "meaning": "两侧质量", "unit": "kg" },
+      { "sym": "L", "read": "L", "meaning": "拉格朗日量 T−V", "unit": "J" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "x_1=x,\\qquad x_2=\\ell-x\\ \\Rightarrow\\ \\dot x_1=\\dot x,\\ \\dot x_2=-\\dot x", "basis": "题设条件", "note": "绳长不可伸长的 x₁+x₂=ℓ 消掉一个坐标；对时间求导时速度也要代换，这是最容易漏的一步。" },
+      { "no": "S2", "tex": "T=\\frac12m_1\\dot x^2+\\frac12m_2\\dot x^2=\\frac12(m_1+m_2)\\dot x^2", "basis": "定义", "note": "两个质量速率都是 |ẋ|，动能相加；若只写 m₁ 的动能，就丢掉了 m₂ 那一半。" },
+      { "no": "S3", "tex": "V=-m_1gx+m_2gx=(m_2-m_1)gx", "basis": "定义", "note": "以 x=0 为势能零点：m₁ 下降 x 势能减 m₁gx，m₂ 上升 x 势能加 m₂gx。" },
+      { "no": "S4", "tex": "L=T-V=\\frac12(m_1+m_2)\\dot x^2-(m_2-m_1)gx", "basis": "代数变形", "note": "按定义相减，得到拉格朗日量。" },
+      { "no": "S5", "tex": "L=\\frac12(m_1+m_2)\\dot x^2+(m_1-m_2)gx", "basis": "代数变形", "note": "把 −(m₂−m₁) 改写成 (m₁−m₂)，与课页形式一致。" }
+    ],
+    "result": "L=\\frac12(m_1+m_2)\\dot x^2+(m_1-m_2)gx",
+    "dimension": {
+      "check": "两项都是能量",
+      "expr": "kg*m^2/s^2 == J",
+      "note": "½(m₁+m₂)ẋ² 是 kg·(m/s)²；第二项 (m₁−m₂)gx 是 kg·m/s²·m，同为 J。"
+    },
+    "reading": "约束被用来消坐标，而不是被当成力来算。一个坐标 x 就完整描述了系统：两边的位移互相锁定，速度也互相锁定。张力求不出来也不用求，因为它不在 L 里；要它，只能回头用牛顿方程反推。",
+    "pitfalls": [
+      { "wrong": "只写 T=½m₁ẋ²，漏掉 m₂ 的动能。", "why": "约束 x₂=ℓ−x 求导给 ẋ₂=−ẋ，m₂ 也在动；漏掉后加速度变成 (1−m₂/m₁)g，与正确值 (m₁−m₂)g/(m₁+m₂) 不同。" },
+      { "wrong": "把势能写成 V=(m₁+m₂)gx。", "why": "一个下降、一个上升，势能变化方向相反；只有质量差 (m₂−m₁)gx 进入势能。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "阿特伍德机是标准算例，按课页数据写出。" },
+    "example": {
+      "scenario": "取 m₁=3.0 kg、m₂=1.0 kg、x=0.20 m、ẋ=0.50 m/s，分项算出 L",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只在一个确定的位置与速度上求值。",
+      "inputs": { "m1": 3.0, "m2": 1.0, "x": 0.2, "xdot": 0.5, "g": 9.8 },
+      "calc": [
+        { "no": "C1", "expr": "0.5*(3.0+1.0)*0.5**2", "sig_figs": 1, "unit": "J", "note": "动能 ½(m₁+m₂)ẋ²" },
+        { "no": "C2", "expr": "(3.0-1.0)*9.8*0.2", "sig_figs": 3, "unit": "J", "note": "势能项 (m₁−m₂)gx = −V" },
+        { "no": "C3", "expr": "0.5+3.92", "sig_figs": 3, "unit": "J", "note": "两项相加得 L" }
+      ],
+      "sig_figs": 3,
+      "reading": "T=0.50 J，(m₁−m₂)gx=3.92 J，故 L=4.42 J。势能项为正，说明 m₁ 更重，系统朝 x 增大的方向有驱动力。"
+    }
+  },
+  {
+    "lesson": "L2-04",
+    "eq_id": "eq-3-1-4-14",
+    "title": "阿特伍德机的加速度：代入 L 得 4.9 m/s²",
+    "question": "把上一步的 L 代入欧拉–拉格朗日方程，加速度是多少，绳张力又怎么反推？",
+    "given": ["L = ½(m₁+m₂)ẋ² + (m₁−m₂)gx", "m₁=3.0 kg、m₂=1.0 kg、g=9.8 m/s²", "m₂ 的牛顿方程 T − m₂g = m₂a"],
+    "unknown": ["加速度 ẍ", "绳张力 T"],
+    "tex": "\\ddot x=\\frac{m_1-m_2}{m_1+m_2}g=\\frac{2.0}{4.0}\\times9.8=4.9\\ \\mathrm{m/s^2}.",
+    "symbols": [
+      { "sym": "\\ddot x", "read": "x 双点", "meaning": "m₁ 向下的加速度，也是 m₂ 向上的加速度", "unit": "m/s^2" },
+      { "sym": "T", "read": "T", "meaning": "绳张力", "unit": "N" },
+      { "sym": "g", "read": "g", "meaning": "重力加速度", "unit": "m/s^2" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\partial L}{\\partial\\dot x}=(m_1+m_2)\\dot x", "basis": "微积分基本定理", "note": "对 ẋ 求偏导，½ 与平方求导的 2 相消，只剩系数乘 ẋ；势能项不含 ẋ，贡献为零。" },
+      { "no": "S2", "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\frac{\\partial L}{\\partial\\dot x}=(m_1+m_2)\\ddot x", "basis": "微积分基本定理", "note": "对时间求全导，ẋ 的导数就是 ẍ；m₁+m₂ 是常数。" },
+      { "no": "S3", "tex": "\\frac{\\partial L}{\\partial x}=(m_1-m_2)g", "basis": "微积分基本定理", "note": "对 x 求偏导，动能项不含 x 贡献为零，只剩势能项的系数。" },
+      { "no": "S4", "tex": "(m_1+m_2)\\ddot x-(m_1-m_2)g=0", "basis": "物理定律（欧拉–拉格朗日方程）", "note": "把 S2、S3 代入 d/dt(∂L/∂ẋ) − ∂L/∂x = 0。" },
+      { "no": "S5", "tex": "\\ddot x=\\frac{m_1-m_2}{m_1+m_2}g", "basis": "代数变形", "note": "移项并除以总质量 m₁+m₂，得到加速度公式。" },
+      { "no": "S6", "tex": "\\ddot x=\\frac{3.0-1.0}{3.0+1.0}\\times9.8=\\frac{2.0}{4.0}\\times9.8=4.9\\ \\mathrm{m/s^2}", "basis": "数值代入", "note": "代入题给质量与 g，质量差 2.0 kg、总质量 4.0 kg，比值 0.5。" }
+    ],
+    "result": "\\ddot x=\\frac{m_1-m_2}{m_1+m_2}g=\\frac{2.0}{4.0}\\times9.8=4.9\\ \\mathrm{m/s^2}",
+    "dimension": {
+      "check": "质量比无量纲，乘 g 仍是加速度",
+      "expr": "m/s^2 == m/s^2",
+      "note": "(m₁−m₂)/(m₁+m₂) 是纯数，乘 g 得 m/s²，与 ẍ 同量纲。"
+    },
+    "reading": "端点检查：m₁=m₂ 时比值为零，a=0、T=mg，系统平衡；m₂→0 时 a→g、T→0，轻端自由落体、绳松弛。两个端点都对，说明质量差与总质量的搭配没写错。张力不在 L 里，只能用牛顿方程反推：T=m₂(g+a)=1.0×14.7=14.7 N。",
+    "pitfalls": [
+      { "wrong": "把分母写成 m₁，得到 a=(1−m₂/m₁)g。", "why": "这等于漏掉了 m₂ 的动能；m₁=3.0、m₂=1.0 时错值 6.54 m/s²，与正确值 4.9 m/s² 差得明显。" },
+      { "wrong": "把 ẍ 的符号理解成“m₂ 向下加速”。", "why": "x 取的是 m₁ 向下的位移；ẍ>0 表示 m₁ 加速下降、m₂ 加速上升，方向由 x 的定义决定。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "阿特伍德机加速度是标准算例，数值取自课页。" },
+    "example": {
+      "scenario": "m₁=3.0 kg、m₂=1.0 kg、g=9.8 m/s²，算出加速度并用两侧牛顿方程反推张力核对",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做一次代数求值。",
+      "inputs": { "m1": 3.0, "m2": 1.0, "g": 9.8 },
+      "calc": [
+        { "no": "C1", "expr": "1.0*(9.8+4.9)", "sig_figs": 3, "unit": "N", "note": "由 m₂ 一侧：T = m₂(g+a)" },
+        { "no": "C2", "expr": "3.0*(9.8-4.9)", "sig_figs": 3, "unit": "N", "note": "由 m₁ 一侧：T = m₁(g−a)" },
+        { "no": "C3", "expr": "(3.0-1.0)/(3.0+1.0)*9.8", "sig_figs": 2, "unit": "m/s^2", "note": "加速度公式本身" }
+      ],
+      "sig_figs": 2,
+      "reading": "两侧给出的张力都是 14.7 N，互相核实；加速度 4.9 m/s² 正好是 g 的一半。张力大于 m₂g=9.8 N，说明 m₂ 确实被绳往上拉。"
+    }
+  }
+]

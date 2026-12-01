@@ -1,0 +1,613 @@
+[
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-01",
+    "title": "四种拼法，四张面孔",
+    "question": "x²sin x、x/(x²+1)、(3x+1)⁵、sin(x²) 这四个式子，各自属于哪种拼装结构？",
+    "given": ["四个由基本初等函数拼成的表达式", "x²、sin x、x、3x+1 的导数都已知道"],
+    "unknown": ["每个表达式对应哪条求导法则", "四个式子是否都是乘积"],
+    "tex": "x^{2}\\sin x,\\qquad \\frac{x}{x^{2}+1},\\qquad (3x+1)^{5},\\qquad \\sin(x^{2})",
+    "symbols": [
+      { "sym": "x^{2}\\sin x", "read": "x 平方乘正弦 x", "meaning": "两个因子都在变的乘积", "unit": "无量纲纯数" },
+      { "sym": "\\frac{x}{x^{2}+1}", "read": "x 除以 x 平方加一", "meaning": "分子分母都在变的商", "unit": "无量纲纯数" },
+      { "sym": "(3x+1)^{5}", "read": "三 x 加一的五次方", "meaning": "外层是幂、内层是一次式的复合", "unit": "无量纲纯数" },
+      { "sym": "\\sin(x^{2})", "read": "正弦 x 平方", "meaning": "外层是正弦、内层是平方的复合", "unit": "无量纲纯数" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "x^{2}\\sin x=\\big(x^{2}\\big)\\cdot\\big(\\sin x\\big)", "basis": "定义（函数的结构分解）", "note": "两个因子都含 x，各自求导都不难，但乘积没有现成的导数。这类结构归乘积法则管。" },
+      { "no": "S2", "tex": "\\frac{x}{x^{2}+1}=\\frac{u(x)}{v(x)},\\quad u=x,\\ v=x^{2}+1", "basis": "定义（函数的结构分解）", "note": "分子、分母各自可导，但商不能逐项求导。这类结构归商法则管。" },
+      { "no": "S3", "tex": "(3x+1)^{5}=u^{5},\\quad u=3x+1", "basis": "定义（复合结构）", "note": "外层是五次幂，内层是一次式。要先对外层求导，再乘内层的导数，这就是链式法则。" },
+      { "no": "S4", "tex": "\\sin(x^{2})=\\sin u,\\quad u=x^{2}", "basis": "定义（复合结构）", "note": "外层是正弦，内层是平方。同样是复合，只是内外两层换了位置，用的还是链式法则。" }
+    ],
+    "result": "\\text{乘积}\\ \\cdot\\ \\text{商}\\ \\cdot\\ \\text{链式（外幂）}\\ \\cdot\\ \\text{链式（外三角）}",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "四个式子都以纯数 x 为自变量，函数值也是纯数。"
+    },
+    "reading": "这四张面孔不是为了分类而分类，而是为了指出：拼装方式变了，差商的结构就变了，法则也必须跟着换。",
+    "pitfalls": [
+      { "wrong": "把 (3x+1)⁵ 当乘积，拆成 3x+1 的五次方再去乘什么。", "why": "它是复合而不是乘积；外层五次幂对内层 3x+1 求导，还要乘内层导数 3。" },
+      { "wrong": "把 sin(x²) 与 sin²x 当成同一个式子。", "why": "前者是 sin 作用在 x² 上，后者是 sin x 的平方；复合的层次不同，导数也不同。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是四种拼装结构的对照清单，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 x=1，分别算出四个式子的值",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 1 },
+      "calc": [
+        { "no": "C1", "expr": "1**2*Math.sin(1)", "sig_figs": 4, "unit": "无量纲", "note": "乘积式" },
+        { "no": "C2", "expr": "1/(1**2+1)", "sig_figs": 3, "unit": "无量纲", "note": "商式" },
+        { "no": "C3", "expr": "(3*1+1)**5", "sig_figs": 4, "unit": "无量纲", "note": "外幂复合" },
+        { "no": "C4", "expr": "Math.sin(1**2)", "sig_figs": 4, "unit": "无量纲", "note": "外三角复合" }
+      ],
+      "sig_figs": 4,
+      "reading": "四个值是 0.8415、0.5、1024、0.8415；后两个看着都含 1，值却差三个数量级，说明结构不同。"
+    }
+  },
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-02",
+    "title": "和与数乘：极限可以逐项走",
+    "question": "两个函数都可导时，它们的和、差、常数倍的导数为什么能逐项算？",
+    "given": ["f、g 在 x 处都可导", "c 是常数", "极限四则运算可用"],
+    "unknown": ["(f±g)' 与 (cf)' 的表达式", "逐项取极限的前提"],
+    "tex": "(f\\pm g)'=f'\\pm g',\\qquad (cf)'=cf'",
+    "symbols": [
+      { "sym": "f,g", "read": "艾夫、吉", "meaning": "两个在 x 处可导的函数", "unit": "各自带单位" },
+      { "sym": "c", "read": "西", "meaning": "与 x 无关的常数", "unit": "无量纲" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{(f+g)(x+h)-(f+g)(x)}{h}=\\frac{f(x+h)-f(x)}{h}+\\frac{g(x+h)-g(x)}{h}", "basis": "代数变形", "note": "把和的差拆成两个差的和，再按分母 h 分成两个差商。拆开是恒等变形，不涉及极限。" },
+      { "no": "S2", "tex": "\\lim_{h\\to0}\\left[\\frac{f(x+h)-f(x)}{h}+\\frac{g(x+h)-g(x)}{h}\\right]=f'(x)+g'(x)", "basis": "定义（极限的四则运算）", "note": "两个差商各自收敛到 f' 与 g'，所以和的极限等于极限的和。这一步要求两个极限都存在，正是可导提供的前提。" },
+      { "no": "S3", "tex": "\\frac{(cf)(x+h)-(cf)(x)}{h}=c\\cdot\\frac{f(x+h)-f(x)}{h}", "basis": "代数变形", "note": "常数因子 c 在分子里可以整体提出，与分母 h 无关。" },
+      { "no": "S4", "tex": "(cf)'=c\\,f'(x)", "basis": "定义（极限的常数倍）", "note": "常数可以提到极限外面，于是 (cf)'=cf'。差号的情形与和号完全对称，只需把加号换成减号。" }
+    ],
+    "result": "(f\\pm g)'=f'\\pm g',\\qquad (cf)'=cf'",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "法则逐项陈述，每一项与它对应的函数同量纲；c 无量纲，不改变量纲。"
+    },
+    "reading": "逐项取极限不是理所当然，它要求两项都收敛。|x|+x 在 0 处，|x| 不可导，这条法则就用不了。",
+    "pitfalls": [
+      { "wrong": "对 |x|+x 直接用和法则，得 1+1=2。", "why": "|x| 在 0 处不可导，前提不满足；直接算差商，左侧给 0、右侧给 2，和确实不可导。" },
+      { "wrong": "把 (cf)' 写成 c'f+cf'。", "why": "那是乘积法则的形式；c 是常数，c'=0，结果仍是 cf'，但直接说「常数提出去」更清楚。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是导数的和法则与数乘法则，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 f(x)=x²、g(x)=x，在 x=1 处核对和与数乘",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 1 },
+      "calc": [
+        { "no": "C1", "expr": "2+1", "sig_figs": 2, "unit": "无量纲", "note": "(f+g)'=f'+g'" },
+        { "no": "C2", "expr": "3*2", "sig_figs": 2, "unit": "无量纲", "note": "(3f)'=3f'" },
+        { "no": "C3", "expr": "((1.01**2+1.01)-(1+1))/0.01", "sig_figs": 3, "unit": "无量纲", "note": "用 h=0.01 的差商核对和" }
+      ],
+      "sig_figs": 3,
+      "reading": "和法则给 3，差商给 3.01；数乘法则给 6。差商那 0.01 的尾巴正是 h 本身。"
+    }
+  },
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-03",
+    "title": "和的差商拆成两块",
+    "question": "把和的差商拆成两个差商，为什么是恒等变形，而不是近似？",
+    "given": ["(f+g)(x)=f(x)+g(x)", "h≠0", "两个差商各自可算"],
+    "unknown": ["和的差商与两个差商之和的关系", "拆开后各自的极限"],
+    "tex": "\\frac{(f+g)(x+h)-(f+g)(x)}{h}=\\frac{f(x+h)-f(x)}{h}+\\frac{g(x+h)-g(x)}{h}",
+    "symbols": [
+      { "sym": "h", "read": "艾尺", "meaning": "自变量增量，非零", "unit": "与 x 相同" },
+      { "sym": "f+g", "read": "f 加 g", "meaning": "两个函数逐点相加得到的新函数", "unit": "与 f、g 相同" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "(f+g)(x+h)=f(x+h)+g(x+h)", "basis": "定义（函数的和）", "note": "和的函数值就是两个函数值相加；这一步把括号里的记号展开成具体数值。" },
+      { "no": "S2", "tex": "(f+g)(x+h)-(f+g)(x)=\\big[f(x+h)-f(x)\\big]+\\big[g(x+h)-g(x)\\big]", "basis": "代数变形（重组）", "note": "把四项重新分组：属于 f 的两项放一起，属于 g 的两项放一起。交换与结合不改变总和。" },
+      { "no": "S3", "tex": "\\frac{\\big[f(x+h)-f(x)\\big]+\\big[g(x+h)-g(x)\\big]}{h}=\\frac{f(x+h)-f(x)}{h}+\\frac{g(x+h)-g(x)}{h}", "basis": "代数变形（同分母相加）", "note": "分母相同，两个分式可以合成一个；反过来拆开也是恒等，不涉及任何近似。" },
+      { "no": "S4", "tex": "\\lim_{h\\to0}\\left[\\cdot\\right]=f'(x)+g'(x)", "basis": "定义（极限的四则运算）", "note": "两块各自有有限极限，和的极限才等于极限的和；这也是 S3 之后还要检查可导性的原因。" }
+    ],
+    "result": "\\frac{(f+g)(x+h)-(f+g)(x)}{h}=\\frac{f(x+h)-f(x)}{h}+\\frac{g(x+h)-g(x)}{h}",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "三个差商量纲相同，都是函数单位除以自变量单位；相加合法。"
+    },
+    "reading": "拆开这一步只用到加法结合律，与极限无关。真正需要前提的是下一步：分别取极限时，两块都得收敛。",
+    "pitfalls": [
+      { "wrong": "拆开时把 g 的差商写成 g(x+h)−g(x) 除以 2h。", "why": "两个差商的分母都必须是同一个 h，写成 2h 相当于把那一块缩小了一半。" },
+      { "wrong": "认为拆开是近似，于是不敢等号。", "why": "S2、S3 都是恒等变形，等号成立；只有后面取极限那一步才引入极限运算。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是和的差商恒等拆分，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 f(x)=x²、g(x)=x、x=1、h=0.01，核对拆分前后相等",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随增量 h 变化。",
+      "inputs": { "x": 1, "h": 0.01 },
+      "calc": [
+        { "no": "C1", "expr": "((1.01**2+1.01)-(1+1))/0.01", "sig_figs": 3, "unit": "无量纲", "note": "整体差商" },
+        { "no": "C2", "expr": "(1.01**2-1)/0.01", "sig_figs": 3, "unit": "无量纲", "note": "f 的那一块" },
+        { "no": "C3", "expr": "(1.01-1)/0.01", "sig_figs": 2, "unit": "无量纲", "note": "g 的那一块" },
+        { "no": "C4", "expr": "(1.01**2-1)/0.01+(1.01-1)/0.01", "sig_figs": 3, "unit": "无量纲", "note": "两块相加" }
+      ],
+      "sig_figs": 3,
+      "reading": "整体差商 3.01，两块是 2.01 与 1，相加正好 3.01；等号是精确的。"
+    }
+  },
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-04",
+    "title": "乘积的差商：两项配不上对",
+    "question": "为什么乘积的差商不能像和那样直接拆成两个差商？",
+    "given": ["乘积 f(x+h)g(x+h)", "被减项 f(x)g(x)", "h≠0"],
+    "unknown": ["乘积差商的结构", "直接拆会卡在哪里"],
+    "tex": "\\frac{f(x+h)g(x+h)-f(x)g(x)}{h}",
+    "symbols": [
+      { "sym": "f(x+h)", "read": "f 在 x 加 h 处的值", "meaning": "第一个因子在右边的取值", "unit": "与 f 相同" },
+      { "sym": "g(x)", "read": "g 在 x 处的值", "meaning": "第二个因子在左边的取值", "unit": "与 g 相同" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{f(x+h)g(x+h)-f(x)g(x)}{h}", "basis": "定义（差商）", "note": "把乘积看成一个新函数 F=fg，写它的差商。结构上是一个差除以 h。" },
+      { "no": "S2", "tex": "f(x+h)g(x+h)-f(x)g(x)\\ \\ne\\ \\big[f(x+h)-f(x)\\big]g(?)+\\cdots", "basis": "代数变形", "note": "若要拆成两个差商，第一块需要 g 取同一个值。但第一项配的是 g(x+h)，第二项配的是 g(x)，没法同时配上。" },
+      { "no": "S3", "tex": "\\frac{x^{2}(x+h)-x^{2}x}{h}\\ \\text{不能拆成两个} \\ \\frac{\\Delta f}{h}", "basis": "题设条件（以 f=x²、g=x 为例）", "note": "取具体函数看得更清楚：分子是 x²(x+h)−x²x，只有一处变化，拆不出两个独立的差商，说明乘积的增量结构比和复杂。" },
+      { "no": "S4", "tex": "f(x+h)g(x+h)-f(x)g(x)=g(x+h)\\big[f(x+h)-f(x)\\big]+f(x)\\big[g(x+h)-g(x)\\big]", "basis": "代数变形（插入中间项）", "note": "解决办法是插入 f(x+h)g(x) 再减去同一项，把一次乘积的变化拆成「先变 f」与「再变 g」两块。" }
+    ],
+    "result": "\\frac{f(x+h)g(x+h)-f(x)g(x)}{h}\\ \\text{需要先插入中间项}",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "分子是两个乘积之差，量纲为 f 的量纲乘 g 的量纲；除以 h 后仍是这个量纲除以 x 的量纲。"
+    },
+    "reading": "和能直接拆，是因为加法对每一项是线性的；乘积不行，因为两个因子同时变。这一步的困难正对应乘积法则里多出来的那一项。",
+    "pitfalls": [
+      { "wrong": "把乘积差商拆成 f 的差商乘 g 的差商。", "why": "两个差商相乘会出现 h² 的分母，量纲也不对；乘积的变化不是两个变化率的乘积。" },
+      { "wrong": "以为乘积的导数就是 f'g'。", "why": "取 f=g=x 在 x=1 检验：左边 2，右边 1，差一倍；正确结果是 f'g+fg'。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是乘积法则证明的起点，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 f(x)=x²、g(x)=x、x=1、h=0.01，算出乘积的差商",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随增量 h 变化。",
+      "inputs": { "x": 1, "h": 0.01 },
+      "calc": [
+        { "no": "C1", "expr": "1.01**2*1.01", "sig_figs": 5, "unit": "无量纲", "note": "右边的乘积" },
+        { "no": "C2", "expr": "1.01**2*1.01-1", "sig_figs": 4, "unit": "无量纲", "note": "乘积的增量" },
+        { "no": "C3", "expr": "(1.01**2*1.01-1)/0.01", "sig_figs": 4, "unit": "无量纲", "note": "乘积的差商" }
+      ],
+      "sig_figs": 5,
+      "reading": "乘积 fg=x³，差商 3.0301，逼近 3；增量 0.030301 里既有两条长条，也有角落那一小块。"
+    }
+  },
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-05",
+    "title": "插入一项再减掉：乘积增量的分解恒等式",
+    "question": "怎样把 f(x+h)g(x+h)−f(x)g(x) 拆成两块，使每块只含一个差商？",
+    "given": ["乘积的增量", "f(x+h)g(x) 这一项可以自由插入", "h≠0"],
+    "unknown": ["增量的分解式", "分解是否恒等"],
+    "tex": "f(x+h)g(x+h)-f(x)g(x)=g(x+h)\\big[f(x+h)-f(x)\\big]+f(x)\\big[g(x+h)-g(x)\\big]",
+    "symbols": [
+      { "sym": "f(x+h)-f(x)", "read": "f 的增量", "meaning": "第一个因子的变化", "unit": "与 f 相同" },
+      { "sym": "g(x+h)-g(x)", "read": "g 的增量", "meaning": "第二个因子的变化", "unit": "与 g 相同" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "f(x+h)g(x+h)-f(x+h)g(x)+f(x+h)g(x)-f(x)g(x)", "basis": "代数变形（插入并减去同一项）", "note": "在中间插入 f(x+h)g(x)，同时减去它，总和不变。这是证明里唯一的技巧动作。" },
+      { "no": "S2", "tex": "=g(x+h)\\big[f(x+h)-f(x)\\big]+f(x)\\big[g(x+h)-g(x)\\big]", "basis": "代数变形（分组提公因子）", "note": "前两项含 g(x+h)，提出它得到 f 的差；后两项含 f(x)，提出它得到 g 的差。" },
+      { "no": "S3", "tex": "g(x+h)\\big[f(x+h)-f(x)\\big]+f(x)\\big[g(x+h)-g(x)\\big]", "basis": "代数变形（展开核对）", "note": "把右边展开：g(x+h)f(x+h)−g(x+h)f(x)+f(x)g(x+h)−f(x)g(x)，中间两项正好抵消，回到左边的两个乘积之差。" },
+      { "no": "S4", "tex": "\\text{两块分别对应「先变 f」与「再变 g」}", "basis": "定义（结构解读）", "note": "第一块是 f 变而 g 停在右边取值，第二块是 g 变而 f 停在左边取值。两项合起来把所有变化记全。" }
+    ],
+    "result": "f(x+h)g(x+h)-f(x)g(x)=g(x+h)\\Delta f+f(x)\\Delta g",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "两块都是「一个因子乘另一个因子的增量」，量纲同为 f 乘 g；与左边一致。"
+    },
+    "reading": "这条恒等式是整个乘积法则的骨架。它不涉及极限，也不做近似，只是把一次乘积的变化重新记了一遍账。",
+    "pitfalls": [
+      { "wrong": "插入 f(x)g(x+h) 而不是 f(x+h)g(x)。", "why": "插入项要与两边都能配对；选错插入项会让两块都提不出完整的差，分解卡住。" },
+      { "wrong": "把分解式当成近似，丢掉其中一块。", "why": "两块都是精确的；丢掉一块相当于只让一个因子变化，另一个被当成常数。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是乘积法则证明中的恒等变形，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 f(x)=x²、g(x)=x、x=1、h=0.01，核对分解式两边相等",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随增量 h 变化。",
+      "inputs": { "x": 1, "h": 0.01 },
+      "calc": [
+        { "no": "C1", "expr": "1.01**2*1.01-1*1", "sig_figs": 4, "unit": "无量纲", "note": "左边：乘积的增量" },
+        { "no": "C2", "expr": "1.01*(1.01**2-1)", "sig_figs": 4, "unit": "无量纲", "note": "右边第一块" },
+        { "no": "C3", "expr": "1*(1.01-1)", "sig_figs": 2, "unit": "无量纲", "note": "右边第二块" },
+        { "no": "C4", "expr": "1.01*(1.01**2-1)+1*(1.01-1)", "sig_figs": 4, "unit": "无量纲", "note": "右边两块相加" }
+      ],
+      "sig_figs": 4,
+      "reading": "左边 0.030301，右边 0.020301 加 0.01，正好相等；分解是精确的。"
+    }
+  },
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-06",
+    "title": "除以 h：两块各自跑向自己的导数",
+    "question": "分解式除以 h 之后，两块分别趋向什么？为什么第一块里的 g(x+h) 可以换成 g(x)？",
+    "given": ["乘积增量的分解式", "f、g 在 x 处可导", "可导蕴含连续"],
+    "unknown": ["两块各自的极限", "g(x+h) 的处理方式"],
+    "tex": "\\underbrace{\\frac{f(x+h)-f(x)}{h}}_{\\to f'(x)}\\,g(x+h)+\\underbrace{\\frac{g(x+h)-g(x)}{h}}_{\\to g'(x)}\\,f(x)",
+    "symbols": [
+      { "sym": "f'(x)", "read": "f 撇 x", "meaning": "第一块的极限", "unit": "f 的单位除以 x 的单位" },
+      { "sym": "g(x+h)", "read": "g 在 x 加 h 处的值", "meaning": "随 h 变化但有极限 g(x)", "unit": "与 g 相同" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{g(x+h)\\big[f(x+h)-f(x)\\big]+f(x)\\big[g(x+h)-g(x)\\big]}{h}", "basis": "代数变形", "note": "把分解式整体除以 h，分母只除一次，两块各自带一个 1/h。" },
+      { "no": "S2", "tex": "\\frac{f(x+h)-f(x)}{h}\\,g(x+h)\\ \\longrightarrow\\ f'(x)\\,g(x)", "basis": "题设条件（可导蕴含连续）", "note": "第一个因子是 f 的差商，趋向 f'(x)；第二个因子 g(x+h) 因为 g 连续而趋向 g(x)。两块都有有限极限，乘积可以拆。" },
+      { "no": "S3", "tex": "\\frac{g(x+h)-g(x)}{h}\\,f(x)\\ \\longrightarrow\\ g'(x)\\,f(x)", "basis": "题设条件", "note": "第一个因子是 g 的差商，趋向 g'(x)；f(x) 与 h 无关，是一个常数，直接留在原地。" },
+      { "no": "S4", "tex": "(fg)'(x)=f'(x)g(x)+f(x)g'(x)", "basis": "定义（极限的四则运算）", "note": "两块极限相加，就是乘积的导数。次序可以交换，写成 f'g+fg' 也常用。" }
+    ],
+    "result": "(fg)'=f'g+fg'",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "第一块是「f 的变化率乘 g」，第二块是「g 的变化率乘 f」，两块量纲都是 fg 除以 x。"
+    },
+    "reading": "乘积法则的每一项都对应一次求导，另一因子不动。两项合起来才是完整的账；只写一项等于假设另一个因子在过程中不变。",
+    "pitfalls": [
+      { "wrong": "把第一块直接写成 f'(x)g(x+h)，不处理 g(x+h)。", "why": "g(x+h) 还随 h 变，不能当常数提到极限外；要先用连续性把它换成 g(x)。" },
+      { "wrong": "把第二块里的 f(x) 也换成 f(x+h)。", "why": "f(x) 与 h 无关，本来就是常数；换成 f(x+h) 会让极限多出一个不该有的因子。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是乘积法则证明的收尾，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 f(x)=x²、g(x)=x、x=1、h=0.01，核对两块之和",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随增量 h 变化。",
+      "inputs": { "x": 1, "h": 0.01 },
+      "calc": [
+        { "no": "C1", "expr": "(1.01**2-1)/0.01*1.01", "sig_figs": 4, "unit": "无量纲", "note": "第一块" },
+        { "no": "C2", "expr": "(1.01-1)/0.01*1", "sig_figs": 2, "unit": "无量纲", "note": "第二块" },
+        { "no": "C3", "expr": "(1.01**2-1)/0.01*1.01+(1.01-1)/0.01*1", "sig_figs": 4, "unit": "无量纲", "note": "两块之和" }
+      ],
+      "sig_figs": 4,
+      "reading": "第一块 2.0301，第二块 1，合计 3.0301；与直接算的乘积差商完全一致。"
+    }
+  },
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-07",
+    "title": "乘积法则：两项都要记账",
+    "question": "乘积的导数为什么是 f'g+fg'，而不是 f'g'？",
+    "given": ["f、g 在 x 处可导", "乘积增量的分解恒等式已经建立", "两块极限分别为 f'g 与 fg'"],
+    "unknown": ["乘积导数的最终形式", "两项各自的几何含义"],
+    "tex": "(fg)'=f'g+fg'",
+    "symbols": [
+      { "sym": "f'g", "read": "f 撇乘 g", "meaning": "f 变化、g 不动的那一块", "unit": "fg 的单位除以 x 的单位" },
+      { "sym": "fg'", "read": "f 乘 g 撇", "meaning": "g 变化、f 不动的那一块", "unit": "fg 的单位除以 x 的单位" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}g(x+h)=f'(x)g(x)", "basis": "定义（乘积的极限）", "note": "第一块里差商趋向 f'，另一个因子由连续性趋向 g，乘积是 f'g。" },
+      { "no": "S2", "tex": "\\lim_{h\\to0}\\frac{g(x+h)-g(x)}{h}f(x)=g'(x)f(x)", "basis": "定义（乘积的极限）", "note": "第二块同理，f(x) 是常数，只剩 g' 乘 f。" },
+      { "no": "S3", "tex": "(fg)'=f'g+fg'", "basis": "代数变形", "note": "两块相加即得。两项都保留，不能合并成一项，因为对应的变化来源不同。" },
+      { "no": "S4", "tex": "\\Delta(fg)\\approx g\\Delta f+f\\Delta g", "basis": "定义（几何解释）", "note": "把矩形两边看作 f 与 g，各自伸长一点，面积增量由两条长条构成；角落的小方块是 h 的高阶小量，取极限后消失。" }
+    ],
+    "result": "(fg)'=f'g+fg'",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "两项都是 fg 除以 x 的量纲，可以相加；与左边的量纲一致。"
+    },
+    "reading": "多出来的那一项不是修正项，而是「两个因子同时变」本来就有的第二块。只写一项，等于让其中一个因子在过程中冻结。",
+    "pitfalls": [
+      { "wrong": "把乘积的导数写成 f'g'。", "why": "取 f=g=x 在 x=2 检验：左边 4，右边 1；正确答案是 1·2+2·1=4。" },
+      { "wrong": "只写 f'g，漏掉 fg'。", "why": "那等于假设 g 不变；g 也在变，它贡献的那一块必须计进去。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是乘积法则，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 f(x)=g(x)=x，在 x=2 处核对乘积法则",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 2 },
+      "calc": [
+        { "no": "C1", "expr": "1*2+2*1", "sig_figs": 2, "unit": "无量纲", "note": "f'g+fg'" },
+        { "no": "C2", "expr": "1*1", "sig_figs": 1, "unit": "无量纲", "note": "错误写法 f'g'" },
+        { "no": "C3", "expr": "((2.01**2)-2**2)/0.01", "sig_figs": 4, "unit": "无量纲", "note": "差商核对 (x²)'=2x" }
+      ],
+      "sig_figs": 4,
+      "reading": "法则给 4，错误写法给 1，差商给 4.01；两项都记才与差商对得上。"
+    }
+  },
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-08",
+    "title": "倒数法则：负号从通分里来",
+    "question": "1/g 的导数为什么是 −g'/g²，那个负号是从哪一步冒出来的？",
+    "given": ["g 在 x 处可导", "g(x)≠0", "h≠0 且 g(x+h)≠0"],
+    "unknown": ["(1/g)' 的表达式", "负号的来源"],
+    "tex": "\\left(\\frac1g\\right)'=-\\frac{g'}{g^{2}}\\quad(g\\ne0)",
+    "symbols": [
+      { "sym": "g", "read": "吉", "meaning": "分母函数，取值不为零", "unit": "各自带单位" },
+      { "sym": "g'", "read": "g 撇", "meaning": "分母函数的变化率", "unit": "g 的单位除以 x 的单位" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac{\\dfrac{1}{g(x+h)}-\\dfrac{1}{g(x)}}{h}", "basis": "定义（差商）", "note": "对 1/g 写差商，分子是两个倒数之差，分母是 h。" },
+      { "no": "S2", "tex": "\\dfrac{1}{g(x+h)}-\\dfrac{1}{g(x)}=\\dfrac{g(x)-g(x+h)}{g(x+h)g(x)}", "basis": "代数变形（通分）", "note": "公分母是两个函数值之积，分子是交叉相乘后相减，得到 g(x)−g(x+h)。" },
+      { "no": "S3", "tex": "\\frac{g(x)-g(x+h)}{h\\,g(x+h)g(x)}=-\\frac{g(x+h)-g(x)}{h}\\cdot\\frac{1}{g(x+h)g(x)}", "basis": "代数变形", "note": "把分子写成 −[g(x+h)−g(x)]，负号提到前面；同时把差商配成标准形，便于取极限。" },
+      { "no": "S4", "tex": "\\left(\\frac1g\\right)'=-g'(x)\\cdot\\frac{1}{g(x)^{2}}", "basis": "题设条件", "note": "差商趋向 g'，g(x+h) 因为连续而趋向 g(x)，分母的乘积趋向 g²。负号保留，得到 −g'/g²。" }
+    ],
+    "result": "\\left(\\frac1g\\right)'=-\\frac{g'}{g^{2}}\\quad(g\\ne0)",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "若 g 无量纲，(1/g)' 也是无量纲；一般情形下两边同为「1 除以 g 的单位再除以 x 的单位」。"
+    },
+    "reading": "负号的来源很具体：分母变大时整个倒数变小，变化方向与 g 的变化方向相反。通分时分子写成 g(x)−g(x+h)，负号就出现了。",
+    "pitfalls": [
+      { "wrong": "把 (1/g)' 写成 1/g'。", "why": "取 g=x 检验：左边 −1/x²，右边 1；量纲与数值都不对。导数不会把倒数搬到导数符号里。" },
+      { "wrong": "通分后漏掉负号，写成 (g(x+h)−g(x))/…。", "why": "分子本来是 g(x)−g(x+h)，与 g 的增量方向相反，漏掉负号会让单调性判断整体反掉。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是倒数函数的求导法则，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 g(x)=x，在 x=2 处用差商核对 −1/g²",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 2, "h": 0.01 },
+      "calc": [
+        { "no": "C1", "expr": "(1/2.01-1/2)/0.01", "sig_figs": 4, "unit": "无量纲", "note": "差商" },
+        { "no": "C2", "expr": "-1/2**2", "sig_figs": 2, "unit": "无量纲", "note": "法则给出的值" },
+        { "no": "C3", "expr": "-1/(2*(2+0.01))", "sig_figs": 5, "unit": "无量纲", "note": "化简式在 h=0.01 的值" }
+      ],
+      "sig_figs": 4,
+      "reading": "差商 −0.24876，法则 −0.25；化简式给出同样的数，说明负号与分母结构都对。"
+    }
+  },
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-09",
+    "title": "商法则：先拆成乘积，再通分",
+    "question": "f/g 的导数为什么是 (f'g−fg')/g²？减号是怎么来的？",
+    "given": ["f、g 在 x 处可导", "g(x)≠0", "倒数法则 (1/g)'=−g'/g²"],
+    "unknown": ["商法则的表达式", "减号的来源"],
+    "tex": "\\left(\\frac fg\\right)'=f'\\cdot\\frac1g+f\\cdot\\left(-\\frac{g'}{g^{2}}\\right)=\\frac{f'g-fg'}{g^{2}}",
+    "symbols": [
+      { "sym": "f/g", "read": "f 除以 g", "meaning": "待求导的商", "unit": "f 的单位除以 g 的单位" },
+      { "sym": "g^{2}", "read": "g 平方", "meaning": "通分后的公分母", "unit": "g 的单位的平方" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "\\frac fg=f\\cdot\\frac1g", "basis": "代数变形", "note": "把商写成乘积，这样就可以直接用乘积法则，不必另起一套定义。" },
+      { "no": "S2", "tex": "\\left(f\\cdot\\frac1g\\right)'=f'\\cdot\\frac1g+f\\cdot\\left(\\frac1g\\right)'", "basis": "题设条件（乘积法则）", "note": "两个因子分别求导，前一项 f' 乘 1/g，后一项 f 乘 (1/g)'。" },
+      { "no": "S3", "tex": "=f'\\cdot\\frac1g+f\\cdot\\left(-\\frac{g'}{g^{2}}\\right)", "basis": "题设条件（倒数法则）", "note": "把 (1/g)' 换成 −g'/g²，减号在这里进入式子。" },
+      { "no": "S4", "tex": "=\\frac{f'g-fg'}{g^{2}}", "basis": "代数变形（通分）", "note": "两项同乘以 g 通分：第一项变成 f'g/g²，第二项是 −fg'/g²，合并成一个分式。" }
+    ],
+    "result": "\\left(\\frac fg\\right)'=\\frac{f'g-fg'}{g^{2}}",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "分子两项都是 f'g 的量纲，可以相减；除以 g² 后与 f/g 的导数同量纲。"
+    },
+    "reading": "减号不是口诀里硬加的，它来自「分母变大、商变小」这件事。记成「分母乘分子导，减去分子乘分母导」时，减号对应的是后一项。",
+    "pitfalls": [
+      { "wrong": "把商法则写成 (f'g+fg')/g²。", "why": "取 f=1、g=x 检验：正确结果是 (0·x−1·1)/x²=−1/x²，写成加号会得到 +1/x²，符号整体反了。" },
+      { "wrong": "分母只平方 g，忘记分子也要通分。", "why": "两项分母分别是 g 与 g²，必须同乘 g 才能合并；只平方分母会改变比值。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是商的求导法则，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 f(x)=x²、g(x)=x+1，在 x=1 处核对商法则",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 1, "h": 0.001 },
+      "calc": [
+        { "no": "C1", "expr": "(2*2-1*1)/2**2", "sig_figs": 2, "unit": "无量纲", "note": "法则给出的值" },
+        { "no": "C2", "expr": "(1.001**2/2.001-1**2/2)/0.001", "sig_figs": 4, "unit": "无量纲", "note": "差商核对" },
+        { "no": "C3", "expr": "1**2/2", "sig_figs": 2, "unit": "无量纲", "note": "x=1 处商的值" }
+      ],
+      "sig_figs": 4,
+      "reading": "法则给 0.75，差商给约 0.7501；商的值是 0.5，导数描述的是它随 x 变化的快慢。"
+    }
+  },
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-10",
+    "title": "商与链式合练：x/√(x²+1) 的导数",
+    "question": "分母带着根号又套着平方，怎样把商法则与链式法则接起来算它的导数？",
+    "given": ["h(x)=x/√(x²+1)", "分母写成 (x²+1)^{1/2}", "商法则与链式法则都可用"],
+    "unknown": ["h'(x) 的表达式", "x=1 处的导数值"],
+    "tex": "h'(x)=\\frac{1\\cdot\\sqrt{x^{2}+1}-x\\cdot\\dfrac{x}{\\sqrt{x^{2}+1}}}{x^{2}+1}=\\frac{(x^{2}+1)-x^{2}}{(x^{2}+1)^{3/2}}=\\frac{1}{(x^{2}+1)^{3/2}}",
+    "symbols": [
+      { "sym": "h", "read": "艾尺函数", "meaning": "待求导的商", "unit": "无量纲纯数" },
+      { "sym": "(x^{2}+1)^{3/2}", "read": "x 平方加一的二分之三次方", "meaning": "化简后的分母", "unit": "无量纲纯数" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "h'(x)=\\frac{(x)'\\sqrt{x^{2}+1}-x\\left(\\sqrt{x^{2}+1}\\right)'}{\\left(\\sqrt{x^{2}+1}\\right)^{2}}", "basis": "题设条件（商法则）", "note": "分子求导得 1，分母求导暂时留成待算的形式；分母的平方去掉根号，得 x²+1。" },
+      { "no": "S2", "tex": "\\left(\\sqrt{x^{2}+1}\\right)'=\\frac{x}{\\sqrt{x^{2}+1}}", "basis": "题设条件（链式法则）", "note": "外层是二分之一次幂，导数为 ½(x²+1)^{−1/2}；内层 x²+1 的导数是 2x；两者相乘，2 与 ½ 抵消，剩 x/√(x²+1)。" },
+      { "no": "S3", "tex": "h'(x)=\\frac{\\sqrt{x^{2}+1}-\\dfrac{x^{2}}{\\sqrt{x^{2}+1}}}{x^{2}+1}", "basis": "代数变形", "note": "把 S2 的结果代进 S1 的分子，第二项变成 x 乘 x/√(x²+1)，即 x²/√(x²+1)。" },
+      { "no": "S4", "tex": "=\\frac{(x^{2}+1)-x^{2}}{(x^{2}+1)^{3/2}}", "basis": "代数变形（通分）", "note": "分子第一项乘 √(x²+1)/√(x²+1) 化成同分母，合并后分子是 (x²+1)−x²=1；分母再乘 √(x²+1)，指数变成 3/2。" },
+      { "no": "S5", "tex": "h'(1)=\\frac{1}{2^{3/2}}\\approx0.353553", "basis": "数值代入", "note": "x=1 时分母是 2^{3/2}=2√2≈2.828427，导数为 0.353553；用差商核对，h(1.001) 与 h(1) 之差除以 0.001 给出 0.353。" }
+    ],
+    "result": "h'(x)=\\frac{1}{(x^{2}+1)^{3/2}},\\qquad h'(1)=\\frac{1}{2\\sqrt2}",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "x 无量纲，h=x/√(x²+1) 无量纲，导数也无量纲。"
+    },
+    "reading": "这道题的关键不是套公式，而是先认出分母是复合函数。分母求导那次链式一漏，分子就会少一项，化简也做不下去。",
+    "pitfalls": [
+      { "wrong": "把 √(x²+1) 的导数写成 1/(2√(x²+1))，漏掉内层的 2x。", "why": "链式法则要求外导乘内导；漏掉内层导数会让第二项整体缩小，最终化简不出 1。" },
+      { "wrong": "通分时把分母写成 (x²+1)²。", "why": "分子通分只乘了一个 √(x²+1)，分母的指数应增加 1/2 而不是再平方一次。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是商法则与链式法则合用的示例，不是竞赛原题。" },
+    "example": {
+      "scenario": "在 x=1 处用 h=0.001 的差商核对 h'(1)",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 1, "h": 0.001 },
+      "calc": [
+        { "no": "C1", "expr": "1/Math.sqrt(2)", "sig_figs": 6, "unit": "无量纲", "note": "h(1) 的值" },
+        { "no": "C2", "expr": "1.001/Math.sqrt(1.001**2+1)", "sig_figs": 6, "unit": "无量纲", "note": "h(1.001) 的值" },
+        { "no": "C3", "expr": "(1.001/Math.sqrt(1.001**2+1)-1/Math.sqrt(2))/0.001", "sig_figs": 4, "unit": "无量纲", "note": "差商" },
+        { "no": "C4", "expr": "1/2**1.5", "sig_figs": 6, "unit": "无量纲", "note": "法则给出的导数值" }
+      ],
+      "sig_figs": 6,
+      "reading": "差商 0.353，法则 0.353553；两者在四位有效数字上一致，说明链式那一乘没有漏。"
+    }
+  },
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-11",
+    "title": "链式法则：两级放大串起来",
+    "question": "复合函数 y=f(u)、u=g(x) 的导数，为什么是两级导数的乘积？",
+    "given": ["y=f(u)，u=g(x)", "f 在 u 处可导，g 在 x 处可导", "x 动一点，先经 g 再到 f"],
+    "unknown": ["dy/dx 与 dy/du、du/dx 的关系", "这个乘积的直观含义"],
+    "tex": "\\frac{\\mathrm dy}{\\mathrm dx}=f'(g(x))\\,g'(x),\\qquad\\text{即}\\qquad \\frac{\\mathrm dy}{\\mathrm dx}=\\frac{\\mathrm dy}{\\mathrm du}\\cdot\\frac{\\mathrm du}{\\mathrm dx}",
+    "symbols": [
+      { "sym": "u", "read": "优", "meaning": "中间变量，等于 g(x)", "unit": "g 的单位" },
+      { "sym": "f'(g(x))", "read": "f 撇在 g(x) 处", "meaning": "外层对中间变量的导数", "unit": "y 的单位除以 u 的单位" },
+      { "sym": "g'(x)", "read": "g 撇 x", "meaning": "内层对 x 的导数", "unit": "u 的单位除以 x 的单位" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "y=f(u),\\quad u=g(x)", "basis": "定义（复合函数）", "note": "把复合拆成两步：x 先决定 u，u 再决定 y。每一步都是一个普通函数。" },
+      { "no": "S2", "tex": "\\Delta u\\approx g'(x)\\Delta x,\\qquad \\Delta y\\approx f'(u)\\Delta u", "basis": "题设条件（导数作为线性放大倍数）", "note": "x 的小变化被 g 放大 g' 倍变成 u 的变化，u 的变化又被 f 放大 f' 倍变成 y 的变化。两级串联。" },
+      { "no": "S3", "tex": "\\Delta y\\approx f'(u)\\,g'(x)\\,\\Delta x", "basis": "代数变形", "note": "把第一式代入第二式，中间量 Δu 被消去，总放大倍数就是两个倍数之积。" },
+      { "no": "S4", "tex": "\\frac{\\mathrm dy}{\\mathrm dx}=f'(g(x))\\,g'(x)", "basis": "定义（导数是放大倍数的极限）", "note": "让 Δx 趋向 0，近似变成精确的极限关系，得到链式法则。写成 dy/dx=dy/du·du/dx 只是记法。" },
+      { "no": "S5", "tex": "\\sin(x^{2}):\\ 2x\\cos(x^{2})", "basis": "数值代入", "note": "外导 cos(x²)，内导 2x，乘起来就是 2xcos(x²)；x=0 处为 0，与 sin(x²) 在原点附近像 x² 一致。" }
+    ],
+    "result": "\\frac{\\mathrm dy}{\\mathrm dx}=f'(g(x))\\,g'(x)",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "外层导数是 y 的单位比 u 的单位，内层是 u 的单位比 x 的单位，相乘时中间单位约掉，剩 y 比 x，与左边一致。"
+    },
+    "reading": "链式法则不是把 dy/dx 当分数约掉，而是把两次线性放大接起来。分数记法只是恰好长得像约分，真正的依据是线性近似。",
+    "pitfalls": [
+      { "wrong": "对 sin(x²) 求导写成 cos(x²)。", "why": "漏掉内层导数 2x；在 x=0 处真导数为 0，而 cos0=1，立刻能验出错误。" },
+      { "wrong": "把 sin²x 的导数写成 2sin x。", "why": "外层是平方、内层是 sin x，还要乘内导 cos x，结果是 2sin x cos x，即 sin2x。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是链式法则，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 u=x²+1、y=√u，在 x=1 处把两级放大倍数相乘",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 1 },
+      "calc": [
+        { "no": "C1", "expr": "2*1", "sig_figs": 2, "unit": "无量纲", "note": "内层放大倍数 du/dx" },
+        { "no": "C2", "expr": "1/(2*Math.sqrt(2))", "sig_figs": 5, "unit": "无量纲", "note": "外层放大倍数 dy/du" },
+        { "no": "C3", "expr": "2*1*(1/(2*Math.sqrt(2)))", "sig_figs": 5, "unit": "无量纲", "note": "两级相乘" },
+        { "no": "C4", "expr": "(Math.sqrt(1.01**2+1)-Math.sqrt(2))/0.01", "sig_figs": 4, "unit": "无量纲", "note": "差商核对" }
+      ],
+      "sig_figs": 5,
+      "reading": "两级倍数是 2 与 0.353553，乘积 0.707107；差商给 0.7088，相差约 0.0017，正是 h 的一阶截断。"
+    }
+  },
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-12",
+    "title": "线性近似与余项：链式法则的严格底子",
+    "question": "把可导写成「线性主部加余项」，为什么即使 Δu=0 也不会出现除以零？",
+    "given": ["f 在 u 处可导", "Δu 可正可负也可以为零", "余项 r 由等式定义"],
+    "unknown": ["可导的线性近似写法", "余项满足什么极限关系"],
+    "tex": "f(u+\\Delta u)-f(u)=f'(u)\\Delta u+r(\\Delta u),\\qquad \\frac{r(\\Delta u)}{\\Delta u}\\to0",
+    "symbols": [
+      { "sym": "\\Delta u", "read": "德尔塔 u", "meaning": "中间变量的增量，可为零", "unit": "与 u 相同" },
+      { "sym": "r(\\Delta u)", "read": "r 德尔塔 u", "meaning": "线性近似之后的余项", "unit": "与 f 相同" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "f(u+\\Delta u)-f(u)=f'(u)\\Delta u+r(\\Delta u)", "basis": "定义（把余项定义为差）", "note": "先写下线性主部 f'(u)Δu，再把剩下的部分全部装进 r。这一步只是给余项下定义，对任何 Δu 都成立。" },
+      { "no": "S2", "tex": "r(\\Delta u)=f(u+\\Delta u)-f(u)-f'(u)\\Delta u", "basis": "代数变形", "note": "把 S1 移项解出 r。Δu=0 时右端为 0，于是 r(0)=0，余项在零点的值被钉住。" },
+      { "no": "S3", "tex": "\\frac{r(\\Delta u)}{\\Delta u}=\\frac{f(u+\\Delta u)-f(u)}{\\Delta u}-f'(u)\\to0", "basis": "题设条件（可导）", "note": "Δu≠0 时除以 Δu，右端是差商减导数，可导保证它趋向 0。这就是余项比 Δu 高阶的含义。" },
+      { "no": "S4", "tex": "\\Delta u=0:\\ r(0)=0,\\ \\text{等式仍成立}", "basis": "定义（余项在零点的取值）", "note": "链式证明里要用到「Δy=f'(u)Δu+r」，若照搬分数写法，Δu=0 时分母为零；用线性近似写法，Δu=0 时两边都是 0，没有除法。" },
+      { "no": "S5", "tex": "\\Delta y=f'(u)\\Delta u+r_1,\\quad \\Delta u=g'(x)\\Delta x+r_2", "basis": "代数变形", "note": "对外层与内层各写一次线性近似，代进去再除以 Δx，让 Δx 趋向 0，r₁、r₂ 都贡献零，结论仍是两个导数相乘。" }
+    ],
+    "result": "f(u+\\Delta u)-f(u)=f'(u)\\Delta u+r(\\Delta u),\\qquad \\frac{r}{\\Delta u}\\to0",
+    "dimension": {
+      "check": "[\\mathrm{m}]=\\mathrm{m}",
+      "expr": "m == m",
+      "note": "以 f 是位移、u 是时间为例：f'Δu 是 m/s 乘 s 得米，余项与左边同为米。"
+    },
+    "reading": "这条写法的好处是耐用：它把「导数」从差商极限翻译成一个等式，从而绕开了 Δu 可能为零的尴尬。",
+    "pitfalls": [
+      { "wrong": "用 Δy/Δu=f'(u) 直接代入，再用 Δu 约分。", "why": "Δu 完全可能在某些点等于零，那时比值没有定义；线性近似写法在 Δu=0 时仍然成立。" },
+      { "wrong": "认为余项 r 恒等于零。", "why": "只有一次函数才没有余项；一般函数 r 不为零，只是它比 Δu 更快地趋向零。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是可导的线性近似刻画，不是竞赛原题。" },
+    "example": {
+      "scenario": "取 f(u)=√u、u=4、Δu=0.01，比较线性主部与真值",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只做一次线性近似。",
+      "inputs": { "u": 4, "du": 0.01 },
+      "calc": [
+        { "no": "C1", "expr": "2+0.25*0.01", "sig_figs": 5, "unit": "无量纲", "note": "线性近似值" },
+        { "no": "C2", "expr": "Math.sqrt(4.01)", "sig_figs": 6, "unit": "无量纲", "note": "真值" },
+        { "no": "C3", "expr": "Math.sqrt(4.01)-2-0.25*0.01", "sig_figs": 2, "unit": "无量纲", "note": "余项 r" },
+        { "no": "C4", "expr": "(Math.sqrt(4.01)-2-0.25*0.01)/0.01", "sig_figs": 2, "unit": "无量纲", "note": "余项与 Δu 的比" }
+      ],
+      "sig_figs": 6,
+      "reading": "线性近似 2.0025，真值 2.0024984，余项约 −1.6×10⁻⁶；除以 Δu 后约 −1.6×10⁻⁴，确实趋向 0。"
+    }
+  },
+  {
+    "lesson": "L1-04",
+    "eq_id": "eq-2-1-4-13",
+    "title": "合起来用：x²sin x 的导数",
+    "question": "乘积法则套在 x² 与 sin x 上，得到什么？数值核对能不能对得上？",
+    "given": ["F(x)=x²sin x", "x² 的导数是 2x", "sin x 的导数是 cos x"],
+    "unknown": ["F'(x) 的表达式", "x=1 处的导数值"],
+    "tex": "F'(x)=2x\\sin x+x^{2}\\cos x",
+    "symbols": [
+      { "sym": "F", "read": "大写艾夫", "meaning": "x²sin x 这个乘积函数", "unit": "无量纲纯数" },
+      { "sym": "2x\\sin x", "read": "二 x 正弦 x", "meaning": "x² 变化贡献的那一项", "unit": "无量纲纯数" },
+      { "sym": "x^{2}\\cos x", "read": "x 平方余弦 x", "meaning": "sin x 变化贡献的那一项", "unit": "无量纲纯数" }
+    ],
+    "steps": [
+      { "no": "S1", "tex": "F'(x)=\\big(x^{2}\\big)'\\sin x+x^{2}\\big(\\sin x\\big)'", "basis": "题设条件（乘积法则）", "note": "两个因子分别是 x² 与 sin x，各求一次导，另一个因子保持不动。" },
+      { "no": "S2", "tex": "\\big(x^{2}\\big)'=2x,\\qquad \\big(\\sin x\\big)'=\\cos x", "basis": "定义（基本导数）", "note": "幂函数与正弦的导数都在基本表里，直接代入；前者来自差商 2x+h，后者来自和差化积。" },
+      { "no": "S3", "tex": "F'(x)=2x\\sin x+x^{2}\\cos x", "basis": "代数变形", "note": "把两个导数代进 S1，两项相加。两项的量纲相同，都是 x²sin x 除以 x 的量纲。" },
+      { "no": "S4", "tex": "F'(1)=2\\sin1+\\cos1\\approx2.22324", "basis": "数值代入", "note": "x=1 时，2sin1≈1.68294，cos1≈0.54030，相加得约 2.22324；用 h=10⁻⁴ 的差商核对，四位有效数字一致。" }
+    ],
+    "result": "F'(x)=2x\\sin x+x^{2}\\cos x",
+    "dimension": {
+      "check": "1=1",
+      "expr": "1 == 1",
+      "note": "x 是纯数，sin x、cos x 都是纯数，两项同量纲。"
+    },
+    "reading": "这道题没有新法则，只是把乘积法则用了一次。值得留意的是核对：法则给的是捷径，差商给的是原路，两条路能对上才说明捷径没走错。",
+    "pitfalls": [
+      { "wrong": "写成 F'(x)=2x·cos x。", "why": "那是把两个导数直接相乘，等于 f'g'；正确结果是两项之和。" },
+      { "wrong": "第二项写成 x²·sin x。", "why": "sin x 的导数是 cos x，不是 sin x；求导后三角函数要换一个。" }
+    ],
+    "source": { "type": "self", "ref": "自编", "note": "本式是乘积法则的综合练习，不是竞赛原题。" },
+    "example": {
+      "scenario": "在 x=1 处用 h=10⁻⁴ 的差商核对 F'(1)",
+      "source_type": "self",
+      "source_ref": "自编",
+      "time_anchor": null,
+      "time_note": "本算例不含时间变量，只随自变量 x 变化。",
+      "inputs": { "x": 1, "h": 0.0001 },
+      "calc": [
+        { "no": "C1", "expr": "2*Math.sin(1)+Math.cos(1)", "sig_figs": 5, "unit": "无量纲", "note": "法则给出的值" },
+        { "no": "C2", "expr": "((1+1e-4)**2*Math.sin(1+1e-4)-Math.sin(1))/1e-4", "sig_figs": 5, "unit": "无量纲", "note": "差商核对" },
+        { "no": "C3", "expr": "1**2*Math.sin(1)", "sig_figs": 5, "unit": "无量纲", "note": "F(1) 的值" }
+      ],
+      "sig_figs": 5,
+      "reading": "法则 2.2232，差商 2.2232，四位一致；F(1)=0.8415，导数是它变化的快慢。"
+    }
+  }
+]
