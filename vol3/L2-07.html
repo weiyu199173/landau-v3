@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2-07 最小作用量原理：路径的驻值 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 3 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L2-01.html">01</a><a href="L2-02.html">02</a><a href="L2-03.html">03</a>
+    <a href="L2-04.html">04</a><a href="L2-05.html">05</a><a href="L2-06.html">06</a>
+    <a href="index.html">目录</a>
+    <a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 2 章 · L2-07</span></div>
+  <h1>最小作用量原理：路径的驻值</h1>
+  <p class="standfirst">把一只谐振子按在平衡点，从 0 到 4 秒一动不动。它的作用量是 0。另一条同样满足端点、幅度 0.10 米的正弦路径，作用量是 \(-0.003831\ \mathrm{J\cdot s}\)。真实路径反而更大。名字里的“最小”，从一开始就不是字面意思。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L2-06 一阶变分、L1-26 简谐振动</span>
+    <span>这一节解决：驻值 · 第二变分 · 长周期反例 · 鞍点</span>
+  </div>
+</header>
+
+<p class="lede">L2-06 算出了 \(\delta S\)。现在把它变成原理：真实路径让作用量取驻值。中文习惯叫“最小作用量原理”，这个“最小”害过很多人，它让人以为真实路径是“最短”的，甚至以为作用量总是正的、越小越好。先把话说准，再去看反例。</p>
+
+<h2 id="s-L2-07-01">原理说的是驻值</h2>
+
+<p>在所有满足 \(q(t_1)=q_1\)、\(q(t_2)=q_2\) 的分段光滑路径中，真实路径使</p>
+
+<div class="eq" id="eq-3-2-7-01">
+  \[ \delta S=0,\qquad S[q]=\int_{t_1}^{t_2}L(q,\dot q,t)\,\mathrm dt. \]
+</div>
+
+<p>这不是“\(S\) 取最小值”的陈述，而是“\(S\) 的梯度为零”的陈述。普通函数里，导数为零的点可以是谷底、山顶或鞍点；路径空间里，三种都可能。</p>
+
+<p>物理上为什么够用？运动方程只依赖一阶变分为零。二阶行为影响的是“路径附近稳不稳”，不影响路径本身。给定初值，真实路径由 \(\delta S=0\) 定出来，它是不是谷底，方程不关心。</p>
+
+<h2 id="s-L2-07-02">自由粒子确实走最短</h2>
+
+<p>自由粒子 \(L=\frac12m\dot q^2\)，作用量是</p>
+
+<div class="eq" id="eq-3-2-7-02">
+  \[ S=\frac12m\int_{t_1}^{t_2}\dot q^2\,\mathrm dt. \]
+</div>
+
+<p>固定端点与总时间 \(T=t_2-t_1\)，用 Cauchy–Schwarz 不等式。把 \(\dot q\) 看成两个函数的乘积 \(\dot q\cdot1\)：</p>
+
+<div class="eq" id="eq-3-2-7-03">
+  \[ \left(\int_0^T\dot q\,\mathrm dt\right)^2\le\left(\int_0^T1^2\,\mathrm dt\right)\left(\int_0^T\dot q^2\,\mathrm dt\right)=T\int_0^T\dot q^2\,\mathrm dt. \]
+</div>
+
+<p>左边是 \(\left(q(T)-q(0)\right)^2=L^2\)，其中 \(L\) 是两端点的距离。于是</p>
+
+<div class="eq" id="eq-3-2-7-04">
+  \[ \int_0^T\dot q^2\,\mathrm dt\ge\frac{L^2}{T},\qquad S\ge\frac{mL^2}{2T}. \]
+</div>
+
+<p>等号成立的条件是两个函数成比例，即 \(\dot q\) 为常数。速度恒定的路径就是直线 \(q=Lt/T\)。自由粒子的真实路径确实是作用量的全局最小路径，这也是“最小作用量”这个名字的历史来源：最早处理的是自由粒子与光学。</p>
+
+<p>拿 \(m=1.0\ \mathrm{kg}\)、\(L=1.0\ \mathrm{m}\)、\(T=1.0\ \mathrm{s}\) 核一下：\(S_{\min}=1.0\times1.0^2/(2\times1.0)=0.5\ \mathrm{J\cdot s}\)。直线速度 \(1.0\ \mathrm{m/s}\)，动能 \(\frac12\times1.0\times1.0^2=0.5\ \mathrm{J}\)，积分 1 秒，正好 0.5 J·s。</p>
+
+<div class="wrong">
+  <span class="tag">把作用量当成路径长度</span>
+  <p>“光走最短路径，所以粒子也走最短路径。”前半句是光学，后半句套错了对象。长度泛函的被积函数是 \(\sqrt{1+y'^2}\)，恒为正；作用量的被积函数是 \(T-V\)，可正可负。</p>
+  <p>单位也不一样：长度是 m，作用量是 \(\mathrm{J\cdot s}\)，与角动量同量纲。看到“J·s”，就不该再拿尺子去量。</p>
+</div>
+
+<h2 id="s-L2-07-03">谐振子：给真实路径找个邻居</h2>
+
+<p>取 \(m=1\)、\(\omega=1\)，即</p>
+
+<div class="eq" id="eq-3-2-7-05">
+  \[ L=\frac12\dot q^2-\frac12q^2. \]
+</div>
+
+<p>端点取 \(q(0)=q(T)=0\)。真实路径是 \(q=0\)：一直停在平衡点，速度为零，势能为零，作用量</p>
+
+<div class="eq" id="eq-3-2-7-06">
+  \[ S_{\text{cl}}=0. \]
+</div>
+
+<p>现在找一条邻近路径。取</p>
+
+<div class="eq" id="eq-3-2-7-07">
+  \[ q=A\sin\frac{\pi t}{T}, \]
+</div>
+
+<p>它在两端都为零，满足同样的端点条件。求导：</p>
+
+<div class="eq" id="eq-3-2-7-08">
+  \[ \dot q=A\frac{\pi}{T}\cos\frac{\pi t}{T}. \]
+</div>
+
+<p>两个积分要用到：</p>
+
+<div class="eq" id="eq-3-2-7-09">
+  \[ \int_0^T\cos^2\frac{\pi t}{T}\,\mathrm dt=\int_0^T\sin^2\frac{\pi t}{T}\,\mathrm dt=\frac T2. \]
+</div>
+
+<p>代进作用量：</p>
+
+<div class="eq" id="eq-3-2-7-10">
+  \[ S_{\text{trial}}=\int_0^T\left[\frac12A^2\left(\frac{\pi}{T}\right)^2\cos^2\frac{\pi t}{T}
+  -\frac12\omega^2A^2\sin^2\frac{\pi t}{T}\right]\mathrm dt. \]
+</div>
+
+<p>两个三角函数各积出 \(T/2\)：</p>
+
+<div class="eq" id="eq-3-2-7-11">
+  \[ S_{\text{trial}}=\frac12A^2\left(\frac{\pi}{T}\right)^2\frac T2-\frac12\omega^2A^2\frac T2
+  =\frac{A^2}{4}\left(\frac{\pi^2}{T}-\omega^2T\right). \]
+</div>
+
+<p>方括号的符号决定一切。当 \(T&gt;\pi/\omega\) 时，\(\pi^2/T&lt;\omega^2T\)，方括号为负，\(S_{\text{trial}}&lt;0=S_{\text{cl}}\)。真实路径 \(q=0\) 的作用量比这条邻近路径大。沿 \(\sin(\pi t/T)\) 这个方向，它是极大值。</p>
+
+<p>当 \(T&lt;\pi/\omega\) 时，方括号为正，真实路径是极小。\(T=\pi/\omega\) 时方括号为零，二阶变分消失，判据退化。</p>
+
+<p>为什么长时间会翻转？动能项 \(\sim A^2/T\) 随 \(T\) 增大而减小；势能项 \(\sim -A^2\omega^2T\) 随 \(T\) 增大而变得更负。区间一长，路径在势能谷底附近“待得久”，负的势能积分压过正的动能积分。</p>
+
+<figure class="lab" id="fig-actionT">
+  <div class="lab-head"><span class="fig-no">图 2-04</span><h3>同一个驻点，作用量随区间长度变号</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="谐振子试路径作用量随总时间变化并在 pi 处变号"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-Ta">总时间 \(T\) <output id="o-Ta">2.0</output> s</label><input id="s-Ta" type="range" min="1.2" max="6.5" step="0.05" value="2" data-dp="2"></div>
+    <div class="readout" id="actionT-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>取 \(A=0.10\ \mathrm{m}\)、\(\omega=1.0\ \mathrm{rad/s}\)。青线是 \(S_{\text{trial}}(T)\)，金虚线是零作用量，赭金竖线标出 \(T=\pi\)。把 \(T\) 从 2.0 拖到 4.0：读数从 \(+0.007337\) 变成 \(-0.003831\ \mathrm{J\cdot s}\)，点越过零线，真实路径从“极小”翻成“极大”。\(T=2.0\) 与 \(T=4.0\) 正是算例 3.7 的两个端点。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-07-04">算例 3.7：两个周期，两个符号</h2>
+
+<p>取 \(m=1.0\ \mathrm{kg}\)、\(\omega=1.0\ \mathrm{rad/s}\)、\(A=0.10\ \mathrm{m}\)，端点 \(q(0)=q(T)=0\)。比较真实路径 \(q=0\) 与试路径 \(q=A\sin(\pi t/T)\)。</p>
+
+<p><b>\(T=2.0\ \mathrm{s}\)：</b></p>
+
+<div class="eq" id="eq-3-2-7-12">
+  \[ \frac{\pi^2}{T}=\frac{9.8696}{2.0}=4.9348,\qquad \omega^2T=1.0^2\times2.0=2.0. \]
+</div>
+
+<div class="eq" id="eq-3-2-7-13">
+  \[ \frac{A^2}{4}=\frac{0.0100}{4}=0.0025,\qquad S_{\text{trial}}=0.0025\times(4.9348-2.0)=0.007337\ \mathrm{J\cdot s}. \]
+</div>
+
+<p>大于 \(S_{\text{cl}}=0\)，真实路径在这个方向上是极小。</p>
+
+<p><b>\(T=4.0\ \mathrm{s}\)：</b></p>
+
+<div class="eq" id="eq-3-2-7-14">
+  \[ \frac{\pi^2}{T}=\frac{9.8696}{4.0}=2.4674,\qquad \omega^2T=4.0. \]
+</div>
+
+<div class="eq" id="eq-3-2-7-15">
+  \[ S_{\text{trial}}=0.0025\times(2.4674-4.0)=-0.003831\ \mathrm{J\cdot s}. \]
+</div>
+
+<p>小于零，真实路径在这个方向上是极大。</p>
+
+<p><b>临界点：</b>\(T=\pi/\omega=3.1416\ \mathrm{s}\)，方括号为零，二阶变分为零。此时 \(q=A\sin(\omega t)\) 既满足两端为零，又满足运动方程 \(\ddot q=-\omega^2q\)，边值问题的解不唯一。这就是共轭点：真实路径不再是一个孤立的点，也就无从按“极小/极大”分类。</p>
+
+<p>量纲核对：\(A^2/T\) 的单位是 \(\mathrm{m^2/s}\)，乘质量得 \(\mathrm{kg\cdot m^2/s}=\mathrm{J\cdot s}\)；\(A^2\omega^2T\) 是 \(\mathrm{m^2/s^2\cdot s}=\mathrm{m^2/s}\)，乘质量同样得 \(\mathrm{J\cdot s}\)。两项同量纲，可以相减。</p>
+
+<h2 id="s-L2-07-05">第二变分：换一个方向，结论就变</h2>
+
+<p>把 \(S\) 在真实路径附近展开到二阶：</p>
+
+<div class="eq" id="eq-3-2-7-16">
+  \[ \delta^2S=\frac12\int_{t_1}^{t_2}\left[M_{ab}\,\delta\dot q^a\delta\dot q^b-V_{,ab}\,\delta q^a\delta q^b\right]\mathrm dt, \]
+</div>
+
+<p>其中 \(M_{ab}\) 是质量度规，\(V_{,ab}=\partial^2V/\partial q^a\partial q^b\)。动能项正定；势能曲率项可正可负。总符号取决于区间长度与势能曲率的竞争。</p>
+
+<p>一维谐振子只有一项：\(M=1\)、\(V''=\omega^2\)，</p>
+
+<div class="eq" id="eq-3-2-7-17">
+  \[ \delta^2S=\frac12\int_0^T\left[(\delta\dot q)^2-\omega^2(\delta q)^2\right]\mathrm dt. \]
+</div>
+
+<p>取 \(\delta q=A\sin(\pi t/T)\)，第一项给 \(\frac12A^2(\pi/T)^2(T/2)\)，第二项给 \(-\frac12\omega^2A^2(T/2)\)，合起来正是</p>
+
+<div class="eq" id="eq-3-2-7-18">
+  \[ \delta^2S=\frac{A^2}{4}\left(\frac{\pi^2}{T}-\omega^2T\right). \]
+</div>
+
+<p>真实路径的 \(S_{\text{cl}}=0\)，所以二阶项就是全部。图 2-05 把这个二次型画成 \(A\) 的抛物线：\(T&lt; \pi/\omega\) 时开口向上，\(A=0\) 是谷底；\(T&gt;\pi/\omega\) 时开口向下，\(A=0\) 是山顶。</p>
+
+<figure class="lab" id="fig-actionA">
+  <div class="lab-head"><span class="fig-no">图 2-05</span><h3>固定区间，作用量随试路径幅度怎么弯</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="谐振子作用量作为试路径幅度的二次函数，随总时间翻转开口"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-Tb">总时间 \(T\) <output id="o-Tb">2.0</output> s</label><input id="s-Tb" type="range" min="2" max="6" step="0.05" value="2" data-dp="2"></div>
+    <div class="ctrl"><label for="s-Ab">试路径幅度 \(A\) <output id="o-Ab">0.10</output> m</label><input id="s-Ab" type="range" min="0" max="0.12" step="0.005" value="0.10" data-dp="3"></div>
+    <div class="readout" id="actionA-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>横轴是试路径幅度 \(A\)，纵轴是 \(S_{\text{trial}}\)。把 \(T\) 从 2.0 推到 6.0：抛物线在 \(T=\pi\) 处翻面，原来开口向上的谷底变成开口向下的山顶。金点是当前 \(A\) 对应的作用量，读数的符号跟着翻。拖 \(A\) 到 0，无论 \(T\) 多大都回到真实路径，作用量 0。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-07-06">鞍点比极大更常见</h2>
+
+<p>沿 \(\sin(\pi t/T)\) 这一条方向，长周期时真实路径是极大。能不能因此说它是“极大值”？不能。路径空间是无穷维的，换一个方向，符号可能反过来。</p>
+
+<p>取第 \(n\) 阶正弦模 \(\delta q=A\sin(n\pi t/T)\)。同样的积分给出</p>
+
+<div class="eq" id="eq-3-2-7-19">
+  \[ \delta^2S_n=\frac{A^2}{4}\left(\frac{n^2\pi^2}{T}-\omega^2T\right). \]
+</div>
+
+<p>高频模的动能项被 \(n^2\) 放大。区间再长，只要 \(n\) 足够大，方括号总是正的。长周期谐振子的真实路径：沿第一阶模看是极大，沿高阶模看是极小。两个方向符号相反，这是鞍点，不是单纯的极大。</p>
+
+<figure class="lab" id="fig-modes">
+  <div class="lab-head"><span class="fig-no">图 2-06</span><h3>一条方向为负，另一条方向为正</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="三阶正弦变分方向上的二阶变分系数随总时间变化"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-Tc">总时间 \(T\) <output id="o-Tc">4.0</output> s</label><input id="s-Tc" type="range" min="2" max="6" step="0.05" value="4" data-dp="2"></div>
+    <div class="readout" id="modes-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>三根柱子分别是 \(n=1,2,3\) 三个方向的二阶变分系数 \(n^2\pi^2/T-\omega^2T\)；青色为正，朱红为负，金线是零。把 \(T\) 拖过 \(3.14\)：\(n=1\) 那根最先翻到零线以下，而 \(n=2,3\) 仍是正的。一正一负同时存在，驻点是鞍点。\(T=2.0\) 时三根全为正，才是真正的极小。</p></figcaption>
+</figure>
+
+<p>临界点 \(T=\pi/\omega\) 还要多说一句。那里二阶变分为零，但三阶、四阶变分也全为零：\(L\) 是二次型，展开到任何阶都只有二次项。判据不是“高阶看不出来”，而是解不唯一。\(\omega T=\pi\) 时，\(q=A\sin(\omega t)\) 与 \(q=0\) 都满足端点与方程，边值问题失去唯一性。这个现象叫共轭点，第 5 卷的变分法还会遇到。</p>
+
+<div class="wrong">
+  <span class="tag">δS=0 就宣布最小</span>
+  <p>一阶变分为零只说明“斜率”为零。到底是谷底、山顶还是鞍点，要看第二变分。长周期谐振子就是反例：\(\delta S=0\) 成立，真实路径却沿第一阶模是极大。</p>
+  <p>另一种误判是在 \(T=\pi/\omega\) 处看到二阶变分为零，就说“二阶为零，所以是极小”。二阶为零是判据退化，不是结论；这里的真实问题是零模导致解不唯一。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">看到 S_trial &lt; S_cl 就以为算错</span>
+  <p>真实路径的作用量不是最小的，邻近路径比它更小，这正是“驻值非极小”的证据。把 \(S_{\text{trial}}&lt;S_{\text{cl}}\) 当成符号错误改掉，等于把要证明的现象删了。</p>
+  <p>核对方法不是“看谁小”，而是“看是否满足端点、是否只差一阶小量”。两条路径都过端点，\(S\) 的差是 \(A^2\) 阶，算对了才会出现负号。</p>
+</div>
+
+<h2 id="s-L2-07-07">名字里的“最小”为什么还留着</h2>
+
+<p>三个原因。一是历史：最早处理的自由粒子与光学，确实是最小，名字沿用下来。二是常见情形：短时间、低速、势能曲率不大时，二阶变分为正，真实路径是局部极小，日常经验多半落在这个范围。三是物理内容只要求驻值，名字不影响方程。</p>
+
+<p>准确的说法是“驻值作用量原理”。本卷此后用“驻值”，只在引用历史名称时写“最小作用量原理”。</p>
+
+<p>还有一个问题没解决：\(\delta S=0\) 与欧拉–拉格朗日方程到底等价不等价？下一节从 \(\delta S=0\) 直接推出方程，把第 2 章的第一条主线接上。</p>
+
+<h2 id="s-L2-07-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>自由粒子从 \(q(0)=0\) 到 \(q(T)=L\)，用 Cauchy–Schwarz 证明直线路径使作用量最小，并求最小值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(S=\frac12m\int_0^T\dot q^2\,\mathrm dt\)。由 \(\int_0^T\dot q^2\,\mathrm dt\ge\left(\int_0^T\dot q\,\mathrm dt\right)^2/T=L^2/T\)，得 \(S\ge mL^2/(2T)\)。</p>
+    <p>等号当 \(\dot q\) 为常数，即 \(q=Lt/T\)。最小值 \(S_{\min}=mL^2/(2T)\)。</p>
+    <p>核对：\(m=1\ \mathrm{kg}\)、\(L=1\ \mathrm{m}\)、\(T=1\ \mathrm{s}\) 时 \(S_{\min}=0.5\ \mathrm{J\cdot s}\)；直线速度 \(1\ \mathrm{m/s}\)，动能 \(0.5\ \mathrm{J}\)，积分 1 s 得 0.5 J·s，一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>谐振子 \(L=\frac12\dot q^2-\frac12\omega^2q^2\)，端点 \(q(0)=q(T)=0\)。取试路径 \(q=A\sin(2\pi t/T)\)，求 \(S_{\text{trial}}\)，并判断它比真实路径大还是小。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\dot q=A(2\pi/T)\cos(2\pi t/T)\)；\(\int\cos^2=\int\sin^2=T/2\)。故</p>
+    <p>\(S_{\text{trial}}=\frac12A^2\left(\frac{2\pi}{T}\right)^2\frac T2-\frac12\omega^2A^2\frac T2=\frac{A^2}{4}\left(\frac{4\pi^2}{T}-\omega^2T\right)\)。</p>
+    <p>与第一阶模相比，动能系数大了 4 倍。只要 \(4\pi^2/T&gt;\omega^2T\)，即 \(T&lt;2\pi/\omega\)，它就是正的；更长的 \(T\) 仍可转负。取 \(A=0.10\ \mathrm{m}\)、\(\omega=1.0\ \mathrm{rad/s}\)、\(T=4.0\ \mathrm{s}\)，方括号是 \(9.8696-4.0=5.8696\)，\(S=0.0025\times5.8696=0.01467\ \mathrm{J\cdot s}&gt;0\)；换成 \(T=10.0\ \mathrm{s}\)，方括号是 \(3.9478-10.0=-6.0522\)，\(S=-0.01513\ \mathrm{J\cdot s}&lt;0\)。</p>
+    <p>要点：极值类型依赖试路径的频率。真实路径是否极小，要看所有方向，不能只拿一条试路径下结论。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>若把“最小作用量”理解为“\(S\) 越小越好”，于是断言“真实路径会尽量走低势能区”。用长周期谐振子说明这句话为什么错。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>长周期谐振子的真实路径是 \(q=0\)，它确实待在势能最低点，但它的作用量 \(S=0\) 比 \(q=A\sin(\pi t/T)\) 的 \(S&lt;0\) 更大（\(T&gt;\pi/\omega\) 时）。</p>
+    <p>若真按“\(S\) 越小越好”选路径，就会选到 \(q=A\sin\) 那条，而它不是真实运动。真实运动只要求 \(\delta S=0\)，不要求全局最小。</p>
+    <p>结论：“走低势能区”是物理直觉，不是作用量原理的推论；把两者混为一谈，会选出错误路径。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L2-06.html"><span class="dir">上一课 · L2-06</span><span class="to">← 变分法：δ 与 d 的区别</span></a><a class="next" href="L2-08.html"><span class="dir">下一课 · L2-08</span><span class="to">从作用量原理推出欧拉–拉格朗日方程 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 3 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ var t = L.tokens(); t.redSoft = getComputedStyle(document.documentElement).getPropertyValue('--red-soft').trim(); return t; };
+
+  /* ---------- 图 2-04 作用量随总时间 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-actionT svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0=78, X1=688, Y0=54, Y1=312;
+    var TMIN=1.2, TMAX=6.5, SMIN=-0.016, SMAX=0.024;
+    var A=0.10, W=1.0;
+
+    function px(T){ return X0 + (T-TMIN)/(TMAX-TMIN)*(X1-X0); }
+    function py(S){ return Y1 - (S-SMIN)/(SMAX-SMIN)*(Y1-Y0); }
+    function Strial(T){ return A*A/4*(Math.PI*Math.PI/T - W*W*T); }
+
+    [1.2,2,3,4,5,6,6.5].forEach(function(T){
+      el('line', {x1:px(T), y1:Y0, x2:px(T), y2:Y1, class:'grid'}, gBase);
+      el('text', {x:px(T), y:Y1+18, 'text-anchor':'middle', 'font-size':'10', fill:tk().muted, text:num(T,1)}, gBase);
+    });
+    [-0.015,-0.01,-0.005,0,0.005,0.01,0.015,0.02].forEach(function(S){
+      el('line', {x1:X0, y1:py(S), x2:X1, y2:py(S), class:'grid'}, gBase);
+      el('text', {x:X0-8, y:py(S)+4, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:num(S,3)}, gBase);
+    });
+    el('line', {x1:X0, y1:Y1, x2:X1, y2:Y1, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y1, x2:X0, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:py(0), x2:X1, y2:py(0), stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'6 4'}, gBase);
+    el('line', {x1:px(Math.PI), y1:Y0, x2:px(Math.PI), y2:Y1, stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gBase);
+    el('text', {x:px(Math.PI)+6, y:Y0+14, 'font-size':'10', fill:tk().warm, text:'T = π'}, gBase);
+    el('text', {x:X1, y:Y0-14, 'text-anchor':'end', class:'lbl', text:'S_trial (J·s)'}, gBase);
+    el('text', {x:X1, y:Y1+34, 'text-anchor':'end', class:'lbl', text:'总时间 T (s)'}, gBase);
+
+    var d='', first=true;
+    for(var T=TMIN;T<=TMAX+1e-9;T+=0.02){
+      var s=Strial(T);
+      d += (first?'M':'L')+px(T).toFixed(2)+' '+py(Math.max(SMIN,Math.min(SMAX,s))).toFixed(2);
+      first=false;
+    }
+    el('path', {d:d, class:'curve'}, gBase);
+
+    function draw(){
+      var T=parseFloat(document.getElementById('s-Ta').value);
+      var s=Strial(T);
+      L.clear(gDyn);
+      el('line', {x1:px(T), y1:Y1, x2:px(T), y2:py(Math.max(SMIN,Math.min(SMAX,s))), stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'4 3'}, gDyn);
+      el('circle', {cx:px(T), cy:py(Math.max(SMIN,Math.min(SMAX,s))), r:5.5, fill:tk().warm}, gDyn);
+      el('text', {x:px(T)+8, y:py(Math.max(SMIN,Math.min(SMAX,s)))-10, 'font-size':'10.5', fill:tk().warm, text:num(s,6), 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+      var rd=document.getElementById('actionT-read');
+      var kind = s>1e-9 ? '极小' : (s<-1e-9 ? '极大' : '退化（零模）');
+      rd.innerHTML='T = '+num(T,2)+' s　S_trial = '+num(s,6)+' J·s　S_cl = 0　沿此方向：'+kind;
+    }
+    L.bind('s-Ta', draw);
+    draw();
+  })();
+
+  /* ---------- 图 2-05 作用量随试路径幅度 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-actionA svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0=78, X1=668, Y0=52, Y1=300;
+    var AMAX=0.12, SMIN=-0.018, SMAX=0.012;
+    var W=1.0;
+
+    function px(A){ return X0 + A/AMAX*(X1-X0); }
+    function py(S){ return Y1 - (S-SMIN)/(SMAX-SMIN)*(Y1-Y0); }
+
+    [0,0.03,0.06,0.09,0.12].forEach(function(A){
+      el('line', {x1:px(A), y1:Y0, x2:px(A), y2:Y1, class:'grid'}, gBase);
+      el('text', {x:px(A), y:Y1+18, 'text-anchor':'middle', 'font-size':'10', fill:tk().muted, text:num(A,2)}, gBase);
+    });
+    [-0.015,-0.01,-0.005,0,0.005,0.01].forEach(function(S){
+      el('line', {x1:X0, y1:py(S), x2:X1, y2:py(S), class:'grid'}, gBase);
+      el('text', {x:X0-8, y:py(S)+4, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:num(S,3)}, gBase);
+    });
+    el('line', {x1:X0, y1:Y1, x2:X1, y2:Y1, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y1, x2:X0, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:py(0), x2:X1, y2:py(0), stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:X1, y:Y0-14, 'text-anchor':'end', class:'lbl', text:'S_trial (J·s)'}, gBase);
+    el('text', {x:X1, y:Y1+34, 'text-anchor':'end', class:'lbl', text:'试路径幅度 A (m)'}, gBase);
+
+    function draw(){
+      var T=parseFloat(document.getElementById('s-Tb').value);
+      var A=parseFloat(document.getElementById('s-Ab').value);
+      var c=Math.PI*Math.PI/T - W*W*T;
+      L.clear(gDyn);
+      var d='', first=true;
+      for(var i=0;i<=240;i++){
+        var a=AMAX*i/240, s=a*a/4*c;
+        d += (first?'M':'L')+px(a).toFixed(2)+' '+py(Math.max(SMIN,Math.min(SMAX,s))).toFixed(2);
+        first=false;
+      }
+      el('path', {d:d, class:'curve'}, gDyn);
+      el('circle', {cx:px(0), cy:py(0), r:5, fill:tk().accent}, gDyn);
+      var s=A*A/4*c;
+      el('line', {x1:px(A), y1:py(0), x2:px(A), y2:py(Math.max(SMIN,Math.min(SMAX,s))), stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'4 3'}, gDyn);
+      el('circle', {cx:px(A), cy:py(Math.max(SMIN,Math.min(SMAX,s))), r:5.5, fill:tk().warm}, gDyn);
+      var rd=document.getElementById('actionA-read');
+      var kind = c>1e-9 ? '开口向上，A=0 是极小' : (c<-1e-9 ? '开口向下，A=0 是极大' : '二阶为零，判据退化');
+      rd.innerHTML='T = '+num(T,2)+' s　系数 π²/T − ω²T = '+num(c,3)+'　A = '+num(A,3)+' m　S_trial = '+num(s,5)+' J·s　'+kind;
+    }
+    L.bind('s-Tb', draw);
+    L.bind('s-Ab', draw);
+    draw();
+  })();
+
+  /* ---------- 图 2-06 三个模态方向的正负 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-modes svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0=100, X1=680, Y0=54, Y1=320;
+    var CMIN=-6, CMAX=45;
+    var W=1.0;
+
+    function py(c){ return Y1 - (c-CMIN)/(CMAX-CMIN)*(Y1-Y0); }
+    var XS=[210,360,510];
+
+    [ -6,0,10,20,30,40,45 ].forEach(function(c){
+      el('line', {x1:X0, y1:py(c), x2:X1, y2:py(c), class:'grid'}, gBase);
+      el('text', {x:X0-8, y:py(c)+4, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:num(c,0)}, gBase);
+    });
+    el('line', {x1:X0, y1:Y1, x2:X1, y2:Y1, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:py(0), x2:X1, y2:py(0), stroke:tk().warm, 'stroke-width':'1.3', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:X1, y:Y0-14, 'text-anchor':'end', class:'lbl', text:'n²π²/T − ω²T'}, gBase);
+    XS.forEach(function(x,i){
+      el('text', {x:x, y:Y1+22, 'text-anchor':'middle', 'font-size':'12', fill:tk().ink2, text:'n = '+(i+1)}, gBase);
+    });
+
+    function draw(){
+      var T=parseFloat(document.getElementById('s-Tc').value);
+      L.clear(gDyn);
+      var vals=[];
+      for(var i=0;i<3;i++){
+        var n=i+1;
+        var c=n*n*Math.PI*Math.PI/T - W*W*T;
+        vals.push(c);
+        var x=XS[i], y0=py(0), y1=py(Math.max(CMIN,Math.min(CMAX,c)));
+        var color = c>=0 ? tk().accent : tk().red;
+        el('rect', {x:x-26, y:Math.min(y0,y1), width:52, height:Math.abs(y0-y1), fill:color, opacity:'0.85'}, gDyn);
+        if(c>=0){
+          el('text', {x:x, y:y1-8, 'text-anchor':'middle', 'font-size':'10.5', fill:color, text:num(c,2)}, gDyn);
+        }else{
+          el('text', {x:x+36, y:(y0+y1)/2+4, 'font-size':'10.5', fill:color, text:num(c,2)}, gDyn);
+        }
+      }
+      var neg=vals.filter(function(v){return v<-1e-9;}).length;
+      var pos=vals.filter(function(v){return v>1e-9;}).length;
+      var rd=document.getElementById('modes-read');
+      var verdict = neg>0 && pos>0 ? '一正一负：鞍点' : (neg===0 ? '三条方向全为正：极小' : '三条方向全为负：极大');
+      rd.innerHTML='T = '+num(T,2)+' s　c₁ = '+num(vals[0],2)+'　c₂ = '+num(vals[1],2)+'　c₃ = '+num(vals[2],2)+'　'+verdict;
+    }
+    L.bind('s-Tc', draw);
+    draw();
+  })();
+
+})();
+</script>
+</body>
+</html>

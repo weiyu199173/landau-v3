@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-19 多重积分 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-01.html">01</a><a href="L1-02.html">02</a><a href="L1-03.html">03</a>
+    <a href="L1-04.html">04</a><a href="L1-05.html">05</a><a href="L1-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 3 章 · L1-19</span></div>
+  <h1>多重积分</h1>
+  <p class="standfirst">一块不规则的地里长着草，草的高度随位置变：低洼处高，路边被踩得只剩根。要估总草量，割草机帮不上忙，尺子只能量长度。把地画成方格，每格取一个高度，格面积乘高度，加起来——二维的积分从这一步开始。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-15 定积分应用、L1-18 全微分</span>
+    <span>这一节解决：二重积分 · 累次积分 · 极坐标与雅可比 · 补证 √π</span>
+  </div>
+</header>
+
+<p class="lede">一维的黎曼和是“宽 × 高”。二维只换一个字：小格面积 × 高度，然后让格子细到极限。真去分格太笨；实际算法是先固定一个变量切片，把二维求和拆成两次一维积分。圆域上再换一层皮——极坐标，面积元会多出一个 \(r\)，那个 \(r\) 是一次雅可比行列式的值。</p>
+
+<h2 id="s-L1-19-01">一片薄片压不出体积</h2>
+
+<p>L1-15 的体积公式只认旋转体，因为那里的每个截面都是圆，面积有公式可套。草地的底面没有这样的好运：边界弯弯曲曲，草高 \(f(x,y)\) 在每一点也不一样。把底面划成 \(n\) 个小块，第 \(i\) 块面积 \(\Delta\sigma_i\)，在块里任取一点 \((\xi_i,\eta_i)\)，以 \(f(\xi_i,\eta_i)\) 为高立一根细柱。柱体积是 \(f(\xi_i,\eta_i)\Delta\sigma_i\)，全部加起来就是一层粗糙的近似。</p>
+
+<p>格子越细，每块内高度变化越小，近似越稳。让最大块的直径趋于零：</p>
+
+<div class="eq" id="eq-2-3-19-01">
+  \[ \iint_D f(x,y)\,\mathrm dA=\lim_{\max\Delta\sigma_i\to0}\sum_i f(\xi_i,\eta_i)\,\Delta\sigma_i. \]
+</div>
+
+<p>左边这个记号叫二重积分。\(f\ge0\) 时它是曲顶柱体的体积；\(f\) 有正有负时是有向体积，\(xy\) 平面下方的部分记负。可积性有保证：连续函数在闭区域上一致连续，格子够细时每格内的振幅可以任意小，和式的极限与取点方式无关。</p>
+
+<p>“与取点方式无关”这句要放在心上。选每格左上角、右下角、中点，得到三列不同的和；格子细下去，三列必须挤到同一个数。挤不到一起，就说明这块区域或这个函数有问题，比如函数在区域内无界。</p>
+
+<h2 id="s-L1-19-02">先切片，再累积</h2>
+
+<p>设 \(D=\{(x,y):a\le x\le b,\ g_1(x)\le y\le g_2(x)\}\)，叫 \(x\) 型简单区域。固定 \(x\)，截面是一条竖线段。先沿这条线段把高度累起来，得到一个只依赖 \(x\) 的数：</p>
+
+<div class="eq" id="eq-2-3-19-02">
+  \[ A(x)=\int_{g_1(x)}^{g_2(x)}f(x,y)\,\mathrm dy,\qquad \iint_D f\,\mathrm dA=\int_a^b A(x)\,\mathrm dx. \]
+</div>
+
+<p>画面是：曲顶柱体沿 \(x\) 切成薄片，每片的面积是内层积分，薄片再沿 \(x\) 累积。这与 L1-15 的圆盘法完全同构，只是截面不再有圆那么好的形状。\(A(x)\) 相当于“这一刀切下去，截面的面积”。</p>
+
+<p>合法性分两步。内层对每个固定的 \(x\) 都是一元定积分；外层再积一次，等于把二维求和拆成先对 \(y\)、再对 \(x\) 的两次求和。有限和可以交换次序，取极限时由一致连续性保证结果不变（Fubini 定理）。</p>
+
+<p>写限的规则只有一条：内层的上下限可以含外层变量，外层的上下限必须是常数。反过来写出来的表达式没有意义——外层积分开始时，\(y\) 已经积掉了，不能再出现在限里。</p>
+
+<p>同一区域也能按 \(y\) 切片，写成 \(\int_c^d\int_{h_1(y)}^{h_2(y)}f\,\mathrm dx\,\mathrm dy\)。两种次序结果相同，但计算量可能差很远；内层积不出来时，换序是标准手段。</p>
+
+<figure class="lab" id="fig-iterated">
+  <div class="lab-head"><span class="fig-no">图 3-07</span><h3>一片一片地累积</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="三角形区域上按竖条切片，突出显示 x 等于 0.6 的一条">
+    <title>三角形区域上的累次积分切片</title>
+    <desc>区域是 x 从 0 到 1、y 从 0 到 x 的三角形，青色斜边标为 y 等于 x。若干竖直切片把区域分条，x 等于 0.6 处的一条用朱红描出，标注内层面积 A 等于 1.5x 平方，此时为 0.540。到 x 为止的深色部分累积 0.5x 立方，此时 0.108，整块区域合计 0.5。</desc>
+    <line class="grid" x1="331.4" y1="32" x2="331.4" y2="258"/>
+    <line class="grid" x1="576.7" y1="32" x2="576.7" y2="258"/>
+    <line class="grid" x1="86" y1="159.7" x2="650" y2="159.7"/>
+    <line class="axis" x1="86" y1="258" x2="650" y2="258"/>
+    <line class="axis" x1="86" y1="32" x2="86" y2="258"/>
+    <text class="lbl" x="331.4" y="274" text-anchor="middle">0.5</text>
+    <text class="lbl" x="576.7" y="274" text-anchor="middle">1.0</text>
+    <text class="lbl" x="78" y="164" text-anchor="end">0.5</text>
+    <text class="lbl" x="650" y="292" text-anchor="end">x</text>
+    <text class="lbl" x="94" y="40">y</text>
+    <path d="M86 258L576.7 61.4L576.7 258Z" style="fill:var(--accent-soft);stroke:var(--muted);stroke-width:1.2;opacity:.55"/>
+    <path d="M86 258L331.4 159.7L331.4 258Z" style="fill:var(--accent);opacity:.16"/>
+    <line class="grid" x1="184.1" y1="258" x2="184.1" y2="218.7"/>
+    <line class="grid" x1="282.3" y1="258" x2="282.3" y2="179.5"/>
+    <line class="grid" x1="429.5" y1="258" x2="429.5" y2="120.9"/>
+    <line class="grid" x1="527.6" y1="258" x2="527.6" y2="81.7"/>
+    <line class="grid" x1="576.7" y1="258" x2="576.7" y2="61.4"/>
+    <line class="curve2" x1="380.5" y1="258" x2="380.5" y2="140.2"/>
+    <line class="curve2" x1="380.5" y1="258" x2="402.6" y2="249.4"/>
+    <text class="lbl" x="386" y="198">A(x)</text>
+    <text class="lbl" x="470" y="96">y = x</text>
+    <text class="lbl" x="96" y="54">深色：已累积 0.5x³</text>
+  </svg></div>
+  <figcaption class="lab-foot"><p>区域是 \(0\le x\le1\)、\(0\le y\le x\)，被积函数 \(f=x+y\)。竖条宽 \(\mathrm dx\)，条内对 \(y\) 积分得 \(A(x)=1.5x^{2}\)——\(x=1\) 时 1.5，是最高那一条。图中朱红条在 \(x=0.6\)：\(A=0.540\)，从 0 累积到这里的深色部分是 \(0.5x^{3}=0.108\)。竖条扫到 1，得总面积 \(0.5\)，与直接算 \(\iint_D(x+y)\mathrm dA\) 一致。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-19-03">极坐标：面积元多出一个 r</h2>
+
+<p>圆形区域上按直角坐标切片，上下限会带根号，很难积。换到极坐标 \(x=r\cos\theta\)、\(y=r\sin\theta\)，圆域在参数平面上变成一块长方形（\(r\) 一段、\(\theta\) 一段），代价是面积元要改。</p>
+
+<p>在 \((r,\theta)\) 平面上取小格 \(\Delta r\times\Delta\theta\)。它映到 \(xy\) 平面上，是一块“扇形小格”：径向长 \(\Delta r\)，周向长 \(r\Delta\theta\)。所以</p>
+
+<div class="eq" id="eq-2-3-19-03">
+  \[ \Delta A\approx r\,\Delta r\,\Delta\theta,\qquad \mathrm dA=r\,\mathrm dr\,\mathrm d\theta. \]
+</div>
+
+<p>离原点越远，同样的 \(\Delta\theta\) 扫过的弧越长，格子越胖。这个 \(r\) 不是记出来的，是雅可比：</p>
+
+<div class="eq" id="eq-2-3-19-04">
+  \[ J=\frac{\partial(x,y)}{\partial(r,\theta)}=x_r y_\theta-x_\theta y_r=\cos\theta\cdot r\cos\theta-(-r\sin\theta)\sin\theta=r. \]
+</div>
+
+<p>因为 \(r\ge0\)，\(|J|=r\)。\(r=0\) 处 \(J=0\)，面积元退化成一点，属于零测集，不影响积分值；但 \(\theta\) 在原点没有定义，极坐标变换在原点不是一一的——这不影响使用，只要别在原点做点态的论断。</p>
+
+<p>范围必须由区域几何决定：整圆 \(0\le\theta\le2\pi\)；上半圆 \(0\le\theta\le\pi\)；圆心在 \((1,0)\)、半径 1 的圆则是 \(-\pi/2\le\theta\le\pi/2\)、\(0\le r\le2\cos\theta\)。上限是 \(\theta\) 的函数，不是常数。</p>
+
+<figure class="lab" id="fig-polar-cell">
+  <div class="lab-head"><span class="fig-no">图 3-08</span><h3>同样的 Δr、Δθ，越远越胖</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="极坐标网格中高亮一块扇形小格，标出径向与角向边长">
+    <title>极坐标格子随半径变大</title>
+    <desc>极坐标网格由半径 1、2、3 的同心圆和每 30 度一条的射线组成。高亮的小格夹在半径 1 与 1.4 之间、30 度与 60 度之间，径向边长 0.4，弧长由 r 乘角宽给出。半径 1 处真实面积 0.2513，而 r 乘 Δr 乘 Δθ 只给 0.2094，差 0.0419。</desc>
+    <line class="grid" x1="240" y1="44" x2="240" y2="284"/>
+    <line class="grid" x1="480" y1="44" x2="480" y2="284"/>
+    <line class="grid" x1="240" y1="84" x2="480" y2="84"/>
+    <line class="grid" x1="240" y1="244" x2="480" y2="244"/>
+    <line class="axis" x1="228" y1="164" x2="492" y2="164"/>
+    <line class="axis" x1="360" y1="44" x2="360" y2="284"/>
+    <path class="ghost" d="M420 164L419.7 169.9L418.8 175.7L417.4 181.4L415.4 187L412.9 192.3L409.9 197.3L406.4 202.1L402.4 206.4L398.1 210.4L393.3 213.9L388.3 216.9L383 219.4L377.4 221.4L371.7 222.8L365.9 223.7L360 224L354.1 223.7L348.3 222.8L342.6 221.4L337 219.4L331.7 216.9L326.7 213.9L321.9 210.4L317.6 206.4L313.6 202.1L310.1 197.3L307.1 192.3L304.6 187L302.6 181.4L301.2 175.7L300.3 169.9L300 164L300.3 158.1L301.2 152.3L302.6 146.6L304.6 141L307.1 135.7L310.1 130.7L313.6 125.9L317.6 121.6L321.9 117.6L326.7 114.1L331.7 111.1L337 108.6L342.6 106.6L348.3 105.2L354.1 104.3L360 104L365.9 104.3L371.7 105.2L377.4 106.6L383 108.6L388.3 111.1L393.3 114.1L398.1 117.6L402.4 121.6L406.4 125.9L409.9 130.7L412.9 135.7L415.4 141L417.4 146.6L418.8 152.3L419.7 158.1L420 164Z"/>
+    <path class="ghost" d="M400 164L399.7 168.5L399 172.9L397.8 177.2L396 181.4L393.9 185.3L391.3 188.9L388.3 192.3L384.9 195.3L381.3 197.9L377.4 200L373.2 201.8L368.9 203L364.5 203.7L360 204L355.5 203.7L351.1 203L346.8 201.8L342.6 200L338.7 197.9L335.1 195.3L331.7 192.3L328.7 188.9L326.1 185.3L324 181.4L322.2 177.2L321 172.9L320.3 168.5L320 164L320.3 159.5L321 155.1L322.2 150.8L324 146.6L326.1 142.7L328.7 139.1L331.7 135.7L335.1 132.7L338.7 130.1L342.6 128L346.8 126.2L351.1 125L355.5 124.3L360 124L364.5 124.3L368.9 125L373.2 126.2L377.4 128L381.3 130.1L384.9 132.7L388.3 135.7L391.3 139.1L393.9 142.7L396 146.6L397.8 150.8L399 155.1L399.7 159.5L400 164Z"/>
+    <path class="ghost" d="M380 164L379.8 166.6L379.3 169.2L378.5 171.7L377.3 174L375.9 176.2L374.1 178.1L372.2 179.9L370 181.3L367.7 182.5L365.2 183.3L362.6 183.8L360 184L357.4 183.8L354.8 183.3L352.3 182.5L350 181.3L347.8 179.9L345.9 178.1L344.1 176.2L342.7 174L341.5 171.7L340.7 169.2L340.2 166.6L340 164L340.2 161.4L340.7 158.8L341.5 156.3L342.7 154L344.1 151.8L345.9 149.9L347.8 148.1L350 146.7L352.3 145.5L354.8 144.7L357.4 144.2L360 144L362.6 144.2L365.2 144.7L367.7 145.5L370 146.7L372.2 148.1L374.1 149.9L375.9 151.8L377.3 154L378.5 156.3L379.3 158.8L379.8 161.4L380 164Z"/>
+    <line class="grid" x1="360" y1="164" x2="463.7" y2="104"/>
+    <line class="grid" x1="360" y1="164" x2="420" y2="44"/>
+    <line class="grid" x1="360" y1="164" x2="412.2" y2="70.7"/>
+    <line class="grid" x1="360" y1="164" x2="256.3" y2="104"/>
+    <line class="grid" x1="360" y1="164" x2="300" y2="44"/>
+    <line class="grid" x1="360" y1="164" x2="247.8" y2="70.7"/>
+    <line class="grid" x1="360" y1="164" x2="463.7" y2="224"/>
+    <line class="grid" x1="360" y1="164" x2="412.2" y2="257.3"/>
+    <line class="grid" x1="360" y1="164" x2="360" y2="284"/>
+    <line class="grid" x1="360" y1="164" x2="256.3" y2="224"/>
+    <line class="grid" x1="360" y1="164" x2="307.8" y2="257.3"/>
+    <path d="M408.5 136L407 133.5L405.3 131.1L403.5 128.8L401.6 126.5L399.6 124.4L397.5 122.4L395.2 120.5L392.9 118.7L390.5 117L388 115.5L381.8 130.5L383.5 131.6L385.2 132.9L386.8 134.3L388.3 135.7L389.7 137.2L391.1 138.8L392.4 140.5L393.5 142.2L394.6 144Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+    <text class="lbl" x="398" y="152">小格</text>
+    <text class="lbl" x="416" y="134">Δr = 0.4</text>
+    <text class="lbl" x="374" y="142">Δθ = 30°</text>
+    <text class="lbl" x="428" y="168">r = 1</text>
+    <text class="lbl" x="492" y="296" text-anchor="end">x</text>
+    <text class="lbl" x="368" y="52">y</text>
+  </svg></div>
+  <figcaption class="lab-foot"><p>同心圆是 \(r=1,2,3\)，射线每 \(30^\circ\) 一条。金色小格夹在 \(r=1\) 与 \(r=1.4\)、\(30^\circ\) 与 \(60^\circ\) 之间：真实面积是 \(\frac12\Delta\theta[(r+\Delta r)^{2}-r^{2}]\)，\(r=1\) 时 \(0.2513\)；而 \(r\Delta r\Delta\theta=0.2094\)，少了 \(0.0419\)，正好是 \(\frac12\Delta\theta\,\Delta r^{2}\)。格子越往外，真实面积越大，\(r\Delta r\Delta\theta\) 的占比越高。面积元里那个 \(r\)，量的是“离原点多远，弧被拉得多长”。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-19-04">一般换元与雅可比</h2>
+
+<p>若 \(x=x(u,v)\)、\(y=y(u,v)\) 是一一的可微变换，则</p>
+
+<div class="eq" id="eq-2-3-19-05">
+  \[ \iint_D f(x,y)\,\mathrm dx\,\mathrm dy=\iint_{D'}f\bigl(x(u,v),y(u,v)\bigr)\,|J|\,\mathrm du\,\mathrm dv,\qquad J=\frac{\partial(x,y)}{\partial(u,v)}. \]
+</div>
+
+<p class="sym-line">先认一个符号：<button type="button" class="sym-hit" data-sym="Jacobian" data-vol="2">J</button> 雅可比。点一下看卡片。</p>
+
+<p>\(|J|\) 是 \(uv\) 平面上小矩形映到 \(xy\) 平面后的面积放大倍数。线性变换时它是常数；非线性变换时随点变，必须写在积分号里面。推导用的就是 L1-18 的全微分：\((\mathrm dx,\mathrm dy)\) 是 \((\mathrm du,\mathrm dv)\) 的线性变换，矩阵的两列是 \((x_u,y_u)\) 与 \((x_v,y_v)\)，行列式就是 \(J\)。</p>
+
+<p>为什么取绝对值？因为面积不能是负的。变换若把平面翻了个面，\(J&lt;0\)，但不带符号的放大倍数仍是 \(|J|\)。二维的“翻面”就是定向反转：\(u\) 增大与 \(v\) 增大的次序，在像平面上反了过来。</p>
+
+<p>为什么不能把 \(J\) 提到积分号外？只有线性变换的 \(J\) 才是常数。极坐标的 \(J=r\) 随点变，提出来就等于把远处的胖格子和近处的瘦格子当成一样大。这是换元里最常见的一处偷懒。</p>
+
+<h2 id="s-L1-19-05">补上 L1-16 的欠账</h2>
+
+<p>L1-16 用数值核对了 \(\Gamma(1/2)=\sqrt\pi\)，但高斯积分本身没证。现在工具齐了。记 \(I=\int_0^\infty e^{-u^{2}}\mathrm du\)，被积函数非负，两个一元积分都绝对收敛，所以可以平方并写成二重积分：</p>
+
+<div class="eq" id="eq-2-3-19-06">
+  \[ I^{2}=\left(\int_0^\infty e^{-x^{2}}\mathrm dx\right)\left(\int_0^\infty e^{-y^{2}}\mathrm dy\right)=\iint_{x\ge0,\,y\ge0}e^{-(x^{2}+y^{2})}\,\mathrm dx\,\mathrm dy. \]
+</div>
+
+<p>前提要写明：这里能拆，是因为被积函数非负。若只是条件收敛且变号，拆成二重积分可能失效——L1-16 的 \(\int\sin x/x\) 就是这类。</p>
+
+<p>换极坐标，区域是第一象限 \(0\le\theta\le\pi/2\)、\(0\le r&lt;\infty\)，面积元带 \(r\)：</p>
+
+<div class="eq" id="eq-2-3-19-07">
+  \[ I^{2}=\int_0^{\pi/2}\!\!\int_0^\infty e^{-r^{2}}r\,\mathrm dr\,\mathrm d\theta=\frac{\pi}{2}\left[-\frac12e^{-r^{2}}\right]_0^\infty=\frac{\pi}{2}\cdot\frac12=\frac{\pi}{4}. \]
+</div>
+
+<p>内层积分之所以好算，正是因为多了那个 \(r\)：令 \(s=r^{2}\)，\(r\,\mathrm dr=\frac12\mathrm ds\)。少了 \(r\)，这一步就积不出来。</p>
+
+<p>所以 \(I=\sqrt\pi/2\)（取正号，被积函数为正）。代回 L1-16 的换元结果 \(\Gamma(1/2)=2I\)：</p>
+
+<div class="eq" id="eq-2-3-19-08">
+  \[ \Gamma\!\left(\tfrac12\right)=2\cdot\frac{\sqrt\pi}{2}=\sqrt\pi=1.7724539. \]
+</div>
+
+<p>数值核对：\(\sqrt\pi=1.7724539\)，与 L1-16 数值积分的 \(1.77245\) 一致。\(\theta\) 的端点（坐标轴）是零测集，取开区间还是闭区间，结果相同。</p>
+
+<figure class="lab" id="fig-gamma-sq">
+  <div class="lab-head"><span class="fig-no">图 3-09</span><h3>平方、开方，回到 √π</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="截断半径下的 I 平方与 I 两条曲线，以及 pi 除以 4 与根号 pi 除以 2 两条水平渐近线">
+    <title>截断积分的平方与开方</title>
+    <desc>横轴是截断半径 R，纵轴是积分值。青色曲线是 I 平方等于四分之 pi 乘一减 e 的负 R 平方，朱红曲线是它的平方根。两条金色水平虚线分别是四分之 pi 等于 0.7854 与根号 pi 除以 2 等于 0.8862。R 等于 3 时，两条曲线分别达到 0.7853 与 0.8862。</desc>
+    <line class="grid" x1="86" y1="32" x2="86" y2="258"/>
+    <line class="grid" x1="268" y1="32" x2="268" y2="258"/>
+    <line class="grid" x1="450" y1="32" x2="450" y2="258"/>
+    <line class="grid" x1="632" y1="32" x2="632" y2="258"/>
+    <line class="grid" x1="86" y1="213.7" x2="650" y2="213.7"/>
+    <line class="grid" x1="86" y1="169.4" x2="650" y2="169.4"/>
+    <line class="grid" x1="86" y1="125.1" x2="650" y2="125.1"/>
+    <line class="grid" x1="86" y1="80.8" x2="650" y2="80.8"/>
+    <line class="grid" x1="86" y1="36.5" x2="650" y2="36.5"/>
+    <line class="axis" x1="86" y1="258" x2="650" y2="258"/>
+    <line class="axis" x1="86" y1="32" x2="86" y2="258"/>
+    <text class="lbl" x="268" y="274" text-anchor="middle">1</text>
+    <text class="lbl" x="450" y="274" text-anchor="middle">2</text>
+    <text class="lbl" x="632" y="274" text-anchor="middle">3</text>
+    <text class="lbl" x="78" y="217" text-anchor="end">0.2</text>
+    <text class="lbl" x="78" y="173" text-anchor="end">0.4</text>
+    <text class="lbl" x="78" y="129" text-anchor="end">0.6</text>
+    <text class="lbl" x="78" y="85" text-anchor="end">0.8</text>
+    <text class="lbl" x="78" y="41" text-anchor="end">1.0</text>
+    <text class="lbl" x="650" y="292" text-anchor="end">R</text>
+    <path class="curve" d="M86 258L97.3 257.3L108.6 255.3L119.8 252.1L131.1 247.6L142.4 242.1L153.7 235.5L165 228.1L176.2 220L187.5 211.4L198.8 202.5L210.1 193.3L221.4 184L232.6 174.9L243.9 165.9L255.2 157.3L266.5 149L277.8 141.3L289 134.1L300.3 127.4L311.6 121.4L322.9 115.9L334.2 111.1L345.4 106.8L356.7 103L368 99.7L379.3 96.9L390.6 94.5L401.8 92.5L413.1 90.8L424.4 89.5L435.7 88.3L447 87.4L458.2 86.6L469.5 86L480.8 85.5L492.1 85.2L503.4 84.9L514.6 84.7L525.9 84.5L537.2 84.4L548.5 84.3L559.8 84.2L571 84.1L582.3 84.1L593.6 84.1L604.9 84L616.2 84L627.4 84L638.7 84L650 84"/>
+    <path class="curve2" d="M86 258L97.3 245.8L108.6 233.7L119.8 221.8L131.1 210L142.4 198.6L153.7 187.4L165 176.6L176.2 166.3L187.5 156.4L198.8 147.1L210.1 138.2L221.4 130L232.6 122.3L243.9 115.1L255.2 108.6L266.5 102.6L277.8 97.2L289 92.3L300.3 87.9L311.6 84L322.9 80.6L334.2 77.6L345.4 74.9L356.7 72.7L368 70.7L379.3 69.1L390.6 67.7L401.8 66.5L413.1 65.6L424.4 64.8L435.7 64.1L447 63.6L458.2 63.1L469.5 62.8L480.8 62.5L492.1 62.3L503.4 62.1L514.6 62L525.9 61.9L537.2 61.8L548.5 61.8L559.8 61.8L571 61.7L582.3 61.7L593.6 61.7L604.9 61.7L616.2 61.7L627.4 61.7L638.7 61.6L650 61.6"/>
+    <line x1="86" y1="84" x2="650" y2="84" style="stroke:var(--warm);stroke-width:1.3;stroke-dasharray:7 4"/>
+    <line x1="86" y1="61.6" x2="650" y2="61.6" style="stroke:var(--warm);stroke-width:1.3;stroke-dasharray:7 4"/>
+    <text class="lbl" x="96" y="97" style="fill:var(--warm)">π/4 = 0.7854</text>
+    <text class="lbl" x="96" y="55" style="fill:var(--warm)">√π/2 = 0.8862</text>
+    <text class="lbl" x="540" y="108">I²(R)</text>
+    <text class="lbl" x="560" y="42">I(R)</text>
+    <circle class="dot" cx="632" cy="84" r="4"/>
+    <circle class="dot2" cx="632" cy="61.6" r="4"/>
+    <text class="lbl" x="624" y="300" text-anchor="end">R = 3：0.7853 与 0.8862</text>
+  </svg></div>
+  <figcaption class="lab-foot"><p>把四分之一平面的积分截到半径 \(R\)：\(I^{2}(R)=\frac{\pi}{4}(1-e^{-R^{2}})\)（青线），开方得 \(I(R)\)（朱线）。\(R=3\) 时 \(I^{2}=0.7853\)、\(I=0.8862\)，分别逼近金色虚线 \(\pi/4=0.7854\) 与 \(\sqrt\pi/2=0.8862\)。这个 \(0.8862\) 正是 L1-16 图 2-24 里那条累积曲线的高度——两条路走到同一个数，最后乘 2 就是 \(\Gamma(1/2)=\sqrt\pi\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-19-06">三重积分：把小格换成小方块</h2>
+
+<p>把“小格”换成“小体元” \(\mathrm dV=\mathrm dx\,\mathrm dy\,\mathrm dz\)，和式极限给出三重积分 \(\iiint_\Omega f\,\mathrm dV\)。物理公式都是“局部量 × 体元”的累积，与一维的 \(\int x\rho\,\mathrm dx\) 同构，不必另记一套：</p>
+
+<div class="eq" id="eq-2-3-19-09">
+  \[ m=\iiint_\Omega\rho\,\mathrm dV,\qquad \bar x=\frac1m\iiint_\Omega x\rho\,\mathrm dV,\qquad I_z=\iiint_\Omega(x^{2}+y^{2})\rho\,\mathrm dV. \]
+</div>
+
+<p>柱坐标 \(\mathrm dV=r\,\mathrm dr\,\mathrm d\theta\,\mathrm dz\)，球坐标 \(\mathrm dV=\rho^{2}\sin\varphi\,\mathrm d\rho\,\mathrm d\varphi\,\mathrm d\theta\)，都是雅可比公式的特例：算对应的 \(3\times3\) 行列式即可，方法与本节极坐标完全一样。球坐标里那个 \(\rho^{2}\sin\varphi\) 与极坐标的 \(r\) 是同一种东西——参数空间的小方块，被映射拉成了楔形。</p>
+
+<h2 id="s-L1-19-07">算例 2.19：圆盘上的二重积分</h2>
+
+<p>求 \(\iint_D(x^{2}+y^{2})\mathrm dA\)，\(D\) 是单位圆盘 \(x^{2}+y^{2}\le1\)，\(x,y\) 以 m 计。</p>
+
+<div class="eq" id="eq-2-3-19-10">
+  \[ \iint_D(x^{2}+y^{2})\,\mathrm dA=\int_0^{2\pi}\!\!\int_0^1 r^{2}\cdot r\,\mathrm dr\,\mathrm d\theta=2\pi\cdot\frac14=\frac{\pi}{2}=1.5708\ \mathrm{m^{4}}. \]
+</div>
+
+<p>核对：单位圆盘面积 \(\pi=3.1416\)；\(r^{2}\) 在圆盘上的平均值是 \(\frac{1}{\pi}\int_0^{2\pi}\!\!\int_0^1r^{3}\mathrm dr\,\mathrm d\theta=\frac{2\pi\cdot\frac14}{\pi}=\frac12\)。面积乘平均值，得 \(\pi/2\)，一致。</p>
+
+<p>若半径换成 \(R\)，结果是 \(2\pi\cdot R^{4}/4=\pi R^{4}/2\)；\(R=1\) 退化回本节结果。被积函数换成 1 时得面积 \(\pi R^{2}\)，量纲回到 \(\mathrm{m^{2}}\)。</p>
+
+<p>量纲与条件：\((x^{2}+y^{2})\) 是 \(\mathrm{m^{2}}\)，\(\mathrm dA\) 是 \(\mathrm{m^{2}}\)，乘积 \(\mathrm{m^{4}}\)，故 \(1.5708\ \mathrm{m^{4}}\)。区域含原点，\(\theta\) 取整圈；若只取上半圆，结果减半为 \(\pi/4\)。边界还留了三条缝：换序要用 Fubini，前提是积分绝对收敛；极坐标在原点非一一，只在零测集上出问题；\(J=0\) 的点不能做点态论断，但不影响积分值。下一节把区域的边界从“面积分”换成“沿边界走一圈”，Green 公式会把这个 \(J\) 与边界的方向绑在一起。</p>
+
+<div class="wrong">
+  <span class="tag">累次积分的限写反</span>
+  <p>把内层 \(y\) 的限写成常数，外层 \(x\) 的限写成 \(g(x)\)。</p>
+  <p>内层可以含外层变量，外层必须全是常数。理由：外层积分开始时内层已经积完，\(y\) 不再是自由变量，写在限里没有意义。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">极坐标漏掉 r</span>
+  <p>写 \(\mathrm dA=\mathrm dr\,\mathrm d\theta\)，直接算 \(\int_0^{2\pi}\!\!\int_0^1r^{2}\mathrm dr\,\mathrm d\theta=2\pi/3=2.094\)。</p>
+  <p>正确值是 \(\pi/2=1.571\)，漏 \(r\) 大了 \(33\%\)。\(r\) 是雅可比，不是装饰；量纲上也能看出：\(\mathrm dr\,\mathrm d\theta\) 是 m·rad，不是面积。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">θ 的范围凭感觉</span>
+  <p>单位圆盘写成 \(0\le\theta\le\pi\)。</p>
+  <p>整圆是 \(0\) 到 \(2\pi\)，写 \(\pi\) 只得半个圆盘的积分，结果减半。范围只能由区域的几何定：画出来，从原点扫一圈，看 \(\theta\) 覆盖多少。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为二重积分总能拆成两个一重积分</span>
+  <p>对非矩形区域写 \(\iint_Dxy\,\mathrm dA=\left(\int x\mathrm dx\right)\left(\int y\mathrm dy\right)\)。</p>
+  <p>可拆要两个条件同时成立：区域是矩形，被积函数能写成 \(g(x)h(y)\)。三角形区域 \(0\le y\le x\) 的限互相纠缠，拆开就错。</p>
+</div>
+
+<h2 id="s-L1-19-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(\iint_Dxy\,\mathrm dA\)，\(D=[0,1]\times[0,2]\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>矩形且可分离：\(\left(\int_0^1x\,\mathrm dx\right)\left(\int_0^2y\,\mathrm dy\right)=\frac12\cdot2=1\)。</p>
+    <p>累次复核：\(\int_0^1x\left[\int_0^2y\,\mathrm dy\right]\mathrm dx=\int_0^1x\cdot2\,\mathrm dx=1\)，一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用极坐标求 \(\iint_De^{-(x^{2}+y^{2})}\mathrm dA\)，\(D\) 是第一象限。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(0\le\theta\le\pi/2\)、\(0\le r&lt;\infty\)，\(\mathrm dA=r\,\mathrm dr\,\mathrm d\theta\)。</p>
+    <p>\(\int_0^{\pi/2}\mathrm d\theta\int_0^\infty e^{-r^{2}}r\,\mathrm dr=\frac{\pi}{2}\cdot\frac12=\frac{\pi}{4}\approx0.7854\)。</p>
+    <p>核对：这就是 \(I^{2}\)，而 \(I=\sqrt\pi/2\approx0.8862\)，平方得 0.7854，一致。这一步正是本节补证 \(\Gamma(1/2)=\sqrt\pi\) 的核心。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(D\) 是圆心 \((1,0)\)、半径 1 的圆盘。若写成 \(0\le\theta\le2\pi\)、\(0\le r\le2\) 会得到什么？正确范围是什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>错误写法：\(\int_0^{2\pi}\!\!\int_0^2r\,\mathrm dr\,\mathrm d\theta=2\pi\cdot2=4\pi\approx12.566\)，是正确值的 4 倍。</p>
+    <p>正确范围：圆方程即 \(r=2\cos\theta\)，只有 \(\cos\theta\ge0\) 的部分在圆内，故 \(-\pi/2\le\theta\le\pi/2\)、\(0\le r\le2\cos\theta\)。</p>
+    <p>\(\int_{-\pi/2}^{\pi/2}\!\!\int_0^{2\cos\theta}r\,\mathrm dr\,\mathrm d\theta=\int_{-\pi/2}^{\pi/2}2\cos^{2}\theta\,\mathrm d\theta=2\cdot\frac{\pi}{2}=\pi\)，正是半径 1 的圆面积。</p>
+    <p>要点：\(r\) 的上限是 \(\theta\) 的函数；区域不含原点时，\(\theta\) 的窗口也受限制。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-18.html"><span class="dir">上一课 · L1-18</span><span class="to">← 全微分与链式法则</span></a><a class="next" href="L1-20.html"><span class="dir">下一课 · L1-20</span><span class="to">曲线积分、路径无关与 Green 公式 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

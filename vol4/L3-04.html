@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-04 泰勒级数、洛朗级数与奇点分类 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-01.html">01</a><a href="L3-02.html">02</a><a href="L3-03.html">03</a>
+    <a href="L3-04.html">04</a><a href="L3-05.html">05</a><a href="L3-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 1 章 · L3-04</span></div>
+  <h1>泰勒级数、洛朗级数与奇点分类</h1>
+  <p class="standfirst">拿 \(1/(1+x^2)\) 在 \(x=0\) 展开，取六项去算 \(x=2\)：级数给出 \(1-4+16-64+\cdots\)，越加越大，早就发散；可函数在 \(x=2\) 明明等于 \(0.2\)。实轴上这个函数光滑得没有一丝破绽，幂级数却只肯在 \(|x|\lt1\) 里干活。把 \(x\) 换成 \(z\)，答案立刻现形：两个奇点 \(\pm\mathrm i\) 离原点正好 1，墙在那里，灯照不过去。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-10 幂级数、L3-03 柯西积分公式</span>
+    <span>这一节解决：泰勒系数 · 洛朗环域 · 奇点三分 · 支点与割线</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
+  <p>一、几何级数 \(\sum z^n\) 什么时候收敛，和是多少？二、\(\mathrm e^z\)、\(\sin z\) 的麦克劳林级数各是什么？三、柯西积分公式把 \(f(z_0)\) 写成什么样的围道积分？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、\(|z|\lt1\) 时收敛，和为 \(1/(1-z)\)；\(|z|\ge1\) 发散。见 <a href="../vol2/L1-10.html">L1-10</a>。</p>
+    <p>二、\(\mathrm e^z=\sum z^n/n!\)，\(\sin z=\sum(-1)^kz^{2k+1}/(2k+1)!\)。这两条是本节判断奇点类型的积木，见 <a href="../vol2/L1-10.html">L1-10</a>。</p>
+    <p>三、\(f(z_0)=\frac{1}{2\pi\mathrm i}\oint_\gamma\frac{f(z)}{z-z_0}\,\mathrm dz\)，条件是 \(f\) 在围道及其内部解析。见 <a href="L3-03.html">L3-03</a>。</p>
+  </div></details>
+</div>
+
+<p class="lede">上一课把解析函数的各阶导数写成了围道积分：\(f^{(n)}(z_0)\) 是边界值的一次加权平均。除以 \(n!\)，就得到泰勒系数。于是“展开”不再靠求导硬算，而是由边界上的值统一供货。更有用的是反过来：收敛半径不用算系数比值，只要看最近的奇点在哪里。</p>
+
+<p class="sym-line">先认三个符号：<button type="button" class="sym-hit" data-sym="z0" data-vol="4">z<sub>0</sub></button> 展开点、<button type="button" class="sym-hit" data-sym="aminus1" data-vol="4">a<sub>−1</sub></button> 负一次项系数、<button type="button" class="sym-hit" data-sym="arg" data-vol="4">arg z</button> 辐角。点一下看卡片。</p>
+
+<h2 id="s-L3-04-01">系数由边界供货</h2>
+
+<p>从柯西公式出发。对围道上的 \(\zeta\) 与内部的 \(z\)，把核拆成几何级数：</p>
+
+<div class="eq" id="eq-4-1-4-01">
+  \[ \frac{1}{\zeta-z}=\frac{1}{(\zeta-z_0)-(z-z_0)}=\frac{1}{\zeta-z_0}\sum_{n=0}^{\infty}\left(\frac{z-z_0}{\zeta-z_0}\right)^{n}, \]
+</div>
+
+<p>收敛条件是 \(|z-z_0|\lt|\zeta-z_0|\)，也就是 \(z\) 比围道更靠近展开点。代进柯西公式，逐项积分（围道上一致收敛，可以交换）：</p>
+
+<div class="eq" id="eq-4-1-4-02">
+  \[ f(z)=\sum_{n=0}^{\infty}a_n(z-z_0)^n,\qquad a_n=\frac{f^{(n)}(z_0)}{n!}=\frac{1}{2\pi\mathrm i}\oint_\gamma\frac{f(\zeta)}{(\zeta-z_0)^{n+1}}\,\mathrm d\zeta. \]
+  <span class="no">(4.1.17)</span>
+</div>
+
+<p>三个例子必须背下来，因为后面的计算都拿它们当积木：</p>
+
+<div class="eq" id="eq-4-1-4-03">
+  \[ \mathrm e^z=\sum_{n=0}^\infty\frac{z^n}{n!}\ (R=\infty);\qquad \frac{1}{1-z}=\sum_{n=0}^\infty z^n\ (R=1);\qquad \ln(1+z)=\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n}z^n\ (R=1). \]
+</div>
+
+<p>为什么 \(1/(1-z)\) 的半径是 1？它在 \(z=1\) 有一个一阶极点，离原点距离 1。级数在 \(|z|\lt 1\) 收敛、在 \(|z|\gt 1\) 发散。哪怕 \(z=2\) 处函数值 \(-1\) 完全正常，级数也救不了它。收敛半径是<b>解析性</b>的边界，不是函数值的边界。</p>
+
+<p>实分析里有一个老困惑：\(1/(1+x^2)\) 在实轴上处处光滑，泰勒级数却只在 \(|x|\lt 1\) 收敛。把 \(x\) 换成 \(z\)，答案立刻出现：\(\pm\mathrm i\) 两个奇点离原点距离为 1。实轴上看不见它们，因为它们不在实轴上。复平面把收敛半径的真相露了出来。</p>
+
+<figure class="lab" id="fig-tay">
+  <div class="lab-head"><span class="fig-no">图 1-08</span><h3>部分和沿着收敛圆盘爬向函数值</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 400" role="img" aria-label="左边是半径一的收敛圆盘与实轴上零点五处的点，右边是部分和随项数 N 的折线，逼近极限二">
+      <title>收敛圆盘与部分和</title>
+      <desc>左图金色虚线是半径一的收敛圆盘，青点在实轴零点五处，圆盘边界在 z 等于一。右图横轴是项数 N，纵轴是部分和 S N。青色折线从一爬到一点九八四，金色虚线是极限二；最后一点标出与极限的差约零点零一六。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左图是 \(1/(1-z)\) 的收敛圆盘，青点固定取 \(z=0.50\)。右图是部分和 \(S_N=(1-z^{N+1})/(1-z)\) 随项数的走势：\(N=0\) 时 \(S_0=1.000\)，一路爬到 \(N=6\) 的 \(S_6=1.9844\)，金色虚线是极限 \(1/(1-z)=2.000\)，差 \(0.0156\)。误差按 \(|z|^N\) 指数衰减，\(|z|=0.5\) 时每加一项误差减半。把 \(z\) 推向 \(0.85\)，同样六项的部分和是 \(4.53\)，离极限 \(6.67\) 还差 \(2.14\)——收敛慢到几乎停住，圆盘边缘一定有奇点，这就是它的数值影子。</p></figcaption>
+</figure>
+
+<p>圆盘里的每一点都适用同一结论，图 1-08 只画实轴是为了好读。误差公式是</p>
+
+<div class="eq" id="eq-4-1-4-04">
+  \[ \left|S_N-\frac{1}{1-z}\right|=\frac{|z|^{N+1}}{|1-z|}. \]
+</div>
+
+<p>\(|z|=0.5\) 时 \(N=6\) 已经到 \(10^{-2}\) 量级；\(|z|=0.85\) 时衰减因子只有 0.85，四十项才勉强追上。\(|z|\to1\) 是另一回事：衰减因子趋近 1，收敛慢到几乎停住。</p>
+
+<h2 id="s-L3-04-02">允许负幂以后，环域决定系数</h2>
+
+<p>如果展开点本身就是一个奇点，泰勒展开没有立足之地，但可以退一步，在环域里展开。设 \(f\) 在 \(r\lt|z-z_0|\lt R\) 内解析。把柯西公式的核拆成两部分：靠近展开点的一侧展开成正幂，远离的一侧展开成负幂，两部分的收敛条件拼起来恰好是环域。结果是</p>
+
+<div class="eq" id="eq-4-1-4-05">
+  \[ f(z)=\sum_{n=-\infty}^{\infty}c_n(z-z_0)^n,\qquad c_n=\frac{1}{2\pi\mathrm i}\oint_{|z-z_0|=\rho}\frac{f(z)}{(z-z_0)^{n+1}}\,\mathrm dz,\quad r\lt\rho\lt R. \]
+  <span class="no">(4.1.18)</span>
+</div>
+
+<p>同一个环域内的洛朗展开唯一。理由与幂级数系数唯一相同：两边乘 \((z-z_0)^{-k-1}\)，沿环内的小圆积分，除 \(c_k\) 外全为零。这条唯一性很实用——只要用任何办法凑出一个在环域内收敛的双边级数，它就是洛朗展开，不必再算积分。</p>
+
+<p>拿 \(f(z)=1/[z(z-1)]\) 在 \(z_0=0\) 试一次。</p>
+
+<p><b>环域 \(0\lt|z|\lt1\)：</b>此时 \(|z|\lt1\)，把 \(1/(z-1)=-1/(1-z)=-\sum_{n\ge0}z^n\) 展开，再乘 \(1/z\)：</p>
+
+<div class="eq" id="eq-4-1-4-06">
+  \[ f(z)=-\frac1z-\sum_{n=0}^\infty z^n=-\frac1z-1-z-z^2-\cdots. \]
+</div>
+
+<p>负幂只有一项 \(-1/z\)，所以 \(z=0\) 是一阶极点，留数 \(c_{-1}=-1\)。</p>
+
+<p><b>环域 \(1\lt|z|\lt\infty\)：</b>此时 \(|z|\gt1\)，要按 \(1/z\) 展开：</p>
+
+<div class="eq" id="eq-4-1-4-07">
+  \[ \frac{1}{z-1}=\frac1z\cdot\frac{1}{1-1/z}=\sum_{n=0}^\infty z^{-n-1},\qquad f(z)=\frac1z\sum_{n=0}^\infty z^{-n-1}=\frac{1}{z^2}+\frac{1}{z^3}+\frac{1}{z^4}+\cdots. \]
+</div>
+
+<p>同一个函数、同一个展开点，系数整段换掉。原因只有一个：环域变了。问“洛朗展开是什么”而不说“在哪个环域”，等于没问。</p>
+
+<p>把这件事画在图上，就是一只以 \(z_0\) 为心的圆环在平面上伸缩：环带落在单位圆里面时，系数是 \(c_{-1}=-1\)、\(c_0=c_1=\cdots=-1\)；环带整个跑到 \(z=1\) 外面时，系数换成 \(c_{-2}=c_{-3}=\cdots=1\)，非负幂全零。把环带一拉、跨过 \(z=1\) 这个极点，两套系数就不再有意义——环内有奇点，洛朗展开的前提当场作废。所以“先画奇点、定环域、再动笔”不是规矩，是唯一的次序。</p>
+
+<p>注意 \(z=0\) 这个点本身也是奇点。环域的内半径取 0 时，\(z=0\) 被排除在环外；可取 0 并不表示那里能展开，只表示“除这一点外都解析”。这就是孤立奇点的定义：周围一圈解析，自己坏掉。</p>
+
+<h2 id="s-L3-04-03">三种坏法，主部长短定名</h2>
+
+<p>设 \(z_0\) 是孤立奇点，洛朗展开的负幂部分叫主部。主部的长短决定奇点的种类：</p>
+
+<div class="eq" id="eq-4-1-4-08">
+  \[ f(z)=\frac{c_{-m}}{(z-z_0)^m}+\cdots+\frac{c_{-1}}{z-z_0}+c_0+c_1(z-z_0)+\cdots \]
+  <span class="no">(4.1.19)</span>
+</div>
+
+<p><b>可去奇点：</b>主部为零，\(c_{-1}=c_{-2}=\cdots=0\)。此时 \(\lim_{z\to z_0}f(z)=c_0\) 存在且有限，补上 \(f(z_0)=c_0\)，函数就在这一点解析了。例子：</p>
+
+<div class="eq" id="eq-4-1-4-09">
+  \[ \frac{\sin z}{z}=1-\frac{z^2}{3!}+\frac{z^4}{5!}-\cdots, \]
+</div>
+
+<p>\(z=0\) 可去。所谓“可去”，不是把奇点抹掉，而是发现那里本来就没有洞，只是定义时漏写了一笔。</p>
+
+<p><b>极点：</b>主部只有有限项，最低负幂为 \((z-z_0)^{-m}\) 且 \(c_{-m}\ne0\)，称 \(m\) 阶极点。\(1/z^2\) 是二阶极点；\(1/[z(z-1)]\) 在 \(0\) 是一阶。极点附近的模按 \(|z-z_0|^{-m}\) 爆掉，方向再变也逃不出这个速率。</p>
+
+<p><b>本性奇点：</b>主部有无穷多项。例子：</p>
+
+<div class="eq" id="eq-4-1-4-10">
+  \[ \mathrm e^{1/z}=\sum_{n=0}^\infty\frac{1}{n!\,z^n}=1+\frac1z+\frac{1}{2z^2}+\cdots. \]
+</div>
+
+<p>负幂无穷。它在 \(z=0\) 附近的取值在复平面上稠密：对任意复数 \(A\)，都能找到一列 \(z_k\to0\) 使 \(f(z_k)\to A\)（Picard 大定理）。极点只朝一个方向爆，本性奇点什么值都能凑出来。数值感受：取 \(z=0.01\) 得 \(\mathrm e^{100}\approx2.7\times10^{43}\)；取 \(z=-0.01\) 得 \(\mathrm e^{-100}\approx3.7\times10^{-44}\)。同一个奇点两侧，一个爆到天文数字，一个几乎为零。</p>
+
+<figure class="lab" id="fig-sing">
+  <div class="lab-head"><span class="fig-no">图 1-09</span><h3>三类奇点沿实轴靠近时，模怎么走</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 470" role="img" aria-label="三条分栏的对数纵轴曲线：可去奇点贴着常数一，二阶极点两侧对称上升，本性奇点正侧爆炸负侧趋零">
+      <title>三类奇点的模</title>
+      <desc>三栏都画模的对数纵轴，横轴是实轴上离原点的距离。第一栏可去的 sin z 除以 z 几乎是一条水平线，贴近一。第二栏二阶极点 z 平方分之一，两侧按 h 的负二次方对称冲向高点。第三栏本性奇点 e 的 z 分之一次方，正侧指数爆炸，负侧指数趋零，两侧相差几十个数量级。金色虚线标出距离 h 等于零点二与负零点二，朱红点是对应的模。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>三条曲线是三类奇点沿实轴的模，纵轴取对数。固定 \(h=0.20\)：可去的 \(\sin z/z\) 在两侧都给出 \(\sin0.2/0.2\approx0.993\) 附近；二阶极点 \(1/z^2\) 两侧都是 \(|h|^{-2}=25.0\)，完全对称；本性奇点 \(\mathrm e^{1/z}\) 在正侧给 \(\mathrm e^{5}\approx1.48\times10^{2}\)，负侧给 \(\mathrm e^{-5}\approx6.7\times10^{-3}\)，两侧差五个数量级。只有本性奇点“认方向”，这就是主部项数不同带来的可观测差别。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-04-04">不写全级数也能判</h2>
+
+<p>每次写全洛朗级数太慢。三个判据够用。</p>
+
+<p><b>可去判据：</b>\(z_0\) 可去，当且仅当 \(f\) 在 \(z_0\) 附近有界（Riemann 可去奇点定理）。看到 \(|f|\le M\) 就够，不必算极限。\(\sin z/z\) 在原点附近被 1 压住，直接判可去。</p>
+
+<p><b>极点判据：</b>\(z_0\) 是 \(m\) 阶极点，当且仅当 \(f(z)=g(z)/(z-z_0)^m\)，其中 \(g\) 在 \(z_0\) 解析且 \(g(z_0)\ne0\)。等价的极限形式是</p>
+
+<div class="eq" id="eq-4-1-4-11">
+  \[ \lim_{z\to z_0}(z-z_0)^m f(z)=c_{-m}\ne0. \]
+  <span class="no">(4.1.20)</span>
+</div>
+
+<p><b>零点与极点的对偶：</b>若 \(f=\phi/\psi\)，\(\phi(z_0)\ne0\)，而 \(\psi\) 在 \(z_0\) 有 \(m\) 阶零点（即 \(\psi(z_0)=\psi'(z_0)=\cdots=\psi^{(m-1)}(z_0)=0\)、\(\psi^{(m)}(z_0)\ne0\)），则 \(z_0\) 是 \(f\) 的 \(m\) 阶极点。物理里出现的奇点大多是这种结构：有理函数、\(\Gamma\) 函数、Legendre 与 Bessel 方程的系数，都是“分子非零、分母有零点”。</p>
+
+<p><b>本性判据：</b>主部不是有限项，且沿不同方向极限不同或不存在。</p>
+
+<p>还有一种更容易被忽略的坏法：压根不是孤立奇点。\(f(z)=1/\sin(1/z)\) 的奇点满足 \(\sin(1/z)=0\)，即 \(z=1/(k\pi)\)，\(k=\pm1,\pm2,\dots\)。这些点以 \(0\) 为聚点，任何去心邻域里都塞满了奇点。函数在 \(0\) 附近不满足“除这一点外处处解析”，洛朗展开不存在，留数也无从谈起。</p>
+
+<p>收敛环域由奇点的位置定：以 \(z_0\) 为中心画圆，最近的内侧奇点给 \(r\)，最近的外侧奇点给 \(R\)。例：\(f(z)=1/[(z-1)(z-2)]\) 在 \(z_0=0\) 展开，奇点在 1 与 2，于是有三个环域：\(0\lt|z|\lt1\)、\(1\lt|z|\lt2\)、\(2\lt|z|\lt\infty\)，每个环域一套系数。物理上最常用最内环，因为它直接把留数 \(c_{-1}\) 端出来。</p>
+
+<p><b>换一种做法会错在哪：</b>把洛朗展开当成泰勒展开，只写正幂，理由是 \(z=0\) 处“函数值趋于无穷，管不了，就绕开”。错在绕不开：\(1/[z(z-1)]\) 在 \(0\lt|z|\lt1\) 里确实解析，可它在这一环域内不可能写成只含正幂的级数，因为只含正幂的级数在 \(z=0\) 有有限极限，而函数没有。负幂不是补丁，是这一环域里唯一合法的展开形式。</p>
+
+<h2 id="s-L3-04-05">支点：绕一圈，值换了</h2>
+
+<p>奇点还有一类，比极点更麻烦：绕着它走一圈，函数不回到原值。\(f(z)=z^{1/2}\) 就是。写成极坐标，\(z=r\mathrm e^{\mathrm i\theta}\)，平方根是 \(\sqrt r\,\mathrm e^{\mathrm i\theta/2}\)。\(\theta\) 加 \(2\pi\)，\(\theta/2\) 只加 \(\pi\)，函数值变号。再绕一圈才回到原值。这种点叫支点，绕它两圈才闭合。</p>
+
+<p>具体看一圈走下来的分裂。从正实轴出发绕原点逆时针走 \(240^\circ\)，\(z\) 落在幅角 \(240^\circ\)：主值支按 \((-\pi,\pi]\) 折回 \(-120^\circ\)，给出 \(\sqrt z=0.500-0.866\mathrm i\)；连续支不折回，相位取 \(120^\circ\)，给出 \(-0.500+0.866\mathrm i\)。同一个 \(z\)，两个值，跳变就发生在跨过负实轴、也就是割线的那一刻。走到 \(360^\circ\)，连续支落在 \(-1\)，主值支跳回 \(+1\)——一点没动，符号整块翻掉。</p>
+
+<p>\(\ln z\) 更极端：绕一圈，虚部加 \(2\pi\)，绕多少圈都不回来。上一课的 \(\oint\mathrm dz/z=2\pi\mathrm i\) 说的就是这件事。</p>
+
+<p>为了让函数单值，必须从支点剪一条割线，规定“不许穿过”。\(z^{1/2}\) 与 \(\ln z\) 通常沿负实轴剪开，辐角取 \((-\pi,\pi]\)。割线两侧的函数值不连续，差的正是绕行一周积累的相位。这条割线不是数学的花招：它是“多值”这件事在平面上的具体位置。</p>
+
+<p>物理上选哪一支，要看问题有没有“绕回来必须复原”的要求。若没有，主值省事；若有，就得带着割线走，或者上黎曼面。本卷后面算实积分时会遇到 keyhole 围道：沿割线上岸走进去、绕支点一小圈、再沿下岸走出来。上下岸的函数值差一个相位，积分不抵消，正好把多值性折成一个可算的因子。下一课会看到完整的算法。</p>
+
+<div class="wrong">
+  <span class="tag">把洛朗级数当成“只在圆内收敛”</span>
+  <p>在 \(1\lt|z|\lt\infty\) 里仍然用 \(\sum z^n\)。洛朗展开有内外两个半径，先画奇点位置、定环域，再动笔。环域定错，系数再算对也没用，因为围道根本不在收敛区里。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">不同环域的系数混着用</span>
+  <p>把 \(0\lt|z|\lt1\) 的展开拿去做 \(|z|\gt1\) 的围道积分。每个环域一套系数，围道必须落在所用环域内。同一个函数在两处的 \(c_{-1}\) 甚至可以一个是 \(-1\)、一个是 \(0\)，混用必然出错。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">看到“趋于无穷”就判极点</span>
+  <p>\(\mathrm e^{1/z}\) 沿正实轴趋于无穷，于是判成一阶极点。极点要求主部只有有限项；\(\mathrm e^{1/z}\) 的负幂无穷多，是本性奇点，而且沿负实轴趋于 0。判类型看主部项数，不看某一条路上的极限。</p>
+</div>
+
+<h2 id="s-L3-04-06">算例：两套系数与三个判据</h2>
+
+<p><b>算例一。</b>设 \(f(z)=1/[z(z-1)]\)，在 \(z_0=0\) 展开，分别写出 \(0\lt|z|\lt1\) 与 \(1\lt|z|\lt\infty\) 的系数。</p>
+
+<p>环域一：\(f=-1/z-\sum_{n\ge0}z^n\)。系数 \(c_{-1}=-1\)；\(c_0=c_1=c_2=\cdots=-1\)；其余负幂为零。</p>
+
+<p>环域二：\(f=\sum_{n\ge0}z^{-n-2}\)。系数 \(c_{-2}=c_{-3}=c_{-4}=\cdots=1\)；所有非负幂为零。</p>
+
+<p>用围道积分核对环域二：</p>
+
+<div class="eq" id="eq-4-1-4-12">
+  \[ c_{-2}=\frac{1}{2\pi\mathrm i}\oint_{|z|=3}\frac{f(z)}{z^{-1}}\,\mathrm dz=\frac{1}{2\pi\mathrm i}\oint_{|z|=3}\frac{\mathrm dz}{z-1}=\frac{1}{2\pi\mathrm i}\cdot2\pi\mathrm i=1. \]
+</div>
+
+<p>围道 \(|z|=3\) 落在环域 \(|z|\gt1\) 内，包住 \(z=1\)，结果一致。核对环域一：\(c_0=\frac{1}{2\pi\mathrm i}\oint_{|z|=1/2}f(z)/z\,\mathrm dz\)。在 \(|z|=1/2\) 上 \(1/(z-1)=-\sum z^n\) 一致收敛，逐项积分给 \(c_0=-1\)，也对。</p>
+
+<p>量纲：设 \(z\) 的单位是米，\(c_n\) 的单位是 \(f\) 的单位乘 \(\mathrm m^{-n}\)。环域一里 \(c_{-1}\) 带米、\(c_0\) 无量纲；环域二里全是负幂，量纲逐项升高。同一函数、不同环域的系数不能直接比较，量纲先提醒了这一点。</p>
+
+<p><b>算例二。</b>判断奇点类型。<b>(a)</b> \(\sin z/z\) 在 \(z=0\)；<b>(b)</b> \((\mathrm e^z-1)/z^2\) 在 \(z=0\)；<b>(c)</b> \(\mathrm e^{1/z}\) 在 \(z=0\)。</p>
+
+<p><b>(a)</b> \(\sin z=z-z^3/6+\cdots\)，除以 \(z\) 得 \(1-z^2/6+\cdots\)，主部为零，可去，补上 \(f(0)=1\)。</p>
+
+<p><b>(b)</b> \(\mathrm e^z-1=z+z^2/2+z^3/6+\cdots\)，除以 \(z^2\) 得 \(1/z+1/2+z/6+\cdots\)，主部只有 \(1/z\)，一阶极点，留数 \(c_{-1}=1\)。用零点极点对偶也得到同一结论：分子一阶零点，分母二阶零点，差一阶。</p>
+
+<p><b>(c)</b> \(\mathrm e^{1/z}=\sum 1/(n!z^n)\)，负幂无穷，本性奇点。两侧数值见上文：\(z=0.01\) 给 \(2.7\times10^{43}\)，\(z=-0.01\) 给 \(3.7\times10^{-44}\)。</p>
+
+<h2 id="s-L3-04-07">边界：环域、孤立性与留数的前提</h2>
+
+<p>四条边界，按踩坑频率排。第一条，环域必须先定。系数是环域的产物，不是函数的属性；同一个点、同一个函数，两套系数可以完全不相干。第二条，奇点必须是孤立的。\(1/\sin(1/z)\) 在原点附近堆了无穷多个奇点，洛朗展开不存在，留数也无从定义。第三条，支点不是极点。绕一圈不回来的点没有洛朗展开，处理它要割线、要 keyhole 围道，不能套 \(c_{-1}\) 的账。第四条，可去奇点的主部为零，别把它当极点算留数——\(\sin z/z\) 在原点的主部为零，留数是 0，不是 1。</p>
+
+<p>收敛半径那一条还有反向用法。看到级数在某个圆盘内收敛、在外面发散，可以断定圆盘边界上至少有一个奇点；这个结论不告诉你奇点长什么样，只保证它在那里。反过来，知道全部奇点的位置，就能把复平面切成若干环域，每一块各有一套展开——这套“按奇点分块”的思路，在下一课算实积分时决定了围道该往哪补、补多大。</p>
+
+<p>最后一条最实际：洛朗系数 \(c_{-1}\) 与积分值的关系是下一课的全部内容，但它只对孤立奇点成立。碰到非孤立奇点或支点，积分照样可能算得出来，只是不能用“数留数”的办法，得回到参数化定义或割线围道。工具越顺手的页面，越要先问一句：前提满足了吗？</p>
+
+<h2 id="s-L3-04-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>把 \(f(z)=1/(1-z)\) 在 \(z_0=0\) 与 \(z_0=2\) 分别展开，并写出各自的收敛半径。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>在 0：</b>\(\sum_{n\ge0}z^n\)。奇点在 1，半径 \(R=1\)。</p>
+    <p><b>在 2：</b>改写 \(1/(1-z)=1/[-1-(z-2)]=-1/[1+(z-2)]=-\sum_{n\ge0}(-1)^n(z-2)^n\)，即 \(-1+(z-2)-(z-2)^2+\cdots\)。奇点 \(z=1\) 到 2 的距离为 1，半径仍是 \(R=1\)。</p>
+    <p><b>核对：</b>\(z=2.5\) 处级数给 \(-1+0.5-0.25+\cdots=-2/3\)，函数值 \(1/(1-2.5)=-2/3\)，一致（\(|z-2|=0.5\lt1\)）。展开点换了，系数全换，半径由“到奇点的距离”统一决定。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(f(z)=1/[z^2(z-1)]\) 在 \(z=0\) 的奇点类型与留数 \(c_{-1}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>类型：</b>分母在 0 有二阶零点、分子非零，故为二阶极点。</p>
+    <p><b>留数：</b>在 \(0\lt|z|\lt1\) 展开 \(1/(z-1)=-\sum_{n\ge0}z^n\)，故 \(f=-1/z^2-1/z-1-z-\cdots\)，\(c_{-1}=-1\)。</p>
+    <p><b>用公式核对：</b>\(c_{-1}=\lim_{z\to0}\frac{\mathrm d}{\mathrm dz}[z^2f(z)]=\lim_{z\to0}\frac{\mathrm d}{\mathrm dz}\frac{1}{z-1}=\lim_{z\to0}\frac{-1}{(z-1)^2}=-1\)。一致。这条“\(m\) 阶极点留数公式”下一课正式给出。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(f(z)=1/\sin(1/z)\) 在 \(z=0\) 是孤立奇点吗？为什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>不是。</b>奇点满足 \(\sin(1/z)=0\)，即 \(1/z=k\pi\)，\(z=1/(k\pi)\)（\(k=\pm1,\pm2,\dots\)）。这些点以 \(0\) 为聚点：\(k\to\infty\) 时 \(1/(k\pi)\to0\)。</p>
+    <p><b>后果：</b>任何去心邻域 \(0\lt|z|\lt\rho\) 里都塞满奇点，不满足“除 \(z_0\) 外处处解析”的孤立性。\(z=0\) 是非孤立奇点，没有洛朗展开，不能谈留数。</p>
+    <p><b>要点：</b>“奇点的聚点”是本性奇点之外的另一类坏法；本卷只在反例里出现，但它提醒你，洛朗展开的前提是环域内干净。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-03.html"><span class="dir">上一课 · L3-03</span><span class="to">← 复积分与柯西定理</span></a><a class="next" href="L3-05.html"><span class="dir">下一课 · L3-05</span><span class="to">留数定理与实积分 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 1-08 收敛圆与部分和 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-tay svg');
+    if(!svg) return;
+    var CX=175, CY=205, RS=95, X0=430, X1=695, Y0=330, VS=64;
+    var gBase = el('g', {}, svg);
+    el('line', {x1:CX-115, y1:CY, x2:CX+115, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:CX, y1:CY-108, x2:CX, y2:CY+108, class:'axis'}, gBase);
+    el('circle', {cx:CX, cy:CY, r:RS, fill:'none', class:'ghost'}, gBase);
+    el('text', {x:CX+RS*0.7+4, y:CY-RS*0.7-6, class:'lbl', text:'|z| = 1'}, gBase);
+    el('text', {x:CX-108, y:CY+122, class:'lbl', text:'收敛圆盘'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0-150, x2:X0, y2:Y0+12, class:'axis'}, gBase);
+    el('text', {x:X0+6, y:Y0-158, class:'lbl', text:'部分和 S_N'}, gBase);
+    el('text', {x:X1-26, y:Y0+18, class:'lbl', text:'N'}, gBase);
+
+    function draw(){
+      var C = L.tokens();
+      var g = el('g', {}, svg);
+      var z = 0.50, N = 6;
+      el('circle', {cx:CX+RS*z, cy:CY, r:5, fill:C.accent}, g);
+      el('text', {x:CX+RS*z+8, y:CY-8, 'font-size':'10.5', fill:C.accent, text:'z = 0.50', 'paint-order':'stroke', stroke:C.page, 'stroke-width':'3'}, g);
+
+      var d='', i, s, px, py;
+      for(i=0;i<=N;i++){
+        s = (1-Math.pow(z, i+1))/(1-z);
+        px = X0 + (X1-X0)*(i/Math.max(N,1));
+        py = Y0 - s*VS;
+        d += (i?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:C.accent, 'stroke-width':2}, g);
+      var ideal = 1/(1-z);
+      el('line', {x1:X0, y1:Y0-ideal*VS, x2:X1, y2:Y0-ideal*VS, stroke:C.warm, 'stroke-width':1.2, 'stroke-dasharray':'6 4'}, g);
+      el('text', {x:X0+8, y:Y0-ideal*VS-8, 'font-size':'10.5', fill:C.warm, text:'1/(1−z) = 2.000'}, g);
+      var sN = (1-Math.pow(z, N+1))/(1-z);
+      el('circle', {cx:X1, cy:Y0-sN*VS, r:4.5, fill:C.red}, g);
+      el('text', {x:X1-96, y:Y0-sN*VS+22, 'font-size':'10.5', fill:C.red, text:'S₆ = 1.9844'}, g);
+      el('text', {x:X0+8, y:Y0+30, class:'lbl', text:'误差 0.0156，每加一项减半'}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-09 三类奇点的模 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-sing svg');
+    if(!svg) return;
+    var XA=80, XB=690, XM=385, XR=250;
+    var bands = [
+      {top:34, base:122, lo:-1, hi:1, label:'可去：sin z / z'},
+      {top:160, base:248, lo:-1, hi:4, label:'二阶极点：1 / z²'},
+      {top:286, base:374, lo:-3, hi:6, label:'本性：exp(1 / z)'}
+    ];
+    var gBase = el('g', {}, svg);
+    var defs = el('defs', {}, svg);
+    var bi;
+    for(bi=0; bi<bands.length; bi++){
+      var b = bands[bi];
+      var cp = el('clipPath', {id:'clip-sing-'+bi}, defs);
+      el('rect', {x:XA-4, y:b.top-4, width:(XB-XA)+8, height:(b.base-b.top)+8}, cp);
+      el('line', {x1:XA, y1:b.base, x2:XB, y2:b.base, class:'axis'}, gBase);
+      el('line', {x1:XM, y1:b.top-6, x2:XM, y2:b.base, class:'grid'}, gBase);
+      el('text', {x:XA, y:b.top-10, class:'lbl', text:b.label}, gBase);
+      el('text', {x:XB-34, y:b.base-6, class:'lbl', text:'Re z'}, gBase);
+      el('text', {x:XM-4, y:b.base+13, class:'lbl', text:'0'}, gBase);
+    }
+
+    function ymap(v, b){
+      var g = Math.log10(Math.max(v, 1e-12));
+      var t = (g-b.lo)/(b.hi-b.lo);
+      return b.base - t*(b.base-b.top);
+    }
+
+    function draw(){
+      var C = L.tokens();
+      var g = el('g', {}, svg);
+      var h = 0.20, bi, i, x, v, gg, d, pen, Y;
+      for(bi=0; bi<bands.length; bi++){
+        var b = bands[bi];
+        d=''; pen=false;
+        for(i=0;i<=240;i++){
+          x = -0.6 + 1.2*i/240;
+          if(Math.abs(x) < 0.004) x = 0.004;
+          if(bi === 0){ v = Math.abs(Math.sin(x)/x); }
+          else if(bi === 1){ v = 1/(x*x); }
+          else { v = Math.exp(1/x); }
+          gg = Math.log10(Math.max(v, 1e-12));
+          gg = Math.max(b.lo-2, Math.min(b.hi+2, gg));
+          Y = b.base - (gg-b.lo)/(b.hi-b.lo)*(b.base-b.top);
+          d += (pen?'L':'M')+(XM+x*XR).toFixed(1)+' '+Y.toFixed(1);
+          pen = true;
+        }
+        el('path', {d:d, fill:'none', stroke:C.accent, 'stroke-width':1.8, 'clip-path':'url(#clip-sing-'+bi+')'}, g);
+        var vp, vm;
+        if(bi === 0){ vp = Math.sin(h)/h; vm = Math.sin(-h)/(-h); }
+        else if(bi === 1){ vp = 1/(h*h); vm = 1/(h*h); }
+        else { vp = Math.exp(1/h); vm = Math.exp(-1/h); }
+        el('line', {x1:XM-h*XR, y1:b.top-2, x2:XM-h*XR, y2:b.base, stroke:C.warm, 'stroke-width':1, 'stroke-dasharray':'3 3'}, g);
+        el('line', {x1:XM+h*XR, y1:b.top-2, x2:XM+h*XR, y2:b.base, stroke:C.warm, 'stroke-width':1, 'stroke-dasharray':'3 3'}, g);
+        el('circle', {cx:XM-h*XR, cy:ymap(vm, b), r:4, fill:C.red}, g);
+        el('circle', {cx:XM+h*XR, cy:ymap(vp, b), r:4, fill:C.red}, g);
+      }
+      el('text', {x:XA, y:416, class:'lbl', text:'h = 0.20：两侧 0.993 | 25.0 与 25.0 | 1.48×10² 与 6.7×10⁻³'}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

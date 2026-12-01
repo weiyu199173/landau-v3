@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-06 共形映射 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-01.html">01</a><a href="L3-02.html">02</a><a href="L3-03.html">03</a>
+    <a href="L3-04.html">04</a><a href="L3-05.html">05</a><a href="L3-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 1 章 · L3-06</span></div>
+  <h1>共形映射</h1>
+  <p class="standfirst">飞机机翼的截面不是圆，也不是椭圆，而是一条前缘圆钝、后缘尖锐的封闭曲线。绕着它算空气的流场，边界条件必须落在那条曲线上——这是偏微分方程里最难办的一类条件。可如果存在一个解析函数，把这条曲线连同外部的空气一块“搬”成一个圆和圆外，问题立刻变成教科书里那道有现成答案的题。搬完把答案再搬回来，翼型上的流速、压力就都有了。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-02 解析函数、L3-03 柯西定理</span>
+    <span>这一节解决：保角性 · Möbius 变换 · 标准映射 · 边值搬运</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
+  <p>一、解析函数的一阶展开 \(f(z_0)+f'(z_0)(z-z_0)\) 在几何上做了什么？二、一个非零复数乘上小位移，长度和角度各怎么变？三、上半平面与单位圆之间，你能写出一条把实轴送到圆周的映射吗？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、局部一次旋转加一次缩放，旋转角 \(\arg f'(z_0)\)、缩放 \(|f'(z_0)|\)。见 <a href="L3-02.html">L3-02</a>。</p>
+    <p>二、长度乘模；角度加辐角。乘同一个数对所有方向一样，所以夹角不变。见 <a href="L3-01.html">L3-01</a>。</p>
+    <p>三、\(w=(z-\mathrm i)/(z+\mathrm i)\) 把实轴送到 \(|w|=1\)，上半平面送进圆内。下面会逐点核对，构造思路见 <a href="L3-02.html">L3-02</a> 的线性化讨论。</p>
+  </div></details>
+</div>
+
+<p class="lede">解析函数不只是“能求导的函数”，它同时是一台几何机器：吃进一块区域，吐出一块区域，而且吐出来的图形还保留了原来图形每个交点的夹角。这个性质叫保角。它听起来像一件纯粹的几何雅事，实际上是解方程的手艺——区域可以换，方程的形式不变，边界条件跟着坐标一起搬。搬到一个自己会解的地方算完，再搬回来。整节讲的都是这台机器的操作手册。</p>
+
+<p class="sym-line">先认三个符号：<button type="button" class="sym-hit" data-sym="fprime" data-vol="4">f′</button> 复导数、<button type="button" class="sym-hit" data-sym="arg" data-vol="4">arg z</button> 辐角、<button type="button" class="sym-hit" data-sym="i" data-vol="4">i</button> 虚数单位。点一下看卡片。</p>
+
+<h2 id="s-L3-06-01">局部看，只剩一次旋转加一次放大</h2>
+
+<p>设 \(f\) 在 \(z_0\) 解析、\(f'(z_0)\ne0\)。在 \(z_0\) 附近把 \(f\) 展开，只留一阶：</p>
+
+<div class="eq" id="eq-4-1-6-01">
+  \[ f(z)=f(z_0)+f'(z_0)(z-z_0)+O\big((z-z_0)^2\big). \]
+</div>
+
+<p>于是小位移 \(\Delta z=z-z_0\) 的像位移是 \(\Delta w\approx f'(z_0)\Delta z\)。而一个非零复数乘上去，几何上只有一个意思：</p>
+
+<div class="eq" id="eq-4-1-6-02">
+  \[ f'(z_0)=|f'(z_0)|\,\mathrm e^{\mathrm i\alpha},\qquad \Delta w=|f'(z_0)|\,\mathrm e^{\mathrm i\alpha}\,\Delta z. \]<span class="no">4.1.28</span>
+</div>
+
+<p>\(\mathrm e^{\mathrm i\alpha}\) 把方向转 \(\alpha\)，\(|f'(z_0)|\) 把长度乘一个固定的倍数。关键在于 \(f'(z_0)\) 是一个数，与 \(\Delta z\) 朝哪个方向无关。所以从 \(z_0\) 出发的所有小箭头，都被<b>同一个</b>旋转和<b>同一个</b>缩放作用。两条曲线在 \(z_0\) 相交，各自的切向量同时转 \(\alpha\)，夹角当然不变。</p>
+
+<p>保角的秘密就这么点儿：局部线性化的结果是一个相似变换，而相似变换保角。它保的只有角，不保长度——长度要按 \(|f'(z_0)|\) 缩放，面积按 \(|f'(z_0)|^2\) 缩放，而且这两个倍数逐点不同。把“共形”读成“不变形”是错的，它保的是局部的角度，不是尺寸。</p>
+
+<p>\(f'(z_0)=0\) 时，一次项消失，主部降阶。设第一个非零项是 \(k\) 次，\(f(z)-f(z_0)\approx c_k(z-z_0)^k\)。乘方 \((\cdot)^k\) 把辐角乘 \(k\)，夹角被放大 \(k\) 倍。\(f(z)=z^2\) 在原点把 \(45^\circ\) 拉成 \(90^\circ\)；一般地 \(z^k\) 在原点把夹角放大 \(k\) 倍。这样的点叫<b>临界点</b>，导数在那里为零，保角性失效。失效是局部的：\(z^2\) 把第一象限（张角 \(\pi/2\)）映成上半平面（张角 \(\pi\)），整个区域的映射照样是一一的，只是在原点这个角点上“张开”了。</p>
+
+<figure class="lab" id="fig-angle">
+  <div class="lab-head"><span class="fig-no">图 1-12</span><h3>夹角搬过去一样大，臂长却被缩放了</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="z 平面上两条夹角五十度的射线及其小方格，在 w 平面上整体转过二十五度、放大一点二五倍，夹角仍是五十度">
+      <title>保角性</title>
+      <desc>左图两条射线从 z 零出发，一条沿实轴，一条向上倾斜五十度，中间标出夹角 alpha，旁边有一个小方格。右图是它们经解析映射后的像：两条射线整体逆时针转二十五度，臂长乘一点二五倍，小方格仍是方格，夹角仍标着 alpha 五十度。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左图 \(z\) 平面上两条射线的夹角固定为 \(50^\circ\)。右图是它们的像：整体转过 \(25^\circ\)、臂长乘 \(1.25\)，夹角读数仍是 \(50^\circ\)。旁边那个小方格最说明问题——它在映射后还是方格，没有被压成菱形或长方形。若换成实可微但非解析的映射，例如 \(u=x\)、\(v=2y\)，方格会被拉成长方形，直角立刻变样。只保角、不保长度，这一帧就够看明白。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-06-02">分式线性变换：圆和直线并成一类</h2>
+
+<p>要用映射搬区域，得先有一批好用的搬运工具。最规矩的一批是一次分式：</p>
+
+<div class="eq" id="eq-4-1-6-03">
+  \[ w=\frac{az+b}{cz+d},\qquad a,b,c,d\in\mathbb C,\qquad ad-bc\ne0. \]<span class="no">4.1.29</span>
+</div>
+
+<p>条件 \(ad-bc\ne0\) 不是装饰。若它为零，分子分母成比例，\(\frac{az+b}{cz+d}\) 约掉之后是一个常数，整个平面被压成一个点，谈不上变换。反解也说明这一点：\(z=\dfrac{dw-b}{-cw+a}\)，系数矩阵的行列式还是 \(ad-bc\)，它不为零，反解才有意义，映射才是一一的。</p>
+
+<p><b>复合封闭。</b>两个这种变换接起来，还是这种形状。用矩阵写最省事：把 \(w=(az+b)/(cz+d)\) 记成 \(\begin{pmatrix}a&b\\c&d\end{pmatrix}\)，复合就是矩阵相乘，行列式的乘积 \((ad-bc)(a'd'-b'c')\) 仍非零。所以全体 Möbius 变换（模掉整体乘常数）构成一个群，记作 \(PSL(2,\mathbb C)\)。这个群在物理里出现得比想象中多，相对论的天球、量子态的相位，都是它在管。</p>
+
+<p><b>保广义圆。</b>把 \(z=(dw-b)/(-cw+a)\) 代进圆方程 \(|z-z_1|=r\)，两边平方去根号，得到 \(z\) 的二次式；再代入，\(w\) 与 \(\bar w\) 出现的最高次仍是二次，整理后形如</p>
+
+<div class="eq" id="eq-4-1-6-04">
+  \[ A|w|^2+Bw+\bar B\bar w+C=0,\qquad A,C\in\mathbb R. \]
+</div>
+
+<p>这正是一般“圆或直线”的方程：\(A\ne0\) 时配方得一个圆，\(A=0\) 时是一次方程，是一条直线。直线被当成“半径无穷大的圆”，两类曲线合成一个概念，叫<b>广义圆</b>。Möbius 变换在扩充复平面 \(\mathbb C\cup\{\infty\}\) 上把广义圆映成广义圆，一个也不多、一个也不少。</p>
+
+<p>圆确实可以映成直线，条件是这个圆经过了被映到无穷远的那一点。\(w=1/z\) 把 \(z=0\) 送到 \(\infty\)，于是任何过原点的圆都被拉直成一条不过原点的直线；不过原点的圆仍映成圆。具体到数上：圆心 \(0.5+0.5\mathrm i\)、半径 \(0.4\) 的圆，\(|c|^2-r^2=0.5-0.16=0.34\)，像的圆心是 \((0.5-0.5\mathrm i)/0.34\approx(1.47,-1.47)\)、半径 \(0.4/0.34\approx1.18\)。把圆心往原点挪，\(|c|^2-r^2\to0\)，像的半径发散，极限就是一条直线。这件事有个直接的用处：任何由圆弧和直线拼成的区域（半平面、圆盘、月牙、楔形），都能靠 Möbius 搬到上半平面或单位圆，因为边界是广义圆，搬过去还是广义圆，再挪到标准位置就行。</p>
+
+<p><b>三点定唯一。</b>给定三个不同的点 \(z_1,z_2,z_3\) 和它们各自的像 \(w_1,w_2,w_3\)，存在唯一的 Möbius 变换。显式的写法用交比：</p>
+
+<div class="eq" id="eq-4-1-6-05">
+  \[ \frac{(w-w_1)(w_2-w_3)}{(w-w_3)(w_2-w_1)}=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}. \]
+</div>
+
+<p>这条是构造映射的主工具：先定三个边界点的去向，映射就被钉死了，剩下的点没有自由。实际操作里不必真解这个方程，认出“把哪个点送到 \(0\)、哪个送到 \(\infty\)”往往一步就够。</p>
+
+<p><b>四个基本件。</b>平移 \(z\mapsto z+b\)；旋转 \(z\mapsto\mathrm e^{\mathrm i\alpha}z\)；伸缩 \(z\mapsto rz\)（\(r\gt0\)）；反演 \(z\mapsto1/z\)。任何一个 Möbius 变换都是这四者的复合：先平移把极点送到原点，再反演，再旋转伸缩，最后平移回来。手算复合时按这个顺序拆，比硬套公式可靠。</p>
+
+<p><b>换一种做法会错在哪：</b>把 Möbius 当成万能搬运工，任何区域都拿分式一次式去搬。错在 Möbius 只认广义圆：边界必须是圆或直线，搬完还是圆或直线。碰到一条平行带、一个张角 \(60^\circ\) 的楔形、一条缝，分式线性变换搬不动——带子的两条平行边没有有限远交点，楔形的两条边在顶点相交，都不是广义圆能描述的结构。这类形状得请 \(\mathrm e^z\)、\(z^{n/2}\) 出场：它们不把直线映成直线，正因如此才能把“平行”改成“径向”、把“尖角”摊成“平角”。</p>
+
+<h2 id="s-L3-06-03">把上半平面装进单位圆</h2>
+
+<p>最常用的一条映射是</p>
+
+<div class="eq" id="eq-4-1-6-06">
+  \[ w=\frac{z-\mathrm i}{z+\mathrm i}. \]<span class="no">4.1.30</span>
+</div>
+
+<p>先核对三个点。<b>\(z=\mathrm i\)：</b>分子为零，\(w=0\)，圆心。<b>\(z=0\)：</b>\(w=(-\mathrm i)/(\mathrm i)=-1\)，落在单位圆上。<b>\(z\to\infty\)：</b>分子分母同阶，比值趋于 \(1\)，也落在圆上。三点定了，映射唯一。</p>
+
+<p>再核对整条实轴。取 \(z=x\in\mathbb R\)：</p>
+
+<div class="eq" id="eq-4-1-6-07">
+  \[ |w|^2=\frac{|x-\mathrm i|^2}{|x+\mathrm i|^2}=\frac{x^2+1}{x^2+1}=1. \]
+</div>
+
+<p>实轴整条压到单位圆周上。上半平面去哪儿了？取一个内点试，\(z=\mathrm i\) 给 \(w=0\)，在圆内；再取 \(z=2\mathrm i\)，\(w=\frac{\mathrm i}{3\mathrm i}=\frac13\approx0.333\)，也在圆内，而且 \(\operatorname{Im}z\) 越大越靠近圆心。所以上半平面映到单位圆内部，实轴映到圆周。逆映射把圆搬回半平面：</p>
+
+<div class="eq" id="eq-4-1-6-08">
+  \[ z=\mathrm i\,\frac{1+w}{1-w}. \]
+</div>
+
+<p>为什么这条映射值得单独记。上半平面的 Dirichlet 问题——给定实轴上的边界值，求上半平面里的调和函数——有显式的 Poisson 积分；单位圆的 Dirichlet 问题也有显式公式。两者通过这条映射互换，圆内的问题可以搬到半平面上算，半平面上的问题也可以搬进圆里算。更一般地，只要区域边界由圆弧和直线拼成，就能用 Möbius 搬到半平面或单位圆。</p>
+
+<div class="wrong">
+  <span class="tag">边界映对了，内部却映到了圆外</span>
+  <p>\(w=\dfrac{z-\mathrm i}{z+\mathrm i}\) 与 \(w=\dfrac{z+\mathrm i}{z-\mathrm i}\) 都把实轴送到单位圆，但一个把上半平面送到圆内，另一个送到圆外。区别只能靠代一个内点看出来：前者代 \(z=\mathrm i\) 得 \(0\)，后者分母为零发散。别凭“公式看着对”下结论，代一个点，一秒钟的事。</p>
+</div>
+
+<h2 id="s-L3-06-04">不保角的三件必需品</h2>
+
+<p>Möbius 只会搬圆和直线。遇到“带”“角”“缝”这类边界，得请初等函数出场。</p>
+
+<p><b>\(w=\mathrm e^z\)。</b>把 \(z=x+\mathrm iy\) 代进去，\(w=\mathrm e^x\mathrm e^{\mathrm iy}\)：实部 \(x\) 变成模，虚部 \(y\) 变成辐角。水平带 \(-\pi\lt y\lt\pi\) 因此被卷成“沿负实轴剪开的整个平面”，水平线变成从原点发出的射线，竖直线变成以原点为心的圆。指数映射就是“直角坐标换极坐标”的那台机器，专治“平行边界要改成径向边界”。</p>
+
+<p><b>\(w=z^2\)。</b>写 \(z=r\mathrm e^{\mathrm i\theta}\)，得 \(w=r^2\mathrm e^{\mathrm i2\theta}\)：模平方，角加倍。第一象限（张角 \(\pi/2\)）被拉成上半平面（张角 \(\pi\)）。推广到 \(w=z^{n/2}\)，张角 \(2\pi/n\) 的楔形被拉成半平面——把一个尖角“摊平”，这是处理角点附近奇性的标准动作。它在 \(z=0\) 不保角（临界点），但区域内部一一且保角，够用了。</p>
+
+<p><b>\(w=z+\dfrac1z\)。</b>儒可夫斯基变换。让 \(z=\mathrm e^{\mathrm i\theta}\) 沿单位圆走一圈：</p>
+
+<div class="eq" id="eq-4-1-6-09">
+  \[ w=\mathrm e^{\mathrm i\theta}+\mathrm e^{-\mathrm i\theta}=2\cos\theta\in\mathbb R. \]
+</div>
+
+<p>像始终落在实轴上。\(\theta\) 从 \(0\) 走到 \(\pi\)，\(w\) 从 \(2\) 走到 \(-2\)；\(\theta\) 从 \(\pi\) 走到 \(2\pi\)，又原路走回来。整个单位圆被对折成线段 \([-2,2]\)。为什么不保角？因为 \(w'=1-1/z^2\) 在 \(z=\pm1\) 处为零，而 \(\pm1\) 正好是这个圆的左右两端——临界点把圆“折”成了线段，折角处就是尖锐的后缘。</p>
+
+<p>工程上的用法在这儿：把 \(|z|=1\) 稍微抬高一点、圆心再偏移一点，得到一个偏离原点的圆；它在 \(w=z+1/z\) 下的像，就是一条有厚度、有弯度、后缘尖锐的封闭曲线——翼型。绕圆的流动有精确解（圆柱绕流加环量），搬过去就是绕翼型的流动。升力从哪儿来、后缘为什么不能有绕流，都能在这张图上读出来。</p>
+
+<figure class="lab" id="fig-jouk">
+  <div class="lab-head"><span class="fig-no">图 1-13</span><h3>儒可夫斯基：一个偏心圆搬成一条翼型</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 400" role="img" aria-label="左图是 z 平面上经过正一、包住负一的偏心圆，右图是它在 z 加 z 分之一映射下的翼型像，前缘圆钝后缘尖锐">
+      <title>儒可夫斯基翼型</title>
+      <desc>左图朱红虚线是标准的单位圆，它必被压成线段负二到二；青色圆是圆心负零点零八加零点零九 i、半径一点一零四的偏心圆，经过正一，把负一包在内部。右图是它的像：一条有厚度、略微上弯、后缘尖锐的封闭翼型曲线，朱红虚线标出线段负二到二。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左图朱红虚线是标准的 \(|z|=1\)，它必被压成线段 \([-2,2]\)；青色偏心圆圆心取 \(-0.08+0.09\mathrm i\)，半径 \(1.104\)（到 \(+1\) 的距离 \(1.084\) 再加圆钝量 \(0.02\)），所以它经过 \(+1\)、把 \(-1\) 圈在内部。右图是它的像：前缘圆钝、后缘尖锐、略微上弯的翼型。临界点 \(z=\pm1\) 在像里对应线段的两个端点，后缘的尖角就是从那里来的——保角性在临界点失效，圆被“折”出一个尖。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">把“保角”读成“保形”</span>
+  <p>有人以为共形映射把图形原样搬过去，长度、面积都不变。实际只有角度不变：长度按 \(|f'(z)|\) 缩放，面积按 \(|f'(z)|^2\) 缩放，而且这两个倍数逐点不同。翼型的一个小圆孔，搬过去会变成一个小椭圆，孔的面积也变了——这正是映射在做功，不是它在偷懒。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">拿 \(ad-bc=0\) 的式子当变换</span>
+  <p>\(w=\dfrac{2z+1}{4z+2}\) 看着很像 Möbius，可 \(2\cdot2-1\cdot4=0\)，分子分母成比例，约掉等于 \(\frac12\)。它不是变换，是一个常函数。检查行列式只要一秒，省下的是一整页白算。</p>
+</div>
+
+<h2 id="s-L3-06-05">搬边值问题的四步</h2>
+
+<p>设 \(\Omega\) 是一块形状讨厌的区域，要在里面解 \(\nabla^2u=0\)，边界上给定 \(u\)。整套流程只有四步。</p>
+
+<p><b>① 找映射。</b>用 Möbius 或初等函数把 \(\Omega\) 搬到标准区域 \(D\)（上半平面或单位圆），记 \(w=f(z)\)。这一步靠几何直觉加试错：边界上有几个角、几条平行线，决定了该用 \(z^{n/2}\) 还是 \(\mathrm e^z\)。</p>
+
+<p><b>② 搬运函数。</b>定义 \(U(w)=u\big(f^{-1}(w)\big)\)。因为 \(f^{-1}\) 解析，\(U\) 在 \(D\) 内仍然调和：</p>
+
+<div class="eq" id="eq-4-1-6-10">
+  \[ \nabla^2_w U=0\quad\Longleftrightarrow\quad \nabla^2_z u=0. \]<span class="no">4.1.31</span>
+</div>
+
+<p>理由是链式法则。把 \(u\) 看成 \(U\) 与 \(f\) 的复合，求两次导数，交叉项正好凑成柯西–黎曼条件消掉，剩下的关系是</p>
+
+<div class="eq" id="eq-4-1-6-11">
+  \[ \nabla^2_z u=|f'(z)|^2\,\nabla^2_w U. \]
+</div>
+
+<p>因子 \(|f'(z)|^2\) 非负，且在区域内部不为零（除非碰到临界点）。所以“等于零”这件事在两边同时成立或同时不成立。调和性被完整保留——这才是共形映射能用来解方程的根本原因，单靠保角还不够。</p>
+
+<p><b>③ 搬运边界条件。</b>Dirichlet 条件 \(u=\phi\) 直接变成 \(U=\phi\circ f^{-1}\)，值原样带过去，不带任何因子。Neumann 条件要当心，法向导数会多出一个 \(|f'(z)|\)：</p>
+
+<div class="eq" id="eq-4-1-6-12">
+  \[ \frac{\partial u}{\partial n}=\left|f'(z)\right|\frac{\partial U}{\partial n_w}. \]
+</div>
+
+<p>所以“法向速度为零”搬过去仍是“法向速度为零”（零乘任何数还是零），但“法向速度等于某个给定函数”就不能原样搬了，那个函数得除以 \(|f'|\)。</p>
+
+<p><b>④ 在标准区域解，再搬回。</b>上半平面的 Dirichlet 解由 Poisson 积分给出（L3-16 会详推）。拿最简单的例子热身：上半平面边界上 \(u=0\)（\(x\lt0\)）、\(u=1\)（\(x\gt0\)），求内部。答案是</p>
+
+<div class="eq" id="eq-4-1-6-13">
+  \[ u(x,y)=\frac{1}{\pi}\arg z=\frac{1}{\pi}\arctan\frac{y}{x}. \]
+</div>
+
+<p>验证两件事。调和性：它是幅角的线性函数，而 \(\arg z\) 在割线以外处处调和（与 \(\ln r\) 共轭）。边界值：\(x\gt0\) 时 \(\arg z\to0\)，给 \(u=0\)；\(x\lt0\) 时 \(\arg z\to\pi\)，给 \(u=1\)。都对。这个解只依赖幅角，等值线是从原点发出的射线，等值线与流线互相垂直——正是二维场该有的样子。</p>
+
+<p>这套模板的物理版本更直观。二维无旋不可压流动有复势 \(W(z)\)，平面静电场也有复势，结构一样：实部是势函数，虚部是流函数，两者共轭调和。共形映射保解析、保调和，于是把一个区域里的流动图案搬到另一个区域，流线还是流线，等势线还是等势线。机翼设计、堤坝渗流、电容器边缘效应，用的是同一张图纸。</p>
+
+<div class="wrong">
+  <span class="tag">Neumann 条件照着 Dirichlet 的样子搬</span>
+  <p>把 \(\partial u/\partial n\) 直接写成 \(\partial U/\partial n_w\)，不补 \(|f'|\)。若边界条件是“法向速度为零”，这一步侥幸不错；若给的是非零值，结果整体偏了一个 \(|f'|\)，而这个因子沿边界逐点变化，不是常数——错得悄无声息。检查办法：搬完之后回到原区域，看边界上的法向分量对不对。</p>
+</div>
+
+<h2 id="s-L3-06-06">两个核对算例</h2>
+
+<p><b>算例 6.1.</b>取 \(w=\dfrac{z-\mathrm i}{z+\mathrm i}\)，核对 \(z=0,1,\mathrm i,2\mathrm i\) 与 \(z\to\infty\) 的像。</p>
+
+<p>\(z=0\)：\(w=\dfrac{-\mathrm i}{\mathrm i}=-1\)，在圆上。<b>\(z=1\)：</b>\(w=\dfrac{1-\mathrm i}{1+\mathrm i}=\dfrac{(1-\mathrm i)^2}{2}=\dfrac{-2\mathrm i}{2}=-\mathrm i\)，在圆上。<b>\(z=\mathrm i\)：</b>\(w=0\)，圆心。<b>\(z=2\mathrm i\)：</b>\(w=\dfrac{\mathrm i}{3\mathrm i}=\dfrac13\approx0.333\)，在圆内。<b>\(z\to\infty\)：</b>\(w\to1\)，在圆上。</p>
+
+<p>再看一个贴近边界的点：\(z=0.1\mathrm i\) 给 \(w=\dfrac{-0.9\mathrm i}{1.1\mathrm i}=-0.818\)，几乎贴着圆周。规律清楚：实轴上的点全在圆周，上半平面越“深”的点越靠近圆心。</p>
+
+<p>量纲：映射里的 \(\mathrm i\) 实际上代表 \(1\) 米（若 \(z\) 有长度单位），分子分母同单位，\(w\) 无量纲。共形映射的输出天然是无量纲坐标，这也提醒一句：几何映射只认形状，不认尺度。适用条件：\(z\ne-\mathrm i\)，那一点被送到无穷远。</p>
+
+<p><b>算例 6.2.</b>取 \(w=z+\dfrac1z\)，让 \(z=\mathrm e^{\mathrm i\theta}\) 跑一圈，核对像的轨迹。</p>
+
+<p>代入得 \(w=2\cos\theta\)，实数。\(\theta:0\to\pi\) 时 \(w\) 从 \(2\) 走到 \(-2\)，\(\theta:\pi\to2\pi\) 又走回来。整圆被对折成线段 \([-2,2]\)。<b>不是一一映射：</b>\(\theta\) 与 \(-\theta\) 给同一个 \(w\)，上半圆与下半圆压到同一条线段上；圆内 \(|z|\lt1\) 与圆外 \(|z|\gt1\) 也压到同一片区域的不同叶，用时必须选分支。</p>
+
+<p><b>临界点：</b>\(w'=1-1/z^2=0\) 给 \(z=\pm1\)，正是线段的两个端点。共形性在端点失效，所以圆被“折”成线段而不是光滑曲线——这就是翼型后缘为什么尖。把 \(|z|=1\) 抬高少许、圆心稍作偏移，这条折线就鼓成有厚度的翼型，两端一尖一圆，与真实机翼截面的形状对得上。</p>
+
+<h2 id="s-L3-06-07">边界：保角在哪失效，映射又不保什么</h2>
+
+<p>四道边界。第一，\(f'(z_0)=0\) 的点不保角，夹角按主部的次数 \(k\) 放大；翼型后缘、角域顶点都落在这类点上。第二，映射只在区域内一一，边界上的对应要单独核对：边界可以折、可以粘，像可能自交，不一定还是简单曲线。第三，共形不保长度、不保面积，只保局部角度；任何带量纲的量搬过去，都要按 \(|f'|\) 或 \(|f'|^2\) 换回来。第四，Neumann 条件搬家要补 \(|f'|\)，Dirichlet 不补，两者不能混用。</p>
+
+<p>还有一条更大的边界：这套四步流程只保证“调和方程在映射下保持形式”，不保证“任意区域都能搬到标准区域”。能把单连通区域搬到单位圆的是 Riemann 映射定理，它只保证存在，不给显式公式；实际能写出公式的，都是边界由圆弧、直线、射线拼成的区域。翼型之所以好办，正因为它的祖先是一个圆。</p>
+
+<p>最后，保角是局部性质，别拿它当全局结论。局部每一点只做旋转加缩放，整体却可能把圆盘扭成月牙；局部角度不变，不代表整体形状相似。把“共形”翻译成“角度不变”，这条界线才不会跨错。</p>
+
+<h2 id="s-L3-06-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求把上半平面映到单位圆、且把 \(z=\mathrm i\) 映到圆心的 Möbius 变换，并核对 \(z=0\) 的像。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>构造：</b>要求 \(z=\mathrm i\mapsto0\)，分子必须含因子 \((z-\mathrm i)\)；要求实轴映到单位圆，分母取 \((z+\mathrm i)\)，因为 \(|x-\mathrm i|=|x+\mathrm i|\) 保证实轴上模为 1。于是形如 \(w=k\dfrac{z-\mathrm i}{z+\mathrm i}\)。</p>
+    <p><b>定 \(k\)：</b>取 \(z=0\) 得 \(|w|=|k|\cdot1\)，要在单位圆上需 \(|k|=1\)。取 \(k=1\) 得标准解 \(w=\dfrac{z-\mathrm i}{z+\mathrm i}\)。</p>
+    <p><b>核对：</b>\(z=0\) 给 \(w=(-\mathrm i)/(\mathrm i)=-1\)，在圆上；\(z\to\infty\) 给 \(w\to1\)；\(z=\mathrm i\) 给 \(0\)。三点 \(\mathrm i\mapsto0\)、\(0\mapsto-1\)、\(\infty\mapsto1\)，与算例 6.1 一致。</p>
+    <p><b>唯一性：</b>三点定了，Möbius 唯一。乘一个单位模常数 \(\mathrm e^{\mathrm i\alpha}\) 只相当于把圆整体转一个角，条件仍满足；标准解取 \(\alpha=0\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用 \(w=z^2\) 把第一象限的 Dirichlet 问题搬到上半平面。原问题边界：正实轴 \(u=0\)、正虚轴 \(u=1\)。求第一象限内的解。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>搬运区域：</b>\(w=z^2\) 把 \(0\lt\arg z\lt\pi/2\) 映成 \(0\lt\arg w\lt\pi\)，即上半平面。正实轴 \(\arg z=0\) 映成正实轴 \(\arg w=0\)，边界值 0；正虚轴 \(\arg z=\pi/2\) 映成负实轴 \(\arg w=\pi\)，边界值 1。</p>
+    <p><b>标准解：</b>上半平面内边界“正实轴 0、负实轴 1”，解是 \(U=\frac{1}{\pi}\arg w\)：\(\arg w=0\) 给 0，\(\arg w=\pi\) 给 1。</p>
+    <p><b>搬回：</b>第一象限内 \(\arg w=\arg(z^2)=2\arg z\)（不加 \(2\pi\)，因为 \(2\arg z\in(0,\pi)\)），故 \[ u(z)=\frac{2}{\pi}\arg z. \]</p>
+    <p><b>核对：</b>\(\arg z=0\) 给 \(u=0\)；\(\arg z=\pi/2\) 给 \(u=1\)。解只依赖幅角，在扇形内调和。<b>要点：</b>边界方向最容易弄反，每一步都用端点值回代检验一遍。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>\(f(z)=z^2\) 在 \(z=0\) 为什么不保角？用两条射线的夹角验证。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>取两条射线：</b>\(z_1(t)=t\)（正实轴）与 \(z_2(t)=t\mathrm e^{\mathrm i\pi/4}\)（\(45^\circ\) 方向），\(t\gt0\)，原点处夹角 \(\pi/4\)。</p>
+    <p><b>像：</b>\(w_1=t^2\)（正实轴），\(w_2=t^2\mathrm e^{\mathrm i\pi/2}=\mathrm i t^2\)（正虚轴），像的夹角是 \(\pi/2\)，正好是原来的两倍。</p>
+    <p><b>一般结论：</b>\(f(z)=z^k\) 在原点把夹角放大 \(k\) 倍。所以 \(z^2\) 只在 \(z\ne0\) 共形，原点虽解析却是临界点。这也解释了为什么用 \(z^2\) 把直角摊成平角是合法的：它本来就乘 2，区域内部仍然保角、仍然一一。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-05.html"><span class="dir">上一课 · L3-05</span><span class="to">← 留数定理与实积分</span></a><a class="next" href="L3-07.html"><span class="dir">下一课 · L3-07</span><span class="to">傅里叶级数与正交函数系 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var D2R = Math.PI/180;
+
+  /* ---------- 图 1-12 保角性 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-angle svg');
+    if(!svg) return;
+    var LZ=175, RZ=512, CY=196, ARM=100;
+    var gBase = el('g', {}, svg);
+    [[LZ,'z 平面'],[RZ,'w 平面']].forEach(function(p){
+      el('line', {x1:p[0]-150, y1:CY, x2:p[0]+150, y2:CY, class:'axis'}, gBase);
+      el('line', {x1:p[0], y1:CY-150, x2:p[0], y2:CY+150, class:'axis'}, gBase);
+      el('text', {x:p[0]-146, y:CY-136, class:'lbl', text:p[1]}, gBase);
+      el('circle', {cx:p[0], cy:CY, r:2.6, class:'dot'}, gBase);
+    });
+    el('text', {x:LZ-14, y:CY+18, class:'lbl', text:'z₀'}, gBase);
+    el('text', {x:RZ-16, y:CY+18, class:'lbl', text:'w₀'}, gBase);
+
+    function draw(){
+      var C = L.tokens();
+      var g = el('g', {}, svg);
+      var al = 50*D2R, sc = 1.25, rot = 25*D2R;
+
+      function ray(cx, a, len, color, dash, label, lx){
+        var x = cx + len*Math.cos(a), y = CY - len*Math.sin(a);
+        el('line', {x1:cx, y1:CY, x2:x, y2:y, stroke:color, 'stroke-width':2.2, 'stroke-dasharray':dash?'6 4':'none'}, g);
+        el('text', {x:x+lx, y:y-6, 'font-size':'10.5', fill:color, text:label, 'paint-order':'stroke', stroke:C.page, 'stroke-width':'3'}, g);
+      }
+      function arc(cx, a0, a1, rad, color, txt){
+        var x0=cx+rad*Math.cos(a0), y0=CY-rad*Math.sin(a0);
+        var x1=cx+rad*Math.cos(a1), y1=CY-rad*Math.sin(a1);
+        el('path', {d:'M '+x0+' '+y0+' A '+rad+' '+rad+' 0 0 0 '+x1+' '+y1, fill:'none', stroke:color, 'stroke-width':1.2}, g);
+        var am=(a0+a1)/2;
+        el('text', {x:cx+(rad+11)*Math.cos(am), y:CY-(rad+11)*Math.sin(am)+4, 'font-size':'10.5', fill:color, text:txt}, g);
+      }
+      ray(LZ, 0, ARM, C.accent, false, 'γ₁', 6);
+      ray(LZ, al, ARM, C.red, true, 'γ₂', 6);
+      arc(LZ, 0, al, 58, C.warm, 'α = 50°');
+      ray(RZ, rot, ARM*sc, C.accent, false, 'f(γ₁)', 6);
+      ray(RZ, rot+al, ARM*sc, C.red, true, 'f(γ₂)', 6);
+      arc(RZ, rot, rot+al, 58*sc, C.warm, 'α = 50°');
+
+      var s=26, corners=[[0,0],[1,0],[1,1],[0,1]], k, d1='';
+      for(k=0;k<4;k++){
+        d1 += (k?'L':'M')+(LZ+90+corners[k][0]*s)+' '+(CY-62-corners[k][1]*s);
+      }
+      el('path', {d:d1+'Z', fill:'none', stroke:C.muted, 'stroke-width':1}, g);
+      var cs=Math.cos(rot), sn=Math.sin(rot), c2=[], d3='';
+      for(k=0;k<4;k++){
+        var ux = corners[k][0]*s*sc, uy = corners[k][1]*s*sc;
+        c2.push([RZ + 90*sc + ux*cs - uy*sn, CY - 90*sc - (ux*sn + uy*cs)]);
+      }
+      for(k=0;k<4;k++){ d3 += (k?'L':'M')+c2[k][0].toFixed(1)+' '+c2[k][1].toFixed(1); }
+      el('path', {d:d3+'Z', fill:'none', stroke:C.muted, 'stroke-width':1}, g);
+      el('text', {x:LZ-146, y:CY+142, class:'lbl', text:'|f′(z₀)| = 1.25，arg f′ = 25°'}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-13 儒可夫斯基翼型 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-jouk svg');
+    if(!svg) return;
+    var LZ=168, LY=205, LS=100, RW=505, RY=208, RS=76;
+    var gBase = el('g', {}, svg);
+    el('line', {x1:LZ-158, y1:LY, x2:LZ+158, y2:LY, class:'axis'}, gBase);
+    el('line', {x1:LZ, y1:LY-158, x2:LZ, y2:LY+158, class:'axis'}, gBase);
+    el('circle', {cx:LZ, cy:LY, r:LS, fill:'none', class:'ghost'}, gBase);
+    el('text', {x:LZ-152, y:LY-140, class:'lbl', text:'z 平面'}, gBase);
+    el('text', {x:LZ-126, y:LY-LS-6, class:'lbl', text:'|z| = 1'}, gBase);
+    el('line', {x1:RW-186, y1:RY, x2:RW+186, y2:RY, class:'axis'}, gBase);
+    el('line', {x1:RW, y1:RY-84, x2:RW, y2:RY+84, class:'axis'}, gBase);
+    el('text', {x:RW-180, y:RY-70, class:'lbl', text:'w = z + 1/z'}, gBase);
+    el('text', {x:RW-2*RS-16, y:RY+16, class:'lbl', text:'−2'}, gBase);
+    el('text', {x:RW+2*RS-4, y:RY+16, class:'lbl', text:'2'}, gBase);
+
+    function draw(){
+      var C = L.tokens();
+      var g = el('g', {}, svg);
+      var cx = -0.08, cy = 0.09, slack = 0.02;
+      var r0 = Math.hypot(1-cx, cy);
+      var r = r0 + slack;
+      el('line', {x1:RW-2*RS, y1:RY, x2:RW+2*RS, y2:RY, stroke:C.red, 'stroke-width':1.4, 'stroke-dasharray':'5 4'}, g);
+      el('circle', {cx:LZ+cx*LS, cy:LY-cy*LS, r:r*LS, fill:'none', stroke:C.accent, 'stroke-width':2}, g);
+      el('circle', {cx:LZ+cx*LS, cy:LY-cy*LS, r:3, fill:C.accent}, g);
+      el('circle', {cx:LZ+LS, cy:LY, r:4.5, fill:C.accent}, g);
+      el('text', {x:LZ+LS-4, y:LY-10, 'font-size':'10.5', fill:C.accent, text:'+1'}, g);
+      el('circle', {cx:LZ-LS, cy:LY, r:4, fill:'none', stroke:C.red, 'stroke-width':1.5}, g);
+      el('text', {x:LZ-LS-16, y:LY+16, 'font-size':'10.5', fill:C.red, text:'−1'}, g);
+
+      var N=900, i, th, zx, zy, wx, wy, d='', pts=[];
+      for(i=0;i<=N;i++){
+        th = i*2*Math.PI/N;
+        zx = cx + r*Math.cos(th);
+        zy = cy + r*Math.sin(th);
+        wx = zx + zx/(zx*zx+zy*zy);
+        wy = zy - zy/(zx*zx+zy*zy);
+        pts.push([wx,wy]);
+        d += (i?'L':'M')+(RW+wx*RS).toFixed(1)+' '+(RY-wy*RS).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:C.accent, 'stroke-width':2}, g);
+      var bins = {}, b, xk, arr, k;
+      for(k=0;k<pts.length;k++){
+        xk = Math.round(pts[k][0]*40)/40;
+        if(!bins[xk]) bins[xk] = [pts[k][1], pts[k][1]];
+        if(pts[k][1] > bins[xk][1]) bins[xk][1] = pts[k][1];
+        if(pts[k][1] < bins[xk][0]) bins[xk][0] = pts[k][1];
+      }
+      var thick=0, camber=0;
+      for(b in bins){ arr=bins[b]; if(arr[1]-arr[0] > thick) thick = arr[1]-arr[0]; }
+      for(b in bins){ arr=bins[b]; if(Math.abs((arr[1]+arr[0])/2) > camber) camber = Math.abs((arr[1]+arr[0])/2); }
+      el('text', {x:RW+8, y:RY-56, 'font-size':'10.5', fill:C.accent, text:'翼型'}, g);
+      el('text', {x:RW-176, y:RY+62, class:'lbl', text:'最大厚度 '+num(thick,3)+'　弯度 '+num(camber,3)}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

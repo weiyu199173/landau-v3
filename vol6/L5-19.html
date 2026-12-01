@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-19 电磁场的四维形式：张量与规范 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 4 章 · L5-19</span></div>
+  <h1>电磁场的四维形式：张量与规范</h1>
+  <p class="standfirst">一块永磁体放在桌上，旁边的电子穿过时拐了弯。实验室的人说“这里只有磁场，没有电场”；跟着电子一起飞的观察者说“明明有电场在推它”。两个人测的是同一件事，谁都没错，只是用了两套坐标。电场与磁场不是两个独立对象，它们是同一张表在不同参考系下的两排格子。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-08 麦克斯韦方程组、L5-11 势与规范、第五卷洛伦兹变换</span>
+    <span>这一节解决：四维势 · \(F^{\mu\nu}\) · 场变换 · 两个不变量</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节令 \(c=1\)，只做纯符号推导。</b>度规取 \((+,-,-,-)\)，四维势取 \(A^{\mu}=(\varphi,\mathbf A)\)，电流取 \(j^{\mu}=(\rho,\mathbf J)\)。这个约定只在本节有效；后面 L5-22 的功率公式一旦出现数字，必须把 \(c\) 放回。凡带“伏每米、高斯、特斯拉”的算例，都在那一行之外单独换算，并把单位写全。</p>
+</div>
+
+<p class="lede">四条麦克斯韦方程，两条带源、两条不带源。这种“二加二”的结构不是巧合：带源的两条由作用量变分给出，不带源的两条只是“场来自势”的几何恒等式。四维写法把这件事摆到明面上：势是一支四维矢量，场是一张反对称表，两条方程各管一半。写法变了，物理没变，但对称性一眼可见。</p>
+
+<h2 id="s-L5-19-01">把 φ 与 A 拼成一支四维矢量</h2>
+
+<p>标势与矢势拼成</p>
+
+<div class="eq" id="eq-6-4-19-01">
+  \[ A^{\mu}=(\varphi,\ \mathbf A),\qquad j^{\mu}=(\rho,\ \mathbf J). \]
+  <span class="no">(6.4.1)</span>
+</div>
+
+<p>为什么要拼。洛伦兹变换下，\(\varphi\) 与 \(\mathbf A\) 像 \(t\) 与 \(\mathbf x\) 一样混合：沿 \(x\) 方向加速，新的标势里会掺进旧矢势的 \(x\) 分量，新的矢势里也会掺进旧标势。任何四个量只要按 \((t,\mathbf x)\) 的规则变换，就是一支四维矢量。势正是如此，这一点可以从推迟势的积分直接看出来：\((\rho,\mathbf J)\) 是四维矢量，\(1/r\) 是标量，积分出来的 \((\varphi,\mathbf A)\) 也只能是四维矢量。</p>
+
+<p>规范变换的协变写法是</p>
+
+<div class="eq" id="eq-6-4-19-02">
+  \[ A^{\mu}\ \longrightarrow\ A^{\mu}+\partial^{\mu}\chi. \]
+  <span class="no">(6.4.2)</span>
+</div>
+
+<p>场为什么不变。场强张量定义为 \(F^{\mu\nu}=\partial^{\mu}A^{\nu}-\partial^{\nu}A^{\mu}\)，代换后多出 \(\partial^{\mu}\partial^{\nu}\chi-\partial^{\nu}\partial^{\mu}\chi\)，偏导可交换，这一项恒为零。所以在显式写出 \(c\) 的高斯制里，它就是熟悉的 \(\mathbf A\to\mathbf A+\nabla\chi\)、\(\varphi\to\varphi-\partial_{t}\chi\)；令 \(c=1\) 后两者正好合成 \(\partial^{\mu}\chi\)。</p>
+
+<p>洛伦兹规范是 \(\partial_{\mu}A^{\mu}=0\)，在 \(c=1\) 的写法里就是 \(\partial_{t}\varphi+\nabla\cdot\mathbf A=0\)。这个条件让波动方程解耦，也让四维表达式长得最对称。它不是唯一的规范；库仑规范 \(\nabla\cdot\mathbf A=0\) 同样合法，只是四维形式没那么好看。</p>
+
+<h2 id="s-L5-19-02">把 E 与 B 装进一张反对称表</h2>
+
+<p>定义</p>
+
+<div class="eq" id="eq-6-4-19-03">
+  \[ F^{\mu\nu}=\partial^{\mu}A^{\nu}-\partial^{\nu}A^{\mu}
+   =\begin{pmatrix}
+   0 & -E_x & -E_y & -E_z\\
+   E_x & 0 & -B_z & B_y\\
+   E_y & B_z & 0 & -B_x\\
+   E_z & -B_y & B_x & 0
+   \end{pmatrix}. \]
+  <span class="no">(6.4.3)</span>
+</div>
+
+<p>读数的方法：第一行与第一列装电场，三个分量带负号出现在 \(F^{0i}\)；右下角的 \(3\times3\) 块装磁场，用 \(\varepsilon_{ijk}\) 编码。整张表反对称，对角为零，一共 16 个格子，独立的只有 6 个——正好是 \(\mathbf E\) 三个、\(\mathbf B\) 三个。这不含新信息，只是把六个分量装进一个协变对象，换系时整张表按张量规则变。</p>
+
+<p>两条方程代替四条：</p>
+
+<div class="eq" id="eq-6-4-19-04">
+  \[ \partial_{\mu}F^{\mu\nu}=4\pi j^{\nu}\quad(\nu=0,1,2,3),\qquad
+     \partial_{\mu}\tilde F^{\mu\nu}=0. \]
+</div>
+
+<p>第一式给 \(\nu=0\) 的高斯定律与 \(\nu=i\) 的安培–麦克斯韦方程；第二式给 \(\nabla\cdot\mathbf B=0\) 与法拉第定律，其中 \(\tilde F^{\mu\nu}=\tfrac12\varepsilon^{\mu\nu\alpha\beta}F_{\alpha\beta}\) 是对偶张量。四条方程压成两个张量方程，这是四维写法的直接收益。</p>
+
+<p>第二式为什么自动成立。因为 \(F=\mathrm dA\)，而 \(\mathrm d(\mathrm dA)=0\)，这是比安基恒等式。换句话说，“磁单极不存在”加“法拉第定律”，其实是“场来自一个势”的几何推论，不是两条独立的动力学。真正需要解的只有第一式。</p>
+
+<figure class="lab" id="fig-matrix">
+  <div class="lab-head"><span class="fig-no">图 4-01</span><h3>同一张表，换系后格子里的数变了</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="场强张量的十六个格子随参考系速度改变"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-b19">参考系速度 β = v/c <output id="o-b19">0.50</output></label><input id="s-b19" type="range" min="0" max="0.9" step="0.01" value="0.5" data-dp="2"></div>
+    <div class="ctrl"><label>初始场</label><div class="seg"><button id="b19b" aria-pressed="true">纯 B</button><button id="b19e" aria-pressed="false">纯 E</button><button id="b19p" aria-pressed="false">平面波</button></div></div>
+    <div class="readout" id="matrix-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>格子里是 \(F^{\mu\nu}\) 的数值，以 100 G（也就是 100 statV/cm）为标度，行列为 0、1、2、3。三颗按钮切换初始场：纯磁场、纯电场、平面波。拖 β：纯磁那组的朱红电场格子从 0 长出来，纯电那组的青色磁场格子从 0 长出来——E 与 B 在换系时互相串。读数给出 \(E'\)、\(B'\) 与洛伦兹因子。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-19-03">换系：E 与 B 互相串</h2>
+
+<p>沿 \(x\) 轴以速度 \(v\) 变换，记 \(\beta=v/c\)、\(\gamma=1/\sqrt{1-\beta^{2}}\)。场的变换规则是</p>
+
+<div class="eq" id="eq-6-4-19-05">
+  \[ E'_{\parallel}=E_{\parallel},\quad B'_{\parallel}=B_{\parallel};\qquad
+     \mathbf E'_{\perp}=\gamma\left(\mathbf E_{\perp}+\boldsymbol{\beta}\times\mathbf B_{\perp}\right),\quad
+     \mathbf B'_{\perp}=\gamma\left(\mathbf B_{\perp}-\boldsymbol{\beta}\times\mathbf E_{\perp}\right). \]
+</div>
+
+<p>纵向分量不动，横向分量按 \(\gamma\) 放大并互相混合。关键就在这里：纯磁场在另一个参考系里会生出电场，纯电场也会生出磁场。问“到底有电场还是有磁场”没有意义；只有“电磁场”这一个对象，\(\mathbf E\) 与 \(\mathbf B\) 是它在不同参考系下的两个投影。</p>
+
+<p>实验室里只有 \(B=100\ \mathrm G\)、\(\mathbf E=0\)；一个以 \(0.5c\) 沿 \(x\) 运动的观察者却测到 \(E'=57.7\ \mathrm{statV/cm}=1.73\times10^{6}\ \mathrm{V/m}\)。这不是幻觉，是同一张 \(F^{\mu\nu}\) 在不同坐标系下的分量。算例 19.1 会把数算完。</p>
+
+<figure class="lab" id="fig-trans">
+  <div class="lab-head"><span class="fig-no">图 4-02</span><h3>横向场随 β 增长，一个减一个增</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="电场与磁场随参考系速度的变换曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-bt19">参考系速度 β = v/c <output id="o-bt19">0.50</output></label><input id="s-bt19" type="range" min="0" max="0.95" step="0.01" value="0.5" data-dp="2"></div>
+    <div class="ctrl"><label for="s-rho19">初始磁场与电场之比 B₀/E₀ <output id="o-rho19">2.0</output></label><input id="s-rho19" type="range" min="0" max="2" step="0.05" value="2" data-dp="2"></div>
+    <div class="readout" id="trans-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>横轴 β，纵轴是以 \(E_{0}\) 为单位的场强。青线是 \(E'=\gamma|E_{0}-\beta B_{0}|\)，朱线是 \(B'=\gamma|B_{0}-\beta E_{0}|\)，金色竖线标出当前 β。拖比值：两条线的起点一升一降；拖 β：竖线右移。比值大于 1 时，青线在某处穿过零——那个 β 对应的系里电场被消掉了；比值小于 1 时反过来。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-19-04">两个不变量</h2>
+
+<p>把张量缩并，得到两个在所有惯性系都相同的数：</p>
+
+<div class="eq" id="eq-6-4-19-06">
+  \[ \tfrac12F_{\mu\nu}F^{\mu\nu}=B^{2}-E^{2},\qquad \tfrac14F_{\mu\nu}\tilde F^{\mu\nu}=-\mathbf E\cdot\mathbf B. \]
+  <span class="no">(6.4.4)</span>
+</div>
+
+<p>第一个不变量管“能不能把场消成纯电或纯磁”。若 \(E^{2}\gt B^{2}\) 且 \(\mathbf E\cdot\mathbf B=0\)，存在一个参考系使 \(\mathbf B'=0\)，只剩电场；若 \(B^{2}\gt E^{2}\) 且 \(\mathbf E\cdot\mathbf B=0\)，存在一个系使 \(\mathbf E'=0\)，只剩磁场。若 \(E=B\)（平面波），两个不变量都为零，任何参考系都消不掉——光就是光，换到哪条船上都还是光。</p>
+
+<p>第二个不变量管“E 与 B 能不能摆成垂直”。\(\mathbf E\cdot\mathbf B\neq0\) 时，无论怎么换系，这个点积都不为零；场里始终有一份“平行”的成分，消不干净。两者都为零的场叫零场（null field），平面波就是代表。</p>
+
+<p>这两个数还是现成的验算器。任何一次场的变换算完，回头算 \(B'^{2}-E'^{2}\)，若与变换前不等，公式一定用错了。算例 19.2 就做这件事：变换前后的差精确到舍入误差之内。</p>
+
+<figure class="lab" id="fig-inv">
+  <div class="lab-head"><span class="fig-no">图 4-03</span><h3>换来换去，两个不变量纹丝不动</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="两个洛伦兹不变量在变换前后的柱状对比"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-bi19">参考系速度 β = v/c <output id="o-bi19">0.50</output></label><input id="s-bi19" type="range" min="0" max="0.9" step="0.01" value="0.5" data-dp="2"></div>
+    <div class="ctrl"><label for="s-rr19">初始磁场与电场之比 B₀/E₀ <output id="o-rr19">2.0</output></label><input id="s-rr19" type="range" min="0" max="2" step="0.05" value="2" data-dp="2"></div>
+    <div class="readout" id="inv-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>四根条：左边两根是变换前的 \(B^{2}-E^{2}\) 与 \(\mathbf E\cdot\mathbf B\)，右边两根是变换后的同一对量，都以 \(E_{0}^{2}\) 为单位。拖 β：右边两根的高度纹丝不动，说明不变量真的不变；拖比值：左右一起变，但两侧始终等高。本图取 \(\mathbf E\perp\mathbf B\)，所以点积那两根恒为零；若初始点积不为零，它同样不随 β 变。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-19-05">约定与边界</h2>
+
+<p>四维写法有三处容易翻车。</p>
+
+<p><b>\(c=1\) 只在本节成立。</b>一出现伏每米、高斯、特斯拉，就必须把 \(c\) 放回，否则量纲对不上。把本节的 \(\nabla\times\mathbf B=4\pi\mathbf J+\partial_{t}\mathbf E\) 直接拿去算安培数，会差 \(1/c\) 的幂次。</p>
+
+<p><b>度规与指标位置要一次定死。</b>用 \((+,-,-,-)\) 与 \(A^{\mu}=(\varphi,\mathbf A)\) 时，\(F^{0i}=-E_i\)；换成 \((-,+,+,+)\)，或者把 \(A^{\mu}\) 定义成 \((\varphi,-\mathbf A)\)，负号就会搬家。两套约定混用，算出的场变换会差一个整体符号，而且不变量对不上。</p>
+
+<p><b>反对称是本质。</b>\(F^{\mu\nu}=-F^{\nu\mu}\) 对应 \(F=\mathrm dA\)。若有人给你一个不对称的“场张量”，那一定写错了，因为对称部分在 \(\partial^{\mu}A^{\nu}-\partial^{\nu}A^{\mu}\) 里根本留不下。</p>
+
+<p>最后要认清：四维形式不改变物理。它只是把同一组方程写得更紧凑，让洛伦兹协变性一眼可见。真正的物理内容——电荷守恒、\(B^{2}-E^{2}\) 不变、光速不变——在两种写法里都在，不会因为换了记号多出来。</p>
+
+<h2 id="s-L5-19-06">数值算例</h2>
+
+<p><b>算例 19.1 · 纯磁场在运动参考系里生出电场。</b>实验室系 \(S\) 中只有均匀磁场 \(B_z=100\ \mathrm G\)，\(\mathbf E=0\)。观察者 \(S'\) 以 \(v=0.5c\) 沿 \(x\) 轴运动。求 \(S'\) 中的 \(\mathbf E'\) 与 \(\mathbf B'\)。</p>
+
+<p><b>变换：</b>\(\beta=0.5\)，\(\gamma=1/\sqrt{1-0.25}=1.1547\)。\(\mathbf E=0\)、\(\mathbf B=B\hat{\mathbf z}\)，于是 \(\boldsymbol{\beta}\times\mathbf B=\beta B(\hat{\mathbf x}\times\hat{\mathbf z})=-\beta B\,\hat{\mathbf y}\)。</p>
+
+<p><b>\(\mathbf E'\)：</b>\(\mathbf E'_{\perp}=\gamma(0-\beta B\hat{\mathbf y})=-1.1547\times50\ \hat{\mathbf y}=-57.7\ \mathrm G\ \hat{\mathbf y}\)。</p>
+
+<p><b>\(\mathbf B'\)：</b>\(\mathbf B'_{\perp}=\gamma(100\ \hat{\mathbf z}-0)=115.5\ \mathrm G\ \hat{\mathbf z}\)。</p>
+
+<p><b>换成国际单位：</b>\(E'=57.7\ \mathrm{statV/cm}\times2.998\times10^{4}=1.73\times10^{6}\ \mathrm{V/m}\)；\(B'=115.5\ \mathrm G=1.155\times10^{-2}\ \mathrm T\)。</p>
+
+<p><b>量纲：</b>\(\beta B\) 与 \(B\) 同单位。高斯制里 \(E\) 与 \(B\) 同量纲（\(1\ \mathrm G=1\ \mathrm{statV/cm}\)），这正是令 \(c=1\) 后公式能写得如此对称的原因。换回国际单位用 \(1\ \mathrm G=1\ \mathrm{statV/cm}=2.998\times10^{4}\ \mathrm{V/m}\)；注意这不是把光速数值代成 \(2.998\times10^{4}\)，\(c\) 在高斯制里仍是 \(2.998\times10^{10}\ \mathrm{cm/s}\)，\(2.998\times10^{4}\) 只是场的换算因子。<b>特例检查：</b>\(v\to0\) 时 \(\gamma\to1\)、\(E'\to0\)；\(v\to c\) 时 \(\gamma\to\infty\)，两场都发散，说明极端相对论下横向场被放大。<b>适用条件：</b>均匀场、惯性系、\(v\) 沿 \(x\) 且场垂直该方向；纵向分量不变。<b>要点：</b>100 G 的“纯磁场”，在 0.5c 的船上就是 1.7 MV/m 的强电场。E 与 B 是同一个对象的两个侧面，这个算例是直接证据。</p>
+
+<p><b>算例 19.2 · 用不变量核对上一步。</b>验证算例 19.1 的变换满足 \(B^{2}-E^{2}\) 与 \(\mathbf E\cdot\mathbf B\) 不变。</p>
+
+<p><b>变换前：</b>\(B^{2}-E^{2}=100^{2}-0=1.000\times10^{4}\ \mathrm G^{2}\)；\(\mathbf E\cdot\mathbf B=0\)。</p>
+
+<p><b>变换后：</b>\(B'^{2}-E'^{2}=(115.5)^{2}-(57.7)^{2}=1.333\times10^{4}-3.330\times10^{3}=1.000\times10^{4}\ \mathrm G^{2}\)；\(\mathbf E'\cdot\mathbf B'=(-57.7\hat{\mathbf y})\cdot(115.5\hat{\mathbf z})=0\)。</p>
+
+<p><b>代数核对：</b>这里 \(E=0\)，故 \(B'^{2}-E'^{2}=\gamma^{2}B^{2}(1-\beta^{2})=B^{2}\)，全部秘密就是 \(\gamma^{2}(1-\beta^{2})=1\)。</p>
+
+<p><b>量纲：</b>\(B^{2}\) 为 \(\mathrm{G^{2}=(statV/cm)^{2}=erg/cm^{3}}\)，正是能量密度（差 \(1/8\pi\) 因子）。所以这个“不变量”其实是“随系变化的能量密度之差不变”。<b>特例检查：</b>平面波 \(E=B\) 时 \(B^{2}-E^{2}=0\)，任何 \(\beta\) 都保持 0；纯电场 \(E\gt B\) 时差为负，符号也不变。<b>适用条件：</b>惯性系之间的洛伦兹变换，非惯性系不适用。<b>要点：</b>不变量给了一个事后验算器。任何场的变换算完，先算 \(B^{2}-E^{2}\)，不等就说明错了。这也解释了为什么“能不能消掉 B”只由不变量决定，与具体速度无关。</p>
+
+<div class="wrong">
+  <span class="tag">把 \(c=1\) 带到别的节</span>
+  <p>在本节之外写 \(\nabla\times\mathbf B=4\pi\mathbf J+\partial_{t}\mathbf E\)，再拿去算安培数。\(c=1\) 只是本节的符号约定；一出现数字就要写成 \((4\pi/c)\mathbf J+(1/c)\partial_{t}\mathbf E\)。L5-22 的拉莫尔公式更不能带这个约定。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">度规与指标位置混用</span>
+  <p>一半用 \(F^{0i}=-E_i\)，一半用 \(F^{0i}=+E_i\)。先写定度规 \((+,-,-,-)\) 与 \(A^{\mu}=(\varphi,\mathbf A)\)，全节不改。混用的后果是变换公式整体变号，不变量也对不上。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为总能消掉磁场</span>
+  <p>忽略不变量条件，说“换个参考系就没有磁场了”。只有 \(B^{2}\lt E^{2}\) 且 \(\mathbf E\cdot\mathbf B=0\) 才能找到 \(B'=0\) 的系；平面波永远不行。能不能消，由不变量决定，与跑多快无关。</p>
+</div>
+
+<h2 id="s-L5-19-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>写出 \(F^{\mu\nu}\) 的全部 16 个分量（用 \(E_x,E_y,E_z,B_x,B_y,B_z\)），并说明为什么只有 6 个独立。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>矩阵已在本节给出：\(F^{01}=-E_x\)、\(F^{02}=-E_y\)、\(F^{03}=-E_z\)；\(F^{12}=-B_z\)、\(F^{13}=B_y\)、\(F^{23}=-B_x\)；其余由反对称 \(F^{\nu\mu}=-F^{\mu\nu}\) 与对角为零定出。</p>
+    <p><b>独立数：</b>\(4\times4\) 共 16 个格子；对角 4 个必须为零，剩下 12 个两两成对（\(F^{01}\) 与 \(F^{10}\) 等），故 \(12/2=6\) 个独立分量，正好对应 \(\mathbf E\) 三个、\(\mathbf B\) 三个。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>在实验室系只有 \(E_y=1.0\times10^{6}\ \mathrm{V/m}\)、\(\mathbf B=0\)。观察者以 \(0.6c\) 沿 \(x\) 运动，求他测到的 \(B'_z\)（用高斯，再换回国际单位）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(E_y=10^{6}/2.998\times10^{4}=33.4\ \mathrm{statV/cm}=33.4\ \mathrm G\)；\(\beta=0.6\)，\(\gamma=1/\sqrt{1-0.36}=1.25\)。</p>
+    <p>\(\mathbf B'_{\perp}=\gamma(0-\boldsymbol{\beta}\times\mathbf E)\)。\(\boldsymbol{\beta}\times\mathbf E=0.6E_y(\hat{\mathbf x}\times\hat{\mathbf y})=0.6E_y\hat{\mathbf z}\)，故 \(B'_z=-1.25\times0.6\times33.4=-25.1\ \mathrm G\)。</p>
+    <p>换国际单位：\(25.1\ \mathrm G=2.51\times10^{-3}\ \mathrm T\)。</p>
+    <p><b>核对不变量：</b>\(0-E^{2}=-1116\ \mathrm G^{2}\)；\(B'^{2}-E'^{2}=630-(1.25\times33.4)^{2}=630-1744=-1114\ \mathrm G^{2}\)。差 \(2\ \mathrm{G^{2}}\)，约 \(0.2\%\)，来自 \(B'=25.1\ \mathrm G\)、\(E'=41.75\ \mathrm G\) 的舍入，不是不变量失效。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>有人说“平面电磁波在某艘飞船上看，可以只剩磁场”。用不变量判断对错。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>错。平面波满足 \(E=B\) 且 \(\mathbf E\perp\mathbf B\)，故两个不变量都是零：\(B^{2}-E^{2}=0\)、\(\mathbf E\cdot\mathbf B=0\)。</p>
+    <p>若某系里 \(E'=0\)，则 \(B'^{2}-E'^{2}=B'^{2}\neq0\)，与不变量的零值矛盾。所以任何惯性系都必须同时有 \(E'=B'\) 且互相垂直，光就是光，消不掉。</p>
+    <p><b>推论：</b>零场是洛伦兹变换下的一个独立类别。它不是“某个系里没有场”，而是“任何系里都 \(E=B\)”。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L5-20.html"><span class="dir">下一课 · L5-20</span><span class="to">电磁场的拉格朗日量与作用量 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  function gammaOf(b){ return 1/Math.sqrt(1-b*b); }
+  function trans(E, B, b){
+    var g = gammaOf(b);
+    return {
+      Ex: E[0],
+      Ey: g*(E[1] - b*B[2]),
+      Ez: g*(E[2] + b*B[1]),
+      Bx: B[0],
+      By: g*(B[1] + b*E[2]),
+      Bz: g*(B[2] - b*E[1])
+    };
+  }
+
+  /* ---------- 图 4-01 张量矩阵 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-matrix svg');
+    var gBase = el('g', {}, svg);
+    var X0 = 210, Y0 = 56, CW = 78, CH = 46;
+    el('text', {x:X0, y:Y0-14, 'font-size':10.5, fill:'#7c7566', text:'F μν'}, gBase);
+    el('text', {x:X0+62, y:Y0-14, 'font-size':10.5, fill:'#7c7566', text:'（行 μ，列 ν）'}, gBase);
+    el('text', {x:560, y:120, 'font-size':10, fill:'#a8442c', text:'朱红：电场分量'}, gBase);
+    el('text', {x:560, y:140, 'font-size':10, fill:'#1f5c5f', text:'青：磁场分量'}, gBase);
+    var i;
+    for (i=0; i<4; i++){
+      el('text', {x:X0-16, y:Y0+i*CH+28, 'text-anchor':'end', 'font-size':11, fill:'#7c7566', text:''+i}, gBase);
+      el('text', {x:X0+i*CW+CW/2, y:Y0-4, 'text-anchor':'middle', 'font-size':11, fill:'#7c7566', text:''+i}, gBase);
+    }
+    var gDyn = el('g', {}, svg);
+    var mode = 0;
+
+    function draw(){
+      var b = parseFloat(document.getElementById('s-b19').value);
+      L.clear(gDyn);
+      var E0, B0;
+      if (mode === 0){ E0 = [0,0,0]; B0 = [0,0,100]; }
+      else if (mode === 1){ E0 = [0,100,0]; B0 = [0,0,0]; }
+      else { E0 = [0,100,0]; B0 = [0,0,100]; }
+      var t = trans(E0, B0, b);
+      var E = [t.Ex, t.Ey, t.Ez], B = [t.Bx, t.By, t.Bz];
+      var F = [
+        [0, -E[0], -E[1], -E[2]],
+        [E[0], 0, -B[2], B[1]],
+        [E[1], B[2], 0, -B[0]],
+        [E[2], -B[1], B[0], 0]
+      ];
+      var r, c, v, s, col;
+      for (r=0; r<4; r++){
+        for (c=0; c<4; c++){
+          v = F[r][c];
+          el('rect', {x:X0+c*CW, y:Y0+r*CH, width:CW, height:CH, fill:'none', stroke:'#e9e1d0', 'stroke-width':'1'}, gDyn);
+          if (Math.abs(v) < 0.05){
+            s = '0'; col = '#7c7566';
+          } else {
+            s = num(v,1);
+            col = (r===0 || c===0) ? '#a8442c' : '#1f5c5f';
+          }
+          el('text', {x:X0+c*CW+CW/2, y:Y0+r*CH+29, 'text-anchor':'middle', 'font-size': (Math.abs(v)>=100?12:13), fill:col, text:s}, gDyn);
+        }
+      }
+      var g = gammaOf(b);
+      document.getElementById('matrix-read').innerHTML =
+        'β = '+num(b,2)+'　γ = '+num(g,3)+'　E′ = ('+num(E[0],1)+', '+num(E[1],1)+', '+num(E[2],1)+')　'+
+        'B′ = ('+num(B[0],1)+', '+num(B[1],1)+', '+num(B[2],1)+')　单位 100 G / 100 statV/cm';
+    }
+    function setMode(m){
+      mode = m;
+      document.getElementById('b19b').setAttribute('aria-pressed', m===0?'true':'false');
+      document.getElementById('b19e').setAttribute('aria-pressed', m===1?'true':'false');
+      document.getElementById('b19p').setAttribute('aria-pressed', m===2?'true':'false');
+      draw();
+    }
+    document.getElementById('b19b').addEventListener('click', function(){ setMode(0); });
+    document.getElementById('b19e').addEventListener('click', function(){ setMode(1); });
+    document.getElementById('b19p').addEventListener('click', function(){ setMode(2); });
+    L.bind('s-b19', draw);
+    draw();
+  })();
+
+  /* ---------- 图 4-02 场变换曲线 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-trans svg');
+    var gBase = el('g', {}, svg);
+    var X0 = 120, Y0 = 300, W = 480, H = 230;
+    el('line', {x1:X0, y1:Y0, x2:X0+W+16, y2:Y0, stroke:'#7c7566', 'stroke-width':'1'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y0-H-16, stroke:'#7c7566', 'stroke-width':'1'}, gBase);
+    el('text', {x:626, y:Y0+28, 'font-size':10.5, fill:'#7c7566', text:'β'}, gBase);
+    el('text', {x:74, y:Y0-H-8, 'font-size':10.5, fill:'#7c7566', text:'场强 / E₀'}, gBase);
+    var i;
+    for (i=0; i<=4; i++){
+      var xx = X0 + i/4*W;
+      el('line', {x1:xx, y1:Y0, x2:xx, y2:Y0+5, stroke:'#7c7566'}, gBase);
+      el('text', {x:xx, y:Y0+18, 'text-anchor':'middle', 'font-size':10, fill:'#7c7566', text:num(i*0.25,2)}, gBase);
+    }
+    for (i=0; i<=4; i++){
+      var yy = Y0 - i/4*H;
+      el('line', {x1:X0-5, y1:yy, x2:X0, y2:yy, stroke:'#7c7566'}, gBase);
+      el('text', {x:X0-10, y:yy+3, 'text-anchor':'end', 'font-size':10, fill:'#7c7566', text:''+i}, gBase);
+    }
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var b = parseFloat(document.getElementById('s-bt19').value);
+      var rho = parseFloat(document.getElementById('s-rho19').value);
+      L.clear(gDyn);
+      var i, bb, g, ep, bp, d1 = '', d2 = '';
+      for (i=0; i<=150; i++){
+        bb = 0.95*i/150;
+        g = gammaOf(bb);
+        ep = Math.min(4, g*Math.abs(1 - bb*rho));
+        bp = Math.min(4, g*Math.abs(rho - bb));
+        d1 += (i===0?'M':'L') + (X0 + bb/0.95*W).toFixed(1) + ' ' + (Y0 - ep/4*H).toFixed(1);
+        d2 += (i===0?'M':'L') + (X0 + bb/0.95*W).toFixed(1) + ' ' + (Y0 - bp/4*H).toFixed(1);
+      }
+      el('path', {d:d1, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.6'}, gDyn);
+      el('path', {d:d2, fill:'none', stroke:'#a8442c', 'stroke-width':'1.6'}, gDyn);
+      var g0 = gammaOf(b);
+      var e0 = g0*Math.abs(1 - b*rho);
+      var b0 = g0*Math.abs(rho - b);
+      var xb = X0 + b/0.95*W;
+      el('line', {x1:xb, y1:Y0-H, x2:xb, y2:Y0, stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'4 4'}, gDyn);
+      el('circle', {cx:xb, cy:Y0 - Math.min(4,e0)/4*H, r:4.5, fill:'#1f5c5f'}, gDyn);
+      el('circle', {cx:xb, cy:Y0 - Math.min(4,b0)/4*H, r:4.5, fill:'#a8442c'}, gDyn);
+      el('text', {x:xb+6, y:Y0-H+14, 'font-size':10, fill:'#a9853f', text:'β = '+num(b,2)}, gDyn);
+      document.getElementById('trans-read').innerHTML =
+        'β = '+num(b,2)+'　γ = '+num(g0,3)+'　E′/E₀ = '+num(e0,3)+'　B′/E₀ = '+num(b0,3)+
+        '　'+(Math.abs(b0)<0.02 ? '此处 B′≈0：电场系' : (Math.abs(e0)<0.02 ? '此处 E′≈0：磁场系' : '两场并存'));
+    }
+    L.bind('s-bt19', draw);
+    L.bind('s-rho19', draw);
+    draw();
+  })();
+
+  /* ---------- 图 4-03 不变量柱 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-inv svg');
+    var gBase = el('g', {}, svg);
+    var Y0 = 210, SC = 42, X0 = 180, BW = 56;
+    el('line', {x1:120, y1:Y0, x2:650, y2:Y0, stroke:'#7c7566', 'stroke-width':'1'}, gBase);
+    el('text', {x:96, y:Y0+4, 'text-anchor':'end', 'font-size':10.5, fill:'#7c7566', text:'0'}, gBase);
+    el('text', {x:150, y:52, 'font-size':10.5, fill:'#7c7566', text:'以 E₀² 为单位'}, gBase);
+    var labels = ['B²−E² 前', 'B²−E² 后', 'E·B 前', 'E·B 后'];
+    var i, xx;
+    for (i=0; i<4; i++){
+      xx = X0 + i*(BW+34);
+      el('text', {x:xx+BW/2, y:Y0+78, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:labels[i]}, gBase);
+    }
+    var gDyn = el('g', {}, svg);
+
+    function bar(x, val, col){
+      var h = Math.min(150, Math.abs(val)*SC);
+      var y = val >= 0 ? Y0-h : Y0;
+      el('rect', {x:x, y:y, width:BW, height:Math.max(2,h), fill:col, opacity:'0.26'}, gDyn);
+      el('rect', {x:x, y:y, width:BW, height:Math.max(2,h), fill:'none', stroke:col, 'stroke-width':'1.3'}, gDyn);
+      el('text', {x:x+BW/2, y: val>=0 ? y-7 : y+h+14, 'text-anchor':'middle', 'font-size':10, fill:col, text:num(val,2)}, gDyn);
+    }
+
+    function draw(){
+      var b = parseFloat(document.getElementById('s-bi19').value);
+      var rho = parseFloat(document.getElementById('s-rr19').value);
+      L.clear(gDyn);
+      var E0 = [0,1,0], B0 = [0,0,rho];
+      var t = trans(E0, B0, b);
+      var E = [t.Ex, t.Ey, t.Ez], B = [t.Bx, t.By, t.Bz];
+      var i1a = rho*rho - 1;
+      var i1b = B[0]*B[0]+B[1]*B[1]+B[2]*B[2] - (E[0]*E[0]+E[1]*E[1]+E[2]*E[2]);
+      var i2a = E0[0]*B0[0]+E0[1]*B0[1]+E0[2]*B0[2];
+      var i2b = E[0]*B[0]+E[1]*B[1]+E[2]*B[2];
+      bar(X0, i1a, '#1f5c5f');
+      bar(X0+BW+34, i1b, '#1f5c5f');
+      bar(X0+2*(BW+34), i2a, '#a8442c');
+      bar(X0+3*(BW+34), i2b, '#a8442c');
+      document.getElementById('inv-read').innerHTML =
+        'β = '+num(b,2)+'　B₀/E₀ = '+num(rho,2)+'　B²−E²：前 '+num(i1a,3)+'，后 '+num(i1b,3)+
+        '　E·B：前 '+num(i2a,3)+'，后 '+num(i2b,3)+'　'+
+        (rho > 1.001 ? 'B 占优：可找到 E′=0 的系' : (rho < 0.999 ? 'E 占优：可找到 B′=0 的系' : 'E=B：零场，消不掉'));
+    }
+    L.bind('s-bi19', draw);
+    L.bind('s-rr19', draw);
+    draw();
+  })();
+})();
+</script>
+</body>
+</html>

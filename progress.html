@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习进度 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="sample/assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 学习进度</span></a>
+  <nav class="topnav" aria-label="卷导航">
+    <a href="index.html">总目录</a>
+    <a href="vol5/index.html">第五卷</a>
+    <a href="vol6/index.html">第六卷</a>
+    <a href="vol7/index.html">第七卷</a>
+    <a href="vol8/index.html">第八卷</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson progress-page">
+  <header class="lesson-head">
+    <div class="kicker"><span>边学边注 · 进度总览</span></div>
+    <h1>学习进度</h1>
+    <p class="standfirst">八卷 178 节，按“未读／在读／已掌握”自己标。笔记数与题数直接读各卷 notes/volN.json；答对数取本机记下的答题结果。</p>
+  </header>
+
+  <div class="prog-summary" id="prog-summary"></div>
+  <div id="prog"><p class="prog-empty">正在读取各卷笔记数据……</p></div>
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 朱纯 著 · 断网可读</footer>
+
+<script src="notes/store.js"></script>
+<script src="notes/data/manifest.js"></script>
+<script src="notes/data/vol1.js"></script>
+<script src="notes/data/vol2.js"></script>
+<script src="notes/data/vol3.js"></script>
+<script src="notes/data/vol4.js"></script>
+<script src="notes/data/vol5.js"></script>
+<script src="notes/data/vol6.js"></script>
+<script src="notes/data/vol7.js"></script>
+<script src="notes/data/vol8.js"></script>
+<script>
+(function(){
+  'use strict';
+  var STORE='landau.status.v1';
+  var STATUS={unread:'未读',reading:'在读',mastered:'已掌握'};
+  var ORDER={unread:'reading',reading:'mastered',mastered:'unread'};
+  var manifest=window.__LANDAU_MANIFEST||null;
+  var status={},entries=[];
+
+  try{ status=JSON.parse(localStorage.getItem(STORE)||'{}')||{}; }catch(e){ status={}; }
+  function saveStatus(){ try{ localStorage.setItem(STORE,JSON.stringify(status)); }catch(e){} }
+  function statusOf(id){ return status[id]||'unread'; }
+  function cycle(id){ var s=ORDER[statusOf(id)]; if(s==='unread') delete status[id]; else status[id]=s; saveStatus(); return s; }
+
+  function quizOk(id){
+    try{ var r=JSON.parse(localStorage.getItem('landau.quiz.'+id)||'null'); return !!(r&&r.ok); }catch(e){ return false; }
+  }
+
+  function counts(){
+    var c={total:0,notes:0,qs:0,ok:0,unread:0,reading:0,mastered:0};
+    manifest.volumes.forEach(function(v){
+      v.lessons.forEach(function(les){
+        c.total++;
+        var s=statusOf(les.id);
+        c[s]++;
+        entries.forEach(function(e){
+          if(e.lesson!==les.id) return;
+          c.notes++;
+          if(e.question){ c.qs++; if(quizOk(e.id)) c.ok++; }
+        });
+      });
+    });
+    return c;
+  }
+
+  function chip(text,cls){
+    var s=document.createElement('span');
+    s.className='prog-chip'+(cls?' '+cls:'');
+    s.innerHTML=text;
+    return s;
+  }
+
+  function renderSummary(){
+    var c=counts(),box=document.getElementById('prog-summary');
+    box.innerHTML='';
+    box.appendChild(chip('共 <b>'+c.total+'</b> 节'));
+    box.appendChild(chip('已掌握 <b>'+c.mastered+'</b>','mastered'));
+    box.appendChild(chip('在读 <b>'+c.reading+'</b>','reading'));
+    box.appendChild(chip('未读 <b>'+c.unread+'</b>'));
+    box.appendChild(chip('笔记 <b>'+c.notes+'</b>'));
+    box.appendChild(chip('自测 <b>'+c.qs+'</b>'));
+    box.appendChild(chip('答对 <b>'+c.ok+'</b>'));
+  }
+
+  function renderList(){
+    var host=document.getElementById('prog');
+    host.innerHTML='';
+    manifest.volumes.forEach(function(v){
+      var sec=document.createElement('section');
+      sec.className='prog-vol';
+      var h=document.createElement('h2');
+      h.textContent=v.name;
+      var cnt=document.createElement('span');
+      cnt.textContent=v.lessons.length+' 节';
+      h.appendChild(cnt);
+      sec.appendChild(h);
+      var list=document.createElement('div');
+      list.className='prog-list';
+
+      v.lessons.forEach(function(les){
+        var mine=entries.filter(function(e){ return e.lesson===les.id; });
+        var qn=0,okn=0;
+        mine.forEach(function(e){ if(e.question){ qn++; if(quizOk(e.id)) okn++; } });
+
+        var row=document.createElement('div');
+        row.className='prow';
+
+        var code=document.createElement('span');
+        code.className='pcode';
+        code.textContent=les.id;
+        row.appendChild(code);
+
+        var a=document.createElement('a');
+        a.className='ptitle';
+        a.href=v.dir+'/'+les.id+'.html';
+        a.textContent=les.title||les.id;
+        row.appendChild(a);
+
+        var st=document.createElement('span');
+        st.className='pstats';
+        st.textContent='注 '+mine.length+' · 题 '+qn+' · 对 '+okn;
+        row.appendChild(st);
+
+        var btn=document.createElement('button');
+        btn.type='button';
+        btn.className='pstat '+statusOf(les.id);
+        btn.textContent=STATUS[statusOf(les.id)];
+        btn.setAttribute('aria-label','切换 '+les.id+' 的阅读状态');
+        btn.addEventListener('click',function(){
+          var s=cycle(les.id);
+          btn.className='pstat '+s;
+          btn.textContent=STATUS[s];
+          renderSummary();
+        });
+        row.appendChild(btn);
+
+        list.appendChild(row);
+      });
+      sec.appendChild(list);
+      host.appendChild(sec);
+    });
+  }
+
+  if(!manifest){ document.getElementById('prog').innerHTML='<p class="prog-empty">课程目录未加载：notes/data/manifest.js 缺失。</p>'; return; }
+  if(!window.NoteStore){ document.getElementById('prog').innerHTML='<p class="prog-empty">笔记数据层未加载：notes/store.js 缺失。</p>'; return; }
+  window.NoteStore.all().then(function(list){
+    entries=list||[];
+    renderSummary();
+    renderList();
+  }).catch(function(err){
+    document.getElementById('prog').innerHTML='<p class="prog-empty">笔记数据读取失败：'+String(err&&err.message||err)+'</p>';
+  });
+})();
+</script>
+
+<script src="assets/landau-pack.js"></script>
+</body>
+</html>

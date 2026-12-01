@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-07 用多项式冒充一切 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-07.html">07</a><a href="L1-08.html">08</a><a href="L1-09.html">09</a>
+    <a href="L1-10.html">10</a><a href="L1-11.html">11</a><a href="L1-12.html">12</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 1 章 · L1-07</span></div>
+  <h1>用多项式冒充一切</h1>
+  <p class="standfirst">有人用 \(e^{x}\approx1+x\) 估 \(e^{0.1}\)，得 1.1，报告里写“误差小于千分之一”。真值 1.1051702，差 \(5.17\times10^{-3}\)，超了五倍。近似本身没有错，错在没人给误差开收据。切线只保证了值与斜率，多走两步就露馅；那就再加一条：弯曲程度也相等。加到第 \(n\) 条，得到的就是一个多项式。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-06 线性近似、L1-05 高阶导数</span>
+    <span>这一节解决：泰勒系数 · 阶乘 · 拉格朗日余项 · 五个基本展开 · 收敛范围</span>
+  </div>
+</header>
+
+<p class="lede">先把要求写清楚。要一个 \(n\) 次多项式 \(P_n\)，在 \(x=a\) 处不仅函数值相等，而且一阶、二阶、直到 \(n\) 阶导数全部相等：</p>
+
+<div class="eq" id="eq-2-1-7-01">
+  \[ P_n^{(k)}(a)=f^{(k)}(a),\qquad k=0,1,2,\dots,n. \]
+</div>
+
+<p>这 \(n+1\) 个条件正好定住 \(n+1\) 个系数。条件不是“越多越好”的堆砌，每多一条，就多锁住一层形状：值、斜率、弯曲、弯曲的变化。切线只锁了前两层，所以只能在 \(a\) 旁边贴一小段。</p>
+
+<h2 id="s-L1-07-01">切线只管两层，再加一层就开始像了</h2>
+
+<p>一层是什么样，可以先看两个极端。零次多项式 \(P_0=f(a)\) 只让曲线与它过同一点，是一条水平线；一次多项式 \(P_1=f(a)+f'(a)(x-a)\) 再加上斜率相等，就是你熟悉的切线。两条条件对两个系数，解是唯一的。</p>
+
+<p>再加一层，要求 \(P_2''(a)=f''(a)\)。曲线在 \(a\) 附近怎么弯，被这一条管住了。抛物线有三个系数，三条条件，仍然唯一。一路加到 \(n\) 阶，就得到 \(n+1\) 条方程、\(n+1\) 个未知数。</p>
+
+<p>为什么这个方程组一定有唯一解？把 \(P_n(x)=\sum_{k=0}^{n}c_k(x-a)^{k}\) 代进条件，会得到一个三角形方程组：第一条只含 \(c_0\)，第二条含 \(c_0,c_1\)，第三条含 \(c_0,c_1,c_2\)……顺着往下解，每步只冒出一个新未知数。这不是巧合，是“幂函数在 \(a\) 处的导数彼此独立”带来的结构。</p>
+
+<h2 id="s-L1-07-02">系数是被求导逼出来的</h2>
+
+<p class="sym-line">先认一个符号：<button type="button" class="sym-hit" data-sym="sum" data-vol="2">∑</button> 求和号，上下写起止，它把一长串加法压成一行。</p>
+
+<p>设 \(P_n(x)=\sum_{k=0}^{n}c_k(x-a)^{k}\)。把 \((x-a)^{k}\) 求 \(k\) 次导，得 \(k!\)；求少于 \(k\) 次，还剩 \((x-a)\) 的因子，在 \(a\) 处为零；求多于 \(k\) 次，直接为零。所以</p>
+
+<div class="eq" id="eq-2-1-7-02">
+  \[ P_n^{(k)}(a)=k!\,c_k\quad\Longrightarrow\quad c_k=\frac{f^{(k)}(a)}{k!}. \]
+</div>
+
+<p>阶乘不是装饰，是“求 \(k\) 次导之后剩下的那个数”。\(x^{3}\) 求三次导得 6，不是 3；漏掉 \(3!=6\)，三次项的系数就和三阶导数对不上。用 \(e^{x}\) 验：各阶导数都是 \(e^{x}\)，在 0 处都是 1，所以系数是 \(1/k!\)，展开式是</p>
+
+<div class="eq" id="eq-2-1-7-03">
+  \[ e^{x}=1+x+\frac{x^{2}}{2!}+\frac{x^{3}}{3!}+\cdots \]
+</div>
+
+<p>把 \(x=0.1\) 代进去取前四项：\(1+0.1+0.005+0.0001667=1.1051667\)，真值 \(1.1051702\)，误差 \(3.5\times10^{-6}\)。只用了四个数，就拿到六位有效数字。</p>
+
+<div class="wrong">
+  <span class="tag">把展开点与自变量混在一起</span>
+  <p>在 \(a=1\) 处展开 \(\ln x\)，写成 \(\ln x=(x-1)-\dfrac{x^{2}}{2}+\cdots\)。</p>
+  <p>第二项应该是 \(\dfrac{(x-1)^{2}}{2}\)，不是 \(x^{2}\)。泰勒公式里每一处都是 \((x-a)^{k}\)，\(a\) 是展开点，\(\ln x\) 在 \(a=1\) 处展开就是 \(\ln x=(x-1)-\frac12(x-1)^{2}+\frac13(x-1)^{3}-\cdots\)。把 \(x=1\) 代入，右边应为 0，写成 \(x^{2}\) 的版本给出 \(-1/2\)，当场露馅。</p>
+</div>
+
+<h2 id="s-L1-07-03">余项不是可以忽略的小东西</h2>
+
+<p>展开到 \(n\) 阶，剩下的部分记作 \(R_n(x)=f(x)-P_n(x)\)。它不是“可以忽略的小东西”，而是一个有表达式、有上界的量。拉格朗日把它写成</p>
+
+<div class="eq" id="eq-2-1-7-04">
+  \[ R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1},\qquad \xi\ \text{介于}\ a\ \text{与}\ x\ \text{之间}. \]
+</div>
+
+<p>证明的骨架是构造辅助函数 \(g(t)=f(t)-P_n(t)-\kappa(t-a)^{n+1}\)，选 \(\kappa\) 让 \(g(x)=0\)。于是 \(g(a)=g'(a)=\cdots=g^{(n)}(a)=0\)，且 \(g(x)=0\)。对 \(g\) 反复用罗尔定理，得到 \(g^{(n+1)}(\xi)=0\)，解出 \(\kappa\)。整个过程只用“可导”和“端点相等”，没有一步靠“显然”。</p>
+
+<p>实用时 \(\xi\) 的位置不知道，但知道它在区间里。于是可以用 \(|f^{(n+1)}|\le M\) 把余项压成一个上界：</p>
+
+<div class="eq" id="eq-2-1-7-05">
+  \[ |R_n(x)|\le\frac{M}{(n+1)!}|x-a|^{n+1}. \]
+</div>
+
+<p>这句话就是“近似能信到第几位”的全部依据。没有它，“误差很小”只是感觉。余项的表达式还说明一件容易漏的事：误差的量级由 \(x\) 与 \(a\) 的距离决定，展开点选得远，\(|x-a|\) 大，再多阶也救不回来。</p>
+
+<h2 id="s-L1-07-04">五个展开，各有各的地盘</h2>
+
+<p>在 \(a=0\) 处（也叫麦克劳林展开）：</p>
+
+<div class="eq" id="eq-2-1-7-06">
+  \[ e^{x}=1+x+\frac{x^{2}}{2!}+\frac{x^{3}}{3!}+\cdots,\qquad \sin x=x-\frac{x^{3}}{3!}+\frac{x^{5}}{5!}-\cdots, \]
+</div>
+
+<div class="eq" id="eq-2-1-7-07">
+  \[ \cos x=1-\frac{x^{2}}{2!}+\frac{x^{4}}{4!}-\cdots,\qquad \ln(1+x)=x-\frac{x^{2}}{2}+\frac{x^{3}}{3}-\cdots, \]
+</div>
+
+<div class="eq" id="eq-2-1-7-08">
+  \[ (1+x)^{\alpha}=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^{2}+\cdots. \]
+</div>
+
+<p>正弦只出现奇次项，余弦只出现偶次项，这不是巧合：\(\sin\) 是奇函数，偶数阶导数在 0 处全为零；\(\cos\) 是偶函数，奇数阶导数在 0 处全为零。奇偶性直接决定了展开式的骨架。</p>
+
+<p>代数字核对 \(\sin0.5\)：\(0.5-0.0208333+0.0002604=0.4794271\)，真值 \(0.4794255\)，误差 \(1.6\times10^{-6}\)。三项就够六位。</p>
+
+<figure class="lab" id="fig-taylor">
+  <div class="lab-head"><span class="fig-no">图 1-15</span><h3>项数一多，贴得就远</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="正弦函数与一阶、三阶、七阶麦克劳林多项式">
+    <title>正弦与不同阶泰勒多项式</title>
+    <desc>青线是正弦曲线。灰虚线是一阶多项式 y 等于 x，只在原点附近贴合；朱红虚线是三阶多项式，能描出第一个波峰的大致形状；金色点线是七阶多项式，在正负七的窗口内贴住三个波峰。所有多项式离开展开点越远，偏离越大。</desc>
+    <g class="plot"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>青线是 \(\sin x\)。灰虚线 \(x\) 只在原点附近还像；朱红虚线 \(x-x^{3}/6\) 能把第一个波峰描出个大概；金色点线再加 \(x^{5}/120-x^{7}/5040\)，在 \(\pm7\) 的窗口里贴住好几个波峰。所有多项式在远处都会猛地飞出画面——这不是画错，是它们在远离展开点的地方本来就不再代表正弦。</p></figcaption>
+</figure>
+
+<p>\(e^{x}\)、\(\sin x\)、\(\cos x\) 的展开对一切实数成立，因为阶乘增长得比任何幂都快，余项被压到零。</p>
+
+<p>\(\ln(1+x)\) 没有这个待遇，它只在 \(|x|&lt;1\) 内成立。把 \(x=1\) 代入，得到交错调和级数 \(1-\tfrac12+\tfrac13-\cdots\)，收敛到 \(\ln2\)，端点碰巧还在；把 \(x=2\) 代入，得到 \(2-2+\tfrac83-4+\cdots\)，各项绝对值越来越大，部分和在正负之间大幅摆动，根本不收敛。</p>
+
+<p>\((1+x)^{\alpha}\) 同样只在 \(|x|&lt;1\) 内成立，\(\alpha\) 可以是任意实数。\(\alpha=1/2\) 给 \(\sqrt{1+x}=1+\tfrac12x-\tfrac18x^{2}+\cdots\)，物理里的小振幅近似天天用，前提也是 \(|x|\) 足够小。</p>
+
+<div class="wrong">
+  <span class="tag">在收敛范围外使用展开</span>
+  <p>算 \(\ln3\)，直接把 \(x=2\) 代入 \(\ln(1+x)=x-\frac{x^{2}}{2}+\frac{x^{3}}{3}-\cdots\)，取前几项得 \(2-2+2.667\approx2.667\)。</p>
+  <p>真值 \(1.0986\)，差了不止一倍。这个展开的收敛半径是 1，\(x=2\) 在圈外，部分和与 \(\ln3\) 毫无逼近关系。正确做法是换一条路：\(\ln3=-\ln(1/3)\)，把 \(x=-2/3\) 代入，\(|x|&lt;1\)，级数才收敛。</p>
+</div>
+
+<h2 id="s-L1-07-05">要几位有效数字，先反推几项</h2>
+
+<p>要算 \(e^{-1}\) 到 \(10^{-4}\)，需要几项？把 \(x=-1\) 代入：</p>
+
+<div class="eq" id="eq-2-1-7-09">
+  \[ e^{-1}=1-1+\frac1{2!}-\frac1{3!}+\frac1{4!}-\cdots \]
+</div>
+
+<p>这是交错级数，项单调递减，误差不超过第一个被舍去的项。算到 \(1/6!\) 时，下一项是 \(1/7!=1/5040\approx1.98\times10^{-4}\)，超过容差；算到 \(1/7!\) 时，下一项是 \(1/8!=2.48\times10^{-5}\)，够了。</p>
+
+<p>代数字：\(n=7\) 的部分和是 \(0.3678571\)，真值 \(0.3678794\)，误差 \(2.2\times10^{-5}\)，与“下一项”估计一致。用拉格朗日余项也一样：\(|f^{(8)}|=e^{-\xi}\le1\)，上界 \(1/8!=2.48\times10^{-5}\)。反过来，只取到 \(n=6\) 时部分和 \(0.3680556\)，误差 \(1.76\times10^{-4}\)，超了。</p>
+
+<p>这就是精度设计的正确顺序：先用余项算出阶数，再按阶数去算。反过来“多算几项保险”既浪费，也写不出有依据的误差声明。</p>
+
+<figure class="lab" id="fig-rem">
+  <div class="lab-head"><span class="fig-no">图 1-16</span><h3>误差有公式，不靠感觉</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="指数函数与二阶泰勒多项式，在零点八处标出误差与余项上界">
+    <title>指数函数、二阶多项式与余项上界</title>
+    <desc>青线是指数函数，朱红虚线是它在零处的二阶多项式。在 x 等于 0.8 处，多项式给 2.12，真值 2.2255，差 0.1055；旁边灰线给出拉格朗日余项上界 0.19 的保证带。上界比实际误差宽一点，但真值始终落在带内。</desc>
+    <g class="plot"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>青线是 \(e^{x}\)，朱红虚线是它的二阶麦克劳林多项式。\(x=0.8\) 处两者相差 \(0.106\)；右侧灰线是按拉格朗日余项现算的 \(0.19\) 保证带，真值落在里面。上界总比实际误差宽一点，这正是“保证”该有的样子：不一定刚好，但一定不越线。换展开点或换阶数，\(M\) 与 \((n+1)!\) 都要跟着重算。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">阶数不够，却宣布精度</span>
+  <p>用 \(e^{x}\approx1+x\) 算 \(e^{0.1}=1.1\)，然后说“误差小于 \(10^{-3}\)”。</p>
+  <p>真值 \(1.1051702\)，误差 \(5.17\times10^{-3}\)，超了五倍。线性近似的误差约 \(x^{2}/2=0.005\)，正好这个量级。要声明精度，必须用余项：\(|R_1|\le e^{0.1}(0.1)^{2}/2\approx5.5\times10^{-3}\)。凭“看着挺接近”报位数，是实验报告里最常见的假精度。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 o(xⁿ) 当成具体误差</span>
+  <p>写 \(e^{x}=1+x+\frac{x^{2}}{2}+o(x^{2})\)，然后说“误差是 \(x^{3}\) 量级，大约 \(10^{-3}\)”。</p>
+  <p>\(o(x^{2})\) 只说明“比 \(x^{2}\) 更快趋于 0”，它是一个定性的等级，不是数值。\(x=0.1\) 与 \(x=0.01\) 时它差着一千倍。要报数，必须用拉格朗日余项或交错级数的下一项，给出具体上界。</p>
+</div>
+
+<p>这条展开的失效边界有三处。第一，它只保证在展开点附近；\((x-a)^{n+1}\) 一旦变大，固定阶数的多项式必然跟不上。第二，它要求 \(f\) 在 \(a\) 到 \(x\) 之间 \(n+1\) 阶可导，\(M\) 也必须是这段区间上的上界，不能拿别处的最大值来充数。第三，它不负责告诉你级数在多大范围收敛——那是下一章比值判别与幂级数半径的活。\(\ln(1+x)\) 在 \(x=1\) 处还能碰巧收敛，在 \(|x|&gt;1\) 就彻底作废，单看余项公式并不会提醒这一点。</p>
+
+<h2 id="s-L1-07-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用三项展开算 \(e^{0.2}\)，并用余项估误差。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(e^{0.2}\approx1+0.2+\dfrac{0.04}{2}=1.22\)。真值 \(1.2214028\)，误差 \(1.40\times10^{-3}\)。</p>
+    <p>拉格朗日余项（\(n=2\)）：\(|R_2|\le\dfrac{e^{0.2}(0.2)^{3}}{6}\approx\dfrac{1.2214\times0.008}{6}=1.63\times10^{-3}\)，覆盖实测误差。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用 \(\ln(1+x)\) 的前三项算 \(\ln1.1\)，并说明误差上界。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(x=0.1\)：\(\ln1.1\approx0.1-0.005+\dfrac{0.001}{3}=0.0953333\)。</p>
+    <p>真值 \(0.0953102\)，误差 \(2.31\times10^{-5}\)。这是交错级数，下一项 \(x^{4}/4=10^{-4}/4=2.5\times10^{-5}\)，故误差不超过 \(2.5\times10^{-5}\)，与实测相符。</p>
+    <p>量纲：对数的自变量必须无量纲，\(1.1\) 是纯数比值（如 \(11\ \mathrm{m}/10\ \mathrm{m}\)）。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>把 \(x=2\) 代入 \(\ln(1+x)\) 的展开会得到什么？为什么不能说它等于 \(\ln3\)？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>逐项代入：\(2-2+\frac83-\frac{16}{4}+\cdots=2-2+2.667-4+\cdots\)。部分和在正负之间大幅摆动，绝对值越来越大，不收敛。</p>
+    <p>原因：该展开的收敛半径是 1，\(|x|=2&gt;1\) 在范围外，部分和与 \(\ln(1+x)\) 没有逼近关系。改用 \(\ln3=-\ln(1/3)\)，\(x=-2/3\) 在圈内，级数才可用。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-06.html"><span class="dir">上一课 · L1-06</span><span class="to">← 山顶在哪儿</span></a><a class="next" href="L1-08.html"><span class="dir">下一课 · L1-08</span><span class="to">近似值能信到第几位 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el;
+
+  /* ---------- 图 1-15 正弦的泰勒多项式：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-taylor svg');
+    var g = svg.querySelector('g.plot');
+    var L0 = 68, R = 688, T = 26, B = 288;
+    var xmin = -7, xmax = 7, ymin = -2.2, ymax = 2.2;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+    function p1(x){ return x; }
+    function p3(x){ return x - Math.pow(x, 3) / 6; }
+    function p7(x){ return x - Math.pow(x, 3) / 6 + Math.pow(x, 5) / 120 - Math.pow(x, 7) / 5040; }
+
+    function draw(){
+      var tk = L.tokens();
+      L.clear(g);
+      var i;
+      for(i = -6; i <= 6; i += 2){
+        if(i === 0) continue;
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, g);
+        el('text', {x: X(i), y: B + 17, 'text-anchor': 'middle', class: 'lbl', text: i}, g);
+      }
+      for(i = -2; i <= 2; i++){
+        if(i === 0) continue;
+        el('line', {x1: L0, y1: Y(i), x2: R, y2: Y(i), class: 'grid'}, g);
+        el('text', {x: L0 - 9, y: Y(i) + 4, 'text-anchor': 'end', class: 'lbl', text: i}, g);
+      }
+      el('line', {x1: L0, y1: Y(0), x2: R, y2: Y(0), class: 'axis'}, g);
+      el('line', {x1: X(0), y1: T, x2: X(0), y2: B, class: 'axis'}, g);
+      el('text', {x: R, y: Y(0) + 18, 'text-anchor': 'end', class: 'lbl', text: 'x'}, g);
+
+      el('path', {
+        d: L.plot(function(px){ var x = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(Math.sin(x)); }, L0, R, T, B, 520),
+        class: 'curve'
+      }, g);
+      el('path', {
+        d: L.plot(function(px){ var x = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(p7(x)); }, L0, R, T, B, 520),
+        style: 'stroke:' + tk.warm + ';stroke-width:1.5;stroke-dasharray:2 4;fill:none'
+      }, g);
+      el('path', {
+        d: L.plot(function(px){ var x = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(p3(x)); }, L0, R, T, B, 420),
+        class: 'curve2'
+      }, g);
+      el('path', {
+        d: L.plot(function(px){ var x = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(p1(x)); }, L0, R, T, B, 200),
+        class: 'ghost'
+      }, g);
+
+      el('text', {x: X(-5.4), y: Y(1.12), class: 'lbl', text: 'sin x', style: 'fill:' + tk.accent}, g);
+
+      var lx = X(-6.75), ly = Y(1.95);
+      el('line', {x1: lx, y1: ly, x2: lx + 24, y2: ly, class: 'curve'}, g);
+      el('text', {x: lx + 31, y: ly + 4, class: 'lbl', text: 'sin x'}, g);
+      el('line', {x1: lx, y1: ly + 18, x2: lx + 24, y2: ly + 18, class: 'curve2'}, g);
+      el('text', {x: lx + 31, y: ly + 22, class: 'lbl', text: 'n = 3'}, g);
+      el('line', {x1: lx, y1: ly + 36, x2: lx + 24, y2: ly + 36,
+        style: 'stroke:' + tk.warm + ';stroke-width:1.5;stroke-dasharray:2 4'}, g);
+      el('text', {x: lx + 31, y: ly + 40, class: 'lbl', text: 'n = 7'}, g);
+      el('line', {x1: lx, y1: ly + 54, x2: lx + 24, y2: ly + 54, class: 'ghost'}, g);
+      el('text', {x: lx + 31, y: ly + 58, class: 'lbl', text: 'n = 1'}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-16 e^x 与余项：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-rem svg');
+    var g = svg.querySelector('g.plot');
+    var L0 = 74, R = 672, T = 28, B = 272;
+    var xmin = -1.1, xmax = 1.1, ymin = 0, ymax = 3.1;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+    function P2(x){ return 1 + x + x * x / 2; }
+
+    function draw(){
+      var tk = L.tokens();
+      L.clear(g);
+      var i;
+      for(i = -1; i <= 1; i += 0.5){
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, g);
+        el('text', {x: X(i), y: B + 17, 'text-anchor': 'middle', class: 'lbl', text: i.toFixed(1)}, g);
+      }
+      for(i = 0; i <= 3; i++){
+        el('line', {x1: L0, y1: Y(i), x2: R, y2: Y(i), class: 'grid'}, g);
+        el('text', {x: L0 - 9, y: Y(i) + 4, 'text-anchor': 'end', class: 'lbl', text: i}, g);
+      }
+      el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, g);
+      el('line', {x1: X(0), y1: T, x2: X(0), y2: B, class: 'axis'}, g);
+      el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 'x'}, g);
+
+      el('path', {
+        d: L.plot(function(px){ var x = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(Math.exp(x)); }, L0, R, T, B, 360),
+        class: 'curve'
+      }, g);
+      el('text', {x: X(0.86), y: Y(2.86), class: 'lbl', text: 'eˣ', style: 'fill:' + tk.accent}, g);
+      el('path', {
+        d: L.plot(function(px){ var x = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(P2(x)); }, L0, R, T, B, 360),
+        class: 'curve2'
+      }, g);
+
+      var x0 = 0.8, yt = Math.exp(x0), yp = P2(x0), bd = 0.1899;
+      el('line', {x1: X(x0), y1: T, x2: X(x0), y2: B, class: 'ghost'}, g);
+      el('line', {x1: X(x0), y1: Y(yp), x2: X(x0), y2: Y(yt),
+        style: 'stroke:' + tk.warm + ';stroke-width:2.6'}, g);
+      el('circle', {cx: X(x0), cy: Y(yt), r: 4.6, class: 'dot'}, g);
+      el('circle', {cx: X(x0), cy: Y(yp), r: 4.2, class: 'dot2'}, g);
+      el('text', {x: X(x0) + 8, y: Y(yt) + 4, class: 'lbl', text: 'eˣ = 2.2255', style: 'fill:' + tk.accent}, g);
+      el('text', {x: X(x0) + 8, y: Y(yp) + 4, class: 'lbl', text: 'P₂ = 2.1200', style: 'fill:' + tk.red}, g);
+      el('text', {x: X(x0) + 8, y: Y((yt + yp) / 2) - 2, class: 'lbl', text: '误差 0.106', style: 'fill:' + tk.warm}, g);
+
+      var xb = 0.95;
+      el('line', {x1: X(xb), y1: Y(yp - bd), x2: X(xb), y2: Y(yp + bd),
+        class: 'ghost'}, g);
+      el('line', {x1: X(xb) - 5, y1: Y(yp - bd), x2: X(xb) + 5, y2: Y(yp - bd), class: 'ghost'}, g);
+      el('line', {x1: X(xb) - 5, y1: Y(yp + bd), x2: X(xb) + 5, y2: Y(yp + bd), class: 'ghost'}, g);
+      el('text', {x: X(xb) + 9, y: Y(yp + bd) + 4, class: 'lbl', text: '上界 0.190'}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

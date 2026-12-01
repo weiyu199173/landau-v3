@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-10 幂级数：半径之内才算数 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-07.html">07</a><a href="L1-08.html">08</a><a href="L1-09.html">09</a>
+    <a href="L1-10.html">10</a><a href="L1-11.html">11</a><a href="L1-12.html">12</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 2 章 · L1-10</span></div>
+  <h1>幂级数：半径之内才算数</h1>
+  <p class="standfirst">把 \(x=\frac12\) 和 \(x=2\) 分别代进三个幂级数，收敛与发散的名单会换一套。收敛不是级数一个人的事，是级数与 \(x\) 一起决定的事。这一节先找出那条分界，再处理分界上的两个点——判别法在那里恰好失灵。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-07 泰勒展开、L1-09 级数收敛</span>
+    <span>这一节解决：收敛半径 · 端点判定 · 逐项运算 · 系数唯一</span>
+  </div>
+</header>
+
+<p class="lede">同一个式子，代两个数进去，命运完全不同。看这三个：</p>
+
+<div class="eq" id="eq-2-2-10-01">
+  \[ \sum_{n=0}^{\infty}x^n,\qquad \sum_{n=0}^{\infty}\frac{x^n}{n!},\qquad \sum_{n=0}^{\infty}n!\,x^n. \]
+</div>
+
+<p>\(x=\frac12\) 时，第一个是 \(1+\frac12+\frac14+\cdots\)，和为 \(2\)；第二个收敛；第三个也收敛。换成 \(x=2\)：第一个变成 \(1+2+4+\cdots\)，发散；第二个仍然收敛；第三个从第二项起就爆炸。</p>
+
+<p>三个级数，同一个 \(x\)，两个先倒下。于是问题不该问“这个级数收不收敛”，而该问：哪些 \(x\) 能让它收敛？答案通常是一段以展开点为中心的区间。先把这段区间的半宽算出来。</p>
+
+<h2 id="s-L1-10-01">项的倍率替你划出一条界线</h2>
+
+<p>一般形式是 \(\sum a_n(x-a)^n\)，\(a\) 是展开中心。固定 \(x\) 之后，它就是个数项级数，比值判别可以直接用：</p>
+
+<div class="eq" id="eq-2-2-10-02">
+  \[ \left|\frac{a_{n+1}(x-a)^{n+1}}{a_n(x-a)^n}\right|=|x-a|\left|\frac{a_{n+1}}{a_n}\right|\;\longrightarrow\;|x-a|L. \]
+</div>
+
+<p>这个比值小于 1 时收敛，于是收敛范围是一个以 \(a\) 为中心的开区间，半宽</p>
+
+<div class="eq" id="eq-2-2-10-03">
+  \[ R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|=\frac1L, \]
+</div>
+
+<p>叫收敛半径。三个例子各走一遍。\(\sum x^n\) 的 \(a_n=1\)，\(R=1\)。\(\sum x^n/n!\) 的 \(a_n=1/n!\)，比值 \(a_n/a_{n+1}=n+1\to\infty\)，所以 \(R=\infty\)，全实轴收敛。\(\sum n!\,x^n\) 的 \(a_n/a_{n+1}=1/(n+1)\to0\)，所以 \(R=0\)，只在 \(x=0\) 这一点收敛。</p>
+
+<p>\(R=0\) 不是怪例。系数涨得比任何指数都快时，除了中心，代什么数进去都拦不住通项变大。反过来 \(R=\infty\) 也不稀奇：阶乘在分母上，任何固定的 \(x\) 最终都压得住 \(x^n/n!\to0\)。半径的大小，量的是系数之间“此消彼长”的速度。</p>
+
+<p>这条公式只在下限存在时好算。系数摆动得厉害，比值没有极限，就得换根值判别，或者直接估。算出 \(R\) 只解决了一半：区间是开的，两个端点还没表态。</p>
+
+<figure class="lab" id="fig-bars">
+  <div class="lab-head"><span class="fig-no">图 2-04</span><h3>每一项都在乘同一个 \(x\)</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="三个代入值下，幂级数各项大小随项数的走势">
+    <title>同一个倍率，三条不同的命运</title>
+    <desc>横轴是项数 n，从 1 到 30；纵轴是第 n 项绝对值取以 10 为底的对数。青线对应 x 等于 0.8，一路下降到第 30 项的约 4.1 乘 10 的负 5 次方；朱红虚线对应 x 等于 1.2，一路上升；灰色虚线对应 x 等于 1，按 1 除以 n 缓慢下降。三条线在 x 等于 1 处分开。</desc>
+  </svg></div>
+  <figcaption class="lab-foot"><p>三条曲线是 \(x=0.8\)、\(x=1\)、\(x=1.2\) 时 \(|x|^n/n\) 的大小，纵轴取了 \(\log_{10}\)，所以“每项乘同一个倍率”被画成一条直线。青线一路向下，第 30 项已经小到 \(4.1\times10^{-5}\)；朱红虚线一路向上，同一位置早就涨过个位；中间灰线按 \(1/n\) 慢慢矮，矮得不够快，和 L1-09 的调和级数是同一个毛病。三条线分道扬镳的位置，就是 \(x=1\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-10-02">半径管不到的两个点</h2>
+
+<p>半径只说 \(|x-a|&lt;R\) 内部的事。端点处 \(|x-a|=R\)，比值恰好等于 1，判别法给不出结论，只能把端点代进去，当一个普通的数项级数重新判。</p>
+
+<p>\(\sum x^n\) 在 \(x=1\) 是 \(1+1+\cdots\)，通项不趋于零，发散；在 \(x=-1\) 是 \(1-1+1-\cdots\)，部分和在 \(1\) 和 \(0\) 之间跳，也发散。\(\sum x^n/n\) 的半径同样是 1，可 \(x=1\) 是调和级数，发散；\(x=-1\) 是交错调和级数，收敛到 \(-\ln2\)。同一个半径，两个端点一个发散一个收敛。</p>
+
+<p>所以 \(\ln(1+x)\) 的展开只在 \((-1,1]\) 上成立，不是 \((-1,1)\)，也不是 \([-1,1]\)：</p>
+
+<div class="eq" id="eq-2-2-10-04">
+  \[ \ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}x^n,\qquad -1&lt;x\le1. \]
+</div>
+
+<p>“半径之内绝对收敛、半径之外发散”这句话本身没错，但边界它一个字没提。把端点直接写进区间，等于替端点做了判断——判断要证据，而证据只能来自单独的一次代入。</p>
+
+<div class="wrong">
+  <span class="tag">把端点并进区间</span>
+  <p>写出 \(\ln(1+x)=\sum\frac{(-1)^{n+1}}{n}x^n\)，然后标上 \(-1\le x\le1\)。</p>
+  <p>\(x=-1\) 时右边是 \(-\left(1+\frac12+\frac13+\cdots\right)\)，调和级数，发散；左边是 \(\ln0\)，也不存在。正确区间是 \((-1,1]\)：左端点开，右端点闭。半径给出的是 \((-1,1)\)，两端各判一次才补全。</p>
+</div>
+
+<h2 id="s-L1-10-03">从几何级数里挤出 ln 与 arctan</h2>
+
+<p>在 \(|x|&lt;1\) 内，几何级数是最听话的样本：</p>
+
+<div class="eq" id="eq-2-2-10-05">
+  \[ \frac1{1+x}=\sum_{n=0}^{\infty}(-1)^nx^n,\qquad |x|&lt;1. \]
+</div>
+
+<p>两边从 \(0\) 积到 \(x\)，左边是 \(\ln(1+x)\)，右边逐项积：</p>
+
+<div class="eq" id="eq-2-2-10-06">
+  \[ \ln(1+x)=\sum_{n=0}^{\infty}\frac{(-1)^n}{n+1}x^{n+1}=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots \]
+</div>
+
+<p>正是上一段的展开。同样的动作，从 \(\dfrac1{1+x^2}=\sum(-1)^nx^{2n}\) 积分，得</p>
+
+<div class="eq" id="eq-2-2-10-07">
+  \[ \arctan x=\sum_{n=0}^{\infty}\frac{(-1)^n}{2n+1}x^{2n+1},\qquad |x|\le1. \]
+</div>
+
+<p>端点 \(x=\pm1\) 由交错判别单独通过，值分别是 \(\pm\pi/4\)。这条式子曾被用来算 \(\pi\)，只是慢得让人着急：每加一项，误差只降一个数量级的倒数。</p>
+
+<p>逐项积分凭什么能换？积分本身是极限，逐项积分等于把“求和”与“取极限”对调。这个对调不是无条件成立的，但在 \(|x|\le r&lt;R\) 这样的闭子区间上，比值判别给出的控制与 \(x\) 无关，级数一致收敛，对调就成立。注意 \(r&lt;R\) 是严格的：端点不在任何这样的闭子区间里，所以端点处的逐项运算要另想办法。</p>
+
+<figure class="lab" id="fig-ln">
+  <div class="lab-head"><span class="fig-no">图 2-05</span><h3>十项够不够，看 \(x\) 离 1 多远</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="ln(1+x) 与它取前十项的部分和">
+    <title>ln(1+x) 与十项部分和</title>
+    <desc>横轴 x 从 0 到 1，纵轴从 0 到 0.75。青线是真值 ln(1+x)，朱红虚线是级数前十项。两线在 x 较小时几乎重合，越靠近 1 分开越大。x 等于 0.6 处标出真值 0.4700 与部分和 0.4698，差 2.2 乘 10 的负 4 次方；x 等于 1 处十项只到 0.6456。</desc>
+  </svg></div>
+  <figcaption class="lab-foot"><p>青线是真值 \(\ln(1+x)\)，朱红虚线是取前十项。\(x=0.6\) 处两个读数几乎叠在一起：\(0.4698\) 对 \(0.4700\)，差 \(2.2\times10^{-4}\)。越靠近右端，红线越明显地往下掉，那里要无穷多项才补得回来。\(x=1\) 是 \(\ln2\)，十项只有 \(0.6456\)。注意这不是算错，是还没取极限。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">1/(1−x) 代 x=2</span>
+  <p>算 \(1+2+4+8+\cdots\)，套公式 \(1/(1-x)\)，得 \(-1\)，于是说“这个正项级数的和是负的”。</p>
+  <p>公式的前提是 \(|x|&lt;1\)。\(x=2\) 时左边每一项都在变大，级数发散，右边那个 \(-1\) 是解析延拓意义上的值，不是这个和。正项级数不可能收敛到负数，这个矛盾本身就是越界的报警。</p>
+</div>
+
+<h2 id="s-L1-10-04">求导把权重 n 拉到前面</h2>
+
+<p>对 \(\sum x^n=1/(1-x)\) 求导，左边逐项求导，右边照常：</p>
+
+<div class="eq" id="eq-2-2-10-08">
+  \[ \sum_{n=1}^{\infty}nx^{n-1}=\frac{1}{(1-x)^2},\qquad |x|&lt;1. \]
+</div>
+
+<p>代 \(x=\frac12\)：左边 \(1+1+\frac34+\frac12+\cdots\)，右边 \(1/(1/2)^2=4\)。前十项和是 \(3.977\)，再加两项到 \(3.993\)。差得慢，是因为通项 \(n/2^n\) 只按多项式速度衰减。</p>
+
+<p>它的用处是算“带权的和”。概率里求期望会遇到 \(\sum n r^n\) 这种形状，物理里求矩也是同一件事。求导把 \(x^n\) 前面的 \(n\) 拉了出来，正好是权重；半径不变，因为乘一个 \(n\) 只给系数添了因子 \(n^{1/n}\to1\)，开方之后不影响极限。</p>
+
+<p>前提和积分一样：闭子区间上的一致收敛。在端点强行求导，会得到一个更不可能收敛的级数——\(\sum x^n\) 在 \(x=1\) 已经发散，逐项求导得到的 \(\sum n\) 只会更糟。</p>
+
+<figure class="lab" id="fig-der">
+  <div class="lab-head"><span class="fig-no">图 2-06</span><h3>项数加上去，右端还是塌</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="求导所得级数的部分和与真值曲线">
+    <title>求导级数的前六项和</title>
+    <desc>横轴 x 从 0 到 0.82，纵轴 0 到 26。青线是真值 1 除以 1 减 x 的平方，在 x 等于 0.8 处高 25；朱红虚线是求导级数前六项和，同一位置只有 10.58。越靠近 0.8，两线分得越开。</desc>
+  </svg></div>
+  <figcaption class="lab-foot"><p>青线是 \(1/(1-x)^2\)，朱红虚线是求导级数取前六项。固定看 \(x=0.8\) 这一列：六项和 \(10.58\)，真值 \(25.00\)，差着一倍多；越靠近右端，塌得越狠，那是真值的极点。加项能让整条虚线往上抬，左半段很快贴合，右端最后那一小段却要无穷多项才补得上。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">在收敛区间外逐项求导</span>
+  <p>对 \(\sum x^n\) 逐项求导得 \(\sum nx^{n-1}=1/(1-x)^2\)，代 \(x=2\)，得“和是 1”。</p>
+  <p>\(x=2\) 在 \(R=1\) 之外，左边的 \(\sum n2^{n-1}\) 发散，右边的 1 没有资格代表它。逐项运算的许可只在 \(|x|&lt;R\) 内有效；这条式子代超出范围的数，等号两边说的是两件不相干的事。</p>
+</div>
+
+<h2 id="s-L1-10-05">系数只有一个版本</h2>
+
+<p>两个幂级数在 \(a\) 的某个邻域内相等，那么逐次求导、每次令 \(x=a\)，就能一项一项把系数逼出来：\(a_0=f(a)\)，\(a_1=f'(a)\)，\(a_2=f''(a)/2!\)……所以<b>系数是唯一的</b>。它的实际价值是：不管用泰勒公式、逐项积分还是代换得到同一个展开，系数必须一致；不一致，某一步就越界或算错了。</p>
+
+<p>它还附带一个免费的体检：奇函数的展开只有奇次项，偶函数只有偶次项（在对称区间上）。\(\sin x\) 只有 \(x,x^3,x^5,\dots\)，\(\cos x\) 只有 \(1,x^2,x^4,\dots\)，\(e^x\) 既非奇也非偶，奇偶项都有。算出的 \(\sin x\) 展开里冒出 \(x^2\)，不用查过程，直接重算。</p>
+
+<p>拿 \(\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots\) 算 \(\ln1.1\)，代 \(x=0.1\)：</p>
+
+<div class="eq" id="eq-2-2-10-09">
+  \[ 0.1-0.005+0.0003333-0.000025+0.000002=0.0953103. \]
+</div>
+
+<p>真值 \(\ln1.1=0.09531018\)，误差约 \(1.5\times10^{-7}\)，而下一项 \(x^6/6=1.67\times10^{-7}\)——误差正好被下一项夹住，交错级数的误差界在这里兑现。只有五项就拿到六位有效数字，原因是 \(x=0.1\) 离边界 1 很远，每项都缩到十分之一以下。</p>
+
+<p>换成 \(x=0.9\)，同样的项数只能给到两位有效数字。级数的好坏不只取决于项数，还取决于“离边界多远”。实际计算 \(\ln\) 时要把自变量先折算到 1 附近，就是为了这个。</p>
+
+<div class="wrong">
+  <span class="tag">两种方法算出不同系数还说都对</span>
+  <p>用泰勒公式得 \(\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots\)，用另一种办法得 \(x-\frac{x^2}{2}+\frac{x^3}{2}-\cdots\)，两个都留着。</p>
+  <p>同一邻域内幂级数展开唯一，系数不同必有一错。检查第三项：\(\ln(1+x)\) 的三阶导数是 \(2/(1+x)^3\)，在 0 处为 2，除以 \(3!=6\)，系数是 \(1/3\)。前一种对，后一种在某一步把阶乘漏了。</p>
+</div>
+
+<h2 id="s-L1-10-06">半径之外、端点之上</h2>
+
+<p>这一节的所有结论都挂在一句前提上：<b>\(|x-a|&lt;R\)</b>。离开这个开区间，逐项积分、逐项求导、把和函数当成级数的值，三件事同时失效。\(R=0\) 时这个开区间空掉，级数只剩中心一点有意义，谈逐项运算没有对象。</p>
+
+<p>端点要单独处理，原因不神秘：一致收敛的控制只在 \(r&lt;R\) 时拿到，端点正好落在控制之外。有的端点靠交错判别过关，有的靠 \(p\) 判别过关，有的两边都不过。没有一条通用规矩能替你省掉这次代入。</p>
+
+<p>半径公式本身也有边界。它要求 \(\lim|a_{n+1}/a_n|\) 存在；系数跳着长时，这个极限可能不存在，但收敛半径仍然存在，只是要换根值判别 \(\limsup|a_n|^{1/n}\) 来取。把“比值公式算不出”当成“半径不存在”，是把工具的局限记到了对象头上。</p>
+
+<p>最后一条缝留给下一节。级数在收敛区间内定义了一个和函数，这个和函数可积、可导；但积分要落地，得先有一个能查的原函数。L1-11 把导数表倒过来读，就是为了给这件事准备工具。</p>
+
+<h2 id="s-L1-10-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(\displaystyle\sum_{n=0}^{\infty}\frac{x^n}{n!}\) 的收敛半径。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(a_n=1/n!\)，\(R=\lim\left|\dfrac{a_n}{a_{n+1}}\right|=\lim(n+1)=\infty\)。</p>
+    <p>所以对一切实数 \(x\) 收敛，和是 \(e^x\)，与 L1-07 的展开一致。半径无穷大也不代表“很快”：\(x=10\) 时要算到二十多项才像样。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>由 \(\sum x^n=1/(1-x)\) 逐项求导，求 \(\sum nx^{n-1}\) 的和，并代 \(x=\frac12\) 核对。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>两边求导：\(\sum_{n\ge1}nx^{n-1}=\dfrac{1}{(1-x)^2}\)，\(|x|&lt;1\)。</p>
+    <p>代 \(x=\frac12\)：左边 \(1+1+\frac34+\frac12+\cdots\)，右边 \(4\)。前十项和 \(3.977\)，加到十二项 \(3.993\)，与 4 的差按 \(N/2^{N-1}\) 的速度缩小。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(\sum x^n/n\) 在 \(x=1\) 与 \(x=-1\) 的行为有何不同？这说明什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(x=1\)：\(\sum1/n\) 是调和级数，发散到无穷。\(x=-1\)：\(\sum(-1)^n/n=-\ln2\)，交错级数，条件收敛。</p>
+    <p>同一个收敛半径 \(R=1\)，两个端点结论相反，所以端点必须逐点判，不能由“半径内收敛”外推。收敛区间要写成 \((-1,1)\) 再逐个端点补判，最后才是 \([-1,1)\) 这样的完整答案。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-09.html"><span class="dir">上一课 · L1-09</span><span class="to">← 一直加下去会怎样</span></a><a class="next" href="L1-11.html"><span class="dir">下一课 · L1-11</span><span class="to">原函数与不定积分 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 2-04 三项的走势：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-bars svg');
+    var L0 = 82, R = 668, T = 34, B = 262;
+    var YMIN = -5.2, YMAX = 1.4;
+    function X(n){ return L0 + (n - 1) / 29 * (R - L0); }
+    function Y(v){ return B - (v - YMIN) / (YMAX - YMIN) * (B - T); }
+    function draw(){
+      L.clear(svg);
+      var i, n;
+      for(i = 1; i >= -5; i--){
+        el('line', {x1: L0, y1: Y(i), x2: R, y2: Y(i), class: 'grid'}, svg);
+        el('text', {x: L0 - 10, y: Y(i) + 4, 'text-anchor': 'end', class: 'lbl',
+          text: i === 0 ? '1' : '1e' + num(i, 0)}, svg);
+      }
+      for(n = 1; n <= 30; n += 5){
+        el('text', {x: X(n), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: String(n)}, svg);
+      }
+      el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, svg);
+      el('line', {x1: L0, y1: T, x2: L0, y2: B, class: 'axis'}, svg);
+      el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 'n'}, svg);
+      el('text', {x: L0 - 8, y: T - 6, class: 'lbl', text: '|x|ⁿ / n'}, svg);
+
+      function curve(x, cls){
+        return L.plot(function(px){
+          var nn = 1 + (px - L0) / (R - L0) * 29;
+          var v = Math.pow(x, nn) / nn;
+          return Y(Math.log(Math.max(v, 1e-12)) / Math.LN10);
+        }, L0, R, T, B, 300);
+      }
+      el('path', {d: curve(1.0), class: 'ghost'}, svg);
+      el('path', {d: curve(1.2), class: 'curve2'}, svg);
+      el('path', {d: curve(0.8), class: 'curve'}, svg);
+
+      var y30 = Y(Math.log(Math.pow(0.8, 30) / 30) / Math.LN10);
+      el('circle', {cx: X(30), cy: y30, r: 4, class: 'dot'}, svg);
+      el('text', {x: X(30) - 8, y: y30 + 20, 'text-anchor': 'end', class: 'lbl',
+        style: 'fill:var(--accent)', text: '4.1e−5'}, svg);
+
+      el('text', {x: X(22), y: Y(0.9), class: 'lbl', style: 'fill:var(--red)', text: 'x = 1.2'}, svg);
+      el('text', {x: X(20), y: Y(-2.0), class: 'lbl', text: 'x = 1'}, svg);
+      el('text', {x: X(15), y: Y(-4.5), class: 'lbl', style: 'fill:var(--accent)', text: 'x = 0.8'}, svg);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 2-05 十项部分和：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-ln svg');
+    var L0 = 82, R = 668, T = 34, B = 262;
+    var xmin = 0, xmax = 1.02, ymin = 0, ymax = 0.78;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+    function partial(x){
+      var s = 0;
+      for(var n = 1; n <= 10; n++) s += (n % 2 ? 1 : -1) * Math.pow(x, n) / n;
+      return s;
+    }
+    function draw(){
+      L.clear(svg);
+      var i, j;
+      for(i = 0; i <= 1.001; i += 0.2){
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, svg);
+        el('text', {x: X(i), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: num(i, 1)}, svg);
+      }
+      for(j = 0; j <= 0.7001; j += 0.1){
+        el('line', {x1: L0, y1: Y(j), x2: R, y2: Y(j), class: 'grid'}, svg);
+        el('text', {x: L0 - 10, y: Y(j) + 4, 'text-anchor': 'end', class: 'lbl', text: num(j, 1)}, svg);
+      }
+      el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, svg);
+      el('line', {x1: L0, y1: T, x2: L0, y2: B, class: 'axis'}, svg);
+      el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 'x'}, svg);
+
+      el('path', {d: L.plot(function(px){
+        var x = xmin + (px - L0) / (R - L0) * (xmax - xmin);
+        return Y(Math.log(1 + x));
+      }, L0, R, T, B, 300), class: 'curve'}, svg);
+      el('path', {d: L.plot(function(px){
+        var x = xmin + (px - L0) / (R - L0) * (xmax - xmin);
+        return Y(partial(x));
+      }, L0, R - 18, T, B, 300), class: 'curve2'}, svg);
+
+      el('line', {x1: X(0.6), y1: T, x2: X(0.6), y2: B, class: 'ghost'}, svg);
+      el('circle', {cx: X(0.6), cy: Y(Math.log(1.6)), r: 4.5, class: 'dot'}, svg);
+      el('circle', {cx: X(0.6), cy: Y(partial(0.6)), r: 4, class: 'dot2'}, svg);
+      el('text', {x: X(0.6) - 10, y: Y(0.54), 'text-anchor': 'end', class: 'lbl',
+        style: 'fill:var(--accent)', text: 'ln 1.6 = 0.4700'}, svg);
+      el('text', {x: X(0.6) + 10, y: Y(0.40), class: 'lbl',
+        style: 'fill:var(--red)', text: 'S₁₀ = 0.4698'}, svg);
+      el('text', {x: X(0.99), y: Y(0.70), 'text-anchor': 'end', class: 'lbl',
+        text: 'x = 1：S₁₀ = 0.6456'}, svg);
+      el('text', {x: X(0.30), y: Y(0.30), class: 'lbl', style: 'fill:var(--accent)', text: 'ln(1+x)'}, svg);
+      el('text', {x: X(0.30), y: Y(0.17), class: 'lbl', style: 'fill:var(--red)', text: '前十项'}, svg);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 2-06 求导级数：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-der svg');
+    var L0 = 82, R = 668, T = 34, B = 262;
+    var xmin = 0, xmax = 0.82, ymin = 0, ymax = 27;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+    function S6(x){
+      var s = 0;
+      for(var n = 1; n <= 6; n++) s += n * Math.pow(x, n - 1);
+      return s;
+    }
+    function draw(){
+      L.clear(svg);
+      var i, j;
+      for(i = 0; i <= 0.8001; i += 0.1){
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, svg);
+        el('text', {x: X(i), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: num(i, 1)}, svg);
+      }
+      for(j = 0; j <= 25; j += 5){
+        el('line', {x1: L0, y1: Y(j), x2: R, y2: Y(j), class: 'grid'}, svg);
+        el('text', {x: L0 - 10, y: Y(j) + 4, 'text-anchor': 'end', class: 'lbl', text: String(j)}, svg);
+      }
+      el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, svg);
+      el('line', {x1: L0, y1: T, x2: L0, y2: B, class: 'axis'}, svg);
+      el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 'x'}, svg);
+
+      el('path', {d: L.plot(function(px){
+        var x = xmin + (px - L0) / (R - L0) * (xmax - xmin);
+        return Y(1 / ((1 - x) * (1 - x)));
+      }, L0, R - 4, T, B, 300), class: 'curve'}, svg);
+      el('path', {d: L.plot(function(px){
+        var x = xmin + (px - L0) / (R - L0) * (xmax - xmin);
+        return Y(S6(x));
+      }, L0, R - 4, T, B, 300), class: 'curve2'}, svg);
+
+      el('line', {x1: X(0.8), y1: T, x2: X(0.8), y2: B, class: 'ghost'}, svg);
+      el('circle', {cx: X(0.8), cy: Y(25), r: 4.5, class: 'dot'}, svg);
+      el('circle', {cx: X(0.8), cy: Y(S6(0.8)), r: 4, class: 'dot2'}, svg);
+      el('text', {x: X(0.79), y: Y(26.1), 'text-anchor': 'end', class: 'lbl',
+        style: 'fill:var(--accent)', text: '真值 25.00'}, svg);
+      el('text', {x: X(0.795) - 8, y: Y(12.2), 'text-anchor': 'end', class: 'lbl',
+        style: 'fill:var(--red)', text: '10.58'}, svg);
+      el('text', {x: X(0.27), y: Y(4.7), class: 'lbl', style: 'fill:var(--red)', text: '六项和'}, svg);
+      el('text', {x: X(0.66), y: Y(17.6), 'text-anchor': 'end', class: 'lbl',
+        style: 'fill:var(--accent)', text: '1/(1−x)²'}, svg);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

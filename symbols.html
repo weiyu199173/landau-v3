@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全站符号汇总 · 从初中到朗道场论</title>
+<link rel="stylesheet" href="vol3/assets/base.css">
+<link rel="stylesheet" href="assets/paper.css">
+<link rel="stylesheet" href="assets/symbols.css">
+<script src="assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>符号汇总</span></a>
+  <nav class="topnav" aria-label="导航">
+    <a href="index.html">总目录</a>
+    <a href="vol2/index.html">第 2 卷</a>
+    <a href="vol8/index.html">第 8 卷</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="symbols-page">
+  <div class="kicker"><span>全站 · 符号对照</span></div>
+  <h1>一个符号，一份说明</h1>
+  <p class="intro">每卷卷首的符号表都在这里汇总。输入符号、读法或含义里的任意词就能筛。表中符号与正文里带下划虚线的符号，打开的是同一张卡片。</p>
+
+  <label class="sym-search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;color:var(--muted)"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+    <input id="sym-search" type="search" placeholder="搜索：nabla / 度规 / 散度 / L4-08 …" autocomplete="off" aria-label="搜索符号">
+  </label>
+  <p class="sym-count" id="sym-count"></p>
+
+  <div id="sym-all"></div>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 朱纯 著</footer>
+
+<script src="assets/symbols-data.js"></script>
+<script src="assets/symbols.js"></script>
+<script>
+(function(){
+  var box = document.getElementById('sym-all');
+  var input = document.getElementById('sym-search');
+  var count = document.getElementById('sym-count');
+  function render(){
+    var q = input.value;
+    SymbolData.renderAll(box, q);
+    var n = 0;
+    Array.prototype.forEach.call(box.querySelectorAll('tbody tr'), function (tr) {
+      if (!tr.querySelector('.sym-empty')) n++;
+    });
+    count.textContent = q ? '匹配 ' + n + ' 条' : '共 ' + n + ' 条，按卷分组';
+  }
+  input.addEventListener('input', render);
+  render();
+})();
+</script>
+<script src="assets/landau-pack.js"></script>
+</body>
+</html>

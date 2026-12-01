@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-18 偶极辐射：1/r 场与 sin²θ · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 3 章 · L5-18</span></div>
+  <h1>偶极辐射：1/r 场与 sin²θ</h1>
+  <p class="standfirst">收音机的拉杆天线只有几十厘米，发出去的信号却能在几百公里外被收到。天线里的电子被发射机推着来回跑，加速度不断改变方向。按上一课的说法，每一次加速都在空间里留下一层拐折的场线。可为什么这层场线跑到很远还不散？又为什么把天线竖起来，正上方的收音机反而收不到？</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-17 推迟势、L5-09 电磁波、L5-10 坡印廷矢量</span>
+    <span>这一节解决：\(1/r\) 远场 · \(\sin^{2}\theta\) 方向图 · 拉莫尔公式 · 天线标度</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节仍用高斯制，\(c\) 显式出现。</b>偶极矩 \(\mathbf p\) 的单位是 esu·cm，远场 \(E_{\mathrm{rad}}\) 用 statV/cm，能流 \(S\) 用 erg/(cm²·s)，总功率用 erg/s。能流用 \(S=(c/4\pi)E^{2}\)，不是 \(E^{2}/2\)；偶极功率 \(P=2\ddot p^{2}/(3c^{3})\)，分母的 \(3c^{3}\) 也和高斯记账绑定。算例中每个数都带单位。换算关系：</p>
+  <div class="eq" id="eq-6-3-18-01">
+    \[ 1\ \mathrm{statV/cm}=2.998\times10^{4}\ \mathrm{V/m},\qquad 1\ \mathrm{W}=10^{7}\ \mathrm{erg/s},\qquad 1\ \mathrm{erg/(cm^{2}\cdot s)}=10^{-3}\ \mathrm{W/m^{2}}. \]
+  </div>
+</div>
+
+<p class="lede">上一课只说了“场线会拐弯”，没说拐成多大。这一节把拐折的幅度算出来，答案里会出现两个反复出现的因子：一个是 \(1/r\)，它决定辐射能不能逃到无穷远；一个是 \(\sin^{2}\theta\)，它决定天线往哪个方向亮。把这两个因子弄明白，天线设计的大半直觉就有了。</p>
+
+<h2 id="s-L5-18-01">\(1/r\) 从推迟的时刻里掉出来</h2>
+
+<p>取一个尺寸远小于波长 \(\lambda\) 的源，观测点很远，\(r\gg\lambda\)。把推迟势按 \(1/r\) 展开。标势的第一项带偶极矩在推迟时刻的投影，矢量势的第一项带偶极矩的一阶时间导数：</p>
+
+<div class="eq" id="eq-6-3-18-02">
+  \[ \varphi\approx\frac{\mathbf p(t-r/c)\cdot\hat{\mathbf n}}{r^{2}}+\cdots,\qquad
+     \mathbf A\approx\frac{\dot{\mathbf p}(t-r/c)}{c\,r}+\cdots. \]
+</div>
+
+<p>注意两件的幂次不一样：\(\varphi\) 领头是 \(1/r^{2}\)，\(\mathbf A\) 领头是 \(1/r\)。这不是笔误。标势的偶极项来自正负电荷的零点抵消，剩下的就是 \(1/r^{2}\)；矢量势没有这种抵消，电流元直接给 \(1/r\)。</p>
+
+<p>电场是</p>
+
+<div class="eq" id="eq-6-3-18-03">
+  \[ \mathbf E=-\nabla\varphi-\frac{1}{c}\frac{\partial\mathbf A}{\partial t}. \]
+</div>
+
+<p>求导时有两件事发生。时间导数作用在 \(\mathbf A\) 上，不改变 \(1/r\)；梯度作用在推迟变量 \(t-r/c\) 上，会额外吐出一个 \(-(\hat{\mathbf n}/c)\partial_{t}\)。于是 \(\nabla\varphi\) 里的 \(1/r^{2}\) 项与 \(\partial_{t}\mathbf A\) 里的 \(1/r^{2}\) 项部分抵消，剩下的领头项来自“对推迟时刻求两次时间导”：</p>
+
+<div class="eq" id="eq-6-3-18-04">
+  \[ \mathbf E_{\mathrm{rad}}=\frac{\hat{\mathbf n}\times(\hat{\mathbf n}\times\ddot{\mathbf p})}{c^{2}r},\qquad
+     \mathbf B_{\mathrm{rad}}=\hat{\mathbf n}\times\mathbf E_{\mathrm{rad}},\qquad |\mathbf E_{\mathrm{rad}}|=|\mathbf B_{\mathrm{rad}}|. \]
+  <span class="no">(6.3.15)</span>
+</div>
+
+<p>大小好算：\(|\hat{\mathbf n}\times(\hat{\mathbf n}\times\ddot{\mathbf p})|=\ddot p\sin\theta\)，\(\theta\) 是 \(\ddot{\mathbf p}\) 与 \(\hat{\mathbf n}\) 的夹角。所以</p>
+
+<div class="eq" id="eq-6-3-18-05">
+  \[ E_{\mathrm{rad}}=\frac{\ddot p\sin\theta}{c^{2}r}. \]
+</div>
+
+<p>为什么 \(1/r\) 就等于“真的辐射”。能量通量 \(S\propto E^{2}\propto1/r^{2}\)，乘上球面积 \(4\pi r^{2}\) 后与 \(r\) 无关，功率能一路跑到无穷远。静场的 \(1/r^{2}\) 给 \(S\propto1/r^{4}\)，乘面积后按 \(1/r^{2}\) 掉，积分到无穷远是零。这一条是“辐射”与“近场”的硬判据，不看场强大小，只看幂次。</p>
+
+<figure class="lab" id="fig-osc">
+  <div class="lab-head"><span class="fig-no">图 3-16</span><h3>偶极矩每过零一次，场线就翻一次</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="振荡偶极的场线随相位翻转，右侧箭头表示辐射场强弱与方向"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-p18">振荡相位 φ <output id="o-p18">0</output>°</label><input id="s-p18" type="range" min="0" max="360" step="5" value="0" data-dp="0"></div>
+    <div class="ctrl"><label for="s-m18">偶极矩幅值 p₀ <output id="o-m18">5.0</output> esu·cm</label><input id="s-m18" type="range" min="1" max="10" step="0.5" value="5" data-dp="1"></div>
+    <div class="readout" id="osc-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>中间是一对正负电荷，青色椭圆是偶极场线。拖相位：场线按 \(|\cos\varphi|\) 胀缩，过 \(90^{\circ}\) 时全部压平、瞬时辐射为零，过 \(180^{\circ}\) 后颜色与方向一起翻。右侧竖箭头是 \(\theta=90^{\circ}\)、\(r=1\ \mathrm{km}\) 处的 \(E_{\mathrm{rad}}\)，长度正比于 \(|\ddot p|\)。拖 \(p_{0}\)：所有读数按比例变，方向图不变。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-18-02">横向：\(\mathbf E\)、\(\mathbf B\)、\(\hat{\mathbf n}\) 两两垂直</h2>
+
+<p>式 (6.3.15) 的结构决定了三件事。第一，\(\mathbf E_{\mathrm{rad}}\) 是 \(\ddot{\mathbf p}\) 在垂直于 \(\hat{\mathbf n}\) 的平面上的投影再转 \(90^{\circ}\)，所以它垂直于传播方向。第二，\(\mathbf B_{\mathrm{rad}}=\hat{\mathbf n}\times\mathbf E_{\mathrm{rad}}\) 自动垂直于两者。第三，\(|\mathbf E|=|\mathbf B|\)。</p>
+
+<p>这三条与平面波完全一样：\(\mathbf E\perp\mathbf B\perp\mathbf k\)、\(E=B\)、\(\mathbf S=(c/4\pi)\mathbf E\times\mathbf B\) 沿 \(\hat{\mathbf n}\)。所以远场在局部看起来就是一列平面波，只是振幅随方向变、按 \(1/r\) 衰减。天线近处那些复杂的场线，走到远处都退化成一束横波。</p>
+
+<p>两个方向严格为零：\(\theta=0\) 与 \(\theta=\pi\)，也就是沿偶极轴。沿轴的场是纯纵向的，没有横向分量可以留下来。把一根天线竖直放，正上方与正下方是它的盲区，这不是“信号弱”，是几何上恰好为零。</p>
+
+<p>偏振也有方向性。在 \(\theta=90^{\circ}\) 的赤道面上，\(\mathbf E_{\mathrm{rad}}\parallel\ddot{\mathbf p}\)；偏离赤道面时，\(\mathbf E\) 仍有沿“经线”的分量，偏振方向随观测方向转动。接收天线要匹配这个偏振，才能收到最大信号。</p>
+
+<h2 id="s-L5-18-03">能流与甜甜圈方向图</h2>
+
+<p>用坡印廷矢量。横向且 \(E=B\)，于是</p>
+
+<div class="eq" id="eq-6-3-18-06">
+  \[ S=\frac{c}{4\pi}E_{\mathrm{rad}}B_{\mathrm{rad}}=\frac{c}{4\pi}E_{\mathrm{rad}}^{2}
+     =\frac{\ddot p^{2}\sin^{2}\theta}{4\pi c^{3}r^{2}}. \]
+</div>
+
+<p>单位立体角的功率是把 \(r^{2}\) 乘回去：</p>
+
+<div class="eq" id="eq-6-3-18-07">
+  \[ \frac{\mathrm dP}{\mathrm d\Omega}=r^{2}S=\frac{\ddot p^{2}\sin^{2}\theta}{4\pi c^{3}}. \]
+</div>
+
+<p>为什么是 \(\sin^{2}\theta\) 而不是 \(\sin\theta\) 或别的。横向分量的大小本身就是 \(\ddot{\mathbf p}\) 在垂直于视线方向上的投影，等于 \(\ddot p\sin\theta\)；能量正比于场强平方，于是取平方。一次投影给一个 \(\sin\theta\)，平方给第二个，合起来就是 \(\sin^{2}\theta\)。</p>
+
+<p>把这张角分布画成三维图，形状像一个甜甜圈：赤道面（\(\theta=90^{\circ}\)）最亮，两极（\(\theta=0,\pi\)）完全暗，绕偶极轴旋转对称。转动接收天线，信号强度按 \(\sin^{2}\theta\) 起伏，这是可以拿仪表量出来的，不是示意图的装饰。</p>
+
+<figure class="lab" id="fig-pat">
+  <div class="lab-head"><span class="fig-no">图 3-17</span><h3>甜甜圈：赤道最亮，两极全暗</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 390" role="img" aria-label="偶极辐射的极坐标方向图，赤道最强、沿轴为零"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-th18">观测方向 θ <output id="o-th18">90</output>°</label><input id="s-th18" type="range" min="0" max="180" step="1" value="90" data-dp="0"></div>
+    <div class="ctrl"><label>显示量</label><div class="seg"><button id="b18f" aria-pressed="true">场 E</button><button id="b18p" aria-pressed="false">功率 S</button></div></div>
+    <div class="readout" id="pat-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>竖直方向是偶极轴，曲线是极坐标下的角分布，金色点跟着 θ 走。按“场 E”看 \(\sin\theta\)，按“功率 S”看 \(\sin^{2}\theta\)：后者更瘦，灰虚线是场的方向图，放在一起可直接比宽窄。拖 θ 到 0° 或 180°，两种显示都归零——沿轴没有横向分量。读数给出相对最大值与百分比。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-18-04">远场与近场：公式的适用边界</h2>
+
+<p>式 (6.3.15) 只保留了 \(1/r\) 项。真实场还有 \(1/r^{2}\) 与 \(1/r^{3}\) 项，它们在近处占主导。分界由 \(r\) 与 \(\lambda/2\pi=c/\omega\) 比较给出：</p>
+
+<div class="eq" id="eq-6-3-18-08">
+  \[ r\gg\frac{\lambda}{2\pi}. \]
+</div>
+
+<p>近场里场不像平面波，\(\mathbf E\) 与 \(\mathbf B\) 不再严格相等，也不严格垂直；天线附近的电场可以比磁场强很多。拿远场公式去算近场，会得到“功率随 \(r\) 变”的荒唐结果。另一条边界是源尺寸 \(l\ll\lambda\)：源一大，各部分推迟相位不同，必须做积分或阵列叠加，单个偶极的公式失效。</p>
+
+<p>还有非相对论条件 \(v\ll c\)。电子在高速运动时要用李纳–维谢尔场的完整形式，辐射会向运动方向聚束，角分布不再是简单的 \(\sin^{2}\theta\)。介质中则要把 \(c\) 换成 \(c/n\)，并考虑切伦科夫辐射这类新机制。再往上，当单个光子的能量 \(\hbar\omega\) 与辐射功率可比时，经典公式失效，需要量子电动力学；日常天线离这条线远得很。</p>
+
+<figure class="lab" id="fig-decay">
+  <div class="lab-head"><span class="fig-no">图 3-18</span><h3>\(1/r\) 与 \(1/r^{2}\)：谁能逃到无穷远</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="辐射场按 1/r 衰减、静场按 1/r 平方衰减的对数坐标图"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-r18">观测距离 r <output id="o-r18">10</output> m</label><input id="s-r18" type="range" min="0.1" max="100" step="0.1" value="10" data-dp="1"></div>
+    <div class="ctrl"><label for="s-f18">频率 f <output id="o-f18">100</output> MHz</label><input id="s-f18" type="range" min="10" max="1000" step="10" value="100" data-dp="0"></div>
+    <div class="readout" id="decay-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>双对数坐标，横轴距离从 0.1 m 到 100 m。青线是辐射场 \(1/r\)，朱红线是静场 \(1/r^{2}\)，斜率差一倍。金色竖线是近远场分界 \(r=\lambda/2\pi\)，拖频率它会左右跑。拖距离：金点沿两条线滑，读数给出两者之比——距离每乘 10，比值再乘 10。分界右侧才可以用远场公式。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-18-05">总功率与拉莫尔公式</h2>
+
+<p>把 \(\mathrm dP/\mathrm d\Omega\) 对整个立体角积分。方位角给 \(2\pi\)，极角积分用 \(\int_{0}^{\pi}\sin^{3}\theta\,\mathrm d\theta=4/3\)：</p>
+
+<div class="eq" id="eq-6-3-18-09">
+  \[ P=\frac{\ddot p^{2}}{4\pi c^{3}}\cdot2\pi\cdot\frac{4}{3}=\frac{2\ddot p^{2}}{3c^{3}}. \]
+  <span class="no">(6.3.16)</span>
+</div>
+
+<p>对单个电荷 \(p=ex\)，\(\ddot p=ea\)，得</p>
+
+<div class="eq" id="eq-6-3-18-10">
+  \[ P=\frac{2e^{2}a^{2}}{3c^{3}}. \]
+</div>
+
+<p>这就是拉莫尔公式。它只含加速度的平方，不含速度。匀速运动的电荷 \(a=0\)，功率为零；加速度越大、电荷越强，辐射越猛。\(c^{3}\) 在分母，说明辐射是个“相对论性小量”：日常机械加速度产生的辐射微乎其微，只有在高速或强场里才显著。</p>
+
+<p>谐振情形。设 \(p=p_{0}\cos\omega t\)，则 \(\ddot p=-\omega^{2}p_{0}\cos\omega t\)，瞬时功率</p>
+
+<div class="eq" id="eq-6-3-18-11">
+  \[ P(t)=\frac{2\omega^{4}p_{0}^{2}}{3c^{3}}\cos^{2}\omega t, \]
+</div>
+
+<p>时间平均用 \(\langle\cos^{2}\omega t\rangle=1/2\)：</p>
+
+<div class="eq" id="eq-6-3-18-12">
+  \[ \langle P\rangle=\frac{\omega^{4}p_{0}^{2}}{3c^{3}}=\frac{(\omega I_{0}l)^{2}}{3c^{3}}. \]
+  <span class="no">(6.3.17)</span>
+</div>
+
+<p>最后一式对短天线成立：\(p_{0}=I_{0}l/\omega\)（\(l\ll\lambda\)，电流近似均匀）。</p>
+
+<p>标度律要数清楚。同一电流、同一根天线，频率加倍，\(\omega\) 加倍，\(p_{0}=I_{0}l/\omega\) 减半，\(\omega^{4}p_{0}^{2}\) 净效果按 \(\omega^{2}\) 涨——所以功率变四倍，不是十六倍。把 \(\omega^{4}\) 直接当频率标度，等于忘了 \(p_{0}\) 里还藏着一个 \(1/\omega\)。这个 \(f^{2}\) 标度是“低频通信难、天线要长”的根源：短天线在低频辐射效率极低。</p>
+
+<figure class="lab" id="fig-power">
+  <div class="lab-head"><span class="fig-no">图 3-19</span><h3>功率按 \(f^{2}l^{2}\) 长：低频只能靠加长</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="短天线辐射功率随频率与长度的双对数图"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-fp18">频率 f <output id="o-fp18">100</output> MHz</label><input id="s-fp18" type="range" min="1" max="1000" step="1" value="100" data-dp="0"></div>
+    <div class="ctrl"><label for="s-l18">天线长度 l <output id="o-l18">10</output> cm</label><input id="s-l18" type="range" min="1" max="100" step="1" value="10" data-dp="0"></div>
+    <div class="readout" id="power-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>双对数坐标，电流固定 1 A。青线是当前长度下的 \(\langle P\rangle\propto f^{2}\)，金点是工作点。拖频率：点沿直线爬，一个十倍频程涨两个数量级；拖长度：整条线上下平移，读数按 \(l^{2}\) 变。读数最后给出 \(l/\lambda\)，超过 0.2 就提醒短天线近似开始失效。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-18-06">数值算例</h2>
+
+<p><b>算例 18.1 · 短天线的辐射功率与远场强度。</b>一根 \(l=10\ \mathrm{cm}\) 的短天线，电流幅值 \(I_{0}=1.0\ \mathrm A\)，频率 \(f=100\ \mathrm{MHz}\)。求平均辐射功率，以及 \(r=1.0\ \mathrm{km}\)、\(\theta=90^{\circ}\) 处的 \(E_{\mathrm{rad}}\) 与能流。</p>
+
+<p><b>基本量：</b>\(\lambda=c/f=2.998\times10^{10}/10^{8}=299.8\approx300\ \mathrm{cm}\)，故 \(l/\lambda=3.3\times10^{-2}\ll1\)；\(\omega=2\pi f=6.283\times10^{8}\ \mathrm{s^{-1}}\)；\(I_{0}=1.0\ \mathrm A=2.998\times10^{9}\ \mathrm{statA}\)。</p>
+
+<p><b>偶极矩幅值：</b>\(p_{0}=I_{0}l/\omega=2.998\times10^{9}\times10/6.283\times10^{8}=47.7\ \mathrm{esu\cdot cm}\)。</p>
+
+<p><b>\(\ddot p\) 幅值：</b>\(\ddot p=\omega^{2}p_{0}=(6.283\times10^{8})^{2}\times47.7=1.883\times10^{19}\ \mathrm{esu\cdot cm/s^{2}}\)。</p>
+
+<p><b>平均功率：</b></p>
+
+<div class="eq" id="eq-6-3-18-13">
+  \[ \langle P\rangle=\frac{(\omega I_{0}l)^{2}}{3c^{3}}
+     =\frac{(6.283\times10^{8}\times2.998\times10^{9}\times10)^{2}}{3\times(2.998\times10^{10})^{3}}
+     =\frac{(1.884\times10^{19})^{2}}{3\times2.695\times10^{31}}=4.39\times10^{6}\ \mathrm{erg/s}=0.44\ \mathrm W. \]
+</div>
+
+<p><b>远场强度（\(\theta=90^{\circ}\)、\(r=1\ \mathrm{km}=10^{5}\ \mathrm{cm}\)）：</b></p>
+
+<div class="eq" id="eq-6-3-18-14">
+  \[ E_{\mathrm{rad}}=\frac{\ddot p}{c^{2}r}=\frac{1.883\times10^{19}}{8.988\times10^{20}\times10^{5}}=2.10\times10^{-7}\ \mathrm{statV/cm}=6.3\times10^{-3}\ \mathrm{V/m}. \]
+</div>
+
+<p><b>能流：</b>\(S=\dfrac{c}{4\pi}E^{2}=\dfrac{2.998\times10^{10}\times(2.10\times10^{-7})^{2}}{12.57}=1.05\times10^{-4}\ \mathrm{erg/(cm^{2}\cdot s)}\)，即 \(1.05\times10^{-7}\ \mathrm{W/m^{2}}\)。</p>
+
+<p><b>量纲：</b>\(\ddot p/(c^{2}r)\) 与 \((\omega I_{0}l)^{2}/c^{3}\) 分别给出</p>
+
+<div class="eq" id="eq-6-3-18-15">
+  \[ \frac{\mathrm{esu\cdot cm/s^{2}}}{(\mathrm{cm/s})^{2}\cdot\mathrm{cm}}=\mathrm{statV/cm},\qquad
+     \frac{(\mathrm{esu\cdot cm/s})^{2}}{(\mathrm{cm/s})^{3}}=\mathrm{erg/s}. \]
+</div>
+
+<p>两个单位都对得上。<b>特例检查：</b>\(r\) 加倍，\(E\) 减半、\(S\) 降到四分之一。取 \(4\pi r^{2}S=4\pi\times10^{10}\times1.05\times10^{-4}=1.32\times10^{7}\ \mathrm{erg/s}\)，这是赤道方向按各向同性外推的功率；角平均后乘 \(2/3\) 得 \(8.8\times10^{6}\ \mathrm{erg/s}\)，恰为峰值功率，平均功率是它的二分之一。<b>适用条件：</b>\(l\ll\lambda\)（这里 3.3%）、\(r\gg\lambda/2\pi=47.7\ \mathrm{cm}\)（这里 1 km）、非相对论。<b>要点：</b>10 cm 天线在 100 MHz 只辐射 0.44 W，效率很低，原因就是 \(l/\lambda\) 太小。想让辐射效率接近 1，天线长度必须与 \(\lambda/2\) 可比。</p>
+
+<p><b>算例 18.2 · 频率标度：为什么低频通信难。</b>保持 \(I_{0}=1.0\ \mathrm A\)、\(l=10\ \mathrm{cm}\) 不变，把频率改为 \(200\ \mathrm{MHz}\)、\(1.0\ \mathrm{GHz}\)、\(1.0\ \mathrm{MHz}\)，求平均辐射功率。</p>
+
+<p><b>标度关系：</b>\(\langle P\rangle=(\omega I_{0}l)^{2}/(3c^{3})\propto f^{2}\)。以 \(f_{0}=100\ \mathrm{MHz}\) 的 \(\langle P\rangle_{0}=4.39\times10^{6}\ \mathrm{erg/s}\) 为基准：</p>
+
+<p><b>200 MHz：</b>\(2^{2}=4\) 倍，\(1.76\times10^{7}\ \mathrm{erg/s}=1.76\ \mathrm W\)。</p>
+
+<p><b>1 GHz：</b>\(10^{2}=100\) 倍，\(4.39\times10^{8}\ \mathrm{erg/s}=43.9\ \mathrm W\)。</p>
+
+<p><b>1 MHz：</b>\((10^{-2})^{2}=10^{-4}\) 倍，\(4.39\times10^{2}\ \mathrm{erg/s}=4.4\times10^{-5}\ \mathrm W\)。</p>
+
+<p><b>量纲：</b>\(f^{2}\) 是无量纲因子，功率量纲不变。<b>特例检查：</b>1 GHz 是 100 MHz 的 10 倍，功率 100 倍；200 MHz 是 2 倍，功率 4 倍。<b>适用条件：</b>同一副短天线、同一电流幅值；\(l\ll\lambda\) 在各频率都要成立。1 GHz 时 \(\lambda=30\ \mathrm{cm}\)，\(l/\lambda=1/3\)，已接近极限，短天线近似开始变差。<b>要点：</b>从 1 MHz 到 1 GHz，同一根 10 cm 天线的辐射功率差 \(10^{6}\) 倍。低频无线电需要大天线，微波可以用小天线，靠提高 \(f\) 来补 \(l\)。</p>
+
+<div class="wrong">
+  <span class="tag">以为匀速运动的电荷也辐射</span>
+  <p>算“电子以恒定速度穿过导线”的辐射，或说“只要有速度就有电磁波”。匀速直线运动的场线整体平移、不拐折，\(\ddot p=0\)，功率为零。只有加速度才辐射。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 \(1/r^{2}\) 的静场当辐射场</span>
+  <p>用库仑场算 \(S\)，再乘 \(4\pi r^{2}\)，说“功率与 \(r\) 无关”。静场的能流按 \(1/r^{4}\) 掉，乘面积后按 \(1/r^{2}\) 掉，积分到无穷远为零。只有 \(1/r\) 项才给出有限的逃逸功率。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把功率当成各向同性</span>
+  <p>用 \(P=4\pi r^{2}S\) 而不做角度积分。\(\mathrm dP/\mathrm d\Omega\propto\sin^{2}\theta\)，必须积分 \(\int\sin^{2}\theta\,\mathrm d\Omega=8\pi/3\)，得到的 \(P\) 比“赤道值乘 \(4\pi\)”小三分之一。方向图不是装饰，它进功率的账。</p>
+</div>
+
+<h2 id="s-L5-18-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>由 \(P=2\ddot p^{2}/(3c^{3})\) 推出简谐偶极的 \(\langle P\rangle=\omega^{4}p_{0}^{2}/(3c^{3})\)，并说明时间平均带来的 \(1/2\) 因子去哪了。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>设 \(p=p_{0}\cos\omega t\)，则 \(\ddot p=-\omega^{2}p_{0}\cos\omega t\)，瞬时 \(P(t)=\dfrac{2\omega^{4}p_{0}^{2}}{3c^{3}}\cos^{2}\omega t\)。</p>
+    <p>时间平均 \(\langle\cos^{2}\omega t\rangle=1/2\)，故 \(\langle P\rangle=\dfrac{2\omega^{4}p_{0}^{2}}{3c^{3}}\cdot\dfrac12=\dfrac{\omega^{4}p_{0}^{2}}{3c^{3}}\)。</p>
+    <p><b>注意：</b>\(\ddot p\) 的幅值是 \(\omega^{2}p_{0}\)，平方后是 \(\omega^{4}p_{0}^{2}\)；不要漏掉 \(2/3\) 与 \(1/2\)，它们分别来自角度积分与时间平均。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>在算例 18.1 的场中，求 \(\theta=30^{\circ}\) 处的 \(E_{\mathrm{rad}}\) 与 \(S\)（\(r=1\ \mathrm{km}\) 不变）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\sin30^{\circ}=0.5\)，故 \(E=E_{90^{\circ}}\times0.5=2.10\times10^{-7}\times0.5=1.05\times10^{-7}\ \mathrm{statV/cm}\)。</p>
+    <p>\(S=S_{90^{\circ}}\times\sin^{2}30^{\circ}=1.05\times10^{-4}\times0.25=2.62\times10^{-5}\ \mathrm{erg/(cm^{2}\cdot s)}\)。</p>
+    <p><b>核对：</b>\(S\propto\sin^{2}\theta\)，\(30^{\circ}\) 只有赤道的四分之一。这也说明“天线正上方收不到信号”是方向图决定的，不是距离问题。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>有人说“只要把电流加大，短天线也能在低频高效辐射”。用标度关系判断这句话，并给出定量反例。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>半对。功率 \(\langle P\rangle\propto I_{0}^{2}\)，确实随电流平方增长；但“效率”要看辐射功率与馈入功率之比，对应辐射电阻 \(R_{\mathrm{rad}}\propto(l/\lambda)^{2}\)。\(l/\lambda\) 太小时 \(R_{\mathrm{rad}}\) 远小于损耗电阻 \(R_{\mathrm{loss}}\)，绝大部分功率变成热。</p>
+    <p><b>定量：</b>算例 18.2 中 10 cm 天线在 1 MHz 只辐射 \(4.4\times10^{-5}\ \mathrm W\)；要辐射 1 W，需把电流提到约 \(\sqrt{1/4.4\times10^{-5}}\approx150\ \mathrm A\)，导线早已烧毁。正确办法是加长天线（\(R_{\mathrm{rad}}\propto l^{2}\)），或用高 \(Q\) 谐振、磁天线。</p>
+    <p><b>结论：</b>“加大电流”能提高绝对功率，但改变不了“短天线加低频等于低效率”的物理。标度律 \(P\propto(\omega I_{0}l)^{2}\) 说明 \(\omega\) 与 \(l\) 的角色对称，缺一个就得用另一个补。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-17.html"><span class="dir">上一课 · L5-17</span><span class="to">← 推迟势：场的因果传播</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var C = 2.99792458e10;      /* cm/s */
+  var Cm = 2.99792458e8;      /* m/s */
+  var OM = 2*Math.PI*1e8;     /* 100 MHz */
+  var SUP = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  function sci(v, d){
+    if (v === 0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(v)));
+    var m = v/Math.pow(10,e);
+    return num(m,d)+'×10'+String(e).split('').map(function(c){ return SUP[c]||c; }).join('');
+  }
+  function auto(v, d){
+    if (Math.abs(v) >= 0.01 && Math.abs(v) < 1000) return num(v, d);
+    return sci(v, 2);
+  }
+
+  /* ---------- 图 3-16 振荡偶极 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-osc svg');
+    var gBase = el('g', {}, svg);
+    var CX = 330, CY = 175;
+    el('line', {x1:70, y1:CY, x2:620, y2:CY, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('text', {x:60, y:40, 'font-size':10.5, fill:'#7c7566', text:'偶极轴沿水平方向'}, gBase);
+    el('line', {x1:560, y1:70, x2:560, y2:300, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('text', {x:568, y:70, 'font-size':10, fill:'#7c7566', text:'E_rad'}, gBase);
+    el('text', {x:568, y:86, 'font-size':9.5, fill:'#7c7566', text:'1 km 处'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var ph = parseFloat(document.getElementById('s-p18').value)*Math.PI/180;
+      var p0 = parseFloat(document.getElementById('s-m18').value);
+      L.clear(gDyn);
+      var cs = Math.cos(ph);
+      var s = Math.abs(cs);
+      var col = cs >= 0 ? '#1f5c5f' : '#a8442c';
+      var k, rx, ry, amp = 0.5 + 0.055*p0;
+      for (k=1; k<=3; k++){
+        rx = Math.max(2, (62+46*k)*s*amp);
+        ry = Math.max(1.5, (40+26*k)*s*amp);
+        el('ellipse', {cx:CX, cy:CY, rx:rx, ry:ry, fill:'none', stroke:col, 'stroke-width': k===1?'1.4':'1', opacity:num(0.22+0.55*s,2)}, gDyn);
+      }
+      el('circle', {cx:CX-13, cy:CY, r:7, fill:'#a8442c'}, gDyn);
+      el('circle', {cx:CX+13, cy:CY, r:7, fill:'#1f5c5f'}, gDyn);
+      el('text', {x:CX-16, y:CY-13, 'font-size':10, fill:'#a8442c', text:'+'}, gDyn);
+      el('text', {x:CX+10, y:CY-13, 'font-size':10, fill:'#1f5c5f', text:'−'}, gDyn);
+      var p = p0*cs;
+      var pdd = -OM*OM*p;
+      var Er = Math.abs(pdd)/(C*C*1e5);
+      var h = Math.min(145, Er/6e-8*145);
+      var y2 = pdd >= 0 ? CY-h : CY+h;
+      el('line', {x1:560, y1:CY, x2:560, y2:y2, stroke: pdd>=0 ? '#1f5c5f' : '#a8442c', 'stroke-width':'2'}, gDyn);
+      el('polygon', {points:'560,'+y2+' 554,'+(y2+(pdd>=0?10:-10))+' 566,'+(y2+(pdd>=0?10:-10)), fill: pdd>=0 ? '#1f5c5f' : '#a8442c'}, gDyn);
+      el('text', {x:CX, y:340, 'text-anchor':'middle', 'font-size':10.5, fill:'#7c7566', text:'φ = '+num(ph*180/Math.PI,0)+'°　偶极矩 p = p₀cos φ'}, gDyn);
+      document.getElementById('osc-read').innerHTML =
+        'φ = '+num(ph*180/Math.PI,0)+'°　p = '+num(p,2)+' esu·cm　p̈ = '+num(pdd/1e17,2)+'×10¹⁷ esu·cm/s²　'+
+        'E_rad = '+sci(Er,2)+' statV/cm = '+sci(Er*2.998e4,2)+' V/m　'+
+        (s<0.02 ? '过零点：此刻不辐射' : '正在辐射，方向'+(pdd>=0?'朝上':'朝下'));
+    }
+    L.bind('s-p18', draw);
+    L.bind('s-m18', draw);
+    draw();
+  })();
+
+  /* ---------- 图 3-17 sin²θ 方向图 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-pat svg');
+    var gBase = el('g', {}, svg);
+    var CX = 330, CY = 200, R0 = 145;
+    el('line', {x1:CX, y1:30, x2:CX, y2:370, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('line', {x1:120, y1:CY, x2:540, y2:CY, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('text', {x:CX+8, y:34, 'font-size':10, fill:'#7c7566', text:'θ = 0（轴）'}, gBase);
+    el('text', {x:CX+8, y:366, 'font-size':10, fill:'#7c7566', text:'θ = 180°（轴）'}, gBase);
+    el('text', {x:520, y:CY-8, 'font-size':10, fill:'#7c7566', text:'θ = 90°'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var th = parseFloat(document.getElementById('s-th18').value);
+      var mode = document.getElementById('b18p').getAttribute('aria-pressed') === 'true' ? 2 : 1;
+      L.clear(gDyn);
+      var i, a, R, x, y, d = '';
+      if (mode === 2){
+        var dr = '', side, xx2, yy2;
+        for (side=-1; side<=1; side+=2){
+          dr = '';
+          for (i=0; i<=180; i++){
+            a = i*Math.PI/180;
+            R = R0*Math.sin(a);
+            xx2 = CX + side*R*Math.sin(a);
+            yy2 = CY - R*Math.cos(a);
+            dr += (i===0?'M':'L') + xx2.toFixed(1) + ' ' + yy2.toFixed(1);
+          }
+          el('path', {d:dr, fill:'none', stroke:'#a9a294', 'stroke-width':'1', 'stroke-dasharray':'5 4'}, gDyn);
+        }
+      }
+      for (i=0; i<=180; i++){
+        a = i*Math.PI/180;
+        R = R0*Math.pow(Math.sin(a), mode);
+        x = CX + R*Math.sin(a);
+        y = CY - R*Math.cos(a);
+        d += (i===0?'M':'L') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.8'}, gDyn);
+      d = '';
+      for (i=0; i<=180; i++){
+        a = i*Math.PI/180;
+        R = R0*Math.pow(Math.sin(a), mode);
+        x = CX - R*Math.sin(a);
+        y = CY - R*Math.cos(a);
+        d += (i===0?'M':'L') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.8'}, gDyn);
+      var at = th*Math.PI/180;
+      var rr = R0*Math.pow(Math.sin(at), mode);
+      var px = CX + rr*Math.sin(at);
+      var py = CY - rr*Math.cos(at);
+      el('line', {x1:CX, y1:CY, x2:px, y2:py, stroke:'#a8442c', 'stroke-width':'1.2'}, gDyn);
+      el('circle', {cx:px, cy:py, r:5, fill:'#a9853f'}, gDyn);
+      var sn = Math.sin(at);
+      document.getElementById('pat-read').innerHTML =
+        'θ = '+num(th,0)+'°　sinθ = '+num(Math.abs(sn),3)+'　sin²θ = '+num(sn*sn,3)+
+        '　E/E_max = '+num(Math.abs(sn)*100,1)+'%　S/S_max = '+num(sn*sn*100,1)+'%　当前曲线：'+(mode===2?'功率 S':'场 E');
+    }
+    var bf = document.getElementById('b18f');
+    var bp = document.getElementById('b18p');
+    function setMode(power){
+      bf.setAttribute('aria-pressed', power ? 'false' : 'true');
+      bp.setAttribute('aria-pressed', power ? 'true' : 'false');
+      draw();
+    }
+    bf.addEventListener('click', function(){ setMode(false); });
+    bp.addEventListener('click', function(){ setMode(true); });
+    L.bind('s-th18', draw);
+    draw();
+  })();
+
+  /* ---------- 图 3-18 1/r 与 1/r² ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-decay svg');
+    var gBase = el('g', {}, svg);
+    var X0 = 150, Y0 = 300, W = 420, H = 220;
+    el('line', {x1:X0, y1:Y0, x2:X0+W+20, y2:Y0, stroke:'#7c7566', 'stroke-width':'1'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y0-H-20, stroke:'#7c7566', 'stroke-width':'1'}, gBase);
+    el('text', {x:614, y:330, 'font-size':10.5, fill:'#7c7566', text:'r (m)'}, gBase);
+    el('text', {x:96, y:Y0-H-16, 'font-size':10.5, fill:'#7c7566', text:'E（归一）'}, gBase);
+    var ticks = [['0.1',0.1],['1',1],['10',10],['100',100]], i;
+    for (i=0; i<ticks.length; i++){
+      var xx = X0 + (Math.log10(ticks[i][1])+1)/3*W;
+      el('line', {x1:xx, y1:Y0, x2:xx, y2:Y0+5, stroke:'#7c7566'}, gBase);
+      el('text', {x:xx, y:Y0+18, 'text-anchor':'middle', 'font-size':10, fill:'#7c7566', text:ticks[i][0]}, gBase);
+    }
+    var yt = [['1',1],['10⁻²',1e-2],['10⁻⁴',1e-4]], j;
+    for (j=0; j<yt.length; j++){
+      var yy = Y0 - (Math.log10(yt[j][1])+5)/6*H;
+      el('line', {x1:X0-5, y1:yy, x2:X0, y2:yy, stroke:'#7c7566'}, gBase);
+      el('text', {x:X0-10, y:yy+3, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:yt[j][0]}, gBase);
+    }
+    var gDyn = el('g', {}, svg);
+
+    function X(r){ return X0 + (Math.log10(r)+1)/3*W; }
+    function Y(E){ return Y0 - (Math.log10(E)+5)/6*H; }
+
+    function draw(){
+      var r = parseFloat(document.getElementById('s-r18').value);
+      var f = parseFloat(document.getElementById('s-f18').value)*1e6;
+      L.clear(gDyn);
+      var i, rr, d1 = '', d2 = '';
+      for (i=0; i<=120; i++){
+        rr = Math.pow(10, -1 + 3*i/120);
+        d1 += (i===0?'M':'L') + X(rr).toFixed(1) + ' ' + Y(1/rr).toFixed(1);
+        if (Y(0.002/(rr*rr)) <= Y0) d2 += (i===0?'M':'L') + X(rr).toFixed(1) + ' ' + Y(0.002/(rr*rr)).toFixed(1);
+      }
+      el('path', {d:d1, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.8'}, gDyn);
+      el('path', {d:d2, fill:'none', stroke:'#a8442c', 'stroke-width':'1.5'}, gDyn);
+      var rb = Cm/(2*Math.PI*f);
+      var xb = X(Math.max(0.1, Math.min(100, rb)));
+      el('line', {x1:xb, y1:Y0-H, x2:xb, y2:Y0, stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gDyn);
+      el('text', {x:xb+5, y:Y0-H+12, 'font-size':9.5, fill:'#a9853f', text:'λ/2π'}, gDyn);
+      var er = 1/r, es = 0.002/(r*r);
+      el('circle', {cx:X(r), cy:Y(er), r:4.5, fill:'#1f5c5f'}, gDyn);
+      el('circle', {cx:X(r), cy:Y(es), r:4.5, fill:'#a8442c'}, gDyn);
+      document.getElementById('decay-read').innerHTML =
+        'r = '+num(r,1)+' m　f = '+num(f/1e6,0)+' MHz　λ = '+num(Cm/f,2)+' m　λ/2π = '+num(rb,2)+' m　'+
+        (r>rb ? '远场' : '近场')+'　辐射场与静场之比 = '+num(er/es,0)+' : 1';
+    }
+    L.bind('s-r18', draw);
+    L.bind('s-f18', draw);
+    draw();
+  })();
+
+  /* ---------- 图 3-19 功率标度 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-power svg');
+    var gBase = el('g', {}, svg);
+    var X0 = 150, Y0 = 300, W = 420, H = 220;
+    el('line', {x1:X0, y1:Y0, x2:X0+W+20, y2:Y0, stroke:'#7c7566', 'stroke-width':'1'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y0-H-20, stroke:'#7c7566', 'stroke-width':'1'}, gBase);
+    el('text', {x:614, y:330, 'font-size':10.5, fill:'#7c7566', text:'f (Hz)'}, gBase);
+    el('text', {x:92, y:Y0-H-14, 'font-size':10.5, fill:'#7c7566', text:'P (erg/s)'}, gBase);
+    var xt = [['1M',1e6],['10M',1e7],['100M',1e8],['1G',1e9]], i;
+    for (i=0; i<xt.length; i++){
+      var xx = X0 + (Math.log10(xt[i][1])-6)/3*W;
+      el('line', {x1:xx, y1:Y0, x2:xx, y2:Y0+5, stroke:'#7c7566'}, gBase);
+      el('text', {x:xx, y:Y0+18, 'text-anchor':'middle', 'font-size':10, fill:'#7c7566', text:xt[i][0]}, gBase);
+    }
+    var yt = [['10³',1e3],['10⁶',1e6],['10⁹',1e9]], j;
+    for (j=0; j<yt.length; j++){
+      var yy = Y0 - (Math.log10(yt[j][1])-3)/8*H;
+      el('line', {x1:X0-5, y1:yy, x2:X0, y2:yy, stroke:'#7c7566'}, gBase);
+      el('text', {x:X0-10, y:yy+3, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:yt[j][0]}, gBase);
+    }
+    var gDyn = el('g', {}, svg);
+    var I0 = 2.998e9;
+
+    function X(f){ return X0 + (Math.log10(f)-6)/3*W; }
+    function Y(P){ return Y0 - (Math.log10(P)-3)/8*H; }
+    function power(f, l){
+      var w = 2*Math.PI*f;
+      return Math.pow(w*I0*l, 2)/(3*C*C*C);
+    }
+
+    function draw(){
+      var f = parseFloat(document.getElementById('s-fp18').value)*1e6;
+      var l = parseFloat(document.getElementById('s-l18').value);
+      L.clear(gDyn);
+      var i, ff, d = '';
+      for (i=0; i<=120; i++){
+        ff = Math.pow(10, 6 + 3*i/120);
+        d += (i===0?'M':'L') + X(ff).toFixed(1) + ' ' + Y(power(ff,l)).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.8'}, gDyn);
+      var P = power(f,l);
+      el('circle', {cx:X(f), cy:Y(P), r:5.5, fill:'#a9853f'}, gDyn);
+      var lam = C/f;
+      document.getElementById('power-read').innerHTML =
+        'f = '+num(f/1e6,0)+' MHz　l = '+num(l,0)+' cm　λ = '+num(lam,1)+' cm　l/λ = '+num(l/lam,3)+
+        '　⟨P⟩ = '+sci(P,3)+' erg/s = '+auto(P/1e7,3)+' W'+
+        (l/lam>0.2 ? '　l/λ 偏大，短天线近似开始失效' : '');
+    }
+    L.bind('s-fp18', draw);
+    L.bind('s-l18', draw);
+    draw();
+  })();
+})();
+</script>
+</body>
+</html>

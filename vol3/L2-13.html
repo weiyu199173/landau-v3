@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2-13 刚体运动学：欧拉角与角速度 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 3 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L2-01.html">01</a><a href="L2-02.html">02</a><a href="L2-03.html">03</a>
+    <a href="L2-04.html">04</a><a href="L2-05.html">05</a><a href="L2-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 3 章 · L2-13</span></div>
+  <h1>刚体运动学：欧拉角与角速度</h1>
+  <p class="standfirst">把手机平放在桌上，先绕竖直轴转 90°，再绕横轴翻 90°，记住它停下的样子。恢复原状，把两个动作调换顺序，手机会停在另一个姿态。三个角能描述姿态，但“转了多少”不能随便拆成三个数相加。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L2-02 广义坐标、L2-10 角动量、L2-12 非完整约束</span>
+    <span>这一节解决：ZXZ 欧拉角 · 节线 · 角速度合成 · 有限转动不可加</span>
+  </div>
+</header>
+
+<p class="lede">刚体看起来简单——“形状不变”——但它有 6 个自由度：质心 3 个，姿态 3 个。质心部分 L2-01 已经处理过，姿态才是新东西。麻烦在于：描述姿态的三个角，不是“绕 \(x,y,z\) 各转一个”；它们的导数，也不是角速度的三个分量。</p>
+
+<h2 id="s-L2-13-01">六个自由度是怎么数出来的</h2>
+
+<p>刚体的定义是任意两点距离不变。取三个不共线的点，三边长度固定，这三个点的形状就定死了。第四个点的位置被三个距离约束住：到三点的距离给定，空间里至多有两个镜像位置，取连续分支后只剩一个。数一遍：三个点共 9 个坐标，三条距离约束剩 6 个；整体平移占 3 个，姿态占 3 个。于是整个刚体没有内部形变自由度，只剩整体位置与姿态：<b>3 个平动加 3 个转动，共 6 个</b>。</p>
+
+<p>平动部分用质心坐标 \(\mathbf R\)，动能 \(\frac12M\dot{\mathbf R}^2\)，与一个质点没有区别。转动部分要三个姿态角，而且转动动能依赖姿态——惯量张量在体轴系里才好看。这是刚体有别于质点的全部内容，也是 L2-14 要接着算的东西。</p>
+
+<h2 id="s-L2-13-02">ZXZ：进动、章动、自转</h2>
+
+<p>固定系记作 \(XYZ\)，体系记作 \(xyz\)，原点都放在质心。姿态由三次转动拧出来：</p>
+
+<div class="eq" id="eq-3-3-13-01">
+  \[ Z\xrightarrow{\ \varphi\ }N\xrightarrow{\ \theta\ }z,\qquad \text{再绕 }z\text{ 转 }\psi. \tag{3.3.9} \]
+</div>
+
+<p>三步分开读：</p>
+
+<p>① 绕固定的 \(Z\) 轴转 \(\varphi\)，这一步叫进动。它定下节线 \(N\) 的方位。节线是两个“赤道面”的交线：固定水平面 \(XY\) 与刚体赤道面 \(xy\) 的交线。</p>
+
+<p>② 绕节线 \(N\) 转 \(\theta\)，这一步叫章动。它把 \(Z\) 轴掰到体轴 \(z\) 上，所以 \(\theta\) 就是 \(Z\) 与 \(z\) 的夹角。</p>
+
+<p>③ 绕体轴 \(z\) 转 \(\psi\)，这一步叫自转。它定死体轴 \(x,y\) 在赤道面里的方位。</p>
+
+<p>取值范围：\(0\le\theta\le\pi\)，\(\varphi,\psi\) 各取 \([0,2\pi)\)。这样每个姿态恰好对应一组角，例外是 \(\theta=0\) 与 \(\theta=\pi\) 两个退化点，后面单独说。</p>
+
+<p>由这三步可以直接读出体轴 \(z\) 在固定系里的方向。\(\theta\) 是它和 \(Z\) 的夹角，所以竖直分量是 \(\cos\theta\)；它在 \(XY\) 平面上的投影方位角是 \(\varphi\)，水平分量是 \(\sin\theta\)。合起来</p>
+
+<div class="eq" id="eq-3-3-13-02">
+  \[ \hat z=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta). \]
+</div>
+
+<p>节线垂直于 \(Z\) 与 \(z\)，方向取 \(Z\times z\)：</p>
+
+<div class="eq" id="eq-3-3-13-03">
+  \[ \hat N=(-\sin\varphi,\ \cos\varphi,\ 0). \]
+</div>
+
+<p>这两个式子把三步转动的几何结果写死了。后面所有分量公式都从这里出发。</p>
+
+<figure class="lab" id="fig-euler">
+  <div class="lab-head"><span class="fig-no">图 3-07</span><h3>三个角把一块板拧到任意姿态</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 460" role="img" aria-label="ZXZ 欧拉角的三步转动，固定轴、体轴、节线与刚体板"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-phi">进动角 \(\varphi\) <output id="o-phi">10</output> °</label><input id="s-phi" type="range" min="0" max="360" step="1" value="10" data-dp="0"></div>
+    <div class="ctrl"><label for="s-the">章动角 \(\theta\) <output id="o-the">70</output> °</label><input id="s-the" type="range" min="0" max="180" step="1" value="70" data-dp="0"></div>
+    <div class="ctrl"><label for="s-psi">自转角 \(\psi\) <output id="o-psi">30</output> °</label><input id="s-psi" type="range" min="0" max="360" step="1" value="30" data-dp="0"></div>
+    <div class="readout" id="eul-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>灰色是固定的 \(X,Y,Z\)，青色是体轴 \(x,y,z\)，赭金虚线是节线 \(N\)，浅青板代表刚体。先只拖 \(\varphi\)：整块板绕 \(Z\) 转，节线跟着扫。再拖 \(\theta\)：板绕节线点头，\(z\) 与 \(Z\) 的夹角就是它。最后拖 \(\psi\)：板绕自己的 \(z\) 自转，\(z\) 方向不动。把 \(\theta\) 拖到 \(0\) 或 \(180\)，节线缩成一点，读数会提示万向节锁定。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-13-03">角速度能加，有限转动不能</h2>
+
+<p>三个角速度都是“绕某根轴的转动”。角速度是矢量，按平行四边形相加：</p>
+
+<div class="eq" id="eq-3-3-13-04">
+  \[ \boldsymbol\omega=\dot\varphi\,\hat Z+\dot\theta\,\hat N+\dot\psi\,\hat z. \tag{3.3.10} \]
+</div>
+
+<p>为什么能直接加？角速度描述的是瞬时转动。取两次无穷小转动，先绕 \(x\) 转 \(\varepsilon\)、再绕 \(y\) 转 \(\varepsilon\)，与反过来做，两个结果差在 \(\varepsilon^2\) 阶。除以 \(\varepsilon\) 再让 \(\varepsilon\to0\)，差别消失，一阶转动可交换。有限转动没有“除以 \(\varepsilon\)”这一步，二阶项留了下来，于是顺序不能换：先绕 \(x\) 转 \(90^\circ\) 再绕 \(y\) 转 \(90^\circ\)，和反过来，停在两个不同的姿态。</p>
+
+<p>体轴 \(z\) 就是 \(\hat z\)，所以 \(\hat z\) 的体分量是 \((0,0,1)\)。节线 \(\hat N\) 在体赤道面内；第三步自转后，它相对体轴 \(x,y\) 转过 \(\psi\)，所以</p>
+
+<div class="eq" id="eq-3-3-13-05">
+  \[ \hat N_{\text{体}}=(\cos\psi,\ -\sin\psi,\ 0). \]
+</div>
+
+<p>剩下 \(\hat Z\)。它在体轴上的三个分量，就是三根体轴的 \(z\) 分量 \((\hat x_z,\hat y_z,\hat z_z)\)，因为 \(\hat Z=(0,0,1)\)。由 \(\hat x=\cos\psi\,\hat N+\sin\psi\,(\hat z\times\hat N)\)，\(\hat N\) 的 \(z\) 分量为 0，而</p>
+
+<div class="eq" id="eq-3-3-13-06">
+  \[ (\hat z\times\hat N)_z=\hat z_x\hat N_y-\hat z_y\hat N_x=\sin\theta\cos^2\varphi+\sin\theta\sin^2\varphi=\sin\theta, \]
+</div>
+
+<p>所以 \(\hat x_z=\sin\theta\sin\psi\)。同理，\(\hat y=\hat z\times\hat x\) 给出 \(\hat y_z=\sin\theta\cos\psi\)。于是</p>
+
+<div class="eq" id="eq-3-3-13-07">
+  \[ \hat Z_{\text{体}}=(\sin\theta\sin\psi,\ \sin\theta\cos\psi,\ \cos\theta). \]
+</div>
+
+<p>抽查一下：\(\hat Z_{\text{体}}\cdot\hat z_{\text{体}}=\cos\theta\)，与 \(\hat Z\cdot\hat z=\cos\theta\) 相符；\(\hat N_{\text{体}}\cdot\hat z_{\text{体}}=0\)，与节线垂直于体轴相符。三个体分量的模都是 1。</p>
+
+<p>逐项乘 \(\dot\varphi,\dot\theta,\dot\psi\) 再相加，得到体轴分量：</p>
+
+<div class="eq" id="eq-3-3-13-08">
+  \[ \omega_x=\dot\varphi\sin\theta\sin\psi+\dot\theta\cos\psi,\quad \omega_y=\dot\varphi\sin\theta\cos\psi-\dot\theta\sin\psi,\quad \omega_z=\dot\varphi\cos\theta+\dot\psi. \tag{3.3.11} \]
+</div>
+
+<p>怎么读这三行：\(\omega_z\) 里的 \(\dot\varphi\cos\theta\) 是进动在体轴上的投影，\(\dot\psi\) 是纯自转；\(\omega_x,\omega_y\) 里的 \(\sin\psi,\cos\psi\) 是自转把节线方向在体轴 \(x,y\) 之间分配。只有纯自转（\(\dot\varphi=\dot\theta=0\)）时才有 \(\omega_z=\dot\psi\)，其余时候把 \(\dot\psi\) 直接当 \(\omega_z\) 会错。</p>
+
+<figure class="lab" id="fig-omega">
+  <div class="lab-head"><span class="fig-no">图 3-08</span><h3>三个角速度绕三根轴，首尾相接才是 ω</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 430" role="img" aria-label="三个欧拉角速度矢量首尾相接合成角速度"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-dphi">\(\dot\varphi\) <output id="o-dphi">2.0</output> rad/s</label><input id="s-dphi" type="range" min="-5" max="5" step="0.1" value="2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-dthe">\(\dot\theta\) <output id="o-dthe">1.0</output> rad/s</label><input id="s-dthe" type="range" min="-5" max="5" step="0.1" value="1" data-dp="1"></div>
+    <div class="ctrl"><label for="s-dpsi">\(\dot\psi\) <output id="o-dpsi">3.0</output> rad/s</label><input id="s-dpsi" type="range" min="-5" max="5" step="0.1" value="3" data-dp="1"></div>
+    <div class="readout" id="om-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青段是 \(\dot\varphi\hat Z\)，赭金虚线是 \(\dot\theta\hat N\)，深灰段是 \(\dot\psi\hat z\)，三段首尾相接；墨色粗箭头是合出来的 \(\boldsymbol\omega\)。固定 \(\theta=60^\circ,\psi=30^\circ\)，拖三个角速度：读数给出体轴分量与 \(|\boldsymbol\omega|\)，再和三个数的直接相加比一比。把其中两个拖到零，看剩下那一段是否正好沿对应的轴。</p></figcaption>
+</figure>
+
+<figure class="lab" id="fig-order">
+  <div class="lab-head"><span class="fig-no">图 3-09</span><h3>同样的两个 90°，换个顺序就换一个姿态</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 440" role="img" aria-label="绕 x 与绕 y 转同样角度，两种顺序得到不同姿态"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-a">转角 \(\alpha\) <output id="o-a">30</output> °</label><input id="s-a" type="range" min="0" max="90" step="1" value="30" data-dp="0"></div>
+    <div class="seg" role="group" aria-label="转动顺序">
+      <button type="button" id="q-xy" aria-pressed="true">先 X 后 Y</button>
+      <button type="button" id="q-yx" aria-pressed="false">先 Y 后 X</button>
+    </div>
+    <div class="readout" id="ord-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>墨色实体是按当前顺序转完的板，朱红虚线是另一种顺序留下的“影子”，青点与红点标的是同一个角。把 \(\alpha\) 拖到 \(90^\circ\)：两种顺序的姿态差到 \(120^\circ\)，一眼能看出不是同一件事。把 \(\alpha\) 拖小，两个影子迅速靠拢——无穷小转动才可交换，有限转动不行。角速度之所以能按矢量加，靠的正是这个一阶极限。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-13-04">ω 的导数在哪个系里算都一样</h2>
+
+<p>一般矢量 \(\mathbf A\) 在空间系与体系里的变化率差一个转动项：</p>
+
+<div class="eq" id="eq-3-3-13-09">
+  \[ \Big(\frac{\mathrm d\mathbf A}{\mathrm dt}\Big)_{\text{space}}=\Big(\frac{\mathrm d\mathbf A}{\mathrm dt}\Big)_{\text{body}}+\boldsymbol\omega\times\mathbf A. \]
+</div>
+
+<p>把 \(\mathbf A=\boldsymbol\omega\) 代进去。\(\boldsymbol\omega\times\boldsymbol\omega=0\)，于是</p>
+
+<div class="eq" id="eq-3-3-13-10">
+  \[ \Big(\frac{\mathrm d\boldsymbol\omega}{\mathrm dt}\Big)_{\text{space}}=\Big(\frac{\mathrm d\boldsymbol\omega}{\mathrm dt}\Big)_{\text{body}}. \tag{3.3.12} \]
+</div>
+
+<p>这条式子省事：L2-14 的欧拉方程写在体轴里，右边用 \(\dot{\boldsymbol\omega}\) 不必再补一个 \(\boldsymbol\omega\times\boldsymbol\omega\)。换成角动量 \(\mathbf J\) 就不行，\(\mathbf J\) 不等于 \(\boldsymbol\omega\)（除非惯量张量是单位矩阵的倍数），对 \(\mathbf J\) 求导时 \(\boldsymbol\omega\times\mathbf J\) 这一项不能丢。</p>
+
+<h2 id="s-L2-13-05">θ = 0：两根轴并成一根</h2>
+
+<p>当 \(\theta=0\)，\(Z\) 与 \(z\) 重合，节线不存在。\(\varphi\) 与 \(\psi\) 都变成绕同一根轴 \(Z=z\) 的转动。把 \(\theta=0\) 代进体轴分量式：</p>
+
+<div class="eq" id="eq-3-3-13-11">
+  \[ \omega_x=\dot\theta\cos\psi,\qquad \omega_y=-\dot\theta\sin\psi,\qquad \omega_z=\dot\varphi+\dot\psi. \]
+</div>
+
+<p>横向分量的大小是 \(|\dot\theta|\)，沿轴分量是 \(\dot\varphi+\dot\psi\)，于是</p>
+
+<div class="eq" id="eq-3-3-13-12">
+  \[ |\boldsymbol\omega|^2=\dot\theta^2+(\dot\varphi+\dot\psi)^2, \]
+</div>
+
+<p>差 \(\dot\varphi-\dot\psi\) 不出现。两个角退化为一个自由度。这不是公式的瑕疵，而是真实的机械锁死：万向节在这个姿态失去一个转向能力。反过来，给定 \(\boldsymbol\omega\) 也反解不出 \(\varphi\) 与 \(\psi\) 各自转了多少，只能知道它们的和。</p>
+
+<div class="wrong">
+  <span class="tag">把三个角的导数直接当角速度分量</span>
+  <p>写 \(\omega_z=\dot\psi\)，或者 \(\omega_x=\dot\theta\)。这只有在“纯自转”或“纯章动”这种特殊情形下才成立。一般姿态要用 (3.3.11)，因为进动的角速度矢量 \(\dot\varphi\hat Z\) 斜着穿过体轴，会在 \(x,y,z\) 三个方向都留下投影。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把角速度的大小写成三个角速度相加</span>
+  <p>\(|\boldsymbol\omega|=\dot\varphi+\dot\theta+\dot\psi\)。三个角速度绕的是三根不同的轴，方向之间还有夹角；必须先按矢量相加，再取模。算例 3.13 里三个数相加是 \(6.0\ \mathrm{rad/s}\)，真正的 \(|\boldsymbol\omega|\) 是 \(4.472\ \mathrm{rad/s}\)，差得不少。</p>
+</div>
+
+<div class="note">
+  <p><b>\(\theta=0\) 附近不要反解欧拉角。</b>那里 \(\varphi\) 与 \(\psi\) 只有和有意义，反解不唯一，数值积分会在两个角之间来回跳。要么避开这个姿态，要么换一组参数化（比如四元数）。这不是数值精度问题，是参数化本身在退化点失去了区分能力。</p>
+</div>
+
+<h2 id="s-L2-13-06">算例 3.13 · 一组欧拉角对应的角速度</h2>
+
+<p>某时刻 \(\theta=60^\circ\)、\(\psi=30^\circ\)，角速度 \(\dot\varphi=2.0\ \mathrm{rad/s}\)、\(\dot\theta=1.0\ \mathrm{rad/s}\)、\(\dot\psi=3.0\ \mathrm{rad/s}\)。求 \(\boldsymbol\omega\) 的体轴分量与大小。</p>
+
+<p><b>第一步：准备三角函数值。</b>\(\sin\theta=0.8660\)、\(\cos\theta=0.5\)、\(\sin\psi=0.5\)、\(\cos\psi=0.8660\)。</p>
+
+<p><b>第二步：逐项代入 (3.3.11)。</b></p>
+
+<div class="eq" id="eq-3-3-13-13">
+  \[ \omega_x=2.0\times0.8660\times0.5+1.0\times0.8660=0.8660+0.8660=1.732\ \mathrm{rad/s}, \]
+</div>
+
+<div class="eq" id="eq-3-3-13-14">
+  \[ \omega_y=2.0\times0.8660\times0.8660-1.0\times0.5=1.500-0.500=1.000\ \mathrm{rad/s}, \]
+</div>
+
+<div class="eq" id="eq-3-3-13-15">
+  \[ \omega_z=2.0\times0.5+3.0=1.000+3.000=4.000\ \mathrm{rad/s}. \]
+</div>
+
+<p><b>第三步：大小。</b></p>
+
+<div class="eq" id="eq-3-3-13-16">
+  \[ |\boldsymbol\omega|=\sqrt{1.732^2+1.000^2+4.000^2}=\sqrt{3+1+16}=\sqrt{20}=4.472\ \mathrm{rad/s}. \]
+</div>
+
+<p><b>第四步：特例核对。</b>若只自转（\(\dot\varphi=\dot\theta=0\)），上式给 \(\omega_x=\omega_y=0\)、\(\omega_z=\dot\psi\)，即 \(\boldsymbol\omega=\dot\psi\hat z\)。若只进动（\(\dot\theta=\dot\psi=0\)），给 \(\boldsymbol\omega=\dot\varphi(\sin\theta\sin\psi,\sin\theta\cos\psi,\cos\theta)\)，大小 \(\dot\varphi\)，方向沿 \(Z\)。两个特例都与直觉一致。</p>
+
+<p><b>量纲检查。</b>\(\dot\varphi\sin\theta\sin\psi\) 是 rad/s，三项同量纲；\(|\boldsymbol\omega|\) 也是 rad/s（弧度本身无量纲，所以也常写 \(\mathrm{s^{-1}}\)）。<b>合理性：</b>\(\dot\theta=0\) 时 \(\boldsymbol\omega\) 仍不为零，说明“章动停住”不等于“刚体停住”。<b>极限：</b>\(\theta=0\) 时 \(\omega_x=\dot\theta\cos\psi\)、\(\omega_y=-\dot\theta\sin\psi\)、\(\omega_z=\dot\varphi+\dot\psi\)，只剩 \(\dot\varphi+\dot\psi\) 的和。</p>
+
+<h2 id="s-L2-13-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>刚体绕体轴 \(z\) 以 \(\dot\psi=5\ \mathrm{rad/s}\) 自转，同时绕 \(Z\) 以 \(\dot\varphi=2\ \mathrm{rad/s}\) 进动，\(\theta=45^\circ\) 固定，\(\dot\theta=0\)，\(\psi=0\)。求体轴分量与 \(|\boldsymbol\omega|\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>代入体轴分量式：\(\omega_x=2\sin45^\circ\sin0+0=0\)；\(\omega_y=2\sin45^\circ\cos0-0=2\times0.7071=1.414\ \mathrm{rad/s}\)；\(\omega_z=2\cos45^\circ+5=1.414+5=6.414\ \mathrm{rad/s}\)。</p>
+    <p>\(|\boldsymbol\omega|=\sqrt{0+2+41.14}=\sqrt{43.14}=6.568\ \mathrm{rad/s}\)。</p>
+    <p>核对：若只自转，\(|\omega|=5\)；只进动，\(|\omega|=2\)。两者夹角为 \(\theta=45^\circ\)，合成大小应为</p>
+    <p>\(\sqrt{5^2+2^2+2\times5\times2\cos45^\circ}=\sqrt{25+4+14.14}=\sqrt{43.14}=6.568\)，一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>证明：当 \(\theta=0\) 时，只靠 \(\boldsymbol\omega\) 无法区分 \(\dot\varphi\) 与 \(\dot\psi\) 的分配。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>在 \(\theta=0\) 处，\(\sin\theta=0\)、\(\cos\theta=1\)。体轴分量式化为 \(\omega_x=\dot\theta\cos\psi\)、\(\omega_y=-\dot\theta\sin\psi\)、\(\omega_z=\dot\varphi+\dot\psi\)。</p>
+    <p>除 \(\dot\theta\) 外，只出现 \(\dot\varphi+\dot\psi\)。把 \(\dot\varphi\to\dot\varphi+\delta\)、\(\dot\psi\to\dot\psi-\delta\)，\(\boldsymbol\omega\) 不变，故 \(\delta\) 不可观测。</p>
+    <p>物理：两个转动共用同一根轴 \(Z=z\)，角速度只能记录总转速；\(\varphi\) 与 \(\psi\) 的“分配”只影响体轴绕自身轴的标记，不影响任何一点的速度。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">辨析</span><span>给定角速度 \(\boldsymbol\omega=(0,0,\omega_0)\) 的体轴分量恒定（\(\omega_0\) 为常数），是否一定对应“刚体绕固定轴匀速转”？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>一定。由 (3.3.12)，\(\dot{\boldsymbol\omega}_{\text{space}}=\dot{\boldsymbol\omega}_{\text{body}}=0\)，所以 \(\boldsymbol\omega\) 在空间中也恒定。瞬时转轴的方向不随时间变，刚体绕这根固定轴匀速转。</p>
+    <p>体轴分量恒定是一个很强的条件。自由陀螺常见的“轴在空间中画锥”，对应的是 \(\boldsymbol\omega\) 的体分量在随时间变，不是恒定。误以为“体轴分量恒定”只说明体坐标里的方向固定，其实两个变化率相等，空间里的方向也固定。</p>
+    <p>判断“定轴”要看空间系里的 \(\boldsymbol\omega\) 是否恒定；对 \(\boldsymbol\omega\) 来说，这与体轴分量恒定是等价的。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L2-12.html"><span class="dir">上一课 · L2-12</span><span class="to">← 非完整约束：滚动圆盘与方法的边界</span></a><a class="next" href="L2-14.html"><span class="dir">下一课 · L2-14</span><span class="to">刚体动力学：惯量张量、欧拉方程与陀螺 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 3 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ var t = L.tokens(); t.redSoft = getComputedStyle(document.documentElement).getPropertyValue('--red-soft').trim(); return t; };
+  var D2R = Math.PI/180;
+
+  function rx(a){ var c=Math.cos(a), s=Math.sin(a); return [[1,0,0],[0,c,-s],[0,s,c]]; }
+  function ry(a){ var c=Math.cos(a), s=Math.sin(a); return [[c,0,s],[0,1,0],[-s,0,c]]; }
+  function rz(a){ var c=Math.cos(a), s=Math.sin(a); return [[c,-s,0],[s,c,0],[0,0,1]]; }
+  function mul(A,B){
+    var C=[[0,0,0],[0,0,0],[0,0,0]];
+    for(var i=0;i<3;i++) for(var j=0;j<3;j++){
+      C[i][j]=A[i][0]*B[0][j]+A[i][1]*B[1][j]+A[i][2]*B[2][j];
+    }
+    return C;
+  }
+  function ap(R,v){
+    return [R[0][0]*v[0]+R[0][1]*v[1]+R[0][2]*v[2],
+            R[1][0]*v[0]+R[1][1]*v[1]+R[1][2]*v[2],
+            R[2][0]*v[0]+R[2][1]*v[1]+R[2][2]*v[2]];
+  }
+  function cross(a,b){
+    return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  }
+  function add(a,b){ return [a[0]+b[0],a[1]+b[1],a[2]+b[2]]; }
+  function sc(a,k){ return [a[0]*k,a[1]*k,a[2]*k]; }
+
+  /* ---------- 图 3-07 ZXZ 欧拉角 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-euler svg');
+    var gBase = el('g', {}, svg), gDyn = el('g', {}, svg);
+    var CX=360, CY=255, S=105;
+    function P(v){ return [CX + S*(v[0]-v[1])*0.866, CY + S*(-v[2]+0.5*(v[0]+v[1]))]; }
+
+    function line3(a,b,col,w,dash){
+      var A=P(a), B=P(b);
+      el('line', {x1:A[0], y1:A[1], x2:B[0], y2:B[1], stroke:col, 'stroke-width':w||1.4, 'stroke-dasharray':dash||'0'}, gDyn);
+    }
+    function arrow3(a,b,col,w,dash){
+      var A=P(a), B=P(b);
+      var dx=B[0]-A[0], dy=B[1]-A[1], dl=Math.sqrt(dx*dx+dy*dy);
+      el('line', {x1:A[0], y1:A[1], x2:B[0], y2:B[1], stroke:col, 'stroke-width':w||1.8, 'stroke-dasharray':dash||'0'}, gDyn);
+      if(dl>8){
+        var ux=dx/dl, uy=dy/dl;
+        el('polygon', {points:B[0]+','+B[1]+' '+(B[0]-ux*10-uy*5)+','+(B[1]-uy*10+ux*5)+' '+(B[0]-ux*10+uy*5)+','+(B[1]-uy*10-ux*5), fill:col}, gDyn);
+      }
+    }
+    function text3(v,t,col,dx,dy){
+      var A=P(v);
+      el('text', {x:A[0]+(dx||0), y:A[1]+(dy||0), 'font-size':'11.5', fill:col, text:t, 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+    }
+
+    function draw(){
+      var phi=parseFloat(document.getElementById('s-phi').value)*D2R;
+      var th=parseFloat(document.getElementById('s-the').value)*D2R;
+      var ps=parseFloat(document.getElementById('s-psi').value)*D2R;
+      L.clear(gDyn);
+
+      /* 固定轴 */
+      var X=[1,0,0], Y=[0,1,0], Z=[0,0,1];
+      arrow3([0,0,0], sc(X,1.18), tk().muted, 1.2);
+      arrow3([0,0,0], sc(Y,1.18), tk().muted, 1.2);
+      arrow3([0,0,0], sc(Z,1.18), tk().muted, 1.2);
+      text3(sc(X,1.24),'X',tk().muted,0,4);
+      text3(sc(Y,1.24),'Y',tk().muted,0,4);
+      text3(sc(Z,1.24),'Z',tk().muted,0,-4);
+
+      /* 体轴三方向 */
+      var z=[Math.sin(th)*Math.cos(phi), Math.sin(th)*Math.sin(phi), Math.cos(th)];
+      var N=[-Math.sin(phi), Math.cos(phi), 0];
+      var zxN=cross(z,N);
+      var x=add(sc(N,Math.cos(ps)), sc(zxN,Math.sin(ps)));
+      var y=cross(z,x);
+      var zl=Math.sqrt(z[0]*z[0]+z[1]*z[1]+z[2]*z[2]);
+      z=sc(z,1/zl);
+      var xl=Math.sqrt(x[0]*x[0]+x[1]*x[1]+x[2]*x[2]); x=sc(x,1/xl);
+      var yl=Math.sqrt(y[0]*y[0]+y[1]*y[1]+y[2]*y[2]); y=sc(y,1/yl);
+
+      /* 三段角弧 */
+      var i, a, pts;
+      pts=[];
+      for(i=0;i<=40;i++){ a=phi*i/40; pts.push(P([0.48*Math.cos(a),0.48*Math.sin(a),0])); }
+      for(i=1;i<pts.length;i++){
+        el('line', {x1:pts[i-1][0], y1:pts[i-1][1], x2:pts[i][0], y2:pts[i][1], stroke:tk().warm, 'stroke-width':'1.1', 'stroke-dasharray':'5 4'}, gDyn);
+      }
+      text3([0.56*Math.cos(phi/2),0.56*Math.sin(phi/2),0],'φ',tk().warm,0,4);
+
+      pts=[];
+      for(i=0;i<=40;i++){ a=th*i/40; pts.push(P([0.58*Math.cos(a)*Math.cos(phi),0.58*Math.cos(a)*Math.sin(phi),0.58*Math.sin(a)])); }
+      for(i=1;i<pts.length;i++){
+        el('line', {x1:pts[i-1][0], y1:pts[i-1][1], x2:pts[i][0], y2:pts[i][1], stroke:tk().warm, 'stroke-width':'1.1', 'stroke-dasharray':'5 4'}, gDyn);
+      }
+      var mid=[0.64*Math.cos(th/2)*Math.cos(phi),0.64*Math.cos(th/2)*Math.sin(phi),0.64*Math.sin(th/2)];
+      text3(mid,'θ',tk().warm,0,4);
+
+      pts=[];
+      for(i=0;i<=40;i++){ a=ps*i/40; pts.push(P(add(sc(N,0.42*Math.cos(a)), sc(zxN,0.42*Math.sin(a))))); }
+      for(i=1;i<pts.length;i++){
+        el('line', {x1:pts[i-1][0], y1:pts[i-1][1], x2:pts[i][0], y2:pts[i][1], stroke:tk().warm, 'stroke-width':'1.1', 'stroke-dasharray':'5 4'}, gDyn);
+      }
+      text3(add(sc(N,0.48*Math.cos(ps/2)), sc(zxN,0.48*Math.sin(ps/2))),'ψ',tk().warm,0,4);
+
+      /* 刚体板：体 xy 平面内的矩形 */
+      var corners=[[0.58,0.42],[ -0.58,0.42],[-0.58,-0.42],[0.58,-0.42]];
+      var poly=[];
+      for(i=0;i<4;i++){
+        var q=add(sc(x,corners[i][0]), sc(y,corners[i][1]));
+        var pp=P(q); poly.push(pp[0].toFixed(1)+','+pp[1].toFixed(1));
+      }
+      el('polygon', {points:poly.join(' '), fill:tk().accentSoft, stroke:tk().accent, 'stroke-width':'1.2', 'fill-opacity':'0.75'}, gDyn);
+
+      /* 体轴 */
+      arrow3([0,0,0], sc(x,1.05), tk().accent, 2);
+      arrow3([0,0,0], sc(y,1.05), tk().accent, 2);
+      arrow3([0,0,0], sc(z,1.10), tk().accent, 2.6);
+      text3(sc(x,1.12),'x',tk().accent,2,4);
+      text3(sc(y,1.12),'y',tk().accent,2,4);
+      text3(sc(z,1.18),'z',tk().accent,8,-4);
+
+      /* 节线 */
+      line3(sc(N,-0.92), sc(N,0.92), tk().warm, 1.8, '6 5');
+      text3(sc(N,0.98),'N',tk().warm,2,4);
+
+      /* 原点 */
+      var O=P([0,0,0]);
+      el('circle', {cx:O[0], cy:O[1], r:3.5, fill:tk().ink}, gDyn);
+
+      var rd=document.getElementById('eul-read');
+      var s='φ = '+num(phi/D2R,0)+'°　θ = '+num(th/D2R,0)+'°　ψ = '+num(ps/D2R,0)+'°<br>'+
+        'ẑ = ('+num(z[0],3)+', '+num(z[1],3)+', '+num(z[2],3)+')';
+      if(Math.abs(Math.sin(th)) < 0.02){ s+='<br><span class="bad">sinθ ≈ 0：节线退化，万向节锁定</span>'; rd.className='readout bad'; }
+      else { rd.className='readout'; }
+      rd.innerHTML=s;
+    }
+    L.bind('s-phi', draw); L.bind('s-the', draw); L.bind('s-psi', draw);
+    draw();
+  })();
+
+  /* ---------- 图 3-08 角速度合成 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-omega svg');
+    var g = el('g', {}, svg);
+    var CX=300, CY=300, S=105, ox=0, oy=0;
+    function P(v){ return [CX+ox + S*(v[0]-v[1])*0.866, CY+oy + S*(-v[2]+0.5*(v[0]+v[1]))]; }
+    var TH=60*D2R, PS=30*D2R;
+    var Z=[0,0,1], N=[0,1,0], z=[Math.sin(TH),0,Math.cos(TH)];
+
+    function dist(A,B){ var dx=B[0]-A[0], dy=B[1]-A[1]; return Math.sqrt(dx*dx+dy*dy); }
+    function seg(a,b,col,w,dash){
+      var A=P(a), B=P(b);
+      el('line', {x1:A[0], y1:A[1], x2:B[0], y2:B[1], stroke:col, 'stroke-width':w, 'stroke-dasharray':dash||'0'}, g);
+    }
+    function head(a,b,col){
+      var A=P(a), B=P(b), dl=dist(A,B);
+      if(dl<6) return;
+      var ux=(B[0]-A[0])/dl, uy=(B[1]-A[1])/dl;
+      el('polygon', {points:B[0]+','+B[1]+' '+(B[0]-ux*11-uy*5)+','+(B[1]-uy*11+ux*5)+' '+(B[0]-ux*11+uy*5)+','+(B[1]-uy*11-ux*5), fill:col}, g);
+    }
+    function labSeg(a,b,t,col){
+      var A=P(a), B=P(b), dl=dist(A,B)||1;
+      var nx=-(B[1]-A[1])/dl, ny=(B[0]-A[0])/dl;
+      if(ny>0){ nx=-nx; ny=-ny; }
+      el('text', {x:(A[0]+B[0])/2+nx*13, y:(A[1]+B[1])/2+ny*13+4, 'font-size':'11', fill:col, text:t, 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+    }
+
+    function draw(){
+      var dp=parseFloat(document.getElementById('s-dphi').value);
+      var dt=parseFloat(document.getElementById('s-dthe').value);
+      var ds=parseFloat(document.getElementById('s-dpsi').value);
+      L.clear(g);
+      ox=0; oy=0;
+
+      var r1=sc(Z,dp), r2=sc(N,dt), r3=sc(z,ds);
+      var A0=P([0,0,0]), A1=P(r1), A2=P(add(r1,r2)), A3=P(add(add(r1,r2),r3));
+      var Lraw=dist(A0,A1)+dist(A1,A2)+dist(A2,A3);
+      var fac = Lraw>400 ? 400/Lraw : 1;
+      var v1=sc(r1,fac), v2=sc(r2,fac), v3=sc(r3,fac);
+      var p0=[0,0,0], p1=add(p0,v1), p2=add(p1,v2), p3=add(p2,v3);
+      var B=[P(p0),P(p1),P(p2),P(p3)];
+      var xs=B.map(function(q){return q[0];}), ys=B.map(function(q){return q[1];});
+      ox = 360 - (Math.min.apply(null,xs)+Math.max.apply(null,xs))/2;
+      oy = 205 - (Math.min.apply(null,ys)+Math.max.apply(null,ys))/2;
+
+      /* 淡轴 */
+      seg([0,0,0], sc([1,0,0],0.85), tk().ruleSoft, 1);
+      seg([0,0,0], sc([0,1,0],0.85), tk().ruleSoft, 1);
+      seg([0,0,0], sc([0,0,1],0.85), tk().ruleSoft, 1);
+
+      if(Math.abs(dp)>0.05){
+        seg(p0,p1,tk().accent,2.8); head(p0,p1,tk().accent); labSeg(p0,p1,'φ̇Z',tk().accent);
+      }
+      if(Math.abs(dt)>0.05){
+        seg(p1,p2,tk().warm,2.4,'7 5'); head(p1,p2,tk().warm); labSeg(p1,p2,'θ̇N',tk().warm);
+      }
+      if(Math.abs(ds)>0.05){
+        seg(p2,p3,tk().ink2,2.8); head(p2,p3,tk().ink2); labSeg(p2,p3,'ψ̇z',tk().ink2);
+      }
+      [p1,p2].forEach(function(q){
+        var Q=P(q); el('circle', {cx:Q[0], cy:Q[1], r:3, fill:tk().muted}, g);
+      });
+      if(dist(P(p0),P(p3))>6){
+        seg(p0,p3,tk().ink,3.4); head(p0,p3,tk().ink);
+        var M=P(p3);
+        el('text', {x:M[0]+10, y:M[1]-8, 'font-size':'12', fill:tk().ink, text:'ω', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+      }
+
+      /* 体轴分量 */
+      var wx=dp*Math.sin(TH)*Math.sin(PS)+dt*Math.cos(PS);
+      var wy=dp*Math.sin(TH)*Math.cos(PS)-dt*Math.sin(PS);
+      var wz=dp*Math.cos(TH)+ds;
+      var mag=Math.sqrt(wx*wx+wy*wy+wz*wz);
+      var rd=document.getElementById('om-read');
+      rd.innerHTML='ωx = '+num(wx,3)+'　ωy = '+num(wy,3)+'　ωz = '+num(wz,3)+' rad/s<br>'+
+        '|ω| = '+num(mag,3)+' rad/s　φ̇+θ̇+ψ̇ = '+num(dp+dt+ds,3)+' rad/s（不能这样加）';
+    }
+    L.bind('s-dphi', draw); L.bind('s-dthe', draw); L.bind('s-dpsi', draw);
+    draw();
+  })();
+
+  /* ---------- 图 3-09 有限转动不可交换 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-order svg');
+    var g = el('g', {}, svg);
+    var CX=360, CY=265, S=112;
+    function P(v){ return [CX + S*(v[0]-v[1])*0.866, CY + S*(-v[2]+0.5*(v[0]+v[1]))]; }
+    var A=0.92, B=0.60, C=0.13;
+    var verts=[[A,B,C],[-A,B,C],[-A,-B,C],[A,-B,C],[A,B,-C],[-A,B,-C],[-A,-B,-C],[A,-B,-C]];
+    var edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    var order='xy';
+
+    function drawBox(R, main){
+      var q=[];
+      for(var i=0;i<8;i++) q.push(P(ap(R,verts[i])));
+      if(main){
+        el('polygon', {points:[q[0],q[1],q[2],q[3]].map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' '), fill:tk().accentSoft, stroke:'none', 'fill-opacity':'0.8'}, g);
+      }
+      for(var e=0;e<edges.length;e++){
+        var a=q[edges[e][0]], b=q[edges[e][1]];
+        el('line', {x1:a[0], y1:a[1], x2:b[0], y2:b[1],
+          stroke: main?tk().ink:tk().red,
+          'stroke-width': main?1.5:1.1,
+          'stroke-dasharray': main?'0':'5 4',
+          'stroke-opacity': main?1:0.65}, g);
+      }
+      var corner=q[0];
+      el('circle', {cx:corner[0], cy:corner[1], r:main?5:4, fill:main?tk().accent:tk().red}, g);
+    }
+
+    function draw(){
+      var al=parseFloat(document.getElementById('s-a').value)*D2R;
+      L.clear(g);
+      var R1=mul(ry(al),rx(al));
+      var R2=mul(rx(al),ry(al));
+      var cur = order==='xy'?R1:R2;
+      var oth = order==='xy'?R2:R1;
+      drawBox(oth,false);
+      drawBox(cur,true);
+
+      var M=mul([[R1[0][0],R1[1][0],R1[2][0]],[R1[0][1],R1[1][1],R1[2][1]],[R1[0][2],R1[1][2],R1[2][2]]],R2);
+      var tr=M[0][0]+M[1][1]+M[2][2];
+      var cs=Math.max(-1,Math.min(1,(tr-1)/2));
+      var d=Math.acos(cs)/D2R;
+
+      el('text', {x:24, y:30, 'font-size':'10.5', fill:tk().muted, text:'墨色：当前顺序　朱红虚线：另一种顺序'}, g);
+      var rd=document.getElementById('ord-read');
+      rd.innerHTML='α = '+num(al/D2R,0)+'°　当前：'+(order==='xy'?'先 X 后 Y':'先 Y 后 X')+
+        '　两种顺序的姿态差 Δ = '+num(d,3)+'°';
+    }
+    document.getElementById('q-xy').addEventListener('click', function(){
+      order='xy'; this.setAttribute('aria-pressed','true');
+      document.getElementById('q-yx').setAttribute('aria-pressed','false'); draw();
+    });
+    document.getElementById('q-yx').addEventListener('click', function(){
+      order='yx'; this.setAttribute('aria-pressed','true');
+      document.getElementById('q-xy').setAttribute('aria-pressed','false'); draw();
+    });
+    L.bind('s-a', draw);
+    draw();
+  })();
+})();
+</script>
+</body>
+</html>

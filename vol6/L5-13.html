@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-13 恒定电流与欧姆定律的微观形式 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 3 章 · L5-13</span></div>
+  <h1>恒定电流与欧姆定律的微观形式</h1>
+  <p class="standfirst">夜里合上开关，灯立刻亮。铜线里的电子呢？直径 1 mm 的导线通 1 A，电子平均只以 \(9.4\times10^{-3}\ \mathrm{cm/s}\) 的速度漂移——走 1 m 要将近三个小时。灯不是被电子“跑”亮的。那亮的是什么？是电场。它沿导线以接近 \(c\) 的速度建立，各处的电子几乎同时被推着起步。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-06 位移电流、第一卷能量守恒、L5-02 单位表</span>
+    <span>这一节解决：电流密度 · 德鲁德模型 · 电导率 · 焦耳热 · 线性响应的边界</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>高斯制的电学单位。</b>电流密度 \(\mathbf J\) 用 esu/(cm²·s)，总电流 \(I\) 用 statA（1 statA = 1 esu/s），电导率 \(\sigma_c\) 的单位是 \(\mathrm{s^{-1}}\)，电场用 statV/cm。换算：\(1\ \mathrm A=2.998\times10^9\ \mathrm{statA}\)，\(1\ \mathrm{statV/cm}=2.998\times10^4\ \mathrm{V/m}\)，\(1\ \mathrm{A/m^2}=2.998\times10^5\ \mathrm{esu/(cm^2\cdot s)}\)。电阻在高斯制里的单位是 s/cm，\(1\ \mathrm{statohm}=8.988\times10^{11}\ \Omega\)。别把 SI 的 S/m 直接塞进 \(\mathbf J=\sigma_c\mathbf E\)。</p>
+</div>
+
+<p class="lede">欧姆定律在中学是一条实验规律：\(I=U/R\)，测出来成正比。它为什么成正比？比例系数为什么随材料、温度变？这条规律在什么条件下会塌？要回答，得把镜头推到导线内部：电子被电场推着加速，走不了多远就撞上晶格，失去方向记忆，再被推、再撞。平均下来，得到一个稳定的、慢得离谱的漂移速度。整条链条算完，\(I=U/R\) 是它的积分结果，不是另一条独立假设。</p>
+
+<h2 id="s-L5-13-01">从总电流到电流密度</h2>
+
+<p>“电流”是一个穿过截面的总率，说不清导线内部各处的情况。同一根导线，粗处细处的总电流相同，单位面积上的流量却不同。于是定义电流密度</p>
+
+<div class="eq" id="eq-6-3-13-01">
+  \[ \mathbf J=nq\mathbf v_d,\qquad I=\int_S\mathbf J\cdot\mathrm d\mathbf A. \]
+  <span class="no">(6.3.1)</span>
+</div>
+
+<p>\(n\) 是载流子数密度，\(q\) 是每个载流子的电荷，\(\mathbf v_d\) 是漂移速度。方向按<b>正电荷</b>运动方向约定。金属里载流子是电子，\(q=-e\)，所以 \(\mathbf J\) 与电子漂移方向相反；电流方向与电子运动方向相反。这不是笔误，是历史约定，从富兰克林时代就定下了，改不动也不必改。</p>
+
+<p>单位：\(n\) 为 \(\mathrm{cm^{-3}}\)，\(q\) 为 esu，\(v_d\) 为 cm/s，故 \(J\) 为 esu/(cm²·s)。总电流 \(I\) 为 esu/s，即 statA。两者差一个面积因子，量纲也不同，写“电流密度 1 A”是把两种量混在一起。</p>
+
+<p>稳恒情形下 \(\nabla\cdot\mathbf J=0\)。这是 L5-08 连续性方程在 \(\partial_t\rho=0\) 时的样子：电流不会在导线里堆积，进多少出多少。分叉处电流按截面积分配，节点处流入等于流出，基尔霍夫定律就是这条式子的积分版本。</p>
+
+<h2 id="s-L5-13-02">加速与碰撞：欧姆定律从哪来</h2>
+
+<p>取一个电子，受电场力 \(-e\mathbf E\)，同时受晶格碰撞的阻尼。德鲁德把它写成</p>
+
+<div class="eq" id="eq-6-3-13-02">
+  \[ m\frac{\mathrm d\mathbf v}{\mathrm dt}=-e\mathbf E-\frac{m\mathbf v}{\tau}, \]
+</div>
+
+<p>\(\tau\) 是两次碰撞之间的平均自由时间。阻尼项 \(-m\mathbf v/\tau\) 的意思是：碰撞把速度的方向记忆抹掉，平均效果像一个与速度成正比的阻力。稳态时 \(\mathrm d\mathbf v/\mathrm dt=0\)，于是</p>
+
+<div class="eq" id="eq-6-3-13-03">
+  \[ \mathbf v_d=-\frac{e\tau}{m}\mathbf E. \]
+  <span class="no">(6.3.2)</span>
+</div>
+
+<p>负号说明电子逆着电场漂移。代回电流密度：\(\mathbf J=n(-e)\mathbf v_d=ne^2\tau\mathbf E/m\)，也就是</p>
+
+<div class="eq" id="eq-6-3-13-04">
+  \[ \mathbf J=\sigma_c\mathbf E,\qquad \sigma_c=\frac{ne^2\tau}{m}. \]
+  <span class="no">(6.3.3)</span>
+</div>
+
+<p>这就是欧姆定律的微观形式。宏观的 \(I=U/R\) 是它在一条均匀导线上的积分：\(J=\sigma_cE\) 乘截面积得 \(I\)，\(E\) 乘长度得 \(U\)，于是 \(R=\dfrac{l}{\sigma_cA}\)。中学公式里的 \(R\) 不是基本量，是 \(n,\tau,m\) 与几何的合成。</p>
+
+<p>量纲：\(ne^2\tau/m\) 为</p>
+
+<div class="eq" id="eq-6-3-13-05">
+  \[ \mathrm{cm^{-3}\cdot esu^2\cdot s/g=\frac{erg}{g\cdot cm^2}\cdot s} \\ \mathrm{=\frac{cm^2}{s^2}\cdot\frac{1}{cm^2}\cdot s^{-1}=s^{-1}}. \]
+</div>
+
+<p>其中用了 \(\mathrm{esu^2=erg\cdot cm}\)。高斯制电导率的单位是 \(\mathrm{s^{-1}}\)，不是 S/m。换 SI 要除以 \(4\pi\varepsilon_0\)（数值上乘 \(8.987\times10^9\)），这个因子来自两套记账对电荷的处理，不是物理内容。</p>
+
+<p>为什么是线性的？因为 \(\tau\) 被假定与 \(E\) 无关，碰撞频率固定。电场一大，这个假定就崩，见后面第五步。</p>
+
+<figure class="lab" id="fig-drift">
+  <div class="lab-head"><span class="fig-no">图 3-01</span><h3>漂移速度随电场线性长，斜率由碰撞时间定</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="电子漂移速度随电场线性变化，斜率随平均自由时间改变"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-ed">电场 E <output id="o-ed">1.50</output> statV/cm</label><input id="s-ed" type="range" min="0" max="2" step="0.02" value="1.5" data-dp="2"></div>
+    <div class="ctrl"><label for="s-tau">平均自由时间 τ <output id="o-tau">8.0</output> ×10<sup>−14</sup> s</label><input id="s-tau" type="range" min="1" max="10" step="0.1" value="8" data-dp="1"></div>
+    <div class="readout" id="drift-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>曲线是 \(v_d=e\tau E/m\)，取 \(e=4.803\times10^{-10}\ \mathrm{esu}\)、\(m=9.109\times10^{-28}\ \mathrm g\)。拖电场：赭金点在直线上滑动，速度按比例涨，这就是“线性响应”。拖 τ：整条直线的斜率变，τ 越大、碰撞越稀，同样电场下漂移越快。读数同时给出 m/s 与“热运动速度是它的多少倍”，提醒这个速度有多小。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-13-03">漂移到底有多慢</h2>
+
+<p>把典型金属的数代进去。铜的电子数密度 \(n\approx8.5\times10^{22}\ \mathrm{cm^{-3}}\)，1 A 电流流过直径 1 mm 的导线，漂移速度约</p>
+
+<div class="eq" id="eq-6-3-13-06">
+  \[ v_d\approx9.4\times10^{-3}\ \mathrm{cm/s}\approx0.094\ \mathrm{mm/s}. \]
+</div>
+
+<p>按这个速度，电子走 1 m 需要约 \(1.07\times10^4\ \mathrm s\approx3\ \mathrm h\)。而电子热运动速度约 \(10^8\ \mathrm{cm/s}\)，比漂移速度大 \(10^{10}\) 倍。电子实际上是在原地以极高速度乱撞，只被电场“轻轻推偏”了一点点，整体重心缓慢前移。</p>
+
+<p>那灯为什么“立刻”亮？亮不亮取决于<b>电场</b>是否到达灯泡，而不是某个电子是否跑到灯泡。开关一合，电场以接近 \(c\) 的速度沿导线（严格说是沿导线周围的场）建立；导线各处的电子几乎同时开始漂移。1 m 长的导线，这个建立时间约 \(3.3\ \mathrm{ns}\)，人眼完全察觉不到。</p>
+
+<p>一个常见混淆：“电子跑得慢，所以交流电频率一高，电子就跑不到终点。”错。交流电靠电场来回振荡，电子只在平衡位置附近小幅振荡，振幅约 \(v_d/\omega\)。频率越高，振幅越小，根本不需要“跑全程”。真正限制高频的是别的东西，见第五步。</p>
+
+<h2 id="s-L5-13-04">电阻、温度与焦耳热</h2>
+
+<p>\(R=l/(\sigma_cA)\) 里的 \(\sigma_c\) 由 \(n,\tau,m\) 决定。温度升高，晶格振动增强，电子碰撞更频繁，\(\tau\) 变小，\(\sigma_c\) 下降——这是金属电阻随温度上升的微观解释。纯金属在低温下 \(\tau\) 变长，电阻下降；接近绝对零度时，杂质与缺陷成为主要散射源，剩余电阻不为零。超导体是另一回事，\(\tau\) 的图像整个失效。</p>
+
+<p>焦耳热的账要算清。电场对电子做功，电子把这份能量在碰撞中交给晶格，变成热。单位体积的功率是</p>
+
+<div class="eq" id="eq-6-3-13-07">
+  \[ p=\mathbf J\cdot\mathbf E=\sigma_cE^2=\frac{J^2}{\sigma_c}. \]
+</div>
+
+<p>这正是 L5-10 坡印廷定理右边的 \(-\mathbf J\cdot\mathbf E\)：场能减少，转成热。符号不能丢，它说明能量从场流向物质。稳态时电场做的功恰好等于碰撞带走的能量，漂移速度不变，电流恒定；不是“电子越撞越慢”，而是“推入的功率等于漏出的功率”。</p>
+
+<figure class="lab" id="fig-res">
+  <div class="lab-head"><span class="fig-no">图 3-02</span><h3>导线变长变细，电阻跟着变</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="导线长度与直径改变时电阻的变化曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-len">导线长度 l <output id="o-len">100</output> cm</label><input id="s-len" type="range" min="10" max="500" step="5" value="100" data-dp="0"></div>
+    <div class="ctrl"><label for="s-dia">导线直径 d <output id="o-dia">1.0</output> mm</label><input id="s-dia" type="range" min="0.1" max="3" step="0.1" value="1" data-dp="1"></div>
+    <div class="readout" id="res-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>材料固定为铜：\(n=8.5\times10^{22}\ \mathrm{cm^{-3}}\)、\(\tau=2.5\times10^{-14}\ \mathrm s\)，于是 \(\sigma_c=ne^2\tau/m=5.39\times10^{17}\ \mathrm{s^{-1}}\)。上半是导线示意，长度与直径按比例画；下半是 \(R=l/(\sigma_cA)\) 随长度的直线，赭金点标出当前取值。拖长度：电阻沿直线涨。拖直径：截面积按 \(d^2\) 变，电阻按 \(1/d^2\) 掉。读数同时给高斯制的 s/cm 与欧姆。</p></figcaption>
+</figure>
+
+<figure class="lab" id="fig-joule">
+  <div class="lab-head"><span class="fig-no">图 3-03</span><h3>焦耳热按电流的平方涨</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="焦耳热功率随电流平方增长的抛物线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-cur">电流 I <output id="o-cur">2.0</output> A</label><input id="s-cur" type="range" min="0.1" max="5" step="0.1" value="2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-res2">电阻 R <output id="o-res2">0.100</output> Ω</label><input id="s-res2" type="range" min="0.005" max="0.1" step="0.001" value="0.1" data-dp="3"></div>
+    <div class="readout" id="joule-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>曲线是 \(P=I^2R\)，纵轴到 2.5 W。拖电流：赭金点沿抛物线走，电流加倍、功率变四倍。拖电阻：整条抛物线抬高或压低，形状不变。读数给出 SI 的瓦特与高斯制的 erg/s，并附单位体积功率 \(p=P/(Al)\)（取 \(l=100\ \mathrm{cm}\)、\(A=7.854\times10^{-3}\ \mathrm{cm^2}\)）。这两个数差 \(10^7\)，换算时别丢零。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-13-05">欧姆定律什么时候失效</h2>
+
+<p>欧姆定律是<b>线性响应</b>，只在下面几条同时成立时可靠。</p>
+
+<p><b>（i）小电场。</b>漂移速度远小于热运动速度，\(\tau\) 与 \(E\) 无关。强场下电子能量升高、碰撞截面改变，出现非线性：气体放电、半导体热载流子、击穿，都是这条假定崩掉的表现。</p>
+
+<p><b>（ii）低频。</b>要求 \(\omega\tau\ll1\)。频率高到与 \(1/\tau\) 可比时，电子来不及完成一次“加速—碰撞”循环，\(\mathbf J\) 与 \(\mathbf E\) 出现相位差，\(\sigma_c\) 变成复数；再高则电流集中在表面，趋肤深度 \(\delta=c/\sqrt{2\pi\sigma_c\omega}\) 变小，有效电阻增大。</p>
+
+<p><b>（iii）温度与结构稳定。</b>\(\sigma_c\) 随温度变；超导体的 \(\sigma_c\to\infty\)，欧姆定律失效，需要伦敦方程。机械形变、辐照缺陷也会改 \(\tau\)。</p>
+
+<p><b>（iv）各向同性。</b>晶体中 \(\sigma_c\) 可以是张量，\(\mathbf J\) 未必与 \(\mathbf E\) 平行；加磁场还有霍尔效应，横向电场把电流方向拧歪。这时 \(R=U/I\) 仍能定义，但不再是材料的全部信息。</p>
+
+<p>一句判断：看到“欧姆定律”先问三个数——电场多大、频率多高、温度多少。三个都在常规范围，才能用 \(R=U/I\)；有一个越界，就要换模型。</p>
+
+<h2 id="s-L5-13-06">数值算例</h2>
+
+<p><b>算例 13.1 · 铜线中的电流密度与漂移速度。</b>直径 \(1.0\ \mathrm{mm}\) 的铜导线通 \(I=1.0\ \mathrm A\)。取 \(n=8.5\times10^{22}\ \mathrm{cm^{-3}}\)，求电流密度与电子漂移速度，并算出走 1 m 所需时间。</p>
+
+<p>截面积：\(r=0.050\ \mathrm{cm}\)，\(A=\pi r^2=7.854\times10^{-3}\ \mathrm{cm^2}\)。换高斯制电流：\(I=1.0\ \mathrm A=2.998\times10^9\ \mathrm{statA}\)。</p>
+
+<div class="eq" id="eq-6-3-13-08">
+  \[ J=\frac{I}{A}=\frac{2.998\times10^9}{7.854\times10^{-3}}=3.817\times10^{11}\ \mathrm{esu/(cm^2\cdot s)}. \]
+</div>
+
+<p>SI 对照：\(1.273\times10^6\ \mathrm{A/m^2}\)，用 \(1\ \mathrm{A/m^2}=2.998\times10^5\ \mathrm{esu/(cm^2\cdot s)}\) 换算得到。</p>
+
+<p>漂移速度：取 \(q=-e\) 的大小，\(v_d=J/(ne)\)：</p>
+
+<div class="eq" id="eq-6-3-13-09">
+  \[ v_d=\frac{3.817\times10^{11}}{(8.5\times10^{22})(4.803\times10^{-10})}=\frac{3.817\times10^{11}}{4.083\times10^{13}}=9.35\times10^{-3}\ \mathrm{cm/s}. \]
+</div>
+
+<p>走 1 m：\(t=100\ \mathrm{cm}/(9.35\times10^{-3}\ \mathrm{cm/s})=1.07\times10^4\ \mathrm s\approx2.97\ \mathrm h\)。</p>
+
+<p>量纲：\(J/(ne)\) 为 \(\mathrm{[esu/(cm^2\cdot s)]/[cm^{-3}\cdot esu]=cm/s}\)。特例检查：直径加倍（面积四倍），\(J\) 与 \(v_d\) 都降为 1/4；电流加倍则 \(v_d\) 加倍。适用条件：电流均匀分布（直流、细导线）、单一载流子、忽略趋肤效应。要点：\(0.094\ \mathrm{mm/s}\) 与“开灯瞬间亮”不矛盾——亮的是场的到达，不是电子的到达；热运动约 \(10^8\ \mathrm{cm/s}\)，比漂移大 \(10^{10}\) 倍。</p>
+
+<p><b>算例 13.2 · 由电导率反推弛豫时间与自由程。</b>铜的实测电导率 \(\sigma_c^{\mathrm{SI}}=6.0\times10^7\ \mathrm{S/m}\)。取 \(n=8.5\times10^{22}\ \mathrm{cm^{-3}}\)，求高斯制电导率、平均自由时间 \(\tau\) 与自由程（取费米速度 \(v_F=1.57\times10^8\ \mathrm{cm/s}\)）。</p>
+
+<p>换高斯制：\(\sigma_c=\sigma_c^{\mathrm{SI}}/(4\pi\varepsilon_0)=6.0\times10^7\times8.987\times10^9=5.39\times10^{17}\ \mathrm{s^{-1}}\)。</p>
+
+<p>先算 \(ne^2/m\)：\((4.803\times10^{-10})^2=2.307\times10^{-19}\)；\(ne^2=8.5\times10^{22}\times2.307\times10^{-19}=1.961\times10^4\)；除以 \(m=9.109\times10^{-28}\ \mathrm g\) 得 \(2.153\times10^{31}\ \mathrm{s^{-2}}\)。</p>
+
+<div class="eq" id="eq-6-3-13-10">
+  \[ \tau=\frac{\sigma_c}{ne^2/m}=\frac{5.39\times10^{17}}{2.153\times10^{31}}=2.50\times10^{-14}\ \mathrm s. \]
+</div>
+
+<p>自由程：\(l=v_F\tau=1.57\times10^8\times2.50\times10^{-14}=3.93\times10^{-6}\ \mathrm{cm}=39.3\ \mathrm{nm}\)。</p>
+
+<p>量纲：\(\sigma_c/(ne^2/m)\) 为 \(\mathrm{(1/s)/(1/s^2)=s}\)；\(v_F\tau\) 为 cm。特例检查：温度升高 \(\tau\) 变小，\(\sigma_c\) 下降；\(\sigma_c\) 加倍则 \(\tau\) 加倍、自由程加倍。适用条件：德鲁德模型、单价金属、室温；真实铜的 \(\tau\) 约 \(2.5\times10^{-14}\ \mathrm s\)，与实验一致。要点：\(2.5\times10^{-14}\ \mathrm s\) 是电子两次碰撞之间的平均时间，它决定了欧姆定律的频率上限 \(\omega\sim1/\tau\sim4\times10^{13}\ \mathrm{Hz}\)，在远红外以上。</p>
+
+<div class="wrong">
+  <span class="tag">把漂移速度当成信号速度</span>
+  <p>“电子每秒只走几毫米，所以开灯要等很久。”信号是电场的建立，速度在 \(c\) 量级；电子只负责在原地搬运电荷。两者差十个数量级，不能拿来互相解释。同理，交流电里电子只在平衡位置小幅振荡，不存在“频率太高跑不到终点”的问题。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 \(n\) 按 \(\mathrm{m^{-3}}\) 代进厘米制公式</span>
+  <p>铜的 \(n=8.5\times10^{28}\ \mathrm{m^{-3}}\)，直接代进 \(v_d=J/(ne)\) 会得到小 \(10^6\) 倍的速度。高斯制里 \(n\) 必须用 \(\mathrm{cm^{-3}}\)，即 \(8.5\times10^{22}\ \mathrm{cm^{-3}}\)。单位换算不是形式，错一步就是六个数量级。</p>
+</div>
+
+<h2 id="s-L5-13-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>由德鲁德方程 \(m\dot{\mathbf v}=-e\mathbf E-m\mathbf v/\tau\) 推出稳态漂移速度与 \(\sigma_c=ne^2\tau/m\)，并说明“线性”来自哪一条假设。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>稳态：</b>令 \(\dot{\mathbf v}=0\)：\(0=-e\mathbf E-m\mathbf v_d/\tau\)，得 \(\mathbf v_d=-e\tau\mathbf E/m\)。</p>
+    <p><b>电流：</b>\(\mathbf J=n(-e)\mathbf v_d=ne^2\tau\mathbf E/m=\sigma_c\mathbf E\)。</p>
+    <p><b>线性来源：</b>假定 \(\tau\) 与 \(\mathbf E\) 无关，碰撞频率固定。若 \(\tau\) 随电子能量变，\(J(E)\) 就不再是正比，欧姆定律退化为小场近似。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>铝导线直径 \(2.0\ \mathrm{mm}\)，电流 \(2.0\ \mathrm A\)，\(n=6.0\times10^{22}\ \mathrm{cm^{-3}}\)。求 \(J\) 与 \(v_d\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>截面积：</b>\(r=0.10\ \mathrm{cm}\)，\(A=\pi(0.1)^2=3.142\times10^{-2}\ \mathrm{cm^2}\)；\(I=2.0\ \mathrm A=5.996\times10^9\ \mathrm{statA}\)。</p>
+    <p><b>电流密度：</b>\(J=5.996\times10^9/3.142\times10^{-2}=1.909\times10^{11}\ \mathrm{esu/(cm^2\cdot s)}\)。</p>
+    <p><b>漂移速度：</b>\(v_d=J/(ne)=1.909\times10^{11}/(6.0\times10^{22}\times4.803\times10^{-10})=1.909\times10^{11}/2.882\times10^{13}=6.62\times10^{-3}\ \mathrm{cm/s}\)。</p>
+    <p><b>核对：</b>比算例 13.1 的 \(9.35\times10^{-3}\) 略小，因为面积更大、\(n\) 更小，两个因素部分抵消。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>有人用“电子漂移速度 \(0.1\ \mathrm{mm/s}\)”解释“为什么交流电频率不能太高”。这个解释错在哪？正确的限制是什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>错在哪：</b>交流电中电子不做单向长距离运动，而是在平衡位置附近以振幅 \(v_d/\omega\) 振荡。频率再高，电子也只需走极小的距离，不存在“跑不到”的问题。</p>
+    <p><b>真正限制：</b>（i）\(\omega\tau\ll1\) 才能用实数电导率，超过就要用复数 \(\sigma_c\)；（ii）高频时趋肤深度 \(\delta=c/\sqrt{2\pi\sigma_c\omega}\) 变小，电流集中在表面，有效电阻增大；（iii）电路尺寸与波长可比时，必须按传输线或波处理，不能再用集总 \(R\)。</p>
+    <p><b>要点：</b>限制来自“响应跟不上”和“场在导体内分布不均”，与电子跑得多快无关。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L5-14.html"><span class="dir">下一课 · L5-14</span><span class="to">毕奥–萨伐尔定律与磁场计算 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var E_CH = 4.803e-10;   /* esu */
+  var M_E  = 9.109e-28;   /* g */
+
+  function sci(v, d){
+    var s = Number(v).toExponential(d), p = s.split('e'), e = parseInt(p[1], 10);
+    var sup = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+    var es = String(e).split('').map(function(c){ return sup[c]; }).join('');
+    return p[0].replace('-', '−') + '×10' + es;
+  }
+
+  /* ---------- 图 3-01 漂移速度 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-drift svg');
+    var gBase = el('g', {}, svg);
+    var X0 = 110, X1 = 640, Y0 = 300, H = 210, EMAX = 2, VMAX = 1.1e5;
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:70, x2:X0, y2:Y0, class:'axis'}, gBase);
+    el('text', {x:X1-40, y:Y0+22, 'font-size':'10.5', fill:'#7c7566', text:'E'}, gBase);
+    el('text', {x:X1-18, y:Y0+22, 'font-size':'10', fill:'#7c7566', text:'2'}, gBase);
+    el('text', {x:34, y:78, 'font-size':'10.5', fill:'#7c7566', text:'v_d'}, gBase);
+    el('text', {x:X0-14, y:Y0+22, 'font-size':'10', fill:'#7c7566', text:'0'}, gBase);
+    el('text', {x:34, y:Y0+4, 'font-size':'9.5', fill:'#7c7566', text:'0'}, gBase);
+    el('text', {x:30, y:96, 'font-size':'9.5', fill:'#7c7566', text:'1.1×10⁵'}, gBase);
+    el('text', {x:X1-60, y:Y0+42, 'font-size':'9.5', fill:'#7c7566', text:'statV/cm'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var Ee = parseFloat(document.getElementById('s-ed').value);
+      var tau = parseFloat(document.getElementById('s-tau').value)*1e-14;
+      L.clear(gDyn);
+      var d = L.plot(function(px){
+        var e = (px-X0)/(X1-X0)*EMAX;
+        var v = E_CH*tau*e/M_E;
+        return Y0 - v/VMAX*H;
+      }, X0, X1, 70, Y0, 300);
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.1'}, gDyn);
+
+      var vd = E_CH*tau*Ee/M_E;
+      var px = X0 + (Ee/EMAX)*(X1-X0);
+      var py = Y0 - vd/VMAX*H;
+      el('line', {x1:X0, y1:py, x2:px, y2:py, stroke:'#a9853f',
+        'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('line', {x1:px, y1:py, x2:px, y2:Y0, stroke:'#a9853f',
+        'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:4, fill:'#a9853f'}, gDyn);
+
+      document.getElementById('drift-read').innerHTML =
+        'E = '+num(Ee,2)+' statV/cm　τ = '+num(tau*1e14,1)+'×10<sup>−14</sup> s　'+
+        'v<sub>d</sub> = '+sci(vd,2)+' cm/s = '+num(vd/100,1)+' m/s　'+
+        (vd > 0 ? '热运动 1.57×10⁸ cm/s 是它的 '+num(1.57e8/vd,0)+' 倍' : '电场为零，漂移速度为零');
+    }
+    L.bind('s-ed', draw);
+    L.bind('s-tau', draw);
+    draw();
+  })();
+
+  /* ---------- 图 3-02 电阻 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-res svg');
+    var gBase = el('g', {}, svg);
+    var X0 = 100, X1 = 640, Y0 = 330, H = 120;
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:210, x2:X0, y2:Y0, class:'axis'}, gBase);
+    el('text', {x:X1-26, y:Y0+20, 'font-size':'10.5', fill:'#7c7566', text:'l'}, gBase);
+    el('text', {x:40, y:220, 'font-size':'10.5', fill:'#7c7566', text:'R'}, gBase);
+    el('text', {x:16, y:96, 'font-size':'10', fill:'#7c7566', text:'导线'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var len = parseFloat(document.getElementById('s-len').value);
+      var dia = parseFloat(document.getElementById('s-dia').value);
+      var n = 8.5e22, tau = 2.5e-14;
+      var sigma = n*E_CH*E_CH*tau/M_E;
+      var A = Math.PI*Math.pow(dia*0.05, 2);
+      var Rg = len/(sigma*A);
+      var Rs = Rg*8.988e11;
+
+      L.clear(gDyn);
+      var w = 40 + (len/500)*440;
+      var h = 8 + dia*14;
+      var x = 130, y = 100;
+      el('rect', {x:x, y:y-h/2, width:w, height:h, fill:'none',
+        stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('line', {x1:x, y1:y+34, x2:x+w, y2:y+34, stroke:'#7c7566', 'stroke-width':'1'}, gDyn);
+      el('text', {x:x+w/2, y:y+52, 'text-anchor':'middle', 'font-size':'10',
+        fill:'#7c7566', text:'l = '+num(len,0)+' cm'}, gDyn);
+      el('text', {x:x+w+8, y:y-h/2-6, 'font-size':'10', fill:'#7c7566',
+        text:'d = '+num(dia,1)+' mm'}, gDyn);
+
+      var Rmax = 500/(sigma*A)*8.988e11;
+      var d = L.plot(function(px){
+        var ll = (px-X0)/(X1-X0)*500;
+        var rr = ll/(sigma*A)*8.988e11;
+        return Y0 - rr/Rmax*H;
+      }, X0, X1, 210, Y0, 200);
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      var px = X0 + (len/500)*(X1-X0);
+      var py = Y0 - Rs/Rmax*H;
+      el('line', {x1:px, y1:py, x2:px, y2:Y0, stroke:'#a9853f',
+        'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:4, fill:'#a9853f'}, gDyn);
+
+      document.getElementById('res-read').innerHTML =
+        'σ<sub>c</sub> = '+sci(sigma,2)+' s⁻¹　A = '+sci(A,2)+' cm²　'+
+        'R = '+sci(Rg,2)+' s/cm = '+sci(Rs,3)+' Ω';
+    }
+    L.bind('s-len', draw);
+    L.bind('s-dia', draw);
+    draw();
+  })();
+
+  /* ---------- 图 3-03 焦耳热 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-joule svg');
+    var gBase = el('g', {}, svg);
+    var X0 = 110, X1 = 640, Y0 = 300, H = 210, IMAX = 5, PMAX = 2.5;
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:70, x2:X0, y2:Y0, class:'axis'}, gBase);
+    el('text', {x:X1-26, y:Y0+22, 'font-size':'10.5', fill:'#7c7566', text:'I / A'}, gBase);
+    el('text', {x:30, y:60, 'font-size':'10.5', fill:'#7c7566', text:'P / W'}, gBase);
+    el('text', {x:30, y:Y0+4, 'font-size':'9.5', fill:'#7c7566', text:'0'}, gBase);
+    el('text', {x:6, y:84, 'font-size':'9.5', fill:'#7c7566', text:'2.5'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var I = parseFloat(document.getElementById('s-cur').value);
+      var R = parseFloat(document.getElementById('s-res2').value);
+      L.clear(gDyn);
+      var d = L.plot(function(px){
+        var ii = (px-X0)/(X1-X0)*IMAX;
+        var pp = ii*ii*R;
+        return Y0 - pp/PMAX*H;
+      }, X0, X1, 70, Y0, 300);
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.1'}, gDyn);
+
+      var P = I*I*R;
+      var px = X0 + (I/IMAX)*(X1-X0);
+      var py = Y0 - Math.min(P, PMAX)/PMAX*H;
+      el('line', {x1:X0, y1:py, x2:px, y2:py, stroke:'#a9853f',
+        'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:4, fill:'#a9853f'}, gDyn);
+
+      var Ig = I*2.998e9;
+      var Rg = R/8.988e11;
+      var Pg = Ig*Ig*Rg;
+      var A = 7.854e-3, len = 100;
+      var pv = Pg/(A*len);
+      document.getElementById('joule-read').innerHTML =
+        'I = '+num(I,1)+' A = '+sci(Ig,3)+' statA　R = '+num(R,3)+' Ω　'+
+        'P = '+num(P,3)+' W = '+sci(Pg,2)+' erg/s　'+
+        'p = '+sci(pv,2)+' erg/(cm³·s)';
+    }
+    L.bind('s-cur', draw);
+    L.bind('s-res2', draw);
+    draw();
+  })();
+})();
+</script>
+</body>
+</html>

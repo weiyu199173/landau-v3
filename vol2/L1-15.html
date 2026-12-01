@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-15 定积分的应用：面积、功、平均值 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-13.html">13</a><a href="L1-14.html">14</a><a href="L1-15.html">15</a>
+    <a href="L1-16.html">16</a><a href="L1-17.html">17</a><a href="L1-18.html">18</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 2 章 · L1-15</span></div>
+  <h1>定积分的应用：面积、功、平均值</h1>
+  <p class="standfirst">会算积分之后，该问它算什么。这一节只做一件事：把几何量和物理量写成“某个东西沿轴累积”，然后交给积分。面积是高度累积，体积是圆面积累积，功是力累积，平均值是把面积摊平。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-12 基本定理、L1-13 换元积分</span>
+    <span>这一节解决：两曲线面积 · 圆盘法 · 变力做功 · 平均值与中值定理</span>
+  </div>
+</header>
+
+<p class="lede">四件事看起来不同，写法却是同一句：把区间切成薄片，每片贡献“截面量 × 厚度”，再把薄片加起来。</p>
+
+<div class="eq" id="eq-2-2-15-01">
+  \[ A=\int_a^b h(x)\,\mathrm dx,\qquad V=\pi\int_a^b f(x)^2\,\mathrm dx,\qquad W=\int_a^b F(x)\,\mathrm dx. \]
+</div>
+
+<p>第一式里 \(h\) 是竖条的高，第二式里 \(\pi f^2\) 是圆盘的面积，第三式里 \(F\) 是那一段的力。积分的角色没变，变的只是“截面量”是什么。</p>
+
+<h2 id="s-L1-15-01">两曲线之间：先取差，再累积</h2>
+
+<p>设 \(f(x)\ge g(x)\) 在 \([a,b]\) 上处处成立。在 \(x\) 处取宽 \(\mathrm dx\) 的竖条，上端在 \(f\)、下端在 \(g\)，高是 \(f(x)-g(x)\)，面积是 \([f(x)-g(x)]\mathrm dx\)。累加：</p>
+
+<div class="eq" id="eq-2-2-15-02">
+  \[ A=\int_a^b\bigl[f(x)-g(x)\bigr]\,\mathrm dx. \]
+</div>
+
+<p>为什么不能写成“\(\int f+\int g\)”？因为要的是两块之间的空隙，不是两块各自的面积。写成 \(\int f-\int g\) 在数值上对（线性性质），但它是对“有向面积”做减法；一旦某条曲线掉到轴下方，各自的有向面积会带负号，减出来的东西就不再是几何面积。稳妥的写法是先把差取出来，确认 \(f-g\ge0\)，再积分。</p>
+
+<p>如果两条曲线在区间内交叉，\(f\ge g\) 不成立，公式就得分段：先求交点，在每一段内判断谁在上，再各自积分。也可以写成 \(\int_a^b|f-g|\mathrm dx\)，但要算它还是得先分段。</p>
+
+<figure class="lab" id="fig-between">
+  <div class="lab-head"><span class="fig-no">图 2-19</span><h3>上下之差，逐条累加</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="两曲线之间的面积"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-bg">右端 \(b\) <output id="o-bg">0.70</output></label><input id="s-bg" type="range" min="0.2" max="1" step="0.01" value="0.7" data-dp="2"></div>
+    <div class="readout" id="between-read">b = 0.70　面积 0.1307</div>
+  </div>
+  <figcaption class="lab-foot"><p>上界是 \(y=x\)，下界是 \(y=x^2\)，两头在 \(x=0\) 与 \(x=1\) 处相交。阴影每一条竖条的高都是 \(x-x^2\)，累积起来就是 \(\frac{b^2}{2}-\frac{b^3}{3}\)。把 \(b\) 拖到 1，面积到最大值 \(1/6\approx0.1667\)；再往右两条曲线就会交换上下，这段公式也不再适用。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-15-02">旋转体：截面是圆</h2>
+
+<p>把 \(y=f(x)\ge0\) 绕 \(x\) 轴转一圈。在 \(x\) 处切一片厚 \(\mathrm dx\) 的薄片，它近似于半径 \(f(x)\)、厚 \(\mathrm dx\) 的圆盘，体积 \(\pi f(x)^2\mathrm dx\)。累加得圆盘法：</p>
+
+<div class="eq" id="eq-2-2-15-03">
+  \[ V=\pi\int_a^b f(x)^2\,\mathrm dx. \]
+</div>
+
+<p>为什么可以近似成圆盘？真实薄片是圆台，两端半径是 \(f(x)\) 与 \(f(x+\mathrm dx)\)，体积被两个圆柱夹住：\(\pi r_{\min}^2\mathrm dx\le\Delta V\le\pi r_{\max}^2\mathrm dx\)。\(f\) 连续，两个半径之差趋于零，夹逼后误差是高阶小量。这和 L1-12 里“取法无关”是同一套逻辑。</p>
+
+<p>平方不能漏：截面是圆，面积是 \(\pi r^2\)，半径是 \(f(x)\)，所以是 \(f^2\)。写成 \(\pi\int f\) 不只是少个平方，量纲也错了——\(\pi f\) 是周长，不是面积。</p>
+
+<p>绕 \(y\) 轴转则换一种切法。此时薄片是薄壳，半径 \(x\)、周长 \(2\pi x\)、高 \(f(x)\)、厚 \(\mathrm dx\)，于是</p>
+
+<div class="eq" id="eq-2-2-15-04">
+  \[ V=2\pi\int_a^b x f(x)\,\mathrm dx\qquad(0\le a&lt;b). \]
+</div>
+
+<p>两条公式不能混用：绕 \(x\) 轴切出的是圆盘，绕 \(y\) 轴切出的是圆环（壳层）。选错公式，答案会差一个 \(x\) 因子。</p>
+
+<figure class="lab" id="fig-solid">
+  <div class="lab-head"><span class="fig-no">图 2-20</span><h3>一片一片圆盘摞起来</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="旋转体与圆盘切片"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-vx">切片位置 \(x\) <output id="o-vx">2.40</output></label><input id="s-vx" type="range" min="0.2" max="4" step="0.04" value="2.4" data-dp="2"></div>
+    <div class="readout" id="solid-read">x = 2.40　半径 1.549　截面 πx = 7.540　已积体积 9.048</div>
+  </div>
+  <figcaption class="lab-foot"><p>曲线 \(y=\sqrt x\) 绕 \(x\) 轴转出的立体，画成上下对称的两支。金色椭圆是位置 \(x\) 处的圆盘切片，半径 \(\sqrt x\)，面积 \(\pi x\)。淡色区域是从 0 累积到 \(x\) 的体积 \(\pi x^2/2\)；拖到 \(x=4\)，它长到 \(8\pi\approx25.13\)。圆柱体积是一整块，旋转体是许多圆盘摞成，这就是 \(\pi\int f^2\) 的来源。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-15-03">变力做功：力—位移图下的面积</h2>
+
+<p>力沿 \(x\) 方向、大小随位置变，\(F=F(x)\)。把位移切成小段，每段上力近似不变，元功 \(\mathrm dW=F(x)\mathrm dx\)，累加：</p>
+
+<div class="eq" id="eq-2-2-15-05">
+  \[ W=\int_a^b F(x)\,\mathrm dx. \]
+</div>
+
+<p>在 \(x\)-\(F\) 图上，这就是曲线与横轴之间的有向面积。力与位移同向时贡献正功，反向时贡献负功。不能直接用力乘总位移，因为力在变；只有在每一小段上把它当常数，才能乘出 \(\mathrm dx\)。三维情形要等 L1-20 的曲线积分。</p>
+
+<h2 id="s-L1-15-04">平均值：把面积摊平</h2>
+
+<p>把 \([a,b]\) 上的面积重新铺成一个宽 \(b-a\)、高 \(\bar f\) 的矩形，要求面积不变：</p>
+
+<div class="eq" id="eq-2-2-15-06">
+  \[ \bar f=\frac{1}{b-a}\int_a^b f(x)\,\mathrm dx. \]
+</div>
+
+<p>几何上就是“削峰填谷”：高出 \(\bar f\) 的部分切下来，正好填满低于 \(\bar f\) 的凹处。这和第一卷的平均速度是同一件事——总位移除以总时间；这里只是把离散的几段换成了连续累积。</p>
+
+<p>若 \(f\) 连续，则一定存在 \(\xi\in[a,b]\) 使 \(f(\xi)=\bar f\)。证明只用两句话：设 \(m\)、\(M\) 是最小值与最大值，由保号性 \(m\le\bar f\le M\)；再由介值定理，连续函数取遍中间一切值。注意结论只说“存在”：\(\xi\) 可能不唯一，也没有公式，更不能默认它在中点。</p>
+
+<figure class="lab" id="fig-avg">
+  <div class="lab-head"><span class="fig-no">图 2-21</span><h3>削峰填谷，铺成矩形</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="函数的平均值与等高矩形"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-av">区间右端 \(a\) <output id="o-av">2.40</output></label><input id="s-av" type="range" min="0.6" max="3.1416" step="0.02" value="2.4" data-dp="2"></div>
+    <div class="readout" id="avg-read">a = 2.40　平均值 0.7239　积分 1.7374</div>
+  </div>
+  <figcaption class="lab-foot"><p>曲线是 \(\sin x\)，阴影是 \(\int_0^a\sin x\,\mathrm dx=1-\cos a\)。金色虚线矩形宽 \(a\)、高等于平均值 \((1-\cos a)/a\)，它的面积与阴影完全相同——这正是“平均值”的定义。拖到 \(a=\pi\)，平均值是 \(2/\pi\approx0.6366\)；曲线在矩形上方的部分与下方空缺的部分一样大。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-15-05">算例：旋转体体积</h2>
+
+<p>曲线 \(y=\sqrt x\) 在 \(0\le x\le4\ \mathrm m\) 上绕 \(x\) 轴旋转，求体积。半径平方是 \(x\)，于是</p>
+
+<div class="eq" id="eq-2-2-15-07">
+  \[ V=\pi\int_0^4x\,\mathrm dx=\pi\left[\frac{x^2}{2}\right]_0^4=8\pi=25.1327\ \mathrm{m^3}. \]
+</div>
+
+<p>合理性：同底同高的圆柱（半径 \(2\ \mathrm m\)、高 \(4\ \mathrm m\)）体积 \(16\pi=50.265\ \mathrm{m^3}\)。旋转体像尖头喇叭，端面半径从 0 长到 2，体积约为圆柱的一半，与 25.13 相符。退化检查：若 \(f\) 是常数 \(R\)，公式变成 \(\pi R^2(b-a)\)，正是圆柱。</p>
+
+<p>量纲：\(f^2\) 是 \(\mathrm{m^2}\)，乘 \(\mathrm{dx}\) 的 \(\mathrm m\)，得 \(\mathrm{m^3}\)。若曲线穿到轴下方，半径应取 \(|f|\)，而 \(f^2\) 自动处理了符号，公式不变。</p>
+
+<div class="wrong">
+  <span class="tag">面积写成两积分之和</span>
+  <p>求 \(y=x\) 与 \(y=x^2\) 之间的面积，写 \(\int_0^1x\,\mathrm dx+\int_0^1x^2\,\mathrm dx=\frac12+\frac13=\frac56\)。</p>
+  <p>两曲线之间是“上减下”，应为 \(\int_0^1(x-x^2)\mathrm dx=\frac16\)。相加得到的是两块各自到轴的面积之和，把空隙算了两遍还多算了外面。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">曲线交叉仍用单段</span>
+  <p>\(y=x\) 与 \(y=x^2\) 在 \([-1,1]\) 上直接用 \(\int_{-1}^{1}(x-x^2)\mathrm dx\)。</p>
+  <p>交点把区间分成 \([-1,0]\) 与 \([0,1]\)，两段里谁在上并不相同：在 \([-1,0]\) 上 \(x^2\ge x\)。正确做法是分段取 \(|x-x^2|\)，或分别算 \(\int_{-1}^0(x^2-x)+\int_0^1(x-x^2)\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">旋转体漏平方</span>
+  <p>写 \(V=\pi\int_0^4\sqrt x\,\mathrm dx\)，得 \(\frac{16\pi}{3}\)。</p>
+  <p>截面是圆，面积 \(\pi r^2\)，半径 \(r=\sqrt x\)，所以被积函数是 \(\pi x\)，结果是 \(8\pi\)。漏平方等于把“周长”当“面积”用，量纲也从 \(\mathrm{m^3}\) 掉成 \(\mathrm{m^2}\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">平均值忘除以区间长</span>
+  <p>说 \(\sin x\) 在 \([0,\pi]\) 上的平均值是 \(\int_0^\pi\sin x\,\mathrm dx=2\)。</p>
+  <p>还要除以 \(\pi-0\)，平均值是 \(2/\pi\approx0.6366\)。量纲上也能看出：积分是“函数值 × 长度”，除以长度才回到函数值。忘了除，平均值会比函数的最大值 1 还大，显然荒谬。</p>
+</div>
+
+<h2 id="s-L1-15-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(y=x\) 与 \(y=x^2\) 在 \(0\le x\le1\) 之间围成的面积。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>交点 \(x=0,1\)；区间内 \(x&gt;x^2\)，上界 \(x\)、下界 \(x^2\)。</p>
+    <p>\(A=\int_0^1(x-x^2)\mathrm dx=\frac12-\frac13=\frac16\approx0.1667\)。</p>
+    <p>核对：\(x=0.5\) 处两曲线高 0.5 与 0.25，差 0.25；平均差约 0.167，区间长 1，面积 0.167。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>\(y=x^2\)（\(0\le x\le1\)）绕 \(x\) 轴旋转，求体积，并与同底同高的圆锥比较。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(V=\pi\int_0^1(x^2)^2\mathrm dx=\pi\int_0^1x^4\mathrm dx=\frac{\pi}{5}\approx0.6283\)。</p>
+    <p>同底（半径 1）同高的圆锥是 \(\pi/3\approx1.0472\)。抛物面更瘦，因为 \(x^2&lt;x\) 在 \((0,1)\) 内成立，所以体积更小，符合预期。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>求 \(y=x^3\) 与 \(x\) 轴在 \([-1,1]\) 之间“围成的面积”。直接算 \(\int_{-1}^{1}x^3\mathrm dx=0\)，问题在哪？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>定积分给的是有向面积：\(x^3\) 在 \([-1,0]\) 为负、\([0,1]\) 为正，两块几何面积相等，相抵为 0。</p>
+    <p>几何面积应为 \(\int_{-1}^{1}|x^3|\mathrm dx=2\int_0^1x^3\mathrm dx=2\cdot\frac14=\frac12\)。</p>
+    <p>凡题目说“面积”，先看函数在区间内是否变号；变号就分段或取绝对值。定积分不是恒正的面积，这条在 L1-12 已经立过。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-14.html"><span class="dir">上一课 · L1-14</span><span class="to">← 分部积分法</span></a><a class="next" href="L1-16.html"><span class="dir">下一课 · L1-16</span><span class="to">反常积分与 Γ 函数 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 2-19 两曲线之间 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-between svg');
+    var g = el('g', {}, svg);
+    var L0=86, R=560, T=32, B=262;
+    var xmax=1.25, ymax=1.1;
+    function X(v){ return L0 + v/xmax*(R-L0); }
+    function Y(v){ return B - v/ymax*(B-T); }
+    for(var i=0;i<=1.2;i+=0.2){
+      el('line', {x1:X(i), y1:T, x2:X(i), y2:B, class:'grid'}, g);
+      el('text', {x:X(i), y:B+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:num(i,1)}, g);
+    }
+    for(var j=0;j<=1;j+=0.2){
+      el('line', {x1:L0, y1:Y(j), x2:R, y2:Y(j), class:'grid'}, g);
+      el('text', {x:L0-9, y:Y(j)+4, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:num(j,1)}, g);
+    }
+    el('line', {x1:L0, y1:B, x2:R, y2:B, class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    el('text', {x:R, y:B+32, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('path', {d:L.plot(function(px){ var x=(px-L0)/(R-L0)*xmax; return Y(x); }, L0, X(1.2), T, B, 120), class:'curve'}, g);
+    el('path', {d:L.plot(function(px){ var x=(px-L0)/(R-L0)*xmax; return Y(x*x); }, L0, X(1.2), T, B, 160), stroke:'#a9853f', 'stroke-width':'1.8', fill:'none'}, g);
+    el('text', {x:X(1.0)+6, y:Y(0.86), 'font-size':'10.5', fill:'#1f5c5f', text:'y = x', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, g);
+    el('text', {x:X(0.86), y:Y(0.93), 'font-size':'10.5', fill:'#a9853f', text:'y = x²', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-bg', function(b){
+      L.clear(gDyn);
+      var d='M'+X(0).toFixed(2)+' '+Y(0).toFixed(2);
+      for(var k=1;k<=50;k++){ var t=b*k/50; d += 'L'+X(t).toFixed(2)+' '+Y(t).toFixed(2); }
+      for(var m=50;m>=0;m--){ var s=b*m/50; d += 'L'+X(s).toFixed(2)+' '+Y(s*s).toFixed(2); }
+      d += 'Z';
+      el('path', {d:d, fill:'#1f5c5f', opacity:'0.18', stroke:'none'}, gDyn);
+      el('line', {x1:X(b), y1:Y(b), x2:X(b), y2:Y(b*b), stroke:'#a8442c', 'stroke-width':'2'}, gDyn);
+      document.getElementById('between-read').textContent =
+        'b = '+b.toFixed(2)+'　面积 '+(b*b/2-b*b*b/3).toFixed(4);
+    });
+  })();
+
+  /* ---------- 图 2-20 旋转体 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-solid svg');
+    var g = el('g', {}, svg);
+    var L0=86, R=660, T=38, B=258, MID=(T+B)/2;
+    var xmax=4, ym=2.2;
+    function X(v){ return L0 + v/xmax*(R-L0); }
+    function Y(v){ return MID - v/ym*(B-T)/2; }
+    for(var i=0;i<=4;i+=1){
+      el('line', {x1:X(i), y1:T, x2:X(i), y2:B, class:'grid'}, g);
+      el('text', {x:X(i), y:B+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:String(i)}, g);
+    }
+    el('line', {x1:L0, y1:MID, x2:R, y2:MID, class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    el('text', {x:R, y:B+32, 'text-anchor':'end', class:'lbl', text:'x (m)'}, g);
+    el('path', {d:L.plot(function(px){ var x=(px-L0)/(R-L0)*xmax; return Y(Math.sqrt(x)); }, L0, R, T, B, 300), class:'curve'}, g);
+    el('path', {d:L.plot(function(px){ var x=(px-L0)/(R-L0)*xmax; return Y(-Math.sqrt(x)); }, L0, R, T, B, 300), stroke:'#1f5c5f', 'stroke-width':'1.2', fill:'none', 'stroke-dasharray':'5 4'}, g);
+    el('text', {x:X(3.3), y:Y(1.92), 'text-anchor':'middle', 'font-size':'10.5', fill:'#1f5c5f', text:'y = √x', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-vx', function(x){
+      L.clear(gDyn);
+      var r=Math.sqrt(x);
+      el('rect', {x:X(0), y:Y(r), width:X(x)-X(0), height:Y(-r)-Y(r)+0.0001, fill:'#a8442c', opacity:'0.06', stroke:'none'}, gDyn);
+      el('ellipse', {cx:X(x), cy:MID, rx:7, ry:Y(-r)-MID, fill:'#a9853f', opacity:'0.22', stroke:'#a9853f', 'stroke-width':'1.6'}, gDyn);
+      el('line', {x1:X(x), y1:MID, x2:X(x), y2:Y(r), stroke:'#a8442c', 'stroke-width':'1.4'}, gDyn);
+      el('text', {x:X(x)+9, y:Y(r*0.62), 'font-size':'9.5', fill:'#a8442c', text:'r = '+r.toFixed(2), 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, gDyn);
+      document.getElementById('solid-read').textContent =
+        'x = '+x.toFixed(2)+'　半径 '+r.toFixed(3)+'　截面 πx = '+(Math.PI*x).toFixed(3)+'　已积体积 '+(Math.PI*x*x/2).toFixed(3);
+    });
+  })();
+
+  /* ---------- 图 2-21 平均值 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-avg svg');
+    var g = el('g', {}, svg);
+    var L0=80, R=672, T=32, B=258;
+    var xmax=Math.PI, ymax=1.1;
+    function X(v){ return L0 + v/xmax*(R-L0); }
+    function Y(v){ return B - v/ymax*(B-T); }
+    for(var i=0;i<=3;i+=0.5){
+      el('line', {x1:X(i), y1:T, x2:X(i), y2:B, class:'grid'}, g);
+      el('text', {x:X(i), y:B+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:num(i,1)}, g);
+    }
+    for(var j=0;j<=1;j+=0.2){
+      el('line', {x1:L0, y1:Y(j), x2:R, y2:Y(j), class:'grid'}, g);
+      el('text', {x:L0-9, y:Y(j)+4, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:num(j,1)}, g);
+    }
+    el('line', {x1:L0, y1:B, x2:R, y2:B, class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    el('text', {x:R, y:B+32, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('text', {x:X(Math.PI), y:B+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:'π'}, g);
+    el('path', {d:L.plot(function(px){ var x=(px-L0)/(R-L0)*xmax; return Y(Math.sin(x)); }, L0, R, T, B, 300), class:'curve'}, g);
+    el('text', {x:X(1.57), y:Y(1.03), 'text-anchor':'middle', 'font-size':'10.5', fill:'#1f5c5f', text:'sin x', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-av', function(a){
+      L.clear(gDyn);
+      var d='M'+X(0).toFixed(2)+' '+Y(0).toFixed(2);
+      for(var k=1;k<=60;k++){ var t=a*k/60; d += 'L'+X(t).toFixed(2)+' '+Y(Math.sin(t)).toFixed(2); }
+      d += 'L'+X(a).toFixed(2)+' '+Y(0).toFixed(2)+'Z';
+      el('path', {d:d, fill:'#1f5c5f', opacity:'0.16', stroke:'none'}, gDyn);
+      var mean=(1-Math.cos(a))/a;
+      el('rect', {x:X(0), y:Y(mean), width:X(a)-X(0), height:Y(0)-Y(mean), fill:'none', stroke:'#a9853f', 'stroke-width':'1.8', 'stroke-dasharray':'6 4'}, gDyn);
+      el('line', {x1:X(0), y1:Y(mean), x2:X(a), y2:Y(mean), stroke:'#a9853f', 'stroke-width':'1.2'}, gDyn);
+      el('text', {x:X(a)+6, y:Y(mean)-6, 'font-size':'10', fill:'#a9853f', text:'平均 '+mean.toFixed(3), 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, gDyn);
+      document.getElementById('avg-read').textContent =
+        'a = '+a.toFixed(2)+'　平均值 '+mean.toFixed(4)+'　积分 '+(1-Math.cos(a)).toFixed(4);
+    });
+  })();
+})();
+</script>
+</body>
+</html>

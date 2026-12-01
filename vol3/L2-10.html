@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2-10 诺特定理（二）：平移、转动与动量、角动量 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 3 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L2-01.html">01</a><a href="L2-02.html">02</a><a href="L2-03.html">03</a>
+    <a href="L2-04.html">04</a><a href="L2-05.html">05</a><a href="L2-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 2 章 · L2-10</span></div>
+  <h1>诺特定理（二）：平移、转动与动量、角动量</h1>
+  <p class="standfirst">冰面上两个人互推一把，各自滑开。没有人去推“他们的质心”，质心却沿着一条直线匀速走。你甚至指不出质心在哪儿，它只是两个位置按质量加权的平均。这条没人推却不停的直线，是空间平移对称记在账上的结果。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 5 学时</span>
+    <span>前置：L2-09 时间平移与能量、L0-20 矢量、L2-04 广义动量</span>
+    <span>这一节解决：循环坐标 · 总动量 · 总角动量 · 原点的选择 · 外场与对称破缺</span>
+  </div>
+</header>
+
+<p class="lede">上一课把时间平移换成了能量。同一套推导，把“整条路径沿时间挪”换成“整个系统在空间里挪”或者“整个系统转一个角”，就得到动量与角动量。公式长得不一样，骨架是同一副：变分让 \(L\) 不变，边界项把“不变的那个方向”记成一个数。</p>
+
+<h2 id="s-L2-10-01">L 里没出现的那个字母</h2>
+
+<p>最省事的一条先看：\(L\) 的表达式里根本没出现的坐标。若 \(\partial L/\partial q^a=0\)，欧拉–拉格朗日方程左边第一项就没了：</p>
+
+<div class="eq" id="eq-3-2-10-01">
+  \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}=0\quad\Longrightarrow\quad p_a=\frac{\partial L}{\partial\dot q^a}=\text{常数}. \]
+  <span class="no">(3.2.19)</span>
+</div>
+
+<p>这种坐标叫循环坐标，也叫可遗坐标。名字容易误会：循环坐标不是“周期性变化的坐标”。\(\varphi\) 可以一直转下去，转多少圈都行，\(L\) 完全不看它；反过来，一个坐标哪怕纹丝不动，只要 \(L\) 里出现它，就不是循环坐标。</p>
+
+<p>几何上很好懂：位形空间里沿着 \(q^a\) 这条线走，\(L\) 是平的，没有坡把系统往某个方向推，沿这个方向的动量就不会变。中心力问题里 \(\varphi\) 就是循环坐标，\(p_\varphi=mr^2\dot\varphi\) 守恒——这个量正是角动量。</p>
+
+<h2 id="s-L2-10-02">整体平移：质心凭什么匀速</h2>
+
+<p>考虑 \(N\) 个质点，把全部质点同时平移 \(\epsilon\mathbf a\)（\(\mathbf a\) 是固定的单位方向）：</p>
+
+<div class="eq" id="eq-3-2-10-02">
+  \[ \mathbf r_i\to\mathbf r_i+\epsilon\mathbf a,\qquad \delta\mathbf r_i=\epsilon\mathbf a,\qquad \delta\dot{\mathbf r}_i=0. \]
+</div>
+
+<p>两个细节要交代清楚。第一，\(\mathbf a\) 固定、\(\epsilon\) 是常数，平移量不随时间变，所以速度不变，\(\delta\dot{\mathbf r}_i=0\)。第二，“\(L\) 在这一变换下不变”不是自动成立的。系统只靠内力时，\(L\) 只依赖相对位置 \(\mathbf r_i-\mathbf r_j\)，整体挪一下，所有相对位置都没变，\(L\) 自然不变；一旦有外场，挪动之后粒子相对外场的位置变了，\(L\) 一般就变。</p>
+
+<p>设 \(L\) 在这种平移下不变。真实路径上 E-L 成立，体积分为零；\(\delta\dot{\mathbf r}_i=0\)，速度那一项也贡献不了体积分。一阶变分只剩端点上的账：</p>
+
+<div class="eq" id="eq-3-2-10-03">
+  \[ \delta S=\left[\sum_i\frac{\partial L}{\partial\dot{\mathbf r}_i}\cdot\delta\mathbf r_i\right]_{t_1}^{t_2}=\epsilon\,\mathbf a\cdot\left[\sum_i\mathbf p_i\right]_{t_1}^{t_2}. \]
+</div>
+
+<p>这里的 \(\partial L/\partial\dot{\mathbf r}_i\) 就是第 \(i\) 个质点的动量，笛卡尔坐标下等于 \(m_i\dot{\mathbf r}_i\)。对称性要求 \(\delta S=0\) 对任意 \(\epsilon\)、任意区间都成立，方括号就只能与时间无关：</p>
+
+<div class="eq" id="eq-3-2-10-04">
+  \[ \mathbf P=\sum_i\mathbf p_i=\text{常矢量}. \]
+  <span class="no">(3.2.20)</span>
+</div>
+
+<p>单坐标版本是：\(L\) 不显含某个笛卡尔坐标 \(x\)，则 \(p_x\) 守恒。整体平移是“所有质点一起挪”，单坐标平移是“只沿一个方向挪”，两者是同一件事的两个层级。</p>
+
+<p>均匀重力场是个好例子。竖直平移，粒子相对地面的高度变了，势能跟着变，\(L\) 不变这句话不成立，所以竖直方向的总动量不守恒——自由落体的动量确实在往下长。水平平移，高度没变，势能不变，水平总动量守恒。一个外场，允许两个方向的平移，禁止第三个。</p>
+
+<figure class="lab" id="fig-mom">
+  <div class="lab-head"><span class="fig-no">图 2-12</span><h3>弹簧在里面使劲，总动量只看外力</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="两质点弹簧系统在外力作用下的位置与总动量曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-f">外力 \(F\)（只作用在左滑块） <output id="o-f">0.0</output> N</label><input id="s-f" type="range" min="0" max="1" step="0.1" value="0" data-dp="1"></div>
+    <div class="ctrl"><label for="s-t">时刻 \(t\) <output id="o-t">1.00</output> s</label><input id="s-t" type="range" min="0" max="4" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="mom-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>两个滑块各 \(1\ \mathrm{kg}\)，中间一根 \(k=2\ \mathrm{N/m}\) 的弹簧，自然长度 \(1\ \mathrm{m}\)、初始被拉到 \(1.4\ \mathrm{m}\) 后松手，质心初速 \(0.2\ \mathrm{m/s}\)。上排是它们的实际位置，金圈是质心；下排是总动量 \(P(t)\)。\(F=0\) 时弹簧怎么伸缩都不影响 \(P\)，读数停在 \(0.4\ \mathrm{kg\cdot m/s}\)，下排是一条水平线；把 \(F\) 拉到 \(1\ \mathrm{N}\)，下排立刻变成斜线，斜率正好是 \(F\)。拖时间滑块看质心——它不理会弹簧，只按外力的账走。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-10-03">转动：叉乘的顺序不能反</h2>
+
+<p>无穷小转动用一个轴矢量 \(\delta\boldsymbol\theta\) 表示：方向沿转轴，由右手定则确定，大小就是转角。位置与速度的变分为</p>
+
+<div class="eq" id="eq-3-2-10-05">
+  \[ \delta\mathbf r_i=\delta\boldsymbol\theta\times\mathbf r_i,\qquad \delta\dot{\mathbf r}_i=\delta\boldsymbol\theta\times\dot{\mathbf r}_i. \]
+  <span class="no">(3.2.21)</span>
+</div>
+
+<p>顺序写反，整个结果差一个负号。拿最简单的例子核一遍：绕 \(z\) 轴正转，\(\delta\boldsymbol\theta=\delta\theta\,\hat z\)；取 \(x\) 轴上的点 \((1,0,0)\)，它应该往 \(+y\) 方向动。\(\hat z\times\hat x=\hat y\)，所以 \(\delta\boldsymbol\theta\times\mathbf r\) 给出的确实是 \(+y\)。若写成 \(\mathbf r\times\delta\boldsymbol\theta\)，得到 \(\hat x\times\hat z=-\hat y\)，同一个“正转”变成了顺时针。叉乘不满足交换律，这一条没有商量的余地。</p>
+
+<p>把 \(\delta L\) 写开，位置项与速度项各一项：</p>
+
+<div class="eq" id="eq-3-2-10-06">
+  \[ \delta L=\sum_i\left[\frac{\partial L}{\partial\mathbf r_i}\cdot(\delta\boldsymbol\theta\times\mathbf r_i)+\mathbf p_i\cdot(\delta\boldsymbol\theta\times\dot{\mathbf r}_i)\right]. \]
+</div>
+
+<p>用矢量恒等式 \(\mathbf a\cdot(\mathbf b\times\mathbf c)=\mathbf b\cdot(\mathbf c\times\mathbf a)\)，把 \(\delta\boldsymbol\theta\) 提到每一项的最前面：</p>
+
+<div class="eq" id="eq-3-2-10-07">
+  \[ \delta L=\delta\boldsymbol\theta\cdot\sum_i\left[\mathbf r_i\times\frac{\partial L}{\partial\mathbf r_i}+\dot{\mathbf r}_i\times\mathbf p_i\right]. \]
+</div>
+
+<p>真实路径上 \(\partial L/\partial\mathbf r_i=\dot{\mathbf p}_i\)（E-L 的分量形式）。而 \(\mathbf r\times\dot{\mathbf p}+\dot{\mathbf r}\times\mathbf p\) 正好是 \(\frac{\mathrm d}{\mathrm dt}(\mathbf r\times\mathbf p)\)——叉乘也满足乘积法则，只是两项的先后不能随意换。于是整个方括号是一个全导数：</p>
+
+<div class="eq" id="eq-3-2-10-08">
+  \[ \delta L=\delta\boldsymbol\theta\cdot\frac{\mathrm d}{\mathrm dt}\sum_i(\mathbf r_i\times\mathbf p_i). \]
+</div>
+
+<p>若 \(L\) 在转动下不变，\(\delta L=0\) 对任意 \(\delta\boldsymbol\theta\) 成立，括号里的矢量只能是与时间无关的常矢量：</p>
+
+<div class="eq" id="eq-3-2-10-09">
+  \[ \mathbf J=\sum_i\mathbf r_i\times\mathbf p_i=\text{常矢量}. \]
+  <span class="no">(3.2.22)</span>
+</div>
+
+<p>这里得泼一盆冷水：推导用的是“\(L\) 转动不变”。有外场时这句话可能不成立，\(\mathbf J\) 也就不守恒。沿 \(z\) 方向的均匀磁场、不在原点上的固定力，都会替空间挑出一个特殊方向；一旦有方向被挑出来，绕别的轴转，\(L\) 就会变。</p>
+
+<figure class="lab" id="fig-rot">
+  <div class="lab-head"><span class="fig-no">图 2-13</span><h3>转轴乘位置，还是位置乘转轴</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="俯视图中质点的转动变分方向，切换叉乘顺序后箭头反向"></svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="叉乘顺序">
+      <button type="button" id="r-ok" aria-pressed="true">δθ × r</button>
+      <button type="button" id="r-rev" aria-pressed="false">r × δθ</button>
+    </div>
+    <div class="ctrl"><label for="s-phi">质点方位角 \(\varphi\) <output id="o-phi">30</output> °</label><input id="s-phi" type="range" min="0" max="360" step="1" value="30" data-dp="0"></div>
+    <div class="ctrl"><label for="s-dth">转角 \(\delta\theta\) <output id="o-dth">0.35</output> rad</label><input id="s-dth" type="range" min="-0.6" max="0.6" step="0.01" value="0.35" data-dp="2"></div>
+    <div class="readout" id="rot-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>俯视图。质点取在半径 \(1.0\ \mathrm{m}\) 处（画成 140 px），细线是位置矢量，金色圆弧是正转方向。拖 \(\delta\theta\)：青色箭头 \(\delta\mathbf r=\delta\boldsymbol\theta\times\mathbf r\) 沿切向伸出，长度与 \(\delta\theta\) 成正比；拖 \(\varphi\) 让它绕圈，箭头始终垂直于位置矢量。切到 \(r\times\delta\theta\)，同一支箭头立刻反向，读数里两个分量同时变号。转角取得偏大是为了看得见，公式只用一阶。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-10-04">中心力与面积速度</h2>
+
+<p>\(V=V(r)\) 时，拉格朗日量写成极坐标最省事：</p>
+
+<div class="eq" id="eq-3-2-10-10">
+  \[ L=\tfrac12m(\dot r^2+r^2\dot\varphi^2)-V(r),\qquad p_\varphi=mr^2\dot\varphi=\text{常量}=J_z. \]
+  <span class="no">(3.2.23)</span>
+</div>
+
+<p>\(\varphi\) 不出现，它是循环坐标，所以 \(p_\varphi\) 守恒。这个量有直接的几何意思：\(\frac12r^2\dot\varphi\) 是矢径在单位时间内扫过的面积，叫面积速度。于是 \(J_z=2m\times\)面积速度，角动量守恒就等于面积速度不变——这正是开普勒第二定律。</p>
+
+<p>核对一下比例：\(r\) 减半，\(r^2\) 变成四分之一，\(\dot\varphi\) 必须变成四倍，才能保住 \(mr^2\dot\varphi\)。花样滑冰收臂加速旋转是同一件事，只是那里是刚体，质量分布一起变，要用转动惯量替换 \(mr^2\)。</p>
+
+<h2 id="s-L2-10-05">角动量必须先说清楚对哪一点</h2>
+
+<p>\(\mathbf J=\sum\mathbf r_i\times\mathbf p_i\) 里的 \(\mathbf r_i\) 是从哪儿量的？必须先指定一个点 \(O\)，否则这个式子根本没法算。换一个原点 \(O'\)，设 \(O'\) 相对 \(O\) 的位置是 \(\mathbf a\)，则 \(\mathbf r_i'=\mathbf r_i-\mathbf a\)：</p>
+
+<div class="eq" id="eq-3-2-10-11">
+  \[ \mathbf J'=\sum_i(\mathbf r_i-\mathbf a)\times\mathbf p_i=\mathbf J-\mathbf a\times\mathbf P. \]
+</div>
+
+<p>多出来的那一项是 \(\mathbf a\times\mathbf P\)。只要总动量不为零，换原点就换角动量，差别还可能很大。只有在 \(\mathbf P=0\) 的参考系里（质心系、或者总动量为零的碰撞），角动量才与原点无关。所以“角动量守恒”这句话是不完整的，得说成“绕某一点的角动量守恒”。</p>
+
+<figure class="lab" id="fig-origin">
+  <div class="lab-head"><span class="fig-no">图 2-14</span><h3>同一个运动，换个原点角动量就没了</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="质点沿水平直线运动，两个原点下角动量不同"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-b">轨迹高度 \(b\) <output id="o-b">2.0</output> m</label><input id="s-b" type="range" min="0.5" max="3" step="0.1" value="2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-a">新原点高度 \(a\) <output id="o-a">0.0</output> m</label><input id="s-a" type="range" min="-1" max="4" step="0.1" value="0" data-dp="1"></div>
+    <div class="readout" id="org-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>质点沿水平线匀速前进，\(p_x=3.0\ \mathrm{kg\cdot m/s}\)，横坐标取 \(2.4\ \mathrm{m}\) 处。实心黑点是原点 \(O\)，空心金点是另一个原点 \(O'\)，两条细虚线是各自的力臂。拖 \(b\)：轨迹抬高，\(J_O=-bp_x\) 变大；拖 \(a\)：把 \(O'\) 提到和轨迹一样高，质点正好从 \(O'\) 头顶飞过，\(J'\) 读到 \(0\)。粒子没变、速度没变，只是换了记账的起点。</p></figcaption>
+</figure>
+
+<p>外场还会破坏转动对称，而且经常只破坏一部分。均匀重力场沿 \(-z\)：绕 \(x\) 轴转，重力方向跟着变，\(L\) 变，\(J_x\) 不守恒；绕 \(z\) 轴转，重力方向不动，\(L\) 不变，\(J_z\) 守恒。所以自由落体在水平面内仍然转得规矩，绕竖直轴的那一份角动量保得住。判断办法很朴素：看这个转动会不会改变外场的样子。</p>
+
+<h2 id="s-L2-10-06">三条诺特荷，一副骨架</h2>
+
+<p>把三条推导并排看，结构完全一样：一个连续变换让 \(L\) 或 \(S\) 不变，边界项（或者被化成的全导数）给出一个守恒量。差别只在变分作用在哪个变量上。</p>
+
+<table>
+  <tr><th>变换</th><th>变分</th><th>守恒量</th></tr>
+  <tr><td>时间平移</td><td>\(\Delta q=-\epsilon\dot q\)</td><td>\(H=p_a\dot q^a-L\)</td></tr>
+  <tr><td>空间平移</td><td>\(\delta\mathbf r_i=\epsilon\mathbf a\)</td><td>\(\mathbf P=\sum_i\mathbf p_i\)</td></tr>
+  <tr><td>转动</td><td>\(\delta\mathbf r_i=\delta\boldsymbol\theta\times\mathbf r_i\)</td><td>\(\mathbf J=\sum_i\mathbf r_i\times\mathbf p_i\)</td></tr>
+</table>
+
+<p>时间平移的边界项直接就是守恒量；空间平移的边界项也是；转动稍微绕一点，体积分化成全导数，再读出常数。三条都是 \(\delta S=0\) 的推论，不是三条独立的假设。L2-18 会用泊松括号把“守恒量”写成更一般的代数判据，不必每次做变分。</p>
+
+<h3>算例 3.10 · 中心力场中的角动量守恒</h3>
+
+<p>质量 \(m=0.50\ \mathrm{kg}\) 的粒子在中心势中运动。某时刻 \(r=2.0\ \mathrm{m}\)、\(\dot\varphi=3.0\ \mathrm{rad/s}\)。</p>
+
+<div class="eq" id="eq-3-2-10-12">
+  \[ J_z=mr^2\dot\varphi=0.50\times(2.0)^2\times3.0=6.0\ \mathrm{kg\cdot m^2/s}. \]
+</div>
+
+<p>若后来 \(r\) 收缩到 \(1.0\ \mathrm{m}\)，角动量守恒，\(mr'^2\dot\varphi'=J_z\)：</p>
+
+<div class="eq" id="eq-3-2-10-13">
+  \[ \dot\varphi'=\frac{J_z}{mr'^2}=\frac{6.0}{0.50\times1.0^2}=12.0\ \mathrm{rad/s}. \]
+</div>
+
+<p>核对：\(r\) 减半，\(r^2\) 减为四分之一，\(\dot\varphi\) 必须变四倍，\(3.0\to12.0\)，对得上。端点：\(r\to0\) 时 \(\dot\varphi\to\infty\)（只要角动量不为零），说明粒子落不到原点；中心力问题里那道离心势垒 \(J_z^2/(2mr^2)\) 会把它挡在外面。</p>
+
+<p>再核一次能量，这里容易想当然。转动动能 \(T_\varphi=\frac12mr^2\dot\varphi^2=J_z^2/(2mr^2)\)：\(r=2.0\ \mathrm{m}\) 时是 \(36/(2\times0.5\times4)=9.0\ \mathrm{J}\)；\(r=1.0\ \mathrm{m}\) 时是 \(36/1=36\ \mathrm{J}\)。收缩过程中转动动能涨了四倍，必须有外力做功。角动量守恒只保证 \(J_z\) 不变，完全不保证能量不变——没有外力，\(r\) 不会自己缩。</p>
+
+<p><b>量纲与条件。</b>\(mr^2\dot\varphi\) 是 \(\mathrm{kg\cdot m^2/s}\)，与角动量同量纲；\(J_z^2/(2mr^2)\) 是 \(\mathrm{J}\)。适用条件是 \(V=V(r)\) 且没有其他外力矩。磁场里带电粒子的力矩不为零，\(J_z\) 就不守恒，别把中心力的结论直接搬过去。</p>
+
+<div class="wrong">
+  <span class="tag">把循环坐标的动量当成总动量</span>
+  <p>看到 \(p_\varphi\) 守恒，就说“总动量守恒”。\(p_\varphi=mr^2\dot\varphi\) 是一个角动量分量，单位是 \(\mathrm{kg\cdot m^2/s}\)；总动量 \(\mathbf P=\sum m\dot{\mathbf r}\) 是矢量，单位是 \(\mathrm{kg\cdot m/s}\)。两者连量纲都不一样。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">叉乘顺序写反</span>
+  <p>写成 \(\delta\mathbf r=\mathbf r\times\delta\boldsymbol\theta\)。顺序一反，等于反向转动，\(\delta\mathbf r\)、\(\delta L\) 全部变号，最后推出来的守恒量也跟着变号。用右手定则在一个具体点上核一遍，比背公式可靠。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">有外场还谈“总角动量守恒”</span>
+  <p>均匀重力场里说“总角动量守恒”。重力选了竖直方向，绕水平轴转，重力方向会变，\(L\) 不变这句话不成立。能保住的只有绕竖直轴的那一个分量。说守恒之前，先问一句：这个转动会不会改变外场。</p>
+</div>
+
+<h2 id="s-L2-10-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>中心势 \(V(r)\) 中，写出 \(L\) 与 \(p_\varphi\)，并指出哪个坐标是循环坐标。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(L=\frac12m(\dot r^2+r^2\dot\varphi^2)-V(r)\)；\(p_\varphi=mr^2\dot\varphi\)；\(\varphi\) 不出现，是循环坐标。</p>
+    <p>核对：\(\partial L/\partial\varphi=0\)，E-L 给 \(\mathrm d p_\varphi/\mathrm dt=0\)。物理上就是角动量守恒。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>两个质点通过中心势 \(V(|\mathbf r_1-\mathbf r_2|)\) 相互作用，没有外场。证明总动量守恒，并说明质心为什么匀速。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(L=\frac12m_1\dot{\mathbf r}_1^2+\frac12m_2\dot{\mathbf r}_2^2-V(|\mathbf r_1-\mathbf r_2|)\)。把两粒子整体平移 \(\epsilon\mathbf a\)：\(\mathbf r_1-\mathbf r_2\) 不变，速度不变，\(L\) 不变。</p>
+    <p>由诺特定理，\(\mathbf P=m_1\dot{\mathbf r}_1+m_2\dot{\mathbf r}_2\) 守恒。质心 \(\mathbf R=(m_1\mathbf r_1+m_2\mathbf r_2)/(m_1+m_2)\) 的速度 \(\dot{\mathbf R}=\mathbf P/(m_1+m_2)\) 是常矢量，所以质心匀速直线运动。</p>
+    <p>要点：内力成对出现、和为零，与“整体平移不变”是同一件事的两种说法。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例·极端</span><span>均匀重力场（沿 \(-z\)）中，总角动量对原点守恒吗？对哪个轴的分量可能守恒？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>重力场选定了 \(z\) 方向。绕 \(x\) 或 \(y\) 轴转动时，重力方向跟着变，\(L\) 不再不变，\(\mathbf J\) 不守恒。</p>
+    <p>绕 \(z\) 轴转动时，重力方向不动，\(L\) 不变，\(J_z\) 守恒。物理上，重力对 \(z\) 轴的力矩为零：重力平行于 \(z\)，力臂的 \(z\) 分量产生不了绕 \(z\) 的力矩。</p>
+    <p>结论：外场只破坏一部分转动对称；守恒的是“绕外场方向的那一份角动量”。</p>
+  </div></details>
+</div>
+
+<p>前三章都在“无约束、或约束能写成位置等式”的范围里打转。要是约束力必须求出来，或者约束根本积不成位置等式——轮子只能滚不能滑、冰刀只能沿刀刃方向走——拉格朗日方法还怎么用？下一章处理这两件事。</p>
+
+<nav class="lesson-nav"><a href="L2-09.html"><span class="dir">上一课 · L2-09</span><span class="to">← 诺特定理（一）：时间平移与能量</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 3 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ var t = L.tokens(); t.redSoft = getComputedStyle(document.documentElement).getPropertyValue('--red-soft').trim(); return t; };
+  var D2R = Math.PI/180;
+
+  /* ---------- 图 2-12 总动量 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-mom svg');
+    var gBase = el('g', {}, svg), gDyn = el('g', {}, svg);
+    var m = 1, w = 2;
+    function XT(x){ return 90 + (x+1)*(560/7); }
+    function X2(t){ return 90 + t*(560/4); }
+    function Y2(P){ return 350 - P*(150/4.8); }
+
+    el('line', {x1:80, y1:90, x2:658, y2:90, class:'axis'}, gBase);
+    for(var i=0;i<=6;i++){
+      el('line', {x1:XT(i), y1:84, x2:XT(i), y2:96, class:'axis'}, gBase);
+      el('text', {x:XT(i), y:112, 'text-anchor':'middle', 'font-size':'10', fill:tk().muted, text:''+i}, gBase);
+    }
+    el('text', {x:664, y:112, 'font-size':'10.5', fill:tk().muted, text:'x (m)'}, gBase);
+    el('text', {x:90, y:64, 'font-size':'10.5', fill:tk().muted, text:'滑块与质心'}, gBase);
+
+    el('line', {x1:80, y1:350, x2:658, y2:350, class:'axis'}, gBase);
+    el('line', {x1:90, y1:196, x2:90, y2:362, class:'axis'}, gBase);
+    for(var j=0;j<=4;j++){
+      var P=j*1;
+      el('line', {x1:90, y1:Y2(P), x2:650, y2:Y2(P), class:'grid'}, gBase);
+      el('text', {x:82, y:Y2(P)+4, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:''+P}, gBase);
+    }
+    for(var q=0;q<=4;q++){
+      el('text', {x:X2(q), y:366, 'text-anchor':'middle', 'font-size':'10', fill:tk().muted, text:''+q}, gBase);
+    }
+    el('text', {x:660, y:344, 'font-size':'10.5', fill:tk().muted, text:'t (s)'}, gBase);
+    el('text', {x:82, y:188, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'P'}, gBase);
+
+    function draw(){
+      var F = parseFloat(document.getElementById('s-f').value);
+      var t = parseFloat(document.getElementById('s-t').value);
+      var R = 0.2*t + 0.25*F*t*t;
+      var r = 1 + 0.4*Math.cos(w*t);
+      var x1 = R + 0.5*r, x2 = R - 0.5*r;
+      var P = 0.4 + F*t;
+      L.clear(gDyn);
+
+      var d='', i, n=12, a=XT(x1), b=XT(x2);
+      d += 'M ' + a.toFixed(1) + ' 90';
+      for(i=1;i<n;i++){
+        var xx = a + (b-a)*i/n;
+        d += ' L ' + xx.toFixed(1) + ' ' + (90 + (i%2 ? -8 : 8));
+      }
+      d += ' L ' + b.toFixed(1) + ' 90';
+      el('path', {d:d, fill:'none', stroke:tk().muted, 'stroke-width':'1.2'}, gDyn);
+
+      el('line', {x1:XT(R), y1:56, x2:XT(R), y2:90, stroke:tk().warm, 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gDyn);
+      el('circle', {cx:XT(R), cy:50, r:5.5, fill:tk().page, stroke:tk().warm, 'stroke-width':'2'}, gDyn);
+      el('text', {x:XT(R)+8, y:46, 'font-size':'10', fill:tk().warm, text:'质心'}, gDyn);
+
+      el('circle', {cx:XT(x1), cy:90, r:7, fill:tk().accent}, gDyn);
+      el('circle', {cx:XT(x2), cy:90, r:7, fill:tk().accent}, gDyn);
+      if(F > 0.05){
+        var fx = XT(x1);
+        el('line', {x1:fx-42, y1:90, x2:fx-12, y2:90, stroke:tk().red, 'stroke-width':'2.2'}, gDyn);
+        el('polygon', {points:(fx-12)+',90 '+(fx-26)+',85 '+(fx-26)+',95', fill:tk().red}, gDyn);
+        el('text', {x:fx-46, y:84, 'text-anchor':'end', 'font-size':'10.5', fill:tk().red, text:'F', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+      }
+
+      var cd='', k, tt;
+      for(k=0;k<=120;k++){
+        tt = 4*k/120;
+        cd += (k?'L':'M') + X2(tt).toFixed(1) + ' ' + Y2(0.4+F*tt).toFixed(1) + ' ';
+      }
+      el('path', {d:cd, fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+      el('line', {x1:X2(t), y1:200, x2:X2(t), y2:348, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gDyn);
+      el('circle', {cx:X2(t), cy:Y2(P), r:5.5, fill:tk().accent}, gDyn);
+      el('text', {x:X2(t)+8, y:Y2(P)-8, 'font-size':'10.5', fill:tk().accent, text:'P(t)', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+
+      var rd = document.getElementById('mom-read');
+      var s = 't = ' + num(t,2) + ' s　F = ' + num(F,1) + ' N'
+        + '　P = ' + num(P,2) + ' kg·m/s　v质心 = ' + num(P/2,2) + ' m/s'
+        + '　x₁ = ' + num(x1,2) + ' m　x₂ = ' + num(x2,2) + ' m';
+      if(F < 0.05){ s += '　<span>P 恒定</span>'; }
+      rd.innerHTML = s;
+    }
+    L.bind('s-f', draw);
+    L.bind('s-t', draw);
+  })();
+
+  /* ---------- 图 2-13 转动变分 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-rot svg');
+    var gBase = el('g', {}, svg), gDyn = el('g', {}, svg);
+    var CX=330, CY=190, R=140, order=1;
+
+    el('circle', {cx:CX, cy:CY, r:R, fill:'none', class:'ghost'}, gBase);
+    el('line', {x1:CX-190, y1:CY, x2:CX+190, y2:CY, class:'grid'}, gBase);
+    el('line', {x1:CX, y1:CY-166, x2:CX, y2:CY+164, class:'grid'}, gBase);
+    el('circle', {cx:CX, cy:CY, r:4, fill:tk().ink}, gBase);
+    el('text', {x:CX+8, y:CY+16, 'font-size':'10.5', fill:tk().muted, text:'O'}, gBase);
+    el('text', {x:CX+R+8, y:CY-8, 'font-size':'10', fill:tk().muted, text:'r = 1.0 m'}, gBase);
+
+    function draw(){
+      var phi = parseFloat(document.getElementById('s-phi').value)*D2R;
+      var dth = parseFloat(document.getElementById('s-dth').value);
+      L.clear(gDyn);
+
+      var px = CX + R*Math.cos(phi), py = CY - R*Math.sin(phi);
+      el('line', {x1:CX, y1:CY, x2:px, y2:py, stroke:tk().ink, 'stroke-width':'1.6'}, gDyn);
+      el('circle', {cx:px, cy:py, r:6.5, fill:tk().accent}, gDyn);
+
+      var dx = order*dth*R*(-Math.sin(phi));
+      var dy = order*dth*R*(-Math.cos(phi));
+      var len = Math.sqrt(dx*dx+dy*dy);
+      if(len > 3){
+        var ex = px+dx, ey = py+dy;
+        var ux = dx/len, uy = dy/len;
+        el('line', {x1:px, y1:py, x2:ex, y2:ey, stroke:tk().accent, 'stroke-width':'2.4'}, gDyn);
+        el('polygon', {points:ex+','+ey+' '+(ex-ux*12-uy*5)+','+(ey-uy*12+ux*5)+' '+(ex-ux*12+uy*5)+','+(ey-uy*12-ux*5), fill:tk().accent}, gDyn);
+        el('text', {x:ex+ux*10-uy*8, y:ey+uy*10+ux*8, 'font-size':'11', fill:tk().accent, text:'δr', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+      }
+
+      var arc = 'M ' + (CX+R*Math.cos(phi-0.45)) + ' ' + (CY-R*Math.sin(phi-0.45))
+              + ' A ' + R + ' ' + R + ' 0 0 0 ' + (CX+R*Math.cos(phi+0.45)) + ' ' + (CY-R*Math.sin(phi+0.45));
+      el('path', {d:arc, fill:'none', stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gDyn);
+
+      var rd = document.getElementById('rot-read');
+      var s = 'φ = ' + num(phi/D2R,0) + '°　δθ = ' + num(dth,2) + ' rad'
+        + '　|δr| = ' + num(Math.abs(dth)*1.0,3) + ' m'
+        + '　δr = (' + num(dx/R,3) + ', ' + num(-dy/R,3) + ') m';
+      s += order>0 ? '　顺序 δθ×r（正确）' : '　<span class="bad">顺序 r×δθ（全部反号）</span>';
+      rd.className = order>0 ? 'readout' : 'readout bad';
+      rd.innerHTML = s;
+    }
+    document.getElementById('r-ok').addEventListener('click', function(){
+      order = 1;
+      this.setAttribute('aria-pressed','true');
+      document.getElementById('r-rev').setAttribute('aria-pressed','false');
+      draw();
+    });
+    document.getElementById('r-rev').addEventListener('click', function(){
+      order = -1;
+      this.setAttribute('aria-pressed','true');
+      document.getElementById('r-ok').setAttribute('aria-pressed','false');
+      draw();
+    });
+    L.bind('s-phi', draw);
+    L.bind('s-dth', draw);
+  })();
+
+  /* ---------- 图 2-14 原点的选择 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-origin svg');
+    var gBase = el('g', {}, svg), gDyn = el('g', {}, svg);
+    var px = 3.0, XC = 2.4;
+    function XS(x){ return 290 + 52*x; }
+    function YS(y){ return 250 - 50*y; }
+
+    el('line', {x1:240, y1:YS(0), x2:610, y2:YS(0), class:'axis'}, gBase);
+    el('line', {x1:XS(0), y1:36, x2:XS(0), y2:330, class:'axis'}, gBase);
+    el('text', {x:614, y:YS(0)+4, 'font-size':'11', fill:tk().muted, text:'x'}, gBase);
+    el('text', {x:XS(0)-10, y:30, 'text-anchor':'end', 'font-size':'11', fill:tk().muted, text:'y'}, gBase);
+    for(var i=0;i<=5;i++){
+      el('line', {x1:XS(i), y1:YS(0)-4, x2:XS(i), y2:YS(0)+4, class:'axis'}, gBase);
+      el('text', {x:XS(i), y:YS(0)+16, 'text-anchor':'middle', 'font-size':'10', fill:tk().muted, text:''+i}, gBase);
+    }
+
+    function draw(){
+      var b = parseFloat(document.getElementById('s-b').value);
+      var a = parseFloat(document.getElementById('s-a').value);
+      L.clear(gDyn);
+
+      el('line', {x1:XS(0), y1:YS(b), x2:XS(5), y2:YS(b), stroke:tk().ink, 'stroke-width':'1.2', 'stroke-dasharray':'6 5'}, gDyn);
+      el('text', {x:XS(5)+6, y:YS(b)+4, 'font-size':'10.5', fill:tk().ink, text:'轨迹'}, gDyn);
+      el('text', {x:XS(0)-8, y:YS(b)-6, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'b'}, gDyn);
+
+      el('line', {x1:XS(0), y1:YS(0), x2:XS(XC), y2:YS(b), stroke:tk().accent, 'stroke-width':'1.8'}, gDyn);
+      el('line', {x1:XS(0), y1:YS(a), x2:XS(XC), y2:YS(b), stroke:tk().warm, 'stroke-width':'1.6', 'stroke-dasharray':'5 4'}, gDyn);
+
+      el('line', {x1:XS(0), y1:YS(0), x2:XS(0), y2:YS(b), stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'2 3'}, gDyn);
+      el('line', {x1:XS(0)+6, y1:YS(a), x2:XS(0)+6, y2:YS(b), stroke:tk().warm, 'stroke-width':'1', 'stroke-dasharray':'2 3'}, gDyn);
+
+      el('circle', {cx:XS(0), cy:YS(0), r:5.5, fill:tk().ink}, gDyn);
+      el('text', {x:XS(0)+10, y:YS(0)+16, 'font-size':'10.5', fill:tk().ink, text:'O'}, gDyn);
+      el('circle', {cx:XS(0), cy:YS(a), r:5.5, fill:tk().page, stroke:tk().warm, 'stroke-width':'2'}, gDyn);
+      el('text', {x:XS(0)+10, y:YS(a)-8, 'font-size':'10.5', fill:tk().warm, text:"O′"}, gDyn);
+      el('text', {x:XS(0)-8, y:YS(a)+4, 'text-anchor':'end', 'font-size':'10.5', fill:tk().warm, text:'a'}, gDyn);
+
+      el('circle', {cx:XS(XC), cy:YS(b), r:7, fill:tk().accent}, gDyn);
+      el('text', {x:XS(XC)+10, y:YS(b)+20, 'font-size':'10.5', fill:tk().accent, text:'p = 3.0 kg·m/s', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+
+      var JO = -b*px, JO2 = -(b-a)*px;
+      var rd = document.getElementById('org-read');
+      var s = 'b = ' + num(b,1) + ' m　a = ' + num(a,1) + ' m'
+        + '　J(O) = ' + num(JO,1) + ' kg·m²/s'
+        + '　J(O′) = ' + num(JO2,1) + ' kg·m²/s'
+        + '　差 = ' + num(a*px,1);
+      if(Math.abs(JO2) < 0.05){ s += '　<span class="bad">过 O′ 头顶，J′ = 0</span>'; }
+      rd.innerHTML = s;
+    }
+    L.bind('s-b', draw);
+    L.bind('s-a', draw);
+  })();
+})();
+</script>
+</body>
+</html>

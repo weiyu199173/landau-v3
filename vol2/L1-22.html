@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-22 积分号下求导与含参积分 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-19.html">19</a><a href="L1-20.html">20</a><a href="L1-21.html">21</a>
+    <a href="L1-22.html">22</a><a href="L1-23.html">23</a><a href="L1-24.html">24</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 3 章 · L1-22</span></div>
+  <h1>积分号下求导与含参积分</h1>
+  <p class="standfirst">有一类函数没有初等表达式，只有一个积分定义：\(F(t)=\int_a^b f(x,t)\,\mathrm dx\)。要研究它，得从积分内部下手——先问它连不连续，再问能不能把求导搬进去，最后问端点也动时多出来的是什么。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-16 反常积分、L1-17 偏导数、L1-18 链式法则</span>
+    <span>这一节解决：含参积分连续 · 交换求导 · 边界项 · 反例</span>
+  </div>
+</header>
+
+<p class="lede">积一次分，把 \(t\) 消掉，得到的是一个数；让 \(t\) 走动，得到的就是一条曲线。这条曲线能不能画、能不能求斜率，全看 \(f\) 在矩形上有多“听话”。这一节只做一件事：把“听话”翻译成可以检验的条件。</p>
+
+<h2 id="s-L1-22-01">参数是积分时不许动的那个字母</h2>
+
+<p>固定 \(t\)，对 \(x\) 从 \(a\) 积到 \(b\)，得到一个数。让 \(t\) 在 \([c,d]\) 上跑，每个 \(t\) 对应一个数，于是积分定义了一个函数</p>
+
+<div class="eq" id="eq-2-3-22-01">
+  \[ F(t)=\int_a^b f(x,t)\,\mathrm dx,\qquad t\in[c,d]. \]
+</div>
+
+<p>积分时 \(t\) 是常数，这一点不写清就会犯低级错：把 \(t\) 也当成积分变量，或者把 \(\dfrac{\partial f}{\partial t}\) 写成全导数。</p>
+
+<p>先看连续性。设 \(f\) 在闭矩形 \(R=[a,b]\times[c,d]\) 上连续。闭矩形有界闭，连续函数在上面一致连续（L1-02 的定理推广到多元，证明靠有限覆盖）。于是对任意 \(\varepsilon&gt;0\)，存在 \(\delta&gt;0\)，只要 \(|t-t_0|&lt;\delta\)，就有</p>
+
+<div class="eq" id="eq-2-3-22-02">
+  \[ |f(x,t)-f(x,t_0)|&lt;\frac{\varepsilon}{b-a}\quad\text{对所有 }x\in[a,b]\text{ 同时成立}. \]
+</div>
+
+<p>“同时”两个字是全部的重量。\(\delta\) 与 \(x\) 无关，误差就能一致地压到 \(\varepsilon/(b-a)\)，再积分：</p>
+
+<div class="eq" id="eq-2-3-22-03">
+  \[ |F(t)-F(t_0)|\le\int_a^b|f(x,t)-f(x,t_0)|\,\mathrm dx&lt;\frac{\varepsilon}{b-a}(b-a)=\varepsilon. \]
+</div>
+
+<p>如果只有逐点连续，\(\delta\) 会随 \(x\) 变，每个点各让一步，合起来就没有公共的步长，积分后的误差控制不住。一致连续在这里不是技术细节，它是论证能成立的原因。</p>
+
+<p>这条结论的实用形式是：极限与积分可以交换，\(\lim_{t\to t_0}F(t)=\int_a^b\lim_{t\to t_0}f(x,t)\,\mathrm dx\)。以后遇到含参积分求极限，先想这一条，别硬算。</p>
+
+<h2 id="s-L1-22-02">把求导搬进积分号</h2>
+
+<p>再设 \(f_t\) 也在 \(R\) 上连续。先算差商，把差商写进积分，再对每个固定的 \(x\) 用一元中值定理（L1-06）：</p>
+
+<div class="eq" id="eq-2-3-22-04">
+  \[ \frac{F(t+h)-F(t)}{h}=\int_a^b\frac{f(x,t+h)-f(x,t)}{h}\,\mathrm dx=\int_a^b f_t(x,t+\theta_x h)\,\mathrm dx. \]
+</div>
+
+<p>这里的 \(\theta_x\in(0,1)\) 可能依赖 \(x\)。不能把它当成同一个数提到积分外——这是整条论证最容易翻车的一步，也是很多“证明”偷偷作弊的地方。</p>
+
+<p>与目标 \(\int_a^b f_t(x,t)\mathrm dx\) 相减，误差是</p>
+
+<div class="eq" id="eq-2-3-22-05">
+  \[ \left|\frac{F(t+h)-F(t)}{h}-\int_a^b f_t(x,t)\,\mathrm dx\right|\le\int_a^b\left|f_t(x,t+\theta_xh)-f_t(x,t)\right|\mathrm dx. \]
+</div>
+
+<p>\(f_t\) 在 \(R\) 上一致连续，所以不管 \(\theta_x\) 怎么随 \(x\) 变，右边都被一致压小，\(h\to0\) 时趋于 0。于是</p>
+
+<div class="eq" id="eq-2-3-22-06">
+  \[ F'(t)=\int_a^b f_t(x,t)\,\mathrm dx=\int_a^b\frac{\partial f}{\partial t}(x,t)\,\mathrm dx. \]
+</div>
+
+<p>两个条件各管一件事：中值定理把差商换成 \(f_t\) 的积分，一致连续保证换完之后误差还能统一压小。少一条，交换就可能不成立。</p>
+
+<figure class="lab" id="fig-param">
+  <div class="lab-head"><span class="fig-no">图 3-16</span><h3>参数一动，面积跟着动</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="含参积分的被积函数与积分值"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-par">参数 \(t\) <output id="o-par">1.00</output></label><input id="s-par" type="range" min="0" max="3" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="param-read">t = 1.00　∫₀^8 截断值 0.5002　1/(1+t²) = 0.5000</div>
+  </div>
+  <figcaption class="lab-foot"><p>左图是被积函数 \(e^{-x}\cos(tx)\)，青为正、朱红为负，阴影是到 \(x=8\) 的截断积分；右图是 \(F(t)=\int_0^\infty e^{-x}\cos(tx)\mathrm dx=1/(1+t^2)\)，红点对应同一 \(t\)。\(t=0\) 时不振荡，整块面积 1；\(t\) 一大，正负交替变快，相消得只剩 \(1/(1+t^2)\)，\(t=3\) 时 0.1。截断值与公式值只差 \(10^{-4}\) 量级，那正是被切掉的尾巴：\(e^{-8}=3.4\times10^{-4}\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-22-03">端点也动：多出来的一块</h2>
+
+<p>上下限依赖 \(t\) 时，\(F(t)=\int_{a(t)}^{b(t)}f(x,t)\,\mathrm dx\)。面积的变化来自三处：曲线本身升降、右端点右扫出一条、左端点左扫出一条。把 \(F\) 看成 \(G\bigl(b(t),a(t),t\bigr)\) 用链式法则（L1-18）：</p>
+
+<div class="eq" id="eq-2-3-22-07">
+  \[ F'(t)=\int_{a(t)}^{b(t)}f_t(x,t)\,\mathrm dx+f\bigl(b(t),t\bigr)b'(t)-f\bigl(a(t),t\bigr)a'(t). \]
+</div>
+
+<p>第三项是负号，因为左端往右移时面积在减少。漏掉这一项，或者只写第一项，是这一课最常见的错。</p>
+
+<figure class="lab" id="fig-bound">
+  <div class="lab-head"><span class="fig-no">图 3-17</span><h3>ΔF 拆成两块：一条带，一根竖条</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="上下限移动时面积的增量分解"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-bd">参数 \(t\) <output id="o-bd">1.00</output></label><input id="s-bd" type="range" min="0.4" max="1.25" step="0.01" value="1" data-dp="2"></div>
+    <div class="readout" id="bd-read">t = 1.00　ΔF = 1.089　带 0.300　右条 0.789</div>
+  </div>
+  <figcaption class="lab-foot"><p>\(F(t)=\int_0^t(x^2+t)\,\mathrm dx\)，青色实线是 \(t\) 时刻的被积函数，朱红虚线是 \(t+\Delta t\) 时刻的（\(\Delta t=0.3\)）。面积增量分两块：两曲线之间的青色带，高 \(\Delta t\)，长 \(t\)，面积 \(t\,\Delta t\)；右端新扫出的朱红竖条，面积约 \(f(t,t)\Delta t=(t^2+t)\Delta t\)。两块相加正是 \(\Delta F\)：\(t=1\) 时 \(0.300+0.789=1.089\)。左端固定在 0，所以第三项为零——\(a(t)\) 也动时，左边会多出一块要减掉的。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-22-04">条件不是装饰：一个反例</h2>
+
+<p>看 \(F(t)=\int_0^\infty\frac{\sin(tx)}{x}\,\mathrm dx\)。\(t&gt;0\) 时它收敛，且恒等于 \(\pi/2\)（狄利克雷积分，L1-16 提过同类的条件收敛）；\(t=0\) 时被积函数恒为 0，\(F(0)=0\)。所以这条曲线在 \(t=0\) 处是断的：右边一路平在 1.5708，左脚却踩在 0 上。</p>
+
+<p>若不管条件，直接在积分号下求导：\(F'(t)=\int_0^\infty\cos(tx)\,\mathrm dx\)。这个积分对任何 \(t\) 都不收敛——被积函数不趋于零，振荡也不衰减。而真实的导数是 \(F'(t)=0\)（\(t&gt;0\) 时是常数）。公式给出的东西根本不存在。</p>
+
+<p>错在哪里：区间无穷，\(f_t=\cos(tx)\) 找不到可积的控制函数。\(|\cos(tx)|\le1\) 成立，可常数 1 在 \([0,\infty)\) 上不可积。一致连续的论证失效，交换也就没有依据。</p>
+
+<figure class="lab" id="fig-dir">
+  <div class="lab-head"><span class="fig-no">图 3-18</span><h3>每个 t 都平滑，t = 0 处却断了</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="狄利克雷积分的振荡与被积函数跳变"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-dr">参数 \(t\) <output id="o-dr">1.00</output></label><input id="s-dr" type="range" min="0" max="3" step="0.02" value="1" data-dp="2"></div>
+    <div class="readout" id="dr-read">t = 1.00　截到 40 的积分 1.5870　极限 π/2 = 1.5708</div>
+  </div>
+  <figcaption class="lab-foot"><p>左图是 \(\sin(tx)/x\)，右图是它的积分值随 \(t\) 的变化。\(t&gt;0\) 时右图是一条平线 \(\pi/2\)，红点永远落在上面；把 \(t\) 拖到 0，被积函数整条压平到 0，积分掉到 0——红点离开平线，曲线断开。截断在 \(x=40\) 的积分与 \(\pi/2\) 的差是 \(O(1/(40t))\)：\(t=1\) 时 1.5870（偏大 0.016），\(t=3\) 时 1.5640（偏小 0.007）。它不是单调逼近，而是绕着极限振荡；\(t\) 越大，摆幅越小。正是这条断点让“积分号下求导”在这里失效。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-22-05">算例 2.22　用求导算一个积分</h2>
+
+<p>求 \(I=\int_0^\infty xe^{-x}\sin x\,\mathrm dx\)。直接分部要算两次，用含参积分只要一次。</p>
+
+<p>造一个已知的含参积分：\(F(t)=\int_0^\infty e^{-x}\cos(tx)\,\mathrm dx\)。两次分部（L1-14）给出 \(F(t)=\dfrac{1}{1+t^2}\)。对 \(t\) 求导，左边把导数搬进积分号：</p>
+
+<div class="eq" id="eq-2-3-22-08">
+  \[ F'(t)=-\int_0^\infty xe^{-x}\sin(tx)\,\mathrm dx,\qquad F'(t)=-\frac{2t}{(1+t^2)^2}. \]
+</div>
+
+<p>取 \(t=1\)：\(I=-F'(1)=\dfrac{2}{4}=0.5\)。</p>
+
+<p>代数字核对：\(F'(1)=-2/4=-0.5\)，取负得 0.5。直接验算 \(\int_0^\infty xe^{-x}\sin x\,\mathrm dx=\Bigl[-\frac{e^{-x}(x\sin x+x\cos x+\cos x)}{2}\Bigr]_0^\infty\)：\(x\to\infty\) 时指数压过多项式，上端为 0；\(x=0\) 处为 \(-1/2\)，相减得 \(1/2\)。</p>
+
+<p>合法性由控制函数保证：\(|{-x}e^{-x}\sin(tx)|\le xe^{-x}\)，而 \(\int_0^\infty xe^{-x}\mathrm dx=1&lt;\infty\)。有这样一个与 \(t\) 无关、可积的上界，交换才站得住。上一步的反例缺的正是它。</p>
+
+<p>量纲：\(x\) 无量纲时 \(I\) 无量纲；若 \(x\) 以 s 计，指数要求 \(t\) 的单位是 \(\mathrm{s^{-1}}\)，此时 \(F\) 单位 s、\(I\) 也单位 s。适用条件：\(t\) 的区间有界（这里取 \(t\in[0,2]\)）、控制函数可积。</p>
+
+<div class="wrong">
+  <span class="tag">不查条件就交换</span>
+  <p>对 \(\int_0^\infty\frac{\sin(tx)}{x}\mathrm dx\) 直接写 \(F'(t)=\int_0^\infty\cos(tx)\mathrm dx\)。</p>
+  <p>右边对任何 \(t\) 都不收敛，而真实的 \(F'(t)=0\)。交换不是恒等式，是有条件的定理。无穷区间先找控制函数：\(|f_t|\le g\) 且 \(\int g&lt;\infty\)；找不到就别换。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把偏导写成全导数</span>
+  <p>写 \(\dfrac{\mathrm d}{\mathrm dt}f(x,t)\)，或者把 \(\dfrac{\partial}{\partial t}\) 与 \(\dfrac{\mathrm d}{\mathrm dx}\) 混着用。</p>
+  <p>积分时 \(x\) 与 \(t\) 是独立变量，只能对 \(t\) 求偏导。写成全导数，等于默认 \(x\) 也随 \(t\) 变，多出一项 \(f_x x'(t)\)，这个项根本不存在。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">端点动时漏边界项</span>
+  <p>\(F(t)=\int_0^t f(x,t)\mathrm dx\)，只写 \(F'(t)=\int_0^t f_t(x,t)\mathrm dx\)。</p>
+  <p>还差 \(f(t,t)\cdot1\)。图 3-17 里那块朱红竖条就是它，\(t=1\) 时值 0.789，比带还要大。左端也动时再加 \(-f(a,t)a'(t)\)，符号别丢。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把中值定理的 θ 提到积分外</span>
+  <p>写 \(\int_a^b f_t(x,t+\theta h)\mathrm dx=f_t(\xi,t+\theta h)(b-a)\)，把 \(\theta\) 当成与 \(x\) 无关。</p>
+  <p>对每个 \(x\) 用中值定理，得到的 \(\theta_x\) 可以随 \(x\) 变。正确做法是留在积分号内，用 \(f_t\) 的一致连续性统一压小误差。这一步做错，证明就只剩形式。</p>
+</div>
+
+<h2 id="s-L1-22-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>设 \(F(t)=\int_0^1e^{tx}\mathrm dx\)，用两种方法求 \(F'(0)\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>直接积：\(F(t)=\dfrac{e^t-1}{t}\)（\(t\ne0\)），\(F(0)=1\)。</p>
+    <p>积分号下求导：\(F'(t)=\int_0^1xe^{tx}\mathrm dx\)，\(t=0\) 时为 \(\int_0^1x\,\mathrm dx=\frac12\)。</p>
+    <p>核对：\(e^t-1=t+\frac{t^2}{2}+\frac{t^3}{6}+\cdots\)，除以 \(t\) 得 \(1+\frac t2+\frac{t^2}{6}+\cdots\)，一次项系数 \(\frac12\)，一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>设 \(F(t)=\int_0^t e^{-x^2}\mathrm dx\)，求 \(F'(t)\)；若把被积函数换成 \(e^{-t^2}\)，即 \(F(t)=\int_0^t e^{-t^2}\mathrm dx\)，结果还一样吗？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>第一式：只有上限依赖 \(t\)，被积函数不含 \(t\)，由基本定理 \(F'(t)=e^{-t^2}\)。</p>
+    <p>第二式：对 \(x\) 而言被积函数是常数，\(F(t)=te^{-t^2}\)，求导得 \(e^{-t^2}-2t^2e^{-t^2}=(1-2t^2)e^{-t^2}\)。</p>
+    <p>完全不同。差别在于 \(t\) 出现在上限里还是被积函数里：前者只用基本定理，后者要走莱布尼茨公式的三项。做题先看清 \(t\) 站在哪。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>对 \(F(t)=\int_0^\infty\frac{\sin(tx)}{x}\mathrm dx\)，能否用积分号下求导？正确做法是什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>不能。形式求导给 \(\int_0^\infty\cos(tx)\mathrm dx\)，它对任何 \(t\) 都不收敛，被积函数连趋于 0 都做不到。</p>
+    <p>真实情况：\(t&gt;0\) 时 \(F(t)=\pi/2\)，故 \(F'(t)=0\)；\(t=0\) 时 \(F(0)=0\)，函数在 0 处不连续。</p>
+    <p>原因：区间无穷，\(|\cos(tx)|\le1\) 而常数 1 在 \([0,\infty)\) 上不可积，没有可积的控制函数，交换失效。正确做法是先由狄利克雷积分写出 \(F(t)\) 的表达式，再在 \(t&gt;0\) 内直接求导，\(t=0\) 单独讨论。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-21.html"><span class="dir">上一课 · L1-21</span><span class="to">← 曲面积分、通量与散度</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 3-16 含参积分 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-param svg');
+    var g = el('g', {}, svg);
+    var L0=58, R=330, T=28, B=252, Y0=(T+B)/2;
+    function X(x){ return L0 + x/8*(R-L0); }
+    function Y(y){ return B - (y+1.05)/2.1*(B-T); }
+    el('line', {x1:L0, y1:Y(0), x2:R, y2:Y(0), class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    [0,2,4,6,8].forEach(function(v){
+      el('text', {x:X(v), y:B+16, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    el('text', {x:R, y:B+32, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('text', {x:L0-12, y:T+8, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'1'}, g);
+    el('text', {x:L0-12, y:B, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'−1'}, g);
+    el('text', {x:X(4.2), y:Y(-0.62), 'font-size':9.5, fill:'#7c7566', text:'e^(−x)·cos(tx)'}, g);
+    /* 右面板 */
+    var L2=440, R2=690, T2=T, B2=B;
+    function X2(t){ return L2 + t/3*(R2-L2); }
+    function Y2(v){ return B2 - v/1.08*(B2-T2); }
+    el('line', {x1:L2, y1:B2, x2:R2, y2:B2, class:'axis'}, g);
+    el('line', {x1:L2, y1:T2, x2:L2, y2:B2, class:'axis'}, g);
+    [0,1,2,3].forEach(function(v){
+      el('text', {x:X2(v), y:B2+16, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    [0,0.5,1].forEach(function(v){
+      el('text', {x:L2-8, y:Y2(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:num(v,1)}, g);
+    });
+    el('text', {x:R2, y:B2+32, 'text-anchor':'end', class:'lbl', text:'t'}, g);
+    el('text', {x:L2+6, y:T2+12, 'font-size':9.5, fill:'#7c7566', text:'F(t) = 1/(1+t²)'}, g);
+    el('path', {d:L.plot(function(px){ var tt=(px-L2)/(R2-L2)*3; return Y2(1/(1+tt*tt)); }, L2, R2, T2, B2, 240),
+      fill:'none', stroke:'#1f5c5f', 'stroke-width':'2'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-par', function(t){
+      L.clear(gDyn);
+      /* 阴影：按符号分段 */
+      var N=220, pts=[];
+      for(var i=0;i<=N;i++){
+        var px=L0+(R-L0)*i/N, xx=i/N*8, yy=Math.exp(-xx)*Math.cos(t*xx);
+        pts.push([px, Y(yy), yy]);
+      }
+      function shade(sign, col){
+        var i=0;
+        while(i<=N){
+          if(pts[i][2]*sign<=0){ i++; continue; }
+          var j=i, d='M'+pts[i][0].toFixed(1)+' '+Y(0).toFixed(1);
+          var x0=pts[i][0];
+          while(j<=N && pts[j][2]*sign>0){ d+='L'+pts[j][0].toFixed(1)+' '+pts[j][1].toFixed(1); j++; }
+          d+='L'+pts[j-1][0].toFixed(1)+' '+Y(0).toFixed(1)+'Z';
+          el('path', {d:d, fill:col, opacity:'0.18'}, gDyn);
+          i=j;
+        }
+      }
+      shade(1,'#1f5c5f'); shade(-1,'#a8442c');
+      el('path', {d:L.plot(function(px){ var xx=(px-L0)/(R-L0)*8; return Y(Math.exp(-xx)*Math.cos(t*xx)); }, L0, R, T, B, 300),
+        fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.6'}, gDyn);
+      el('circle', {cx:X2(t), cy:Y2(1/(1+t*t)), r:4, fill:'#a8442c'}, gDyn);
+      /* 截断积分（辛普森） */
+      var N2=2000, hh=8/N2, s=0;
+      for(var k=0;k<=N2;k++){
+        var xx=k*hh, v=Math.exp(-xx)*Math.cos(t*xx);
+        s += (k===0||k===N2) ? v : (k%2 ? 4*v : 2*v);
+      }
+      var I=s*hh/3;
+      document.getElementById('param-read').textContent =
+        't = '+t.toFixed(2)+'　∫₀^8 截断值 '+I.toFixed(4)+'　1/(1+t²) = '+(1/(1+t*t)).toFixed(4);
+    });
+  })();
+
+  /* ---------- 图 3-17 三项分解 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-bound svg');
+    var g = el('g', {}, svg);
+    var L0=90, R=650, T=28, B=262;
+    var D=0.3;
+    function X(x){ return L0 + x/3.4*(R-L0); }
+    function Y(v){ return B - v/4.4*(B-T); }
+    el('line', {x1:L0, y1:B, x2:R, y2:B, class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    [0,1,2,3].forEach(function(v){
+      el('line', {x1:X(v), y1:T, x2:X(v), y2:B, class:'grid'}, g);
+      el('text', {x:X(v), y:B+16, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    [0,1,2,3,4].forEach(function(v){
+      el('text', {x:L0-8, y:Y(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    el('text', {x:R, y:B-6, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('text', {x:L0+6, y:T+14, 'font-size':9.5, fill:'#7c7566', text:'f(x, t) = x² + t'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-bd', function(t){
+      L.clear(gDyn);
+      var t2=t+D;
+      /* 带：两曲线之间 */
+      var d='M'+X(0).toFixed(1)+' '+Y(t).toFixed(1);
+      for(var i=1;i<=40;i++){ var x=t*i/40; d+='L'+X(x).toFixed(1)+' '+Y(x*x+t).toFixed(1); }
+      d+='L'+X(t).toFixed(1)+' '+Y(t*t+t2).toFixed(1);
+      for(var i=39;i>=0;i--){ var x=t*i/40; d+='L'+X(x).toFixed(1)+' '+Y(x*x+t2).toFixed(1); }
+      d+='Z';
+      el('path', {d:d, fill:'#1f5c5f', opacity:'0.16'}, gDyn);
+      /* 右条 */
+      var d2='M'+X(t).toFixed(1)+' '+Y(0).toFixed(1);
+      for(var i=0;i<=20;i++){ var x=t+(t2-t)*i/20; d2+='L'+X(x).toFixed(1)+' '+Y(x*x+t2).toFixed(1); }
+      d2+='L'+X(t2).toFixed(1)+' '+Y(0).toFixed(1)+'Z';
+      el('path', {d:d2, fill:'#a8442c', opacity:'0.16'}, gDyn);
+      /* 两条曲线 */
+      el('path', {d:L.plot(function(px){ var x=(px-L0)/(R-L0)*3.4; return Y(x*x+t); }, X(0), X(t), T, B, 60),
+        fill:'none', stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('path', {d:L.plot(function(px){ var x=(px-L0)/(R-L0)*3.4; return Y(x*x+t2); }, X(0), X(t2), T, B, 60),
+        fill:'none', stroke:'#a8442c', 'stroke-width':'2', 'stroke-dasharray':'5 3'}, gDyn);
+      /* 虚线标出 t、t2 */
+      el('line', {x1:X(t), y1:Y(t*t+t), x2:X(t), y2:B, stroke:'#7c7566', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('text', {x:X(t)+4, y:B-4, 'font-size':9.5, fill:'#7c7566', text:'t'}, gDyn);
+      el('text', {x:X(t2)+4, y:B-4, 'font-size':9.5, fill:'#a8442c', text:'t+Δt'}, gDyn);
+      el('text', {x:X(t*0.55), y:Y(0.3025*t*t+t+0.15)+3, 'text-anchor':'middle', 'font-size':9.5, fill:'#1f5c5f', text:'带', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gDyn);
+      el('text', {x:X(t+D*0.5), y:Y((Math.pow(t+D*0.5,2)+t2)*0.5), 'text-anchor':'middle', 'font-size':9.5, fill:'#a8442c', text:'右条', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gDyn);
+      var band=D*t, right=(t2*t2*t2-t*t*t)/3 + t2*D, dF=band+right;
+      document.getElementById('bd-read').textContent =
+        't = '+t.toFixed(2)+'　ΔF = '+dF.toFixed(3)+'　带 '+band.toFixed(3)+'　右条 '+right.toFixed(3);
+    });
+  })();
+
+  /* ---------- 图 3-18 反例 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-dir svg');
+    var g = el('g', {}, svg);
+    var L0=66, R=350, T=30, B=248;
+    function X(x){ return L0 + x/40*(R-L0); }
+    function Y(y){ return B - (y+0.6)/3.9*(B-T); }
+    el('line', {x1:L0, y1:Y(0), x2:R, y2:Y(0), class:'grid'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    [0,20,40].forEach(function(v){
+      el('text', {x:X(v), y:B+16, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    el('text', {x:R, y:B+32, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('text', {x:L0+6, y:T+12, 'font-size':9.5, fill:'#7c7566', text:'sin(tx) / x'}, g);
+    el('text', {x:L0-8, y:Y(3)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'3'}, g);
+    el('text', {x:L0-8, y:Y(0)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'0'}, g);
+    /* 右：F(t) */
+    var L2=450, R2=680, T2=T, B2=B;
+    function X2(t){ return L2 + (t+0.2)/3.2*(R2-L2); }
+    function Y2(v){ return B2 - v/1.95*(B2-T2); }
+    el('line', {x1:L2, y1:B2, x2:R2, y2:B2, class:'axis'}, g);
+    el('line', {x1:L2, y1:T2, x2:L2, y2:B2, class:'axis'}, g);
+    [0,1,2,3].forEach(function(v){
+      el('text', {x:X2(v), y:B2+16, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    [0,1.571].forEach(function(v,i){
+      el('text', {x:L2-8, y:Y2(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:i===1?'π/2':'0'}, g);
+    });
+    el('text', {x:R2, y:B2+32, 'text-anchor':'end', class:'lbl', text:'t'}, g);
+    el('text', {x:L2+6, y:T2+12, 'font-size':9.5, fill:'#7c7566', text:'F(t) = ∫₀^∞ sin(tx)/x dx'}, g);
+    el('line', {x1:X2(0), y1:Y2(Math.PI/2), x2:X2(3), y2:Y2(Math.PI/2), stroke:'#1f5c5f', 'stroke-width':'2'}, g);
+    el('circle', {cx:X2(0), cy:Y2(0), r:4, fill:'#a8442c'}, g);
+    el('circle', {cx:X2(0), cy:Y2(Math.PI/2), r:4, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.6'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-dr', function(t){
+      L.clear(gDyn);
+      if(t<1e-6){
+        el('line', {x1:L0, y1:Y(0), x2:R, y2:Y(0), stroke:'#1f5c5f', 'stroke-width':'1.6'}, gDyn);
+      } else {
+        el('path', {d:L.plot(function(px){ var x=(px-L0)/(R-L0)*40; return Y(Math.sin(t*x)/x); }, L0, R, T, B, 700),
+          fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.3'}, gDyn);
+      }
+      el('circle', {cx:X2(t), cy:Y2(t<1e-6?0:Math.PI/2), r:4, fill:'#a8442c'}, gDyn);
+      /* 截到 40 的积分（辛普森） */
+      var N=2000, hh=40/N, s=0;
+      for(var k=0;k<=N;k++){
+        var x=k*hh, v=(t<1e-6?0:(k===0?t:Math.sin(t*x)/x));
+        s += (k===0||k===N) ? v : (k%2 ? 4*v : 2*v);
+      }
+      var I=s*hh/3;
+      document.getElementById('dr-read').textContent =
+        't = '+t.toFixed(2)+'　截到 40 的积分 '+I.toFixed(4)+'　极限 π/2 = 1.5708';
+    });
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-26 两本账，各管一段 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-25.html">25</a><a href="L0-26.html">26</a><a href="L0-27.html">27</a>
+    <a href="L0-28.html">28</a><a href="L0-29.html">29</a><a href="L0-30.html">30</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 5 章 · L0-26</span></div>
+  <h1>两本账，各管一段</h1>
+  <p class="standfirst">台球撞在一起，力大到一百多牛，时间短到两毫秒，力的细节根本测不出来。可撞完以后两个球各跑多快，居然能用一个简单的式子算出来。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-24 第三定律、L0-25 动能定理</span>
+    <span>这一节要回答：两辆车撞在一起，总动量为什么不动？</span>
+  </div>
+</header>
+
+<p class="lede">\(0.16\ \mathrm{kg}\) 的台球以 \(2.0\ \mathrm{m/s}\) 撞上另一颗静止的球，两球质量一样，弹性碰撞，撞完第一颗停下。它失去的动量是 \(0.16\times2.0=0.32\ \mathrm{kg\cdot m/s}\)。</p>
+
+<p>如果接触时间 \(2.0\ \mathrm{ms}\)，两球之间的平均作用力是 \(0.32/0.0020=160\ \mathrm{N}\)。这颗球自己才重 \(0.16\times9.8\approx1.6\ \mathrm{N}\)，碰撞力是自重的上百倍。这种力既没法用弹簧秤量，也没法写出它随时间怎么变：起跳、峰值、衰减，全在两毫秒里发生。</p>
+
+<p>上一节的账本记的是“一个物体走一段路”。碰撞是另一回事：两个东西在一瞬间交换了速度，中间那段谁也看不清。看不清过程，就换一个只看两头的量——这也是本节要做的全部事情。</p>
+
+
+<h2 id="s-L0-26-01">把质量乘速度单独起个名字</h2>
+
+<p>牛顿第二定律可以写成另一种样子。质量不变时，\(m\) 可以挪进导数里面：</p>
+
+<div class="eq" id="eq-1-5-26-01">
+  \[ \mathbf F=m\frac{\mathrm d\mathbf v}{\mathrm d t}=\frac{\mathrm d(m\mathbf v)}{\mathrm d t}. \]
+</div>
+
+<p>括号里那个 \(m\mathbf v\) 值得单独起个名字，叫动量：</p>
+
+<div class="eq" id="eq-1-5-26-02">
+  \[ \mathbf p=m\mathbf v. \]
+</div>
+
+<p>单位 \(\mathrm{kg\cdot m/s}\)。它和动能不是一回事。同一份动量下，轻的东西动能大：由 \(p=mv\) 得 \(v=p/m\)，代进动能 \(E_k=\tfrac12mv^2=\tfrac12m(p/m)^2=\dfrac{p^2}{2m}\)，分母越小，动能越大。一颗子弹和一辆慢慢倒车的卡车可以动量相同，动能差着好几个数量级。所以“撞上去有多难挡”看动量，“能造成多大破坏”还得看动能。</p>
+
+<p>用动量写，第二定律变成 \(\mathbf F=\mathrm d\mathbf p/\mathrm d t\)。这个形式比 \(\mathbf F=m\mathbf a\) 更耐用：火箭一边飞一边喷燃料、传送带上不断落沙，质量在变，\(m\mathbf a\) 那条路就走不通了，而 \(\mathrm d\mathbf p/\mathrm d t\) 依然成立。第 6 卷讲变质量问题，用的就是它。</p>
+
+<h2 id="s-L0-26-02">力乘时间，不是力乘位移</h2>
+
+<p>把 \(\mathbf F=\mathrm d\mathbf p/\mathrm d t\) 沿时间累加：</p>
+
+<div class="eq" id="eq-1-5-26-03">
+  \[ \mathbf I=\int_{t_1}^{t_2}\mathbf F\,\mathrm d t=\mathbf p_2-\mathbf p_1=\Delta\mathbf p. \]
+</div>
+
+<p>左边叫冲量，单位 \(\mathrm{N\cdot s}\)。恒力时它就是 \(F\Delta t\)；力在变时，它是力—时间曲线下的面积——每一小段 \(F\,\mathrm dt\) 是一根窄条，加起来就是整个面积。这个读法很重要：碰撞时力的大小测不出来，但曲线下的面积由前后动量差直接给出，绕过了中间的形状。</p>
+
+<p>冲量和功长得像，本质不同。功是力乘位移，标量，单位 \(\mathrm J\)；冲量是力乘时间，矢量，单位 \(\mathrm{N\cdot s}\)。一个改动能，一个改动量；一个要求力沿着路，一个只看力持续了多久。量纲不同，混着写一定出错，而且错得没法自查——数字可能还挺“顺眼”。</p>
+
+<h2 id="s-L0-26-03">总动量为什么不动</h2>
+
+<p>两个物体相撞，它们之间的力是一对作用力与反作用力。在碰撞那段极短的时间里：</p>
+
+<div class="eq" id="eq-1-5-26-04">
+  \[ \Delta\mathbf p_1=\mathbf F_{12}\Delta t,\qquad \Delta\mathbf p_2=\mathbf F_{21}\Delta t=-\mathbf F_{12}\Delta t. \]
+</div>
+
+<p>两式相加得零。所以总动量前后不变：</p>
+
+<div class="eq" id="eq-1-5-26-05">
+  \[ \mathbf p_1+\mathbf p_2=\mathbf p_1'+\mathbf p_2'. \]
+</div>
+
+<p>这个推导只用了第三定律，别的什么都没用。它甚至没假设碰撞是弹性的、没假设力有多大、没假设时间多长——只要那对力等大反向、同时存在，动量就守恒。</p>
+
+<p>成立条件因此很朴素：系统所受合外力为零，或者外力冲量可以忽略。碰撞时重力、摩擦这些外力还在，但它们的冲量 \(F_{\text{外}}\Delta t\) 乘的是一个极短的时间，与碰撞冲量相比小得测不出，于是近似守恒。误差大致是外力冲量占总冲量的比例，可以估。</p>
+
+<p>条件的另一面是“系统怎么划”。滑块在粗糙地面上滑，只取滑块做系统，摩擦是外力，动量不守恒；把地球也算进来，动量又守恒了。守恒与否不是绝对的，取决于你把边界画在哪里。做题时先划边界，再判断外力的冲量能不能扔。</p>
+
+<h2 id="s-L0-26-04">两种碰撞，两个答案</h2>
+
+<p>一维碰撞，动量守恒给一个方程。要解出两个未知的碰后速度，还差一个方程，差的那个来自能量。</p>
+
+<p><b>完全弹性碰撞</b>：机械能也守恒。两个方程联立，结果可以整理成很干净的一句：碰后相对速度大小不变、方向反转，\(v_1'-v_2'=-(v_1-v_2)\)。等质量时更干脆：\(v_1'=v_2\)、\(v_2'=v_1\)，两个球直接交换速度——台球桌上天天在上演。拿开头那颗球验一下：\(m_1=m_2=2.0\ \mathrm{kg}\)，\(v_1=3.0\ \mathrm{m/s}\)，\(v_2=0\)，碰后 \(v_1'=0\)、\(v_2'=3.0\ \mathrm{m/s}\)，动量 \(6.0\ \mathrm{kg\cdot m/s}\) 一分不少，动能 \(9.0\ \mathrm{J}\) 也一分不少。</p>
+
+<p>不等质量时，用 \(m_1=2.0\ \mathrm{kg}\)、\(v_1=3.0\ \mathrm{m/s}\) 撞静止的 \(m_2=1.0\ \mathrm{kg}\)：联立解得 \(v_1'=1.0\ \mathrm{m/s}\)、\(v_2'=4.0\ \mathrm{m/s}\)。核对动量：\(2.0\times1.0+1.0\times4.0=6.0\ \mathrm{kg\cdot m/s}\)，与碰前一致；核对动能：\(\tfrac12\times2.0\times1.0^2+\tfrac12\times1.0\times4.0^2=1.0+8.0=9.0\ \mathrm{J}\)，也一致。</p>
+
+<p><b>完全非弹性碰撞</b>：撞完粘在一起，共用一个速度。只剩动量守恒一个方程：</p>
+
+<div class="eq" id="eq-1-5-26-06">
+  \[ v'=\frac{m_1v_1+m_2v_2}{m_1+m_2}. \]
+</div>
+
+<p>同样那组数：\(v'=6.0/3.0=2.0\ \mathrm{m/s}\)，碰后动能 \(\tfrac12\times3.0\times2.0^2=6.0\ \mathrm{J}\)，比碰前少了 \(3.0\ \mathrm{J}\)。少掉的这部分去变成了声音、形变和热。</p>
+
+<p>损失的能量可以算出一个很漂亮的式子：</p>
+
+<div class="eq" id="eq-1-5-26-07">
+  \[ \Delta E_{\text{损}}=\frac{m_1m_2}{2(m_1+m_2)}(v_1-v_2)^2. \]
+</div>
+
+<p>代进去：\(\dfrac{2.0\times1.0}{2\times3.0}\times(3.0-0)^2=\dfrac13\times9.0=3.0\ \mathrm{J}\)，与直接相减一致。它只依赖相对速度的平方：两个物体本来同向同速，相对速度为零，损失就是零——根本没撞上。给定初态时，这条式子给出的是能量损失的上限，任何非弹性碰撞损失都不会超过它。</p>
+
+<figure class="lab" id="fig-collide">
+  <div class="lab-head"><span class="fig-no">图 5-03</span><h3>动量照旧，动能不一定</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="两千克滑块以三米每秒撞静止的一千克滑块，完全非弹性与完全弹性两种碰后速度与能量">
+      <title>两种碰撞的前后对照</title>
+      <desc>左列是完全非弹性碰撞：碰前 2.0 千克以 3.0 米每秒撞静止的 1.0 千克，碰后粘成一块以 2.0 米每秒前进，动能从 9.0 焦掉到 6.0 焦。右列是完全弹性碰撞：碰后两块分别为 1.0 和 4.0 米每秒，动能仍是 9.0 焦。两种情形动量都是 6.0。</desc>
+      <defs>
+        <marker id="ar-col-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/>
+        </marker>
+        <marker id="ar-col-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+        </marker>
+        <marker id="ar-col-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--red)"/>
+        </marker>
+      </defs>
+
+      <g id="fig-collide-heads">
+        <text x="80" y="30" class="lbl">完全非弹性：碰后粘在一起</text>
+        <text x="400" y="30" class="lbl">完全弹性：碰后分开</text>
+        <text x="52" y="126" class="lbl">碰前</text>
+        <text x="52" y="266" class="lbl">碰后</text>
+        <line x1="80" y1="136" x2="350" y2="136" stroke="var(--rule)" stroke-width="1.4"/>
+        <line x1="400" y1="136" x2="690" y2="136" stroke="var(--rule)" stroke-width="1.4"/>
+        <line x1="80" y1="276" x2="350" y2="276" stroke="var(--rule)" stroke-width="1.4"/>
+        <line x1="400" y1="276" x2="690" y2="276" stroke="var(--rule)" stroke-width="1.4"/>
+      </g>
+
+      <g id="fig-collide-before">
+        <rect x="96" y="102" width="70" height="34" fill="var(--term)" stroke="var(--ink)" stroke-width="1.4"/>
+        <text x="131" y="123" text-anchor="middle" class="lbl">m₁ 2.0</text>
+        <line x1="131" y1="92" x2="191" y2="92" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#ar-col-ink)"/>
+        <text x="161" y="84" text-anchor="middle" class="lbl">3.0 m/s</text>
+        <rect x="236" y="102" width="70" height="34" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+        <text x="271" y="123" text-anchor="middle" class="lbl">m₂ 1.0</text>
+        <text x="271" y="92" text-anchor="middle" class="lbl">0</text>
+
+        <rect x="416" y="102" width="70" height="34" fill="var(--term)" stroke="var(--ink)" stroke-width="1.4"/>
+        <text x="451" y="123" text-anchor="middle" class="lbl">m₁ 2.0</text>
+        <line x1="451" y1="92" x2="511" y2="92" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#ar-col-ink)"/>
+        <text x="481" y="84" text-anchor="middle" class="lbl">3.0 m/s</text>
+        <rect x="556" y="102" width="70" height="34" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+        <text x="591" y="123" text-anchor="middle" class="lbl">m₂ 1.0</text>
+        <text x="591" y="92" text-anchor="middle" class="lbl">0</text>
+      </g>
+
+      <g id="fig-collide-after">
+        <rect x="120" y="242" width="110" height="34" fill="var(--term)" stroke="var(--red)" stroke-width="1.6"/>
+        <text x="175" y="263" text-anchor="middle" class="lbl">m₁ + m₂</text>
+        <line x1="175" y1="232" x2="215" y2="232" stroke="var(--red)" stroke-width="2.2" marker-end="url(#ar-col-red)"/>
+        <text x="195" y="224" text-anchor="middle" class="lbl">2.0 m/s</text>
+
+        <rect x="400" y="242" width="70" height="34" fill="var(--term)" stroke="var(--ink)" stroke-width="1.4"/>
+        <text x="435" y="263" text-anchor="middle" class="lbl">m₁ 2.0</text>
+        <line x1="435" y1="232" x2="455" y2="232" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#ar-col-ink)"/>
+        <text x="445" y="224" text-anchor="middle" class="lbl">1.0 m/s</text>
+        <rect x="510" y="242" width="70" height="34" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+        <text x="545" y="263" text-anchor="middle" class="lbl">m₂ 1.0</text>
+        <line x1="545" y1="232" x2="625" y2="232" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#ar-col-teal)"/>
+        <text x="585" y="224" text-anchor="middle" class="lbl">4.0 m/s</text>
+      </g>
+
+      <g id="fig-collide-sum">
+        <text x="52" y="316" class="lbl">非弹性：v′ = 2.0 m/s，p 6.0 → 6.0 kg·m/s，Ek 9.0 → 6.0 J</text>
+        <text x="52" y="340" class="lbl">弹性：v₁′ = 1.0、v₂′ = 4.0 m/s，p 6.0 → 6.0 kg·m/s，Ek 9.0 → 9.0 J</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>上下两行是碰前和碰后，箭头长度按速率画。左列粘成一块，箭头只剩三分之二长，动能从 \(9.0\ \mathrm{J}\) 掉到 \(6.0\ \mathrm{J}\)；右列 \(m_1\) 慢下来、\(m_2\) 冲出去，动能一点没丢。底下那两行数字里，唯一没动的是 \(p=6.0\ \mathrm{kg\cdot m/s}\)——这就是“动量守恒与碰撞是否弹性无关”。</p></figcaption>
+</figure>
+
+<h2 id="s-L0-26-05">同一份冲量，摊开就安全</h2>
+
+<p>冲量是面积，面积不变，峰可以不同。同一个球撞墙，动量变化是定值，接触时间拉长一倍，平均力就减半。这就是所有缓冲装置的全部原理：屈膝落地、汽车气囊、包装里的泡沫、跳高垫子，做的都是把同一份冲量摊到更长的时间上。</p>
+
+<p>\(0.50\ \mathrm{kg}\) 的球以 \(4.0\ \mathrm{m/s}\) 撞墙、以 \(3.0\ \mathrm{m/s}\) 弹回，动量变化 \(0.50\times(4.0+3.0)=3.5\ \mathrm{kg\cdot m/s}\) 是固定的。接触 \(0.02\ \mathrm{s}\)，平均力 \(3.5/0.02=175\ \mathrm{N}\)；接触 \(0.10\ \mathrm{s}\)，平均力降到 \(3.5/0.10=35\ \mathrm{N}\)。冲量一个 \(\mathrm{N\cdot s}\) 都没变。</p>
+
+<figure class="lab" id="fig-impulse">
+  <div class="lab-head"><span class="fig-no">图 5-04</span><h3>同一个冲量，压得越平越安全</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 300" role="img" aria-label="力时间图上两个面积相同、高度不同的三角形，接触时间越长峰值力越小">
+      <title>同一份冲量，两种接触时间</title>
+      <desc>横轴是时间 0 到 0.3 秒，纵轴是力 0 到 400 牛。窄而高的三角形对应 0.02 秒、峰值 350 牛，宽而低的三角形对应 0.10 秒、峰值 70 牛，两块面积都是 3.5 牛秒。</desc>
+      <g id="fig-impulse-axis">
+        <line x1="92" y1="252" x2="628" y2="252" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="92" y1="252" x2="92" y2="40" stroke="var(--muted)" stroke-width="1"/>
+        <text x="636" y="270" class="lbl">t/s</text>
+        <text x="98" y="36" class="lbl">F/N</text>
+        <g stroke="var(--muted)">
+          <line x1="88" y1="200.5" x2="92" y2="200.5"/><line x1="88" y1="149" x2="92" y2="149"/>
+          <line x1="88" y1="97.5" x2="92" y2="97.5"/><line x1="88" y1="46" x2="92" y2="46"/>
+          <line x1="268" y1="252" x2="268" y2="256"/><line x1="444" y1="252" x2="444" y2="256"/>
+          <line x1="620" y1="252" x2="620" y2="256"/>
+        </g>
+        <g text-anchor="end">
+          <text class="lbl" x="82" y="204">100</text><text class="lbl" x="82" y="152">200</text>
+          <text class="lbl" x="82" y="101">300</text><text class="lbl" x="82" y="50">400</text>
+        </g>
+        <g text-anchor="middle">
+          <text class="lbl" x="268" y="270">0.1</text><text class="lbl" x="444" y="270">0.2</text><text class="lbl" x="620" y="270">0.3</text>
+        </g>
+      </g>
+
+      <g id="fig-impulse-shapes">
+        <polygon points="92,252 109.6,71.8 127.2,252" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+        <polygon points="92,252 180,215.9 268,252" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1.8"/>
+        <text x="140" y="66" class="lbl">Δt = 0.02 s，峰值 350 N</text>
+        <text x="276" y="212" class="lbl">Δt = 0.10 s，峰值 70 N</text>
+        <text x="620" y="290" text-anchor="end" class="lbl">两块面积相同：3.5 N·s</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>看两块三角形的面积，不看高度。高而窄的那块，力冲到 \(350\ \mathrm{N}\)，可只维持二十毫秒；矮而宽的那块，峰值只有 \(70\ \mathrm{N}\)，却撑了十分之一秒。面积都是 \(3.5\ \mathrm{N\cdot s}\)，球受的“总账”一样，峰值差了五倍——骨头和鸡蛋关心的正是峰值。</p></figcaption>
+</figure>
+
+<h2 id="s-L0-26-06">边界：碰撞前后的账要分开记</h2>
+
+<p>两本账的分工可以一句话记住：动量账看外力的冲量，能量账看非保守力做的功。碰撞那一小段时间里，前者几乎总能兑现，后者经常要打折扣——只要碰撞不是完全弹性，动能就少一块，那一块去哪了，动量账不管。</p>
+
+<p>还要防止把两个时间尺度混成一个。碰撞持续几毫秒，之后滑行可能持续几秒。碰撞瞬间可以忽略摩擦，滑行阶段绝不能忽略；反过来，滑行时谈“动量守恒”也毫无意义。同一道题里，先问清楚现在看的是哪一段。</p>
+
+<div class="wrong">
+  <span class="tag">一看见摩擦就说动量不守恒</span>
+  <p>滑块在粗糙地面上撞另一个滑块，有人立刻判“动量不守恒”，因为“有摩擦这个外力”。</p>
+  <p>先看时间尺度。碰撞只持续几毫秒，摩擦的冲量 \(f\Delta t\) 与碰撞冲量相比小到测不出，碰撞前后动量近似守恒。真正让动量不守恒的是碰撞之后那一段长距离滑行——那段时间里摩擦的冲量才积累起来。别把“碰撞瞬间”和“碰撞之后”混成一段。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">冲量写成 3.5 J</span>
+  <p>算完墙对球的平均力，有人把冲量写成 \(3.5\ \mathrm{J}\)，理由是“力乘了个东西，不就是焦耳”。</p>
+  <p>焦耳是 \(\mathrm{N\cdot m}\)，力乘位移；冲量是 \(\mathrm{N\cdot s}\)，力乘时间。两个单位长得像，物理意义差得远：功改变动能，冲量改变动量。数量级也不一样——\(3.5\ \mathrm{N\cdot s}\) 要乘一个速度才变成焦耳，写混了答案会离谱到无法自查。</p>
+</div>
+
+<h2 id="s-L0-26-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">冲量</span><span>\(0.50\ \mathrm{kg}\) 的球以 \(4.0\ \mathrm{m/s}\) 水平撞墙，以 \(3.0\ \mathrm{m/s}\) 弹回，接触 \(0.02\ \mathrm{s}\)，求墙对球的平均力。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取弹回方向为正：\(p_1=0.50\times(-4.0)=-2.0\)，\(p_2=0.50\times3.0=1.5\)，\(\Delta p=1.5-(-2.0)=3.5\ \mathrm{kg\cdot m/s}\)。</p>
+    <p>\(\bar F=\Delta p/\Delta t=3.5/0.02=175\ \mathrm{N}\)，方向沿弹回方向。</p>
+    <p>检验：球重 \(mg\approx4.9\ \mathrm{N}\)，这个力约是自重的 36 倍。碰撞力远大于重力，所以“碰撞瞬间忽略重力”是合理近似，不是偷懒。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">完全非弹性</span><span>\(1.0\ \mathrm{kg}\) 以 \(2.0\ \mathrm{m/s}\) 撞静止的 \(3.0\ \mathrm{kg}\)，碰后粘在一起。求碰后速度与损失的机械能。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>动量守恒：\(v'=\dfrac{1.0\times2.0}{4.0}=0.50\ \mathrm{m/s}\)。</p>
+    <p>碰前 \(E_k=\tfrac12\times1.0\times2.0^2=2.0\ \mathrm{J}\)，碰后 \(\tfrac12\times4.0\times0.50^2=0.50\ \mathrm{J}\)，损失 \(1.5\ \mathrm{J}\)。</p>
+    <p>公式核对：\(\dfrac{1.0\times3.0}{2\times4.0}\times(2.0-0)^2=\dfrac38\times4.0=1.5\ \mathrm{J}\)，一致。轻球撞重物，损失的比例高达 \(75\%\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">推导</span><span>推导完全非弹性碰撞的能量损失公式，并看 \(m_2\to\infty\) 与 \(m_1=m_2\) 两个极限。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>由动量守恒 \(v'=\dfrac{m_1v_1+m_2v_2}{m_1+m_2}\)，代入 \(\Delta E=\tfrac12m_1v_1^2+\tfrac12m_2v_2^2-\tfrac12(m_1+m_2)v'^2\)，通分整理得 \(\Delta E=\dfrac{m_1m_2}{2(m_1+m_2)}(v_1-v_2)^2\)。</p>
+    <p>\(m_2\to\infty\)：系数 \(\dfrac{m_1m_2}{2(m_1+m_2)}\to\dfrac{m_1}{2}\)，于是 \(\Delta E\to\tfrac12m_1(v_1-v_2)^2\)，相对运动的动能全部损失——子弹打进墙里就是这一类。</p>
+    <p>\(m_1=m_2=m\)：系数为 \(m/4\)，\(\Delta E=\tfrac14m(v_1-v_2)^2\)；若 \(v_2=0\)，损失恰为碰前动能的一半。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">缓冲</span><span>\(0.20\ \mathrm{kg}\) 的球以 \(12\ \mathrm{m/s}\) 撞墙，以 \(8.0\ \mathrm{m/s}\) 弹回，接触 \(0.010\ \mathrm{s}\)。求平均力；若垫一层海绵把接触时间拉到 \(0.10\ \mathrm{s}\)，平均力又是多少？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取弹回方向为正：\(\Delta p=0.20\times(8.0+12)=4.0\ \mathrm{kg\cdot m/s}\)。</p>
+    <p>\(\bar F=4.0/0.010=400\ \mathrm{N}\)。球重 \(0.20\times9.8=1.96\ \mathrm{N}\)，约 204 倍。</p>
+    <p>垫海绵后 \(\bar F=4.0/0.10=40\ \mathrm{N}\)，正好是十分之一。冲量没变，峰值被摊平了。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a class="prev" href="L0-25.html"><span class="dir">上一课 · L0-25</span><span class="to">← 只看两头的账</span></a>
+  <a class="next" href="L0-27.html"><span class="dir">下一课 · L0-27</span><span class="to">箭头一直在转 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

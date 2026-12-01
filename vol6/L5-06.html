@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-06 安培定律与位移电流：电荷守恒逼出的修正 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 1 章 · L5-06</span></div>
+  <h1>安培定律与位移电流：电荷守恒逼出的修正</h1>
+  <p class="standfirst">导线给平行板电容器充电。导线旁边套一个圆环路，用磁针沿环路走一圈，读出的环流是 \(4\pi I/c\)。这个数很稳，稳到没人怀疑。可“穿过环路的曲面”不止一张：把曲面从导线那边悄悄换成极板间隙那边，同一圈环路，穿过的电流成了零。左边是同一个数，右边从有变成无。安培定律在这里第一次露出口子，而补口的不是实验误差，是电荷守恒。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-04、L5-05、第二卷矢量微积分</span>
+    <span>这一节解决：环路 · 位移电流 · 电容器 · 自洽</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节记账。</b>高斯制，保留显式 \(c\)：安培定律写成 \(\nabla\times\mathbf B=\dfrac{4\pi}{c}\mathbf J\)，补上位移电流后是 \(\nabla\times\mathbf B=\dfrac{4\pi}{c}\mathbf J+\dfrac{1}{c}\dfrac{\partial\mathbf E}{\partial t}\)。位移电流密度 \(\mathbf J_d=\dfrac{1}{4\pi}\dfrac{\partial\mathbf E}{\partial t}\)，两种写法只差 \(\dfrac{4\pi}{c}\mathbf J_d=\dfrac1c\partial_t\mathbf E\)。电流单位 statA，\(1\ \mathrm{statA}=1\ \mathrm{esu/s}=3.336\times10^{-10}\ \mathrm{A}\)，反过来 \(1\ \mathrm{A}=2.998\times10^{9}\ \mathrm{statA}\)；磁场仍用 G，\(1\ \mathrm{G}=1\ \mathrm{statV/cm}\)。第五卷的 Heaviside 记账里安培方程是 \(\nabla\times\mathbf B_{\rm HL}=\mathbf J_{\rm HL}+\partial_t\mathbf E_{\rm HL}\)，本节的 \(4\pi\) 与 \(c\) 不能省，也不能把两套混写。</p>
+</div>
+
+<p class="lede">先看一件干净的事。稳恒电流下，安培定律好用得不像话：长直导线周围的磁场按 \(1/r\) 掉，螺线管内部场均匀、外部近于零，环形电流的中心场有解析式。这些结果和实验对得上，麦克斯韦之前的六十年里没人有理由怀疑它。可疑之处不在稳恒情形，而在于“穿过回路的电流”这句话里藏着的那个曲面——曲面是可以换的，换一张，电流就变了。物理结果不该依赖我们挑哪张纸。</p>
+
+<h2 id="s-L5-06-01">安培定律：成功，以及它的前提</h2>
+
+<p>沿闭合回路 \(L\) 走一圈，把磁场沿路累加，得到的数正比于穿过回路的电流。写成公式：</p>
+
+<div class="eq" id="eq-6-1-6-01">
+  \[ \oint_L\mathbf B\cdot\mathrm d\mathbf l=\frac{4\pi}{c}I_{\text{穿}},\qquad I_{\text{穿}}=\int_S\mathbf J\cdot\mathrm d\mathbf A. \]
+  <span class="no">(6.1.13)</span>
+</div>
+
+<p>这里的 \(S\) 是以 \(L\) 为边界的任意曲面，法向与环路的方向按右手定则配套。用斯托克斯定理把线积分换成面积分，\(\oint_L\mathbf B\cdot\mathrm d\mathbf l=\int_S(\nabla\times\mathbf B)\cdot\mathrm d\mathbf A\)，再对任意 \(S\) 要求被积函数相等，就得到微分形式</p>
+
+<div class="eq" id="eq-6-1-6-02">
+  \[ \nabla\times\mathbf B=\frac{4\pi}{c}\mathbf J. \]
+  <span class="no">(6.1.14)</span>
+</div>
+
+<p>两个形式都值得记住：积分形式用来算有对称性的问题，微分形式用来看局域结构和做自洽性检验。下面这条检验，只用一步求导就能把定律逼到墙角。</p>
+
+<figure class="lab" id="fig-loop">
+  <div class="lab-head"><span class="fig-no">图 1-17</span><h3>长直导线的环路磁场：\(B=2I/(cr)\)，随半径按 \(1/r\) 掉</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="长直导线周围的同心圆形磁力线，以及磁场随半径变化的曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-i">导线电流 I <output id="o-i">1.0</output> A</label><input id="s-i" type="range" min="0.5" max="5" step="0.1" value="1" data-dp="1"></div>
+    <div class="ctrl"><label for="s-rr">环路半径 r <output id="o-rr">2.0</output> cm</label><input id="s-rr" type="range" min="0.5" max="10" step="0.1" value="2" data-dp="1"></div>
+    <div class="readout" id="loop-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左边是导线截面，电流指向纸外，青色圆圈是磁力线，箭头给出绕行方向。右边是 \(B\) 随 \(r\) 的曲线。拖电流：整条曲线按 \(I\) 成比例抬起；拖半径：金色标点沿曲线滑动，\(r\) 加倍，\(B\) 减半。读数同时给 \(B\) 的高斯值与特斯拉值，以及环流 \(\oint\mathbf B\cdot\mathrm d\mathbf l=4\pi I/c\)——注意这个环流只认环路套住的总电流，与环路半径无关。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-06-02">取散度：定律自带的一个约束</h2>
+
+<p>任何旋度的散度恒为零，这是矢量恒等式：\(\nabla\cdot(\nabla\times\mathbf B)\equiv0\)。对式 (6.1.14) 两边取散度，左边是零，于是</p>
+
+<div class="eq" id="eq-6-1-6-03">
+  \[ 0=\nabla\cdot(\nabla\times\mathbf B)=\frac{4\pi}{c}\nabla\cdot\mathbf J\quad\Longrightarrow\quad \nabla\cdot\mathbf J=0. \]
+</div>
+
+<p>这句话的意思是：电流场必须<em>无源</em>。电流线不能从某点发出，也不能汇入某点，只能绕成闭合的圈，或者从无穷远来、到无穷远去。对稳恒电流，这恰好成立：电荷分布不随时间变，\(\partial_t\rho=0\)，电流线自然闭合。所以安培定律在稳恒世界里没有毛病。</p>
+
+<p>但“稳恒”是特例。给电容器充电，极板上的电荷在增加；给一块绝缘体极化，束缚电荷在重新分布；雷雨云在积累电荷。这些时候 \(\nabla\cdot\mathbf J\) 一般不为零——电荷在某处堆积，电流线就必须在那里终止。安培定律单独使用，直接和这些情形冲突。</p>
+
+<h2 id="s-L5-06-03">电荷守恒说：这个约束太强了</h2>
+
+<p>电荷守恒的微分形式是连续性方程。它的内容很朴素：一个盒子里电荷少了，一定是有电荷从盒壁流出去，不可能凭空消失。</p>
+
+<div class="eq" id="eq-6-1-6-04">
+  \[ \frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf J=0. \]
+  <span class="no">(6.1.15)</span>
+</div>
+
+<p>把两条结论并排放：</p>
+
+<div class="eq" id="eq-6-1-6-05">
+  \[ \text{安培}\Rightarrow\nabla\cdot\mathbf J=0;\qquad \text{守恒}\Rightarrow\nabla\cdot\mathbf J=-\frac{\partial\rho}{\partial t}. \]
+</div>
+
+<p>两式只有在 \(\partial\rho/\partial t=0\) 时才相容。充电电容器上 \(\partial\rho/\partial t\neq0\)，于是两个结论直接打架：一个说散度是零，一个说散度是个非零数。这不是“近似不够好”，不是丢掉了高阶小量，而是 \(0\) 与一个确定非零值之间的冲突。安培定律在非稳恒情形下必然给出错误答案，问题只是错在哪里、怎么补。</p>
+
+<h2 id="s-L5-06-04">一个回路，两张曲面</h2>
+
+<p>把冲突画成图，比写成散度更直观。取一个套住充电导线的闭合回路 \(L\)（图 1-19 里那圈虚线）。以 \(L\) 为边界，可以张成无数张曲面，其中两张最方便：</p>
+
+<p><b>曲面 \(S_1\)：</b>横切导线。穿过它的传导电流是 \(I\)，式 (6.1.13) 给 \(\oint_L\mathbf B\cdot\mathrm d\mathbf l=4\pi I/c\)。</p>
+
+<p><b>曲面 \(S_2\)：</b>从极板间隙穿过。间隙里是真空或介质，没有电荷在流动，\(I_{\text{穿}}=0\)，式 (6.1.13) 给 \(\oint_L\mathbf B\cdot\mathrm d\mathbf l=0\)。</p>
+
+<p>同一个 \(L\)，左边是同一个积分，右边却是 \(4\pi I/c\) 与 \(0\)。斯托克斯定理允许任何以 \(L\) 为边界的曲面，物理结果不该依赖“我选了哪张”。所以这不是“选错了曲面”，而是定律本身漏了一项。漏掉的这一项必须满足两个条件：在 \(S_2\) 上补出 \(I\)，在 \(S_1\) 上不改变原来的结果。</p>
+
+<p>间隙里到底有什么在变？电场。充电时极板间的电场在增强，而且增强的速率与导线里的电流严格同步。图 1-18 把这个量算出来：把极板面积、电场变化率代进去，得到的数值正好等于导线里的传导电流。这个巧合不是巧合，因为给电容器充电的电荷量 \(Q=EA/(4\pi)\)（高斯制里极板上的面电荷密度就是 \(E/4\pi\)），对时间求导就是 \(I\)。</p>
+
+<figure class="lab" id="fig-id">
+  <div class="lab-head"><span class="fig-no">图 1-18</span><h3>间隙里没有电荷通过，可电场在变：这个量等于导线电流</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="平行板电容器间隙中的电场随充电增强，以及电场随时间线性增长的小图"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-pl">极板半径 a <output id="o-pl">5.0</output> cm</label><input id="s-pl" type="range" min="2" max="10" step="0.1" value="5" data-dp="1"></div>
+    <div class="ctrl"><label for="s-ed">电场变化率（V/m 每秒） <output id="o-ed">100000</output></label><input id="s-ed" type="range" min="0" max="200000" step="10000" value="100000" data-dp="0" data-raw="1"></div>
+    <div class="readout" id="id-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>两片极板之间的青色箭头是电场，右侧小图是 \(E\) 随时间的直线，斜率就是电场变化率。拖极板半径：面积按 \(a^2\) 涨，位移电流跟着涨；拖变化率：斜率变陡，位移电流与间隙磁场都按比例变。读数给出 \(I_d=\dfrac{A}{4\pi}\dfrac{\mathrm dE}{\mathrm dt}\) 的高斯值与安培值，并把它和同一条导线里的传导电流并排——两栏永远相等，这是安培–麦克斯韦方程要求的。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">“曲面可以任选，选对的那张就行”</span>
+  <p>只算 \(S_1\)、不检查 \(S_2\)，等于把矛盾藏起来。两张曲面给不同答案是定律不完整的信号，不是解题技巧。正确的态度是：既然结果必须与曲面无关，就要求两张曲面都给同一个数——这条要求本身就把缺的那一项定出来了。</p>
+</div>
+
+<h2 id="s-L5-06-05">麦克斯韦的补项</h2>
+
+<p>能补的项只有一个候选：电场的时间导数。麦克斯韦把式 (6.1.14) 改成</p>
+
+<div class="eq" id="eq-6-1-6-06">
+  \[ \nabla\times\mathbf B=\frac{4\pi}{c}\mathbf J+\frac{1}{c}\frac{\partial\mathbf E}{\partial t}. \]
+  <span class="no">(6.1.16)</span>
+</div>
+
+<p>右端第二项对应位移电流密度 \(\mathbf J_d=\dfrac{1}{4\pi}\dfrac{\partial\mathbf E}{\partial t}\)：乘上 \(4\pi/c\) 正好是 \(\dfrac1c\partial_t\mathbf E\)，两种写法完全等价。积分形式是</p>
+
+<div class="eq" id="eq-6-1-6-07">
+  \[ \oint_L\mathbf B\cdot\mathrm d\mathbf l=\frac{4\pi}{c}\big(I+I_d\big),\qquad I_d=\frac{1}{4\pi}\int_S\frac{\partial\mathbf E}{\partial t}\cdot\mathrm d\mathbf A. \]
+</div>
+
+<p><b>一致性检验。</b>对修正后的方程取散度：</p>
+
+<div class="eq" id="eq-6-1-6-08">
+  \[ 0=\frac{4\pi}{c}\nabla\cdot\mathbf J+\frac{1}{c}\frac{\partial}{\partial t}(\nabla\cdot\mathbf E) =\frac{4\pi}{c}\Big(\nabla\cdot\mathbf J+\frac{\partial\rho}{\partial t}\Big)=0. \]
+</div>
+
+<p>最后一步用了高斯定律 \(\nabla\cdot\mathbf E=4\pi\rho\)。括号里正是连续性方程，等于零，矛盾消失。注意系数是怎么消掉的：\(4\pi/c\) 乘 \(\nabla\cdot\mathbf J\)，而 \(\dfrac1c\partial_t(4\pi\rho)=\dfrac{4\pi}{c}\partial_t\rho\)，两者提出公因子 \(4\pi/c\) 后正好凑成守恒律。若把 \(4\pi\) 或 \(c\) 漏一个，括号里就会多出 \(4\pi\) 或 \(1/4\pi\) 的因子，检验立刻失败——这是检查自己有没有抄错系数最快的办法。</p>
+
+<p><b>为什么只能是这一项。</b>补项取散度后必须给出 \(\partial_t\rho\)，而 \(\rho\) 只能通过高斯定律从 \(\mathbf E\) 的散度进来。于是补项必须是 \(\partial_t\mathbf E\) 的某个倍数；倍数由量纲和符号唯一确定，就是 \(1/c\)。换成 \(\partial_t\mathbf B\)、\(\mathbf J\) 本身、或者 \(\nabla\rho\) 都不行：前者散度为零，帮不上忙；后两者会把方程变成另一个样子，与静电极限冲突。所以这道补项不是灵感，是被电荷守恒与高斯定律夹出来的唯一解。</p>
+
+<figure class="lab" id="fig-surf">
+  <div class="lab-head"><span class="fig-no">图 1-19</span><h3>同一圈 \(L\)，两张曲面：补上位移电流后两边才相等</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="套住充电导线与电容器的环路，以及穿过导线和穿过间隙的两张曲面"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-ii">导线电流 I <output id="o-ii">1.0</output> A</label><input id="s-ii" type="range" min="0.5" max="5" step="0.1" value="1" data-dp="1"></div>
+    <div class="ctrl"><label>用哪张曲面</label>
+      <div class="seg" id="seg-surf"><button type="button" data-s="1" aria-pressed="true">S1 穿过导线</button><button type="button" data-s="2" aria-pressed="false">S2 穿过间隙</button></div>
+    </div>
+    <div class="ctrl"><label>位移电流项</label>
+      <div class="seg" id="seg-fix"><button type="button" data-f="0" aria-pressed="true">关（原安培定律）</button><button type="button" data-f="1" aria-pressed="false">开（加修正）</button></div>
+    </div>
+    <div class="readout" id="surf-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左侧那圈虚线是以 \(L\) 为边界的环路，金色圆片是选中的曲面。按“S2 穿过间隙”，右边立刻变成 0，读数标红写“矛盾”，差额正好是 \(4\pi I/c\)；把“位移电流项”拨到开，同一张 \(S_2\) 上多出 \(I_d\)，两边重新相等，读数转青。拖电流：两边的数一起缩放，一致或矛盾的关系不变。</p></figcaption>
+</figure>
+
+<p>图 1-19 的两种状态值得亲手拨几遍。关掉修正、选 \(S_2\)，读数会写“差 \(4\pi I/c\)”；这个差额不是小数点后的零头，是整个左边。补项一开，差额归零。这就是麦克斯韦 1865 年做的那件事：他不是在拟合数据，而是在要求“同一圈环路只有一答案”，然后发现只有 \(\partial_t\mathbf E/(4\pi)\) 能兑现这个要求。</p>
+
+<h2 id="s-L5-06-06">位移电流不是电荷流</h2>
+
+<p>名字容易骗人。“位移电流”里没有电荷在间隙里跑。它是电场的变化率，单位却被安排成电流密度，因为它产生磁场的效果与传导电流一模一样。两者在方程右端平等相加，这是麦克斯韦方程最不直观、也最关键的一处对称：变化的电场与电流一样，都是磁场的源。</p>
+
+<p>这个结论有直接的实验后果。真空中一束强激光聚焦，焦点处的电场以 \(10^{14}\ \mathrm{Hz}\) 量级振荡，\(\partial_t\mathbf E\) 极大，虽然那里一个电荷也没有，却存在磁场。反过来，电磁波能自己维持自己：变化的 \(\mathbf B\) 生出 \(\mathbf E\)（法拉第），变化的 \(\mathbf E\) 生出 \(\mathbf B\)（位移电流），两者互相喂养，在真空里以 \(c\) 传播。这是 L5-09 的任务；本节只把燃料备齐。</p>
+
+<div class="wrong">
+  <span class="tag">“间隙里有位移电流，所以有电荷在跑”</span>
+  <p>位移电流是 \(\partial_t\mathbf E/(4\pi)\)，不含任何电荷输运。用一块绝缘板把间隙塞满，电荷更不可能通过，位移电流照样存在。说“电荷穿过间隙”，就把电场的变化误当成了电荷的移动。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">“位移电流是麦克斯韦为了让方程好看硬加的”</span>
+  <p>它不是审美选择。不加这一项，充电电容器的环路就有两个答案；加了才与电荷守恒相容，而电荷守恒是独立的实验定律。补项的系数 \(1/c\) 也被高斯定律与守恒律唯一锁定，没有调节余地。</p>
+</div>
+
+<p><b>介质里要换成 \(\mathbf D\)。</b>真空中位移电流是 \(\partial_t\mathbf E/(4\pi)\)；介质里极化的变化也搬运等效电荷，正确的位移电流密度是 \(\partial_t\mathbf D/(4\pi)\)，其中 \(\mathbf D=\mathbf E+4\pi\mathbf P\)。本节只处理真空与空气（\(\mathbf P\approx0\)）；铁电体、水这类介质必须用 \(\mathbf D\)，否则会漏掉极化电流。这与 L5-02 的记账一致：\(4\pi\) 记在 \(\mathbf D\) 的定义里，不记在方程右端。</p>
+
+<h2 id="s-L5-06-07">数值算例</h2>
+
+<p><b>算例 6.1 · 充电电容器间隙的位移电流。</b>平行板电容器：极板半径 \(a=5\ \mathrm{cm}\)，间距 \(d=1\ \mathrm{mm}=0.1\ \mathrm{cm}\)，电压以 \(\mathrm dV/\mathrm dt=100\ \mathrm{V/s}\) 均匀上升。求间隙中的位移电流，并与传导电流比较。</p>
+
+<p>先用 SI。\(E=V/d\)，所以 \(\dot E=\dot V/d=100/10^{-3}=1.0\times10^5\ \mathrm{V/(m\cdot s)}\)；面积 \(A=\pi a^2=\pi(0.05)^2=7.85\times10^{-3}\ \mathrm{m^2}\)。</p>
+
+<div class="eq" id="eq-6-1-6-09">
+  \[ I_d=\varepsilon_0A\dot E=(8.854\times10^{-12})(7.85\times10^{-3})(1.0\times10^5)=6.95\times10^{-9}\ \mathrm{A}. \]
+</div>
+
+<p>用电路核对：\(C=\varepsilon_0A/d=8.854\times10^{-12}\times7.85\times10^{-3}/10^{-3}=6.95\times10^{-11}\ \mathrm{F}\)，\(I=C\dot V=6.95\times10^{-11}\times100=6.95\times10^{-9}\ \mathrm{A}\) \(\checkmark\)。</p>
+
+<p>换高斯制：\(6.95\times10^{-9}\ \mathrm{A}\times2.998\times10^{9}\ \mathrm{statA/A}=20.8\ \mathrm{statA}\)。也可以直接在高斯制里算：\(\dot E=1.0\times10^5\ \mathrm{V/(m\cdot s)}=3.336\ \mathrm{statV/(cm\cdot s)}\)，\(A=78.5\ \mathrm{cm^2}\)，\(I_d=\dot E A/(4\pi)=3.336\times78.5/(4\pi)=20.8\ \mathrm{statA}\) \(\checkmark\)。</p>
+
+<p>量纲：\(\varepsilon_0A\dot E\) 是 \(\mathrm{(C/(V\cdot m))\,m^2\,(V/(m\cdot s))=C/s=A}\) \(\checkmark\)；高斯制里 \(\mathrm{(statV/cm)(cm^2)/(s)}\cdot(1/4\pi)\) 是 \(\mathrm{esu/s=statA}\) \(\checkmark\)。特例检查：\(\dot V\) 加倍，\(I_d\) 加倍；\(a\) 加倍，面积四倍，\(I_d\) 四倍。适用条件：边缘效应忽略（\(d\ll a\)），间隙内场均匀。要点：间隙里没有电荷穿过，可位移电流恰好等于导线里的传导电流。</p>
+
+<p><b>算例 6.2 · 间隙内的磁场有多大。</b>承上题，在间隙内距轴 \(r=2\ \mathrm{cm}\) 处求磁场 \(B\)。</p>
+
+<p>取半径 \(r\) 的圆形回路，只有位移电流穿过：</p>
+
+<div class="eq" id="eq-6-1-6-10">
+  \[ B\cdot2\pi r=\frac{1}{c}\dot\Phi_E=\frac{1}{c}\dot E\,\pi r^2\quad\Longrightarrow\quad B=\frac{\dot E\,r}{2c}. \]
+</div>
+
+<p>代入 \(\dot E=1.0\times10^5\ \mathrm{V/(m\cdot s)}=3.336\ \mathrm{statV/(cm\cdot s)}\)，\(r=2\ \mathrm{cm}\)：</p>
+
+<div class="eq" id="eq-6-1-6-11">
+  \[ B=\frac{3.336\times2}{2\times2.998\times10^{10}}\ \mathrm{G}=1.11\times10^{-10}\ \mathrm{G}. \]
+</div>
+
+<p>SI 复算：\(B=\dfrac{\dot E\,r}{2c^2}=\dfrac{(1.0\times10^5)(0.02)}{2(3.0\times10^8)^2}=1.11\times10^{-14}\ \mathrm{T}=1.11\times10^{-10}\ \mathrm{G}\) \(\checkmark\)。</p>
+
+<p>量纲：\(\dot E\,r/c\) 的量纲链是</p>
+
+<div class="eq" id="eq-6-1-6-12">
+  \[ \mathrm{(statV/(cm\cdot s))(cm)/(cm/s)} \\ \mathrm{=statV/cm=G}\quad ✓. \]
+</div>
+
+<p>特例检查：\(r=0\) 时 \(B=0\)（轴对称），\(r\) 加倍则 \(B\) 加倍，这正是“间隙内 \(B\propto r\)、间隙外 \(B\propto1/r\)”的拼接点。与地磁场 \(0.5\ \mathrm{G}\) 相比小 \(4.5\times10^{9}\) 倍，日常完全测不到；但它是原理上必须存在的一项，电磁波的传播全靠它。</p>
+
+<h2 id="s-L5-06-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>写出安培–麦克斯韦方程的微分形式，并对两边取散度，证明它与连续性方程相容。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\nabla\times\mathbf B=\dfrac{4\pi}{c}\mathbf J+\dfrac{1}{c}\dfrac{\partial\mathbf E}{\partial t}\)。</p>
+    <p>取散度：\(0=\dfrac{4\pi}{c}\nabla\cdot\mathbf J+\dfrac{1}{c}\dfrac{\partial}{\partial t}(4\pi\rho)=\dfrac{4\pi}{c}\big(\nabla\cdot\mathbf J+\partial_t\rho\big)\)，括号为零，故相容。</p>
+    <p><b>要点：</b>\(4\pi\) 与 \(c\) 必须配套；漏一个，括号里就多出因子，检验失败。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>平行板电容器正在充电，间隙内电场以 \(\dot E=2.0\times10^5\ \mathrm{V/(m\cdot s)}\) 均匀增大。求距极板中心轴 \(r=3\ \mathrm{cm}\) 处的磁场大小，并说明方向。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取半径 \(r\) 的圆形回路，只有位移电流穿过：\(B\cdot2\pi r=\dfrac{1}{c}\dot E\,\pi r^2\)（高斯制），故 \(B=\dfrac{\dot E r}{2c}\)。</p>
+    <p>\(\dot E=2.0\times10^5\ \mathrm{V/(m\cdot s)}=6.67\ \mathrm{statV/(cm\cdot s)}\)，\(r=3\ \mathrm{cm}\)：\(B=\dfrac{6.67\times3}{2\times2.998\times10^{10}}=3.34\times10^{-10}\ \mathrm{G}=3.34\times10^{-14}\ \mathrm{T}\)。</p>
+    <p><b>方向：</b>\(\mathbf E\) 增大时，\(\mathbf B\) 绕 \(\mathbf E\) 成右手螺旋（从 \(\mathbf E\) 的正方向看逆时针）。</p>
+    <p><b>要点：</b>没有电荷穿过间隙，磁场完全由位移电流产生；\(B\propto r\)，轴上为零。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>假设有人把安培定律改成 \(\nabla\times\mathbf B=(4\pi/c)\mathbf J+\alpha\,\partial_t\mathbf E\)，\(\alpha\) 是任意常数。取散度并用高斯定律，说明为什么只有 \(\alpha=1/c\) 才与电荷守恒相容。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取散度：\(0=\dfrac{4\pi}{c}\nabla\cdot\mathbf J+\alpha\,\partial_t(4\pi\rho)\)。</p>
+    <p>要让它等价于 \(\nabla\cdot\mathbf J+\partial_t\rho=0\)，必须 \(4\pi\alpha=\dfrac{4\pi}{c}\)，即 \(\alpha=1/c\)。</p>
+    <p><b>要点：</b>系数不是猜的，是被电荷守恒与高斯定律唯一确定；换任何别的 \(\alpha\)，两式都只在一个特殊情形（\(\partial_t\rho=0\)）下相容。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-05.html"><span class="dir">上一课 · L5-05</span><span class="to">← 磁场与磁单极不存在：&#8711;&#183;B=0 的实验事实</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var TEAL = '#1f5c5f', RED = '#a8442c', GOLD = '#a9853f';
+  var C = 2.99792458e10;
+
+  function sup(n){
+    var map = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+    return String(n).split('').map(function(c){ return map[c] || c; }).join('');
+  }
+  function sci(v, d){
+    if (!isFinite(v)) return '—';
+    if (v === 0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(v)));
+    var m = v / Math.pow(10, e);
+    if (Math.abs(m) >= 9.995) { m /= 10; e += 1; }
+    return m.toFixed(d) + '×10' + sup(e);
+  }
+
+  /* ---------- 图 1-17 环路磁场 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-loop svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var OX = 150, OY = 196, SC = 11;  /* 左侧：11 px 每 cm */
+    var X0 = 360, X1 = 688, YB = 292, YT = 52;
+    var BMAX = 5;
+
+    el('circle', {cx:OX, cy:OY, r:7, fill:'#f7e4dd', stroke:RED, 'stroke-width':'1.3'}, gBase);
+    el('circle', {cx:OX, cy:OY, r:2, fill:RED}, gBase);
+    el('text', {x:OX, y:OY - 108, 'text-anchor':'middle', 'font-size':'11', fill:RED, text:'I 出纸面'}, gBase);
+    el('text', {x:OX, y:OY + 124, 'text-anchor':'middle', 'font-size':'10.5', 'class':'lbl', text:'磁力线绕 I 成右手螺旋'}, gBase);
+
+    el('line', {x1:X0, y1:YB, x2:X1 + 6, y2:YB, 'class':'axis'}, gBase);
+    el('line', {x1:X0, y1:YB, x2:X0, y2:YT - 8, 'class':'axis'}, gBase);
+    var i;
+    for (i = 0; i <= 10; i += 2){
+      el('line', {x1:X0 + i/10*(X1-X0), y1:YB, x2:X0 + i/10*(X1-X0), y2:YT, stroke:'#e9e1d0'}, gBase);
+      el('text', {x:X0 + i/10*(X1-X0), y:YB + 19, 'text-anchor':'middle', 'font-size':'10.5', text:String(i)}, gBase);
+    }
+    for (i = 0; i <= 5; i++){
+      el('line', {x1:X0, y1:YB - i/BMAX*(YB-YT), x2:X1, y2:YB - i/BMAX*(YB-YT), stroke:'#e9e1d0'}, gBase);
+      el('text', {x:X0 - 9, y:YB - i/BMAX*(YB-YT) + 3, 'text-anchor':'end', 'font-size':'10.5', text:String(i)}, gBase);
+    }
+    el('text', {x:(X0 + X1)/2, y:YB + 40, 'text-anchor':'middle', 'font-size':'11.5', 'class':'lbl', text:'半径 r / cm'}, gBase);
+    el('text', {x:X0 - 6, y:YT - 14, 'text-anchor':'end', 'font-size':'11.5', 'class':'lbl', text:'B / G'}, gBase);
+
+    function bx(r){ return X0 + r/10*(X1-X0); }
+    function by(b){ return YB - Math.min(b, BMAX)/BMAX*(YB-YT); }
+
+    function draw(){
+      var I = parseFloat(document.getElementById('s-i').value);
+      var r = parseFloat(document.getElementById('s-rr').value);
+      L.clear(gDyn);
+      var rp = Math.min(r * SC, 92);
+      var j, a, cx, cy, k;
+      for (j = 1; j <= 3; j++){
+        el('circle', {cx:OX, cy:OY, r:rp*j/3, fill:'none', stroke:TEAL, 'stroke-width':'0.9', opacity:'0.32'}, gDyn);
+      }
+      el('circle', {cx:OX, cy:OY, r:rp, fill:'none', stroke:GOLD, 'stroke-width':'1.7'}, gDyn);
+      for (k = 0; k < 3; k++){
+        a = Math.PI/6 + 2*Math.PI*k/3;
+        cx = OX + rp*Math.cos(a); cy = OY - rp*Math.sin(a);
+        var tx = -Math.sin(a), ty = -Math.cos(a);
+        el('path', {d:'M'+cx+' '+cy+' l'+(tx*7 - ty*4)+' '+(ty*7 + tx*4)+' l'+(ty*8)+' '+(-tx*8)+' z', fill:TEAL}, gDyn);
+      }
+      el('text', {x:OX + rp*0.72, y:OY + rp*0.72 + 14, 'font-size':'10.5', fill:GOLD, text:'r = '+num(r,1)+' cm'}, gDyn);
+
+      /* B(r) 曲线 */
+      var dB = '', pen = false, rr, bv;
+      for (rr = 0.2; rr <= 10.001; rr += 0.05){
+        bv = 0.2*I/rr;
+        if (bv > BMAX*1.6){ pen = false; continue; }
+        dB += (pen ? 'L' : 'M') + bx(rr).toFixed(1) + ' ' + by(bv).toFixed(1);
+        pen = true;
+      }
+      el('path', {d:dB, fill:'none', stroke:TEAL, 'stroke-width':'2.1'}, gDyn);
+      var bb = 0.2*I/r;
+      el('line', {x1:bx(r), y1:YB, x2:bx(r), y2:by(bb), stroke:GOLD, 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('line', {x1:X0, y1:by(bb), x2:bx(r), y2:by(bb), stroke:GOLD, 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('circle', {cx:bx(r), cy:by(bb), r:4.5, fill:GOLD}, gDyn);
+
+      var Ist = I * 2.998e9;
+      var circ = 4*Math.PI*Ist/C;
+      document.getElementById('loop-read').innerHTML =
+        'B = 2I/(cr) = <b>'+num(bb, 3)+'</b> G = <b>'+sci(bb*1e-4, 3)+'</b> T　'+
+        '环流 = <b>'+num(circ, 2)+'</b> statV　（I 已换成 statA；环流与 r 无关）';
+    }
+    L.bind('s-i', draw);
+    L.bind('s-rr', draw);
+  })();
+
+  /* ---------- 图 1-18 位移电流 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-id svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CX = 250, CY = 190;
+
+    el('line', {x1:60, y1:CY, x2:440, y2:CY, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('text', {x:CX, y:74, 'text-anchor':'middle', 'font-size':'11.5', 'class':'lbl', text:'平行板电容器间隙（侧视）'}, gBase);
+
+    /* 右侧 E-t 小图 */
+    var PX0 = 520, PX1 = 686, PY0 = 286, PY1 = 138;
+    el('line', {x1:PX0, y1:PY0, x2:PX1, y2:PY0, 'class':'axis'}, gBase);
+    el('line', {x1:PX0, y1:PY0, x2:PX0, y2:PY1, 'class':'axis'}, gBase);
+    el('text', {x:PX1, y:PY0 + 20, 'text-anchor':'end', 'font-size':'10.5', 'class':'lbl', text:'t'}, gBase);
+    el('text', {x:PX0 - 6, y:PY1 - 4, 'text-anchor':'end', 'font-size':'10.5', 'class':'lbl', text:'E'}, gBase);
+    el('text', {x:(PX0 + PX1)/2, y:PY1 - 20, 'text-anchor':'middle', 'font-size':'10.5', 'class':'lbl', text:'斜率 = dE/dt'}, gBase);
+
+    function draw(){
+      var a = parseFloat(document.getElementById('s-pl').value);
+      var edv = parseFloat(document.getElementById('s-ed').value);
+      var hw = a * 11, py1 = CY - 56, py2 = CY + 56;
+      L.clear(gDyn);
+
+      /* 极板与引线 */
+      el('line', {x1:60, y1:py1, x2:CX - hw, y2:py1, stroke:RED, 'stroke-width':'2'}, gDyn);
+      el('line', {x1:60, y1:py2, x2:CX - hw, y2:py2, stroke:RED, 'stroke-width':'2'}, gDyn);
+      el('rect', {x:CX - hw, y:py1 - 5, width:2*hw, height:5, fill:RED, opacity:'0.75'}, gDyn);
+      el('rect', {x:CX - hw, y:py2, width:2*hw, height:5, fill:RED, opacity:'0.45'}, gDyn);
+
+      /* 电场箭头 */
+      var k, ax, yTop = py1 + 6, yBot = py2 - 6;
+      var nn = Math.max(3, Math.round(hw/26));
+      for (k = 0; k < nn; k++){
+        ax = CX - hw + 12 + k*((2*hw - 24)/(nn - 1 || 1));
+        el('line', {x1:ax, y1:yTop, x2:ax, y2:yBot - 7, stroke:TEAL, 'stroke-width':'1.2'}, gDyn);
+        el('path', {d:'M'+ax+' '+(yBot)+' l-4 -8 l8 0 z', fill:TEAL}, gDyn);
+      }
+
+      /* 位移电流产生的环形磁场 */
+      var rg = Math.min(hw + 26, 150), i2, aa, cx2, cy2;
+      el('ellipse', {cx:CX, cy:CY, rx:rg, ry:rg*0.28, fill:'none', stroke:GOLD, 'stroke-width':'1.3', 'stroke-dasharray':'5 4'}, gDyn);
+      for (i2 = 0; i2 < 2; i2++){
+        aa = i2 ? Math.PI : 0;
+        cx2 = CX + rg*Math.cos(aa); cy2 = CY - rg*0.28*Math.sin(aa);
+        el('text', {x:cx2 + 4, y:cy2 - 6, 'font-size':'10.5', fill:GOLD, text:'B'}, gDyn);
+      }
+
+      /* E-t 斜率 */
+      var slope = edv / 200000;
+      el('line', {x1:PX0, y1:PY0, x2:PX1, y2:PY0 - slope*(PY0 - PY1)*0.96, stroke:TEAL, 'stroke-width':'2.2'}, gDyn);
+
+      var Ad = Math.PI * a * a;
+      var Ed = edv / 2.998e4;             /* statV/(cm·s) */
+      var Id = Ed * Ad / (4 * Math.PI);    /* statA */
+      var IdA = Id * 3.336e-10;
+      var B = Ed * a / (2 * C);
+      document.getElementById('id-read').innerHTML =
+        '面积 A = <b>'+num(Ad, 1)+'</b> cm²　dE/dt = <b>'+num(Ed, 3)+'</b> statV/(cm·s)　'+
+        'I_d = <b>'+num(Id, 1)+'</b> statA = <b>'+sci(IdA, 2)+'</b> A　'+
+        '间隙边缘 B = <b>'+sci(B, 2)+'</b> G';
+    }
+    L.bind('s-pl', draw);
+    L.bind('s-ed', draw);
+  })();
+
+  /* ---------- 图 1-19 两张曲面 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-surf svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CY = 170;
+
+    /* 导线、电容器 */
+    el('line', {x1:40, y1:CY, x2:296, y2:CY, stroke:'#454137', 'stroke-width':'2'}, gBase);
+    el('line', {x1:364, y1:CY, x2:680, y2:CY, stroke:'#454137', 'stroke-width':'2'}, gBase);
+    el('line', {x1:296, y1:CY - 62, x2:296, y2:CY + 62, stroke:TEAL, 'stroke-width':'3.4'}, gBase);
+    el('line', {x1:364, y1:CY - 62, x2:364, y2:CY + 62, stroke:TEAL, 'stroke-width':'3.4'}, gBase);
+    el('text', {x:330, y:CY - 80, 'text-anchor':'middle', 'font-size':'11', 'class':'lbl', text:'间隙'}, gBase);
+    el('text', {x:96, y:CY - 12, 'font-size':'11', fill:'#454137', text:'I'}, gBase);
+
+    /* 环路 L */
+    el('ellipse', {cx:265, cy:CY, rx:156, ry:98, fill:'none', stroke:'#7c7566', 'stroke-width':'1.3', 'stroke-dasharray':'7 6'}, gBase);
+    el('text', {x:265, y:CY + 118, 'text-anchor':'middle', 'font-size':'11', 'class':'lbl', text:'环路 L（两张曲面共用边界）'}, gBase);
+
+    /* 两张曲面 */
+    el('ellipse', {cx:210, cy:CY, rx:15, ry:96, fill:'#f3ead4', 'fill-opacity':'0.85', stroke:GOLD, 'stroke-width':'1.2'}, gBase);
+    el('text', {x:212, y:CY - 108, 'text-anchor':'middle', 'font-size':'11', fill:GOLD, text:'S1'}, gBase);
+    el('ellipse', {cx:330, cy:CY, rx:13, ry:58, fill:'#f3ead4', 'fill-opacity':'0.85', stroke:GOLD, 'stroke-width':'1.2'}, gBase);
+    el('text', {x:330, y:CY + 80, 'text-anchor':'middle', 'font-size':'11', fill:GOLD, text:'S2'}, gBase);
+    el('line', {x1:306, y1:CY + 104, x2:330, y2:CY + 64, stroke:'#7c7566', 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gBase);
+
+
+    function draw(){
+      var I = parseFloat(document.getElementById('s-ii').value);
+      var side = parseInt(segS, 10);
+      var fix = parseInt(segF, 10);
+      L.clear(gDyn);
+      var Ist = I * 2.998e9;
+      var left = 4 * Math.PI * Ist / C;
+      var Id = fix ? left : 0;
+      var rhs = (side === 1) ? left : Id;
+      var ok = Math.abs(rhs - left) < 1e-12;
+
+      /* 高亮选中的曲面 */
+      el('ellipse', {cx:210, cy:CY, rx:15, ry:96, fill:'none',
+        stroke: side === 1 ? RED : '#c9c1b0', 'stroke-width': side === 1 ? '2.6' : '1'}, gDyn);
+      el('ellipse', {cx:330, cy:CY, rx:13, ry:58, fill:'none',
+        stroke: side === 2 ? RED : '#c9c1b0', 'stroke-width': side === 2 ? '2.6' : '1'}, gDyn);
+
+      document.getElementById('surf-read').innerHTML =
+        '左边 ∮B·dl = <b>'+num(left, 2)+'</b> statV　右边 = <b class="'+(ok ? '' : 'bad')+'">'+num(rhs, 2)+'</b> statV　'+
+        (ok ? '<b>两边相等</b>' : '<span class="bad">矛盾，差 '+num(left - rhs, 2)+' statV</span>');
+    }
+
+    var segS = '1', segF = '0';
+    document.querySelectorAll('#seg-surf button').forEach(function(b){
+      b.addEventListener('click', function(){
+        segS = b.dataset.s;
+        document.querySelectorAll('#seg-surf button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+        draw();
+      });
+    });
+    document.querySelectorAll('#seg-fix button').forEach(function(b){
+      b.addEventListener('click', function(){
+        segF = b.dataset.f;
+        document.querySelectorAll('#seg-fix button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+        draw();
+      });
+    });
+    L.bind('s-ii', draw);
+  })();
+})();
+</script>
+</body>
+</html>

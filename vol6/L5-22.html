@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-22 拉莫尔公式与辐射阻尼 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 4 章 · L5-22</span></div>
+  <h1>拉莫尔公式与辐射阻尼</h1>
+  <p class="standfirst">一根细弹簧上挂着一个带电小球，把它拉开一厘米松手，它开始来回晃。晃着晃着，振幅一点点变小，最后停住——没有人碰它，也没有空气阻力。能量去了哪里？去了它自己发出的电磁波里。于是有一个反向的问题：既然每晃一下都在漏能量，这个“漏”能不能写成一个力，直接加进运动方程？写出来只有一行，可这一行会带出两个让人不舒服的解。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-18 偶极辐射、L5-17 推迟势、第五卷相对论</span>
+    <span>这一节解决：\(P\propto a^{2}\) · 亚伯拉罕–洛伦兹力 · runaway · 预加速 · 有效理论的边界</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节恢复 \(c\) 显式。</b>高斯制 cm-g-s：电子电荷 \(e=4.803\times10^{-10}\ \mathrm{esu}\)，故 \(e^{2}=2.307\times10^{-19}\ \mathrm{erg\cdot cm}\)；\(m_{e}=9.109\times10^{-28}\ \mathrm g\)，\(c=2.998\times10^{10}\ \mathrm{cm/s}\)，\(c^{3}=2.695\times10^{31}\ \mathrm{cm^{3}/s^{3}}\)。功率用 \(\mathrm{erg/s}\)，同时给 \(\mathrm W\)（\(1\ \mathrm{erg/s}=10^{-7}\ \mathrm W\)）；时间用 \(\mathrm s\)。算例里出现的 \(\mathrm{ns}\)、\(\mathrm{MeV}\)、\(\mathrm{GeV}\) 是实验口径，逐处换算并标出。第五卷 Heaviside 记账里的 \(P=\frac{2}{3}e^{2}a^{2}/(4\pi\varepsilon_{0}c^{3})\) 与这里的 \(2e^{2}a^{2}/3c^{3}\) 是同一个数，写法不同，不要在两套公式之间随手换 \(e\)。</p>
+</div>
+
+<p class="lede">L5-18 已经算过振荡偶极子的总功率：\(P=2\ddot p^{2}/(3c^{3})\)。对单个电荷，偶极矩就是 \(p=ex\)，两阶导数就是 \(ea\)。于是功率只剩一个因子：加速度的平方。这个式子简单到不像结论，可它管着从天线到加速器的一整片问题。麻烦在后面——能量守恒要求“漏掉多少就少多少”，这条要求会逼出一个依赖加速度变化率的力，而那个力所在的方程，解起来不太讲理。</p>
+
+<h2 id="s-L5-22-01">只有加速才辐射</h2>
+
+<p>把 \(p=ex\) 代进 L5-18 的偶极辐射功率，\(\ddot p=ea\)，得</p>
+
+<div class="eq" id="eq-6-4-22-01">
+  \[ P=\frac{2e^{2}a^{2}}{3c^{3}}. \]
+  <span class="no">(6.4.13a)</span>
+</div>
+
+<p>三条前提必须同时成立，缺一条就换公式。<b>非相对论</b>：\(v\ll c\)。否则要用李纳–维谢尔场的辐射项，把 \(a^{2}\) 换成 \(a^{2}-\|\mathbf v\times\mathbf a\|^{2}/c^{2}\) 的组合，L5-23 给完整形式。<b>点状</b>：电荷尺寸远小于波长 \(c/\omega\)，否则各部分推迟相位不同，得按延展源积分。<b>真空</b>：介质里把 \(c\) 换成 \(c/n\)，同时多出切伦科夫辐射这条新通道。</p>
+
+<p>公式里只有 \(a\)，没有 \(v\)。这不是疏忽：匀速运动的电荷不辐射。它的场跟着它整体平移，能量分布不变，没有“净流出”。只有加速度让场线重新排队，才会甩出一层脱离电荷的波。直觉上可以这么记账：电荷周围的场像一件贴着身体的外套，匀速走时外套跟着走；一加速，外套被扯了一下，褶皱以 \(c\) 向外传开。</p>
+
+<p>量级感：电子在原子尺度的加速度约 \(10^{24}\ \mathrm{cm/s^{2}}\) 时，辐射功率约 \(10^{-3}\ \mathrm{erg/s}\)（算例 22.1 给出 \(2.85\times10^{-3}\ \mathrm{erg/s}\)）。而天线里电子的加速度远小于此，所以宏观电路的辐射可以忽略——这也是为什么电路理论里从来不需要写“辐射阻尼”这一项。反过来，储存环里的电子被磁铁强行转弯，加速度大得离谱，辐射就成了设计机器时必须先算的头号账。</p>
+
+<figure class="lab" id="fig-larmor">
+  <div class="lab-head"><span class="fig-no">图 4-10</span><h3>功率只认加速度的平方</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 350" role="img" aria-label="拉莫尔功率随加速度平方增长的双对数曲线与当前取值"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-la">加速度 a 的指数（单位 cm/s²） <output id="o-la">24.00</output></label><input id="s-la" type="range" min="22" max="26" step="0.05" value="24" data-dp="2"></div>
+    <div class="readout" id="larmor-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>双对数坐标下 \(P\propto a^{2}\) 是一条斜率 2 的直线。拖滑块把加速度从一个量级挪到下一个量级：读数里的 \(P\) 每挪一个量级就涨两个量级，这就是“平方”的样子。金色横线是算例 22.1 的 \(2.85\times10^{-3}\ \mathrm{erg/s}\)，滑块落在 \(a\approx10^{24}\ \mathrm{cm/s^{2}}\) 时曲线正好穿过它。注意纵轴跨度很大——从 \(10^{-7}\) 到 \(10^{3}\ \mathrm{erg/s}\)，这就是加速器与天线的差别。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-22-02">反作用力：能量守恒一行定出</h2>
+
+<p>辐射带走能量，电荷自己必须少掉同样的能量。要求这个账在<b>任意</b>一段运动中都能平，而不只是在一个周期里平：</p>
+
+<div class="eq" id="eq-6-4-22-02">
+  \[ \int_{t_{1}}^{t_{2}}\mathbf F_{\mathrm{rad}}\cdot\mathbf v\,\mathrm dt=-\int_{t_{1}}^{t_{2}}\frac{2e^{2}a^{2}}{3c^{3}}\,\mathrm dt. \]
+</div>
+
+<p>右边是 \(a^{2}\)，左边要凑出 \(a^{2}\)。试设 \(\mathbf F_{\mathrm{rad}}=A\dot{\mathbf a}\)（“急加速度”），分部积分一次：</p>
+
+<div class="eq" id="eq-6-4-22-03">
+  \[ \int A\dot{\mathbf a}\cdot\mathbf v\,\mathrm dt=-\int A\,\mathbf a\cdot\dot{\mathbf v}\,\mathrm dt+\left[A\,\mathbf a\cdot\mathbf v\right]_{t_{1}}^{t_{2}}. \]
+</div>
+
+<p>用 \(\dot{\mathbf v}=\mathbf a\)，右边第一项变成 \(-\int A a^{2}\,\mathrm dt\)。要它与 \(-\int\frac{2e^{2}}{3c^{3}}a^{2}\,\mathrm dt\) 在任意区间相等，只能取</p>
+
+<div class="eq" id="eq-6-4-22-04">
+  \[ A=\frac{2e^{2}}{3c^{3}},\qquad \mathbf F_{\mathrm{rad}}=\frac{2e^{2}}{3c^{3}}\,\dot{\mathbf a}. \]
+  <span class="no">(6.4.13)</span>
+</div>
+
+<p>这就是亚伯拉罕–洛伦兹力。它依赖加速度的时间导数，不依赖速度，也不依赖加速度本身。物理上说得通：只有“加速度在变”，电荷的场才被扯出不对称的形状，才有净动量往外带。</p>
+
+<p>那个边界项 \(\left[A\mathbf a\cdot\mathbf v\right]\) 不能对任意运动都消掉。周期性运动可以；端点恰好 \(\mathbf a\cdot\mathbf v=0\) 的运动也可以；但一般的加速运动不行。这一条不是技术细节，它预告了整个理论的地位：这个力只在“平均意义”或“长时标”上成立，逐瞬间的账并不严丝合缝。</p>
+
+<p>把力搬进运动方程：</p>
+
+<div class="eq" id="eq-6-4-22-05">
+  \[ m\dot{\mathbf v}=\mathbf F_{\mathrm{ext}}+\frac{2e^{2}}{3c^{3}}\dot{\mathbf a}. \]
+</div>
+
+<p>用 \(\dot{\mathbf a}=\ddot{\mathbf v}\) 一代，方程变成三阶。牛顿方程是二阶，给定位置与速度就定了未来；三阶方程要多给一个初始条件。所有麻烦都从这个多出来的条件里长出来。</p>
+
+<figure class="lab" id="fig-ratio">
+  <div class="lab-head"><span class="fig-no">图 4-11</span><h3>阻尼力有多小：比值差不多就是 τω</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 350" role="img" aria-label="辐射阻尼力与外力之比随频率变化的双对数曲线，电子与质子两条线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-lw">角频率的指数（单位 1/s） <output id="o-lw">16.00</output></label><input id="s-lw" type="range" min="10" max="26" step="0.1" value="16" data-dp="2"></div>
+    <div class="readout" id="ratio-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>对一个做简谐运动的电荷，\(\|\mathbf F_{\mathrm{rad}}\|/\|\mathbf F_{\mathrm{ext}}\|\approx\tau\omega\)，所以在双对数图上是一条斜率 1 的直线。青色是电子（\(\tau_{e}=6.27\times10^{-24}\ \mathrm s\)），朱红是质子（\(\tau_{p}=3.41\times10^{-27}\ \mathrm s\)）。拖频率往右：比值一路涨，但直到 \(\omega\approx1.6\times10^{23}\ \mathrm{s^{-1}}\) 才碰到 1（金色横线）。这个频率比可见光高七个量级——所以日常和原子尺度下，“辐射阻尼是小数”这句话永远成立。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-22-03">两种病态</h2>
+
+<p><b>（i）Runaway，自己加速自己。</b>令 \(\mathbf F_{\mathrm{ext}}=0\)，方程退化成 \(\dot{\mathbf a}=\dfrac{3mc^{3}}{2e^{2}}\mathbf a\)，解是指数：</p>
+
+<div class="eq" id="eq-6-4-22-06">
+  \[ \mathbf a(t)=\mathbf a(0)\,e^{t/\tau},\qquad \tau\equiv\frac{2e^{2}}{3mc^{3}}\approx6.3\times10^{-24}\ \mathrm s. \]
+</div>
+
+<p>没有外力，加速度却指数增长，能量凭空产生。这在物理上不能接受：真空中一个静止的电子不会突然自己窜出去。</p>
+
+<p><b>（ii）预加速，还没推就先动。</b>设外力在 \(t=0\) 突然加上，是一个台阶。三阶方程的解在 \(t\lt0\) 就有非零速度，衰减的尺度也是 \(\tau\)——电荷“提前知道”自己要受力。因果性被冒犯了。</p>
+
+<p>两种病态都发生在同一个尺度 \(\tau\) 上，这不是巧合。把电荷当成一个没有内部结构的点，而辐射反作用本质上是“电荷各部分对自己场的延迟作用”。这个自作用在 \(\tau\) 尺度上无法解析，三阶方程在那里失效。病态不是数学技巧的问题，是理论适用范围的问题：你问了一个理论没有资格回答的问题。</p>
+
+<p>标准处置有两条。第一条：只保留“物理的”解，把指数增长的 runaway 分支丢掉——它对应的能量没有来源。第二条：改用朗道–栗弗席兹形式，让病态根本不出现。两条处置在 \(t\gg\tau\) 时给同一答案。</p>
+
+<figure class="lab" id="fig-tau">
+  <div class="lab-head"><span class="fig-no">图 4-12</span><h3>τ 有多小：换成更重的粒子，它还会更小</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="阻尼时标与原子、强子、康普顿尺度的对数时间轴对比"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-lm">质量倍数的指数（0 就是电子） <output id="o-lm">0.00</output></label><input id="s-lm" type="range" min="0" max="3.3" step="0.02" value="0" data-dp="2"></div>
+    <div class="readout" id="tau-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>横轴是时间，对数刻度从 \(10^{-27}\) 到 \(10^{-12}\ \mathrm s\)。青色圆点是当前粒子的 \(\tau=2e^{2}/(3mc^{3})\)，金色竖线是几条参照尺度：强子过程 \(10^{-23}\ \mathrm s\)、康普顿周期 \(1.29\times10^{-21}\ \mathrm s\)、原子 \(10^{-16}\ \mathrm s\)。拖质量倍数：\(\tau\propto1/m\)，圆点向左跑，很快就跑到所有参照线的左边。这就是“预加速与 runaway 在实验里从不出现”的全部理由——它们的时间尺度比任何可观测过程短十个数量级以上。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-22-04">朗道–栗弗席兹约化</h2>
+
+<p>既然病态都挤在 \(\tau\) 尺度，而真实问题的时标远大于 \(\tau\)，就可以把方程里的 \(\dot{\mathbf a}\) 用“零阶方程”替换掉。零阶就是忽略辐射反作用：\(m\mathbf a\approx\mathbf F_{\mathrm{ext}}\)。两边对时间求导，\(\dot{\mathbf a}\approx\dot{\mathbf F}_{\mathrm{ext}}/m\)，代回 (6.4.13)：</p>
+
+<div class="eq" id="eq-6-4-22-07">
+  \[ \mathbf F_{\mathrm{rad}}\approx\frac{2e^{2}}{3mc^{3}}\,\frac{\mathrm d\mathbf F_{\mathrm{ext}}}{\mathrm dt}. \]
+  <span class="no">(6.4.14)</span>
+</div>
+
+<p>代价与收益要一起算。代价是丢掉 \(\tau\) 尺度的细节——那些细节本来也不可信。收益是方程降回二阶：不再 runaway，不再预加速，给定位置与速度就能定未来。它与实验符合得很好，电子在储存环里的辐射阻尼、激光冷却的平衡温度，都靠这个形式算。</p>
+
+<p>适用判据三条同时满足：<b>①</b> \(v\ll c\)（否则用相对论形式）；<b>②</b> \(\|\mathbf F_{\mathrm{rad}}\|\ll\|\mathbf F_{\mathrm{ext}}\|\)，即 \(\tau\|\dot{\mathbf a}\|\ll\|\mathbf a\|\)；<b>③</b> 观察时标 \(T\gg\tau\)。三条里任何一条不满足，这个约化就只是把误差藏起来，而不是消掉。</p>
+
+<p>相对论情形用四维写法：</p>
+
+<div class="eq" id="eq-6-4-22-08">
+  \[ f^{\mu}_{\mathrm{rad}}=\frac{2e^{2}}{3c^{3}}\left(\frac{\mathrm d^{2}p^{\mu}}{\mathrm d\tau^{2}}-\frac{p^{\mu}}{m^{2}c^{2}}\frac{\mathrm d p_{\nu}}{\mathrm d\tau}\frac{\mathrm d p^{\nu}}{\mathrm d\tau}\right), \]
+</div>
+
+<p>\(\tau\) 在这里是固有时，不是上面那个阻尼时标——同一个字母两个意思，读文献时要看清上下文。同步辐射的阻尼就靠这个式子算，L5-23 会给量级。</p>
+
+<h2 id="s-L5-22-05">什么时候必须换理论</h2>
+
+<p><b>分辨 \(\tau\) 尺度的物理。</b>任何要求看清 \(10^{-24}\ \mathrm s\) 的问题，经典电动力学已经失效，必须用量子电动力学。这不是“精度不够”，是理论的前提被拆了。</p>
+
+<p><b>强场。</b>辐射反作用与外力同量级时（极端激光场、脉冲星附近的强场），连朗道–栗弗席兹约化也不够，要用完整的量子电动力学处理。</p>
+
+<p><b>束缚态。</b>原子里的电子不能用“点电荷 + 拉莫尔”描述。虽然 \(\omega\tau\ll1\)（条件②满足），但量子效应主导，经典模型只能给量级。算例 22.1 会看到：经典估算给出 \(\mathrm{ns}\) 量级的寿命，恰好落在实验值的范围里，但精确值必须用量子力学，因为经典模型没有离散能级。</p>
+
+<p><b>宏观天线。</b>辐射阻尼在这里表现为“辐射电阻”，完全可以用经典电路处理，例如半波振子的辐射电阻约 \(73\ \Omega\)。不需要逐个电子去算 \(\tau\)——那是把尺子用错了地方。</p>
+
+<h2 id="s-L5-22-06">数值算例</h2>
+
+<p><b>算例 22.1 · 经典原子振子的辐射寿命。</b>把原子中的电子看成经典振子：振幅 \(x_{0}=1.0\times10^{-8}\ \mathrm{cm}\)、角频率 \(\omega=1.0\times10^{16}\ \mathrm{s^{-1}}\)。求加速度幅值、辐射功率与能量，估算“辐射寿命” \(E/P\)。</p>
+
+<p><b>加速度幅值：</b>\(a_{0}=\omega^{2}x_{0}=(10^{16})^{2}\times10^{-8}=1.0\times10^{24}\ \mathrm{cm/s^{2}}\)。</p>
+
+<p><b>辐射功率（时间平均）：</b>\(\langle P\rangle=\dfrac{2e^{2}\langle a^{2}\rangle}{3c^{3}}=\dfrac{e^{2}a_{0}^{2}}{3c^{3}}\)，</p>
+
+<div class="eq" id="eq-6-4-22-09">
+  \[ \langle P\rangle=\frac{(4.803\times10^{-10})^{2}\times(1.0\times10^{24})^{2}}{3\times(2.998\times10^{10})^{3}}
+   =\frac{2.307\times10^{-19}\times1.0\times10^{48}}{8.085\times10^{31}}=2.85\times10^{-3}\ \mathrm{erg/s}. \]
+</div>
+
+<p><b>振子能量：</b>（此处 \(E\) 表示能量，不是电场）\(E=\tfrac12m\omega^{2}x_{0}^{2}=0.5\times9.109\times10^{-28}\times10^{32}\times10^{-16}=4.55\times10^{-12}\ \mathrm{erg}\)。</p>
+
+<p><b>寿命：</b>\(E/\langle P\rangle=4.55\times10^{-12}/2.85\times10^{-3}=1.60\times10^{-9}\ \mathrm s\approx1.6\ \mathrm{ns}\)。</p>
+
+<p><b>量纲：</b>\(e^{2}a^{2}/c^{3}\) 为 \(\mathrm{erg\cdot cm\cdot(cm^{2}/s^{4})/(cm^{3}/s^{3})=erg/s}\)。<b>特例检查：</b>\(\omega\) 加倍（\(x_{0}\) 不变），\(a\) 四倍、\(P\) 十六倍、\(E\) 四倍，寿命缩到 \(1/4\)。<b>适用条件：</b>非相对论（\(v_{0}=\omega x_{0}=10^{8}\ \mathrm{cm/s}\)，约 \(c/300\)）、点状。<b>要点：</b>经典估算给 \(\mathrm{ns}\) 量级，与原子激发态的典型寿命（\(10^{-9}\sim10^{-8}\ \mathrm s\)）同量级，说明“辐射阻尼”在原子尺度确实重要；但精确值必须用量子力学，经典模型没有离散能级。</p>
+
+<p><b>算例 22.2 · 阻尼时标 \(\tau\) 有多小。</b>求电子的 \(\tau=2e^{2}/(3mc^{3})\)，以及对应的长度 \(c\tau\)；再与经典电子半径 \(r_{e}=e^{2}/(mc^{2})\) 和康普顿频率 \(\omega_{C}=mc^{2}/\hbar\) 比较。</p>
+
+<p><b>\(\tau\)：</b>\(e^{2}=2.307\times10^{-19}\ \mathrm{erg\cdot cm}\)、\(m=9.109\times10^{-28}\ \mathrm g\)、\(c^{3}=2.695\times10^{31}\ \mathrm{cm^{3}/s^{3}}\)，</p>
+
+<div class="eq" id="eq-6-4-22-10">
+  \[ \tau=\frac{2\times2.307\times10^{-19}}{3\times9.109\times10^{-28}\times2.695\times10^{31}}=\frac{4.614\times10^{-19}}{7.365\times10^{4}}=6.27\times10^{-24}\ \mathrm s. \]
+</div>
+
+<p><b>对应长度：</b>\(c\tau=2.998\times10^{10}\times6.27\times10^{-24}=1.88\times10^{-13}\ \mathrm{cm}\)。</p>
+
+<p><b>经典电子半径：</b>\(r_{e}=e^{2}/(mc^{2})=2.307\times10^{-19}/(9.109\times10^{-28}\times8.988\times10^{20})=2.82\times10^{-13}\ \mathrm{cm}\)，故 \(c\tau=\tfrac23r_{e}\)。</p>
+
+<p><b>频率上限：</b>\(1/\tau=1.59\times10^{23}\ \mathrm{s^{-1}}\)；而 \(\omega_{C}=mc^{2}/\hbar=8.187\times10^{-7}/1.055\times10^{-27}=7.76\times10^{20}\ \mathrm{s^{-1}}\)，故 \(1/\tau\approx200\,\omega_{C}\)。</p>
+
+<p><b>量纲：</b>\(e^{2}/(mc^{3})\) 为 \(\mathrm{(erg\cdot cm)/(g\cdot cm^{3}/s^{3})=s}\)；\(c\tau\) 为 \(\mathrm{cm}\)。<b>特例检查：</b>\(m\) 增大，\(\tau\) 变小（重粒子辐射阻尼更弱）；\(e\) 增大，\(\tau\) 变大。<b>适用条件：</b>经典点电荷模型；\(c\tau\) 与 \(r_{e}\) 同量级，说明“点电荷假设”在这里已经不可信。<b>要点：</b>\(\tau\) 比任何可观测过程都短约十个数量级（\(\tau\sim10^{-24}\ \mathrm s\)，强子尺度 \(10^{-23}\ \mathrm s\)，原子 \(10^{-16}\ \mathrm s\)），所以预加速与 runaway 在实践里从不出现在可观测量中；但 \(1/\tau\) 比康普顿频率还大两百倍，说明到了那个尺度经典理论早该换成量子电动力学。</p>
+
+<h2 id="s-L5-22-07">常见错误清单</h2>
+
+<ul>
+  <li><b>把拉莫尔公式用于 \(v\to c\)。</b>表现：算同步辐射仍用 \(P=2e^{2}a^{2}/3c^{3}\)。纠正：相对论要用李纳–维谢尔辐射项，功率可差 \(\gamma^{4}\) 量级。</li>
+  <li><b>把辐射阻尼当“另一种力”塞进受力分析。</b>表现：写 \(m\mathbf a=\mathbf F_{\mathrm{ext}}+\mathbf F_{\mathrm{rad}}\) 却不检查量级。纠正：先算 \(\|\mathbf F_{\mathrm{rad}}\|/\|\mathbf F_{\mathrm{ext}}\|\sim\tau\omega\)，远小于 1 才能当小扰动。</li>
+  <li><b>忽略三阶方程的病态。</b>表现：直接数值积分亚伯拉罕–洛伦兹方程，得到指数增长。纠正：要么丢掉 runaway 分支，要么改用朗道–栗弗席兹形式。</li>
+  <li><b>以为预加速“证明因果性被破坏”。</b>表现：宣布相对论错了。纠正：预加速发生在 \(\tau\sim10^{-24}\ \mathrm s\) 尺度，是点电荷有效理论失效的信号，不是自然界的因果性失效。</li>
+  <li><b>把 \(\tau\) 当成“电子的大小”。</b>表现：说“电子半径是 \(c\tau\)”。纠正：\(c\tau=\tfrac23r_{e}\) 只是一个特征长度；电子在标准模型里是点粒子，\(r_{e}\) 也只是经典记号。</li>
+  <li><b>在介质中使用真空的 \(c\)。</b>表现：算介质中的辐射阻尼仍用 \(c\)。纠正：要换 \(c/n\)，并考虑切伦科夫辐射等新通道。</li>
+</ul>
+
+<div class="wrong">
+  <span class="tag">说匀速运动的电荷“总在辐射，只是看不见”</span>
+  <p>匀速电荷没有辐射。拉莫尔公式里只有 \(a\)，\(v\) 根本不出现；李纳–维谢尔场里也只有 \(\dot{\boldsymbol\beta}\) 那一项能跑到无穷远。把“带电粒子一直在发光”当成常识，会算出一列匀速运动的电子不断损失能量，与实验直接冲突。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 runaway 当成“理论预言了永动机”</span>
+  <p>runaway 是方程多出来的一个数学分支，不是物理预言。三阶方程比牛顿方程多要一个初始条件，数学上就允许 \(a\propto e^{t/\tau}\)；物理上必须用“未来不发散”的边界条件把它剔掉。说“能量守恒被破坏”，等于承认自己用了错误分支。</p>
+</div>
+
+<h2 id="s-L5-22-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>由 \(P=2e^{2}a^{2}/(3c^{3})\) 与能量守恒条件 \(\int\mathbf F_{\mathrm{rad}}\cdot\mathbf v\,\mathrm dt=-\int P\,\mathrm dt\)，推出 \(\mathbf F_{\mathrm{rad}}=(2e^{2}/3c^{3})\dot{\mathbf a}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>设 \(\mathbf F_{\mathrm{rad}}=A\dot{\mathbf a}\)，分部积分：\(\int A\dot{\mathbf a}\cdot\mathbf v\,\mathrm dt=-\int A\mathbf a\cdot\dot{\mathbf v}\,\mathrm dt+[A\mathbf a\cdot\mathbf v]\)。</p>
+    <p>因 \(\dot{\mathbf v}=\mathbf a\)，得 \(-\int A a^{2}\,\mathrm dt+[A\mathbf a\cdot\mathbf v]\)。要它与 \(-\int\frac{2e^{2}}{3c^{3}}a^{2}\,\mathrm dt\) 在任意区间相等，需 \(A=2e^{2}/(3c^{3})\)，且边界项在“周期性或端点处 \(\mathbf a\cdot\mathbf v=0\)”时为零。</p>
+    <p><b>注意：</b>边界项不能对任意运动都消掉，这正是亚伯拉罕–洛伦兹力只在“平均意义/长时标”上成立的原因。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>质子的 \(m_{p}/m_{e}=1836\)，求质子的 \(\tau_{p}\)，并与电子比较。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\tau=2e^{2}/(3mc^{3})\propto1/m\)，故 \(\tau_{p}=\tau_{e}/1836=6.27\times10^{-24}/1836=3.41\times10^{-27}\ \mathrm s\)。</p>
+    <p><b>含义：</b>质子辐射阻尼时标更短（同样电荷下质量大、加速度小，辐射弱，反作用相对更小）。\(\tau_{p}\) 远小于强相互作用时标 \(10^{-23}\ \mathrm s\)，说明对质子谈“经典辐射反作用”已完全超出适用范围。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>“把亚伯拉罕–洛伦兹方程精确积分，得到电荷在无外力时自行加速，所以能量守恒被破坏。”如何回应？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>那个解是方程<b>多出来的</b>一个分支，不是物理预测。三阶方程比牛顿方程多一个初始条件，数学上允许 \(a\propto e^{t/\tau}\)；物理上必须通过“未来不发散”的边界条件把它剔除。</p>
+    <p><b>能量账：</b>被剔除的分支需要无限多的能量来源，而物理分支满足 \(\int\mathbf F_{\mathrm{rad}}\cdot\mathbf v\,\mathrm dt=-\int P\,\mathrm dt\)，能量守恒成立。</p>
+    <p><b>更彻底的做法：</b>用朗道–栗弗席兹约化，方程降回二阶，病态根本不出现；它与实验（储存环辐射阻尼、激光冷却）符合。所以“能量守恒被破坏”是误用了错误分支，不是理论的失败。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-21.html"><span class="dir">上一课 · L5-21</span><span class="to">← 电磁场的能动张量</span></a><a class="next" href="L5-23.html"><span class="dir">下一课 · L5-23</span><span class="to">相对论性运动电荷的场与同步辐射 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var E2 = 2.307e-19;          /* e², erg·cm */
+  var ME = 9.109e-28;          /* g */
+  var CC = 2.998e10;           /* cm/s */
+  var TAU_E = 2*E2/(3*ME*CC*CC*CC);
+
+  function lg(v){ return Math.log(v)/Math.LN10; }
+
+  /* ---------- 图 4-10 拉莫尔 P ∝ a² ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-larmor svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0 = 96, X1 = 648, Y0 = 290, Y1 = 40;
+    var LX0 = 22, LX1 = 26, LY0 = -8, LY1 = 4;
+    function px(a){ return X0 + (lg(a)-LX0)/(LX1-LX0)*(X1-X0); }
+    function py(p){ return Y0 - (lg(p)-LY0)/(LY1-LY0)*(Y0-Y1); }
+    var k;
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-10, y:Y0+30, 'font-size':'10', fill:'#7c7566', text:'a (cm/s²)'}, gBase);
+    el('text', {x:X0-64, y:Y1-10, 'font-size':'10', fill:'#7c7566', text:'P (erg/s)'}, gBase);
+    for(k=LX0;k<=LX1;k++){
+      el('line', {x1:px(Math.pow(10,k)), y1:Y1, x2:px(Math.pow(10,k)), y2:Y0, class:'grid'}, gBase);
+      el('text', {x:px(Math.pow(10,k)), y:Y0+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:'10'+sup(k)}, gBase);
+    }
+    for(k=LY0;k<=LY1;k+=4){
+      el('line', {x1:X0, y1:py(Math.pow(10,k)), x2:X1, y2:py(Math.pow(10,k)), class:'grid'}, gBase);
+      el('text', {x:X0-10, y:py(Math.pow(10,k))+3, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:'10'+sup(k)}, gBase);
+    }
+    function sup(n){
+      var m = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+      return String(n).split('').map(function(c){ return m[c] || c; }).join('');
+    }
+    var pk = 2*E2/(3*CC*CC*CC);
+    el('line', {x1:X0, y1:py(2.85e-3), x2:X1, y2:py(2.85e-3), stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'6 5'}, gBase);
+    el('text', {x:X1-6, y:py(2.85e-3)-6, 'text-anchor':'end', 'font-size':'9.5', fill:'#a9853f', text:'算例 22.1：2.85×10⁻³ erg/s'}, gBase);
+
+    function draw(){
+      var ex = parseFloat(document.getElementById('s-la').value);
+      var a = Math.pow(10, ex);
+      var P = pk*a*a;
+      L.clear(gDyn);
+      var i, ap, pp, d = '';
+      for(i=0;i<=120;i++){
+        ap = Math.pow(10, LX0 + (LX1-LX0)*i/120);
+        pp = pk*ap*ap;
+        d += (i ? 'L' : 'M') + px(ap).toFixed(1) + ' ' + py(pp).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2'}, gDyn);
+      var cx = px(a), cy = Math.max(Y1-2, Math.min(Y0-2, py(P)));
+      el('line', {x1:cx, y1:Y0, x2:cx, y2:cy, stroke:'#a8442c', 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('line', {x1:X0, y1:cy, x2:cx, y2:cy, stroke:'#a8442c', 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('circle', {cx:cx, cy:cy, r:5, fill:'#a8442c'}, gDyn);
+      el('text', {x:cx+8, y:cy-8, 'font-size':'10', fill:'#a8442c', text:fmtSci(P)+' erg/s'}, gDyn);
+
+      document.getElementById('larmor-read').innerHTML =
+        'a = <b>' + fmtSci(a) + '</b> cm/s²　P = 2e²a²/(3c³) = <b>' + fmtSci(P) + '</b> erg/s = ' +
+        fmtSci(P*1e-7) + ' W　（a 每涨 1 个量级，P 涨 2 个量级）';
+    }
+    function fmtSci(v){
+      var e = Math.floor(lg(v));
+      var m = v/Math.pow(10,e);
+      if(m >= 9.995){ m /= 10; e += 1; }
+      if(m < 0.0995 && m > 0){ m *= 10; e -= 1; }
+      return num(m,2) + '×10' + sup(e);
+    }
+    L.bind('s-la', draw);
+  })();
+
+  /* ---------- 图 4-11 阻尼力与外力的比值 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-ratio svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0 = 96, X1 = 648, Y0 = 275, Y1 = 46;
+    var LX0 = 10, LX1 = 26, LY0 = -16, LY1 = 4;
+    var TAU_P = TAU_E/1836;
+    function px(w){ return X0 + (lg(w)-LX0)/(LX1-LX0)*(X1-X0); }
+    function py(r){ return Y0 - (lg(r)-LY0)/(LY1-LY0)*(Y0-Y1); }
+    function sup(n){
+      var m = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+      return String(n).split('').map(function(c){ return m[c] || c; }).join('');
+    }
+    var k;
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-16, y:Y0+30, 'font-size':'10', fill:'#7c7566', text:'ω (1/s)'}, gBase);
+    el('text', {x:X0-70, y:Y1-8, 'font-size':'10', fill:'#7c7566', text:'F_rad / F_ext'}, gBase);
+    for(k=LX0;k<=LX1;k+=4){
+      el('text', {x:px(Math.pow(10,k)), y:Y0+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:'10'+sup(k)}, gBase);
+    }
+    for(k=-16;k<=4;k+=4){
+      el('line', {x1:X0, y1:py(Math.pow(10,k)), x2:X1, y2:py(Math.pow(10,k)), class:'grid'}, gBase);
+      el('text', {x:X0-10, y:py(Math.pow(10,k))+3, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:'10'+sup(k)}, gBase);
+    }
+    el('line', {x1:X0, y1:py(1), x2:X1, y2:py(1), stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'6 5'}, gBase);
+    el('text', {x:px(1e20), y:py(1)-9, 'text-anchor':'middle', 'font-size':'9.5', fill:'#a9853f', text:'比值 = 1：阻尼与外力同量级'}, gBase);
+    el('line', {x1:px(1/TAU_E), y1:Y1, x2:px(1/TAU_E), y2:Y0, stroke:'#a8442c', 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gBase);
+    el('text', {x:px(1/TAU_E)+6, y:Y1+12, 'font-size':'9', fill:'#a8442c', text:'1/τₑ ≈ 1.6×10²³'}, gBase);
+
+
+    function draw(){
+      var ex = parseFloat(document.getElementById('s-lw').value);
+      var w = Math.pow(10, ex);
+      var re = TAU_E*w, rp = TAU_P*w;
+      L.clear(gDyn);
+      var d1 = 'M' + px(Math.pow(10,LX0)) + ' ' + py(TAU_E*Math.pow(10,LX0)) +
+               'L' + px(Math.pow(10,LX1)) + ' ' + py(TAU_E*Math.pow(10,LX1));
+      var d2 = 'M' + px(Math.pow(10,LX0)) + ' ' + py(TAU_P*Math.pow(10,LX0)) +
+               'L' + px(Math.pow(10,LX1)) + ' ' + py(TAU_P*Math.pow(10,LX1));
+      el('path', {d:d1, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2'}, gDyn);
+      el('path', {d:d2, fill:'none', stroke:'#a8442c', 'stroke-width':'2', 'stroke-dasharray':'6 4'}, gDyn);
+      var cy = Math.max(Y1, Math.min(Y0, py(re)));
+      el('line', {x1:px(w), y1:Y0, x2:px(w), y2:cy, stroke:'#a8442c', 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('circle', {cx:px(w), cy:cy, r:5, fill:'#1f5c5f'}, gDyn);
+      el('text', {x:px(w)+8, y:cy-8, 'font-size':'10', fill:'#1f5c5f', text:'电子 '+sci(re)}, gDyn);
+      el('text', {x:px(w)+8, y:cy+16, 'font-size':'10', fill:'#a8442c', text:'质子 '+sci(rp)}, gDyn);
+
+      document.getElementById('ratio-read').innerHTML =
+        'ω = <b>' + sci(w) + '</b> s⁻¹　电子 τₑω = <b>' + sci(re) + '</b>' +
+        '　质子 τₚω = <b>' + sci(rp) + '</b>' +
+        '　（比值 ≪ 1 才能把阻尼当小扰动；τₑ = ' + sci(TAU_E) + ' s）';
+    }
+    function sci(v){
+      var e = Math.floor(lg(v));
+      return num(v/Math.pow(10,e),2) + '×10' + sup(e);
+    }
+    L.bind('s-lw', draw);
+  })();
+
+  /* ---------- 图 4-12 τ 的时间轴 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-tau svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0 = 84, X1 = 664, YM = 150;
+    var T0 = -27, T1 = -12;
+    function px(t){ return X0 + (lg(t)-T0)/(T1-T0)*(X1-X0); }
+    function sup(n){
+      var m = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+      return String(n).split('').map(function(c){ return m[c] || c; }).join('');
+    }
+    var k;
+
+    el('line', {x1:X0, y1:YM, x2:X1, y2:YM, class:'axis'}, gBase);
+    for(k=T0;k<=T1;k++){
+      var big = (k % 3 === 0);
+      el('line', {x1:px(Math.pow(10,k)), y1:YM-(big?10:5), x2:px(Math.pow(10,k)), y2:YM+(big?10:5), class:'axis'}, gBase);
+      if(big) el('text', {x:px(Math.pow(10,k)), y:YM+28, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:'10'+sup(k)}, gBase);
+    }
+    el('text', {x:X1, y:YM+52, 'text-anchor':'end', 'font-size':'10', fill:'#7c7566', text:'时间 (s)'}, gBase);
+    var refs = [
+      {t:1e-23, lab:'强子 10⁻²³'},
+      {t:1.29e-21, lab:'康普顿周期 1.3×10⁻²¹'},
+      {t:1e-16, lab:'原子 10⁻¹⁶'}
+    ];
+    for(k=0;k<refs.length;k++){
+      var r = refs[k];
+      el('line', {x1:px(r.t), y1:YM-26, x2:px(r.t), y2:YM-6, stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gBase);
+      el('text', {x:px(r.t)+5, y:YM-32, 'font-size':'9', fill:'#a9853f', text:r.lab}, gBase);
+    }
+
+    function draw(){
+      var ratio = Math.pow(10, parseFloat(document.getElementById('s-lm').value));
+      var tau = TAU_E/ratio;
+      L.clear(gDyn);
+      var cx = px(tau);
+      el('line', {x1:cx, y1:YM-62, x2:cx, y2:YM+12, stroke:'#1f5c5f', 'stroke-width':'1.4', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:cx, cy:YM, r:6, fill:'#1f5c5f'}, gDyn);
+      el('text', {x:cx, y:YM-72, 'text-anchor':'middle', 'font-size':'10.5', fill:'#1f5c5f', text:'τ = '+sci(tau)+' s'}, gDyn);
+      el('text', {x:X0, y:YM+96, 'font-size':'9.5', fill:'#7c7566', text:'cτ = '+sci(tau*CC)+' cm = '+num(tau*CC*1e13,2)+' fm'}, gDyn);
+      el('text', {x:X0, y:YM+114, 'font-size':'9.5', fill:'#7c7566', text:'1/τ = '+sci(1/tau)+' s⁻¹（这个频率以上经典理论失效）'}, gDyn);
+
+      document.getElementById('tau-read').innerHTML =
+        'm/mₑ = <b>' + num(ratio,2) + '</b>　τ = 2e²/(3mc³) = <b>' + sci(tau) + '</b> s' +
+        '　cτ = <b>' + sci(tau*CC) + '</b> cm' +
+        '　（电子 ' + sci(TAU_E) + ' s；质子 ' + sci(TAU_E/1836) + ' s）';
+    }
+    function sci(v){
+      var e = Math.floor(lg(v));
+      var m = v/Math.pow(10,e);
+      if(m >= 9.995){ m /= 10; e += 1; }
+      if(m < 0.0995){ m *= 10; e -= 1; }
+      return num(m,2) + '×10' + sup(e);
+    }
+    L.bind('s-lm', draw);
+  })();
+})();
+</script>
+</body>
+</html>

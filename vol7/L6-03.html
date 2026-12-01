@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L6-03 张量：为什么必须带指标 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 7 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L6-01.html">01</a><a href="L6-02.html">02</a><a href="L6-03.html">03</a>
+    <a href="L6-04.html">04</a><a href="L6-05.html">05</a><a href="L6-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 7 卷 · 第 1 章 · L6-03</span></div>
+  <h1>张量：为什么必须带指标</h1>
+  <p class="standfirst">在纸上画一支箭头，量出它“向东 \(3\ \mathrm{cm}\)、向北 \(4\ \mathrm{cm}\)”。把纸原地转 \(30^\circ\)，箭头没动，两个数都变了，斜边还是 \(5\ \mathrm{cm}\)。哪个数是真的？都真，也都不真——它们只是同一支箭头在两套刻度下的账。广义相对论要处理的，就是这种“账会变、东西不变”的量。给它们配上上下标，不是装饰，是记账规则。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L6-02 坐标与雅可比、第五卷时空间隔</span>
+    <span>这一节解决：切空间 · 对偶 · 变换律 · 缩并</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节的记账。</b>正文与公式取 \(G=c=1\)，号差 \((+,-,-,-)\)；算例恢复 SI，每个数带单位。空间指标用拉丁字母 \(i,j,k\)，时空指标用希腊字母 \(\mu,\nu,\lambda,\rho\)。上标一律表示“逆变分量”，下标一律表示“协变分量”，二者都不是指数；需要写平方时，把指数写在括号外，如 \((V^{\theta})^{2}\)。度规 \(g_{\mu\nu}\) 负责升降指标，逆度规记 \(g^{\mu\nu}\)。</p>
+</div>
+
+<p class="lede">上一节造出了度规，长度有了算法。可一旦要描述“方向”“流量”“应力”这类东西，麻烦就来了：它们在两套坐标里的分量不一样，却又指同一个对象。物理定律若写成“某一个分量等于某个数”，换个坐标就失效。解决办法不是每次换坐标都重推一遍，而是把所有可能的换法一次编码进对象本身。这套编码就是张量，指标就是编码的位数。</p>
+
+<h2 id="s-L6-03-01">两种图像：箭头与算符</h2>
+
+<p>流形上每一点，都挂着一个平坦的矢量空间，叫切空间。它收留“从这一点出发的所有可能方向”。球面上一点的正切平面，就是那块理想化的平地。点的坐标卡换了，切空间还是那个切空间，只是描述它的基换了。</p>
+
+<p>切矢量有两种同样合法的图像。第一种是箭头：一条曲线 \(x^{\mu}(\lambda)\) 在一点的切矢量，分量是 \(\mathrm dx^{\mu}/\mathrm d\lambda\)，方向加步速，一目了然。第二种是算符：沿某方向求方向导数。取坐标基</p>
+
+<div class="eq" id="eq-7-1-3-01">
+  \[ e_{\mu}=\frac{\partial}{\partial x^{\mu}}, \]
+</div>
+
+<p>则 \(V=V^{\mu}e_{\mu}\) 作用在函数 \(f\) 上，给出 \(V(f)=V^{\mu}\partial f/\partial x^{\mu}\)。两种图像等价：箭头给分量，算符给“怎么作用”。用算符图像推导变换律会省很多事，因为链式法则直接写在脸上。</p>
+
+<p>有个细节容易漏：基矢量不是单位长。极坐标里 \(e_{\theta}=\partial/\partial\theta\) 的长度是 \(r\)，因为 \(\theta\) 变 \(1\) 弧度，弧长变 \(r\)。所以 \(V^{\theta}=1\) 的矢量，物理长度是 \(r\) 米，不是 \(1\) 米。分量必须配上度规才能读成物理量，这件事上一节已经埋下伏笔。</p>
+
+<p>切空间之间不能随便搬箭头。不同点的切空间是不同的矢量空间，\(p\) 点的箭头不能直接拿到 \(q\) 点相减。要比较，得先规定“怎么平行地搬过去”，那是下一节的事。这里只强调：切矢量住在一点上，不是两点之间的位移。</p>
+
+<h2 id="s-L6-03-02">对偶矢量：吃进箭头，吐出一个数</h2>
+
+<p>对偶空间是切空间上的全体线性泛函。基取坐标微分 \(e^{\mu}=\mathrm dx^{\mu}\)，配对关系是</p>
+
+<div class="eq" id="eq-7-1-3-02">
+  \[ e^{\mu}(e_{\nu})=\delta^{\mu}{}_{\nu}. \]
+</div>
+
+<p>为什么是它：\(\mathrm dx^{\mu}\) 吃进 \(\partial/\partial x^{\nu}\)，吐出 \(\partial x^{\mu}/\partial x^{\nu}=\delta^{\mu}{}_{\nu}\)。一个对偶矢量写成 \(\omega=\omega_{\mu}e^{\mu}\)，它对 \(V=V^{\nu}e_{\nu}\) 的作用是</p>
+
+<div class="eq" id="eq-7-1-3-03">
+  \[ \omega(V)=\omega_{\mu}V^{\nu}e^{\mu}(e_{\nu})
+     =\omega_{\mu}V^{\nu}\delta^{\mu}{}_{\nu}=\omega_{\mu}V^{\mu}. \]
+</div>
+
+<p>这就是缩并：一个上标与一个下标配对，结果是一个标量，与坐标无关。整个张量代数里，缩并是唯一能把指标消掉的运算。单独一个上标或单独一个下标，不能出现在最终方程的两边，否则两边变换规则不匹配。</p>
+
+<p>梯度为什么天然是下标对象？函数 \(f\) 的微分 \(\mathrm df=(\partial f/\partial x^{\mu})\mathrm dx^{\mu}\)，吃进一个方向 \(V\)，吐出沿该方向的变化率 \(\mathrm df(V)=V^{\mu}\partial_{\mu}f\)。它从定义上就是“吃矢量、吐数”的机器，分量是 \(\omega_{\mu}=\partial_{\mu}f\)。这不是约定，是微分的本性。</p>
+
+<h2 id="s-L6-03-03">上下标不是指数</h2>
+
+<p>在极坐标里取同一个几何对象的两种读数。设 \(\omega=\mathrm d\theta\)，它的下标分量是 \(\omega_{\theta}=1\)，因为 \(\mathrm d\theta=1\cdot\mathrm d\theta\)。用度规升指标，得到对应的矢量分量：</p>
+
+<div class="eq" id="eq-7-1-3-04">
+  \[ V^{\theta}=g^{\theta\theta}\omega_{\theta}=\frac{1}{r^{2}}\times1=\frac{1}{r^{2}}. \]
+</div>
+
+<p>在 \(r=2.0\ \mathrm{m}\) 处，\(\omega_{\theta}=1\)，而 \(V^{\theta}=0.25\ \mathrm{m^{-2}}\)。数值差了一个 \(r^{2}\)，可它们是同一个对象的两种读数。为什么敢说“同一个”？因为度规给出了矢量与对偶矢量的自然对应，而且两者的长度一致：</p>
+
+<div class="eq" id="eq-7-1-3-05">
+  \[ |\omega|=\sqrt{g^{\theta\theta}\omega_{\theta}\omega_{\theta}}
+     =\sqrt{\frac{1}{r^{2}}\times1}=\frac1r=0.50\ \mathrm{m^{-1}}, \]
+  \[ |V|=\sqrt{g_{\theta\theta}V^{\theta}V^{\theta}}
+     =\sqrt{r^{2}\times\frac{1}{r^{4}}}=\frac1r=0.50\ \mathrm{m^{-1}}. \]
+</div>
+
+<p>上标与下标标记的是变换方式，不是“第几次方”。写 \(V^{\mu}\) 时，\(\mu\) 是一个变换槽位；写 \((V^{\theta})^{2}\) 才是平方。同一个字母在同一式里既作指标又作指数是坏习惯，本卷一律避免：分量指标只用字母。</p>
+
+<figure class="lab" id="fig-raise">
+  <div class="lab-head"><span class="fig-no">图 1-07</span><h3>升指标：下标 \(1\) 与上标 \(1/r^{2}\) 是同一支尺</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="极坐标中单位角对应的弧长随半径变化，右侧给出对偶分量与矢量分量"><title>极坐标中单位角对应的弧长随半径变化，右侧给出对偶分量与矢量分量</title><desc>极坐标中单位角对应的弧长随半径变化，右侧给出对偶分量与矢量分量</desc><g><line x1="35" y1="200" x2="375" y2="200" class="axis"></line><line x1="205" y1="350" x2="205" y2="50" class="axis"></line><text x="420" y="46" class="lbl">同一个对象 dθ 的两种读数</text><rect x="420" y="70" width="270" height="170" fill="none" stroke="var(--rule)"></rect></g><g><circle cx="205" cy="200" r="72" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"></circle><line x1="205" y1="200" x2="277" y2="200" stroke="var(--warm)" stroke-width="1.1"></line><line x1="205" y1="200" x2="243.90176602250608" y2="139.41408909383145" stroke="var(--warm)" stroke-width="1.1"></line><path d="M 205 128 A 72 72 0 0 1 243.90176602250608 139.41408909383145" fill="none" stroke="var(--accent)" stroke-width="3"></path><circle cx="205" cy="200" r="3" fill="var(--red)"></circle><text x="256.84" y="140.16" font-size="11" fill="var(--accent)">1 rad</text><text x="283" y="204" font-size="11" fill="var(--warm)">r</text><text x="436" y="104" font-size="12" fill="var(--ink-2)">ω_θ = 1（无量纲）</text><text x="436" y="134" font-size="12" fill="var(--ink-2)">g^θθ = 0.25 m⁻²</text><text x="436" y="164" font-size="12" fill="var(--red)">V^θ = 0.25 m⁻²</text><text x="436" y="194" font-size="12" fill="var(--accent)">|ω| = |V| = 0.5 m⁻¹</text><text x="436" y="224" font-size="11" fill="var(--muted)">分量差 r²，范数相等</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>青色弧是 \(1\) 弧度对应的弧长，等于半径 \(r\) 米；它说明“角度”这把尺的刻度随半径伸缩。图中取 \(r=2\ \mathrm{m}\)：协变分量 \(\omega_{\theta}=1\) 始终不动，升指标后的 \(V^{\theta}=1/r^{2}=0.25\ \mathrm{m^{-2}}\)，两者的范数都等于 \(1/r=0.5\ \mathrm{m^{-1}}\)。把 \(r\) 取到 \(4\ \mathrm{m}\)，上标分量只剩 \(0.0625\ \mathrm{m^{-2}}\)，范数 \(0.25\ \mathrm{m^{-1}}\)，可它们描述的仍是同一个“单位角”对象。分量在变，对象不变。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-03-04">变换律：每个指标一条因子</h2>
+
+<p>张量的定义不靠“数组”，靠“怎么变”。把变换律从头推一遍，五步，不背公式。</p>
+
+<p><b>（i）基矢量怎么变。</b>新坐标 \(x'^{\mu}\) 是旧坐标的函数，链式法则给</p>
+
+<div class="eq" id="eq-7-1-3-06">
+  \[ e'_{\mu}=\frac{\partial}{\partial x'^{\mu}}
+     =\frac{\partial x^{\nu}}{\partial x'^{\mu}}\frac{\partial}{\partial x^{\nu}}
+     =\frac{\partial x^{\nu}}{\partial x'^{\mu}}e_{\nu}. \]
+</div>
+
+<p>这一步只是链式法则，没有新假设。注意方向：新基用旧基展开，系数是“旧对新”的偏导。</p>
+
+<p><b>（ii）矢量分量怎么变。</b>矢量本身不随坐标改变：\(V=V'^{\mu}e'_{\mu}=V^{\nu}e_{\nu}\)。把 \(e'_{\mu}\) 代进去：</p>
+
+<div class="eq" id="eq-7-1-3-07">
+  \[ V'^{\mu}\frac{\partial x^{\nu}}{\partial x'^{\mu}}e_{\nu}=V^{\nu}e_{\nu}
+     \quad\Longrightarrow\quad
+     V^{\nu}=V'^{\mu}\frac{\partial x^{\nu}}{\partial x'^{\mu}}. \]
+</div>
+
+<p>两边乘逆矩阵 \(\partial x'^{\rho}/\partial x^{\nu}\) 并对 \(\nu\) 求和，利用 \(\frac{\partial x'^{\rho}}{\partial x^{\nu}}\frac{\partial x^{\nu}}{\partial x'^{\mu}}=\delta^{\rho}{}_{\mu}\)：</p>
+
+<div class="eq" id="eq-7-1-3-08">
+  \[ V'^{\mu}=\frac{\partial x'^{\mu}}{\partial x^{\nu}}V^{\nu}. \]
+</div>
+
+<p><b>（iii）对偶分量怎么变。</b>先求对偶基。要求 \(e'^{\mu}(e'_{\nu})=\delta^{\mu}{}_{\nu}\)。设 \(e'^{\mu}=A^{\mu}{}_{\alpha}e^{\alpha}\)，则</p>
+
+<div class="eq" id="eq-7-1-3-09">
+  \[ A^{\mu}{}_{\alpha}e^{\alpha}\left(\frac{\partial x^{\beta}}{\partial x'^{\nu}}e_{\beta}\right)
+     =A^{\mu}{}_{\alpha}\frac{\partial x^{\beta}}{\partial x'^{\nu}}\delta^{\alpha}{}_{\beta}
+     =A^{\mu}{}_{\alpha}\frac{\partial x^{\alpha}}{\partial x'^{\nu}}=\delta^{\mu}{}_{\nu}. \]
+</div>
+
+<p>故 \(A^{\mu}{}_{\alpha}=\partial x'^{\mu}/\partial x^{\alpha}\)，即 \(e'^{\mu}=(\partial x'^{\mu}/\partial x^{\alpha})e^{\alpha}\)。再由 \(\omega=\omega'_{\mu}e'^{\mu}=\omega_{\nu}e^{\nu}\) 得</p>
+
+<div class="eq" id="eq-7-1-3-10">
+  \[ \omega'_{\mu}=\frac{\partial x^{\nu}}{\partial x'^{\mu}}\omega_{\nu}. \]
+</div>
+
+<p>上标用“新对旧”，下标用“旧对新”，方向正好相反。记反了，所有公式的符号都会跟着错。</p>
+
+<p><b>（iv）二阶张量。</b>以 \(T=T^{\mu\nu}e_{\mu}\otimes e_{\nu}\) 为例。把 (i) 反过来，\(e_{\mu}=(\partial x^{\alpha}/\partial x'^{\mu})e'_{\alpha}\)，代入：</p>
+
+<div class="eq" id="eq-7-1-3-11">
+  \[ T=T^{\mu\nu}\frac{\partial x^{\alpha}}{\partial x'^{\mu}}\frac{\partial x^{\beta}}{\partial x'^{\nu}}
+     e'_{\alpha}\otimes e'_{\beta}\equiv T'^{\alpha\beta}e'_{\alpha}\otimes e'_{\beta}. \]
+</div>
+
+<p>比较系数，再两边乘雅可比把 \(T^{\mu\nu}\) 解出来：</p>
+
+<div class="eq" id="eq-7-1-3-12">
+  \[ T'^{\mu\nu}=\frac{\partial x'^{\mu}}{\partial x^{\alpha}}\frac{\partial x'^{\nu}}{\partial x^{\beta}}T^{\alpha\beta}. \]
+</div>
+
+<p>一个上标一个下标的混合张量，规律相同：\(T'^{\mu}{}_{\nu}=(\partial x'^{\mu}/\partial x^{\alpha})(\partial x^{\beta}/\partial x'^{\nu})T^{\alpha}{}_{\beta}\)。三阶、四阶依此类推，每个指标一条因子。二阶张量乘两个因子，不是乘一个——这是最常见的漏项。</p>
+
+<p><b>（v）度规也是张量。</b>线元是标量：\(\mathrm ds^{2}=g'_{\mu\nu}\mathrm dx'^{\mu}\mathrm dx'^{\nu}=g_{\alpha\beta}\mathrm dx^{\alpha}\mathrm dx^{\beta}\)。把 \(\mathrm dx^{\alpha}=(\partial x^{\alpha}/\partial x'^{\mu})\mathrm dx'^{\mu}\) 代入右边，比较 \(\mathrm dx'^{\mu}\mathrm dx'^{\nu}\) 的系数：</p>
+
+<div class="eq" id="eq-7-1-3-13">
+  \[ g'_{\mu\nu}=\frac{\partial x^{\alpha}}{\partial x'^{\mu}}\frac{\partial x^{\beta}}{\partial x'^{\nu}}g_{\alpha\beta}. \]
+</div>
+
+<p>这正是协变二阶张量的变换律。用它可以把直角坐标的 \(\mathrm{diag}(1,1)\) 变成极坐标的 \(\mathrm{diag}(1,r^{2})\)——L6-02 已经算过一次，现在知道那是张量变换律的实例，不是巧合。</p>
+
+<figure class="lab" id="fig-rot">
+  <div class="lab-head"><span class="fig-no">图 1-08</span><h3>坐标转 \(30^\circ\)：矩阵四个元素都变，迹不动</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="坐标轴旋转与二阶张量分量的变化，右侧显示两个矩阵"><title>坐标轴旋转与二阶张量分量的变化，右侧显示两个矩阵</title><desc>坐标轴旋转与二阶张量分量的变化，右侧显示两个矩阵</desc><g><line x1="30" y1="210" x2="370" y2="210" class="axis"></line><line x1="200" y1="360" x2="200" y2="60" class="axis"></line><text x="356" y="202" font-size="11" fill="var(--muted)">x</text><text x="208" y="66" font-size="11" fill="var(--muted)">y</text><ellipse cx="200" cy="210" rx="138.6" ry="80" fill="none" stroke="var(--accent)" stroke-width="1.8"></ellipse><text x="390" y="325" class="lbl">椭圆：T 对应的几何对象（固定）</text></g><g><line x1="200" y1="210" x2="373.20508075688775" y2="110.00000000000001" stroke="var(--warm)" stroke-width="2"></line><line x1="200" y1="210" x2="100.00000000000001" y2="36.79491924311225" stroke="var(--warm)" stroke-width="2"></line><text x="377.20508075688775" y="122.00000000000001" font-size="11" fill="var(--warm)">x'</text><text x="86.00000000000001" y="32.79491924311225" font-size="11" fill="var(--warm)">y'</text><text x="400" y="46" font-size="11" fill="var(--muted)">雅可比 J</text><text x="550" y="46" font-size="11" fill="var(--muted)">张量分量 T'</text><rect x="400" y="56" width="64" height="40" fill="none" stroke="var(--rule-soft)"></rect><text x="408" y="73" font-size="11" fill="var(--muted)">cosθ</text><text x="408" y="89" font-size="11" fill="var(--ink-2)">0.866</text><rect x="464" y="56" width="64" height="40" fill="none" stroke="var(--rule-soft)"></rect><text x="472" y="73" font-size="11" fill="var(--muted)">sinθ</text><text x="472" y="89" font-size="11" fill="var(--ink-2)">0.5</text><rect x="400" y="96" width="64" height="40" fill="none" stroke="var(--rule-soft)"></rect><text x="408" y="113" font-size="11" fill="var(--muted)">−sinθ</text><text x="408" y="129" font-size="11" fill="var(--ink-2)">−0.5</text><rect x="464" y="96" width="64" height="40" fill="none" stroke="var(--rule-soft)"></rect><text x="472" y="113" font-size="11" fill="var(--muted)">cosθ</text><text x="472" y="129" font-size="11" fill="var(--ink-2)">0.866</text><rect x="550" y="56" width="64" height="40" fill="none" stroke="var(--rule-soft)"></rect><text x="558" y="81" font-size="11.5" fill="var(--ink-2)">2.5</text><rect x="614" y="56" width="64" height="40" fill="none" stroke="var(--rule-soft)"></rect><text x="622" y="81" font-size="11.5" fill="var(--red)">−0.866</text><rect x="550" y="96" width="64" height="40" fill="none" stroke="var(--rule-soft)"></rect><text x="558" y="121" font-size="11.5" fill="var(--red)">−0.866</text><rect x="614" y="96" width="64" height="40" fill="none" stroke="var(--rule-soft)"></rect><text x="622" y="121" font-size="11.5" fill="var(--ink-2)">1.5</text><text x="400" y="166" font-size="11" fill="var(--accent)">迹 = 4（不变）</text><text x="400" y="188" font-size="11" fill="var(--muted)">θ = 30°</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>灰色是旧轴，赭金是转过的新的坐标轴，青色椭圆是二阶张量 \(T=\mathrm{diag}(3,1)\) 对应的几何对象——它固定不动。图中转角 \(\theta=30^\circ\)：右边两个矩阵，左边是雅可比 \(J\)，右边是分量 \(T'\)。转到 \(45^\circ\) 时非对角元绝对值最大；从 \(0^\circ\) 转到 \(90^\circ\)，\(T'^{xx}\) 从 \(3.00\) 降到 \(1.00\)，\(T'^{yy}\) 从 \(1.00\) 升到 \(3.00\)，而迹 \(T'^{xx}+T'^{yy}=4.00\) 一次没动。这就是“分量随坐标变、对象不变”的最短演示。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-03-05">缩并：把指标配对，把坐标甩掉</h2>
+
+<p>缩并是一个上标与一个同名下标求和，结果降两阶。\(T^{\mu}{}_{\mu}\) 是标量，叫迹；\(V^{\mu}\omega_{\mu}\) 是标量；\(g_{\mu\nu}V^{\mu}V^{\nu}\) 也是标量，就是长度的平方。缩并之所以有资格当“不变量工厂”，是因为上下标的变换因子恰好互逆：</p>
+
+<div class="eq" id="eq-7-1-3-14">
+  \[ V'^{\mu}\omega'_{\mu}
+     =\frac{\partial x'^{\mu}}{\partial x^{\alpha}}V^{\alpha}\,
+      \frac{\partial x^{\beta}}{\partial x'^{\mu}}\omega_{\beta}
+     =\frac{\partial x^{\beta}}{\partial x^{\alpha}}V^{\alpha}\omega_{\beta}
+     =\delta^{\beta}{}_{\alpha}V^{\alpha}\omega_{\beta}
+     =V^{\alpha}\omega_{\alpha}. \]
+</div>
+
+<p>两个雅可比相乘，一个“新对旧”、一个“旧对新”，挤成 \(\delta\)，坐标被彻底消掉。这条计算是整节的核心；所有“某量是标量”的断言，最后都要落到这一步。</p>
+
+<p>对称性也是张量本身的属性。若 \(T^{\mu\nu}=T^{\nu\mu}\) 在某套坐标成立，换坐标后两边乘的是同一对因子，等式仍成立。反对称同理。所以“对称”不是某个坐标下的巧合，而是对象的性质。</p>
+
+<figure class="lab" id="fig-invariant">
+  <div class="lab-head"><span class="fig-no">图 1-09</span><h3>同一支单位箭头：四个分量乱跳，长度不动</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="极坐标与直角坐标下同一支箭头的分量与长度"><title>极坐标与直角坐标下同一支箭头的分量与长度</title><desc>极坐标与直角坐标下同一支箭头的分量与长度</desc><g><line x1="60" y1="265" x2="490" y2="265" class="axis"></line><line x1="260" y1="335" x2="260" y2="35" class="axis"></line><text x="474" y="257" font-size="11" fill="var(--muted)">x</text><text x="268" y="49" font-size="11" fill="var(--muted)">y</text><circle cx="260" cy="265" r="2.5" fill="var(--ink-2)"></circle></g><g><circle cx="260" cy="265" r="80" fill="none" stroke="var(--rule-soft)" stroke-width="1"></circle><line x1="260" y1="265" x2="329.2820323027551" y2="225" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"></line><circle cx="329.2820323027551" cy="225" r="4.5" fill="var(--red)"></circle><line x1="329.2820323027551" y1="225" x2="362.80000634867065" y2="132.910123162981" stroke="var(--accent)" stroke-width="2.4"></line><circle cx="362.80000634867065" cy="132.910123162981" r="3.6" fill="var(--accent)"></circle><text x="370.80000634867065" y="126.910123162981" font-size="11" fill="var(--accent)">|V| = 1.000 m</text><text x="337.2820323027551" y="241" font-size="11" fill="var(--red)">r = 2 m</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>红点是位置，图中取 \(\theta=30^\circ\)、\(r=2\ \mathrm{m}\)；青箭头是长度 \(1.000\ \mathrm{m}\) 的单位矢量。改变 \(r\) 或 \(\alpha\)，极坐标分量 \(V^{r}=\cos\alpha\)、\(V^{\theta}=\sin\alpha/r\) 与直角分量 \(V^{x}=\cos(\alpha+\theta)\)、\(V^{y}=\sin(\alpha+\theta)\) 各走各的，\(V^{\theta}\) 甚至带着 \(\mathrm{m^{-1}}\) 的量纲；可缩并 \(g_{\mu\nu}V^{\mu}V^{\nu}\) 永远是 \(1.000\ \mathrm{m^{2}}\)。分量的数值没有独立意义，配好度规缩并出来的数才有。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-03-06">张量方程为什么一劳永逸</h2>
+
+<p>若 \(A^{\mu}=B^{\mu}\) 在某套坐标成立，换坐标后两边都乘同一个 \(\partial x'^{\mu}/\partial x^{\nu}\)，等式仍然成立。所以张量方程一旦成立，处处成立；推广到任意张量，只要两边同型，结论一样。物理定律写成张量方程，不是为了好看，是为了换坐标不用重证。</p>
+
+<p>反过来说，只写一个分量的方程不是张量方程。牛顿第二定律在直角坐标里是 \(m\ddot x=F_{x}\)、\(m\ddot y=F_{y}\)；换到极坐标，若直接把 \(\ddot r\) 当径向加速度、\(\ddot\theta\) 当角加速度，就错了。正确的径向方程多出一项：</p>
+
+<div class="eq" id="eq-7-1-3-15">
+  \[ m\left(\ddot r-r\dot\theta^{2}\right)=F_{r}. \]
+</div>
+
+<p>这个 \(-mr\dot\theta^{2}\) 不是新力，是坐标的惯性项：极坐标的基矢量随位置转，求导时自己冒出一项。下一节的克里斯托费尔符号，就是把这个“自己转”系统化。</p>
+
+<h2 id="s-L6-03-07">反例：坐标差不是矢量</h2>
+
+<p>坐标 \(x^{\mu}\) 本身在弯曲时空里不是矢量。在线性变换 \(x'^{\mu}=\Lambda^{\mu}{}_{\nu}x^{\nu}\) 下，\(\Delta x'^{\mu}=\Lambda^{\mu}{}_{\nu}\Delta x^{\nu}\)，确实像矢量；第五卷里“位置差是四维矢量”的用法，靠的正是洛伦兹变换的线性。可一般坐标变换是非线性的，泰勒展开到二阶：</p>
+
+<div class="eq" id="eq-7-1-3-16">
+  \[ \Delta x'^{\mu}\approx\frac{\partial x'^{\mu}}{\partial x^{\nu}}\Delta x^{\nu}
+     +\frac12\frac{\partial^{2}x'^{\mu}}{\partial x^{\nu}\partial x^{\rho}}
+     \Delta x^{\nu}\Delta x^{\rho}. \]
+</div>
+
+<p>第二项不是齐次的，矢量变换律被破坏。两点离得越远，破坏越厉害。所以“位移是矢量”这句话，在广义相对论里要改成“切矢量是矢量”：\(\mathrm dx^{\mu}/\mathrm d\lambda\) 沿一条曲线取，才按矢量变。这也是为什么张量要建在一点的切空间上，而不是建在整张坐标卡上。</p>
+
+<p>同样的检验可以识别假张量。克里斯托费尔符号 \(\Gamma^{\lambda}{}_{\mu\nu}\) 有三个指标，变换律里却多出一项二阶导，所以它不是张量；下一节会看到它在直角坐标里全为零、在极坐标里不为零，而这两种坐标描述的是同一个平直空间。</p>
+
+<h2 id="s-L6-03-08">数值算例</h2>
+
+<p><b>算例 4.1 · 极坐标下矢量分量的变换。</b>某点 \(r=3.0\ \mathrm{m}\)、\(\theta=30^\circ\)，一个矢量的分量为 \(V^{r}=0\)、\(V^{\theta}=2.0\ \mathrm{m^{-1}}\)。求它的直角分量 \(V^{x},V^{y}\)，并用两种方式核对长度。</p>
+
+<p><b>变换：</b>\(x=r\cos\theta\)、\(y=r\sin\theta\)，故 \(\partial x/\partial r=\cos\theta\)、\(\partial x/\partial\theta=-r\sin\theta\)、\(\partial y/\partial r=\sin\theta\)、\(\partial y/\partial\theta=r\cos\theta\)。于是</p>
+
+<div class="eq" id="eq-7-1-3-17">
+  \[ V^{x}=\frac{\partial x}{\partial r}V^{r}+\frac{\partial x}{\partial\theta}V^{\theta}
+     =0+(-3.0\times0.5)(2.0)=-3.0\ \mathrm{m^{-1}}, \]
+  \[ V^{y}=\frac{\partial y}{\partial r}V^{r}+\frac{\partial y}{\partial\theta}V^{\theta}
+     =0+(3.0\times0.866)(2.0)=5.20\ \mathrm{m^{-1}}. \]
+</div>
+
+<p><b>直角核对：</b>\(\sqrt{(-3.0)^{2}+(5.20)^{2}}=\sqrt{9.0+27.0}=\sqrt{36.0}=6.0\ \mathrm{m^{-1}}\)。<b>极坐标核对：</b>\(|V|=\sqrt{g_{\theta\theta}V^{\theta}V^{\theta}}=\sqrt{9.0\times4.0}=6.0\ \mathrm{m^{-1}}\)，一致。</p>
+
+<p><b>量纲：</b>\(V^{\theta}=\mathrm d\theta/\mathrm d\lambda\) 的量纲是 \(1/\mathrm m\)（\(\theta\) 无量纲、\(\lambda\) 取米）；\(\partial x/\partial\theta\) 的量纲是米，乘积仍是 \(1/\mathrm m\)。<b>特例检查：</b>\(\theta=0\) 时 \(V^{x}=0\)、\(V^{y}=6.0\ \mathrm{m^{-1}}\)，与“沿 \(y\) 方向”一致。<b>要点：</b>同一个矢量，两个坐标系里的分量可以完全不同；不变量是长度 \(6.0\ \mathrm{m^{-1}}\)。</p>
+
+<p><b>算例 4.2 · 上下标分量不同，对象相同。</b>取 \(\omega=\mathrm d\theta\)，在 \(r=2.0\ \mathrm{m}\) 处。写出 \(\omega_{\theta}\)、升指标后的 \(V^{\theta}\)，并分别用对偶与矢量的范数公式核对。</p>
+
+<p><b>下标分量：</b>\(\omega_{\theta}=1\)，无量纲。<b>升指标：</b>\(V^{\theta}=g^{\theta\theta}\omega_{\theta}=(1/r^{2})\times1=1/4.0=0.25\ \mathrm{m^{-2}}\)。</p>
+
+<p><b>对偶范数：</b>\(|\omega|=\sqrt{g^{\theta\theta}\omega_{\theta}\omega_{\theta}}=\sqrt{(1/4.0)\times1}=0.50\ \mathrm{m^{-1}}\)。<b>矢量范数：</b>\(|V|=\sqrt{g_{\theta\theta}V^{\theta}V^{\theta}}=\sqrt{4.0\times0.0625}=0.50\ \mathrm{m^{-1}}\)，一致。</p>
+
+<p><b>量纲：</b>\(\omega_{\theta}\) 无量纲；\(g^{\theta\theta}=1/r^{2}\) 量纲 \(\mathrm{m^{-2}}\)；\(g_{\theta\theta}=r^{2}\) 量纲 \(\mathrm{m^{2}}\)；两个范数都归到 \(\mathrm{m^{-1}}\)。<b>特例检查：</b>\(r\to\infty\) 时二者都趋于零，角度在远处越来越“便宜”。<b>要点：</b>“上标 \(1/r^{2}\)、下标 \(1\)”不是笔误，也不是平方；它们是同一对象的两种变换记账。</p>
+
+<h2 id="s-L6-03-09">坐标自由到什么程度，哪里会出错</h2>
+
+<div class="wrong">
+  <span class="tag">把上标当幂</span>
+  <p>写 \(V^{2}\) 表示“第二个分量”。分量指标只用字母，\(V^{\mu}\)、\(V^{\theta}\)；数字位置留给真正的指数。混用的直接后果是把 \((V^{\theta})^{2}\) 与 \(V^{\theta}\) 看成同一个东西，量纲立刻对不上。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为 \(V^{\mu}\) 与 \(V_{\mu}\) 是同一个数组</span>
+  <p>直接令二者相等。它们差一个度规：\(V_{\mu}=g_{\mu\nu}V^{\nu}\)。极坐标里差 \(r^{2}\)，数值可以差一个数量级以上，缩并出来的标量却相同。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">高阶张量只乘一个因子</span>
+  <p>把 \(T^{\mu\nu}\) 当矢量变换。二阶张量要乘两个雅可比，三阶乘三个；每个指标各管一条因子，漏一个就少一层坐标依赖。</p>
+</div>
+
+<p>还有一条边界：张量的“不变”指方程形式与标量，不指分量。分量当然随坐标变，否则就不需要变换律了。把“协变”误读成“不变”，会在第一次换坐标时发现所有数都变了，然后怀疑推导出错。</p>
+
+<h2 id="s-L6-03-10">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>四维中一个 \((2,1)\) 型张量有几个分量？写出它的变换律，并说明缩并一次后剩几个指标。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>分量数：</b>\(4^{2}\times4^{1}=64\)。</p>
+    <p><b>变换律：</b>\(T'^{\mu\nu}{}_{\rho}=(\partial x'^{\mu}/\partial x^{\alpha})(\partial x'^{\nu}/\partial x^{\beta})(\partial x^{\gamma}/\partial x'^{\rho})T^{\alpha\beta}{}_{\gamma}\)。两个上标各一个“新对旧”，一个下标一个“旧对新”。</p>
+    <p><b>缩并：</b>取一个上标与下标同名（如 \(\nu\) 与 \(\rho\)）求和，剩一个上标，是 \((1,0)\) 型矢量，分量数 \(4\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>二维直角坐标旋转 \(30^\circ\)：\(x'=x\cos\theta+y\sin\theta\)、\(y'=-x\sin\theta+y\cos\theta\)。设 \(T=\mathrm{diag}(3,1)\)，求 \(T'^{xx},T'^{yy},T'^{xy}\)，并核对迹不变。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>雅可比：</b>\(\Lambda^{x}{}_{x}=\cos30^\circ=0.866\)、\(\Lambda^{x}{}_{y}=\sin30^\circ=0.5\)、\(\Lambda^{y}{}_{x}=-0.5\)、\(\Lambda^{y}{}_{y}=0.866\)。</p>
+    <p><b>分量：</b>\(T'^{xx}=\Lambda^{x}{}_{x}\Lambda^{x}{}_{x}T^{xx}+\Lambda^{x}{}_{y}\Lambda^{x}{}_{y}T^{yy}=3\times0.75+1\times0.25=2.5\)。</p>
+    <p>\(T'^{yy}=3\times0.25+1\times0.75=1.5\)。</p>
+    <p>\(T'^{xy}=\Lambda^{x}{}_{x}\Lambda^{y}{}_{x}T^{xx}+\Lambda^{x}{}_{y}\Lambda^{y}{}_{y}T^{yy}=3\times0.866\times(-0.5)+1\times0.5\times0.866=-1.299+0.433=-0.866\)。</p>
+    <p><b>核对：</b>\(T'^{xx}+T'^{yy}=4.0=3+1\)，迹不变；\(T'^{yx}=-0.866=T'^{xy}\)，对称性保持。非对角元不为零，说明原来沿坐标轴的“主轴”在新坐标里不再对齐坐标轴。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>“位移 \(\Delta x^{\mu}\) 是矢量，所以坐标 \(x^{\mu}\) 是矢量。”这句话在什么条件下对？在广义相对论里为什么错？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>线性变换下对：</b>若 \(x'^{\mu}=\Lambda^{\mu}{}_{\nu}x^{\nu}\)（洛伦兹变换或旋转），则 \(\Delta x'^{\mu}=\Lambda^{\mu}{}_{\nu}\Delta x^{\nu}\)，确实按矢量变。这就是第五卷里“位置差是四维矢量”的用法。</p>
+    <p><b>一般变换下错：</b>若 \(x'^{\mu}=f^{\mu}(x)\) 非线性，则 \(\Delta x'^{\mu}\approx(\partial f^{\mu}/\partial x^{\nu})\Delta x^{\nu}+\frac12(\partial^{2}f^{\mu}/\partial x^{\nu}\partial x^{\rho})\Delta x^{\nu}\Delta x^{\rho}\)，第二项不是齐次的，破坏矢量变换律。</p>
+    <p><b>结论：</b>\(x^{\mu}\) 在弯曲时空里只是坐标标签，不是切矢量；切矢量是 \(\mathrm dx^{\mu}/\mathrm d\lambda\) 或 \(\partial/\partial x^{\mu}\) 的线性组合，住在一点的切空间里。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L6-02.html"><span class="dir">上一课 · L6-02</span><span class="to">← 度规：把“距离”写成一个二次型</span></a><a class="next" href="L6-04.html"><span class="dir">下一课 · L6-04</span><span class="to">协变导数与克里斯托费尔符号 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 7 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-23 全卷复盘：四维语言的最小清单 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 3 章 · L4-23</span></div>
+  <h1>全卷复盘：四维语言的最小清单</h1>
+  <p class="standfirst">考场上最后一道题给了五个公式，问哪个在换系后仍然成立。真正要用的不是把它们逐个背下来，而是一个动作：看指标有没有配平、看低速能不能回到牛顿、看因果有没有被破坏。这套动作在整卷里反复出现，到了电动力学、广义相对论、场论，还是同一套。这一节把它们收拢成一张可以带走的清单。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L4-01 – L4-22</span>
+    <span>这一节解决：两套单位账 · 十五条清单 · 检查顺序 · 通往第六卷</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节以 \(c=1\) 复述清单，遇到 SI 公式单独标注。</b>卷首定下的规矩是：正文默认 \(c=1\)、度规 \((+,-,-,-)\)，电磁部分 \(\varepsilon_0=\mu_0=1\)。但 L4-14 到 L4-16、以及 L4-21 用的是 SI，公式里带 \(\varepsilon_0\)、\(c^3\)；这一节把它们并排放进换算表，标明哪一式属于哪套账。本书自己的清单用 \(c=1\)；要 SI 数字时，按表中系数“恢复单位”，并在该处写明。两套账不混在同一行算式里。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="eta" data-vol="5">η<sub>μν</sub></button> 闵可夫斯基度规、<button type="button" class="sym-hit" data-sym="xmu" data-vol="5">x<sup>μ</sup></button> 四维坐标、<button type="button" class="sym-hit" data-sym="fourp" data-vol="5">p<sup>μ</sup></button> 四维动量、<button type="button" class="sym-hit" data-sym="s2" data-vol="5">s²</button> 时空间隔平方。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">这一卷从“同时性”走到“能动张量”，中间换过一次语言。第 1 章还在用 \(t\)、\(x\)、\(v\) 这些三维量，靠洛伦兹变换在系之间搬运；第 2 章起改用四维矢量，换系变成乘一个矩阵，方程形式自动不变；第 3 章把场、势、电流、能动张量逐个升上去，麦克斯韦方程缩成两行。公式很多，但骨架只有三组，每组五条。</p>
+
+<h2 id="s-L4-23-01">先学会在两套账之间换气</h2>
+
+<p>\(c=1\) 不是“把光速忘了”，而是选了一把新尺子：长度与时间用同一单位，速度变成无量纲数。这样 \(E\)、\(p\)、\(m\) 同量纲，\(p^\mu=(E,\mathbf p)\) 不需要 \(c\)；\(\rho\)、\(p\) 同量纲，声速 \(c_s=\sqrt{\mathrm dp/\mathrm d\rho}\) 是纯数。代价是每次要报实验数字时，得把 \(c\)、\(\hbar\)、\(\varepsilon_0\) 放回去。</p>
+
+<p>换算只需要记住三个锚点。第一，\(\hbar c=197.327\ \mathrm{MeV\cdot fm}=0.1973\ \mathrm{GeV\cdot fm}\)，它把能量与长度接起来：\(E=1\ \mathrm{GeV}\) 对应 \(\lambda=0.197\ \mathrm{fm}\)。第二，\(1\ \mathrm{eV}=1.602\times10^{-19}\ \mathrm{J}\)，它把自然单位与 SI 接起来。第三，电子质量 \(m_e=0.511\ \mathrm{MeV}=9.109\times10^{-31}\ \mathrm{kg}\)，它是核对数量级最常用的标尺。</p>
+
+<table>
+  <thead><tr><th>量</th><th>\(c=1\) 记账</th><th>SI 记账</th><th>恢复单位的系数</th></tr></thead>
+  <tbody>
+    <tr><td>能量</td><td>\(\mathrm{GeV}\)</td><td>\(\mathrm{J}\)</td><td>\(1\ \mathrm{GeV}=1.602\times10^{-10}\ \mathrm{J}\)</td></tr>
+    <tr><td>质量</td><td>\(\mathrm{GeV}\)</td><td>\(\mathrm{kg}\)</td><td>\(1\ \mathrm{GeV}/c^2=1.783\times10^{-27}\ \mathrm{kg}\)</td></tr>
+    <tr><td>长度</td><td>\(\mathrm{fm}\)</td><td>\(\mathrm{m}\)</td><td>\(1\ \mathrm{fm}=10^{-15}\ \mathrm{m}\)</td></tr>
+    <tr><td>时间</td><td>\(\mathrm{fm}\)</td><td>\(\mathrm{s}\)</td><td>\(1\ \mathrm{fm}/c=3.336\times10^{-24}\ \mathrm{s}\)</td></tr>
+    <tr><td>能量密度</td><td>\(\mathrm{GeV/fm^3}\)</td><td>\(\mathrm{J/m^3}\)</td><td>\(1\ \mathrm{GeV/fm^3}=1.602\times10^{35}\ \mathrm{J/m^3}\)</td></tr>
+    <tr><td>拉莫尔功率</td><td>不适用（该式用 SI）</td><td>\(\mathrm W\)</td><td>\(P=q^2a^2/(6\pi\varepsilon_0c^3)\)</td></tr>
+  </tbody>
+</table>
+
+<p>恢复单位时最容易错的是“只换数字、不换量纲”。例如 \(E=mc^2\) 在 \(c=1\) 下写成 \(E=m\)；要 SI 数字，必须把 \(c^2=8.988\times10^{16}\ \mathrm{m^2/s^2}\) 乘回去，而不是把 \(m\) 的数值直接当焦耳。再如拉莫尔公式，若把 \(c=1\) 代进去，分母的 \(c^3\) 消失，功率单位立刻从 \(\mathrm W\) 变成“什么都不是”。看到 \(\varepsilon_0\)、\(c^3\) 同时出现，就该知道这一式属于 SI，不能与 \(c=1\) 的式子逐项相消。</p>
+
+<figure class="lab" id="fig-units">
+  <div class="lab-head"><span class="fig-no">图 3-29</span><h3>同一个能标，两套账并排读</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="给定能量时自然单位与国际单位制的数值对照"></svg></div>
+  <figcaption class="lab-foot"><p>左列是 \(c=1\) 记账，右列是 SI。拖滑块改变能标（对数刻度，从 \(1\ \mathrm{MeV}\) 到 \(1\ \mathrm{TeV}\)）：左边长度按 \(\hbar c/E\) 给出 \(\mathrm{fm}\)，右边同一个长度换成 \(\mathrm m\)，质量一栏从 \(\mathrm{GeV}\) 换成 \(\mathrm{kg}\)。两列说的是同一件事，数字差着 \(10^{9}\) 到 \(10^{27}\)，因为单位不同，不是物理不同。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-23-02">运动学五条：换系先换同时面</h2>
+
+<p>第一条，\(\gamma=1/\sqrt{1-v^2}\)。第二条，洛伦兹变换 \(t'=\gamma(t-vx)\)、\(x'=\gamma(x-vt)\)。第三条，间隔 \(s^2=t^2-x^2\) 在换系下不变。第四条，速度合成 \(v'=(v-u)/(1-uv)\)。第五条，同时性依赖 \(\Delta t'=\gamma(\Delta t-v\Delta x)\)。</p>
+
+<p>这五条不是并列的五个结论。第二条与第五条是同一件事的两种写法：把变换作用到两个事件的时间差上，就得到第五条。第三条是第二条的几何读法：洛伦兹变换是双曲旋转，保持“时间平方减空间平方”这个长度。第四条则是把第二条除以它的空间分量。真正独立的只有“变换是线性的、且保持光速”这一条，其余都是推论。</p>
+
+<p>检查一条运动学结论，先问“它说的是同一只钟、同一把尺，还是两个系里的两套读数”。钟慢公式 \(\Delta t=\gamma\Delta\tau\) 里的 \(\Delta\tau\) 是同一只钟的固有时；若拿两只不同的钟比较，必须先算同时面差，否则一定出佯谬。双生子佯谬的全部内容就是：两条世界线的固有时积分不同，而“谁年轻”不能靠一句“运动的钟慢”直接判。</p>
+
+<h2 id="s-L4-23-03">动力学五条：质量不可加</h2>
+
+<p>第一条，\(u^\mu=\gamma(1,\mathbf v)\)，归一化 \(u^\mu u_\mu=1\)。第二条，\(p^\mu=mu^\mu=(E,\mathbf p)\)。第三条，\(E^2-p^2=m^2\)。第四条，\(E=\gamma m\)、\(\mathbf p=\gamma m\mathbf v\)。第五条，质量不可加：\(m_{\mathrm{tot}}\neq m_1+m_2\)，可加的只有 \(E\) 与 \(\mathbf p\)。</p>
+
+<p>第五条是本卷最容易被经典直觉带错的地方。两个光子各自 \(m=0\)，若沿相反方向飞，总四动量 \((2E,0,0,0)\)，总质量 \(2E\)；若沿同一方向飞，总四动量 \((2E,2E,0,0)\)，总质量仍为零。同样的两个光子，只因方向不同，总质量从 \(2E\) 变到 0。质量不是“物质的量”，而是总四动量的模；它依赖整个系统的内部运动。</p>
+
+<figure class="lab" id="fig-map">
+  <div class="lab-head"><span class="fig-no">图 3-30</span><h3>一条 β 轴上的三个区间与四个读数</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 350" role="img" aria-label="洛伦兹因子与动量能量比随速度变化，并标出牛顿区、相对论区与极端相对论区"></svg></div>
+  <figcaption class="lab-foot"><p>横轴 β，纵轴同时画 \(\gamma\)（青色）与 \(\beta\gamma=p/E\)（朱红虚线），上限取 20。背景三段字标出牛顿区（β<0.1）、相对论区、极端相对论区（β>0.9）。拖滑块：β=0.6 时 \(\gamma=1.25\)，动能只占 \(20\%\)；β=0.99 时 \(\gamma=7.09\)，动能占 \(86\%\)；β=0.999 时 \(\gamma=22.4\)，几乎全部能量都在运动里。读数还给出 \(\gamma-1\) 与 \(p/E\)，后者永远小于 1。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-23-04">场五条：两行方程与两个不变量</h2>
+
+<p>第一条，场强张量的分量 \(F^{0i}=-E_i\)、\(F^{ij}=-\epsilon^{ijk}B_k\)（\(c=1\) 记账）。第二条，\(F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu\)。第三条，麦克斯韦方程的两行形式 \(\partial_\mu F^{\mu\nu}=j^\nu\)、\(\partial_\mu\tilde F^{\mu\nu}=0\)。第四条，两个不变量 \(B^2-E^2\) 与 \(\mathbf E\cdot\mathbf B\)。第五条，场的能动张量 \(T^{\mu\nu}=-F^{\mu\alpha}F^{\nu\beta}g_{\alpha\beta}+\frac14g^{\mu\nu}F^2\)。</p>
+
+<p>这五条要连同单位账一起记。SI 记账里 \(F^{0i}=-E_i/c\)，因为 \(A^0=\phi/c\)；\(c=1\) 时才写成 \(-E_i\)。若从 L4-14 的 SI 公式直接跳到 L4-17 的张量，中间必须做一次 \(E\to E/c\) 的替换，否则量纲对不上。两个不变量的符号约定也随度规走：本卷取 \((+,-,-,-)\)，于是 \(F_{\mu\nu}F^{\mu\nu}=2(B^2-E^2)\)；换成 \((-,+,+,+)\) 会整体反号。做题时先看度规，再看符号。</p>
+
+<p>“协变”不等于“不变”。张量方程在换系下形式不变，但分量会变：\(E\) 与 \(B\) 会互相渗，\(T^{00}\) 会混进压强。真正换系不变的是标量：\(s^2\)、\(m^2\)、\(E^2-B^2\)、\(\mathbf E\cdot\mathbf B\)、\(F_{\mu\nu}F^{\mu\nu}\)。遇到“这个量换系后是多少”的问题，先找它能不能写成标量；能，就直接报原值，比逐分量变换快得多。</p>
+
+<figure class="lab" id="fig-scale">
+  <div class="lab-head"><span class="fig-no">图 3-31</span><h3>从原子到普朗克：能标与长度尺</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="能量从电子伏到普朗克能标对应的长度尺度"></svg></div>
+  <figcaption class="lab-foot"><p>横轴是能量，单位 \(\mathrm{eV}\)，对数刻度。赭金竖线是可拖的能标，标注了原子（\(\mathrm{eV}\)）、核（\(\mathrm{MeV}\)）、电子质量（\(0.511\ \mathrm{MeV}\)）、质子（\(0.938\ \mathrm{GeV}\)）、LHC（\(13\ \mathrm{TeV}\)）与普朗克能标（\(1.2\times10^{19}\ \mathrm{GeV}\)）。拖滑块：读数给出对应长度 \(\lambda=\hbar c/E\) 与温度 \(E/k_B\)。能标每升十倍，长度缩短十倍——这就是“从粒子到场”的尺子在换刻度，不是换物理。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-23-05">五个高频错误，一次排掉</h2>
+
+<p>第一，同时性。“两事件同时”是系相关的，先算 \(\Delta t'\) 再谈谁先；类空间隔上的先后可以反转，所以不能拿它传信号。第二，钟慢。“运动钟慢”是对同一只钟在不同系里的读数比较；两只钟各自看对方都慢，不矛盾，因为比较用了不同的同时面。第三，质能。\(E=mc^2\) 只对静止质量成立；运动物体用 \(E=\gamma m\) 或 \(E^2-p^2=m^2\)，不要写成 \(\frac12mv^2+mc^2\) 的混合式。第四，质量可加。只有 \((E,\mathbf p)\) 可加，\(m_{\mathrm{tot}}^2=E_{\mathrm{tot}}^2-p_{\mathrm{tot}}^2\)。第五，超光速。相对论禁止的不是“速度快”，而是“因果环”；类空间隔上的信号会让“先因后果”在某个系里颠倒。</p>
+
+<div class="wrong">
+  <span class="tag">把 \(E=mc^2\) 用在运动物体上</span>
+  <p>写成 \(E=mv^2/2+mc^2\)，把动能与静能硬加。正确写法：静止时 \(E_0=m\)；运动时 \(E=\gamma m\)；任何情况下 \(E^2-p^2=m^2\)。低速展开 \(\gamma m\approx m+\frac12mv^2\)，动能是 \(\gamma m-m\)，不是另起一项。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为质量可加</span>
+  <p>把两个粒子的静质量直接相加当总质量。只有四动量可加；总质量由总四动量的模决定，束缚能、相对运动都算进去。氘核质量小于质子加中子，差的正是结合能。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">忘记单位约定，把两套账混着代</span>
+  <p>把 \(c=1\) 的 \(E=m\) 直接代 SI 数值，或把 SI 的拉莫尔公式去掉 \(c^3\) 再用。先看公式属于哪套账：带 \(\varepsilon_0\)、\(c^3\) 的是 SI；带 \(\hbar c=0.197\ \mathrm{GeV\cdot fm}\) 的是自然单位。混代的后果通常不是差一点，而是差 \(10^{8}\) 以上。</p>
+</div>
+
+<h2 id="s-L4-23-06">数值算例</h2>
+
+<p><b>算例 23.1 · μ 子：三个数字对账。</b>μ 子静寿命 \(\tau_0=2.2\ \mu\mathrm s\)，\(\gamma=10\)。求实验室寿命、实验室飞行距离、μ 子系看到的距离。</p>
+
+<p>实验室系：\(\tau=\gamma\tau_0=10\times2.2=22\ \mu\mathrm s\)。速度接近 \(c\)，飞行距离 \(L\approx c\tau=22\ \mu\mathrm s\times c=6.6\ \mathrm{km}\)；原文在 \(c=1\) 下写成 \(22\ \mu\mathrm s\)，换成米就是 \(6.6\ \mathrm{km}\)。μ 子系：地面以 \(v\) 迎面而来，距离收缩为 \(L_0/\gamma=6.6/10=0.66\ \mathrm{km}\)，飞行时间 \(0.66\ \mathrm{km}/c=2.2\ \mu\mathrm s\)，正好是静寿命。</p>
+
+<p>量纲：\(\tau\) 为 \(\mathrm s\)，\(L\) 为 \(\mathrm m\)（\(c=1\) 时写成同单位 \(\mu\mathrm s\)）；恢复单位时乘 \(c=2.998\times10^8\ \mathrm{m/s}\)。适用条件：匀速、忽略大气吸收。要点是“钟慢”与“尺缩”是同一组事件的两种投影，数值必须自洽：\(22/10=2.2\) 与 \(6.6/10=0.66\) 同时成立，不是两个独立结论。</p>
+
+<p><b>算例 23.2 · 用不变量检查场变换。</b>某系中 \(E=3\)、\(B=4\)、\(\mathbf E\perp\mathbf B\)（自然单位）。求 \(E^2-B^2\) 与 \(\mathbf E\cdot\mathbf B\)，并说明换系后能否把 \(B\) 变成零。</p>
+
+<p>不变量：\(E^2-B^2=9-16=-7\)；\(\mathbf E\cdot\mathbf B=0\)。换系后 \(E'^2-B'^2=-7\) 仍然成立。若想把 \(B'\) 变零，则需 \(E'^2=-7\)，而平方不可能为负，故做不到。结论：这个场在任何一个惯性系里都“磁占优”（\(B>E\)）。</p>
+
+<p>量纲：\(c=1\) 下 \(E\) 与 \(B\) 同量纲；换回 SI，\(E\) 用 \(\mathrm{V/m}\)、\(B\) 用 \(\mathrm T\)，不变量要写成 \(E^2-c^2B^2\)，多出的 \(c^2\) 正是单位账的记号。适用条件：任意惯性系、真空。要点是先算不变量再决定“能不能消掉某个场”，比逐分量变换快，也不会自相矛盾。</p>
+
+<h2 id="s-L4-23-07">通往第六卷</h2>
+
+<p>第 6 卷电动力学把本卷的“接口”补成完整理论：从李纳–维谢尔势到辐射场、韧致辐射与同步辐射的详细谱；场的拉格朗日–哈密顿形式与正则量子化的入口；介质中的麦克斯韦方程与边值问题；辐射反作用与自能。这些不必在本卷就会，但有三样东西必须带过去。</p>
+
+<p>第一，指标配平的习惯：等号两边自由指标一致，重复指标一上一下。第二，\(c=1\) 与 SI 的换算：见到 \(\varepsilon_0\)、\(c^3\)、\(\hbar c\) 就知道自己在哪套账里，能在两套之间来回而不丢量纲。第三，“先问因果再算数值”的顺序：任何新公式，先看它允不允许超光速传信、能标跑到哪里、低速极限对不对，再去代数字。</p>
+
+<p>全卷最小清单可以压成三行。运动学：\(\gamma\)、洛伦兹变换、\(s^2\)、速度合成、同时性。动力学：\(u^\mu\)、\(p^\mu=(E,\mathbf p)\)、\(E^2-p^2=m^2\)、质量不可加。场：\(F\)、\(j\)、\(A\)、\(T\)、两行麦克斯韦、两个不变量。检查顺序：指标配平 → 低速极限 → 因果/不变量。把这三行写在纸上，比背二十个公式有用。</p>
+
+<h2 id="s-L4-23-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>两个事件在 \(S\) 系中 \(\Delta t=0\)、\(\Delta x=2\)（\(c=1\)）。在相对速度 \(v=0.6\) 的 \(S'\) 系中，\(\Delta t'\) 是多少？间隔是什么类型？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>代入：</b>\(\gamma=1/\sqrt{1-0.36}=1.25\)，\(\Delta t'=\gamma(\Delta t-v\Delta x)=1.25(0-0.6\times2)=-1.5\)。</p>
+    <p><b>间隔：</b>\(s^2=\Delta t^2-\Delta x^2=0-4=-4<0\)，类空。两个事件在 \(S\) 同时、在 \(S'\) 不同时，先后甚至反转（这里 \(\Delta t'<0\)）。</p>
+    <p><b>要点：</b>类空间隔没有“绝对先后”；不要用它传信号。负号不是算错，是同时面倾斜的直接结果。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>两个光子沿 \(+x\) 与 \(-x\) 方向飞行，各能量 \(E\)。求总系统的质量，并验证 \(m_{\mathrm{tot}}\neq0\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>总四动量：</b>逐个写，\(p_1=(E,E,0,0)\)、\(p_2=(E,-E,0,0)\)，相加得 \((2E,0,0,0)\)。</p>
+    <p><b>质量：</b>\(m_{\mathrm{tot}}^2=(2E)^2-0=4E^2\)，故 \(m_{\mathrm{tot}}=2E\)。每个光子质量为零，总系统质量却是 \(2E\)。</p>
+    <p><b>对照：</b>若两光子同向，\(p_{\mathrm{tot}}=(2E,2E,0,0)\)，\(m_{\mathrm{tot}}=0\)。方向也影响总质量。</p>
+    <p><b>要点：</b>质量不是可加量，它由总四动量的模决定；把“光子无质量”推成“光子系统的质量为零”是错的。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>有人用“长度收缩”解释 μ 子到达地面，又用“钟慢”解释同一现象，得到两个不同答案。错在哪？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>不是两套物理，是两套坐标。</b>地面系用“钟慢”：\(\tau=\gamma\tau_0\)，飞行距离 \(L=v\tau\)；μ 子系用“尺缩”：\(L'=L/\gamma\)，时间 \(\tau_0=L'/v\)。两式给出同一组事件的同一结论。</p>
+    <p><b>错法：</b>把“地面系的 \(\tau\)”与“μ 子系的 \(L'\)”混在一个式子里，等于用了两套同时面。数字当然对不上，因为算的是两个系里的两个不同量。</p>
+    <p><b>要点：</b>任何“佯谬”先固定系，再一次只用一套坐标；混系必出矛盾。这与单位账是同一条纪律：一套账算到底，最后再换算。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-22.html"><span class="dir">上一课 · L4-22</span><span class="to">← 相对论性流体：从粒子到连续介质</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+  var SUP = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  function sup(n){
+    return String(n).split('').map(function(c){ return SUP[c] || c; }).join('');
+  }
+  function sci(v, d){
+    if (!isFinite(v) || v === 0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(v)));
+    var m = v / Math.pow(10, e);
+    if (Math.abs(m) >= 9.995) { m /= 10; e += 1; }
+    return num(m, d) + '×10' + sup(e);
+  }
+
+  /* ---------- 图 3-29 两套账 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-units svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    el('line', {x1:360, y1:44, x2:360, y2:292, stroke:tk().rule, 'stroke-width':'1'}, gBase);
+    el('text', {x:60, y:44, 'font-size':'12', fill:tk().accent, text:'c = 1 记账'}, gBase);
+    el('text', {x:398, y:44, 'font-size':'12', fill:tk().red, text:'SI 记账'}, gBase);
+    el('text', {x:60, y:302, 'font-size':'10.5', fill:tk().muted, text:'自然单位：能量、质量、1/长度同量纲'}, gBase);
+    el('text', {x:398, y:302, 'font-size':'10.5', fill:tk().muted, text:'恢复单位：乘回 ħ、c 与 1.602×10⁻¹⁰'}, gBase);
+    var rows = [88, 132, 176, 220];
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var p = 0;
+      var E = Math.pow(10, p);
+      var lam = 0.1973 / E;
+      L.clear(gDyn);
+      var left = [
+        'E = ' + sci(E, 2) + ' GeV',
+        'm = ' + sci(E, 2) + ' GeV',
+        'λ = ' + sci(lam, 2) + ' fm',
+        't = ' + sci(lam, 2) + ' fm'
+      ];
+      var right = [
+        'E = ' + sci(E * 1.602e-10, 2) + ' J',
+        'm = ' + sci(E * 1.783e-27, 2) + ' kg',
+        'λ = ' + sci(lam * 1e-15, 2) + ' m',
+        't = ' + sci(lam * 1e-15 / 2.998e8, 2) + ' s'
+      ];
+      var i;
+      for(i = 0; i < 4; i++){
+        el('text', {x:60, y:rows[i], 'font-size':'13', fill:tk().accent, text:left[i]}, gDyn);
+        el('text', {x:398, y:rows[i], 'font-size':'13', fill:tk().red, text:right[i]}, gDyn);
+        el('line', {x1:60, y1:rows[i] + 14, x2:330, y2:rows[i] + 14, stroke:tk().rule}, gDyn);
+        el('line', {x1:398, y1:rows[i] + 14, x2:680, y2:rows[i] + 14, stroke:tk().rule}, gDyn);
+      }
+      el('circle', {cx:344, cy:rows[2] + 6, r:5, fill:tk().warm}, gDyn);
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-30 β 轴上的三段 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-map svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 90, X1 = 680, Y0 = 282, Y1 = 58, YMAX = 20;
+    function X(b){ return X0 + (X1 - X0) * b / 0.999; }
+    function Y(v){ return Y0 - (Y0 - Y1) * Math.min(YMAX, v) / YMAX; }
+    el('rect', {x:X0, y:Y1 - 8, width:X(0.1) - X0, height:Y0 - Y1 + 8, fill:tk().paper}, gBase);
+    el('rect', {x:X(0.9), y:Y1 - 8, width:X1 - X(0.9), height:Y0 - Y1 + 8, fill:tk().warmSoft}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1 - 8, y:Y0 + 38, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'β'}, gBase);
+    el('text', {x:X0 - 48, y:Y1 - 14, 'font-size':'10.5', fill:tk().muted, text:'γ'}, gBase);
+    var i, x, y;
+    for(i = 0; i <= 4; i++){
+      y = Y0 - (Y0 - Y1) * i * 5 / YMAX;
+      el('line', {x1:X0, y1:y, x2:X1, y2:y, class:'grid'}, gBase);
+      el('line', {x1:X0 - 4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0 - 24, y:y + 3, 'font-size':'9.5', fill:tk().muted, text:String(i * 5)}, gBase);
+    }
+    for(i = 0; i <= 5; i++){
+      x = X(0.999 * i / 5);
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0 + 5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0 + 20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:num(0.999 * i / 5, 2)}, gBase);
+    }
+    el('text', {x:X(0.01) + 4, y:Y1 + 4, 'font-size':'10', fill:tk().muted, text:'牛顿区'}, gBase);
+    el('text', {x:X(0.35), y:Y1 + 4, 'font-size':'10', fill:tk().muted, text:'相对论区'}, gBase);
+    el('text', {x:X(0.86), y:Y1 + 4, 'font-size':'10', fill:tk().warm, text:'极端相对论'}, gBase);
+    var d1 = '', d2 = '', i2, bb, gg;
+    for(i2 = 0; i2 <= 500; i2++){
+      bb = 0.999 * i2 / 500;
+      gg = 1 / Math.sqrt(1 - bb * bb);
+      d1 += (i2 ? 'L' : 'M') + X(bb).toFixed(1) + ' ' + Y(gg).toFixed(1);
+      d2 += (i2 ? 'L' : 'M') + X(bb).toFixed(1) + ' ' + Y(gg * bb).toFixed(1);
+    }
+    el('path', {d:d1, fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gBase);
+    el('path', {d:d2, fill:'none', stroke:tk().red, 'stroke-width':'1.8', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:X1 - 96, y:Y1 + 22, 'font-size':'10', fill:tk().accent, text:'γ'}, gBase);
+    el('text', {x:X1 - 96, y:Y1 + 38, 'font-size':'10', fill:tk().red, text:'βγ = p/E'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var b = 0.6;
+      L.clear(gDyn);
+      var g = 1 / Math.sqrt(1 - b * b);
+      var px = X(b), py = Y(g);
+      el('line', {x1:px, y1:Y0, x2:px, y2:Y1, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:Y(g), r:6, fill:tk().accent}, gDyn);
+      el('circle', {cx:px, cy:Y(g * b), r:5, fill:tk().red}, gDyn);
+      el('text', {x:px + 8, y:Y(g) - 7, 'font-size':'10.5', fill:tk().accent, text:'γ=' + num(g, 2)}, gDyn);
+      var regime = b < 0.1 ? '牛顿区' : (b < 0.9 ? '相对论区' : '极端相对论区');
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-31 能标尺 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-scale svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 60, X1 = 680, Y0 = 190;
+    function X(p){ return X0 + (X1 - X0) * p / 19; }
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    var marks = [
+      [0, '1 eV', '原子'],
+      [6, '1 MeV', '核'],
+      [8.7, '1 GeV', '强子'],
+      [13.1, '13 TeV', 'LHC'],
+      [19, '10¹⁹ GeV', '普朗克']
+    ];
+    marks.forEach(function(m, i){
+      var x = X(m[0]);
+      el('line', {x1:x, y1:Y0 - 7, x2:x, y2:Y0 + 7, stroke:tk().ink2, 'stroke-width':'1'}, gBase);
+      el('line', {x1:x, y1:Y0 + 7, x2:x, y2:Y0 + (i % 2 ? 34 : 56), stroke:tk().rule, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gBase);
+      el('text', {x:x, y:Y0 + (i % 2 ? 48 : 70), 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:m[1]}, gBase);
+      el('text', {x:x, y:Y0 + (i % 2 ? 62 : 84), 'text-anchor':'middle', 'font-size':'9.5', fill:tk().warm, text:m[2]}, gBase);
+    });
+    el('text', {x:X0, y:Y0 + 116, 'font-size':'10.5', fill:tk().muted, text:'log₁₀(E / eV)'}, gBase);
+    for(var i = 0; i <= 19; i += 2){
+      el('line', {x1:X(i), y1:Y0 - 3, x2:X(i), y2:Y0 + 3, stroke:tk().muted}, gBase);
+    }
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var p = 9;
+      L.clear(gDyn);
+      var x = X(p);
+      var eV = Math.pow(10, p);
+      var lam = 1.24e-6 / eV;
+      var T = eV / 8.617e-5;
+      el('line', {x1:x, y1:Y0 - 62, x2:x, y2:Y0, stroke:tk().warm, 'stroke-width':'2'}, gDyn);
+      el('circle', {cx:x, cy:Y0, r:6, fill:tk().warm}, gDyn);
+      var right = p > 15.5;
+      el('text', {x:x + (right ? -8 : 8), y:Y0 - 44, 'text-anchor':right ? 'end' : 'start', 'font-size':'10.5', fill:tk().warm, text:'10' + sup(Math.round(p)) + ' eV'}, gDyn);
+    }
+    draw();
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

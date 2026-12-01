@@ -1,0 +1,292 @@
+/* 边学边注 · 笔记层样式（共享，正文样式不动） */
+
+/* 被提问的原句：用 CSS Highlight 只标选中的字符 */
+::highlight(note-hl){
+  background-color:rgba(168,68,44,.13);
+  text-decoration:underline wavy #c0392b;
+  text-decoration-thickness:1px;
+}
+.note-mark{
+  background:rgba(168,68,44,.13);
+  text-decoration:underline wavy #c0392b;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  padding:0;
+  border-radius:0;
+}
+.note-no{
+  font-family:var(--sans);
+  font-size:.62em;
+  font-weight:700;
+  color:#a8442c;
+  margin-left:2px;
+  vertical-align:super;
+  line-height:0;
+}
+
+/* 笔记小字块 */
+.note-card{
+  float:right;
+  clear:right;
+  width:210px;
+  margin:.5em -220px 1.4em 18px;
+  font-family:var(--sans);
+  font-size:13px;
+  line-height:1.72;
+  color:#4a3a36;
+  background:#fdf4f1;
+  border-left:2px solid #c8553d;
+  border-radius:2px;
+  padding:9px 11px;
+}
+.note-tag{
+  display:block;
+  font-size:10.5px;
+  letter-spacing:.12em;
+  color:#a8442c;
+  margin-bottom:4px;
+}
+.note-body{margin:0; font-size:13px}
+.note-why{
+  margin:0 0 6px;
+  font-size:12px;
+  line-height:1.6;
+  color:#8a5a4a;
+  padding-bottom:6px;
+  border-bottom:1px dashed rgba(168,68,44,.28);
+}
+
+/* 自测 */
+.note-quiz{
+  margin-top:8px;
+  padding-top:6px;
+  border-top:1px dashed rgba(168,68,44,.3);
+}
+.note-quiz summary{
+  position:relative;
+  padding-right:22px;
+  cursor:pointer;
+  list-style:none;
+  font-size:12px;
+  letter-spacing:.04em;
+  color:#a8442c;
+}
+.note-quiz summary::-webkit-details-marker{display:none}
+.note-quiz summary::marker{content:''}
+.q-mark{
+  position:absolute;
+  right:0;
+  top:-1px;
+  font-size:12px;
+  font-weight:700;
+}
+.q-mark.ok{color:#1f5c5f}
+.q-mark.bad{color:#a8442c}
+.q-prompt{margin:6px 0 5px; font-size:12.5px; line-height:1.65; color:#3f3a34}
+.q-opts{display:flex; flex-direction:column; gap:5px}
+.q-opt{
+  width:100%;
+  text-align:left;
+  font-family:var(--sans);
+  font-size:12.5px;
+  line-height:1.5;
+  color:#3f3a34;
+  background:#fffdf6;
+  border:1px solid #e0cfc7;
+  border-radius:2px;
+  padding:5px 8px;
+  cursor:pointer;
+}
+.q-opt:hover{border-color:#c8553d}
+.q-opt.wrong{border-color:#a8442c; background:#f9e3dc; color:#7d2f1f}
+.q-opt.right{border-color:#1f5c5f; background:#e3efed; color:#17494b}
+.q-hint{margin:6px 0 0; font-size:12px; line-height:1.6; color:#8a5a4a}
+
+/* 定位失败：页末补充注 */
+.notes-fallback{
+  margin:2.2em 0 0;
+  padding:14px 16px 6px;
+  background:#fbf3ef;
+  border:1px solid #e6cfc6;
+  border-left:3px solid #a8442c;
+}
+.notes-fallback h2::before{content:none}
+.notes-fallback h2{font-size:17px; margin:0 0 6px}
+.notes-fallback-note{margin:0 0 10px; font-size:14px; color:#6d524a}
+.notes-fallback .note-card{
+  float:none;
+  width:auto;
+  margin:10px 0;
+  border-left:2px solid #c8553d;
+}
+
+@media (max-width:1199px){
+  .note-card{
+    float:none;
+    width:auto;
+    margin:10px 0 16px;
+    background:#fbf3ef;
+    border-left:3px solid #c8553d;
+    padding:10px 12px;
+  }
+}
+@media (max-width:560px){
+  .note-card{
+    font-size:13px;
+    margin:8px 0 14px;
+    padding:9px 10px;
+    background:#fcf6f3;
+    border-left:0;
+    border-top:2px solid #e4b9ac;
+    border-radius:0;
+  }
+  .note-body{font-size:13px}
+}
+
+/* 选中即锚定：浮条 */
+.note-selbar{
+  position:fixed;
+  z-index:80;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:5px 6px;
+  background:#1c1b18;
+  color:#fffdf6;
+  border-radius:3px;
+  box-shadow:0 4px 14px rgba(0,0,0,.24);
+  font-family:var(--sans);
+}
+.note-selbar[hidden]{display:none}
+.note-selcopy{
+  font-family:var(--sans);
+  font-size:12px;
+  line-height:1.4;
+  color:#fffdf6;
+  background:transparent;
+  border:1px solid rgba(255,253,246,.35);
+  border-radius:2px;
+  padding:3px 10px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.note-selcopy:hover{background:rgba(255,253,246,.12)}
+.note-selmanual{display:flex; flex-direction:column; gap:3px}
+.note-selmanual[hidden]{display:none}
+.note-selmanual span{font-size:11px; line-height:1.4; color:#f3ead4}
+.note-selmanual input,
+.note-selmanual textarea{
+  width:240px;
+  max-width:70vw;
+  font-family:var(--mono);
+  font-size:11px;
+  line-height:1.5;
+  color:#1c1b18;
+  background:#fffdf6;
+  border:1px solid #a9853f;
+  border-radius:2px;
+  padding:3px 5px;
+  resize:none;
+}
+
+/* ===== 进度页 ===== */
+.progress-page{max-width:none}
+.progress-page h1{font-size:34px; line-height:1.25; margin:0 0 10px}
+.prog-summary{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 26px}
+.prog-chip{
+  font-family:var(--sans);
+  font-size:12px;
+  line-height:1.5;
+  color:#4a3a36;
+  background:#fffdf6;
+  border:1px solid var(--rule);
+  border-radius:999px;
+  padding:4px 11px;
+}
+.prog-chip b{color:#1f5c5f; font-weight:700}
+.prog-chip.mastered b{color:#1f5c5f}
+.prog-chip.reading b{color:#8a6a2f}
+.prog-vol{margin:24px 0 8px}
+.prog-vol h2{
+  font-family:var(--sans);
+  font-size:15px;
+  letter-spacing:.06em;
+  margin:0 0 6px;
+  padding-bottom:5px;
+  border-bottom:1px solid var(--rule);
+}
+.prog-vol h2 span{float:right; color:var(--muted); font-weight:400; font-size:12px}
+.prog-list{display:flex; flex-direction:column}
+.prow{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px 10px;
+  padding:6px 2px;
+  border-bottom:1px solid var(--rule-soft);
+}
+.pcode{
+  flex:none;
+  width:52px;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--muted);
+}
+.ptitle{
+  flex:1 1 200px;
+  min-width:0;
+  font-size:15px;
+  line-height:1.5;
+  border-bottom:0;
+}
+.ptitle:hover{border-bottom:0; color:#a8442c}
+.pstats{
+  flex:none;
+  font-family:var(--sans);
+  font-size:11.5px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.pstat{
+  flex:none;
+  font-family:var(--sans);
+  font-size:11.5px;
+  line-height:1.4;
+  padding:2px 9px;
+  border-radius:999px;
+  border:1px solid var(--rule);
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+}
+.pstat:hover{border-color:var(--teal)}
+.pstat.reading{background:#f3ead4; border-color:#dcc48f; color:#7a5c25}
+.pstat.mastered{background:#dbe8e6; border-color:#a9c9c5; color:#1f5c5f}
+.prog-empty{font-family:var(--sans); font-size:13px; color:var(--muted); margin:8px 0 0}
+@media (max-width:560px){
+  .progress-page h1{font-size:26px}
+  .prow{gap:3px 8px}
+  .pcode{width:48px}
+  .ptitle{flex:1 1 100%; order:2; font-size:14px}
+  .pstats{order:3; font-size:11px}
+  .pstat{order:4; margin-left:auto}
+}
+
+/* ---------- notes v3 ---------- */
+.notes-error{
+  position:fixed; left:16px; right:16px; bottom:16px; z-index:200;
+  padding:10px 14px; background:#a03a2a; color:#fff;
+  font-family:var(--sans); font-size:13px; line-height:1.6;
+  box-shadow:0 8px 24px rgba(0,0,0,.18); border-radius:3px;
+}
+.note-field{
+  display:block; margin:7px 0 1px;
+  font-family:var(--sans); font-size:10.5px; letter-spacing:.16em;
+  color:var(--teal,#1f5c5f);
+}
+.note-field + .note-body{margin-top:0}
+.note-check{color:var(--muted,#7c7566)}
+.note-target{
+  outline:2px solid color-mix(in srgb, var(--teal,#1f5c5f) 45%, transparent);
+  outline-offset:6px;
+}

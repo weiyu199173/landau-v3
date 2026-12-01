@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-02 高斯单位制：先定记账方式 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+@media (max-width:560px){
+  .tbl-stack{display:block; width:100%; border-collapse:collapse; font-size:12px; margin:1em 0 1.4em}
+  .tbl-stack thead{display:none}
+  .tbl-stack tbody{display:block}
+  .tbl-stack tr{display:block; padding:8px 0; border-bottom:1px solid var(--rule-soft)}
+  .tbl-stack td{display:flex; gap:8px; width:auto!important; max-width:none; text-align:left!important; border:0; padding:2px 0; align-items:baseline; overflow-wrap:anywhere}
+  .tbl-stack td::before{flex:0 0 5.4em; font-family:var(--sans); font-size:10.5px; color:var(--muted); letter-spacing:.03em}
+  .tbl-sf td:nth-child(1)::before{content:"族"}
+  .tbl-sf td:nth-child(2)::before{content:"p"}
+  .tbl-sf td:nth-child(3)::before{content:"w"}
+  .tbl-sf td:nth-child(4)::before{content:"区间"}
+  .tbl-sf td:nth-child(5)::before{content:"衰减"}
+  .tbl-conv td:nth-child(1)::before{content:"物理量"}
+  .tbl-conv td:nth-child(2)::before{content:"高斯制"}
+  .tbl-conv td:nth-child(3)::before{content:"SI"}
+  .tbl-conv td:nth-child(4)::before{content:"换算"}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 1 章 · L5-02</span></div>
+  <h1>高斯单位制：先定记账方式</h1>
+  <p class="standfirst">两本教材摊在桌上，都写“库仑定律”。一本是 \(F=q_1q_2/(4\pi\varepsilon_0r^2)\)，一本是 \(F=q_1q_2/r^2\)。算同一个实验，两个式子给出同一个力，可写出来一个多四个符号，一个干干净净。更别扭的是第二本书里 \(\mathbf E\)、\(\mathbf D\)、\(\mathbf B\) 的单位居然可以互相比较，第一本书里这三个量八竿子打不着。这不是谁写错了，是两套记账法。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：第一卷量纲与单位、第五卷相对论</span>
+    <span>这一节解决：esu · 4π 记在哪 · E 与 D · 换算表</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节与全卷的记账方式。</b>高斯制，基本单位 cm、g、s：\(F=q_1q_2/r^2\)，\(\nabla\cdot\mathbf E=4\pi\rho\)，能量密度 \(u=E^2/(8\pi)\)。电荷用 esu，电场用 statV/cm，磁感应用 G。换算只用两行：\(1\ \mathrm{esu}=3.33564\times10^{-10}\ \mathrm{C}\)，\(1\ \mathrm{statV/cm}=2.9979\times10^{4}\ \mathrm{V/m}\)。第五卷的 Heaviside 记账里 \(E_{\rm HL}=E_G/\sqrt{4\pi}\)，所以把第五卷的 \(\frac12(E^2+B^2)\) 直接搬过来，会差一个 \(4\pi\)。</p>
+</div>
+
+<p class="lede">先把账本摊开。这一节不讨论新物理，只把第六卷要用的单位制钉死。后面每一节的数字都从这张表里出来：记错一个 \(4\pi\)，能量就差四倍；把电场的换算因子写成 \(2.998\times10^{9}\)，场强就差五个量级。单位制不是装饰，它决定了哪条公式看起来简单、哪条公式看起来啰嗦。</p>
+
+<h2 id="s-L5-02-01">单位制不是物理，是记账</h2>
+
+<p>物理定律的内容不随单位制变，写法会变。一根杆长 1 米，也可以说长 100 厘米；同一根杆，两串数字。单位制干的事只有一件：规定哪些量算基本量，哪些量由公式定义出来，于是常数该写在哪、写几个，全都定了。</p>
+
+<p>SI 取四个基本量：米、千克、秒、安培。电荷成了导出量，单位是库仑。高斯制只取三个：厘米、克、秒。它不把电荷当基本量，而是让库仑定律反过来定义电荷。</p>
+
+<p>基本量少一个，公式里就少一个把电学量与力学量接起来的常数。SI 需要 \(\varepsilon_0\)，还需要 \(\mu_0\)；高斯制两者都不写进库仑定律，却必须在麦克斯韦方程里留住 \(c\)。这就是全部秘密的一半：常数没有消失，只是搬了家。</p>
+
+<h2 id="s-L5-02-02">电荷是用力定义出来的</h2>
+
+<p>高斯制的定义句很短：两个等量点电荷相距 \(1\ \mathrm{cm}\)，斥力为 \(1\ \mathrm{dyn}\)，则每个电荷的电量为 \(1\ \mathrm{esu}\)。这句话把库仑定律的比例常数钉成了 1：</p>
+
+<div class="eq" id="eq-6-1-2-01">
+  \[ F=\frac{q_1q_2}{r^2},\qquad \mathbf F_{12}=\frac{q_1q_2}{r^2}\,\hat{\mathbf r}_{12}. \]
+</div>
+
+<p>从这条式子能反推电荷的量纲。由 \([F]=[q]^2/[r]^2\) 得 \([q]^2=\mathrm{dyn\cdot cm^2}=\mathrm{g\,cm^3/s^2}\)，开方：</p>
+
+<div class="eq" id="eq-6-1-2-02">
+  \[ [q]=\mathrm{g}^{1/2}\mathrm{cm}^{3/2}\mathrm{s}^{-1}. \]
+</div>
+
+<p>第一次看到 \(\mathrm{g}^{1/2}\) 会觉得别扭。它不是数学怪癖，是“用力定义电荷”的直接后果：力的单位里本来就有质量，开方之后质量留在电荷的量纲里。检验一遍：\(q_1=q_2=1\ \mathrm{esu}\)、\(r=1\ \mathrm{cm}\)，公式给 \(1\ \mathrm{dyn}\)，与定义句闭合。</p>
+
+<p>两只手的换算要背下来：\(1\ \mathrm{esu}=3.33564\times10^{-10}\ \mathrm{C}\)，反过来 \(1\ \mathrm{C}=2.9979\times10^{9}\ \mathrm{esu}\)。后面的算例反复用这两个数，写反一次，力就差 \(10^{38}\) 倍。</p>
+
+<figure class="lab" id="fig-conv">
+  <div class="lab-head"><span class="fig-no">图 1-04</span><h3>同一个电荷，两串数字，同一个力</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="两个点电荷之间的斥力，随电量与间距变化，同时给出 esu、库仑与 dyn、牛顿的读数"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-q">每个电荷 q <output id="o-q">1.0</output> μC</label><input id="s-q" type="range" min="0.5" max="20" step="0.5" value="1" data-dp="1"></div>
+    <div class="ctrl"><label for="s-r">间距 r <output id="o-r">2.0</output> cm</label><input id="s-r" type="range" min="1" max="10" step="0.5" value="2" data-dp="1"></div>
+    <div class="readout" id="conv-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>两个朱红圆点带同号电荷，青色箭头是斥力，长度按力的对数压缩，否则小力看不见。拖电量 \(q\)：换算出的 esu 数按 \(2.998\times10^{9}\) 倍跳，力按平方涨。拖间距 \(r\)：圆点分开，力按 \(1/r^2\) 掉。读数第一行给高斯制，第二行给 SI，两行说的是同一件事。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-02-03">4π 只出现一次</h2>
+
+<p>球面面积是 \(4\pi r^2\)。点电荷的场是 \(E=q/r^2\)，穿过以它为心的球面的通量</p>
+
+<div class="eq" id="eq-6-1-2-03">
+  \[ \Phi_E=E\cdot4\pi r^2=\frac{q}{r^2}\cdot4\pi r^2=4\pi q. \]
+</div>
+
+<p>\(4\pi\) 就是这样冒出来的：球面立体角是 \(4\pi\)，通量把立体角数了一遍。接下来只有两种记账法。</p>
+
+<p><b>（甲）高斯制：</b>库仑定律 \(F=q_1q_2/r^2\) 不带 \(4\pi\)，高斯定律 \(\nabla\cdot\mathbf E=4\pi\rho\) 带 \(4\pi\)。</p>
+
+<p><b>（乙）SI：</b>库仑定律 \(F=q_1q_2/(4\pi\varepsilon_0r^2)\) 带 \(4\pi\)，高斯定律 \(\nabla\cdot\mathbf E=\rho/\varepsilon_0\) 不带。</p>
+
+<p>两套写法在整套方程里都只让 \(4\pi\) 出现一次。它不是“多出来”的，是换了个抽屉。高斯制把抽屉放在高斯定律，因为通量形式本来就要算球面面积，\(4\pi\) 放在那里最顺手，库仑定律就能写得最干净。SI 把抽屉放在库仑定律，代价是每算一次力都要写 \(4\pi\varepsilon_0\)。</p>
+
+<p>判断有没有记错，有个简单的办法：数一数整套方程里 \(4\pi\) 出现的次数。高斯的四条方程加库仑定律，\(4\pi\) 总共只该出现一次。出现两次，说明把两套记法混用了。</p>
+
+<figure class="lab" id="fig-fourpi">
+  <div class="lab-head"><span class="fig-no">图 1-05</span><h3>4π 这个抽屉，只能放进一个柜子</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="高斯制与 SI 两种记法下，4π 分别落在高斯定律或库仑定律里"></svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="记账方式">
+      <button id="b-gauss" type="button" aria-pressed="true">高斯制</button>
+      <button id="b-si" type="button" aria-pressed="false">SI</button>
+    </div>
+    <div class="readout" id="four-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>两行是同一套定律的两种写法。赭金小块标出 \(4\pi\) 当前落在哪一行。按“高斯制”：库仑定律只剩 \(q_1q_2/r^2\)，\(4\pi\) 躲进高斯定律。按“SI”：\(4\pi\) 跑到库仑定律的分母里，高斯定律改用 \(\rho/\varepsilon_0\)。两种按法下，小块都只有一个——它没有被复制，只是搬家。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-02-04">E 与 D 凭什么同量纲</h2>
+
+<p>极化强度 \(\mathbf P\) 是单位体积的电偶极矩。偶极矩的量纲是电荷乘长度，再除以体积，剩电荷除以面积。电场 \(q/r^2\) 也是电荷除以面积。所以 \(\mathbf P\) 与 \(\mathbf E\) 同量纲，这是几何事实，跟用哪套单位无关。</p>
+
+<p>高斯制里电位移写成</p>
+
+<div class="eq" id="eq-6-1-2-04">
+  \[ \mathbf D=\mathbf E+4\pi\mathbf P. \]
+</div>
+
+<p>右边两项同量纲，\(\mathbf D\) 自然与 \(\mathbf E\) 同量纲；真空里 \(\mathbf P=0\)，于是 \(\mathbf D=\mathbf E\)。SI 写的是 \(\mathbf D=\varepsilon_0\mathbf E+\mathbf P\)，\(\varepsilon_0\) 自己有量纲，\(\mathbf E\) 的单位是 V/m，\(\mathbf D\) 的单位是 C/m²，两者不能直接相加比较。</p>
+
+<p>介质里差别更清楚。设 \(\mathbf P=\chi\mathbf E\)，\(\chi\) 无量纲，则</p>
+
+<div class="eq" id="eq-6-1-2-05">
+  \[ \mathbf D=(1+4\pi\chi)\mathbf E\equiv\varepsilon\mathbf E, \]
+</div>
+
+<p>\(\varepsilon\) 也无量纲。SI 里对应的写法是 \(\mathbf D=\varepsilon_0\varepsilon_r\mathbf E\)，\(\varepsilon_r\) 与高斯制的 \(\varepsilon\) 数值相同。同一个介质，两套写法只差一个 \(\varepsilon_0\) 的位置。</p>
+
+<p>但同量纲不等于同一个量。\(\mathbf E\) 是单位电荷受的力，\(\mathbf D\) 是电介质里为记账方便造出的通量辅助量。它们的量纲偶尔撞在一起，物理含义没有合并。把 \(\mathbf D=\mathbf E\) 搬到 SI，等于把两个不同单位的量等号相连，后面每一步都会错。</p>
+
+<figure class="lab" id="fig-ed">
+  <div class="lab-head"><span class="fig-no">图 1-06</span><h3>极化越强，D 离 E 越远，但两者仍同单位</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="介质中 E、P、D 三个量随极化率增长的柱状对比"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-chi">极化率 χ <output id="o-chi">0.5</output></label><input id="s-chi" type="range" min="0" max="2" step="0.05" value="0.5" data-dp="2"></div>
+    <div class="readout" id="ed-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>固定 \(E=1\ \mathrm{statV/cm}\)，拖 \(\chi\)：中间柱 \(P=\chi E\) 线性长高，右边柱 \(D=E+4\pi P\) 按 \(4\pi\) 的斜率更快长高。读数给出 \(\varepsilon=1+4\pi\chi\) 与 \(D/E\)。三根柱子的高度可以直接比，因为它们同单位；这在高斯制里成立，在 SI 里不成立——那里的 \(D\) 与 \(E\) 差一个 \(\varepsilon_0\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-02-05">E 与 B 也同量纲</h2>
+
+<p>\(\mathbf E\) 与 \(\mathbf B\) 同量纲的理由更隐蔽，要等毕奥–萨伐尔定律（L5-14）。那里会出现 \(\mathbf B\sim(\mathbf v/c)\times\mathbf E\) 的量纲关系：\(c\) 带一个速度，\(\mathbf v\) 也带一个速度，两个一比无量纲，\(\mathbf B\) 就与 \(\mathbf E\) 同量纲。数值上</p>
+
+<div class="eq" id="eq-6-1-2-06">
+  \[ 1\ \mathrm{G}=1\ \mathrm{statV/cm}. \]
+</div>
+
+<p>这条等式在相对论里最省事。四维场强张量 \(F^{\mu\nu}\) 的各分量在高斯制中同量纲，写出来不用每项配一个 \(c\)；换到 SI，电场分量与磁场分量差一个 \(c\)，矩阵里就得处处补因子。L5-19 会用到这一点。</p>
+
+<h2 id="s-L5-02-06">c 为什么留着</h2>
+
+<p>麦克斯韦方程在高斯制里长这样：</p>
+
+<div class="eq wide" id="eq-6-1-2-07">
+  \[ \nabla\cdot\mathbf E=4\pi\rho,\quad \nabla\cdot\mathbf B=0,\quad \nabla\times\mathbf E=-\frac1c\frac{\partial\mathbf B}{\partial t},\quad \nabla\times\mathbf B=\frac{4\pi}{c}\mathbf J+\frac1c\frac{\partial\mathbf E}{\partial t}. \]
+</div>
+
+<p>四个方程里有三处出现 \(c\)。这个 \(c\) 不是“光速碰巧混进来”，它的身份是电荷单位与机械单位之间的换算因子：esu 是用 dyn 定义的，erg 也是力学单位，把电学量换算成力学量，中间那个因子恰好是速度，数值上就是光速。</p>
+
+<p>本卷保留 \(c\) 显式，三条理由。</p>
+
+<p><b>一，</b>L5-09 要从真空方程直接读出波速。把 \(c\) 令成 1，就分不清“波速等于 1”和“光速是一个有限的换算常数”这两件事。</p>
+
+<p><b>二，</b>高斯制里长度单位是 cm、时间单位是 s，两者没有统一。强行令 \(c=1\)，cm 与 s 会混在一处，代数字时特别容易错。</p>
+
+<p><b>三，</b>只有在 L5-19 到 L5-21 写 \(F^{\mu\nu}\)、作用量、能动张量，与第五卷的四维公式对照时，\(c=1\) 才真正省事。那几节会逐节标明，不跨节混用。</p>
+
+<p>什么时候可以令 \(c=1\)：只做符号推导、不代具体数字、并且整节统一。只要纸上出现“多少伏每米”“多少高斯”，就把它放回去。还有一条容易误解：令 \(c=1\) 是选一套单位让光速的数值为 1，不是把光速改成 \(1\ \mathrm{m/s}\)。前者是记账，后者是改物理。</p>
+
+<figure class="lab" id="fig-table">
+  <div class="lab-head"><span class="fig-no">图 1-07</span><h3>换算表就是一台两盘秤</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 280" role="img" aria-label="高斯制数值与 SI 数值之间的换算，可切换电荷、电场、磁场、能量密度"></svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="物理量">
+      <button id="b-q" type="button" aria-pressed="true">电荷</button>
+      <button id="b-e" type="button" aria-pressed="false">电场</button>
+      <button id="b-b" type="button" aria-pressed="false">磁场</button>
+      <button id="b-u" type="button" aria-pressed="false">能量密度</button>
+    </div>
+    <div class="ctrl"><label for="s-cv"><span id="lb-name">电量</span> <output id="o-cv">100</output> <span id="lb-unit">esu</span></label><input id="s-cv" type="range" min="1" max="1000" step="1" value="100" data-dp="0"></div>
+    <div class="readout" id="tab-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>按四个按钮换物理量，滑块的量程与单位跟着换。左边盘是高斯制的数，右边盘是 SI 的数，中间箭头写出换算因子。拖滑块看右边怎么变：电荷乘 \(3.3356\times10^{-10}\)，电场乘 \(2.9979\times10^{4}\)，磁场乘 \(10^{-4}\)，能量密度乘 \(0.1\)。四个因子数值差得很远，混用就是从这儿开始的。</p></figcaption>
+</figure>
+
+<table class="tbl-stack tbl-conv">
+  <thead>
+    <tr><th>物理量</th><th>高斯制</th><th>SI</th><th>换算</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>电荷</td><td>1 esu</td><td>\(3.33564\times10^{-10}\ \mathrm{C}\)</td><td>\(1\ \mathrm{C}=2.9979\times10^{9}\ \mathrm{esu}\)</td></tr>
+    <tr><td>电场</td><td>1 statV/cm</td><td>\(2.9979\times10^{4}\ \mathrm{V/m}\)</td><td>\(1\ \mathrm{V/m}=3.3356\times10^{-5}\ \mathrm{statV/cm}\)</td></tr>
+    <tr><td>电势</td><td>1 statV</td><td>\(299.79\ \mathrm{V}\)</td><td>\(1\ \mathrm{V}=3.3356\times10^{-3}\ \mathrm{statV}\)</td></tr>
+    <tr><td>磁感应强度</td><td>1 G</td><td>\(10^{-4}\ \mathrm{T}\)</td><td>\(1\ \mathrm{T}=10^{4}\ \mathrm{G}\)</td></tr>
+    <tr><td>电流</td><td>1 statA</td><td>\(3.3356\times10^{-10}\ \mathrm{A}\)</td><td>\(1\ \mathrm{A}=2.9979\times10^{9}\ \mathrm{statA}\)</td></tr>
+    <tr><td>体电荷密度</td><td>\(1\ \mathrm{esu/cm^3}\)</td><td>\(3.3356\times10^{-4}\ \mathrm{C/m^3}\)</td><td>—</td></tr>
+    <tr><td>面电荷密度</td><td>\(1\ \mathrm{esu/cm^2}\)</td><td>\(3.3356\times10^{-6}\ \mathrm{C/m^2}\)</td><td>—</td></tr>
+    <tr><td>线电荷密度</td><td>\(1\ \mathrm{esu/cm}\)</td><td>\(3.3356\times10^{-8}\ \mathrm{C/m}\)</td><td>—</td></tr>
+    <tr><td>能量密度</td><td>\(1\ \mathrm{erg/cm^3}\)</td><td>\(0.1\ \mathrm{J/m^3}\)</td><td>—</td></tr>
+    <tr><td>能流密度</td><td>\(1\ \mathrm{erg/(cm^2\cdot s)}\)</td><td>\(10^{-3}\ \mathrm{W/m^2}\)</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<p>三条使用规则。<b>第一，</b>同一道题只用一套单位算到底，最后再换；中途换最容易漏因子。<b>第二，</b>换完必须回到 SI 复算一个熟悉算例，算例 2.1 就是样板。<b>第三，</b>量纲检查用 \([q]^2/[r]^2=[F]\)；高斯制里这条永远成立，SI 里要额外带 \(1/(4\pi\varepsilon_0)\)。</p>
+
+<p>与第五卷对接要当心。第五卷用 Heaviside 记账，\(\varepsilon_0=\mu_0=1\)，同一物理场满足</p>
+
+<div class="eq wide" id="eq-6-1-2-08">
+  \[ E_G=\sqrt{4\pi}\,E_{\rm HL},\qquad B_G=\sqrt{4\pi}\,B_{\rm HL},\qquad \rho_G=\frac{\rho_{\rm HL}}{\sqrt{4\pi}},\qquad j_G=\frac{j_{\rm HL}}{\sqrt{4\pi}}. \]
+</div>
+
+<p>跨卷比数值之前先统一。第五卷的能量密度 \(\frac12(E^2+B^2)\) 不能直接搬进本卷，本卷是 \((E^2+B^2)/(8\pi)\)，差一个 \(4\pi\)。这不是哪本书更对，是两个账户的记法不同。</p>
+
+<h2 id="s-L5-02-07">数值算例</h2>
+
+<p><b>算例 2.1 · 同一对电荷，两套单位。</b>两个电量均为 \(1\ \mathrm{C}\) 的点电荷相距 \(1\ \mathrm{m}\)。用 SI 与高斯制分别算斥力。</p>
+
+<p>SI：取 \(1/(4\pi\varepsilon_0)=8.988\times10^{9}\ \mathrm{N\,m^2/C^2}\)，</p>
+
+<div class="eq" id="eq-6-1-2-09">
+  \[ F=\frac{1}{4\pi\varepsilon_0}\frac{q^2}{r^2}=8.988\times10^{9}\frac{1^2}{1^2}\ \mathrm{N}=8.988\times10^{9}\ \mathrm{N}. \]
+</div>
+
+<p>换到高斯制：\(q=1\ \mathrm{C}=2.998\times10^{9}\ \mathrm{esu}\)，\(r=1\ \mathrm{m}=100\ \mathrm{cm}\)。</p>
+
+<div class="eq" id="eq-6-1-2-10">
+  \[ F=\frac{(2.998\times10^{9})^2}{(100)^2}\ \mathrm{dyn}=\frac{8.988\times10^{18}}{10^{4}}\ \mathrm{dyn}=8.988\times10^{14}\ \mathrm{dyn}. \]
+</div>
+
+<p>换回 SI：\(1\ \mathrm{dyn}=10^{-5}\ \mathrm{N}\)，故 \(F=8.988\times10^{9}\ \mathrm{N}\)，与 SI 直接计算一致。量纲：\(\mathrm{esu^2/cm^2}=\mathrm{dyn}\)，由电荷定义保证。特例检查：\(q=1\ \mathrm{esu}\)、\(r=1\ \mathrm{cm}\) 时公式给 \(1\ \mathrm{dyn}\)，正是定义句。适用条件：真空、静止点电荷；\(1\ \mathrm{C}\) 的宏观电荷在 1 m 外受力约 \(10^{9}\ \mathrm{N}\)，现实中不会以点电荷形式存在，这里只作换算练习。</p>
+
+<p><b>算例 2.2 · 电子电荷与两电子之间的斥力。</b>已知元电荷 \(e=1.602\times10^{-19}\ \mathrm{C}\)。求它以 esu 计的值；再算两个电子相距 \(1\ \mathrm{\mathring A}=10^{-8}\ \mathrm{cm}\) 时的静电斥力，并与万有引力比较。</p>
+
+<p>换算：</p>
+
+<div class="eq" id="eq-6-1-2-11">
+  \[ e=\frac{1.602\times10^{-19}}{3.3356\times10^{-10}}\ \mathrm{esu}=4.803\times10^{-10}\ \mathrm{esu}. \]
+</div>
+
+<p>斥力：</p>
+
+<div class="eq" id="eq-6-1-2-12">
+  \[ F=\frac{e^2}{r^2}=\frac{(4.803\times10^{-10})^2}{(10^{-8})^2}\ \mathrm{dyn}=\frac{2.307\times10^{-19}}{10^{-16}}\ \mathrm{dyn}=2.307\times10^{-3}\ \mathrm{dyn}, \]
+</div>
+
+<p>即 \(2.31\times10^{-8}\ \mathrm{N}\)。SI 复算：\(F=8.99\times10^{9}\times(1.602\times10^{-19})^2/(10^{-10})^2\ \mathrm{N}=2.31\times10^{-8}\ \mathrm{N}\)，一致。</p>
+
+<p>与引力比：\(F_g=Gm_e^2/r^2=6.67\times10^{-11}\times(9.11\times10^{-31})^2/10^{-20}\ \mathrm{N}=5.5\times10^{-51}\ \mathrm{N}\)，故 \(F/F_g\approx4.2\times10^{42}\)。量纲：\(\mathrm{esu^2/cm^2}=\mathrm{dyn}\)，比值无量纲。特例检查：把 \(r\) 加倍，两力都按 \(1/r^2\) 降到四分之一，比值不变——库仑力与引力同为 \(1/r^2\) 的可检验后果。适用条件：真空、非相对论电子；\(10^{-8}\ \mathrm{cm}\) 仍远大于电子经典半径 \(2.8\times10^{-13}\ \mathrm{cm}\)，点电荷近似可用。</p>
+
+<h2 id="s-L5-02-08">容易记错的三处</h2>
+
+<div class="wrong">
+  <span class="tag">4π 是笔误，该补在库仑定律上</span>
+  <p>在高斯制里写 \(F=q_1q_2/(4\pi r^2)\)。整套方程里 \(4\pi\) 只出现一次，高斯制把它记在高斯定律 \(\nabla\cdot\mathbf E=4\pi\rho\)。补到库仑定律，等于同一笔账记了两遍，力会小 \(4\pi\) 倍。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 E 与 D 同量纲搬到 SI</span>
+  <p>在高斯制里 \(\mathbf D=\mathbf E\) 成立，在 SI 里不成立。SI 是 \(\mathbf D=\varepsilon_0\mathbf E+\mathbf P\)，\(\varepsilon_0\) 有量纲，\(\mathbf D\) 的单位是 \(\mathrm{C/m^2}\)，\(\mathbf E\) 是 \(\mathrm{V/m}\)。同量纲只属于高斯制这套记账。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">换算只换数字，或把因子记错行</span>
+  <p>把 \(1\ \mathrm{C}\) 写成 \(2.998\times10^{9}\) 之后仍按库仑代公式；或者把电荷的因子 \(2.998\times10^{9}\) 用到电场上。电场的因子是 \(2.998\times10^{4}\)，差五个量级。换算必须连单位一起换，算完再用 SI 复算一次。</p>
+</div>
+
+<h2 id="s-L5-02-09">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>把 \(q=1\ \mathrm{\mu C}\) 换成 esu，并求它与另一个 \(1\ \mathrm{\mu C}\) 相距 \(10\ \mathrm{cm}\) 的斥力；再用 SI 复算。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>换算：</b>\(q=10^{-6}\ \mathrm{C}\times2.998\times10^{9}\ \mathrm{esu/C}=2.998\times10^{3}\ \mathrm{esu}\)。</p>
+    <p><b>高斯制：</b>\(F=(2.998\times10^{3})^2/(10)^2\ \mathrm{dyn}=8.988\times10^{4}\ \mathrm{dyn}=0.899\ \mathrm{N}\)。</p>
+    <p><b>SI：</b>\(F=8.99\times10^{9}\times(10^{-6})^2/(0.1)^2\ \mathrm{N}=0.899\ \mathrm{N}\)，一致。</p>
+    <p><b>要点：</b>两套单位给出同一个力，差别只在 \(4\pi\varepsilon_0\) 是否显式。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用毕奥–萨伐尔定律 \(\mathbf B=\frac{1}{c}\int\frac{\mathbf J(\mathbf r')\times(\mathbf r-\mathbf r')}{|\mathbf r-\mathbf r'|^3}\mathrm dV'\) 证明高斯制中 \([\mathbf B]=[\mathbf E]\)，并核对 \(1\ \mathrm{G}=1\ \mathrm{statV/cm}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>量纲：</b>\([\mathbf J]=\mathrm{esu/(cm^2\cdot s)}\)，\([\mathbf J\,\mathrm dV']=\mathrm{esu\cdot cm/s}\)。再除以 \([c]=\mathrm{cm/s}\) 与 \([\mathbf R^2]=\mathrm{cm^2}\)，得 \([\mathbf B]=\mathrm{esu/cm^2}=[\mathbf E]\)。</p>
+    <p><b>数值：</b>SI 中 \(B\sim E/c\)。\(E=1\ \mathrm{statV/cm}=2.998\times10^{4}\ \mathrm{V/m}\)，对应 \(B=2.998\times10^{4}/2.998\times10^{8}\ \mathrm{T}=10^{-4}\ \mathrm{T}=1\ \mathrm{G}\)。</p>
+    <p><b>要点：</b>同量纲不是巧合，是 \(c\) 已显式写在定律里的结果；这也是 \(F^{\mu\nu}\) 能不分项配 \(c\) 的原因。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>有人说：“高斯制里没有 \(\varepsilon_0\)，所以它不能处理电介质。”这话错在哪？给出介质中的写法，并举一个 \(\varepsilon=2.5\) 的例子。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>错在把“没有 \(\varepsilon_0\)”读成“没有极化”。</b>\(\varepsilon_0\) 被吸收进电荷单位，极化的物理一点没少。</p>
+    <p><b>介质写法：</b>\(\mathbf P=\chi\mathbf E\)，\(\mathbf D=\mathbf E+4\pi\mathbf P=(1+4\pi\chi)\mathbf E\equiv\varepsilon\mathbf E\)，\(\varepsilon\) 无量纲。SI 中对应 \(\mathbf D=\varepsilon_0\varepsilon_r\mathbf E\)，\(\varepsilon_r\) 与 \(\varepsilon\) 数值相同。</p>
+    <p><b>例子：</b>\(\varepsilon=2.5\) 的介质中，自由电荷 \(q=5\ \mathrm{esu}\) 在 \(r=2\ \mathrm{cm}\) 处给出 \(D=q/r^2=1.25\ \mathrm{statV/cm}\)，\(E=D/\varepsilon=0.50\ \mathrm{statV/cm}\)。SI 中同一介质 \(\varepsilon_r=2.5\)，\(E=q/(4\pi\varepsilon_0\varepsilon_r r^2)\)，换算后数值一致。</p>
+    <p><b>要点：</b>“哪个常数被吸收”是记账问题，“介质是否极化”是物理问题，两者不能混。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-01.html"><span class="dir">上一课 · L5-01</span><span class="to">← 超距作用为什么不可接受：场的引入</span></a><a class="next" href="L5-03.html"><span class="dir">下一课 · L5-03</span><span class="to">库仑定律的场形式与叠加原理 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  function sci(v){
+    if (v === 0) return '0';
+    var e = Math.floor(Math.log(Math.abs(v)) / Math.LN10);
+    var m = v / Math.pow(10, e);
+    if (Math.abs(m) >= 10) { m /= 10; e += 1; }
+    if (Math.abs(m) < 1) { m *= 10; e -= 1; }
+    return num(m, 3) + 'e' + num(e, 0);
+  }
+
+  /* ---------- 图 1-04 换算滑块 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-conv svg');
+    var gBase = el('g', {}, svg);
+    var Y = 160;
+    el('line', {x1:50, y1:Y, x2:670, y2:Y, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('text', {x:50, y:44, 'font-size':'10.5', fill:'#7c7566', text:'同号电荷，互相排斥；箭头长度按力的对数压缩'}, gBase);
+    el('text', {x:50, y:64, 'font-size':'10.5', fill:'#7c7566', text:'1 C = 2.998×10⁹ esu　1 statV/cm = 2.998×10⁴ V/m'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function arrow(x, y, dx, color){
+      el('line', {x1:x, y1:y, x2:x + dx, y2:y, stroke:color, 'stroke-width':'2'}, gDyn);
+      var s = dx > 0 ? 1 : -1;
+      el('line', {x1:x + dx, y1:y, x2:x + dx - 9*s, y2:y - 4, stroke:color, 'stroke-width':'2'}, gDyn);
+      el('line', {x1:x + dx, y1:y, x2:x + dx - 9*s, y2:y + 4, stroke:color, 'stroke-width':'2'}, gDyn);
+    }
+
+    function draw(){
+      var q = parseFloat(document.getElementById('s-q').value);
+      var r = parseFloat(document.getElementById('s-r').value);
+      var qE = q * 1e-6 * 2.9979e9;
+      var F = qE * qE / (r * r);
+      var FN = F * 1e-5;
+      L.clear(gDyn);
+      var sep = 70 + r * 26;
+      var x1 = 360 - sep / 2, x2 = 360 + sep / 2;
+      var len = Math.min(96, 24 + 18 * Math.log10(F + 1));
+      arrow(x1 - 16, Y, -len, '#1f5c5f');
+      arrow(x2 + 16, Y, len, '#1f5c5f');
+      el('circle', {cx:x1, cy:Y, r:10, fill:'#a8442c'}, gDyn);
+      el('circle', {cx:x2, cy:Y, r:10, fill:'#a8442c'}, gDyn);
+      el('text', {x:x1, y:Y + 4, 'text-anchor':'middle', 'font-size':'11', fill:'#fffdf6', text:'+'}, gDyn);
+      el('text', {x:x2, y:Y + 4, 'text-anchor':'middle', 'font-size':'11', fill:'#fffdf6', text:'+'}, gDyn);
+      el('line', {x1:x1, y1:Y + 34, x2:x2, y2:Y + 34, stroke:'#7c7566', 'stroke-width':'1'}, gDyn);
+      el('line', {x1:x1, y1:Y + 29, x2:x1, y2:Y + 39, stroke:'#7c7566'}, gDyn);
+      el('line', {x1:x2, y1:Y + 29, x2:x2, y2:Y + 39, stroke:'#7c7566'}, gDyn);
+      el('text', {x:(x1 + x2) / 2, y:Y + 56, 'text-anchor':'middle', 'font-size':'10.5', fill:'#7c7566', text:'r = ' + num(r, 1) + ' cm'}, gDyn);
+      el('text', {x:x1, y:Y - 24, 'text-anchor':'middle', 'font-size':'10.5', fill:'#a8442c', text:'q'}, gDyn);
+      el('text', {x:x2, y:Y - 24, 'text-anchor':'middle', 'font-size':'10.5', fill:'#a8442c', text:'q'}, gDyn);
+      document.getElementById('conv-read').innerHTML =
+        '高斯制：q = ' + sci(qE) + ' esu，F = ' + sci(F) + ' dyn　|　SI：q = ' + num(q, 1) + ' μC，r = ' + num(r / 100, 2) + ' m，F = ' + sci(FN) + ' N';
+    }
+    L.bind('s-q', draw);
+    L.bind('s-r', draw);
+  })();
+
+  /* ---------- 图 1-05 4π 位置 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-fourpi svg');
+    var gBase = el('g', {}, svg);
+    el('text', {x:56, y:36, 'font-size':'10.5', fill:'#7c7566', text:'两行同一套定律，4π 只落在一行'}, gBase);
+    var gDyn = el('g', {}, svg);
+    var mode = 'g';
+
+    function row(y, tag, formula, hot){
+      el('rect', {x:56, y:y, width:560, height:56, fill: hot ? '#f3ead4' : '#fffdf6', stroke:'#d5ccb9', 'stroke-width':'1'}, gDyn);
+      el('text', {x:72, y:y + 22, 'font-size':'10', fill:'#7c7566', text:tag}, gDyn);
+      el('text', {x:72, y:y + 43, 'font-size':'14', fill: hot ? '#1f5c5f' : '#454137', text:formula}, gDyn);
+      if (hot) {
+        el('rect', {x:556, y:y + 14, width:44, height:28, rx:3, fill:'#a9853f'}, gDyn);
+        el('text', {x:578, y:y + 33, 'text-anchor':'middle', 'font-size':'13', fill:'#fffdf6', text:'4π'}, gDyn);
+      }
+    }
+
+    function draw(){
+      L.clear(gDyn);
+      if (mode === 'g') {
+        row(70, '库仑定律', 'F = q₁q₂ / r²', false);
+        row(150, '高斯定律', '∇·E = 4πρ', true);
+      } else {
+        row(70, '库仑定律', 'F = q₁q₂ / (4πε₀ r²)', true);
+        row(150, '高斯定律', '∇·E = ρ / ε₀', false);
+      }
+      el('text', {x:56, y:248, 'font-size':'11', fill:'#a8442c', text:'4π 出现次数：1'}, gDyn);
+      document.getElementById('four-read').innerHTML = mode === 'g'
+        ? '4π 记在高斯定律：∇·E = 4πρ；库仑定律 F = q₁q₂/r² 不带系数'
+        : '4π 记在库仑定律分母：F = q₁q₂/(4πε₀r²)；高斯定律改用 ρ/ε₀';
+    }
+
+    function setMode(m){
+      mode = m;
+      document.getElementById('b-gauss').setAttribute('aria-pressed', m === 'g' ? 'true' : 'false');
+      document.getElementById('b-si').setAttribute('aria-pressed', m === 's' ? 'true' : 'false');
+      draw();
+    }
+    document.getElementById('b-gauss').addEventListener('click', function(){ setMode('g'); });
+    document.getElementById('b-si').addEventListener('click', function(){ setMode('s'); });
+    draw();
+  })();
+
+  /* ---------- 图 1-06 E 与 D ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-ed svg');
+    var gBase = el('g', {}, svg);
+    var X0 = 90, Y0 = 252, H = 150;
+    el('line', {x1:X0, y1:Y0, x2:650, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:60, class:'axis'}, gBase);
+    el('text', {x:60, y:Y0 + 4, 'font-size':'10.5', fill:'#7c7566', text:'场强'}, gBase);
+    el('text', {x:X0 - 10, y:52, 'font-size':'10.5', fill:'#7c7566', text:'statV/cm'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function bar(x, h, color, label, val){
+      el('rect', {x:x, y:Y0 - h, width:80, height:h, fill:color, opacity:'0.24'}, gDyn);
+      el('rect', {x:x, y:Y0 - h, width:80, height:h, fill:'none', stroke:color, 'stroke-width':'1.4'}, gDyn);
+      el('text', {x:x + 40, y:Y0 - h - 8, 'text-anchor':'middle', 'font-size':'10.5', fill:color, text:val}, gDyn);
+      el('text', {x:x + 40, y:Y0 + 20, 'text-anchor':'middle', 'font-size':'11', fill:'#7c7566', text:label}, gDyn);
+    }
+
+    function draw(){
+      var chi = parseFloat(document.getElementById('s-chi').value);
+      var P = chi;
+      var D = 1 + 4 * Math.PI * P;
+      var eps = 1 + 4 * Math.PI * chi;
+      var top = 1 + 8 * Math.PI;
+      L.clear(gDyn);
+      bar(170, Math.max(3, H * 1 / top), '#1f5c5f', 'E', num(1, 2));
+      bar(310, Math.max(3, H * P / top), '#a8442c', 'P', num(P, 2));
+      bar(450, Math.max(3, H * D / top), '#a9853f', 'D', num(D, 2));
+      el('line', {x1:170, y1:Y0 - H * 1 / top, x2:310, y2:Y0 - H * 1 / top, stroke:'#7c7566', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('text', {x:90, y:36, 'font-size':'10.5', fill:'#7c7566', text:'介质中 P = χE，D = E + 4πP，三者同单位'}, gDyn);
+      document.getElementById('ed-read').innerHTML =
+        'χ = ' + num(chi, 2) + '　ε = 1+4πχ = ' + num(eps, 2) + '　P = ' + num(P, 2) +
+        ' statV/cm　D = ' + num(D, 2) + ' statV/cm　D/E = ' + num(eps, 2) +
+        (chi === 0 ? '　真空：D = E' : '');
+    }
+    L.bind('s-chi', draw);
+  })();
+
+  /* ---------- 图 1-07 换算秤 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-table svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var modes = {
+      q: {name:'电量', unit:'esu', min:1, max:1000, step:1, val:100, dp:0, f:3.33564e-10, si:'C', fs:'C/esu'},
+      e: {name:'电场', unit:'statV/cm', min:0.1, max:100, step:0.1, val:10, dp:1, f:2.9979e4, si:'V/m', fs:'(V/m)/(statV/cm)'},
+      b: {name:'磁感应', unit:'G', min:1, max:10000, step:1, val:100, dp:0, f:1e-4, si:'T', fs:'T/G'},
+      u: {name:'能量密度', unit:'erg/cm³', min:1, max:100, step:1, val:10, dp:0, f:0.1, si:'J/m³', fs:'(J/m³)/(erg/cm³)'}
+    };
+    var key = 'q';
+    var inp = document.getElementById('s-cv');
+
+    function draw(){
+      var m = modes[key];
+      var v = parseFloat(inp.value);
+      document.getElementById('o-cv').textContent = num(v, m.dp);
+      L.clear(gDyn);
+      el('rect', {x:60, y:78, width:220, height:98, fill:'#fffdf6', stroke:'#1f5c5f', 'stroke-width':'1.4'}, gDyn);
+      el('rect', {x:440, y:78, width:220, height:98, fill:'#fffdf6', stroke:'#a9853f', 'stroke-width':'1.4'}, gDyn);
+      el('text', {x:170, y:104, 'text-anchor':'middle', 'font-size':'10.5', fill:'#1f5c5f', text:'高斯制'}, gDyn);
+      el('text', {x:550, y:104, 'text-anchor':'middle', 'font-size':'10.5', fill:'#a9853f', text:'SI'}, gDyn);
+      el('text', {x:170, y:140, 'text-anchor':'middle', 'font-size':'16', fill:'#1c1b18', text:num(v, m.dp) + ' ' + m.unit}, gDyn);
+      el('text', {x:550, y:140, 'text-anchor':'middle', 'font-size':'16', fill:'#1c1b18', text:sci(v * m.f) + ' ' + m.si}, gDyn);
+      el('line', {x1:290, y1:127, x2:430, y2:127, stroke:'#7c7566', 'stroke-width':'1.2'}, gDyn);
+      el('line', {x1:430, y1:127, x2:420, y2:122, stroke:'#7c7566', 'stroke-width':'1.2'}, gDyn);
+      el('line', {x1:430, y1:127, x2:420, y2:132, stroke:'#7c7566', 'stroke-width':'1.2'}, gDyn);
+      el('text', {x:360, y:118, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:'×' + sci(m.f)}, gDyn);
+      el('text', {x:60, y:214, 'font-size':'10.5', fill:'#7c7566', text:'换算因子：' + sci(m.f) + ' ' + m.fs}, gDyn);
+      el('text', {x:60, y:234, 'font-size':'10.5', fill:'#7c7566', text:'同一条物理事实，两套数字，结论相同'}, gDyn);
+      document.getElementById('tab-read').innerHTML =
+        num(v, m.dp) + ' ' + m.unit + ' = ' + sci(v * m.f) + ' ' + m.si;
+    }
+
+    function pick(k){
+      key = k;
+      var m = modes[k];
+      ['q', 'e', 'b', 'u'].forEach(function(id){
+        document.getElementById('b-' + id).setAttribute('aria-pressed', id === k ? 'true' : 'false');
+      });
+      inp.min = m.min; inp.max = m.max; inp.step = m.step;
+      inp.value = m.val;
+      inp.dataset.dp = m.dp;
+      document.getElementById('lb-name').textContent = m.name;
+      document.getElementById('lb-unit').textContent = m.unit;
+      inp.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+
+    document.getElementById('b-q').addEventListener('click', function(){ pick('q'); });
+    document.getElementById('b-e').addEventListener('click', function(){ pick('e'); });
+    document.getElementById('b-b').addEventListener('click', function(){ pick('b'); });
+    document.getElementById('b-u').addEventListener('click', function(){ pick('u'); });
+    L.bind('s-cv', draw);
+  })();
+})();
+</script>
+</body>
+</html>

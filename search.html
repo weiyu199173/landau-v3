@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全站搜索 · 从初中到朗道场论</title>
+<link rel="stylesheet" href="vol3/assets/base.css">
+<link rel="stylesheet" href="assets/paper.css">
+<link rel="stylesheet" href="assets/symbols.css">
+<style>
+.sr-page{max-width:900px;margin:0 auto;padding:46px 28px 90px}
+.sr-page h1{font-size:clamp(28px,4vw,38px);margin:0 0 10px}
+.sr-page .intro{font-size:16.5px;line-height:1.8;color:var(--ink-2);margin:0 0 22px}
+.sr-box{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);background:var(--page);padding:10px 14px}
+.sr-box input{flex:1;border:0;outline:0;background:transparent;font-family:var(--sans);font-size:16px;color:var(--ink)}
+.sr-meta{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:10px 0 16px}
+.sr-item{display:block;padding:12px 2px;border-bottom:1px solid var(--rule-soft);color:var(--ink);border-left:0;border-right:0;border-top:0}
+.sr-item:hover{background:var(--term)}
+.sr-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sr-badge{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.sr-title{font-family:var(--sans);font-weight:700;font-size:15.5px}
+.sr-h{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.sr-x{font-size:13.5px;line-height:1.7;color:var(--ink-2);margin:4px 0 0}
+.sr-x mark{background:var(--accent-soft);color:var(--ink);padding:0 .06em}
+.sr-empty{color:var(--muted);font-family:var(--sans);font-size:14px;padding:18px 0}
+@media (max-width:720px){.sr-page{padding:30px 16px 70px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>搜索</span></a>
+  <nav class="topnav" aria-label="导航">
+    <a href="index.html">总目录</a>
+    <a href="symbols.html">符号</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="sr-page">
+  <h1>全书搜索</h1>
+  <p class="intro">按标题、节名与正文片段检索，结果直接跳到对应小节。索引由 178 节正文生成，不收录公式源码。</p>
+  <label class="sr-box">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;color:var(--muted)"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+    <input id="q" type="search" placeholder="输入关键词：拉格朗日 / 光锥 / 度规 / 双摆 …" autocomplete="off" aria-label="搜索全书">
+  </label>
+  <p class="sr-meta" id="meta"></p>
+  <div id="out"></div>
+</main>
+
+<script src="data/search-index.js"></script>
+<script>
+(function(){
+  var q = document.getElementById('q'), out = document.getElementById('out'), meta = document.getElementById('meta');
+  var data = window.SEARCH_INDEX || [];
+  var volName = {1:'第 1 卷',2:'第 2 卷',3:'第 3 卷',4:'第 4 卷',5:'第 5 卷',6:'第 6 卷',7:'第 7 卷',8:'第 8 卷'};
+  var timer = 0;
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function mark(s, term){
+    if(!term) return esc(s);
+    var i = s.toLowerCase().indexOf(term.toLowerCase());
+    if(i < 0) return esc(s);
+    return esc(s.slice(0,i)) + '<mark>' + esc(s.slice(i, i+term.length)) + '</mark>' + esc(s.slice(i+term.length));
+  }
+
+  function run(){
+    var term = q.value.trim();
+    out.innerHTML = '';
+    if(!term){ meta.textContent = '共 ' + data.length + ' 个小节，等待输入'; return; }
+    var lower = term.toLowerCase();
+    var hits = [];
+    data.forEach(function(d){
+      var s = 0;
+      if(d.t.toLowerCase().indexOf(lower) >= 0) s += 4;
+      if((d.h||'').toLowerCase().indexOf(lower) >= 0) s += 3;
+      if((d.x||'').toLowerCase().indexOf(lower) >= 0) s += 1;
+      if(s) hits.push({d:d, s:s});
+    });
+    hits.sort(function(a,b){ return b.s - a.s || a.d.v - b.d.v || a.d.l.localeCompare(b.d.l); });
+    meta.textContent = '找到 ' + hits.length + ' 处' + (hits.length > 80 ? '，显示前 80 处' : '');
+    if(!hits.length){ out.innerHTML = '<p class="sr-empty">没有匹配。换个词，或试试更短的关键词。</p>'; return; }
+    hits.slice(0,80).forEach(function(h){
+      var d = h.d;
+      var a = document.createElement('a');
+      a.className = 'sr-item';
+      a.href = d.l ? (d.v===1?'sample':'vol'+d.v) + '/' + d.l + '.html' + (d.a ? '#' + d.a : '') : '#';
+      a.innerHTML = '<div class="sr-top"><span class="sr-badge">' + volName[d.v] + ' · ' + d.l + '</span>' +
+        '<span class="sr-title">' + mark(d.t, term) + '</span>' +
+        (d.h ? '<span class="sr-h">/ ' + mark(d.h, term) + '</span>' : '') + '</div>' +
+        (d.x ? '<p class="sr-x">' + mark(d.x, term) + '</p>' : '');
+      out.appendChild(a);
+    });
+  }
+
+  q.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(run, 120); });
+  q.focus();
+  run();
+})();
+</script>
+<script src="assets/landau-pack.js"></script>
+</body>
+</html>

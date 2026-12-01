@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-03 复积分与柯西定理 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-01.html">01</a><a href="L3-02.html">02</a><a href="L3-03.html">03</a>
+    <a href="L3-04.html">04</a><a href="L3-05.html">05</a><a href="L3-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 1 章 · L3-03</span></div>
+  <h1>复积分与柯西定理</h1>
+  <p class="standfirst">在纸上画一条闭合回路，让 \(z\) 沿它走一圈。每走一步，把 \(f(z)\) 乘上这一步的复数位移，记进账本；回到起点，账本上的和就是围道积分。回路可以捏成任意形状，这个和变不变？答案不在回路，而在回路围住的那块地里有没有坏点。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-20 曲线积分与 Green 公式、L3-02 解析函数</span>
+    <span>这一节解决：路径积分 · 柯西定理 · 积分公式 · 围道变形</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
+  <p>一、Green 公式把一个闭曲线积分换成了什么？二、解析函数的两条 C-R 方程写成残差是 \(u_x-v_y\) 与 \(u_y+v_x\)，还是别的配对？三、曲线积分 \(\int_\gamma f\,\mathrm dz\) 里，\(\mathrm dz\) 是实数长度还是复数位移？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、换成围道内部区域上的二重积分，被积函数是 \(\partial_x Q-\partial_y P\)。见 <a href="../vol2/L1-20.html">L1-20</a>。</p>
+    <p>二、正是这两个。C-R 成立就是两条残差同时为零，见 <a href="L3-02.html">L3-02</a>。</p>
+    <p>三、是复数位移 \(\mathrm dz=\mathrm dx+\mathrm i\,\mathrm dy\)，长度之外还记方向。这条决定了反向走一圈要变号，见 <a href="L3-01.html">L3-01</a> 的复数乘法。</p>
+  </div></details>
+</div>
+
+<p class="lede">实数定积分沿一段区间累加，每一小段带一个实长度。复积分沿平面上一条有方向的曲线累加，每一小段带一个复数位移：长度之外还记方向。曲线可以弯，可以自交，可以绕圈；记账规则只有一条，把 \(f(z(t))\) 与 \(z'(t)\) 乘起来对实参数积分。</p>
+
+<p class="sym-line">先认三个符号：<button type="button" class="sym-hit" data-sym="oint" data-vol="4">∮</button> 围道积分、<button type="button" class="sym-hit" data-sym="Gamma" data-vol="4">Γ</button> 围道、<button type="button" class="sym-hit" data-sym="z0" data-vol="4">z<sub>0</sub></button> 围道内的定点。点一下看卡片。</p>
+
+<h2 id="s-L3-03-01">把曲线拉回实参数</h2>
+
+<p>设 \(\gamma\) 由分段光滑曲线 \(z(t)=x(t)+\mathrm iy(t)\) 给出，\(a\le t\le b\)。定义</p>
+
+<div class="eq" id="eq-4-1-3-01">
+  \[ \int_\gamma f(z)\,\mathrm dz=\int_a^b f\bigl(z(t)\bigr)\,z'(t)\,\mathrm dt. \]
+  <span class="no">(4.1.12)</span>
+</div>
+
+<p>右端是普通的复值实积分：实部虚部分开积，各自是黎曼积分。\(z'(t)\,\mathrm dt\) 就是曲线上一小段的复数位移。换一个参数化，比如把 \(t\) 换成 \(t^2\)，\(z'(t)\) 与 \(\mathrm dt\) 同步变化，乘积 \(\mathrm dz\) 是几何量，与参数无关。这一点让积分值只依赖曲线与方向，不依赖你用什么速度走完它。</p>
+
+<p>把 \(f=u+\mathrm iv\) 与 \(\mathrm dz=\mathrm dx+\mathrm i\,\mathrm dy\) 乘开，复积分化成两条实曲线积分的组合：</p>
+
+<div class="eq" id="eq-4-1-3-02">
+  \[ \int_\gamma f\,\mathrm dz=\int_\gamma\bigl(u\,\mathrm dx-v\,\mathrm dy\bigr)+\mathrm i\int_\gamma\bigl(v\,\mathrm dx+u\,\mathrm dy\bigr). \]
+</div>
+
+<p>右端两项正是 L1-20 的第二类曲线积分。复积分并不神秘，它是两条实曲线积分按固定方式配对。配对方式由复数乘法决定：实部拿 \(u\,\mathrm dx\) 减 \(v\,\mathrm dy\)，虚部拿 \(v\,\mathrm dx\) 加 \(u\,\mathrm dy\)，交叉项不能拆成两个独立积分随便算。</p>
+
+<p>方向约定只有一条：曲线反向，\(\mathrm dz\) 变号，积分变号，</p>
+
+<div class="eq" id="eq-4-1-3-03">
+  \[ \int_{-\gamma} f\,\mathrm dz=-\int_\gamma f\,\mathrm dz. \]
+</div>
+
+<p>闭曲线默认逆时针为正，理由是让围出的区域始终在行进方向的左侧。这个约定后面每一处都要用，尤其是柯西公式与留数定理。画图时把箭头标出来，能省掉一半符号错误。</p>
+
+<h2 id="s-L3-03-02">同样的两个端点，两条路给出两个答案</h2>
+
+<p>取 \(f(z)=\bar z\)，从 \(0\) 走到 \(1+\mathrm i\)，走两条路。</p>
+
+<p><b>路径 A，先横后竖。</b>第一段 \(z=x\)，\(x:0\to1\)，\(\bar z=x\)，\(\mathrm dz=\mathrm dx\)，积分 \(\int_0^1 x\,\mathrm dx=\tfrac12\)。第二段 \(z=1+\mathrm iy\)，\(y:0\to1\)，\(\bar z=1-\mathrm iy\)，\(\mathrm dz=\mathrm i\,\mathrm dy\)，积分</p>
+
+<div class="eq" id="eq-4-1-3-04">
+  \[ \mathrm i\int_0^1(1-\mathrm iy)\,\mathrm dy=\mathrm i\left(1-\frac{\mathrm i}{2}\right)=\frac12+\mathrm i. \]
+</div>
+
+<p>合计 \(1+\mathrm i\)。<b>路径 B，对角线。</b>\(z=(1+\mathrm i)t\)，\(t:0\to1\)，\(\bar z=(1-\mathrm i)t\)，\(\mathrm dz=(1+\mathrm i)\mathrm dt\)，积分</p>
+
+<div class="eq" id="eq-4-1-3-05">
+  \[ (1-\mathrm i)(1+\mathrm i)\int_0^1 t\,\mathrm dt=2\cdot\frac12=1. \]
+</div>
+
+<p>两条路给出 \(1+\mathrm i\) 与 \(1\)，不相等。原因上一节已经钉过：\(\bar z\) 不解析。换成 \(f(z)=z\)，两条路都给 \(\tfrac12(1+\mathrm i)^2=\mathrm i\)，与路径无关。解析性在这里扮演的角色，正是实分析里“保守场”的角色：路径无关等价于存在原函数，而复版的判据是 C-R。</p>
+
+<figure class="lab" id="fig-chord">
+  <div class="lab-head"><span class="fig-no">图 1-06</span><h3>折线部分和：解析的落在原地，不解析的被拖走</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 400" role="img" aria-label="左图曲线 z 等于 t 加 i t 平方被十六段弦逼近，右图两条部分和折线分别收敛到 i 和 1 加 i 除以 3">
+      <title>折线逼近与部分和</title>
+      <desc>左图金色虚线是曲线 z 等于 t 加 i t 平方，青色折线用十六段弦代替它，从原点到一加 i。右图是部分和随段数累积的轨迹：青色折线指向金色十字 i，朱红虚线折线指向另一个十字 1 加 i 除以 3。同一条曲线、同样的端点，落点不同，分岔点在被积函数是否解析。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左边金色虚线是 \(z(t)=t+\mathrm i t^2\)，青色折线用 \(N=16\) 段弦代替它。右边部分和不沿曲线累积，而在另一个复平面上累积：每加一段，点跳一下，跳出一条折线。被积函数取 \(z\) 时，青色折线稳稳落到金色十字 \(\mathrm i\)；取 \(\bar z\) 时，朱红虚线折线落到 \(1+\mathrm i/3\)。同一条曲线、同样的端点，两个落点不同，分岔点就在解析性。\(N=16\) 时误差落在百分之几的量级，加密到 \(64\) 还会更小，但落点不会换。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-03-03">Green 公式加 C-R，就是柯西定理</h2>
+
+<p>定理（柯西）：设 \(f\) 在单连通区域 \(\Omega\) 内解析，\(\gamma\) 是 \(\Omega\) 内一条分段光滑闭曲线，则</p>
+
+<div class="eq" id="eq-4-1-3-06">
+  \[ \oint_\gamma f(z)\,\mathrm dz=0. \]
+  <span class="no">(4.1.13)</span>
+</div>
+
+<p>证明不必绕远。把上一段的实形式代进来，两个实积分分别取 \(P=u\)、\(Q=-v\) 与 \(P=v\)、\(Q=u\)，各用一次 Green 公式：</p>
+
+<div class="eq" id="eq-4-1-3-07">
+  \[ \oint_\gamma(u\,\mathrm dx-v\,\mathrm dy)=\iint_D(-v_x-u_y)\,\mathrm dx\,\mathrm dy,\qquad \oint_\gamma(v\,\mathrm dx+u\,\mathrm dy)=\iint_D(u_x-v_y)\,\mathrm dx\,\mathrm dy, \]
+</div>
+
+<p>其中 \(D\) 是 \(\gamma\) 围成的区域。两个被积函数正好是 C-R 的两条残差：\(u_x-v_y=0\)、\(u_y+v_x=0\)。两个二重积分都为零，故原积分等于零。绕一圈回来，正负贡献严格抵消。</p>
+
+<p>这个证明把柯西定理的来历说透了：它不是新定理，是 Green 公式与 C-R 的合成。解析性让两个残差同时为零，两个实积分一起归零。三个条件缺一不可。区域必须单连通，有洞时闭路绕着洞缩不成点，Green 公式的“内部”不再是区域的一部分；\(f\) 必须在曲线<b>及其内部</b>解析，曲线上干净而内部有奇点，定理照样失效；曲线要分段光滑，允许有限个角点。</p>
+
+<p><b>换一种做法会错在哪：</b>有人只验两条 C-R，见曲线闭合就写积分等于零，连区域有没有洞都不看。错在 Green 公式里那个 \(D\)：区域若是挖掉原点的圆环，绕原点一圈的闭路根本不围出 \(D\)，公式无权使用。\(1/z\) 就是反例，积分 \(2\pi\mathrm i\)，不是零。</p>
+
+<p>经典证明用到了 \(f'\) 连续，因为 Green 公式要求被积函数有连续偏导。Goursat 用三角形剖分绕开了这个要求，只假设 \(f\) 在区域内可导。本卷用加强版，但“Green 加 C-R”的骨架更直观，值得记住。</p>
+
+<h2 id="s-L3-03-04">围道可以随便捏</h2>
+
+<p>先算一个基本积分。沿以 \(z_0\) 为心、\(r\) 为半径的逆时针圆：</p>
+
+<div class="eq" id="eq-4-1-3-08">
+  \[ \oint_{|z-z_0|=r}(z-z_0)^n\,\mathrm dz=\begin{cases}2\pi\mathrm i, & n=-1,\\ 0, & n\ne-1.\end{cases} \]
+</div>
+
+<p>验算 \(n=-1\)：\(z=z_0+r\mathrm e^{\mathrm i\theta}\)，\(\mathrm dz/(z-z_0)=\mathrm i\,\mathrm d\theta\)，积分 \(\int_0^{2\pi}\mathrm i\,\mathrm d\theta=2\pi\mathrm i\)。\(n\ne-1\) 时被积函数有原函数 \((z-z_0)^{n+1}/(n+1)\)，闭路上首尾同值，差为零。这个 \(2\pi\mathrm i\) 是整章的中心常数，后面算实积分时反复出现。</p>
+
+<p>区域有洞时，柯西定理改成“外圈等于各内圈之和”。设 \(\Omega\) 是外边界 \(\Gamma\) 内、内边界 \(\gamma_1,\dots,\gamma_m\) 外的区域，\(f\) 在 \(\Omega\) 内解析。沿所有边界走一圈，外圈逆时针、内圈顺时针，让区域始终在左侧，则</p>
+
+<div class="eq" id="eq-4-1-3-09">
+  \[ \oint_\Gamma f\,\mathrm dz=\sum_{k=1}^m\oint_{\gamma_k}f\,\mathrm dz. \]
+</div>
+
+<p>右端每个内圈都按逆时针计。若洞内没有奇点，每个内圈积分为零，退化成普通柯西定理。</p>
+
+<p>由此得到“变形不变”：围道在解析区域内连续变形，只要不越过奇点，积分值不变。理由是变形扫过的环带解析，在环带上用多连通定理，两条围道的差恰为零。所以 \(\oint\mathrm dz/z\) 沿 \(|z|=1\) 与沿 \(|z|=2\) 都等于 \(2\pi\mathrm i\)，只要都绕原点一圈、方向相同。下一课算实积分时，这一条是主工具：把复杂围道缩成小圆，只数奇点。</p>
+
+<figure class="lab" id="fig-deform">
+  <div class="lab-head"><span class="fig-no">图 1-07</span><h3>外圈捏成三瓣，积分还是 \(2\pi\mathrm i\)</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 400" role="img" aria-label="内圈半径零点六的朱红虚线圆与外圈被捏成三瓣的青色围道，两者都绕原点一圈，金色割线把环域剪开">
+      <title>围道变形积分不变</title>
+      <desc>原点是奇点，标朱红实心点。内圈是半径零点六的朱红虚线圆，外圈青色围道半径一点七、被余弦三倍角捏成三瓣。金色割线从内圈沿实轴连到外圈，把环域剪成单连通。两条围道都逆时针绕原点一圈，沿两条围道积分 z 分之一，都等于二派 i。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>两条围道都只绕原点一圈：内圈是半径 \(0.6\) 的朱红虚线圆，外圈被 \(\lambda\cos3\varphi\) 捏成三瓣，振幅取 \(\lambda=0.20\)、半径 \(R=1.70\)。金色割线把环域剪开，多连通定理的“外圈等于内圈”才有落脚处。沿外圈数值积 \(1/z\)，七百多个采样点给出 \(6.2832\,\mathrm i\)，与 \(2\pi\) 的差在 \(10^{-9}\) 量级。形状只影响“怎么走”，不影响“绕了谁、绕了几圈”。</p></figcaption>
+</figure>
+
+<p>外圈已经不像圆了，积分值依旧。这条性质与 \(\ln z\) 的多值性是同一件事的两面。\(1/z\) 在挖掉原点的平面上解析，但那个区域多连通，所以它没有单值原函数。“\(\ln z\) 绕一圈多出 \(2\pi\mathrm i\)”正是 \(\oint\mathrm dz/z=2\pi\mathrm i\) 的另一种说法：绕原点一圈，对数的虚部跳了 \(2\pi\)。下一课讲洛朗级数与支割线时，这个跳变会变成一条割线。</p>
+
+<h2 id="s-L3-03-05">边界投票，内部得票</h2>
+
+<p>把柯西定理用在“挖掉一个小圆”的区域上，得到复分析最有力的一条公式。设 \(f\) 在 \(\gamma\) 及其内部解析，\(z_0\) 在内部。看辅助函数</p>
+
+<div class="eq" id="eq-4-1-3-10">
+  \[ g(z)=\frac{f(z)-f(z_0)}{z-z_0}. \]
+</div>
+
+<p>它在 \(z\ne z_0\) 处解析；在 \(z_0\) 处分子为零，差商有极限 \(f'(z_0)\)，所以 \(z_0\) 是可去奇点。补上定义 \(g(z_0)=f'(z_0)\)，\(g\) 在整个内部解析。对 \(g\) 用柯西定理：</p>
+
+<div class="eq" id="eq-4-1-3-11">
+  \[ 0=\oint_\gamma\frac{f(z)-f(z_0)}{z-z_0}\,\mathrm dz=\oint_\gamma\frac{f(z)}{z-z_0}\,\mathrm dz-f(z_0)\oint_\gamma\frac{\mathrm dz}{z-z_0}. \]
+</div>
+
+<p>右端第二个积分沿绕 \(z_0\) 一圈的闭路，值等于 \(2\pi\mathrm i\)（上一段的基本积分）。移项即得柯西积分公式：</p>
+
+<div class="eq" id="eq-4-1-3-12">
+  \[ f(z_0)=\frac{1}{2\pi\mathrm i}\oint_\gamma\frac{f(z)}{z-z_0}\,\mathrm dz. \]
+</div>
+
+<p>读法：内部一点的值，等于边界值按核 \(1/(z-z_0)\) 加权平均。权重不是常数，离 \(z_0\) 越近的点权重越大；但总权重被 \(2\pi\mathrm i\) 归一。系数写错是常事，自检的办法很土：取 \(f\equiv1\)，公式必须给 1，于是 \(\oint\mathrm dz/(z-z_0)=2\pi\mathrm i\)。系数里少一个 \(\mathrm i\)，这条自检立刻露馅。</p>
+
+<p>把 \(z_0\) 挪到围道外面，公式整块换成 0：\(1/(z-z_0)\) 在内部解析，柯西定理直接给零。圈内圈外一线之隔，积分从 \(2\pi\mathrm i f(z_0)\) 掉到 0。这条“在不在圈里”的二分法，是后面判断留数该不该收的理论底账——奇点被围住才收账，没围住一概不算。</p>
+
+<p>公式给出三条推论，后面每一节都会用到。</p>
+
+<p><b>其一，无穷可导。</b>在积分号下对 \(z_0\) 求导：</p>
+
+<div class="eq" id="eq-4-1-3-13">
+  \[ f'(z_0)=\frac{1}{2\pi\mathrm i}\oint_\gamma\frac{f(z)}{(z-z_0)^2}\,\mathrm dz,\qquad f^{(n)}(z_0)=\frac{n!}{2\pi\mathrm i}\oint_\gamma\frac{f(z)}{(z-z_0)^{n+1}}\,\mathrm dz. \]
+</div>
+
+<p>被积函数对 \(z_0\) 光滑，积分围道又离 \(z_0\) 有正距离，求导可以一直做下去。解析一次，就自动无穷次可导——这是实函数完全没有的待遇。下一课泰勒系数 \(a_n=f^{(n)}(z_0)/n!\) 就从这条公式来。</p>
+
+<p><b>其二，平均值定理。</b>取 \(\gamma\) 为以 \(z_0\) 为心、\(r\) 为半径的圆，\(z=z_0+r\mathrm e^{\mathrm i\theta}\)，\(\mathrm dz=\mathrm ir\mathrm e^{\mathrm i\theta}\mathrm d\theta\)，代入柯西积分公式：</p>
+
+<div class="eq" id="eq-4-1-3-14">
+  \[ f(z_0)=\frac{1}{2\pi}\int_0^{2\pi}f(z_0+r\mathrm e^{\mathrm i\theta})\,\mathrm d\theta. \]
+</div>
+
+<p>内部一点的值等于圆周上的算术平均。由此立刻得最大值原理：非常数解析函数在区域内部取不到最大模，否则那一点的值大于周围平均，矛盾。这也解释了 L3-02 里“调和函数没有局部鼓包”那句话。</p>
+
+<p><b>其三，边界定内部。</b>公式把内部每一点写成边界值的积分。两个在边界上相等的解析函数，内部处处相等。L3-16 用边界条件解拉普拉斯方程，靠的就是这条唯一性。</p>
+
+<div class="wrong">
+  <span class="tag">方向弄反，符号整块错</span>
+  <p>把顺时针围道当逆时针算，结果差一个负号，后面所有留数都跟着错。柯西公式与留数定理默认逆时针；多连通时内圈要取顺时针，才能让区域始终在左侧。写“外圈等于内圈之和”时，内圈又按逆时针计——两套说法差一个方向，动笔前先定好。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">在挖了洞的区域里对 \(1/z\) 用柯西定理</span>
+  <p>\(1/z\) 在 \(z\ne0\) 解析，于是断言绕原点的闭路积分为零。漏掉的是单连通：挖掉原点的平面有洞，闭路缩不成点。真正的值是 \(2\pi\mathrm i\)。柯西定理的条件里，“单连通”与“内部解析”两条要一起查。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">积分公式系数写成 \(1/(2\pi)\)</span>
+  <p>漏掉 \(\mathrm i\)。用 \(f\equiv1\) 代回自检：正确公式给 1，写成 \(1/(2\pi)\) 会给出 \(-i\) 之类的怪值，类型都不对。系数是 \(1/(2\pi\mathrm i)\)，分母里 \(\mathrm i\) 不能省。</p>
+</div>
+
+<h2 id="s-L3-03-06">算例：一个围道积分与一次估界</h2>
+
+<p><b>算例一。</b>计算 \(\displaystyle\oint_{|z|=2}\frac{z^2+3z}{z-1}\,\mathrm dz\)，逆时针。</p>
+
+<p>被积函数的坏点在 \(z=1\)，到原点的距离 1，小于 2，在围道内部。分子 \(f(z)=z^2+3z\) 是整函数，在围道及内部解析，柯西公式的条件全部满足。取 \(z_0=1\)：</p>
+
+<div class="eq" id="eq-4-1-3-15">
+  \[ \oint_{|z|=2}\frac{z^2+3z}{z-1}\,\mathrm dz=2\pi\mathrm i\,f(1)=2\pi\mathrm i\cdot(1+3)=8\pi\mathrm i. \]
+</div>
+
+<p>数值上 \(8\pi\approx25.1327\)，积分约 \(25.1327\,\mathrm i\)。参数化核对：令 \(z=2\mathrm e^{\mathrm i\theta}\)，\(\mathrm dz=2\mathrm i\mathrm e^{\mathrm i\theta}\mathrm d\theta\)，被积式变成</p>
+
+<div class="eq" id="eq-4-1-3-16">
+  \[ \frac{4\mathrm e^{2\mathrm i\theta}+6\mathrm e^{\mathrm i\theta}}{2\mathrm e^{\mathrm i\theta}-1}\cdot2\mathrm i\mathrm e^{\mathrm i\theta}, \]
+</div>
+
+<p>直接数值积分给实部约 0、虚部约 25.13，与 \(8\pi\) 一致。</p>
+
+<p>量纲要留神。设 \(z\) 的单位是米，\(z^2\) 是平方米；常数 3 必须带 1/米的单位，\(3z\) 才是平方米；分母里的 1 要理解成 \(1\,\mathrm m\)，否则“米减无量纲”不自洽。把数学公式搬进物理时，这一步最常被跳过。</p>
+
+<p><b>算例二。</b>估计 \(\displaystyle\left|\oint_{|z|=3}\frac{\mathrm e^z}{z^2+1}\,\mathrm dz\right|\)。</p>
+
+<p>围道长度 \(L=2\pi\cdot3=6\pi\approx18.85\)。在 \(|z|=3\) 上，\(|\mathrm e^z|=\mathrm e^{\mathrm{Re}\,z}\le\mathrm e^{3}\approx20.09\)；分母用三角不等式反向：\(|z^2+1|\ge|z|^2-1=8\)。故被积函数模不超过 \(\mathrm e^3/8\approx2.511\)。ML 不等式给</p>
+
+<div class="eq" id="eq-4-1-3-17">
+  \[ \left|\oint\right|\le L\cdot\max|f|=6\pi\cdot\frac{\mathrm e^3}{8}\approx18.85\times2.511\approx47.3. \]
+</div>
+
+<p>精确值要靠下一课的留数：奇点在 \(\pm\mathrm i\)，都在 \(|z|=3\) 内，</p>
+
+<div class="eq" id="eq-4-1-3-18">
+  \[ \oint=2\pi\mathrm i\left[\frac{\mathrm e^{\mathrm i}}{2\mathrm i}+\frac{\mathrm e^{-\mathrm i}}{-2\mathrm i}\right]=2\pi\mathrm i\sin1, \]
+</div>
+
+<p>模 \(2\pi\sin1\approx5.283\)。估计 47.3 比真值大近 9 倍。ML 估计通常很松，但它是严格上界；证明某个积分随半径增大趋于零时，松不要紧，够用就行。</p>
+
+<h2 id="s-L3-03-07">边界：柯西定理的四个前提</h2>
+
+<p>定理的措辞里有四个词，每一个都是门槛。<b>解析</b>：不解析就换不了 Green 公式，\(\bar z\) 绕单位圆积出 \(2\pi\mathrm i\) 就是证据。<b>单连通</b>：有洞时闭路围不住洞，\(1/z\) 绕原点积出 \(2\pi\mathrm i\) 而不是零。<b>内部也解析</b>：曲线上干净、内部有奇点，照样失效，\(1/(z-z_0)\) 在围道内挖掉一点就是标本。<b>分段光滑</b>：角点允许有限个，无限多个角点连长度都可能无界，积分定义本身就要重来。</p>
+
+<p>多连通时定理改成“外圈减内圈等于零”，把内圈积分移到另一边，符号就翻成加法。方向弄错是这类题最高频的失分点，动笔前先在草稿上画箭头。</p>
+
+<p>还有一层：柯西定理管“闭合”围道。开路径的积分并不自动为零，它由端点与内部的奇点共同决定；只有当被积函数在整个单连通区域解析时，开路径积分才只依赖端点。把这两件事混为一谈，就会出现“沿任意路径积分都为零”的错误结论。下一课的留数定理把开路径、闭路径、内部奇点三者装进同一个公式。</p>
+
+<h2 id="s-L3-03-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>计算 \(\displaystyle\oint_{|z|=1}\left(z+\frac1z\right)\mathrm dz\)，逆时针。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>拆项：</b>\(\oint z\,\mathrm dz+\oint\mathrm dz/z\)。第一项被积函数 \(z\) 在圆内解析，柯西定理给 0；第二项由基本积分给 \(2\pi\mathrm i\)。</p>
+    <p><b>结果：</b>\(2\pi\mathrm i\)。<b>参数化核对：</b>\(z=\mathrm e^{\mathrm i\theta}\)，\(\oint z\,\mathrm dz=\int_0^{2\pi}\mathrm e^{\mathrm i\theta}\mathrm i\mathrm e^{\mathrm i\theta}\mathrm d\theta=\mathrm i\int_0^{2\pi}\mathrm e^{2\mathrm i\theta}\mathrm d\theta=0\)；\(\oint\mathrm dz/z=\int_0^{2\pi}\mathrm i\,\mathrm d\theta=2\pi\mathrm i\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>设 \(f\) 在 \(|z|\le2\) 解析，且 \(|f(z)|\le5\)。估计 \(|f'(0)|\) 的上界。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>用导数公式：</b>\(f'(0)=\frac{1}{2\pi\mathrm i}\oint_{|z|=1}\frac{f(z)}{z^2}\,\mathrm dz\)。取半径 1 的圆就够，公式对任意内含 0 的围道成立。</p>
+    <p><b>ML：</b>长度 \(2\pi\)，被积函数模不超过 \(5/1=5\)，故 \(|f'(0)|\le\frac{1}{2\pi}\cdot2\pi\cdot5=5\)。</p>
+    <p><b>说明：</b>这是柯西估计的最简形式。对 \(n\) 阶导数有 \(|f^{(n)}(0)|\le n!\,M/r^n\)；令 \(r\to\infty\)，可证有界整函数必为常数（Liouville 定理）。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>函数 \(\bar z\) 在单位圆内不解析。直接计算 \(\oint_{|z|=1}\bar z\,\mathrm dz\)，看它是否为零，并解释。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>参数化：</b>\(z=\mathrm e^{\mathrm i\theta}\)，\(\bar z=\mathrm e^{-\mathrm i\theta}\)，\(\mathrm dz=\mathrm i\mathrm e^{\mathrm i\theta}\mathrm d\theta\)。积分 \(\int_0^{2\pi}\mathrm e^{-\mathrm i\theta}\mathrm i\mathrm e^{\mathrm i\theta}\mathrm d\theta=2\pi\mathrm i\)。</p>
+    <p><b>结论：</b>不为零，柯西定理在这里无从谈起——定理的前提是解析，而 \(\bar z\) 不解析。按实形式算，\(u=x\)、\(v=-y\)，C-R 残差 \(u_x-v_y=1-(-1)=2\)，Green 公式给出 \(2\times\) 面积 \(=2\pi\)，乘 \(\mathrm i\) 得 \(2\pi\mathrm i\)，与直接计算一致。</p>
+    <p><b>要点：</b>这条反例把“柯西定理依赖解析性”钉死；积分值不为零，恰恰是解析性缺失的度量。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-02.html"><span class="dir">上一课 · L3-02</span><span class="to">← 解析函数与柯西–黎曼条件</span></a><a class="next" href="L3-04.html"><span class="dir">下一课 · L3-04</span><span class="to">泰勒级数、洛朗级数与奇点分类 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 1-06 折线逼近与部分和 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-chord svg');
+    if(!svg) return;
+    var AX=72, AY=345, AS=250, BX=530, BY=200, BS=100;
+    var gBase = el('g', {}, svg);
+    el('line', {x1:AX-22, y1:AY, x2:AX+300, y2:AY, class:'axis'}, gBase);
+    el('line', {x1:AX, y1:AY+20, x2:AX, y2:AY-272, class:'axis'}, gBase);
+    el('text', {x:AX+288, y:AY-8, class:'lbl', text:'x'}, gBase);
+    el('text', {x:AX+8, y:AY-262, class:'lbl', text:'y'}, gBase);
+    el('text', {x:AX-10, y:AY+34, class:'lbl', text:'z 平面'}, gBase);
+    el('line', {x1:BX-150, y1:BY, x2:BX+150, y2:BY, class:'axis'}, gBase);
+    el('line', {x1:BX, y1:BY-135, x2:BX, y2:BY+135, class:'axis'}, gBase);
+    el('text', {x:BX-142, y:BY+128, class:'lbl', text:'部分和'}, gBase);
+    el('circle', {cx:BX, cy:BY, r:2.5, class:'dot'}, gBase);
+
+    function draw(){
+      var C = L.tokens();
+      var g = el('g', {}, svg);
+      var N = 16, i, t, x, y;
+      var d='';
+      var kk, tt0, tt1, xx0, yy0, xx1, yy1;
+      for(kk=0;kk<N;kk++){
+        tt0 = kk/N; tt1 = (kk+1)/N;
+        xx0 = AX + AS*tt0; yy0 = AY - AS*tt0*tt0;
+        xx1 = AX + AS*tt1; yy1 = AY - AS*tt1*tt1;
+        el('line', {x1:xx0, y1:yy0, x2:xx1, y2:yy1, stroke:C.accent, 'stroke-width':1, opacity:0.55}, g);
+      }
+      for(i=0;i<=120;i++){
+        t = i/120;
+        x = AX + AS*t; y = AY - AS*t*t;
+        d += (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:C.warm, 'stroke-width':1.3, 'stroke-dasharray':'5 4'}, g);
+
+      var chains = [
+        {f:function(x0,y0){ return [x0, y0]; }, color:C.accent, dash:null, ex:[0,1], label:'f = z', tag:'i'},
+        {f:function(x0,y0){ return [x0, -y0]; }, color:C.red, dash:'5 4', ex:[1,1/3], label:'f = z̄', tag:'1+i/3'}
+      ];
+      chains.forEach(function(ch){
+        var sr=0, si=0, chain='M'+BX+' '+BY, k;
+        for(k=0;k<N;k++){
+          var t0=k/N, t1=(k+1)/N;
+          var x0=t0, y0=t0*t0;
+          var v = ch.f(x0,y0);
+          var dx = t1-t0, dy = t1*t1-t0*t0;
+          sr += v[0]*dx - v[1]*dy;
+          si += v[0]*dy + v[1]*dx;
+          chain += 'L'+(BX+BS*sr).toFixed(1)+' '+(BY-BS*si).toFixed(1);
+        }
+        el('path', {d:chain, fill:'none', stroke:ch.color, 'stroke-width':2, 'stroke-dasharray': ch.dash || 'none'}, g);
+        var exr = ch.ex[0], exi = ch.ex[1];
+        el('line', {x1:BX+BS*exr-7, y1:BY-BS*exi, x2:BX+BS*exr+7, y2:BY-BS*exi, stroke:C.warm, 'stroke-width':1.6}, g);
+        el('line', {x1:BX+BS*exr, y1:BY-BS*exi-7, x2:BX+BS*exr, y2:BY-BS*exi+7, stroke:C.warm, 'stroke-width':1.6}, g);
+        el('text', {x:BX+BS*exr+9, y:BY-BS*exi-9, 'font-size':'10.5', fill:ch.color, text:ch.tag, 'paint-order':'stroke', stroke:C.page, 'stroke-width':'3'}, g);
+      });
+      el('text', {x:BX-140, y:BY-142, class:'lbl', text:'N = 16，两条部分和折线'}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-07 围道变形积分不变 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-deform svg');
+    if(!svg) return;
+    var CX=260, CY=200, SC=56;
+    var gBase = el('g', {}, svg);
+    el('line', {x1:CX-230, y1:CY, x2:CX+230, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:CX, y1:CY-180, x2:CX, y2:CY+180, class:'axis'}, gBase);
+    el('text', {x:CX+220, y:CY-8, class:'lbl', text:'x'}, gBase);
+    el('text', {x:CX+8, y:CY-168, class:'lbl', text:'y'}, gBase);
+
+    function draw(){
+      var C = L.tokens();
+      var g = el('g', {}, svg);
+      var R = 1.70, lam = 0.20;
+      var d='', i, phi, rr;
+      for(i=0;i<=240;i++){
+        phi = i/240*2*Math.PI;
+        rr = R*(1+lam*Math.cos(3*phi));
+        d += (i?'L':'M')+(CX+SC*rr*Math.cos(phi)).toFixed(1)+' '+(CY-SC*rr*Math.sin(phi)).toFixed(1);
+      }
+      el('path', {d:d+'Z', fill:'none', stroke:C.accent, 'stroke-width':2}, g);
+      el('circle', {cx:CX, cy:CY, r:SC*0.6, fill:'none', stroke:C.red, 'stroke-width':1.7, 'stroke-dasharray':'5 4'}, g);
+      el('circle', {cx:CX, cy:CY, r:4, fill:C.red}, g);
+      el('text', {x:CX+8, y:CY+52, 'font-size':'10.5', fill:C.red, text:'0（奇点）'}, g);
+      el('line', {x1:CX+SC*0.6, y1:CY, x2:CX+SC*R*(1+lam), y2:CY, stroke:C.warm, 'stroke-width':1.3, 'stroke-dasharray':'6 4'}, g);
+      el('text', {x:CX+SC*R*(1+lam)/2-18, y:CY-8, class:'lbl', text:'割线'}, g);
+      el('text', {x:CX+SC*R*(1+lam)-20, y:CY+16, 'font-size':'10', fill:C.accent, text:'R = 1.70'}, g);
+      el('text', {x:CX-220, y:34, class:'lbl', text:'外圈 ∮dz/z = 6.2832 i　内圈 ∮dz/z = 6.2832 i　差值 0.0000', 'paint-order':'stroke', stroke:C.page, 'stroke-width':'4'}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

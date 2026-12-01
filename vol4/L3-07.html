@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-07 傅里叶级数与正交函数系 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-01.html">01</a><a href="L3-02.html">02</a><a href="L3-03.html">03</a>
+    <a href="L3-04.html">04</a><a href="L3-05.html">05</a><a href="L3-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 2 章 · L3-07</span></div>
+  <h1>傅里叶级数与正交函数系</h1>
+  <p class="standfirst">示波器上那个方波只有两个电平，边沿是竖直的一刀。用一串光滑的正弦去拼它，直觉上不可能：正弦处处可导，而方波连连续都做不到。可真实电路里的方波发生器，频谱仪上确实读得到 \(1\)、\(1/3\)、\(1/5\) 这些奇次谐波，幅度严格按 \(4/(n\pi)\) 排。无穷多条光滑曲线叠起来，真的能叠出一条竖直的边。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-09 数项级数、L0-14 三角恒等式</span>
+    <span>这一节解决：正交投影 · 系数公式 · Gibbs 过冲 · 能量守恒</span>
+  </div>
+</header>
+
+<p class="lede">先把问题具体化。取 \(f(x)=1\)（\(0\lt x\lt\pi\)）、\(f(x)=-1\)（\(-\pi\lt x\lt0\)），以 \(2\pi\) 为周期延拓。要求一个形如 \(\sum b_n\sin nx\) 的级数去逼近它。这里已经有两条线索：\(f\) 是奇函数，所以只需正弦；\(f\) 在 \(0\) 处跳变，所以逼近一定在某处出问题。接下来的全部工作，是把“系数 \(b_n\) 怎么定”和“哪里出问题、出多大问题”算清楚。</p>
+
+<h2 id="s-L3-07-01">正交性：为什么系数是“乘一条正弦再积分”</h2>
+
+<p>三角函数的正交关系是整套理论的基石。对正整数 \(m,n\)：</p>
+
+<div class="eq" id="eq-4-2-7-01">
+  \[ \int_{-\pi}^{\pi}\cos mx\cos nx\,\mathrm dx=\pi\delta_{mn},\qquad \int_{-\pi}^{\pi}\sin mx\sin nx\,\mathrm dx=\pi\delta_{mn},\qquad \int_{-\pi}^{\pi}\sin mx\cos nx\,\mathrm dx=0. \]<span class="no">4.2.1</span>
+</div>
+
+<p>证明只靠积化和差。以余弦为例：\(\cos mx\cos nx=\frac12[\cos(m-n)x+\cos(m+n)x]\)。\(m\ne n\) 时两项都是整周期的余弦，在一个整周期上积分为零；\(m=n\) 时第一项退化成常数 \(\frac12(1+\cos2nx)\)，积分给出 \(\pi\)。正弦平方同理，交叉项因为一个周期内的正负抵消而为零。</p>
+
+<p>把这三条读成几何语言：把函数看成无穷维空间里的向量，\(\cos nx\) 与 \(\sin nx\) 是一组互相垂直的坐标轴。求一个向量在某根轴上的分量，做法是乘该轴的方向再取内积——和三维空间里 \(v\cdot\hat e\) 一模一样。系数公式不是谁猜出来的，就是投影公式在大无穷维里的版本。</p>
+
+<p>为什么偏偏选这组轴？因为它们是二阶导算子 \(-\mathrm d^2/\mathrm dx^2\) 的本征函数：\((\cos nx)''=-n^2\cos nx\)。本征函数系自动正交，这背后是自伴算子的谱定理，L3-17 的 Sturm–Liouville 理论会把它证一遍。眼下只需要知道：这组基不是随手挑的，它和“弦振动”“热传导”这些物理问题的算子是同一家。</p>
+
+<div class="wrong">
+  <span class="tag">把“正交”理解成“函数值乘积为零”</span>
+  <p>\(\sin x\) 与 \(\cos x\) 在每一点的乘积都不为零，可它们正交。正交说的是<b>积分</b> \(\int\sin x\cos x\,\mathrm dx=0\)，是整段区间上的加权和为零，不是逐点为零。这个误解一旦扎根，后面看到“两个函数处处挨着却互不干扰”就会觉得玄；其实和“两个向量在空间里交叉，点积仍可以为零”是一回事。</p>
+</div>
+
+<figure class="lab" id="fig-gibbs">
+  <div class="lab-head"><span class="fig-no">图 2-01</span><h3>方波的部分和：过冲不随项数消失</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 400" role="img" aria-label="方波与其傅里叶部分和，右侧放大断点附近的过冲"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-N">谐波项数 N（取到第 N 项）<output id="o-N">5</output></label><input id="s-N" type="range" min="1" max="99" step="2" value="5" data-dp="0"></div>
+    <div class="readout" id="gibbs-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>粗红虚线是方波 \(\pm1\)，青线是只保留奇次项的部分和 \(S_N=\frac4\pi\sum_{n\le N,\ n\ \text{奇}}\frac{\sin nx}{n}\)。拖 \(N\)：远处越来越贴合，跳变处的振铃却越来越窄、高度几乎不动。右边小图把 \(x\in[-0.35,0.35]\) 放大，峰顶就是过冲；读数给出峰顶高度，以及它相对跳变幅度（\(2\)）多出的百分比——这个百分比随 \(N\) 增大趋近 \(8.95\%\)，但永远不归零。</p></figcaption>
+</figure>
+<h2 id="s-L3-07-02">系数是投影，不是猜</h2>
+
+<p>设 \(f\) 以 \(2\pi\) 为周期、满足狄利克雷条件。写成</p>
+
+<div class="eq" id="eq-4-2-7-02">
+  \[ f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(a_n\cos nx+b_n\sin nx\right), \]<span class="no">4.2.2</span>
+</div>
+
+<p>式子里写的是 \(\sim\) 不是 \(=\)，因为右边不一定收敛、收敛也不一定收到 \(f\)。系数由投影给出：</p>
+
+<div class="eq" id="eq-4-2-7-03">
+  \[ a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,\mathrm dx,\qquad b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,\mathrm dx. \]
+</div>
+
+<p>推导只有一句话：两边乘 \(\cos mx\)，在整周期上积分。逐项积分之后，正交性把除 \(a_m\) 之外的所有项统统杀掉，只剩 \(\int f\cos mx=a_m\pi\)。除以 \(\pi\) 就得到公式。这里唯一的隐患是“逐项积分”本身——它在一致收敛时合法，而一般情形要靠狄利克雷条件加更多技术。本课按教材的做法先用，收敛问题留到后面那段专门处理。</p>
+
+<p>常数项的 \(\frac12\) 是个反复出事的地方。若按上式取 \(a_0=\frac1\pi\int f\)，那么级数的常数项必须写成 \(a_0/2\)；若图省事把常数项直接写成 \(a_0\)，那 \(a_0\) 就该定义成 \(\frac1{2\pi}\int f\)。两套记法各自自洽，混用则处处差一个 2。方波是奇函数，\(a_0=0\)，看不出问题；换成 \(f\equiv1\) 立刻现形：按前一套，\(a_0=\frac1\pi\int1=2\)，常数项是 \(a_0/2=1\)，对；要是写成 \(a_0\)，级数就变成 2。</p>
+
+<p><b>周期不是 \(2\pi\) 时。</b>设周期 \(T=2L\)，令 \(x=\pi t/L\) 把 \(t\) 的 \([-L,L]\) 拉回 \([-\pi,\pi]\)，频率随之变成 \(n\pi/L\)：</p>
+
+<div class="eq" id="eq-4-2-7-04">
+  \[ f(x)\sim\frac{a_0}{2}+\sum_{n\ge1}\left(a_n\cos\frac{n\pi x}{L}+b_n\sin\frac{n\pi x}{L}\right),\qquad a_n=\frac1L\int_{-L}^{L}f(x)\cos\frac{n\pi x}{L}\mathrm dx. \]<span class="no">4.2.3</span>
+</div>
+
+<p>记住一点就够：频率是 \(2\pi n/T=n\pi/L\)，积分区间取一个完整周期，系数前的因子是 \(2/T=1/L\)。物理上这三件事是同一件事的三种说法：周期变长，基频变低，波长变长。</p>
+
+<p><b>奇偶性砍掉一半工作。</b>\(f\) 为偶函数时 \(f\cdot\sin nx\) 是奇函数，整周期积分为零，\(b_n=0\)，只剩余弦；\(f\) 为奇函数时 \(a_n=0\)（包括 \(a_0\)），只剩正弦。方波是奇函数，所以它的展开里只有 \(\sin\)，这也是它看起来“简单”的原因。有经验的人拿到一个函数，先看奇偶，能省一半积分。</p>
+
+<figure class="lab" id="fig-proj">
+  <div class="lab-head"><span class="fig-no">图 2-02</span><h3>系数就是投影：把 \(f\) 乘上一条基函数再积分</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 400" role="img" aria-label="目标函数、基函数与它们的乘积曲线，以及积分得到的系数"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-n7">基函数序号 n <output id="o-n7">1</output></label><input id="s-n7" type="range" min="1" max="6" step="1" value="1" data-dp="0"></div>
+    <div class="ctrl"><span class="seg" id="fn-seg">
+      <button type="button" data-fn="square" aria-pressed="true">方波</button>
+      <button type="button" data-fn="tri">三角波</button>
+      <button type="button" data-fn="absx">|x|</button>
+    </span></div>
+    <div class="readout" id="proj-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>上图红线是选定的 \(f\)，青线是基函数 \(\sin nx\)（方波、三角波）或 \(\cos nx\)（\(|x|\)）。下图是乘积 \(f\cdot\)基函数，青色的正面积与朱红的负面积相减，除以 \(\pi\) 就是系数。\(|x|\) 只有余弦系数：切到 \(|x|\) 时若还看正弦，下图正负面积完全抵消，读数给出 0——这就是“偶函数没有正弦项”的算术版本。点三个按钮换目标函数，所有面积与读数当场重算。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-07-03">收敛到哪儿：断点取平均，跳变处留 9% 的疤</h2>
+
+<p>狄利克雷条件给的是三条很温和的要求：在一个周期内有界；只有有限个极大极小；只有有限个第一类间断点（左右极限都存在）。满足这三条，傅里叶级数在连续点收敛到 \(f(x)\)，在跳跃点 \(x_0\) 收敛到</p>
+
+<div class="eq" id="eq-4-2-7-05">
+  \[ \frac12\left[f(x_0^+)+f(x_0^-)\right], \]
+</div>
+
+<p>即左右极限的平均值。方波在 \(x=0\) 处左右极限是 \(-1\) 与 \(1\)，级数收到 0；在 \(x=\pm\pi\) 同理。这不是补丁，是级数真实的行为：任何有限项的部分和在断点附近都对称地摆，摆的中心就是那个平均值。</p>
+
+<p>真正让人不安的是断点旁边的过冲。用有限条正弦去逼近一条竖直的边，正弦不肯乖乖停在 \(\pm1\)，它会冲过去一点再回来。冲过头的绝对量是</p>
+
+<div class="eq" id="eq-4-2-7-06">
+  \[ \frac{2}{\pi}\int_0^{\pi}\frac{\sin t}{t}\,\mathrm dt-1\approx0.179, \]
+</div>
+
+<p>相对方波在 \(\pm1\) 之间那个幅度为 \(2\) 的跳变，这个过冲是 \(0.0895\) 倍，也就是约 \(9\%\)。这个比例不随项数减小：\(N=5\) 时约 \(9.4\%\)，\(N=101\) 时约 \(8.95\%\)，只是位置从 \(x\approx0.6\) 挤到 \(x\approx0.03\)，宽度按 \(1/N\) 收窄。这就是<b>Gibbs 现象</b>，它把“逐点收敛”和“一致收敛”硬生生分开：逐点看，每个固定点的值都趋于 \(f\)；一致看，最大偏差永远不小于跳变幅度的 \(9\%\)，怎么加项都下不去。</p>
+
+<p>过冲从哪儿来，可以这样想：截断频谱相当于给理想方波乘了一个矩形窗，窗在时域是 sinc，频域是卷积。矩形窗的旁瓣就是振铃，和光学里圆孔衍射的条纹同源。做滤波器的人对这个现象有另一个名字：吉布斯振铃。抑制它的办法不是加项，而是换窗（汉宁、汉明、凯泽），用牺牲过渡带宽度换掉过冲。</p>
+
+<div class="wrong">
+  <span class="tag">以为项数够多就能消掉过冲</span>
+  <p>“再加一百项就平了”——不会。过冲高度由跳变幅度和窗的形状决定，与 \(N\) 无关；\(N\) 只决定它有多窄。想让最大偏差真的趋于零，得让 \(f\) 连续、且周期延拓后端点也接上；方波两条都不满足。工程上判断一个逼近是否一致收敛，看的是最大偏差，不是任取一点的误差。</p>
+</div>
+
+<p><b>逐项求导的陷阱。</b>方波的级数 \(\frac4\pi\sum_{\text{奇}n}\frac{\sin nx}{n}\) 逐项求导，得到 \(\frac4\pi\sum_{\text{奇}n}\cos nx\)。这个级数的通项不趋于零，处处发散。原因是方波在跳变处的导数是一个 \(\delta\) 型奇性，不是普通函数；用连续正弦去逼近它，导数只能越来越大。经验规则：<b>逐项积分安全</b>（系数除以 \(n\)，越除越收敛），<b>逐项求导危险</b>（系数乘 \(n\)，越乘越发散），除非原函数足够光滑并满足周期边界条件。</p>
+
+<div class="wrong">
+  <span class="tag">在断点直接写 \(f(x_0)\)</span>
+  <p>说“方波在 \(x=0\) 处级数等于 1”。错：级数在断点收到左右极限的平均，方波在那里给 0。这类错误在做分段函数的展开时特别常见，因为写分段表达式时习惯性地把端点归到某一段。稳妥的做法：展开完，把断点、端点各代一遍，和平均值对一对。</p>
+</div>
+<h2 id="s-L3-07-04">复形式：一条和式，一支谱</h2>
+
+<p>用欧拉公式把 \(\cos nx\)、\(\sin nx\) 换成 \(\mathrm e^{\mathrm inx}\) 和 \(\mathrm e^{-\mathrm inx}\)，两族函数并成一族，级数变成一条干净的和：</p>
+
+<div class="eq" id="eq-4-2-7-07">
+  \[ f(x)=\sum_{n=-\infty}^{\infty}c_n\mathrm e^{\mathrm inx},\qquad c_n=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(x)\mathrm e^{-\mathrm inx}\,\mathrm dx. \]<span class="no">4.2.4</span>
+</div>
+
+<p>与实系数的换算是逐项对出来的：\(c_0=a_0/2\)；\(n\gt0\) 时 \(c_n=\frac12(a_n-\mathrm ib_n)\)，\(c_{-n}=\frac12(a_n+\mathrm ib_n)\)。实函数满足 \(c_{-n}=\overline{c_n}\)，负频率的系数只是正频率的复共轭，信息没有翻倍。这就是“实信号频谱共轭对称”的数学版本：频谱图上右半边和左半边互为镜像，画一半就够。</p>
+
+<p>\(|c_n|\) 是第 \(n\) 个频率的振幅，\(\arg c_n\) 是相位。把 \(|c_n|\) 对 \(n\) 画出来就是频谱图。方波的 \(|c_n|=2/(n\pi)\)（只奇次），按 \(1/n\) 衰减，所以高频衰减慢、拐角尖锐；\(|x|\) 的系数按 \(1/n^2\) 衰减；\(x^2\) 按 \(1/n^2\)，它积分一次（\(x^3\) 型）则按 \(1/n^3\)。</p>
+
+<p>把这条规律记成一句话：<b>系数衰减速度等于函数的光滑程度</b>。函数连续但导数跳，衰减 \(1/n^2\)；函数本身跳，衰减 \(1/n\)；函数光滑到 \(k\) 阶导数连续、第 \(k+1\) 阶跳，衰减 \(1/n^{k+1}\)。反过来用也成立：频谱掉得慢，说明时域有硬拐角。这是排查信号问题最快的一条经验。</p>
+
+<figure class="lab" id="fig-energy">
+  <div class="lab-head"><span class="fig-no">图 2-03</span><h3>能量账本：加项能收回多少</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="方波部分和捕获的能量比例随项数变化，以及剩余缺口"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-Ne">部分和取到第 N 项 <output id="o-Ne">5</output></label><input id="s-Ne" type="range" min="1" max="99" step="2" value="5" data-dp="0"></div>
+    <div class="readout" id="energy-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青线是前 \(N\) 个奇次谐波捕获的能量占比 \(\frac{8}{\pi^2}\sum_{n\le N,\ n\ \text{奇}}\frac1{n^2}\)（方波总能量归一到 1）。赭金虚线标出当前 \(N\)，朱红虚线是此刻的能量缺口。缺口按 \(1/N\) 縮，不像点误差那样卡在 \(9\%\) 不肯动——能量范数下部分和确实收敛，这正是 Parseval 等式的含义。读数给出缺口大小，可以对着 \(0.4/N\) 核对量级。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-07-05">能量守恒：时域算一遍，频域算一遍</h2>
+
+<p>在规范正交基里，向量长度的平方等于各分量平方之和，这是勾股定理的无穷维版本。搬到傅里叶级数上：</p>
+
+<div class="eq" id="eq-4-2-7-08">
+  \[ \frac1\pi\int_{-\pi}^{\pi}|f(x)|^2\,\mathrm dx=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}\left(a_n^2+b_n^2\right). \]<span class="no">4.2.5</span>
+</div>
+
+<p>证明是把级数代进左边、展开平方、逐项积分。交叉项 \(a_ma_n\cos mx\cos nx\)（\(m\ne n\)）由正交性全部为零，只剩平方项：\(\frac1\pi\left[\frac{a_0^2}{2}\cdot2\pi+\sum(a_n^2+b_n^2)\pi\right]\)，正好是右边。</p>
+
+<p>物理意义直白：若 \(f\) 是振动的位移，左边正比于平均能量，右边是各次谐波能量之和。能量守恒在两种记账方式下必须一致——时域算一遍、频域算一遍，少一分都不行。复形式写起来更对称：</p>
+
+<div class="eq" id="eq-4-2-7-09">
+  \[ \frac{1}{2\pi}\int_{-\pi}^{\pi}|f|^2\,\mathrm dx=\sum_{n=-\infty}^{\infty}|c_n|^2. \]
+</div>
+
+<p>这条在 L3-08 会变成傅里叶变换的“能量谱密度”积分等式，也是量子力学里概率守恒的原型：波函数的模方积分等于各本征态系数模方之和，一个字都不差。</p>
+
+<p>Parseval 还是算无穷级数的利器。对方波用它，顺手就能得到 \(\sum_{\text{奇}}1/n^2=\pi^2/8\)；再补上偶数项（偶数和是奇数和除以 4），得 \(\sum_{n\ge1}1/n^2=\pi^2/6\)。用 \(|x|\) 的展开配 Parseval，能得到 \(\sum 1/n^4=\pi^4/90\)——这条会在练习里走一遍。</p>
+
+<div class="wrong">
+  <span class="tag">Parseval 里把 \(a_0\) 项写成 \(a_0^2\)</span>
+  <p>常数项在级数里是 \(a_0/2\)，平方之后的贡献是 \(a_0^2/4\) 乘上区间长度的倒数... 这么绕容易错。可靠的记法：<b>每一项的系数平方，乘上它自己基函数的模方</b>。常数基函数是 \(1\)，模方 \(\frac1\pi\int1^2\mathrm dx=2\)，所以贡献是 \((a_0/2)^2\cdot2=a_0^2/2\)。用 \(f\equiv1\) 自检：左边 \(\frac1\pi\int1=2\)，右边 \(a_0^2/2=2\)（\(a_0=2\)），对上了。写成 \(a_0^2\) 就会得 4，翻倍。</p>
+</div>
+<h2 id="s-L3-07-06">两个算例，一路算到底</h2>
+
+<p><b>算例 7.1.</b>设 \(f(x)=1\)（\(0\lt x\lt\pi\)）、\(f(x)=-1\)（\(-\pi\lt x\lt0\)），以 \(2\pi\) 为周期。求 \(a_n,b_n\)。</p>
+
+<p>奇偶性先砍一刀：\(f\) 是奇函数，\(a_n=0\)，包括 \(a_0\)（一个周期内正负抵消）。正弦系数按分段积分：</p>
+
+<div class="eq" id="eq-4-2-7-10">
+  \[ b_n=\frac1\pi\left[\int_{-\pi}^{0}(-1)\sin nx\,\mathrm dx+\int_0^{\pi}(1)\sin nx\,\mathrm dx\right]. \]
+</div>
+
+<p>第一段：\(\int_{-\pi}^{0}\sin nx\,\mathrm dx=\frac{-\cos nx}{n}\Big|_{-\pi}^{0}=\frac{-1+(-1)^n}{n}\)，乘上前面的负号得 \(\frac{1-(-1)^n}{n}\)。第二段：\(\int_0^{\pi}\sin nx\,\mathrm dx=\frac{1-(-1)^n}{n}\)。两段相加除以 \(\pi\)：</p>
+
+<div class="eq" id="eq-4-2-7-11">
+  \[ b_n=\frac{2}{n\pi}\big(1-(-1)^n\big)=\begin{cases}\dfrac{4}{n\pi}, & n=1,3,5,\dots,\\[4pt] 0, & n=2,4,6,\dots.\end{cases} \]
+</div>
+
+<p>前几项：\(b_1=4/\pi\approx1.2732\)，\(b_3=4/(3\pi)\approx0.4244\)，\(b_5\approx0.2546\)，\(b_7\approx0.1819\)。取三项在 \(x=\pi/2\)（那里 \(\sin nx\) 依次为 \(1,-1,1\)）算值：\(1.2732-0.4244+0.2546\approx1.103\)，比真值 1 高了差不多 10%。这就是过冲的雏形。加到 \(N=101\) 项，峰顶约 \(1.179\)，与真值 \(1\) 的差是 \(0.179\)，占跳变幅度 \(2\) 的 \(8.95\%\)。</p>
+
+<p>Parseval 的副产品：左边 \(\frac1\pi\int_{-\pi}^{\pi}1\,\mathrm dx=2\)；右边 \(\sum_{\text{奇}n}(4/n\pi)^2=\frac{16}{\pi^2}\sum_{\text{奇}}1/n^2\)。令两边相等，得 \(\sum_{\text{奇}}1/n^2=\pi^2/8\)，补上偶数项（\(1/4\) 倍）即 \(\sum_{n\ge1}1/n^2=\pi^2/6\)。</p>
+
+<p>量纲：若 \(x\) 是时间（秒）、\(f\) 是电压（伏），则 \(a_n,b_n\) 单位仍是伏；\(\cos nx\) 里的 \(n\) 单位是秒\(^{-1}\)（角频率），指数 \(nx\) 无量纲。适用条件：方波满足狄利克雷条件，断点 \(0,\pm\pi\) 处收敛到 0。</p>
+
+<p><b>算例 7.2.</b>设 \(f(x)=x\) 在 \((-\pi,\pi)\) 上，以 \(2\pi\) 为周期。求展开并比较衰减。</p>
+
+<p>奇函数，\(a_n=0\)。分部积分 \(\int x\sin nx\,\mathrm dx=-\frac{x\cos nx}{n}+\frac{\sin nx}{n^2}\)，代入上下限并注意 \(\cos n\pi=(-1)^n\)、\(\sin n\pi=0\)：</p>
+
+<div class="eq" id="eq-4-2-7-12">
+  \[ b_n=\frac1\pi\int_{-\pi}^{\pi}x\sin nx\,\mathrm dx=\frac{2(-1)^{n+1}}{n}. \]
+</div>
+
+<p>展开是</p>
+
+<div class="eq" id="eq-4-2-7-13">
+  \[ x\sim2\left(\sin x-\frac{\sin2x}{2}+\frac{\sin3x}{3}-\cdots\right). \]
+</div>
+
+<p>系数按 \(1/n\) 衰减，和方波同阶。原因不在区间内部（那里 \(x\) 光滑），而在周期延拓：把 \((-\pi,\pi)\) 上的直线一段段接起来，端点处从 \(\pi\) 跳回 \(-\pi\)，跳幅 \(2\pi\)。有跳变，就是 \(1/n\)，跑不掉。</p>
+
+<p>对比三种情形：\(f(x)=x^2\) 是偶函数、连续，周期延拓后仍连续（两端都是 \(\pi^2\)），系数按 \(1/n^2\)；把它积分一次得到的函数导数正是 \(x\) 型，更光滑一层，系数按 \(1/n^3\)。<b>周期延拓后端点匹配不匹配，直接决定衰减阶数</b>——这是判断“该用多少项才够”的第一依据。</p>
+
+<p>量纲：\(b_n\) 与 \(x\) 同单位（如米），\(1/n\) 无量纲。注意锯齿波在 \(x=\pm\pi\) 处左右极限是 \(\pi\) 与 \(-\pi\)，级数在该点收到 0，而不是 \(\pi\)。</p>
+
+<h2 id="s-L3-07-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(f(x)=|x|\) 在 \((-\pi,\pi)\) 上的傅里叶级数（周期 \(2\pi\)）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>偶函数：</b>\(b_n=0\)。常数项：\(a_0=\frac1\pi\int_{-\pi}^{\pi}|x|\mathrm dx=\frac1\pi\cdot\pi^2=\pi\)，故级数的常数项是 \(a_0/2=\pi/2\)。</p>
+    <p><b>余弦系数：</b>\(a_n=\frac2\pi\int_0^{\pi}x\cos nx\,\mathrm dx\)。分部积分 \(\int x\cos nx\,\mathrm dx=\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}\)，代入得</p>
+    <p>\[ a_n=\frac{2}{\pi}\left[\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}\right]_0^{\pi}=\frac{2}{\pi}\cdot\frac{(-1)^n-1}{n^2}. \]</p>
+    <p>即 \(a_n=-\frac{4}{\pi n^2}\)（\(n\) 奇），偶数 \(n\) 给 0。</p>
+    <p><b>展开：</b>\[ |x|\sim\frac{\pi}{2}-\frac{4}{\pi}\left(\cos x+\frac{\cos3x}{3^2}+\frac{\cos5x}{5^2}+\cdots\right). \] 系数按 \(1/n^2\) 衰减，因为 \(|x|\) 连续而导数在 0 处跳。</p>
+    <p><b>核对 \(x=0\)：</b>右边 \(\frac\pi2-\frac4\pi\left(1+\frac19+\frac1{25}+\cdots\right)=\frac\pi2-\frac4\pi\cdot\frac{\pi^2}{8}=0\)，与 \(|0|=0\) 一致。这一步同时验证了 \(\sum_{\text{奇}}1/n^2=\pi^2/8\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用 \(f(x)=x^2\) 在 \((-\pi,\pi)\) 的展开与 Parseval，求 \(\sum_{n\ge1}1/n^4\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>系数：</b>偶函数，\(b_n=0\)；\(a_0=\frac1\pi\int x^2\mathrm dx=\frac{2\pi^2}{3}\)；\(a_n=\frac2\pi\int_0^\pi x^2\cos nx\,\mathrm dx=\frac{4(-1)^n}{n^2}\)。</p>
+    <p><b>Parseval：</b>左边 \(\frac1\pi\int_{-\pi}^{\pi}x^4\mathrm dx=\frac{2\pi^4}{5}\)；右边 \(\frac{a_0^2}{2}+\sum a_n^2=\frac12\cdot\frac{4\pi^4}{9}+\sum\frac{16}{n^4}=\frac{2\pi^4}{9}+16\sum\frac1{n^4}\)。令两边相等：</p>
+    <p>\[ \frac{2\pi^4}{5}=\frac{2\pi^4}{9}+16\sum_{n\ge1}\frac1{n^4}\ \Longrightarrow\ \sum_{n\ge1}\frac1{n^4}=\frac{\pi^4}{90}. \]</p>
+    <p><b>数值核对：</b>\(\pi^4/90\approx1.0823\)；前 10 项和约 \(1.0823\)，误差 \(O(1/10^3)\)。这是 Riemann \(\zeta(4)\) 的经典值，Parseval 是最短的推导路径之一。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>为什么对方波级数逐项求导会失败？给出数值感受。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>形式求导：</b>\(\frac{4}{\pi}\sum_{\text{奇}n}\frac{\sin nx}{n}\) 逐项求导得 \(\frac{4}{\pi}\sum_{\text{奇}n}\cos nx\)。通项 \(\cos nx\) 不趋于零，级数处处发散，一个数都算不出来。</p>
+    <p><b>数值感受：</b>取 \(x=0\)，部分和是 \(\frac4\pi\cdot\frac{N+1}{2}\)（奇次项每个都贡献 1），\(N=99\) 时约 63.7；\(N=999\) 时约 637。加项越多，和越大，没有极限。</p>
+    <p><b>原因：</b>方波在 \(x=0\) 有跳变，其导数含 \(2\delta(x)\) 型奇性；用连续正弦逼近跳变，导数越来越大是必然的。逐项求导定理要求原级数一致收敛、导数级数也一致收敛，方波两条都不满足。</p>
+    <p><b>正确做法：</b>要么把方波当分布处理（用 L3-09 的 \(\delta\) 语言，在分布意义下求导），要么先积分一次得到三角波（连续），再逐项求导——三角波的系数按 \(1/n^2\) 衰减，求导后按 \(1/n\)，收敛性刚好够用，而它的导数正是方波。</p>
+  </div></details>
+</div>
+
+<div class="takeaway">
+  <span class="tag">带走这四行</span>
+  <p>系数是投影：\(a_n=\frac1\pi\int f\cos nx\)、\(b_n=\frac1\pi\int f\sin nx\)，常数项写 \(a_0/2\)；复形式 \(c_n=\frac1{2\pi}\int f\mathrm e^{-\mathrm inx}\)，实函数有 \(c_{-n}=\overline{c_n}\)。收敛靠狄利克雷条件，断点取左右平均，Gibbs 过冲约 \(9\%\) 且不随项数减小。能量账：\(\frac1\pi\int|f|^2=\frac{a_0^2}{2}+\sum(a_n^2+b_n^2)\)。系数掉得多快，函数就有多光滑；逐项积分安全，逐项求导危险。</p>
+</div>
+
+
+<nav class="lesson-nav"><a class="next" href="L3-08.html"><span class="dir">下一课 · L3-08</span><span class="to">傅里叶变换 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  /* ---------- 图 2-01 方波部分和与 Gibbs 过冲 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-gibbs svg');
+    var X0=62, X1=452, CY=168, AY=86;
+    var ZX0=508, ZX1=696, ZB=282, ZT=76;
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {});
+    svg.appendChild(gDyn);
+    function px(x){ return X0 + (x+Math.PI)/(2*Math.PI)*(X1-X0); }
+    function py(y){ return CY - y*AY; }
+    el('line', {x1:X0-12, y1:CY, x2:X1+14, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:CY-AY-26, x2:X0, y2:CY+AY+26, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:py(1), x2:X1, y2:py(1), class:'grid'}, gBase);
+    el('line', {x1:X0, y1:py(-1), x2:X1, y2:py(-1), class:'grid'}, gBase);
+    el('text', {x:X0-40, y:py(1)+4, 'font-size':'10.5', fill:'#7c7566', text:'+1'}, gBase);
+    el('text', {x:X0-40, y:py(-1)+4, 'font-size':'10.5', fill:'#7c7566', text:'−1'}, gBase);
+    el('text', {x:X1-16, y:CY+18, 'font-size':'10.5', fill:'#7c7566', text:'π'}, gBase);
+    el('text', {x:px(-Math.PI)-4, y:CY+18, 'font-size':'10.5', fill:'#7c7566', text:'−π'}, gBase);
+    el('text', {x:px(0)-3, y:CY+18, 'font-size':'10.5', fill:'#7c7566', text:'0'}, gBase);
+    el('text', {x:X0+6, y:CY-AY-34, 'font-size':'10.5', fill:'#7c7566', text:'x ∈ [−π, π]'}, gBase);
+    /* 放大窗 */
+    el('rect', {x:ZX0-14, y:ZT-26, width:ZX1-ZX0+28, height:ZB-ZT+44, fill:'none', stroke:'#d5ccb9'}, gBase);
+    el('text', {x:ZX0-8, y:ZT-32, 'font-size':'10.5', fill:'#7c7566', text:'断点附近放大'}, gBase);
+    el('line', {x1:ZX0, y1:ZB, x2:ZX1, y2:ZB, class:'axis'}, gBase);
+    el('line', {x1:ZX0, y1:ZT, x2:ZX0, y2:ZB, class:'axis'}, gBase);
+    function zx(x){ return ZX0 + (x+0.35)/0.7*(ZX1-ZX0); }
+    function zy(y){ return ZB - (y-0.55)/0.69*(ZB-ZT); }
+    el('line', {x1:ZX0, y1:zy(1), x2:ZX1, y2:zy(1), class:'grid'}, gBase);
+    el('text', {x:ZX0+4, y:zy(1)-6, 'font-size':'10', fill:'#7c7566', text:'1.0'}, gBase);
+    el('text', {x:zx(0)-4, y:ZB+16, 'font-size':'10', fill:'#7c7566', text:'0'}, gBase);
+
+    function partial(x, N){
+      var s=0, k;
+      for(k=1;k<=N;k+=2){ s += Math.sin(k*x)/k; }
+      return 4/Math.PI*s;
+    }
+    function draw(){
+      var N = parseInt(document.getElementById('s-N').value, 10);
+      L.clear(gDyn);
+      /* 主图：方波 */
+      el('line', {x1:px(-Math.PI), y1:py(-1), x2:px(0), y2:py(-1), stroke:'#a8442c', 'stroke-width':'2.4', 'stroke-dasharray':'7 5'}, gDyn);
+      el('line', {x1:px(0), y1:py(1), x2:px(Math.PI), y2:py(1), stroke:'#a8442c', 'stroke-width':'2.4', 'stroke-dasharray':'7 5'}, gDyn);
+      el('line', {x1:px(0), y1:py(-1), x2:px(0), y2:py(1), stroke:'#a8442c', 'stroke-width':'1.2', 'stroke-dasharray':'4 4'}, gDyn);
+      /* 部分和 */
+      var d='', i, x, y;
+      for(i=0;i<=600;i++){
+        x = -Math.PI + 2*Math.PI*i/600;
+        y = partial(x, N);
+        d += (i?'L':'M')+px(x).toFixed(1)+' '+py(y).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.9'}, gDyn);
+      /* 放大窗 */
+      var d2='', pen=false;
+      for(i=0;i<=300;i++){
+        x = -0.35 + 0.7*i/300;
+        y = partial(x, N);
+        if(y < 0.56 || y > 1.23){ pen=false; continue; }
+        d2 += ((pen?'L':'M')+zx(x).toFixed(1)+' '+zy(y).toFixed(1));
+        pen = true;
+      }
+      el('path', {d:d2, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.9'}, gDyn);
+      el('line', {x1:zx(0), y1:zy(0.55), x2:zx(0), y2:zy(1.24), stroke:'#a8442c', 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('line', {x1:zx(-0.35), y1:zy(1), x2:zx(0.35), y2:zy(1), stroke:'#a9853f', 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      /* 峰 */
+      var peak=-9, pxAt=0, j;
+      for(j=1;j<=400;j++){
+        x = 0.6*j/400;
+        y = partial(x, N);
+        if(y>peak){ peak=y; pxAt=x; }
+      }
+      if(pxAt <= 0.34 && peak <= 1.23){
+        el('circle', {cx:zx(pxAt), cy:zy(peak), r:4, fill:'#a8442c'}, gDyn);
+      }
+      el('text', {x:ZX0+6, y:ZT-4, 'font-size':'10', fill:'#a8442c',
+        text:'峰 '+num(peak,4)+'，高出 '+num((peak-1)/2*100,2)+'% 跳幅', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gDyn);
+      document.getElementById('gibbs-read').innerHTML =
+        'N = '+N+'　项数 '+(N+1)/2+'　峰顶 = '+num(peak,4)+'　过冲（占跳变幅度 2）= '+num((peak-1)/2*100,2)+'%　'+
+        '振铃宽度 ≈ π/N = '+num(Math.PI/N,3);
+    }
+    L.bind('s-N', draw);
+    draw();
+  })();
+
+  /* ---------- 图 2-02 系数即投影 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-proj svg');
+    var X0=64, X1=456, TY=150, BY=322, AMP=44;
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {});
+    svg.appendChild(gDyn);
+    function px(x){ return X0 + (x+Math.PI)/(2*Math.PI)*(X1-X0); }
+    function ty(y){ return TY - y*AMP; }
+    function by(y){ return BY - y*AMP; }
+    el('line', {x1:X0-10, y1:TY, x2:X1+10, y2:TY, class:'axis'}, gBase);
+    el('line', {x1:X0-10, y1:BY, x2:X1+10, y2:BY, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:TY-AMP-22, x2:X0, y2:TY+AMP+22, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:BY-AMP-22, x2:X0, y2:BY+AMP+22, class:'axis'}, gBase);
+    el('text', {x:X0+4, y:TY-AMP-30, 'font-size':'10.5', fill:'#7c7566', text:'f 与基函数'}, gBase);
+    el('text', {x:X0+4, y:BY-AMP-30, 'font-size':'10.5', fill:'#7c7566', text:'乘积 f · 基函数'}, gBase);
+    el('text', {x:X1-8, y:BY+18, 'font-size':'10.5', fill:'#7c7566', text:'π'}, gBase);
+    el('text', {x:px(-Math.PI)-4, y:BY+18, 'font-size':'10.5', fill:'#7c7566', text:'−π'}, gBase);
+    el('text', {x:px(0)-3, y:BY+18, 'font-size':'10.5', fill:'#7c7566', text:'0'}, gBase);
+
+    var mode='square';
+    function fn(x){
+      if(mode==='square') return x>0?1:-1;
+      if(mode==='tri') return (2/Math.PI)*Math.asin(Math.sin(x));
+      return Math.abs(x);
+    }
+    function basis(x, n){
+      return mode==='absx' ? Math.cos(n*x) : Math.sin(n*x);
+    }
+    function simpson(g,a,b,n){
+      var h=(b-a)/n, s=g(a)+g(b), i;
+      for(i=1;i<n;i++){ s += g(a+i*h)*(i%2?4:2); }
+      return s*h/3;
+    }
+    function F(m, n){
+      return simpson(function(t){ return fn(t)*m(t,n); }, -Math.PI, Math.PI, 1200);
+    }
+    function draw(){
+      var n = parseInt(document.getElementById('s-n7').value, 10);
+      L.clear(gDyn);
+      var i, x;
+      /* 上图：f 与基函数 */
+      var d1='', d2='';
+      for(i=0;i<=400;i++){
+        x = -Math.PI + 2*Math.PI*i/400;
+        d1 += (i?'L':'M')+px(x).toFixed(1)+' '+ty(fn(x)).toFixed(1);
+        d2 += (i?'L':'M')+px(x).toFixed(1)+' '+ty(basis(x,n)).toFixed(1);
+      }
+      el('path', {d:d1, fill:'none', stroke:'#a8442c', 'stroke-width':'2.1'}, gDyn);
+      el('path', {d:d2, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.6'}, gDyn);
+      /* 下图：乘积，正负柱 */
+      var v, k, xa, xb;
+      for(k=0;k<=400;k++){
+        xa = -Math.PI + 2*Math.PI*k/400;
+        xb = -Math.PI + 2*Math.PI*(k+1)/400;
+        v = fn((xa+xb)/2)*basis((xa+xb)/2, n);
+        el('rect', {x:px(xa), y:Math.min(by(0), by(v)), width:Math.max(px(xb)-px(xa),0.8), height:Math.abs(by(v)-by(0)),
+          fill:v>=0?'#1f5c5f':'#a8442c', opacity:'0.45'}, gDyn);
+      }
+      var an = F(function(t,m){ return Math.cos(m*t); }, n)/Math.PI;
+      var bn = F(function(t,m){ return Math.sin(m*t); }, n)/Math.PI;
+      var aEx, bEx;
+      if(mode==='square'){ aEx=0; bEx = (n%2? 4/(n*Math.PI):0); }
+      else if(mode==='tri'){ aEx=0; bEx = (n%2? (8/(Math.PI*Math.PI))*Math.pow(-1,(n-1)/2)/(n*n):0); }
+      else { aEx = (n%2? -4/(Math.PI*n*n):0); bEx=0; }
+      document.getElementById('proj-read').innerHTML =
+        'n = '+n+'　数值 a'+n+' = '+num(an,4)+'　公式 a'+n+' = '+num(aEx,4)+
+        '<br>数值 b'+n+' = '+num(bn,4)+'　公式 b'+n+' = '+num(bEx,4);
+    }
+    L.$$('#fn-seg button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        mode = btn.getAttribute('data-fn');
+        L.$$('#fn-seg button').forEach(function(b){
+          b.setAttribute('aria-pressed', b===btn?'true':'false');
+        });
+        draw();
+      });
+    });
+    L.bind('s-n7', draw);
+    draw();
+  })();
+
+  /* ---------- 图 2-03 能量账本 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-energy svg');
+    var X0=76, X1=470, TOP=96, BOT=304, NB=104;
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {});
+    svg.appendChild(gDyn);
+    function px(k){ return X0 + k/NB*(X1-X0); }
+    function py(f){ return BOT - (f-0.78)/0.22*(BOT-TOP); }
+    el('line', {x1:X0-14, y1:BOT, x2:X1+16, y2:BOT, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:py(1)-16, x2:X0, y2:BOT+10, class:'axis'}, gBase);
+    [0.8,0.9,1.0].forEach(function(f){
+      el('line', {x1:X0, y1:py(f), x2:X1, y2:py(f), class:'grid'}, gBase);
+      el('text', {x:X0-32, y:py(f)+4, 'font-size':'10.5', fill:'#7c7566', text:num(f,1)}, gBase);
+    });
+    el('text', {x:X1-40, y:BOT+18, 'font-size':'10.5', fill:'#7c7566', text:'N'}, gBase);
+    el('text', {x:X0+8, y:TOP-22, 'font-size':'10.5', fill:'#7c7566', text:'已捕获能量 / 总能量'}, gBase);
+    var F = [], k, s=0;
+    for(k=1;k<=99;k+=2){
+      s += 1/(k*k);
+      F[k] = (8/(Math.PI*Math.PI))*s;
+    }
+    function draw(){
+      var N = parseInt(document.getElementById('s-Ne').value, 10);
+      L.clear(gDyn);
+      var d='', kk, prev=null;
+      for(kk=1;kk<=99;kk+=2){
+        if(prev===null){ d = 'M '+px(kk)+' '+py(F[kk]); }
+        else { d += 'L '+px(kk)+' '+py(prev)+'L '+px(kk)+' '+py(F[kk]); }
+        prev = F[kk];
+      }
+      d += 'L '+px(NB)+' '+py(prev);
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('line', {x1:px(N), y1:TOP-4, x2:px(N), y2:BOT, stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'4 3'}, gDyn);
+      el('circle', {cx:px(N), cy:py(F[N]), r:4.5, fill:'#1f5c5f'}, gDyn);
+      el('line', {x1:X0, y1:py(F[N]), x2:X1, y2:py(F[N]), stroke:'#a8442c', 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gDyn);
+      el('text', {x:px(N)+6, y:TOP-10, 'font-size':'10.5', fill:'#a9853f', text:'N = '+N}, gDyn);
+      document.getElementById('energy-read').innerHTML =
+        'N = '+N+'　已捕获 = '+num(F[N],4)+'　缺口 = '+num(1-F[N],4)+
+        '　0.4/N = '+num(0.4/N,4)+'　能量占比随 N 单调上升并趋于 1';
+    }
+    L.bind('s-Ne', draw);
+    draw();
+  })();
+
+})();
+</script>
+</body>
+</html>

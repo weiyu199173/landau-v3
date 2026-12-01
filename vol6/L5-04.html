@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-04 高斯定律：从通量到散度 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 1 章 · L5-04</span></div>
+  <h1>高斯定律：从通量到散度</h1>
+  <p class="standfirst">拿一个气球套住带电小球，数一数有多少根电场线穿出气球皮。换个更大的气球，线还是那么多；把气球捏成方的、歪的，线数也不变。只有一件事能让这个数变：把小球从气球里拿出去，或者再塞一个进来。库仑场的指数恰好是 2，才有了这条只认“内部总电荷”的定律。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-03、第二卷曲面积分与通量</span>
+    <span>这一节解决：通量 · 球面 · 散度定理 · 对称性</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节记账。</b>高斯制：\(\oint_S\mathbf E\cdot\mathrm d\mathbf A=4\pi Q_{\text{内}}\)，微分形式 \(\nabla\cdot\mathbf E=4\pi\rho\)。通量单位是 statV/cm 乘 cm²，即 statV·cm，数值上等于 esu；面电荷密度用 \(\mathrm{esu/cm^2}\)，跃变条件 \(\Delta E_n=4\pi\sigma\)。若换 SI，通量公式是 \(Q/\varepsilon_0\)，两式差 \(4\pi\varepsilon_0\)，不要混写。</p>
+</div>
+
+<p class="lede">通量这个词听起来抽象，做起来很土：数线。一根线穿过一块面，算一份；反方向穿过，算负一份。闭合面上“净穿出”的份数，就是通量。库仑场的线是从电荷均匀射出的，所以净份数只跟面里包了多少电荷有关。把这条事实写成积分，再缩到一点，就得到麦克斯韦方程组的第一条。</p>
+
+<h2 id="s-L5-04-01">通量是“净穿出”的线数</h2>
+
+<p>对一块有向面元 \(\mathrm d\mathbf A\)，通量元是 \(\mathrm d\Phi_E=\mathbf E\cdot\mathrm d\mathbf A\)。对闭合面 \(S\)：</p>
+
+<div class="eq" id="eq-6-1-4-01">
+  \[ \Phi_E=\oint_S \mathbf E\cdot\mathrm d\mathbf A. \]
+</div>
+
+<p>符号：场线穿出记正，穿入记负。闭合面的法向取外法向，“从内部指向外部”，所以“净穿出”就是代数和。</p>
+
+<p>单位：\(\mathrm{statV/cm}\times\mathrm{cm^2}=\mathrm{statV\cdot cm}=\mathrm{esu}\)。通量的单位就是电荷单位，这不是巧合。下面会看到 \(\Phi=4\pi Q\)，通量与电荷只差一个 \(4\pi\)。</p>
+
+<p>常见的一个偷懒：把通量写成 \(E\) 乘面积。只有场垂直于面、并且在面上处处相同时，才能这么乘。球面上点电荷的场恰好满足这两条，所以那个特例算得又快又对；换一个歪的闭合面，就必须回到点积再积分。</p>
+
+<h2 id="s-L5-04-02">球面通量等于 4πq</h2>
+
+<p>以 \(q\) 为心、半径 \(r\) 作球面。球面上 \(\mathbf E=q\hat{\mathbf r}/r^2\)，\(\mathrm d\mathbf A=\hat{\mathbf r}\,\mathrm dA\)，点积只剩大小：</p>
+
+<div class="eq" id="eq-6-1-4-02">
+  \[ \Phi=\oint \frac{q}{r^2}\,\mathrm dA=\frac{q}{r^2}\,4\pi r^2=4\pi q. \]
+</div>
+
+<p>关键在 \(r^2\) 被面积里的 \(r^2\) 精确约掉，结果与 \(r\) 无关。球面放大一倍，场强掉到四分之一，面积涨到四倍，乘积不动。</p>
+
+<p>把球面换成任意闭合面，用立体角看。每块面元对 \(q\) 张的立体角是 \(\mathrm d\Omega=\hat{\mathbf r}\cdot\mathrm d\mathbf A/r^2\)，而 \(\mathbf E\cdot\mathrm d\mathbf A=q\,\mathrm d\Omega\)。闭合面把 \(q\) 包在里面，各方向的立体角加起来正好是 \(4\pi\)，通量还是 \(4\pi q\)。面的形状只影响每一块贡献多少，不影响总和。</p>
+
+<p>若 \(q\) 在面外：一条场线从某处穿入，必从另一处穿出，贡献 \(-1+1=0\)。用立体角说，外面那点张的总立体角为零，进出相抵。外部电荷对净通量没有贡献。</p>
+
+<figure class="lab" id="fig-sphere">
+  <div class="lab-head"><span class="fig-no">图 1-11</span><h3>球面胀大，线数不变，线密度按 1/r² 掉</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="点电荷的电场线穿过不同半径的球面，线数相同而密度不同"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-rf">球面半径 r <output id="o-rf">6.0</output> cm</label><input id="s-rf" type="range" min="2" max="14" step="0.5" value="6" data-dp="1"></div>
+    <div class="ctrl"><label for="s-qf">电荷 q <output id="o-qf">5.0</output> esu</label><input id="s-qf" type="range" min="1" max="8" step="0.5" value="5" data-dp="1"></div>
+    <div class="readout" id="sphere-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>十六根线从中心电荷均匀射出，穿过赭金球面。拖 \(r\)：球面胀大，线被拉稀，但穿过它的线始终是十六根；读数里 \(E\) 掉、面积涨、乘积 \(4\pi q\) 不动。拖 \(q\)：线数不变，读数整体按 \(q\) 缩放——线是画出来的示意，通量才是被定律约束的量。虚线小圈是半径 \(r/2\) 的球面，面积只有四分之一。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-04-03">叠加之后：只认内部总电荷</h2>
+
+<p>多个电荷时，\(\mathbf E=\sum\mathbf E_i\)，通量也相加。外部电荷各自贡献零，只有内部电荷留下 \(4\pi q_i\)。于是</p>
+
+<div class="eq" id="eq-6-1-4-03">
+  \[ \oint_S \mathbf E\cdot\mathrm d\mathbf A=4\pi Q_{\text{内}},\qquad Q_{\text{内}}=\int_{V_S}\rho\,\mathrm dV. \]
+</div>
+
+<p>这条定律的适用面极广：不需要知道内部电荷的具体形状与分布，只要知道总电荷。反过来要小心，若通量为零，只能说明内部净电荷为零，不能说明内部没有电荷——等量正负电荷同时在场，通量也是零。</p>
+
+<p>定律本身对任何闭合面都成立，但“用它求 \(E\)”需要对称性。球对称选球面，柱对称选柱面，面对称选药盒面。没有对称性时，定律仍成立，只是积分里 \(E\) 不能被提到积分号外，解不出数值。</p>
+
+<p>把电荷从球心挪开呢？球面上各点的场不再等大，靠近电荷的一侧强，远的一侧弱，可每一根线仍然只穿出一次。总通量不变。这条事实说明高斯定律约束的是“面的整体”，不是“每点的场”。</p>
+
+<figure class="lab" id="fig-off">
+  <div class="lab-head"><span class="fig-no">图 1-12</span><h3>电荷偏离球心：局部场变歪，总通量不动</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="电荷偏离球心后，电场线穿过球面的分布变得不均匀，但每根线仍只穿出一次"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-off">偏心量 d / R <output id="o-off">0.30</output></label><input id="s-off" type="range" min="0" max="0.9" step="0.05" value="0.3" data-dp="2"></div>
+    <div class="readout" id="off-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖偏心量：电荷沿水平方向滑向球面，二十根线跟着挤。右侧近端的线密，左侧远端的线稀，读数里的“近端/远端场强比”按 \((R+d)^2/(R-d)^2\) 涨。可穿出计数始终是 20/20，通量始终是 \(4\pi q\)。位置改了场的分布，没改场线的总根数。把 \(d/R\) 推到 0.9，近端场强是远端的 361 倍，通量依旧。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-04-04">把盒子缩小：散度</h2>
+
+<p>取一个边长 \(\Delta x,\Delta y,\Delta z\) 的小盒子。先看 \(x\) 方向：从左面流入的通量约 \(-E_x(x)\Delta y\Delta z\)，从右面流出约 \(+E_x(x+\Delta x)\Delta y\Delta z\)。净流出是</p>
+
+<div class="eq" id="eq-6-1-4-04">
+  \[ [E_x(x+\Delta x)-E_x(x)]\,\Delta y\Delta z\approx \frac{\partial E_x}{\partial x}\,\Delta x\Delta y\Delta z. \]
+</div>
+
+<p>三个方向相加，净通量约 \((\partial_xE_x+\partial_yE_y+\partial_zE_z)\Delta V\)。把盒子缩成一点：</p>
+
+<div class="eq" id="eq-6-1-4-05">
+  \[ \nabla\cdot\mathbf E=\lim_{\Delta V\to0}\frac{\Phi_E}{\Delta V}. \]
+</div>
+
+<p>直观：散度是“单位体积的净流出”。正电荷像水龙头，\(\nabla\cdot\mathbf E\gt 0\)，场从这里冒出来；负电荷像排水口，散度为负；无源区散度为零，场可以均匀，也可以绕圈。</p>
+
+<p>把许多小盒子的通量加起来，相邻两个面共用一个面，通量一正一负抵消，只剩最外层的面。这就是散度定理</p>
+
+<div class="eq" id="eq-6-1-4-06">
+  \[ \oint_S\mathbf E\cdot\mathrm d\mathbf A=\int_V\nabla\cdot\mathbf E\,\mathrm dV \]
+</div>
+
+<p>的几何证明。它不依赖库仑定律，对任何分片光滑的场都成立；库仑定律的作用是给出右边等于 \(4\pi Q_{\text{内}}\)。</p>
+
+<h2 id="s-L5-04-05">微分形式：局域方程</h2>
+
+<p>把 \(Q_{\text{内}}=\int_V\rho\,\mathrm dV\) 代入积分形式，对任意体积 \(V\)：</p>
+
+<div class="eq" id="eq-6-1-4-07">
+  \[ \int_V\nabla\cdot\mathbf E\,\mathrm dV=4\pi\int_V\rho\,\mathrm dV\quad\Rightarrow\quad \nabla\cdot\mathbf E=4\pi\rho. \]
+</div>
+
+<p>微分形式只涉及某点附近的 \(\rho\) 与该点 \(\mathbf E\) 的导数，是局域的。积分形式要“先知道整个面”，微分形式说“这一点由这一点的源决定”。麦克斯韦方程组最终都写成微分形式，原因就在这里：场的变化由本地条件决定，不需要隔空看全局。</p>
+
+<p>边界提醒：在电荷所在点上 \(\rho\) 是奇异的，微分形式要在点电荷之外使用。跨过一层带电面时，\(\mathbf E\) 的法向分量有跃变 \(\Delta E_n=4\pi\sigma\)。对压在界面上的扁药盒面用积分形式，侧面通量趋于零，两个底面的差就是 \(4\pi\sigma A\)。</p>
+
+<figure class="lab" id="fig-div">
+  <div class="lab-head"><span class="fig-no">图 1-13</span><h3>盒子越小，通量除以体积越贴近 4πρ</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="小盒子两侧的场通量之差随盒子尺寸变化，并收敛到 4πρ"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-x0">盒心位置 x₀ <output id="o-x0">2.0</output> cm</label><input id="s-x0" type="range" min="1" max="3" step="0.1" value="2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-box">盒边长 a <output id="o-box">1.0</output> cm</label><input id="s-box" type="range" min="0.1" max="1.8" step="0.1" value="1" data-dp="1"></div>
+    <div class="readout" id="div-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>取一个教学用的场 \(E_x=kx^3\)，系数 \(k=1\ \mathrm{statV/cm^4}\)，\(x\) 用 cm；它的散度是 \(3kx^2\)，对应 \(\rho=3kx^2/(4\pi)\)。左边盒子左右两面的箭头长度就是该处的场；右边曲线是 \(\Phi/V\) 随边长 \(a\) 的变化，虚线是 \(4\pi\rho\)。拖 \(a\)：盒子缩小，曲线贴向虚线，相对误差按 \(a^2/(12x_0^2)\) 掉。拖 \(x_0\)：目标值整体抬高。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-04-06">数值算例</h2>
+
+<p><b>算例 4.1 · 点电荷穿过球面与立方体的通量。</b>点电荷 \(q=5\ \mathrm{esu}\) 位于半径 \(R=2\ \mathrm{cm}\) 的球心。求穿过球面的通量；再求穿过一个同样包住它的立方体的通量。</p>
+
+<p>球面：\(\Phi=4\pi q=4\pi\times5=62.83\ \mathrm{esu}\)。直接验算：\(E=q/R^2=5/4=1.25\ \mathrm{statV/cm}\)，面积 \(4\pi R^2=50.27\ \mathrm{cm^2}\)，乘积 \(1.25\times50.27=62.83\)。立方体：只要包住 \(q\)，通量就是 \(62.83\ \mathrm{esu}\)，与形状无关；若立方体把 \(q\) 挡在外面，通量为零。</p>
+
+<p>量纲：\(\mathrm{statV/cm}\times\mathrm{cm^2}=\mathrm{statV\cdot cm}=\mathrm{esu}\)。特例检查：\(R\) 加倍，\(E\) 变四分之一、面积变四倍，乘积不变；\(q\) 换成 \(-5\ \mathrm{esu}\)，通量变 \(-62.83\ \mathrm{esu}\)。适用条件：真空；球面与立方体都不与电荷相交。</p>
+
+<p><b>算例 4.2 · 均匀带电球壳的内外场。</b>半径 \(R=10\ \mathrm{cm}\) 的球壳带总电荷 \(Q=10\ \mathrm{esu}\)，均匀分布。求 \(r=20\ \mathrm{cm}\) 与 \(r=5\ \mathrm{cm}\) 处的场。</p>
+
+<p>外部：取半径 \(r\gt R\) 的球面，内部总电荷 \(Q\)，\(E\cdot4\pi r^2=4\pi Q\)，故 \(E=Q/r^2=10/400=0.025\ \mathrm{statV/cm}\)，径向向外。</p>
+
+<p>内部：取半径 \(r\lt R\) 的球面，内部电荷为零，故 \(E=0\)。壳内是无场区，这是法拉第笼的静电版本。</p>
+
+<p>量纲：\(\mathrm{esu/cm^2}=\mathrm{statV/cm}\)。特例检查：\(r=R\) 的外侧极限是 \(Q/R^2=0.1\ \mathrm{statV/cm}\)，内侧为零，说明壳面处场有跃变 \(\Delta E=0.1\)。对应面密度 \(\sigma=Q/(4\pi R^2)=10/(4\pi\times100)=7.96\times10^{-3}\ \mathrm{esu/cm^2}\)，而 \(4\pi\sigma=0.1\)，与跃变条件一致。适用条件：球对称、均匀带电；非均匀或外部有场时，内部不再为零。</p>
+
+<h2 id="s-L5-04-07">三处最容易混的地方</h2>
+
+<div class="wrong">
+  <span class="tag">把通量当成场强乘面积</span>
+  <p>不管场是否垂直、是否均匀，直接乘。通量是 \(\int\mathbf E\cdot\mathrm d\mathbf A\)，只有均匀且垂直时才是 \(EA\)。歪面上场斜着穿过，有效面积按 \(\cos\theta\) 打折。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把面外的电荷算进 Q内</span>
+  <p>外面那个电荷也“看得见”，就把它的电量加进去。它贡献的场线穿入又穿出，净通量为零；加进去会凭空多出 \(4\pi q\)。\(Q_{\text{内}}\) 只数面里的。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 \(\nabla\cdot\mathbf E=0\) 当成 E=0</span>
+  <p>看到某区域没有电荷，就写“场为零”。散度为零只说明没有源，场可以是均匀的、绕圈的，甚至很强。平行板电容器两极之间的场就是典型：那里 \(\rho=0\)，场却是均匀的非零值。</p>
+</div>
+
+<h2 id="s-L5-04-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>写出高斯定律的积分形式与微分形式，并说明 \(4\pi\) 在两种形式里各出现在哪里。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>积分：\(\oint_S\mathbf E\cdot\mathrm d\mathbf A=4\pi Q_{\text{内}}\)。微分：\(\nabla\cdot\mathbf E=4\pi\rho\)。</p>
+    <p>\(4\pi\) 两次都出现，因为它是同一个立体角因子：点电荷通量是 \(q\) 乘 \(4\pi\)，除以体积取极限后变成 \(4\pi\rho\)。</p>
+    <p><b>要点：</b>两式不是两条定律，是同一条定律的两种写法，靠散度定理连接。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>一个半径为 \(R\) 的球体内均匀带电，总电荷 \(Q\)。求 \(r\lt R\) 与 \(r\gt R\) 的 \(E(r)\)，并检查 \(r=R\) 处连续。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>内部包围的电荷按体积比缩放：\(Q(r)=Q(r/R)^3\)。高斯定律给 \(E\cdot4\pi r^2=4\pi Q(r/R)^3\)，故 \(E=Qr/R^3\)。</p>
+    <p>外部 \(E=Q/r^2\)。在 \(r=R\)：内部给 \(Q/R^2\)，外部也给 \(Q/R^2\)，连续。</p>
+    <p><b>要点：</b>体电荷没有面电荷，所以场连续；球壳有面电荷，场在壳面跃变 \(4\pi\sigma\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>一个闭合面内总电荷为零，但面内有等量正负电荷。通量是多少？面内的场是否为零？举一个具体配置说明。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>通量 \(\Phi=4\pi Q_{\text{内}}=0\)。</p>
+    <p>场不一定为零：取一个电偶极子，正负电荷都在面内。远离偶极处是偶极场，非零；靠近任一个电荷处场更强。只有“总通量”相互抵消。</p>
+    <p><b>要点：</b>高斯定律给的是积分约束，不是逐点约束；\(\Phi=0\) 推不出 \(\mathbf E=0\)。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-03.html"><span class="dir">上一课 · L5-03</span><span class="to">← 库仑定律的场形式与叠加原理</span></a><a class="next" href="L5-05.html"><span class="dir">下一课 · L5-05</span><span class="to">磁场与磁单极不存在：&#8711;&#183;B=0 的实验事实 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 1-11 球面通量 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-sphere svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CX = 250, CY = 180;
+
+    el('line', {x1:60, y1:CY, x2:560, y2:CY, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('line', {x1:CX, y1:20, x2:CX, y2:330, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+
+    function draw(){
+      var r = parseFloat(document.getElementById('s-rf').value);
+      var q = parseFloat(document.getElementById('s-qf').value);
+      var R = r * 10.5;
+      L.clear(gDyn);
+      var i, a, x, y;
+      for (i = 0; i < 16; i++) {
+        a = 2 * Math.PI * i / 16;
+        x = CX + R * Math.cos(a); y = CY - R * Math.sin(a);
+        el('line', {x1:CX + 9 * Math.cos(a), y1:CY - 9 * Math.sin(a), x2:x, y2:y, stroke:'#1f5c5f', 'stroke-width':'1.05'}, gDyn);
+        el('circle', {cx:x, cy:y, r:1.7, fill:'#1f5c5f'}, gDyn);
+      }
+      el('circle', {cx:CX, cy:CY, r:R, fill:'none', stroke:'#a9853f', 'stroke-width':'1.4', 'stroke-dasharray':'6 4'}, gDyn);
+      el('circle', {cx:CX, cy:CY, r:R / 2, fill:'none', stroke:'#7c7566', 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gDyn);
+      el('circle', {cx:CX, cy:CY, r:6, fill:'#a8442c'}, gDyn);
+      el('text', {x:CX + R * 0.72, y:CY - R * 0.72, 'font-size':'10.5', fill:'#a9853f', text:'r'}, gDyn);
+      el('text', {x:CX + R / 2 * 0.72, y:CY - R / 2 * 0.72, 'font-size':'10', fill:'#7c7566', text:'r/2'}, gDyn);
+      el('text', {x:CX + R + 10, y:CY + 4, 'font-size':'10.5', fill:'#a8442c', text:'q = ' + num(q, 1) + ' esu'}, gDyn);
+
+      var E = q / (r * r);
+      var A = 4 * Math.PI * r * r;
+      document.getElementById('sphere-read').innerHTML =
+        'r = ' + num(r, 1) + ' cm　E = q/r² = ' + num(E, 4) + ' statV/cm　面积 4πr² = ' +
+        num(A, 1) + ' cm²　Φ = E·A = 4πq = ' + num(4 * Math.PI * q, 2) + ' esu（不随 r 变）';
+    }
+    L.bind('s-rf', draw);
+    L.bind('s-qf', draw);
+  })();
+
+  /* ---------- 图 1-12 偏心电荷 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-off svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CX = 260, CY = 180, R = 118;
+
+    el('line', {x1:70, y1:CY, x2:630, y2:CY, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('text', {x:CX - 18, y:CY + 20, 'font-size':'10', fill:'#7c7566', text:'球心 O'}, gBase);
+
+    function draw(){
+      var off = parseFloat(document.getElementById('s-off').value);
+      var d = off * R;
+      var px = CX + d, py = CY;
+      L.clear(gDyn);
+      el('circle', {cx:CX, cy:CY, r:R, fill:'none', stroke:'#a9853f', 'stroke-width':'1.4'}, gDyn);
+      el('line', {x1:CX, y1:CY - 6, x2:CX, y2:CY + 6, stroke:'#7c7566', 'stroke-width':'1'}, gDyn);
+      var i, a, ux, uy, b, disc, t, ex, ey;
+      for (i = 0; i < 20; i++) {
+        a = 2 * Math.PI * i / 20;
+        ux = Math.cos(a); uy = Math.sin(a);
+        b = d * ux;
+        disc = b * b + R * R - d * d;
+        t = -b + Math.sqrt(disc);
+        ex = px + t * ux; ey = py - t * uy;
+        el('line', {x1:px, y1:py, x2:ex, y2:ey, stroke:'#1f5c5f', 'stroke-width':'1.05'}, gDyn);
+        el('line', {x1:ex, y1:ey, x2:ex - 6 * ux + 3 * uy, y2:ey + 6 * uy + 3 * ux, stroke:'#1f5c5f', 'stroke-width':'1.4'}, gDyn);
+        el('line', {x1:ex, y1:ey, x2:ex - 6 * ux - 3 * uy, y2:ey + 6 * uy - 3 * ux, stroke:'#1f5c5f', 'stroke-width':'1.4'}, gDyn);
+      }
+      el('circle', {cx:px, cy:py, r:6.5, fill:'#a8442c'}, gDyn);
+      el('text', {x:px, y:py + 24, 'text-anchor':'middle', 'font-size':'10', fill:'#a8442c', text:'q'}, gDyn);
+      el('line', {x1:CX, y1:CY + R + 18, x2:px, y2:CY + R + 18, stroke:'#7c7566', 'stroke-width':'1'}, gDyn);
+      el('text', {x:(CX + px) / 2, y:CY + R + 34, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:'d = ' + num(off, 2) + 'R'}, gDyn);
+      var ratio = Math.pow((1 + off) / (1 - off), 2);
+      document.getElementById('off-read').innerHTML =
+        'd = ' + num(off, 2) + 'R　穿出计数 20/20　Φ = 4πq（不变）　近端/远端场强比 = ' +
+        num(ratio, 2) + '　' + (off === 0 ? '球心：场处处等大' : '偏心了，总通量照旧');
+    }
+    L.bind('s-off', draw);
+  })();
+
+  /* ---------- 图 1-13 散度与盒子 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-div svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var AX = 70, AY = 250, SX = 66;
+
+    el('line', {x1:AX, y1:AY, x2:400, y2:AY, class:'axis'}, gBase);
+    el('line', {x1:AX, y1:AY, x2:AX, y2:50, class:'axis'}, gBase);
+    el('text', {x:404, y:AY + 4, 'font-size':'10.5', fill:'#7c7566', text:'x'}, gBase);
+    el('text', {x:AX - 20, y:46, 'font-size':'10.5', fill:'#7c7566', text:'E'}, gBase);
+    el('text', {x:AX - 6, y:AY + 18, 'text-anchor':'end', 'font-size':'10', fill:'#7c7566', text:'0'}, gBase);
+    el('text', {x:AX + SX, y:AY + 18, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:'1'}, gBase);
+    el('text', {x:AX + 2 * SX, y:AY + 18, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:'2'}, gBase);
+    el('text', {x:AX + 3 * SX, y:AY + 18, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:'3 cm'}, gBase);
+    el('text', {x:430, y:46, 'font-size':'10.5', fill:'#7c7566', text:'Φ/V'}, gBase);
+    el('line', {x1:440, y1:250, x2:680, y2:250, class:'axis'}, gBase);
+    el('line', {x1:440, y1:250, x2:440, y2:60, class:'axis'}, gBase);
+    el('text', {x:600, y:292, 'font-size':'10', fill:'#7c7566', text:'a / cm'}, gBase);
+    el('text', {x:440, y:268, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:'0'}, gBase);
+    el('text', {x:680, y:268, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:'1.8'}, gBase);
+
+    function draw(){
+      var x0 = parseFloat(document.getElementById('s-x0').value);
+      var a = parseFloat(document.getElementById('s-box').value);
+      var El = Math.pow(x0 - a / 2, 3);
+      var Er = Math.pow(x0 + a / 2, 3);
+      var fluxV = (Er - El) / a;
+      var target = 3 * x0 * x0;
+      var maxE = Math.pow(3 + 0.9, 3);
+      L.clear(gDyn);
+      var xl = AX + (x0 - a / 2) * SX, xr = AX + (x0 + a / 2) * SX;
+      var xc = AX + x0 * SX;
+      el('rect', {x:xl, y:AY - 90, width:Math.max(2, xr - xl), height:90, fill:'#f3ead4', stroke:'#a9853f', 'stroke-width':'1.3'}, gDyn);
+      el('line', {x1:xc, y1:AY, x2:xc, y2:AY - 96, stroke:'#7c7566', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('text', {x:xc, y:AY + 36, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:'x₀ = ' + num(x0, 1)}, gDyn);
+      var pl = 10 + 50 * El / maxE, pr = 10 + 50 * Er / maxE;
+      el('line', {x1:xl - pl, y1:AY - 45, x2:xl, y2:AY - 45, stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('line', {x1:xl, y1:AY - 45, x2:xl - 7, y2:AY - 49, stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('line', {x1:xl, y1:AY - 45, x2:xl - 7, y2:AY - 41, stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('line', {x1:xr, y1:AY - 45, x2:xr + pr, y2:AY - 45, stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('line', {x1:xr + pr, y1:AY - 45, x2:xr + pr - 7, y2:AY - 49, stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('line', {x1:xr + pr, y1:AY - 45, x2:xr + pr - 7, y2:AY - 41, stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('text', {x:xl, y:AY - 98, 'text-anchor':'middle', 'font-size':'10', fill:'#1f5c5f', text:'E左'}, gDyn);
+      el('text', {x:xr, y:AY - 98, 'text-anchor':'middle', 'font-size':'10', fill:'#1f5c5f', text:'E右'}, gDyn);
+      el('line', {x1:xl, y1:AY - 116, x2:xr, y2:AY - 116, stroke:'#7c7566', 'stroke-width':'1'}, gDyn);
+      el('text', {x:(xl + xr) / 2, y:AY - 122, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:'a = ' + num(a, 1) + ' cm'}, gDyn);
+
+      var yTop = 250 - 180 * target / (target + 6);
+      var px0 = 440 + a / 1.8 * 230;
+      var curve = L.plot(function(px){
+        var aa = (px - 440) / 230 * 1.8;
+        var v = 3 * x0 * x0 + aa * aa / 4;
+        return 250 - 180 * v / (target + 6);
+      }, 442, 678, 60, 250, 200);
+      el('path', {d:curve, class:'curve'}, gDyn);
+      el('line', {x1:440, y1:yTop, x2:680, y2:yTop, stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gDyn);
+      el('text', {x:672, y:yTop - 6, 'text-anchor':'end', 'font-size':'10', fill:'#a9853f', text:'4πρ'}, gDyn);
+      var yNow = 250 - 180 * fluxV / (target + 6);
+      el('circle', {cx:px0, cy:yNow, r:4.5, fill:'#a8442c'}, gDyn);
+      el('text', {x:px0 + 6, y:yNow - 8, 'font-size':'10', fill:'#a8442c', text:'a=' + num(a, 1)}, gDyn);
+
+      var rel = Math.abs(fluxV - target) / target * 100;
+      document.getElementById('div-read').innerHTML =
+        'E(x₀−a/2) = ' + num(El, 3) + '，E(x₀+a/2) = ' + num(Er, 3) + ' statV/cm　Φ/V = ' +
+        num(fluxV, 3) + '　4πρ = ' + num(target, 3) + ' statV/cm²　相对误差 ' + num(rel, 1) + '%';
+    }
+    L.bind('s-x0', draw);
+    L.bind('s-box', draw);
+  })();
+})();
+</script>
+</body>
+</html>

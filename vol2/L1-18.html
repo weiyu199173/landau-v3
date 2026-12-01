@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-18 全微分与链式法则 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-01.html">01</a><a href="L1-02.html">02</a><a href="L1-03.html">03</a>
+    <a href="L1-04.html">04</a><a href="L1-05.html">05</a><a href="L1-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 3 章 · L1-18</span></div>
+  <h1>全微分与链式法则</h1>
+  <p class="standfirst">木工把一块薄板架在三个支点上，想让它贴住弯曲的桌面。他沿东西向量一次坡度，沿南北向再量一次，照这两个数把板子垫斜。板子在两条轴线上严丝合缝，可斜着推过去，板角还是翘起来。两个方向的斜率，管不住所有方向。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-17 偏导数与梯度、L1-04 链式法则</span>
+    <span>这一节解决：可微 · 全微分 · 链式法则 · 隐函数求导</span>
+  </div>
+</header>
+
+<p class="lede">一元时 \(\Delta y=f'(x)\Delta x+o(\Delta x)\)，线性主部只有一项，误差随手就压住了。二元还是这个式子，只是斜率变成两个偏导的加权和；麻烦在尺子——小量不能再拿某一个 \(\Delta x\) 去量，得换成点到点的距离 \(\rho=\sqrt{\Delta x^2+\Delta y^2}\)。换尺子这一步，就是可微的全部内容。</p>
+
+<h2 id="s-L1-18-01">两张斜率拼不出一张平面</h2>
+
+<p>曲面 \(z=f(x,y)\) 在一点 \(P=(1,1)\) 处，沿东西向的坡度是 \(f_x(P)\)，沿南北向是 \(f_y(P)\)。把这两个数当作斜板的两个倾斜参数，板面方程就是</p>
+
+<p>\(z=f(P)+f_x(P)\Delta x+f_y(P)\Delta y\)。它在 \(x\) 轴方向与曲面相切，在 \(y\) 轴方向也相切。可“两条线相切”不等于“整张面贴住”：斜着迈一步，板面与曲面的高差可能仍与步长同阶，缩得不够快。</p>
+
+<p>拿 \(f=x^2+2y^2\)、\(P=(1,1)\) 试。沿单位方向 \(\mathbf u=(\cos\theta,\sin\theta)\) 走 \(t\)，落点高差是</p>
+
+<p>\(f(1+t\cos\theta,1+t\sin\theta)-f(1,1)-2t\cos\theta-4t\sin\theta=t^{2}\left(\cos^{2}\theta+2\sin^{2}\theta\right)\)。</p>
+
+<p>高差是 \(t^{2}\) 阶，距离 \(\rho=t\)。两者相除得 \(t(\cos^{2}\theta+2\sin^{2}\theta)\)，无论 \(\theta\) 取哪个角，\(t\to0\) 时都落到 0。这说明：高差比距离缩得更快，斜板贴得住。相除之后的比值曲线是一条过原点的直线，斜率是括号里那项——\(\theta=0^\circ\) 时 1，\(\theta=90^\circ\) 时 2，\(\theta=45^\circ\) 时 1.5。</p>
+
+<figure class="lab" id="fig-gap-ratio">
+  <div class="lab-head"><span class="fig-no">图 3-04</span><h3>间隙除以距离，必须落到零</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="三个方向上的间隙与距离之比都随距离落到零，反例则停在非零高度">
+    <title>间隙与距离之比随步长趋于零</title>
+    <desc>横轴是沿方向走过的距离 t，纵轴是曲面与切平面的间隙除以距离。三条实线或虚线分别对应方向角 0 度、45 度、90 度，斜率依次为 1、1.5、2，全部过原点。灰色的水平虚线标出反例 xy 除以 x 平方加 y 平方沿对角线方向的比值，它停在 0.354，不落回零。</desc>
+    <line class="grid" x1="283.3" y1="36" x2="283.3" y2="272"/>
+    <line class="grid" x1="486.7" y1="36" x2="486.7" y2="272"/>
+    <line class="grid" x1="690" y1="36" x2="690" y2="272"/>
+    <line class="grid" x1="80" y1="226.6" x2="690" y2="226.6"/>
+    <line class="grid" x1="80" y1="181.2" x2="690" y2="181.2"/>
+    <line class="grid" x1="80" y1="135.8" x2="690" y2="135.8"/>
+    <line class="grid" x1="80" y1="90.5" x2="690" y2="90.5"/>
+    <line class="grid" x1="80" y1="45.1" x2="690" y2="45.1"/>
+    <line class="axis" x1="80" y1="272" x2="690" y2="272"/>
+    <line class="axis" x1="80" y1="36" x2="80" y2="272"/>
+    <text class="lbl" x="283.3" y="288" text-anchor="middle">0.4</text>
+    <text class="lbl" x="486.7" y="288" text-anchor="middle">0.8</text>
+    <text class="lbl" x="690" y="288" text-anchor="end">1.2</text>
+    <text class="lbl" x="72" y="185" text-anchor="end">1.0</text>
+    <text class="lbl" x="72" y="94" text-anchor="end">2.0</text>
+    <text class="lbl" x="690" y="306" text-anchor="end">t（距离 ρ）</text>
+    <text class="lbl" x="86" y="28">间隙 / ρ</text>
+    <line class="ghost" x1="80" y1="239.9" x2="690" y2="239.9"/>
+    <text class="lbl" x="96" y="234">反例沿对角线停在 1/(2√2) ≈ 0.354</text>
+    <line class="curve" x1="80" y1="272" x2="690" y2="163.1"/>
+    <line class="curve2" x1="80" y1="272" x2="690" y2="108.6"/>
+    <line class="ghost" x1="80" y1="272" x2="690" y2="54.2" style="stroke:var(--warm);stroke-dasharray:7 5;stroke-width:1.6"/>
+    <circle class="dot" cx="80" cy="272" r="4"/>
+    <text class="lbl" x="500" y="176">θ = 0°：斜率 1</text>
+    <text class="lbl" x="380" y="121">θ = 45°：斜率 1.5</text>
+    <text class="lbl" x="300" y="66">θ = 90°：斜率 2</text>
+  </svg></div>
+  <figcaption class="lab-foot"><p>三条线都从原点出发，方向角越大，线越陡：斜率分别是 \(1\)、\(1.5\)、\(2\)。这个斜率就是 \(f=x^{2}+2y^{2}\) 在 \(P=(1,1)\) 沿该方向的方向导数除以距离后的常数，\(\theta=45^\circ\) 时方向导数 \(D=4.243\)。线过不过原点，是“可微”与“仅偏导存在”的分水岭。灰色虚线是反例 \(xy/(x^{2}+y^{2})\) 沿 \(y=x\) 的比值：它停在 \(0.354\)，不落回横轴。把斜板架上去，两条轴线上贴住，斜着推仍然翘，就是这个高度。</p></figcaption>
+</figure>
+
+<p>换成 L1-17 那个反例 \(f=xy/(x^{2}+y^{2})\)（原点补 \(f(0,0)=0\)），沿 \(y=x\) 走 \(h\)，高差是 \(h^{2}/(2h^{2})\cdot h=h/2\)，距离是 \(\sqrt2\,|h|\)，比值 \(1/(2\sqrt2)\approx0.354\)。它不随 \(h\to0\) 落到零。两个偏导在原点都是 0，斜板被压成水平面，可曲面沿对角线始终比水平面高出与距离同阶的一截。</p>
+
+<h2 id="s-L1-18-02">可微：换一把尺子量小量</h2>
+
+<p>把上面那句“高差比距离缩得快”写成等式。若存在两个常数 \(A,B\)，使</p>
+
+<div class="eq" id="eq-2-3-18-01">
+  \[ \Delta f=f(x+\Delta x,y+\Delta y)-f(x,y)=A\,\Delta x+B\,\Delta y+o(\rho),\qquad \rho=\sqrt{\Delta x^{2}+\Delta y^{2}}, \]
+</div>
+
+<p>就说 \(f\) 在 \((x,y)\) 可微。\(o(\rho)\) 是一个“比 \(\rho\) 还小”的余项：给任何精度，只要 \(\rho\) 够小，它就落在精度里。取 \(\Delta y=0\) 再除以 \(\Delta x\)，左边是偏导，右边是 \(A+o(|\Delta x|)/\Delta x\)，于是 \(A=f_x\)。同理 \(B=f_y\)。可微的等价写法是</p>
+
+<div class="eq" id="eq-2-3-18-02">
+  \[ \Delta f=f_x\,\Delta x+f_y\,\Delta y+o(\rho),\qquad \mathrm df=f_x\,\mathrm dx+f_y\,\mathrm dy. \]
+</div>
+
+<p>几何上，\(z=f(P)+f_x\Delta x+f_y\Delta y\) 是过 \(P\) 的切平面。可微的意思是：曲面与切平面之间的竖直间隙，比水平距离缩得更快。拿放大镜看，曲面越来越像那张平面。\(\mathrm df\) 是这张平面的高度增量，也叫全微分。</p>
+
+<p>这把尺子为什么必须是 \(\rho\)，不能是 \(\max(|\Delta x|,|\Delta y|)\) 或 \(|\Delta x|+|\Delta y|\)？三者只差常数倍，用哪个都能定义同一个“缩得更快”。真正不能用的，是单独拿 \(\Delta x\) 或 \(\Delta y\) 去量：那样只能管住两条坐标轴，斜方向漏在外面。反例里的 \(h/2\) 正是斜方向的高差，坐标轴方向的尺子量不到它。</p>
+
+<p>判断可微，最常用的是充分条件：若 \(f_x,f_y\) 在 \(P\) 附近连续，则 \(f\) 在 \(P\) 可微。证明只做一件事——把增量拆成先动 \(y\)、再动 \(x\) 的两步，各用一次一元中值定理：</p>
+
+<div class="eq" id="eq-2-3-18-03">
+  \[ \Delta f=\bigl[f(x+\Delta x,y+\Delta y)-f(x+\Delta x,y)\bigr]+\bigl[f(x+\Delta x,y)-f(x,y)\bigr]=f_y(x+\Delta x,\eta)\Delta y+f_x(\xi,y)\Delta x. \]
+</div>
+
+<p>两个中值点 \(\eta\) 在 \(y\) 与 \(y+\Delta y\) 之间，\(\xi\) 在 \(x\) 与 \(x+\Delta x\) 之间。偏导连续，就能把 \(f_y(x+\Delta x,\eta)\) 换成 \(f_y(P)\)、把 \(f_x(\xi,y)\) 换成 \(f_x(P)\)，换出来的差乘上 \(\Delta y\)、\(\Delta x\)，合起来是 \(o(\rho)\)。这一步最容易漏的是“两个偏导都要在动过的那条边上取值”：写 \(f_y(P)\Delta y\) 而把中值点直接抹掉，余项就吞掉了沿对角线的变化。</p>
+
+<p>三个条件的关系是单向链：偏导连续 \(\Rightarrow\) 可微 \(\Rightarrow\) 偏导存在。两条箭头都不能倒过来。反例卡在最后一条：偏导存在，可微不成立。</p>
+
+<div class="wrong">
+  <span class="tag">偏导存在就自动可微</span>
+  <p>对 \(xy/(x^{2}+y^{2})\) 说：原点两个偏导都是 0，所以可微，所以连续。</p>
+  <p>可微要验证 \(\Delta f-\nabla f\cdot\Delta\mathbf r=o(\rho)\)。原点处 \(\nabla f=(0,0)\)，沿 \(y=x\) 有 \(\Delta f=h/2\)、\(\rho=\sqrt2\,|h|\)，比值 \(1/(2\sqrt2)\ne0\)，不可微；这个函数在原点本来也不连续。偏导只查了两条轴，斜方向没人管。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">全微分只写一项</span>
+  <p>写 \(\mathrm df=f_x\,\mathrm dx\) 就收笔。</p>
+  <p>二元要两项，三元要三项：\(\mathrm df=f_x\mathrm dx+f_y\mathrm dy\)。检验法：沿 \(x\) 轴走时 \(\mathrm dy=0\)，公式退化成一元的 \(f_x\mathrm dx\)，那是唯一允许漏项的情形。</p>
+</div>
+
+<h2 id="s-L1-18-03">变量挂在同一个参数上</h2>
+
+<p>平面上的点动起来，\((x(t),y(t))\) 是一条轨迹，\(z=f(x,y)\) 是轨迹上的高度。问高度对时间的变化率。给 \(t\) 一个增量 \(\Delta t\)，两个坐标各自有</p>
+
+<p>\(\Delta x=x'(t)\Delta t+o(\Delta t)\)、\(\Delta y=y'(t)\Delta t+o(\Delta t)\)。代进全微分：</p>
+
+<div class="eq" id="eq-2-3-18-04">
+  \[ \frac{\mathrm dz}{\mathrm dt}=f_x\,\frac{\mathrm dx}{\mathrm dt}+f_y\,\frac{\mathrm dy}{\mathrm dt}. \]
+</div>
+
+<p>两边除以 \(\Delta t\)，余项是 \(o(\rho)/\Delta t\)。而 \(\rho=\sqrt{\Delta x^{2}+\Delta y^{2}}=O(\Delta t)\)，所以这一项趋于 0。整段推导只借了一样东西：\(f\) 可微。若只有偏导存在，余项不受 \(\rho\) 控制，除完 \(\Delta t\) 不一定归零，公式就断在这里。</p>
+
+<p>树状图是记账工具：\(z\) 在上层，\(x,y\) 在中层，\(t\) 在下层。从 \(z\) 走到 \(t\) 有几条路，右边就有几项；每条路上的偏导与导数相乘，再把各条路加起来。二元两条，三元三条。中间变量自己带两个自变量时，把全导换成偏导即可：</p>
+
+<div class="eq" id="eq-2-3-18-05">
+  \[ \frac{\partial z}{\partial s}=f_x\frac{\partial x}{\partial s}+f_y\frac{\partial y}{\partial s}. \]
+</div>
+
+<p>算一个能当场核对的小例子：\(z=x^{2}+y^{2}\)，\(x=s+t\)、\(y=s-t\)。</p>
+
+<div class="eq" id="eq-2-3-18-06">
+  \[ \frac{\partial z}{\partial s}=2x\cdot1+2y\cdot1=2(x+y)=4s,\qquad \frac{\partial z}{\partial t}=2x\cdot1+2y\cdot(-1)=2(x-y)=4t. \]
+</div>
+
+<p>直接代入：\(z=(s+t)^{2}+(s-t)^{2}=2s^{2}+2t^{2}\)，两个偏导正是 \(4s\) 与 \(4t\)。两种算法必得同一个结果，因为它们是同一个复合函数的偏导。这条一致性也是查错的好办法：走树状图算完，再代回去算一遍。</p>
+
+<p>物理上这是最常用的公式。\(t\) 是时间，\((x(t),y(t))\) 是轨迹，\(z\) 是轨迹上的高度：高度变化率 = 东西坡度 × 东西速度 + 南北坡度 × 南北速度。爬山时抬头看云，云的高度不变，你自身的高度却在变，变的速率正是这两项之和。</p>
+
+<h2 id="s-L1-18-04">算例 2.18：四个因子相乘再加</h2>
+
+<p>设 \(z=x^{2}y+y^{2}\)，\(x=t^{2}\)、\(y=\sin t\)，各量无量纲，求 \(t=1\) 处的 \(\mathrm dz/\mathrm dt\)。</p>
+
+<p>先算四个因子：\(f_x=2xy\)、\(f_y=x^{2}+2y\)、\(x'=2t\)、\(y'=\cos t\)。于是</p>
+
+<div class="eq" id="eq-2-3-18-07">
+  \[ \frac{\mathrm dz}{\mathrm dt}=2xy\cdot2t+(x^{2}+2y)\cos t. \]
+</div>
+
+<p>代 \(t=1\)：\(x=1\)、\(y=\sin1=0.8415\)、\(\cos1=0.5403\)。第一项 \(2\cdot1\cdot0.8415\cdot2=3.366\)，第二项 \((1+1.683)\cdot0.5403=1.450\)，合计 \(4.816\)。</p>
+
+<p>直接代入核对：\(z=t^{4}\sin t+\sin^{2}t\)，\(\mathrm dz/\mathrm dt=4t^{3}\sin t+t^{4}\cos t+2\sin t\cos t\)。代 \(t=1\)：\(3.366+0.540+0.909=4.815\)，与链式结果差 \(0.001\)，只是四舍五入。</p>
+
+<p>量纲：本算例各量无量纲。若 \(t\) 以 s 计，\(x=t^{2}\) 的单位是 \(\mathrm{s^{2}}\)，\(z\) 的各项会变成 \(\mathrm{s^{4}}\) 与 \(\mathrm{s^{2}}\)——不同量纲不能相加，说明“各量无量纲”这条前提不是废话。适用条件：\(f\) 可微、\(x,y\) 可导；多项式与三角函数都满足。</p>
+
+<figure class="lab" id="fig-chain-two">
+  <div class="lab-head"><span class="fig-no">图 3-05</span><h3>两个因子各自变，按坡度加权</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="左图是两条中间变量曲线，右图是复合出来的高度曲线与 t 等于 1 处的切线">
+    <title>链式法则的两条分支与合成斜率</title>
+    <desc>左图横轴为 t，青色线是 x 等于 t 平方，朱红线是 y 等于 sin t，在 t 等于 1 处各有一个点。右图是复合函数 z 等于 t 的四次方乘 sin t 加 sin t 平方，在 t 等于 1 处高度 1.550，金色虚线切线的斜率 4.816。分支贡献分别是 3.366 与 1.450，相加正是切线斜率。</desc>
+    <line class="axis" x1="84" y1="209.8" x2="330" y2="209.8"/>
+    <line class="axis" x1="84" y1="42" x2="84" y2="262"/>
+    <line class="grid" x1="125" y1="42" x2="125" y2="262"/>
+    <line class="grid" x1="193.3" y1="42" x2="193.3" y2="262"/>
+    <line class="grid" x1="261.7" y1="42" x2="261.7" y2="262"/>
+    <text class="lbl" x="125" y="278" text-anchor="middle">0.5</text>
+    <text class="lbl" x="193.3" y="278" text-anchor="middle">1.0</text>
+    <text class="lbl" x="261.7" y="278" text-anchor="middle">1.5</text>
+    <text class="lbl" x="330" y="278" text-anchor="end">2.0</text>
+    <text class="lbl" x="76" y="213" text-anchor="end">0</text>
+    <text class="lbl" x="76" y="176" text-anchor="end">1</text>
+    <text class="lbl" x="76" y="139" text-anchor="end">2</text>
+    <text class="lbl" x="76" y="102" text-anchor="end">3</text>
+    <text class="lbl" x="76" y="64.5" text-anchor="end">4</text>
+    <text class="lbl" x="84" y="34">中间变量</text>
+    <text class="lbl" x="330" y="296" text-anchor="end">t</text>
+    <path class="curve" d="M84 208.3L90.1 207.6L96.3 206.7L102.5 205.6L108.6 204.4L114.8 203.1L120.9 201.6L127.1 199.9L133.2 198.1L139.4 196.1L145.5 194L151.7 191.8L157.8 189.4L164 186.8L170.1 184.1L176.3 181.2L182.4 178.2L188.6 175.1L194.7 171.8L200.9 168.3L207 164.7L213.2 160.9L219.3 157L225.5 152.9L231.6 148.7L237.8 144.3L243.9 139.8L250.1 135.1L256.2 130.3L262.4 125.3L268.5 120.2L274.7 114.9L280.8 109.5L287 103.9L293.1 98.2L299.3 92.3L305.4 86.3L311.6 80.1L317.7 73.8L323.9 67.3L330 60.6"/>
+    <path class="curve2" d="M84 202.4L90.1 200.8L96.3 199.1L102.5 197.5L108.6 196L114.8 194.4L120.9 192.9L127.1 191.4L133.2 190L139.4 188.6L145.5 187.2L151.7 185.9L157.8 184.7L164 183.4L170.1 182.3L176.3 181.2L182.4 180.1L188.6 179.1L194.7 178.2L200.9 177.4L207 176.6L213.2 175.8L219.3 175.2L225.5 174.6L231.6 174.1L237.8 173.6L243.9 173.3L250.1 173L256.2 172.7L262.4 172.6L268.5 172.5L274.7 172.5L280.8 172.6L287 172.8L293.1 173L299.3 173.3L305.4 173.7L311.6 174.1L317.7 174.6L323.9 175.2L330 175.9"/>
+    <circle class="dot" cx="193.3" cy="171.8" r="3.5"/>
+    <circle class="dot2" cx="193.3" cy="178.4" r="3.5"/>
+    <text class="lbl" x="205" y="148">x = t²</text>
+    <text class="lbl" x="300" y="168">y = sin t</text>
+    <line class="axis" x1="400" y1="262" x2="678" y2="262"/>
+    <line class="axis" x1="400" y1="42" x2="400" y2="262"/>
+    <line class="grid" x1="431.6" y1="42" x2="431.6" y2="262"/>
+    <line class="grid" x1="523.6" y1="42" x2="523.6" y2="262"/>
+    <line class="grid" x1="615.5" y1="42" x2="615.5" y2="262"/>
+    <text class="lbl" x="431.6" y="278" text-anchor="middle">0.5</text>
+    <text class="lbl" x="523.6" y="278" text-anchor="middle">1.0</text>
+    <text class="lbl" x="615.5" y="278" text-anchor="middle">1.5</text>
+    <text class="lbl" x="678" y="278" text-anchor="end">2.0</text>
+    <text class="lbl" x="392" y="214" text-anchor="end">0</text>
+    <text class="lbl" x="392" y="161" text-anchor="end">8</text>
+    <text class="lbl" x="392" y="108" text-anchor="end">12</text>
+    <text class="lbl" x="392" y="55" text-anchor="end">16</text>
+    <text class="lbl" x="400" y="34">复合结果 z(t)</text>
+    <text class="lbl" x="678" y="296" text-anchor="end">t</text>
+    <path class="curve" d="M400 261.5L407 261.2L413.9 260.9L420.9 260.5L427.8 260.1L434.8 259.6L441.7 259L448.7 258.3L455.6 257.5L462.6 256.7L469.5 255.7L476.5 254.5L483.4 253.2L490.4 251.8L497.3 250.1L504.3 248.1L511.2 246L518.2 243.5L525.1 240.7L532.1 237.5L539 234L546 230.1L552.9 225.7L559.9 220.8L566.8 215.5L573.8 209.6L580.7 203.2L587.7 196.2L594.6 188.6L601.6 180.5L608.5 171.7L615.5 162.4L622.4 152.5L629.4 142.1L636.3 131.1L643.3 119.6L650.2 107.7L657.2 95.4L664.1 82.8L671.1 70L678 57"/>
+    <line x1="474.1" y1="261.9" x2="577.6" y2="218.9" style="stroke:var(--warm);stroke-width:1.8;stroke-dasharray:7 4"/>
+    <circle class="dot2" cx="523.6" cy="241.3" r="4"/>
+    <text class="lbl" x="534" y="236">t = 1：z = 1.550</text>
+    <text class="lbl" x="540" y="212" style="fill:var(--warm)">切线斜率 4.816</text>
+  </svg></div>
+  <figcaption class="lab-foot"><p>左图两条中间曲线各自在动，右图是它们合成出来的高度。\(t=1\) 时 \(x'=2\)、\(y'=\cos1=0.5403\)，两条分支的贡献是 \(f_x x'=3.366\) 与 \(f_y y'=1.450\)，加起来 \(4.816\)，正是右图金色虚线的斜率。两项此消彼长：把 \(t\) 挪到 0.8，\(y'\) 变大、\(x'\) 变小，和仍等于切线斜率。曲线在 \(t=1\) 附近确实是一条斜率为 4.816 的直线，链式法则只是把这条直线的斜率拆成两笔账。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">链式漏分支</span>
+  <p>\(z=f(x,y(s,t),t)\) 对 \(t\) 求偏导，只写 \(f_y\,y_t\)。</p>
+  <p>\(z\) 除了经过 \(y\)，还直接依赖 \(t\)，树状图上有三条路：\(f_x x_t+f_y y_t+f_t\)。中间那一支漏掉，结果就少一项。判断办法：把 \(t\) 单独动一下，看 \(z\) 有几种方式跟着变。</p>
+</div>
+
+<h2 id="s-L1-18-05">隐函数：一个负号，一个前提</h2>
+
+<p>方程 \(F(x,y)=0\) 常常解不出显式 \(y=y(x)\)，导数照样能求。设 \(P\) 附近确实存在可导的 \(y(x)\)，把它代回方程，得到恒等式 \(F(x,y(x))=0\)。两边对 \(x\) 求全导数，用链式法则：</p>
+
+<div class="eq" id="eq-2-3-18-08">
+  \[ F_x+F_y\,y'=0\quad\Longrightarrow\quad y'=-\frac{F_x}{F_y}\qquad(F_y\ne0). \]
+</div>
+
+<p>负号来自移项，不是背出来的。前提 \(F_y\ne0\) 也不是装饰：只有它成立，才能从 \(F_x+F_y y'=0\) 里唯一解出 \(y'\)；几何上，\(F_y\ne0\) 保证曲线在该点不竖直，能写成 \(y=y(x)\)。</p>
+
+<p>退化情形分两类。若 \(F_y=0\) 而 \(F_x\ne0\)，切线竖直，\(y'\) 不存在，但 \(\mathrm dx/\mathrm dy=-F_y/F_x=0\) 有意义；若 \(F_x=F_y=0\)，公式给 \(0/0\)，只能回到定义或画图，那里可能出现尖点或自交点。</p>
+
+<p>例：圆 \(x^{2}+y^{2}=25\)。\(F_x=2x\)、\(F_y=2y\)，故 \(y'=-x/y\)。在 \((3,4)\) 处 \(y'=-3/4=-0.75\)。核对：半径斜率 \(4/3\)，与切线斜率乘积 \(-1\)，垂直，正确。在 \((5,0)\) 处 \(F_y=0\)，公式失效——不能写 \(-5/0\)，只能说切线竖直 \(x=5\)。</p>
+
+<figure class="lab" id="fig-circle-impl">
+  <div class="lab-head"><span class="fig-no">图 3-06</span><h3>沿圆走一圈，公式在哪一格断掉</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="圆上两点的切线与半径，右侧一点的切线竖直，隐函数公式失效">
+    <title>圆的隐函数导数与竖直切线</title>
+    <desc>坐标平面上画出半径 5 的圆。点 3 逗号 4 处画出金色虚线的半径与青色切线，切线斜率负 0.75，两条线垂直。点 5 逗号 0 处切线竖直，标出 F 下标 y 等于 0，公式的分母为零。坐标刻度从负 6 到 6，每隔 2 一格。</desc>
+    <line class="grid" x1="240" y1="44" x2="240" y2="284"/>
+    <line class="grid" x1="280" y1="44" x2="280" y2="284"/>
+    <line class="grid" x1="320" y1="44" x2="320" y2="284"/>
+    <line class="grid" x1="400" y1="44" x2="400" y2="284"/>
+    <line class="grid" x1="440" y1="44" x2="440" y2="284"/>
+    <line class="grid" x1="480" y1="44" x2="480" y2="284"/>
+    <line class="grid" x1="236" y1="204" x2="484" y2="204"/>
+    <line class="grid" x1="236" y1="124" x2="484" y2="124"/>
+    <line class="grid" x1="236" y1="84" x2="484" y2="84"/>
+    <line class="grid" x1="236" y1="244" x2="484" y2="244"/>
+    <line class="axis" x1="228" y1="164" x2="492" y2="164"/>
+    <line class="axis" x1="360" y1="44" x2="360" y2="284"/>
+    <text class="lbl" x="240" y="180" text-anchor="middle">−6</text>
+    <text class="lbl" x="280" y="180" text-anchor="middle">−4</text>
+    <text class="lbl" x="320" y="180" text-anchor="middle">−2</text>
+    <text class="lbl" x="400" y="180" text-anchor="middle">2</text>
+    <text class="lbl" x="440" y="180" text-anchor="middle">4</text>
+    <text class="lbl" x="480" y="180" text-anchor="middle">6</text>
+    <text class="lbl" x="352" y="88" text-anchor="end">4</text>
+    <text class="lbl" x="352" y="128" text-anchor="end">2</text>
+    <text class="lbl" x="352" y="208" text-anchor="end">−2</text>
+    <text class="lbl" x="352" y="248" text-anchor="end">−4</text>
+    <text class="lbl" x="492" y="296" text-anchor="end">x</text>
+    <text class="lbl" x="368" y="52">y</text>
+    <path class="ghost" d="M460 164L459.6 172.7L458.5 181.4L456.6 189.9L454 198.2L450.6 206.3L446.6 214L441.9 221.4L436.6 228.3L430.7 234.7L424.3 240.6L417.4 245.9L410 250.6L402.3 254.6L394.2 258L385.9 260.6L377.4 262.5L368.7 263.6L360 264L351.3 263.6L342.6 262.5L334.1 260.6L325.8 258L317.7 254.6L310 250.6L302.6 245.9L295.7 240.6L289.3 234.7L283.4 228.3L278.1 221.4L273.4 214L269.4 206.3L266 198.2L263.4 189.9L261.5 181.4L260.4 172.7L260 164L260.4 155.3L261.5 146.6L263.4 138.1L266 129.8L269.4 121.7L273.4 114L278.1 106.6L283.4 99.7L289.3 93.3L295.7 87.4L302.6 82.1L310 77.4L317.7 73.4L325.8 70L334.1 67.4L342.6 65.5L351.3 64.4L360 64L368.7 64.4L377.4 65.5L385.9 67.4L394.2 70L402.3 73.4L410 77.4L417.4 82.1L424.3 87.4L430.7 93.3L436.6 99.7L441.9 106.6L446.6 114L450.6 121.7L454 129.8L456.6 138.1L458.5 146.6L459.6 155.3L460 164Z"/>
+    <line class="ghost" x1="360" y1="164" x2="420" y2="84"/>
+    <line class="curve" x1="390" y1="61.5" x2="450" y2="106.5"/>
+    <circle class="dot2" cx="420" cy="84" r="4.5"/>
+    <text class="lbl" x="428" y="76">（3, 4）</text>
+    <text class="lbl" x="454" y="100">y′ = −0.75</text>
+    <line class="curve2" x1="460" y1="204" x2="460" y2="124"/>
+    <circle class="dot2" cx="460" cy="164" r="4.5"/>
+    <text class="lbl" x="466" y="152">（5, 0）</text>
+    <text class="lbl" x="466" y="116">F_y = 0：切线竖直</text>
+    <text class="lbl" x="248" y="60">x² + y² = 25</text>
+  </svg></div>
+  <figcaption class="lab-foot"><p>灰色圆周上，\((3,4)\) 处的切线斜率是 \(y'=-x/y=-0.75\)，金色半径与它垂直，乘起来正好 \(-1\)。走到 \((5,0)\)，\(F_y=2y\) 塌成零，公式的分母没了，切线转成竖直的 \(x=5\)。同一个方程、同一套求导，只在一个点上失效——失效不是算错，是前提 \(F_y\ne0\) 不再成立。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">隐函数漏负号，或在 F_y=0 处硬除</span>
+  <p>写 \(y'=F_x/F_y\)，或在圆上 \((5,0)\) 写 \(y'=-5/0\)。</p>
+  <p>负号来自 \(F_x+F_y y'=0\) 的移项。\(F_y=0\) 时公式没有定义：\((5,0)\) 处切线竖直，\(y'\) 不存在，只能改写成 \(\mathrm dx/\mathrm dy=0\)，或者直接说明退化。</p>
+</div>
+
+<h2 id="s-L1-18-06">一阶形式不变性，到二阶就断</h2>
+
+<p>无论 \(x,y\) 是自变量还是别的变量的函数，\(\mathrm df=f_x\mathrm dx+f_y\mathrm dy\) 的形状都一样。这条叫一阶微分形式不变性。理由很直白：\(f_x,f_y\) 只与点有关，\(\mathrm dx,\mathrm dy\) 各自按链式法则展开，合起来正好是 \(\mathrm df\)。</p>
+
+<p>它是换元积分（L1-13）与隐函数求导的共同底座。写 \(\int G(u)\,\mathrm du\) 时，把 \(u\) 看成 \(x\) 的函数，\(\mathrm du=u'\mathrm dx\)，形状不变，所以可以自由换元。</p>
+
+<p>边界得分三层说。第一层：只对一阶成立。二阶微分在变量替换下会多出 \(f_x\,\mathrm d^{2}x\) 这类项，形状变了，不能拿“不变性”去推二阶公式。第二层：可微是硬前提。只有偏导存在时，链式法则的余项不受控，公式可能在一点上失效。第三层：可微不要求偏导连续，但要把 \(f_x,f_y\) 连续当作可微的判据时，箭头只有“连续 \(\Rightarrow\) 可微”这一支，反过来不成立。</p>
+
+<p>下一节把平面上一块区域切成小格，求和变成二重积分。面积元 \(\mathrm dA\) 换到极坐标会多出一个 \(r\)，那个 \(r\) 正是换元的伸缩因子；算它的工具，就是这一节的全微分：把 \((r,\theta)\) 的小矩形线性化，行列式给出放大倍数。</p>
+
+<h2 id="s-L1-18-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>\(z=x^{2}+y^{3}\)，\(x=\cos t\)、\(y=\sin t\)，求 \(t=0\) 处的 \(\mathrm dz/\mathrm dt\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>链式：\(\mathrm dz/\mathrm dt=2x(-\sin t)+3y^{2}\cos t\)。</p>
+    <p>代 \(t=0\)：\(x=1\)、\(y=0\)、\(\sin0=0\)、\(\cos0=1\)，得 \(0+0=0\)。</p>
+    <p>核对：\(z=\cos^{2}t+\sin^{3}t\approx1-t^{2}+t^{3}\)，一次项为零，导数在 0 处确实是 0。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>由 \(x^{2}+y^{2}=25\) 求 \(\mathrm dy/\mathrm dx\)，并求 \((3,4)\) 与 \((5,0)\) 两处的值（若存在）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(F=x^{2}+y^{2}-25\)，\(F_x=2x\)、\(F_y=2y\)，故 \(y'=-x/y\)。</p>
+    <p>\((3,4)\)：\(y'=-3/4=-0.75\)。圆在右上象限向下走，斜率为负，合理。</p>
+    <p>\((5,0)\)：\(F_y=0\)，\(y'\) 不存在，切线竖直 \(x=5\)。改用 \(\mathrm dx/\mathrm dy=-F_y/F_x=0\)，说明沿 \(y\) 方向位移一阶为零。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(y^{2}=x^{3}\) 在原点能否用 \(y'=-F_x/F_y\)？曲线在原点附近是什么样？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(F=y^{2}-x^{3}\)，\(F_x=-3x^{2}\)、\(F_y=2y\)。原点处两者都为 0，公式给 \(0/0\)，失效。</p>
+    <p>曲线是 \(y=\pm x^{3/2}\)（\(x\ge0\)），两支在原点相会，形成尖点。原点附近不能写成唯一的 \(y=y(x)\)，隐函数定理的前提不成立。</p>
+    <p>这不是算错，是前提不满足。遇到 \(F_x=F_y=0\) 只能画图或参数化，不能硬代。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-17.html"><span class="dir">上一课 · L1-17</span><span class="to">← 多元函数、偏导数与梯度</span></a><a class="next" href="L1-19.html"><span class="dir">下一课 · L1-19</span><span class="to">多重积分 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

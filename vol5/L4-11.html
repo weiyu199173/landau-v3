@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-11 质能关系的推导 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 2 章 · L4-11</span></div>
+  <h1>质能关系的推导</h1>
+  <p class="standfirst">一壶 1 kg 的水从 20 °C 烧到 100 °C，吸收 334 kJ，质量增加 \(3.7\times10^{-12}\ \mathrm{kg}\)——没有天平称得出来。同一本账搬到原子核上：氘核比一个质子加一个中子轻 0.002388 u，这 0.002388 u 折成能量正好 2.23 MeV，也就是把氘核拆开要付的钱。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L4-10 四维动量与相对论能量</span>
+    <span>这一节解决：做功积分 · 1905 光子账 · 质量亏损 · 不变质量</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节用哪套记账。</b>公式一律保留显式 \(c\)，因为这一节要追的正是 \(c^2\) 出现在哪里。数值算例分两种：11.1 全用 SI（u、kg、J），把 \(c=3.00\times10^8\ \mathrm{m/s}\) 显式代进去；11.2 用粒子物理的算法，取 \(c=1\)，能量与动量都用 MeV 记账，写成 \(pc=203.8\ \mathrm{MeV}\) 这种形式，式子里不再塞 \(c\)。两套不混在同一行。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="E" data-vol="5">E</button> 能量、<button type="button" class="sym-hit" data-sym="m" data-vol="5">m</button> 静质量、<button type="button" class="sym-hit" data-sym="c" data-vol="5">c</button> 光速。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">上一课把 \(E=\gamma mc^2\) 当作四维动量的第 0 分量“读”了出来，可那只是说能量坐在四维动量的哪个位置上，没有说清一件事：为什么吸收能量就等于变重。 \(E=mc^2\) 被引用得太多，反而很少有人从头算一遍。这一节给两条独立的推导，一条是爱因斯坦 1905 年的光子发射账，一条是四维动量守恒配不变质量。两条必须落在同一个数上，否则整座楼是斜的。</p>
+
+<h2 id="s-L4-11-01">从做功开始：能量是怎么攒起来的</h2>
+
+<p>一个粒子被力推着走，能量增加多少？牛顿的回答是 \(\int\mathbf F\cdot\mathrm d\mathbf r\)。相对论不改这句话，改的是 \(\mathbf F\) 与 \(\mathbf p\) 的关系：力仍然是动量的变化率，\(\mathbf F=\mathrm d\mathbf p/\mathrm dt\)，动量仍然是 \(\mathbf p=\gamma m\mathbf u\)。于是功率写成</p>
+
+<div class="eq" id="eq-5-2-11-01">
+  \[ \frac{\mathrm dE}{\mathrm dt}=\mathbf F\cdot\mathbf u=\mathbf u\cdot\frac{\mathrm d}{\mathrm dt}(\gamma m\mathbf u). \]
+</div>
+
+<p>括号里的导数要先算清楚。\(\gamma=(1-u^2/c^2)^{-1/2}\) 对时间求导，链式法则给</p>
+
+<div class="eq" id="eq-5-2-11-02">
+  \[ \frac{\mathrm d\gamma}{\mathrm dt}=\gamma^3\frac{\mathbf u\cdot\mathbf a}{c^2}, \]
+</div>
+
+<p>其中 \(\mathbf a=\mathrm d\mathbf u/\mathrm dt\)。把它代进乘积的导数：</p>
+
+<div class="eq" id="eq-5-2-11-03">
+  \[ \frac{\mathrm d}{\mathrm dt}(\gamma\mathbf u)=\gamma\mathbf a+\gamma^3\mathbf u\,\frac{\mathbf u\cdot\mathbf a}{c^2}. \]
+</div>
+
+<p>只沿一个方向运动时 \(\mathbf u\parallel\mathbf a\)，右边可以合并：\(\gamma\mathbf a\left(1+\gamma^2u^2/c^2\right)\)。而 \(1+\gamma^2u^2/c^2=1/(1-u^2/c^2)=\gamma^2\)，所以整个式子等于 \(\gamma^3\mathbf a\)。乘上 \(m\)、再点乘 \(u\)，功率就是 \(m u\gamma^3a\)。回头看一眼 \(\mathrm d\gamma/\mathrm dt=\gamma^3ua/c^2\)，这个结果正是 \(mc^2\,\mathrm d\gamma/\mathrm dt\)。于是</p>
+
+<div class="eq" id="eq-5-2-11-04">
+  \[ \frac{\mathrm dE}{\mathrm dt}=mc^2\frac{\mathrm d\gamma}{\mathrm dt}\quad\Longrightarrow\quad E=\gamma mc^2+\text{常数}. \]
+</div>
+
+<p>常数怎么定？静止时 \(\gamma=1\)，此时的能量记作 \(E_0\)。约定 \(E_0=mc^2\)，常数就取零，于是 \(E=\gamma mc^2\)，动能</p>
+
+<div class="eq" id="eq-5-2-11-05">
+  \[ T=E-mc^2=(\gamma-1)mc^2. \]
+</div>
+
+<p>以 \(\beta=0.6\) 为例，\(\gamma=1.25\)，\(T=0.25mc^2\)，而牛顿只给 \(0.18mc^2\)。这条积分只用了两件事：力等于动量变化率，动量等于 \(\gamma m\mathbf u\)。没有光子，没有多普勒公式，也没有预先假设 \(E=mc^2\)——\(mc^2\) 是积分出来的常数，由“静止时的能量”这句约定钉死。它真正的含义是：一个以 \(v\) 运动的物体，总能量是它静止时能量的 \(\gamma\) 倍。速度一样、静能变了，总能量就按同一个 \(\gamma\) 缩放。这条性质马上就要派大用场。</p>
+
+<figure class="lab" id="fig-work">
+  <div class="lab-head"><span class="fig-no">图 2-10</span><h3>做功攒出来的动能：\(\gamma-1\) 与 \(\tfrac12\beta^2\)</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="相对论动能与牛顿动能随速度比变化的对比曲线"></svg></div>
+  <figcaption class="lab-foot"><p>横轴 \(\beta\)，纵轴动能以 \(mc^2\) 为单位。青色是精确式 \(\gamma-1\)，金色虚线是牛顿的 \(\tfrac12\beta^2\)。图中取 \(\beta=0.60\)：两者是 \(0.25\) 与 \(0.18\)，灰色竖线画的就是多出来的那部分。曲线再往右，\(\beta=0.99\) 时精确值 \(6.09\)，牛顿只有 \(0.49\)。多出来的能量也计入惯性，所以越推越沉。</p></figcaption>
+</figure>
+
+<p>曲线本身说明了一件事：动能没有上限。\(\beta\) 从 \(0.9\) 走到 \(0.99\)，只多了 \(0.09c\) 的速度，动能却从 \(1.29mc^2\) 涨到 \(6.09mc^2\)，接近五倍。对电子来说这是 \(0.66\ \mathrm{MeV}\) 到 \(3.11\ \mathrm{MeV}\)；对质子是 \(1214\ \mathrm{MeV}\) 到 \(5707\ \mathrm{MeV}\)。加速器工程师每天就在这条曲线上讨价还价：想让粒子再快一点点，付的钱要翻好几番。</p>
+
+<h2 id="s-L4-11-02">1905 年的账：两个光子，一个 γ</h2>
+
+<p>爱因斯坦那篇短文只有三页，装置极简。一个物体在它自己的静止系 \(S'\) 里待着，向左右各发一个能量为 \(E/2\) 的光子，总能量 \(E\)。两个光子动量等大反向，总动量为零，所以物体发完仍然静止，速度一点没变。</p>
+
+<p>换到相对 \(S'\) 以 \(v=\beta c\) 运动的 \(S\) 系看。光子能量因多普勒效应变成</p>
+
+<div class="eq" id="eq-5-2-11-06">
+  \[ E_{\pm}=\gamma\frac{E}{2}\left(1\pm\frac{v}{c}\right), \]
+</div>
+
+<p>一加，交叉项抵消，总能量 \(E_++E_-=\gamma E\)。物体在 \(S\) 中的速度发射前后都是 \(v\)——发射是对称的，不给它任何净冲量。</p>
+
+<p>现在记账。在 \(S'\) 里，发射前物体能量 \(E'_i\)，发射后 \(E'_f+E\)，所以 \(E'_i-E'_f=E\)。在 \(S\) 里，发射前 \(\gamma M_ic^2\)，发射后 \(\gamma M_fc^2+\gamma E\)，所以 \(E_i-E_f=\gamma E\)。两个系的能量损失差了一个 \(\gamma\)。</p>
+
+<p>麻烦出在动能上。速度没变，牛顿会说动能没变；可总能量确实少了 \(\gamma E\)。把减少量拆成两栏：静能减 \(\Delta M c^2\)，动能减 \((\gamma-1)\Delta M c^2\)，加起来 \(\gamma\Delta M c^2\)。令它等于辐射掉的 \(\gamma E\)，\(\gamma\) 约掉：</p>
+
+<div class="eq" id="eq-5-2-11-07">
+  \[ \Delta M\,c^2=E,\qquad \Delta M=\frac{E}{c^2}. \]
+</div>
+
+<p>这一步的要害是“速度不变而动能变了”。在牛顿力学里这不可能，因为质量是固定的；反过来，只要承认动能 \(T=(\gamma-1)Mc^2\)，速度不变而能量减少，就只能解释成 \(M\) 变小。辐射带走的能量，是从质量账上划走的。\(\gamma\) 在两边界面上同一个值，所以两个系对 \(\Delta M\) 的判决一致——这一点不是巧合，它说明质量是个不随参考系变的量。</p>
+
+<p>数字小得可笑：\(1\ \mathrm{J}\) 的能量对应 \(1.11\times10^{-17}\ \mathrm{kg}\)。一壶水烧开增加的那 \(3.7\times10^{-12}\ \mathrm{kg}\)，已经是 \(334\ \mathrm{kJ}\) 换来的。可这支笔一旦落到原子核上，\(0.1\%\) 的质量差就能点亮一座城市。</p>
+
+<h2 id="s-L4-11-03">四维动量：不靠多普勒的第二条路</h2>
+
+<p>1905 年的论证用了多普勒公式，而多普勒公式本身还要从洛伦兹变换推。换一条更硬的路：只用四维动量守恒，加上“光子是类光的”。</p>
+
+<p>设系统初态总四维动量 \(P^\mu_i\)，末态 \(P^\mu_f\)。在系统静止系里，对称发射之后系统仍然静止，于是</p>
+
+<div class="eq" id="eq-5-2-11-08">
+  \[ P^\mu_i=(M_ic,\mathbf 0),\qquad P^\mu_f=(M_fc,\mathbf 0)+\sum k^\mu_{\gamma}. \]
+</div>
+
+<p>光子的四维动量 \(k^\mu=(\omega/c,\mathbf k)\)，类光条件 \(k^\mu k_\mu=0\) 让它的“长度”为零。取 \(\mu=0\) 这一个分量，守恒定律直接给出 \(M_ic=M_fc+E_{\gamma}/c\)，整理得</p>
+
+<div class="eq" id="eq-5-2-11-09">
+  \[ \Delta M=\frac{E_{\gamma}}{c^2},\qquad E_0=Mc^2. \]
+</div>
+
+<p>这条推导没有用多普勒，没有用 \(E=\gamma mc^2\)，只用了一件事：总四维动量的第 0 分量除以 \(c\) 就是总能量。两条路给出同一个 \(\Delta m=\Delta E/c^2\)，这才叫互相验证。一条依赖具体机制（光的频率怎么变），一条只依赖守恒与几何（光子走光锥），后者适用范围宽得多。</p>
+
+<p>顺带得到一个副产品：既然 \(P^\mu=(Mc,\mathbf 0)\) 的第 0 分量是 \(Mc\)，那么静止系统的能量必然是 \(Mc^2\)。所谓“静能”，不是额外塞进去的一项，而是四维动量时间分量的另一种写法。</p>
+
+<h2 id="s-L4-11-04">质量亏损与结合能</h2>
+
+<p>原子核由质子、中子组成。把自由核子一个一个称过去，质量和 \(\sum m_i\) 总比结合后的核质量 \(M\) 大。差额</p>
+
+<div class="eq" id="eq-5-2-11-10">
+  \[ \Delta m=\sum_i m_i-M,\qquad Q=\Delta m\,c^2. \]
+</div>
+
+<p>\(Q\) 就是结合能：把核拆成自由核子要付的能量。反过来，核形成时放出 \(Q\)。氘核的账是 \(0.002388\ \mathrm{u}\)，折 \(2.23\ \mathrm{MeV}\)；核结合能普遍在每核子 \(1\text{–}8\ \mathrm{MeV}\)，对应质量亏损千分之一量级。化学反应的能标是 eV，质量亏损 \(10^{-9}\) 量级。核能比化学能大上百万倍，不是因为核力“更强”，而是因为 \(c^2\) 这把尺子把千分之一的质量放大成了 MeV。</p>
+
+<figure class="lab" id="fig-defect">
+  <div class="lab-head"><span class="fig-no">图 2-11</span><h3>质量亏损换成能量：从化学到湮灭，横跨九个数量级</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 240" role="img" aria-label="质量亏损释放能量随亏损率变化的对数坐标图"></svg></div>
+  <figcaption class="lab-foot"><p>横轴是对数坐标的能量，单位 J。两个金色刻度是参照：1 kg 汽油约 \(4.6\times10^7\ \mathrm{J}\)，1 kg 铀裂变约 \(8\times10^{13}\ \mathrm{J}\)。图中取 \(M=1000\ \mathrm{g}\)（1 kg）、亏损率 \(\delta=10^{-3}\)，即 3‰：青色游标停在 \(Q=\delta Mc^2=9.00\times10^{13}\ \mathrm{J}\)，约 \(21.51\ \mathrm{kt}\) TNT，正好落在裂变量级。亏损率从 \(10^{-9}\)（化学）到 \(10^{-2}\) 的整段，横轴都按对数展开。</p></figcaption>
+</figure>
+
+<p>图上的横轴是对数，这不是装饰。从化学的 \(10^{-9}\) 到核裂变的 \(10^{-3}\)，亏损率差了六个数量级；用线性轴画，化学那一端会缩成看不见的一点。也正是在这张图上，“一克物质等于多少能量”这种说法露出了破绽：能量不在质量里躺着等人去取，只有真的发生质量亏损，账才兑得出来。</p>
+
+<h2 id="s-L4-11-05">系统的不变质量</h2>
+
+<div class="def">
+  <span class="tag">不变质量</span>
+  <p>总四维动量 \(P^\mu=\sum_i p_i^\mu\) 的“长度”除以 \(c\)：<br>\(M^2c^2=P^\mu P_\mu=\left(\sum_i E_i/c\right)^2-\left(\sum_i\mathbf p_i\right)^2\)。</p>
+  <p class="formal">它不是各粒子质量之和。各粒子的动能、它们之间的相对动量，全都算进 \(M\)。在系统质心系里 \(M=E_{\text{总}}/c^2\)。</p>
+</div>
+
+<p>这个定义值得多看一眼。两个光子相向飞行，每个 \(m=0\)，可总动量 \(\sum\mathbf p=0\)，于是 \(M^2c^2=(2E/c)^2\)，\(M=2E/c^2\)——一个由纯辐射组成的系统有质量。反过来，两个同向飞行的光子，\(\sum p^\mu=(2E/c,2E/c,0,0)\)，点乘自己得零，\(M=0\)。同样是两个光子，相对方向不同，系统的质量从 \(2E/c^2\) 掉到零。这说明“系统的质量”是个依赖内部运动状态的量，不能拆成零件相加。</p>
+
+<p>对撞机上这个量就是命根子。两束粒子对撞，能产生多重的粒子，取决于质心能量 \(\sqrt{s}=Mc^2\)，而不是两束能量之和。束流能量再高，若大部分能量被“整体前进”的动量带走，能用来造新粒子的只剩一小部分。L4-12 会把这件事算成阈值公式。</p>
+
+<h2 id="s-L4-11-06">低速展开：什么时候可以退回 ½mv²</h2>
+
+<p>把 \((\gamma-1)mc^2\) 在 \(\beta\ll1\) 展开。\(\gamma=1+\tfrac12\beta^2+\tfrac38\beta^4+\cdots\)，所以</p>
+
+<div class="eq" id="eq-5-2-11-11">
+  \[ T=(\gamma-1)mc^2=\tfrac12mv^2\left(1+\tfrac34\beta^2+\cdots\right). \]
+</div>
+
+<p>牛顿的 \(\tfrac12mv^2\) 是首项，相对误差约 \(\tfrac34\beta^2\)。\(\beta=0.1\) 时误差 \(0.75\%\)，\(\beta=0.01\) 时 \(7.5\times10^{-5}\)。日常物体的 \(\beta\) 在 \(10^{-7}\) 以下，误差小到没有意义；可对 \(0.9c\) 的电子，误差已经 \(60\%\) 以上，谁再写 \(\tfrac12mv^2\) 谁就是在算错账。</p>
+
+<figure class="lab" id="fig-low">
+  <div class="lab-head"><span class="fig-no">图 2-12</span><h3>牛顿动能错多少：相对误差随 β 的平方长</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="牛顿动能相对误差随速度比变化的曲线"></svg></div>
+  <figcaption class="lab-foot"><p>纵轴是 \(\left[1-\tfrac12\beta^2/(\gamma-1)\right]\times100\%\)，即用 \(\tfrac12mv^2\) 会少算的百分比。金色虚线是 \(1\%\) 的误差界。图中取 \(\beta=0.60\)：精确值 \(0.25\)、牛顿值 \(0.18\)，少算约 \(28\%\)。曲线在 \(0.1\) 附近几乎贴着零，越过 \(0.5\) 之后一路陡起，\(0.9\) 处已接近 \(69\%\)。</p></figcaption>
+</figure>
+
+<p>这条曲线也是一张“适用范围表”。做低速实验，比如子弹、汽车、声波，用牛顿动能没有任何问题；做电子束、质子束、卫星授时，就必须用 \(\gamma-1\)。判断标准不是“速度快不快”，而是 \(\tfrac34\beta^2\) 与你的实验精度谁大。GPS 卫星的 \(\beta\approx6.7\times10^{-5}\)，相对论修正每天累积到微秒量级，已经超过授时精度，所以必须算。</p>
+
+<p>反过来，\(\beta\) 一旦逼近 \(1\)，\(\tfrac12mv^2\) 的偏差没有上限，\(\gamma\) 本身发散，这不是“修正一下”能救的；那时只能回到 \(\gamma-1\)。</p>
+
+<h2 id="s-L4-11-07">数值算例</h2>
+
+<p><b>算例 11.1 · 氘核的结合能。</b>质子质量 \(m_p=1.007276\ \mathrm{u}\)，中子 \(m_n=1.008665\ \mathrm{u}\)，氘核 \(m_d=2.013553\ \mathrm{u}\)，\(1\ \mathrm{u}=1.6605\times10^{-27}\ \mathrm{kg}\)。求质量亏损与结合能。</p>
+
+<p>先算亏损：\(\Delta m=(1.007276+1.008665)-2.013553=2.015941-2.013553=0.002388\ \mathrm{u}\)。折成千克：\(0.002388\times1.6605\times10^{-27}=3.965\times10^{-30}\ \mathrm{kg}\)。乘 \(c^2\)：\(Q=3.965\times10^{-30}\times9.00\times10^{16}=3.57\times10^{-13}\ \mathrm{J}\)。换 MeV：\(3.57\times10^{-13}/(1.602\times10^{-13})=2.23\ \mathrm{MeV}\)。实验值 \(2.224\ \mathrm{MeV}\)，三位有效数字内一致，剩下的差异来自 \(1\ \mathrm{u}\) 的近似。</p>
+
+<p>量纲：\(\mathrm{kg\cdot m^2/s^2=J}\)。适用条件：核处于基态，忽略电子结合能；公式对任何束缚系统都成立。这里全程用 SI，\(c\) 是显式代进去的 \(3.00\times10^8\ \mathrm{m/s}\)，没有把 \(c\) 取成 1。</p>
+
+<p><b>算例 11.2 · 正负电子湮灭。</b>电子与正电子各 \(mc^2=0.511\ \mathrm{MeV}\)，总能量 \(2mc^2=1.022\ \mathrm{MeV}\)，总动量近似为零。求湮灭后两个光子的能量与波长。</p>
+
+<p>动量守恒要求两光子等大反向，能量只能平分：各 \(E_{\gamma}=mc^2=0.511\ \mathrm{MeV}\)。波长用 \(hc=1240\ \mathrm{eV\cdot nm}\)：\(\lambda=hc/E_{\gamma}=1240/5.11\times10^5=2.43\times10^{-3}\ \mathrm{nm}=2.43\ \mathrm{pm}\)。</p>
+
+<p>这一段取 \(c=1\)，能量与 \(hc\) 都以 eV 记账，式子里不再出现 \(c\)。量纲：\(\mathrm{(J\cdot s)(m/s)/J=m}\)。适用条件：总动量严格为零时两光子能量才相等；若初态有动量，两光子能量不等，但总和仍是 \(2mc^2\)（在质心系）。这是“静能全部转化为光能”最干净的样本，初态不变质量 \(M=2m\) 一分不少地变成了辐射。</p>
+
+<div class="wrong">
+  <span class="tag">把 \(E=mc^2\) 用在运动物体上</span>
+  <p>写 \(E=mc^2\) 而不带 \(\gamma\)，于是算出一个“高速粒子的能量”比实际小好几倍。正确的写法是 \(E=\gamma mc^2\)；\(E_0=mc^2\) 只在静止时成立。动能是两者之差 \((\gamma-1)mc^2\)，别把它和总能量混着用。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">说“光子的质量是 \(E/c^2\)”</span>
+  <p>光子 \(m=0\)，\(E=pc\)，它没有静止系，也就没有静质量。\(E/c^2\) 只是“能量除以 \(c^2\)”这个数，把它叫质量会引出“光子有质量所以引力会拐弯”这类错误推理。光线在引力场中弯折是时空弯曲的结果，与光子质量无关。</p>
+</div>
+
+<h2 id="s-L4-11-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>一个物体在质心系中吸收 \(1.0\ \mathrm{J}\) 的能量，它的静止质量增加多少？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>计算：</b>\(\Delta m=\Delta E/c^2=1.0/(9.00\times10^{16})=1.11\times10^{-17}\ \mathrm{kg}\)。</p>
+    <p><b>要点：</b>这个增量约 \(10^{-17}\ \mathrm{kg}\)，日常天平差了十几个数量级，测不出来；但概念上它是严格的，任何吸能过程都伴随它。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>两个光子各能量 \(E\)，相向飞行。求系统的不变质量；若同向飞行，结果如何？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>相向：</b>\(P^\mu=(2E/c,\mathbf 0)\)，故 \(M^2c^2=(2E/c)^2\)，\(M=2E/c^2\)。</p>
+    <p><b>同向：</b>\(P^\mu=(2E/c,2E/c,0,0)\)，点乘自己 \((2E/c)^2-(2E/c)^2=0\)，\(M=0\)。</p>
+    <p><b>要点：</b>“系统质量”依赖内部相对动量。同向光子没有质心系，不变质量为零；各粒子质量都是零，相向时系统质量却不是零。这正是“总质量不等于各粒子质量之和”的最干净反例。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>若某反应“质量增加”而不是减少，能量从哪里来？这与质能关系矛盾吗？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>例子：</b>吸能反应 \(\gamma+p\to p+\pi^0\)，末态静质量大于初态，质量增加。</p>
+    <p><b>能量来源：</b>入射光子的能量。总能量守恒：\(E_{\gamma}+m_pc^2=(m_p+m_\pi)c^2+T\)，差额由入射能量提供。</p>
+    <p><b>不矛盾：</b>质能关系说的是“静能与质量成正比”，不是“质量只能减少”。能量可以转成质量，只要总能量守恒。这正是“能量–质量”双向等价的含义。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-10.html"><span class="dir">上一课 · L4-10</span><span class="to">← 四维动量与相对论能量</span></a><a class="next" href="L4-12.html"><span class="dir">下一课 · L4-12</span><span class="to">相对论碰撞、衰变与阈值 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+
+  /* ---------- 图 2-10 动能：γ−1 与 ½β² ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-work svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 80, X1 = 680, Y0 = 290, Y1 = 50;
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1, y:Y0+38, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'β'}, gBase);
+    el('text', {x:X0-58, y:Y1-16, 'font-size':'10.5', fill:tk().muted, text:'T/mc²'}, gBase);
+    var i, x, y, b, t, d;
+    for(i=0;i<=7;i++){
+      y = Y0-(Y0-Y1)*i/7;
+      el('line', {x1:X0-4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0-22, y:y+3.5, 'font-size':'9.5', fill:tk().muted, text:String(i)}, gBase);
+    }
+    for(i=0;i<=3;i++){
+      b = 0.25*i;
+      x = X0+(X1-X0)*b/0.99;
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0+20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:num(b,2)}, gBase);
+    }
+    d = '';
+    for(i=0;i<=300;i++){
+      b = 0.99*i/300;
+      t = 1/Math.sqrt(1-b*b)-1;
+      x = X0+(X1-X0)*b/0.99;
+      y = Y0-(Y0-Y1)*t/7;
+      d += (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    el('path', {d:d, class:'curve'}, gBase);
+    d = '';
+    for(i=0;i<=300;i++){
+      b = 0.99*i/300;
+      x = X0+(X1-X0)*b/0.99;
+      y = Y0-(Y0-Y1)*(0.5*b*b)/7;
+      d += (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    el('path', {d:d, fill:'none', stroke:tk().warm, 'stroke-width':'1.6', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:X0+18, y:Y1+18, 'font-size':'10.5', fill:tk().accent, text:'精确 γ−1'}, gBase);
+    el('text', {x:X0+18, y:Y1+34, 'font-size':'10.5', fill:tk().warm, text:'牛顿 ½β²'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var bb = 0.6;
+      L.clear(gDyn);
+      var gg = 1/Math.sqrt(1-bb*bb);
+      var te = gg-1, tn = 0.5*bb*bb;
+      var px = X0+(X1-X0)*bb/0.99;
+      var py = Y0-(Y0-Y1)*te/7;
+      var pn = Y0-(Y0-Y1)*tn/7;
+      el('line', {x1:px, y1:py, x2:px, y2:pn, stroke:tk().muted, 'stroke-width':'1.2', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:pn, r:4.5, fill:tk().warm}, gDyn);
+      el('circle', {cx:px, cy:py, r:6, fill:tk().accent}, gDyn);
+      el('text', {x:px+9, y:py-8, 'font-size':'10.5', fill:tk().accent, text:num(te,3)+' mc²'}, gDyn);
+    }
+    draw();
+  })();
+
+  /* ---------- 图 2-11 质量亏损换成能量 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-defect svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 80, X1 = 680, Y0 = 150;
+    var sup = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+    function p10(e){
+      var s = String(e), o = '';
+      for(var k=0;k<s.length;k++) o += sup[s.charAt(k)] || s.charAt(k);
+      return '10'+o;
+    }
+    function sci(q){
+      var e = Math.floor(Math.log(q)/Math.LN10);
+      var m = q/Math.pow(10,e);
+      if(m >= 9.995){ m /= 10; e += 1; }
+      return num(m,2)+'×'+p10(e);
+    }
+    function xOf(q){ return X0+(X1-X0)*(Math.log(q)/Math.LN10-4)/12; }
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    var i;
+    for(i=4;i<=16;i+=2){
+      var x = xOf(Math.pow(10,i));
+      el('line', {x1:x, y1:Y0-4, x2:x, y2:Y0+4, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0+20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:p10(i)}, gBase);
+    }
+    el('text', {x:X1, y:Y0+56, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'Q (J)'}, gBase);
+
+    var refs = [
+      {q:4.6e7,  t:'1 kg 汽油'},
+      {q:8.0e13, t:'1 kg 铀裂变'}
+    ];
+    refs.forEach(function(r){
+      var rx = xOf(r.q);
+      el('line', {x1:rx, y1:Y0-9, x2:rx, y2:Y0+6, stroke:tk().warm, 'stroke-width':'1.6'}, gBase);
+      el('text', {x:rx, y:Y0+38, 'text-anchor':'middle', 'font-size':'10', fill:tk().warm, text:r.t}, gBase);
+    });
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var M = 1000;
+      var k = -3;
+      var delta = Math.pow(10, k);
+      var Q = (M/1000)*delta*9e16;
+      L.clear(gDyn);
+      var xq = xOf(Q);
+      el('line', {x1:xq, y1:Y0-92, x2:xq, y2:Y0+8, stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+      el('circle', {cx:xq, cy:Y0, r:6, fill:tk().accent}, gDyn);
+      el('text', {x:xq, y:Y0-100, 'text-anchor':'middle', 'font-size':'10.5', fill:tk().accent, text:'Q = '+sci(Q)+' J'}, gDyn);
+      var kt = Q/4.184e12;
+    }
+    draw();
+  })();
+
+  /* ---------- 图 2-12 牛顿动能的相对误差 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-low svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 90, X1 = 680, Y0 = 280, Y1 = 60;
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1, y:Y0+38, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'β'}, gBase);
+    el('text', {x:X0-52, y:Y1-14, 'font-size':'10.5', fill:tk().muted, text:'误差 %'}, gBase);
+    var i, x, y, b, g, e, d;
+    for(i=0;i<=4;i++){
+      y = Y0-(Y0-Y1)*i/4;
+      el('line', {x1:X0-4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0-24, y:y+3.5, 'font-size':'9.5', fill:tk().muted, text:String(i*20)}, gBase);
+    }
+    for(i=0;i<=3;i++){
+      b = 0.3*i;
+      x = X0+(X1-X0)*b/0.95;
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0+20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:num(b,1)}, gBase);
+    }
+    d = '';
+    for(i=0;i<=300;i++){
+      b = 0.95*i/300;
+      g = 1/Math.sqrt(1-b*b);
+      e = (g-1 > 1e-12) ? (1-(0.5*b*b)/(g-1))*100 : 0;
+      x = X0+(X1-X0)*b/0.95;
+      y = Y0-(Y0-Y1)*Math.min(80,e)/80;
+      d += (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    el('path', {d:d, class:'curve'}, gBase);
+    var y1p = Y0-(Y0-Y1)*1/80;
+    el('line', {x1:X0, y1:y1p, x2:X1, y2:y1p, stroke:tk().warm, 'stroke-width':'1.3', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:X0+8, y:y1p-6, 'font-size':'10', fill:tk().warm, text:'1% 误差'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var bb = 0.6;
+      L.clear(gDyn);
+      var gg = 1/Math.sqrt(1-bb*bb);
+      var te = gg-1, tn = 0.5*bb*bb;
+      var er = (te > 1e-12) ? (1-tn/te)*100 : 0;
+      var px = X0+(X1-X0)*bb/0.95;
+      var py = Y0-(Y0-Y1)*Math.min(80,er)/80;
+      el('line', {x1:px, y1:Y0, x2:px, y2:py, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:6, fill:tk().accent}, gDyn);
+      el('text', {x:px+8, y:py-8, 'font-size':'10.5', fill:tk().accent, text:num(er,1)+'%'}, gDyn);
+    }
+    draw();
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

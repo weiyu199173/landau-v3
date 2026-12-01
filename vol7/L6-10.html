@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L6-10 爱因斯坦场方程：从作用量变分到 8πG · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 7 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L6-01.html">01</a><a href="L6-02.html">02</a><a href="L6-03.html">03</a>
+    <a href="L6-04.html">04</a><a href="L6-05.html">05</a><a href="L6-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 7 卷 · 第 2 章 · L6-10</span></div>
+  <h1>爱因斯坦场方程：从作用量变分到 8πG</h1>
+  <p class="standfirst">一张纸，左边写“曲率”，右边写“物质”，中间一个等号。等号两边各自都有十个数，可它们的单位完全不同：左边是长度的负二次方，右边是能量密度。要让等号成立，必须塞进一个换算系数。这个系数不是量纲凑出来的，它被牛顿引力钉死在一个值上。这一节要做的，是把那个值一步一步算出来——包括每一处 \(c\) 的幂次，一直留到最后才令 \(c=1\)。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L6-08 里奇、L6-09 爱因斯坦张量与比安基恒等式</span>
+    <span>这一节解决：希尔伯特作用量 · 帕拉蒂尼恒等式 · κ 的 c 幂次 · Λ 项 · 弱场源</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本卷的单位记账。</b>正文与公式取 \(G=c=1\)，度规号差 \((+,-,-,-)\)；算例恢复 SI，每个数带单位。这一节是 \(\kappa\) 的主场，口径必须一次说清：场方程写 \(G_{\mu\nu}=\kappa T_{\mu\nu}\)，而 \(\kappa=\dfrac{8\pi G}{c^{4}}\)。取 \(c=1\) 时 \(\kappa=8\pi G\)；再取 \(G=c=1\) 时 \(\kappa=8\pi\)。三者是同一个数在不同单位制下的写法，不是三个不同的常数。本节的推导会把 \(c\) 的幂次一路保留，只在最后一个等号处令 \(c=1\)。</p>
+</div>
+
+<p class="lede">1915 年 11 月，爱因斯坦在普鲁士科学院连讲四个星期四。前三讲把场方程的左端定成了爱因斯坦张量，第四讲补上了右端的系数。据说那几天他给朋友写信，说“水星近日点的解释让我高兴了好几天”。让水星听话的，正是那个系数——它不能大一点，也不能小一点。差一倍，近日点进动就错一倍；差一个 \(c^{2}\)，太阳的引力就弱得托不住地球。所以这一节的重点不在“写出方程”，而在“为什么等号两边的比例只能是那个数”。</p>
+
+<p class="sym-line">先认三个符号：<button type="button" class="sym-hit" data-sym="Tmunu" data-vol="7">T<sub>μν</sub></button> 能动张量、<button type="button" class="sym-hit" data-sym="kappa" data-vol="7">κ</button> 爱因斯坦常数、<button type="button" class="sym-hit" data-sym="Lambda" data-vol="7">Λ</button> 宇宙学常数。点一下看卡片。</p>
+<h2 id="s-L6-10-01">两条路，一条验结构，一条验来源</h2>
+
+<p>搭场方程有两条路。第一条是“唯一性”路：先假定左端是度规二阶导数的线性组合、对称、自动守恒，再由 L6-09 的筛子筛出唯一形式。这条路的好处是干净——你不需要知道作用量是什么，只需要知道对称性与守恒。坏处是它不解释“曲率为什么能当拉格朗日量”。</p>
+
+<p>第二条是“作用量”路：给时空写一个拉格朗日量，对度规变分，让作用量取极值。这条路解释了来源，也顺手带来 \(\Lambda\) 与边界项。两条路必须给同一个答案，这不是巧合，而是同一件事的两种语言：变分给出的“极值条件”恰好就是“自动守恒的曲率组合”。</p>
+
+<p>先走第一条。候选只有 \(R_{\mu\nu}\) 与 \(Rg_{\mu\nu}\)，最一般地写成 \(G_{\mu\nu}=R_{\mu\nu}+\alpha Rg_{\mu\nu}\)。由 L6-09 的缩并比安基，散度是 \((\tfrac12+\alpha)\nabla_{\nu}R\)；要求自动为零，\(\alpha=-\tfrac12\)。再把可加的常数倍度规算进去，最一般的形式是</p>
+
+<div class="eq" id="eq-7-2-10-01">
+  \[ G_{\mu\nu}+\Lambda g_{\mu\nu}=\kappa T_{\mu\nu}. \]
+</div>
+
+<p>结构定完了，只剩下一个数 \(\kappa\)。唯一还能用来定它的是牛顿极限——那是我们手上唯一有精确实验的引力数据。这条路走到这里就停住了，因为“为什么左边是曲率”没回答。换第二条路。</p>
+
+<h2 id="s-L6-10-02">希尔伯特作用量：把曲率当拉格朗日量</h2>
+
+<p>取（\(c=1\)）</p>
+
+<div class="eq" id="eq-7-2-10-02">
+  \[ S=\frac{1}{16\pi G}\int R\sqrt{-g}\,\mathrm d^{4}x+S_{\rm m}. \]
+  <span class="no">7.2.11</span>
+</div>
+
+<p>三样东西要解释。\(\sqrt{-g}\,\mathrm d^{4}x\) 是弯曲时空里的不变体积元：坐标变换时 \(\mathrm d^{4}x\) 乘上雅可比行列式，\(\sqrt{-g}\) 除以同一个因子，两者抵消。\(R\) 是标量，坐标变换不变。所以整个积分与坐标无关——这是作用量能当物理量的前提。前系数 \(1/(16\pi G)\) 暂时是个待定的归一化，最后会被变分条件与牛顿极限共同钉住。\(S_{\rm m}\) 是物质的作用量，没有它，右端就没有能动张量。</p>
+
+<p>对 \(g^{\mu\nu}\) 变分，\(\delta S=\delta S_{\rm H}+\delta S_{\rm m}\)。先算 \(\delta S_{\rm H}\)：</p>
+
+<div class="eq" id="eq-7-2-10-03">
+  \[
+  \delta S_{\rm H}=\frac{1}{16\pi G}\int\left(\delta R\,\sqrt{-g}+R\,\delta\sqrt{-g}\right)\mathrm d^{4}x.
+  \]
+</div>
+
+<p><b>（a）先处理 \(\delta\sqrt{-g}\)。</b>用行列式的变分公式 \(\delta\det A=\det A\;\mathrm{tr}(A^{-1}\delta A)\)，取 \(A=-g_{\mu\nu}\)。注意 \(\det(-g_{\mu\nu})=-\det(g_{\mu\nu})=-g\)，而 \(\sqrt{-g}=(\det A)^{1/2}\)：</p>
+
+<div class="eq" id="eq-7-2-10-04">
+  \[ \delta\sqrt{-g}=\tfrac12\sqrt{-g}\,g^{\mu\nu}\delta g_{\mu\nu}
+     =-\tfrac12\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}. \]
+</div>
+
+<p>最后一步用了 \(g^{\mu\nu}\delta g_{\mu\nu}=-g_{\mu\nu}\delta g^{\mu\nu}\)。这条关系来自 \(g^{\mu\nu}g_{\nu\lambda}=\delta^{\mu}{}_{\lambda}\) 两边变分：\(\delta g^{\mu\nu}g_{\nu\lambda}+g^{\mu\nu}\delta g_{\nu\lambda}=0\)，乘 \(g^{\lambda\sigma}\) 即得。\(g_{\mu\nu}\) 与 \(g^{\mu\nu}\) 的变分符号相反，这一步漏掉负号，后面的 \(\tfrac12\) 就会变成 \(-\tfrac12\) 再错一次。</p>
+
+<p><b>（b）再处理 \(\delta R\)。</b>\(R=g^{\mu\nu}R_{\mu\nu}\)，所以</p>
+
+<div class="eq" id="eq-7-2-10-05">
+  \[ \delta R=R_{\mu\nu}\delta g^{\mu\nu}+g^{\mu\nu}\delta R_{\mu\nu}. \]
+</div>
+
+<p>第二项用帕拉蒂尼恒等式。它的内容是：\(\delta\Gamma^{\lambda}{}_{\mu\nu}\) 虽然由度规的导数构成，但两阶导数的部分对称地相消，剩下的组合是一个张量。于是 \(\delta R_{\mu\nu}\) 可以写成这个张量的协变导数：</p>
+
+<div class="eq" id="eq-7-2-10-06">
+  \[
+  \delta R_{\mu\nu}=\nabla_{\lambda}\delta\Gamma^{\lambda}{}_{\mu\nu}
+  -\nabla_{\nu}\delta\Gamma^{\lambda}{}_{\mu\lambda}.
+  \]
+</div>
+
+<p>乘 \(g^{\mu\nu}\)，两项都是全散度：</p>
+
+<div class="eq" id="eq-7-2-10-07">
+  \[
+  g^{\mu\nu}\delta R_{\mu\nu}
+  =\nabla_{\lambda}\bigl(g^{\mu\nu}\delta\Gamma^{\lambda}{}_{\mu\nu}
+  -g^{\mu\lambda}\delta\Gamma^{\nu}{}_{\mu\nu}\bigr)
+  \equiv\nabla_{\lambda}v^{\lambda}.
+  \]
+</div>
+
+<p>于是 \(\int\sqrt{-g}\,\nabla_{\lambda}v^{\lambda}\,\mathrm d^{4}x=\int\partial_{\lambda}(\sqrt{-g}\,v^{\lambda})\,\mathrm d^{4}x\)，由高斯定理变成边界上的面积分。固定边界（边界上 \(\delta g=0\)）时它为零，可以扔掉。严格地说，要让变分原理在边界上也自洽，需要补一个吉本–霍金–约克边界项；但场方程只由体项决定，补不补边界项，方程都一样。</p>
+
+<p><b>（c）合并。</b>把 (a)(b) 代回，\(\delta\sqrt{-g}\) 那一项配上 \(R\)，\(\delta R\) 里的 \(R_{\mu\nu}\delta g^{\mu\nu}\) 留着，全散度扔掉：</p>
+
+<div class="eq" id="eq-7-2-10-08">
+  \[
+  \delta S_{\rm H}=\frac{1}{16\pi G}\int\sqrt{-g}\left(R_{\mu\nu}-\tfrac12Rg_{\mu\nu}\right)\delta g^{\mu\nu}\,\mathrm d^{4}x.
+  \]
+</div>
+
+<p>看见没有：\(\delta\sqrt{-g}\) 贡献的 \(-\tfrac12Rg_{\mu\nu}\) 与 \(\delta R\) 贡献的 \(R_{\mu\nu}\) 自动凑成了爱因斯坦张量。这就是“为什么左端必须是那个组合”的作用量版答案——不是凑的，是体积元也依赖度规，它替我们补上了那一半。</p>
+
+<p><b>（d）物质一侧。</b>能动张量定义为作用量对度规的响应：</p>
+
+<div class="eq" id="eq-7-2-10-09">
+  \[
+  T_{\mu\nu}=-\frac{2}{\sqrt{-g}}\frac{\delta(\sqrt{-g}\mathcal L_{\rm m})}{\delta g^{\mu\nu}},
+  \]
+</div>
+
+<p>于是 \(\delta S_{\rm m}=-\tfrac12\int\sqrt{-g}\,T_{\mu\nu}\delta g^{\mu\nu}\,\mathrm d^{4}x\)。这个定义不是随便写的：它的 \(00\) 分量正好是能量密度，\(0i\) 是能流，\(ij\) 是应力，与流体力学里的能动张量逐项对上。</p>
+
+<p><b>（e）变分原理。</b>\(\delta S=0\) 对任意 \(\delta g^{\mu\nu}\) 成立，被积函数里的括号必须为零：</p>
+
+<div class="eq" id="eq-7-2-10-10">
+  \[
+  \frac{1}{16\pi G}\left(R_{\mu\nu}-\tfrac12Rg_{\mu\nu}\right)-\tfrac12T_{\mu\nu}=0
+  \quad\Longrightarrow\quad
+  R_{\mu\nu}-\tfrac12Rg_{\mu\nu}=8\pi GT_{\mu\nu}.
+  \]
+</div>
+
+<p>因子核对是最容易出错的地方，慢慢过一遍：把 \(-\tfrac12T_{\mu\nu}\) 移到右边得 \(+\tfrac12T_{\mu\nu}\)，两边乘 \(16\pi G\)，得到 \(G_{\mu\nu}=8\pi G\,T_{\mu\nu}\)。\(16\pi G\times\tfrac12=8\pi G\)，不是 \(16\pi G\)。这个 8 来自 \(2\times4\)：一个 2 来自能动张量的定义里那个 \(-\tfrac12\)，一个 4 来自 \(16/4\)。</p>
+
+<figure class="lab" id="fig-var">
+  <div class="lab-head"><span class="fig-no">图 2-11</span><h3>变分三项账本：少一项就得不到爱因斯坦张量</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="希尔伯特作用量变分各项的贡献与最终张量"><title>希尔伯特作用量变分各项的贡献与最终张量</title><desc>希尔伯特作用量变分各项的贡献与最终张量</desc><g><rect x="34" y="62" width="196" height="120" fill="var(--page)" stroke="var(--rule)" stroke-width="1"></rect><text x="132" y="88" font-size="11" text-anchor="middle" fill="var(--muted)">δR 的贡献</text><text x="132" y="122" font-size="13" text-anchor="middle" fill="var(--ink)">Rμν δgμν</text><text x="132" y="156" font-size="11" text-anchor="middle" fill="var(--red)">系数 +1</text><rect x="262" y="62" width="196" height="120" fill="var(--page)" stroke="var(--rule)" stroke-width="1"></rect><text x="360" y="88" font-size="11" text-anchor="middle" fill="var(--muted)">δ√−g 的贡献</text><text x="360" y="122" font-size="13" text-anchor="middle" fill="var(--ink)">−½ Rgμν δgμν</text><text x="360" y="156" font-size="11" text-anchor="middle" fill="var(--red)">系数 −½</text><rect x="490" y="62" width="196" height="120" fill="var(--page)" stroke="var(--rule)" stroke-width="1"></rect><text x="588" y="88" font-size="11" text-anchor="middle" fill="var(--muted)">边界项</text><text x="588" y="122" font-size="13" text-anchor="middle" fill="var(--ink)">∇λvλ</text><text x="588" y="156" font-size="11" text-anchor="middle" fill="var(--red)">积分后扔掉</text></g><g><rect x="34" y="62" width="196" height="120" fill="none" stroke="var(--accent)" stroke-width="2"></rect><rect x="262" y="62" width="196" height="120" fill="none" stroke="var(--accent)" stroke-width="2"></rect><rect x="490" y="62" width="196" height="120" fill="none" stroke="var(--accent)" stroke-width="2"></rect><line x1="34" y1="214" x2="686" y2="214" stroke="var(--rule)" stroke-width="1"></line><text x="34" y="250" font-size="15" fill="var(--ink)">Gμν = 8πG Tμν</text><text x="34" y="286" font-size="11.5" fill="var(--muted)">把 1/(16πG) 与 −½ 一起移项：16πG × ½ = 8πG，归一化落定。</text><text x="34" y="318" font-size="11.5" fill="var(--muted)">三项缺一不可：前两项合出 Gμν，第三项去掉才不污染变分。</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>三张卡片是 \(\delta S_{\rm H}\) 的三个来源：\(\delta R\) 给的 \(R_{\mu\nu}\delta g^{\mu\nu}\)（系数 \(+1\)）、\(\delta\sqrt{-g}\) 给的 \(-\tfrac12Rg_{\mu\nu}\delta g^{\mu\nu}\)（系数 \(-\tfrac12\)），以及被扔掉的边界项 \(\nabla_\lambda v^\lambda\)。三张卡片默认同时呈现，底部已经写出合并结果 \(G_{\mu\nu}=8\pi G T_{\mu\nu}\)：只算第一项时左端是 \(R_{\mu\nu}\)，不守恒；加上第二项才凑出 \(G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}\)。第三步把 \(1/(16\pi G)\) 与 \(-\tfrac12\) 一起移项，\(16\pi G\times\tfrac12=8\pi G\)，归一化落定；若把边界项这一张也留下，变分就被它污染，所以图上注明“积分后扔掉”。</p></figcaption>
+</figure>
+<h2 id="s-L6-10-03">宇宙学常数：作用量里多一个常数</h2>
+
+<p>曲率标量 \(R\) 不是唯一能写进作用量的标量。常数 \(1\) 也是标量，乘上 \(\sqrt{-g}\) 积分仍是不变量。于是最一般的作用量允许再加一项 \(-2\Lambda\)：</p>
+
+<div class="eq" id="eq-7-2-10-11">
+  \[ S=\frac{1}{16\pi G}\int(R-2\Lambda)\sqrt{-g}\,\mathrm d^{4}x+S_{\rm m}. \]
+</div>
+
+<p>为什么写成 \(-2\Lambda\) 而不是 \(+\Lambda\)？纯粹为了让最后那项的系数干净——系数怎么定，\(\Lambda\) 的值就跟着怎么定义，物理内容不变。</p>
+
+<p>变分这一项。用 (a) 的结果 \(\delta\sqrt{-g}=-\tfrac12\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}\)：</p>
+
+<div class="eq" id="eq-7-2-10-12">
+  \[
+  \delta(-2\Lambda\sqrt{-g})=(-2\Lambda)\left(-\tfrac12\right)\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}
+  =+\Lambda\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}.
+  \]
+</div>
+
+<p>两个负号相乘得正。并入总变分：</p>
+
+<div class="eq" id="eq-7-2-10-13">
+  \[
+  \frac{1}{16\pi G}\left(R_{\mu\nu}-\tfrac12Rg_{\mu\nu}+\Lambda g_{\mu\nu}\right)
+  -\tfrac12T_{\mu\nu}=0,
+  \]
+</div>
+
+<p>即</p>
+
+<div class="eq" id="eq-7-2-10-14">
+  \[ G_{\mu\nu}+\Lambda g_{\mu\nu}=8\pi GT_{\mu\nu}. \]
+  <span class="no">7.2.12</span>
+</div>
+
+<p>换个角度看，\(\Lambda\) 可以当作“积分常数”。场方程左边最一般的形式是 \(G_{\mu\nu}+Cg_{\mu\nu}\)，\(C\) 是常数；因为 \(\nabla^{\mu}(Cg_{\mu\nu})=C\nabla^{\mu}g_{\mu\nu}=0\)，它不破坏守恒，所以 L6-09 那把筛子筛不掉它。把 \(C\) 记作 \(\Lambda\)，它就是“求导之后消失、积分时留下”的那种常数。它不是物质，但等效于真空能：\(\rho_{\Lambda}=\Lambda/(8\pi G)\)、\(p_{\Lambda}=-\rho_{\Lambda}\)（\(c=1\)）。</p>
+
+<figure class="lab" id="fig-lambda">
+  <div class="lab-head"><span class="fig-no">图 2-12</span><h3>Λ 项：真空里也有一股“负压强”</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="宇宙学常数取不同值时的等效密度、曲率标尺与状态方程"><title>宇宙学常数取不同值时的等效密度、曲率标尺与状态方程</title><desc>宇宙学常数取不同值时的等效密度、曲率标尺与状态方程</desc><g><text x="60" y="70" font-size="12" fill="var(--muted)">真空场方程</text><text x="60" y="106" font-size="17" fill="var(--ink)">Gμν = −Λ gμν</text><text x="60" y="140" font-size="11.5" fill="var(--muted)">几何自己撑起常数曲率</text><text x="60" y="176" font-size="11.5" fill="var(--muted)">R = 4Λ，Rμν = Λ gμν</text><text x="60" y="212" font-size="11.5" fill="var(--muted)">p = −ρ：负压强</text></g><g><rect x="400" y="80" width="46.66060743964377" height="16" fill="var(--accent)" opacity="0.8"></rect><text x="400" y="74" font-size="11" fill="var(--muted)">等效密度 ρΛ</text><text x="456.66060743964374" y="93" font-size="11" fill="var(--ink)">5.89×10⁻²⁷ kg/m³</text><text x="400" y="134" font-size="11" fill="var(--muted)">状态方程 w = p/ρ</text><line x1="560" y1="136" x2="560" y2="162" stroke="var(--ink-2)" stroke-width="1"></line><rect x="476" y="142" width="84" height="16" fill="var(--red)" opacity="0.8"></rect><text x="570" y="156" font-size="11" fill="var(--ink)">−1（恒定）</text><rect x="400" y="200" width="15.096490996388544" height="16" fill="var(--warm)" opacity="0.8"></rect><text x="400" y="194" font-size="11" fill="var(--muted)">曲率标尺 1/√(4Λ)</text><text x="425.0964909963885" y="213" font-size="11" fill="var(--ink)">4.8×10²⁵ m</text><text x="400" y="252" font-size="11.5" fill="var(--ink-2)">≈ 1.6 Gpc（3.09×10¹⁶ m = 1 pc）</text><circle cx="180" cy="300" r="31.70516348017067" fill="none" stroke="var(--accent)" stroke-width="1.4"></circle><text x="180" y="352" font-size="11" text-anchor="middle" fill="var(--muted)">曲率半径示意</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>图上取 \(\Lambda=1.1\times10^{-52}\ \mathrm{m^{-2}}\)：左边是真空场方程 \(G_{\mu\nu}=-\Lambda g_{\mu\nu}\)，也就是 \(R=4\Lambda\)、\(R_{\mu\nu}=\Lambda g_{\mu\nu}\)。右边三行读数依次是等效密度 \(\rho_{\Lambda}=\Lambda c^{2}/(8\pi G)=5.89\times10^{-27}\ \mathrm{kg/m^{3}}\)、状态方程参数 \(w=p/\rho=-1\)、曲率标尺 \(1/\sqrt{4\Lambda}=4.8\times10^{25}\ \mathrm m\approx1.6\ \mathrm{Gpc}\)，正好是宇宙学尺度。把 \(\Lambda\) 取大，\(\rho_{\Lambda}\) 按 \(\Lambda\) 成正比升高，曲率标尺按 \(1/\sqrt{\Lambda}\) 缩短；把 \(\Lambda\) 取到 \(0\)，\(\rho_{\Lambda}\) 与曲率一起归零，太阳系尺度上本来就可以忽略。\(w=-1\) 是恒定值，与 \(\Lambda\) 取多少无关。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-10-04">8πG/c⁴：每一处 c 的来路</h2>
+
+<p>现在做这一节最要紧的事：把 \(\kappa\) 算出来，而且不提前令 \(c=1\)。所有的 \(c\) 都留着，看它们最后怎么组合成 \(c^{4}\)。</p>
+
+<p>弱场、静态、低速。度规的时间分量由牛顿势决定：</p>
+
+<div class="eq" id="eq-7-2-10-15">
+  \[ g_{00}\approx1+\frac{2\Phi}{c^{2}},\qquad x^{0}=ct. \]
+</div>
+
+<p>为什么分母是 \(c^{2}\) 而不是 \(c\)？因为 \(\Phi\) 的量纲是速度平方（\(\mathrm{m^{2}/s^{2}}\)），\(2\Phi/c^{2}\) 必须无量纲才能加到 1 上。这一条就能挡住“写成 \(2\Phi/c\)”的错误。</p>
+
+<p>L6-11 会把这个度规代进里奇张量，算出</p>
+
+<div class="eq" id="eq-7-2-10-16">
+  \[ G_{00}\approx\frac{2}{c^{2}}\nabla^{2}\Phi. \]
+</div>
+
+<p>那个 \(2/c^{2}\) 的来路也值得先记一笔：\(R_{00}\approx\nabla^{2}\Phi/c^{2}\)（本节按 \(R_{00}=+\nabla^{2}\Phi/c^{2}\) 的口径），而 \(G_{00}=R_{00}-\tfrac12Rg_{00}\)，静态弱场里 \(R\approx2\nabla^{2}\Phi/c^{2}\)、\(g_{00}\approx1\)，两项一减正好翻倍。等 L6-11 逐项算完，这个 2 会自己站出来。</p>
+
+<p>物质一侧，非相对论尘埃的能动张量只有 \(00\) 分量显著：</p>
+
+<div class="eq" id="eq-7-2-10-17">
+  \[ T_{00}\approx\rho c^{2}. \]
+</div>
+
+<p>\(c^{2}\) 在这里不是装饰：能量密度 = 质量密度乘 \(c^{2}\)，这是狭义相对论最基本的一条。少了它，右边就只是质量密度，量纲对不上。</p>
+
+<p>把两式代入 \(G_{00}=\kappa T_{00}\)：</p>
+
+<div class="eq" id="eq-7-2-10-18">
+  \[ \frac{2}{c^{2}}\nabla^{2}\Phi=\kappa\rho c^{2}
+     \quad\Longrightarrow\quad
+     \nabla^{2}\Phi=\frac{\kappa c^{4}}{2}\rho. \]
+</div>
+
+<p>移项时 \(c^{2}\) 从左边分母搬到右边分子，再乘上右边的 \(c^{2}\)，一共是 \(c^{4}\)。这一步是整条链上 \(c\) 幂次的关键，慢一点：左边乘 \(c^{2}/2\)，得 \(\nabla^{2}\Phi=(\kappa\rho c^{2})\cdot c^{2}/2=\kappa c^{4}\rho/2\)。四处 \(c\) 全部来自两个地方——度规里的 \(1/c^{2}\) 与能动张量里的 \(c^{2}\)，各平方一次。</p>
+
+<p>牛顿的泊松方程是</p>
+
+<div class="eq" id="eq-7-2-10-19">
+  \[ \nabla^{2}\Phi=4\pi G\rho. \]
+</div>
+
+<p>两边一比，\(\kappa c^{4}/2\) 必须等于 \(4\pi G\)：</p>
+
+<div class="eq" id="eq-7-2-10-20">
+  \[ \frac{\kappa c^{4}}{2}=4\pi G
+     \quad\Longrightarrow\quad
+     \kappa=\frac{8\pi G}{c^{4}}. \]
+</div>
+
+<p>于是完整的场方程是</p>
+
+<div class="eq" id="eq-7-2-10-21">
+  \[ G_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{8\pi G}{c^{4}}T_{\mu\nu}. \]
+</div>
+
+<p>三个因子各有来路，不是凑出来的。\(8\pi\) 来自 \(4\pi\times2\)：\(4\pi\) 是高斯定理里球面立体角的老朋友（\(\nabla^{2}(1/r)=-4\pi\delta^{3}(\mathbf r)\)），\(2\) 是 \(G_{00}\) 里那个 \(2/c^{2}\)。\(G\) 是牛顿常数，从泊松方程里带进来的。\(c^{4}\) 是度规的 \(1/c^{2}\) 与能动张量的 \(c^{2}\) 相乘后再平方的结果。任何一个因子错位，牛顿极限就对不上。</p>
+
+<p>现在才允许取单位。令 \(c=1\)：\(\kappa=8\pi G\)。再令 \(G=1\)：\(\kappa=8\pi\)。注意 \(8\pi\) 不是“把 \(c^{4}\) 从分母上删掉”得来的——\(c\) 的幂次在推导里就已经配平，取 \(c=1\) 只是把那个配平的结果写成最简形式。这两件事在数值上一样，在理解上差得很远。</p>
+
+<figure class="lab" id="fig-units">
+  <div class="lab-head"><span class="fig-no">图 2-13</span><h3>同一个 κ，三种写法：单位制切换</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 300" role="img" aria-label="三种单位制下卡帕的表达式与数值，以及弱场源的量级"><title>三种单位制下卡帕的表达式与数值，以及弱场源的量级</title><desc>三种单位制下卡帕的表达式与数值，以及弱场源的量级</desc><g></g><g><rect x="34" y="56" width="204" height="126" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect><text x="136" y="82" font-size="11.5" text-anchor="middle" fill="var(--accent)">SI</text><text x="136" y="114" font-size="13" text-anchor="middle" fill="var(--ink)">κ = 8πG/c⁴</text><text x="136" y="146" font-size="11" text-anchor="middle" fill="var(--ink-2)">2.08×10⁻⁴³ s²kg⁻¹m⁻¹</text><rect x="262" y="56" width="204" height="126" fill="var(--page)" stroke="var(--rule)" stroke-width="1"></rect><text x="364" y="82" font-size="11.5" text-anchor="middle" fill="var(--muted)">c = 1</text><text x="364" y="114" font-size="13" text-anchor="middle" fill="var(--ink)">κ = 8πG</text><text x="364" y="146" font-size="11" text-anchor="middle" fill="var(--ink-2)">1.68×10⁻⁹ m·kg⁻¹</text><rect x="490" y="56" width="204" height="126" fill="var(--page)" stroke="var(--rule)" stroke-width="1"></rect><text x="592" y="82" font-size="11.5" text-anchor="middle" fill="var(--muted)">G = c = 1</text><text x="592" y="114" font-size="13" text-anchor="middle" fill="var(--ink)">κ = 8π</text><text x="592" y="146" font-size="11" text-anchor="middle" fill="var(--ink-2)">25.13（无量纲）</text><text x="34" y="214" font-size="11.5" fill="var(--muted)">当前面板的 κ 数值：</text><text x="196" y="214" font-size="14" fill="var(--accent)">2.08×10⁻⁴³</text><text x="34" y="246" font-size="11" fill="var(--muted)">三种写法的物理内容相同，只是记账单位不同。</text><text x="34" y="274" font-size="11" fill="var(--muted)">c 的幂次已在推导中配平，令 c=1 只是写法变简。</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>三块面板从左到右是 SI、\(c=1\)、\(G=c=1\)，同一句话换三种记账；图上默认停在 SI（左侧青底），底部“当前面板的 κ 数值”读 \(2.08\times10^{-43}\)。SI：\(\kappa=8\pi G/c^{4}=2.08\times10^{-43}\ \mathrm{s^{2}\,kg^{-1}\,m^{-1}}\)；\(c=1\)：\(\kappa=8\pi G=1.68\times10^{-9}\ \mathrm{m\,kg^{-1}}\)；\(G=c=1\)：\(\kappa=8\pi=25.13\)。把密度取到 \(1\ \mathrm{kg/m^{3}}\)，SI 里只给出 \(G_{00}=\kappa\rho c^{2}=1.9\times10^{-26}\ \mathrm{m^{-2}}\)，这就是引力为什么这么弱；若把 \(c\) 取到 \(1\)、再令 \(G=1\)，\(\kappa\) 的写法变简单，密度的数值也换一套记账单位，物理内容不变。\(c\) 的幂次已在推导中配平，令 \(c=1\) 只是写法变简。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-10-05">弱场源：这个数有多小</h2>
+
+<p>把 \(\kappa=2.08\times10^{-43}\ \mathrm{s^{2}\,kg^{-1}\,m^{-1}}\) 记住，后面还会反复用。它的意思是：每 \(1\ \mathrm{kg/m^{3}}\) 的质量密度，只贡献约 \(10^{-26}\ \mathrm{m^{-2}}\) 的曲率。这个数字小得离谱，正好解释了为什么引力是四种相互作用里最弱的——要让它显形，得把极大的一堆质量堆在一起。</p>
+
+<p>反过来说，这也解释了为什么广义相对论的检验都那么难做。地球的密度约 \(5.5\times10^{3}\ \mathrm{kg/m^{3}}\)，给出的 \(G_{00}\) 也只有 \(10^{-22}\ \mathrm{m^{-2}}\) 量级；而地球表面的曲率标尺 \(\sqrt{1/G_{00}}\sim10^{11}\ \mathrm m\)，比地球半径大四个数量级。要在实验室里测出时空弯曲，得先把其他干扰压到 \(10^{-20}\) 以下——这就是为什么引力波探测要造四公里长的干涉臂，还要把镜子悬成单摆。</p>
+
+<figure class="lab" id="fig-source">
+  <div class="lab-head"><span class="fig-no">图 2-14</span><h3>弱场源：密度翻倍，曲率翻倍</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="弱场下 G00 与物质密度的线性关系及对应的牛顿势曲率"><title>弱场下 G00 与物质密度的线性关系及对应的牛顿势曲率</title><desc>弱场下 G00 与物质密度的线性关系及对应的牛顿势曲率</desc><g><line x1="90" y1="300" x2="680" y2="300" stroke="var(--ink-2)" stroke-width="1.2"></line><line x1="90" y1="100" x2="90" y2="300" stroke="var(--ink-2)" stroke-width="1.2"></line><text x="680" y="334" font-size="11" text-anchor="end" fill="var(--muted)">ρ / 10³ kg·m⁻³</text><text x="82" y="94" font-size="11" text-anchor="end" fill="var(--muted)">log₁₀ G00</text><line x1="85" y1="268.3333333333333" x2="90" y2="268.3333333333333" stroke="var(--ink-2)" stroke-width="1"></line><text x="81" y="272.3333333333333" font-size="11" text-anchor="end" fill="var(--muted)">-26</text><line x1="90" y1="268.3333333333333" x2="680" y2="268.3333333333333" stroke="var(--rule-soft)" stroke-width="1" stroke-dasharray="4 5"></line><line x1="85" y1="205" x2="90" y2="205" stroke="var(--ink-2)" stroke-width="1"></line><text x="81" y="209" font-size="11" text-anchor="end" fill="var(--muted)">-24</text><line x1="90" y1="205" x2="680" y2="205" stroke="var(--rule-soft)" stroke-width="1" stroke-dasharray="4 5"></line><line x1="85" y1="141.66666666666666" x2="90" y2="141.66666666666666" stroke="var(--ink-2)" stroke-width="1"></line><text x="81" y="145.66666666666666" font-size="11" text-anchor="end" fill="var(--muted)">-22</text><line x1="90" y1="141.66666666666666" x2="680" y2="141.66666666666666" stroke="var(--rule-soft)" stroke-width="1" stroke-dasharray="4 5"></line><text x="90" y="316" font-size="11" text-anchor="middle" fill="var(--muted)">0</text><text x="237.5" y="316" font-size="11" text-anchor="middle" fill="var(--muted)">5</text><text x="385" y="316" font-size="11" text-anchor="middle" fill="var(--muted)">10</text><text x="532.5" y="316" font-size="11" text-anchor="middle" fill="var(--muted)">15</text><text x="680" y="316" font-size="11" text-anchor="middle" fill="var(--muted)">20</text></g><g><line x1="90" y1="181.28717680795438" x2="680" y2="123.53006667805107" stroke="var(--accent)" stroke-width="2.2"></line><circle cx="252.25" cy="141.28453137342598" r="6" fill="var(--warm)"></circle><text x="262.25" y="133.28453137342598" font-size="11" fill="var(--warm)">G00 = 1.03×10⁻²²</text><line x1="252.25" y1="123.28453137342598" x2="252.25" y2="300" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="4 4"></line><text x="256.25" y="276" font-size="11" fill="var(--red)">地球 5.5×10³</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>横轴是密度 \(\rho/10^{3}\ \mathrm{kg\cdot m^{-3}}\)，纵轴是 \(G_{00}\)（取对数刻度，每格十倍）。青色直线是 \(G_{00}=\kappa\rho c^{2}\)，赭金点默认取地球密度 \(\rho=5.5\times10^{3}\ \mathrm{kg/m^{3}}\)，读数 \(G_{00}=1.03\times10^{-22}\)，朱红短线标出同一位置；关系是严格线性的，源翻倍，曲率翻倍——这正是场方程“右边线性”的直接后果。把 \(\rho\) 取到 \(20\times10^{3}\ \mathrm{kg/m^{3}}\)（横轴右端），\(G_{00}\approx3.7\times10^{-22}\)；若 \(\rho\to0\)，\(G_{00}\to0\)，直线落到纵轴下界之外。读数同时给出 \(\nabla^{2}\Phi=4\pi G\rho\)，两条路必须给出同一个数。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-10-06">取迹、真空与德西特</h2>
+
+<p>场方程写完了，还有几件必须顺手做的事。第一件是取迹。\(G^{\mu}{}_{\mu}=R-2R=-R\)，所以带 \(\Lambda\) 的场方程取迹得</p>
+
+<div class="eq" id="eq-7-2-10-22">
+  \[ -R+4\Lambda=8\pi G\,T,\qquad T=g^{\mu\nu}T_{\mu\nu}. \]
+</div>
+
+<p>\(4\Lambda\) 里的 4 是时空维数：\(g^{\mu\nu}g_{\mu\nu}=4\)。这个数在别的维数里会变，四维引力的一切系数都带着它。</p>
+
+<p>真空且 \(\Lambda=0\)：\(T=0\) 给 \(R=0\)，代回 \(G_{\mu\nu}=0\) 得 \(R_{\mu\nu}=0\)。黎曼仍可非零，外尔部分负责引力波。</p>
+
+<p>真空但 \(\Lambda\ne0\)：\(T=0\) 给 \(-R+4\Lambda=0\)，即 \(R=4\Lambda\)。代回 \(R_{\mu\nu}-\tfrac12(4\Lambda)g_{\mu\nu}+\Lambda g_{\mu\nu}=0\)，得 \(R_{\mu\nu}=\Lambda g_{\mu\nu}\)。这个解叫德西特时空（\(\Lambda\gt0\)）或反德西特时空（\(\Lambda\lt0\)）。它不是平的，但每一点的曲率都一样——最大对称，就像球面在二维里那样。宇宙学常数主导的时期，背景就是德西特。</p>
+
+<p>第三件是守恒的自洽性。对 (7.2.12) 取协变散度：左边 \(G_{\mu\nu}\) 的散度由比安基为零，\(\Lambda g_{\mu\nu}\) 的散度由度规相容为零；右边 \(\kappa\nabla^{\mu}T_{\mu\nu}\)。两边都为零，一切自洽。\(\kappa\) 是常数，不参与求导，所以它不会破坏守恒——这也是为什么右端的系数只能是一个常数。</p>
+
+<div class="wrong">
+  <span class="tag">把 \(\kappa\) 的分母记成 \(c^{2}\)</span>
+  <p>把 \(c\) 的幂次少记两级，或者干脆把 \(8\pi\) 与 \(c^{4}\) 一起丢掉。检验方法很简单：把候选的 \(\kappa\) 代进牛顿极限，看能不能还原 \(\nabla^{2}\Phi=4\pi G\rho\)。只有 \(8\pi G/c^{4}\) 能，别的都不能。量纲也能查：\(\kappa T_{00}\) 必须是 \(\mathrm{m^{-2}}\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">变分时只变 \(\delta R\)，忘了 \(\delta\sqrt{-g}\)</span>
+  <p>这样会得到 \(R_{\mu\nu}=8\pi GT_{\mu\nu}\)，左端不守恒。\(\sqrt{-g}\) 也依赖度规，它的变分给出 \(-\tfrac12Rg_{\mu\nu}\)，正是爱因斯坦张量缺的那一半。记住一条：变分希尔伯特作用量时，\(\delta R\) 与 \(\delta\sqrt{-g}\) 是两笔账，都要记。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 \(\Lambda\) 同时放进左边和 \(T_{\mu\nu}\)</span>
+  <p>“真空能也算物质，所以右边要加一项，左边也要留 \(\Lambda g_{\mu\nu}\)。”这就重复计数了。\(\Lambda\) 只能出现在一处：要么在左边当几何常数，要么在右边当等效真空能 \(T^{\Lambda}_{\mu\nu}=\Lambda g_{\mu\nu}/(8\pi G)\)，两者通过移项等价。同时写，等于把真空能算了两遍。</p>
+</div>
+
+<h2 id="s-L6-10-07">数值算例</h2>
+
+<p><b>算例 10.1 · 把 \(\kappa=8\pi G/c^{4}\) 换成 SI 数字。</b>用 \(G=6.674\times10^{-11}\ \mathrm{m^{3}\,kg^{-1}\,s^{-2}}\)、\(c=2.998\times10^{8}\ \mathrm{m\,s^{-1}}\)。</p>
+
+<p><b>分母：</b>\(c^{4}=(2.998\times10^{8})^{4}=8.08\times10^{33}\ \mathrm{m^{4}\,s^{-4}}\)。</p>
+
+<p><b>分子：</b>\(8\pi G=8\pi(6.674\times10^{-11})=1.677\times10^{-9}\ \mathrm{m^{3}\,kg^{-1}\,s^{-2}}\)。</p>
+
+<p><b>相除：</b>\(\kappa=1.677\times10^{-9}/8.08\times10^{33}=2.08\times10^{-43}\ \mathrm{s^{2}\,kg^{-1}\,m^{-1}}\)。</p>
+
+<p><b>量纲：</b>\(T_{00}=\rho c^{2}\) 是 \(\mathrm{kg\,m^{-1}\,s^{-2}}\)，乘 \(\kappa\) 得 \(\mathrm{m^{-2}}\)，正是 \(G_{00}\) 的量纲 \(\checkmark\)。<b>核对：</b>若 \(\rho=1\ \mathrm{kg\,m^{-3}}\)，则 \(\kappa\rho c^{2}=2.08\times10^{-43}\times9\times10^{16}=1.87\times10^{-26}\ \mathrm{m^{-2}}\)；对应的 \(\nabla^{2}\Phi=4\pi G\rho=8.4\times10^{-10}\ \mathrm{s^{-2}}\)，而 \(2\nabla^{2}\Phi/c^{2}=2\times8.4\times10^{-10}/9\times10^{16}=1.87\times10^{-26}\ \mathrm{m^{-2}}\)，两条路给出同一个数 \(\checkmark\)。<b>要点：</b>\(\kappa\) 极小，要显著弯曲时空，需要极大的能量密度。</p>
+
+<p><b>算例 10.2 · 带 \(\Lambda\) 的真空：迹与曲率标尺。</b>取 \(\Lambda=1.1\times10^{-52}\ \mathrm{m^{-2}}\)（算例 9.2 的观测值），真空 \(T_{\mu\nu}=0\)。求 \(R\)、\(R_{\mu\nu}\) 与曲率标尺 \(1/\sqrt{R}\)。</p>
+
+<p><b>取迹：</b>\(-R+4\Lambda=0\)，得 \(R=4\Lambda=4.4\times10^{-52}\ \mathrm{m^{-2}}\)。</p>
+
+<p><b>里奇：</b>由 \(G_{\mu\nu}+\Lambda g_{\mu\nu}=0\) 与 \(R=4\Lambda\) 得 \(R_{\mu\nu}=\Lambda g_{\mu\nu}=1.1\times10^{-52}g_{\mu\nu}\)。</p>
+
+<p><b>曲率标尺：</b>\(1/\sqrt{R}=1/\sqrt{4.4\times10^{-52}}=4.8\times10^{25}\ \mathrm m\)，约 \(1.6\ \mathrm{Gpc}\)（\(1\ \mathrm{pc}=3.09\times10^{16}\ \mathrm m\)）。</p>
+
+<p><b>量纲：</b>\(\Lambda\) 是 \(\mathrm{m^{-2}}\)，\(R\) 同量纲，\(1/\sqrt R\) 是 \(\mathrm m\) \(\checkmark\)。<b>核对：</b>\(R_{\mu\nu}=\Lambda g_{\mu\nu}\) 缩并得 \(R=4\Lambda\) \(\checkmark\)；\(G_{\mu\nu}=\Lambda g_{\mu\nu}-2\Lambda g_{\mu\nu}=-\Lambda g_{\mu\nu}\)，故 \(G_{\mu\nu}+\Lambda g_{\mu\nu}=0\) \(\checkmark\)。<b>要点：</b>\(\Lambda\) 虽极小，在 \(10^{26}\ \mathrm m\) 的宇宙尺度上会主导膨胀；太阳系的曲率标尺只有 \(10^{11}\ \mathrm m\) 量级，所以 \(\Lambda\) 在局部可以忽略。</p>
+
+<h2 id="s-L6-10-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(S_{\rm H}=\int R\sqrt{-g}/(16\pi G)\) 出发，写出 \(\delta S_{\rm H}\) 的三项来源，并说明哪一项是边界项、为什么可以扔掉。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>三项：</b>第一，\(\delta R\sqrt{-g}\) 中的 \(R_{\mu\nu}\delta g^{\mu\nu}\sqrt{-g}\)；第二，同一项中的 \(g^{\mu\nu}\delta R_{\mu\nu}\sqrt{-g}\)，用帕拉蒂尼变成 \(\nabla_{\lambda}v^{\lambda}\sqrt{-g}\)；第三，\(R\,\delta\sqrt{-g}=-\tfrac12Rg_{\mu\nu}\delta g^{\mu\nu}\sqrt{-g}\)。</p>
+    <p><b>边界项：</b>第二项。\(\int\sqrt{-g}\nabla_{\lambda}v^{\lambda}\,\mathrm d^{4}x=\int\partial_{\lambda}(\sqrt{-g}v^{\lambda})\,\mathrm d^{4}x\)，由高斯定理化成边界上的面积分。固定边界时 \(\delta g=0\)，\(v^{\lambda}\) 在边界为零，故为零。</p>
+    <p><b>留下的：</b>第一项与第三项合并给出 \(\left(R_{\mu\nu}-\tfrac12Rg_{\mu\nu}\right)\delta g^{\mu\nu}\)。严格做法还要补吉本–霍金–约克项让边界上的变分也干净，但场方程不受影响。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>验证 \(\delta\sqrt{-g}=-\tfrac12\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}\)。提示：从 \(\delta\det A=\det A\,\mathrm{tr}(A^{-1}\delta A)\) 出发，取 \(A=-g_{\mu\nu}\)，并用 \(g^{\mu\nu}\delta g_{\mu\nu}=-g_{\mu\nu}\delta g^{\mu\nu}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>记 \(\Omega=-g=(-\det g)\gt0\)：</b>则 \(\sqrt{-g}=\sqrt{\Omega}\)。由 \(\delta\det g=\det g\,g^{\mu\nu}\delta g_{\mu\nu}\) 与 \(\det g=-\Omega\)，得 \(\delta\Omega=-\delta\det g=+\Omega\,g^{\mu\nu}\delta g_{\mu\nu}\)。</p>
+    <p><b>求变分：</b>\(\delta\sqrt{-g}=\dfrac{1}{2\sqrt{\Omega}}\delta\Omega=\tfrac12\sqrt{-g}\,g^{\mu\nu}\delta g_{\mu\nu}\)。</p>
+    <p><b>换成下指标：</b>由 \(g^{\mu\nu}\delta g_{\mu\nu}=-g_{\mu\nu}\delta g^{\mu\nu}\)，得 \(\delta\sqrt{-g}=-\tfrac12\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}\)。</p>
+    <p><b>关键：</b>\(g_{\mu\nu}\) 与 \(g^{\mu\nu}\) 的变分符号相反，因为 \(g^{\mu\nu}g_{\nu\lambda}=\delta^{\mu}{}_{\lambda}\) 固定。这一步的负号会一路传到 \(\Lambda\) 项的符号，不能漏。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>若把 \(\kappa\) 改成 \(4\pi G/c^{4}\)，牛顿极限会给出什么泊松方程？这说明 \(8\pi G\) 的归一化有多“硬”。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>代入：</b>\(G_{00}=\kappa T_{00}=(4\pi G/c^{4})\rho c^{2}=4\pi G\rho/c^{2}\)。</p>
+    <p><b>与弱场式比较：</b>\(G_{00}\approx2\nabla^{2}\Phi/c^{2}\)，故 \(2\nabla^{2}\Phi/c^{2}=4\pi G\rho/c^{2}\)，即 \(\nabla^{2}\Phi=2\pi G\rho\)。</p>
+    <p><b>后果：</b>只有正确值的一半。等价地，引力常数变成了 \(G/2\)：水星近日点进动、光线偏折、引力红移全部差一倍，1919 年的日食观测立刻就能排除。</p>
+    <p><b>结论：</b>\(\kappa\) 不是可调参数。牛顿极限把它钉死在 \(8\pi G/c^{4}\)，这也是广义相对论唯一“免费”的归一化。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L6-09.html"><span class="dir">上一课 · L6-09</span><span class="to">← 爱因斯坦张量与比安基恒等式：哪个二阶张量自动守恒</span></a><a class="next" href="L6-11.html"><span class="dir">下一课 · L6-11</span><span class="to">牛顿极限：从 G00 回到 &#8711;&#178;&#934;=4&#960;G&#961; →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 7 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

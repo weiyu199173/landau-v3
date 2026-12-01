@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-14 电磁场的相对性：场变换 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 3 章 · L4-14</span></div>
+  <h1>电磁场的相对性：场变换</h1>
+  <p class="standfirst">一根通电流的导线，在实验室里不带电：正离子与电子数密度相等，净电荷为零，导线周围只有磁场。一个与电子同速漂移的电荷，在实验室系里受的是磁场力。可换到电荷自己的静止系，它明明不动，磁场力必须为零——它凭什么还被导线吸引？</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L4-05 洛伦兹变换、L4-13 四维力</span>
+    <span>这一节解决：导线佯谬 · 六条变换公式 · 运动电荷的场 · 两个不变量</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节保留显式 \(c\)，并按 SI 记账。</b>电场 \(\mathbf E\) 用 \(\mathrm{V/m}\)，磁场 \(\mathbf B\) 用 \(\mathrm{T}\)，电荷密度用 \(\mathrm{C/m^3}\)，并显式带出 \(\varepsilon_0\)、\(\mu_0\)，且用 \(\mu_0\varepsilon_0=1/c^2\)。本节一行公式里不会出现“\(c=1\)”的写法；第 3 章后面讲张量与作用量的课节改用 \(c=1\)，那是另一套账，不要与本节的式子互相代入。算例里的数字一律带单位，恢复单位之处单独写明。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="F" data-vol="5">F<sup>μν</sup></button> 场强张量、<button type="button" class="sym-hit" data-sym="beta" data-vol="5">β</button> 贝塔（v/c）、<button type="button" class="sym-hit" data-sym="gamma" data-vol="5">γ</button> 伽马因子。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">先把矛盾摆清楚。实验室系 \(S\)：导线沿 \(x\) 轴，正离子静止，线电荷密度 \(\lambda_+\)；电子以速度 \(u\) 沿 \(-x\) 漂移，线电荷密度 \(\lambda_-=-\lambda_+\)，两者相加为零。电子在动，所以有电流 \(I=\lambda_-u\)（带符号），导线外距离 \(r\) 处有磁场 \(B=\mu_0I/(2\pi r)\)，电场为零。一个电荷 \(q\) 也以 \(u\) 沿 \(-x\) 运动，它感受到 \(F=quB\)，方向指向导线。</p>
+
+<p>换到随电荷一起走的系 \(S'\)。在这个系里电荷静止，\(\mathbf v'=0\)，磁力 \(q\mathbf v'\times\mathbf B'\) 严格为零。可它仍然被导线吸过去。要么相对性原理在这里失效，要么 \(S'\) 里有一个我们没算的电场。答案只能是后者，而电场的来源只能是电荷密度：在 \(S'\) 里，正离子与电子的密度不再相消。</p>
+
+<h2 id="s-L4-14-01">导线佯谬：净电荷是从长度收缩里长出来的</h2>
+
+<p>在 \(S'\) 里，正离子以 \(+u\) 运动。运动的尺子变短，同样的电荷挤进更短的长度，线密度变大：\(\lambda'_+=\gamma\lambda_+\)。电子在 \(S'\) 里静止，它在 \(S'\) 中的密度就是它的固有密度；而它在 \(S\) 中以 \(u\) 运动，\(S\) 中量到的 \(\lambda_-=-\lambda_+\) 已经是“被拉长”的密度，所以固有密度要除以 \(\gamma\)：\(\lambda'_-=\lambda_-/\gamma=-\lambda_+/\gamma\)。</p>
+
+<p>两者相加：</p>
+
+<div class="eq" id="eq-5-3-14-01">
+  \[ \lambda'_{\text{净}}=\gamma\lambda_+-\frac{\lambda_+}{\gamma}=\lambda_+\left(\gamma-\frac1\gamma\right)=\lambda_+\frac{\gamma^2-1}{\gamma}=\lambda_+\gamma\beta^2. \]
+</div>
+
+<p>不为零。正负电荷的“收缩历史”不同：正离子在 \(S\) 中原本静止，换到 \(S'\) 才动起来，密度被放大；电子在 \(S\) 中已经在动，换到 \(S'\) 反而静止，密度回落。两条路不对称，差值就是 \(\gamma\beta^2\lambda_+\)。导线在 \(S'\) 中带正电，产生径向电场 \(E'_r=\lambda'_{\text{净}}/(2\pi\varepsilon_0r)\)，把负电荷吸过去。</p>
+
+<p>数值上要对得上。\(S\) 中的磁力 \(F=quB=q\lambda_+u^2\mu_0/(2\pi r)=q\lambda_+\beta^2/(2\pi\varepsilon_0r)\)，这里用了 \(u=\beta c\) 与 \(\mu_0\varepsilon_0=1/c^2\)。\(S'\) 中的电力 \(F'=q\lambda_+\gamma\beta^2/(2\pi\varepsilon_0r)=\gamma F\)。而横向力在两系之间的变换正是 \(F'_\perp=\gamma F_\perp\)（L4-13）。同一个物理量，两系用完全不同的场算出来，数值严丝合缝。这不是巧合，是场必须按某个固定规则混合的第一个证据。</p>
+
+<figure class="lab" id="fig-wire">
+  <div class="lab-head"><span class="fig-no">图 3-01</span><h3>同一条导线，换到电荷静止系就带上了净电荷</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="导线中正负电荷线密度随漂移速度变化，以及在电荷静止系中的净电荷密度"></svg></div>
+  <figcaption class="lab-foot"><p>上半是实验室系的一段导线：青色短划是静止的正离子，朱红点是向左漂移的电子，两者数目相同，合计为零。下半是电荷静止系里的同一段导线，正离子在跑、间距被压短（青色更密），电子停下、间距还原（朱红更疏）。拖滑块加大 β：青色与朱红的疏密差 \(\gamma\beta^2\lambda_+\) 迅速变大，读数给出净线密度与它产生的径向电场。β 很小时两条刻度几乎重合，这就是日常电流看不出这个效应的原因。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-14-02">六条公式：平行不动，垂直混合</h2>
+
+<p>从“力怎么变换”可以反推出场怎么变换。取一个在 \(S'\) 中瞬时静止的电荷 \(q\)，它只受电力 \(\mathbf F'=q\mathbf E'\)。换到 \(S\)，力按 \(F_\parallel=F'_\parallel\)、\(F_\perp=F'_\perp/\gamma\) 变（力是三维量，换系规则与速度不同，这一点 L4-13 已经算过）。把 \(S\) 中的 \(\mathbf E,\mathbf B\) 代进去，解出 \(\mathbf E'\)，得到</p>
+
+<div class="eq" id="eq-5-3-14-02">
+  \[ \begin{aligned} E'_x&=E_x, & E'_y&=\gamma(E_y-vB_z), & E'_z&=\gamma(E_z+vB_y),\\ B'_x&=B_x, & B'_y&=\gamma\left(B_y+\frac{vE_z}{c^2}\right), & B'_z&=\gamma\left(B_z-\frac{vE_y}{c^2}\right). \end{aligned} \]
+  <span class="no">5.3.1</span>
+</div>
+
+<p>逆变换把 \(v\) 换成 \(-v\)，没有别的花样。记忆的骨架是三句话：沿运动方向的分量原封不动；垂直分量乘 \(\gamma\)；电场里混进 \(vB\)，磁场里混进 \(vE/c^2\)。符号由“\(S'\) 沿 \(+x\) 运动”这一条定死，写反一次，运动电荷的磁场方向就整体反了，后面所有算例都跟着错。</p>
+
+<p>注意 \(E\) 与 \(B\) 混合时系数的量纲。\(vB\) 是 \(\mathrm{(m/s)(T)=V/m}\)，与 \(E\) 同；\(vE/c^2\) 是 \(\mathrm{(m/s)(V/m)/(m^2/s^2)=T}\)，与 \(B\) 同。那两个 \(c^2\) 不是装饰，是量纲的必需品。</p>
+
+<h2 id="s-L4-14-03">用一张反对称表一次算完</h2>
+
+<p>六条公式不必逐条背。把 \(E\) 与 \(B\) 装进一个反对称的 \(4\times4\) 表：</p>
+
+<div class="eq wide" id="eq-5-3-14-03">
+  \[ F^{\mu\nu}=\begin{pmatrix}0&-E_x/c&-E_y/c&-E_z/c\\ E_x/c&0&-B_z&B_y\\ E_y/c&B_z&0&-B_x\\ E_z/c&-B_y&B_x&0\end{pmatrix}. \]
+</div>
+
+<p>做一次 boost，就是左右各乘一个洛伦兹矩阵：\(F'=\Lambda F\Lambda^{\!\top}\)。逐元素乘出来，正好是上面六条。举两个例子。\((0,1)\) 元素：\(F'^{01}=\gamma(F^{01}-\beta F^{11})+\cdots\)，而 \(F^{11}=0\)，所以 \(F'^{01}=\gamma F^{01}\)，即 \(E'_x=E_x\)。\((0,2)\) 元素：\(F'^{02}=\gamma(F^{02}-\beta F^{12})=\gamma(-E_y/c+\beta B_z)\)，乘回 \(-c\) 得 \(E'_y=\gamma(E_y-vB_z)\)。符号全部由矩阵元素带出来，不靠记忆猜。</p>
+
+<p>这张表还解释了一件事：为什么偏偏是这六个分量配对。表中第 0 行是电场，第 1–3 行的空间部分是磁场；boost 把第 0 行与第 1 行搅在一起，于是 \(E_y\) 与 \(B_z\)、\(E_z\) 与 \(B_y\) 成对出现，而 \(E_x\) 与 \(B_x\) 分别待在“不被搅动”的位置上。L4-17 会把这张表的变换性质完整讲一遍。</p>
+
+<figure class="lab" id="fig-fmatrix">
+  <div class="lab-head"><span class="fig-no">图 3-02</span><h3>拖一次 boost，看六个分量怎样互相渗进去</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="场强张量矩阵在洛伦兹变换下的分量条形图"></svg></div>
+  <figcaption class="lab-foot"><p>三组条形分别是 \(E_x\)、\(E_y\)、\(cB_z\)；每组左边青色是 \(S\) 系的值，右边朱红是 \(S'\) 系的值，都以 \(E_0\) 为单位（初始场取 \(\mathbf E=E_0(\cos\theta\,\hat x+\sin\theta\,\hat y)\)，\(\mathbf B=0\)）。拖 β：\(E_x\) 纹丝不动，\(E_y\) 被 \(\gamma\) 抬高，同时从零长出一条 \(cB_z=-\gamma\beta E_y\)。把角度拖到 0°：只剩 \(E_x\)，什么也不混——这正是“平行分量不变”的极端。读数同时给出 \(E^2-c^2B^2\)，它随两个滑块都不动。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-14-04">运动电荷的场：库仑场被压扁，还长出一圈磁场</h2>
+
+<p>把变换公式用到最简单的情形：一个电荷在 \(S'\) 中静止，只有库仑场</p>
+
+<div class="eq" id="eq-5-3-14-04">
+  \[ \mathbf E'=\frac{q}{4\pi\varepsilon_0}\frac{\mathbf r'}{r'^3},\qquad \mathbf B'=0. \]
+</div>
+
+<p>换到实验室系 \(S\)，电荷以 \(v\) 沿 \(x\) 运动。沿运动方向的电场 \(E_x\) 不变；垂直方向被乘上 \(\gamma\)，同时磁场的垂直分量变成 \(B_z=-\gamma vE'_y/c^2\)。合起来就是"横向电场放大、纵向电场不动"，而磁场满足</p>
+
+<div class="eq" id="eq-5-3-14-05">
+  \[ \mathbf B=\frac{\mathbf v\times\mathbf E}{c^2}. \]
+</div>
+
+<p>这个式子值得停一下。它说：只要知道一个匀速运动电荷的电场，磁场不用另算，叉乘一下就有。方向用右手定则，大小是 \(vE_\perp/c^2\)。实验室里 \(v\ll c\)，所以 \(B\) 比 \(E/c\) 小得多——一根通电导线周围 \(B\) 很弱，原因就在这里，不是"磁比电弱"这种形而上的说法，而是 \(v/c^2\) 这个因子。</p>
+
+<p>为什么说它是"电场的时间膨胀修正"？回到电荷静止系，横向电场是 \(E'_\perp=q/(4\pi\varepsilon_0r'^2)\)。换到实验室系，横向距离不变，但纵向长度收缩，场线在运动方向上被压扁；同时场值 \(E_\perp=\gamma E'_\perp\)。压扁使场线在横向更密，这就是 \(\gamma\) 的来源。至于磁场，它是"电场在另一个系里的剩余"：在电荷系里没有磁力，在实验室系里电荷在动，同一份相互作用必须由 \(q\mathbf E+q\mathbf v\times\mathbf B\) 两部分合起来承担。</p>
+
+<figure class="lab" id="fig-move">
+  <div class="lab-head"><span class="fig-no">图 3-03</span><h3>匀速运动的电荷：场线压扁，横场按 γ 抬头</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="运动电荷的场线被压扁，以及电场随观测角的变化曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-bq">电荷速度 β = v/c <output id="o-bq">0.60</output></label><input id="s-bq" type="range" min="0" max="0.95" step="0.01" value="0.6" data-dp="2"></div>
+    <div class="readout" id="move-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左边是随电荷一起看的场线：电荷沿 \(+x\) 运动，场线在运动方向上被压成椭圆，长短轴之比是 \(\gamma\)。右边横轴是观测方向与运动方向的夹角 θ，纵轴是同一距离处场强与库仑值的比。拖 β：左图的椭圆越来越扁，右图的曲线在 θ=90° 处抬高到 \(\gamma\)，在 θ=0° 处压到 \(1/\gamma^2\)。β→0 时两图都退回圆与水平线，这就是静电学。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-14-05">两个不变量：什么能转掉，什么转不掉</h2>
+
+<p>六条公式里有些组合在换系时不动。由 \(F^{\mu\nu}\) 可以构造</p>
+
+<div class="eq" id="eq-5-3-14-06">
+  \[ \frac12F^{\mu\nu}F_{\mu\nu}=B^2-\frac{E^2}{c^2},\qquad \frac14F^{\mu\nu}\tilde F_{\mu\nu}=\mathbf E\cdot\mathbf B. \]
+</div>
+
+<p>把六条变换公式代进去，长长的式子会一项项消掉，最后只剩上面两个。这两个数在任何惯性系里都一样，所以它们能回答"能不能把场转干净"这个问题。</p>
+
+<p>判据如下。若 \(cB\gt E\)，即 \(B^2-E^2/c^2\gt0\)，存在一个系使 \(\mathbf E'=0\)，场是纯磁场；若 \(E\gt cB\)，存在一个系使 \(\mathbf B'=0\)，场是纯电场；若 \(E=cB\) 且 \(\mathbf E\cdot\mathbf B=0\)，两个不变量都是零，这是纯辐射场，平面波是典型例子，它在任何系里都保持 \(E=cB\)，既转不成纯电也转不成纯磁。</p>
+
+<p>纯电系或纯磁系的速度也能写出来。\(\mathbf B'=0\) 要求 \(\mathbf B=\mathbf v\times\mathbf E/c^2\)，解出 \(\mathbf v=c^2(\mathbf E\times\mathbf B)/E^2\)。这个式子只在 \(E\gt cB\) 时有意义，因为那时分子的大小不超过 \(cE^2\)，速度不超过 \(c\)。反过来求纯磁系，把 \(E\) 与 \(cB\) 对调即可。</p>
+
+<p>物理上的教训只有一句：<b>"纯电场"与"纯磁场"都不是绝对的</b>，绝对的只有比值与夹角。你在实验室里说"这里只有磁场"，只是说你恰好在那个系里；换一个系，同一处就有电场。这不是测量精度问题，是场的存在方式。</p>
+
+<figure class="lab" id="fig-inv">
+  <div class="lab-head"><span class="fig-no">图 3-04</span><h3>换系只能让点在双曲线上滑，不能离开它</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="电场与磁场在换系时沿不变量双曲线滑动"></svg></div>
+  <figcaption class="lab-foot"><p>横轴是 \(cB/E_0\)，纵轴是 \(E/E_0\)。每次 boost 都把代表场状态的点沿一条双曲线推走，曲线本身由不变量 \(E^2-c^2B^2\) 定死，青色、朱红、赭金三条分别对应电型、磁型、零型。拖 β：点滑动，但永远不离开自己那条曲线；电型曲线与纵轴的交点就是纯电系，磁型曲线与横轴的交点就是纯磁系，零型曲线只在两条对角线之间。按钮切换初值，看三条曲线的差别。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-14-06">数值算例</h2>
+
+<p><b>算例 14.1 · 纯磁场的变换。</b>在 \(S\) 中 \(\mathbf E=0\)，\(\mathbf B=(0,0,B_0)\)。\(S'\) 以 \(v=0.6c\) 沿 \(+x\) 运动，求 \(S'\) 中的场。取 \(B_0=1.0\ \mathrm{T}\)，于是 \(cB_0=3.0\times10^8\ \mathrm{V/m}\)。</p>
+
+<p>\(\gamma=1/\sqrt{1-0.36}=1.25\)。电场：\(E'_x=0\)；\(E'_y=\gamma(0-vB_0)=-1.25\times0.6c\times1.0\ \mathrm{T}=-0.75cB_0=-2.25\times10^8\ \mathrm{V/m}\)；\(E'_z=0\)。磁场：\(B'_x=0\)，\(B'_y=0\)，\(B'_z=\gamma B_0=1.25\ \mathrm{T}\)。</p>
+
+<p>读法：纯磁场在运动系里长出电场，大小 \(0.75cB_0\)；磁场本身被放大到 \(1.25\) 倍。量纲核对：\(vB\) 是 \(\mathrm{(m/s)(T)=V/m}\)，\(E/c\) 与 \(B\) 同为 \(\mathrm{T}\)（\(2.25\times10^8/3.0\times10^8=0.75\ \mathrm{T}\)）。适用条件：\(\mathbf B\) 垂直于 \(\mathbf v\)；若 \(\mathbf B\) 平行于 \(\mathbf v\)，平行分量不变，\(E'\) 仍是零，什么也长不出来。</p>
+
+<p><b>算例 14.2 · 纯电场的变换。</b>在 \(S\) 中 \(\mathbf E=(0,E_0,0)\)、\(\mathbf B=0\)，取 \(E_0=1.0\times10^6\ \mathrm{V/m}\)。\(S'\) 以 \(v=0.8c\) 沿 \(+x\) 运动，求 \(S'\) 中的场，并问能否找到使 \(\mathbf B'=0\) 的系。</p>
+
+<p>\(\gamma=1.667\)。电场 \(E'_y=\gamma E_0=1.667\times10^6\ \mathrm{V/m}\)，横向电场被放大。磁场 \(B'_z=\gamma(0-vE_0/c^2)=-1.667\times0.8E_0/c=-1.333E_0/c=-4.44\times10^{-3}\ \mathrm{T}\)（恢复单位：除以 \(c=2.998\times10^8\ \mathrm{m/s}\)）。</p>
+
+<p>纯磁系：本系已有 \(\mathbf B=0\)，所以 \(S\) 自己就是纯电系。不变量 \(B^2-E^2/c^2=-E_0^2/c^2\lt0\)，判据说"存在纯电系"，指的就是 \(S\)。若要从别的系找回来，速度是 \(\mathbf v=c^2(\mathbf E\times\mathbf B)/E^2\)，本例 \(\mathbf E\perp\mathbf B\) 且 \(\mathbf B=0\)，给出 \(\mathbf v=0\)，回到 \(S\)。量纲：\(E/c\) 为 \(\mathrm{T}\)。适用条件：\(v\lt c\)；若 \(E=cB\)（平面波），不存在纯电系或纯磁系，任何系里都保持 \(E'=cB'\)。</p>
+
+<div class="wrong">
+  <span class="tag">以为磁场"只是电场的运动修正"，可以单独不存在</span>
+  <p>常说"静止系里只有电场，所以磁场不真实"。可磁场是同一个张量的另一组分量；在另一个系里它同样能做功、同样能被测量。真实与否不由参考系投票决定，六分量一起才是场的全部。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把平行分量也乘 γ</span>
+  <p>写成 \(E'_x=\gamma E_x\)。沿运动方向的分量不变，只有垂直分量混合。检验办法：取 \(\mathbf B=0\)、\(\mathbf E\) 沿 \(x\)，若按错误公式会得到 \(E'_x=\gamma E_0\)，但物理上这是"尺子变短、电荷不变"的纵向场，场线密度不变，场值必须不变。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">忘记 c²，或把 c² 放到分子上</span>
+  <p>写成 \(B'_y=\gamma(B_y+vE_z)\)。量纲立刻不对：\(vE\) 是 \(\mathrm{(m/s)(V/m)=V/s}\)，不是 \(\mathrm{T}\)。必须是 \(vE/c^2\)，因为 \(\mathrm{(m/s)(V/m)/(m^2/s^2)=V\cdot s/m^2=T}\)。另一个常见错法是把 \(c^2\) 写成 \(c\)，那同样过不了量纲这一关。</p>
+</div>
+
+<div class="note">
+  <p><b>符号的自检法。</b>取一个沿 \(+x\) 运动的正电荷，在它右前方一点，\(\mathbf E\) 沿 \(+x\)、\(+y\)，\(\mathbf B=0\)。按公式应有 \(B'_z=-\gamma vE_y/c^2\)，即磁场绕 \(z\) 轴为负。用右手定则核对运动电荷的磁场方向：\(\mathbf B\propto\mathbf v\times\mathbf E\)，\(\hat x\times\hat y=\hat z\) 为正——两者冲突时，先检查 boost 方向是不是写成了 \(-x\)。方向错一格，整页的符号都会翻。</p>
+</div>
+
+<h2 id="s-L4-14-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>在 \(S\) 中 \(\mathbf E=(E_0,0,0)\)、\(\mathbf B=0\)。\(S'\) 沿 \(+x\) 以 \(v\) 运动，求 \(S'\) 中的场。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>平行：</b>\(E'_x=E_0\)、\(B'_x=0\)。</p>
+    <p><b>垂直：</b>\(E_y=E_z=0\)、\(B_y=B_z=0\)，代入六条公式得 \(E'_y=E'_z=0\)、\(B'_y=B'_z=0\)。</p>
+    <p><b>结论：</b>沿运动方向的纯电场在 \(S'\) 中仍是纯电场，大小不变。"平行分量不变"不只对 \(E\) 成立，对"是否生出 \(B\)"也成立。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用张量 \(F'=\Lambda F\Lambda^{\!\top}\) 推出 \(E'_z=\gamma(E_z+vB_y)\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>元素：</b>\(E'_z=-cF'^{03}\)，而 \(F'^{03}=\Lambda^0{}_\alpha\Lambda^3{}_\beta F^{\alpha\beta}\)。与式 5.3.1 配套的矩阵是 \(\Lambda^0{}_0=\Lambda^1{}_1=\gamma\)、\(\Lambda^0{}_1=\Lambda^1{}_0=-\gamma\beta\)，\(2,3\) 方向为对角元 1。</p>
+    <p><b>展开：</b>\(\Lambda^3{}_\beta\) 只在 \(\beta=3\) 时为 1、其余为零，所以只剩两项：\(F'^{03}=\gamma F^{03}-\gamma\beta F^{13}\)。代入 \(F^{03}=-E_z/c\)、\(F^{13}=B_y\)：</p>
+    <p>\[ F'^{03}=\gamma\left(-\frac{E_z}{c}\right)-\gamma\beta B_y=-\frac{\gamma}{c}\left(E_z+vB_y\right). \]</p>
+    <p><b>结果：</b>\(E'_z=-cF'^{03}=\gamma(E_z+vB_y)\)，与式 5.3.1 一致。要点是逐元素乘、符号从矩阵来，不凭记忆猜。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>若 \(v\to c\)，纯磁场的变换会怎样？这能否说明"磁场可以被完全转成电场"？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>极限：</b>取 \(\mathbf B=B_0\hat z\)、\(\mathbf E=0\)，沿 \(x\) 加速到 \(v\to c\)。式 5.3.1 给 \(E'_y=-\gamma vB_0\to-\infty\)、\(B'_z=\gamma B_0\to\infty\)，两者同阶发散，比值 \(|E'_y|/|B'_z|=\beta c\to c\)：场越来越像辐射型，\(E=cB\)。</p>
+    <p><b>不变量的判决：</b>纯磁场的 \(B^2-E^2/c^2=B_0^2\gt0\)，这是洛伦兹不变量，换系不变号。所以纯磁场在任何惯性系都属"磁型"：一定存在某个系使 \(\mathbf E'=0\)（场的静止系），却不可能有系使 \(\mathbf B'=0\)。本例初始就是 \(\mathbf E=0\)，那个系正是原系，所以"把纯磁场完全转成电场"不成立。</p>
+    <p><b>结论：</b>\(\gamma\to\infty\) 只是 \(v\to c\) 的运动学效应，不代表能转干净。能否转成纯电或纯磁，由 \(B^2-E^2/c^2\) 的符号决定，与速度大小无关。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L4-15.html"><span class="dir">下一课 · L4-15</span><span class="to">四维电流与电荷守恒 →</span></a></nav>
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+  var E0 = 2.99792458e8;
+
+  /* ---------- 图 3-01 导线佯谬 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-wire svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+
+    el('text', {x:28, y:40, 'font-size':'12', fill:tk().ink2, text:'实验室系 S：正负线密度相消'}, gBase);
+    el('rect', {x:110, y:70, width:500, height:56, fill:'none', stroke:tk().rule}, gBase);
+    el('text', {x:28, y:164, 'font-size':'12', fill:tk().ink2, text:'电荷静止系 S′：正离子变密，电子变疏'}, gBase);
+    el('rect', {x:110, y:190, width:500, height:56, fill:'none', stroke:tk().rule}, gBase);
+    el('text', {x:110, y:300, 'font-size':'10.5', fill:tk().muted, text:'短划＝正离子　圆点＝电子　箭头＝实验室系中电子的漂移方向'}, gBase);
+
+    function row(g, y, sI, sE, offI, offE, cx){
+      var k, x;
+      for(k=-12;k<=12;k++){
+        x = cx + offI + k*sI;
+        if(x>116 && x<604) el('line', {x1:x, y1:y-9, x2:x, y2:y+9, stroke:tk().accent, 'stroke-width':'1.6'}, g);
+      }
+      for(k=-12;k<=12;k++){
+        x = cx + offE + k*sE;
+        if(x>116 && x<604) el('circle', {cx:x, cy:y, r:3.1, fill:tk().red}, g);
+      }
+    }
+
+    function draw(){
+      var b = 0.5;
+      var g = 1/Math.sqrt(1-b*b);
+      var cx = 357;
+      L.clear(gDyn);
+      row(gDyn, 98, 25, 25, 0, 12.5, cx);
+      row(gDyn, 218, 25/g, 25*g, 0, 8, cx);
+      el('line', {x1:520, y1:52, x2:585, y2:52, stroke:tk().red, 'stroke-width':'1.4'}, gDyn);
+      el('polygon', {points:'591,52 579,47 579,57', fill:tk().red}, gDyn);
+      el('text', {x:520, y:46, 'font-size':'10', fill:tk().red, text:'电子漂移'}, gDyn);
+
+      var lam = 1.0e-6, net = lam*g*b*b;
+      var Ef = net/(2*Math.PI*8.8541878128e-12*0.01);
+      el('text', {x:610, y:104, 'font-size':'10.5', fill:tk().accent, text:'γ='+num(g,3)}, gDyn);
+      el('text', {x:610, y:224, 'font-size':'10.5', fill:tk().red, text:'γ='+num(g,3)}, gDyn);      document.getElementById('wire-read').innerHTML =
+        'β = '+num(b,2)+'　γ = '+num(g,4)+
+        '　λ′净 = γβ²λ<sub>+</sub> = '+num(net*1e6,3)+' μC/m'+
+        '　E′r（r=1 cm）= '+num(Ef/1e6,3)+' MV/m';
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-02 场强张量的分量混合 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-fmatrix svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0 = 232, SC = 78;
+    el('line', {x1:X0, y1:48, x2:X0, y2:252, stroke:tk().muted, 'stroke-width':'1'}, gBase);
+    var i;
+    for(i=-2;i<=2;i++){
+      el('line', {x1:X0+i*SC, y1:252, x2:X0+i*SC, y2:48, class:'grid'}, gBase);
+      el('text', {x:X0+i*SC, y:270, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:(i<0?'−':'')+Math.abs(i)}, gBase);
+    }
+    el('text', {x:X0+2*SC+16, y:270, 'font-size':'9.5', fill:tk().muted, text:'以 E₀ 为单位'}, gBase);
+    el('text', {x:28, y:96, 'font-size':'11', fill:tk().ink2, text:'沿运动方向的电场'}, gBase);
+    el('text', {x:28, y:152, 'font-size':'11', fill:tk().ink2, text:'垂直方向的电场'}, gBase);
+    el('text', {x:28, y:208, 'font-size':'11', fill:tk().ink2, text:'垂直方向的磁场'}, gBase);
+    el('text', {x:28, y:112, 'font-size':'10', fill:tk().muted, text:'E x'}, gBase);
+    el('text', {x:28, y:168, 'font-size':'10', fill:tk().muted, text:'E y'}, gBase);
+    el('text', {x:28, y:224, 'font-size':'10', fill:tk().muted, text:'cB z'}, gBase);
+
+    function bar(g, y, v, color){
+      var x1 = X0, x2 = X0 + v*SC;
+      var xa = Math.min(x1,x2), w = Math.abs(x2-x1);
+      if(w < 0.8) w = 0.8;
+      el('rect', {x:xa, y:y, width:w, height:13, fill:color, 'fill-opacity':'0.82'}, g);
+      if(Math.abs(v) > 0.005){
+        el('text', {x:(v>=0? x2+6 : x2-6), y:y+10, 'text-anchor':(v>=0?'start':'end'), 'font-size':'10', fill:color, text:num(v,2)}, g);
+      }
+    }
+
+    function draw(){
+      var b = 0.4;
+      var th = 90*Math.PI/180;
+      var g = 1/Math.sqrt(1-b*b);
+      var ex = Math.cos(th), ey = Math.sin(th);
+      var ex2 = ex, ey2 = g*ey, bz2 = -g*b*ey;
+      L.clear(gDyn);
+      el('rect', {x:X0, y:74, width:0.1, height:22, fill:tk().accent}, gDyn);
+      bar(gDyn, 80, ex, tk().accent);
+      bar(gDyn, 96, ex2, tk().red);
+      bar(gDyn, 136, ey, tk().accent);
+      bar(gDyn, 152, ey2, tk().red);
+      el('rect', {x:X0-0.4, y:192, width:0.8, height:13, fill:tk().accent}, gDyn);
+      bar(gDyn, 192, bz2, tk().red);
+      el('line', {x1:X0, y1:190, x2:X0, y2:212, stroke:tk().accent, 'stroke-width':'2'}, gDyn);
+
+      var inv = 1.0;
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-03 运动电荷的场 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-move svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CX = 195, CY = 160, R = 92;
+    el('text', {x:24, y:32, 'font-size':'11', fill:tk().ink2, text:'场线（随电荷系）'}, gBase);
+    el('text', {x:400, y:32, 'font-size':'11', fill:tk().ink2, text:'场强随方向的变化'}, gBase);
+    var X0=410, X1=690, Y0=278, Y1=58;
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-16, y:Y0+38, 'font-size':'10.5', fill:tk().muted, text:'θ'}, gBase);
+    el('text', {x:X0-30, y:Y1-8, 'font-size':'10.5', fill:tk().muted, text:'E/E_C'}, gBase);
+    var i;
+    for(i=0;i<=4;i++){
+      var xx=X0+(X1-X0)*i/4;
+      el('line', {x1:xx, y1:Y0, x2:xx, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:xx, y:Y0+20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(i*45)}, gBase);
+    }
+    for(i=0;i<=3;i++){
+      var yy=Y0-(Y0-Y1)*i/3;
+      el('line', {x1:X0-4, y1:yy, x2:X0, y2:yy, stroke:tk().muted}, gBase);
+      el('text', {x:X0-26, y:yy+3, 'font-size':'9.5', fill:tk().muted, text:String(i)}, gBase);
+    }
+    var yone = Y0-(Y0-Y1)/3;
+    el('line', {x1:X0, y1:yone, x2:X1, y2:yone, stroke:tk().warm, 'stroke-width':'1', 'stroke-dasharray':'5 4'}, gBase);
+    el('text', {x:X1-92, y:yone-6, 'font-size':'9.5', fill:tk().warm, text:'库仑值'}, gBase);
+    el('line', {x1:CX, y1:CY-R-14, x2:CX, y2:CY+R+14, stroke:tk().rule}, gBase);
+    el('line', {x1:CX-R-14, y1:CY, x2:CX+R+14, y2:CY, stroke:tk().rule}, gBase);
+
+    function draw(){
+      var b = parseFloat(document.getElementById('s-bq').value);
+      var g = 1/Math.sqrt(1-b*b);
+      L.clear(gDyn);
+      var f, k;
+      for(k=1;k<=3;k++){
+        var rx = R*k/3/g, ry = R*k/3;
+        el('ellipse', {cx:CX, cy:CY, rx:rx, ry:ry, fill:'none', stroke:tk().accent, 'stroke-width':'1.4', 'stroke-opacity':'0.8'}, gDyn);
+      }
+      el('circle', {cx:CX, cy:CY, r:6, fill:tk().red}, gDyn);
+      el('line', {x1:CX+10, y1:CY, x2:CX+76, y2:CY, stroke:tk().red, 'stroke-width':'1.8'}, gDyn);
+      el('polygon', {points:'84,0 72,-5 72,5', transform:'translate('+CX+', '+CY+')', fill:tk().red}, gDyn);
+      el('text', {x:CX+44, y:CY-10, 'font-size':'10.5', fill:tk().red, text:'v = '+num(b,2)+'c'}, gDyn);
+      el('text', {x:CX-20, y:CY+R+32, 'font-size':'10', fill:tk().muted, text:'长短轴比 = γ = '+num(g,3)}, gDyn);
+
+      var d='', j, th, val;
+      for(j=0;j<=180;j++){
+        th = j*Math.PI/180;
+        val = (1-b*b)/Math.pow(1-b*b*Math.sin(th)*Math.sin(th),1.5);
+        var px = X0+(X1-X0)*j/180;
+        var py = Y0-(Y0-Y1)*Math.min(3,val)/3;
+        d += (j?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+      var y90 = Y0-(Y0-Y1)*Math.min(3,g)/3;
+      el('line', {x1:X0+(X1-X0)*0.5, y1:Y0, x2:X0+(X1-X0)*0.5, y2:y90, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:X0+(X1-X0)*0.5, cy:y90, r:5, fill:tk().red}, gDyn);
+      el('text', {x:X0+(X1-X0)*0.5+8, y:y90-8, 'font-size':'10', fill:tk().red, text:'γ='+num(g,3)}, gDyn);
+
+      document.getElementById('move-read').innerHTML =
+        'β = '+num(b,2)+'　γ = '+num(g,4)+
+        '　横向 E⊥/E_C = '+num(g,4)+
+        '　纵向 E∥/E_C = '+num(1-b*b,4)+
+        '　cB⊥/E⊥ = βγ = '+num(b*g,3);
+    }
+    L.bind('s-bq', draw);
+    draw();
+  })();
+
+  /* ---------- 图 3-04 两个不变量的双曲线 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-inv svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gCurves = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0=110, X1=690, Y0=320, Y1=40;
+    var CX=(X0+X1)/2, CY=(Y0+Y1)/2;
+    var SX=(X1-X0)/4.4, SY=(Y0-Y1)/4.4;
+    function px(b){ return CX + b*SX; }
+    function py(e){ return CY - e*SY; }
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y1, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('line', {x1:px(0), y1:Y0, x2:px(0), y2:Y1, class:'grid'}, gBase);
+    el('line', {x1:X0, y1:py(0), x2:X1, y2:py(0), class:'grid'}, gBase);
+    var i;
+    for(i=-2;i<=2;i++){
+      if(i===0) continue;
+      el('line', {x1:px(i), y1:Y0, x2:px(i), y2:Y1, class:'grid'}, gBase);
+      el('text', {x:px(i), y:Y0+18, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:(i<0?'−':'')+Math.abs(i)}, gBase);
+      el('line', {x1:X0, y1:py(i), x2:X1, y2:py(i), class:'grid'}, gBase);
+      el('text', {x:X0-14, y:py(i)+3, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:(i<0?'−':'')+Math.abs(i)}, gBase);
+    }
+    el('text', {x:X1-34, y:py(0)+18, 'font-size':'10', fill:tk().muted, text:'cB/E₀'}, gBase);
+    el('text', {x:px(0)+10, y:Y1+2, 'font-size':'10', fill:tk().muted, text:'E/E₀'}, gBase);
+    el('line', {x1:px(-2.2), y1:py(-2.2), x2:px(2.2), y2:py(2.2), stroke:tk().rule, 'stroke-dasharray':'4 5'}, gBase);
+    el('line', {x1:px(-2.2), y1:py(2.2), x2:px(2.2), y2:py(-2.2), stroke:tk().rule, 'stroke-dasharray':'4 5'}, gBase);
+
+    var state = {e:1.3, b:0.6, kind:'e'};
+    var COL = {e:tk().accent, b:tk().red, n:tk().warm};
+    var K = {e:1.3*1.3-0.6*0.6, b:0.6*0.6-1.3*1.3, n:0};
+
+    function curve(k, color, w){
+      var d1='', d2='', t, e, i2, pen=false;
+      for(i2=0;i2<=240;i2++){
+        t = -2.2 + 4.4*i2/240;
+        e = k + t*t;
+        if(e < 0){ pen=false; continue; }
+        d1 += (pen?'L':'M')+px(t).toFixed(1)+' '+py(Math.sqrt(e)).toFixed(1);
+        d2 += (pen?'L':'M')+px(t).toFixed(1)+' '+py(-Math.sqrt(e)).toFixed(1);
+        pen=true;
+      }
+      if(d1){
+        el('path', {d:d1, fill:'none', stroke:color, 'stroke-width':w}, gCurves);
+        el('path', {d:d2, fill:'none', stroke:color, 'stroke-width':w}, gCurves);
+      }
+    }
+    function drawCurves(){
+      var kk;
+      for(kk in K){
+        curve(K[kk], COL[kk], kk===state.kind?2.3:1.2);
+      }
+    }
+    drawCurves();
+
+    function draw(){
+      var b = 0;
+      var g = 1/Math.sqrt(1-b*b);
+      var e2 = g*(state.e - b*state.b);
+      var b2 = g*(state.b - b*state.e);
+      L.clear(gDyn);
+      var col = COL[state.kind];
+      el('line', {x1:px(b2), y1:py(0), x2:px(b2), y2:py(e2), stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('line', {x1:px(0), y1:py(e2), x2:px(b2), y2:py(e2), stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px(b2), cy:py(e2), r:7, fill:col, stroke:tk().page, 'stroke-width':'2'}, gDyn);
+      var lx = px(b2), anchor = 'start';
+      if(b2 > 1.2){ lx = px(b2)-10; anchor = 'end'; }
+      if(b2 < -1.2){ lx = px(b2)+10; anchor = 'start'; }
+      el('text', {x:lx, y:py(e2)-10, 'text-anchor':anchor, 'font-size':'10.5', fill:col, text:'(' + num(b2,2) + ' , ' + num(e2,2) + ')'}, gDyn);
+      var inv = state.e*state.e - state.b*state.b;
+      var verdict = state.kind==='e' ? '电型：可找到纯电系（B′=0）' : (state.kind==='b' ? '磁型：可找到纯磁系（E′=0）' : '零型：辐射场，任何系都 E=cB');
+    }
+    function setKind(kind){
+      state.kind = kind;
+      state.e = kind==='e'?1.3:(kind==='b'?0.6:1.0);
+      state.b = kind==='e'?0.6:(kind==='b'?1.3:1.0);
+      var ids = {e:'b-e', b:'b-b', n:'b-n'};
+      for(var key in ids){
+        document.getElementById(ids[key]).setAttribute('aria-pressed', key===kind?'true':'false');
+      }
+      L.clear(gCurves);
+      drawCurves();
+      draw();
+    }
+    document.getElementById('b-e').addEventListener('click', function(){ setKind('e'); });
+    document.getElementById('b-b').addEventListener('click', function(){ setKind('b'); });
+    document.getElementById('b-n').addEventListener('click', function(){ setKind('n'); });
+    draw();
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

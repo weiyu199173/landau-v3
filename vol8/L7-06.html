@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L7-06 恒定场与多极展开 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 8 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L7-01.html">01</a><a href="L7-02.html">02</a><a href="L7-03.html">03</a>
+    <a href="L7-04.html">04</a><a href="L7-05.html">05</a><a href="L7-06.html">06</a>
+    <a href="L7-07.html">07</a><a href="L7-08.html">08</a><a href="L7-09.html">09</a>
+    <a href="L7-10.html">10</a><a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 8 卷 · 第 2 章 · L7-06</span></div>
+  <h1>恒定场与多极展开</h1>
+  <p class="standfirst">冬天脱下毛衣，塑料尺在袖子上蹭几下，就能把桌上的碎纸屑吸起来。纸屑贴上尺面以后停住不动，尺上也没有电流——一个彻底静止的场面。可正是这个最简单的场面，藏着三个不容易一眼看穿的问题：库仑力的 \(1/r^2\) 是扭秤量出来的，还是方程算出来的？一个形状像土豆的带电体，为什么在几十米外只需要几个数就能把场说准？第六卷写 \(\mathbf D=\mathbf E+4\pi\mathbf P\)，本卷写 \(\mathbf D=\mathbf E+\mathbf P\)，差的这个 \(4\pi\) 去了哪里？</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 6 学时</span>
+    <span>前置：L7-04 麦克斯韦方程、第六卷静电学</span>
+    <span>这一节解决：势方程 · 格林函数 · 多极展开 · 球壳定理 · 介质记账</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>单位与换算。</b>取 \(c=1\)，号差 \((+,-,-,-)\)，Lorentz–Heaviside 制。场量除以 \(\sqrt{4\pi}\)：\(E_{\rm HL}=E_{\rm G}/\sqrt{4\pi}\)、\(\varphi_{\rm HL}=\varphi_{\rm G}/\sqrt{4\pi}\)、\(A_{\rm HL}=A_{\rm G}/\sqrt{4\pi}\)；源量与极化量乘以 \(\sqrt{4\pi}\)：\(\rho_{\rm HL}=\sqrt{4\pi}\rho_{\rm G}\)、\(q_{\rm HL}=\sqrt{4\pi}q_{\rm G}\)、\(P_{\rm HL}=\sqrt{4\pi}P_{\rm G}\)、\(M_{\rm HL}=\sqrt{4\pi}M_{\rm G}\)、\(\mathbf j_{\rm HL}=\sqrt{4\pi}\mathbf j_{\rm G}\)。<b>\(P\) 与 \(E\) 的换算方向相反</b>，这是全页最容易记反的一处。电磁作用量按本卷统一的一支：\(S_{\rm m}=-\int\mathcal L_{\rm m}\sqrt{-g}\,\mathrm d^4x\)。</p>
+</div>
+
+<p class="lede">恒定场是场论里最薄的一层：时间不见了，麦克斯韦方程塌成两个泊松方程，解出来就是 \(1/r\)。薄不等于浅。方程决定解的衰减幂次，源的对称性决定哪几阶多极能活下来，单位制只改写法不改数值——这三件事在含时的波与辐射里会被层层包裹，只有退回静止场面才看得清。把这三件事理顺，再去看第 7 课的推迟势，才不会把 \(4\pi\)、\(1/r\) 与 \(1/r^2\) 搬错地方。</p>
+
+<h2 id="s-L7-06-01">恒定场：时间停了，方程剩两半</h2>
+
+<p>摩擦过的尺子、带电的铜球、电容器两极板之间那片区域，共同点是所有场量对时间的偏导处处为零。这个条件比“电场看起来不变”要严：它要求电荷密度与电流密度都不随时间变。一个匀速飞过的电荷，在实验室里 \(\rho(\mathbf x-\mathbf v t)\) 随时间变，尽管它自己的场像是“稳定地跟着电荷走”，那也不是恒定场。真正的恒定场里，电荷必须静止，电流必须稳恒。</p>
+
+<p>把 \(\partial_t=0\) 代进麦克斯韦方程，四个方程劈成互不相干的两半。电的一半只剩两条：</p>
+
+<div class="eq" id="eq-8-2-6-01">
+  \[ \nabla\cdot\mathbf E=\rho,\qquad \nabla\times\mathbf E=0 . \]
+</div>
+
+<p>磁的一半是 \(\nabla\cdot\mathbf B=0\) 与 \(\nabla\times\mathbf B=\mathbf j\)。安培定律右边原本有位移电流 \(\partial_t\mathbf E\)，现在它整项消失。这不是额外加的近似，而是“恒定”二字的全部内容：一旦允许 \(\partial_t\mathbf E\)，电与磁立刻重新耦合，才有第 7 课的电磁波。反过来说，静止场面里电与磁各过各的，可以分开算，这是后面所有静电、静磁问题能拆开处理的前提。</p>
+
+<p>\(\nabla\times\mathbf E=0\) 在单连通区域保证存在标量势 \(\varphi\)，使 \(\mathbf E=-\nabla\varphi\)。代进高斯定律，得泊松方程：</p>
+
+<div class="eq" id="eq-8-2-6-02">
+  \[ \nabla^2\varphi=-\rho . \]
+</div>
+
+<p>“单连通”四个字不能省。环形电流围出的区域，把电流所在的那一圈挖掉以后就不再单连通，绕一圈回到原点 \(\varphi\) 会差一个常数，势变成多值函数。这不是数学洁癖：超导环里的磁通量子化，正是这个多值性在量子层面的表现。</p>
+
+<p>磁的那半同理。\(\nabla\cdot\mathbf B=0\) 保证 \(\mathbf B=\nabla\times\mathbf A\)；代入 \(\nabla\times\mathbf B=\mathbf j\)，用 \(\nabla\times(\nabla\times\mathbf A)=\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A\)，再取库仑规范 \(\nabla\cdot\mathbf A=0\)，得 \(\nabla^2\mathbf A=-\mathbf j\)。规范固定不是装饰：不固定时 \(\mathbf A\to\mathbf A+\nabla\chi\) 给同一个 \(\mathbf B\)，解不唯一；固定后每个分量各解一个泊松方程，\(\mathbf A\) 的分量与 \(\mathbf j\) 的分量一一对应，方程才能逐分量解。</p>
+
+<p>到这里，恒定场的全部数学内容就是两个泊松方程。剩下的工作只有一件：把 \(\nabla^2\) 的逆算子写出来。那个逆算子就是格林函数，而它长什么样，由空间的维数决定。</p>
+
+<h2 id="s-L7-06-02">1/r 的来历：三维空间替库仑定律定了幂次</h2>
+
+<p>库仑用扭秤量过这个幂次，量得很准。可从场论的角度看，幂次根本不需要量：给定 \(\nabla^2\varphi=-\rho\)，给定空间是三维，解的形状就被锁死了。三维格林函数满足 \(\nabla^2(1/r)=-4\pi\delta^{(3)}(\mathbf x)\)。</p>
+
+<p>那个 \(4\pi\) 来自全立体角 \(\int\mathrm d\Omega=4\pi\)，与高斯制、Heaviside 制都无关。验算只需一步：对小球体积分，左边用高斯定理化成 \(\oint\nabla(1/r)\cdot\mathrm d\mathbf S=\oint(-1/r^2)r^2\mathrm d\Omega=-4\pi\)，右边是 \(-4\pi\)。两边相等，\(\delta\) 的系数只能是 \(4\pi\)。取 \(G=1/(4\pi R)\)、\(R=|\mathbf x-\mathbf x'|\)，方程线性，解就是源与格林函数的卷积：</p>
+
+<div class="eq" id="eq-8-2-6-03">
+  \[ \varphi(\mathbf x)=\frac{1}{4\pi}\int\frac{\rho(\mathbf x')}{R}\,\mathrm d^3x',\qquad
+     \mathbf A(\mathbf x)=\frac{1}{4\pi}\int\frac{\mathbf j(\mathbf x')}{R}\,\mathrm d^3x' . \]
+</div>
+
+<p>点电荷 \(q\) 在原点时只剩一项：\(\varphi=q/(4\pi r)\)，\(\mathbf E=-\nabla\varphi=q\mathbf x/(4\pi r^3)\)。\(1/r^2\) 不是额外假设，而是三维拉普拉斯算子的格林函数在球对称下的样子。二维世界里格林函数是 \(\ln r\)，场按 \(1/r\) 衰减；\(n\) 维空间里球面积 \(\propto r^{n-1}\)，场按 \(1/r^{n-1}\) 衰减。库仑定律的幂次里藏着空间的维数。</p>
+
+<p>高斯定理把同一件事说得更直白：\(\oint\mathbf E\cdot\mathrm d\mathbf S=q\) 左边是 \(E\cdot4\pi r^2\)，要它恒等于常数 \(q\)，只能 \(E\propto1/r^2\)。如果指数写成 \(2+\epsilon\)，通量就会随高斯面半径漂移，球壳内部的场也不再严格为零。把带电球壳内部测到零，实际上就是在测 \(\epsilon\)；这类实验把偏差压得极小，但压不到零，所以“库仑定律严格平方反比”始终是一条被检验的定律，而不是逻辑必然。</p>
+
+<p>\(\mathbf A\) 的旋度给出毕奥–萨伐尔定律。取旋度时只有 \(1/R\) 随 \(\mathbf x\) 变，且 \(\nabla\times(f\mathbf j)=\nabla f\times\mathbf j\)，\(\nabla(1/R)=-\mathbf R/R^3\)，于是 \(\mathbf B=(1/4\pi)\int\mathbf j\times\mathbf R/R^3\,\mathrm d^3x'\)。第六卷 L5-14 写的是 \(\mathbf B=(1/c)\int\mathbf j\times\mathbf R/R^3\,\mathrm d^3x'\)（高斯制、\(c\) 显式），系数差 \(4\pi\) 与 \(c\)：本卷 \(c=1\)、\(\mathbf j_{\rm HL}=\sqrt{4\pi}\mathbf j_{\rm G}\)，代进去数值相同。恢复 \(c\) 时磁场式要补 \(1/c\)，本页公式里没有 \(c\)，因为从第一步起就取了 \(c=1\)。</p>
+
+<figure class="lab" id="fig-coulomb">
+  <div class="lab-head"><span class="fig-no">图 2-05</span><h3>库仑场与高斯面：面积涨 \(r^2\)，场降 \(r^2\)</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="左图为库仑势与场强随半径衰减的两条曲线，右图为穿过固定高斯球面的通量">
+      <title>库仑势、库仑场与高斯面</title>
+      <desc>左图横轴为半径 r，青色实线是 φ 正比于 1/r，朱红虚线是 E 正比于 1/r 的平方，在 r 等于 1.6 处各标一个点；右图是以 Q 为中心、半径 1.6 的高斯球面，十二条放射线代表场，球面面积随 r 的平方增大，通量 E 乘 4πr² 恒等于 Q。</desc>
+      <line class="axis" x1="66" y1="268" x2="372" y2="268"/>
+      <line class="axis" x1="66" y1="268" x2="66" y2="52"/>
+      <line class="axis" x1="109.7" y1="268" x2="109.7" y2="272"/>
+      <line class="axis" x1="197.1" y1="268" x2="197.1" y2="272"/>
+      <line class="axis" x1="284.6" y1="268" x2="284.6" y2="272"/>
+      <line class="axis" x1="372.0" y1="268" x2="372.0" y2="272"/>
+      <text class="lbl" x="106" y="286">1</text>
+      <text class="lbl" x="193" y="286">2</text>
+      <text class="lbl" x="281" y="286">3</text>
+      <text class="lbl" x="368" y="286">4</text>
+      <text class="lbl" x="376" y="272">r</text>
+      <text class="lbl" x="44" y="48">归一</text>
+      <text class="lbl" x="74" y="70" style="fill:var(--accent)">φ ∝ 1/r</text>
+      <text class="lbl" x="74" y="88" style="fill:var(--red)">E ∝ 1/r²</text>
+      <path class="curve" d="M 66.0 52.0 L 69.8 69.4 L 73.7 84.2 L 77.5 96.9 L 81.3 108.0 L 85.1 117.7 L 88.9 126.4 L 92.8 134.0 L 96.6 140.9 L 100.4 147.2 L 104.2 152.8 L 108.1 157.9 L 111.9 162.6 L 115.7 166.9 L 119.6 170.9 L 123.4 174.6 L 127.2 178.0 L 131.0 181.2 L 134.9 184.1 L 138.7 186.9 L 142.5 189.5 L 146.3 191.9 L 150.1 194.2 L 154.0 196.3 L 157.8 198.3 L 161.6 200.2 L 165.4 202.0 L 169.3 203.8 L 173.1 205.4 L 176.9 206.9 L 180.8 208.4 L 184.6 209.8 L 188.4 211.2 L 192.2 212.4 L 196.1 213.7 L 199.9 214.8 L 203.7 216.0 L 207.5 217.0 L 211.3 218.1 L 215.2 219.0 L 219.0 220.0 L 222.8 220.9 L 226.7 221.8 L 230.5 222.6 L 234.3 223.5 L 238.1 224.3 L 242.0 225.0 L 245.8 225.8 L 249.6 226.5 L 253.4 227.1 L 257.2 227.8 L 261.1 228.5 L 264.9 229.1 L 268.7 229.7 L 272.5 230.3 L 276.4 230.8 L 280.2 231.4 L 284.0 231.9 L 287.9 232.4 L 291.7 232.9 L 295.5 233.4 L 299.3 233.9 L 303.1 234.4 L 307.0 234.8 L 310.8 235.3 L 314.6 235.7 L 318.5 236.1 L 322.3 236.5 L 326.1 236.9 L 329.9 237.3 L 333.8 237.7 L 337.6 238.1 L 341.4 238.4 L 345.2 238.8 L 349.1 239.1 L 352.9 239.4 L 356.7 239.8 L 360.5 240.1 L 364.4 240.4 L 368.2 240.7 L 372.0 241.0"/>
+      <path class="curve2" d="M 66.0 52.0 L 69.8 85.4 L 73.7 111.5 L 77.5 132.5 L 81.3 149.5 L 85.1 163.5 L 88.9 175.1 L 92.8 184.9 L 96.6 193.3 L 100.4 200.4 L 104.2 206.6 L 108.1 211.9 L 111.9 216.6 L 115.7 220.7 L 119.6 224.4 L 123.4 227.6 L 127.2 230.5 L 131.0 233.1 L 134.9 235.4 L 138.7 237.5 L 142.5 239.4 L 146.3 241.2 L 150.1 242.8 L 154.0 244.2 L 157.8 245.5 L 161.6 246.7 L 165.4 247.9 L 169.3 248.9 L 173.1 249.9 L 176.9 250.7 L 180.8 251.6 L 184.6 252.3 L 188.4 253.0 L 192.2 253.7 L 196.1 254.3 L 199.9 254.9 L 203.7 255.5 L 207.5 256.0 L 211.3 256.5 L 215.2 256.9 L 219.0 257.3 L 222.8 257.7 L 226.7 258.1 L 230.5 258.5 L 234.3 258.8 L 238.1 259.1 L 242.0 259.4 L 245.8 259.7 L 249.6 260.0 L 253.4 260.3 L 257.2 260.5 L 261.1 260.8 L 264.9 261.0 L 268.7 261.2 L 272.5 261.4 L 276.4 261.6 L 280.2 261.8 L 284.0 262.0 L 287.9 262.1 L 291.7 262.3 L 295.5 262.5 L 299.3 262.6 L 303.1 262.8 L 307.0 262.9 L 310.8 263.0 L 314.6 263.2 L 318.5 263.3 L 322.3 263.4 L 326.1 263.5 L 329.9 263.6 L 333.8 263.7 L 337.6 263.8 L 341.4 263.9 L 345.2 264.0 L 349.1 264.1 L 352.9 264.2 L 356.7 264.3 L 360.5 264.4 L 364.4 264.5 L 368.2 264.5 L 372.0 264.6"/>
+      <line class="axis" x1="162.2" y1="268" x2="162.2" y2="196" style="stroke:var(--warm);stroke-dasharray:4 3"/>
+      <circle class="dot" cx="162.2" cy="200.5" r="4.2"/>
+      <circle class="dot2" cx="162.2" cy="246.9" r="4.2"/>
+      <text class="lbl" x="150" y="288" style="fill:var(--warm)">1.6</text>
+      <text class="lbl" x="190" y="184" style="fill:var(--muted)">φ/E = r</text>
+      <circle cx="548" cy="168" r="70.4" fill="none" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:5 4"/>
+      <line class="curve" style="stroke-width:1;opacity:.55" x1="558.0" y1="168.0" x2="618.4" y2="168.0"/>
+      <line class="curve" style="stroke-width:1;opacity:.55" x1="556.7" y1="173.0" x2="609.0" y2="203.2"/>
+      <line class="curve" style="stroke-width:1;opacity:.55" x1="553.0" y1="176.7" x2="583.2" y2="229.0"/>
+      <line class="curve" style="stroke-width:1;opacity:.55" x1="548.0" y1="178.0" x2="548.0" y2="238.4"/>
+      <line class="curve" style="stroke-width:1;opacity:.55" x1="543.0" y1="176.7" x2="512.8" y2="229.0"/>
+      <line class="curve" style="stroke-width:1;opacity:.55" x1="539.3" y1="173.0" x2="487.0" y2="203.2"/>
+      <line class="curve" style="stroke-width:1;opacity:.55" x1="538.0" y1="168.0" x2="477.6" y2="168.0"/>
+      <line class="curve" style="stroke-width:1;opacity:.55" x1="539.3" y1="163.0" x2="487.0" y2="132.8"/>
+      <line class="curve" style="stroke-width:1;opacity:.55" x1="543.0" y1="159.3" x2="512.8" y2="107.0"/>
+      <line class="curve" style="stroke-width:1;opacity:.55" x1="548.0" y1="158.0" x2="548.0" y2="97.6"/>
+      <line class="curve" style="stroke-width:1;opacity:.55" x1="553.0" y1="159.3" x2="583.2" y2="107.0"/>
+      <line class="curve" style="stroke-width:1;opacity:.55" x1="556.7" y1="163.0" x2="609.0" y2="132.8"/>
+      <circle class="dot2" cx="548" cy="168" r="5"/>
+      <text class="lbl" x="536" y="190" style="fill:var(--red)">Q</text>
+      <text class="lbl" x="588" y="82" style="fill:var(--warm)">r = 1.6</text>
+      <text class="lbl" x="466" y="264">E·4πr² = Q</text>
+      <text class="lbl" x="466" y="282">通量与 r 无关</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左图两条曲线共用同一纵轴刻度，在 \(r=0.5\) 处归一。青色是 \(\varphi\propto1/r\)，朱红虚线是 \(E\propto1/r^2\)：半径从 1.6 走到 3.2，势减半，场降到四分之一。图上把观测半径固定为 \(r=1.6\)（归一化单位），因为两条曲线只在同一半径上读，比值 \(\varphi/E=r\) 才有意义；换成别的半径，这个比值跟着变，就不是同一个读数了。右图高斯球面也取 \(r=1.6\)，十二条放射线穿过球面，球面面积随 \(r^2\) 涨，通量 \(E\cdot4\pi r^2\) 始终等于 \(Q\)。势与场差一阶，别把 \(1/r\) 与 \(1/r^2\) 混着背。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <p><b>把格林函数里的 \(4\pi\) 当成单位制的产物删掉。</b>写成 \(\nabla^2(1/r)=-\delta^{(3)}(\mathbf r)\)，库仑解就少了 \(1/4\pi\)，场强整体大 \(4\pi\) 倍。正确的式子 \(\nabla^2(1/r)=-4\pi\delta^{(3)}(\mathbf r)\) 里的 \(4\pi\) 来自 \(\int\mathrm d\Omega=4\pi\)，与高斯制、Heaviside 制无关；在 SI 里它藏在 \(1/4\pi\varepsilon_0\) 中。</p>
+</div>
+
+<h2 id="s-L7-06-03">多极展开：远处只记得住几个数</h2>
+
+<p>一根两米长的天线、一个蛋白质分子、一颗带电的雨滴，形状都可以很复杂。可站在几十米外测它们的电场，只需要几个数：总电荷、偶极矩、四极矩。这不是因为远处的仪器粗糙，而是因为 \(1/R\) 展开以后，高阶项被距离压得飞快。</p>
+
+<p>设观测点在 \(\mathbf x\)，\(r=|\mathbf x|\)，\(\hat{\mathbf n}=\mathbf x/r\)；源在原点附近，尺寸 \(a=\max|\mathbf x'|\)。把 \(R=|\mathbf x-\mathbf x'|\) 按 \(a/r\) 的幂展开：</p>
+
+<div class="eq" id="eq-8-2-6-04">
+  \[ \frac{1}{R}=\frac1r+\frac{\mathbf x'\cdot\hat{\mathbf n}}{r^2}+\frac{3(\mathbf x'\cdot\hat{\mathbf n})^2-r'^2}{2r^3}+\cdots \]
+</div>
+
+<p>这个展开不是随手写的泰勒级数。对 \(1/|\mathbf x-\mathbf x'|\) 在 \(\mathbf x'=0\) 处展开，每一项是 \((\mathbf x'\cdot\nabla')^l(1/r)\)，而三维里这一串正好是 Legendre 多项式 \(P_l(\cos\theta)\) 除以 \(r^{l+1}\)。是拉普拉斯方程的解在球坐标下的分离变量，决定了展开按 \(1/r\) 的整数次幂走，而不是按别的函数走。逐项积分，定义三个矩——总电荷、偶极矩、无迹四极矩：</p>
+
+<div class="eq" id="eq-8-2-6-05">
+  \[ \varphi=\frac{1}{4\pi}\left[\frac{q}{r}+\frac{\mathbf p\cdot\hat{\mathbf n}}{r^{2}}
+     +\frac12\frac{Q_{ij}\hat n_i\hat n_j}{r^{3}}+\cdots\right],\quad
+     q=\int\rho\,\mathrm d^3x',\ \ \mathbf p=\int\rho\,\mathbf x'\,\mathrm d^3x',\ \ Q_{ij}=\int\rho\bigl(3x'_ix'_j-r'^2\delta_{ij}\bigr)\mathrm d^3x' . \]
+</div>
+
+<p>三个系数必须记准：单极项 \(1/r\) 前没有额外因子，偶极项 \(\mathbf p\cdot\hat{\mathbf n}/r^2\) 也没有，四极项是 \(\frac12Q_{ij}\hat n_i\hat n_j/r^3\)。那个 \(\frac12\) 来自 \(Q_{ij}\) 的定义里已经带了 \(3x_ix_j-r^2\delta_{ij}\)：若不除 2，轴线上的四极势会比直接积分的结果大一倍。用 \(D_{ij}=Q_{ij}\) 的写法时，四极项常写成 \(D_{ij}\hat n_i\hat n_j/(2r^3)\)，两种写法是同一个数。\(Q_{ij}\) 无迹（\(Q_{ii}=0\)），对称，所以只有五个独立分量，这一点在第 10 课的引力波里还会原样出现。</p>
+
+<p>截到哪一阶，取决于要多准。第 \(l\) 阶项的相对大小是 \((a/r)^l\)。只留单极、丢掉偶极，相对误差约 \(a/r\)：\(r=10a\) 时还有 \(10\%\)，这种精度在实验室里不够用。截到偶极、丢掉四极，误差降到 \((a/r)^2\)：\(r=10a\) 时 \(1\%\)，这正是“截到四极需 \(r/a\gtrsim10\)”那条经验规则的来源——它说的是拿偶极作主项的情形。截到四极、丢掉八极，误差是 \((a/r)^3\)：\(r=4.6a\) 就到 \(1\%\)，\(r=10a\) 时只剩 \(0.1\%\)。中性分子 \(q=0\)，第一项就是偶极，误差按 \((a/r)^2\) 走；只算单极会得到零场，误差是百分之百。</p>
+
+<p>适用条件有两条，缺一不可。第一，\(r\gg a\)：这是级数收敛的条件，近到 \(r\sim a\) 时比值接近 1，展开发散，必须回到精确积分。第二，源随时间变化时必须 \(a\ll\lambda/(2\pi)=1/\omega\)：展开默认“源在同一时刻的形状”决定远处的场，若源的尺寸与波长可比，不同部位发出的波相位差显著，必须回到推迟势的完整积分，辐射项也不能只留最低阶。</p>
+
+<p>对称性选择定则把“远处只需要几个数”这句话变得可算。\(q=0\) 时单极项消失；\(\mathbf p=0\) 当且仅当分布具有反演对称 \(\rho(-\mathbf x')=\rho(\mathbf x')\)；\(Q_{ij}=0\) 当且仅当分布球对称。远区简单不是因为源简单，而是因为高阶矩被对称性掐掉了。中性原子 \(q=0\)、\(\mathbf p\) 可能不为零；中性且反演对称的分子 \(\mathbf p=0\)，第一非零项就是四极；球对称的电荷分布只剩单极，这正是下一节球壳定理的另一种说法。</p>
+
+<figure class="lab" id="fig-multipole">
+  <div class="lab-head"><span class="fig-no">图 2-06</span><h3>单极、偶极、四极：角分布越往后越“多瓣”</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 300" role="img" aria-label="单极、偶极与四极的远场角分布极坐标图，三幅并排">
+      <title>单极、偶极与四极的角分布</title>
+      <desc>三幅极坐标图并排。左图单极是圆，各向同性；中图偶极是两个相切的圆瓣，沿极轴正负各一；右图四极是两个沿极轴的大瓣和两个在赤道方向的小瓣，小瓣的径向尺度是大瓣的一半。</desc>
+      <line class="grid" x1="46" y1="150" x2="214" y2="150"/>
+      <line class="grid" x1="130" y1="60" x2="130" y2="240"/>
+      <path class="curve" style="fill:var(--accent);fill-opacity:.10" d="M 214.0 150.0 L 213.5 141.2 L 212.2 132.5 L 209.9 124.0 L 206.7 115.8 L 202.7 108.0 L 198.0 100.6 L 192.4 93.8 L 186.2 87.6 L 179.4 82.0 L 172.0 77.3 L 164.2 73.3 L 156.0 70.1 L 147.5 67.8 L 138.8 66.5 L 130.0 66.0 L 121.2 66.5 L 112.5 67.8 L 104.0 70.1 L 95.8 73.3 L 88.0 77.3 L 80.6 82.0 L 73.8 87.6 L 67.6 93.8 L 62.0 100.6 L 57.3 108.0 L 53.3 115.8 L 50.1 124.0 L 47.8 132.5 L 46.5 141.2 L 46.0 150.0 L 46.5 158.8 L 47.8 167.5 L 50.1 176.0 L 53.3 184.2 L 57.3 192.0 L 62.0 199.4 L 67.6 206.2 L 73.8 212.4 L 80.6 218.0 L 88.0 222.7 L 95.8 226.7 L 104.0 229.9 L 112.5 232.2 L 121.2 233.5 L 130.0 234.0 L 138.8 233.5 L 147.5 232.2 L 156.0 229.9 L 164.2 226.7 L 172.0 222.7 L 179.4 218.0 L 186.2 212.4 L 192.4 206.2 L 198.0 199.4 L 202.7 192.0 L 206.7 184.2 L 209.9 176.0 L 212.2 167.5 L 213.5 158.8 Z"/>
+      <line class="grid" x1="276" y1="150" x2="444" y2="150"/>
+      <line class="grid" x1="360" y1="60" x2="360" y2="240"/>
+      <path class="curve" style="fill:var(--accent);fill-opacity:.10" d="M 360.0 150.0 L 360.6 157.3 L 362.5 164.4 L 365.6 171.0 L 369.8 177.0 L 375.0 182.2 L 381.0 186.4 L 387.6 189.5 L 394.7 191.4 L 402.0 192.0 L 409.3 191.4 L 416.4 189.5 L 423.0 186.4 L 429.0 182.2 L 434.2 177.0 L 438.4 171.0 L 441.5 164.4 L 443.4 157.3 L 444.0 150.0 L 443.4 142.7 L 441.5 135.6 L 438.4 129.0 L 434.2 123.0 L 429.0 117.8 L 423.0 113.6 L 416.4 110.5 L 409.3 108.6 L 402.0 108.0 L 394.7 108.6 L 387.6 110.5 L 381.0 113.6 L 375.0 117.8 L 369.8 123.0 L 365.6 129.0 L 362.5 135.6 L 360.6 142.7 Z"/>
+      <path class="curve2" style="fill:var(--red);fill-opacity:.10" d="M 360.0 150.0 L 359.4 142.7 L 357.5 135.6 L 354.4 129.0 L 350.2 123.0 L 345.0 117.8 L 339.0 113.6 L 332.4 110.5 L 325.3 108.6 L 318.0 108.0 L 310.7 108.6 L 303.6 110.5 L 297.0 113.6 L 291.0 117.8 L 285.8 123.0 L 281.6 129.0 L 278.5 135.6 L 276.6 142.7 L 276.0 150.0 L 276.6 157.3 L 278.5 164.4 L 281.6 171.0 L 285.8 177.0 L 291.0 182.2 L 297.0 186.4 L 303.6 189.5 L 310.7 191.4 L 318.0 192.0 L 325.3 191.4 L 332.4 189.5 L 339.0 186.4 L 345.0 182.2 L 350.2 177.0 L 354.4 171.0 L 357.5 164.4 L 359.4 157.3 Z"/>
+      <line class="grid" x1="506" y1="150" x2="674" y2="150"/>
+      <line class="grid" x1="590" y1="60" x2="590" y2="240"/>
+      <path class="curve" style="fill:var(--accent);fill-opacity:.10" d="M 590.0 150.0 L 596.8 158.1 L 605.2 165.1 L 614.9 170.7 L 625.2 174.5 L 635.8 176.3 L 646.0 176.0 L 655.3 173.6 L 663.1 169.5 L 669.0 163.9 L 672.7 157.2 L 674.0 150.0 L 672.7 142.8 L 669.0 136.1 L 663.1 130.5 L 655.3 126.4 L 646.0 124.0 L 635.8 123.7 L 625.2 125.5 L 614.9 129.3 L 605.2 134.9 L 596.8 141.9 L 590.0 150.0 Z M 590.0 150.0 L 583.2 141.9 L 574.8 134.9 L 565.1 129.3 L 554.8 125.5 L 544.2 123.7 L 534.0 124.0 L 524.7 126.4 L 516.9 130.5 L 511.0 136.1 L 507.3 142.8 L 506.0 150.0 L 507.3 157.2 L 511.0 163.9 L 516.9 169.5 L 524.7 173.6 L 534.0 176.0 L 544.2 176.3 L 554.8 174.5 L 565.1 170.7 L 574.8 165.1 L 583.2 158.1 L 590.0 150.0 Z"/>
+      <path class="curve2" style="fill:var(--red);fill-opacity:.10" d="M 590.0 150.0 L 595.1 141.3 L 598.2 132.6 L 599.3 124.6 L 598.7 117.7 L 596.7 112.4 L 593.6 109.1 L 590.0 108.0 L 586.4 109.1 L 583.3 112.4 L 581.3 117.7 L 580.7 124.6 L 581.8 132.6 L 584.9 141.3 L 590.0 150.0 Z M 590.0 150.0 L 584.9 158.7 L 581.8 167.4 L 580.7 175.4 L 581.3 182.3 L 583.3 187.6 L 586.4 190.9 L 590.0 192.0 L 593.6 190.9 L 596.7 187.6 L 598.7 182.3 L 599.3 175.4 L 598.2 167.4 L 595.1 158.7 L 590.0 150.0 Z"/>
+      <text class="lbl" x="106" y="62" style="fill:var(--accent)">1</text>
+      <text class="lbl" x="336" y="62" style="fill:var(--accent)">cos θ</text>
+      <text class="lbl" x="540" y="62" style="fill:var(--accent)">(3cos²θ−1)/2</text>
+      <text class="lbl" x="96" y="262">单极 · 1/r</text>
+      <text class="lbl" x="322" y="262">偶极 · 1/r²</text>
+      <text class="lbl" x="550" y="262">四极 · 1/r³</text>
+      <text class="lbl" x="84" y="282">各向同性</text>
+      <text class="lbl" x="322" y="282">两瓣，极轴最强</text>
+      <text class="lbl" x="536" y="282">四瓣，赤道反向</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>极坐标画的是“远处的相对场强乘以 \(r^{l+1}\)”，三幅图的径向尺度相同：单极是圆，偶极是两个相切圆瓣，四极是两个沿极轴的大瓣加两个赤道方向的小瓣，小瓣的径向尺寸恰为大瓣的一半。把偶极按权重混进四极，形状会从四瓣连续变到双瓣；图上把权重固定为 0，只画纯四极，因为要比较的是“每一阶单独长什么样”，混进两阶的叠加反而看不清瓣数。真实远场是这些形状按 \(1/r^{l+1}\) 叠起来，不是单一形状。</p></figcaption>
+</figure>
+
+<h2 id="s-L7-06-04">偶极场：极轴与赤道差一个负二</h2>
+
+<p>多极展开给出的是势。要场，得再求一次梯度。偶极部分 \(\varphi_{\rm dip}=\mathbf p\cdot\hat{\mathbf n}/(4\pi r^2)\)，取负梯度时用到 \(\nabla(\mathbf p\cdot\hat{\mathbf n}/r^2)\) 的两项：径向掉一阶，角向转一次，合起来是</p>
+
+<div class="eq" id="eq-8-2-6-06">
+  \[ \mathbf E_{\rm dip}=\frac{3(\mathbf p\cdot\hat{\mathbf n})\hat{\mathbf n}-\mathbf p}{4\pi r^{3}} . \]
+</div>
+
+<p>极轴方向 \(\hat{\mathbf n}\parallel\mathbf p\)，括号里是 \(3\mathbf p-\mathbf p=2\mathbf p\)，得 \(2\mathbf p/(4\pi r^3)\)；赤道方向 \(\hat{\mathbf n}\perp\mathbf p\)，括号里是 \(-\mathbf p\)，得 \(-\mathbf p/(4\pi r^3)\)。两处差因子 \(-2\)：不仅大小差一倍，方向还相反。这个负号是“偶极场不是各向同性”的全部内容，也是把偶极场背成 \(\mathbf p/(4\pi r^3)\) 一定会错的地方——那样背，赤道的场会指错方向，极轴的场会小一半。四极场再降一阶：\(\mathbf E_Q\) 的两个部分分别按 \(1/r^4\) 衰减，与展开判据 \((a/r)\) 自洽。偶极按 \(1/r^3\)、四极按 \(1/r^4\)，每升一阶多一个 \(1/r\)。</p>
+
+<p>磁的多极从 \(l=1\) 起，因为没有磁单极。恒定电流满足 \(\int\mathbf j\,\mathrm d^3x'=0\)：闭合电流没有净“电流荷”，证明只需对 \(\nabla\cdot(x_i\mathbf j)\) 积分并用 \(\nabla\cdot\mathbf j=0\)。所以磁展开没有单极项，第一项是磁偶极：</p>
+
+<div class="eq" id="eq-8-2-6-07">
+  \[ \mathbf m=\frac12\int\mathbf x'\times\mathbf j(\mathbf x')\,\mathrm d^3x',\qquad
+     \mathbf A_{\rm dip}=\frac{\mathbf m\times\hat{\mathbf n}}{4\pi r^{2}},\qquad
+     \mathbf B_{\rm dip}=\frac{3(\mathbf m\cdot\hat{\mathbf n})\hat{\mathbf n}-\mathbf m}{4\pi r^{3}} . \]
+</div>
+
+<p>平面环 \(I\)、面积 \(S\) 时 \(m=IS\)。那个 \(\frac12\) 不能丢：用 \(\mathbf m=\int\mathbf x'\times\mathbf j\) 算圆环会得到 \(2I\pi a^2\)，场强整体大一倍。\(\mathbf B_{\rm dip}\) 与 \(\mathbf E_{\rm dip}\) 形式同构，但这是几何同构，不是物理同一：\(\mathbf p\) 的单位是 \(\mathrm{C\cdot m}\)，\(\mathbf m\) 是 \(\mathrm{A\cdot m^2}\)；\(c=1\) 下两者量纲相同，恢复 \(c\) 后 \(\mathbf m\) 要多一个 \(1/c\)。</p>
+
+<div class="note">
+  <p><b>算例 6.1　地球磁偶极。</b>取 \(m=7.9\times10^{22}\ \mathrm{A\cdot m^2}\)、\(R_E=6.371\times10^{6}\ \mathrm m\)。赤道处 \(\mathbf m\perp\hat{\mathbf n}\)，\(|\mathbf B|=m/(4\pi R_E^3)=\mu_0m/(4\pi R_E^3)=7.9\times10^{15}/2.587\times10^{20}=3.06\times10^{-5}\ \mathrm T=0.306\ \mathrm G\)。极区 \(\mathbf m\parallel\hat{\mathbf n}\)，因子 2，得 \(0.611\ \mathrm G\)。两者都落在实测 \(0.25\text{–}0.65\ \mathrm G\) 区间内。\(10R_E\) 处按 \(1/r^3\) 衰减，得 \(3.06\times10^{-8}\ \mathrm T=30.6\ \mathrm{nT}\)。极区与赤道的 2 倍差是 \([3(\mathbf m\cdot\hat{\mathbf n})\hat{\mathbf n}-\mathbf m]\) 的几何结果，不是数据拟合。</p>
+</div>
+
+<div class="wrong">
+  <p><b>把偶极场背成 \(\mathbf p/(4\pi r^3)\)，或把磁偶极矩少写 \(\frac12\)。</b>前者会算出赤道与极轴场强相同、方向永远沿 \(\mathbf p\)；正确式是 \([3(\mathbf p\cdot\hat{\mathbf n})\hat{\mathbf n}-\mathbf p]/4\pi r^3\)，极轴 \(2\mathbf p/4\pi r^3\)、赤道 \(-\mathbf p/4\pi r^3\)。后者用 \(\mathbf m=\int\mathbf x'\times\mathbf j\) 算圆环得 \(2I\pi a^2\)，场强整体大一倍；正确式带 \(\frac12\)，平面环 \(m=IS\)。</p>
+</div>
+
+<h2 id="s-L7-06-05">球壳定理：壳内为零是算出来的</h2>
+
+<p>取半径 \(R\)、总电荷 \(Q\) 的均匀带电球壳，观测点在球外 \(r\gt R\) 或球内 \(r\lt R\)。球对称保证 \(\mathbf E=E_r(r)\hat{\mathbf r}\)。取半径 \(r\) 的同心球面作高斯面，\(\oint\mathbf E\cdot\mathrm d\mathbf S=4\pi r^2E_r\)。</p>
+
+<p>球外：包围的电荷是 \(Q\)，\(4\pi r^2E_r=Q\)，故 \(E_r=Q/(4\pi r^2)\)——与把所有电荷堆在球心的点电荷完全相同。球内：\(r\lt R\) 的高斯面里没有电荷，\(4\pi r^2E_r=0\)，故 \(E_r=0\)。不是“很小”，是严格为零。壳上每一小块对面元 \(P\) 的场，被对面那块的场精确抵消；这个抵消只依赖球对称与平方反比，两者缺一不可。若场按 \(1/r^3\) 衰减，壳内就不为零，牛顿与库仑的平方反比因此可以被这类实验检验。</p>
+
+<p>势的读法不同。球外 \(\varphi=Q/(4\pi r)\)；球内 \(\mathbf E=0\) 意味着势在球内是常数，等于球面上的值 \(\varphi=Q/(4\pi R)\)。所以球壳内部的势不为零，只是没有梯度——把一个电荷从球心搬到壳内任意一点不做功，但把它从壳内搬到无穷远要做 \(qQ/(4\pi R)\) 的功。把“场为零”与“势为零”混为一谈，是这一节最常见的概念滑倒。</p>
+
+<p>这条定理解释了为什么带电球、地球、太阳的引力在外部都能当点源处理：球对称分布的 \(1/r^2\) 场在外部不留“形状痕迹”。它和导体壳不是同一件事。导体材料内部场为零，靠的是自由电荷重新排布；球壳定理说的是一个几何上均匀带电的球壳在壳内各点产生的场为零，不需要任何导体。两者都能让壳内场为零，理由不能互换。</p>
+
+<figure class="lab" id="fig-shell">
+  <div class="lab-head"><span class="fig-no">图 2-07</span><h3>球壳定理：壳内严格为零，壳外等效点电荷</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="带电球壳截面，壳外观测点有向外的场箭头，壳内观测点标注场为零">
+      <title>球壳内外的场</title>
+      <desc>青色双圈是球壳截面，中心标 Q。壳外半径 2.2 处有观测点 P，朱红箭头沿径向朝外，长度按场强放大画；虚线圆是过 P 的高斯面。壳内半径 0.6 处有观测点 P 一撇，旁边标注场等于零。</desc>
+      <circle cx="330" cy="168" r="50.4" fill="none" class="curve"/>
+      <circle cx="330" cy="168" r="43.4" fill="none" class="grid" style="stroke-width:1"/>
+      <circle cx="330" cy="168" r="92.4" fill="none" class="ghost" style="stroke:var(--warm);stroke-dasharray:5 4"/>
+      <line class="curve" style="stroke-width:1.2;opacity:.6" x1="384.0" y1="190.3" x2="413.5" y2="202.6"/>
+      <line class="curve" style="stroke-width:1.2;opacity:.6" x1="352.3" y1="222.0" x2="364.6" y2="251.5"/>
+      <line class="curve" style="stroke-width:1.2;opacity:.6" x1="307.7" y1="222.0" x2="295.4" y2="251.5"/>
+      <line class="curve" style="stroke-width:1.2;opacity:.6" x1="276.0" y1="190.3" x2="246.5" y2="202.6"/>
+      <line class="curve" style="stroke-width:1.2;opacity:.6" x1="276.0" y1="145.7" x2="246.5" y2="133.4"/>
+      <line class="curve" style="stroke-width:1.2;opacity:.6" x1="307.7" y1="114.0" x2="295.4" y2="84.5"/>
+      <line class="curve" style="stroke-width:1.2;opacity:.6" x1="352.3" y1="114.0" x2="364.6" y2="84.5"/>
+      <line class="curve" style="stroke-width:1.2;opacity:.6" x1="384.0" y1="145.7" x2="413.5" y2="133.4"/>
+      <circle class="dot2" cx="330" cy="168" r="4.5"/>
+      <text class="lbl" x="318" y="190" style="fill:var(--red)">Q</text>
+      <circle class="dot" cx="422.4" cy="168" r="4.5"/>
+      <text class="lbl" x="416" y="190" style="fill:var(--accent)">P</text>
+      <line style="stroke:var(--red);stroke-width:2.4" x1="422.4" y1="168" x2="458" y2="168"/>
+      <path class="dot2" d="M 465.1 168 L 455.5 162.6 L 455.5 173.4 Z"/>
+      <circle class="dot2" cx="355.2" cy="168" r="4"/>
+      <text class="lbl" x="332" y="140" style="fill:var(--red)">E = 0</text>
+      <text class="lbl" x="360" y="188" style="fill:var(--red)">P′</text>
+      <text class="lbl" x="286" y="128" style="fill:var(--accent)">R</text>
+      <text class="lbl" x="420" y="82" style="fill:var(--warm)">r = 2.2</text>
+      <text class="lbl" x="36" y="296">壳外 E = Q/4πr²；壳内 E = 0，φ 却是常数 Q/4πR</text>
+      <text class="lbl" x="36" y="312">取 Q = 1，R = 1.2，φ(2.2) = 0.0362，φ(0.6) = 0.0663</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>圈是球壳的截面，虚线圆是过 \(P\) 的高斯面。三个长度固定为 \(R=1.2\)、壳外 \(r=2.2\)、壳内 \(r=0.6\)，用同一比例尺。固定是有原因的：只有把壳外与壳内两个读数同时放进一张图，“按 \(1/r^2\) 衰减”与“严格为零”的差别才看得见；只画一个点，容易把“场小”误读成“场为零”。壳外箭头长度按 \(|E|\) 放大画，\(r=2.2\) 处 \(E=Q/(4\pi r^2)=0.0164\)。壳内那一点的势并不小，\(\varphi(0.6)=\varphi(1.2)=0.0663\)，比壳外的 \(0.0362\) 还大——场为零不等于势为零。</p></figcaption>
+</figure>
+
+<h2 id="s-L7-06-06">介质与 4π：D 只认自由电荷</h2>
+
+<p>把一块玻璃板塞进电容器，电容变大几倍。玻璃里有 \(10^{23}\) 个原子，每个原子的正负电荷都被外场拉开了一点，你不可能把每一个都写进 \(\rho\)。做法是平均：外场把电荷拉开，产生极化强度 \(\mathbf P\)（单位体积的电偶极矩）与磁化强度 \(\mathbf M\)（单位体积的磁偶极矩），它们对应两套束缚源：</p>
+
+<div class="eq" id="eq-8-2-6-08">
+  \[ \rho_b=-\nabla\cdot\mathbf P,\qquad \mathbf j_b=\partial_t\mathbf P+\nabla\times\mathbf M . \]
+</div>
+
+<p>这两条都能逐句读出来。极化把一个电荷 \(q\) 从 \(\mathbf x'\) 挪到 \(\mathbf x'+\mathbf d\)，等效于两端各留 \(\mp q\)，单位体积的净电荷就是 \(-\nabla\cdot\mathbf P\)；电荷的移动同时是电流，\(\partial_t\mathbf P\) 是极化电流；磁化是微观电流环，宏观看等效于体电流 \(\nabla\times\mathbf M\)。注意 \(\rho_b\) 是“净”束缚电荷：均匀极化体内部正负抵消，只剩表面一层 \(\sigma_b=\mathbf P\cdot\hat{\mathbf n}\)。</p>
+
+<p>把束缚源并进总源，电方程变成 \(\nabla\cdot\mathbf E=\rho_f-\nabla\cdot\mathbf P\)，移项得 \(\nabla\cdot(\mathbf E+\mathbf P)=\rho_f\)，于是定义 \(\mathbf D\equiv\mathbf E+\mathbf P\)。磁方程把 \(\nabla\times\mathbf M\) 移到左边，得 \(\nabla\times(\mathbf B-\mathbf M)=\mathbf j_f+\partial_t(\mathbf E+\mathbf P)\)，于是 \(\mathbf H\equiv\mathbf B-\mathbf M\)。四个方程合起来：</p>
+
+<div class="eq" id="eq-8-2-6-09">
+  \[ \nabla\cdot\mathbf D=\rho_f,\quad \nabla\times\mathbf H=\mathbf j_f+\partial_t\mathbf D,\quad
+     \nabla\cdot\mathbf B=0,\quad \nabla\times\mathbf E=-\partial_t\mathbf B;\qquad \mathbf D=\mathbf E+\mathbf P,\ \ \mathbf H=\mathbf B-\mathbf M . \]
+</div>
+
+<p>只有线性介质才补本构关系 \(\mathbf D=\varepsilon\mathbf E\)、\(\mathbf B=\mu\mathbf H\)。真空里 \(\mathbf P=\mathbf M=0\)、\(\mathbf D=\mathbf E\)、\(\mathbf H=\mathbf B\)，四个方程回到恒定场的形式。\(\mathbf D\) 与 \(\mathbf H\) 是记账工具，不是新的基本场：它们的源是自由电荷与自由电流，束缚部分已经被吸收进定义。把 \(\mathbf D\) 当成“更基本的场”是概念上的倒退。介质交界面上，\(\mathbf D\) 的法向分量跳过自由面电荷 \(\sigma_f\)，\(\mathbf E\) 的切向分量连续；这两条是把积分形式用在扁盒与窄环上得到的，与上面的定义一致。</p>
+
+<p>第六卷 L5-02 用高斯制，写 \(\mathbf D=\mathbf E+4\pi\mathbf P\)、\(\mathbf B=\mathbf H+4\pi\mathbf M\)；本卷用 Heaviside，写 \(\mathbf D=\mathbf E+\mathbf P\)、\(\mathbf H=\mathbf B-\mathbf M\)。两式不是矛盾，而是同一个定义在两套单位下的写法。关键是 \(E\) 与 \(P\) 的换算方向相反：本卷的 \(\mathbf E\) 比高斯制小 \(\sqrt{4\pi}\)，\(\mathbf P\) 则大 \(\sqrt{4\pi}\)。代进去看：</p>
+
+<div class="eq" id="eq-8-2-6-10">
+  \[ \mathbf D_{\rm HL}=\frac{\mathbf D_{\rm G}}{\sqrt{4\pi}}
+     =\frac{\mathbf E_{\rm G}+4\pi\mathbf P_{\rm G}}{\sqrt{4\pi}}
+     =\frac{\mathbf E_{\rm G}}{\sqrt{4\pi}}+\sqrt{4\pi}\,\mathbf P_{\rm G}
+     =\mathbf E_{\rm HL}+\mathbf P_{\rm HL},\qquad P_{\rm HL}=\sqrt{4\pi}\,P_{\rm G} . \]
+</div>
+
+<p>\(4\pi\) 被正好吸收掉，两条定义同时成立。这一点是全页最容易记反的地方：场量 \((E,D,B,H,A,\varphi)\) 变小，源与极化量 \((P,M,\rho,\mathbf j,q)\) 变大。只换 \(\mathbf E\) 不换 \(\mathbf P\)，\(\mathbf D\) 就差一个 \(4\pi\)；两卷混读时最常在这里出错。第六卷的 \(\mathbf D=\mathbf E+4\pi\mathbf P\) 在高斯制里完全正确，不需要改；本卷不照抄它，只因为单位不同。</p>
+
+<table>
+  <thead><tr><th>量</th><th>高斯制 → 本卷（HL）</th><th>方向</th></tr></thead>
+  <tbody>
+    <tr><td>\(E,D,B,H,A,\varphi\)</td><td>\(E_{\rm HL}=E_{\rm G}/\sqrt{4\pi}\)</td><td>除以 \(\sqrt{4\pi}\)</td></tr>
+    <tr><td>\(P,M,\rho,\mathbf j,q\)</td><td>\(P_{\rm HL}=\sqrt{4\pi}\,P_{\rm G}\)</td><td>乘以 \(\sqrt{4\pi}\)</td></tr>
+    <tr><td>\(\mathbf D\) 的定义</td><td>\(\mathbf D_{\rm G}=\mathbf E_{\rm G}+4\pi\mathbf P_{\rm G}\ \Leftrightarrow\ \mathbf D_{\rm HL}=\mathbf E_{\rm HL}+\mathbf P_{\rm HL}\)</td><td>等价</td></tr>
+    <tr><td>能量密度</td><td>\(u_{\rm G}=(E_{\rm G}^2+B_{\rm G}^2)/8\pi=u_{\rm HL}=\frac12(E_{\rm HL}^2+B_{\rm HL}^2)\)</td><td>数值相同</td></tr>
+  </tbody>
+</table>
+
+<p>自洽检查用 \(q\varphi\)：\(q_{\rm HL}\varphi_{\rm HL}=(\sqrt{4\pi}q_{\rm G})(\varphi_{\rm G}/\sqrt{4\pi})=q_{\rm G}\varphi_{\rm G}\)，相互作用能不变；同理 \(qE\)、\(\rho\varphi\)、\(E^2/2\) 都不变。凡是“场乘源”或“场平方”的组合都必须不变，这是检验换算有没有写反的快办法。</p>
+
+<h2 id="s-L7-06-07">边界：多极展开在哪一步失效</h2>
+
+<p>多极级数很好看，但它只在三个尺度条件同时成立时才可信。三条边界对应三种物理，不是同一条限制的三种说法。</p>
+
+<p>第一条，观测距离不能接近源尺寸。级数的比值是 \(a/r\)，\(r\) 掉到 \(2a\) 时，四极项与偶极项差不多大，截断以后算出的方向都可能反掉；\(r\sim a\) 时级数直接发散，必须回到 \(\varphi=(1/4\pi)\int\rho/R\) 的精确积分。近区的场还强烈依赖源的具体形状，几个矩根本不够描述。</p>
+
+<p>第二条，源的尺寸不能逼近波长。展开默认源各点在“同一时刻”的形状决定远处的场，这等于假设光穿过源的时间 \(a/c\) 可以忽略。可推迟势里每个源点的时间本来就不一样，相位差约 \(a/\lambda\cdot2\pi\)。取 \(a=\lambda/10\)，相位差 \(0.63\ \mathrm{rad}\)，约 \(36^\circ\)；两个部位的场叠加时，这个相位差足以把加强变成抵消。天线、散射体、分子的光学响应，都不能用静态多极。</p>
+
+<p>第三条，含时源的远区主导项不是多极项。第 7 课会算出，辐射场按 \(1/r\) 衰减，而静态偶极按 \(1/r^3\)、四极按 \(1/r^4\)。走得足够远，\(1/r\) 那一项必然盖过所有 \(1/r^{l+1}\)。静态多极展开描述的是“绑在源附近的场”，不是辐射。把地球磁偶极公式搬到脉冲星上，会漏掉全部辐射。</p>
+
+<div class="note">
+  <p><b>算例 6.2　圆环轴线：偶极近似的误差按 \((a/z)^2\) 收缩。</b>半径 \(a=1.0\ \mathrm{cm}\)、电流 \(I=1.0\ \mathrm A\)，轴上精确场 \(B=\mu_0Ia^2/[2(a^2+z^2)^{3/2}]\)，偶极近似 \(B=\mu_0m/(2\pi z^3)\)、\(m=I\pi a^2=3.14\times10^{-4}\ \mathrm{A\cdot m^2}\)。\(z=10a\) 时精确 \(61.90\ \mathrm{nT}\)、近似 \(62.83\ \mathrm{nT}\)，差 \(1.50\%\)；\(z=30a\) 差 \(0.167\%\)；\(z=100a\) 差 \(0.015\%\)。\(z\) 每涨 3 倍误差缩小 9 倍，正是 \((a/z)^2\)。原因：圆环轴对称，磁多极只剩 \(l=1,3,5,\dots\)，第一修正就是 \(l=3\) 对 \(l=1\) 的 \((a/z)^2\)。要把误差压到 1% 以下，需 \(z/a\gtrsim12\)。</p>
+</div>
+
+<div class="wrong">
+  <p><b>在近区或 \(a\sim\lambda\) 时仍用多极展开。</b>对 \(r\lt a\) 的场写 \(q/r+\mathbf p\cdot\hat{\mathbf n}/r^2\)，级数发散；对天线用静态偶极场，会漏掉 \(1/r\) 的辐射项。先核两个条件 \(r\gg a\) 与 \(a\ll\lambda/(2\pi)\)，不满足就回到推迟势积分。</p>
+</div>
+
+<p>第 7 课从这里的出口很清楚：把 \(1/R\) 换成推迟格林函数 \(\delta(t'-t+R/c)/(4\pi R)\)，静态展开的每一项都多一个时间延迟；再把源写成 \(e^{-i\omega t}\)，远区就分出 \(1/r\) 的辐射项与 \(1/r^{l+1}\) 的近区项。第 10 课的四极辐射会重新用到这一节的 \(Q_{ij}\)：引力波没有单极与偶极辐射，因为总质量与质心守恒把前两阶掐掉了，领头项正是无迹四极矩。同一个 \(Q_{ij}\)，在静电里决定远处的四极场，在引力里决定辐射功率。</p>
+
+<h2 id="s-L7-06-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(\nabla^2\varphi=-\rho\) 与球对称出发，推出点电荷的 \(\mathbf E=q\mathbf x/(4\pi r^3)\)，并用高斯定理核对；再说明为什么 \(1/r\) 的势对应 \(1/r^2\) 的场。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>球对称时 \(\varphi=\varphi(r)\)，\(\nabla^2\varphi=r^{-2}\mathrm d(r^2\varphi')/\mathrm dr\)。除原点外 \(\rho=0\)，故 \((r^2\varphi')'=0\)，积分得 \(\varphi'=C_1/r^2\)，再积得 \(\varphi=-C_1/r+C_2\)。取 \(\varphi(\infty)=0\) 得 \(C_2=0\)；在原点附近对 \(\nabla^2\varphi=-\rho\) 做球体积分，用高斯定理 \(\int\nabla^2\varphi\,\mathrm dV=-q\)，左边 \(=4\pi r^2\varphi'=4\pi C_1\)，故 \(C_1=-q/4\pi\)，即 \(\varphi=q/(4\pi r)\)。</p>
+    <p>场：\(\mathbf E=-\nabla\varphi=-\varphi'(r)\hat{\mathbf r}=q\hat{\mathbf r}/(4\pi r^2)=q\mathbf x/(4\pi r^3)\)。高斯定理：\(\oint\mathbf E\cdot\mathrm d\mathbf S=(q/4\pi r^2)4\pi r^2=q\)，与 \(\nabla\cdot\mathbf E=\rho\) 一致。</p>
+    <p>幂次：\(\varphi\propto r^{-1}\)，取梯度降一阶，得 \(E\propto r^{-2}\)。在三维里这是唯一同时满足球对称与 \(\nabla^2\varphi=0\)（除原点）的幂次，换成 \(r^{-2}\) 的势就给不出零散度。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>三个电荷：\(+q\) 在 \(z=\pm a\)，\(-2q\) 在原点。求 \(q_{\rm tot}\)、\(\mathbf p\)、\(Q_{ij}\)，写出轴线上的势到 \(r^{-3}\) 阶，并核对轴线场强。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>矩：\(q_{\rm tot}=q+q-2q=0\)；\(\mathbf p=q(a\hat{\mathbf z})+q(-a\hat{\mathbf z})+(-2q)\cdot0=0\)；四极用 \(Q_{ij}=\sum_nq_n(3x_{ni}x_{nj}-r_n^2\delta_{ij})\)。两个 \(+q\) 在 \(z=\pm a\)：\(Q_{zz}=2q(3a^2-a^2)=4qa^2\)，\(Q_{xx}=Q_{yy}=2q(0-a^2)=-2qa^2\)，原点电荷贡献为零；迹 \(4-2-2=0\)，无迹条件满足。</p>
+    <p>势：轴线上 \(\hat{\mathbf n}=\hat{\mathbf z}\)，\(Q_{ij}\hat n_i\hat n_j=Q_{zz}=4qa^2\)，故 \(\varphi=(1/4\pi)\cdot\frac12\cdot4qa^2/z^3=qa^2/(2\pi z^3)\)。直接验算 \(\varphi=\frac{q}{4\pi}[1/(z-a)+1/(z+a)-2/z]\approx\frac{q}{4\pi}\cdot2a^2/z^3=qa^2/(2\pi z^3)\)。</p>
+    <p>场：\(E_z=-\partial_z\varphi=3qa^2/(2\pi z^4)\)。这个分布 \(q=0\)、\(\mathbf p=0\)，第一非零项就是四极，轴线上场按 \(z^{-4}\) 衰减，比偶极的 \(z^{-3}\) 快一阶。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>半径 \(R\) 的球内均匀极化 \(\mathbf P=P\hat{\mathbf z}\)。求束缚电荷、球内 \(\mathbf E\) 与 \(\mathbf D\)，核对球面两侧 \(\mathbf D\) 的法向连续性，再说明与高斯制 \(\mathbf E=-4\pi\mathbf P/3\) 的换算。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>束缚电荷：体内 \(\rho_b=-\nabla\cdot\mathbf P=0\)（均匀 \(\mathbf P\)）；球面 \(\sigma_b=\mathbf P\cdot\hat{\mathbf n}=P\cos\theta\)，总束缚电荷 \(\int\sigma_b\,\mathrm dS=P\int\cos\theta\,\mathrm dS=0\)，是偶极分布、净电荷为零。</p>
+    <p>球内场：均匀极化球的退极化场是 \(\mathbf E=-\mathbf P/3\)（HL）。球内 \(\mathbf D=\mathbf E+\mathbf P=(2/3)\mathbf P\)，\(\nabla\cdot\mathbf D=0\) 与“球内无自由电荷”一致。球外 \(\mathbf P=0\)、\(\mathbf D=\mathbf E\)，是总偶极矩 \(\mathbf p=\mathbf P\cdot4\pi R^3/3\) 的偶极场。</p>
+    <p>法向连续：极区球外 \(E_n=2p/(4\pi R^3)=2P/3\)，球内 \(D_n=(2/3)P\)，两者相等；赤道两侧 \(D_n=0\)。一般地 \(D_{2n}-D_{1n}=\sigma_f=0\) 连续，而 \(E_n\) 因 \(\sigma_b\) 而跳变——这正是“\(D\) 只认自由电荷”的意思。</p>
+    <p>与高斯制：\(\mathbf E_{\rm G}=-4\pi\mathbf P_{\rm G}/3\)、\(\mathbf D_{\rm G}=\mathbf E_{\rm G}+4\pi\mathbf P_{\rm G}=8\pi\mathbf P_{\rm G}/3\)。用 \(E_{\rm HL}=E_{\rm G}/\sqrt{4\pi}\)、\(P_{\rm HL}=\sqrt{4\pi}P_{\rm G}\) 换算，得 \(E_{\rm HL}=-P_{\rm HL}/3\)、\(D_{\rm HL}=(2/3)P_{\rm HL}\)，与上面一致。注意方向：场量除以 \(\sqrt{4\pi}\)、极量乘以 \(\sqrt{4\pi}\)，两边一比就消掉了。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L7-05.html"><span class="dir">上一课 · L7-05</span><span class="to">← 电磁场的能动张量：坡印廷定理与应力</span></a><a class="next" href="L7-07.html"><span class="dir">下一课 · L7-07</span><span class="to">电磁波与光的传播：从平面波到程函 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 8 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

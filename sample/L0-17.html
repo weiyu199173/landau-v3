@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-17 把位置写成两个数 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-12.html">12</a><a href="L0-13.html">13</a><a href="L0-14.html">14</a>
+    <a href="L0-15.html">15</a><a href="L0-16.html">16</a><a href="L0-17.html">17</a>
+    <a href="L0-18.html">18</a><a href="L0-19.html">19</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 3 章 · L0-17</span></div>
+  <h1>把位置写成两个数</h1>
+  <p class="standfirst">“往东三个路口，再往北四个”——这句话已经是坐标了。位置一旦变成一对数，量距离就只剩勾股定理一道工序，不必每次重新想辅助线。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-07 图像、L0-12 勾股</span>
+    <span>这一节要回答：一条斜线，怎么用一个方程写完？</span>
+  </div>
+</header>
+
+<p class="lede">几何题最费时间的地方不是算，是“想辅助线”。一条线该往哪儿添，添对了三步出答案，添错了半小时白费，而判断全靠眼力和经验。</p>
+
+<p>坐标法把这个环节直接删掉：画不出来不要紧，先把所有点写成一对数，把“垂直”“平行”“距离”翻译成加减乘除，剩下的交给算术。想不出辅助线也能做出题，这是它最大的好处。</p>
+
+<p>代价是算术变多，而且一步算错全盘皆错。所以这套语言要练到不出错——尤其是点的顺序、直线的特殊情形、距离公式的分母。这三处，本节各有一个坑。</p>
+
+
+<h2 id="s-L0-17-01">一个点，两个数</h2>
+
+<p>平面上画两条互相垂直的数轴，交点叫原点。每个点 \(P\) 配一对数 \((x,y)\)：先横着走 \(x\)，再竖着走 \(y\)。有方向，往左、往下走记负。四个象限从右上角开始逆时针编号，第一象限两个坐标都为正。</p>
+
+<p>顺序是硬规定，不能商量。\((2,3)\) 和 \((3,2)\) 是两个不同的点，它们关于直线 \(y=x\) 对称。代入任何公式之前，先问自己一句：这个数是横的还是竖的？把 \((3,2)\) 误当成 \((2,3)\)，算出来的距离也许碰巧还对（平方会抹掉一部分差别），斜率却一定反了。</p>
+
+<p>坐标的本质是一种编码：把“一个位置”换成“两个数”，而且可以无损换回来。这么做值不值？值。因为位置一旦成了数，比较远近、判断共线、找对称点，全都变成了四则运算，不再依赖图形直觉。</p>
+
+<h2 id="s-L0-17-02">把斜线拆成两段</h2>
+
+<p>两点 \(P_1(x_1,y_1)\)、\(P_2(x_2,y_2)\)。横着差多少，竖着差多少，这两个差正好是一个直角三角形的两条直角边——它们分别平行于两条坐标轴，所以夹角是直角。斜边就是两点连线：</p>
+
+<div class="eq" id="eq-1-3-17-01">
+  \[ d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}. \]
+</div>
+
+<p>取 \(A(1,2)\)、\(B(4,6)\)：\(\Delta x=4-1=3\)，\(\Delta y=6-2=4\)，\(d=\sqrt{3^2+4^2}=\sqrt{25}=5\)。又是 3-4-5。这个三角形在整本书里出现得太频繁，看到坐标差是 \(3\) 和 \(4\)，就该条件反射地想到 \(5\)。</p>
+
+<p>减法谁减谁不影响结果，因为平方会抹掉符号：\((1-4)^2=(4-1)^2=9\)。但两条边的方向要一致，不能一条用 \(B-A\)、另一条用 \(A-B\)，那样算出的“直角三角形”方向就乱了——虽然距离仍然对，后面算斜率、算角度时会反过来咬你一口。</p>
+
+<p>中点是把两段各走一半，横纵各取平均：</p>
+
+<div class="eq" id="eq-1-3-17-02">
+  \[ M=\left(\frac{x_1+x_2}{2},\ \frac{y_1+y_2}{2}\right)=\left(\frac{1+4}{2},\ \frac{2+6}{2}\right)=(2.5,\ 4). \]
+</div>
+
+<p>验一下：\(AM=\sqrt{(2.5-1)^2+(4-2)^2}=\sqrt{1.5^2+2^2}=\sqrt{2.25+4}=\sqrt{6.25}=2.5\)，正好是全长 \(5\) 的一半。中点公式不是背来的，是“横纵各取平均”。</p>
+
+<figure class="lab" id="fig-distance-midpoint">
+  <div class="lab-head"><span class="fig-no">图 3-11</span><h3>斜边拆成横竖两段</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="坐标平面上 A(1,2) 与 B(4,6)，横差 3、纵差 4，距离 5，中点 (2.5,4)">
+      <title>两点距离与中点</title>
+      <desc>坐标平面上标出 A(1,2)、B(4,6)。过 B 作平行于坐标轴的两条虚线，与 A 构成直角三角形，两条直角边长为 3 和 4，斜边长 5。中点 M(2.5,4) 在斜边中点。</desc>
+      <g id="fig-distance-midpoint-grid">
+        <g class="grid">
+          <line x1="140" y1="290" x2="140" y2="10"/>
+          <line x1="180" y1="290" x2="180" y2="10"/>
+          <line x1="220" y1="290" x2="220" y2="10"/>
+          <line x1="260" y1="290" x2="260" y2="10"/>
+          <line x1="300" y1="290" x2="300" y2="10"/>
+          <line x1="340" y1="290" x2="340" y2="10"/>
+          <line x1="380" y1="290" x2="380" y2="10"/>
+          <line x1="100" y1="250" x2="400" y2="250"/>
+          <line x1="100" y1="210" x2="400" y2="210"/>
+          <line x1="100" y1="170" x2="400" y2="170"/>
+          <line x1="100" y1="130" x2="400" y2="130"/>
+          <line x1="100" y1="90" x2="400" y2="90"/>
+          <line x1="100" y1="50" x2="400" y2="50"/>
+          <line x1="100" y1="10" x2="400" y2="10"/>
+        </g>
+        <line x1="80" y1="290" x2="410" y2="290" class="axis"/>
+        <line x1="100" y1="305" x2="100" y2="10" class="axis"/>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="140" y="306">1</text><text x="180" y="306">2</text><text x="220" y="306">3</text>
+          <text x="260" y="306">4</text><text x="300" y="306">5</text><text x="340" y="306">6</text>
+          <text x="380" y="306">7</text>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="end">
+          <text x="94" y="254">1</text><text x="94" y="214">2</text><text x="94" y="174">3</text>
+          <text x="94" y="134">4</text><text x="94" y="94">5</text><text x="94" y="54">6</text>
+        </g>
+        <text x="410" y="312" text-anchor="end" class="lbl">x</text>
+        <text x="108" y="22" class="lbl">y</text>
+      </g>
+      <g id="fig-distance-midpoint-triangle">
+        <line x1="140" y1="210" x2="260" y2="210" stroke="var(--warm)" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <line x1="260" y1="210" x2="260" y2="50" stroke="var(--warm)" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <path d="M248 210 L248 198 L260 198" fill="none" stroke="var(--warm)" stroke-width="1"/>
+        <line x1="140" y1="210" x2="260" y2="50" class="curve"/>
+        <circle cx="140" cy="210" r="5" class="dot"/>
+        <circle cx="260" cy="50" r="5" class="dot"/>
+        <circle cx="200" cy="130" r="4" fill="var(--page)" stroke="var(--ink)" stroke-width="1.6"/>
+        <text x="132" y="204" text-anchor="end" class="mathlabel" fill="var(--ink)">A(1, 2)</text>
+        <text x="270" y="50" class="mathlabel" fill="var(--ink)">B(4, 6)</text>
+        <text x="210" y="132" class="mathlabel" fill="var(--ink-2)">M</text>
+        <text x="200" y="228" text-anchor="middle" class="mathlabel" fill="var(--warm)">Δx = 3</text>
+        <text x="270" y="134" class="mathlabel" fill="var(--warm)">Δy = 4</text>
+        <text x="186" y="116" text-anchor="end" class="mathlabel" fill="var(--accent)">5</text>
+      </g>
+      <g id="fig-distance-midpoint-note">
+        <text x="440" y="80" class="lbl">A 到 B 的账</text>
+        <text x="440" y="112" class="mathlabel" fill="var(--warm)">Δx = 4 − 1 = 3</text>
+        <text x="440" y="140" class="mathlabel" fill="var(--warm)">Δy = 6 − 2 = 4</text>
+        <text x="440" y="174" class="mathlabel" fill="var(--accent)">d = √(9 + 16) = 5</text>
+        <text x="440" y="214" class="mathlabel" fill="var(--ink-2)">M = (2.5, 4)</text>
+        <text x="440" y="242" class="lbl">AM = 2.5，正好一半</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>两条虚线分别平行于坐标轴，长度就是坐标差 \(3\) 与 \(4\)，所以斜边 \(5\) 是勾股定理直接给的。空心圈落在斜边中点，横纵坐标各是两个端点的平均——这也是中点公式的全部内容。</p></figcaption>
+</figure>
+
+<h2 id="s-L0-17-03">一条直线，一个方程</h2>
+
+<p>直线上任取两点，纵差比横差是个定值，这个比值叫斜率：</p>
+
+<div class="eq" id="eq-1-3-17-03">
+  \[ k=\frac{y_2-y_1}{x_2-x_1}. \]
+</div>
+
+<p>它的意思是“每往右走一格，升高多少”。\(k=2\) 就是右一格升两格，\(k=-0.5\) 是右一格降半格。定值这件事值得停一下：如果比值随取的两点而变，这条线就不直了。</p>
+
+<p>知道一个点和斜率，整条线就定了。从点 \((x_1,y_1)\) 出发，走到任意一点 \((x,y)\)，升高量必须等于斜率乘以前进量：</p>
+
+<div class="eq" id="eq-1-3-17-04">
+  \[ y-y_1=k(x-x_1). \]
+</div>
+
+<p>这叫点斜式，名字就说明了它要什么：一个点，加斜着的比率。把它整理一下，就得到 \(y=kx+b\)，其中 \(b\) 是截距，也就是 \(x=0\) 时的高度——直线与 \(y\) 轴交在哪。</p>
+
+<p>斜截式漏掉了一整类直线：竖直的。\(x=3\) 上所有点的横坐标都是 \(3\)，纵差可以是任何值，横差却是 \(0\)，斜率的分母为零，\(k\) 不存在。它不是“斜率无穷大”，是根本没有这个数。所有项挪到一边的 \(Ax+By+C=0\) 就没有这个缺口：取 \(x-3=0\)，即 \(A=1,B=0,C=-3\)，\(B=0\) 自动成了竖直线，不用另设条款。这是本书后面一律用一般式的原因。</p>
+
+<p>平行好判断：方向一致，斜率相等，\(k_1=k_2\)（竖直对竖直也算平行）。垂直要看方向。一条线的方向向量取 \((1,k)\)，另一条取 \((1,k_2)\)，两个方向垂直意味着“横乘横加纵乘纵等于零”：</p>
+
+<div class="eq" id="eq-1-3-17-05">
+  \[ 1+k_1k_2=0\quad\Longleftrightarrow\quad k_1k_2=-1. \]
+</div>
+
+<p>所以垂直的判据是斜率互为负倒数，不是“符号相反”。\(y=2x\) 与 \(y=-\frac x2\) 垂直；\(y=2x\) 与 \(y=-2x\) 不垂直，后者只是关于 \(y\) 轴对称的两条斜线，夹角是锐角。</p>
+
+<p>还有一对例外要单独记：水平线斜率 \(0\)，竖直线斜率不存在，它们互相垂直，可 \(k_1k_2=-1\) 这条式子根本代不进去——一个因子不存在，乘不出来。看到水平配竖直，直接判垂直，别去找负倒数。</p>
+
+<h2 id="s-L0-17-04">点到直线：代入值除以法向量</h2>
+
+<p>这是本节最有用、也最容易记错的一个式子。直线 \(Ax+By+C=0\) 有一个法向量 \(\mathbf n=(A,B)\)，它垂直于直线，指向“代入值变大”的那一侧。点 \(P(x_0,y_0)\) 到这条直线的距离是</p>
+
+<div class="eq" id="eq-1-3-17-06">
+  \[ d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}. \]
+</div>
+
+<p>分子是把点代进方程得到的那个数。点恰好在线上时它是零，离得越远它越大。但它还不是长度，它是“法向量方向上的投影”再乘上法向量的长度。除一下 \(\sqrt{A^2+B^2}\)，才换算成长度。分母就是这个换算率，不是随手加的美化项。</p>
+
+<p>算一个：\(P(1,2)\) 到 \(3x+4y-10=0\)。代入得 \(3\times1+4\times2-10=1\)，法向量长 \(\sqrt{9+16}=5\)，所以 \(d=\frac15=0.2\) 米。点几乎贴在线上，\(0.2\) 米符合直觉。</p>
+
+<p>垂足也能算出来，顺手验一下。从 \(P\) 沿法向量走 \(d\) 就到了垂足：</p>
+
+<div class="eq" id="eq-1-3-17-07">
+  \[ Q=P-d\,\frac{\mathbf n}{|\mathbf n|}=(1,2)-0.2\cdot\frac{(3,4)}{5}=(1-0.12,\ 2-0.16)=(0.88,\ 1.84). \]
+</div>
+
+<p>把 \(Q\) 代回直线：\(3(0.88)+4(1.84)-10=2.64+7.36-10=0\)。正好落在线上，说明这个距离找对了。这种回代检验很便宜，值得养成习惯。</p>
+
+<figure class="lab" id="fig-point-line">
+  <div class="lab-head"><span class="fig-no">图 3-12</span><h3>垂线才是最近的那一条</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="点 P(1,4) 到直线 3x+4y-10=0 的垂线段与垂足">
+      <title>点到直线的距离</title>
+      <desc>坐标平面上画出直线 3x+4y−10=0，点 P(1,4) 向直线作垂线，垂足为 Q，垂直段长 1.8。代入值 3×1+4×4−10=9，法向量长 5，9÷5=1.8。</desc>
+      <g id="fig-point-line-axes">
+        <line x1="94" y1="300" x2="410" y2="300" class="axis"/>
+        <line x1="150" y1="340" x2="150" y2="40" class="axis"/>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="206" y="316">1</text><text x="262" y="316">2</text>
+          <text x="318" y="316">3</text><text x="374" y="316">4</text>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="end">
+          <text x="144" y="244">1</text><text x="144" y="188">2</text>
+          <text x="144" y="132">3</text><text x="144" y="76">4</text>
+        </g>
+        <text x="410" y="292" text-anchor="end" class="lbl">x</text>
+        <text x="158" y="50" class="lbl">y</text>
+      </g>
+      <g id="fig-point-line-line">
+        <line x1="94" y1="118" x2="389" y2="336" stroke="var(--ink)" stroke-width="1.8"/>
+        <text x="404" y="108" text-anchor="end" class="mathlabel" fill="var(--ink)">3x + 4y − 10 = 0</text>
+        <circle cx="318" cy="286" r="3" fill="var(--ink)"/>
+      </g>
+      <g id="fig-point-line-perp">
+        <line x1="206" y1="76" x2="146" y2="157" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"/>
+        <path d="M156 147 L166 154 L159 164" fill="none" stroke="var(--red)" stroke-width="1"/>
+        <circle cx="206" cy="76" r="5" class="dot2"/>
+        <circle cx="146" cy="157" r="4" fill="var(--red)"/>
+        <text x="214" y="72" class="mathlabel" fill="var(--red)">P(1, 4)</text>
+        <text x="138" y="176" text-anchor="end" class="mathlabel" fill="var(--red)">Q</text>
+        <text x="196" y="110" class="mathlabel" fill="var(--red)">d = 1.8</text>
+      </g>
+      <g id="fig-point-line-note">
+        <text x="440" y="80" class="lbl">代入值</text>
+        <text x="440" y="106" class="mathlabel" fill="var(--ink)">3×1 + 4×4 − 10 = 9</text>
+        <text x="440" y="146" class="lbl">法向量长</text>
+        <text x="440" y="172" class="mathlabel" fill="var(--ink)">√(9 + 16) = 5</text>
+        <text x="440" y="212" class="lbl">除一下才是长度</text>
+        <text x="440" y="238" class="mathlabel" fill="var(--red)">9 ÷ 5 = 1.8</text>
+        <text x="440" y="282" class="lbl">代入值是距离的五倍</text>
+        <text x="440" y="302" class="lbl">因为法向量长为 5</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>红色虚线是垂线段，也是所有从 \(P\) 到直线的连线里最短的一条。代入值 \(9\) 只是“远了多少个法向量”，法向量长 \(5\)，所以真正的长度是 \(9\div5=1.8\)。图上取的是 \(P(1,4)\)；正文那个 \(P(1,2)\) 离直线只有 \(0.2\) 米，按这个比例画出来就是贴在线上，看不出垂线。</p></figcaption>
+</figure>
+
+<h2 id="s-L0-17-05">圆：距离等于常数的那些点</h2>
+
+<p>圆心 \((a,b)\)、半径 \(r\) 的圆，按定义就是“到圆心距离为 \(r\)”的所有点。用距离公式写下来，再两边平方：</p>
+
+<div class="eq" id="eq-1-3-17-08">
+  \[ \sqrt{(x-a)^2+(y-b)^2}=r\quad\Longrightarrow\quad (x-a)^2+(y-b)^2=r^2. \]
+</div>
+
+<p>平方不会多出来解，因为两边都非负，平方是双向可逆的。把左边展开整理，得到 \(x^2+y^2-2ax-2by+a^2+b^2-r^2=0\)，形如 \(x^2+y^2+Dx+Ey+F=0\)。反过来看到这种式子，要配方才能看出圆心：\((x+\frac D2)^2+(y+\frac E2)^2=\frac{D^2+E^2}{4}-F\)，右边必须为正，才是一个真实的圆；等于零退化成一个点，小于零什么也没有。</p>
+
+<p>“轨迹就是满足某个距离条件的点”这个写法，下一节要连用三次：椭圆、抛物线、双曲线，全都是这么长出来的。到定点的距离加上到另一个定点的距离等于常数，是椭圆；到定点的距离等于到定直线的距离，是抛物线。同一个句式，换一个条件，换一条曲线。</p>
+
+<div class="wrong">
+  <span class="tag">距离写成两段相加</span>
+  <p>\(A(1,2)\)、\(B(4,6)\)，有人写 \(d=3+4=7\)。</p>
+  <p>\(7\) 是沿着两条直角边折线走的路程，不是直线距离。图上 \(3\) 和 \(4\) 是直角边，\(5\) 才是斜边。斜边永远小于两条直角边之和，这正是三角形不等式，也是“两点之间线段最短”的算法版本。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">竖直线也去求斜率</span>
+  <p>过 \((3,1)\) 和 \((3,7)\) 的直线，硬套 \(k=\dfrac{7-1}{3-3}\)，得出 \(\dfrac60\)，然后写 \(y=\dfrac{6x}{0}+b\)。</p>
+  <p>分母为零，这条线根本没有斜率。它上面每个点横坐标都是 \(3\)，方程就是 \(x=3\)。写成一般式 \(x-3=0\)，即 \(A=1,B=0,C=-3\)，代进距离公式照样能用——这就是一般式的价值。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把代入值当距离</span>
+  <p>算 \(P(1,2)\) 到 \(3x+4y-10=0\) 的距离，代入得 \(3+8-10=1\)，就写 \(d=1\)。</p>
+  <p>\(1\) 只是代入值。真正的长度要除以法向量长 \(5\)，得 \(0.2\)。忘记除分母，算出的数会系统性地偏大，而且偏大的倍数随直线方程的写法而变：同一条线写成 \(6x+8y-20=0\)，代入值翻倍，距离却没变。</p>
+</div>
+
+<h2 id="s-L0-17-06">边界：坐标是选的，几何是真的</h2>
+
+<p>整套语言建立在“选一组坐标轴”之上。换一个原点、转一个角度，同一个点的坐标就变了。可两点之间的距离不会变，两条线的夹角不会变，圆还是圆。凡是公式算出来与坐标轴的选择有关的东西（比如斜率、截距），都只是描述方式的副产品；与选择无关的东西（距离、面积、曲率），才是图形自身的性质。写物理题时这条区别很要紧：坐标可以随便挑，物理结论不能。</p>
+
+<p>距离公式要求 \(A\)、\(B\) 不同时为零，否则 \(Ax+By+C=0\) 不是直线。直线方程本身也不唯一：同乘一个非零常数，方程变了，直线没变，距离公式算出来的结果不变，因为分子分母同时被放大了同样的倍数。这一点正好解释了为什么必须除分母。</p>
+
+<p>斜率的缺口（竖直线）和圆方程的缺口（右边为负）是两件不同的事。前者是“这一类线用这种写法表示不了”，换一般式就补上；后者是“这组数根不代表任何图形”，换写法也救不回来。判断标准在几何：图形存不存在，不由方程决定。</p>
+
+<p>下一节把“到定点的距离”换成“到定点的距离等于到定直线的距离”，画出来的就是抛物线。坐标法在那里第一次显出威力：一个纯几何定义，翻译成方程之后，焦点、准线、开口方向全在系数里。</p>
+
+<h2 id="s-L0-17-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(A(1,2)\)、\(B(4,6)\) 的距离与中点。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(d=\sqrt{(4-1)^2+(6-2)^2}=\sqrt{9+16}=\sqrt{25}=5\)。</p>
+    <p>中点 \(M=\left(\frac{1+4}{2},\frac{2+6}{2}\right)=(2.5,4)\)。回验：\(AM=\sqrt{1.5^2+2^2}=\sqrt{6.25}=2.5\)，是全长的一半。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">平行</span><span>求过 \(P(2,1)\) 且与 \(3x-4y+5=0\) 平行的直线。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>平行则法向量相同，只改常数项：设 \(3x-4y+C=0\)，代入 \((2,1)\) 得 \(6-4+C=0\)，即 \(C=-2\)。</p>
+    <p>所以 \(3x-4y-2=0\)，整理成 \(y=\frac34x-\frac12\)，斜率 \(\frac34\) 与原线一致。检查：两条线的 \(A\)、\(B\) 成比例，\(C\) 不成比例，所以平行而不重合。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>求原点到 \(3x+4y-10=0\) 的距离；若直线改成 \(3x+4y=0\)，公式给出什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(d=\dfrac{|0+0-10|}{\sqrt{9+16}}=\dfrac{10}{5}=2\)。这也说明半径 \(2\)、圆心在原点的圆与这条线相切。</p>
+    <p>换成 \(3x+4y=0\)，\(C=0\)，公式给 \(d=0\)——原点就在线上。公式对“点在线上”不需要另设特例，这是它比“画图量长度”可靠的地方。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L0-16.html"><span class="dir">上一课 · L0-16</span><span class="to">← 两条边夹一个角</span></a>
+  <a class="next" href="L0-18.html"><span class="dir">下一课 · L0-18</span><span class="to">一个焦点，一条准线 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

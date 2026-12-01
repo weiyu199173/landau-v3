@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-10 电磁波的能量与动量：坡印廷矢量 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 2 章 · L5-10</span></div>
+  <h1>电磁波的能量与动量：坡印廷矢量</h1>
+  <p class="standfirst">正午站在空地上，脸上有热，却没有东西碰到你。一列波从太阳跑了八分多钟，穿过真空，最后在皮肤上变成热。这一路上，它每立方厘米带了多少能量？撞到一张黑纸时，又能推出多大的力？这两个数都不靠“光子”来算，只用场强和光速。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-09、第 3 卷能量守恒、第 5 卷质能动量</span>
+    <span>这一节解决：能量密度 · 坡印廷矢量 · 动量密度 · 辐射压</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>记账方式与单位。</b>本节全程高斯制，保留显式 \(c=2.998\times10^{10}\ \mathrm{cm/s}\)。能量密度 \(u=(E^2+B^2)/8\pi\)，单位 \(\mathrm{erg/cm^3}\)；能流 \(\mathbf S=(c/4\pi)\mathbf E\times\mathbf B\)，单位 \(\mathrm{erg/(cm^2\cdot s)}\)；动量密度 \(\mathbf g=\mathbf S/c^2\)；辐射压单位 \(\mathrm{dyn/cm^2}\)，数值上等于 \(\mathrm{erg/cm^3}\)。场强用 \(\mathrm{statV/cm}\) 与 \(\mathrm G\)。第五卷 Heaviside 记账里的 \(\frac12(E^2+B^2)\) 与 \(\mathbf S=\mathbf E\times\mathbf B\) 不能直接搬来；本卷的 \(S\) 多一个 \(c/4\pi\)。</p>
+</div>
+
+<p class="lede">L5-01 说过“场有能量与动量”，但一直没给公式。现在波能跑、能发热，这笔账怎么记？一列波里单位体积存着多少能量，电场与磁场各占多少？能量往哪个方向流、流得多快？波有动量吗？如果有，太阳光能不能推动一张帆——能推多大力？</p>
+
+<h2 id="s-L5-10-01">能量记在场里</h2>
+
+<p>静电场与静磁场的能量密度分别是 \(E^2/8\pi\) 与 \(B^2/8\pi\)，这两条在静电、静磁部分已经用过。对随时间变的场，同一个表达式仍然成立：</p>
+
+<div class="eq" id="eq-6-2-10-01">
+  \[ u=\frac{E^2+B^2}{8\pi}. \]
+  <span class="no">(6.2.8)</span>
+</div>
+
+<p>单位：\(E^2\) 为 \(\mathrm{(statV/cm)^2=erg/cm^3}\)（因 \(1\ \mathrm{statV^2/cm}=1\ \mathrm{erg/cm^3}\)）；\(B^2\) 同理（\(1\ \mathrm G=1\ \mathrm{statV/cm}\)）。两项可以直接相加，因为在高斯制里电场与磁场同量纲。</p>
+
+<p>为什么是这个系数？把单位电荷从无穷远搬到某点，克服电场力做的功给出 \(E^2/8\pi\)；把电流慢慢建立起来，克服感应电动势做的功给出 \(B^2/8\pi\)。两者的推导都是“外力做功 = 场能增加”，不依赖场的来源。系数里的 \(8\pi\) 不是随手写的，它来自库仑定律与安培定律在高斯制里的 \(4\pi\)，与 L5-01 的记账约定一致。</p>
+
+<p>平面波里的分配：由 L5-09 的 \(|B|=|E|\)，两项相等：\(u_E=u_B=E^2/8\pi\)，总 \(u=E^2/4\pi\)。电场与磁场各带一半能量，这是“互相接力”的能量版本。一个场在减小时，另一个在增大，能量在两者之间来回倒，但总和跟着 \(E^2\) 走。</p>
+
+<p>两个熟悉的例子可以对账。平行板电容器充电到电压 \(V\)、板距 \(d\)，场强 \(E=V/d\)，能量密度 \(E^2/8\pi\) 乘上板间体积，正好等于 \(\frac12CV^2\)；电感通电流 \(I\)，磁能密度 \(B^2/8\pi\) 乘上体积，正好等于 \(\frac12LI^2\)。电容、电感的能量公式不是另起的账，它们就是这两个密度乘以体积。</p>
+
+<div class="note">
+  <p><b>与第五卷对账。</b>同一能量密度在第 5 卷 L4-20 写作 \(u=\frac12(E^2+B^2)\)，那是 Heaviside 记账（\(\varepsilon_0=\mu_0=1\)）。本卷是高斯制，按 \(E_G=\sqrt{4\pi}E_{\rm HL}\)、\(B_G=\sqrt{4\pi}B_{\rm HL}\) 换算，\(4\pi\) 正好被 \(1/8\pi\) 吃回去。两套写法不能在同一行混用。</p>
+</div>
+
+<h2 id="s-L5-10-02">坡印廷定理：一本局域账本</h2>
+
+<p>能量守恒在力学里写成“动能减少 = 势能增加 + 摩擦生热”。场里的版本要对每一地点、每一时刻都平账，不能只算总量。做法是把安培–麦克斯韦方程点乘 \(\mathbf E\)、法拉第定律点乘 \(\mathbf B\)，再相减：</p>
+
+<div class="eq" id="eq-6-2-10-02">
+  \[ \mathbf E\cdot(\nabla\times\mathbf B)-\mathbf B\cdot(\nabla\times\mathbf E)=\frac{4\pi}{c}\mathbf J\cdot\mathbf E+\frac1c\Big(\mathbf E\cdot\frac{\partial\mathbf E}{\partial t}+\mathbf B\cdot\frac{\partial\mathbf B}{\partial t}\Big). \]
+</div>
+
+<p>左边用 \(\nabla\cdot(\mathbf E\times\mathbf B)=\mathbf B\cdot(\nabla\times\mathbf E)-\mathbf E\cdot(\nabla\times\mathbf B)\)，即左边等于 \(-\nabla\cdot(\mathbf E\times\mathbf B)\)；右边第二项是 \(\frac1{2c}\partial_t(E^2+B^2)=\frac{4\pi}{c}\partial_tu\)。整理得</p>
+
+<div class="eq" id="eq-6-2-10-03">
+  \[ \frac{\partial u}{\partial t}+\nabla\cdot\mathbf S=-\mathbf J\cdot\mathbf E,\qquad \mathbf S=\frac{c}{4\pi}\mathbf E\times\mathbf B. \]
+  <span class="no">(6.2.9)</span>
+</div>
+
+<p>读法：单位体积能量减少，要么流出边界（\(\nabla\cdot\mathbf S\gt0\)），要么被电流做功消耗（\(-\mathbf J\cdot\mathbf E\) 是焦耳热功率密度）。这是能量守恒的局域形式：每一地点每一时刻都平账，不靠“整体总算”。</p>
+
+<p>单位核对：\(\mathbf S\) 为 \(\mathrm{(cm/s)(statV/cm)(G)=statV\cdot G/s}\)；用 \(1\ \mathrm G=1\ \mathrm{statV/cm}\) 得 \(\mathrm{statV^2/(cm\cdot s)=erg/(cm^2\cdot s)}\)。右边 \(\nabla\cdot\mathbf S\) 为 \(\mathrm{erg/(cm^3\cdot s)}\)，与 \(\partial_tu\) 同量纲。\(-\mathbf J\cdot\mathbf E\) 也是 \(\mathrm{erg/(cm^3\cdot s)}\)：电流密度乘电场，正好是单位体积的功率。</p>
+
+<h2 id="s-L5-10-03">平面波：能量以 c 整体搬运</h2>
+
+<p>对 L5-09 的平面波，\(\mathbf E\perp\mathbf B\)、\(|\mathbf B|=|\mathbf E|\)，且 \(\hat{\mathbf E}\times\hat{\mathbf B}=\hat{\mathbf k}\)。于是</p>
+
+<div class="eq" id="eq-6-2-10-04">
+  \[ u=\frac{E^2}{4\pi},\qquad \mathbf S=\frac{c}{4\pi}E^2\,\hat{\mathbf k}=c\,u\,\hat{\mathbf k}. \]
+  <span class="no">(6.2.10)</span>
+</div>
+
+<p>这条关系的含义：能流密度恰好等于“能量密度 × 光速”。换句话说，波里的能量不是“慢慢扩散”，而是以 \(c\) 整体平移。\(u\) 与 \(\mathbf S\) 同步振荡（都正比于 \(E^2\)），没有相位差。把一列波想成一段一段的能量包，每段以 \(c\) 前进，单位时间穿过单位面积的就是 \(cu\)。</p>
+
+<p>时间平均：实验测到的光强是 \(\langle S\rangle=\frac{c}{8\pi}E_0^2=\frac{c}{4\pi}\langle E^2\rangle\)（\(\cos^2\) 平均为 \(1/2\)）。这一步在算太阳光、激光功率时天天用到。瞬时 \(S\) 可以为零（场过零的那一刻），但探测器不会只在一个瞬间读数。</p>
+
+<p>反过来也常用：给定光强，振幅是 \(E_0=\sqrt{8\pi\langle S\rangle/c}\)。太阳常数代进去，\(E_0\approx0.034\ \mathrm{statV/cm}\)，约 \(1.0\times10^3\ \mathrm{V/m}\)——一个不算大的场，却撑起了 1.36 kW/m² 的能流。空气的击穿场约 \(3\times10^6\ \mathrm{V/m}\)，比这高三个量级，所以阳光不会把空气电离。</p>
+
+<p>一个容易误解的点：\(\mathbf S\) 的瞬时方向严格沿 \(\mathbf k\)，但若波是多个平面波叠加（如驻波），\(\mathbf S\) 的时间平均可以为零——能量在原地来回倒，不净流动。所以“有能量密度”不等于“有净能流”。两列反向传播的等幅波叠加，\(u\) 处处加倍，\(\mathbf S\) 却时正时负、平均为零。</p>
+
+<figure class="lab" id="fig-poynting">
+  <div class="lab-head"><span class="fig-no">图 2-11</span><h3>E、B、S 随相位一起变，S 始终指向 k</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 400" role="img" aria-label="平面波中电场、磁场与坡印廷矢量随相位的变化，下方是能流随相位的平方曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-ph">相位 ωt（度） <output id="o-ph">30</output></label><input id="s-ph" type="range" min="0" max="360" step="2" value="30" data-dp="0"></div>
+    <div class="readout" id="poynting-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖相位：青色 E 与朱红 B 同时变大变小，金色 S 按两者的乘积变。E 或 B 过零时 S 也过零；两者同时反向时 S 却仍指向 \(+x\)——两次负号抵消。下方曲线是 \(cos²\)，能流不为负，这正是“单向传播”的意思。</p></figcaption>
+</figure>
+
+<figure class="lab" id="fig-energy">
+  <div class="lab-head"><span class="fig-no">图 2-12</span><h3>平面波里电场与磁场各占一半，总能流等于 c 乘能量密度</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 270" role="img" aria-label="电场能量密度、磁场能量密度、总能量密度三根柱状图，随场强平方增长"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-e">电场振幅 E₀（statV/cm） <output id="o-e">1.0</output></label><input id="s-e" type="range" min="0.2" max="3" step="0.1" value="1" data-dp="1"></div>
+    <div class="readout" id="energy-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖场强：左边两根柱子是 \(u_E\) 与 \(u_B\)，始终一样高；右边是总和。三个数都按 \(E₀^2\) 涨，场强加倍，能量密度变四倍。读数同时给出峰值与时间平均，并算出 \(S=cu\)——注意这是峰值，探测器读到的是平均值的一半。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-10-04">动量与辐射压</h2>
+
+<p>第 5 卷的质能关系给无质量粒子的动量 \(p=E/c\)。把这条用到场的能量密度上：单位体积能量 \(u\) 对应单位体积动量</p>
+
+<div class="eq" id="eq-6-2-10-05">
+  \[ \mathbf g=\frac{\mathbf S}{c^2}. \]
+  <span class="no">(6.2.11)</span>
+</div>
+
+<p>平面波：\(g=\dfrac{cu}{c^2}=\dfrac{u}{c}\)，方向沿 \(\mathbf k\)。能流越大，动量越密；比例系数是 \(1/c^2\)，不是 \(1/c\)——这一点最容易写错。</p>
+
+<p>辐射压的推导（吸收）：考虑面积 \(A\) 的完全吸收面，垂直入射。在 \(\Delta t\) 内打到面上的能量是 \(S A\Delta t=cuA\Delta t\)，对应动量 \(cuA\Delta t/c=uA\Delta t\)。这些动量全部交给面，故冲量 \(F\Delta t=uA\Delta t\)，压强</p>
+
+<div class="eq" id="eq-6-2-10-06">
+  \[ P_{\text{吸}}=\frac{F}{A}=u. \]
+</div>
+
+<p>完全反射：动量从 \(+p\) 变到 \(-p\)，改变量加倍，故 \(P_{\text{反}}=2u\)。部分反射系数 \(R\) 时 \(P=(1+R)u\)。吸收面只拿走动量，反射面还要把动量“弹回去”，所以后者大一倍。</p>
+
+<p>为什么不是 \(4u\)？入射动量是 \(u\)，反射动量是 \(-u\)，墙只收下改变量 \(2u\)；原来那份 \(u\) 被反射波带走了，并没有留在墙上。吸收面把 \(u\) 全留下，所以是 \(u\)。这个“算改变量、不算总量”的区别，是辐射压题里最常见的失分点。</p>
+
+<p>单位一致性的妙处：\(u\) 的单位 \(\mathrm{erg/cm^3}\) 与压强单位 \(\mathrm{dyn/cm^2}\) 完全相同（\(1\ \mathrm{erg}=1\ \mathrm{dyn\cdot cm}\)）。所以“能量密度等于压强”在数值上不必换单位，这是高斯制的一个方便之处。换成 SI，\(u\) 是 \(\mathrm{J/m^3}\)，压强是 \(\mathrm{Pa}\)，两者数值也相同——这倒不是高斯制独有，而是“能量密度 = 压强”这条关系的量纲必然。</p>
+
+<div class="wrong">
+  <span class="tag">把动量密度写成 g = S/c</span>
+  <p>漏掉一个 \(c\)。量纲立刻不对：\(S\) 是 \(\mathrm{erg/(cm^2\cdot s)}\)，除以 \(c\) 得 \(\mathrm{erg/(cm^3)}\)，那是能量密度；再除一个 \(c\) 才是 \(\mathrm{g/(cm^2\cdot s)}\)。平面波的正确关系是 \(g=u/c\)，不是 \(g=u\)。</p>
+</div>
+
+<h2 id="s-L5-10-05">数量级：太阳帆与光镊</h2>
+
+<p><b>太阳光：</b>地球轨道处的能流（太阳常数）\(S_\odot=1.36\times10^3\ \mathrm{W/m^2}=1.36\times10^6\ \mathrm{erg/(cm^2\cdot s)}\)，故 \(u=S/c=4.54\times10^{-6}\ \mathrm{J/m^3}\)，辐射压约 \(4.54\ \mathrm{\mu Pa}\)——相当于一张纸重量的万分之一铺在 1 m² 上。</p>
+
+<p><b>为什么太阳帆仍可行：</b>压强虽小，但作用面积可以做得极大（千米级薄膜），且持续加速、不需要燃料。1 km² 全反射帆受力约 9 N，对 1 t 载荷给 \(9\times10^{-3}\ \mathrm{m/s^2}\)，一天可加速约 \(780\ \mathrm{m/s}\)。</p>
+
+<p><b>激光：</b>把 1 kW 聚到 \(10\ \mathrm{\mu m}\) 半径，强度约 \(3\times10^{12}\ \mathrm{W/m^2}\)，比太阳光强约 \(2.3\times10^{9}\) 倍；辐射压约 \(10^4\ \mathrm{Pa}\)，足以抓住微米级微粒（光镊）或推动小膜。</p>
+
+<p>光镊不只有沿 \(\mathbf k\) 的散射力。聚焦光束的强度在焦点附近不均匀，微粒两端的辐射压不同，合成一个指向焦点的梯度力；梯度力足够大时，把微粒“夹”在焦点附近。散射力仍沿 \(\mathbf k\) 推，两个力平衡的位置就是微粒的稳定点。这一点靠 \(P=u\) 与 \(P=2u\) 的局部记账就能理解，不需要量子图像。</p>
+
+<p><b>与第 5 卷的接口：</b>\(\mathbf g=\mathbf S/c^2\) 与 \(p=E/c\) 是同一个事实的场论版本；完整的动量–能量张量 \(T^{\mu\nu}\) 会在 L5-19 出现。不要把辐射压当成“光子的撞击”的唯象解释：经典波也能推出同样的 \(u\) 与 \(2u\)，不需要量子图像。</p>
+
+<figure class="lab" id="fig-pressure">
+  <div class="lab-head"><span class="fig-no">图 2-13</span><h3>光压随强度线性涨，反射面是吸收面的两倍</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 350" role="img" aria-label="光束照在表面上，吸收与全反射两种情形下辐射压随强度变化的柱状图"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-i">光强 I（kW/m²） <output id="o-i">1.36</output></label><input id="s-i" type="range" min="0" max="5" step="0.01" value="1.36" data-dp="2"></div>
+    <div class="readout" id="pressure-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖光强：左边光束变粗，右边两根柱子按比例长高。吸收柱高对应 \(u=I/c\)，反射柱高是它的两倍。把强度拖到 1.36 kW/m²，读数就是太阳常数下的 4.54 μPa；拖到 5 kW/m²，压强约 17 μPa，仍然很小。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-10-06">数值算例</h2>
+
+<p><b>算例 10.1 · 太阳光压与太阳帆。</b>地球轨道处太阳常数 \(S_\odot=1.36\times10^3\ \mathrm{W/m^2}\)。求能量密度、吸收面与全反射面所受压强；再求 \(1\ \mathrm{km^2}\) 全反射帆所受的力，并核对太阳总功率。</p>
+
+<p><b>换高斯制：</b>\(1\ \mathrm{W/m^2}=10^3\ \mathrm{erg/(cm^2\cdot s)}\)，故 \(S_\odot=1.36\times10^6\ \mathrm{erg/(cm^2\cdot s)}\)。</p>
+
+<div class="eq" id="eq-6-2-10-07">
+  \[ u=\frac{S_\odot}{c}=\frac{1.36\times10^6}{2.998\times10^{10}}=4.54\times10^{-5}\ \mathrm{erg/cm^3}=4.54\times10^{-6}\ \mathrm{J/m^3}. \]
+</div>
+
+<p><b>压强：</b>吸收 \(P_{\text{吸}}=u=4.54\times10^{-6}\ \mathrm{Pa}\)；反射 \(P_{\text{反}}=2u=9.08\times10^{-6}\ \mathrm{Pa}\)。</p>
+
+<p><b>1 km² 帆：</b>\(A=1.0\times10^6\ \mathrm{m^2}\)，\(F=P_{\text{反}}A=9.08\times10^{-6}\times10^6=9.08\ \mathrm N\)。</p>
+
+<p><b>核对太阳总功率：</b>\(L_\odot=4\pi R^2S_\odot=4\pi(1.496\times10^{13})^2(1.36\times10^6)=3.83\times10^{33}\ \mathrm{erg/s}=3.83\times10^{26}\ \mathrm W\)，与天文测值一致。</p>
+
+<p><b>量纲：</b>\(S/c\) 的量纲链是</p>
+
+<div class="eq" id="eq-6-2-10-08">
+  \[ \mathrm{(erg/(cm^2\cdot s))/(cm/s)} \\ \mathrm{=erg/cm^3=dyn/cm^2}. \]
+</div>
+
+<p>故压强数值等于能量密度，不必换算。<b>特例检查：</b>\(S\) 加倍则 \(u\)、压强、力全加倍；反射比吸收大一倍；\(F\) 与距离平方成反比（\(S\propto1/R^2\)）。<b>适用条件：</b>垂直入射、全反射、忽略帆的热辐射与衍射；\(9\ \mathrm N\) 对 \(1\ \mathrm t\) 载荷给 \(9\times10^{-3}\ \mathrm{m/s^2}\)。<b>要点：</b>太阳帆不靠“光子撞”，靠的是能流密度；\(P=2u\) 来自动量改变量加倍。</p>
+
+<p><b>算例 10.2 · 聚焦激光的强度、能量密度与光镊力。</b>连续激光功率 \(P=1.0\ \mathrm{kW}\)，聚焦成半径 \(a=10\ \mathrm{\mu m}\) 的圆斑。求强度、能量密度、辐射压，以及作用在完全吸收的 \(10\ \mathrm{\mu m}\) 圆盘上的力。</p>
+
+<p><b>面积：</b>\(A=\pi a^2=\pi(1.0\times10^{-5})^2=3.14\times10^{-10}\ \mathrm{m^2}\)。</p>
+
+<div class="eq" id="eq-6-2-10-09">
+  \[ I=\frac{P}{A}=\frac{1.0\times10^3}{3.14\times10^{-10}}=3.18\times10^{12}\ \mathrm{W/m^2}. \]
+</div>
+
+<p><b>能量密度与压强：</b>\(u=\dfrac{I}{c}=\dfrac{3.18\times10^{12}}{2.998\times10^{8}}=1.06\times10^{4}\ \mathrm{J/m^3}\)；\(P_{\text{吸}}=u=1.06\times10^{4}\ \mathrm{Pa}\)（约为太阳光压 \(4.54\ \mathrm{\mu Pa}\) 的 \(2.3\times10^{9}\) 倍：\(1.06\times10^{4}/4.54\times10^{-6}=2.34\times10^{9}\)）。</p>
+
+<p><b>力：</b>\(F=P_{\text{吸}}A=1.06\times10^{4}\times3.14\times10^{-10}=3.3\times10^{-6}\ \mathrm N=3.3\ \mathrm{\mu N}\)。</p>
+
+<p><b>对比：</b>若微粒质量 \(m=5\times10^{-13}\ \mathrm{kg}\)，加速度 \(a=F/m=3.3\times10^{-6}/(5\times10^{-13})=6.7\times10^{6}\ \mathrm{m/s^2}\approx6.8\times10^{5}g\)——比重力大约 \(7\times10^{5}\) 倍，这正是光镊能“抓住”微粒的原因（还需梯度力配合）。</p>
+
+<p><b>量纲：</b>\(I/c\) 为 \(\mathrm{(W/m^2)/(m/s)=J/m^3=Pa}\)；\(F=PA\) 为 \(\mathrm{Pa\cdot m^2=N}\)。<b>特例检查：</b>功率加倍则强度、压强、力加倍；光斑半径加倍则面积四倍、强度四分之一、力四分之一（功率固定时）。<b>适用条件：</b>光斑内强度均匀（实际为高斯分布，峰值是平均值的 2 倍）、完全吸收、忽略散射与热对流。<b>要点：</b>\(3.3\ \mathrm{\mu N}\) 看似极小，但对微米级物体足以主导运动；同一公式在太阳帆上是 \(9\ \mathrm N\)，差别只在面积与功率。</p>
+
+<h2 id="s-L5-10-07">常见错误清单</h2>
+
+<ul>
+  <li><b>把 \(u=E^2/8\pi\) 当成总能量密度。</b>算平面波时漏掉磁场项。正确是 \(u=(E^2+B^2)/8\pi\)；平面波中 \(B^2=E^2\)，总为 \(E^2/4\pi\)。</li>
+  <li><b>把 \(\mathbf S\) 的方向当成电场方向。</b>写 \(\mathbf S\parallel\mathbf E\)。\(\mathbf S\propto\mathbf E\times\mathbf B\)，垂直于两者，沿 \(\mathbf k\)。</li>
+  <li><b>漏掉 \(1/c^2\) 或写成 \(\mathbf g=\mathbf S/c\)。</b>动量密度与能流同量纲。正确是 \(\mathbf g=\mathbf S/c^2\)；平面波 \(g=u/c\)。</li>
+  <li><b>把辐射压写成 \(P=u/c\)。</b>多除一个 \(c\)。压强 = 动量密度 × 速度 = \((u/c)\cdot c=u\)（吸收）。</li>
+  <li><b>以为反射面压强与吸收面相同。</b>算太阳帆时用 \(P=u\)。全反射 \(P=2u\)；部分反射 \((1+R)u\)。</li>
+  <li><b>把瞬时 \(\mathbf S\) 与光强混同。</b>用 \(S=cE^2/4\pi\) 直接与探测器读数比。光强是时间平均 \(\langle S\rangle=cE_0^2/8\pi\)。</li>
+</ul>
+
+<h2 id="s-L5-10-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>由 \(\mathbf E\cdot(\nabla\times\mathbf B)-\mathbf B\cdot(\nabla\times\mathbf E)=-\nabla\cdot(\mathbf E\times\mathbf B)\) 出发，推出 \(\partial_tu+\nabla\cdot\mathbf S=-\mathbf J\cdot\mathbf E\)，并指明 \(\mathbf S\) 的表达式。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>把两条旋度方程代入左边，得 \(\frac{4\pi}{c}\mathbf J\cdot\mathbf E+\frac1c\partial_t\big(\frac{E^2+B^2}{2}\big)\)；右边为 \(-\nabla\cdot(\mathbf E\times\mathbf B)\)。</p>
+    <p>两边乘 \(c/4\pi\)：\(\partial_tu+\nabla\cdot\big(\frac{c}{4\pi}\mathbf E\times\mathbf B\big)=-\mathbf J\cdot\mathbf E\)，故 \(\mathbf S=\frac{c}{4\pi}\mathbf E\times\mathbf B\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>一列平面波 \(E_0=3.0\ \mathrm{statV/cm}\)（振幅）。求时间平均能流、平均能量密度与辐射压（完全吸收面）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>峰值 \(S_0=cu_0=cE_0^2/4\pi=2.998\times10^{10}\times9/(4\pi)=2.15\times10^{10}\ \mathrm{erg/(cm^2\cdot s)}\)。</p>
+    <p>时间平均 \(\langle S\rangle=S_0/2=1.07\times10^{10}\ \mathrm{erg/(cm^2\cdot s)}=1.07\times10^{7}\ \mathrm{W/m^2}\)；\(\langle u\rangle=\langle S\rangle/c=0.358\ \mathrm{erg/cm^3}=3.58\times10^{-2}\ \mathrm{J/m^3}\)。</p>
+    <p>辐射压（吸收，按平均）\(P=\langle u\rangle=3.58\times10^{-2}\ \mathrm{Pa}\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>有人说“光没有质量，所以不可能有动量，太阳帆是伪科学”。用 \(\mathbf g=\mathbf S/c^2\) 与第 5 卷的 \(p=E/c\) 反驳，并估算 1 km² 帆一天的动量增量。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>无静止质量不等于无动量：\(p=E/c\) 对无质量粒子成立。场的动量密度 \(\mathbf g=\mathbf S/c^2\) 是同一关系的场论版本。</p>
+    <p>1 km² 帆受力约 \(9\ \mathrm N\)，一天冲量 \(9\times86400=7.8\times10^5\ \mathrm{N\cdot s}\)；对 \(1\ \mathrm t\) 载荷，速度增量约 \(780\ \mathrm{m/s}\)。</p>
+    <p><b>要点：</b>“光压”不是比喻；它由能流与动量密度的关系直接给出，且已被太阳帆、光镊、激光冷却反复验证。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-09.html"><span class="dir">上一课 · L5-09</span><span class="to">← 真空中的电磁波与光速</span></a><a class="next" href="L5-11.html"><span class="dir">下一课 · L5-11</span><span class="to">势与规范变换：A、&#966; 的多余自由度 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var C = 2.99792458e10;
+
+  /* ---------- 图 2-11 E、B、S 随相位 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-poynting svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var Y = 110, X0 = 80, X1 = 650;
+    var E0 = 1.0, S0 = C*E0*E0/(4*Math.PI);
+
+    el('line', {x1:X0, y1:Y, x2:X1, y2:Y, stroke:'#a9853f', 'stroke-width':'1.2'}, gBase);
+    el('polygon', {points:(X1+10)+','+Y+' '+(X1-4)+','+(Y-5)+' '+(X1-4)+','+(Y+5), fill:'#a9853f'}, gBase);
+    el('text', {x:X1+14, y:Y+4, 'font-size':'10.5', fill:'#a9853f', text:'k'}, gBase);
+    el('text', {x:X0, y:185, 'font-size':'10.5', fill:'#7c7566', text:'同一时刻，沿传播方向看三个矢量'}, gBase);
+
+    el('line', {x1:90, y1:360, x2:650, y2:360, class:'axis'}, gBase);
+    el('line', {x1:90, y1:260, x2:90, y2:370, class:'axis'}, gBase);
+    el('text', {x:656, y:396, 'text-anchor':'end', 'font-size':'10.5', fill:'#7c7566', text:'ωt'}, gBase);
+    el('text', {x:82, y:266, 'text-anchor':'end', 'font-size':'10.5', fill:'#7c7566', text:'S/S₀'}, gBase);
+    var i;
+    for (i=0;i<=4;i++){
+      var xx = 90 + 560*i/4;
+      el('line', {x1:xx, y1:360, x2:xx, y2:365, stroke:'#7c7566'}, gBase);
+      el('text', {x:xx, y:382, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:(i === 0 ? '0' : (i === 1 ? 'π' : num(i,0)+'π'))}, gBase);
+    }
+
+    function head(x1, y1, x2, y2, color){
+      var a = Math.atan2(y2-y1, x2-x1);
+      var p1 = [x2-9*Math.cos(a-0.42), y2-9*Math.sin(a-0.42)];
+      var p2 = [x2-9*Math.cos(a+0.42), y2-9*Math.sin(a+0.42)];
+      el('polygon', {points:p1[0]+','+p1[1]+' '+p2[0]+','+p2[1]+' '+x2+','+y2, fill:color}, gDyn);
+    }
+
+    function draw(){
+      L.clear(gDyn);
+      var deg = parseFloat(document.getElementById('s-ph').value);
+      var th = deg*Math.PI/180;
+      var c0 = Math.cos(th), c2 = c0*c0;
+
+      if (Math.abs(c0) > 0.015){
+        el('line', {x1:200, y1:Y, x2:200, y2:Y-60*c0, stroke:'#1f5c5f', 'stroke-width':'2.4'}, gDyn);
+        head(200, Y, 200, Y-60*c0, '#1f5c5f');
+        el('text', {x:182, y:Y-66*c0-6, 'font-size':'11', fill:'#1f5c5f', text:'E'}, gDyn);
+      } else {
+        el('circle', {cx:200, cy:Y, r:2.2, fill:'#1f5c5f'}, gDyn);
+      }
+
+      var r = 4 + 5*Math.abs(c0);
+      el('circle', {cx:270, cy:Y, r:r, fill:'none', stroke:'#a8442c', 'stroke-width':'1.6'}, gDyn);
+      if (c0 >= 0){
+        el('circle', {cx:270, cy:Y, r:1.6, fill:'#a8442c'}, gDyn);
+      } else {
+        el('line', {x1:270-r*0.7, y1:Y-r*0.7, x2:270+r*0.7, y2:Y+r*0.7, stroke:'#a8442c', 'stroke-width':'1.3'}, gDyn);
+        el('line', {x1:270-r*0.7, y1:Y+r*0.7, x2:270+r*0.7, y2:Y-r*0.7, stroke:'#a8442c', 'stroke-width':'1.3'}, gDyn);
+      }
+      el('text', {x:270, y:Y-28, 'text-anchor':'middle', 'font-size':'11', fill:'#a8442c', text:'B'}, gDyn);
+
+      var sl = 95*c2;
+      if (sl > 2){
+        el('line', {x1:350, y1:Y, x2:350+sl, y2:Y, stroke:'#a9853f', 'stroke-width':'3'}, gDyn);
+        head(350, Y, 350+sl, Y, '#a9853f');
+        el('text', {x:350+sl+6, y:Y+4, 'font-size':'11', fill:'#a9853f', text:'S'}, gDyn);
+      } else {
+        el('circle', {cx:350, cy:Y, r:2.2, fill:'#a9853f'}, gDyn);
+      }
+
+      var d = '', xx, yy;
+      for (i=0;i<=200;i++){
+        var ph = 2*Math.PI*i/200;
+        xx = 90 + 560*i/200;
+        yy = 360 - 85*Math.cos(ph)*Math.cos(ph);
+        d += (i === 0 ? 'M' : 'L') + xx.toFixed(1) + ' ' + yy.toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#a9853f', 'stroke-width':'1.8'}, gDyn);
+      var cx = 90 + 560*th/(2*Math.PI);
+      var cy = 360 - 85*c2;
+      el('line', {x1:cx, y1:250, x2:cx, y2:368, stroke:'#a8442c', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:cx, cy:cy, r:4.5, fill:'#a8442c'}, gDyn);
+
+      var S = S0*c2;
+      document.getElementById('poynting-read').innerHTML =
+        'ωt = '+num(deg,0)+'°　E = <b>'+num(c0,2)+'&nbsp;statV/cm</b>　B 同值　'+
+        'S = cu = <b>'+num(S/1e9,3)+'×10⁹&nbsp;erg/(cm²·s)</b>　即 <b>'+num(S*1e-3/1e6,2)+'&nbsp;MW/m²</b>　S 始终 ≥ 0';
+    }
+    L.bind('s-ph', draw);
+  })();
+
+  /* ---------- 图 2-12 能量密度三柱 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-energy svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var BASE = 225, H = 150, MAXU = 9/(4*Math.PI);
+
+    el('line', {x1:100, y1:BASE, x2:560, y2:BASE, class:'axis'}, gBase);
+    el('text', {x:100, y:44, 'font-size':'10.5', fill:'#7c7566', text:'u（erg/cm³，峰值）'}, gBase);
+    el('text', {x:580, y:140, 'font-size':'12', fill:'#1c1b18', text:'S = c u'}, gBase);
+    el('text', {x:580, y:162, 'font-size':'11', fill:'#7c7566', text:'方向沿 k'}, gBase);
+
+    function bar(x, h, color, label, val){
+      el('rect', {x:x, y:BASE-h, width:90, height:h, fill:color, opacity:'0.26'}, gDyn);
+      el('rect', {x:x, y:BASE-h, width:90, height:h, fill:'none', stroke:color, 'stroke-width':'1.5'}, gDyn);
+      el('text', {x:x+45, y:BASE-h-8, 'text-anchor':'middle', 'font-size':'10.5', fill:color, text:val}, gDyn);
+      el('text', {x:x+45, y:BASE+20, 'text-anchor':'middle', 'font-size':'11', fill:'#7c7566', text:label}, gDyn);
+    }
+
+    function draw(){
+      L.clear(gDyn);
+      var E0 = parseFloat(document.getElementById('s-e').value);
+      var ue = E0*E0/(8*Math.PI);
+      var ut = 2*ue;
+      var h1 = ue/MAXU*H, h2 = ut/MAXU*H;
+      bar(150, Math.max(2,h1), '#1f5c5f', 'u_E', num(ue,3));
+      bar(290, Math.max(2,h1), '#a8442c', 'u_B', num(ue,3));
+      bar(430, Math.max(2,h2), '#a9853f', 'u 总', num(ut,3));
+      document.getElementById('energy-read').innerHTML =
+        'E₀ = '+num(E0,1)+'&nbsp;statV/cm　u_E = u_B = <b>'+num(ue,3)+'&nbsp;erg/cm³</b>　'+
+        'u = <b>'+num(ut,3)+'&nbsp;erg/cm³</b>　S = cu = <b>'+num(C*ut/1e9,3)+'×10⁹&nbsp;erg/(cm²·s)</b>　'+
+        '时间平均 u = <b>'+num(ut/2,3)+'&nbsp;erg/cm³</b>';
+    }
+    L.bind('s-e', draw);
+  })();
+
+  /* ---------- 图 2-13 光压随强度 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-pressure svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var BASE = 290, H = 130, CS = 2.99792458e8, PMAX = 2*5000/CS;
+
+    el('line', {x1:420, y1:80, x2:420, y2:300, stroke:'#a9853f', 'stroke-width':'4'}, gBase);
+    el('text', {x:420, y:320, 'text-anchor':'middle', 'font-size':'10.5', fill:'#a9853f', text:'吸收面'}, gBase);
+    el('line', {x1:480, y1:BASE, x2:700, y2:BASE, class:'axis'}, gBase);
+
+    function head(x1, y1, x2, y2, color){
+      var a = Math.atan2(y2-y1, x2-x1);
+      var p1 = [x2-9*Math.cos(a-0.42), y2-9*Math.sin(a-0.42)];
+      var p2 = [x2-9*Math.cos(a+0.42), y2-9*Math.sin(a+0.42)];
+      el('polygon', {points:p1[0]+','+p1[1]+' '+p2[0]+','+p2[1]+' '+x2+','+y2, fill:color}, gDyn);
+    }
+    function bar(x, h, color, label, val){
+      el('rect', {x:x, y:BASE-h, width:70, height:h, fill:color, opacity:'0.26'}, gDyn);
+      el('rect', {x:x, y:BASE-h, width:70, height:h, fill:'none', stroke:color, 'stroke-width':'1.5'}, gDyn);
+      el('text', {x:x+35, y:BASE-h-8, 'text-anchor':'middle', 'font-size':'10', fill:color, text:val}, gDyn);
+      el('text', {x:x+35, y:BASE+18, 'text-anchor':'middle', 'font-size':'10.5', fill:'#7c7566', text:label}, gDyn);
+    }
+
+    function draw(){
+      L.clear(gDyn);
+      var Ik = parseFloat(document.getElementById('s-i').value);
+      var I = Ik*1000;
+      var Pabs = I/CS, Pref = 2*Pabs;
+      var w = 1 + 2.2*Math.min(1, Ik/5);
+
+      var y, i;
+      for (i=0;i<3;i++){
+        y = 130 + i*55;
+        el('line', {x1:200, y1:y, x2:404, y2:y, stroke:'#a9853f', 'stroke-width':w}, gDyn);
+        head(200, y, 404, y, '#a9853f');
+      }
+      for (i=0;i<3;i++){
+        y = 115 + i*55;
+        el('line', {x1:414, y1:y+12, x2:330, y2:y-12, stroke:'#a8442c', 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gDyn);
+        head(414, y+12, 330, y-12, '#a8442c');
+      }
+      el('text', {x:200, y:84, 'font-size':'10.5', fill:'#a9853f', text:'入射 I'}, gDyn);
+      el('text', {x:326, y:84, 'font-size':'10.5', fill:'#a8442c', text:'反射'}, gDyn);
+
+      var h1 = Math.max(2, Math.min(H, Pabs/PMAX*H));
+      var h2 = Math.max(2, Math.min(H, Pref/PMAX*H));
+      var uP = Math.round(Pabs*1e6*100)/100;
+      var uR = 2*uP;
+      bar(505, h1, '#1f5c5f', '吸收', num(uP,2)+' μPa');
+      bar(605, h2, '#a8442c', '全反射', num(uR,2)+' μPa');
+
+      document.getElementById('pressure-read').innerHTML =
+        'I = '+num(Ik,2)+' kW/m² = '+num(Ik*1000,0)+' W/m²　'+
+        '吸收压 = <b>'+num(uP,2)+'&nbsp;μPa</b>　全反射压 = <b>'+num(uR,2)+'&nbsp;μPa</b>　'+
+        '1 m² 上的力：吸收 <b>'+num(uP,2)+'&nbsp;μN</b>，反射 <b>'+num(uR,2)+'&nbsp;μN</b>';
+    }
+    L.bind('s-i', draw);
+  })();
+})();
+</script>
+</body>
+</html>

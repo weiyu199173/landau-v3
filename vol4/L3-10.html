@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-10 拉普拉斯变换 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-01.html">01</a><a href="L3-02.html">02</a><a href="L3-03.html">03</a>
+    <a href="L3-04.html">04</a><a href="L3-05.html">05</a><a href="L3-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 2 章 · L3-10</span></div>
+  <h1>拉普拉斯变换</h1>
+  <p class="standfirst">示波器上，电容电压沿一条指数曲线往上爬，时间常数 \(RC=1\ \mathrm s\)。想用傅里叶变换算它，第一步就卡住：阶跃不衰减，积分不收敛。可这条曲线明明有明确的频域内容。拉普拉斯的办法很直接——在积分里再乘一个 \(\mathrm e^{-\sigma t}\)，把增长硬压下去。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-08 傅里叶变换、L3-05 留数定理</span>
+    <span>这一节解决：收敛域 · 导数性质 · 留数逆变换 · 极点与稳定性</span>
+  </div>
+</header>
+
+<p class="lede">傅里叶变换把函数摊在虚轴上，要求它在无穷远处衰减。电路里的 \(\mathrm e^{3t}\)、控制系统里的 \(t^n\)，都越走越大，一条也不满足。拉普拉斯换了轴：让 \(s=\sigma+\mathrm i\omega\) 的实部 \(\sigma\) 当阻尼，先乘 \(\mathrm e^{-\sigma t}\) 再变换。代价是收敛只在某个半平面里成立，这个半平面必须和变换式一起写出来。</p>
+
+<h2 id="s-L3-10-01">先给函数戴一副衰减眼镜</h2>
+
+<p>单边拉普拉斯变换定义为</p>
+
+<div class="eq" id="eq-4-2-10-01">
+  \[ F(s)=\int_0^{\infty}f(t)\,\mathrm e^{-st}\,\mathrm dt,\qquad s=\sigma+\mathrm i\omega. \]
+</div>
+
+<p>下限取 \(0\)，是因为物理系统的输入从某一时刻开始，之前的经历不影响之后的响应。把 \(s\) 拆开：</p>
+
+<div class="eq" id="eq-4-2-10-02">
+  \[ F(\sigma+\mathrm i\omega)=\int_0^{\infty}\bigl[f(t)\mathrm e^{-\sigma t}\bigr]\mathrm e^{-\mathrm i\omega t}\,\mathrm dt. \]
+</div>
+
+<p>右边就是对 \(f(t)\mathrm e^{-\sigma t}\) 做傅里叶变换。\(\sigma\) 是一副可调的衰减眼镜：\(f\) 增长得越快，镜片就得越黑。眼镜够黑，任何指数增长的函数都能被压成可积的。</p>
+
+<p><b>收敛域。</b>若存在常数 \(M,a\)，使 \(|f(t)|\le M\mathrm e^{at}\)，则 \(\sigma\gt a\) 时</p>
+
+<div class="eq" id="eq-4-2-10-03">
+  \[ \int_0^{\infty}|f(t)|\mathrm e^{-\sigma t}\,\mathrm dt\le M\int_0^{\infty}\mathrm e^{-(\sigma-a)t}\,\mathrm dt=\frac{M}{\sigma-a}\lt\infty. \]
+</div>
+
+<p>所以收敛域是一个右半平面 \(\operatorname{Re}s\gt a\)，边界可能取不到。三个例子：\(f=\mathrm e^{3t}\) 的收敛域是 \(\operatorname{Re}s\gt3\)；\(f=1\) 是 \(\operatorname{Re}s\gt0\)；\(f=\mathrm e^{t^2}\) 对任何 \(\sigma\) 都发散——二次指数压倒一次指数，眼镜再黑也压不住，它没有拉普拉斯变换。</p>
+
+<p>收敛域不是附属信息，是变换的一部分。同一个代数式 \(1/(s-a)\)，配 \(\operatorname{Re}s\gt a\) 逆变换出右边的 \(\mathrm e^{at}\mathbf 1_{t\ge0}\)，配 \(\operatorname{Re}s\lt a\) 逆变换出左边的 \(-\mathrm e^{at}\mathbf 1_{t\lt0}\)。只写 \(F(s)\) 不写收敛域，逆变换就不唯一。</p>
+
+<figure class="lab" id="fig-roc">
+  <div class="lab-head"><span class="fig-no">图 2-10</span><h3>收敛域：\(\sigma\) 越过 \(a\) 之前，积分一直是散的</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="左为 s 平面上的收敛域与极点，右为被积函数随 t 的增减"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-ra">增长率 \(a\) <output id="o-ra">0.5</output> \(\mathrm{s^{-1}}\)</label><input id="s-ra" type="range" min="-2" max="2" step="0.1" value="0.5" data-dp="1"></div>
+    <div class="ctrl"><label for="s-rs">实部 \(\sigma\) <output id="o-rs">1.0</output> \(\mathrm{s^{-1}}\)</label><input id="s-rs" type="range" min="-1" max="3.5" step="0.1" value="1" data-dp="1"></div>
+    <div class="readout" id="roc-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左图是 \(s\) 平面，取 \(f(t)=\mathrm e^{at}\)，极点落在 \(\sigma=a\) 处（红叉），青色阴影是收敛域 \(\operatorname{Re}s\gt a\)，青色竖线是当前选的 \(\sigma\)。拖 \(a\)：极点与阴影边界一起左右移动。拖 \(\sigma\)：竖线跨过边界的那一下，右图被积函数 \(\mathrm e^{(a-\sigma)t}\) 从上升翻成下降，读数从“发散”变成 \(\int_0^\infty=1/(\sigma-a)\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-10-02">五个基本对，两个当场推</h2>
+
+<table>
+  <tr><th>\(f(t)\)，\(t\ge0\)</th><th>\(F(s)\)</th><th>收敛域</th></tr>
+  <tr><td>\(1\)</td><td>\(\dfrac1s\)</td><td>\(\operatorname{Re}s\gt0\)</td></tr>
+  <tr><td>\(t^n\)</td><td>\(\dfrac{n!}{s^{n+1}}\)</td><td>\(\operatorname{Re}s\gt0\)</td></tr>
+  <tr><td>\(\mathrm e^{at}\)</td><td>\(\dfrac{1}{s-a}\)</td><td>\(\operatorname{Re}s\gt a\)</td></tr>
+  <tr><td>\(\sin\omega t\)</td><td>\(\dfrac{\omega}{s^2+\omega^2}\)</td><td>\(\operatorname{Re}s\gt0\)</td></tr>
+  <tr><td>\(\cos\omega t\)</td><td>\(\dfrac{s}{s^2+\omega^2}\)</td><td>\(\operatorname{Re}s\gt0\)</td></tr>
+</table>
+
+<p><b>推 \(\mathrm e^{at}\)。</b>被积函数是两个指数相乘，合并成一个：</p>
+
+<div class="eq" id="eq-4-2-10-04">
+  \[ \int_0^{\infty}\mathrm e^{at}\mathrm e^{-st}\,\mathrm dt=\int_0^{\infty}\mathrm e^{-(s-a)t}\,\mathrm dt=\frac{1}{s-a}, \]
+</div>
+
+<p>条件 \(\operatorname{Re}(s-a)\gt0\)，否则上限处指数不衰减，积分发散。分母为零的点 \(s=a\) 正好是收敛域的边界，也是一个极点——这不是巧合，后面会反复用到。</p>
+
+<p><b>推 \(\sin\omega t\)。</b>用欧拉公式拆成两个指数：</p>
+
+<div class="eq" id="eq-4-2-10-05">
+  \[ \frac{1}{2\mathrm i}\left(\frac{1}{s-\mathrm i\omega}-\frac{1}{s+\mathrm i\omega}\right) =\frac{1}{2\mathrm i}\cdot\frac{2\mathrm i\omega}{s^2+\omega^2} =\frac{\omega}{s^2+\omega^2}. \]
+</div>
+
+<p>两个指数都增长，收敛域要 \(\operatorname{Re}s\gt0\) 才压得住。分母的两个根 \(s=\pm\mathrm i\omega\) 落在虚轴上，对应等幅振荡：不衰减、不增长，正好在稳定与不稳定的分界。</p>
+
+<p>δ 与阶跃也顺手：\(\mathcal L[\delta(t)]=1\)（筛选性质，下限取 \(0^-\)），\(\mathcal L[\mathbf 1_{t\ge0}]=1/s\)。δ 是“单位元”，阶跃是“积分器”；阶跃的变换比 δ 多除一个 \(s\)，对应时域里多积一次分。</p>
+
+<h2 id="s-L3-10-03">求导为什么多出一个 \(f(0)\)</h2>
+
+<p>分部积分，取 \(u=\mathrm e^{-st}\)、\(\mathrm dv=f'\mathrm dt\)：</p>
+
+<div class="eq" id="eq-4-2-10-06">
+  \[ \mathcal L[f']=\bigl[f(t)\mathrm e^{-st}\bigr]_0^{\infty}+s\int_0^{\infty}f(t)\mathrm e^{-st}\,\mathrm dt =sF(s)-f(0^+). \]
+</div>
+
+<p>上限项为零，因为收敛域内指数压住了 \(f\)；下限项就是 \(-f(0^+)\)。这个初值不是补丁，是分部积分的产物。再套一次：</p>
+
+<div class="eq" id="eq-4-2-10-07">
+  \[ \mathcal L[f'']=s\bigl[sF(s)-f(0^+)\bigr]-f'(0^+)=s^2F(s)-sf(0^+)-f'(0^+). \]
+</div>
+
+<p>规律很清楚：每求一次导，乘一个 \(s\)，同时减掉一个初值。微分方程两边取变换之后，初值自动落进代数式的系数里，这正是拉普拉斯解初值问题最省事的地方——不用先求通解、再代条件定常数。</p>
+
+<p><b>积分</b>与求导对偶。令 \(g(t)=\int_0^t f\)，则 \(g'=f\)、\(g(0)=0\)，代导数公式得 \(F(s)=sG(s)\)，即</p>
+
+<div class="eq" id="eq-4-2-10-08">
+  \[ \mathcal L\!\left[\int_0^t f(\tau)\,\mathrm d\tau\right]=\frac{F(s)}{s}. \]
+</div>
+
+<p><b>时移与频移。</b>延迟 \(t_0\) 并截断：</p>
+
+<div class="eq" id="eq-4-2-10-09">
+  \[ \mathcal L\bigl[f(t-t_0)\mathbf 1_{t\ge t_0}\bigr]=\mathrm e^{-st_0}F(s),\qquad \mathcal L\bigl[\mathrm e^{at}f(t)\bigr]=F(s-a). \]
+</div>
+
+<p>时移乘一个指数，频移把 \(s\) 整体平移到 \(s-a\)。乘 \(\mathrm e^{at}\) 等于把极点向右推 \(a\)，衰减变成增长，全在极点位置上体现。</p>
+
+<p><b>初值、终值定理。</b>由 \(sF(s)=f(0^+)+\int_0^\infty f'\mathrm e^{-st}\mathrm dt\)，令 \(s\to\infty\) 得 \(f(0^+)=\lim_{s\to\infty}sF(s)\)。令 \(s\to0\) 得 \(f(\infty)=\lim_{s\to0}sF(s)\)，但这一步要求 \(f(\infty)\) 真的存在：所有极点必须在左半平面，虚轴上最多允许一阶极点。条件不查就用，会算出荒唐的结果。</p>
+
+<h2 id="s-L3-10-04">逆变换：沿竖线切开复平面</h2>
+
+<p>由傅里叶逆变换换元 \(s=\sigma+\mathrm i\omega\)、\(\mathrm ds=\mathrm i\,\mathrm d\omega\)，得 Bromwich 积分：</p>
+
+<div class="eq" id="eq-4-2-10-10">
+  \[ f(t)=\frac{1}{2\pi\mathrm i}\int_{c-\mathrm i\infty}^{c+\mathrm i\infty}F(s)\,\mathrm e^{st}\,\mathrm ds,\qquad c\gt\sigma_0, \]
+</div>
+
+<p>竖线取在收敛域内部。\(t\gt0\) 时把围道向左闭合：大圆弧上 \(\mathrm e^{st}=\mathrm e^{\sigma t}\mathrm e^{\mathrm i\omega t}\)，\(\sigma\to-\infty\) 时指数衰减，弧的贡献趋于零。围道内包住所有极点，留数定理给出</p>
+
+<div class="eq" id="eq-4-2-10-11">
+  \[ f(t)=\sum_{k}\operatorname{Res}\bigl[F(s)\mathrm e^{st},\,s_k\bigr]\qquad(t\gt0). \]
+</div>
+
+<p>算一个具体的：\(F(s)=\dfrac{1}{s(s+1)}\)，极点 \(0\) 与 \(-1\)，都是一阶。留数</p>
+
+<div class="eq" id="eq-4-2-10-12">
+  \[ \operatorname{Res}_{0}=\lim_{s\to0}\frac{\mathrm e^{st}}{s+1}=1,\qquad \operatorname{Res}_{-1}=\lim_{s\to-1}\frac{\mathrm e^{st}}{s}=-\mathrm e^{-t}. \]
+</div>
+
+<p>相加得 \(f(t)=1-\mathrm e^{-t}\)，正是 \(RC=1\) 的阶跃响应。换部分分式也快：\(\frac{1}{s(s+1)}=\frac1s-\frac1{s+1}\)，逐项查表，结果一样。部分分式适合有理函数，留数法对高阶极点、无穷多个极点（例如 \(1/\cosh s\)）更省事。</p>
+
+<p>收敛域的差别在这里显形。\(F(s)=1/(s-a)\) 若配 \(\operatorname{Re}s\gt a\)，围道左闭合时包住 \(a\)，得 \(\mathrm e^{at}\mathbf 1_{t\ge0}\)；若配 \(\operatorname{Re}s\lt a\)，围道要向右闭合，包住的是“负的时间”，得 \(-\mathrm e^{at}\mathbf 1_{t\lt0}\)。同一个代数式，两条完全不同的时间曲线。</p>
+
+<h2 id="s-L3-10-05">解初值问题：三步，没有积分常数</h2>
+
+<p>以 \(y''+3y'+2y=0\)、\(y(0)=1\)、\(y'(0)=0\) 为例。</p>
+
+<p><b>第一步，取变换。</b>逐项用导数公式，右边为零：</p>
+
+<div class="eq" id="eq-4-2-10-13">
+  \[ \bigl[s^2Y-s\cdot1-0\bigr]+3\bigl[sY-1\bigr]+2Y=0. \]
+</div>
+
+<p>整理：\((s^2+3s+2)Y=s+3\)。</p>
+
+<p><b>第二步，解出 \(Y\)。</b></p>
+
+<div class="eq" id="eq-4-2-10-14">
+  \[ Y(s)=\frac{s+3}{(s+1)(s+2)}=\frac{2}{s+1}-\frac{1}{s+2}. \]
+</div>
+
+<p>系数核对：通分后分子 \(2(s+2)-(s+1)=s+3\)，对。</p>
+
+<p><b>第三步，逆变换。</b>查表得</p>
+
+<div class="eq" id="eq-4-2-10-15">
+  \[ y(t)=2\mathrm e^{-t}-\mathrm e^{-2t}. \]
+</div>
+
+<p>核对初值：\(y(0)=2-1=1\)；\(y'(0)=-2+2=0\)。两个条件都对，而全程没有出现积分常数——初值在第一步就进了代数式。</p>
+
+<h2 id="s-L3-10-06">极点在哪里，系统就什么样</h2>
+
+<p>有理传递函数的每个极点 \(s_k=\sigma_k+\mathrm i\omega_k\) 贡献一项 \(\mathrm e^{\sigma_k t}\cos(\omega_k t+\phi)\)。实部决定包络：\(\sigma_k\lt0\) 衰减，\(\sigma_k\gt0\) 增长，\(\sigma_k=0\) 等幅。虚部决定振荡快慢。于是有一条判据：</p>
+
+<p><b>系统稳定，当且仅当传递函数的极点全部落在左半平面。</b>虚轴上的极点算临界，重极点还会长出 \(t^n\) 因子，照样发散。</p>
+
+<p>这条判据在反馈电路、控制系统、乃至第 7 卷的稳定性分析里都是第一道门槛。它也解释了为什么拉普拉斯比傅里叶好用：傅里叶只看虚轴，若收敛域不含虚轴，频响根本不存在；拉普拉斯看整个复平面，极点在哪、收敛域在哪，一眼看清。</p>
+
+<figure class="lab" id="fig-poles">
+  <div class="lab-head"><span class="fig-no">图 2-11</span><h3>极点过虚轴，响应就从衰减翻成增长</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="左为两个极点随参数移动，右为对应的时域响应"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-pb">第二个极点 \(s_2\) <output id="o-pb">−2</output> \(\mathrm{s^{-1}}\)</label><input id="s-pb" type="range" min="-2.5" max="0.2" step="0.05" value="-2" data-dp="2"></div>
+    <div class="readout" id="poles-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>取 \(F(s)=\dfrac{1}{(s+1)(s-s_2)}\)，左图青叉固定在 \(s=-1\)，红叉随滑块移动，金色虚线是虚轴。右图是逆变换 \(f(t)\)。拖 \(s_2\) 往右：两个极点靠近，响应变慢变鼓；滑过虚轴（\(s_2\gt0\)），红叉进入右半平面，曲线由衰减翻成上升，读数从“稳定”变成“不稳定”。把 \(s_2\) 停在 \(-1\) 附近，两个极点重合，出现 \(t\mathrm e^{-t}\) 的二重极点形态。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">导数性质漏掉初值</span>
+  <p>写 \(\mathcal L[f']=sF\)。少了 \(-f(0^+)\)。拿 \(f=\mathrm e^{-t}\) 验：左边 \(\mathcal L[-\mathrm e^{-t}]=-1/(s+1)\)，右边 \(s\cdot1/(s+1)=s/(s+1)\)，两者差 \(1\)，正是 \(f(0)=1\)。二阶漏得更多，还有 \(-sf(0)-f'(0)\)。漏初值等于把题目改成另一道初值问题。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">只写 \(F(s)\)，不写收敛域</span>
+  <p>说“\(1/(s-a)\) 的逆变换是 \(\mathrm e^{at}\)”。这只在 \(\operatorname{Re}s\gt a\) 时成立。收敛域换成 \(\operatorname{Re}s\lt a\)，同一个式子的逆变换是 \(-\mathrm e^{at}\mathbf 1_{t\lt0}\)，一条只在 \(t\lt0\) 非零的反因果曲线。写变换时必须把收敛域一并写出，否则答案不唯一。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">终值定理不查极点</span>
+  <p>对 \(Y(s)=1/(s-1)\) 用 \(\lim_{s\to0}sY(s)=0\)，宣布 \(y(\infty)=0\)。可逆变换是 \(y=\mathrm e^{t}\)，跑到无穷。极点 \(s=1\) 在右半平面，终值根本不存在，定理的前提没满足。用终值定理之前，先数一遍极点位置。</p>
+</div>
+
+<h2 id="s-L3-10-07">两个带数的算例</h2>
+
+<p><b>算例 10.1（用留数逆变换）。</b>求 \(F(s)=\dfrac{1}{s^2+1}\) 的逆变换，收敛域 \(\operatorname{Re}s\gt0\)。</p>
+
+<p>极点 \(s=\pm\mathrm i\)，一阶。留数：</p>
+
+<div class="eq" id="eq-4-2-10-16">
+  \[ \operatorname{Res}_{\mathrm i}=\lim_{s\to\mathrm i}\frac{\mathrm e^{st}}{s+\mathrm i}=\frac{\mathrm e^{\mathrm it}}{2\mathrm i},\qquad \operatorname{Res}_{-\mathrm i}=\frac{\mathrm e^{-\mathrm it}}{-2\mathrm i}. \]
+</div>
+
+<p>相加：\(\dfrac{\mathrm e^{\mathrm it}-\mathrm e^{-\mathrm it}}{2\mathrm i}=\sin t\)，与表里的 \(\mathcal L[\sin t]\) 一致。数值感受：\(t=1\) 时 \(\sin1\approx0.8415\)。</p>
+
+<p>量纲：\(t\) 以 s 计，\(s\) 的单位是 \(\mathrm s^{-1}\)，\(F(s)\) 是 \(f\) 的单位乘 s；\(\mathrm e^{st}\) 无量纲，\(\mathrm ds\) 单位 \(\mathrm s^{-1}\)，前因子 \(1/(2\pi\mathrm i)\) 无量纲，结果回到 \(f\) 的单位，闭合。</p>
+
+<p><b>算例 10.2（初值、终值定理自检）。</b>对 \(Y(s)=\dfrac{2}{s+1}-\dfrac{1}{s+2}\)，核对 \(y(t)=2\mathrm e^{-t}-\mathrm e^{-2t}\)。</p>
+
+<p>初值：\(\lim_{s\to\infty}sY(s)=\lim\left(\dfrac{2s}{s+1}-\dfrac{s}{s+2}\right)=2-1=1\)，与 \(y(0)=1\) 一致。终值：极点 \(-1\)、\(-2\) 都在左半平面，终值存在；\(\lim_{s\to0}sY(s)=0\)，与 \(y(\infty)=0\) 一致。</p>
+
+<p>反例对照：取 \(Y(s)=\dfrac{1}{s-1}\)（极点 \(+1\)），终值定理给出 \(\lim_{s\to0}sY(s)=0\)，而真实的 \(y=\mathrm e^{t}\to\infty\)。定理本身没错，是使用条件被跳过了。</p>
+
+<div class="note">
+  <p><b>部分分式的自检。</b>分解完代一个数进去验。\(\frac{1}{s(s+1)}\) 若写成 \(\frac1s+\frac1{s+1}\)，代 \(s=1\)：左边 \(\frac12\)，右边 \(1+\frac12=\frac32\)，立刻露馅。正确分解是 \(\frac1s-\frac1{s+1}\)，代 \(s=1\) 两边都是 \(\frac12\)。这一步只花十秒，能挡住大部分符号错误。</p>
+</div>
+
+<h2 id="s-L3-10-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(f(t)=t\) 与 \(f(t)=t^2\) 的拉普拉斯变换，并写出收敛域。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>\(t\)：</b>\(\int_0^{\infty}t\mathrm e^{-st}\mathrm dt=\frac{1}{s^2}\)。分部积分：\([-t\mathrm e^{-st}/s]_0^\infty+\frac1s\int\mathrm e^{-st}\mathrm dt=\frac{1}{s^2}\)。收敛域 \(\operatorname{Re}s\gt0\)。</p>
+    <p><b>\(t^2\)：</b>两次分部积分给 \(\frac{2}{s^3}\)，即 \(n!/s^{n+1}\)（\(n=2\)）。收敛域同样是 \(\operatorname{Re}s\gt0\)。</p>
+    <p><b>核对：</b>\(\mathcal L[(t^2)']=\mathcal L[2t]=\frac{2}{s^2}\)，而 \(s\cdot\frac{2}{s^3}-0=\frac{2}{s^2}\)，与导数性质一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(f(t)=\mathrm e^{-2t}\sin3t\) 的拉普拉斯变换，并用极点说明衰减率与振荡频率。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>频移：</b>\(\mathcal L[\sin3t]=\dfrac{3}{s^2+9}\)，乘 \(\mathrm e^{-2t}\) 把 \(s\) 换成 \(s+2\)：\(F(s)=\dfrac{3}{(s+2)^2+9}\)。</p>
+    <p><b>极点：</b>\(s=-2\pm3\mathrm i\)，实部 \(-2\)，包络按 \(\mathrm e^{-2t}\) 衰减；虚部 \(3\)，振荡频率 \(3\) rad/s。<b>收敛域：</b>\(\operatorname{Re}s\gt-2\)，边界由最右极点的实部给出。</p>
+    <p><b>数值：</b>\(t=0.5\) 时 \(\mathrm e^{-1}\sin1.5\approx0.3679\times0.9975\approx0.367\)，与留数逆变换给的值一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(f(t)=\mathrm e^{t^2}\) 有拉普拉斯变换吗？为什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>没有。</b>对任何实数 \(\sigma\)，被积函数 \(\mathrm e^{t^2-\sigma t}\) 在 \(t\to\infty\) 时仍按 \(\mathrm e^{t^2}\) 增长：二次指数压倒一次指数，积分发散，收敛域是空集。</p>
+    <p><b>对比：</b>\(\mathrm e^{at}\) 是一次指数，收敛域 \(\operatorname{Re}s\gt a\)；\(t^n\) 是多项式增长，收敛域为右半平面。<b>判据：</b>存在 \(M,a\) 使 \(|f(t)|\le M\mathrm e^{at}\) 是充分条件；\(\mathrm e^{t^2}\) 超指数增长，落在这一类之外。</p>
+    <p><b>物理含义：</b>有限时间爆破的系统不能用拉普拉斯做频域分析——它的解在有限时间就发散，频域语言失效。这类问题只能回到时域，用非线性方法或数值积分。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-09.html"><span class="dir">上一课 · L3-09</span><span class="to">← 狄拉克 δ 函数与卷积</span></a><a class="next" href="L3-11.html"><span class="dir">下一课 · L3-11</span><span class="to">用变换法解微分方程 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 2-10 收敛域 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-roc svg');
+    var LX0=66, LX1=352, RX0=420, RX1=690, YB=300, YT=66;
+    var SMIN=-3.2, SMAX=4, WM=2.6;
+    function xs(v){ return LX0 + (v-SMIN)/(SMAX-SMIN)*(LX1-LX0); }
+    function ys(w){ return (YB+YT)/2 - (w/WM)*((YB-YT)/2); }
+    function xr(t){ return RX0 + (t/4)*(RX1-RX0); }
+    function yr(v){ return YB - (Math.min(v,8.5)/8.5)*(YB-YT); }
+
+    var g0 = el('g', {}, svg);
+    el('line', {x1:LX0-8, y1:(YB+YT)/2, x2:LX1+6, y2:(YB+YT)/2, class:'axis'}, g0);
+    el('line', {x1:xs(0), y1:YB+8, x2:xs(0), y2:YT-10, class:'axis'}, g0);
+    el('text', {x:LX1-26, y:(YB+YT)/2-8, 'font-size':'10.5', fill:'#7c7566', text:'Re s'}, g0);
+    el('text', {x:xs(0)+7, y:YT-14, 'font-size':'10.5', fill:'#7c7566', text:'Im s'}, g0);
+    el('line', {x1:RX0-6, y1:YB, x2:RX1+6, y2:YB, class:'axis'}, g0);
+    el('line', {x1:RX0, y1:YB+6, x2:RX0, y2:YT-10, class:'axis'}, g0);
+    el('text', {x:RX1-36, y:YB+20, 'font-size':'10.5', fill:'#7c7566', text:'t (s)'}, g0);
+    el('text', {x:RX0-10, y:YT-16, 'font-size':'11', fill:'#7c7566', text:'被积函数'}, g0);
+    el('text', {x:RX0-6, y:YB+18, 'font-size':'10', fill:'#7c7566', text:'0'}, g0);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var a = parseFloat(document.getElementById('s-ra').value);
+      var sg = parseFloat(document.getElementById('s-rs').value);
+      L.clear(gDyn);
+
+      /* 收敛域 */
+      el('rect', {x:xs(a), y:YT, width:Math.max(0, LX1-xs(a)), height:YB-YT, fill:'#dbe8e6'}, gDyn);
+      el('line', {x1:xs(a), y1:YT, x2:xs(a), y2:YB, stroke:'#a9853f', 'stroke-width':1.4, 'stroke-dasharray':'6 4'}, gDyn);
+      el('text', {x:Math.min(xs(a)+10, LX1-40), y:YT+20, 'font-size':'10.5', fill:'#1f5c5f', text:'ROC'}, gDyn);
+      el('text', {x:xs(a)-34, y:YT+38, 'font-size':'10', fill:'#a9853f', text:'a'}, gDyn);
+
+      /* 极点 */
+      el('line', {x1:xs(a)-6, y1:(YB+YT)/2-6, x2:xs(a)+6, y2:(YB+YT)/2+6, stroke:'#a8442c', 'stroke-width':2}, gDyn);
+      el('line', {x1:xs(a)-6, y1:(YB+YT)/2+6, x2:xs(a)+6, y2:(YB+YT)/2-6, stroke:'#a8442c', 'stroke-width':2}, gDyn);
+
+      /* 当前 sigma */
+      el('line', {x1:xs(sg), y1:YT, x2:xs(sg), y2:YB, stroke:'#1f5c5f', 'stroke-width':2}, gDyn);
+      el('text', {x:xs(sg)+5, y:YB-8, 'font-size':'10.5', fill:'#1f5c5f', text:'σ', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, gDyn);
+
+      /* 右：被积函数 */
+      var d='', i, t, v;
+      for(i=0;i<=300;i++){
+        t = 4*i/300;
+        v = Math.exp((a-sg)*t);
+        d += (i?'L':'M') + xr(t).toFixed(1) + ' ' + yr(v).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':2.2, 'stroke-linejoin':'round'}, gDyn);
+
+      var txt;
+      if(sg > a + 1e-9){
+        txt = '积分 = 1/(σ−a) = '+num(1/(sg-a),3)+' s';
+      }else{
+        txt = '积分发散，无有限值';
+      }
+      document.getElementById('roc-read').innerHTML =
+        'a = '+num(a,1)+' s⁻¹　σ = '+num(sg,1)+' s⁻¹　σ−a = '+num(sg-a,2)+' s⁻¹　'+
+        (sg > a ? '<b>收敛</b>' : '<span class="bad">发散</span>')+'　'+txt;
+    }
+    L.bind('s-ra', draw);
+    L.bind('s-rs', draw);
+    draw();
+  })();
+
+  /* ---------- 图 2-11 极点与逆变换 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-poles svg');
+    var LX0=70, LX1=344, RX0=412, RX1=690, YB=300, YT=68;
+    var SMIN=-4, SMAX=1.2, WM=2.6;
+    function xs(v){ return LX0 + (v-SMIN)/(SMAX-SMIN)*(LX1-LX0); }
+    function ys(w){ return (YB+YT)/2 - (w/WM)*((YB-YT)/2); }
+    function xr(t){ return RX0 + (t/6)*(RX1-RX0); }
+    function yr(v){ return YB - (Math.min(Math.max(v,0),1.3)/1.3)*(YB-YT); }
+
+    var g0 = el('g', {}, svg);
+    el('line', {x1:LX0-8, y1:(YB+YT)/2, x2:LX1+6, y2:(YB+YT)/2, class:'axis'}, g0);
+    el('line', {x1:xs(0), y1:YB+8, x2:xs(0), y2:YT-10, class:'axis'}, g0);
+    el('line', {x1:xs(0), y1:YT, x2:xs(0), y2:YB, stroke:'#a9853f', 'stroke-width':1.2, 'stroke-dasharray':'6 4'}, g0);
+    el('text', {x:LX1-26, y:(YB+YT)/2-8, 'font-size':'10.5', fill:'#7c7566', text:'Re s'}, g0);
+    el('text', {x:xs(0)+7, y:YT-14, 'font-size':'10.5', fill:'#7c7566', text:'Im s'}, g0);
+    el('text', {x:xs(0)+6, y:YB-6, 'font-size':'10', fill:'#a9853f', text:'虚轴'}, g0);
+    el('line', {x1:RX0-6, y1:YB, x2:RX1+6, y2:YB, class:'axis'}, g0);
+    el('line', {x1:RX0, y1:YB+6, x2:RX0, y2:YT-10, class:'axis'}, g0);
+    el('text', {x:RX1-36, y:YB+20, 'font-size':'10.5', fill:'#7c7566', text:'t (s)'}, g0);
+    el('text', {x:RX0-10, y:YT-16, 'font-size':'11', fill:'#7c7566', text:'f(t)'}, g0);
+    el('text', {x:RX0-6, y:YB+18, 'font-size':'10', fill:'#7c7566', text:'0'}, g0);
+
+    var gDyn = el('g', {}, svg);
+
+    function cross(g, x, y, color){
+      el('line', {x1:x-6, y1:y-6, x2:x+6, y2:y+6, stroke:color, 'stroke-width':2}, g);
+      el('line', {x1:x-6, y1:y+6, x2:x+6, y2:y-6, stroke:color, 'stroke-width':2}, g);
+    }
+
+    function draw(){
+      var b = parseFloat(document.getElementById('s-pb').value);
+      L.clear(gDyn);
+
+      var mid = (YB+YT)/2;
+      cross(gDyn, xs(-1), mid, '#1f5c5f');
+      cross(gDyn, xs(b), mid, '#a8442c');
+      el('text', {x:xs(-1)-4, y:mid+22, 'font-size':'10', fill:'#1f5c5f', text:'−1'}, gDyn);
+      el('text', {x:xs(b)-8, y:mid-16, 'font-size':'10', fill:'#a8442c', text:'s₂'}, gDyn);
+
+      var d='', i, t, v;
+      for(i=0;i<=600;i++){
+        t = 6*i/600;
+        if(Math.abs(1+b) < 1e-6) v = t*Math.exp(-t);
+        else v = (Math.exp(b*t)-Math.exp(-t))/(1+b);
+        d += (i?'L':'M') + xr(t).toFixed(1) + ' ' + yr(v).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':2.2, 'stroke-linejoin':'round'}, gDyn);
+
+      function resp(t){
+        if(Math.abs(1+b) < 1e-6) return t*Math.exp(-t);
+        return (Math.exp(b*t)-Math.exp(-t))/(1+b);
+      }
+
+      var state, cls;
+      if(Math.abs(b) < 1e-9){ state = '临界（极点落在虚轴）'; }
+      else if(b < 0){ state = '稳定（极点在左半平面）'; }
+      else { state = '不稳定（极点进入右半平面）'; }
+
+      document.getElementById('poles-read').innerHTML =
+        '极点 s₁ = −1　s₂ = '+num(b,2)+'　'+
+        (Math.abs(1+b) < 1e-6 ? '二重极点' : '一阶极点')+'　'+state+
+        '　f(1) = '+num(resp(1),3)+'　f(4) = '+num(resp(4),3);
+    }
+    L.bind('s-pb', draw);
+    draw();
+  })();
+})();
+</script>
+</body>
+</html>

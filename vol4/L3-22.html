@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-22 变分法：让整条曲线自己找驻值 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-19.html">19</a><a href="L3-20.html">20</a><a href="L3-21.html">21</a>
+    <a href="L3-22.html">22</a><a href="L3-23.html">23</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 4 章 · L3-22</span></div>
+  <h1>变分法：让整条曲线自己找驻值</h1>
+  <p class="standfirst">1696 年，约翰·伯努利把一个问题摆到欧洲数学家面前：一颗珠子在重力下从 A 滑到不在正下方的 B，沿什么曲线用时最短。多数人先猜直线。直线确实最短，但起点太陡或太缓，重力使不上劲。答案是倒过来的摆线。同一组端点下，摆线用时 \(0.3173\ \mathrm s\)，直线 \(0.3762\ \mathrm s\)，差了 \(15.7\%\)。要证明没有第三条更快的曲线，比较三五条候选不够——候选有无穷多条。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-17 Sturm–Liouville、L3-18 格林函数</span>
+    <span>这一节解决：泛函与变分 · 欧拉方程 · 自然边界 · Rayleigh–Ritz</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
+  <p>一、Sturm–Liouville 的本征值与本征函数，同 Rayleigh 商的驻点是什么关系？二、分部积分 \(\int F_{y'}\eta'\,\mathrm d x\) 的边界项，在固定端点时为什么整块消失？三、约束极值里 Lagrange 乘子衡量的是什么？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、Rayleigh 商的驻点就是本征函数，驻值就是本征值；把 \(\delta R=0\) 展开并分部积分，正好回到 SL 方程。见 <a href="../vol4/L3-17.html">L3-17</a>。</p>
+    <p>二、因为 \(\eta(a)=\eta(b)=0\)，边界项 \([F_{y'}\eta]_a^b\) 为零。格林恒等式里边界项的处理是同一件事。见 <a href="../vol4/L3-18.html">L3-18</a>。</p>
+    <p>三、约束的边际价格：放松一单位约束，目标能改善多少。它与格林函数作为“源响应”是同一种灵敏度思想。</p>
+  </div></details>
+</div>
+
+<p class="lede">把一条曲线 \(y(x)\) 想成一根可以整体揉捏的铁丝。普通函数吃进一个数、吐出一个数；泛函吃进整根铁丝的弯法、吐出一个数——长度、时间、能量。要让这根铁丝“最优”，不能对某个 \(x\) 求导，只能把整条曲线轻轻挪一下，看那个数怎么变。挪法的规矩，就是这一节全部内容的起点。</p>
+
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="Sact" data-vol="4">S</button> 作用量、<button type="button" class="sym-hit" data-sym="dS" data-vol="4">δS</button> 作用量的变分、<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> 第 n 个本征值、<button type="button" class="sym-hit" data-sym="Ggreen" data-vol="4">G(x,x′)</button> 格林函数。点一下看卡片。</p>
+
+<h2 id="s-L3-22-01">整条曲线当成一个变量</h2>
+
+<p>泛函写成</p>
+
+<div class="eq" id="eq-4-4-22-01">
+  \[ J[y]=\int_a^b F(x,y,y')\,\mathrm d x, \]
+</div>
+
+<p>其中 \(F\) 是给定的三元函数，\(y\) 属于某个允许的函数类：满足端点条件、足够光滑、不出现无穷大斜率。长度泛函取 \(F=\sqrt{1+y'^2}\)，时间泛函取 \(F=\sqrt{1+y'^2}/\sqrt{2gy}\)，能量泛函取 \(F\) 为拉格朗日量，都是这个形式。</p>
+
+<p>挪曲线的方式是造一族曲线 \(y_\epsilon(x)=y(x)+\epsilon\eta(x)\)，其中 \(\eta(a)=\eta(b)=0\)，保证端点不动。\(\epsilon\) 是一个小参数，\(\eta\) 是任意一条在两端为零的光滑函数。在 \(\epsilon=0\) 处对 \(\epsilon\) 求导，得到一阶变分</p>
+
+<div class="eq" id="eq-4-4-22-02">
+  \[ \delta J=\left.\frac{\mathrm d}{\mathrm d\epsilon}J[y_\epsilon]\right|_{\epsilon=0}=\int_a^b\bigl(F_y\,\eta+F_{y'}\,\eta'\bigr)\mathrm d x. \]
+</div>
+
+<p>这里 \(F_y=\partial F/\partial y\)、\(F_{y'}=\partial F/\partial y'\)。\(\delta J=0\) 对一切允许的 \(\eta\) 成立，就是“驻值”的定义。注意它只要求一阶不动，不要求最小；极大、极小、鞍点都算驻值。</p>
+
+<p>整门课最容易混的一对记号是 \(\mathrm d\) 与 \(\delta\)。\(\mathrm d\) 是沿同一条曲线走一步：从 \(x\) 到 \(x+\mathrm d x\)，纵坐标改变 \(\mathrm d y=y'(x)\,\mathrm d x\)，横坐标也在动。\(\delta\) 是在同一个 \(x\) 上换一条曲线：横坐标钉死（\(\delta x=0\)），只有纵坐标变，\(\delta y=\epsilon\eta(x)\)。一个比的是同一条曲线的两处，一个比的是同一处的两条曲线。</p>
+
+<p>两者可以交换：\(\delta(\mathrm d y)=\mathrm d(\delta y)\)。理由是对 \(\epsilon\) 与 \(x\) 的混合偏导与求导顺序无关，两条路径都等于 \(\partial^2 y_\epsilon/\partial\epsilon\,\partial x\) 乘 \(\mathrm d x\)。但“可交换”不等于“可混用”。若把 \(\delta y\) 误写成 \(y'\delta x\)，固定端点时 \(\delta x=0\)，立刻得到 \(\delta y=0\)，变分会恒为零，整个方法垮掉。所有变分记号都靠这条区分立住。</p>
+
+<div class="wrong">
+  <span class="tag">把 \(\delta y\) 当成 \(y'\,\delta x\)</span>
+  <p>写 \(\delta y'=y''\delta x\)，或者令 \(\delta x=\delta y\)。\(\delta x\) 恒为零，\(\delta y\) 是独立的虚位移；正确的链式关系是 \(\delta y'=(\delta y)'=\epsilon\eta'(x)\)，而 \(\mathrm d y'=y''\,\mathrm d x\) 是另一回事。前者描述“换一条曲线后斜率差多少”，后者描述“沿原曲线走一步斜率变多少”。混用之后，Euler–Lagrange 方程会少掉一整项。</p>
+</div>
+
+<figure class="lab" id="fig-var">
+  <div class="lab-head"><span class="fig-no">图 4-07</span><h3>扰动一点点，作用量怎么变</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="在直线附近加入正弦扰动，以及作用量随扰动幅度的抛物线">
+      <title>扰动曲线与作用量的抛物线</title>
+      <desc>左图是端点为零到一的直线 y 等于 x，以及加上了 0.16 倍正弦扰动的青线；右图是作用量随扰动幅度变化的抛物线，最低点在扰动为零处，朱红点标出当前幅度对应的位置。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左图取 \(J[y]=\int_0^1 y'^2\,\mathrm d x\)，端点 \(y(0)=0\)、\(y(1)=1\)。灰色虚线是直线 \(y=x\)，青色实线是加了扰动的 \(y=x+\epsilon\sin\pi x\)，取 \(\epsilon=0.16\)。右图是 \(J(\epsilon)=1+\tfrac{\pi^2}{2}\epsilon^2\)；在 \(\epsilon=0.16\) 处 \(J=1.1263\)，比最小值多 \(0.1263\)。抛物线朝上，所以直线是极小；一阶变分为零只说明脚下是平的，朝上还是朝下要看二阶项。图只画 \(\epsilon\) 在 \(\pm0.4\) 内的一段，再大就超出小扰动近似。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-22-02">Euler–Lagrange：让每一点都交差</h2>
+
+<p>把一阶变分里的 \(F_{y'}\eta'\) 分部积分：</p>
+
+<div class="eq" id="eq-4-4-22-03">
+  \[ \int_a^b F_{y'}\eta'\,\mathrm d x=\bigl[F_{y'}\eta\bigr]_a^b-\int_a^b\frac{\mathrm d}{\mathrm d x}F_{y'}\,\eta\,\mathrm d x. \]
+</div>
+
+<p>端点固定，\(\eta(a)=\eta(b)=0\)，边界项整块消失。于是</p>
+
+<div class="eq" id="eq-4-4-22-04">
+  \[ \delta J=\int_a^b\Bigl(F_y-\frac{\mathrm d}{\mathrm d x}F_{y'}\Bigr)\eta\,\mathrm d x=0\quad\text{对一切 }\eta. \]
+</div>
+
+<p>为什么“对一切 \(\eta\) 积分为零”能推出括号逐点为零：假设括号在某点 \(x_0\) 不为零，取 \(\eta\) 为集中于 \(x_0\) 附近、形状不变号的窄峰。积分里只有这一小段有贡献，且符号由括号决定，不可能为零。这个论证叫变分法的基本引理，与狄拉克 \(\delta\) 的筛选性质同源。结论就是 Euler–Lagrange 方程：</p>
+
+<div class="eq" id="eq-4-4-22-05">
+  \[ F_y-\frac{\mathrm d}{\mathrm d x}F_{y'}=0. \]
+</div>
+
+<p>展开 \(\frac{\mathrm d}{\mathrm d x}F_{y'}=F_{y'y'}y''+F_{y'y}y'+F_{y'x}\)，得到</p>
+
+<div class="eq" id="eq-4-4-22-06">
+  \[ F_{y'y'}y''+F_{y'y}y'+F_{y'x}-F_y=0, \]
+</div>
+
+<p>一般是非线性的二阶常微分方程，两个积分常数由两个端点条件定。若 \(F\) 不显含 \(x\)，有一个降阶的捷径：Beltrami 恒等式</p>
+
+<div class="eq" id="eq-4-4-22-07">
+  \[ F-y'F_{y'}=\mathrm{const}. \]
+</div>
+
+<p>它不是新原理，只是把 EL 乘上 \(y'\) 再整理的结果，相当于“能量守恒”的变分版。若 \(F\) 不显含 \(y\)，则 \(F_{y'}=\mathrm{const}\)，方程直接降成一阶。动手前先看 \(F\) 依赖哪几个变量，能省一半力气。</p>
+
+<p>端点不固定时，边界项不再消失。\(\eta(a)\)、\(\eta(b)\) 可以任意取，要让 \(\delta J=0\)，除了内部满足 EL，还必须</p>
+
+<div class="eq" id="eq-4-4-22-08">
+  \[ F_{y'}\big|_{x=a}=0,\qquad F_{y'}\big|_{x=b}=0. \]
+</div>
+
+<p>这叫自然边界条件。“自由端点”不是没有条件，而是条件从“给定 \(y\) 的值”换成了“给定 \(F_{y'}\) 的值”。在热传导里它就是绝热边界（Neumann），在几何里它就是“曲线与边界正交”。物理上，端点可以自由滑动时，系统会滑到不再受“横向力”的位置，\(F_{y'}\) 正是那个横向力的度量。</p>
+
+<p>拿一个具体泛函看这件事。取 \(J=\int_0^1(y'^2+y)\,\mathrm d x\)，左端 \(y(0)=0\)；EL 给 \(y''=\tfrac12\)，解一定是抛物线。右端固定 \(y(1)=1\) 时，解为 \(y=0.25x^2+0.75x\)，斜率 \(y'(1)=1.25\)，\(J=1.4792\)。右端自由时，自然边界 \(F_{y'}=2y'=0\) 把右端压平，解变成 \(y=0.5x^2-0.5x\)，\(y(1)=0\)、\(y'(1)=0\)，\(J=0\)。同一族抛物线，端点条件换一条，曲线自己滑到水平。原先那张“两个按钮切换两条曲线”的图，结论就是这两行数。</p>
+
+<div class="wrong">
+  <span class="tag">自由端点仍直接写 EL，把边界项丢掉</span>
+  <p>端点自由时 \(\eta(a)\)、\(\eta(b)\) 不为零，分部积分产生的 \([F_{y'}\eta]_a^b\) 不能丢。正确做法是分别令两个边界上的 \(F_{y'}\) 为零；一端固定、一端自由时，只在自由端加这个条件。漏掉它，解出的曲线会满足端点值，却让端点处的“横向力”不为零——它不是真正的驻值曲线。</p>
+</div>
+
+<h2 id="s-L3-22-03">三台机器：直线、摆线、悬链面</h2>
+
+<p><b>最短路径。</b>\(J=\int\sqrt{1+y'^2}\,\mathrm d x\)。被积函数只含 \(y'\)，EL 给 \(\frac{\mathrm d}{\mathrm d x}\frac{y'}{\sqrt{1+y'^2}}=0\)，即 \(\frac{y'}{\sqrt{1+y'^2}}=c\)。左边是斜率的单调函数，取常值意味着 \(y'\) 取常值，曲线是直线。端点自由时 \(F_{y'}=y'/\sqrt{1+y'^2}=0\)，得 \(y'=0\)：曲线在自由端水平，与边界正交。</p>
+
+<p><b>最速降线。</b>质点从原点滑到 \((x_1,y_1)\)，\(y\) 向下为正。能量守恒给速度 \(v=\sqrt{2gy}\)，总时间</p>
+
+<div class="eq" id="eq-4-4-22-09">
+  \[ T[y]=\int_0^{x_1}\frac{\sqrt{1+y'^2}}{\sqrt{2gy}}\,\mathrm d x. \]
+</div>
+
+<p>被积函数不显含 \(x\)，用 Beltrami：\(F-y'F_{y'}=\mathrm{const}\)。代入 \(F=\sqrt{1+y'^2}/\sqrt{2gy}\)，化简得 \(y(1+y'^2)=2a\)（\(a\) 为常数）。令 \(y=a(1-\cos\theta)\)，则 \(y'=\cot(\theta/2)\)，积分给出</p>
+
+<div class="eq" id="eq-4-4-22-10">
+  \[ x=a(\theta-\sin\theta),\qquad y=a(1-\cos\theta). \]
+</div>
+
+<p>这是摆线：一个半径 \(a\) 的圆沿水平线滚，圆周上一点的轨迹。它先陡后缓——起步时坡度大，重力分量大，很快把速度提起来；后段接近水平，靠已经攒下的速度滑行。直线均匀但起步慢，输在开头。</p>
+
+<p><b>最小曲面。</b>把曲线 \(y(x)\) 绕 \(x\) 轴旋转，侧面积是</p>
+
+<div class="eq" id="eq-4-4-22-11">
+  \[ J=\int 2\pi y\sqrt{1+y'^2}\,\mathrm d x. \]
+</div>
+
+<p>被积函数不显含 \(x\)，Beltrami 给 \(y/\sqrt{1+y'^2}=a\)，解为 \(y=a\cosh\frac{x-b}{a}\)，即悬链线；旋转后是悬链面。同一个 EL 机器，喂进“长度”得到直线，喂进“时间”得到摆线，喂进“面积”得到悬链面。目标换一个，方程换一副，算法不变。</p>
+
+<p>换一种做法会错在哪：先猜一条候选曲线，再比较它的 \(J\) 与邻域里几条曲线的 \(J\)，谁小选谁。这样只能证明“在试过的几条里最好”，不能排除一条没试过、但更短的曲线。EL 的作用是把“与无穷多条曲线比较”压缩成“逐点满足一个微分方程”，后者可以解、可以验证。摆线之所以能证明是最快，不是因为它被算出来，而是因为它满足 EL 且端点固定。</p>
+
+<h2 id="s-L3-22-04">整体约束与 Lagrange 乘子</h2>
+
+<p>有些问题除端点外还有整体约束，比如“周长固定，求最大面积”。这时不能直接令 \(\delta J=0\)，否则解会退化成“把面积撑到无穷”。把约束写成另一个泛函 \(K[y]=\mathrm{const}\)，引入乘子 \(\lambda\)，令</p>
+
+<div class="eq" id="eq-4-4-22-12">
+  \[ \delta\bigl(J-\lambda K\bigr)=0\ \Longrightarrow\ F_y-\frac{\mathrm d}{\mathrm d x}F_{y'}=\lambda\Bigl(G_y-\frac{\mathrm d}{\mathrm d x}G_{y'}\Bigr). \]
+</div>
+
+<p>等周问题取面积 \(J=\tfrac12\oint(x\,\mathrm d y-y\,\mathrm d x)\)、周长 \(K=\oint\sqrt{\mathrm d x^2+\mathrm d y^2}\)。用弧长参数化，变分给出 \(\mathbf r''=\lambda\hat{\mathbf n}\)，即曲率 \(\kappa=\lambda\) 为常数。平面曲线曲率恒定，积分两次就是圆。于是“固定周长下圆围出最大面积”不再靠直觉，而是 EL 的直接结论。乘子在这里就是曲率，约束值 \(L\) 决定半径，从而定出 \(\lambda\)。</p>
+
+<p>乘子的含义是“约束的边际价格”：放松一单位约束，目标能改善多少。它与 L3-18 格林函数作为“源响应”是同一种灵敏度思想，只是一个对参数求导，一个对源求变分。约束分两类：完整约束可以积分成 \(g(x,y)=0\)，能消元也能用乘子；非完整约束写成微分形式却积不起来，只能用乘子，而且变分与微分不再可交换。这是第 3 卷非完整力学的数学根源。</p>
+
+<h2 id="s-L3-22-05">Rayleigh–Ritz：用一条猜测换一个上界</h2>
+
+<p>对 Sturm–Liouville 问题 \(-(py')'+qy=\lambda wy\)，定义 Rayleigh 商</p>
+
+<div class="eq" id="eq-4-4-22-13">
+  \[ R[y]=\frac{\displaystyle\int_a^b\bigl(py'^2+qy^2\bigr)\mathrm d x}{\displaystyle\int_a^b w\,y^2\,\mathrm d x}. \]
+</div>
+
+<p>它的驻点正是本征函数，驻值正是本征值。把 \(\delta R=0\) 展开、分部积分一次，边界项由齐次边界消掉，剩下的就是 \(-(py')'+qy=R\,wy\)。换句话说，Rayleigh 商是 SL 问题的变分外壳：不用解微分方程，只要在一个函数族里找驻值。</p>
+
+<p>为什么随便猜一条曲线，算出的 \(R\) 总不低于基态本征值：把 \(y\) 按完备的本征系展开 \(y=\sum_n c_ny_n\)，则</p>
+
+<div class="eq" id="eq-4-4-22-14">
+  \[ R[y]=\frac{\sum_n\lambda_n c_n^2\|y_n\|^2}{\sum_n c_n^2\|y_n\|^2}\ge\lambda_1, \]
+</div>
+
+<p>因为它是 \(\lambda_n\) 的加权平均，权重 \(c_n^2\|y_n\|^2\) 非负，最小的一项就是 \(\lambda_1\)。等号只在 \(y\) 正比于基态本征函数时成立。这个不等式给出的是上界，方向不能反。</p>
+
+<p>Ritz 法把“无穷维变分”投影成“有限维矩阵”。取 \(y=\sum_{i\le N}a_i\phi_i\)，要求 \(\partial R/\partial a_i=0\)，得到广义本征问题</p>
+
+<div class="eq" id="eq-4-4-22-15">
+  \[ K\mathbf a=\lambda M\mathbf a,\qquad K_{ij}=\int\bigl(p\phi_i'\phi_j'+q\phi_i\phi_j\bigr)\mathrm d x,\quad M_{ij}=\int w\phi_i\phi_j\,\mathrm d x. \]
+</div>
+
+<p>\(N\) 越大，最低本征值越接近真值，而且始终从上方逼近。试探函数选得好，二阶就能到百分之一；选得差，加到十项也未必准。Ritz 法不是“近似解方程”，而是在子空间里做精确变分——把无穷维的驻值条件投影下来，矩阵本征值就是投影后的精确答案。</p>
+
+<div class="wrong">
+  <span class="tag">说 Rayleigh 商给出下界</span>
+  <p>写 \(R\le\lambda_1\)，或者把“试探函数越差、\(R\) 越小”当经验。展开式显示 \(R\) 是 \(\lambda_n\) 的非负加权平均，必定不小于最小的 \(\lambda_1\)。试探函数偏离基态，只会把高本征值的成分掺进来，把 \(R\) 往上抬。记住方向：从上逼近，误差非负。</p>
+</div>
+
+<figure class="lab" id="fig-ritz">
+  <div class="lab-head"><span class="fig-no">图 4-08</span><h3>猜一条曲线，得到一个上界</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="试探函数形状与 Rayleigh 商随参数的变化">
+      <title>Rayleigh 商的碗形曲线与真值</title>
+      <desc>左图是两端为零的试探函数 x 乘一减 x；右图是 Rayleigh 商随参数 a 变化的碗形曲线，最低点在 a 等于零处，值为 10；金色虚线是真值圆周率平方 9.8696，整条曲线都在虚线上方。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>问题 \(-y''=\lambda y\)，\([0,1]\) 两端为零，真值 \(\lambda_1=\pi^2=9.8696\)。左图是试探函数 \(y=x(1-x)\)，右图是它的 Rayleigh 商 \(R(a)\)，取 \(y=x(1-x)(1+ax)\)，金色虚线是真值。碗底在 \(a=0\)，\(R=10\)，与真值差 \(1.32\%\)；曲线整条都在虚线上方，无论 \(a\) 取多少都不会低过 \(\pi^2\)。这个二次族里 \(a=0\) 已经最好，说明“多一个参数”不等于“更准”，试探函数的形式比参数个数更关键。图只画 \(a\in[-1,1.6]\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-22-06">两个带数的算例</h2>
+
+<p><b>算例 22.1 · 摆线与直线的下降时间。</b>取 \(a=0.10\ \mathrm m\)、\(g=9.8\ \mathrm{m/s^2}\)，终点 \((x_1,y_1)=(\pi a,2a)\)，对应摆线参数 \(\theta_1=\pi\)。摆线的时间公式 \(T=\sqrt{a/g}\,\theta_1\)：\(\sqrt{0.1/9.8}=\sqrt{0.010204}=0.1010\ \mathrm s\)，乘 \(\pi\) 得 \(T=0.3173\ \mathrm s\)。</p>
+
+<p>直线长度 \(s=\sqrt{(\pi a)^2+(2a)^2}=a\sqrt{\pi^2+4}=0.10\times3.724=0.3724\ \mathrm m\)。沿斜面加速度 \(g\sin\alpha=gy_1/s\)，故 \(T_{\rm line}=\sqrt{2s^2/(gy_1)}=\sqrt{2\times0.13870/(9.8\times0.2)}=\sqrt{0.14153}=0.3762\ \mathrm s\)。摆线比直线快 \((0.3762-0.3173)/0.3762=15.7\%\)。差别不算大，但方向明确：摆线更快。量纲：\(\sqrt{a/g}\) 的单位是 \(\sqrt{\mathrm m/(\mathrm m\,\mathrm s^{-2})}=\mathrm s\)，\(\theta_1\) 无量纲。适用条件：无摩擦、质点、初速为零、\(y\) 向下为正。</p>
+
+<p><b>算例 22.2 · Rayleigh 商估基态本征值。</b>问题 \(-y''=\lambda y\)，区间 \([0,1]\)，两端为零，真值 \(\lambda_1=\pi^2=9.8696\)。取试探函数 \(y=x(1-x)\)。\(y'=1-2x\)，</p>
+
+<div class="eq" id="eq-4-4-22-16">
+  \[ \int_0^1 y'^2\,\mathrm d x=\int_0^1(1-4x+4x^2)\,\mathrm d x=1-2+\frac43=\frac13, \]
+</div>
+
+<div class="eq" id="eq-4-4-22-17">
+  \[ \int_0^1 y^2\,\mathrm d x=\int_0^1(x^2-2x^3+x^4)\,\mathrm d x=\frac13-\frac12+\frac15=\frac{1}{30}. \]
+</div>
+
+<p>商 \(R=(1/3)/(1/30)=10\)。\(10>9.8696\)，确实在上方，相对误差 \(1.32\%\)。二次试探函数两端满足边界，形状与 \(\sin\pi x\) 相近，所以已经相当准。把试探函数扩成 \(y=x(1-x)(1+ax)\) 并令 \(\partial R/\partial a=0\)，碗底仍在 \(a=0\)，\(R\) 仍是 10；这个族没有提供更好的形状。要再降误差，得换一条更贴近 \(\sin\pi x\) 的函数（例如加一项 \(\sin2\pi x\)），参数个数不是关键。量纲：本题 \(x\) 已无量纲化，\(R\) 为纯数；若 \(x\) 有长度量纲，\(R\) 的量纲是长度的负二次方。适用条件：试探函数必须满足齐次边界，否则要补边界项，上界结论也要修正。</p>
+
+<h2 id="s-L3-22-07">边界：驻值不等于极小</h2>
+
+<p>EL 方程只保证一阶变分为零。判断极小要看二阶变分：沿扰动 \(\eta\) 的二阶项是 \(\tfrac12\int(F_{y'y'}\eta'^2+2F_{y'y}\eta\eta'+F_{yy}\eta^2)\mathrm d x\)。最常用的充分条件是 Legendre 条件 \(F_{y'y'}\ge0\)，它对每个 \(x\) 都要成立；若某处为负，驻值可能是极大或鞍点。</p>
+
+<p>物理上的“最小作用量”之所以真能取极小，是因为拉格朗日量对速度是凸的：\(T\) 是速度的二次型，系数为正，所以 \(F_{v v}\gt0\)。换成 \(J=\int(-y'^2)\mathrm d x\)，同一套 EL 给出直线，但它是极大——任何扰动都让 \(J\) 更小。把“驻值”直接读成“最小值”，是这门课最常见的方向性错误。</p>
+
+<p>还有三种情况会让这套推导失效。第一，被积函数不光滑或解出现折角，弱极值要换成 Weierstrass–Erdmann 条件，EL 在折点两侧分别成立。第二，约束不可积（非完整），变分与微分不可交换，乘子只能给出必要条件。第三，边界条件给错：把自由端当固定端，解出的曲线在端点有非零横向力，数值上看似满足方程，实际不是驻值。下一课把这些工具装进一个场里，看它们怎样合成一个完整的场论。</p>
+
+<h2 id="s-L3-22-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用 EL 证明 \(J=\int\sqrt{1+y'^2}\,\mathrm d x\) 的最优曲线是直线，并说明端点自由时的自然边界。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>EL：</b>\(F=\sqrt{1+y'^2}\) 只含 \(y'\)，故 \(F_y=0\)，方程化为 \(\frac{\mathrm d}{\mathrm d x}\frac{y'}{\sqrt{1+y'^2}}=0\)，即 \(\frac{y'}{\sqrt{1+y'^2}}=c\)。解出 \(y'=c/\sqrt{1-c^2}=\mathrm{const}\)，故 \(y=mx+b\)，是直线。</p>
+    <p><b>自然边界：</b>\(F_{y'}=y'/\sqrt{1+y'^2}\)，令其为零给 \(y'=0\)，即曲线在自由端水平。几何上就是与边界正交。</p>
+    <p><b>要点：</b>被积函数不含 \(y\) 时，EL 立即降阶为 \(F_{y'}=\mathrm{const}\)；不含 \(x\) 时用 Beltrami。两个降阶技巧先看再用。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>写出等周问题的泛函与乘子形式，并说明 EL 为什么给圆。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>泛函：</b>\(J=\tfrac12\oint(x\,\mathrm d y-y\,\mathrm d x)\) 是面积，\(K=\oint\sqrt{\mathrm d x^2+\mathrm d y^2}=L\) 是固定周长。</p>
+    <p><b>乘子形式：</b>\(\delta(J-\lambda K)=0\)。用弧长参数化 \(x(s),y(s)\)，变分给出</p>
+    <div class="eq" id="eq-4-4-22-18">
+      \[ \frac{\mathrm d^2\mathbf r}{\mathrm d s^2}=\lambda\hat{\mathbf n}\ \Longrightarrow\ \kappa=\mathbf r''\cdot\hat{\mathbf n}=\lambda=\mathrm{const}. \]
+    </div>
+    <p><b>为什么是圆：</b>约束变分直接给出曲率恒定；平面曲线曲率恒定时，由 Frenet 公式积分两次即得圆，半径 \(1/\kappa\)。反过来，圆也确实给出固定周长下的面积驻值。</p>
+    <p><b>要点：</b>乘子 \(\lambda\) 在这里就是曲率（差一个常数）；约束值 \(L\) 决定半径，从而定出 \(\lambda\)。等周不等式 \(4\pi A\le L^2\) 的等号正是圆。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>取 \(J=\int_0^1(-y'^2)\,\mathrm d x\)，\(y(0)=0\)、\(y(1)=1\)。求驻值曲线，并判断它是极小还是极大。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>EL：</b>\(F=-y'^2\)，\(F_y=0\)，\(F_{y'}=-2y'\)，故 \(\frac{\mathrm d}{\mathrm d x}(-2y')=0\)，即 \(y''=0\)，解为 \(y=x\)。</p>
+    <p><b>值：</b>\(J[y]=-\int_0^1 1\,\mathrm d x=-1\)。</p>
+    <p><b>极大：</b>取扰动 \(y=x+\epsilon\sin\pi x\)，端点仍满足；\(y'=1+\epsilon\pi\cos\pi x\)，则 \(\int_0^1 y'^2\,\mathrm d x=1+\tfrac12\epsilon^2\pi^2\)，故 \(J=-1-\tfrac12\epsilon^2\pi^2<-1\)。任何扰动都让 \(J\) 更小，所以 \(y=x\) 是极大，不是极小。</p>
+    <p><b>结论：</b>变分原理只保证“驻定”。判断极小要看二阶变分 \(\delta^2J\ge0\)（Legendre 条件 \(F_{y'y'}\ge0\)）；本题 \(F_{y'y'}=-2<0\)，故为极大。物理上的“最小作用量”之所以成立，是因为拉格朗日量 \(T-V\) 对速度是凸的（\(T\) 是二次型），不是随便什么泛函都行。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L3-21.html"><span class="dir">上一课 · L3-21</span><span class="to">← 渐近积分：大参数下只留峰与驻点</span></a>
+  <a class="next" href="L3-23.html"><span class="dir">下一课 · L3-23</span><span class="to">一条弦的六种语言，和它们失效的地方 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var T = L.tokens();
+
+  /* ---------- 图 4-07 扰动与作用量（静态，ε=0.16） ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-var svg');
+    var X0=80, X1=410, Y0=320, Y1=60;
+    var X2=490, X3=690, YB=320, YT=60, EPS=0.16;
+    var gBase = el('g', {}, svg);
+
+    function X(x){ return X0 + x*(X1-X0); }
+    function Y(y){ return Y0 - (y+0.35)/1.7*(Y0-Y1); }
+    function Xe(e){ return X2 + (e+0.4)/0.8*(X3-X2); }
+    function Ye(j){ return YB - (j-1)/0.8*(YB-YT); }
+
+    el('line', {x1:X0, y1:Y(0), x2:X1, y2:Y(0), class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1+8, y:Y(0)+18, 'font-size':'10.5', style:'fill:var(--muted)', text:'x'}, gBase);
+    el('text', {x:X0-24, y:Y1+2, 'font-size':'10.5', style:'fill:var(--muted)', text:'y'}, gBase);
+    el('text', {x:X(0)-3, y:Y(0)+18, 'font-size':'10', style:'fill:var(--muted)', text:'0'}, gBase);
+    el('text', {x:X(1)-6, y:Y(0)+18, 'font-size':'10', style:'fill:var(--muted)', text:'1'}, gBase);
+    el('line', {x1:X(0), y1:Y(0), x2:X(1), y2:Y(1), class:'ghost'}, gBase);
+    el('text', {x:X(0.72), y:Y(0.72)-8, 'font-size':'10', style:'fill:var(--muted)', text:'y = x'}, gBase);
+
+    el('line', {x1:X2, y1:YB, x2:X3, y2:YB, class:'axis'}, gBase);
+    el('line', {x1:X2, y1:YB, x2:X2, y2:YT, class:'axis'}, gBase);
+    el('text', {x:X3-10, y:YB+18, 'font-size':'10.5', style:'fill:var(--muted)', text:'ε'}, gBase);
+    el('text', {x:X2-30, y:YT+2, 'font-size':'10.5', style:'fill:var(--muted)', text:'J'}, gBase);
+    el('text', {x:Xe(-0.4)-4, y:YB+18, 'font-size':'10', style:'fill:var(--muted)', text:'−0.4'}, gBase);
+    el('text', {x:Xe(0.4)-10, y:YB+18, 'font-size':'10', style:'fill:var(--muted)', text:'0.4'}, gBase);
+    el('text', {x:X2+6, y:Ye(1)-4, 'font-size':'10', style:'fill:var(--muted)', text:'1'}, gBase);
+    el('text', {x:X2+6, y:Ye(1.8)+12, 'font-size':'10', style:'fill:var(--muted)', text:'1.8'}, gBase);
+
+    var dj='', i, e, j, px, py;
+    for(i=0;i<=200;i++){
+      e = -0.4 + 0.8*i/200;
+      j = 1 + 0.5*Math.PI*Math.PI*e*e;
+      px = Xe(e); py = Ye(j);
+      dj += (i?'L':'M') + px.toFixed(1) + ' ' + py.toFixed(1);
+    }
+    el('path', {d:dj, fill:'none', style:'stroke:var(--warm)', 'stroke-width':'1.6', 'stroke-dasharray':'5 4'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    var d='', k, x, y;
+    for(k=0;k<=300;k++){
+      x = k/300;
+      y = x + EPS*Math.sin(Math.PI*x);
+      d += (k?'L':'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1);
+    }
+    el('path', {d:d, fill:'none', style:'stroke:var(--accent)', 'stroke-width':'2.2'}, gDyn);
+    el('circle', {cx:X(0), cy:Y(0), r:4, style:'fill:var(--accent)'}, gDyn);
+    el('circle', {cx:X(1), cy:Y(1), r:4, style:'fill:var(--accent)'}, gDyn);
+    var jv = 1 + 0.5*Math.PI*Math.PI*EPS*EPS;
+    el('circle', {cx:Xe(EPS), cy:Ye(jv), r:5, style:'fill:var(--red)'}, gDyn);
+    el('text', {x:Xe(EPS)+8, y:Ye(jv)-6, 'font-size':'10', style:'fill:var(--red)', text:'J = 1.1263'}, gDyn);
+  })();
+
+  /* ---------- 图 4-08 Rayleigh 商上界（静态，a=0） ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-ritz svg');
+    var X0=80, X1=410, Y0=330, Y1=65;
+    var X2=470, X3=690, YB=330, YT=65;
+    var gBase = el('g', {}, svg);
+    var PI2 = Math.PI*Math.PI, AV=0;
+
+    function X(x){ return X0 + x*(X1-X0); }
+    function Y(y){ return Y0 - (y+0.2)/0.7*(Y0-Y1); }
+    function Xa(a){ return X2 + (a+1)/2.6*(X3-X2); }
+    function Yr(r){ return YB - (r-9.6)/5.0*(YB-YT); }
+
+    function numN(a){
+      var B = 2*(a-1), C = -3*a;
+      return 1 + B + (B*B + 2*C)/3 + B*C/2 + C*C/5;
+    }
+    function denD(a){
+      var b = a-1, c = -a;
+      return 1/3 + b/2 + (b*b + 2*c)/5 + b*c/3 + c*c/7;
+    }
+    function Rof(a){ return numN(a)/denD(a); }
+
+    el('line', {x1:X0, y1:Y(0), x2:X1, y2:Y(0), class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1+8, y:Y(0)+18, 'font-size':'10.5', style:'fill:var(--muted)', text:'x'}, gBase);
+    el('text', {x:X0-24, y:Y1+2, 'font-size':'10.5', style:'fill:var(--muted)', text:'y'}, gBase);
+    el('text', {x:X(0)-3, y:Y(0)+18, 'font-size':'10', style:'fill:var(--muted)', text:'0'}, gBase);
+    el('text', {x:X(1)-6, y:Y(0)+18, 'font-size':'10', style:'fill:var(--muted)', text:'1'}, gBase);
+
+    el('line', {x1:X2, y1:YB, x2:X3, y2:YB, class:'axis'}, gBase);
+    el('line', {x1:X2, y1:YB, x2:X2, y2:YT, class:'axis'}, gBase);
+    el('text', {x:X3-10, y:YB+18, 'font-size':'10.5', style:'fill:var(--muted)', text:'a'}, gBase);
+    el('text', {x:X2-28, y:YT+2, 'font-size':'10.5', style:'fill:var(--muted)', text:'R'}, gBase);
+
+    var dr='', i, a, r, px, py;
+    for(i=0;i<=260;i++){
+      a = -1 + 2.6*i/260;
+      r = Rof(a);
+      px = Xa(a); py = Yr(r);
+      dr += (i?'L':'M') + px.toFixed(1) + ' ' + py.toFixed(1);
+    }
+    el('path', {d:dr, fill:'none', style:'stroke:var(--accent)', 'stroke-width':'1.6'}, gBase);
+    var ypi = Yr(PI2);
+    el('line', {x1:X2, y1:ypi, x2:X3, y2:ypi, style:'stroke:var(--warm)', 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gBase);
+    el('text', {x:X3-88, y:ypi-6, 'font-size':'10', style:'fill:var(--warm)', text:'π² = 9.8696'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    var d='', k, x, y;
+    for(k=0;k<=240;k++){
+      x = k/240;
+      y = x*(1-x)*(1+AV*x);
+      d += (k?'L':'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1);
+    }
+    el('path', {d:d, fill:'none', style:'stroke:var(--accent)', 'stroke-width':'2.2'}, gDyn);
+    var rv = Rof(AV);
+    el('circle', {cx:Xa(AV), cy:Yr(rv), r:5, style:'fill:var(--red)'}, gDyn);
+    el('text', {x:Xa(AV)+8, y:Yr(rv)-8, 'font-size':'10', style:'fill:var(--red)', text:'R(0) = 10'}, gDyn);
+  })();
+})();
+</script>
+</body>
+</html>

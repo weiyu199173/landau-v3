@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-01 越来越近，算不上一句话 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-01.html">01</a><a href="L1-02.html">02</a><a href="L1-03.html">03</a>
+    <a href="L1-04.html">04</a><a href="L1-05.html">05</a><a href="L1-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 1 章 · L1-01</span></div>
+  <h1>越来越近，算不上一句话</h1>
+  <p class="standfirst">第一卷每次写瞬时速度，都要在“平均速度”后面补一个括号：时间很短时近似相等。括号里的“很短”从来没被定义过。这一节不打算把 \(\Delta t\) 再取小一点，而是立一条规矩：抬杠的人报一个精度，你得拿出一个起点，从这个起点往后，所有项都被关在精度里。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L0-07 函数、L0-23 运动学</span>
+    <span>这一节解决：\(\varepsilon\text{-}N\) 定义 · 量词顺序 · 极限四则 · 单调有界</span>
+  </div>
+</header>
+
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="lim" data-vol="2">lim</button> 极限、<button type="button" class="sym-hit" data-sym="to" data-vol="2">→</button> 趋于、<button type="button" class="sym-hit" data-sym="infty" data-vol="2">∞</button> 无穷、<button type="button" class="sym-hit" data-sym="Delta" data-vol="2">Δ</button> 有限增量。点一下看卡片。</p>
+
+<p class="lede">自由落体，位移 \(s(t)=t^{2}\ \mathrm{m}\)，\(t\) 以秒计。问 \(t=1\ \mathrm{s}\) 时的速度。从 \(1\) 到 \(1+\Delta t\)，平均速度是</p>
+
+<div class="eq" id="eq-2-1-1-01">
+  \[ \bar v=\frac{(1+\Delta t)^{2}-1}{\Delta t}=\frac{2\Delta t+\Delta t^{2}}{\Delta t}=2+\Delta t\ \mathrm{m/s}. \]
+</div>
+
+<p>代三个数：\(\Delta t=1\) 得 \(3\)；\(0.1\) 得 \(2.1\)；\(0.001\) 得 \(2.001\)。趋势很扎眼，谁都能说“趋向 2”。可“趋向”是日常词，它没有门槛：前三个数支持 2，前三十个数也支持 2；换一列数，前一百项都乖乖靠近 2，第一百零一项突然跳到别处，你凭什么排除这种可能？</p>
+
+<p>数学要的不是趋势，是保证。保证得写成一句谁都能逐字核对的话，这句话就是本节的主角。先看一眼它要管住的东西：割线离切线越来越近，差在缩小，可差在缩小不等于差是零。</p>
+
+<figure class="lab" id="fig-secant">
+  <div class="lab-head"><span class="fig-no">图 1-01</span><h3>割线往切线靠，靠的不是“看着像”</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="自由落体曲线上从同一点出发的三条割线，随着时间间隔缩小依次贴近切线">
+    <title>三条割线逼近切线</title>
+    <desc>青线是 s 等于 t 平方，四条线都过点 (1,1)。朱红实线对应 Δt 等于 1，斜率 3；朱红点线对应 Δt 等于 0.1，斜率 2.1；朱红细虚线对应 Δt 等于 0.01，斜率 2.001；金色虚线是切线，斜率 2。间隔越小，割线越贴近切线，但三条割线都不与切线重合。</desc>
+  </svg></div>
+  <figcaption class="lab-foot"><p>青线是 \(s=t^{2}\)。四条线都过 \((1,1)\)：金色虚线是切线，斜率 \(2\)；三条朱红线是 \(\Delta t=1,\ 0.1,\ 0.01\) 的割线，斜率分别是 \(3,\ 2.1,\ 2.001\)。把 \(\Delta t\) 每缩小十倍，割线与切线的夹角就小一截，可斜率永远比 2 多出 \(\Delta t\) 这一项。差在变小，不等于差是零——要跨过这一步，靠的不是再画一条更近的线，而是本节要写的那句话。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-01-01">三次数都靠近 2，凭什么说就是 2</h2>
+
+<p>把“越来越接近”直接当定义，会漏掉一类数列：它在无穷多个位置上捣乱，却总能让你看的那一段显得很乖。比如</p>
+
+<div class="eq" id="eq-2-1-1-02">
+  \[ a_n=\begin{cases}2, & n\ \text{是完全平方数},\\[2pt] \dfrac1n, & \text{其余}.\end{cases} \]
+</div>
+
+<p>前几项是 \(2,\ 2,\ \tfrac13,\ \tfrac14,\ 2,\ \tfrac16,\dots\)，跳得厉害。可你要是只从第 5 项看到第 8 项，会觉得“在往 0 掉”。问题在于平方数有无穷多个，每隔一段就冒出一次 \(2\)。无论你把观察窗口推到多远，后面总还有一项离 0 差着 2。它不收敛。</p>
+
+<p>反过来，\(a_n=1/n\) 每一项都不等于 0，却规规矩矩地收敛到 0。所以“极限”既不是“最终等于”，也不是“看着像”。它说的是：<b>你报一个精度，我就能给出一个起点，从这起点往后，所有项都关在这个精度里。</b></p>
+
+<h2 id="s-L1-01-02">把这句话说到能逐字检查</h2>
+
+<p>把上面那句翻成符号：</p>
+
+<div class="eq" id="eq-2-1-1-03">
+  \[ \lim_{n\to\infty}a_n=L\quad\Longleftrightarrow\quad \forall\varepsilon>0,\ \exists N\in\mathbb N,\ \forall n>N:\ |a_n-L|<\varepsilon. \]
+</div>
+
+<p class="sym-line">这句话里有四个记号值得停一下：<button type="button" class="sym-hit" data-sym="eps" data-vol="2">ε</button> 允许误差、<button type="button" class="sym-hit" data-sym="forall" data-vol="2">∀</button> 对任意、<button type="button" class="sym-hit" data-sym="exists" data-vol="2">∃</button> 存在、<button type="button" class="sym-hit" data-sym="iff" data-vol="2">⇔</button> 当且仅当。</p>
+
+<p>念法是“对任意 \(\varepsilon>0\)，存在 \(N\)，使得只要 \(n>N\)，就有 \(|a_n-L|<\varepsilon\)”。三个量词各有各的角色：\(\varepsilon\) 是挑剔者报出的允许误差，\(N\) 是应战者给出的起点，\(n\) 是此后任意一项。谁先谁后不能换，因为换的就是“谁依赖谁”。</p>
+
+<p>\(\varepsilon\) 在前，意味着它可以任意小，而 \(N\) 允许随它往后挪：精度越苛刻，起点越远。这正是“锁住”的画面。如果写成 \(\exists N\ \forall\varepsilon>0\)，那就是说存在一个固定的起点，从那里往后，数列与 \(L\) 的差小于任何正数。差是非负数，小于任何正数只能等于 0，于是所有 \(n>N\) 的项都恰好等于 \(L\)。这把极限偷偷换成了“最终恒等”，\(1/n\) 立刻不合格。</p>
+
+<p>拿 \(1/n\to0\) 走一遍。要 \(|1/n-0|=1/n<\varepsilon\)，解出 \(n>1/\varepsilon\)，取 \(N=\lceil1/\varepsilon\rceil\) 就行。代数字：\(\varepsilon=0.1\) 时 \(N=10\)，从第 11 项起 \(1/11\approx0.0909<0.1\)；\(\varepsilon=0.01\) 时 \(N=100\)，第 101 项是 \(0.00990\)；\(\varepsilon=10^{-6}\) 时 \(N=10^{6}\)。证明里没有“看图可知”，每一步都能被挑刺的人逐字核对。</p>
+
+<p>这套动作有固定次序：先算差，再解出 \(n\) 必须大于多少，把门槛取整成 \(N\)，最后用 \(n>N\) 反推目标不等式。次序颠倒——先写 \(N\) 再凑差——十有八九会写出一个经不起代数的 \(N\)。</p>
+
+<h2 id="s-L1-01-03">精度带一收，起点就得往后退</h2>
+
+<p>定义最容易被读成“一种证明格式”，其实它先是一幅图：横轴是 \(n\)，纵轴是 \(a_n\)，极限值上下各让出 \(\varepsilon\)，得到一条水平带。带子之外的点可以随便有，但它们只能出现在某个起点之前；起点之后，必须全部落在带内。</p>
+
+<figure class="lab" id="fig-epsn">
+  <div class="lab-head"><span class="fig-no">图 1-02</span><h3>精度带一收，起点就得往后退</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="数列的点落在极限的精度带内，金色竖线标出起点 N，切换数列可看到无极限的情形">
+    <title>ε-N 精度带与起点</title>
+    <desc>横轴是项数 n，纵轴是 a 下标 n。青色横带是极限值加减 ε。金色竖线是起点 N，它右侧的点全部落在带内；左侧的朱红点可以落在带外。切换到负一的 n 次方，任何带子都锁不住全部的点。</desc>
+  </svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="选择数列">
+      <button type="button" id="q1" aria-pressed="true">1/n</button>
+      <button type="button" id="q2" aria-pressed="false">1+(−1)ⁿ/n</button>
+      <button type="button" id="q3" aria-pressed="false">(−1)ⁿ</button>
+    </div>
+    <div class="ctrl"><label for="s-eps">允许误差 \(\varepsilon\) <output id="o-eps">0.10</output></label><input id="s-eps" type="range" min="0.03" max="0.5" step="0.01" value="0.1" data-dp="2"></div>
+    <div class="readout" id="eps-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青色横带是 \(L\pm\varepsilon\)，金色竖线是 \(N\)。拖滑块：带子收窄，\(N\) 立刻往右退，读数给出这一档的 \(N\) 和带内项数。切到 \(1+(-1)^{n}/n\)，极限换到 1，带子跟着搬家；切到 \((-1)^{n}\)，无论带子多宽、\(N\) 取多大，线右侧总有点在外面——读数会直接说“无极限”，而不是硬凑一个 \(N\)。</p></figcaption>
+</figure>
+
+<p>图里还有一件定义本身不提供的东西：极限值 \(L\)。定义只负责检验“这个 \(L\) 对不对”，不负责把 \(L\) 找出来。找 \(L\) 靠化简、靠猜、靠数值实验；证 \(L\) 才轮到 \(\varepsilon\text{-}N\)。把这两件事混在一起，就会写出“由定义可知极限为 2”这种循环论证。</p>
+
+<h2 id="s-L1-01-04">四则运算不是把 lim 搬进去</h2>
+
+<p>若 \(\lim a_n=A\)、\(\lim b_n=B\) 都存在，那么</p>
+
+<div class="eq" id="eq-2-1-1-04">
+  \[ \lim(a_n\pm b_n)=A\pm B,\qquad \lim(a_nb_n)=AB,\qquad \lim\frac{a_n}{b_n}=\frac AB\ (B\ne0). \]
+</div>
+
+<p>前提是“都存在”，而且商的情形还要求分母的极限不为零。这个前提不是客套。看</p>
+
+<div class="eq" id="eq-2-1-1-05">
+  \[ \frac{n^{2}-1}{n-1}=n+1\quad(n\ge2), \]
+</div>
+
+<p>它发散到无穷。可要是硬套法则，写成 \(\lim n^{2}/\lim n-\lim1/\cdots\)，你就已经在拿两个无穷大做减法，得到的是没有定义的 \(\infty-\infty\)。化简之后真相是 \(n+1\)，根本没有极限可拆。</p>
+
+<p>法则为什么成立？本质是误差可以相加。若 \(|a_n-A|<\varepsilon/2\)、\(|b_n-B|<\varepsilon/2\)，则</p>
+
+<div class="eq" id="eq-2-1-1-06">
+  \[ |(a_n+b_n)-(A+B)|\le|a_n-A|+|b_n-B|<\varepsilon. \]
+</div>
+
+<p>乘积要多一步：收敛数列必有界，设 \(|a_n|\le M\)，于是</p>
+
+<div class="eq" id="eq-2-1-1-07">
+  \[ |a_nb_n-AB|\le|a_n||b_n-B|+|B||a_n-A|\le M|b_n-B|+|B||a_n-A|, \]
+</div>
+
+<p>两块都能压小。法则的真正内容不是“把符号搬进去”，而是“两个小误差乘上有界的系数，还是小”。有界这个条件一旦丢了，误差就可能被放大到无法控制——这也是为什么证明里要先花一步说明 \(a_n\) 有界，而不是直接乘开。</p>
+
+<h2 id="s-L1-01-05">不知道极限是多少，也能先知道它有</h2>
+
+<p>有一类数列，极限值一时算不出来，但可以先证明它一定存在：<b>单调且有界的数列必收敛</b>。这条准则本卷直接引用，证明要用实数完备性，超出范围；用法却极重要。</p>
+
+<p>典型例子是</p>
+
+<div class="eq" id="eq-2-1-1-08">
+  \[ a_n=\left(1+\frac1n\right)^{n}. \]
+</div>
+
+<p>前几项：\(2,\ 2.25,\ 2.370,\ 2.441,\ 2.488,\dots\)，越往后越慢地往上爬，并且始终小于 3。单调递增、有上界，所以极限存在，记作 \(e\approx2.71828\)。注意这里的逻辑顺序：先知道它有一个极限，再谈这个极限等于几。要是反过来，先猜一个 \(e\) 再去证，等于把答案写进了前提。</p>
+
+<p>为什么“单调 + 有界”就够了？一条只朝一个方向走、又始终走不出盒子的路径，只能越来越贴近盒子里的某个位置。这是实数没有“洞”的直观版本，也是后面级数收敛、反常积分收敛、\(\Gamma\) 函数定义的总源头。</p>
+
+<h2 id="s-L1-01-06">一个要动手算的阈值</h2>
+
+<p>数列 \(a_n=\dfrac{3n^{2}+n}{2n^{2}-1}\)，先猜极限。分子分母同除 \(n^{2}\)：\((3+1/n)/(2-1/n^{2})\to3/2\)。猜完不能算完，取 \(\varepsilon=0.01\) 验一次：</p>
+
+<div class="eq" id="eq-2-1-1-09">
+  \[ a_n-\frac32=\frac{2(3n^{2}+n)-3(2n^{2}-1)}{2(2n^{2}-1)}=\frac{2n+3}{4n^{2}-2}. \]
+</div>
+
+<p>要求 \(\dfrac{2n+3}{4n^{2}-2}<0.01\)，即 \(4n^{2}-200n-302>0\)。解 \(4n^{2}-200n-302=0\)：</p>
+
+<div class="eq" id="eq-2-1-1-10">
+  \[ n=\frac{200+\sqrt{200^{2}+4\cdot4\cdot302}}{8}=\frac{200+\sqrt{44832}}{8}\approx\frac{200+211.74}{8}\approx51.47. \]
+</div>
+
+<p>取 \(N=52\)。核对两头：\(n=52\) 时 \(a_{52}=8164/5407\approx1.50989\)，差 \(0.00989<0.01\)；\(n=51\) 时 \(a_{51}=7854/5201\approx1.51009\)，差 \(0.01009>0.01\)，正好卡在门槛外。再取 \(\varepsilon=0.001\)，同样算法得 \(N=502\)，\(a_{502}\approx1.500999\)，差约 \(0.000999\)。量纲：纯数列，各项无量纲；若把 \(n\) 看成第 \(n\) 个采样点，极限仍是纯数。</p>
+
+<div class="wrong">
+  <span class="tag">前几项就是证明</span>
+  <p>有人算到 \(n=5\)，看到 \(a_5=2.488\)，写下“所以极限是 \(2.488\)，或者差不多 \(2.5\)”。</p>
+  <p>把 \(n=10\) 代进去得 \(2.594\)，\(n=100\) 得 \(2.705\)，\(n=1000\) 得 \(2.717\)。数一直在动，只是动得越来越慢。前几项能告诉你“大概往哪儿走”，不能告诉你“走到哪儿停”。要停，得给 \(N(\varepsilon)\)，或者搬一条定理出来。</p>
+  <p>同样的毛病还有另一种表现：拿 \(\varepsilon=0.1\) 验证通过，就宣布极限成立。定义要求的是<em>任意</em> \(\varepsilon\)，你只验了一个，等于只挡住了对方的一招。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 N 写成不依赖 ε 的数</span>
+  <p>题目问“\(\varepsilon=0.01\) 时 \(N\) 取多少”，答 \(N=10\)。理由是 \(1/10=0.1\)，“已经很接近 0 了”。</p>
+  <p>\(0.1\) 和 \(0.01\) 差一个数量级。对 \(\varepsilon=0.01\)，\(N=10\) 远远不够：第 11 项就是 \(0.0909\)，比允许误差大九倍。正确的是 \(N=\lceil1/0.01\rceil=100\)。<b>\(N\) 是 \(\varepsilon\) 的函数，\(\varepsilon\) 一改，\(N\) 就得重算。</b>把它当成一个固定常数，是把“任意精度”读成了“某一精度”。</p>
+</div>
+
+<h2 id="s-L1-01-07">从 n 到 x：多了一侧，也多了一个坑</h2>
+
+<p>把 \(n\to\infty\) 换成 \(x\to a\)，直觉版是：\(x\) 足够靠近 \(a\)（但不等于 \(a\)）时，\(f(x)\) 可以任意靠近 \(L\)。差别在于，数列只从右边逼近——\(n\) 只能变大；函数可以从左右两侧来，也可以绕着来。两侧来的结果必须一致，才谈得上极限。下一节把“足够靠近”写成 \(\varepsilon\text{-}\delta\)，这里先看一个专门打直觉的例子：</p>
+
+<p>\(f(x)=x\sin(1/x)\)，补上 \(f(0)=0\)。\(x\to0\) 时 \(\sin(1/x)\) 在 \(-1\) 和 \(1\) 之间疯狂摆动，可它被 \(x\) 压着，整体仍然贴着 0。看图会觉得“抖成这样怎么可能有极限”，代定义却过得去：\(|x\sin(1/x)-0|\le|x|\)，取 \(\delta=\varepsilon\) 即可。</p>
+
+<p>边界要说清楚：\(\varepsilon\text{-}N\) 只管数列，不直接管函数；它只检验一个已经猜到的 \(L\)，不负责把 \(L\) 算出来；它也不告诉你收敛有多快——\(N(\varepsilon)\) 可以大到 \(10^{100}\)，定义照样成立。再往下，函数在 \(a\) 点有没有极限，与它在这点取什么值，是两码事。这条缝，就是连续与间断的分界线。</p>
+
+<h2 id="s-L1-01-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用 \(\varepsilon\text{-}N\) 定义证明 \(\lim\limits_{n\to\infty}\dfrac{2n+1}{n+3}=2\)，并给出 \(\varepsilon=0.01\) 时的 \(N\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>先算差：\(\left|\dfrac{2n+1}{n+3}-2\right|=\dfrac{|2n+1-2n-6|}{n+3}=\dfrac{5}{n+3}\)。</p>
+    <p>要求 \(\dfrac{5}{n+3}<\varepsilon\)，即 \(n>\dfrac5\varepsilon-3\)，取 \(N=\left\lceil\dfrac5\varepsilon-3\right\rceil\)。</p>
+    <p>\(\varepsilon=0.01\) 时 \(N=\lceil497\rceil=497\)。核对 \(n=498\)：\(5/501\approx0.00998<0.01\)。检验趋势：\(n=1\) 时差 \(1.25\)，\(n=10\) 时差 \(0.385\)，单调下降。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(a_n=\dfrac{n^{2}+1}{2n^{2}+n}\) 的极限，并给出 \(\varepsilon=0.001\) 的 \(N\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>同除 \(n^{2}\)，猜极限 \(\dfrac12\)。算差：</p>
+    <p>\(\left|\dfrac{n^{2}+1}{2n^{2}+n}-\dfrac12\right|=\dfrac{|2n^{2}+2-2n^{2}-n|}{2(2n^{2}+n)}=\dfrac{n-2}{4n^{2}+2n}\)（\(n\ge2\) 时为正）。</p>
+    <p>要求 \((n-2)/(4n^{2}+2n)<0.001\)，即 \(4n^{2}-998n+2000>0\)。解得 \(n>\dfrac{998+\sqrt{996004-32000}}8\approx247.5\)，取 \(N=248\)。核对 \(n=248\)：\(a_{248}=61505/123248\approx0.49900\)，差约 \(0.000998\)，合格。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>证明 \(a_n=(-1)^{n}\) 没有极限，并说明错误量词顺序 \(\exists N\ \forall\varepsilon>0\) 把定义改成了什么。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>反证。设 \(\lim a_n=L\)。取 \(\varepsilon=0.5\)，存在 \(N\)，使 \(n>N\) 时 \(|a_n-L|<0.5\)。取大于 \(N\) 的一个偶数 \(n_1\) 和一个奇数 \(n_2\)：\(|1-L|<0.5\) 且 \(|-1-L|<0.5\)。两式相加得</p>
+    <p>\(2=|1-(-1)|\le|1-L|+|L+1|<1\)，矛盾。</p>
+    <p>量词对比：正确写法 \(\forall\varepsilon>0\ \exists N\) 允许 \(N\) 随 \(\varepsilon\) 变大。错误写法 \(\exists N\ \forall\varepsilon>0\) 要求同一个 \(N\) 对一切 \(\varepsilon\) 有效，包括任意小的 \(\varepsilon\)，这等于要求从第 \(N+1\) 项起 \(a_n\) 与 \(L\) 完全相等，把“极限”强化成了“最终恒等”。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L1-02.html"><span class="dir">下一课 · L1-02</span><span class="to">在哪儿断，就在哪儿补 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 1-01 三条割线：静态，进入页面即画好 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-secant svg');
+    var L0 = 70, R = 690, T = 30, B = 300;
+    var xmin = 0, xmax = 3.2, ymin = 0, ymax = 10.5;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+    function draw(){
+      var tk = L.tokens();
+      L.clear(svg);
+      var i, j;
+      for(i = 1; i <= 6; i++){
+        el('line', {x1: X(i * 0.5), y1: T, x2: X(i * 0.5), y2: B, class: 'grid'}, svg);
+        el('text', {x: X(i * 0.5), y: B + 16, 'text-anchor': 'middle', class: 'lbl', text: num(i * 0.5, 1)}, svg);
+      }
+      for(j = 2; j <= 10; j += 2){
+        el('line', {x1: L0, y1: Y(j), x2: R, y2: Y(j), class: 'grid'}, svg);
+        el('text', {x: L0 - 10, y: Y(j) + 4, 'text-anchor': 'end', class: 'lbl', text: j}, svg);
+      }
+      el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, svg);
+      el('line', {x1: L0, y1: T, x2: L0, y2: B, class: 'axis'}, svg);
+      el('text', {x: R, y: B + 26, 'text-anchor': 'end', class: 'lbl', text: 't (s)'}, svg);
+      el('text', {x: L0 - 8, y: T - 6, class: 'lbl', text: 's (m)'}, svg);
+
+      el('path', {
+        d: L.plot(function(px){ var t = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(t * t); }, L0, R, T, B, 320),
+        class: 'curve'
+      }, svg);
+      el('text', {x: X(2.62), y: Y(7.2), class: 'lbl', text: 's = t²', style: 'fill:' + tk.accent}, svg);
+
+      /* 切线，斜率 2 */
+      el('line', {x1: X(0.25), y1: Y(2 * 0.25 - 1), x2: X(2.9), y2: Y(2 * 2.9 - 1),
+        style: 'stroke:' + tk.warm + ';stroke-width:1.2;stroke-dasharray:6 4'}, svg);
+      el('text', {x: X(2.55), y: Y(4.1) + 18, class: 'lbl', text: '切线 k = 2', style: 'fill:' + tk.warm}, svg);
+
+      /* 三条割线：Δt = 1, 0.1, 0.01，都过 (1,1) */
+      var cuts = [
+        {dt: 1,    k: 3,     dash: '',    w: 2.0, op: 1,   t0: 0.55, t1: 1.95, label: 'Δt = 1：k = 3'},
+        {dt: 0.1,  k: 2.1,   dash: '6 4', w: 1.8, op: .95, t0: 0.45, t1: 2.25, label: 'Δt = 0.1：k = 2.1'},
+        {dt: 0.01, k: 2.001, dash: '2 3', w: 1.6, op: .9,  t0: 0.35, t1: 2.6,  label: 'Δt = 0.01：k = 2.001'}
+      ];
+      cuts.forEach(function(c){
+        el('line', {
+          x1: X(c.t0), y1: Y(1 + c.k * (c.t0 - 1)),
+          x2: X(c.t1), y2: Y(1 + c.k * (c.t1 - 1)),
+          style: 'stroke:' + tk.red + ';stroke-width:' + c.w + ';stroke-dasharray:' + c.dash + ';opacity:' + c.op
+        }, svg);
+      });
+      el('circle', {cx: X(1), cy: Y(1), r: 5, class: 'dot'}, svg);
+      el('text', {x: X(1) - 8, y: Y(1) + 20, 'text-anchor': 'end', class: 'lbl', text: '(1, 1)'}, svg);
+
+      /* 图例，放在空白处 */
+      var lx = X(0.12), ly = Y(9.2);
+      cuts.forEach(function(c, idx){
+        el('line', {x1: lx, y1: ly + idx * 20, x2: lx + 26, y2: ly + idx * 20,
+          style: 'stroke:' + tk.red + ';stroke-width:' + c.w + ';stroke-dasharray:' + c.dash}, svg);
+        el('text', {x: lx + 34, y: ly + idx * 20 + 4, class: 'lbl', text: c.label}, svg);
+      });
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-02 ε-N 精度带：本卷保留的少数可拖图之一 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-epsn svg');
+    var L0 = 64, R = 690, T = 34, B = 246;
+    var NMAX = 40;
+    function X(n){ return L0 + (n - 1) / NMAX * (R - L0); }
+    function Y(v){ return B - (v + 1.6) / 3.4 * (B - T); }
+
+    var gBase = el('g', {}, svg);
+    var tk = L.tokens();
+    var i, j;
+    for(i = 10; i <= NMAX; i += 10){
+      el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, gBase);
+      el('text', {x: X(i), y: B + 16, 'text-anchor': 'middle', class: 'lbl', text: i}, gBase);
+    }
+    el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, gBase);
+    el('line', {x1: L0, y1: T, x2: L0, y2: B, class: 'axis'}, gBase);
+    el('text', {x: R, y: B + 26, 'text-anchor': 'end', class: 'lbl', text: 'n'}, gBase);
+    el('text', {x: L0 - 8, y: T - 6, class: 'lbl', text: 'aₙ'}, gBase);
+    el('text', {x: L0 - 10, y: Y(0) + 4, 'text-anchor': 'end', class: 'lbl', text: '0'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    var mode = 'inv', eps = 0.1;
+    var seqs = {
+      inv: {L: 0, f: function(n){ return 1 / n; }},
+      osc: {L: 1, f: function(n){ return 1 + Math.pow(-1, n) / n; }},
+      alt: {L: null, f: function(n){ return Math.pow(-1, n); }}
+    };
+
+    function draw(){
+      var tk = L.tokens(), S = seqs[mode];
+      L.clear(gDyn);
+      var N = S.L === null ? 0 : Math.ceil(1 / eps);
+      if(S.L !== null && N > NMAX) N = NMAX;
+      if(S.L !== null){
+        el('rect', {x: L0, y: Y(S.L + eps), width: R - L0, height: Y(S.L - eps) - Y(S.L + eps),
+          fill: tk.accentSoft, opacity: '.8'}, gDyn);
+        el('line', {x1: L0, y1: Y(S.L), x2: R, y2: Y(S.L),
+          style: 'stroke:' + tk.accent + ';stroke-width:1.2;stroke-dasharray:6 4'}, gDyn);
+      }
+      for(var n = 1; n <= NMAX; n++){
+        var v = S.f(n);
+        var inside = S.L !== null && Math.abs(v - S.L) < eps;
+        el('circle', {
+          cx: X(n), cy: Y(v), r: 2.7,
+          fill: inside ? tk.accent : tk.red
+        }, gDyn);
+      }
+      if(S.L !== null){
+        el('line', {x1: X(N), y1: T, x2: X(N), y2: B,
+          style: 'stroke:' + tk.warm + ';stroke-width:1.4;stroke-dasharray:4 3'}, gDyn);
+        el('text', {x: X(N) + 5, y: T + 14, class: 'lbl', text: 'N = ' + N, style: 'fill:' + tk.warm}, gDyn);
+        el('text', {x: R - 6, y: Y(S.L + eps) - 6, 'text-anchor': 'end', class: 'lbl', text: 'L + ε'}, gDyn);
+        el('text', {x: R - 6, y: Y(S.L - eps) + 15, 'text-anchor': 'end', class: 'lbl', text: 'L − ε'}, gDyn);
+      } else {
+        el('text', {x: R - 6, y: T + 16, 'text-anchor': 'end', class: 'lbl',
+          text: '没有一条带能锁住全部', style: 'fill:' + tk.red}, gDyn);
+      }
+      var insideCount = 0;
+      for(var m = 1; m <= NMAX; m++){ if(S.L !== null && Math.abs(S.f(m) - S.L) < eps) insideCount++; }
+      var read = document.getElementById('eps-read');
+      if(S.L === null){
+        read.className = 'readout bad';
+        read.textContent = 'ε = ' + num(eps, 2) + '　无论 N 取多大，总有点落在带外：无极限';
+      } else {
+        read.className = 'readout';
+        read.textContent = 'ε = ' + num(eps, 2) + '　N = ' + N + '　带内 ' + insideCount + ' 项，带外 ' + (NMAX - insideCount) + ' 项';
+      }
+    }
+    function setMode(m){
+      mode = m;
+      ['q1', 'q2', 'q3'].forEach(function(id, i){
+        document.getElementById(id).setAttribute('aria-pressed', i === ['inv', 'osc', 'alt'].indexOf(m) ? 'true' : 'false');
+      });
+      draw();
+    }
+    document.getElementById('q1').addEventListener('click', function(){ setMode('inv'); });
+    document.getElementById('q2').addEventListener('click', function(){ setMode('osc'); });
+    document.getElementById('q3').addEventListener('click', function(){ setMode('alt'); });
+    L.bind('s-eps', function(v){ eps = v; draw(); });
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

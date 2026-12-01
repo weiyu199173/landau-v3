@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-27 箭头一直在转 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-25.html">25</a><a href="L0-26.html">26</a><a href="L0-27.html">27</a>
+    <a href="L0-28.html">28</a><a href="L0-29.html">29</a><a href="L0-30.html">30</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 5 章 · L0-27</span></div>
+  <h1>箭头一直在转</h1>
+  <p class="standfirst">摩天轮上的座舱速度表读数一动不动，可座位上的人一直觉得被什么东西压着。速率没变，为什么还有加速度？</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-21 旋转、L0-23 加速度</span>
+    <span>这一节要回答：转盘转多快，物块会被甩出去？</span>
+  </div>
+</header>
+
+<p class="lede">速度是矢量。矢量有两种变法：长度改，或者方向改。转圈的时候长度不变，只有方向在变——可牛顿第二定律从不问“变的是哪一半”。</p>
+
+<p>这一节要把“方向在变也是加速度”这件事算成一个具体的数，再顺着牛顿第二定律找到那份必须朝里的力。最后会看到一个常被说反的场面：东西被甩出去，不是因为外面有只手推它，而是因为朝里的那只手不够用力。</p>
+
+
+<h2 id="s-L0-27-01">用角度记账</h2>
+
+<p>圆周上每一点的速度方向都不同，用 \(x\)、\(y\) 分量逐个描述会写到手软。换个坐标：只记转过的角度 \(\theta\)。所有点共享同一个角度变化率，这个量叫角速度：</p>
+
+<div class="eq" id="eq-1-5-27-01">
+  \[ \omega=\frac{\mathrm d\theta}{\mathrm d t},\qquad v=\omega r. \]
+</div>
+
+<p>第二式来自第 13 课的弧长公式 \(\mathrm ds=r\,\mathrm d\theta\)：两边除以 \(\mathrm d t\)，左边是速率，右边是 \(r\omega\)。所以同一个转盘上，离轴越远的点跑得越快，但转得一样快——\(\omega\) 相同，\(v\) 不同。这个区分在皮带传动、齿轮组里天天用到。</p>
+
+<p>单位必须是 rad/s。说“每分钟 120 转”时，那是 \(n=2.0\ \mathrm{r/s}\)，换算成角速度要乘 \(2\pi\)：\(\omega=2\pi\times2.0\approx12.6\ \mathrm{rad/s}\)。忘了这个 \(2\pi\)，答案会差 6 倍多。拿这个 \(12.6\) 往下算：半径 \(0.50\ \mathrm{m}\) 处线速度 \(v=\omega r=12.6\times0.50\approx6.28\ \mathrm{m/s}\)，约 22 km/h；向心加速度 \(a=\omega^2r=12.6^2\times0.50\approx79\ \mathrm{m/s^2}\)，是 \(g\) 的 8.1 倍。也就是说，转盘边缘的东西要跟着转，得有一份相当于 8 个体重的力朝里拽它——这就是工业离心机甩东西又快又干净的原因。</p>
+
+<h2 id="s-L0-27-02">速率不变，箭头在转</h2>
+
+<p>取圆周上一点，速度沿切线，长 \(v\)。过一小会儿，物体转过 \(\Delta\theta\)，速度方向也跟着转 \(\Delta\theta\)——半径转多少度，垂直它的切线就转多少度。</p>
+
+<p>把两个时刻的速度箭头平移到同一个起点，它们构成一个等腰三角形：两条腰长 \(v\)，顶角 \(\Delta\theta\)。底边就是速度的变化量，长度</p>
+
+<div class="eq" id="eq-1-5-27-02">
+  \[ |\Delta\mathbf v|=2v\sin\frac{\Delta\theta}{2}\approx v\,\Delta\theta\quad(\Delta\theta\ \text{很小}). \]
+</div>
+
+<p>方向呢？顶角很小时，底边几乎垂直于腰，而腰是切线，所以底边沿半径方向，指向圆心。于是</p>
+
+<div class="eq" id="eq-1-5-27-03">
+  \[ a=\lim_{\Delta t\to0}\frac{|\Delta\mathbf v|}{\Delta t}=\lim_{\Delta t\to0}\frac{v\,\Delta\theta}{\Delta t}=v\omega=\frac{v^2}{r}=\omega^2r. \]
+</div>
+
+<p>近似 \(\sin x\approx x\) 的误差是 \(x^3/6\)，相对误差约 \(x^2/6\)。\(\Delta\theta=0.1\ \mathrm{rad}\) 时约 \(0.17\%\)，取极限后严格为零。所以这不是“估算”，而是一条可以做成精确等式的极限过程。</p>
+
+<figure class="lab" id="fig-velocity-turn">
+  <div class="lab-head"><span class="fig-no">图 5-05</span><h3>底边为什么指向圆心</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 300" role="img" aria-label="圆周上两个位置的速度箭头，以及平移到同一起点后速度变化量指向圆心">
+      <title>速度方向的改变与向心加速度</title>
+      <desc>左图圆上取相差 30° 的 A、B 两点，速度箭头沿切线。右图把两个速度箭头移到同一起点，二者等长，夹角 30°，连接两尖端的红色弦就是速度变化量，方向指向圆心。</desc>
+      <g id="fig-velocity-turn-circle">
+        <circle cx="190" cy="160" r="100" fill="none" stroke="var(--rule)"/>
+        <circle cx="190" cy="160" r="3.5" class="dot"/>
+        <text x="196" y="178" class="lbl">O</text>
+        <line x1="190" y1="160" x2="266.6" y2="95.7" class="ghost"/>
+        <line x1="190" y1="160" x2="224.2" y2="66" class="ghost"/>
+        <circle cx="266.6" cy="95.7" r="4.5" class="dot"/>
+        <circle cx="224.2" cy="66" r="4.5" class="dot2"/>
+        <text x="272" y="92" class="mathlabel" fill="var(--accent)">A</text>
+        <text x="224" y="56" class="mathlabel" fill="var(--red)">B</text>
+        <line x1="266.6" y1="95.7" x2="221.6" y2="42.1" stroke="var(--accent)" stroke-width="2.2"/>
+        <path d="M221.6 42.1 l10 -1.5 l-4.5 9 z" fill="var(--accent)"/>
+        <line x1="224.2" y1="66" x2="158.4" y2="42.1" stroke="var(--red)" stroke-width="2.2"/>
+        <path d="M158.4 42.1 l10.5 -1.2 l-4.2 9 z" fill="var(--red)"/>
+        <text x="232" y="34" class="mathlabel" fill="var(--accent)">v</text>
+        <text x="146" y="34" class="mathlabel" fill="var(--red)">v′</text>
+        <text x="226" y="112" class="lbl">Δθ = 30°</text>
+      </g>
+      <g id="fig-velocity-turn-triangle">
+        <line x1="520" y1="110" x2="475" y2="56.4" stroke="var(--accent)" stroke-width="2.2"/>
+        <path d="M475 56.4 l10.5 -1.2 l-4.2 9 z" fill="var(--accent)"/>
+        <line x1="520" y1="110" x2="454.2" y2="86.1" stroke="var(--red)" stroke-width="2.2"/>
+        <path d="M454.2 86.1 l10.2 1.8 l-6.8 7 z" fill="var(--red)"/>
+        <line x1="475" y1="56.4" x2="454.2" y2="86.1" stroke="var(--warm)" stroke-width="2.6"/>
+        <text x="466" y="106" class="mathlabel" fill="var(--warm)">Δv</text>
+        <text x="420" y="52" class="lbl">同一起点</text>
+        <text x="420" y="72" class="lbl">两个等长箭头</text>
+        <text x="420" y="92" class="lbl">夹角 Δθ</text>
+        <text x="420" y="140" class="lbl" fill="var(--warm)">弦指向圆心</text>
+        <text x="420" y="160" class="lbl">Δθ 越小，越准</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左边两个速度箭头沿切线、长度相同；右边把它们挪到同一个起点，红色弦就是 \(\Delta\mathbf v\)。弦永远指向圆心，而且 \(\Delta\theta\) 越小，弦越短、方向越贴近半径。把 \(\Delta\theta\) 想成 \(1^\circ\)，三角形就细成一条半径线。</p></figcaption>
+</figure>
+
+<p>图里那个比值值得自己核一遍：\(\Delta\theta=10^\circ=0.1745\ \mathrm{rad}\)，\(2\sin5^\circ=0.1743\)，两者只差约千分之一（0.11%）。</p>
+
+<h2 id="s-L0-27-03">向心力是合力，不是新力</h2>
+
+<p>加速度定了，力就跟着定了：沿半径方向必须有一个合力 \(m v^2/r\)。注意措辞——是“沿半径方向的合力”，不是“某个叫向心力的东西”。</p>
+
+<div class="eq" id="eq-1-5-27-04">
+  \[ \sum F_{\text{径向}}=m\frac{v^2}{r}=m\omega^2r. \]
+</div>
+
+<p>这个合力由谁提供，要看具体场景：绳拉着小球转，是绳的拉力；汽车转弯，是地面的静摩擦；卫星绕地球，是重力；电子在磁场里，是洛伦兹力。受力图上永远只画这些真实的力，然后把它们沿半径方向的分量加起来，等于 \(mv^2/r\)。多画一支“向心力”，就等于凭空多算一份，方程必错。</p>
+
+<p>竖直圆轨道里最能看清这一点。最高点，重力向下、支持力也向下，两个都指向圆心：</p>
+
+<div class="eq" id="eq-1-5-27-05">
+  \[ mg+N=m\frac{v^2}{r}. \]
+</div>
+
+<p>轨道只能推不能拉，所以 \(N\ge0\)。要让小球刚好还能贴着轨道过去，取 \(N=0\)，得到</p>
+
+<div class="eq" id="eq-1-5-27-06">
+  \[ v_{\min}=\sqrt{gr}. \]
+</div>
+
+<p>半径 \(0.40\ \mathrm{m}\) 的轨道，代进去是 \(v_{\min}=\sqrt{9.8\times0.40}=\sqrt{3.92}\approx1.98\ \mathrm{m/s}\)。作为对照，自由落体从 \(0.20\ \mathrm{m}\) 落下也差不多是 \(2\ \mathrm{m/s}\)——这个量级对得上，说明公式没记错。</p>
+
+<p>最低点就不一样了：重力背离圆心，支持力指向圆心，于是 \(N-mg=mv^2/r\)，支持力大于重力。同一个圆轨道，最高点靠重力帮忙，最低点要独自扛下全部向心力再加上体重——这就是过山车座位在谷底压得最狠的原因。</p>
+
+<h2 id="s-L0-27-04">甩出去的不是力</h2>
+
+<p>转盘越转越快，上面的东西终于滑了出去。有人说是“离心力把它甩出去的”。惯性系里没有这个力。</p>
+
+<p>真实过程是：维持半径 \(r\) 需要 \(mv^2/r\)。摩擦最多只能给 \(\mu mg\)。转速一高，需求超过了供给，物体就保持不住这个半径了——它带着当时的速度沿切线方向往外跑，半径越变越大。推它的是“向内的力不够”，不是“向外的力太大”。</p>
+
+<figure class="lab" id="fig-turntable-supply">
+  <div class="lab-head"><span class="fig-no">图 5-06</span><h3>供给不够，就留不住</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="转盘上物块所需向心力与最大静摩擦的对比条">
+      <title>所需向心力与最大静摩擦的比较</title>
+      <desc>左图是转盘俯视，物块随半径移动，红色箭头表示所需向心力。右图两根横条用同一把尺子量需求与供给：需求超过最大静摩擦时打滑。</desc>
+      <g id="fig-turntable-frame">
+        <circle cx="190" cy="170" r="140" fill="none" stroke="var(--rule)"/>
+        <circle cx="190" cy="170" r="3.5" class="dot"/>
+        <text x="196" y="188" class="lbl">轴</text>
+        <line x1="400" y1="118" x2="400" y2="258" class="axis"/>
+        <line x1="400" y1="258" x2="665" y2="258" class="axis"/>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="400" y="276">0</text><text x="444" y="276">5</text>
+          <text x="488" y="276">10</text><text x="533" y="276">15</text>
+          <text x="577" y="276">20</text><text x="621" y="276">25</text>
+          <text x="665" y="276">30</text>
+        </g>
+        <text x="665" y="298" text-anchor="end" class="lbl">力（N）</text>
+      </g>
+      <g id="fig-turntable-dynamic"></g>
+    </svg>
+  </div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-rad">半径 <output id="o-rad">0.50</output> m</label><input id="s-rad" type="range" min="0.15" max="0.60" step="0.05" value="0.5" data-dp="2"></div>
+    <div class="ctrl"><label for="s-rpm">转速 <output id="o-rpm">120</output> r/min</label><input id="s-rpm" type="range" min="20" max="150" step="10" value="120" data-dp="0"></div>
+    <div class="readout" id="tt-read">需要 15.8 N · 最多 1.2 N · 打滑</div>
+  </div>
+  <figcaption class="lab-foot"><p>物块 \(0.20\ \mathrm{kg}\)，\(\mu=0.60\)，最多能给的静摩擦固定为 \(0.60\times0.20\times9.8=1.2\ \mathrm{N}\)。左边红色箭头是维持圆周所需的向心力 \(m\omega^2r\)；右边用同一把尺子把两个力量出来。默认 120 r/min、半径 0.50 m，需要 \(0.20\times12.6^2\times0.50=15.8\ \mathrm{N}\)，只有 1.2 N 可用，物块留不住。把转速拖到 30 r/min，需求掉到 0.99 N，才落进供给之内；临界值约 32.7 r/min。</p></figcaption>
+</figure>
+
+<p>换个参考系，随转盘一起转，确实可以人为加一个向外的 \(m\omega^2r\)，让物块“受力平衡”。这是记账技巧，和第 24 课的惯性力同一种性质。两套账不能混着记：在惯性系里画了离心力，就多算一支不存在的箭头。</p>
+
+<h2 id="s-L0-27-05">向心力不做功</h2>
+
+<p>向心力沿半径，速度沿切线，两者垂直：</p>
+
+<div class="eq" id="eq-1-5-27-07">
+  \[ P=\mathbf F\cdot\mathbf v=0\quad\Longrightarrow\quad W=0. \]
+</div>
+
+<p>所以匀速圆周运动中动能不变、速率不变，跟“匀速”两个字自洽。反过来说，如果向心力真的做了功，速率就会变，那它就不是匀速圆周运动了。这条自洽性检查，和第 23 课“加速度垂直于速度时只改方向”是同一件事。</p>
+
+<h2 id="s-L0-27-06">边界：匀速两个字不能丢</h2>
+
+<p>整套推导默认速率 \(v\) 不变。如果转盘在加速，速度除了方向变、长度也变，加速度就多出一个沿切线的分量 \(a_t=\mathrm dv/\mathrm dt\)；总加速度是法向与切向的矢量和，不再指向圆心。洗衣机脱水启动的那几秒、过山车冲下坡的那一段，都属于这种非匀速圆周运动。</p>
+
+<p>“向心力”也不是一种新的相互作用。它只是“沿半径方向的合力”的别名，真正的力仍然是绳、摩擦、重力、电磁力。把所有力都画出来，沿半径求合，等于 \(mv^2/r\)，这就够了。</p>
+
+<p>换到随物体一起转的参考系，可以引入惯性离心力让方程看起来平衡。这在工程里好用，但要记住它是记账工具：惯性系里的加速度 \(v^2/r\) 朝内，转动系里的惯性力 \(m\omega^2r\) 朝外，两者不能同时出现在同一张受力图上。</p>
+
+<div class="wrong">
+  <span class="tag">受力图上多画一支“向心力”</span>
+  <p>小球用绳系着在桌面上转圈，受力图画了重力、支持力、绳的拉力，又添了一支指向圆心的“向心力”，然后写 <span class="strike">\(\sum F=T+F_c\)</span>。</p>
+  <p>多了。绳的拉力就是那个指向圆心的合力，它自己已经等于 \(mv^2/r\)。再添一支，等于把同一份贡献算了两遍，解出来的张力会偏大一倍。正确写法只有一句：\(T=mv^2/r\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">最低点也拿重力当向心力</span>
+  <p>过山车在环形轨道最低点，有人照抄最高点的式子写 <span class="strike">\(mg+N=mv^2/r\)</span>。</p>
+  <p>最低点重力朝下、背离圆心，方向和向心需求相反。写方程要看方向：取向心为正，\(N-mg=mv^2/r\)，所以 \(N=mg+mv^2/r\)，比重力大。最高点才是 \(mg+N=mv^2/r\)。同一个圆，上下两点的支持力公式差一个符号，记混了就会得出“谷底最轻”这种荒唐结论。</p>
+</div>
+
+<h2 id="s-L0-27-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">转弯</span><span>汽车以 \(15\ \mathrm{m/s}\) 过半径 \(50\ \mathrm{m}\) 的水平弯道，需要多大向心加速度？地面最大静摩擦为 \(0.60mg\)，会打滑吗？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(a_c=15^2/50=4.5\ \mathrm{m/s^2}\)，约 \(0.46g\)。</p>
+    <p>可供 \(0.60g\approx5.9\ \mathrm{m/s^2}\)，大于 4.5，不打滑。</p>
+    <p>临界速率 \(v_{\max}=\sqrt{0.60\times9.8\times50}=\sqrt{294}\approx17.1\ \mathrm{m/s}\)。15 低于 17.1，与“不打滑”一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">数量级</span><span>地球半径约 \(6.4\times10^3\ \mathrm{km}\)，自转周期 24 h。求赤道上一点随自转的向心加速度，与 \(g\) 比较。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(T=24\times3600=8.64\times10^4\ \mathrm{s}\)，\(\omega=2\pi/T\approx7.27\times10^{-5}\ \mathrm{rad/s}\)。</p>
+    <p>\(a_c=\omega^2R=(7.27\times10^{-5})^2\times6.4\times10^6\approx3.4\times10^{-2}\ \mathrm{m/s^2}\)。</p>
+    <p>与 \(9.8\) 相比约 \(0.35\%\)。日常题目忽略它是对的；傅科摆、高精度天平这类测量就忽略不得。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>竖直圆轨道最高点速率小于 \(\sqrt{gr}\) 会怎样？用“向心力不足”解释。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>由 \(N=mv^2/r-mg\)，若 \(v\lt\sqrt{gr}\) 则 \(N\lt 0\)。轨道只能推不能拉，\(N\) 取不到负值，只能为零。</p>
+    <p>于是小球在最高点附近离开轨道，做抛体运动。惯性系里的说法是：重力太大、速度太慢，速度方向被掰得比圆周还弯，轨迹曲率半径小于 \(r\)，它落进了轨道内侧。</p>
+    <p>极限检查：\(v\to0\) 时直接自由下落，符合。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">估算</span><span>转盘半径 0.50 m，物块与盘面 \(\mu=0.60\)。转速加到多少时物块开始打滑？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>临界条件：\(m\omega^2r=\mu mg\)，质量消掉，\(\omega_c=\sqrt{\mu g/r}=\sqrt{0.60\times9.8/0.50}=\sqrt{11.76}\approx3.43\ \mathrm{rad/s}\)。</p>
+    <p>换成每分钟转数：\(n_c=\omega_c/(2\pi)\times60\approx32.7\ \mathrm{r/min}\)。</p>
+    <p>检查量纲：\(\mu g/r\) 的单位是 \((\mathrm{m/s^2})/\mathrm m=\mathrm{s^{-2}}\)，开方得 \(\mathrm{s^{-1}}\)，对。质量不出现，说明这个临界转速与物块轻重无关——轻的重的都一样先滑。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L0-26.html"><span class="dir">上一课 · L0-26</span><span class="to">← 两本账，各管一段</span></a>
+  <a class="next" href="L0-28.html"><span class="dir">下一课 · L0-28</span><span class="to">影子在来回走 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab;
+  var layer = document.getElementById('fig-turntable-dynamic');
+  var M = 0.2, MU = 0.6, G = 9.8, FMAX = MU * M * G;   /* 1.176 N */
+  var CX = 190, CY = 170, RMAX = 140;
+
+  function arrow(x1, y1, x2, y2, color, w){
+    var a = Math.atan2(y2 - y1, x2 - x1), h = 9;
+    L.el('line', {x1:x1, y1:y1, x2:x2 - h * Math.cos(a), y2:y2 - h * Math.sin(a),
+                  stroke:color, 'stroke-width':w || 2.2, 'stroke-linecap':'round'}, layer);
+    L.el('path', {d:'M' + x2 + ' ' + y2 +
+                    'L' + (x2 - h * Math.cos(a - 0.45)) + ' ' + (y2 - h * Math.sin(a - 0.45)) +
+                    'L' + (x2 - h * Math.cos(a + 0.45)) + ' ' + (y2 - h * Math.sin(a + 0.45)) + 'Z',
+                  fill:color}, layer);
+  }
+
+  function draw(r, rpm){
+    L.clear(layer);
+    var w = 2 * Math.PI * rpm / 60;
+    var F = M * w * w * r;
+    var slip = F > FMAX;
+
+    /* 左：转盘俯视 */
+    var R = RMAX * (r / 0.6);
+    var bx = CX, by = CY - R;
+    L.el('line', {x1:CX, y1:CY, x2:bx, y2:by, class:'ghost'}, layer);
+    L.el('circle', {cx:bx, cy:by, r:9, fill:'var(--accent-soft)', stroke:'var(--accent)', 'stroke-width':2}, layer);
+    L.el('text', {x:bx+14, y:by-6, class:'lbl', fill:'var(--ink)', text:'物块'}, layer);
+    var alen = Math.min(R - 14, 16 + 95 * Math.min(F, 30) / 30);
+    arrow(bx, by + 10, bx, by + 10 + alen, 'var(--red)', 2.6);
+    L.el('text', {x:bx+8, y:CY-24, class:'mathlabel', fill:'var(--red)', text:'F需'}, layer);
+    L.el('text', {x:CX+6, y:CY+RMAX+26, class:'lbl', text:'半径 r = ' + L.num(r, 2) + ' m'}, layer);
+
+    /* 右：两条横条 */
+    var X0 = 400, SC = 265 / 30;
+    var dw = Math.min(F, 30) * SC, sw = FMAX * SC;
+    L.el('rect', {x:X0, y:140, width:Math.max(dw, 1), height:20, fill:'var(--red-soft)', stroke:'var(--red)'}, layer);
+    L.el('rect', {x:X0, y:206, width:Math.max(sw, 1), height:20, fill:'var(--accent-soft)', stroke:'var(--accent)'}, layer);
+    L.el('text', {x:X0, y:132, class:'lbl', fill:'var(--red)', text:'需要 mv²/r'}, layer);
+    L.el('text', {x:X0, y:198, class:'lbl', fill:'var(--accent)', text:'最多静摩擦 μmg'}, layer);
+    L.el('text', {x:X0 + Math.max(dw, 1) + 6, y:155, class:'mathlabel', fill:'var(--red)', text:L.num(F, 1) + ' N'}, layer);
+    L.el('text', {x:X0 + Math.max(sw, 1) + 6, y:221, class:'mathlabel', fill:'var(--accent)', text:L.num(FMAX, 1) + ' N'}, layer);
+
+    L.el('text', {x:X0, y:96, class:'lbl', fill:slip ? 'var(--red)' : 'var(--accent)',
+                  text:slip ? '需求超过供给：打滑' : '供给足够：能跟住'}, layer);
+
+    document.getElementById('tt-read').innerHTML =
+      '需要 ' + L.num(F, 1) + ' N · 最多 ' + L.num(FMAX, 1) + ' N · ' + (slip ? '打滑' : '能跟住');
+  }
+
+  function update(){
+    draw(parseFloat(document.getElementById('s-rad').value),
+         parseFloat(document.getElementById('s-rpm').value));
+  }
+  L.bind('s-rad', update);
+  L.bind('s-rpm', update);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L6-06 黎曼曲率张量：绕一圈回来差多少 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 7 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L6-01.html">01</a><a href="L6-02.html">02</a><a href="L6-03.html">03</a>
+    <a href="L6-04.html">04</a><a href="L6-05.html">05</a><a href="L6-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 7 卷 · 第 1 章 · L6-06</span></div>
+  <h1>黎曼曲率张量：绕一圈回来差多少</h1>
+  <p class="standfirst">站在北极，把一支箭头对准本初子午线，沿经线走到赤道，再沿赤道走四分之一圈，最后沿另一条经线回到北极。人回来了，脚下踩的还是那个点，箭头却转了九十度。全程没有扭动手腕，箭头每一步都保持“不转”。这个多出来的角度，就是曲率留下的指纹。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L6-04 协变导数、L6-05 测地线</span>
+    <span>这一节解决：和乐 · 对易子 · 球面分量 · 平直判据</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节的记账。</b>公式取 \(G=c=1\)，号差 \((+,-,-,-)\)。黎曼张量定义为 \(R^{\rho}{}_{\sigma\mu\nu}=\partial_{\mu}\Gamma^{\rho}{}_{\nu\sigma}-\partial_{\nu}\Gamma^{\rho}{}_{\mu\sigma}+\Gamma^{\rho}{}_{\mu\lambda}\Gamma^{\lambda}{}_{\nu\sigma}-\Gamma^{\rho}{}_{\nu\lambda}\Gamma^{\lambda}{}_{\mu\sigma}\)，缩并取 \(R_{\mu\nu}=R^{\rho}{}_{\mu\rho\nu}\)——这套符号与本卷后文一致，别再换。算例回 SI：长度用 \(\mathrm{km}\) 或 \(\mathrm m\)，曲率用 \(\mathrm{m^{-2}}\)，转角用 \(\mathrm{rad}\) 与角秒并列写出。</p>
+</div>
+
+<p class="lede">前一节留下一句没兑现的话：极坐标里 \(\Gamma^{r}{}_{\theta\theta}=-r\)，可平面是平的。联络非零，只说明坐标基矢量随位置转，不说明空间弯。要把“坐标选得别扭”和“真弯曲”分开，只能做一件坐标管不着的事——搬着箭头绕一圈，回来量角度。这个操作叫平行移动，量到的差叫和乐，写成一个张量就是黎曼曲率。</p>
+
+<p class="sym-line">先认两个符号：<button type="button" class="sym-hit" data-sym="Ricci" data-vol="7">R<sub>μν</sub></button> 里奇张量、<button type="button" class="sym-hit" data-sym="R" data-vol="7">R</button> 曲率标量。点一下看卡片。</p>
+<h2 id="s-L6-06-01">联络不是曲率</h2>
+
+<p>直角坐标里所有 \(\Gamma\) 为零，极坐标里 \(\Gamma^{r}{}_{\theta\theta}=-r\neq0\)，两种坐标描述的是同一个平面。这个对照已经把结论摆出来了：\(\Gamma\) 在换坐标时会多出一个非齐次项，它不是一个张量，单看它没有坐标无关的含义。</p>
+
+<p>能不能换一组坐标把 \(\Gamma\) 消掉？在任意一点可以。自由下落的电梯里，落体在一小段时间内不觉得有加速度，这就是局部惯性系，那里 \(\Gamma\) 为零。但要让 \(\Gamma\) 在一个邻域内处处为零，要求就高得多：那等于要求空间处处平直。电梯里能消掉的只是“一点”上的引力，消不掉的是“两点之间的差”。</p>
+
+<p>这个差怎么测？拿一支箭头，沿一条闭合的小回路搬一圈。每一步都按当地的规则“不转”地搬，回到起点后看它相对出发时转了多少。平面上恒为零；球面上不为零，而且转角与回路围成的面积成正比。这个操作只用面内的测量，不需要第三维，也不需要挑坐标。</p>
+
+<h2 id="s-L6-06-02">和乐：转角正比于面积</h2>
+
+<p>球面上这件事有精确的答案。取一个小回路，围出的面积是 \(A\)，平行移动一圈回来，箭头转过的角</p>
+
+<div class="eq" id="eq-7-1-6-01">
+  \[ \Delta\alpha=K A, \]
+</div>
+
+<p>其中 \(K\) 是高斯曲率。单位球面 \(K=1\)，转角（弧度）在数值上等于面积（球面度）。绕北极取一圈纬线作为回路，回路围住的是球冠，面积 \(A=2\pi(1-\cos\theta_{0})\)，\(\theta_{0}\) 是回路的余纬。于是</p>
+
+<div class="eq" id="eq-7-1-6-02">
+  \[ \Delta\alpha=2\pi(1-\cos\theta_{0}). \]
+</div>
+
+<p>\(\theta_{0}=60^{\circ}\) 时 \(\Delta\alpha=\pi\)，转过半圈；\(\theta_{0}\to0\) 时回路缩成一点，转角比面积更快地趋于零；\(\theta_{0}=90^{\circ}\) 时 \(\Delta\alpha=2\pi\)，绕一圈回来箭头转了一整圈，等于没转——这个特例提醒我们，转角是模 \(2\pi\) 的，量它的时候回路要小。</p>
+
+<figure class="lab" id="fig-holonomy">
+  <div class="lab-head"><span class="fig-no">图 1-17</span><h3>沿纬线搬一圈箭头，回来时它转了一个角</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="球面上绕北极的一圈回路，平行移动一圈后箭头转过的角度随回路面积变化"><title>球面上绕北极的一圈回路，平行移动一圈后箭头转过的角度随回路面积变化</title><desc>球面上绕北极的一圈回路，平行移动一圈后箭头转过的角度随回路面积变化</desc><g><circle cx="300" cy="205" r="150" fill="none" stroke="var(--muted)" stroke-width="1.1"></circle><ellipse cx="300" cy="205" rx="150" ry="45" fill="none" stroke="var(--rule-soft)" stroke-width="1"></ellipse><text x="296" y="45" font-size="11" fill="var(--muted)">N</text></g><g><ellipse cx="300" cy="75.0961894323342" rx="74.99999999999999" ry="22.499999999999996" fill="none" stroke="var(--accent)" stroke-width="2"></ellipse><line x1="329" y1="75.0961894323342" x2="379" y2="75.0961894323342" stroke="var(--warm)" stroke-width="2"></line><path d="M 379 75.0961894323342 l -9 -4 l 0 8 z" fill="var(--warm)"></path><line x1="375" y1="75.0961894323342" x2="405.6420224857163" y2="40.78778728381004" stroke="var(--red)" stroke-width="2"></line><path d="M 405.6420224857163 40.78778728381004 l 0.6 11.3 l -11.3 0.6 z" fill="var(--red)"></path><circle cx="375" cy="75.0961894323342" r="3.5" fill="var(--ink)"></circle><text x="383" y="21.0961894323342" font-size="11" fill="var(--red)">转过 48.2°</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>青色小圈是球面上的回路，箭头从圈上一点出发、绕一圈回到同一点。转角 \(\Delta\alpha=2\pi(1-\cos\theta_{0})\)：余纬 \(30^\circ\) 时 \(48.2^\circ\)，\(60^\circ\) 时 \(180^\circ\)。读数同时给出回路围住的球冠面积（球面度，以及 \(a=6371\ \mathrm{km}\) 时的 \(\mathrm{km^{2}}\)）。面积翻倍，转角翻倍——这是“曲率”这个词的全部内容：单位面积转多少。</p></figcaption>
+</figure>
+
+<p>把 \(\Delta\alpha=KA\) 在无限小的回路上取极限，就得到曲率的定义：转角除以面积。二维只有一个数 \(K\)，四维要复杂得多——回路可以躺在六个不同的坐标平面里，箭头有四个分量，转法不止一种。要装下这些信息，需要四个指标。</p>
+
+<h2 id="s-L6-06-03">对易子：把“顺序不可交换”写成张量</h2>
+
+<p>先沿 \(\mu\) 搬一小步再沿 \(\nu\) 搬，与反过来搬，结果不一样。这个“不一样”可以精确算出来：连续作用两次协变导数，相减。</p>
+
+<p>第一次：\(\nabla_{\nu}V^{\rho}=\partial_{\nu}V^{\rho}+\Gamma^{\rho}{}_{\nu\sigma}V^{\sigma}\)。再作用一次 \(\nabla_{\mu}\)，注意它对 \(V\) 的部分加 \(\Gamma^{\rho}{}_{\mu\lambda}\)，对 \(\Gamma\) 这个“标量系数”只加普通偏导：</p>
+
+<div class="eq wide" id="eq-7-1-6-03">
+  \[
+  \begin{aligned}
+  \nabla_{\mu}\nabla_{\nu}V^{\rho}
+  &=\partial_{\mu}\bigl(\partial_{\nu}V^{\rho}+\Gamma^{\rho}{}_{\nu\sigma}V^{\sigma}\bigr)
+  +\Gamma^{\rho}{}_{\mu\lambda}\bigl(\partial_{\nu}V^{\lambda}+\Gamma^{\lambda}{}_{\nu\sigma}V^{\sigma}\bigr)\\
+  &=\partial_{\mu}\partial_{\nu}V^{\rho}
+  +\partial_{\mu}\Gamma^{\rho}{}_{\nu\sigma}V^{\sigma}
+  +\Gamma^{\rho}{}_{\nu\sigma}\partial_{\mu}V^{\sigma}
+  +\Gamma^{\rho}{}_{\mu\lambda}\partial_{\nu}V^{\lambda}
+  +\Gamma^{\rho}{}_{\mu\lambda}\Gamma^{\lambda}{}_{\nu\sigma}V^{\sigma}.
+  \end{aligned}
+  \]
+</div>
+
+<p>把 \(\mu\leftrightarrow\nu\) 再写一遍，两式相减，逐项看谁留下。</p>
+
+<p><b>纯二阶偏导。</b>\(\partial_{\mu}\partial_{\nu}V^{\rho}-\partial_{\nu}\partial_{\mu}V^{\rho}=0\)。偏导可交换，这一项一定走。</p>
+
+<p><b>含一阶导的两项。</b>交换后得到 \(\Gamma^{\rho}{}_{\mu\sigma}\partial_{\nu}V^{\sigma}+\Gamma^{\rho}{}_{\nu\sigma}\partial_{\mu}V^{\sigma}\)，它对 \(\mu,\nu\) 对称，相减也为零。</p>
+
+<p><b>含 \(\partial\Gamma\) 与 \(\Gamma\Gamma\) 的两组。</b>它们不对称，留下来：</p>
+
+<div class="eq wide" id="eq-7-1-6-04">
+  \[ [\nabla_{\mu},\nabla_{\nu}]V^{\rho}
+     =\bigl(\partial_{\mu}\Gamma^{\rho}{}_{\nu\sigma}-\partial_{\nu}\Gamma^{\rho}{}_{\mu\sigma}\bigr)V^{\sigma}
+     +\bigl(\Gamma^{\rho}{}_{\mu\lambda}\Gamma^{\lambda}{}_{\nu\sigma}-\Gamma^{\rho}{}_{\nu\lambda}\Gamma^{\lambda}{}_{\mu\sigma}\bigr)V^{\sigma}. \]
+</div>
+
+<p>等式对任意 \(V^{\sigma}\) 成立，括号里的对象就定义了黎曼张量：</p>
+
+<div class="eq wide" id="eq-7-1-6-05">
+  \[ R^{\rho}{}_{\sigma\mu\nu}
+     =\partial_{\mu}\Gamma^{\rho}{}_{\nu\sigma}-\partial_{\nu}\Gamma^{\rho}{}_{\mu\sigma}
+     +\Gamma^{\rho}{}_{\mu\lambda}\Gamma^{\lambda}{}_{\nu\sigma}
+     -\Gamma^{\rho}{}_{\nu\lambda}\Gamma^{\lambda}{}_{\mu\sigma}. \]
+  <span class="no">(7.1.19)</span>
+</div>
+
+<p>四个指标各有分工。\(\sigma\) 是输入矢量的分量，\(\rho\) 是输出矢量的方向，\(\mu,\nu\) 是回路所在的两个坐标方向。这台机器读入一支箭头、绕 \(\mu\nu\) 平面的小回路搬一圈、写出它变化了多少。它是张量：左边的对易子作用在矢量上给出矢量，两边都是矢量，比值只能是张量。</p>
+
+<p>平直空间里，总有坐标使 \(\Gamma=0\)，对易子为零；弯曲空间里，换什么坐标都消不掉。这就是 \(\Gamma\) 做不到、黎曼做得到的事。</p>
+
+<h2 id="s-L6-06-04">球面上算到底</h2>
+
+<p>单位球面的度规 \(\mathrm ds^{2}=\mathrm d\theta^{2}+\sin^{2}\theta\,\mathrm d\phi^{2}\)，非零的联络只有两个：</p>
+
+<div class="eq" id="eq-7-1-6-06">
+  \[ \Gamma^{\theta}{}_{\phi\phi}=-\sin\theta\cos\theta,\qquad
+     \Gamma^{\phi}{}_{\theta\phi}=\Gamma^{\phi}{}_{\phi\theta}=\cot\theta. \]
+</div>
+
+<p>先算 \(R^{\theta}{}_{\phi\theta\phi}\)，即 \(\rho=\theta\)、\(\sigma=\phi\)、\(\mu=\theta\)、\(\nu=\phi\)。按定义展开四项：</p>
+
+<div class="eq wide" id="eq-7-1-6-07">
+  \[ R^{\theta}{}_{\phi\theta\phi}
+     =\partial_{\theta}\Gamma^{\theta}{}_{\phi\phi}-\partial_{\phi}\Gamma^{\theta}{}_{\theta\phi}
+     +\Gamma^{\theta}{}_{\theta\lambda}\Gamma^{\lambda}{}_{\phi\phi}
+     -\Gamma^{\theta}{}_{\phi\lambda}\Gamma^{\lambda}{}_{\theta\phi}. \]
+</div>
+
+<p>第一项：\(\partial_{\theta}(-\sin\theta\cos\theta)=-(\cos^{2}\theta-\sin^{2}\theta)=\sin^{2}\theta-\cos^{2}\theta\)。第二项：\(\Gamma^{\theta}{}_{\theta\phi}=0\)，导数为零。第三项：\(\lambda=\theta\) 给 \(\Gamma^{\theta}{}_{\theta\theta}\Gamma^{\theta}{}_{\phi\phi}=0\)，\(\lambda=\phi\) 给 \(\Gamma^{\theta}{}_{\theta\phi}\Gamma^{\phi}{}_{\phi\phi}=0\)，整项为零。第四项：\(\lambda=\theta\) 给零；\(\lambda=\phi\) 给 \(\Gamma^{\theta}{}_{\phi\phi}\Gamma^{\phi}{}_{\theta\phi}=(-\sin\theta\cos\theta)\cot\theta=-\cos^{2}\theta\)，前面带负号，进来变成 \(+\cos^{2}\theta\)。</p>
+
+<p>四项相加，\(\cos^{2}\theta\) 正好抵掉一半：</p>
+
+<div class="eq" id="eq-7-1-6-08">
+  \[ R^{\theta}{}_{\phi\theta\phi}=\sin^{2}\theta. \]
+</div>
+
+<p>再算 \(R^{\phi}{}_{\theta\phi\theta}\)。同样四项：</p>
+
+<div class="eq wide" id="eq-7-1-6-09">
+  \[ R^{\phi}{}_{\theta\phi\theta}
+     =\partial_{\phi}\Gamma^{\phi}{}_{\theta\theta}-\partial_{\theta}\Gamma^{\phi}{}_{\phi\theta}
+     +\Gamma^{\phi}{}_{\phi\lambda}\Gamma^{\lambda}{}_{\theta\theta}
+     -\Gamma^{\phi}{}_{\theta\lambda}\Gamma^{\lambda}{}_{\phi\theta}. \]
+</div>
+
+<p>第一项 \(\Gamma^{\phi}{}_{\theta\theta}=0\)，导数为零。第二项 \(-\partial_{\theta}\cot\theta=+\csc^{2}\theta\)。第三项含 \(\Gamma^{\lambda}{}_{\theta\theta}=0\)，整项为零。第四项：\(\lambda=\phi\) 给 \(\Gamma^{\phi}{}_{\theta\phi}\Gamma^{\phi}{}_{\phi\theta}=\cot^{2}\theta\)，带负号得 \(-\cot^{2}\theta\)。相加用 \(\csc^{2}\theta-\cot^{2}\theta=1\)：</p>
+
+<div class="eq" id="eq-7-1-6-10">
+  \[ R^{\phi}{}_{\theta\phi\theta}=1. \]
+</div>
+
+<p>降指标：\(R_{\theta\phi\theta\phi}=g_{\theta\theta}R^{\theta}{}_{\phi\theta\phi}=\sin^{2}\theta\)。把半径 \(a\) 放回去，度规整体乘 \(a^{2}\)，\(\Gamma\) 不变（角坐标无量纲），分量乘 \(a^{2}\)：</p>
+
+<div class="eq" id="eq-7-1-6-11">
+  \[ R^{\theta}{}_{\phi\theta\phi}=\sin^{2}\theta,\qquad
+     R_{\theta\phi\theta\phi}=a^{2}\sin^{2}\theta,\qquad
+     R^{\phi}{}_{\theta\phi\theta}=1. \]
+  <span class="no">(7.1.20)</span>
+</div>
+
+<p>其余非零分量由对称性给出：\(R^{\theta}{}_{\phi\phi\theta}=-\sin^{2}\theta\)、\(R_{\phi\theta\phi\theta}=a^{2}\sin^{2}\theta\)、\(R_{\phi\theta\theta\phi}=-a^{2}\sin^{2}\theta\)。二维流形只有一个独立分量，所有曲率信息都压在 \(R_{\theta\phi\theta\phi}\) 上。</p>
+
+<figure class="lab" id="fig-spherecomp">
+  <div class="lab-head"><span class="fig-no">图 1-18</span><h3>分量随纬度变，曲率不随纬度变</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="球面上某一纬度处的小坐标网格，以及黎曼分量和曲率随纬度与半径的读数"><title>球面上某一纬度处的小坐标网格，以及黎曼分量和曲率随纬度与半径的读数</title><desc>球面上某一纬度处的小坐标网格，以及黎曼分量和曲率随纬度与半径的读数</desc><g><circle cx="300" cy="195" r="148" fill="none" stroke="var(--muted)" stroke-width="1.1"></circle><ellipse cx="300" cy="195" rx="148" ry="44.4" fill="none" stroke="var(--rule-soft)" stroke-width="1"></ellipse><line x1="300" y1="39" x2="300" y2="351" stroke="var(--rule-soft)" stroke-width="1"></line><text x="296" y="33" font-size="11" fill="var(--muted)">N</text></g><g><path d="M 275.1 90.3 L 268.3 131.2 L 329.1 131.2 L 322.8 90.3 Z" fill="rgba(31,92,95,.16)" stroke="var(--accent)" stroke-width="1.6"></path><circle cx="275.12399142023304" cy="90.34819638439097" r="3" fill="var(--red)"></circle></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>青色小块是一个 \(\mathrm d\theta\times\mathrm d\phi\) 的坐标网格，它的形状随纬度变：赤道附近接近正方形，靠近两极被挤扁。分量 \(R_{\theta\phi\theta\phi}=a^{2}\sin^{2}\theta\) 也跟着变，\(\theta=90^\circ\) 时最大，两极处为零。但 \(R^{\phi}{}_{\theta\phi\theta}=1\) 始终是 \(1\)，标量曲率 \(R=2/a^{2}\) 也处处相同——球面每一处的弯曲程度一样，变的只是“用角度当尺子”这件事。把 \(a\) 拉大，分量按 \(a^{2}\) 涨，曲率按 \(1/a^{2}\) 落：同一个形状，放大之后曲率变小。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-06-05">黎曼为零，才是真的平</h2>
+
+<p>黎曼张量全部分量为零，当且仅当空间平直。这句话两头都要证：若存在坐标使度规为 \(\eta_{\mu\nu}\)，那里 \(\Gamma=0\)、黎曼为零，而张量在一个坐标里为零就在所有坐标里为零；反过来，若黎曼处处为零，可以沿测地线平行移动一组正交标架，构造出全局的笛卡尔坐标。判据是坐标无关的，这一点 \(\Gamma\) 做不到。</p>
+
+<p>反过来不成立的是另一句话：里奇张量为零，不代表黎曼为零。里奇是黎曼的一个缩并（下一章细讲），它只取走一部分信息；剩下的“无迹部分”是外尔张量。真空中 \(R_{\mu\nu}=0\)，外尔张量仍可非零，引力波就是它在传播。把“里奇为零”当成“时空平直”，会漏掉整个引力波章节。</p>
+
+<p>顺手做一个一致性检查。用本卷的缩并约定 \(R_{\mu\nu}=R^{\rho}{}_{\mu\rho\nu}\)，单位球面上 \(R_{\theta\theta}=R^{\theta}{}_{\theta\theta\theta}+R^{\phi}{}_{\theta\phi\theta}=0+1=1\)。正值，与“球面是正曲率”相符，也与后文 \(R_{00}=+\nabla^{2}\Phi/c^{2}\) 的符号一致。若哪一步算出 \(-1\)，多半是把缩并的指标位置写反了。</p>
+
+<h2 id="s-L6-06-06">测地偏离：曲率的物理读数</h2>
+
+<p>曲率不只是一个几何名词，它有可测的后果。两条相邻的自由落体轨迹，初始平行，之后会靠近或分开。间隔矢量 \(\xi^{\mu}\) 的第二次协变导数由黎曼给出：</p>
+
+<div class="eq" id="eq-7-1-6-12">
+  \[ \frac{\mathrm D^{2}\xi^{\mu}}{\mathrm d\tau^{2}}=-R^{\mu}{}_{\nu\rho\sigma}u^{\nu}\xi^{\rho}u^{\sigma}. \]
+</div>
+
+<p>球面上看得最清楚：两条从赤道出发的经线，初始相隔一小段，越往北走越靠拢，最后在北极相遇。它们各自都是测地线，谁也没拐弯；靠拢是曲率造成的，不是力。平直空间里同样的初条件，两条线保持平行。</p>
+
+<figure class="lab" id="fig-deviation">
+  <div class="lab-head"><span class="fig-no">图 1-19</span><h3>两条测地线的间距：汇聚、平行、发散</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="两条相邻测地线的间距随弧长变化，球面上汇聚、平面上平行、双曲面上发散"><title>两条相邻测地线的间距随弧长变化，球面上汇聚、平面上平行、双曲面上发散</title><desc>两条相邻测地线的间距随弧长变化，球面上汇聚、平面上平行、双曲面上发散</desc></svg></div><div class="lab-controls">
+    <div class="ctrl"><label for="s-sarc">沿测地线走过的弧长 s/a <output id="o-sarc">0.6</output></label><input id="s-sarc" type="range" min="0" max="1.5" step="0.01" value="0.6" data-dp="2"></div>
+    <div class="ctrl" style="flex:1 1 250px"><label>曲面的符号</label>
+      <div class="seg"><button type="button" style="white-space:nowrap" id="b-sph" aria-pressed="true">球面 K&gt;0</button><button type="button" style="white-space:nowrap" id="b-flat" aria-pressed="false">平面 K=0</button><button type="button" style="white-space:nowrap" id="b-hyp" aria-pressed="false">马鞍 K&lt;0</button></div>
+    </div>
+    <div class="readout" id="deviation-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>初始间距归一为 \(1\)。球面上 \(\xi/\xi_{0}=\cos(s/a)\)，走到 \(s/a=\pi/2\) 时两条线相交；平面上恒为 \(1\)；马鞍面上 \(\xi/\xi_{0}=\cosh(s/a)\)，越走越开。三种曲面对应的不是三种力，而是三种“平行线会不会一直平行”。读数里的相对加速度 \(-\xi/a^{2}\) 就是测地偏离方程在二维的写法，负号表示指向对方。</p></figcaption>
+</figure>
+
+<p>牛顿那边也有对应的东西。两个自由下落的质点，间隔 \(\xi^{j}\)，相对加速度是 \(-\partial_{i}\partial_{j}\Phi\,\xi^{j}\)。潮汐为零当且仅当 \(\partial_{i}\partial_{j}\Phi=0\)；黎曼为零当且仅当时空平直。两者在弱场下逐项对应，这件事在 L6-11 会算清楚。现在只需要记住结论：潮汐就是黎曼，黎曼就是潮汐。</p>
+
+<h2 id="s-L6-06-07">数值算例</h2>
+
+<p><b>算例 6.1 · 把地球表面当球面：分量与曲率标尺。</b>取 \(a=6371\ \mathrm{km}\)，在赤道 \(\theta=90^{\circ}\) 处算 \(R_{\theta\phi\theta\phi}\)，并求曲率标尺 \(1/\sqrt{R}\)（\(R\) 为二维标量曲率）。</p>
+
+<p><b>分量：</b>\(R_{\theta\phi\theta\phi}=a^{2}\sin^{2}90^{\circ}=a^{2}=(6371\ \mathrm{km})^{2}=4.059\times10^{7}\ \mathrm{km^{2}}\)。换成米：\(4.059\times10^{7}\times10^{6}=4.059\times10^{13}\ \mathrm{m^{2}}\)。</p>
+
+<p><b>标量曲率：</b>二维球面 \(R=2/a^{2}=2/(6371\ \mathrm{km})^{2}=4.928\times10^{-8}\ \mathrm{km^{-2}}=4.928\times10^{-14}\ \mathrm{m^{-2}}\)。</p>
+
+<p><b>曲率标尺：</b>\(1/\sqrt{R}=1/\sqrt{4.928\times10^{-14}\ \mathrm{m^{-2}}}=4.51\times10^{6}\ \mathrm m\)，约 \(0.71\) 个地球半径。</p>
+
+<p><b>量纲：</b>\(R_{\theta\phi\theta\phi}\) 带长度平方，因为两个下指标是“角度指标”、另外两个也是；\(R\) 带长度负二次。<b>核对：</b>用 \(g^{\theta\theta}g^{\phi\phi}\) 缩并，两项各贡献 \(1/a^{2}\)，加起来 \(2/a^{2}\)，与 \(R=2/a^{2}\) 一致。<b>要点：</b>曲率标尺是“几何开始明显偏离平面的长度”，在地表约几千公里，所以小范围测量感觉不到弯。</p>
+
+<p><b>算例 6.2 · 一公里见方的回路：转过多小的角。</b>地球表面取边长 \(1\ \mathrm{km}\) 的小回路，近似为平面正方形，面积 \(A=1\ \mathrm{km^{2}}\)。用 \(\Delta\alpha=KA\) 估算平行移动一圈的转角。</p>
+
+<p><b>高斯曲率：</b>\(K=1/a^{2}=1/(6371\ \mathrm{km})^{2}=2.464\times10^{-8}\ \mathrm{km^{-2}}\)。</p>
+
+<p><b>转角：</b>\(\Delta\alpha=2.464\times10^{-8}\times1=2.464\times10^{-8}\ \mathrm{rad}\)。</p>
+
+<p><b>换成角秒：</b>\(2.464\times10^{-8}\times206265=5.08\times10^{-3}\ \mathrm{arcsec}\)，约 \(0.005''\)。</p>
+
+<p><b>量纲：</b>\(K\) 为 \(\mathrm{km^{-2}}\)、\(A\) 为 \(\mathrm{km^{2}}\)，乘积无量纲，弧度。<b>特例检查：</b>回路缩到零，转角趋于零；回路越大，平面近似越差，要用精确的 \(\Delta\alpha=\int K\,\mathrm dA\)。<b>要点：</b>地球曲率在日常生活里小到 \(10^{-8}\) 量级，这就是平面几何在地图尺度上好用的原因；太阳附近的时空曲率比这还小得多，却因为光速与长基线而被测出来。</p>
+
+<div class="wrong">
+  <span class="tag">看到 \(\Gamma\neq0\) 就判弯曲</span>
+  <p>在极坐标里算出非零联络，宣布空间弯了。极坐标的基矢量确实在转，但平面是平的；判据只能是黎曼张量整体为零，或者曲率标量。L6-05 算过的 \(\Gamma^{r}{}_{\theta\theta}=-r\) 就是这个陷阱。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把某一个分量当成曲率</span>
+  <p>看到 \(R_{\theta\phi\theta\phi}\) 在赤道最大、在两极为零，就说“两极是平的”。分量随坐标变，单个分量没有坐标无关的含义；球面处处 \(K=1/a^{2}\)，两极只是角度坐标失效。要比较不同地点，用标量 \(R\) 或 \(R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\)，球面上后者是 \(4/a^{4}\)，处处相同。</p>
+</div>
+
+<h2 id="s-L6-06-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(\nabla_{\nu}V^{\rho}=\partial_{\nu}V^{\rho}+\Gamma^{\rho}{}_{\nu\sigma}V^{\sigma}\) 出发，完整写出 \(\nabla_{\mu}\nabla_{\nu}V^{\rho}\) 的展开式，并指出哪两项在反对易时抵消、哪两项留下来。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>展开为 \(\partial_{\mu}\partial_{\nu}V^{\rho}+\partial_{\mu}\Gamma^{\rho}{}_{\nu\sigma}V^{\sigma}+\Gamma^{\rho}{}_{\nu\sigma}\partial_{\mu}V^{\sigma}+\Gamma^{\rho}{}_{\mu\lambda}\partial_{\nu}V^{\lambda}+\Gamma^{\rho}{}_{\mu\lambda}\Gamma^{\lambda}{}_{\nu\sigma}V^{\sigma}\)。</p>
+    <p>交换 \(\mu,\nu\) 后：纯二阶导项因偏导可交换而抵消；两个含一阶导的项交换后仍彼此，二者之和对称，抵消。留下 \(\partial_{\mu}\Gamma^{\rho}{}_{\nu\sigma}-\partial_{\nu}\Gamma^{\rho}{}_{\mu\sigma}\) 与 \(\Gamma^{\rho}{}_{\mu\lambda}\Gamma^{\lambda}{}_{\nu\sigma}-\Gamma^{\rho}{}_{\nu\lambda}\Gamma^{\lambda}{}_{\mu\sigma}\)，即 \(R^{\rho}{}_{\sigma\mu\nu}\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>在单位球面上计算 \(R^{\phi}{}_{\theta\phi\theta}\)，并由此写出 \(R_{\phi\theta\phi\theta}\)；验证它与 \(R_{\theta\phi\theta\phi}\) 的成对对称关系。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>四项：\(\partial_{\phi}\Gamma^{\phi}{}_{\theta\theta}=0\)；\(-\partial_{\theta}\Gamma^{\phi}{}_{\phi\theta}=-\partial_{\theta}\cot\theta=+\csc^{2}\theta\)；\(\Gamma^{\phi}{}_{\phi\lambda}\Gamma^{\lambda}{}_{\theta\theta}=0\)；\(-\Gamma^{\phi}{}_{\theta\lambda}\Gamma^{\lambda}{}_{\phi\theta}=-\cot^{2}\theta\)。相加 \(\csc^{2}\theta-\cot^{2}\theta=1\)。</p>
+    <p>\(R_{\phi\theta\phi\theta}=g_{\phi\phi}R^{\phi}{}_{\theta\phi\theta}=\sin^{2}\theta\)，而 \(R_{\theta\phi\theta\phi}=g_{\theta\theta}R^{\theta}{}_{\phi\theta\phi}=\sin^{2}\theta\)。两者相等，符合成对交换对称 \(R_{\rho\sigma\mu\nu}=R_{\mu\nu\rho\sigma}\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>在球面上验证成对交换对称 \(R_{\theta\phi\theta\phi}=R_{\phi\theta\phi\theta}\)，并说明为什么二维流形只有一个独立分量；顺便算出 \(R_{\theta\theta}\)，确认它是正的。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>成对交换：\(R_{\phi\theta\phi\theta}=g_{\phi\phi}R^{\phi}{}_{\theta\phi\theta}=\sin^{2}\theta\)，与 \(R_{\theta\phi\theta\phi}=\sin^{2}\theta\) 相等。</p>
+    <p>二维只有两个坐标，两对反对称指标只能取 \((\theta,\phi)\) 这一种组合；成对对称又让 \((\theta,\phi)\leftrightarrow(\phi,\theta)\) 不产生新分量，所以独立分量数为 \(1\)。</p>
+    <p>缩并：\(R_{\theta\theta}=R^{\rho}{}_{\theta\rho\theta}=R^{\theta}{}_{\theta\theta\theta}+R^{\phi}{}_{\theta\phi\theta}=0+1=1>0\)，单位球面的里奇为正，与正曲率一致。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L6-05.html"><span class="dir">上一课 · L6-05</span><span class="to">← 测地线：自由落体的“最直”路径</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 7 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var D2R = Math.PI/180;
+  var SUP = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  function sci(v, d){
+    if (!isFinite(v) || v === 0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(v)));
+    var m = v / Math.pow(10, e);
+    if (Math.abs(m) >= 9.995){ m /= 10; e += 1; }
+    var es = String(e).split('').map(function(ch){ return SUP[ch]; }).join('');
+    return num(m, d) + '×10' + es;
+  }
+
+  /* ---------- 图 1-19 测地偏离 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-deviation svg');
+    var X0 = 360, Y0 = 60, Y1 = 300, W = 150;
+    var mode = 'sph';
+    var gBase = el('g', {}, svg);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, stroke:'var(--rule-soft)', 'stroke-width':'1'}, gBase);
+    el('text', {x:40, y:Y0 - 20, 'font-size':'10.5', fill:'var(--muted)', text:'沿测地线前进的方向 ↓'}, gBase);
+    el('text', {x:X0 - 4, y:Y1 + 20, 'font-size':'10', fill:'var(--muted)', text:'s/a'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function ratio(q){
+      if (mode === 'sph') return Math.cos(q);
+      if (mode === 'hyp') return Math.cosh(q);
+      return 1;
+    }
+
+    function draw(){
+      var q = parseFloat(document.getElementById('s-sarc').value);
+      L.clear(gDyn);
+      var d1 = '', d2 = '', i, s, r, sep, x1, x2, y;
+      for (i = 0; i <= 120; i++){
+        s = q * i / 120;
+        r = ratio(s);
+        sep = 56 * r;
+        y = Y0 + (Y1 - Y0) * i / 120;
+        x1 = X0 - sep / 2;
+        x2 = X0 + sep / 2;
+        d1 += (i ? 'L' : 'M') + x1.toFixed(1) + ' ' + y.toFixed(1);
+        d2 += (i ? 'L' : 'M') + x2.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      el('path', {d:d1, fill:'none', stroke:'var(--accent)', 'stroke-width':'2'}, gDyn);
+      el('path', {d:d2, fill:'none', stroke:'var(--red)', 'stroke-width':'2'}, gDyn);
+      var rr = ratio(q);
+      var yend = Y0 + (Y1 - Y0);
+      var sepEnd = 56 * rr;
+      el('line', {x1:X0 - sepEnd / 2, y1:yend, x2:X0 + sepEnd / 2, y2:yend, stroke:'var(--warm)', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('text', {x:X0 + 46, y:yend - 6, 'font-size':'10', fill:'var(--warm)', text:num(rr, 3) + ' × ξ₀'}, gDyn);
+
+      var word = rr > 1.02 ? '发散' : (rr < 0.98 ? '汇聚' : '保持平行');
+      var acc = mode === 'flat' ? 0 : (mode === 'hyp' ? rr : -rr);
+      document.getElementById('deviation-read').innerHTML =
+        's/a = ' + num(q, 2) + '　ξ/ξ₀ = <b>' + num(rr, 3) + '</b>　' + word +
+        '　相对加速度 ≈ ' + num(acc, 3) + ' × (ξ₀/a²)';
+    }
+
+    function setMode(m, id){
+      mode = m;
+      ['b-sph', 'b-flat', 'b-hyp'].forEach(function(k){
+        document.getElementById(k).setAttribute('aria-pressed', k === id ? 'true' : 'false');
+      });
+      draw();
+    }
+    document.getElementById('b-sph').addEventListener('click', function(){ setMode('sph', 'b-sph'); });
+    document.getElementById('b-flat').addEventListener('click', function(){ setMode('flat', 'b-flat'); });
+    document.getElementById('b-hyp').addEventListener('click', function(){ setMode('hyp', 'b-hyp'); });
+    L.bind('s-sarc', draw);
+  L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

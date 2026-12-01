@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-20 曲线积分、路径无关与 Green 公式 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-01.html">01</a><a href="L1-02.html">02</a><a href="L1-03.html">03</a>
+    <a href="L1-04.html">04</a><a href="L1-05.html">05</a><a href="L1-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 3 章 · L1-20</span></div>
+  <h1>曲线积分、路径无关与 Green 公式</h1>
+  <p class="standfirst">两个人把同样重的货从山脚挑到山顶。一个走直坡，一个绕山腰。山脚到山顶的高度差一样，可绕山腰的人多走了路，肩上的力也一直在换方向。谁的功大？答案取决于力与每一步的方向夹不夹角——沿曲线累积，比起沿直线乘以长度，多了一个点积。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-15 变力做功、L1-17 梯度、L1-19 二重积分</span>
+    <span>这一节解决：两类曲线积分 · 四个等价条件 · Green 公式 · 有洞区域</span>
+  </div>
+</header>
+
+<p class="lede">点积是这一节唯一的运算。沿曲线累积 \(\mathbf F\cdot\mathrm d\mathbf r\)，与累积 \(\mathrm ds\) 不一样：前者带方向，掉头就变号；后者只认几何。分清这两种弧元，后面的公式都只是记账。记完账，Green 公式把边界上的一圈，换成区域内部每一点的旋转强度。</p>
+
+<h2 id="s-L1-20-01">两种弧元，一种带方向</h2>
+
+<p>曲线 \(C\) 由 \(\mathbf r(t)=(x(t),y(t))\)、\(a\le t\le b\) 给出。弧长元 \(\mathrm ds=|\mathbf r'(t)|\mathrm dt=\sqrt{x'^{2}+y'^{2}}\,\mathrm dt\)，于是</p>
+
+<div class="eq" id="eq-2-3-20-01">
+  \[ \int_C f\,\mathrm ds=\int_a^b f\bigl(x(t),y(t)\bigr)\sqrt{x'^{2}+y'^{2}}\,\mathrm dt. \]
+</div>
+
+<p>\(f\) 是线密度（kg/m）时，积分是总质量；\(f=1\) 时是弧长。这里的 \(\mathrm ds\) 是“参数速度 × 时间增量”，恒为正。铁丝弯成什么形状，质量就是多少，跟从哪头开始量无关。</p>
+
+<p>第一类与方向无关：把参数换成 \(b+a-t\) 反向走一遍，\(|\mathbf r'|\) 不变，积分限颠倒出一个负号，\(\mathrm dt\) 又出一个负号，两个相消。它只认曲线这条几何对象，不认怎么走。</p>
+
+<p>做功不一样。向量场 \(\mathbf F=(P,Q)\)，位移元 \(\mathrm d\mathbf r=(\mathrm dx,\mathrm dy)\)。功是点积的累积：</p>
+
+<div class="eq" id="eq-2-3-20-02">
+  \[ W=\int_C\mathbf F\cdot\mathrm d\mathbf r=\int_C P\,\mathrm dx+Q\,\mathrm dy=\int_a^b\left[P\,x'+Q\,y'\right]\mathrm dt. \]
+</div>
+
+<p>几何读法：每点把力分解成沿切线的分量 \(\mathbf F\cdot\mathbf T\)，乘弧长 \(\mathrm ds\) 再累加，所以 \(\int P\mathrm dx+Q\mathrm dy=\int(P\cos\alpha+Q\cos\beta)\mathrm ds\)。与运动垂直的力不做功——点积为零，推着货往侧面压的那份力，白费。</p>
+
+<p>差别就在这里：反向走时 \(\mathrm d\mathbf r\) 变号，第二类积分变号；第一类不变。把两者混用，是这一课最常见的错。判断办法很土但有效：看被积的是不是点积。</p>
+
+<div class="wrong">
+  <span class="tag">ds 与 dx 混用</span>
+  <p>第一类积分写成 \(\int_C(x+y)\,\mathrm dx\)。</p>
+  <p>第一类必须用 \(\mathrm ds=\sqrt{x'^{2}+y'^{2}}\mathrm dt\)。\(\mathrm ds\) 恒正，\(\mathrm dx\) 可正可负；两者单位也不同（都是 m，但一个沿弧长、一个沿坐标轴）。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">第二类积分不管方向</span>
+  <p>路径反向走，仍写 \(\int_C\mathbf F\cdot\mathrm d\mathbf r\) 得同一个数。</p>
+  <p>\(\mathrm d\mathbf r\) 随方向变号，整个积分变号。只有第一类 \(\int f\mathrm ds\) 与方向无关。</p>
+</div>
+
+<h2 id="s-L1-20-02">同一个场，两条路，两个答案</h2>
+
+<p>取 \(\mathbf F=(-y,x)\)，这是绕原点逆时针打转的场：在 \((1,0)\) 处指向 \((0,1)\)，在 \((0,1)\) 处指向 \((-1,0)\)。从 \((0,0)\) 到 \((1,1)\) 有两条最省事的路：直线 \(y=x\) 与抛物线 \(y=x^{2}\)。</p>
+
+<p>直线：参数化 \(x=t\)、\(y=t\)，\(\mathrm dx=\mathrm dy=\mathrm dt\)，被积式是 \(-t\,\mathrm dt+t\,\mathrm dt=0\)，功恒为 0。整条路上，场都与位移垂直。</p>
+
+<p>抛物线：\(x=t\)、\(y=t^{2}\)，\(\mathrm dy=2t\,\mathrm dt\)，被积式是 \(-t^{2}+t\cdot2t=t^{2}\)。累积 \(\int_0^1t^{2}\mathrm dt=\frac13\approx0.3333\)。走到参数 \(s\) 时累积 \(s^{3}/3\)：\(s=0.6\) 处是 \(0.072\)，终点 \(1/3\)。</p>
+
+<p>同一个场，同样两个端点，0 与 0.333——差别不是算错。它说明这个场不路径无关。绕一圈回到原处，场已经做了一笔净功；这一点在单位圆上会算成 \(2\pi\)，后面用 Green 公式复核。</p>
+
+<figure class="lab" id="fig-two-paths">
+  <div class="lab-head"><span class="fig-no">图 3-10</span><h3>同样的端点，不一样的功</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="向量场中从原点到 1 逗号 1 的直线与抛物线两条路径">
+    <title>两条路径上的做功</title>
+    <desc>灰色箭头是场负 y 逗号 x 在网格点上的方向，每点都绕原点逆时针转。青色直线从原点连到点 1 逗号 1，线上场与位移垂直，功为 0。朱红抛物线 y 等于 x 平方同样连接两点，终点累积功三分之一约 0.333。同一起点终点，两条路给出不同答案。</desc>
+    <line class="grid" x1="310" y1="32" x2="310" y2="258"/>
+    <line class="grid" x1="476.7" y1="32" x2="476.7" y2="258"/>
+    <line class="grid" x1="110" y1="157.6" x2="560" y2="157.6"/>
+    <line class="grid" x1="110" y1="73.9" x2="560" y2="73.9"/>
+    <line class="axis" x1="110" y1="241.3" x2="560" y2="241.3"/>
+    <line class="axis" x1="143.3" y1="32" x2="143.3" y2="258"/>
+    <text class="lbl" x="310" y="258" text-anchor="middle">0.5</text>
+    <text class="lbl" x="476.7" y="258" text-anchor="middle">1.0</text>
+    <text class="lbl" x="135" y="162" text-anchor="end">0.5</text>
+    <text class="lbl" x="135" y="78" text-anchor="end">1.0</text>
+    <text class="lbl" x="560" y="276" text-anchor="end">x</text>
+    <text class="lbl" x="152" y="40">y</text>
+    <line class="ghost" x1="143.3" y1="157.6" x2="109.3" y2="157.6"/>
+    <path d="M103.3 157.6L109.3 160.6L109.3 154.6Z" style="fill:var(--muted)"/>
+    <line class="ghost" x1="143.3" y1="73.9" x2="109.3" y2="73.9"/>
+    <path d="M103.3 73.9L109.3 76.9L109.3 70.9Z" style="fill:var(--muted)"/>
+    <line class="ghost" x1="310" y1="241.3" x2="310" y2="227.2"/>
+    <path d="M310 221.2L307 227.2L313 227.2Z" style="fill:var(--muted)"/>
+    <line class="ghost" x1="310" y1="157.6" x2="287.1" y2="146"/>
+    <path d="M281.7 143.4L285.7 148.7L288.4 143.4Z" style="fill:var(--muted)"/>
+    <line class="ghost" x1="310" y1="73.9" x2="280" y2="66.3"/>
+    <path d="M274.2 64.9L279.3 69.2L280.8 63.4Z" style="fill:var(--muted)"/>
+    <line class="ghost" x1="476.7" y1="241.3" x2="476.7" y2="227.2"/>
+    <path d="M476.7 221.2L473.7 227.2L479.7 227.2Z" style="fill:var(--muted)"/>
+    <line class="ghost" x1="476.7" y1="157.6" x2="463" y2="143.8"/>
+    <path d="M458.8 139.6L460.9 146L465.1 141.7Z" style="fill:var(--muted)"/>
+    <line class="ghost" x1="476.7" y1="73.9" x2="453.7" y2="62.3"/>
+    <path d="M448.4 59.6L452.4 65L455.1 59.7Z" style="fill:var(--muted)"/>
+    <line class="curve" x1="143.3" y1="241.3" x2="476.7" y2="73.9"/>
+    <path class="curve2" d="M143.3 241.3L148.9 241.2L154.4 241.1L160 240.8L165.6 240.5L171.1 240.1L176.7 239.6L182.2 239L187.8 238.3L193.3 237.5L198.9 236.6L204.4 235.6L210 234.6L215.6 233.4L221.1 232.1L226.7 230.8L232.2 229.4L237.8 227.8L243.3 226.2L248.9 224.5L254.4 222.7L260 220.8L265.6 218.8L271.1 216.7L276.7 214.5L282.2 212.2L287.8 209.8L293.3 207.4L298.9 204.8L304.4 202.1L310 199.4L315.6 196.6L321.1 193.6L326.7 190.6L332.2 187.5L337.8 184.3L343.3 181L348.9 177.6L354.4 174.1L360 170.5L365.6 166.9L371.1 163.1L376.7 159.2L382.2 155.3L387.8 151.2L393.3 147.1L398.9 142.9L404.4 138.5L410 134.1L415.6 129.6L421.1 125L426.7 120.3L432.2 115.5L437.8 110.6L443.3 105.7L448.9 100.6L454.4 95.4L460 90.2L465.6 84.8L471.1 79.4L476.7 73.9"/>
+    <circle class="dot" cx="143.3" cy="241.3" r="4"/>
+    <circle class="dot2" cx="476.7" cy="73.9" r="4"/>
+    <text class="lbl" x="300" y="140">y = x：W = 0</text>
+    <text class="lbl" x="330" y="200">y = x²：W = 1/3 ≈ 0.333</text>
+    <text class="lbl" x="486" y="68">（1, 1）</text>
+  </svg></div>
+  <figcaption class="lab-foot"><p>灰箭头是 \(\mathbf F=(-y,x)\) 在每个网格点上的方向，处处绕原点逆时针。两条路都从 \((0,0)\) 到 \((1,1)\)：直线 \(y=x\) 上 \(\mathbf F\) 始终与位移垂直，功恒为 0；抛物线 \(y=x^{2}\) 上逐渐有沿切线的分量，走到 \(s\) 时累积 \(s^{3}/3\)，\(s=0.6\) 处 \(0.072\)，终点 \(1/3\approx0.333\)。同一个场、同样两个端点，两条路给出 0 与 0.333——这个场不路径无关，与绕单位圆一圈得 \(2\pi\ne0\) 是同一件事。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-20-03">什么时候只认端点</h2>
+
+<p>设区域 \(D\) 单连通（没有洞），\(P,Q\) 在 \(D\) 内有连续偏导。则以下四条等价：</p>
+
+<div class="eq" id="eq-2-3-20-03">
+  \[ \text{(i)}\ \int_A^B P\mathrm dx+Q\mathrm dy\ \text{只依赖端点};\qquad \text{(ii)}\ \oint_C P\mathrm dx+Q\mathrm dy=0\ \text{对任意闭路}. \]
+  \[ \text{(iii)}\ P_y=Q_x\ \text{在}\ D\ \text{内处处成立};\qquad \text{(iv)}\ \exists\varphi:\ \mathrm d\varphi=P\mathrm dx+Q\mathrm dy. \]
+</div>
+
+<p class="sym-line">先认一个符号：<button type="button" class="sym-hit" data-sym="oint" data-vol="2">∮</button> 环路积分。点一下看卡片。</p>
+
+<p>(i) 与 (ii)：两条从 \(A\) 到 \(B\) 的路拼起来是一个闭路，闭路积分为零等价于两条路积分相等，反之亦然。</p>
+
+<p>(iii) 与 (iv)：若 \(\mathrm d\varphi=P\mathrm dx+Q\mathrm dy\)，则 \(\varphi_x=P\)、\(\varphi_y=Q\)，混合偏导相等（L1-17 的 Clairaut）给出 \(P_y=\varphi_{xy}=\varphi_{yx}=Q_x\)。反过来由 \(P_y=Q_x\) 造 \(\varphi\)：先对 \(x\) 积 \(P\)，得 \(\varphi=\int P\mathrm dx+g(y)\)，再令 \(\varphi_y=Q\) 解出 \(g'(y)\)。这里用到单连通，保证 \(g\) 只依赖 \(y\)、不会绕出矛盾。</p>
+
+<p>\(\varphi\) 叫势函数，它的等值线是等势线，\(\mathbf F=\nabla\varphi\) 垂直于等势线（L1-17）。路径无关换句话说就是“功等于势差”：重力场里高度差只认起点终点，与走法无关。挑夫走直坡还是绕山腰，重力做的功都是 \(mg\Delta h\)。</p>
+
+<p>单连通这条前提不能省。去掉原点的平面上，场 \((-y,x)/(x^{2}+y^{2})\) 满足 \(P_y=Q_x\) 处处成立，绕原点一圈的环流却是 \(2\pi\)。区域中间有个洞，闭路可以套着洞走，套不紧、缩不成一点，势函数就造不出来。</p>
+
+<h2 id="s-L1-20-04">Green 公式：边界环流换成内部旋转</h2>
+
+<p>设 \(L\) 是区域 \(D\) 的边界，取正向——沿 \(L\) 走时 \(D\) 在左手边，外边界就是逆时针。则</p>
+
+<div class="eq" id="eq-2-3-20-04">
+  \[ \oint_L P\,\mathrm dx+Q\,\mathrm dy=\iint_D\left(Q_x-P_y\right)\mathrm dA. \]
+</div>
+
+<p>不是背下来的。把 \(D\) 切成许多小矩形，对每个小矩形直接算边界积分。相邻两格的公共边方向相反、大小相等，成对抵消；只剩最外圈。而单个小矩形上的公式可以用基本定理逐项验证：</p>
+
+<div class="eq" id="eq-2-3-20-05">
+  \[ \oint_{\text{矩形}}P\,\mathrm dx=-\iint P_y\,\mathrm dA,\qquad \oint_{\text{矩形}}Q\,\mathrm dy=\iint Q_x\,\mathrm dA. \]
+</div>
+
+<p>两式相加，求和取极限，就是 Green 公式。它的结构与 L1-12 完全一样：边界上的量 = 内部变化率的累积。一维时边界是两个端点，二维时边界是一整圈。</p>
+
+<p>\(Q_x-P_y\) 叫二维旋度，度量场在一点附近“绕圈”的强度。Green 公式说的就是：边界上的总环流等于内部旋度的面积分。旋度是每一点的局部旋转，环流是把这些局部旋转按面积加起来。</p>
+
+<figure class="lab" id="fig-circulation">
+  <div class="lab-head"><span class="fig-no">图 3-11</span><h3>环流按面积长大</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="半径 1 与 2 的两个圆，圆周上画满逆时针切向箭头">
+    <title>圆盘边界上的环流与内部旋度</title>
+    <desc>场负 y 逗号 x 在每点都沿逆时针方向转，旋度恒为 2。半径 1 的圆上环流是 2 pi 约 6.2832，半径 2 的圆上环流是 8 pi 约 25.133。半径翻倍，环流变四倍，因为面积变四倍而旋度不变。</desc>
+    <line class="grid" x1="250" y1="44" x2="250" y2="284"/>
+    <line class="grid" x1="470" y1="44" x2="470" y2="284"/>
+    <line class="grid" x1="250" y1="54" x2="470" y2="54"/>
+    <line class="grid" x1="250" y1="274" x2="470" y2="274"/>
+    <line class="axis" x1="238" y1="164" x2="482" y2="164"/>
+    <line class="axis" x1="360" y1="44" x2="360" y2="284"/>
+    <circle cx="360" cy="164" r="110" style="fill:var(--accent-soft);opacity:.32"/>
+    <circle class="ghost" cx="360" cy="164" r="110"/>
+    <circle class="ghost" cx="360" cy="164" r="55"/>
+    <line class="curve" x1="470" y1="164" x2="470" y2="153"/>
+    <path d="M470 147L467 153L473 153Z" class="dot"/>
+    <line class="curve" x1="437.8" y1="86.2" x2="430" y2="78.4"/>
+    <path d="M425.8 74.2L427.9 80.6L432.1 76.3Z" class="dot"/>
+    <line class="curve" x1="360" y1="54" x2="349" y2="54"/>
+    <path d="M343 54L349 57L349 51Z" class="dot"/>
+    <line class="curve" x1="282.2" y1="86.2" x2="274.4" y2="94"/>
+    <path d="M270.2 98.2L276.6 96.1L272.3 91.9Z" class="dot"/>
+    <line class="curve" x1="250" y1="164" x2="250" y2="175"/>
+    <path d="M250 181L253 175L247 175Z" class="dot"/>
+    <line class="curve" x1="282.2" y1="241.8" x2="290" y2="249.6"/>
+    <path d="M294.2 253.8L292.1 247.4L287.9 251.7Z" class="dot"/>
+    <line class="curve" x1="360" y1="274" x2="371" y2="274"/>
+    <path d="M377 274L371 271L371 277Z" class="dot"/>
+    <line class="curve" x1="437.8" y1="241.8" x2="445.6" y2="234"/>
+    <path d="M449.8 229.8L443.4 231.9L447.7 236.1Z" class="dot"/>
+    <line class="curve" x1="415" y1="164" x2="415" y2="153"/>
+    <path d="M415 147L412 153L418 153Z" class="dot"/>
+    <line class="curve" x1="398.9" y1="125.1" x2="391.1" y2="117.3"/>
+    <path d="M386.9 113.1L389 119.5L393.2 115.2Z" class="dot"/>
+    <line class="curve" x1="360" y1="109" x2="349" y2="109"/>
+    <path d="M343 109L349 112L349 106Z" class="dot"/>
+    <line class="curve" x1="321.1" y1="125.1" x2="313.3" y2="132.9"/>
+    <path d="M309.1 137.1L315.5 135L311.2 130.8Z" class="dot"/>
+    <line class="curve" x1="305" y1="164" x2="305" y2="175"/>
+    <path d="M305 181L308 175L302 175Z" class="dot"/>
+    <line class="curve" x1="321.1" y1="202.9" x2="328.9" y2="210.7"/>
+    <path d="M333.1 214.9L331 208.5L326.8 212.8Z" class="dot"/>
+    <line class="curve" x1="360" y1="219" x2="371" y2="219"/>
+    <path d="M377 219L371 216L371 222Z" class="dot"/>
+    <line class="curve" x1="398.9" y1="202.9" x2="406.7" y2="195.1"/>
+    <path d="M410.9 190.9L404.5 193L408.8 197.2Z" class="dot"/>
+    <text class="lbl" x="418" y="146">R = 1</text>
+    <text class="lbl" x="482" y="58">R = 2</text>
+    <text class="lbl" x="250" y="304">R = 1：环流 6.2832，面积 3.1416</text>
+    <text class="lbl" x="430" y="304">R = 2：环流 25.133，面积 12.566</text>
+  </svg></div>
+  <figcaption class="lab-foot"><p>场 \(\mathbf F=(-y,x)\) 在每点都沿逆时针方向转，旋度 \(Q_x-P_y=2\) 是常数。沿半径 \(R\) 的圆逆时针走一圈，切向箭头与场同向、大小恒为 \(R\)，所以环流 \(=R\cdot2\pi R=2\pi R^{2}\)：\(R=1\) 得 \(6.2832\)，\(R=2\) 得 \(25.133\)。Green 公式给 \(\iint_D2\,\mathrm dA=2\pi R^{2}\)，两条算法一致。\(R\) 加倍，环流变四倍——面积变四倍，旋度没变。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-20-05">面积公式与有洞区域</h2>
+
+<p>取 \(P=-y/2\)、\(Q=x/2\)，则 \(Q_x-P_y=\frac12+\frac12=1\)，Green 公式左边立刻给面积：</p>
+
+<div class="eq" id="eq-2-3-20-06">
+  \[ A=\iint_D\mathrm dA=\frac12\oint_L\left(x\,\mathrm dy-y\,\mathrm dx\right). \]
+</div>
+
+<p>核对：单位圆 \(x=\cos t\)、\(y=\sin t\)，\(x\,\mathrm dy-y\,\mathrm dx=\cos^{2}t+\sin^{2}t=1\)，\(\frac12\int_0^{2\pi}\mathrm dt=\pi\)。若曲线自交，这个公式给的是“代数面积”——自交部分按重数加减——不是几何面积；用之前先把区域拆成简单闭曲线。</p>
+
+<p>若 \(D\) 中间有洞，边界由外圈 \(L_1\)（逆时针）与内圈 \(L_2\)（顺时针）组成，Green 公式仍成立，但要写成 \(\oint_{L_1}+\oint_{L_2}\)，内圈必须顺时针，才能保持“区域在左手边”。漏掉内圈、或把方向取反，结果就差掉一个洞的环流。</p>
+
+<figure class="lab" id="fig-annulus">
+  <div class="lab-head"><span class="fig-no">图 3-12</span><h3>洞的边界要倒着走</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="环形区域的外圈逆时针箭头与内圈顺时针箭头">
+    <title>环形区域的内外边界与环流</title>
+    <desc>外半径 2 的圆取逆时针，箭头为青色；内半径 1 的圆取顺时针，箭头为朱红虚线。外圈贡献 25.133，内圈贡献负 6.283，合计 18.850，等于旋度 2 乘环形面积。内圈若也取逆时针，两项会同号相加得 31.416。</desc>
+    <line class="grid" x1="250" y1="44" x2="250" y2="284"/>
+    <line class="grid" x1="470" y1="44" x2="470" y2="284"/>
+    <line class="grid" x1="250" y1="54" x2="470" y2="54"/>
+    <line class="grid" x1="250" y1="274" x2="470" y2="274"/>
+    <line class="axis" x1="238" y1="164" x2="482" y2="164"/>
+    <line class="axis" x1="360" y1="44" x2="360" y2="284"/>
+    <circle cx="360" cy="164" r="110" style="fill:var(--accent-soft);opacity:.30"/>
+    <circle class="ghost" cx="360" cy="164" r="110"/>
+    <circle cx="360" cy="164" r="55" style="fill:var(--page);stroke:var(--red);stroke-width:1.6;stroke-dasharray:6 4"/>
+    <line class="curve" x1="470" y1="164" x2="470" y2="153"/>
+    <path d="M470 147L467 153L473 153Z" class="dot"/>
+    <line class="curve" x1="437.8" y1="86.2" x2="430" y2="78.4"/>
+    <path d="M425.8 74.2L427.9 80.6L432.1 76.3Z" class="dot"/>
+    <line class="curve" x1="360" y1="54" x2="349" y2="54"/>
+    <path d="M343 54L349 57L349 51Z" class="dot"/>
+    <line class="curve" x1="282.2" y1="86.2" x2="274.4" y2="94"/>
+    <path d="M270.2 98.2L276.6 96.1L272.3 91.9Z" class="dot"/>
+    <line class="curve" x1="250" y1="164" x2="250" y2="175"/>
+    <path d="M250 181L253 175L247 175Z" class="dot"/>
+    <line class="curve" x1="282.2" y1="241.8" x2="290" y2="249.6"/>
+    <path d="M294.2 253.8L292.1 247.4L287.9 251.7Z" class="dot"/>
+    <line class="curve" x1="360" y1="274" x2="371" y2="274"/>
+    <path d="M377 274L371 271L371 277Z" class="dot"/>
+    <line class="curve" x1="437.8" y1="241.8" x2="445.6" y2="234"/>
+    <path d="M449.8 229.8L443.4 231.9L447.7 236.1Z" class="dot"/>
+    <line class="curve2" x1="415" y1="164" x2="415" y2="175"/>
+    <path d="M415 181L418 175L412 175Z" class="dot2"/>
+    <line class="curve2" x1="398.9" y1="125.1" x2="406.7" y2="132.9"/>
+    <path d="M410.9 137.1L408.8 130.8L404.5 135Z" class="dot2"/>
+    <line class="curve2" x1="360" y1="109" x2="371" y2="109"/>
+    <path d="M377 109L371 106L371 112Z" class="dot2"/>
+    <line class="curve2" x1="321.1" y1="125.1" x2="328.9" y2="117.3"/>
+    <path d="M333.1 113.1L326.8 115.2L331 119.5Z" class="dot2"/>
+    <line class="curve2" x1="305" y1="164" x2="305" y2="153"/>
+    <path d="M305 147L302 153L308 153Z" class="dot2"/>
+    <line class="curve2" x1="321.1" y1="202.9" x2="313.3" y2="195.1"/>
+    <path d="M309.1 190.9L311.2 197.2L315.5 193Z" class="dot2"/>
+    <line class="curve2" x1="360" y1="219" x2="349" y2="219"/>
+    <path d="M343 219L349 222L349 216Z" class="dot2"/>
+    <line class="curve2" x1="398.9" y1="202.9" x2="391.1" y2="210.7"/>
+    <path d="M386.9 214.9L393.2 212.8L389 208.5Z" class="dot2"/>
+    <text class="lbl" x="476" y="90">外圈 25.133</text>
+    <text class="lbl" x="372" y="150">内圈 −6.283</text>
+    <text class="lbl" x="250" y="304">合计 18.850 = 2 × 环形面积</text>
+  </svg></div>
+  <figcaption class="lab-foot"><p>外半径固定 2，内半径 \(r=1\)。外圈逆时针，贡献 \(2\pi\cdot4=25.133\)；内圈按正向规则取顺时针，贡献 \(-2\pi r^{2}\)，\(r=1\) 时 \(-6.283\)。两项相加 \(2\pi(4-r^{2})=18.850\)，正等于 \(\iint_{\text{环}}2\,\mathrm dA\)。内圈若也取逆时针，两项会同号相加得 \(31.416\)，比正确值多出一个洞的环流——漏内边界或方向取反的代价就在这里。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-20-06">算例 2.20：环流与 Green 复核</h2>
+
+<p>场 \(\mathbf F=(-y,x)\)，单位 N，坐标以 m 计。沿单位圆逆时针一圈，求 \(\oint\mathbf F\cdot\mathrm d\mathbf r\)。</p>
+
+<p>参数化 \(x=\cos t\)、\(y=\sin t\)，\(\mathrm dx=-\sin t\,\mathrm dt\)、\(\mathrm dy=\cos t\,\mathrm dt\)：</p>
+
+<div class="eq" id="eq-2-3-20-07">
+  \[ \oint(-y\,\mathrm dx+x\,\mathrm dy)=\int_0^{2\pi}\left(\sin^{2}t+\cos^{2}t\right)\mathrm dt=2\pi=6.2832\ \mathrm J. \]
+</div>
+
+<p>Green 复核：\(P=-y\)、\(Q=x\)，\(Q_x-P_y=1-(-1)=2\)，\(\iint_D2\,\mathrm dA=2\cdot\pi=2\pi\)，一致。</p>
+
+<p>合理性检查：圆周长 \(2\pi\approx6.283\ \mathrm m\)，每点场与切线同向、大小 1 N，功 \(=1\times6.283=6.283\ \mathrm J\)。若换成“上半圆再沿直径返回”的闭路，Green 公式只看区域，结果仍是 \(2\pi\)；直接参数化也能算出一半圆环流 \(\pi\) 加直径上的 0，再加返回段的 \(\pi\)。</p>
+
+<p>量纲：\(P,Q\) 单位 N，\(\mathrm dx,\mathrm dy\) 单位 m，乘积 J；\(Q_x-P_y\) 单位 N/m，\(\mathrm dA\) 单位 \(\mathrm{m^{2}}\)，乘积同样是 J。条件：曲线是简单闭曲线、取正向；顺时针走一圈，结果为 \(-2\pi\)。</p>
+
+<p>反过来用判据：这个场 \(Q_x-P_y=2\ne0\)，所以不路径无关。练习第 2 题的 0 与 \(1/3\) 就是这个结论的数值体现。</p>
+
+<p>边界有三处要踩稳。第一，Green 公式要求 \(P,Q\) 在 \(D\) 内有连续偏导，且 \(L\) 分段光滑、简单闭合；区域有洞时内边界得单独算，方向反过来。第二，\(Q_x=P_y\) 只是不路径无关的必要条件，单连通不能丢，丢了就会出现绕洞一圈 \(2\pi\) 的反例。第三，旋度为零只说“局部不转”，不代表“整体没有环流”——洞把局部结论挡住了。下一节把舞台从一条线换成一张曲面，边界环流会升级成穿过曲面的通量，散度接手旋度的位置。</p>
+
+<div class="wrong">
+  <span class="tag">Green 公式符号反了</span>
+  <p>写成 \(\iint(P_y-Q_x)\mathrm dA\)。</p>
+  <p>是 \(Q_x-P_y\)。用单位圆、场 \((-y,x)\) 核对：正确为 \(2\pi\)，反号得 \(-2\pi\)。符号错了通常还伴随方向取反，两个错误会抵消，所以要用数值核对，不能只看正负号是否“顺眼”。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">有洞区域漏内边界</span>
+  <p>环形区域只算外圈 \(\oint_{L_1}\)。</p>
+  <p>内圈要取顺时针、单独加一项。图 3-12 里漏掉内圈会把 18.850 算成 25.133，多出洞的环流；若内圈也逆时针，则得 31.416，多出一倍。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">只看 Q_x=P_y，忘了单连通</span>
+  <p>在去掉原点的平面上，由 \(Q_x=P_y\) 断定路径无关。</p>
+  <p>练习第 3 题的场在去原点平面上 \(Q_x=P_y\) 处处成立，但绕单位圆积分 \(2\pi\ne0\)。区域有洞，Green 公式不能对整个区域直接用；判据必须加“单连通”这一条。</p>
+</div>
+
+<h2 id="s-L1-20-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(\int_C(x+y)\,\mathrm ds\)，\(C\) 是 \(y=x\) 从 \((0,0)\) 到 \((1,1)\) 的线段。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>参数化 \(x=t\)、\(y=t\)，\(0\le t\le1\)，\(\mathrm ds=\sqrt{1+1}\,\mathrm dt=\sqrt2\,\mathrm dt\)。</p>
+    <p>\(\int_C(x+y)\mathrm ds=\int_0^1(2t)\sqrt2\,\mathrm dt=\sqrt2\approx1.414\)。</p>
+    <p>核对：线段长 \(\sqrt2\)，\(x+y\) 从 0 增到 2、平均 1，故积分 \(1\cdot\sqrt2\)。反向走结果不变——第一类与方向无关。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>对 \(\mathbf F=(-y,x)\)，沿直线 \(y=x\) 与抛物线 \(y=x^{2}\) 从 \((0,0)\) 到 \((1,1)\) 求功，并解释差别。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>直线：\(x=t,y=t\)，\(\int_0^1(-t+t)\mathrm dt=0\)。</p>
+    <p>抛物线：\(x=t,y=t^{2}\)，\(\mathrm dy=2t\,\mathrm dt\)，\(\int_0^1(-t^{2}+2t^{2})\mathrm dt=\int_0^1t^{2}\mathrm dt=\frac13\approx0.3333\)。</p>
+    <p>两条路结果不同，故不路径无关。两条路拼成闭路，环流应为 \(0-\frac13=-\frac13\ne0\)；判据 \(Q_x=1\ne P_y=-1\) 也直接否掉了条件 (iii)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>设 \(P=-\dfrac{y}{x^{2}+y^{2}}\)、\(Q=\dfrac{x}{x^{2}+y^{2}}\)，区域是去掉原点的平面。验证 \(Q_x=P_y\) 处处成立，再算沿单位圆逆时针一圈的积分。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(P_y=\dfrac{-(x^{2}+y^{2})+2y^{2}}{(x^{2}+y^{2})^{2}}=\dfrac{y^{2}-x^{2}}{(x^{2}+y^{2})^{2}}\)；\(Q_x=\dfrac{(x^{2}+y^{2})-2x^{2}}{(x^{2}+y^{2})^{2}}=\dfrac{y^{2}-x^{2}}{(x^{2}+y^{2})^{2}}\)，相等。</p>
+    <p>单位圆上 \(P=-\sin t\)、\(Q=\cos t\)，分母为 1，\(\oint=\int_0^{2\pi}(\sin^{2}t+\cos^{2}t)\mathrm dt=2\pi\ne0\)。</p>
+    <p>结论：\(Q_x=P_y\) 只是必要条件；区域有洞（原点被挖掉），单连通不成立，Green 公式不能对整个区域直接用。绕洞的 \(2\pi\) 正是“洞里的奇点”贡献的环流。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-19.html"><span class="dir">上一课 · L1-19</span><span class="to">← 多重积分</span></a><a class="next" href="L1-21.html"><span class="dir">下一课 · L1-21</span><span class="to">曲面积分、通量与散度 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

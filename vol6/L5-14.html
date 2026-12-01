@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-14 毕奥–萨伐尔定律与磁场计算 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 3 章 · L5-14</span></div>
+  <h1>毕奥–萨伐尔定律与磁场计算</h1>
+  <p class="standfirst">1820 年 4 月，哥本哈根的一堂公开课上，奥斯特把一根细铂丝横在小磁针上方，接通伏打电堆。磁针偏了一下，又摆回来；把导线转成与针垂直，偏转就消失了。电与磁从此连在一起。可这一下只说明了“电流附近有磁场”，没说多强、朝哪边。要把奥斯特的实验变成可以算的物理，得给每小段导线派一份可相加的贡献。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-13 恒定电流、L5-11 矢势、L5-08 麦克斯韦方程组</span>
+    <span>这一节解决：电流元 · 逐段叠加 · 直导线 · 圆环轴场</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节用高斯制，保留显式 \(c\)。</b>毕奥–萨伐尔定律写作 \(\mathrm d\mathbf B=(I/c)\,\mathrm d\mathbf l\times\hat{\mathbf r}/r^{2}\)，分母里那个 \(c\) 不是装饰。磁场单位是 G（\(1\ \mathrm G=10^{-4}\ \mathrm T\)），电流用 statA（\(1\ \mathrm A=2.998\times10^{9}\ \mathrm{statA}\)），长度用 cm，\(c=2.998\times10^{10}\ \mathrm{cm/s}\)。算例里每个数都带单位；换回 SI 时先换电流，再换场。</p>
+</div>
+
+<p class="lede">奥斯特的实验只交代了两件事：电流旁边有磁场，磁感线绕着导线转。至于“转得多快”，他才刚提出问题。回答的办法和库仑定律一样：把源切碎，让每一小份各交一份贡献，再按矢量加起来。差别出在切法上。电荷可以切成没有方向的点，电流却必须切成一截有方向的线段；叉乘因此出现，\(c\) 也因此出现。</p>
+
+<h2 id="s-L5-14-01">把导线切成小段</h2>
+
+<p>一根通电流 \(I\) 的细导线，取长为 \(\mathrm dl\) 的一小截，方向沿电流（也就是正电荷运动的方向）。把电流与这一截的长度捆成一个量 \(I\,\mathrm d\mathbf l\)，叫电流元。它在场点 \(\mathbf r\) 处交出的那一小份磁场是</p>
+
+<div class="eq" id="eq-6-3-14-01">
+  \[ \mathrm d\mathbf B=\frac{I}{c}\,\frac{\mathrm d\mathbf l\times\hat{\mathbf r}}{r^{2}},\qquad
+     \mathbf B=\frac{I}{c}\oint\frac{\mathrm d\mathbf l\times\hat{\mathbf r}}{r^{2}}. \]
+</div>
+
+<p>叉乘管方向：四指从 \(\mathrm d\mathbf l\) 转向 \(\hat{\mathbf r}\)，拇指指向 \(\mathrm d\mathbf B\)。大小是 \(I\,\mathrm dl\sin\theta/(c r^{2})\)，\(\theta\) 是电流元与 \(\hat{\mathbf r}\) 的夹角。分母是 \(r^{2}\)，与库仑定律同构——每个小段自己按平方反比衰减，整条导线后来会变出别样的幂次，那是叠加的结果，不是定律改了。</p>
+
+<p>电流元是一个必须小心对待的对象。它不能单独拿出来做实验：稳恒电流必须闭合，孤立的一小段会让电荷在两端越积越多，电流立刻停住。公式里的 \(\mathrm d\mathbf B\) 只是积分单元，写下来是为了求和，不是宣布世界上真有“一小截孤立的电流”。凡是从“一个电流元的场”出发去推物理的论证，都要在最后补一句：把整条闭合回路接上，结果才作数。</p>
+
+<p>单位核对一遍。\(I\) 是 statA \(=\) esu/s，\(\mathrm dl\)、\(r\) 是 cm，\(c\) 是 cm/s，于是 \(I/(cr^{2})\) 的量纲为 \(\mathrm{(esu/s)/[(cm/s)\cdot cm^{2}]=esu/cm^{2}}\)，而 \(\mathrm{esu/cm^{2}}\) 正是 statV/cm，也就是 G。若照第五卷的习惯写成 \(\mathrm d\mathbf B=I\,\mathrm d\mathbf l\times\hat{\mathbf r}/r^{2}\)，量纲立刻不对；SI 里顶在分母的是 \(4\pi/\mu_0\) 那一类因子，不是 \(c\)。两套记账不能混着用。</p>
+
+<p>这条公式不是新假设。由 \(\mathbf B=\nabla\times\mathbf A\) 与 \(\mathbf A=(I/c)\oint\mathrm d\mathbf l/|\mathbf r-\mathbf r'|\) 直接算，就得到它。也就是说，它是麦克斯韦方程组在稳恒、真空条件下的解，地位与库仑定律之于高斯定律相同：用起来最方便，来路却在更深的方程里。</p>
+
+<div class="def">
+  <span class="tag">定义 · 磁感应强度 B</span>
+  <p><b>严谨定义：</b>由运动电荷所受的力定出，\(\mathbf F=q\mathbf v\times\mathbf B/c\)（高斯制）；也等于 \(\nabla\times\mathbf A\)。单位 G，\(1\ \mathrm G=1\ \mathrm{statV/cm}=10^{-4}\ \mathrm T\)。</p>
+  <p><b>常见误解：</b>把 \(\mathbf B\) 与 \(\mathbf H\) 混为一谈。真空中两者数值相同，介质中不同；本卷只讨论真空，一律用 \(\mathbf B\)。</p>
+</div>
+
+<figure class="lab" id="fig-dB">
+  <div class="lab-head"><span class="fig-no">图 3-04</span><h3>电流元的贡献：\(\sin\theta/r^{2}\) 两个因子各管一段</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="电流元在场点产生的磁场随距离与夹角变化"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-th">电流元与 r 的夹角 θ <output id="o-th">90</output> °</label><input id="s-th" type="range" min="10" max="170" step="5" value="90" data-dp="0"></div>
+    <div class="ctrl"><label for="s-rr">场点到电流元的距离 r <output id="o-rr">5.0</output> cm</label><input id="s-rr" type="range" min="1" max="10" step="0.5" value="5" data-dp="1"></div>
+    <div class="readout" id="dB-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青色粗线段是电流元 \(I\,\mathrm d\mathbf l\)，电流向右；金色虚线是 \(\hat{\mathbf r}\)，从电流元指向场点。朱红圆圈加圆心点表示 \(\mathrm d\mathbf B\) 垂直纸面向外，圆圈半径随那一份场的大小缩放（留了一点最小尺寸，免得看不见）。拖 θ：夹角趋近 \(0\) 或 \(180\) 时圆圈缩成一点——\(\sin\theta\to0\)，电流元“正对着”场点时不交贡献。拖 r：距离加倍，圆圈缩到四分之一。读数给出 \(I=1.0\ \mathrm A\)、\(\mathrm dl=1.0\ \mathrm cm\) 时的 \(\mathrm dB\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-14-02">无限长导线：把 \(r^{2}\) 积成 \(r\)</h2>
+
+<p>导线沿 \(z\) 轴放，场点到导线的垂直距离为 \(r\)。对称性先把方向定死：绕导线转一圈，装置不变；把导线上下翻个面，装置也不变。合起来的场只能沿绕导线的圆周方向，大小只依赖 \(r\)。于是可以只算一个场点，把每个电流元的贡献投影到圆周切向上再积分。每个电流元的 \(\mathrm d\mathbf l\times\hat{\mathbf r}\) 都恰好躺在那个切向里，投影因子是 \(r/\sqrt{r^{2}+z^{2}}\)，于是</p>
+
+<div class="eq" id="eq-6-3-14-02">
+  \[ B=\frac{I}{c}\int_{-\infty}^{\infty}\frac{r\,\mathrm dz}{(r^{2}+z^{2})^{3/2}}
+     =\frac{I}{c}\cdot\frac{2}{r}=\frac{2I}{cr}. \]
+</div>
+
+<p>积分本身值得看一眼。代换 \(z=r\tan\theta\) 把分母变成 \(r^{3}\sec^{3}\theta\)，\(\mathrm dz\) 变成 \(r\sec^{2}\theta\,\mathrm d\theta\)，整个被积式塌成 \(\cos\theta\,\mathrm d\theta/r\)，从 \(-\pi/2\) 积到 \(\pi/2\) 得 \(2/r\)。这一手在练习里要自己走一遍。结果里 \(r\) 只剩一次幂，不是平方。</p>
+
+<p>磁感线是以导线为轴的同心圆，方向由右手定则定：拇指沿电流，四指绕行的方向就是 \(\mathbf B\)。这个图像可以直接验证：把小磁针放到导线周围不同位置，针的指向总是沿圆切线。</p>
+
+<div class="wrong">
+  <span class="tag">“直导线的场按 \(1/r^{2}\) 衰减”</span>
+  <p>拿到 \(2I/(cr)\) 之后仍说“每段是 \(1/r^{2}\)，所以整体也该是 \(1/r^{2}\)”，或者反过来抱怨“为什么导线比点电荷衰减得慢”。</p>
+  <p>每段确实按 \(1/r^{2}\) 掉，但导线沿一个方向无限延伸：场点离得越远，能有效贡献的段越长，在 \(z\) 方向多出来的长度恰好补掉一个 \(r\)。把导线剪成有限长 \(2L\)，中间那段结论就变成 \(B\propto I/(cr)\cdot L/\sqrt{r^{2}+L^{2}}\)，只有在 \(L\gg r\) 时才干净地落到 \(1/r\)。源的长度与距离谁大，决定看到哪个幂次。</p>
+</div>
+
+<p>量级要给具体数。\(1\ \mathrm A\) 的电流在 \(1\ \mathrm{cm}\) 外给 \(0.20\ \mathrm G\)，在 \(1\ \mathrm m\) 外给 \(2\times10^{-3}\ \mathrm G\)；\(10\ \mathrm A\) 在 \(5\ \mathrm{cm}\) 外给 \(0.40\ \mathrm G\)。地磁场约 \(0.5\ \mathrm G\)。三项一比，奥斯特的实验为什么能成，就不必再解释了：普通实验电流在几十厘米内造的场，本来就和地磁场同一量级。要让场到 \(1\ \mathrm T=10^{4}\ \mathrm G\)，单根导线做不到，得靠多匝线圈。</p>
+
+<h2 id="s-L5-14-03">圆环轴线上：只有轴向分量留下</h2>
+
+<p>半径 \(a\) 的圆环通电流 \(I\)，求轴线上距圆心 \(z\) 处的场。每个电流元到场点的距离都是 \(\sqrt{a^{2}+z^{2}}\)，而且 \(\mathrm d\mathbf l\) 与 \(\hat{\mathbf r}\) 垂直，\(\sin\theta=1\)。每个元交出的 \(\mathrm d\mathbf B\) 大小相同，方向却绕轴散开：垂直于轴的分量成对抵消，只剩轴向分量，投影因子为 \(a/\sqrt{a^{2}+z^{2}}\)。于是</p>
+
+<div class="eq" id="eq-6-3-14-03">
+  \[ \mathrm dB_z=\frac{I}{c}\frac{\mathrm dl}{a^{2}+z^{2}}\cdot\frac{a}{\sqrt{a^{2}+z^{2}}},\qquad
+     B(z)=\frac{2\pi I a^{2}}{c\,(a^{2}+z^{2})^{3/2}}. \]
+</div>
+
+<p>两个特例值得记住。圆心处 \(z=0\)，\(B_0=2\pi I/(ca)\)；远场 \(z\gg a\)，分母约成 \(z^{3}\)，\(B\approx2\pi Ia^{2}/(cz^{3})\)，按立方衰减。立方不是笔误：圆环没有“磁荷”可分离（\(\nabla\cdot\mathbf B=0\)），单极项不存在，第一个非零项就是偶极项，偶极场按 \(1/z^{3}\) 掉。这与电偶极的场同幂次，与点电荷的 \(1/z^{2}\) 不同。</p>
+
+<p>\(z=a\) 处掉到多少？\((a^{2}+a^{2})^{3/2}=2\sqrt2\,a^{3}\)，故 \(B(a)=B_0/(2\sqrt2)=0.354\,B_0\)。这个数字在算例 14.2 里要用。</p>
+
+<div class="wrong">
+  <span class="tag">“磁偶极场和电偶极一样按 \(1/z^{2}\)”</span>
+  <p>把远场写成 \(2\pi Ia^{2}/(cz^{2})\)，理由是“偶极嘛，分母平方”。错在把 \((a^{2}+z^{2})^{3/2}\) 近似成 \(z^{2}\)，正确近似是 \(z^{3}\)。写成 \(B\approx2m/z^{3}\)（轴上），其中 \(m=\pi Ia^{2}/c\) 是磁偶极矩，量纲与电偶极矩不同。</p>
+  <p>幂次混乱常来自把“势”和“场”混着数：电偶极的电势按 \(1/z^{2}\)，它的场再求一次梯度就是 \(1/z^{3}\)。磁场这边没有标量势可用，直接对场数幂次，别把电势的 \(1/z^{2}\) 搬过来。</p>
+</div>
+
+<figure class="lab" id="fig-ring">
+  <div class="lab-head"><span class="fig-no">图 3-05</span><h3>圆环轴线上：圆心跳得最高，远处按 \(1/z^{3}\) 塌下去</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="圆环轴线上的磁场随轴向距离变化"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-a">圆环半径 a <output id="o-a">10</output> cm</label><input id="s-a" type="range" min="2" max="20" step="0.5" value="10" data-dp="1"></div>
+    <div class="ctrl"><label for="s-z">轴向距离 z <output id="o-z">10</output> cm</label><input id="s-z" type="range" min="0" max="60" step="1" value="10" data-dp="0"></div>
+    <div class="readout" id="ring-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>横轴是轴线上的位置 \(z\)，纵轴是 \(I=1.0\ \mathrm A\) 时的场强，单位 G；纵轴量程随半径自动定标。金色点跟着 \(z\) 走。拖 \(z\)：点沿曲线下滑，读数给出 \(B(z)\) 与它占圆心值 \(B_0\) 的比例。拖 \(a\)：圆心场变小（\(B_0=2\pi I/(ca)\)），纵轴跟着缩，但曲线形状不变。把 \(z\) 拖到 \(60\ \mathrm{cm}\)、\(a\) 调到 \(2\ \mathrm{cm}\)，读数里的 \(B/B_0\) 只剩千分之几，那是 \(1/z^{3}\) 的样子。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-14-04">三把尺子与一条阶梯</h2>
+
+<p>真做估算时不必每次积分，记住三条就够。</p>
+
+<p>（i）直导线：\(B\sim2I/(cr)\)。\(1\ \mathrm A\) 在 \(1\ \mathrm m\) 处约 \(2\times10^{-3}\ \mathrm G\)，在 \(1\ \mathrm cm\) 处约 \(0.2\ \mathrm G\)；\(10\ \mathrm A\) 在 \(5\ \mathrm{cm}\) 处约 \(0.4\ \mathrm G\)。</p>
+
+<p>（ii）单匝圆环中心：\(B_0=2\pi I/(ca)\)。\(1\ \mathrm A\)、半径 \(10\ \mathrm{cm}\) 约 \(6.3\times10^{-2}\ \mathrm G\)；半径缩到 \(1\ \mathrm{cm}\)，升到 \(0.63\ \mathrm G\)。同电流下圆环中心比同距离的直导线弱，因为整圈电流元的方向发散，只有轴向分量留下。</p>
+
+<p>（iii）\(N\) 匝线圈：每匝的贡献相同，中心场乘 \(N\)。\(N=1000\)、\(I=1\ \mathrm A\)、\(a=10\ \mathrm{cm}\)，中心约 \(63\ \mathrm G\)——已经能吸起小铁钉。</p>
+
+<p>把螺线管看成一摞圆环，是这一步的自然延伸。单个圆环的轴向场中间尖、两头塌；把 \(N\) 个圆环沿轴排开，尖峰互相填平，中间长出一段平台，平台高度就是 \(4\pi nI/c\)。环数越多，平台越平、边缘越陡。这不是新公式，只是把图 3-05 的曲线叠了 \(N\) 次。</p>
+
+<figure class="lab" id="fig-sol">
+  <div class="lab-head"><span class="fig-no">图 3-06</span><h3>\(N\) 个圆环叠成螺线管：平台是叠出来的</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 400" role="img" aria-label="多个圆环沿轴排列后轴向磁场形成平台"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-N">匝数 N <output id="o-N">12</output></label><input id="s-N" type="range" min="4" max="60" step="1" value="12" data-dp="0"></div>
+    <div class="readout" id="sol-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>上半部是螺线管侧视：长 \(8.0\ \mathrm{cm}\)、半径 \(1.0\ \mathrm{cm}\)，竖线是各匝。下半部是轴线上的场，纵轴按理想无限长值 \(4\pi nI/c\) 归一。拖 \(N\)：匝数少，曲线是几个尖峰的叠加，中间高两头低；匝数多，中间压成一条接近 1 的平台，两端只留一小段下坡。金色虚线是理想值。读数给实际的中心场、理想值，以及“端部/中心”的比例。</p></figcaption>
+</figure>
+
+<p>磁场阶梯可以用来校准直觉：地磁场 \(0.5\ \mathrm G\)；冰箱贴表面 \(10\sim100\ \mathrm G\)；永磁体间隙 \(10^{3}\ \mathrm G\)；MRI \(10^{4}\sim3\times10^{4}\ \mathrm G\)，也就是 1 到 3 T。每上一级大约差一个量级，而单根导线的场始终停在 \(1\ \mathrm G\) 以下——想跨级，只能增加匝数或换磁芯。</p>
+
+<h2 id="s-L5-14-05">什么时候不能用它</h2>
+
+<p>这条定律看起来什么都能算，前提却写得很死。</p>
+
+<p><b>稳恒。</b>推导用的是 \(\nabla\times\mathbf B=(4\pi/c)\mathbf J\) 的静态形式，要求 \(\partial\mathbf E/\partial t=0\)、\(\nabla\cdot\mathbf J=0\)。时变电流的严格公式是推迟势（L5-17），毕奥–萨伐尔只是 \(r/c\to0\) 的准静态极限。频率低、尺寸远小于波长时够用；天线在远处的辐射场，它根本给不出 \(1/r\) 那一项（L5-18）。</p>
+
+<p><b>真空。</b>有磁介质时要引入 \(\mathbf H\) 与磁化强度 \(\mathbf M\)，求和对象变成“自由电流 + 束缚电流”。本卷只做真空。</p>
+
+<p><b>回路闭合。</b>前面说过，孤立电流元不存在，公式里的 \(\mathrm d\mathbf B\) 不能脱离回路单独赋予物理意义。</p>
+
+<p><b>低速。</b>对单个运动电荷，正确结果是李纳–维谢尔场；毕奥–萨伐尔对应 \(v\ll c\) 的极限。电子在导线里的漂移速度是 \(10^{-2}\ \mathrm{cm/s}\) 量级，这个条件宽得几乎自动满足；一束接近光速的粒子则不然。</p>
+
+<h2 id="s-L5-14-06">数值算例</h2>
+
+<p><b>算例 14.1 · 直导线在 5 cm 处的磁场。</b>一根无限长直导线通 \(I=10\ \mathrm A\)。求距导线 \(r=5.0\ \mathrm{cm}\) 处的磁感应强度，并与地磁场比较。</p>
+
+<p>先换高斯制：\(I=10\ \mathrm A=10\times2.998\times10^{9}=2.998\times10^{10}\ \mathrm{statA}\)，\(c=2.998\times10^{10}\ \mathrm{cm/s}\)。</p>
+
+<div class="eq" id="eq-6-3-14-04">
+  \[ B=\frac{2I}{cr}=\frac{2\times2.998\times10^{10}}{2.998\times10^{10}\times5.0}=\frac{2}{5.0}=0.40\ \mathrm G. \]
+</div>
+
+<p>SI 对照：\(0.40\ \mathrm G=4.0\times10^{-5}\ \mathrm T=40\ \mathrm{\mu T}\)。用 \(B_{\mathrm{SI}}=\mu_0I/(2\pi r)\) 复算，也是 \(40\ \mathrm{\mu T}\)，两套一致。量纲：\(I/(cr)\) 为 \(\mathrm{(esu/s)/[(cm/s)\cdot cm]=esu/cm^{2}=G}\)。</p>
+
+<p>特例检查：\(r\) 加倍，\(B\) 减半（\(r=10\ \mathrm{cm}\) 给 \(0.20\ \mathrm G\)）；电流加倍，\(B\) 加倍。适用条件：无限长、稳恒、真空、\(r\) 远小于导线长度。要点：\(0.4\ \mathrm G\) 与地磁场 \(0.5\ \mathrm G\) 同量级，这正是奥斯特实验能成功的原因——导线磁场足以让罗盘偏转。</p>
+
+<p><b>算例 14.2 · 圆环轴线上的磁场。</b>半径 \(a=10\ \mathrm{cm}\) 的单匝圆环通 \(I=1.0\ \mathrm A\)。求圆心处与轴线上 \(z=a\) 处的 \(B\)；若绕成 \(N=100\) 匝，圆心场多大？</p>
+
+<p>换高斯制：\(I=1.0\ \mathrm A=2.998\times10^{9}\ \mathrm{statA}\)，\(a=10\ \mathrm{cm}\)。圆心 \(z=0\)：</p>
+
+<div class="eq" id="eq-6-3-14-05">
+  \[ B_0=\frac{2\pi I}{ca}=\frac{2\pi\times2.998\times10^{9}}{2.998\times10^{10}\times10}=6.28\times10^{-2}\ \mathrm G. \]
+</div>
+
+<p>轴线上 \(z=a=10\ \mathrm{cm}\)：</p>
+
+<div class="eq" id="eq-6-3-14-06">
+  \[ B(a)=\frac{2\pi Ia^{2}}{c(2a^{2})^{3/2}}=\frac{B_0}{2\sqrt2}=0.354\times6.28\times10^{-2}=2.22\times10^{-2}\ \mathrm G. \]
+</div>
+
+<p>绕 100 匝：\(B_0^{(100)}=100\times6.28\times10^{-2}=6.28\ \mathrm G\)。量纲：\(Ia^{2}/[c(a^{2}+z^{2})^{3/2}]\) 为 \(\mathrm{statA\cdot cm^{2}/[(cm/s)\cdot cm^{3}]=esu/cm^{2}=G}\)。特例检查：\(z=a\) 时掉到 \(0.354\) 倍，与 \(1/(2\sqrt2)\) 相符；\(a\) 加倍则 \(B_0\) 减半。适用条件：单匝、稳恒、真空、场点在轴线上。要点：圆心场 \(6.28\times10^{-2}\ \mathrm G\) 比同电流直导线在 \(10\ \mathrm{cm}\) 处的 \(0.20\ \mathrm G\) 还小，因为整圈电流元的贡献方向发散，只有轴向分量留下；绕到 100 匝才追到 \(6\ \mathrm G\) 量级。</p>
+
+<h2 id="s-L5-14-07">常见错误</h2>
+
+<ul>
+  <li><b>漏掉 \(c\) 因子。</b>直接写 \(\mathrm d\mathbf B=I\,\mathrm d\mathbf l\times\hat{\mathbf r}/r^{2}\)。高斯制必须除以 \(c\)，否则量纲不是 G；SI 里对应的是 \(\mu_0/4\pi\) 那一套。</li>
+  <li><b>把方向写反。</b>用 \(\hat{\mathbf r}\times\mathrm d\mathbf l\)。正确的是 \(\mathrm d\mathbf l\times\hat{\mathbf r}\)，\(\hat{\mathbf r}\) 从源指向场点，用右手定则核对。</li>
+  <li><b>以为圆环远场仍按 \(1/z^{2}\)。</b>分母是 \((a^{2}+z^{2})^{3/2}\approx z^{3}\)，远场按 \(1/z^{3}\) 衰减。</li>
+  <li><b>把电流元当成实物。</b>说“一个电流元产生的场”。稳恒电流必须闭合，孤立电流元破坏电荷守恒，它只是积分单元。</li>
+  <li><b>用它算辐射场。</b>拿它算天线在远处的场。时变电流要用推迟势，辐射场的 \(1/r\) 项在这里根本不存在。</li>
+  <li><b>忘了 \(r\) 与源长度的比较。</b>把有限长导线的结果直接当 \(2I/(cr)\) 用。只有 \(r\) 远小于导线长度时，\(1/r\) 才站得住。</li>
+</ul>
+
+<h2 id="s-L5-14-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>由毕奥–萨伐尔定律出发，用代换 \(z=r\tan\theta\) 推出无限长直导线的 \(B=2I/(cr)\)，并说明为什么磁场方向沿圆周。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取 \(z=r\tan\theta\)，则 \(\mathrm dz=r\sec^{2}\theta\,\mathrm d\theta\)，\(r^{2}+z^{2}=r^{2}\sec^{2}\theta\)，\(\theta\) 从 \(-\pi/2\) 到 \(\pi/2\)。</p>
+    <p>\(B=\dfrac{I}{c}\displaystyle\int_{-\pi/2}^{\pi/2}\dfrac{r\cdot r\sec^{2}\theta\,\mathrm d\theta}{r^{3}\sec^{3}\theta}=\dfrac{I}{cr}\int_{-\pi/2}^{\pi/2}\cos\theta\,\mathrm d\theta=\dfrac{I}{cr}\cdot2=\dfrac{2I}{cr}\)。</p>
+    <p><b>方向：</b>每个电流元的 \(\mathrm d\mathbf l\times\hat{\mathbf r}\) 都垂直于“导线—场点”所在平面，即沿绕导线的圆周切线；由对称性，合成后只剩切向分量。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>半径 \(R=5.0\ \mathrm{cm}\) 的半圆环通 \(I=2.0\ \mathrm A\)，求圆心处的 \(B\)（大小与方向）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>半圆上每段 \(\mathrm d\mathbf l\perp\hat{\mathbf r}\)，到圆心距离恒为 \(R\)，故积分只剩长度：\(B=\dfrac{I}{c}\dfrac{\pi R}{R^{2}}=\dfrac{\pi I}{cR}\)。</p>
+    <p>\(I=2.0\ \mathrm A=5.996\times10^{9}\ \mathrm{statA}\)，\(R=5.0\ \mathrm{cm}\)：\(B=\dfrac{\pi\times5.996\times10^{9}}{2.998\times10^{10}\times5.0}=\dfrac{1.884\times10^{10}}{1.499\times10^{11}}=0.126\ \mathrm G\)。</p>
+    <p><b>方向：</b>垂直于半圆所在平面，由右手定则定；恰好是整圆圆心场 \(2\pi I/(cR)=0.251\ \mathrm G\) 的一半，符合“半圈只交一半”。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>有人把圆环远场写成 \(B\approx2\pi Ia^{2}/(cz^{2})\)，说“磁偶极场和电偶极场一样按 \(1/z^{2}\) 衰减”。错在哪？正确的远场是什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>错在把分母近似成 \(z^{2}\)。正确近似是 \((a^{2}+z^{2})^{3/2}\approx z^{3}\)，故轴上 \(B\approx\dfrac{2\pi Ia^{2}}{cz^{3}}=\dfrac{2m}{z^{3}}\)，其中 \(m=IA/c=\pi Ia^{2}/c\) 是磁偶极矩。</p>
+    <p><b>物理原因：</b>磁偶极是“电流圈”，正负磁极无法分离（\(\nabla\cdot\mathbf B=0\)），没有单极子项 \(1/z^{2}\)；第一个非零项是偶极项，按 \(1/z^{3}\) 衰减。</p>
+    <p>电偶极（两个分离电荷）轴上的场也是 \(1/z^{3}\)，但电势是 \(1/z^{2}\)。把“势”和“场”的幂次搞混，才会得出 \(1/z^{2}\) 的场。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-13.html"><span class="dir">上一课 · L5-13</span><span class="to">← 恒定电流与欧姆定律的微观形式</span></a><a class="next" href="L5-15.html"><span class="dir">下一课 · L5-15</span><span class="to">安培环路定理及其适用边界 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var C = 2.998e10;
+
+  function sup(n){
+    var m = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+    return String(n).split('').map(function(ch){ return m[ch] || ch; }).join('');
+  }
+  function sci(x, d){
+    if(!isFinite(x) || x === 0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(x)));
+    var m = x/Math.pow(10, e);
+    return num(m, d)+'×10'+sup(e);
+  }
+
+  /* ---------- 图 3-04 电流元 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-dB svg');
+    var gBase = el('g', {}, svg);
+    var CX = 340, CY = 212, SC = 13;
+    var I = 2.998e9; /* 1.0 A */
+    el('text', {x:84, y:196, 'font-size':'10.5', fill:'#7c7566', text:'导线，电流向右'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var th = parseFloat(document.getElementById('s-th').value);
+      var r = parseFloat(document.getElementById('s-rr').value);
+      var rad = th*Math.PI/180;
+      var px = CX + r*SC*Math.cos(rad);
+      var py = CY - r*SC*Math.sin(rad);
+      L.clear(gDyn);
+      /* 导线 */
+      el('line', {x1:80, y1:CY, x2:650, y2:CY, stroke:'#c9bfa9', 'stroke-width':'3'}, gDyn);
+      el('path', {d:'M 638 '+(CY-7)+' L 654 '+CY+' L 638 '+(CY+7)+' Z', fill:'#c9bfa9'}, gDyn);
+      /* 电流元 */
+      el('line', {x1:CX-18, y1:CY, x2:CX+18, y2:CY, stroke:'#1f5c5f', 'stroke-width':'8'}, gDyn);
+      el('text', {x:CX-26, y:CY+28, 'font-size':'10.5', fill:'#1f5c5f', text:'I dl'}, gDyn);
+      /* r */
+      el('line', {x1:CX, y1:CY, x2:px, y2:py, stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gDyn);
+      var mx = CX + 0.62*(px-CX), my = CY + 0.62*(py-CY);
+      el('text', {x: mx - 10*Math.sin(rad), y: my - 10*Math.cos(rad) + 4, 'text-anchor':'middle', 'font-size':'10.5', fill:'#a9853f', text:'r'}, gDyn);
+      /* 角 */
+      var AR = 42;
+      el('path', {d:'M '+(CX+AR)+' '+CY+' A '+AR+' '+AR+' 0 0 0 '+(CX+AR*Math.cos(rad)).toFixed(1)+' '+(CY-AR*Math.sin(rad)).toFixed(1), fill:'none', stroke:'#a8442c', 'stroke-width':'1.2'}, gDyn);
+      el('text', {x:CX+AR+10, y:CY-6, 'font-size':'10.5', fill:'#a8442c', text:'θ = '+num(th,0)+'°'}, gDyn);
+      /* 场点与 dB */
+      var mag = Math.sin(rad)/(r*r);
+      var R = 7 + 22*mag;
+      el('circle', {cx:px, cy:py, r:R, fill:'none', stroke:'#a8442c', 'stroke-width':'1.6'}, gDyn);
+      el('circle', {cx:px, cy:py, r:2.6, fill:'#a8442c'}, gDyn);
+      var ly = py - R - 9;
+      if(ly < 60) ly = py + R + 16;
+      el('text', {x:px, y:ly, 'text-anchor':'middle', 'font-size':'10', fill:'#a8442c', text:'dB 垂直纸面向外'}, gDyn);
+      /* 相对大小条 */
+      el('text', {x:84, y:268, 'font-size':'10', fill:'#7c7566', text:'dB 的相对大小（满格对应 θ=90°、r=1 cm）'}, gDyn);
+      el('rect', {x:84, y:276, width:340, height:9, fill:'#efe7d6'}, gDyn);
+      el('rect', {x:84, y:276, width:Math.max(1, 340*mag), height:9, fill:'#a8442c', opacity:'0.5'}, gDyn);
+      var dB = I*Math.sin(rad)/(C*r*r);
+      document.getElementById('dB-read').innerHTML =
+        '<span>I = 1.0 A</span><span>dl = 1.0 cm</span><span>θ = '+num(th,0)+'°</span>'+
+        '<span>r = '+num(r,1)+' cm</span><span>sinθ = '+num(Math.sin(rad),3)+'</span>'+
+        '<span>1/r² = '+sci(1/(r*r),2)+' cm⁻²</span><span>dB = <b>'+sci(dB,2)+' G</b></span>';
+    }
+    L.bind('s-th', draw);
+    L.bind('s-rr', draw);
+  })();
+
+  /* ---------- 图 3-05 圆环轴场 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-ring svg');
+    var gBase = el('g', {}, svg);
+    var X0 = 100, Y0 = 300, W = 520, H = 210;
+    var I = 2.998e9, XMAX = 60;
+    function X(z){ return X0 + z/XMAX*W; }
+    function nice(v){
+      var e = Math.pow(10, Math.floor(Math.log10(v))), m = v/e;
+      var n = m <= 1 ? 1 : (m <= 2 ? 2 : (m <= 5 ? 5 : 10));
+      return n*e;
+    }
+    el('line', {x1:X0, y1:Y0, x2:X0+W, y2:Y0, class:'axis'}, gBase);
+    (function(){
+      var i;
+      for(i=0;i<=3;i++){
+        el('text', {x:X(20*i), y:Y0+20, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:num(20*i,0)}, gBase);
+      }
+      el('text', {x:X0+W, y:Y0+40, 'text-anchor':'end', 'font-size':'10.5', fill:'#7c7566', text:'z (cm)'}, gBase);
+    })();
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var a = parseFloat(document.getElementById('s-a').value);
+      var z = parseFloat(document.getElementById('s-z').value);
+      L.clear(gDyn);
+      function B(zz){ return 2*Math.PI*I*a*a/(C*Math.pow(a*a+zz*zz, 1.5)); }
+      var b0 = B(0);
+      var step = nice(b0/4);
+      var ymax = Math.ceil(b0/step)*step*1.1;
+      function Y(b){ return Y0 - b/ymax*H; }
+      var k, bz;
+      for(k=1; k*step <= ymax; k++){
+        el('line', {x1:X0, y1:Y(k*step), x2:X0+W, y2:Y(k*step), class:'grid'}, gDyn);
+        el('text', {x:X0-8, y:Y(k*step)+4, 'text-anchor':'end', 'font-size':'10', fill:'#7c7566', text:num(k*step,3)}, gDyn);
+      }
+      el('line', {x1:X0, y1:Y0, x2:X0, y2:Y0-H, class:'axis'}, gDyn);
+      el('text', {x:X0, y:Y0-H-14, 'font-size':'10.5', fill:'#7c7566', text:'B (G)'}, gDyn);
+      var d = '', pen = false, i, zz;
+      for(i=0;i<=240;i++){
+        zz = XMAX*i/240;
+        d += (pen ? 'L' : 'M')+X(zz).toFixed(1)+' '+Y(B(zz)).toFixed(1);
+        pen = true;
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2'}, gDyn);
+      bz = B(z);
+      el('line', {x1:X(z), y1:Y0, x2:X(z), y2:Y(bz), stroke:'#a9853f', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:X(z), cy:Y(bz), r:5, fill:'#a9853f'}, gDyn);
+      var far = z > 48;
+      el('text', {x:X(z) + (far ? -9 : 9), y:Y(bz) - 9, 'text-anchor': far ? 'end' : 'start', 'font-size':'10', fill:'#a9853f', text:'B = '+num(bz,4)+' G'}, gDyn);
+      document.getElementById('ring-read').innerHTML =
+        '<span>a = '+num(a,1)+' cm</span><span>z = '+num(z,0)+' cm</span>'+
+        '<span>圆心 B₀ = '+sci(b0,2)+' G</span><span>B(z) = <b>'+sci(bz,2)+' G</b></span>'+
+        '<span>B/B₀ = '+num(bz/b0,3)+'</span>'+
+        (z >= 3*a ? '<span>z 远大于 a，已在 1/z³ 区</span>' : '');
+    }
+    L.bind('s-a', draw);
+    L.bind('s-z', draw);
+  })();
+
+  /* ---------- 图 3-06 螺线管叠加 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-sol svg');
+    var gBase = el('g', {}, svg);
+    var I = 2.998e9, LEN = 8.0;
+    var PX0 = 120, PX1 = 600, PY0 = 350, PH = 160;
+    function X(z){ return PX0 + (z+12)/24*(PX1-PX0); }
+    function Y(v){ return PY0 - v/1.1*PH; }
+    el('line', {x1:PX0, y1:PY0, x2:PX1, y2:PY0, class:'axis'}, gBase);
+    el('line', {x1:PX0, y1:PY0, x2:PX0, y2:PY0-PH-10, class:'axis'}, gBase);
+    (function(){
+      var i;
+      for(i=0;i<=4;i++){
+        el('text', {x:X(-8+4*i), y:PY0+18, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:num(4*i-8,0)}, gBase);
+      }
+      el('text', {x:PX1, y:PY0+38, 'text-anchor':'end', 'font-size':'10.5', fill:'#7c7566', text:'z (cm)'}, gBase);
+      el('text', {x:PX0-10, y:PY0-PH-18, 'text-anchor':'end', 'font-size':'10.5', fill:'#7c7566', text:'B / B∞'}, gBase);
+      el('text', {x:PX0-10, y:Y(1)+4, 'text-anchor':'end', 'font-size':'10', fill:'#a9853f', text:'1.0'}, gBase);
+      el('text', {x:PX0-10, y:Y(0)+4, 'text-anchor':'end', 'font-size':'10', fill:'#7c7566', text:'0'}, gBase);
+      el('text', {x:PX0, y:44, 'font-size':'10.5', fill:'#7c7566', text:'螺线管侧视（竖线为各匝）'}, gBase);
+    })();
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var N = parseFloat(document.getElementById('s-N').value);
+      L.clear(gDyn);
+      var d = LEN/N, pos = [], i;
+      for(i=0;i<N;i++) pos.push(-LEN/2 + d*(i+0.5));
+      function ratio(z){
+        var s = 0;
+        for(i=0;i<N;i++){
+          var dz = z - pos[i];
+          s += 1/Math.pow(1+dz*dz, 1.5);
+        }
+        return (d/2)*s;
+      }
+      /* 侧视 */
+      el('rect', {x:X(-LEN/2), y:70, width:X(LEN/2)-X(-LEN/2), height:54, fill:'none', stroke:'#c9bfa9'}, gDyn);
+      var step = Math.max(1, Math.ceil(N/20));
+      for(i=0;i<N;i+=step){
+        el('line', {x1:X(pos[i]), y1:70, x2:X(pos[i]), y2:124, stroke:'#1f5c5f', 'stroke-width':'1', opacity:'0.5'}, gDyn);
+      }
+      el('text', {x:X(LEN/2)+8, y:102, 'font-size':'10', fill:'#7c7566', text:'N = '+num(N,0)+' 匝　长 8.0 cm　半径 1.0 cm'}, gDyn);
+      /* 理想值 */
+      el('line', {x1:PX0, y1:Y(1), x2:PX1, y2:Y(1), stroke:'#a9853f', 'stroke-width':'1', 'stroke-dasharray':'5 4'}, gDyn);
+      /* 曲线 */
+      var dd = '', i2, z, v;
+      for(i2=0;i2<=300;i2++){
+        z = -12 + 24*i2/300;
+        v = ratio(z);
+        dd += (i2 === 0 ? 'M' : 'L')+X(z).toFixed(1)+' '+Y(v).toFixed(1);
+      }
+      el('path', {d:dd, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2'}, gDyn);
+      var rc = ratio(0), re = ratio(LEN/2);
+      el('circle', {cx:X(0), cy:Y(rc), r:5, fill:'#a8442c'}, gDyn);
+      var Binf = 4*Math.PI*(N/LEN)*I/C;
+      document.getElementById('sol-read').innerHTML =
+        '<span>N = '+num(N,0)+'</span><span>n = '+num(N/LEN,1)+' cm⁻¹</span>'+
+        '<span>中心 B = <b>'+num(rc*Binf,2)+' G</b></span><span>理想 4πnI/c = '+num(Binf,2)+' G</span>'+
+        '<span>端部/中心 = '+num(re/rc,2)+'</span><span>中心/理想 = '+num(rc,2)+'</span>'+
+        '<span>'+(rc > 0.95 ? '平台已经成形' : '还在叠峰阶段')+'</span>';
+    }
+    L.bind('s-N', draw);
+  })();
+})();
+</script>
+</body>
+</html>

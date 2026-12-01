@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2-12 非完整约束：滚动圆盘与方法的边界 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 3 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L2-01.html">01</a><a href="L2-02.html">02</a><a href="L2-03.html">03</a>
+    <a href="L2-04.html">04</a><a href="L2-05.html">05</a><a href="L2-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 3 章 · L2-12</span></div>
+  <h1>非完整约束：滚动圆盘与方法的边界</h1>
+  <p class="standfirst">一枚硬币立在桌上，手指一弹。它可以滚出一条弯线，却从不横着滑。你想用两个数记住它的位置，可回到出发点时，硬币自转了多少圈，取决于刚才绕的是哪条路。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 5 学时</span>
+    <span>前置：L2-02 广义坐标、L2-11 拉格朗日乘子</span>
+    <span>这一节解决：非完整性 · Frobenius 检验 · 滚动圆盘 · vakonomic 为什么错</span>
+  </div>
+</header>
+
+<p class="lede">L2-11 的乘子法有一个前提：约束能写成 \(f(q,t)=0\)。滚动圆盘不满足。轮心速度大小是 \(R\dot\theta\)，方向由朝向角 \(\varphi\) 决定，这是一个关于速度的等式；而且你怎么试，也积不出“某个坐标等于某个函数”。方法的边界就在这里，不在圆盘这个名字上。</p>
+
+<h2 id="s-L2-12-01">先试一个能积分的</h2>
+
+<p>约束里出现 \(\dot q\)，不一定就是非完整。看这个：</p>
+
+<div class="eq" id="eq-3-3-12-01">
+  \[ \dot x-v(t)=0. \tag{3.3.5} \]
+</div>
+
+<p>它含速度，却可以直接积分：</p>
+
+<div class="eq" id="eq-3-3-12-02">
+  \[ x(t)-\int_{t_0}^{t}v(s)\,\mathrm ds=x(t_0). \]
+</div>
+
+<p>这是一个位置关系，只是写法带了导数。所以判据不是“式子里有没有点”，而是<b>能不能积成位置关系</b>。能积，就还是完整约束，可以消坐标；不能积，才进入非完整的地界。</p>
+
+<div class="def">
+  <span class="tag">非完整约束 · NONHOLONOMIC</span>
+  <p>对速度线性、写成 \(\sum_b a_{ab}(q,t)\dot q^b+a_{a0}(q,t)=0\)，却不存在函数 \(F_a(q,t)\) 使它在约束流形上等于常数。它限制的是“能往哪个方向走”，不是“能站在哪个位置”。冰刀只能沿刃滑、圆盘只能滚不能横滑，都属于这一类。</p>
+</div>
+
+<h2 id="s-L2-12-02">滚动圆盘：四个坐标，两条约束，两个自由度</h2>
+
+<p>半径 \(R\) 的圆盘直立在水平面上，轮心坐标 \((x,y)\)，朝向角 \(\varphi\)（滚动方向与 \(x\) 轴的夹角），自转角 \(\theta\)。无滑动条件是接触点速度为零，等价于轮心速度沿着当前朝向、大小等于 \(R\dot\theta\)：</p>
+
+<div class="eq" id="eq-3-3-12-03">
+  \[ \dot x=R\dot\theta\cos\varphi,\qquad \dot y=R\dot\theta\sin\varphi. \tag{3.3.6} \]
+</div>
+
+<p>怎么来的：轮缘相对轮心的线速度是 \(R\dot\theta\)，接触点不滑动，轮心速度就得与它等大反向地抵消，所以轮心速度大小是 \(R\dot\theta\)；方向沿 \((\cos\varphi,\sin\varphi)\)。分解到两轴，就是上式。</p>
+
+<p>四个坐标 \(x,y,\varphi,\theta\)，两条约束，账面上剩两个自由度。可这两个自由度不能像双摆那样写成两个广义坐标的函数。原因藏在约束本身：\(\varphi\) 是坐标，不是常数。你想把 \(\dot\theta\) 解成 \(\dot x/(R\cos\varphi)\) 再积分，\(\varphi\) 在路径上一直变，积出来的结果依赖路径。</p>
+
+<figure class="lab" id="fig-disk">
+  <div class="lab-head"><span class="fig-no">图 3-04</span><h3>轮心只能沿当前朝向走，横滑被划掉</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 420" role="img" aria-label="滚动圆盘的俯视图，速度沿朝向分解到两轴"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-phi">朝向角 \(\varphi\) <output id="o-phi">30</output> °</label><input id="s-phi" type="range" min="0" max="360" step="1" value="30" data-dp="0"></div>
+    <div class="ctrl"><label for="s-thd">自转角速度 \(\dot\theta\) <output id="o-thd">10.0</output> rad/s</label><input id="s-thd" type="range" min="0" max="20" step="0.5" value="10" data-dp="1"></div>
+    <div class="readout" id="disk-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>深色短棒是从上往下看的圆盘，青箭头是轮心速度，虚线把它拆到 \(x,y\) 两轴。朱红叉标出“横滑”方向：无滑动时这个分量被约束按死为零。拖动朝向角，看速度箭头怎样绕着圆盘转；不管转到哪，轮心速度始终沿棒的方向，两个约束读数都保持 \(0\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-12-03">同一对端点，两条路，两个自转角</h2>
+
+<p>约束积不出来，最直接的证据是路径依赖。让圆盘从 \(A\) 滚到 \(B\)，两点相距 \(1.000\ \mathrm{m}\)，半径 \(R=0.10\ \mathrm{m}\)。</p>
+
+<p>走直线，路程 \(1.000\ \mathrm{m}\)，无滑动要求路程等于 \(R\theta\)，所以</p>
+
+<div class="eq" id="eq-3-3-12-04">
+  \[ \theta_A=\frac{1.000}{0.10}=10.00\ \mathrm{rad}. \]
+</div>
+
+<p>换一条路：先斜着走到一个高点，再斜着下来，回到同一个 \(B\)。设高点横向偏移 \(0.50\ \mathrm{m}\)、高度 \(h\)，两段各长 \(\sqrt{0.50^2+h^2}\)，总路程</p>
+
+<div class="eq" id="eq-3-3-12-05">
+  \[ s_B=2\sqrt{0.25+h^2}. \]
+</div>
+
+<p>取 \(h=0.30\ \mathrm{m}\)，\(s_B=2\sqrt{0.34}=1.166\ \mathrm{m}\)，于是</p>
+
+<div class="eq" id="eq-3-3-12-06">
+  \[ \theta_B=\frac{1.166}{0.10}=11.66\ \mathrm{rad}. \]
+</div>
+
+<p>起点、终点完全一样，自转角差了 \(1.66\ \mathrm{rad}\)。如果 \(\theta\) 真能写成 \(x,y\) 的函数，两条路必须给出同一个值；现在不是。那就说明：<b>不存在</b>这样的函数。圆盘的姿态里，有一部分信息不在“站在哪”，而在“怎么走到这”。</p>
+
+<figure class="lab" id="fig-path">
+  <div class="lab-head"><span class="fig-no">图 3-05</span><h3>端点相同，自转角不同：约束积不出来的证据</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 420" role="img" aria-label="从同一点到同一点的两条路径，圆盘自转角不同"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-h">绕行高度 \(h\) <output id="o-h">0.30</output> m</label><input id="s-h" type="range" min="0" max="0.70" step="0.01" value="0.30" data-dp="2"></div>
+    <div class="readout" id="path-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青色实线是直路，朱红虚线是绕行路，两条路的起点 \(A\)、终点 \(B\) 完全重合。拖动绕行高度：路程变长，自转角 \(\theta=s/R\) 跟着变大，而终点一步没动。把 \(h\) 拖回 \(0\)，两条路合拢，差值归零——这不是巧合，是“直滚时约束局部可积”的端点。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-12-04">Frobenius：把“积不出来”变成一个算式</h2>
+
+<p>路径依赖是直觉，还需要一个能逐点检验的判据。把第一条约束写成微分形式：</p>
+
+<div class="eq" id="eq-3-3-12-07">
+  \[ \omega=\mathrm dx-R\cos\varphi\,\mathrm d\theta. \]
+</div>
+
+<p>如果存在函数 \(F(x,\varphi,\theta)\) 使 \(\omega=\mathrm dF\)，约束就积成了 \(F=\text{常数}\)，是完整约束。检验的办法是算外微分。逐项算：\(\mathrm d(\mathrm dx)=0\)，而 \(\mathrm d(\cos\varphi\,\mathrm d\theta)=-\sin\varphi\,\mathrm d\varphi\wedge\mathrm d\theta\)，负号与外层的负号抵消，得</p>
+
+<div class="eq" id="eq-3-3-12-08">
+  \[ \mathrm d\omega=R\sin\varphi\,\mathrm d\varphi\wedge\mathrm d\theta, \]
+</div>
+
+<p>再做楔积。把 \(\omega=\mathrm dx-R\cos\varphi\,\mathrm d\theta\) 代进去，含 \(\mathrm d\theta\wedge\mathrm d\theta\) 的那项为零，只剩</p>
+
+<div class="eq" id="eq-3-3-12-09">
+  \[ \omega\wedge\mathrm d\omega=R\sin\varphi\,\mathrm dx\wedge\mathrm d\varphi\wedge\mathrm d\theta. \tag{3.3.7} \]
+</div>
+
+<p>只要 \(\sin\varphi\neq0\)，这个三形式就不为零，\(\omega\) 不是恰当形式，也就没有那样的 \(F\)。注意这不是“某一处为零就万事大吉”：\(\varphi=0\) 时系数确实为零，可只要允许 \(\varphi\) 在邻域里变，旁边立刻不为零。整片区域上积不出来。</p>
+
+<p>两个约束一起看，结论一样。允许的速度张成两个方向：</p>
+
+<div class="eq" id="eq-3-3-12-10">
+  \[ e_1=\partial_\varphi,\qquad e_2=R\cos\varphi\,\partial_x+R\sin\varphi\,\partial_y+\partial_\theta. \]
+</div>
+
+<p>\(e_1\) 是原地转向，\(e_2\) 是沿当前朝向纯滚。算它们的李括号：</p>
+
+<div class="eq" id="eq-3-3-12-11">
+  \[ [e_1,e_2]=-R\sin\varphi\,\partial_x+R\cos\varphi\,\partial_y. \]
+</div>
+
+<p>这个结果既没有 \(\partial_\theta\) 分量，也没有 \(\partial_\varphi\) 分量。如果它能写成 \(\alpha e_1+\beta e_2\)，\(\partial_\theta\) 分量会逼出 \(\beta=0\)，接着 \(x,y\) 分量也必须是零；可它们不是。所以括号跑出了允许的方向，分布不闭合，两个约束一起也不可积。</p>
+
+<p>几何画面：圆盘先朝一个方向滚，再拐个弯滚回来。位置回到原处，朝向和自转角却回不到原值。可积的约束不会允许这种“绕一圈状态变了”的事发生。</p>
+
+<div class="wrong">
+  <span class="tag">把非完整约束硬积成位置关系</span>
+  <p>写下 \(x=R\theta\cos\varphi\)，把它代进 \(L\)，以为消掉了一个坐标。这个“积分”把 \(\varphi\) 当成了常数；真实运动里 \(\varphi\) 一直在变，积分结果依赖路径。代进去等于偷偷固定了一条路径，换一条路，答案就变了。图 3-05 里两条路终点相同、\(\theta\) 不同，正是这件事的算术版本。</p>
+</div>
+
+<h2 id="s-L2-12-05">把 f 塞进作用量，会多出一个转向力矩</h2>
+
+<p>既然不能消坐标，能不能照 L2-11 的样子，把约束写成 \(f=\dot x-R\dot\theta\cos\varphi=0\)，直接对 \(L+\lambda f\) 全变分？形式上写得出来：</p>
+
+<div class="eq" id="eq-3-3-12-12">
+  \[ S'=\int\big[L+\lambda(\dot x-R\dot\theta\cos\varphi)\big]\mathrm dt. \]
+</div>
+
+<p>但对 \(x\) 变分，\(\partial f/\partial\dot x=1\)，欧拉–拉格朗日方程会变成</p>
+
+<div class="eq" id="eq-3-3-12-13">
+  \[ \frac{\mathrm d}{\mathrm dt}\Big(\frac{\partial L}{\partial\dot x}+\lambda\Big)-\frac{\partial L}{\partial x}=0, \]
+</div>
+
+<p>展开就是 \(m\ddot x+\dot\lambda=0\)。多了一个 \(\dot\lambda\)：乘子的变化率直接进了力学方程。对 \(\theta\) 变分，会多出 \(\lambda R\sin\varphi\,\dot\varphi\) 与 \(\dot\lambda R\cos\varphi\) 两组项。这些项在真实滚动里都不该有。</p>
+
+<p>更明显的是 \(\varphi\) 的方程。\(f\) 里没有 \(\dot\varphi\)，但有 \(\varphi\)，全变分会给出</p>
+
+<div class="eq" id="eq-3-3-12-14">
+  \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot\varphi}-\frac{\partial L}{\partial\varphi}=\lambda\frac{\partial f}{\partial\varphi}=\lambda R\dot\theta\sin\varphi. \]
+</div>
+
+<p>右边是一个绕竖直轴的广义力，也就是转向力矩。圆盘往哪拐，本该由外力或初始条件决定；理想的“不许横滑”约束不该给它任何转向力矩。多了这一项，圆盘会自己拐弯，轨迹和真实滚动分岔。这套错误做法有个名字：<b>vakonomic 动力学</b>，来自“变分公理”（variational axiomatic）。</p>
+
+<p>错在哪？d'Alembert 的虚功条件说的是：约束力对<b>虚位移</b>不做功，而虚位移要满足</p>
+
+<div class="eq" id="eq-3-3-12-15">
+  \[ \sum_b a_{ab}\,\delta q^b=0. \]
+</div>
+
+<p>注意是 \(\delta q\)，不是 \(\delta\dot q\)。非完整约束只限制速度方向，速度的变分与虚位移不是同一回事；对 \(L+\lambda f\) 全变分，等于把 \(\delta\dot q\) 也按 \(\delta q\) 的规则处理，偷偷多加了一个条件。正确的方程是</p>
+
+<div class="eq" id="eq-3-3-12-16">
+  \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^b}-\frac{\partial L}{\partial q^b}=\sum_a\lambda_a a_{ab},\qquad \sum_b a_{ab}\dot q^b=0, \tag{3.3.8} \]
+</div>
+
+<p>其中 \(a_{ab}=\partial f_a/\partial\dot q^b\)。对滚动圆盘，\(a_x=1\)、\(a_\theta=-R\cos\varphi\)、\(a_\varphi=0\)，所以 \(Q_\varphi=0\)。约束力与允许的速度正交：</p>
+
+<div class="eq" id="eq-3-3-12-17">
+  \[ Q\cdot\dot q=\lambda(\dot x-R\dot\theta\cos\varphi)=0. \]
+</div>
+
+<p>与 L2-11 的差别只有一处：右边用 \(a_{ab}\)，没有 \(f_a\) 对 \(q\) 的偏导项，也没有 \(\dot\lambda\)。就这一处，足以让两条轨道在有限时间内分开。</p>
+
+<figure class="lab" id="fig-vak">
+  <div class="lab-head"><span class="fig-no">图 3-06</span><h3>vakonomic 多出来的，是一个转向力矩</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="真实约束力对朝向角的广义力为零，vakonomic 多出一个转向力矩"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-phi2">朝向角 \(\varphi\) <output id="o-phi2">45</output> °</label><input id="s-phi2" type="range" min="0" max="360" step="1" value="45" data-dp="0"></div>
+    <div class="ctrl"><label for="s-w2">自转角速度 \(\dot\theta\) <output id="o-w2">10.0</output> rad/s</label><input id="s-w2" type="range" min="0" max="20" step="0.5" value="10" data-dp="1"></div>
+    <div class="readout" id="vak-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青线标出真实方程的 \(Q_\varphi=0\)，朱红柱是 vakonomic 多出的 \(\lambda R\dot\theta\sin\varphi\)（作图取 \(\lambda=1.0\ \mathrm{N\cdot s}\)）。把朝向拖到 \(0^\circ\) 或 \(180^\circ\)，红柱缩到零，两套方程碰巧一致——这正是直滚时约束局部可积的位置；拖到 \(90^\circ\)，红柱最长，错误做法给圆盘的转向力矩最大。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-12-06">算例 3.12 · 直滚、斜滚与转动能</h2>
+
+<p>圆盘 \(m=0.50\ \mathrm{kg}\)、\(R=0.10\ \mathrm{m}\)，绕自身轴的转动惯量 \(I=\frac12mR^2\)。自转角速度 \(\dot\theta=10\ \mathrm{rad/s}\)，无滑动。</p>
+
+<p><b>第一步：轮心速度。</b>无滑动给出</p>
+
+<div class="eq" id="eq-3-3-12-18">
+  \[ v=R\dot\theta=0.10\times10=1.0\ \mathrm{m/s}, \]
+</div>
+
+<p>与朝向 \(\varphi\) 无关。</p>
+
+<p><b>第二步：动能。</b>\(T=\frac12mv^2+\frac12I\dot\theta^2\)。平动部分</p>
+
+<div class="eq" id="eq-3-3-12-19">
+  \[ \frac12\times0.50\times1.0^2=0.25\ \mathrm{J}; \]
+</div>
+
+<p>转动惯量 \(I=\frac12\times0.50\times0.01=0.0025\ \mathrm{kg\cdot m^2}\)，转动部分</p>
+
+<div class="eq" id="eq-3-3-12-20">
+  \[ \frac12\times0.0025\times100=0.125\ \mathrm{J}. \]
+</div>
+
+<p>相加得</p>
+
+<div class="eq" id="eq-3-3-12-21">
+  \[ T=0.25+0.125=0.375\ \mathrm{J}. \]
+</div>
+
+<p><b>第三步：换成斜滚 \(\varphi=30^\circ\)。</b>约束给</p>
+
+<div class="eq" id="eq-3-3-12-22">
+  \[ \dot x=1.0\times0.8660=0.866\ \mathrm{m/s},\qquad \dot y=1.0\times0.5=0.500\ \mathrm{m/s}. \]
+</div>
+
+<p>速度大小 \(\sqrt{0.866^2+0.5^2}=1.0\ \mathrm{m/s}\)，动能仍是 \(0.375\ \mathrm{J}\)。无滑动约束只转动速度方向，不改变动能。</p>
+
+<p><b>第四步：Frobenius 数值核对。</b>\(\omega\wedge\mathrm d\omega=R\sin\varphi\,\mathrm dx\wedge\mathrm d\varphi\wedge\mathrm d\theta\)。在 \(\varphi=30^\circ\) 处，系数</p>
+
+<div class="eq" id="eq-3-3-12-23">
+  \[ R\sin\varphi=0.10\times0.5=0.050\ \mathrm{m}, \]
+</div>
+
+<p>不为零。在 \(\varphi=0\) 处系数为零，约束局部可积，正是直滚情形。判据随姿态变化，不是全局性质。</p>
+
+<p><b>量纲检查。</b>\(R\dot\theta\) 是 m/s；\(I\dot\theta^2\) 是 \(\mathrm{kg\cdot m^2/s^2}=\mathrm J\)；\(\omega\wedge\mathrm d\omega\) 的系数 \(R\sin\varphi\) 是 m，乘三个微分后是 \(\mathrm m^4\)，判据只看它是否为零。<b>特例。</b>\(R\to0\) 时约束退化，但转动能与平动能的比 \(I\dot\theta^2/(mv^2)=\frac12\) 不变，因为 \(I\propto R^2\) 与 \(v^2\propto R^2\) 同时消失。</p>
+
+<div class="note">
+  <p><b>“4 − 2 = 2”不等于“能写出两个全局坐标”。</b>自由度数是局部的：给定初始状态后，可以在附近用两个“准坐标”描述，比如沿当前朝向的位移与转角。换一条路径，准坐标的定义就变了，拼不成一个全局的 \(q=q(u,v)\)。非完整系统的位形空间仍是 4 维，约束只砍掉允许的速度方向。</p>
+</div>
+
+<p>见到 \(\dot q\) 就判非完整，会把 \(\dot x=v(t)\) 这类可积约束也划进去。先试着积分：能积成 \(F(q)=\text{常数}\)，就还是完整约束，可以照 L2-11 消坐标。判据是积分，不是有没有点。</p>
+
+<div class="wrong">
+  <span class="tag">对 L + λf 全变分，还把它当正确答案</span>
+  <p>得到含 \(\dot\lambda\) 的方程，看到“形式很整齐”就收工。那是 vakonomic，多出的 \(\lambda R\dot\theta\sin\varphi\) 是一个凭空的转向力矩。真实非完整方程用 \(a_{ab}=\partial f/\partial\dot q^b\)，右边没有 \(\partial f/\partial q\)，也没有 \(\dot\lambda\)。</p>
+</div>
+
+<h2 id="s-L2-12-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>冰刀在平面上滑，刀刃方向与 \(x\) 轴夹角 \(\varphi\)，约束是“垂直刃方向速度为零”。写出普法夫形式，并用 \(\omega\wedge\mathrm d\omega\) 判断它是否可积。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>速度沿刃，垂直分量 \(\dot x\sin\varphi-\dot y\cos\varphi=0\)。刃方向单位矢 \((\cos\varphi,\sin\varphi)\)，法向 \((-\sin\varphi,\cos\varphi)\)，点积为零给出上式。普法夫形式</p>
+    <p>\(\omega=\sin\varphi\,\mathrm dx-\cos\varphi\,\mathrm dy\)。</p>
+    <p>外微分：\(\mathrm d\omega=\cos\varphi\,\mathrm d\varphi\wedge\mathrm dx+\sin\varphi\,\mathrm d\varphi\wedge\mathrm dy\)。</p>
+    <p>三形式：\(\omega\wedge\mathrm d\omega=(\sin^2\varphi+\cos^2\varphi)\,\mathrm dx\wedge\mathrm d\varphi\wedge\mathrm dy=\mathrm dx\wedge\mathrm d\varphi\wedge\mathrm dy\neq0\)。不可积，是非完整约束。</p>
+    <p>自由度：3 个坐标 \(x,y,\varphi\) 减 1 个约束等于 2；位形空间仍是 3 维，不能用一个全局的“路径坐标”加 \(\varphi\) 参数化。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>圆盘以速度 \(v\) 沿半径 \(r\) 的圆行驶（\(\varphi\) 随时间均匀变化）。验证两个无滑动约束都满足，并给出 \(\dot\theta\) 与 \(\dot\varphi\) 的关系。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>运动学：轮心沿圆周，\(\dot\varphi=v/r\)；无滑动给 \(R\dot\theta=v\)，故 \(\dot\theta=v/R\)。</p>
+    <p>验证约束：取 \(\varphi=\omega t\)，\(\dot x=v\cos\varphi\)、\(\dot y=v\sin\varphi\)；约束右端 \(R\dot\theta\cos\varphi=v\cos\varphi\)、\(R\dot\theta\sin\varphi=v\sin\varphi\)，逐项相等。</p>
+    <p>数值：\(R=0.10\ \mathrm{m}\)、\(r=1.0\ \mathrm{m}\)、\(v=1.0\ \mathrm{m/s}\)，得 \(\dot\theta=10\ \mathrm{rad/s}\)、\(\dot\varphi=1.0\ \mathrm{rad/s}\)。转一圈用时 \(2\pi\ \mathrm{s}\)，圆盘自转 \(10\times2\pi=20\pi\ \mathrm{rad}=10\) 圈。</p>
+    <p>要点：约束被满足不等于可积。这条圆周运动恰恰展示了“绕一圈回来 \(\theta\) 变了 \(20\pi\)”，正是不可积的几何证据。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>约束 \(\dot x-x\dot y=0\) 是否可积？若把 \(x\) 看作时间函数代进去会怎样？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>普法夫形式 \(\omega=\mathrm dx-x\,\mathrm dy\)，外微分 \(\mathrm d\omega=-\mathrm dx\wedge\mathrm dy\)，于是</p>
+    <p>\(\omega\wedge\mathrm d\omega=(\mathrm dx-x\mathrm dy)\wedge(-\mathrm dx\wedge\mathrm dy)=0\)。</p>
+    <p>可积。积分 \(\mathrm dx/x=\mathrm dy\) 给 \(\ln|x|=y+C\)，即 \(x=Ce^y\)，是完整约束。</p>
+    <p>“代进去”为什么危险：若先把 \(x=\sin t\) 代入，再解 \(\dot y=\dot x/x=\cot t\)，得到 \(y=\ln\sin t\)。这其实只对应 \(x=Ce^y\) 中 \(C=1\) 的那一条，\(C\neq1\) 的解被漏掉了。常数 \(C\) 由初值定，不能先假定某个坐标的时间历程再反推。约束是状态空间里的关系，这一点在非完整情形尤其要守住。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L2-11.html"><span class="dir">上一课 · L2-11</span><span class="to">← 完整约束与拉格朗日乘子</span></a><a class="next" href="L2-13.html"><span class="dir">下一课 · L2-13</span><span class="to">刚体运动学：欧拉角与角速度 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 3 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ var t = L.tokens(); t.redSoft = getComputedStyle(document.documentElement).getPropertyValue('--red-soft').trim(); return t; };
+  var D2R = Math.PI/180;
+
+  /* ---------- 图 3-04 滚动圆盘俯视图 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-disk svg');
+    var gBase = el('g', {}, svg), gDyn = el('g', {}, svg);
+    var OX = 360, OY = 220, R = 0.10;
+    el('line', {x1:OX-300, y1:OY, x2:OX+300, y2:OY, class:'axis'}, gBase);
+    el('line', {x1:OX, y1:OY+170, x2:OX, y2:OY-180, class:'axis'}, gBase);
+    el('text', {x:OX+304, y:OY+4, 'font-size':'10.5', fill:tk().muted, text:'x'}, gBase);
+    el('text', {x:OX+6, y:OY-184, 'font-size':'10.5', fill:tk().muted, text:'y'}, gBase);
+
+    function draw(){
+      var phi = parseFloat(document.getElementById('s-phi').value)*D2R;
+      var w = parseFloat(document.getElementById('s-thd').value);
+      L.clear(gDyn);
+      var ux = Math.cos(phi), uy = -Math.sin(phi);      /* 屏幕坐标 */
+      /* 圆盘俯视：沿朝向的短棒 */
+      el('line', {x1:OX-ux*26, y1:OY-uy*26, x2:OX+ux*26, y2:OY+uy*26, stroke:tk().ink, 'stroke-width':'8', 'stroke-linecap':'round'}, gDyn);
+      el('line', {x1:OX-ux*30, y1:OY-uy*30, x2:OX+ux*30, y2:OY+uy*30, stroke:tk().muted, 'stroke-width':'1'}, gDyn);
+      /* 朝向角弧 */
+      var arc=[];
+      for(var i=0;i<=40;i++){
+        var a=phi*i/40;
+        arc.push((OX+70*Math.cos(a)).toFixed(1)+' '+(OY-70*Math.sin(a)).toFixed(1));
+      }
+      el('path', {d:'M '+arc.join(' L '), fill:'none', stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gDyn);
+      el('text', {x:OX+78*Math.cos(phi/2), y:OY-78*Math.sin(phi/2)+4, 'font-size':'11', fill:tk().warm, text:'φ'}, gDyn);
+      /* 速度 */
+      var v = R*w;
+      var len = 40 + v*80;
+      var tx = OX+ux*len, ty = OY+uy*len;
+      el('line', {x1:OX, y1:OY, x2:tx, y2:ty, stroke:tk().accent, 'stroke-width':'2.6'}, gDyn);
+      el('polygon', {points:tx+','+ty+' '+(tx-ux*12-uy*6)+','+(ty-uy*12+ux*6)+' '+(tx-ux*12+uy*6)+','+(ty-uy*12-ux*6), fill:tk().accent}, gDyn);
+      el('text', {x:tx+10, y:ty-8, 'font-size':'11', fill:tk().accent, text:'v = Rθ̇', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+      /* 分量 */
+      var vx = v*Math.cos(phi), vy = v*Math.sin(phi);
+      el('line', {x1:tx, y1:ty, x2:tx, y2:OY, stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gDyn);
+      el('line', {x1:tx, y1:ty, x2:OX, y2:ty, stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gDyn);
+      el('text', {x:tx+5, y:OY-8, 'font-size':'10.5', fill:tk().warm, text:'ẋ', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+      el('text', {x:OX+6, y:ty-8, 'font-size':'10.5', fill:tk().warm, text:'ẏ', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+      /* 横滑被禁 */
+      var sx = -uy, sy = ux;
+      el('line', {x1:OX, y1:OY, x2:OX+sx*84, y2:OY+sy*84, stroke:tk().red, 'stroke-width':'2', 'stroke-dasharray':'5 4'}, gDyn);
+      el('line', {x1:OX+sx*84-7, y1:OY+sy*84-7, x2:OX+sx*84+7, y2:OY+sy*84+7, stroke:tk().red, 'stroke-width':'1.8'}, gDyn);
+      el('line', {x1:OX+sx*84-7, y1:OY+sy*84+7, x2:OX+sx*84+7, y2:OY+sy*84-7, stroke:tk().red, 'stroke-width':'1.8'}, gDyn);
+      el('text', {x:OX+sx*90+4, y:OY+sy*90, 'font-size':'10.5', fill:tk().red, text:'横滑 = 0', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+      el('circle', {cx:OX, cy:OY, r:4, fill:tk().ink}, gDyn);
+
+      var rd = document.getElementById('disk-read');
+      rd.innerHTML = 'φ = '+num(phi/D2R,0)+'°　θ̇ = '+num(w,1)+' rad/s　v = '+num(v,3)+' m/s　ẋ = '+num(vx,3)+' m/s　ẏ = '+num(vy,3)+' m/s<br>f₁ = ẋ − Rθ̇cosφ = 0.000　f₂ = ẏ − Rθ̇sinφ = 0.000';
+    }
+    L.bind('s-phi', draw);
+    L.bind('s-thd', draw);
+    draw();
+  })();
+
+  /* ---------- 图 3-05 路径依赖 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-path svg');
+    var g = el('g', {}, svg);
+    var A = [100, 320], B = [620, 320], R = 0.10;
+    el('line', {x1:70, y1:320, x2:660, y2:320, class:'grid'}, g);
+    el('text', {x:660, y:338, 'font-size':'10', fill:tk().muted, text:'地面'}, g);
+
+    function arrow(x1,y1,x2,y2,col,dash){
+      var gx = el('g', {}, g);
+      el('line', {x1:x1, y1:y1, x2:x2, y2:y2, stroke:col, 'stroke-width':'2.2', 'stroke-dasharray':dash||'0'}, gx);
+      var dx=x2-x1, dy=y2-y1, dl=Math.sqrt(dx*dx+dy*dy);
+      if(dl>20){
+        var mx=(x1+x2)/2, my=(y1+y2)/2, ux=dx/dl, uy=dy/dl;
+        el('polygon', {points:(mx+ux*9)+','+(my+uy*9)+' '+(mx-uy*5)+','+(my+ux*5)+' '+(mx+uy*5)+','+(my-ux*5), fill:col}, gx);
+      }
+    }
+
+    function draw(){
+      var h = parseFloat(document.getElementById('s-h').value);
+      L.clear(g);
+      el('line', {x1:70, y1:320, x2:660, y2:320, class:'grid'}, g);
+      el('text', {x:660, y:338, 'font-size':'10', fill:tk().muted, text:'地面'}, g);
+      /* 直路 */
+      arrow(A[0], A[1], B[0], B[1], tk().accent, '0');
+      /* 绕行路 */
+      var P = [360, 320-h*300];
+      arrow(A[0], A[1], P[0], P[1], tk().red, '7 5');
+      arrow(P[0], P[1], B[0], B[1], tk().red, '7 5');
+      /* 端点 */
+      el('circle', {cx:A[0], cy:A[1], r:6, fill:tk().accent}, g);
+      el('circle', {cx:B[0], cy:B[1], r:6, fill:tk().accent}, g);
+      el('text', {x:A[0]-8, y:A[1]+26, 'text-anchor':'end', 'font-size':'12', fill:tk().ink2, text:'A'}, g);
+      el('text', {x:B[0]+8, y:B[1]+26, 'font-size':'12', fill:tk().ink2, text:'B'}, g);
+      el('text', {x:280, y:310, 'font-size':'10.5', fill:tk().accent, text:'直路 1.000 m', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+      el('text', {x:P[0]+10, y:P[1]-10, 'font-size':'10.5', fill:tk().red, text:'绕行', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+
+      var SA = 1.0, SB = 2*Math.sqrt(0.25+h*h);
+      var thA = SA/R, thB = SB/R, dth = thB-thA;
+      var rd = document.getElementById('path-read');
+      rd.innerHTML = 'h = '+num(h,2)+' m　L_A = 1.000 m　θ_A = '+num(thA,3)+' rad<br>'+
+        'L_B = '+num(SB,3)+' m　θ_B = '+num(thB,3)+' rad　Δθ = '+num(dth,3)+' rad = '+num(dth/(2*Math.PI),3)+' 圈';
+    }
+    L.bind('s-h', draw);
+    draw();
+  })();
+
+  /* ---------- 图 3-06 vakonomic 多余力矩 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-vak svg');
+    var g = el('g', {}, svg);
+    var OX = 250, OY = 200, R = 0.10, LAM = 1.0;
+    var BASE = 220, SCALE = 55;
+    el('line', {x1:60, y1:OY, x2:430, y2:OY, class:'grid'}, g);
+    el('line', {x1:520, y1:340, x2:520, y2:60, class:'axis'}, g);
+    el('line', {x1:490, y1:BASE, x2:690, y2:BASE, class:'axis'}, g);
+    el('text', {x:692, y:BASE+4, 'font-size':'10', fill:tk().muted, text:'Qφ'}, g);
+
+    function draw(){
+      var phi = parseFloat(document.getElementById('s-phi2').value)*D2R;
+      var w = parseFloat(document.getElementById('s-w2').value);
+      L.clear(g);
+      el('line', {x1:60, y1:OY, x2:430, y2:OY, class:'grid'}, g);
+      el('line', {x1:520, y1:340, x2:520, y2:60, class:'axis'}, g);
+      el('line', {x1:490, y1:BASE, x2:690, y2:BASE, class:'axis'}, g);
+      el('text', {x:692, y:BASE+4, 'font-size':'10', fill:tk().muted, text:'Qφ'}, g);
+      el('text', {x:530, y:92, 'font-size':'10.5', fill:tk().muted, text:'单位 N·m'}, g);
+
+      var ux=Math.cos(phi), uy=-Math.sin(phi);
+      el('line', {x1:OX-ux*26, y1:OY-uy*26, x2:OX+ux*26, y2:OY+uy*26, stroke:tk().ink, 'stroke-width':'8', 'stroke-linecap':'round'}, g);
+      el('line', {x1:OX, y1:OY, x2:OX+ux*110, y2:OY+uy*110, stroke:tk().accent, 'stroke-width':'2.4'}, g);
+      el('polygon', {points:(OX+ux*110)+','+(OY+uy*110)+' '+(OX+ux*110-ux*12-uy*6)+','+(OY+uy*110-uy*12+ux*6)+' '+(OX+ux*110-ux*12+uy*6)+','+(OY+uy*110-uy*12-ux*6), fill:tk().accent}, g);
+      el('text', {x:OX+ux*116, y:OY+uy*116+4, 'font-size':'11', fill:tk().accent, text:'v'}, g);
+      el('circle', {cx:OX, cy:OY, r:4, fill:tk().ink}, g);
+
+      var sinp = Math.sin(phi);
+      var qv = LAM*R*w*sinp;
+      var hgt = qv*SCALE;
+      /* 真实值 */
+      el('line', {x1:500, y1:BASE, x2:690, y2:BASE, stroke:tk().accent, 'stroke-width':'2.4'}, g);
+      el('text', {x:420, y:BASE+20, 'font-size':'10.5', fill:tk().accent, text:'真实 Qφ = 0'}, g);
+      /* vakonomic 柱 */
+      if(Math.abs(hgt) > 0.5){
+        var y2 = BASE-hgt;
+        el('rect', {x:548, y:Math.min(BASE,y2), width:44, height:Math.abs(hgt), fill:tk().redSoft, stroke:tk().red, 'stroke-width':'1.5'}, g);
+        el('text', {x:570, y:y2+(hgt>0?-6:16), 'text-anchor':'middle', 'font-size':'10.5', fill:tk().red, text:'vak'}, g);
+      } else {
+        el('text', {x:570, y:BASE-8, 'text-anchor':'middle', 'font-size':'10.5', fill:tk().red, text:'vak = 0'}, g);
+      }
+      /* 转向弧 */
+      if(Math.abs(sinp) > 0.03){
+        var sweep = sinp>0 ? 1 : 0;
+        var r0=55;
+        el('path', {d:'M '+(OX+r0)+' '+OY+' A '+r0+' '+r0+' 0 0 '+sweep+' '+(OX-r0)+' '+OY, fill:'none', stroke:tk().red, 'stroke-width':'2', 'stroke-dasharray':'6 4'}, g);
+        var dyA = sweep===1 ? -1 : 1;
+        var ex = OX-r0, ey = OY;
+        el('polygon', {points:ex+','+(ey+dyA*9)+' '+(ex-5)+','+ey+' '+(ex+5)+','+ey, fill:tk().red}, g);
+        el('text', {x:OX, y:OY-r0-6, 'text-anchor':'middle', 'font-size':'10.5', fill:tk().red, text:'多余转向力矩', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+      }
+
+      var rd = document.getElementById('vak-read');
+      rd.innerHTML = 'φ = '+num(phi/D2R,0)+'°　sinφ = '+num(sinp,3)+'　真实 Qφ = 0.000 N·m<br>'+
+        'vakonomic Qφ = λRθ̇sinφ = '+num(qv,3)+' N·m（取 λ = 1.0 N·s）';
+    }
+    L.bind('s-phi2', draw);
+    L.bind('s-w2', draw);
+    draw();
+  })();
+})();
+</script>
+</body>
+</html>

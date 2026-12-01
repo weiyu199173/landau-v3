@@ -3,138 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>从初中到朗道场论 · 第三版</title>
-<meta name="description" content="《从初中到朗道场论》第三版三栏网页版：正文、术语勾画与词典并排，公式离线预渲染。">
+<title>从初中到朗道场论 · 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="sample/assets/katex.css">
+<link rel="stylesheet" href="sample/assets/base.css">
 <style>
-:root{
-  --paper:#f3f0e7;--page:#fffdf7;--ink:#1e1d1a;--muted:#6b665c;
-  --line:#d8d1c1;--line2:#ebe5d8;--accent:#2f5d50;--accent2:#3f7a68;
-  --warn:#b5761f;--ok:#2e7d52;
-  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
-  --mono:"SFMono-Regular",Menlo,Consolas,monospace;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.8;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:960px;margin:0 auto;padding:0 26px}
-header.topbar{border-bottom:1px solid var(--line);background:rgba(243,240,231,.94);backdrop-filter:blur(10px);
-  position:sticky;top:0;z-index:10}
-.topbar .wrap{display:flex;align-items:baseline;gap:10px;padding:12px 26px}
-.brand{font-family:var(--sans);font-size:13px;color:var(--ink)}
-.brand b{font-size:14px;letter-spacing:.01em}
-.brand span{color:var(--muted)}
-.topbar nav{margin-left:auto;font-family:var(--sans);font-size:12px}
-.topbar nav a{color:var(--muted);padding:4px 8px;border-radius:5px}
-.topbar nav a:hover{background:var(--line2);color:var(--ink);text-decoration:none}
-main{padding:58px 0 24px}
-.kicker{font-family:var(--sans);font-size:11.5px;letter-spacing:.16em;color:var(--accent)}
-h1{font-size:42px;line-height:1.25;margin:10px 0 14px;letter-spacing:.01em;font-weight:600}
-.lede{font-size:18px;color:#45423b;max-width:44em;margin:0}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-family:var(--sans);font-size:12px;color:var(--muted)}
-.chip{background:var(--page);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
-.chip.ok{color:var(--ok);border-color:#bfd8c8}
-.chip.warn{color:var(--warn);border-color:#e3cfa9}
-
-h2.sec{font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--muted);
-  margin:46px 0 14px;font-weight:600}
-.vols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.vol{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--page);
-  border:1px solid var(--line);border-radius:14px;padding:24px 22px 20px;
-  box-shadow:0 1px 0 rgba(0,0,0,.02),0 18px 40px -36px rgba(0,0,0,.45);color:var(--ink)}
-a.vol{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-a.vol:hover{text-decoration:none;transform:translateY(-2px);border-color:#c3b9a4;
-  box-shadow:0 1px 0 rgba(0,0,0,.02),0 26px 48px -34px rgba(0,0,0,.5)}
-.vol .no{font-family:var(--sans);font-size:11.5px;letter-spacing:.12em;color:var(--accent)}
-.vol h3{margin:0;font-size:24px;font-weight:600;letter-spacing:.01em}
-.vol .desc{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0;flex:1}
-.vol .foot{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:11.5px;color:var(--muted)}
-.vol .foot .num{color:var(--ink)}
-.vol .arrow{margin-left:auto;color:var(--accent);font-size:16px}
-.badge{font-family:var(--sans);font-size:10.5px;padding:3px 8px;border-radius:999px;align-self:flex-start}
-.badge.ok{background:#e7f0ea;color:var(--ok)}
-.badge.warn{background:#f6ecd9;color:var(--warn)}
-.vol.locked{background:linear-gradient(180deg,#faf7ef,#f5f1e7);border-style:dashed;color:#5a564d}
-
-.fine{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--sans);
-  font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
-.fine a{color:var(--accent)}
-.fine .sep{width:100%;height:0}
-footer{padding:34px 0 56px;font-family:var(--sans);font-size:11.5px;color:#8a857c}
-footer .wrap{display:flex;flex-wrap:wrap;gap:6px 14px}
-@media (max-width:760px){
-  h1{font-size:32px}
-  .vols{grid-template-columns:1fr}
-  main{padding-top:36px}
-}
+  .vols{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:44px 0 0}
+  @media (max-width:980px){ .vols{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:680px){ .vols{grid-template-columns:1fr} }
+  .vol{border:1px solid var(--rule); background:var(--page); padding:24px 26px; color:var(--ink); border-bottom:1px solid var(--rule)}
+  .vol:hover{border-color:var(--teal)}
+  .vol .k{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--teal)}
+  .vol h2{font-family:var(--serif); font-size:26px; margin:10px 0 8px}
+  .vol p{font-size:15px; color:var(--ink-2); margin:0 0 14px}
+  .vol .go{font-family:var(--mono); font-size:12px; color:var(--teal)}
+  .howto{margin:56px 0 0; padding-top:32px; border-top:1px solid var(--rule)}
+  .howto h2{font-family:var(--serif); font-size:30px; margin:0 0 14px}
+  .howto h3{font-family:var(--sans); font-size:15px; letter-spacing:.05em; color:var(--teal); margin:28px 0 8px}
+  .howto p{font-size:16.5px; line-height:1.85; color:var(--ink-2); margin:0 0 12px; max-width:46em}
+  .howto-steps{margin:0 0 14px; padding-left:1.35em; font-size:16px; line-height:1.8; color:var(--ink-2); max-width:46em}
+  .howto-steps li{margin:.42em 0}
+  .howto-case{background:var(--page); border:1px solid var(--rule); border-left:3px solid var(--teal); padding:15px 18px; margin:14px 0 6px}
+  .howto-case p{font-size:15.5px; margin:0 0 8px}
+  .howto-case p:last-child{margin-bottom:0}
+  @media (max-width:560px){
+    .howto h2{font-size:25px}
+    .howto-case{padding:12px 13px}
+  }
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="wrap">
-    <div class="brand"><b>从初中到朗道场论</b><span>第三版</span></div>
-    <nav><a href="RULES.md">工程规则</a><a href="samples/three-col/vol01-ed2/index.html">第 1 卷</a><a href="samples/three-col/vol02-ed2/index.html">第 2 卷</a></nav>
-  </div>
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版</span></a>
+  <nav class="topnav" aria-label="卷导航">
+    <a href="sample/index.html">第一卷</a>
+    <a href="vol2/index.html">第二卷</a>
+    <a href="vol3/index.html">第三卷</a>
+    <a href="vol4/index.html">第四卷</a>
+    <a href="vol5/index.html">第五卷</a>
+    <a href="vol6/index.html">第六卷</a>
+    <a href="vol7/index.html">第七卷</a>
+    <a href="vol8/index.html">第八卷</a>
+    <a href="spec.html">规范</a>
+    <a href="progress.html">进度</a>
+    <a href="foundation.html">基座说明</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
 </header>
 
-<main>
-  <div class="wrap">
-    <div class="kicker">第三版 · 三栏网页版</div>
-    <h1>从初中到朗道场论</h1>
-    <p class="lede">正文、术语勾画与词典三栏并排，公式在构建期用离线 KaTeX 预渲染。每卷都可整包离线阅读，不依赖任何外部资源。</p>
-    <div class="meta">
-      <span class="chip ok">第 1 卷 30 节 · 已完工</span>
-      <span class="chip ok">第 2 卷 28 节 · 已完工</span>
-      <span class="chip warn">第 3 卷 · 在写</span>
-    </div>
+<main class="cover">
+  <div class="series">第二版 · 八卷 · 178 节 · 536 幅图</div>
+  <h1>从初中<br>到朗道场论<small>网页版 · 可拖可点的图 · 断网可读</small></h1>
+  <p class="intro">全书分八卷。第一卷从数轴走到波，管住符号、函数、三角、矢量与振动；第二卷从极限走到微分方程，把变化算清楚；第三卷把力学重写一遍，用约束、作用量与相空间取代逐点受力；第四卷打开物理学家的工具箱，复变、变换与偏微分方程一路铺到特殊函数；第五卷从光速不变出发，把时间与空间合成四维；第六卷换成高斯制，从场、高斯定律一路推到麦克斯韦方程、偶极辐射与四维张量；第七卷以等效原理为起点，把引力改写成时空曲率，从度规、联络、黎曼张量走到爱因斯坦方程、史瓦西解、黑洞热力学与宇宙学；第八卷回到场论本体，从拉格朗日密度、标量场与电磁场一路推到能动张量、多极展开、程函近似、爱因斯坦–希尔伯特作用量与能量动量赝张量，最后收口到史瓦西解、引力红移与 FRW 宇宙学。每节一个页面，公式由本地 KaTeX 渲染，图为内联 SVG，没有外部资源。</p>
 
-    <h2 class="sec">全书目录</h2>
-    <div class="vols">
-      <a class="vol" href="samples/three-col/vol01-ed2/index.html">
-        <div class="no">VOL. 1</div>
-        <h3>第 1 卷</h3>
-        <p class="desc">L0-01 至 L0-30。从最基础的语言与运算讲起，把每一步为什么成立说清楚。</p>
-        <span class="badge ok">已完成</span>
-        <div class="foot"><span><span class="num">30</span> 节</span><span>·</span><span>离线包 1.4 MB</span><span class="arrow">→</span></div>
-      </a>
-      <a class="vol" href="samples/three-col/vol02-ed2/index.html">
-        <div class="no">VOL. 2</div>
-        <h3>第 2 卷</h3>
-        <p class="desc">L1-01 至 L1-28。在语言与运算之上继续推进，为场论所需的分析工具铺路。</p>
-        <span class="badge ok">已完成</span>
-        <div class="foot"><span><span class="num">28</span> 节</span><span>·</span><span>离线包 1.5 MB</span><span class="arrow">→</span></div>
-      </a>
-      <div class="vol locked" aria-disabled="true">
-        <div class="no">VOL. 3</div>
-        <h3>第 3 卷</h3>
-        <p class="desc">从约束力与自由度重新出发，进入朗道《力学》的场论前夜。正在逐节写作与构建，暂不开放。</p>
-        <span class="badge warn">在写</span>
-        <div class="foot"><span><span class="num">10</span> / 19 节已构建</span><span class="arrow" style="opacity:.3">·</span></div>
-      </div>
-    </div>
+  <section class="howto" id="howto">
+    <h2>怎么用这套书</h2>
+    <p>这套资料不是拿来从头读到尾的。正文负责把话讲清，AI 负责陪你把每一句问透，笔记负责把问过的东西留下来。读、问、注、考，四步走完才算过了一节。</p>
 
-    <div class="fine">
-      <span>离线整包：</span>
-      <a href="dist/vol01-ed2.zip">第 1 卷 ZIP</a>
-      <a href="dist/vol02-ed2.zip">第 2 卷 ZIP</a>
-      <span class="sep"></span>
-      <span>构建规格：<a href="RULES.md">RULES.md</a></span>
-      <span>验收报告：<a href="acceptance/report-ed2.json">第 1 卷</a> · <a href="acceptance/report-ed2-vol02.json">第 2 卷</a> · <a href="acceptance/report-ed2-vol03.json">第 3 卷（在建）</a></span>
+    <h3>一、方法：把书交给 AI，用输出倒逼输入</h3>
+    <ol class="howto-steps">
+      <li>把仓库地址或站点地址交给 AI，说明你要它按“边学边注”的方式陪读。</li>
+      <li>在页面上选中任何一句，半句也行；浮条出现后点“复制锚点”。</li>
+      <li>把锚点粘给 AI 提问。AI 答完，再回到书里：这一句标红，旁边补一段小字注——这讲的是什么、为什么容易绊住、和哪一节相连。</li>
+      <li>值得考的地方，让 AI 出一道自测。答完角上标 \(\checkmark\) 或 \(\times\)；答错保留，并补一句提醒。</li>
+      <li>这些注和题一点点累积成本人批注本。<a href="progress.html">进度页</a>显示学到哪一节、哪节有几条注、几道题、答对几道。</li>
+    </ol>
+    <p>“用输出倒逼输入”是说：不问、不写、不答，读过的很容易只剩眼熟；把一句话讲出来、把一道题答错，才知道自己卡在哪里。“边学边改书”是说：注不是读后感，是下一次修订的线索；哪一句让你绊住，哪一句就该在书里留下标记，下一版就改那里。</p>
+
+    <h3>二、案例：从第一卷首页的一问开始</h3>
+    <p>在第一卷首页选中“全书分八卷……第八卷回到场论本体……”这一段，问 AI：为什么极限要放到第二卷。回答可以压成三层。</p>
+    <div class="howto-case">
+      <p><b>第一层，第一卷的活儿是把符号练成肌肉记忆。</b>数轴、不等式、函数、三角、矢量、振动，全是在练手上的活。ε-δ 的门槛在不等式运算，不在极限概念本身；不等式没过关，极限只会变成背定义。</p>
+      <p><b>第二层，先有“变”的物理图像，再抽象。</b>振动放在极限之前，是因为手里先有一个活生生的变：振子的速度是位置的变化率，加速度又是速度的变化率。有了这个图像，再去看“无限逼近”，极限就不是凭空掉下来的形式。</p>
+      <p><b>第三层，第二卷才接得上第三卷。</b>第二卷从极限推到微分方程，把“变化”写成一套语言；第三卷才敢用作用量、变分重写力学。第一卷造工具，第二卷造语言，第三卷用语言重写力学。顺序不是难度排序，是依赖排序。</p>
     </div>
+    <p>这条问答落到页面上是这样的。原句里“第二卷从极限走到微分方程，把变化算清楚”标红，句末带序号；旁边的小字注写：“我原来以为极限只是第二卷的技术门槛。回头看，第一卷真正练的是不等式和符号的肌肉记忆；没有振动里那个‘速度是位置的变化率’，ε-δ 只剩形式。极限放在第二卷，是因为它要接着把变化写成语言，而不是因为概念本身更难。”注的末尾挂一道自测：“为什么 ε-δ 放在振动之后，而不是紧接函数？”选项里正确的一条是“要先有速度是位置变化率的物理图像，抽象才有落点”。答对，角上标 \(\checkmark\)；答错，角上标 \(\times\)，下面补一句“先回到振子那节的图，看速度怎么由位置求出来”，题不消失，提醒也留着。</p>
+
+    <h3>三、操作说明</h3>
+    <p>把仓库地址 <span class="mono">https://github.com/weiyu199173/landau</span> 或站点地址 <span class="mono">https://37mhhzstkdh3jagfcbu.traesite.cn</span> 交给 AI，直接说：“按这本书的边学边注方式陪我读。我选中一句，你把锚点接住，先讲清楚，再把注写进 notes/volN.json，值得考就出一道自测。”打开任意一节，选中要问的句子，点浮条上的“复制锚点”，把复制到的两行粘给 AI 即可。锚点长这样：</p>
+    <div class="howto-case"><p class="mono" style="font-size:13.5px">vol7/L6-13#eecce4ca<br>“在赤道面 θ=π/2 上，史瓦西时空”</p></div>
+    <p>AI 拿到锚点后，会在对应卷的 <span class="mono">notes/volN.json</span> 里追加一条记录，写明前后文、原句、笔记和可选的题；下一次打开页面，红标、小字注和自测就出现在原位。找不到原句时不会静默丢掉，会落到本节末尾的“本节补充注”里，并注明原句已改动。</p>
+  </section>
+
+  <div class="vols">
+    <a class="vol" href="sample/index.html">
+      <div class="k">第 1 卷 · 5 章 · 30 节</div>
+      <h2>从数轴到波</h2>
+      <p>代数、函数、三角与解析几何、矢量与力、能量与振动。72 幅图，大半可交互。</p>
+      <div class="go">进入第一卷目录 →</div>
+    </a>
+    <a class="vol" href="vol2/index.html">
+      <div class="k">第 2 卷 · 4 章 · 28 节</div>
+      <h2>从极限到方程</h2>
+      <p>极限与微分、级数与积分、多元与场、微分方程。80 幅图，大半可交互。</p>
+      <div class="go">进入第二卷目录 →</div>
+    </a>
+    <a class="vol" href="vol3/index.html">
+      <div class="k">第 3 卷 · 4 章 · 19 节</div>
+      <h2>从约束到相空间</h2>
+      <p>拉格朗日力学、最小作用量与对称性、刚体、哈密顿力学。58 幅图，大半可交互。</p>
+      <div class="go">进入第三卷目录 →</div>
+    </a>
+    <a class="vol" href="vol4/index.html">
+      <div class="k">第 4 卷 · 4 章 · 23 节</div>
+      <h2>从复平面到特殊函数</h2>
+      <p>复变函数、傅里叶与积分变换、偏微分方程、特殊函数与渐近。72 幅图，大半可交互。</p>
+      <div class="go">进入第四卷目录 →</div>
+    </a>
+    <a class="vol" href="vol5/index.html">
+      <div class="k">第 5 卷 · 3 章 · 23 节</div>
+      <h2>从光速到四维时空</h2>
+      <p>相对性原理与洛伦兹变换、四维运动学与动力学、相对论电动力学接口。72 幅图，大半可交互。</p>
+      <div class="go">进入第五卷目录 →</div>
+    </a>
+    <a class="vol" href="vol6/index.html">
+      <div class="k">第 6 卷 · 4 章 · 23 节</div>
+      <h2>从场到电磁波</h2>
+      <p>高斯制、静场与高斯定律、麦克斯韦方程与电磁波、电流与辐射、四维张量。72 幅图，大半可交互。</p>
+      <div class="go">进入第六卷目录 →</div>
+    </a>
+    <a class="vol" href="vol7/index.html">
+      <div class="k">第 7 卷 · 5 章 · 22 节</div>
+      <h2>从等效原理到弯曲时空</h2>
+      <p>微分几何基础、曲率与爱因斯坦方程、史瓦西解与经典检验、黑洞与宇宙学。72 幅图，大半可交互。</p>
+      <div class="go">进入第七卷目录 →</div>
+    </a>
+    <a class="vol" href="vol8/index.html">
+      <div class="k">第 8 卷 · 3 章 · 10 节</div>
+      <h2>从作用量到场方程</h2>
+      <p>拉格朗日密度、标量场与电磁场、能动张量与多极展开、爱因斯坦–希尔伯特作用量、赝张量与宇宙学红移。38 幅图，大半可交互。</p>
+      <div class="go">进入第八卷目录 →</div>
+    </a>
   </div>
+
+  <p style="font-size:15.5px;color:var(--muted);margin-top:28px">视觉规范与图文约定见 <a href="spec.html">《第二版视觉与图文规范》</a>。</p>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>《从初中到朗道场论》第三版</span>
-    <span>·</span>
-    <span>正文一字不改，仅做包裹、换行、公式预渲染与术语勾画</span>
-  </div>
-</footer>
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 朱纯 著 · 断网可读</footer>
 
+<script src="assets/landau-pack.js"></script>
 </body>
 </html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2-02 广义坐标与位形空间 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 3 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L2-01.html">01</a><a href="L2-02.html">02</a><a href="L2-03.html">03</a>
+    <a href="L2-04.html">04</a><a href="L2-05.html">05</a><a href="L2-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 1 章 · L2-02</span></div>
+  <h1>广义坐标与位形空间</h1>
+  <p class="standfirst">篮球表面落了一只蚂蚁。要说出它在哪儿，你不必报三个坐标：到球心的距离已经被球本身定死，剩下离顶点多远、绕轴转到哪个方向，两个角就够了。约束做的事，就是把三个数压成两个数；这一节要做的，是把这个“压”写成能算的式子。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L2-01 约束与自由度、L0-20 矢量分解</span>
+    <span>这一节解决：参数化 · 位形空间 · 速度两项 · 雅可比秩</span>
+  </div>
+</header>
+
+<p class="lede">上一课末尾留下一句很省事的话：选一组独立的广义坐标，约束力就不必出场。可第一道坎马上来了——怎么选。平面单摆用摆角，球面摆用两个角，珠子在螺旋线上只用一个参数。它们单位不同、数目不同，手上的动作却是同一个：给约束面重新刻一道尺。</p>
+
+<h2 id="s-L2-02-01">约束面不用解，刻上刻度就行</h2>
+
+<p>设系统有 \(N\) 个质点，本来是 \(3N\) 个笛卡尔坐标，外加 \(k\) 条彼此独立的完整约束。自由度为 \(n=3N-k\)。接下来不是逐条去解这 \(k\) 个方程，而是找 \(n\) 个参数 \(q^1,\dots,q^n\)，把每个质点的位置直接写成这些参数的函数：</p>
+
+<div class="eq" id="eq-3-1-2-01">
+  <div class="no">(3.1.5)</div>
+  \[ \mathbf r_i=\mathbf r_i(q^1,\dots,q^n,t),\qquad i=1,\dots,N. \]
+</div>
+
+<p>平面单摆是最小的一座样品。取 \(q=\theta\)，绳与竖直向下的夹角，摆球位置写成</p>
+
+<div class="eq" id="eq-3-1-2-02">
+  \[ \mathbf r=(l\sin\theta,\,-l\cos\theta). \]
+</div>
+
+<p>约束 \(x^2+y^2=l^2\) 呢？代进去：\(l^2\sin^2\theta+l^2\cos^2\theta=l^2\)。约束没有被解掉，它是被自动满足了——右边恒等于 \(l^2\)，与 \(\theta\) 取什么值无关。</p>
+
+<p>球面摆要两个参数。\(\theta\) 仍与竖直向下量，\(\varphi\) 绕竖直轴转：</p>
+
+<div class="eq" id="eq-3-1-2-03">
+  \[ \mathbf r=l(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ -\cos\theta). \]
+</div>
+
+<p>代进 \(x^2+y^2+z^2\)，得 \(l^2(\sin^2\theta\cos^2\varphi+\sin^2\theta\sin^2\varphi+\cos^2\theta)=l^2(\sin^2\theta+\cos^2\theta)=l^2\)。两个参数，两个自由度，账正好平，没有一个多余。</p>
+
+<p>螺旋线上的珠子更省。三个坐标、两条约束，剩一个参数 \(\varphi\) 就够：</p>
+
+<div class="eq" id="eq-3-1-2-04">
+  \[ \mathbf r=(a\cos\varphi,\ a\sin\varphi,\ c\varphi). \]
+</div>
+
+<p>\(\varphi\) 是角，转一圈，珠子既绕轴一周，又沿轴爬高 \(2\pi c\)。参数甚至连“长度”都不必是。</p>
+
+<p>这三件事的共同点：参数化不是解约束，而是把约束面自己的坐标写出来。此后约束方程不必再出现在方程组里，因为它已经写进了映射 \(\mathbf r(q,t)\) 里面。</p>
+
+<p><b>角度也是坐标，但量纲要当心。</b>\(\theta\) 的单位是弧度，\(\dot\theta\) 是 rad/s；\(x\) 的单位是米，\(\dot x\) 是 m/s。同一个式子里每一项的量纲必须一致。弧度在量纲上算 \(1\)，所以 \(l\theta\) 是米、\(l\dot\theta\) 是 m/s，不会因为“角没有量纲”而乱套。但如果某个式子里同时冒出 \(v\) 与 \(\dot\theta\) 相加，那就一定写错了。</p>
+
+<h2 id="s-L2-02-02">一个点，一个姿势</h2>
+
+<p>把 \(n\) 个广义坐标各当一根轴，得到一个 \(n\) 维空间。系统的一个位形是这里面一个点，一段运动是里面一条曲线。这个空间叫<b>位形空间</b>，记作 \(\mathcal Q\)。</p>
+
+<p>双摆是最好的例子。两根杆、两个角 \((\theta_1,\theta_2)\)，位形空间是一张平面。平面上一个点，唯一确定双摆的一个姿势；给定初始姿势，整套摆动就是平面上一条曲线。可回到真实空间去看：第二只摆球划出的轨迹是一团纠缠的线，既不周期，也很难一眼看出两个角各自在做什么。位形空间把“姿势”和“姿势画出来是什么样”拆开了。</p>
+
+<p>严格说，\(\theta\) 与 \(\theta+2\pi\) 是同一个姿势，所以这张平面要把对边粘起来，粘成一个环面。局部计算用平面就够，这个细节留到讲环面那类系统时再碰。</p>
+
+<figure class="lab" id="fig-cfg">
+  <div class="lab-head"><span class="fig-no">图 1-04</span><h3>左边一个点，右边一个姿势</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="双摆的位形平面与真实空间中的姿势对照"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-t1">第一杆角 \(\theta_1\) <output id="o-t1">120</output> °</label><input id="s-t1" type="range" min="-180" max="180" step="1" value="120" data-dp="0"></div>
+    <div class="ctrl"><label for="s-t2">第二杆角 \(\theta_2\) <output id="o-t2">20</output> °</label><input id="s-t2" type="range" min="-180" max="180" step="1" value="20" data-dp="0"></div>
+    <div class="readout" id="cfg-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>两个滑块分别拖 \(\theta_1\) 和 \(\theta_2\)。左边那个点在平面上走到哪儿，右边双摆就摆成什么样；读数给出第二只摆球在真实空间里的 \((x,y)\)。把 \(\theta_2\) 从 \(-180^\circ\) 拖到 \(180^\circ\)，右边第二根杆正好转完一圈，左边那个点却只是沿竖直方向上下移动——两个空间中“走一圈”的样子完全不同，这就是要把位形空间单独画出来的理由。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-02-03">速度为什么有两笔账</h2>
+
+<p>位置写成 \(q\) 的函数之后，速度就是对时间求导。链式法则给出两项（L1-18）：</p>
+
+<div class="eq" id="eq-3-1-2-05">
+  <div class="no">(3.1.6)</div>
+  \[ \dot{\mathbf r}_i=\sum_{a=1}^{n}\frac{\partial\mathbf r_i}{\partial q^a}\dot q^a+\frac{\partial\mathbf r_i}{\partial t}. \]
+</div>
+
+<p>第一项逐个 \(q^a\) 求和：把约束面冻住，沿每个 \(q\) 方向走一步，速度各是多少。第二项只在约束面本身移动时出现：质点哪怕 \(q\) 一点没变，也会被面带着走。</p>
+
+<p>要看清这两项，得让第二项不等于零。珠子穿在一根水平金属丝上，丝整体以常速 \(v\) 竖直上升，珠子沿丝滑动，水平位置记为 \(x\)。取 \(q=x\)：</p>
+
+<div class="eq" id="eq-3-1-2-06">
+  \[ \mathbf r=(x,\ vt),\qquad \dot{\mathbf r}=(\dot x,\ v). \]
+</div>
+
+<p>这里 \(\partial\mathbf r/\partial t=(0,v)\)，不为零。动能因此分成两块：</p>
+
+<div class="eq" id="eq-3-1-2-07">
+  <div class="no">(3.1.9)</div>
+  \[ T=\frac12m(\dot x^2+v^2). \]
+</div>
+
+<p>第二块 \(v^2\) 既不含 \(x\) 也不含 \(\dot x\)，所以它不会出现在 \(x\) 的方程里。但它绝不该被扔：金属丝在托着珠子往上走，对珠子做了功，能量账上必须记这一笔。L2-17 会拿这个例子说明，含时约束下哈密顿量并不等于机械能。</p>
+
+<figure class="lab" id="fig-wire">
+  <div class="lab-head"><span class="fig-no">图 1-05</span><h3>一根上升的丝，把速度拆成两截</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="水平金属丝上升时珠子的速度分解与动能"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-v">丝的速度 \(v\) <output id="o-v">1.5</output> m/s</label><input id="s-v" type="range" min="-3" max="3" step="0.1" value="1.5" data-dp="1"></div>
+    <div class="ctrl"><label for="s-xd">珠子的 \(\dot x\) <output id="o-xd">1</output> m/s</label><input id="s-xd" type="range" min="-3" max="3" step="0.1" value="1" data-dp="1"></div>
+    <div class="readout" id="wire-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖 \(v\)，金色箭头（\(\partial\mathbf r/\partial t\)）伸长或缩短，丝上下那几根虚线跟着挪位；拖 \(\dot x\)，看青色箭头。两个箭头从同一点出发，合成深色的总速度。读数把 \(T\) 的两块分开列：把 \(v\) 拖到 \(0\)，第二块归零，珠子退回成一维自由粒子；把 \(\dot x\) 拖到 \(0\)，珠子只跟着丝走，第一块归零。</p></figcaption>
+</figure>
+
+<p>把时间冻住，只让 \(q\) 变一点点，得到的是<b>虚位移</b>。\(\delta t=0\)，所以 \(\partial\mathbf r_i/\partial t\) 这一项整个不出现：</p>
+
+<div class="eq" id="eq-3-1-2-08">
+  <div class="no">(3.1.7)</div>
+  \[ \delta\mathbf r_i=\sum_{a=1}^{n}\frac{\partial\mathbf r_i}{\partial q^a}\delta q^a. \]
+</div>
+
+<p>与真实位移对照：\(\mathrm d\mathbf r_i=\dot{\mathbf r}_i\,\mathrm dt\) 含两笔，\(\delta\mathbf r_i\) 只含一笔。这不是“小位移近似”，\(\delta t=0\) 是定义。L2-01 里“理想约束力不做虚功”用的正是 \(\delta\mathbf r\)；若换成真实位移，含时约束下会多出 \(\mathbf N_i\cdot(\partial\mathbf r_i/\partial t)\,\mathrm dt\) 这一项，而它一般不为零——电梯地板托着人上升，支持力做的功就在这一项里。L2-06 会把 \(\delta\) 与 \(\mathrm d\) 的差别单独讲一遍。</p>
+
+<h2 id="s-L2-02-04">参数够不够，看雅可比</h2>
+
+<p>数出参数有几个，只说明“数目对”。真正的要求是：这 \(n\) 个参数之间不能藏着函数关系。</p>
+
+<p>把 (3.1.7) 看成一次矩阵乘法：\(\delta\mathbf r\) 是 \(3N\) 维向量，\(\delta q\) 是 \(n\) 维向量，中间那个矩阵的元是 \(J_{ia}=\partial r_i/\partial q^a\)。独立性要求：只有 \(\delta q=0\) 才能让所有 \(\delta r_i=0\)，也就是 \(J\) 的 \(n\) 列线性无关：</p>
+
+<div class="eq" id="eq-3-1-2-09">
+  <div class="no">(3.1.8)</div>
+  \[ \mathrm{rank}\,J=n,\qquad J_{ia}=\frac{\partial r_i}{\partial q^a}. \]
+</div>
+
+<p>反例随手可造。单摆取 \(q^1=\theta\)、\(q^2=2\theta\)，两个参数满足 \(q^2-2q^1=0\)，雅可比两列成比例，秩只有 \(1\)。方程会凭空多出一个恒等式，变分的时候它被当成一条新约束，算出来的东西全错。</p>
+
+<p>能反解就满秩。写完 \(\mathbf r(q)\) 之后问一句：给我一组 \(\mathbf r\)，能不能唯一算出 \(q\)？能，就局部满秩。球面摆在 \(\theta=0\) 与 \(\theta=180^\circ\) 处做不到——所有经线在那里交于一点，方位角 \(\varphi\) 没有定义，雅可比退化。这是坐标的毛病，不是球的毛病：换一组坐标，奇点只会搬到别处，L2-13 的欧拉角也有同样的坑。</p>
+
+<figure class="lab" id="fig-jac">
+  <div class="lab-head"><span class="fig-no">图 1-06</span><h3>两列张成的平行四边形，面积就是秩</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="球面摆在不同参数组下雅可比两列的夹角与面积"></svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="参数组">
+      <button type="button" id="jac-a" aria-pressed="true">θ, φ</button>
+      <button type="button" id="jac-b" aria-pressed="false">θ, θ+φ</button>
+      <button type="button" id="jac-c" aria-pressed="false">θ, 2θ</button>
+    </div>
+    <div class="ctrl"><label for="s-jth">球面摆的 \(\theta\) <output id="o-jth">40</output> °</label><input id="s-jth" type="range" min="0" max="180" step="1" value="40" data-dp="0"></div>
+    <div class="readout" id="jac-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>\(\theta\) 从球的最低点量起。右边金线围出的平行四边形由雅可比的两列张成，面积正比于 \(\sin\theta\)。切到 \((\theta,2\theta)\)：红箭头与青箭头压在同一直线上，面积归零，秩掉到 1——两个参数其实只说了一件事。再把 \(\theta\) 拖到 \(0\) 或 \(180^\circ\)，任何一组参数的平行四边形都会塌掉，那是球坐标自己的极点，与参数选法无关。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-02-05">算例：球面摆的速度与动能</h2>
+
+<p>绳长 \(l=1.2\ \mathrm{m}\)，质量 \(m=0.8\ \mathrm{kg}\)。某时刻 \(\theta=40^\circ\)、\(\dot\theta=0.50\ \mathrm{rad/s}\)、\(\varphi=0\)、\(\dot\varphi=2.0\ \mathrm{rad/s}\)。求速度大小与动能。</p>
+
+<p>由 \(\mathbf r=l(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ -\cos\theta)\) 求导，两个切向分量互相垂直，平方直接相加：</p>
+
+<div class="eq" id="eq-3-1-2-10">
+  \[ v^2=l^2\big(\dot\theta^2+\sin^2\theta\,\dot\varphi^2\big). \]
+</div>
+
+<p>代入：\(\sin40^\circ=0.6428\)，\(\sin^2\theta=0.4132\)；\(\dot\theta^2=0.25\)，\(\sin^2\theta\,\dot\varphi^2=0.4132\times4=1.6528\)。括号内 \(0.25+1.6528=1.9028\)，乘 \(l^2=1.44\) 得 \(v^2=2.740\ \mathrm{m^2/s^2}\)，\(v=1.655\ \mathrm{m/s}\)。</p>
+
+<p>动能 \(T=\frac12mv^2=0.5\times0.8\times2.740=1.096\ \mathrm{J}\)。</p>
+
+<p>端点检查。\(\theta=0\)（竖直向下）时 \(\sin\theta=0\)，\(v=l|\dot\theta|\)，方位角转得再快也不产生速度——球面摆退化成一维单摆；\(\theta=90^\circ\) 时 \(v^2=l^2(\dot\theta^2+\dot\varphi^2)\)，两个正交方向的切速度直接叠加。公式在两个端点都对，说明没有把因子放错。</p>
+
+<p><b>量纲与适用条件。</b>\(l\dot\theta\) 是 m，\(l\sin\theta\,\dot\varphi\) 也是 m，平方和是 m²/s²，乘质量得 J。适用前提：绳长固定、忽略绳的转动惯量。绳若可伸长，\(l=l(t)\)，求导会多出 \(\dot l\) 的一项（练习 2）。</p>
+
+<h2 id="s-L2-02-06">常见错误清单</h2>
+
+<div class="wrong">
+  <span class="tag">含时约束把 \(\partial\mathbf r/\partial t\) 丢了</span>
+  <p>表现：丝在上升，仍写 \(T=\frac12m\dot x^2\)。取 \(m=0.5\ \mathrm{kg}\)、\(\dot x=1.0\ \mathrm{m/s}\)、\(v=2.0\ \mathrm{m/s}\)，正确值是 \(0.25\times(1+4)=1.25\ \mathrm{J}\)，漏项只剩 \(0.25\ \mathrm{J}\)，差五倍；少掉的 \(1.0\ \mathrm{J}\) 正是丝托着珠子做的功。</p>
+  <p>纠正：先写 \(\mathbf r(q,t)\)，老老实实求导，速度是 \((\dot x,v)\)，两项都进动能。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">参数个数等于自由度，就以为独立</span>
+  <p>表现：单摆取 \((\theta,2\theta)\) 当两个坐标，或者球面摆取 \((\theta,\theta+\varphi)\) 而不检查。前者两列成比例，秩 1；后者一般秩 2，但在 \(\theta=0\) 处一起退化。</p>
+  <p>纠正：算雅可比秩，或者试着反解。“个数对”只是必要条件。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把虚位移写成真实位移</span>
+  <p>表现：\(\delta\mathbf r=\dot{\mathbf r}\,\delta t\)。这样写等于让时间也走，含时约束下会凭空多出 \(\partial\mathbf r/\partial t\) 那一项，理想约束力不做虚功的前提被破坏。</p>
+  <p>纠正：虚位移冻结时间，只保留 \(\sum_a(\partial\mathbf r/\partial q^a)\delta q^a\)。</p>
+</div>
+
+<h2 id="s-L2-02-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>平面单摆取 \(\theta\) 为广义坐标，写出 \(\mathbf r(\theta)\) 与 \(T(\theta,\dot\theta)\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\mathbf r=(l\sin\theta,\,-l\cos\theta)\)，求导得 \(\dot{\mathbf r}=(l\cos\theta\,\dot\theta,\ l\sin\theta\,\dot\theta)\)，故</p>
+    <p>\(v^2=l^2\dot\theta^2(\cos^2\theta+\sin^2\theta)=l^2\dot\theta^2,\qquad T=\frac12ml^2\dot\theta^2\)。</p>
+    <p><b>核对：</b>用弧长 \(s=l\theta\) 作坐标，\(T=\frac12m\dot s^2=\frac12ml^2\dot\theta^2\)，两者一致。绳长约束在参数化里自动满足，没有出现。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>若单摆的绳长按 \(l(t)=l_0+ut\) 缓慢变化（\(u\) 为常速），仍取 \(\theta\) 为广义坐标，重写 \(T\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\mathbf r=l(t)(\sin\theta,-\cos\theta)\)，求导得</p>
+    <p>\(\dot{\mathbf r}=\dot l(\sin\theta,-\cos\theta)+l\dot\theta(\cos\theta,\sin\theta)\)。</p>
+    <p>两项点积为零（一个沿绳、一个垂直绳），平方直接相加：</p>
+    <p>\(T=\frac12m\big(\dot l^2+l^2\dot\theta^2\big)=\frac12m\big(u^2+(l_0+ut)^2\dot\theta^2\big)\)。</p>
+    <p><b>说明：</b>\(u^2\) 项来自含时约束，不含 \(\theta,\dot\theta\)，不影响 \(\theta\) 的方程，但影响能量记账——拉绳的电机在做功。<b>端点：</b>\(u=0\) 时回到 \(\frac12ml_0^2\dot\theta^2\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>球面摆取 \(q^1=\theta\)、\(q^2=\theta+\varphi\)。自由度还是 2 吗？雅可比秩是多少？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>自由度由系统本身决定，仍是 2；参数也仍是两个。要查的是这两列是否独立。由 \(\varphi=q^2-q^1\)，</p>
+    <p>\(\dfrac{\partial\mathbf r}{\partial q^1}=\dfrac{\partial\mathbf r}{\partial\theta}-\dfrac{\partial\mathbf r}{\partial\varphi},\qquad \dfrac{\partial\mathbf r}{\partial q^2}=\dfrac{\partial\mathbf r}{\partial\varphi}\)。</p>
+    <p>在 \(\theta\ne0\) 处 \(\partial\mathbf r/\partial\varphi\ne0\)，而它与 \(\partial\mathbf r/\partial\theta\) 垂直，组合后两列一般线性无关，秩为 2。</p>
+    <p><b>结论：</b>这是一组合法坐标。但它在 \(\theta=0\) 处与 \((\theta,\varphi)\) 一样退化。换一组坐标不能消除球坐标的极点，只能把奇点挪个地方——独立性是局部性质。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L2-01.html"><span class="dir">上一课 · L2-01</span><span class="to">← 为什么重述力学：约束力与自由度</span></a><a class="next" href="L2-03.html"><span class="dir">下一课 · L2-03</span><span class="to">拉格朗日量：为什么是 T−V →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 3 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ var t = L.tokens(); t.redSoft = getComputedStyle(document.documentElement).getPropertyValue('--red-soft').trim(); return t; };
+  var D2R = Math.PI/180;
+  var TEAL=tk().accent, RED=tk().red, GOLD=tk().warm, MUT=tk().muted, INK2=tk().ink2, INK=tk().ink;
+
+  function arw(g,x1,y1,x2,y2,col,w,dash){
+    el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:col,'stroke-width':w,'stroke-dasharray':dash||'0'},g);
+    var dx=x2-x1, dy=y2-y1, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<6) return;
+    dx/=d; dy/=d;
+    var hx=x2-dx*9, hy=y2-dy*9;
+    el('polygon',{points:x2.toFixed(1)+','+y2.toFixed(1)+' '+(hx-dy*4.5).toFixed(1)+','+(hy+dx*4.5).toFixed(1)+' '+(hx+dy*4.5).toFixed(1)+','+(hy-dx*4.5).toFixed(1), fill:col},g);
+  }
+
+  /* ---------- 图 1-04 位形空间与双摆 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-cfg svg');
+    var gb = el('g',{},svg), gd = el('g',{},svg);
+    var CX=200, CY=196, H=130, SC=H/180;
+    el('rect',{x:CX-H,y:CY-H,width:2*H,height:2*H,fill:'none',stroke:tk().rule,'stroke-width':'1'},gb);
+    el('line',{x1:CX-H,y1:CY,x2:CX+H,y2:CY,class:'axis'},gb);
+    el('line',{x1:CX,y1:CY-H,x2:CX,y2:CY+H,class:'axis'},gb);
+    [-90,90].forEach(function(a){
+      el('line',{x1:CX+a*SC,y1:CY-H,x2:CX+a*SC,y2:CY+H,class:'grid'},gb);
+      el('line',{x1:CX-H,y1:CY-a*SC,x2:CX+H,y2:CY-a*SC,class:'grid'},gb);
+    });
+    el('text',{x:CX,y:CY-H-12,'font-size':'10.5',fill:MUT,'text-anchor':'middle',text:'θ₂'},gb);
+    el('text',{x:CX,y:CY+H+22,'font-size':'10.5',fill:MUT,'text-anchor':'middle',text:'θ₁'},gb);
+    el('text',{x:CX-H-8,y:CY-H+10,'font-size':'9.5',fill:MUT,'text-anchor':'end',text:'180°'},gb);
+    el('text',{x:CX-H-8,y:CY+H+2,'font-size':'9.5',fill:MUT,'text-anchor':'end',text:'−180°'},gb);
+    el('text',{x:CX-H,y:CY+18,'font-size':'9.5',fill:MUT,text:'−180°'},gb);
+    el('text',{x:CX+H,y:CY+18,'font-size':'9.5',fill:MUT,'text-anchor':'end',text:'180°'},gb);
+    el('text',{x:CX+6,y:CY+18,'font-size':'10',fill:MUT,text:'0'},gb);
+
+    function draw(){
+      var t1 = parseFloat(document.getElementById('s-t1').value);
+      var t2 = parseFloat(document.getElementById('s-t2').value);
+      L.clear(gd);
+      var px=CX+t1*SC, py=CY-t2*SC;
+      el('line',{x1:CX,y1:py,x2:px,y2:py,stroke:GOLD,'stroke-width':'1','stroke-dasharray':'4 4'},gd);
+      el('line',{x1:px,y1:CY,x2:px,y2:py,stroke:GOLD,'stroke-width':'1','stroke-dasharray':'4 4'},gd);
+      el('circle',{cx:px,cy:py,r:7,fill:TEAL},gd);
+      if(px>268){
+        el('text',{x:px-11,y:py-9,'font-size':'10.5',fill:TEAL,'text-anchor':'end',text:'('+num(t1,0)+'°, '+num(t2,0)+'°)'},gd);
+      } else {
+        el('text',{x:px+10,y:py-9,'font-size':'10.5',fill:TEAL,text:'('+num(t1,0)+'°, '+num(t2,0)+'°)'},gd);
+      }
+
+      var A1=t1*D2R, A2=t2*D2R;
+      var bx=500, by=190, L1=84, L2=78;
+      var x1=bx+L1*Math.sin(A1), y1=by+L1*Math.cos(A1);
+      var x2=x1+L2*Math.sin(A2), y2=y1+L2*Math.cos(A2);
+      el('line',{x1:bx-36,y1:by-12,x2:bx+36,y2:by-12,stroke:INK2,'stroke-width':'1.2'},gd);
+      for(var i=-34;i<=34;i+=9){
+        el('line',{x1:bx+i,y1:by-12,x2:bx+i-7,y2:by-4,stroke:tk().rule,'stroke-width':'1'},gd);
+      }
+      el('line',{x1:bx,y1:by,x2:x1,y2:y1,stroke:TEAL,'stroke-width':'2.4'},gd);
+      el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:RED,'stroke-width':'2.4'},gd);
+      el('circle',{cx:bx,cy:by,r:4,fill:INK},gd);
+      el('circle',{cx:x1,cy:y1,r:7,fill:TEAL},gd);
+      el('circle',{cx:x2,cy:y2,r:9,fill:RED},gd);
+      el('text',{x:bx-12,y:by+17,'font-size':'10',fill:MUT,'text-anchor':'end',text:'悬点'},gd);
+      el('text',{x:x1+11,y:y1+4,'font-size':'10',fill:TEAL,text:'1'},gd);
+      el('text',{x:x2+12,y:y2+4,'font-size':'10',fill:RED,text:'2'},gd);
+      el('text',{x:624,y:44,'font-size':'9.5',fill:MUT,'text-anchor':'end',text:'两杆各长 1.0 m'},gd);
+
+      var rx=Math.sin(A1)+Math.sin(A2), ry=Math.cos(A1)+Math.cos(A2);
+      document.getElementById('cfg-read').innerHTML =
+        'θ₁ = '+num(t1,0)+'°　θ₂ = '+num(t2,0)+'°　摆球 2：(x, y) = ('+num(rx,2)+', '+num(ry,2)+') m　（原点在悬点，y 向下）';
+    }
+    L.bind('s-t1', draw);
+    L.bind('s-t2', draw);
+  })();
+
+  /* ---------- 图 1-05 含时约束的速度两项 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-wire svg');
+    var gb = el('g',{},svg), gd = el('g',{},svg);
+    el('text',{x:196,y:330,'font-size':'10.5',fill:MUT,text:'丝只上下平移，珠子只沿丝滑动'},gb);
+
+    function draw(){
+      var v = parseFloat(document.getElementById('s-v').value);
+      var xd = parseFloat(document.getElementById('s-xd').value);
+      L.clear(gd);
+      var wy = 180 - v*13.5;
+      [1,-1,2,-2].forEach(function(k){
+        el('line',{x1:196,y1:wy+k*26,x2:582,y2:wy+k*26,class:'ghost'},gd);
+      });
+      el('line',{x1:196,y1:wy,x2:582,y2:wy,stroke:INK2,'stroke-width':'2.2'},gd);
+      el('text',{x:190,y:wy+4,'font-size':'10',fill:MUT,'text-anchor':'end',text:'丝'},gd);
+
+      el('line',{x1:382,y1:60,x2:382,y2:wy+56,stroke:GOLD,'stroke-width':'1','stroke-dasharray':'4 4'},gd);
+      el('text',{x:378,y:54,'font-size':'10',fill:GOLD,'text-anchor':'end',text:'x = 0（参考线）'},gd);
+
+      var bx = 382 + xd*34, by = wy;
+      arw(gd, 382, wy, bx, wy, TEAL, 2, '0');
+      el('text',{x:(382+bx)/2,y:wy-9,'font-size':'10.5',fill:TEAL,'text-anchor':'middle','paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'ẋ'},gd);
+
+      if(Math.abs(v)>0.05){
+        arw(gd, bx, by, bx, by - v*40, GOLD, 2, '0');
+        el('text',{x:bx-9,y:by - v*40*0.55,'font-size':'10.5',fill:GOLD,'text-anchor':'end','paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'∂r/∂t = v'},gd);
+      }
+      var tx = bx + xd*40, ty = by - v*40;
+      if(Math.abs(xd)>0.05 || Math.abs(v)>0.05){
+        arw(gd, bx, by, tx, ty, INK2, 2.2, '0');
+        el('text',{x:tx+7,y:ty+14,'font-size':'10',fill:INK2,'paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'总速度'},gd);
+      }
+      el('circle',{cx:bx,cy:by,r:7,fill:TEAL},gd);
+
+      var m=0.5;
+      var T1=0.5*m*xd*xd, T2=0.5*m*v*v;
+      var tot=Math.sqrt(xd*xd+v*v);
+      document.getElementById('wire-read').innerHTML =
+        'ẋ = '+num(xd,1)+' m/s　v = '+num(v,1)+' m/s　|v| = '+num(tot,2)+' m/s<br>'+
+        'T = ½m(ẋ²+v²) = '+num(T1+T2,2)+' J　（水平项 '+num(T1,2)+' J，含时项 '+num(T2,2)+' J）';
+    }
+    L.bind('s-v', draw);
+    L.bind('s-xd', draw);
+  })();
+
+  /* ---------- 图 1-06 雅可比两列与秩 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-jac svg');
+    var gb = el('g',{},svg), gd = el('g',{},svg);
+    var CXs=142, CYs=192, R=94;
+    var QX=452, QY=208, S=80, LL=1.2;
+    el('circle',{cx:CXs,cy:CYs,r:R,fill:'none',stroke:INK2,'stroke-width':'1.2'},gb);
+    el('line',{x1:CXs,y1:CYs-R,x2:CXs,y2:CYs+R,class:'axis'},gb);
+    el('text',{x:CXs,y:CYs-R-10,'font-size':'10',fill:MUT,'text-anchor':'middle',text:'球面摆，绳长 l = 1.2 m'},gb);
+    el('line',{x1:QX-118,y1:QY,x2:QX+180,y2:QY,class:'axis'},gb);
+    el('line',{x1:QX,y1:QY-104,x2:QX,y2:QY+96,class:'axis'},gb);
+    el('text',{x:QX-124,y:QY+14,'font-size':'10.5',fill:MUT,'text-anchor':'end',text:'θ̂ 方向'},gb);
+    el('text',{x:QX+6,y:QY-108,'font-size':'10.5',fill:MUT,text:'φ̂（长度按 sinθ 缩）'},gb);
+    el('text',{x:40,y:40,'font-size':'10.5',fill:MUT,text:'左边：球面上的点　右边：该点切平面上的两列偏导'},gb);
+
+    var sets = [
+      {a1:1,b1:0,a2:0,b2:1,name:'(θ, φ)'},
+      {a1:1,b1:-1,a2:0,b2:1,name:'(θ, θ+φ)'},
+      {a1:1,b1:0,a2:2,b2:0,name:'(θ, 2θ)'}
+    ];
+    var cur=0;
+
+    function draw(){
+      var th = parseFloat(document.getElementById('s-jth').value);
+      var a = th*D2R, sa = Math.sin(a);
+      L.clear(gd);
+      var px=CXs+R*sa, py=CYs+R*Math.cos(a);
+      if(Math.abs(sa)>0.02){
+        el('ellipse',{cx:CXs,cy:py,rx:R*sa,ry:0.28*R*sa,fill:'none',stroke:tk().rule,'stroke-width':'1'},gd);
+        el('path',{d:'M '+CXs+' '+(CYs+48)+' A 48 48 0 0 1 '+(CXs+48*sa)+' '+(CYs+48*Math.cos(a)),fill:'none',stroke:MUT,'stroke-width':'1'},gd);
+        el('text',{x:CXs+26*sa+10,y:CYs+60*Math.cos(a/2)+4,'font-size':'10.5',fill:MUT,text:'θ'},gd);
+      }
+      el('circle',{cx:px,cy:py,r:7,fill:TEAL},gd);
+
+      var V=sets[cur];
+      var v1x=V.a1*S, v1y=-V.b1*sa*S;
+      var v2x=V.a2*S, v2y=-V.b2*sa*S;
+      var area = Math.abs(V.a1*V.b2-V.a2*V.b1)*Math.abs(sa);
+      if(area>0.004){
+        el('polygon',{points:QX+','+QY+' '+(QX+v1x)+','+(QY+v1y)+' '+(QX+v1x+v2x)+','+(QY+v1y+v2y)+' '+(QX+v2x)+','+(QY+v2y),fill:GOLD,'fill-opacity':'0.18',stroke:GOLD,'stroke-width':'1','stroke-dasharray':'3 4'},gd);
+      }
+      if(Math.abs(v1x)+Math.abs(v1y)>4){
+        arw(gd, QX, QY, QX+v1x, QY+v1y, TEAL, 2.2, '0');
+        el('text',{x:QX+v1x+8,y:QY+v1y+13,'font-size':'10.5',fill:TEAL,'paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'q¹'},gd);
+      }
+      if(Math.abs(v2x)+Math.abs(v2y)>4){
+        arw(gd, QX, QY, QX+v2x, QY+v2y, RED, 2.2, '0');
+        el('text',{x:QX+v2x+8,y:QY+v2y-8,'font-size':'10.5',fill:RED,'paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'q²'},gd);
+      }
+
+      var rank = area>1e-6 ? 2 : 1;
+      var s = '参数 '+V.name+'　sinθ = '+num(sa,3)+'　面积 = '+num(LL*LL*area,3)+' m²　秩 = '+rank;
+      if(rank===1 && cur===2){
+        s += '　<span class="bad">两列平行，多出一条伪约束</span>';
+        document.getElementById('jac-read').className='readout';
+      } else if(Math.abs(sa)<0.05){
+        s += '　<span class="bad">接近极点，方位角没有定义</span>';
+        document.getElementById('jac-read').className='readout';
+      } else {
+        s += '　（两列独立）';
+        document.getElementById('jac-read').className='readout';
+      }
+      document.getElementById('jac-read').innerHTML = s;
+    }
+    ['jac-a','jac-b','jac-c'].forEach(function(id,i){
+      document.getElementById(id).addEventListener('click', function(){
+        cur=i;
+        ['jac-a','jac-b','jac-c'].forEach(function(x,j){
+          document.getElementById(x).setAttribute('aria-pressed', i===j?'true':'false');
+        });
+        draw();
+      });
+    });
+    L.bind('s-jth', draw);
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L6-05 测地线：自由落体的“最直”路径 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 7 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L6-01.html">01</a><a href="L6-02.html">02</a><a href="L6-03.html">03</a>
+    <a href="L6-04.html">04</a><a href="L6-05.html">05</a><a href="L6-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 7 卷 · 第 1 章 · L6-05</span></div>
+  <h1>测地线：自由落体的“最直”路径</h1>
+  <p class="standfirst">一架北京飞纽约的客机，在座椅屏幕上画出一条向北拱到北极圈附近的弧线。地图是平的，两点之间画直线最短；机长偏偏把航线往北推，看起来绕了半个地球。落地时航程比沿纬线飞行少了五千多公里。乘客看到的“绕远”，才是球面上真正的近路。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L6-03 度规、L6-04 协变导数与克里斯托费尔符号</span>
+    <span>这一节解决：变分原理 · 仿射参数 · 守恒量 · 牛顿极限</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节的记账。</b>正文与公式取 \(G=c=1\)，度规号差 \((+,-,-,-)\)，因此类时曲线的 \(g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}=+1\)、零曲线为 \(0\)、类空曲线为 \(-1\)。算例恢复 SI，每个数带单位，长度用 \(\mathrm{km}\) 或 \(\mathrm m\)，时间用 \(\mathrm s\)。这一节里 \(c\) 偶尔显形，是为了让人看清“光速”在哪一项上；写进公式后立刻取回 \(1\)。</p>
+</div>
+
+<p class="lede">测地线有三个名字：球面上的大圆、自由粒子的世界线、平直空间里的直线。三个名字指向同一件事——一条把切矢量搬着走的曲线。要把这句话变成方程，只需要一个变分原理，加上上一节的克里斯托费尔符号。真正费事的地方不在推导，而在分清“最短”和“最长”什么时候互换，以及参数选错时方程会凭空多出一项。</p>
+
+<h2 id="s-L6-05-01">看着绕远，其实最近</h2>
+
+<p>先看那张航线图为什么会骗人。把球面摊成平面，必须拉伸某一处：墨卡托投影保住角度，牺牲距离，纬度越高，图上同样的长度对应的地面距离越短。于是北京到纽约在图上画成一条平平的横线，看上去最短；贴回球面，这条线落在北纬 \(40^\circ\) 附近，那里的纬线圈半径只有 \(a\cos40^\circ=4880\ \mathrm{km}\)。</p>
+
+<p>球面上的距离是沿面量出来的。给定两点，它们与球心确定一个平面，这个平面与球面相交得到一个大圆。球面上任何一条连接两点的曲线，长度都不小于这两点之间较短的那段大圆弧。这不是变分法算出来的结论，而是球面几何的直接结果：把曲线沿径向投影到大圆上，长度只会变短。大圆就是球面的测地线。</p>
+
+<p>球面给了我们一个干净的样板：测地线不必是“图上的直线”，也不必是“某个坐标里的常数值曲线”。判断标准只有一条——沿着它走，方向不拐。把这条标准搬到四维时空，就是自由落体。</p>
+
+<h2 id="s-L6-05-02">最短、最长、零：三种曲线，一个方程</h2>
+
+<p>平直空间里，“直线”同时是最短路径、切矢量不变、加速度为零。到了弯曲时空，这三件事要拆开讲，因为号差 \((+,-,-,-)\) 会让其中一条翻个方向。</p>
+
+<p><b>类空曲线。</b>两个同时刻的事件之间，长度最短的那条是测地线。球面上的大圆属于这一类：它让 \(\int\sqrt{\mathrm ds^{2}}\) 取极小。</p>
+
+<p><b>类时曲线。</b>两个有因果联系的事件之间，固有时最长的那条才是测地线。双生子佯谬里，留在地球上的那个走惯性世界线，回来时比飞出去的年轻得更少——他经历的固有时最长。原因在号差：\(\mathrm d\tau^{2}=\mathrm dt^{2}-\mathrm dx^{2}\)，速度越大，根号里剩下的越少。给世界线加一点“摆动”，固有时只会变短。</p>
+
+<p><b>零曲线。</b>光线走 \(\mathrm ds^{2}=0\) 的曲线。它的长度恒为零，没法用固有时当参数，只能另取一个仿射参数。三类曲线共用同一个方程，区别全在第一积分 \(\epsilon\) 上：类时取 \(+1\)，类空取 \(-1\)，零取 \(0\)。</p>
+
+<figure class="lab" id="fig-var">
+  <div class="lab-head"><span class="fig-no">图 1-13</span><h3>同一族曲线，换成固有时就翻了极值的方向</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="两端点之间一族摆动曲线，类空时长度随摆幅增大，类时固有时随摆幅减小"><title>两端点之间一族摆动曲线，类空时长度随摆幅增大，类时固有时随摆幅减小</title><desc>两端点之间一族摆动曲线，类空时长度随摆幅增大，类时固有时随摆幅减小</desc><g><line x1="90" y1="250" x2="610" y2="130" stroke="var(--muted)" stroke-width="1" stroke-dasharray="5 4"></line><circle cx="90" cy="250" r="4" fill="var(--red)"></circle><circle cx="610" cy="130" r="4" fill="var(--red)"></circle><text x="74" y="266" font-size="11" fill="var(--red)">起点</text><text x="600" y="124" font-size="11" fill="var(--red)">终点</text><text x="330" y="318" font-size="11" fill="var(--muted)">端点固定，中间随便弯</text></g><g><path d="M90.0 250.0L93.7 248.1L97.4 246.3L101.1 244.4L104.9 242.5L108.6 240.7L112.3 238.8L116.0 237.0L119.7 235.1L123.4 233.3L127.1 231.4L130.9 229.6L134.6 227.7L138.3 225.9L142.0 224.1L145.7 222.3L149.4 220.5L153.1 218.7L156.9 216.9L160.6 215.1L164.3 213.3L168.0 211.6L171.7 209.8L175.4 208.1L179.1 206.3L182.9 204.6L186.6 202.9L190.3 201.2L194.0 199.5L197.7 197.9L201.4 196.2L205.1 194.6L208.9 193.0L212.6 191.4L216.3 189.8L220.0 188.2L223.7 186.6L227.4 185.1L231.1 183.5L234.9 182.0L238.6 180.5L242.3 179.1L246.0 177.6L249.7 176.2L253.4 174.7L257.1 173.3L260.9 171.9L264.6 170.6L268.3 169.2L272.0 167.9L275.7 166.6L279.4 165.3L283.1 164.0L286.9 162.8L290.6 161.6L294.3 160.4L298.0 159.2L301.7 158.0L305.4 156.9L309.1 155.8L312.9 154.7L316.6 153.6L320.3 152.6L324.0 151.6L327.7 150.6L331.4 149.6L335.1 148.6L338.9 147.7L342.6 146.8L346.3 145.9L350.0 145.0L353.7 144.2L357.4 143.3L361.1 142.5L364.9 141.8L368.6 141.0L372.3 140.3L376.0 139.6L379.7 138.9L383.4 138.2L387.1 137.6L390.9 136.9L394.6 136.3L398.3 135.8L402.0 135.2L405.7 134.7L409.4 134.2L413.1 133.7L416.9 133.2L420.6 132.7L424.3 132.3L428.0 131.9L431.7 131.5L435.4 131.1L439.1 130.8L442.9 130.5L446.6 130.2L450.3 129.9L454.0 129.6L457.7 129.3L461.4 129.1L465.1 128.9L468.9 128.7L472.6 128.5L476.3 128.3L480.0 128.2L483.7 128.0L487.4 127.9L491.1 127.8L494.9 127.7L498.6 127.7L502.3 127.6L506.0 127.5L509.7 127.5L513.4 127.5L517.1 127.5L520.9 127.5L524.6 127.5L528.3 127.5L532.0 127.6L535.7 127.6L539.4 127.7L543.1 127.7L546.9 127.8L550.6 127.9L554.3 128.0L558.0 128.1L561.7 128.2L565.4 128.3L569.1 128.4L572.9 128.6L576.6 128.7L580.3 128.8L584.0 129.0L587.7 129.1L591.4 129.2L595.1 129.4L598.9 129.5L602.6 129.7L606.3 129.8L610.0 130.0" fill="none" stroke="var(--accent)" stroke-width="2"></path></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>两端点固定，中间取 \(x(s)=A\sin\pi s\)，\(s\) 从 \(0\) 到 \(1\)。类空时长度 \(L(A)=\int_{0}^{1}\sqrt{1+\pi^{2}A^{2}\cos^{2}\pi s}\,\mathrm ds\)，随 \(A\) 单调增加，\(A=0\) 是极小；类时把同一族曲线当作世界线，固有时 \(\tau(A)=\int_{0}^{1}\sqrt{1-\pi^{2}A^{2}\cos^{2}\pi s}\,\mathrm dt\)，随 \(A\) 单调减少，\(A=0\) 是极大。两条曲线朝相反方向走：极值的位置一样，极值的性质相反。\(A\) 超过 \(1/\pi\) 时根号里出现负数，那条“世界线”跑得比光快，函数失去意义。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-05-03">把“最直”写成方程</h2>
+
+<p>变分原理的出发点是这条作用量：</p>
+
+<div class="eq" id="eq-7-1-5-01">
+  \[ S=\int L\,\mathrm d\lambda,\qquad L=\frac12 g_{\mu\nu}(x)\dot x^{\mu}\dot x^{\nu},\qquad \dot x^{\mu}\equiv\frac{\mathrm dx^{\mu}}{\mathrm d\lambda}. \]
+</div>
+
+<p>三个小动作要一句一句走完：固定端点、分部积分、把系数认出来。</p>
+
+<p><b>第一步，变分。</b>固定端点，\(\delta x^{\mu}(\lambda_{1})=\delta x^{\mu}(\lambda_{2})=0\)。被积函数对 \(x\) 和 \(\dot x\) 的依赖分开写：</p>
+
+<div class="eq" id="eq-7-1-5-02">
+  \[ \delta S=\int\left(\frac{\partial L}{\partial x^{\alpha}}\delta x^{\alpha}+\frac{\partial L}{\partial\dot x^{\alpha}}\delta\dot x^{\alpha}\right)\mathrm d\lambda. \]
+</div>
+
+<p><b>第二步，分部积分。</b>把 \(\delta\dot x^{\alpha}\) 写成 \(\mathrm d(\delta x^{\alpha})/\mathrm d\lambda\)，第二项积掉，边界项因端点固定而消失：</p>
+
+<div class="eq" id="eq-7-1-5-03">
+  \[ \int\frac{\partial L}{\partial\dot x^{\alpha}}\frac{\mathrm d(\delta x^{\alpha})}{\mathrm d\lambda}\mathrm d\lambda =\left[\frac{\partial L}{\partial\dot x^{\alpha}}\delta x^{\alpha}\right]_{\lambda_{1}}^{\lambda_{2}} -\int\frac{\mathrm d}{\mathrm d\lambda}\left(\frac{\partial L}{\partial\dot x^{\alpha}}\right)\delta x^{\alpha}\,\mathrm d\lambda. \]
+</div>
+
+<p>\(\delta S=0\) 对任意 \(\delta x^{\alpha}\) 成立，括号里的东西必须为零。这就是欧拉–拉格朗日方程：</p>
+
+<div class="eq" id="eq-7-1-5-04">
+  \[ \frac{\mathrm d}{\mathrm d\lambda}\left(\frac{\partial L}{\partial\dot x^{\alpha}}\right)-\frac{\partial L}{\partial x^{\alpha}}=0. \]
+  <span class="no">(7.1.16)</span>
+</div>
+
+<p><b>第三步，算两个偏导。</b>\(g_{\mu\nu}\) 不含 \(\dot x\)，所以 \(\partial L/\partial\dot x^{\alpha}=g_{\alpha\beta}\dot x^{\beta}\)，而 \(\partial L/\partial x^{\alpha}=\frac12\partial_{\alpha}g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}\)。</p>
+
+<p><b>第四步，对 \(\lambda\) 求全导。</b>\(g_{\alpha\beta}\) 也跟着 \(x(\lambda)\) 变，链式法则给一项 \(\partial_{\gamma}g_{\alpha\beta}\dot x^{\gamma}\dot x^{\beta}\)：</p>
+
+<div class="eq" id="eq-7-1-5-05">
+  \[ g_{\alpha\beta}\ddot x^{\beta}+\partial_{\gamma}g_{\alpha\beta}\dot x^{\gamma}\dot x^{\beta}-\frac12\partial_{\alpha}g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}=0. \]
+</div>
+
+<p><b>第五步，对称化。</b>\(\dot x^{\gamma}\dot x^{\beta}\) 对 \(\gamma\leftrightarrow\beta\) 对称，所以 \(\partial_{\gamma}g_{\alpha\beta}\dot x^{\gamma}\dot x^{\beta}\) 可以换成它自己对称化后的一半；第三项里的 \(\dot x^{\mu}\dot x^{\nu}\) 同样对称，把哑指标改成 \(\beta\gamma\) 不变。合并：</p>
+
+<div class="eq" id="eq-7-1-5-06">
+  \[ g_{\alpha\beta}\ddot x^{\beta}+\frac12\left(\partial_{\gamma}g_{\alpha\beta}+\partial_{\beta}g_{\alpha\gamma}-\partial_{\alpha}g_{\beta\gamma}\right)\dot x^{\beta}\dot x^{\gamma}=0. \]
+</div>
+
+<p><b>第六步，乘逆度规。</b>两边乘 \(g^{\alpha\sigma}\)，用 \(g^{\alpha\sigma}g_{\alpha\beta}=\delta^{\sigma}{}_{\beta}\)，得到</p>
+
+<div class="eq wide" id="eq-7-1-5-07">
+  \[ \ddot x^{\sigma}+\underbrace{\frac12g^{\sigma\alpha}\left(\partial_{\beta}g_{\alpha\gamma}+\partial_{\gamma}g_{\alpha\beta}-\partial_{\alpha}g_{\beta\gamma}\right)}_{\Gamma^{\sigma}{}_{\beta\gamma}}\dot x^{\beta}\dot x^{\gamma}=0. \]
+  <span class="no">(7.1.17)</span>
+</div>
+
+<p>花括号里正是上一节的克里斯托费尔符号，只是哑指标换了个字母。于是</p>
+
+<div class="eq" id="eq-7-1-5-08">
+  \[ \ddot x^{\sigma}+\Gamma^{\sigma}{}_{\beta\gamma}\dot x^{\beta}\dot x^{\gamma}=0. \]
+</div>
+
+<p>变分给出来的系数，与度规导数给出来的系数，是同一个对象。两条路在“无挠 + 度规相容”的条件下汇合，不是巧合：变分只认度规，克里斯托费尔符号也只认度规。</p>
+
+<h2 id="s-L6-05-04">为什么作用量用二次型</h2>
+
+<p>严格的固有时泛函是 \(S=\int\sqrt{g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}}\,\mathrm d\lambda\)。它有一个好处：对重新参数化不变；也有一个坏处：根号在变分里很难缠。令 \(f=g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}\)，对它做欧拉–拉格朗日：</p>
+
+<div class="eq" id="eq-7-1-5-09">
+  \[ \frac{\mathrm d}{\mathrm d\lambda}\left(\frac{g_{\alpha\beta}\dot x^{\beta}}{\sqrt f}\right)-\frac{\partial_{\alpha}g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}}{2\sqrt f}=0. \]
+</div>
+
+<p>把第一项按乘积法则展开，会多出一个 \(-\frac12(\dot f/f)\,g_{\alpha\beta}\dot x^{\beta}\)。这一项不含 \(x\) 的二阶导，只含参数的变化率。它的意思是：参数走得快慢不均，方程就被污染了。取 \(\lambda=\tau\) 后 \(f=1\)、\(\dot f=0\)，污染项消失，剩下的正是测地线方程。</p>
+
+<p>二次型 \(L=\frac12 g\dot x\dot x\) 把这件事省掉了：它自动挑出“均匀走”的那只钟，计算里也不出现根号。两种写法在 \(f=\) 常数的曲线上完全等价；差别只在参数化。</p>
+
+<h2 id="s-L6-05-05">仿射参数与守恒量</h2>
+
+<p>若 \(\lambda\) 是仿射参数，则 \(\lambda'=a\lambda+b\)（\(a\gt0\)）也是。\(\dot x\) 整体乘 \(1/a\)，\(\ddot x\) 乘 \(1/a^{2}\)，方程两边同乘 \(1/a^{2}\)，形式不变。别的变换不行：\(\lambda'=\lambda^{2}\) 会把方程改掉。</p>
+
+<p>度规不显含某个坐标时，配着一个守恒量。设 \(\partial_{\alpha}g_{\mu\nu}=0\)，共轭动量</p>
+
+<div class="eq" id="eq-7-1-5-10">
+  \[ p_{\alpha}=g_{\alpha\beta}\dot x^{\beta}=\text{常数}. \]
+  <span class="no">(7.1.18)</span>
+</div>
+
+<p>证明只有一行：\(\mathrm dp_{\alpha}/\mathrm d\lambda=\frac12\partial_{\alpha}g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}=0\)，第一个等号用了欧拉–拉格朗日方程，第二个等号用了 \(\partial_{\alpha}g=0\)。这就是后面 Killing 矢量的前身：度规的对称性，换成了一条守恒律。</p>
+
+<p>三个常用的首积分，后面算轨道时反复用：\(\epsilon=g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}\) 在仿射参数下是常数；极坐标里 \(\partial_{\theta}g=0\) 给出 \(r^{2}\dot\theta=h\)；球面上 \(\partial_{\phi}g=0\) 给出 \(\sin^{2}\theta\,\dot\phi=\ell\)。二阶方程配上这三个首积分，通常就能降成一阶。</p>
+
+<h2 id="s-L6-05-06">球面上的大圆</h2>
+
+<p>回到航线。把地球当半径 \(a=6371\ \mathrm{km}\) 的球面，两点都用余纬 \(\theta\) 和经度 \(\phi\) 标出。球面度规是 \(\mathrm ds^{2}=a^{2}(\mathrm d\theta^{2}+\sin^{2}\theta\,\mathrm d\phi^{2})\)，它不显含 \(\phi\)，于是 \(\sin^{2}\theta\,\dot\phi=\ell\) 守恒。这条守恒律加上 \(\epsilon\)，就足以证明大圆是测地线：赤道上 \(\theta=\pi/2\)、\(\dot\theta=0\)，\(\theta\) 方程自动满足。</p>
+
+<figure class="lab" id="fig-great">
+  <div class="lab-head"><span class="fig-no">图 1-14</span><h3>同纬度两点：大圆与纬线，差多少</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="球面上同纬度两点的连线，大圆弧与纬线弧的长度比较"><title>球面上同纬度两点的连线，大圆弧与纬线弧的长度比较</title><desc>球面上同纬度两点的连线，大圆弧与纬线弧的长度比较</desc><g><circle cx="300" cy="195" r="148" fill="none" stroke="var(--muted)" stroke-width="1.1"></circle><ellipse cx="300" cy="195" rx="148" ry="44.4" fill="none" stroke="var(--rule-soft)" stroke-width="1"></ellipse><line x1="300" y1="39" x2="300" y2="351" stroke="var(--rule-soft)" stroke-width="1"></line><text x="296" y="33" font-size="11" fill="var(--muted)">N</text><text x="158" y="117.8674337663922" font-size="11" fill="var(--muted)">北纬 40°</text></g><g><path d="M187.1 99.9L187.5 99.9L188.1 99.9L188.9 99.9L189.8 99.9L190.8 99.9L192.0 99.9L193.4 99.9L194.9 99.9L196.5 99.9L198.3 99.9L200.2 99.9L202.3 99.9L204.5 99.9L206.8 99.9L209.3 99.9L211.9 99.9L214.6 99.9L217.4 99.9L220.4 99.9L223.4 99.9L226.6 99.9L229.8 99.9L233.2 99.9L236.6 99.9L240.1 99.9L243.7 99.9L247.4 99.9L251.2 99.9L255.0 99.9L258.9 99.9L262.9 99.9L266.9 99.9L270.9 99.9L275.0 99.9L279.1 99.9L283.2 99.9L287.4 99.9L291.6 99.9L295.8 99.9L300.0 99.9L304.2 99.9L308.4 99.9L312.6 99.9L316.8 99.9L320.9 99.9L325.0 99.9L329.1 99.9L333.1 99.9L337.1 99.9L341.1 99.9L345.0 99.9L348.8 99.9L352.6 99.9L356.3 99.9L359.9 99.9L363.4 99.9L366.8 99.9L370.2 99.9L373.4 99.9L376.6 99.9L379.6 99.9L382.6 99.9L385.4 99.9L388.1 99.9L390.7 99.9L393.2 99.9L395.5 99.9L397.7 99.9L399.8 99.9L401.7 99.9L403.5 99.9L405.1 99.9L406.6 99.9L408.0 99.9L409.2 99.9L410.2 99.9L411.1 99.9L411.9 99.9L412.5 99.9L412.9 99.9" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="5 4"></path><path d="M187.1 99.9L188.7 97.9L190.4 96.0L192.2 94.1L194.0 92.3L195.8 90.5L197.6 88.7L199.5 86.9L201.4 85.2L203.3 83.5L205.3 81.9L207.3 80.3L209.3 78.7L211.3 77.1L213.4 75.6L215.5 74.1L217.6 72.7L219.8 71.3L221.9 69.9L224.1 68.6L226.3 67.3L228.6 66.1L230.8 64.8L233.1 63.7L235.4 62.5L237.8 61.4L240.1 60.4L242.5 59.4L244.8 58.4L247.2 57.5L249.6 56.6L252.1 55.7L254.5 54.9L256.9 54.2L259.4 53.4L261.9 52.8L264.4 52.1L266.9 51.5L269.4 51.0L271.9 50.5L274.4 50.0L277.0 49.6L279.5 49.2L282.1 48.9L284.6 48.6L287.2 48.3L289.7 48.1L292.3 48.0L294.9 47.9L297.4 47.8L300.0 47.8L302.6 47.8L305.1 47.9L307.7 48.0L310.3 48.1L312.8 48.3L315.4 48.6L317.9 48.9L320.5 49.2L323.0 49.6L325.6 50.0L328.1 50.5L330.6 51.0L333.1 51.5L335.6 52.1L338.1 52.8L340.6 53.4L343.1 54.2L345.5 54.9L347.9 55.7L350.4 56.6L352.8 57.5L355.2 58.4L357.5 59.4L359.9 60.4L362.2 61.4L364.6 62.5L366.9 63.7L369.2 64.8L371.4 66.1L373.7 67.3L375.9 68.6L378.1 69.9L380.2 71.3L382.4 72.7L384.5 74.1L386.6 75.6L388.7 77.1L390.7 78.7L392.7 80.3L394.7 81.9L396.7 83.5L398.6 85.2L400.5 86.9L402.4 88.7L404.2 90.5L406.0 92.3L407.8 94.1L409.6 96.0L411.3 97.9L412.9 99.9" fill="none" stroke="var(--accent)" stroke-width="2.2"></path><circle cx="187.05684691481008" cy="99.8674337663922" r="4.5" fill="var(--red)"></circle><circle cx="412.9431530851899" cy="99.8674337663922" r="4.5" fill="var(--red)"></circle></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>两点都在北纬 \(40^\circ\)（余纬 \(50^\circ\)）。青色实线是过两点的大圆，灰色虚线是沿北纬 \(40^\circ\) 的纬线。球面余弦定理给出 \(\cos\Theta=\cos\theta_{1}\cos\theta_{2}+\sin\theta_{1}\sin\theta_{2}\cos\Delta\phi\)，大圆距离 \(s=a\Theta\)；纬线长度是 \(a\cos40^\circ\cdot\Delta\phi\)。\(\Delta\phi\) 越大，两条路差得越多；\(\Delta\phi\to0\) 时两者相切，差值按 \(\Delta\phi^{3}\) 缩到零。注意 \(\Delta\phi\) 与 \(360^\circ-\Delta\phi\) 给出同一个 \(\cos\Theta\)：北京到纽约往东 \(190.4^\circ\)，往西 \(169.6^\circ\)，走的是同一条大圆。</p></figcaption>
+</figure>
+
+<p>图上那条青色弧线爬到北纬 \(60^\circ\) 以上。纬线看起来“直”，因为它是一条等纬度线；可它所在的平面不过球心，沿它走要一直往赤道方向拐。除赤道外，所有纬线都不是测地线。这一点在练习三里会用方程再验证一遍。</p>
+
+<h2 id="s-L6-05-07">牛顿极限：测地线怎么变回 \(g=GM/r^{2}\)</h2>
+
+<p>弱场、慢速，是检验任何引力理论的第一个关口。取静态弱场度规</p>
+
+<div class="eq" id="eq-7-1-5-11">
+  \[ \mathrm ds^{2}=(1+2\Phi)\mathrm dt^{2}-(1-2\Phi)\,\delta_{ij}\mathrm dx^{i}\mathrm dx^{j},\qquad |\Phi|\ll1. \]
+</div>
+
+<p>慢速粒子 \(\dot x^{i}\ll\dot t\)，测地线方程的空间分量里，只剩 \(tt\) 那一项吃重：</p>
+
+<div class="eq" id="eq-7-1-5-12">
+  \[ \ddot x^{i}+\Gamma^{i}{}_{tt}\dot t^{2}\approx0,\qquad
+     \Gamma^{i}{}_{tt}=\frac12g^{ij}\left(2\partial_{j}\Phi\right)=\partial_{i}\Phi. \]
+</div>
+
+<p>\(\dot t\approx1\)（取坐标时当参数），于是 \(\ddot x^{i}=-\partial_{i}\Phi\)。这正是牛顿的 \(\ddot{\mathbf x}=-\nabla\Phi\)。球对称时 \(\Phi=-GM/r\)、\(\partial_{r}\Phi=GM/r^{2}\)，自由落体的加速度就是 \(g=GM/r^{2}\)。</p>
+
+<figure class="lab" id="fig-newton">
+  <div class="lab-head"><span class="fig-no">图 1-15</span><h3>测地线的径向分量，就是那个 \(9.8\)</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="地球外一点到地心的距离变化时，自由落体加速度与钟速偏差的变化"><title>地球外一点到地心的距离变化时，自由落体加速度与钟速偏差的变化</title><desc>地球外一点到地心的距离变化时，自由落体加速度与钟速偏差的变化</desc><g><line x1="100" y1="300" x2="668" y2="300" stroke="var(--muted)" stroke-width="1"></line><line x1="100" y1="300" x2="100" y2="84" stroke="var(--muted)" stroke-width="1"></line><text x="62" y="78" font-size="11" fill="var(--muted)">g (m/s²)</text><text x="548" y="338" font-size="11" fill="var(--muted)">r / R⊕</text><line x1="100" y1="300" x2="100" y2="296" stroke="var(--muted)"></line><text x="97" y="314" font-size="11" fill="var(--muted)">1</text><line x1="160" y1="300" x2="160" y2="296" stroke="var(--muted)"></line><text x="157" y="314" font-size="11" fill="var(--muted)">2</text><line x1="220" y1="300" x2="220" y2="296" stroke="var(--muted)"></line><text x="217" y="314" font-size="11" fill="var(--muted)">3</text><line x1="280" y1="300" x2="280" y2="296" stroke="var(--muted)"></line><text x="277" y="314" font-size="11" fill="var(--muted)">4</text><line x1="340" y1="300" x2="340" y2="296" stroke="var(--muted)"></line><text x="337" y="314" font-size="11" fill="var(--muted)">5</text><line x1="400" y1="300" x2="400" y2="296" stroke="var(--muted)"></line><text x="397" y="314" font-size="11" fill="var(--muted)">6</text><line x1="460" y1="300" x2="460" y2="296" stroke="var(--muted)"></line><text x="457" y="314" font-size="11" fill="var(--muted)">7</text><line x1="520" y1="300" x2="520" y2="296" stroke="var(--muted)"></line><text x="517" y="314" font-size="11" fill="var(--muted)">8</text><line x1="580" y1="300" x2="580" y2="296" stroke="var(--muted)"></line><text x="577" y="314" font-size="11" fill="var(--muted)">9</text><line x1="640" y1="300" x2="640" y2="296" stroke="var(--muted)"></line><text x="637" y="314" font-size="11" fill="var(--muted)">10</text><line x1="96" y1="260" x2="100" y2="260" stroke="var(--muted)"></line><text x="74" y="263" font-size="11" fill="var(--muted)">2</text><line x1="96" y1="220" x2="100" y2="220" stroke="var(--muted)"></line><text x="74" y="223" font-size="11" fill="var(--muted)">4</text><line x1="96" y1="180" x2="100" y2="180" stroke="var(--muted)"></line><text x="74" y="183" font-size="11" fill="var(--muted)">6</text><line x1="96" y1="140" x2="100" y2="140" stroke="var(--muted)"></line><text x="74" y="143" font-size="11" fill="var(--muted)">8</text><line x1="96" y1="100" x2="100" y2="100" stroke="var(--muted)"></line><text x="74" y="103" font-size="11" fill="var(--muted)">10</text><text x="400" y="120" font-size="11" fill="var(--muted)">g = GM / r²</text></g><g><path d="M100.0 103.6L102.7 120.2L105.4 134.7L108.1 147.5L110.8 158.9L113.5 169.1L116.2 178.2L118.9 186.4L121.6 193.8L124.3 200.5L127.0 206.6L129.7 212.1L132.4 217.2L135.1 221.8L137.8 226.1L140.5 230.0L143.2 233.6L145.9 237.0L148.6 240.1L151.3 242.9L154.0 245.6L156.7 248.1L159.4 250.4L162.1 252.6L164.8 254.6L167.5 256.5L170.2 258.3L172.9 260.0L175.6 261.5L178.3 263.0L181.0 264.4L183.7 265.8L186.4 267.0L189.1 268.2L191.8 269.3L194.5 270.4L197.2 271.4L199.9 272.3L202.6 273.3L205.3 274.1L208.0 274.9L210.7 275.7L213.4 276.5L216.1 277.2L218.8 277.9L221.5 278.5L224.2 279.2L226.9 279.8L229.6 280.3L232.3 280.9L235.0 281.4L237.7 281.9L240.4 282.4L243.1 282.9L245.8 283.3L248.5 283.7L251.2 284.1L253.9 284.5L256.6 284.9L259.3 285.3L262.0 285.7L264.7 286.0L267.4 286.3L270.1 286.6L272.8 287.0L275.5 287.3L278.2 287.5L280.9 287.8L283.6 288.1L286.3 288.3L289.0 288.6L291.7 288.8L294.4 289.1L297.1 289.3L299.8 289.5L302.5 289.7L305.2 289.9L307.9 290.1L310.6 290.3L313.3 290.5L316.0 290.7L318.7 290.9L321.4 291.1L324.1 291.2L326.8 291.4L329.5 291.6L332.2 291.7L334.9 291.9L337.6 292.0L340.3 292.2L343.0 292.3L345.7 292.4L348.4 292.6L351.1 292.7L353.8 292.8L356.5 292.9L359.2 293.1L361.9 293.2L364.6 293.3L367.3 293.4L370.0 293.5L372.7 293.6L375.4 293.7L378.1 293.8L380.8 293.9L383.5 294.0L386.2 294.1L388.9 294.2L391.6 294.3L394.3 294.4L397.0 294.5L399.7 294.5L402.4 294.6L405.1 294.7L407.8 294.8L410.5 294.8L413.2 294.9L415.9 295.0L418.6 295.1L421.3 295.1L424.0 295.2L426.7 295.3L429.4 295.3L432.1 295.4L434.8 295.5L437.5 295.5L440.2 295.6L442.9 295.6L445.6 295.7L448.3 295.8L451.0 295.8L453.7 295.9L456.4 295.9L459.1 296.0L461.8 296.0L464.5 296.1L467.2 296.1L469.9 296.2L472.6 296.2L475.3 296.3L478.0 296.3L480.7 296.4L483.4 296.4L486.1 296.4L488.8 296.5L491.5 296.5L494.2 296.6L496.9 296.6L499.6 296.7L502.3 296.7L505.0 296.7L507.7 296.8L510.4 296.8L513.1 296.8L515.8 296.9L518.5 296.9L521.2 296.9L523.9 297.0L526.6 297.0L529.3 297.0L532.0 297.1L534.7 297.1L537.4 297.1L540.1 297.2L542.8 297.2L545.5 297.2L548.2 297.3L550.9 297.3L553.6 297.3L556.3 297.3L559.0 297.4L561.7 297.4L564.4 297.4L567.1 297.5L569.8 297.5L572.5 297.5L575.2 297.5L577.9 297.6L580.6 297.6L583.3 297.6L586.0 297.6L588.7 297.7L591.4 297.7L594.1 297.7L596.8 297.7L599.5 297.7L602.2 297.8L604.9 297.8L607.6 297.8L610.3 297.8L613.0 297.8L615.7 297.9L618.4 297.9L621.1 297.9L623.8 297.9L626.5 297.9L629.2 298.0L631.9 298.0L634.6 298.0L637.3 298.0L640.0 298.0" fill="none" stroke="var(--accent)" stroke-width="2"></path><line x1="100" y1="103.59520794973278" x2="100" y2="300" stroke="var(--red)" stroke-width="1" stroke-dasharray="3 3"></line><line x1="100" y1="103.59520794973278" x2="100" y2="103.59520794973278" stroke="var(--red)" stroke-width="1" stroke-dasharray="3 3"></line><circle cx="100" cy="103.59520794973278" r="5" fill="var(--red)"></circle><text x="112" y="123.59520794973278" font-size="11" fill="var(--red)">r = 6371 km</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>地球 \(GM=3.986\times10^{14}\ \mathrm{m^{3}/s^{2}}\)。图中取 \(r=6371\ \mathrm{km}\)，\(g=GM/r^{2}=9.82\ \mathrm{m/s^{2}}\)，与实测一致；\(r\) 翻倍，\(g\) 掉到四分之一。同一个 \(\Phi\) 还给出 \(\Phi/c^{2}=-GM/(rc^{2})\)，它决定钟的快慢：地面上一年比无穷远慢 \(0.022\ \mathrm{s}\)。一处给出加速度，一处给出钟速——这正是 \(g_{00}=1+2\Phi\) 同时管两件事的意思。</p></figcaption>
+</figure>
+
+<p>从 \(\Gamma^{i}{}_{tt}=\partial_{i}\Phi\) 还能读出一件事：测地线方程里的“引力”，在弱场下就是联络的一部分。自由落体不觉得有加速度，是因为它沿着 \(\ddot x^{i}+\Gamma^{i}{}_{tt}\dot t^{2}=0\) 走；站在地面上的我们觉得它在加速，是因为我们被地面推着偏离了这条线。</p>
+
+<h2 id="s-L6-05-08">进动：比牛顿多出来的那一点</h2>
+
+<p>弱场展开到下一阶，轨道不再闭合。史瓦西时空里，椭圆的长轴每转一圈会往前挪一个很小的角：</p>
+
+<div class="eq" id="eq-7-1-5-13">
+  \[ \Delta\omega=\frac{6\pi GM}{c^{2}a(1-e^{2})}\quad\text{（每圈）}. \]
+</div>
+
+<p>把水星的数代进去：\(a=5.791\times10^{10}\ \mathrm m\)、\(e=0.2056\)、\(GM_{\odot}=1.327\times10^{20}\ \mathrm{m^{3}/s^{2}}\)，得每圈 \(5.02\times10^{-7}\ \mathrm{rad}\)。水星每世纪转 \(415\) 圈，乘起来 \(2.08\times10^{-4}\ \mathrm{rad}=43''\)。观测到的总进动是 \(574''\)／世纪，其中 \(531''\) 来自其他行星的牛顿摄动，剩下 \(43''\) 归广义相对论。这个数字在一九一五年十一月的几周里，把爱因斯坦从怀疑拉到了确信。</p>
+
+<figure class="lab" id="fig-precess">
+  <div class="lab-head"><span class="fig-no">图 1-16</span><h3>轨道不闭合：每圈多转一点点</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="椭圆轨道近日点随半长轴与偏心率变化的进动示意"><title>椭圆轨道近日点随半长轴与偏心率变化的进动示意</title><desc>椭圆轨道近日点随半长轴与偏心率变化的进动示意</desc><g><text x="26" y="32" font-size="11" fill="var(--muted)">近日点方向每圈前移（放大显示）</text></g><g><ellipse cx="360" cy="190" rx="67.288" ry="65.84480640169288" fill="none" stroke="var(--accent)" stroke-width="2"></ellipse><circle cx="346.138672" cy="190" r="6" fill="var(--warm)"></circle><line x1="346.138672" y1="190" x2="292.712" y2="190" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"></line><line x1="346.138672" y1="190" x2="293.25856483211504" y2="181.62461382191304" stroke="var(--red)" stroke-width="1.2"></line><text x="286.712" y="206" font-size="11" fill="var(--muted)">原近日点</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>近日点方向每圈前移的角度是 \(\Delta\omega=6\pi GM/[c^{2}a(1-e^{2})]\)，图上把夹角放大了几百倍。水星 \(a=0.387\ \mathrm{AU}\)、\(e=0.206\)，代入得 \(0.104''\)／圈、\(43''\)／世纪；把 \(a\) 取到 \(1\ \mathrm{AU}\)、\(e=0\)，每圈只有 \(0.038''\)，每世纪 \(3.8''\)——地球轨道也有，只是小。半长轴越大进动越小；\(e\to1\) 时 \(1-e^{2}\to0\)，近日点附近速度大，进动发散。</p></figcaption>
+</figure>
+
+<p>进动为什么是“曲率”的证据，而不是某种额外用力？因为牛顿引力里轨道严格闭合（开普勒的结论），多出来的那点角度只能来自度规偏离 \(1/r\) 势的那一项。水星离太阳近、偏心率大，这一项被放大到能被十九世纪的观测记录抓出来。</p>
+
+<h2 id="s-L6-05-09">数值算例</h2>
+
+<p><b>算例 5.1 · 北京到纽约：大圆为什么比纬线短。</b>北京 \((39.9^{\circ}\mathrm N,116.4^{\circ}\mathrm E)\)，纽约 \((40.7^{\circ}\mathrm N,74.0^{\circ}\mathrm W)\)，地球半径 \(a=6371\ \mathrm{km}\)。</p>
+
+<p><b>换成余纬：</b>\(\theta_{1}=90^{\circ}-39.9^{\circ}=50.1^{\circ}\)，\(\theta_{2}=90^{\circ}-40.7^{\circ}=49.3^{\circ}\)；经度差 \(\Delta\phi=116.4^{\circ}-(-74.0^{\circ})=190.4^{\circ}\)。</p>
+
+<p><b>球面余弦定理：</b>\(\cos\Theta=\cos\theta_{1}\cos\theta_{2}+\sin\theta_{1}\sin\theta_{2}\cos\Delta\phi\)。代入 \(\cos50.1^{\circ}=0.6414\)、\(\cos49.3^{\circ}=0.6521\)、\(\sin50.1^{\circ}=0.7672\)、\(\sin49.3^{\circ}=0.7581\)、\(\cos190.4^{\circ}=-0.9836\)：</p>
+
+<div class="eq" id="eq-7-1-5-14">
+  \[ \cos\Theta=(0.6414)(0.6521)+(0.7672)(0.7581)(-0.9836)=0.4183-0.5720=-0.1537. \]
+</div>
+
+<p>故 \(\Theta=98.84^{\circ}=1.725\ \mathrm{rad}\)，大圆距离 \(s=a\Theta=6371\times1.725=1.099\times10^{4}\ \mathrm{km}=1.099\times10^{7}\ \mathrm m\)。</p>
+
+<p><b>沿北纬 \(40^{\circ}\)：</b>纬线半径 \(a\cos40^{\circ}=6371\times0.7660=4880\ \mathrm{km}\)；经度差换成弧度 \(190.4^{\circ}=3.323\ \mathrm{rad}\)，长度 \(s_{\parallel}=4880\times3.323=1.622\times10^{4}\ \mathrm{km}\)。</p>
+
+<p><b>差：</b>\(1.622\times10^{4}-1.099\times10^{4}=5.23\times10^{3}\ \mathrm{km}\)，约多走 \(48\%\)。</p>
+
+<p><b>量纲：</b>\(a\Theta\) 是 \(\mathrm{km\cdot rad=km}\)。<b>特例检查：</b>两点同经度时 \(\Delta\phi=0\)，\(\cos\Theta=\cos(\theta_{1}-\theta_{2})\)，\(s=a|\theta_{1}-\theta_{2}|\)，与经线弧长一致；两点都在赤道时纬线就是大圆，两条路等长。<b>适用条件：</b>地球当正球，真实椭球会让结果差 \(0.3\%\) 左右，比“纬线绕远 \(48\%\)”小两个量级。</p>
+
+<p><b>算例 5.2 · 极坐标里的直线：验证仿射参数。</b>平直空间中直线 \(x=a=1\ \mathrm m\)，在极坐标里写作 \(r=\sqrt{a^{2}+\lambda^{2}}\)、\(\theta=\arctan(\lambda/a)\)，其中 \(\lambda=y\)（单位 \(\mathrm m\)）。在 \(\lambda=1.0\ \mathrm m\) 处检验测地线方程，再换成 \(\lambda=\theta\) 看方程为什么失效。</p>
+
+<p><b>用 \(\lambda=y\)：</b>\(r=\sqrt{1+1}=1.414\ \mathrm m\)、\(\theta=45^{\circ}\)、\(\dot r=\lambda/r=0.7071\)、\(\dot\theta=a/(a^{2}+\lambda^{2})=0.5000\ \mathrm{m^{-1}}\)、\(\ddot r=a^{2}/r^{3}=0.3536\ \mathrm{m^{-1}}\)、\(\ddot\theta=-2a\lambda/(a^{2}+\lambda^{2})^{2}=-0.5000\ \mathrm{m^{-2}}\)。</p>
+
+<p><b>径向：</b>\(\ddot r-r\dot\theta^{2}=0.3536-1.414\times0.2500=0\)。<b>角向：</b>\(\ddot\theta+(2/r)\dot r\dot\theta=-0.5000+(2/1.414)(0.7071)(0.5000)=0\)。两式都为零，参数 \(\lambda=y\) 是仿射的。</p>
+
+<p><b>改用 \(\lambda=\theta\)：</b>\(r=a\sec\theta\)、\(\dot r=a\sec\theta\tan\theta\)、\(\ddot r=a(\sec\theta\tan^{2}\theta+\sec^{3}\theta)\)。在 \(\theta=45^{\circ}\) 处 \(r=1.414\ \mathrm m\)、\(\dot r=1.414\ \mathrm m\)、\(\ddot r=1.414+2.828=4.242\ \mathrm m\)、\(\dot\theta=1\)、\(\ddot\theta=0\)。径向残差 \(4.242-1.414=2.828\ \mathrm m\neq0\)；角向残差 \(0+(2/1.414)(1.414)(1)=2.000\neq0\)。路径还是那条直线，方程却不认了。</p>
+
+<p><b>量纲：</b>取 \(\lambda\) 为米时，\(\dot r\) 无量纲、\(\ddot r\) 为 \(\mathrm{m^{-1}}\)、\(\dot\theta\) 为 \(\mathrm{m^{-1}}\)，\(r\dot\theta^{2}\) 为 \(\mathrm{m\cdot m^{-2}=m^{-1}}\)，与 \(\ddot r\) 同量纲。取 \(\lambda=\theta\) 时参数无量纲，径向两项都带长度量纲 \(\mathrm m\)，量纲自洽；角向多出的 \((2/r)\dot r\dot\theta\) 与 \(\ddot\theta\) 同为无量纲，问题不在量纲，而在这项本不该出现。<b>要点：</b>“是不是测地线”和“参数选得对不对”是两件事，先定仿射参数，再判方程。</p>
+
+<div class="wrong">
+  <span class="tag">把“最短”套到自由落体上</span>
+  <p>说“自由粒子走最短时间的路径”。类时曲线是固有时<em>最长</em>；最短的是类空曲线。号差里那个负号一翻，极值的性质就反了。图 1-13 把同一族曲线在两种度量下的长度并排画出来：一条朝极小走，一条朝极大走。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">拿非仿射参数判测地线</span>
+  <p>取 \(\theta\) 当参数，看到 \(\ddot\theta\) 的残差不是零，就宣布“这条线不是测地线”。算例 5.2 里同一条直线换参数后残差变成 \(2.828\)，那是参数不匀，不是几何不对。先换成 \(\tau\) 或弧长，再下结论。</p>
+</div>
+
+<h2 id="s-L6-05-10">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(S=\int\sqrt{g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}}\,\mathrm d\lambda\) 出发，证明只有当 \(g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}\) 为常数时，方程才化为 \(\ddot x^{\sigma}+\Gamma^{\sigma}{}_{\beta\gamma}\dot x^{\beta}\dot x^{\gamma}=0\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>令 \(f=g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}\)、\(L=\sqrt f\)。则 \(\partial L/\partial\dot x^{\alpha}=g_{\alpha\beta}\dot x^{\beta}/\sqrt f\)，\(\partial L/\partial x^{\alpha}=\frac12\partial_{\alpha}g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}/\sqrt f\)。</p>
+    <p>欧拉–拉格朗日方程两边乘 \(\sqrt f\)：\(g_{\alpha\beta}\ddot x^{\beta}+\partial_{\gamma}g_{\alpha\beta}\dot x^{\gamma}\dot x^{\beta}-\frac12\partial_{\alpha}g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}-\frac{\dot f}{2f}g_{\alpha\beta}\dot x^{\beta}=0\)。</p>
+    <p>前四项缩并后正是测地线方程的左边；多出的 \(-\frac{\dot f}{2f}g_{\alpha\beta}\dot x^{\beta}\) 含参数变化率。\(f=\) 常数时 \(\dot f=0\)，多出项消失，乘 \(g^{\alpha\sigma}\) 即得标准形式。类时取 \(\lambda=\tau\) 时 \(f=1\)，自动满足。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>证明球面的赤道 \(\theta=\pi/2\) 是测地线，并写出赤道上的首积分，说明 \(\phi\) 方向的“角动量”为什么不随时间变。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>赤道上 \(\theta=\pi/2\)、\(\dot\theta=0\)、\(\ddot\theta=0\)。球面的 \(\theta\) 方程是 \(\ddot\theta-\sin\theta\cos\theta\,\dot\phi^{2}=0\)，在 \(\theta=\pi/2\) 处 \(\cos\theta=0\)，代入得 \(0-0=0\)，方程成立。</p>
+    <p>\(\phi\) 方程 \(\ddot\phi+2\cot\theta\,\dot\theta\dot\phi=0\) 在 \(\dot\theta=0\) 时给出 \(\ddot\phi=0\)，即 \(\dot\phi=\) 常数。</p>
+    <p>首积分：度规不依赖 \(\phi\)，故 \(p_{\phi}=g_{\phi\phi}\dot\phi=a^{2}\sin^{2}\theta\,\dot\phi=a^{2}\dot\phi\) 守恒。这就是赤道上的“角动量”，单位是 \(\mathrm{m^{2}/s}\)；它守恒的原因不是“没有力矩”，而是度规沿 \(\phi\) 方向平移不变。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>取单位球面上的纬线 \(\theta=45^{\circ}\)、\(\phi=t\)（\(t\) 为仿射参数）。算出 \(\theta\) 方程的残差，解释它为什么不是测地线；再说明为什么两极点处残差也为零，却不能算作测地线。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\theta\) 方程 \(\ddot\theta-\sin\theta\cos\theta\,\dot\phi^{2}=0\)。此处 \(\ddot\theta=0\)、\(\dot\phi=1\)，残差 \(-\sin45^{\circ}\cos45^{\circ}=-0.500\neq0\)，所以纬线不是测地线。</p>
+    <p>物理上，要维持这条纬线，必须有一个指向赤道的侧向力；自由粒子没有这个力，会沿大圆滑向赤道。赤道 \(\theta=\pi/2\) 处 \(\cos\theta=0\)，残差为零，所以赤道是测地线。</p>
+    <p>两极点处 \(\sin\theta=0\)，残差同样为零，但那里的 \(\phi\) 坐标失效（所有经度指向同一点），\(\dot\phi\) 没有意义，这个“零”是坐标假象，不能说极点那条曲线是测地线。判断前先把坐标选好。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L6-04.html"><span class="dir">上一课 · L6-04</span><span class="to">← 协变导数与克里斯托费尔符号</span></a><a class="next" href="L6-06.html"><span class="dir">下一课 · L6-06</span><span class="to">黎曼曲率张量：绕一圈回来差多少 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 7 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-03 一根杆子的合格范围 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-01.html">01</a><a href="L0-02.html">02</a><a href="L0-03.html">03</a>
+    <a href="L0-04.html">04</a><a href="L0-05.html">05</a><a href="L0-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 1 章 · L0-03</span></div>
+  <h1>一根杆子的合格范围</h1>
+  <p class="standfirst">图纸上写 \(500\pm1\,\mathrm{mm}\)。车间量出 499.4 mm，差 0.6 毫米，合格；下一件 502 mm，差 2 毫米，超差。判据不是“差不多就行”，是一条能写下来的区间。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-02 方程的根</span>
+    <span>这一节要回答：一根 20 mm 的杆，误差多少才算合格？</span>
+  </div>
+</header>
+
+<p class="lede">车间里拿到一张图纸，标称长度 \(L_0=500\,\mathrm{mm}\)，旁边标着 \(\pm1\,\mathrm{mm}\)。检验员不列方程，也不查表。他把卡尺一卡，读数 499.4 mm，心里只算一步：500 减 499.4 等于 0.6，0.6 没有超过 1，合格，放进合格箱。下一件读数是 502 mm，同样一步：差 2，超过 1，贴红签退回。</p>
+
+<p>同一个动作，两个零件，判据只有一句话：量出来的数离标称值有多远。写成式子就是 \(|L-500|\le1\)。绝对值在这里不是“把负号抹掉”的记号，是“数轴上两点之间的距离”。差的方向（量长了还是量短了）不影响判定，差的远近才影响。</p>
+
+<p>接下来有三个问题绕不开。第一，这段距离怎样翻译成 \(L\) 的取值范围？第二，明明只是不等式两边同乘一个负数，为什么不等号要翻过来？第三，两个带符号的量相加减，为什么绝对值不会超过两者绝对值之和？这三件事看着分散，其实都是“数轴上的位置关系”在不同场合的写法。</p>
+
+
+<h2 id="s-L0-03-01">距离不超过 r，就是数轴上的一段</h2>
+
+<p>先把不等号读对。\(a&lt;b\) 的意思是 \(b-a&gt;0\)，也就是在数轴上 \(b\) 落在 \(a\) 的右边。所有不等式都能这样读，没有例外。\(3&lt;5\) 是 5 在 3 的右边；\(-2&lt;1\) 是 1 在 \(-2\) 的右边。谁的右边谁大，仅此而已。</p>
+
+<p>再看 \(|x-a|\)。它是 \(x\) 到 \(a\) 的距离，永远非负。\(x=4.5\)、\(a=5\) 时，差是 \(-0.5\)，距离是 \(0.5\)；\(x=6\)、\(a=5\) 时，差是 \(1\)，距离也是 \(1\)。方向不同，距离相同，这正是检验员要的东西：他只关心偏了多少，不关心偏哪边。</p>
+
+<p>于是 \(|x-a|\le r\) 就是在说：\(x\) 到 \(a\) 的距离不超过 \(r\)。在数轴上，到定点的距离不超过定值的点，构成一段以 \(a\) 为中心、半径为 \(r\) 的线段，两头都算在内。把这句话翻译成不等式，就是 \(x\) 夹在 \(a-r\) 和 \(a+r\) 之间。</p>
+
+<div class="eq" id="eq-1-1-3-01">
+  \[ |x-a|\le r\iff a-r\le x\le a+r,\qquad |x-a|&lt;r\iff a-r&lt;x&lt;a+r. \]
+</div>
+
+<p>把“不超过”换成“不小于”，点就跑到带子外面，成了两段：比 \(a-r\) 还小的一段，和比 \(a+r\) 还大的一段。中间那段恰好被排除。</p>
+
+<div class="eq" id="eq-1-1-3-02">
+  \[ |x-a|\ge r\iff x\le a-r\ \text{或}\ x\ge a+r,\qquad |x-a|&gt;r\iff x&lt;a-r\ \text{或}\ x&gt;a+r. \]
+</div>
+
+<figure class="lab" id="fig-interval">
+  <div class="lab-head"><span class="fig-no">图 1-06</span><h3>绝对值不等式，在数轴上就是一段</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="数轴上到 5 的距离不超过 2 的点构成 3 到 7 的一段；改成大于 2，解集分裂成 0 到 3 与 7 到 10 两段">
+      <title>绝对值不等式与区间</title>
+      <desc>上面一条数轴 0 到 10，3 与 7 之间涂成青色带，端点实心，中心 5 处画虚线，下方标出半径 r 等于 2，测试点 4.5 在带内。下面一条数轴把同样两个端点画成空心，青色只留在 0 到 3 和 7 到 10 两段。</desc>
+      <g id="fig-interval-top">
+        <line x1="60" y1="110" x2="672" y2="110" class="axis"/>
+        <path d="M672 110 l-9 -4 v8 z" fill="var(--muted)"/>
+        <g class="axis">
+          <line x1="60" y1="104" x2="60" y2="116"/><line x1="120" y1="104" x2="120" y2="116"/>
+          <line x1="180" y1="104" x2="180" y2="116"/><line x1="240" y1="104" x2="240" y2="116"/>
+          <line x1="300" y1="104" x2="300" y2="116"/><line x1="360" y1="104" x2="360" y2="116"/>
+          <line x1="420" y1="104" x2="420" y2="116"/><line x1="480" y1="104" x2="480" y2="116"/>
+          <line x1="540" y1="104" x2="540" y2="116"/><line x1="600" y1="104" x2="600" y2="116"/>
+          <line x1="660" y1="104" x2="660" y2="116"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="60" y="132">0</text><text x="120" y="132">1</text><text x="180" y="132">2</text>
+          <text x="240" y="132">3</text><text x="300" y="132">4</text><text x="360" y="132">5</text>
+          <text x="420" y="132">6</text><text x="480" y="132">7</text><text x="540" y="132">8</text>
+          <text x="600" y="132">9</text><text x="660" y="132">10</text>
+        </g>
+        <rect x="240" y="99" width="240" height="22" fill="var(--accent-soft)"/>
+        <line x1="360" y1="64" x2="360" y2="110" class="ghost"/>
+        <text x="360" y="54" text-anchor="middle" class="mathlabel" fill="var(--accent)">a = 5</text>
+        <circle cx="240" cy="110" r="5" class="dot"/>
+        <circle cx="480" cy="110" r="5" class="dot"/>
+        <text x="240" y="88" text-anchor="middle" class="mathlabel" fill="var(--accent)">3</text>
+        <text x="480" y="88" text-anchor="middle" class="mathlabel" fill="var(--accent)">7</text>
+        <path d="M360 143 V150 H480 V143" fill="none" stroke="var(--warm)" stroke-width="1.2"/>
+        <text x="420" y="170" text-anchor="middle" class="mathlabel" fill="var(--warm)">r = 2</text>
+        <path d="M330 104 l6 6 -6 6 -6 -6 z" fill="var(--red)"/>
+        <text x="330" y="198" text-anchor="middle" class="mathlabel" fill="var(--red)">x = 4.5</text>
+        <text x="330" y="216" text-anchor="middle" class="lbl" fill="var(--red)">距离 0.5，不超过 2</text>
+      </g>
+      <g id="fig-interval-bottom">
+        <text x="60" y="252" class="lbl">把“不超过”换成“大于”：带子跑到两边，端点变成空心</text>
+        <line x1="60" y1="282" x2="672" y2="282" class="axis"/>
+        <path d="M672 282 l-9 -4 v8 z" fill="var(--muted)"/>
+        <rect x="60" y="271" width="180" height="22" fill="var(--accent-soft)"/>
+        <rect x="480" y="271" width="180" height="22" fill="var(--accent-soft)"/>
+        <circle cx="240" cy="282" r="5" fill="var(--page)" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="480" cy="282" r="5" fill="var(--page)" stroke="var(--accent)" stroke-width="2"/>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="60" y="304">0</text><text x="240" y="304">3</text>
+          <text x="480" y="304">7</text><text x="660" y="304">10</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>青带就是解集，长度等于 \(2r=4\)。实心端点意味着 3 和 7 本身合格；换成“大于”之后解集只剩两条尾巴，端点改画空心。图里那个方点 \(x=4.5\) 在带内，它到 5 的距离 0.5 小于半径 2。</p></figcaption>
+</figure>
+
+<p>区间有一套固定写法：含端点用方括号，不含用圆括号。所以 \(|x-5|\le2\) 的解集是 \([3,7]\)，\(|x-5|&lt;2\) 的解集是 \((3,7)\)。涉及无穷的一侧永远用圆括号，因为 \(+\infty\) 不是一个能取到的数，它只表示“往右没有尽头”。\(x&gt;2\) 写成 \((2,+\infty)\)，写成 \([2,+\infty)\) 就等于把 2 也算了进去，那是另一道题。</p>
+
+<div class="wrong">
+  <span class="tag">只解出一半</span>
+  <p>解 \(|x-5|\le2\)，写成 <span class="strike">\(x\le7\)</span>。</p>
+  <p>漏了下界。取 \(x=0\)：代入左边得 \(|0-5|=5\)，并不小于等于 2。正确答案是 \(3\le x\le7\)，两端都要。绝对值不等式几乎总是两条边，解完回头看一眼有没有下界。</p>
+</div>
+
+<h2 id="s-L0-03-02">乘一个负数，整条数轴翻面</h2>
+
+<p>“两边乘负数要变号”这句话，几乎人人会背，也几乎人人都在半夜的考卷上忘过。忘，是因为把它当成了规定。看一眼图像就不会忘：乘 \(-1\) 把每个数送到它的相反数，原来在左边的点跑到右边，原来在右边的跑到左边，整条数轴左右翻转。位置关系当然跟着反过来。</p>
+
+<figure class="lab" id="fig-flip">
+  <div class="lab-head"><span class="fig-no">图 1-07</span><h3>乘 −1 是照镜子，不是变小</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 280" role="img" aria-label="数轴上 p 等于负 2 在 q 等于 3 的左边；各自乘负 1 之后，两点移到 2 与负 3，左右次序反过来">
+      <title>乘负数把数轴翻面</title>
+      <desc>上排数轴上 p 在 −2、q 在 3，p 在 q 左边；下排同一条数轴上两点分别落到 2 与 −3，变成 −p 在 −q 的右边。两条虚线曲线表示两个点各自穿过原点滑到对面。</desc>
+      <g id="fig-flip-axes">
+        <line x1="72" y1="130" x2="648" y2="130" class="axis"/>
+        <path d="M648 130 l-9 -4 v8 z" fill="var(--muted)"/>
+        <g class="axis">
+          <line x1="120" y1="124" x2="120" y2="136"/><line x1="160" y1="124" x2="160" y2="136"/>
+          <line x1="200" y1="124" x2="200" y2="136"/><line x1="240" y1="124" x2="240" y2="136"/>
+          <line x1="280" y1="124" x2="280" y2="136"/><line x1="320" y1="124" x2="320" y2="136"/>
+          <line x1="360" y1="124" x2="360" y2="136"/><line x1="400" y1="124" x2="400" y2="136"/>
+          <line x1="440" y1="124" x2="440" y2="136"/><line x1="480" y1="124" x2="480" y2="136"/>
+          <line x1="520" y1="124" x2="520" y2="136"/><line x1="560" y1="124" x2="560" y2="136"/>
+          <line x1="600" y1="124" x2="600" y2="136"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="120" y="152">−6</text><text x="200" y="152">−4</text><text x="280" y="152">−2</text>
+          <text x="360" y="152">0</text><text x="440" y="152">2</text><text x="480" y="152">3</text>
+          <text x="520" y="152">4</text><text x="600" y="152">6</text>
+        </g>
+      </g>
+      <g id="fig-flip-before">
+        <text x="40" y="72" class="lbl">乘 −1 之前</text>
+        <circle cx="280" cy="72" r="5.5" class="dot"/>
+        <circle cx="480" cy="72" r="5.5" class="dot2"/>
+        <text x="280" y="56" text-anchor="middle" class="mathlabel" fill="var(--accent)">p = −2</text>
+        <text x="480" y="56" text-anchor="middle" class="mathlabel" fill="var(--red)">q = 3</text>
+      </g>
+      <g id="fig-flip-ghost">
+        <path d="M284 78 C 310 112, 400 152, 436 190" fill="none" class="ghost"/>
+        <path d="M476 78 C 450 112, 320 152, 244 190" fill="none" class="ghost"/>
+        <line x1="360" y1="46" x2="360" y2="216" class="ghost"/>
+        <text x="368" y="222" class="lbl">原点</text>
+      </g>
+      <g id="fig-flip-after">
+        <text x="40" y="196" class="lbl">乘 −1 之后</text>
+        <circle cx="440" cy="196" r="5.5" class="dot"/>
+        <circle cx="240" cy="196" r="5.5" class="dot2"/>
+        <text x="440" y="222" text-anchor="middle" class="mathlabel" fill="var(--accent)">−p = 2</text>
+        <text x="240" y="222" text-anchor="middle" class="mathlabel" fill="var(--red)">−q = −3</text>
+        <text x="360" y="262" text-anchor="middle" class="lbl">原来左边的 p 跑到了右边：−p ＞ −q</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>看两条虚线的走向：每个点都穿过原点滑到对面。距离一点没变，只有左右次序被交换了。\(p&lt;q\) 与 \(-p&gt;-q\) 是同一个画面的两种标法。</p></figcaption>
+</figure>
+
+<p>用代数写一遍只要三行。设 \(a&lt;b\)，即 \(b-a&gt;0\)。两边乘负数 \(c&lt;0\)：正数乘负数得负数，右边从正变负，左边从 0 变成 0。</p>
+
+<div class="eq" id="eq-1-1-3-03">
+  \[ c(b-a)&lt;0\iff cb&lt;ca\iff ca&gt;cb\qquad(c&lt;0). \]
+</div>
+
+<p>所以 \(a&lt;b\)、\(c&lt;0\) 时必有 \(ac&gt;bc\)。不等号翻转不是额外加的规则，是 \(c\) 把正数变成负数、把大小次序倒过来的自然结果。解 \(-2x&gt;6\)，两边除以 \(-2\)，得 \(x&lt;-3\)。代 \(x=-4\) 检验：\(-2\times(-4)=8&gt;6\)，成立；要是忘了翻转写成 \(x&gt;-3\)，取 \(x=0\) 就露馅：左边是 0，0 并不大于 6。</p>
+
+<p>还有一个容易忽略的极端：乘 0。\(a&lt;b\) 两边乘 0，得到 \(0&lt;0\)，这是假话；真实结果是 \(0=0\)。所以“两边同时乘一个数”这句话里，乘数必须不为零，乘零会把不等式压成恒等式，信息全丢。解不等式时，凡是“两边除以含未知数的式子”，都要先问它会不会是零。</p>
+
+<div class="note"><p>两边平方不是单调运算，解不等式不能随手用。\(x\lt3\) 平方得 \(x^2\lt9\) 是错的：取 \(x=-4\)，\(-4\lt3\) 成立，但 \(16\lt9\) 不成立。平方把负半轴整根翻上来，和乘负数一样改变了位置关系：\(|x|\gt3\) 时 \(x^2\gt9\)，\(|x|\lt3\) 时 \(x^2\lt9\)。解集被折成两段，不能靠一次平方得到。</p></div>
+
+<div class="wrong">
+  <span class="tag">忘了翻转</span>
+  <p>由 \(-2x&gt;6\) 得 <span class="strike">\(x&gt;-3\)</span>。</p>
+  <p>两边除以负数 \(-2\)，方向要翻转，正确答案是 \(x&lt;-3\)。代 \(x=0\)：左边 0，不大于 6，错法当场失效。检验不必挑巧数，挑一个错法“应该成立”的点最省事。</p>
+</div>
+
+<h2 id="s-L0-03-03">二次不等式：先分解，再分段</h2>
+
+<p>解 \(x^2-5x+6&lt;0\)。先分解：\(x^2-5x+6=(x-2)(x-3)\)。两个因子的零点 2 和 3 把整条数轴切成三段：\(x&lt;2\)、\(2&lt;x&lt;3\)、\(x&gt;3\)。乘积只在某个因子变号的地方改变符号，所以在同一段里符号不变。这意味着每段只要取一个测试点，就能代表整段的符号。</p>
+
+<p>取 \(x=0\)：\((0-2)(0-3)=6&gt;0\)，第一段为正。取 \(x=2.5\)：\((0.5)(-0.5)=-0.25&lt;0\)，第二段为负。取 \(x=4\)：\((2)(1)=2&gt;0\)，第三段为正。符号依次是正、负、正，所以 \((x-2)(x-3)&lt;0\) 的解是 \(2&lt;x&lt;3\)，写成区间 \((2,3)\)。</p>
+
+<p>如果原题是 \(\le0\)，端点 2 和 3 使乘积恰好为零，也要算进去，解集变成 \([2,3]\)。一个方括号的差别，在车间里可能就是“恰好合格”与“超差”的差别，别随手丢。要是原题是 \(&gt;0\)，解集就是两边两段：\((-\infty,2)\cup(3,+\infty)\)。</p>
+
+<p>二次项系数为负时，先两边乘 \(-1\) 把它翻正，记得不等号跟着翻。\(-x^2+5x-6&gt;0\) 两边乘 \(-1\) 得 \(x^2-5x+6&lt;0\)，解仍是 \((2,3)\)。直接分解成 \(-(x-2)(x-3)&gt;0\) 也行，但符号判断多一层，容易出错。</p>
+
+<p>判别式为负时，结论更干脆。\(x^2+x+1\) 的判别式是 \(1-4=-3&lt;0\)，它在实数范围内恒正，没有任何零点可以分段，所以 \(x^2+x+1&gt;0\) 的解是全体实数，\(x^2+x+1&lt;0\) 无解。这和 L0-02 里“抛物线与 \(x\) 轴不相交”是同一件事。</p>
+
+<div class="wrong">
+  <span class="tag">把交集写成并集</span>
+  <p>解 \((x-2)(x-3)&lt;0\)，写成 <span class="strike">\(x&lt;2\) 或 \(x&lt;3\)</span>。</p>
+  <p>取 \(x=0\)：它满足 \(x&lt;2\)，可是代进原式得 \(6\)，不小于 0，错了。正确答案只有中间那一段 \(2&lt;x&lt;3\)。“或”把两边的段也放进来，等于没有排除任何东西。</p>
+</div>
+
+<h2 id="s-L0-03-04">三角不等式：绕路不会更近</h2>
+
+<p>从家直接走到学校是 1 公里。要是先绕去书店再走学校，总路程不会比 1 公里短——绕路只会更长，或者一样长（书店正好在直线上）。这就是三角不等式：两个数相加的绝对值，不超过各自绝对值的和。</p>
+
+<div class="eq" id="eq-1-1-3-04">
+  \[ |a+b|\le|a|+|b|. \]
+</div>
+
+<p>等号什么时候成立？两段路方向一致的时候。代数上要求 \(ab\ge0\)，即 \(a,b\) 同号，或至少有一个为零。一正一负会相互抵消，左边严格小于右边。取 \(a=3\)、\(b=-5\)：左边 \(|3-5|=2\)，右边 \(3+5=8\)，2 确实小于 8。取 \(a=3\)、\(b=5\)：左边 8，右边 8，取等号，因为两段同向。</p>
+
+<p>证明可以两边平方。两边都非负，平方不改变大小关系——这一点和前面警告过的“平方不能乱用”不矛盾：那里两边符号不明，平方会把负数翻上来；这里两边都保证不小于零，平方是安全的。</p>
+
+<div class="eq" id="eq-1-1-3-05">
+  \[ (|a|+|b|)^{2}-(a+b)^{2}=2\bigl(|ab|-ab\bigr)\ge0. \]
+</div>
+
+<p>展开核对：\((|a|+|b|)^2=a^2+2|ab|+b^2\)，\((a+b)^2=a^2+2ab+b^2\)，相减只剩 \(2(|ab|-ab)\)。而 \(|ab|\ge ab\) 恒成立，差值非负。所以 \((|a|+|b|)^2\ge(a+b)^2\)，开方即得 \(|a|+|b|\ge|a+b|\)。等号要求 \(|ab|=ab\)，也就是 \(ab\ge0\)，正好对上“方向一致”。</p>
+
+<p>这个不等式后面讲矢量加法时，会以“两边之和大于第三边”的面貌再出现一次：把两个位移首尾相接，合位移的长度不会超过两段长度之和。现在先把它当一个可靠的工具存着，它还有一个常用的变形：\(|a-b|\ge\bigl||a|-|b|\bigr|\)，两数之差的绝对值，不小于各自绝对值之差——两条路的方向越对，合起来越短，反过来，差也压不到某个下限之下。</p>
+
+<h2 id="s-L0-03-05">公差不是一句话，是一段区间</h2>
+
+<p>回到车间。标称 500 mm，公差 \(\pm1\) mm，合格条件是 \(|L-500|\le1\)。按前面的等价式，直接展开成两侧：</p>
+
+<div class="eq" id="eq-1-1-3-06">
+  \[ 500-1\le L\le500+1\quad\Longleftrightarrow\quad 499\,\mathrm{mm}\le L\le501\,\mathrm{mm}. \]
+</div>
+
+<p>合格区间是 \([499,501]\)，宽 2 毫米。若把公差收紧到 \(\pm0.2\) mm，合格区间变成 \([499.8,500.2]\)，宽度只剩 0.4 毫米。精加工贵，就贵在这条带子越来越窄，废品率越来越高。</p>
+
+<figure class="lab" id="fig-tolerance">
+  <div class="lab-head"><span class="fig-no">图 1-08</span><h3>量一个数，判它进不进那条带子</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 290" role="img" aria-label="标称 500 毫米、公差正负 1 毫米的合格带从 499 到 501；实测 499.4 落在带内，502 落在带外">
+      <title>公差带与实测值</title>
+      <desc>横轴标 494 到 506 毫米。中间青色带宽从 499 到 501，虚线标出标称 500。499.4 处的短线落在带内，标为合格；502 处的红线落在带外，标为超差。</desc>
+      <g id="fig-tolerance-axis">
+        <line x1="70" y1="170" x2="670" y2="170" class="axis"/>
+        <path d="M670 170 l-9 -4 v8 z" fill="var(--muted)"/>
+        <g class="axis">
+          <line x1="70" y1="164" x2="70" y2="176"/><line x1="170" y1="164" x2="170" y2="176"/>
+          <line x1="270" y1="164" x2="270" y2="176"/><line x1="370" y1="164" x2="370" y2="176"/>
+          <line x1="470" y1="164" x2="470" y2="176"/><line x1="570" y1="164" x2="570" y2="176"/>
+          <line x1="670" y1="164" x2="670" y2="176"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="70" y="192">494</text><text x="170" y="192">496</text>
+          <text x="270" y="192">498</text><text x="370" y="192">500</text>
+          <text x="470" y="192">502</text><text x="570" y="192">504</text>
+          <text x="670" y="192">506</text>
+        </g>
+        <text x="670" y="148" text-anchor="end" class="lbl">L（mm）</text>
+      </g>
+      <g id="fig-tolerance-band">
+        <rect x="320" y="158" width="100" height="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="0.8"/>
+        <line x1="370" y1="120" x2="370" y2="158" class="ghost"/>
+        <text x="370" y="110" text-anchor="middle" class="mathlabel" fill="var(--accent)">L₀ = 500</text>
+        <text x="320" y="192" text-anchor="middle" font-size="10" fill="var(--accent)">499</text>
+        <text x="420" y="192" text-anchor="middle" font-size="10" fill="var(--accent)">501</text>
+      </g>
+      <g id="fig-tolerance-measured">
+        <line x1="340" y1="130" x2="340" y2="182" stroke="var(--accent)" stroke-width="2.4"/>
+        <circle cx="340" cy="170" r="4.5" class="dot"/>
+        <line x1="470" y1="130" x2="470" y2="182" stroke="var(--red)" stroke-width="2.4"/>
+        <circle cx="470" cy="170" r="4.5" class="dot2"/>
+        <text x="70" y="234" class="lbl" fill="var(--accent)">实测 499.4：|L − 500| = 0.6 ≤ 1，合格</text>
+        <text x="70" y="260" class="lbl" fill="var(--red)">另一次 502：|L − 500| = 2 ＞ 1，超差</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>带子的半宽就是公差 \(1\)，任何落在带内的读数都合格。499.4 只差 0.6，留了 0.4 的余量；502 差 2，已经出界。注意带子的宽度是 \(2\times1=2\) 毫米，不是 1 毫米——公差写的是单边允许量，两边都允许。</p></figcaption>
+</figure>
+
+<p>这里藏着一个单位陷阱。绝对值内 \(L-500\) 的两项都必须是毫米，右边那个 1 也必须是毫米。要是有人把公差写成 \(|L-500|\le1\,\mathrm m\)，而 \(L\) 按毫米填，合格区间会被放大一千倍，从 \([499,501]\) 变成 \([−500,1500]\)，整批零件都“合格”。量纲不统一，不等式本身再对也没用。</p>
+
+<p>还有一种常见误判：把“偏差”当成“比例”。500 mm 的杆偏差 1 mm，是 \(1/500=0.2\%\)；50 mm 的杆偏差 1 mm，就是 \(1/50=2\%\)。同样是 \(\pm1\) mm，对小零件宽松十倍。图纸上写绝对公差还是相对公差，差别很大，读数之前先看清单位与写法。</p>
+
+<div class="wrong">
+  <span class="tag">量纲没对齐</span>
+  <p>图纸 500 mm、公差 \(\pm1\) mm，检验员把判据写成 <span class="strike">\(|L-500|\le1\)</span>，而 \(L\) 用米来填，读数 0.502 m，算得 \(|0.502-500|\approx500\)，“超差”。</p>
+  <p>两个式子都对，只是单位不同桌。要么全用毫米（502 与 500 相减得 2），要么全用米（0.502 与 0.500 相减得 0.002，公差写成 0.001）。混着算，只会得出荒唐的数。</p>
+</div>
+
+<h2 id="s-L0-03-06">边界：合格区间管不到的事</h2>
+
+<p>那 0.6 毫米的偏差，看起来稳稳合格，其实还埋了一层。卡尺本身有精度，比如 \(\pm0.02\,\mathrm{mm}\)。读数 499.4 并不意味着真值恰好是 499.4，它落在 \(499.38\) 到 \(499.42\) 之间。真正与 1 毫米比的是 \(0.6\)，余量只有 \(0.4\) 毫米，仪器误差吃掉余量的二十分之一（约 5%）。余量越接近零，“合格”这个词就越需要谨慎，这不是数学的问题，是测量的边界。</p>
+
+<p>公式 \(|L-500|\le1\) 只管一个长度数字。它管不了圆度、直线度、表面粗糙度，也管不了温度——同一根杆，冬天和夏天量出来能差零点几毫米。图纸上还有形位公差、材料牌号、热处理要求，那些是另一套判据，不在这条不等式里。一个零件“长度合格”，不等于“能用”。</p>
+
+<p>端点也是边界的一部分。\([2,3]\) 与 \((2,3)\) 只差两个点，可这两个点在物理上对应“恰好合格”与“超差”的分界。标准怎么写，就怎么判；做题时则要看原题用的是 \(\le\) 还是 \(&lt;\)，别凭感觉丢掉方括号。</p>
+
+<p>这一节用到的三条工具各有前提：绝对值写距离，前提是数轴上的距离；乘负数翻面，前提是乘数不为零；三角不等式取等号，前提是两数同号。离开这些条件，工具就会给出反例。第 4 节换一种增长方式：每过 20 分钟翻一倍，3 小时后是多少？</p>
+
+<h2 id="s-L0-03-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>解 \(2x-5&gt;7\)，并用区间表示。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>移项：\(2x&gt;12\)。两边除以正数 2，方向不变：\(x&gt;6\)。</p>
+    <p>解集 \((6,+\infty)\)。取 \(x=7\) 检验：\(14-5=9&gt;7\)，成立；取 \(x=6\)：\(12-5=7\)，不满足严格大于，所以 6 不取，左边用圆括号。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>解 \(|3x-6|&lt;9\)，并说明端点为什么取不到。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>拆成双侧：\(-9&lt;3x-6&lt;9\)。各边加 6：\(-3&lt;3x&lt;15\)。除以 3：\(-1&lt;x&lt;5\)，解集 \((-1,5)\)。</p>
+    <p>端点检验：\(x=5\) 时 \(|15-6|=9\)，不满足“小于 9”；\(x=-1\) 时 \(|-3-6|=9\)，同样不满足。所以两端都排除，用圆括号。若原题是 \(\le9\)，解集就是 \([-1,5]\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>判断 \(|a-b|\ge\bigl||a|-|b|\bigr|\) 是否恒成立，并用 \(a=3,b=-5\) 检验。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>把 \(a\) 写成 \((a-b)+b\)，对 \(a-b\) 与 \(b\) 用三角不等式：\(|a|\le|a-b|+|b|\)，移项得 \(|a|-|b|\le|a-b|\)。</p>
+    <p>交换 \(a,b\) 又得 \(|b|-|a|\le|a-b|\)。两个不等式合起来，就是 \(\bigl||a|-|b|\bigr|\le|a-b|\)，恒成立。</p>
+    <p>检验：\(|3-(-5)|=8\)，\(\bigl||3|-|-5|\bigr|=|3-5|=2\)，\(8\ge2\) 成立。等号只在两数同号或其中一个为零时出现；这里异号，所以严格不等。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">应用</span><span>某零件标称 \(20.0\,\mathrm{mm}\)，公差 \(\pm0.05\,\mathrm{mm}\)。写出合格区间；实测 19.94 mm 合格吗？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>合格条件 \(|L-20.0|\le0.05\)，展开得 \(19.95\le L\le20.05\)，区间 \([19.95,20.05]\) mm。</p>
+    <p>19.94 mm 的偏差是 \(|19.94-20.0|=0.06&gt;0.05\)，超出 0.01 mm，不合格。</p>
+    <p>顺带看一眼相对量：0.05 对 20.0 是 \(0.25\%\)，比 500 mm 杆的 \(0.2\%\) 更松。绝对公差小，不等于相对要求严；零件越小，同样的绝对公差对应的百分比越大。若要把相对精度保持在 0.2%，20 mm 的绝对公差得压到 \(20\times0.2\%=0.04\ \mathrm{mm}\)。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L0-02.html"><span class="dir">上一课 · L0-02</span><span class="to">← 球什么时候到 15 米</span></a>
+  <a class="next" href="L0-04.html"><span class="dir">下一课 · L0-04</span><span class="to">翻倍九次之后 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

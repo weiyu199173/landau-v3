@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L7-09 引力场方程与史瓦西解 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 8 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L7-01.html">01</a><a href="L7-02.html">02</a><a href="L7-03.html">03</a>
+    <a href="L7-04.html">04</a><a href="L7-05.html">05</a><a href="L7-06.html">06</a>
+    <a href="L7-07.html">07</a><a href="L7-08.html">08</a><a href="L7-09.html">09</a>
+    <a href="L7-10.html">10</a><a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 8 卷 · 第 3 章 · L7-09</span></div>
+  <h1>引力场方程与史瓦西解</h1>
+  <p class="standfirst">1919 年 5 月 29 日，日全食带扫过大西洋两岸。爱丁顿在普林西比岛、克罗姆林在巴西索布拉尔，各拍下一组日面附近的星场；几个月后同一片天空在夜里再拍一次，两组底片一叠，星点的位移落在 \(1.75''\) 附近，牛顿引力只给一半。1960 年，Pound 与 Rebka 在杰斐逊实验室 \(22.5\ \mathrm m\) 的塔里上下搬动 γ 射线源，量到的频移是 \(2.45\times10^{-15}\)。一个在天上、一个在地下室，账本上却是同一个量：\(GM/c^{2}\)。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 6 学时</span>
+    <span>前置：L7-08 作用量与场方程、L6-13 三大检验</span>
+    <span>这一节解决：弱场符号 · 球对称解 · 史瓦西度规 · 引力红移</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>号差先钉死。</b>本卷固定 \((+,-,-,-)\)，\(g_{\mu\nu}=\mathrm{diag}(1,-1,-1,-1)\)；推导取 \(c=1\)，\(G\) 显式保留，算例恢复 \(c\)。时间分量取正，弱场写作 \(g_{00}=1+2\Phi\)，\(\Phi=-GM/r\lt0\)。许多教材写 \(g_{00}\approx-(1+2\Phi)\)，那是 \((-,+,+,+)\) 号差下的同一物理；两种号差整体差一个负号，可 \(\nabla^{2}\Phi\) 会因此翻两次，混在一页里，进动与偏折的符号全错。后文反复用到的两个长度：几何质量 \(GM_{\odot}/c^{2}=1.477\ \mathrm{km}\)，史瓦西半径 \(r_{s}=2.954\ \mathrm{km}\)（太阳）。</p>
+</div>
+
+<p class="lede">L7-08 把作用量变分成了 \(G_{\mu\nu}=8\pi G T_{\mu\nu}\)。方程写在纸上，还没有解。本课的顺序是：先退到弱场，认出牛顿的泊松方程，顺手核对 \(8\pi G\) 这个系数；再对球对称静态的情形解真空方程，得到史瓦西度规；最后从这一个度规里读出进动、偏折、红移三组数。三组数共用同一个 \(GM/c^{2}\)，不能各调一个参数凑——这条纪律比任何单个数都重要。</p>
+
+<h2 id="s-L7-09-01">弱场展开：先把符号写对</h2>
+
+<p>日食照片上的位移不是直接量出的角度，是两张底片上星点位置之差换算到太阳边缘的结果。要预言它，先得知道太阳附近的时空长什么样；度规 \(g_{\mu\nu}\) 就是那张“尺和钟的说明书”。太阳表面的 \(|\Phi|/c^{2}\approx2\times10^{-6}\)，离平直极近，第一步只保留 \(h_{\mu\nu}\) 的一阶项就够：</p>
+
+<div class="eq" id="eq-8-3-9-01">
+  \[ \mathrm ds^{2}=(1+2\Phi)\,\mathrm dt^{2}-(1-2\Phi)\,\delta_{ij}\mathrm dx^{i}\mathrm dx^{j},
+     \qquad \frac{\mathrm d^{2}\mathbf x}{\mathrm dt^{2}}=-\nabla\Phi. \]
+</div>
+
+<p>这一行要逐字核对。取 \(\Phi=-GM/r\)，则 \(g_{00}=1-2GM/r\)，在 \(r=2GM\) 处为零，无穷远趋于 \(+1\)，与渐近平直的要求一致。若照抄负号写成 \(g_{00}=-1+2GM/r\)，虽然在 \(r=2GM\) 也过零，无穷远却趋于 \(-1\)：时间与空间的角色整支反了，与 \((+,-,-,-)\) 的渐近平直矛盾。两套号差整体差一个负号，\(\mathrm ds^{2}=0\) 的零锥不变，物理等价；但一页里只能有一种，中途换号必须整页换。</p>
+
+<p>测地线给出牛顿极限。\(\Gamma^{i}{}_{00}=\tfrac12g^{ij}(2\partial_{j}\Phi)\)，静态下 \(g^{ij}\approx-\delta^{ij}\)，故 \(\Gamma^{i}{}_{00}\approx\partial_{i}\Phi\)；低速时 \(\dot t\approx1\)、\(\dot x^{i}\approx v^{i}\ll1\)，测地线方程只剩 \(\ddot x^{i}\approx-\Gamma^{i}{}_{00}=-\partial_{i}\Phi\)，即 \(\mathbf a=-\nabla\Phi\)。\(\Phi\) 为负，\(-\nabla\Phi\) 指向质量，方向正确。整条推导没有用到“光有质量”之类的假设：测地线只含 \(\dot x^{\mu}\)，不含 \(m\)，零质量粒子照样适用。</p>
+
+<figure class="lab" id="fig-weak">
+  <div class="lab-head"><span class="fig-no">图 3-05</span><h3>\(g_{00}=1+2\Phi\)：弱场与精确史瓦西在时间分量上重合</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="弱场度规的时间分量与空间分量，分别与精确史瓦西解比较">
+      <title>弱场度规分量与精确史瓦西解的对比</title>
+      <desc>左栏青色实线是 g00 等于 1 减 u，朱红虚线是另一套号差下的负值，渐近值分别为 1 与负 1；右栏赭色实线是精确的 |grr| 等于 1 除以 1 减 u，赭色虚线是弱场近似 1 加 u。两栏横轴都是 u 等于 2|Φ|/c²，固定取 u 等于 0.20，右栏两点的相对差为百分之四。</desc>
+      <line class="axis" x1="70" y1="260" x2="340" y2="260"/>
+      <line class="axis" x1="70" y1="260" x2="70" y2="64"/>
+      <line class="grid" x1="70" y1="80" x2="340" y2="80"/>
+      <line class="axis" x1="70" y1="260" x2="70" y2="264"/>
+      <line class="axis" x1="160" y1="260" x2="160" y2="264"/>
+      <line class="axis" x1="250" y1="260" x2="250" y2="264"/>
+      <line class="axis" x1="340" y1="260" x2="340" y2="264"/>
+      <text class="lbl" x="70" y="278" text-anchor="middle">0</text>
+      <text class="lbl" x="160" y="278" text-anchor="middle">0.3</text>
+      <text class="lbl" x="250" y="278" text-anchor="middle">0.6</text>
+      <text class="lbl" x="340" y="278" text-anchor="middle">0.9</text>
+      <line class="axis" x1="66" y1="240" x2="70" y2="240"/>
+      <line class="axis" x1="66" y1="200" x2="70" y2="200"/>
+      <line class="axis" x1="66" y1="160" x2="70" y2="160"/>
+      <line class="axis" x1="66" y1="120" x2="70" y2="120"/>
+      <line class="axis" x1="66" y1="80" x2="70" y2="80"/>
+      <text class="lbl" x="60" y="244" text-anchor="end">−1</text>
+      <text class="lbl" x="60" y="204" text-anchor="end">−0.5</text>
+      <text class="lbl" x="60" y="164" text-anchor="end">0</text>
+      <text class="lbl" x="60" y="124" text-anchor="end">0.5</text>
+      <text class="lbl" x="60" y="84" text-anchor="end">1</text>
+      <text class="lbl" x="205" y="44" text-anchor="middle">时间分量</text>
+      <text class="lbl" x="42" y="100">g₀₀</text>
+      <text class="lbl" x="205" y="298" text-anchor="middle">u = 2|Φ|/c² = r_s/r</text>
+      <path class="curve" d="M 70.0 80.0 L 79.0 82.4 L 88.0 84.8 L 97.0 87.2 L 106.0 89.6 L 115.0 92.0 L 124.0 94.4 L 133.0 96.8 L 142.0 99.2 L 151.0 101.6 L 160.0 104.0 L 169.0 106.4 L 178.0 108.8 L 187.0 111.2 L 196.0 113.6 L 205.0 116.0 L 214.0 118.4 L 223.0 120.8 L 232.0 123.2 L 241.0 125.6 L 250.0 128.0 L 259.0 130.4 L 268.0 132.8 L 277.0 135.2 L 286.0 137.6 L 295.0 140.0 L 304.0 142.4 L 313.0 144.8 L 322.0 147.2 L 331.0 149.6 L 340.0 152.0"/>
+      <path class="curve2" d="M 70.0 240.0 L 79.0 237.6 L 88.0 235.2 L 97.0 232.8 L 106.0 230.4 L 115.0 228.0 L 124.0 225.6 L 133.0 223.2 L 142.0 220.8 L 151.0 218.4 L 160.0 216.0 L 169.0 213.6 L 178.0 211.2 L 187.0 208.8 L 196.0 206.4 L 205.0 204.0 L 214.0 201.6 L 223.0 199.2 L 232.0 196.8 L 241.0 194.4 L 250.0 192.0 L 259.0 189.6 L 268.0 187.2 L 277.0 184.8 L 286.0 182.4 L 295.0 180.0 L 304.0 177.6 L 313.0 175.2 L 322.0 172.8 L 331.0 170.4 L 340.0 168.0" />
+      <circle class="dot" cx="130.0" cy="96.0" r="4.2"/>
+      <text class="lbl" x="138" y="90" style="fill:var(--accent)">u = 0.20</text>
+      <text class="lbl" x="86" y="120" style="fill:var(--accent)">g₀₀ = 1 − u</text>
+      <text class="lbl" x="252" y="184" style="fill:var(--red)">−(1+2Φ)</text>
+
+      <line class="axis" x1="420" y1="260" x2="670" y2="260"/>
+      <line class="axis" x1="420" y1="260" x2="420" y2="60"/>
+      <line class="axis" x1="420" y1="260" x2="420" y2="264"/>
+      <line class="axis" x1="503" y1="260" x2="503" y2="264"/>
+      <line class="axis" x1="587" y1="260" x2="587" y2="264"/>
+      <line class="axis" x1="670" y1="260" x2="670" y2="264"/>
+      <text class="lbl" x="420" y="278" text-anchor="middle">0</text>
+      <text class="lbl" x="503" y="278" text-anchor="middle">0.3</text>
+      <text class="lbl" x="587" y="278" text-anchor="middle">0.6</text>
+      <text class="lbl" x="670" y="278" text-anchor="middle">0.9</text>
+      <line class="axis" x1="416" y1="260" x2="420" y2="260"/>
+      <line class="axis" x1="416" y1="197.5" x2="420" y2="197.5"/>
+      <line class="axis" x1="416" y1="135" x2="420" y2="135"/>
+      <line class="axis" x1="416" y1="72.5" x2="420" y2="72.5"/>
+      <text class="lbl" x="410" y="264" text-anchor="end">1</text>
+      <text class="lbl" x="410" y="201.5" text-anchor="end">1.5</text>
+      <text class="lbl" x="410" y="139" text-anchor="end">2</text>
+      <text class="lbl" x="410" y="76.5" text-anchor="end">2.5</text>
+      <text class="lbl" x="545" y="44" text-anchor="middle">空间分量</text>
+      <text class="lbl" x="392" y="100">|g_rr|</text>
+      <text class="lbl" x="545" y="298" text-anchor="middle">u = 2|Φ|/c²</text>
+      <path d="M 420.0 260.0 L 422.8 258.7 L 425.6 257.4 L 428.3 256.1 L 431.1 254.8 L 433.9 253.4 L 436.7 252.0 L 439.4 250.6 L 442.2 249.1 L 445.0 247.6 L 447.8 246.1 L 450.6 244.6 L 453.3 243.0 L 456.1 241.3 L 458.9 239.7 L 461.7 237.9 L 464.4 236.2 L 467.2 234.4 L 470.0 232.6 L 472.8 230.7 L 475.6 228.8 L 478.3 226.8 L 481.1 224.7 L 483.9 222.7 L 486.7 220.5 L 489.4 218.3 L 492.2 216.1 L 495.0 213.8 L 497.8 211.4 L 500.6 208.9 L 503.3 206.4 L 506.1 203.8 L 508.9 201.2 L 511.7 198.4 L 514.4 195.6 L 517.2 192.7 L 520.0 189.7 L 522.8 186.6 L 525.6 183.4 L 528.3 180.1 L 531.1 176.7 L 533.9 173.1 L 536.7 169.5 L 539.4 165.7 L 542.2 161.8 L 545.0 157.7 L 547.8 153.5 L 550.6 149.2 L 553.3 144.6 L 556.1 139.9 L 558.9 135.0 L 561.7 129.9 L 564.4 124.6 L 567.2 119.0 L 570.0 113.3 L 572.8 107.2 L 575.6 100.9 L 578.3 94.3 L 581.1 87.4 L 583.9 80.1 L 586.7 72.5" style="fill:none;stroke:var(--warm);stroke-width:2.2;stroke-linejoin:round"/>
+      <path class="ghost" d="M 420.0 260.0 L 428.3 256.2 L 436.7 252.5 L 445.0 248.8 L 453.3 245.0 L 461.7 241.2 L 470.0 237.5 L 478.3 233.8 L 486.7 230.0 L 495.0 226.2 L 503.3 222.5 L 511.7 218.8 L 520.0 215.0 L 528.3 211.2 L 536.7 207.5 L 545.0 203.8 L 553.3 200.0 L 561.7 196.2 L 570.0 192.5 L 578.3 188.8 L 586.7 185.0 L 595.0 181.2 L 603.3 177.5 L 611.7 173.8 L 620.0 170.0 L 628.3 166.2 L 636.7 162.5 L 645.0 158.8 L 653.3 155.0 L 661.7 151.2 L 670.0 147.5" style="stroke:var(--warm);stroke-dasharray:5 4"/>
+      <circle cx="475.6" cy="228.8" r="4.2" style="fill:var(--warm)"/>
+      <circle cx="475.6" cy="235.0" r="3.4" style="fill:var(--warm)"/>
+      <text class="lbl" x="487" y="250" style="fill:var(--warm)">差 4%</text>
+      <text class="lbl" x="540" y="120" style="fill:var(--warm)">精确</text>
+      <text class="lbl" x="600" y="200" style="fill:var(--warm)">弱场</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>两栏横轴都是 \(u=2|\Phi|/c^{2}=r_{s}/r\)。左栏青色实线是 \(g_{00}=1-u\)，它同时也是史瓦西精确值：时间分量没有高阶修正；朱红虚线是 \(-(1+2\Phi)\)，属于另一套号差，画在这里是为了看清它把渐近值带到 \(-1\)。右栏赭色实线是精确的 \(|g_{rr}|=1/(1-u)\)，赭色虚线是弱场近似 \(1+u\)。这张图把参数固定为 \(u=0.20\)：太阳实际的 \(2.12\times10^{-6}\) 在这个纵轴尺度上两条线完全重合，看不出差别，而 \(0.20\) 正好让 \(4\Phi^{2}=4\%\) 的偏差可见。中子星表面 \(|\Phi|/c^{2}\approx0.1\) 落在两者之间，弱场展开已经开始吃力。</p></figcaption>
+</figure>
+
+<p>空间分量就没有这么幸运。精确的 \(g_{rr}=-(1-r_{s}/r)^{-1}\) 展开是 \(-(1+2\Phi+4\Phi^{2}+\cdots)\)，弱场近似只保留到 \(1+2\Phi\)，相对误差约 \(4\Phi^{2}\)。太阳表面 \(|\Phi|/c^{2}=2.12\times10^{-6}\)，误差 \(1.8\times10^{-11}\)，完全可以忽略；中子星表面 \(|\Phi|/c^{2}\sim0.1\)，误差到 \(4\%\)，弱场展开已经吃力。图里参数固定为 \(u=0.2\)，两条赭色线已经能看出缝；\(u\) 再大一点，精确线会冲出图顶，而弱场线还在稳稳地走直线——这就是“近似到头”的样子。</p>
+
+<h2 id="s-L7-09-02">牛顿极限把 \(8\pi G\) 钉死</h2>
+
+<p>把弱场度规代进爱因斯坦张量，线性化后时间-时间分量是 \(G_{00}\approx2\nabla^{2}\Phi\)。场方程右边是 \(8\pi G T_{00}=8\pi G\rho\)，于是</p>
+
+<div class="eq" id="eq-8-3-9-02">
+  \[ 2\nabla^{2}\Phi=8\pi G\rho\quad\Longrightarrow\quad \nabla^{2}\Phi=4\pi G\rho. \]
+</div>
+
+<p>正是泊松方程。反过来读：若场方程写成 \(G_{00}=4\pi G\rho\)，泊松方程就变成 \(\nabla^{2}\Phi=2\pi G\rho\)，所有牛顿引力强度减半；写成 \(16\pi G\) 则加倍。只有 \(8\pi G\) 给出正确的 \(4\pi G\rho\)。这个系数不是猜的，也不是审美选择：它是作用量系数 \(1/16\pi G\) 与 \(-\tfrac12\) 移项之后的唯一结果。第 7 卷 L6-11 从另一条路指出过同一个“差一倍”陷阱，本课把它接回 L7-08 的作用量。</p>
+
+<p>适用范围要写清楚：\(|\Phi|\ll1\)、\(v\ll1\)、压强相对能量密度可忽略。太阳表面满足，白矮星勉强，中子星与黑洞附近不满足。弱场公式在强场里给出的不是“精度差一点”，而是量级错误。这一点在后面的红移与偏折里会反复出现：同一个公式，把太阳的数代进去很准，把视界附近的数代进去就完全没有意义。</p>
+
+<h2 id="s-L7-09-03">球对称静态解只剩两个函数</h2>
+
+<p>真空、球对称、静态三个词，各删掉一批分量。球对称把角度方向固定成 \(-r^{2}\mathrm d\Omega^{2}\)；静态杀掉 \(\mathrm dt\,\mathrm dr\) 交叉项；再用 \(r\) 的定义（半径为 \(r\) 的球面面积恰为 \(4\pi r^{2}\)）把 \(g_{\theta\theta}\) 定死。剩下两个待定函数：</p>
+
+<div class="eq" id="eq-8-3-9-03">
+  \[ \mathrm ds^{2}=e^{\nu(r)}\,\mathrm dt^{2}-e^{\lambda(r)}\,\mathrm dr^{2}-r^{2}\,\mathrm d\Omega^{2},
+     \qquad R_{\mu\nu}=0\ \ (r>R_{\star}). \]
+</div>
+
+<p>真空方程 \(R_{\mu\nu}=0\) 有十个分量，球对称只剩四个独立方程。关键的一步是两个方程的组合：</p>
+
+<div class="eq" id="eq-8-3-9-04">
+  \[ e^{-\nu}R_{tt}+e^{-\lambda}R_{rr}=\frac{\nu'+\lambda'}{r}=0
+     \quad\Longrightarrow\quad \nu+\lambda=\text{const}. \]
+</div>
+
+<p>无穷远渐近平直要求 \(\nu,\lambda\to0\)，常数取零，于是 \(\lambda=-\nu\)，即 \(g_{rr}=-1/g_{00}\)。这就是开头那个问题的答案：不是额外假设，是 \(tt\) 与 \(rr\) 两个方程相加后 \(r\) 的系数必须为零。再用 \(R_{\theta\theta}=0\)：\(e^{-\lambda}(1+r\nu')=1\)。代入 \(\nu'=-\lambda'\)，得 \(e^{-\lambda}(1-r\lambda')=1\)，即 \((r e^{-\lambda})'=1\)，积分给 \(e^{-\lambda}=1-2C/r\)。</p>
+
+<p>\(C\) 是积分常数，量纲是长度。与弱场 \(g_{00}\approx1-2GM_{\star}/(rc^{2})\) 比对，认出 \(C=GM_{\star}/c^{2}\)。这一步把“解里的积分常数”翻译成“天体的质量”：常数不是随便定的，牛顿极限给它命名。整个推导没有用到天体内部如何运动，这就是 Birkhoff 定理的内容——球对称真空解唯一，外部几何只由总质量决定，哪怕天体在球对称地脉动，外面仍是史瓦西。</p>
+
+<figure class="lab" id="fig-embed">
+  <div class="lab-head"><span class="fig-no">图 3-06</span><h3>史瓦西空间的嵌入图：漏斗在视界处只是“脖子”</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="史瓦西空间赤道面的嵌入曲面，以及半径三倍史瓦西半径处的圆周">
+      <title>史瓦西空间的嵌入曲面</title>
+      <desc>横轴是 r 除以 rs，纵轴是嵌入高度 z 除以 rs。青色曲线按 z 等于 2 倍根号下 rs 乘 r 减 rs 画出，在 r 等于 rs 处竖直上升，形成漏斗的脖子。金色虚线椭圆标出 r 等于 3rs 处的圆周，半径三倍处的嵌入高度为 2 根号 2 倍 rs。</desc>
+      <line class="axis" x1="80" y1="262" x2="560" y2="262"/>
+      <line class="axis" x1="80" y1="262" x2="80" y2="60"/>
+      <line class="axis" x1="80" y1="262" x2="80" y2="266"/>
+      <line class="axis" x1="176" y1="262" x2="176" y2="266"/>
+      <line class="axis" x1="272" y1="262" x2="272" y2="266"/>
+      <line class="axis" x1="368" y1="262" x2="368" y2="266"/>
+      <line class="axis" x1="464" y1="262" x2="464" y2="266"/>
+      <line class="axis" x1="560" y1="262" x2="560" y2="266"/>
+      <text class="lbl" x="80" y="280" text-anchor="middle">1</text>
+      <text class="lbl" x="176" y="280" text-anchor="middle">2</text>
+      <text class="lbl" x="272" y="280" text-anchor="middle">3</text>
+      <text class="lbl" x="368" y="280" text-anchor="middle">4</text>
+      <text class="lbl" x="464" y="280" text-anchor="middle">5</text>
+      <text class="lbl" x="560" y="280" text-anchor="middle">6</text>
+      <text class="lbl" x="320" y="300" text-anchor="middle">r / r_s</text>
+      <text class="lbl" x="56" y="80">z / r_s</text>
+      <line class="axis" x1="80" y1="60" x2="80" y2="262" style="stroke:var(--red);stroke-dasharray:4 4"/>
+      <text class="lbl" x="86" y="72" style="fill:var(--red)">视界 r = r_s</text>
+      <path class="curve" d="M 80.0 262.0 L 84.8 243.6 L 89.6 235.9 L 94.4 230.1 L 99.2 225.1 L 104.0 220.8 L 108.8 216.8 L 113.6 213.2 L 118.4 209.9 L 123.2 206.7 L 128.0 203.7 L 132.8 200.9 L 137.6 198.1 L 142.4 195.5 L 147.2 193.0 L 152.0 190.6 L 156.8 188.3 L 161.6 186.0 L 166.4 183.8 L 171.2 181.6 L 176.0 179.6 L 180.8 177.5 L 185.6 175.5 L 190.4 173.6 L 195.2 171.7 L 200.0 169.8 L 204.8 168.0 L 209.6 166.2 L 214.4 164.4 L 219.2 162.7 L 224.0 161.0 L 228.8 159.4 L 233.6 157.7 L 238.4 156.1 L 243.2 154.5 L 248.0 152.9 L 252.8 151.4 L 257.6 149.9 L 262.4 148.4 L 267.2 146.9 L 272.0 145.4 L 276.8 144.0 L 281.6 142.5 L 286.4 141.1 L 291.2 139.7 L 296.0 138.3 L 300.8 137.0 L 305.6 135.6 L 310.4 134.3 L 315.2 132.9 L 320.0 131.6 L 324.8 130.3 L 329.6 129.1 L 334.4 127.8 L 339.2 126.5 L 344.0 125.3 L 348.8 124.0 L 353.6 122.8 L 358.4 121.6 L 363.2 120.4 L 368.0 119.2 L 372.8 118.0 L 377.6 116.8 L 382.4 115.7 L 387.2 114.5 L 392.0 113.4 L 396.8 112.2 L 401.6 111.1 L 406.4 110.0 L 411.2 108.9 L 416.0 107.8 L 420.8 106.7 L 425.6 105.6 L 430.4 104.5 L 435.2 103.4 L 440.0 102.3 L 444.8 101.3 L 449.6 100.2 L 454.4 99.2 L 459.2 98.1 L 464.0 97.1 L 468.8 96.1 L 473.6 95.1 L 478.4 94.0 L 483.2 93.0 L 488.0 92.0 L 492.8 91.0 L 497.6 90.0 L 502.4 89.1 L 507.2 88.1 L 512.0 87.1 L 516.8 86.1 L 521.6 85.2 L 526.4 84.2 L 531.2 83.3 L 536.0 82.3 L 540.8 81.4 L 545.6 80.4 L 550.4 79.5 L 555.2 78.6 L 560.0 77.6"/>
+      <line class="grid" x1="272" y1="262" x2="272" y2="145.4"/>
+      <ellipse cx="272" cy="145.4" rx="38" ry="5.5" style="fill:none;stroke:var(--warm);stroke-width:1.4;stroke-dasharray:5 4"/>
+      <circle cx="272" cy="145.4" r="4.6" style="fill:var(--warm)"/>
+      <text class="lbl" x="282" y="166" style="fill:var(--warm)">r = 3 r_s</text>
+      <text class="lbl" x="316" y="138" style="fill:var(--warm)">圆周 2πr</text>
+      <text class="lbl" x="104" y="116">r → r_s 时曲面竖直</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>赤道面嵌入曲面 \(z(r)=2\sqrt{r_{s}(r-r_{s})}\)，纵轴以 \(r_{s}\) 为单位。这张图把参数固定为 \(r/r_{s}=3.0\)：太阳表面在 \(2.36\times10^{5}\,r_{s}\)，远在图右端之外，选 \(3.0\) 才能让漏斗的弯折与视界附近的拉长同时落进一张图。标记点的圆周是 \(2\pi r\)，而沿曲面量出的径向距离比 \(r-r_{s}\) 长，比值就是 \(\sqrt{g_{rr}}=1/\sqrt{1-r_{s}/r}\)。\(r\to r_{s}\) 时曲面竖直，坐标径向距离被拉长，但曲率标量 \(48G^{2}M^{2}/r^{6}\) 在 \(r=r_{s}\) 完全有限——那里是坐标奇点，不是真奇点。</p></figcaption>
+</figure>
+
+<h2 id="s-L7-09-04">史瓦西度规与它的三个数</h2>
+
+<p>把 \(\nu=-\lambda\) 与 \(e^{-\lambda}=1-2GM/r\) 代回，得到</p>
+
+<div class="eq" id="eq-8-3-9-05">
+  \[ \mathrm ds^{2}=\Bigl(1-\frac{r_{s}}{r}\Bigr)\mathrm dt^{2}
+     -\frac{\mathrm dr^{2}}{1-r_{s}/r}-r^{2}\,\mathrm d\Omega^{2},
+     \qquad r_{s}=\frac{2GM}{c^{2}}. \]
+</div>
+
+<p>三个数要分清。第一，\(GM_{\odot}/c^{2}=1.477\ \mathrm{km}\)，这是“几何质量”，也是弱场势的深度尺度。第二，\(r_{s}=2GM/c^{2}=2.954\ \mathrm{km}\)（太阳）、\(8.87\ \mathrm{mm}\)（地球），这是视界半径，恰好是前者的两倍。第三，\(r=0\) 处的曲率发散，那才是真奇点。把 \(1.477\ \mathrm{km}\) 报成史瓦西半径，或把视界算成 \(1.48\ \mathrm{km}\)，都会让红移与偏折整体差一倍。</p>
+
+<table>
+  <tr><th>量</th><th>数值</th><th>回答的问题</th></tr>
+  <tr><td>\(GM_{\odot}/c^{2}\)</td><td>\(1.477\ \mathrm{km}\)</td><td>势有多深</td></tr>
+  <tr><td>\(r_{s}=2GM_{\odot}/c^{2}\)</td><td>\(2.954\ \mathrm{km}\)</td><td>视界多大</td></tr>
+  <tr><td>\(R_{\odot}/r_{s}\)</td><td>\(2.36\times10^{5}\)</td><td>太阳表面离视界多远</td></tr>
+</table>
+
+<p>视界不是“时空的边界”，也不是“曲率无穷大”。在 \(r=r_{s}\) 处 \(g_{00}=0\)、\(g_{rr}\) 发散，这是坐标选择的产物；换一套坐标（Kruskal–Szekeres）可以光滑穿过去。判据是曲率标量：\(R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}=48G^{2}M^{2}/r^{6}\)，在 \(r=r_{s}\) 有限，在 \(r=0\) 发散。区分坐标奇点与真奇点，靠的正是这种坐标不变的量。</p>
+
+<p>弱场回退也要对得上：\(r\gg r_{s}\) 时 \(1-r_{s}/r\approx1+2\Phi\)，空间分量回到 \(-(1-2\Phi)\)，与弱场度规一致。所以史瓦西解不是“另一个理论”，它是弱场度规在球对称真空下的精确延拓。三大检验的数值——水星近日点每世纪多转 \(43.0''\)、太阳边缘星光偏折 \(1.751''\)（牛顿值 \(0.876''\) 的两倍）、引力红移——都在第 7 卷 L6-13 与后面的算例里核过，这里只留一句：三者共用同一个 \(GM/c^{2}=1.477\ \mathrm{km}\)，不是三个可调参数。</p>
+
+<p>三个检验各自读度规的哪一块，值得分开说。红移只读 \(g_{00}\)：发射点与接收点的钟速之比，空间部分不参与。光线偏折读 \(g_{00}\) 与 \(g_{rr}\) 两块，各贡献一半；只把时间分量算进去，得到的是牛顿的 \(0.876''\)，正好差一倍——1919 年那次测量的意义就在这里。水星进动则要读到 \(g_{rr}\) 的下一阶：\(1/(1-r_{s}/r)\) 展开后的 \(4\Phi^{2}\) 项，与轨道角速度的修正合起来，才给出每圈 \(5.021\times10^{-7}\ \mathrm{rad}\)。三项检验不是三套理论，是同一张度规的三个侧面。</p>
+
+<h2 id="s-L7-09-05">§100–§102：坍缩，本卷不覆盖</h2>
+
+<p>朗道《场论》§100–§102 处理的是坍缩：一颗星在自身引力下失去平衡以后怎么塌、视界怎么长出来、塌完剩下什么。这套问题需要物态方程、初始条件和数值演化，本卷不写。边界要写在明处，不能让读者翻到页尾才发现少了一块。</p>
+
+<div class="wrong">
+  <p><b>本卷不覆盖 §100–§102 的坍缩内容。</b>具体不在范围内的有：坍缩动力学（物质如何从静止星体塌向中心）、视界形成的过程、旋转与非球坍缩、数值相对论（双中子星并合的完整模拟）、坍缩之后的天体物理（吸积、喷流、伽马暴）。这些不是“篇幅所限从略”，而是另一类问题：它们需要给定物态方程、初始条件与大规模数值演化，属于数值相对论与天体物理，不属于“作用量—场方程—解”的场论本体。</p>
+  <p><b>本卷实际覆盖的是：</b>静态球对称真空解（史瓦西度规）、视界与真奇点的区分、Birkhoff 定理，以及三大经典检验（进动、偏折、红移）。L7-10 只在讲四极辐射时用超新星与双黑洞并合做数量级例子，不展开坍缩过程。把“不覆盖”写成“已简化”是错的：简化意味着本卷给出了近似版本，这里连近似模型都没有给。</p>
+</div>
+
+<figure class="lab" id="fig-scope">
+  <div class="lab-head"><span class="fig-no">图 3-07</span><h3>覆盖边界：讲什么、不讲什么、为什么</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="本卷覆盖与不覆盖的内容分区，以及三条原因">
+      <title>本卷的覆盖边界</title>
+      <desc>左栏青色方框列出本卷覆盖的五项：EH 作用量与边界项、场方程、静态球对称真空解、史瓦西度规与视界、三大经典检验。右栏红色斜线框列出不覆盖的五项：坍缩动力学、视界形成过程、旋转与非球坍缩、数值相对论、坍缩后的天体物理。底部三行说明定位、范围与和第十课的分工。</desc>
+      <text class="lbl" x="56" y="50" style="fill:var(--accent)">本卷覆盖</text>
+      <text class="lbl" x="382" y="50" style="fill:var(--red)">本卷不覆盖</text>
+
+      <path d="M56 70 H336 V94 H56 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+      <path d="M56 100 H336 V124 H56 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+      <path d="M56 130 H336 V154 H56 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+      <path d="M56 160 H336 V184 H56 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+      <path d="M56 190 H336 V214 H56 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+      <text class="lbl" x="68" y="86">EH 作用量与边界项</text>
+      <text class="lbl" x="68" y="116">场方程 Gμν = 8πG Tμν</text>
+      <text class="lbl" x="68" y="146">静态球对称真空解</text>
+      <text class="lbl" x="68" y="176">史瓦西度规与视界</text>
+      <text class="lbl" x="68" y="206">三大检验：进动 / 偏折 / 红移</text>
+
+      <path d="M382 70 H652 V94 H382 Z" style="fill:var(--red-soft);stroke:var(--red)"/>
+      <path d="M382 100 H652 V124 H382 Z" style="fill:var(--red-soft);stroke:var(--red)"/>
+      <path d="M382 130 H652 V154 H382 Z" style="fill:var(--red-soft);stroke:var(--red)"/>
+      <path d="M382 160 H652 V184 H382 Z" style="fill:var(--red-soft);stroke:var(--red)"/>
+      <path d="M382 190 H652 V214 H382 Z" style="fill:var(--red-soft);stroke:var(--red)"/>
+      <line x1="388" y1="91" x2="404" y2="73" style="stroke:var(--red);opacity:.4"/>
+      <line x1="422" y1="91" x2="438" y2="73" style="stroke:var(--red);opacity:.4"/>
+      <line x1="456" y1="91" x2="472" y2="73" style="stroke:var(--red);opacity:.4"/>
+      <line x1="490" y1="91" x2="506" y2="73" style="stroke:var(--red);opacity:.4"/>
+      <line x1="524" y1="91" x2="540" y2="73" style="stroke:var(--red);opacity:.4"/>
+      <line x1="558" y1="91" x2="574" y2="73" style="stroke:var(--red);opacity:.4"/>
+      <line x1="592" y1="91" x2="608" y2="73" style="stroke:var(--red);opacity:.4"/>
+      <line x1="626" y1="91" x2="642" y2="73" style="stroke:var(--red);opacity:.4"/>
+      <line x1="388" y1="121" x2="404" y2="103" style="stroke:var(--red);opacity:.4"/>
+      <line x1="422" y1="121" x2="438" y2="103" style="stroke:var(--red);opacity:.4"/>
+      <line x1="456" y1="121" x2="472" y2="103" style="stroke:var(--red);opacity:.4"/>
+      <line x1="490" y1="121" x2="506" y2="103" style="stroke:var(--red);opacity:.4"/>
+      <line x1="524" y1="121" x2="540" y2="103" style="stroke:var(--red);opacity:.4"/>
+      <line x1="558" y1="121" x2="574" y2="103" style="stroke:var(--red);opacity:.4"/>
+      <line x1="592" y1="121" x2="608" y2="103" style="stroke:var(--red);opacity:.4"/>
+      <line x1="626" y1="121" x2="642" y2="103" style="stroke:var(--red);opacity:.4"/>
+      <line x1="388" y1="151" x2="404" y2="133" style="stroke:var(--red);opacity:.4"/>
+      <line x1="422" y1="151" x2="438" y2="133" style="stroke:var(--red);opacity:.4"/>
+      <line x1="456" y1="151" x2="472" y2="133" style="stroke:var(--red);opacity:.4"/>
+      <line x1="490" y1="151" x2="506" y2="133" style="stroke:var(--red);opacity:.4"/>
+      <line x1="524" y1="151" x2="540" y2="133" style="stroke:var(--red);opacity:.4"/>
+      <line x1="558" y1="151" x2="574" y2="133" style="stroke:var(--red);opacity:.4"/>
+      <line x1="592" y1="151" x2="608" y2="133" style="stroke:var(--red);opacity:.4"/>
+      <line x1="626" y1="151" x2="642" y2="133" style="stroke:var(--red);opacity:.4"/>
+      <line x1="388" y1="181" x2="404" y2="163" style="stroke:var(--red);opacity:.4"/>
+      <line x1="422" y1="181" x2="438" y2="163" style="stroke:var(--red);opacity:.4"/>
+      <line x1="456" y1="181" x2="472" y2="163" style="stroke:var(--red);opacity:.4"/>
+      <line x1="490" y1="181" x2="506" y2="163" style="stroke:var(--red);opacity:.4"/>
+      <line x1="524" y1="181" x2="540" y2="163" style="stroke:var(--red);opacity:.4"/>
+      <line x1="558" y1="181" x2="574" y2="163" style="stroke:var(--red);opacity:.4"/>
+      <line x1="592" y1="181" x2="608" y2="163" style="stroke:var(--red);opacity:.4"/>
+      <line x1="626" y1="181" x2="642" y2="163" style="stroke:var(--red);opacity:.4"/>
+      <line x1="388" y1="211" x2="404" y2="193" style="stroke:var(--red);opacity:.4"/>
+      <line x1="422" y1="211" x2="438" y2="193" style="stroke:var(--red);opacity:.4"/>
+      <line x1="456" y1="211" x2="472" y2="193" style="stroke:var(--red);opacity:.4"/>
+      <line x1="490" y1="211" x2="506" y2="193" style="stroke:var(--red);opacity:.4"/>
+      <line x1="524" y1="211" x2="540" y2="193" style="stroke:var(--red);opacity:.4"/>
+      <line x1="558" y1="211" x2="574" y2="193" style="stroke:var(--red);opacity:.4"/>
+      <line x1="592" y1="211" x2="608" y2="193" style="stroke:var(--red);opacity:.4"/>
+      <line x1="626" y1="211" x2="642" y2="193" style="stroke:var(--red);opacity:.4"/>
+      <text class="lbl" x="394" y="86">坍缩动力学</text>
+      <text class="lbl" x="394" y="116">视界形成过程</text>
+      <text class="lbl" x="394" y="146">旋转与非球坍缩</text>
+      <text class="lbl" x="394" y="176">数值相对论</text>
+      <text class="lbl" x="394" y="206">坍缩后的天体物理</text>
+
+      <text class="lbl" x="56" y="246">① 定位：本卷是场论本体，只写“作用量—场方程—解”，不写演化。</text>
+      <text class="lbl" x="56" y="268">② 范围：坍缩动力学、视界形成、数值相对论、坍缩后的天体物理，全不在内。</text>
+      <text class="lbl" x="56" y="290">③ 分工：L7-10 只用超新星与双黑洞并合做数量级例子，不展开坍缩过程。</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左栏是卷内实际讲到的内容，右栏斜线区是不覆盖的部分，两者不重叠。三条原因写在底部：本卷定位是场论本体（作用量—场方程—解），不是演化问题；不覆盖的范围从坍缩动力学一直到坍缩后的天体物理；与 L7-10 的分工只用超新星与并合做数量级例子。右栏没有一个“近似版本”的标注，因为本卷不提供。</p></figcaption>
+</figure>
+
+<p>图里右栏全是斜线，没有一项标着“简化处理”。这不是排版上的留白，是内容的实情：坍缩要解一套含物态方程的双曲型方程，还要处理激波、中微子输运与引力波提取；本卷只写到“解长什么样”，没有写“解怎么随时间变”。把两者混为一谈，读起来像是本卷偷了工，实际是把演化问题错当成了场方程问题。</p>
+
+<h2 id="s-L7-09-06">引力红移：只认势差</h2>
+
+<p>1960 年那台实验的场地是一条 \(22.5\ \mathrm m\) 高的塔。γ 射线源放在塔底，吸收体放在塔顶，两者对调再测一次，把源与吸收体的角色交换，抵消系统误差。塔顶的钟比塔底快，光子爬上去丢掉一点能量，频率低一点点。这点差别只有 \(2.45\times10^{-15}\)，可共振吸收的线宽足够窄，量得出来。</p>
+
+<p>静止在 \(r\) 处的钟走得慢：\(\mathrm d\tau=\sqrt{g_{00}(r)}\,\mathrm dt\)。同一个坐标时间间隔里，发射点与接收点的固有时之比是 \(\sqrt{g_{00}(r_{e})/g_{00}(r_{o})}\)。频率正比于固有时率，于是</p>
+
+<div class="eq" id="eq-8-3-9-06">
+  \[ 1+z\equiv\frac{\nu_{e}}{\nu_{o}}
+     =\sqrt{\frac{g_{00}(r_{o})}{g_{00}(r_{e})}}
+     \approx 1+\Phi(r_{o})-\Phi(r_{e}). \]
+</div>
+
+<p>方向别搞反：\(g_{00}\) 在井底小、在井外大，所以根号内的比值大于 \(1\)，\(\nu_{e}>\nu_{o}\)，接收到的频率变低，谱线向红端移。弱场展开 \(\sqrt{1+2\Phi}\approx1+\Phi\) 把根号去掉，红移只剩两点的势差 \(\Phi_{o}-\Phi_{e}\)。这句话的含义比公式更强：<b>红移与路径无关</b>。光子从井底爬到井口，一路上经过什么、绕不绕路，都不影响结果；只与发射点和接收点的 \(g_{00}\) 有关。原因是静态时空里存在时间平移的 Killing 矢量，频率比就是 Killing 模长之比，沿测地线守恒。</p>
+
+<p>史瓦西背景下的严格式是 \(1+z=\sqrt{1-r_{s}/r_{o}}\big/\sqrt{1-r_{s}/r_{e}}\)。它比弱场式多出高阶项，在 \(r_{e}\to r_{s}\) 时分母趋零、\(z\to\infty\)；但那里不存在静态发射者，公式的前提已经破了，不能把 \(z\to\infty\) 当物理结论。</p>
+
+<p>三组数要背下来，并且知道各自的条件。太阳：\(z_{\odot}=GM_{\odot}/(R_{\odot}c^{2})=1.477\times10^{3}/6.957\times10^{8}=2.123\times10^{-6}\)，等效退行速度 \(cz=2.998\times10^{8}\times2.123\times10^{-6}=637\ \mathrm{m/s}\)。天狼星 B：\(M=1.018M_{\odot}\)、\(R=5.9\times10^{6}\ \mathrm m\)，\(GM/c^{2}=1.504\times10^{3}\ \mathrm m\)，\(z=2.55\times10^{-4}\)，\(cz=76.4\ \mathrm{km/s}\)。Pound–Rebka：\(22.5\ \mathrm m\) 塔，\(z=g\Delta h/c^{2}=9.81\times22.5/8.988\times10^{16}=2.45\times10^{-15}\)，1960 年测出。太阳那一组最漂亮，却最难用：太阳谱线的引力红移被对流运动的蓝移搅乱，干净检验要靠白矮星与地面实验。</p>
+
+<p>与多普勒的区别要单独说。引力红移由两点的势差决定，与速度无关；多普勒由光源与观察者的相对速度决定，横向运动还会给出二阶项 \(v^{2}/2c^{2}\)。二者的数值可以碰巧相等，物理来源不同。Pound–Rebka 实验里，温度让铁核热运动的多普勒展宽远大于待测的 \(2.45\times10^{-15}\)，靠的是共振吸收的极窄线宽与上下移动源的办法；这也是为什么这个实验在 1960 年才算干净。反过来，把宇宙学红移当成多普勒，会在 \(z\sim1\) 处算出“超光速”，L7-10 会专门拆这个账。</p>
+
+<figure class="lab" id="fig-redshift">
+  <div class="lab-head"><span class="fig-no">图 3-08</span><h3>红移随发射半径变：越靠近视界，\(z\) 越大</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="引力红移随发射半径变化的双对数曲线，标出太阳与天狼星 B 的位置">
+      <title>引力红移随发射半径的变化</title>
+      <desc>横轴是 r 除以 rs 的对数，纵轴是 z 的对数，接收者在无穷远。青色曲线是严格式 1 加 z 等于 1 除以根号下 1 减 rs 除以 r。金色标记分别是太阳、天狼星 B 和固定点 r 等于 3rs；z 大于 1 的区域标有 cz 不是速度的提示。</desc>
+      <line class="axis" x1="80" y1="270" x2="650" y2="270"/>
+      <line class="axis" x1="80" y1="270" x2="80" y2="56"/>
+      <line class="axis" x1="80" y1="270" x2="80" y2="274"/>
+      <line class="axis" x1="174.7" y1="270" x2="174.7" y2="274"/>
+      <line class="axis" x1="269.7" y1="270" x2="269.7" y2="274"/>
+      <line class="axis" x1="364.8" y1="270" x2="364.8" y2="274"/>
+      <line class="axis" x1="459.9" y1="270" x2="459.9" y2="274"/>
+      <line class="axis" x1="650" y1="270" x2="650" y2="274"/>
+      <text class="lbl" x="84" y="288" text-anchor="middle">1.01</text>
+      <text class="lbl" x="174.7" y="288" text-anchor="middle">10</text>
+      <text class="lbl" x="269.7" y="288" text-anchor="middle">10²</text>
+      <text class="lbl" x="364.8" y="288" text-anchor="middle">10³</text>
+      <text class="lbl" x="459.9" y="288" text-anchor="middle">10⁴</text>
+      <text class="lbl" x="646" y="288" text-anchor="middle">10⁶</text>
+      <line class="axis" x1="76" y1="257.4" x2="80" y2="257.4"/>
+      <line class="axis" x1="76" y1="219.6" x2="80" y2="219.6"/>
+      <line class="axis" x1="76" y1="181.9" x2="80" y2="181.9"/>
+      <line class="axis" x1="76" y1="144.1" x2="80" y2="144.1"/>
+      <line class="axis" x1="76" y1="106.4" x2="80" y2="106.4"/>
+      <line class="axis" x1="76" y1="68.6" x2="80" y2="68.6"/>
+      <text class="lbl" x="72" y="261" text-anchor="end">10⁻¹⁵</text>
+      <text class="lbl" x="72" y="223" text-anchor="end">10⁻¹²</text>
+      <text class="lbl" x="72" y="185" text-anchor="end">10⁻⁹</text>
+      <text class="lbl" x="72" y="147" text-anchor="end">10⁻⁶</text>
+      <text class="lbl" x="72" y="109" text-anchor="end">10⁻³</text>
+      <text class="lbl" x="72" y="72" text-anchor="end">1</text>
+      <text class="lbl" x="365" y="308" text-anchor="middle">r / r_s（对数）</text>
+      <text class="lbl" x="44" y="62">z</text>
+      <line class="grid" x1="80" y1="68.6" x2="650" y2="68.6"/>
+      <text class="lbl" x="654" y="64" style="fill:var(--muted)">z = 1</text>
+      <path class="curve" d="M 80.0 56.5 L 81.9 62.1 L 83.8 64.2 L 85.7 65.7 L 87.6 66.8 L 89.5 67.8 L 91.4 68.6 L 93.3 69.3 L 95.2 69.9 L 97.1 70.5 L 99.0 71.1 L 100.9 71.6 L 102.8 72.1 L 104.7 72.6 L 106.6 73.0 L 108.5 73.5 L 110.4 73.9 L 112.3 74.3 L 114.2 74.7 L 116.1 75.1 L 118.0 75.5 L 119.9 75.8 L 121.8 76.2 L 123.7 76.5 L 125.6 76.9 L 127.5 77.2 L 129.4 77.5 L 131.3 77.9 L 133.2 78.2 L 135.1 78.5 L 137.0 78.8 L 138.9 79.1 L 140.8 79.4 L 142.7 79.7 L 144.6 80.0 L 146.5 80.3 L 148.4 80.6 L 150.3 80.9 L 152.2 81.2 L 154.1 81.5 L 156.0 81.8 L 157.9 82.1 L 159.8 82.4 L 161.7 82.7 L 163.6 82.9 L 165.5 83.2 L 167.4 83.5 L 169.3 83.8 L 171.2 84.0 L 173.1 84.3 L 175.0 84.6 L 176.9 84.9 L 178.8 85.1 L 180.7 85.4 L 182.6 85.7 L 184.5 85.9 L 186.4 86.2 L 188.3 86.5 L 190.2 86.7 L 192.1 87.0 L 194.0 87.3 L 195.9 87.5 L 197.8 87.8 L 199.7 88.1 L 201.6 88.3 L 203.5 88.6 L 205.4 88.8 L 207.3 89.1 L 209.2 89.4 L 211.1 89.6 L 213.0 89.9 L 214.9 90.1 L 216.8 90.4 L 218.7 90.7 L 220.6 90.9 L 222.5 91.2 L 224.4 91.4 L 226.3 91.7 L 228.2 91.9 L 230.1 92.2 L 232.0 92.5 L 233.9 92.7 L 235.8 93.0 L 237.7 93.2 L 239.6 93.5 L 241.5 93.7 L 243.4 94.0 L 245.3 94.2 L 247.2 94.5 L 249.1 94.8 L 251.0 95.0 L 252.9 95.3 L 254.8 95.5 L 256.7 95.8 L 258.6 96.0 L 260.5 96.3 L 262.4 96.5 L 264.3 96.8 L 266.2 97.0 L 268.1 97.3 L 270.0 97.5 L 271.9 97.8 L 273.8 98.1 L 275.7 98.3 L 277.6 98.6 L 279.5 98.8 L 281.4 99.1 L 283.3 99.3 L 285.2 99.6 L 287.1 99.8 L 289.0 100.1 L 290.9 100.3 L 292.8 100.6 L 294.7 100.8 L 296.6 101.1 L 298.5 101.3 L 300.4 101.6 L 302.3 101.8 L 304.2 102.1 L 306.1 102.4 L 308.0 102.6 L 309.9 102.9 L 311.8 103.1 L 313.7 103.4 L 315.6 103.6 L 317.5 103.9 L 319.4 104.1 L 321.3 104.4 L 323.2 104.6 L 325.1 104.9 L 327.0 105.1 L 328.9 105.4 L 330.8 105.6 L 332.7 105.9 L 334.6 106.1 L 336.5 106.4 L 338.4 106.6 L 340.3 106.9 L 342.2 107.1 L 344.1 107.4 L 346.0 107.6 L 347.9 107.9 L 349.8 108.2 L 351.7 108.4 L 353.6 108.7 L 355.5 108.9 L 357.4 109.2 L 359.3 109.4 L 361.2 109.7 L 363.1 109.9 L 365.0 110.2 L 366.9 110.4 L 368.8 110.7 L 370.7 110.9 L 372.6 111.2 L 374.5 111.4 L 376.4 111.7 L 378.3 111.9 L 380.2 112.2 L 382.1 112.4 L 384.0 112.7 L 385.9 112.9 L 387.8 113.2 L 389.7 113.4 L 391.6 113.7 L 393.5 113.9 L 395.4 114.2 L 397.3 114.4 L 399.2 114.7 L 401.1 114.9 L 403.0 115.2 L 404.9 115.5 L 406.8 115.7 L 408.7 116.0 L 410.6 116.2 L 412.5 116.5 L 414.4 116.7 L 416.3 117.0 L 418.2 117.2 L 420.1 117.5 L 422.0 117.7 L 423.9 118.0 L 425.8 118.2 L 427.7 118.5 L 429.6 118.7 L 431.5 119.0 L 433.4 119.2 L 435.3 119.5 L 437.2 119.7 L 439.1 120.0 L 441.0 120.2 L 442.9 120.5 L 444.8 120.7 L 446.7 121.0 L 448.6 121.2 L 450.5 121.5 L 452.4 121.7 L 454.3 122.0 L 456.2 122.2 L 458.1 122.5 L 460.0 122.7 L 461.9 123.0 L 463.8 123.3 L 465.7 123.5 L 467.6 123.8 L 469.5 124.0 L 471.4 124.3 L 473.3 124.5 L 475.2 124.8 L 477.1 125.0 L 479.0 125.3 L 480.9 125.5 L 482.8 125.8 L 484.7 126.0 L 486.6 126.3 L 488.5 126.5 L 490.4 126.8 L 492.3 127.0 L 494.2 127.3 L 496.1 127.5 L 498.0 127.8 L 499.9 128.0 L 501.8 128.3 L 503.7 128.5 L 505.6 128.8 L 507.5 129.0 L 509.4 129.3 L 511.3 129.5 L 513.2 129.8 L 515.1 130.0 L 517.0 130.3 L 518.9 130.5 L 520.8 130.8 L 522.7 131.1 L 524.6 131.3 L 526.5 131.6 L 528.4 131.8 L 530.3 132.1 L 532.2 132.3 L 534.1 132.6 L 536.0 132.8 L 537.9 133.1 L 539.8 133.3 L 541.7 133.6 L 543.6 133.8 L 545.5 134.1 L 547.4 134.3 L 549.3 134.6 L 551.2 134.8 L 553.1 135.1 L 555.0 135.3 L 556.9 135.6 L 558.8 135.8 L 560.7 136.1 L 562.6 136.3 L 564.5 136.6 L 566.4 136.8 L 568.3 137.1 L 570.2 137.3 L 572.1 137.6 L 574.0 137.8 L 575.9 138.1 L 577.8 138.3 L 579.7 138.6 L 581.6 138.9 L 583.5 139.1 L 585.4 139.4 L 587.3 139.6 L 589.2 139.9 L 591.1 140.1 L 593.0 140.4 L 594.9 140.6 L 596.8 140.9 L 598.7 141.1 L 600.6 141.4 L 602.5 141.6 L 604.4 141.9 L 606.3 142.1 L 608.2 142.4 L 610.1 142.6 L 612.0 142.9 L 613.9 143.1 L 615.8 143.4 L 617.7 143.6 L 619.6 143.9 L 621.5 144.1 L 623.4 144.4 L 625.3 144.6 L 627.2 144.9 L 629.1 145.1 L 631.0 145.4 L 632.9 145.6 L 634.8 145.9 L 636.7 146.1 L 638.6 146.4 L 640.5 146.6 L 642.4 146.9 L 644.3 147.2 L 646.2 147.4 L 648.1 147.7 L 650.0 147.9"/>
+      <line class="grid" x1="124.9" y1="270" x2="124.9" y2="76.7"/>
+      <circle cx="124.9" cy="76.7" r="4.6" style="fill:var(--warm)"/>
+      <text class="lbl" x="86" y="60" style="fill:var(--warm)">r = 3 r_s，z = 0.225</text>
+      <circle cx="590.4" cy="140.0" r="4.2" style="fill:var(--warm)"/>
+      <text class="lbl" x="584" y="152" text-anchor="end" style="fill:var(--warm)">太阳</text>
+      <text class="lbl" x="584" y="166" text-anchor="end" style="fill:var(--warm)">2.123×10⁻⁶</text>
+      <circle cx="392.6" cy="113.8" r="4.2" style="fill:var(--warm)"/>
+      <text class="lbl" x="384" y="100" text-anchor="end" style="fill:var(--warm)">天狼星 B</text>
+      <text class="lbl" x="384" y="86" text-anchor="end" style="fill:var(--warm)">2.55×10⁻⁴</text>
+      <text class="lbl" x="300" y="58" style="fill:var(--red)">靠近视界：z &gt; 1 时 cz 不是速度</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>纵轴是 \(z\) 的对数，横轴是 \(r/r_{s}\) 的对数，接收者在无穷远。青色曲线是严格式 \(1+z=1/\sqrt{1-r_{s}/r}\)。两颗标记分别是太阳（\(r/r_{s}=2.36\times10^{5}\)，\(z=2.123\times10^{-6}\)）与天狼星 B（\(r/r_{s}\approx1.96\times10^{3}\)，\(z=2.55\times10^{-4}\)）。第三个标记固定取 \(r/r_{s}=3.0\)，对应 \(z=0.225\)：再靠近视界曲线会冲出图顶，再远则与太阳、天狼星 B 的标记挤在一起。\(r\to1.05r_{s}\) 时 \(z\) 超过 \(1\)，此时 \(cz\) 已经大于光速——它只是记账量，不是速度。</p></figcaption>
+</figure>
+
+<h2 id="s-L7-09-07">算例：从度规到数</h2>
+
+<div class="note">
+  <p><b>算例 9.1　太阳的三个半径。</b>\(GM_{\odot}/c^{2}=6.674\times10^{-11}\times1.989\times10^{30}/(2.998\times10^{8})^{2}=1.327\times10^{20}/8.988\times10^{16}=1.477\times10^{3}\ \mathrm m\)。史瓦西半径 \(r_{s}=2.954\ \mathrm{km}\)。太阳的实际半径 \(R_{\odot}=6.957\times10^{8}\ \mathrm m\)，相当于 \(2.36\times10^{5}\,r_{s}\)。三个数分别回答：“势有多深”“视界多大”“离视界多远”，混用就错。</p>
+  <p><b>算例 9.2　水星进动的一次复算。</b>\(a=5.791\times10^{10}\ \mathrm m\)，\(e=0.2056\)，\(a(1-e^{2})=5.546\times10^{10}\ \mathrm m\)。每圈 \(\Delta\varpi=6\pi\times1.477\times10^{3}/5.546\times10^{10}=5.021\times10^{-7}\ \mathrm{rad}=0.1036''\)。每世纪绕 \(415.2\) 圈，乘得 \(43.0''\)。账本要写全：总观测约 \(5600''\)，减去坐标岁差 \(5025''\) 与行星摄动 \(532''\)，剩 \(43''\) 才是广义相对论的贡献。</p>
+  <p><b>算例 9.3　红移三组数。</b>太阳 \(z=1.477\times10^{3}/6.957\times10^{8}=2.123\times10^{-6}\)，\(cz=637\ \mathrm{m/s}\)；天狼星 B \(z=1.504\times10^{3}/5.9\times10^{6}=2.55\times10^{-4}\)，\(cz=76.4\ \mathrm{km/s}\)；Pound–Rebka \(z=9.81\times22.5/(2.998\times10^{8})^{2}=2.45\times10^{-15}\)。三个数差九个数量级，但都用同一个公式 \(z=\Delta\Phi/c^{2}\) 或严格式，没有各调参数。</p>
+</div>
+
+<div class="wrong">
+  <p><b>在 \((+,-,-,-)\) 号差下写 \(g_{00}=-(1+2\Phi)\)。</b>无穷远 \(g_{00}\to-1\)，时间分量整支反号，泊松方程符号翻转。正确写法是 \(g_{00}=1+2\Phi=1-r_{s}/r\)。负号写法属于 \((-,+,+,+)\)，两套号差不能同页混用。</p>
+</div>
+
+<div class="wrong">
+  <p><b>把 \(5600''\) 当成广义相对论的预言。</b>\(5600''\) 是水星总观测进动，其中 \(5025''\) 来自坐标岁差、\(532''\) 来自其他行星摄动。理论只负责扣完之后的那 \(43.0''\)。把总进动报成“GR 预言”，等于把牛顿引力与坐标系选择的贡献算进了相对论。</p>
+</div>
+
+<p>三条前提到此可以收拢。第一，<b>弱场</b>：\(|\Phi|/c^{2}\ll1\)，太阳满足，白矮星勉强，中子星不满足；第二，<b>静态球对称</b>：外部几何由总质量一个数决定，这就是 Birkhoff 定理，天体在球对称地脉动，外面仍是史瓦西；第三，<b>远场</b>：解只描述 \(r>R_{\star}\) 的真空，星体内部的度规要由物态方程另外解。三条里任何一条破了，本课的公式就不再是“精度差一点”，而是换了一个问题。L7-10 把静态换成随时间变：度规扰动 \(h_{\mu\nu}\) 离开球对称，两个偏振的引力波从四极矩的二次时间导数里辐射出去；宇宙学红移则把两点势差换成尺度因子 \(a(t)\) 的比值。史瓦西解是这条路的起点，不是终点。</p>
+
+<h2 id="s-L7-09-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(g_{00}=1+2\Phi\) 出发，算 \(\Gamma^{i}{}_{00}\)，并用低速测地线证明 \(\mathbf a=-\nabla\Phi\)。说明为什么不需要假设“光有质量”。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\Gamma^{i}{}_{00}=\tfrac12g^{ij}(2\partial_{j}\Phi)\)；静态下 \(g^{ij}\approx-\delta^{ij}\)，故 \(\Gamma^{i}{}_{00}\approx\partial_{i}\Phi\)。测地线 \(\ddot x^{i}+\Gamma^{i}{}_{\mu\nu}\dot x^{\mu}\dot x^{\nu}=0\)，低速时 \(\dot t\approx1\)、\(\dot x^{i}\approx v^{i}\ll1\)，只剩 \(\ddot x^{i}\approx-\Gamma^{i}{}_{00}=-\partial_{i}\Phi\)，即 \(\mathbf a=-\nabla\Phi\)。</p>
+    <p>核对：若把 \(g_{00}\) 写成负号，\(\Gamma^{i}{}_{00}\) 与 \(\mathbf a\) 一起翻，最终得到 \(\mathbf a=+\nabla\Phi\)，与牛顿相反。光的零质量：测地线方程只含 \(\dot x\)，不含 \(m\)，零测地线同样适用。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>把算例 9.2 的参数换成地球（\(a=1.496\times10^{11}\ \mathrm m\)、\(e=0.0167\)、周期 \(1\ \mathrm{yr}\)），算每圈与每世纪进动，并与水星比较倍数的来源。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(a(1-e^{2})=1.496\times10^{11}(1-0.000279)=1.4956\times10^{11}\ \mathrm m\)；\(\Delta\varpi=6\pi\times1.477\times10^{3}/1.4956\times10^{11}=1.861\times10^{-7}\ \mathrm{rad}=0.0384''\) 每圈。每世纪 \(100\) 圈，给 \(3.84''\)/世纪。</p>
+    <p>与水星比：\(43.0/3.84=11.2\)。它由两件事相乘：地球的 \(a(1-e^{2})\) 是水星的 \(2.70\) 倍（每圈小 \(2.70\) 倍），每世纪圈数是水星的 \(1/4.15\)；\(2.70\times4.15=11.2\)。量纲两次都是 \(GM/(ac^{2})\)，无量纲。地球轨道进动被行星摄动淹没，不是干净检验。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">综合</span><span>用严格式与弱场式分别算 \(r=1.05r_{s}\) 处的红移，比较差别；再说明为什么这个 \(z\) 不能解释成“退行速度 \(cz\)”。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>严格式：\(1+z=1/\sqrt{1-1/1.05}=1/\sqrt{0.04762}=4.583\)，故 \(z=3.583\)。弱场式：\(1+z\approx1+\Phi_{o}-\Phi_{e}=1+0-(-GM/r)=1+r_{s}/(2r)=1+1/(2\times1.05)=1.476\)，给 \(z=0.476\)。两者差一个量级，因为 \(|\Phi|/c^{2}=0.476\) 根本不小，弱场展开的前提已破。“根号 vs 线性”不是精度问题，是适用域问题。</p>
+    <p>把 \(z=3.583\) 代 \(v=cz\) 得 \(1.07\times10^{9}\ \mathrm{m/s}\)，超过光速。这不表示有东西超光速：\(z\) 是频率比的记账，静态观察者测到的局部光速仍是 \(c\)；\(cz\) 只在 \(z\ll1\) 时才近似速度。红移只说明发射点的 \(g_{00}\) 比接收点小。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L7-08.html"><span class="dir">上一课 · L7-08</span><span class="to">← 引力场作为场论：作用量与场方程</span></a><a class="next" href="L7-10.html"><span class="dir">下一课 · L7-10</span><span class="to">引力波、宇宙学与结课 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 8 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

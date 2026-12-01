@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L7-08 引力场作为场论：作用量与场方程 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 8 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L7-01.html">01</a><a href="L7-02.html">02</a><a href="L7-03.html">03</a>
+    <a href="L7-04.html">04</a><a href="L7-05.html">05</a><a href="L7-06.html">06</a>
+    <a href="L7-07.html">07</a><a href="L7-08.html">08</a><a href="L7-09.html">09</a>
+    <a href="L7-10.html">10</a><a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 8 卷 · 第 3 章 · L7-08</span></div>
+  <h1>引力场作为场论：作用量与场方程</h1>
+  <p class="standfirst">把一只钟和一把尺关进电梯，剪断钢缆。下落的那几秒，里面的任何实验都测不到引力；站在地面的人却看见电梯被地球拉着加速。同一时刻、同一地点，一个人说有场，一个人说没有。引力的能量若真有一个密度，它该站在谁那边？这一页从这台电梯出发，先把作用量写出来，再让变分把场方程逼出来，最后处理那个躲不开的问题：引力的能量只能记成赝张量，换坐标就换数。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 6 学时</span>
+    <span>前置：L7-02 四维记号、L7-05 能动张量、L6-10 场方程</span>
+    <span>这一节解决：度规当变量 · EH 作用量 · GHY 边界项 · 赝张量 · ADM 能量</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本课的记账。</b>推导取 \(c=1\)，\(G\) 显式保留；号差 \((+,-,-,-)\)，\(x^{0}=ct\)。物质作用量取 \(S_{\rm m}=-\int\mathcal L_{\rm m}\sqrt{-g}\,\mathrm d^{4}x\)，其中 \(\mathcal L_{\rm m}\) 仍是 L7-03 的正号密度；能动张量按 \(T_{\mu\nu}=-\dfrac{2}{\sqrt{-g}}\dfrac{\delta S_{\rm m}}{\delta g^{\mu\nu}}\) 定义，于是 \(\delta S_{\rm m}=-\tfrac12\int T_{\mu\nu}\delta g^{\mu\nu}\sqrt{-g}\,\mathrm d^{4}x\)。定义号与作用量号是<b>成套</b>的：只把 \(-2\) 换成 \(+2\) 而不改 \(S_{\rm m}\) 的符号，会翻出 \(G_{\mu\nu}=-8\pi G T_{\mu\nu}\)。算例恢复 \(c\) 显式，每个数带单位；第 3 章保留 \(G\) 显式，只有纯几何估计才令 \(G=1\)，本页不这么做。</p>
+</div>
+
+<p class="lede">前七课的场都住在给定的平直时空里：\(\eta_{\mu\nu}\) 写在纸边，场在它上面振动。广义相对论把这最后一块背景也拆掉。度规不是背景，而是十个待定函数；它们决定钟走多快、尺缩多少、光怎么弯。作用量因此要重写：拉格朗日密度必须是曲率，系数必须由牛顿极限定死，边界上还必须补一块。把这三件事做完，场方程 \(G_{\mu\nu}=8\pi G T_{\mu\nu}\) 就是一条移项的结果；剩下的真正难点是“能量”两个字在这里已经失去局域意义。</p>
+
+<p class="sym-line">先认一个符号：<button type="button" class="sym-hit" data-sym="G" data-vol="8">G<sub>μν</sub></button> 爱因斯坦张量，几何一侧的缩并组合。别把它与牛顿常数 \(G\) 弄混：带两个下标的是张量，单个斜体字母是常数。点一下看卡片。</p>
+
+<h2 id="s-L7-08-01">电梯里称不出引力，能量记在哪</h2>
+
+<p>把一只钟和一把尺关进电梯，剪断钢缆。下落的那几秒，钟和尺都飘起来：苹果不往地上掉，水不往低处流，光沿直线走。站在地面的人看到的是另一幕——电梯正被地球拉着加速。同一地点、同一时刻，一个人说引力为零，一个人说有引力。两个人都没有看错：在自由下落的参考系里挑任意一点 \(P\)，总能让 \(g_{\mu\nu}(P)=\eta_{\mu\nu}\)、\(\Gamma^{\lambda}{}_{\mu\nu}(P)=0\)；换回地面参考系，这些量又冒出来。</p>
+
+<p>这句话给理论出了第一个难题。前七课的场都住在给定的平直时空里，\(\eta_{\mu\nu}\) 不动，场的能量密度 \(T^{00}\) 有明确含义，对全空间积分得到一个与坐标无关的总能量。引力没有“外面”：度规本身是待求的函数，钟走多快、尺缩多少、光怎么弯，全由它决定。若还要问“引力场的能量密度在这一点是多少”，先得回答“用谁的尺、谁的钟来量这一点”。这一问在本页结尾会有一个不客气的答案：局域密度根本不存在，只有赝张量。</p>
+
+<p>先数自由度，这是最省事的入口。度规 \(g_{\mu\nu}\) 对称，四维里独立分量 10 个。坐标变换 \(x^{\mu}\to x^{\mu}+\xi^{\mu}\) 带 4 个任意函数，同一套几何在这些变换下是同一个几何，所以 10 个分量里有 4 个只是记账方式，物理的剩 6 个。场方程一共 10 条，其中 4 条不含二阶时间导数，是约束，把 6 个初值数据再压掉 4 个，真正传播的自由度是 2 个。</p>
+
+<table>
+  <tr><th>计数</th><th>数目</th><th>来源</th></tr>
+  <tr><td>对称分量</td><td>10</td><td>\(g_{\mu\nu}=g_{\nu\mu}\)</td></tr>
+  <tr><td>减去微分同胚</td><td>−4</td><td>四个坐标函数 \(\xi^{\mu}\)</td></tr>
+  <tr><td>物理分量</td><td>6</td><td>可测的尺与钟</td></tr>
+  <tr><td>减去约束</td><td>−4</td><td>比安基恒等式给出的四条</td></tr>
+  <tr><td>传播自由度</td><td>2</td><td>两个张量偏振</td></tr>
+</table>
+
+<p>“10 减 4 再减 4 等于 2”这笔账，第 10 课线性化以后会变成两个具体的偏振。它在这里先起作用的地方是：既然只有 2 个传播自由度，作用量里就不能混进会多带自由度的项——下一节三条筛子的最后一条，正是为这笔账服务的。</p>
+
+<p>为什么不直接写能量？因为没有背景。普通场可以把 \(T^{00}\) 在固定的 \(\eta_{\mu\nu}\) 上积分，得到一个与坐标无关的数；引力一旦把度规变成变量，“哪里有多少能量”就不再是局域问题。作用量路线绕开了这个死结：只要求写出一个坐标不变的标量，变分自然给出方程，能量的问题留到方程的守恒结构里回答。这也是本页最后要绕回赝张量的原因。</p>
+
+<h2 id="s-L7-08-02">三条筛子筛出里奇标量</h2>
+
+<p>把候选式列在纸上：常数、\(R\)、\(R^{2}\)、\(R_{\mu\nu}R^{\mu\nu}\)、\(R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\)，再加各种缩并。三条筛子一过，能留下的很少。</p>
+
+<p>第一，坐标变换下不变。体积元要写成 \(\sqrt{-g}\,\mathrm d^{4}x\)，剩下的因子必须是曲率标量；单个 \(R_{\mu\nu}\) 不是标量，缩并成 \(R\) 才是。第二，只含度规与有限阶导数，不能出现跨点的积分核——这条与 L7-01 的局域性逐字相同。第三，对度规的二阶导数只能线性出现；否则变分给出四阶方程，初值要多给一层，还通常带一个负能自由度，真空不稳定。</p>
+
+<p>这三条把 \(R^{2}\) 与 \(R_{\mu\nu}R^{\mu\nu}\) 挡在门外。它们不是“同一个理论的另一种写法”，而是另一个理论：方程是四阶的，经典上要化成二阶必须引入辅助标量场，量子层面那个辅助场是鬼。Gauss–Bonnet 组合 \(R^{2}-4R_{\mu\nu}R^{\mu\nu}+R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\) 在四维是全导数，积分只给边界项，不贡献体方程，也不算新东西。剩下的只有里奇标量，外加一个常数。</p>
+
+<div class="eq" id="eq-8-3-8-01">
+  \[ S_{g}=\frac{c^{3}}{16\pi G}\int R\sqrt{-g}\,\mathrm d^{4}x,\qquad
+     c=1\ \text{时}\ S_{g}=\frac{1}{16\pi G}\int R\sqrt{-g}\,\mathrm d^{4}x. \]
+</div>
+
+<p>量纲核对：\([R]=L^{-2}\)，\([\sqrt{-g}\,\mathrm d^{4}x]=L^{4}\)，乘积是 \(L^{2}\)；\([1/G]=M/L\)，合起来是 \(ML\)，正是 \(c=1\) 下作用量的量纲。恢复 \(c\) 时，\(x^{0}=ct\) 让 \(\mathrm d^{4}x\) 多出一个 \(c\)，系数补成 \(c^{3}/16\pi G\)。这个 \(c^{3}\) 不是装饰：\(c^{3}/G\) 的量纲是 \(M/T\)，乘上 \(L^{2}\) 才回到 \(ML^{2}/T\)。</p>
+
+<p>允许再加一个常数：\(S_{g}=\frac{1}{16\pi G}\int (R-2\Lambda)\sqrt{-g}\,\mathrm d^{4}x\)，变分给 \(G_{\mu\nu}+\Lambda g_{\mu\nu}=8\pi G T_{\mu\nu}\)。\(\Lambda\) 的量纲是长度\(^{-2}\)，也可以挪到右边当成真空能 \(T^{\Lambda}_{\mu\nu}=\Lambda g_{\mu\nu}/(8\pi G)\)，那是记账选择，不是新物质。</p>
+
+<figure class="lab" id="fig-eh">
+  <div class="lab-head"><span class="fig-no">图 3-01</span><h3>体项与边界项：两块拼成一个良定义的作用量</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="左侧是时空区域内部的曲率体项与边界上的外曲率项，右侧列出两个系数，边界项是体项的两倍">
+      <title>爱因斯坦–希尔伯特体项与吉本斯–霍金–约克边界项</title>
+      <desc>青色填充的矩形是时空区域，内部标注曲率 R 不为零，并放一个代表物质的圆点；加粗的金色外框是边界，标注外曲率 K 与诱导度规 h。右侧写着体项系数 1/(16πG) 与边界项系数 1/(8πG)，后者是前者的两倍。</desc>
+      <rect x="88" y="64" width="340" height="170" style="fill:var(--accent);fill-opacity:.07"/>
+      <rect x="82" y="58" width="352" height="182" style="fill:none;stroke:var(--warm);stroke-width:3.6"/>
+      <text class="lbl" x="106" y="88">时空内部 M</text>
+      <text class="mathlabel" x="258" y="146" text-anchor="middle" style="font-size:20px;fill:var(--accent)">R ≠ 0</text>
+      <text class="mathlabel" x="258" y="176" text-anchor="middle" style="fill:var(--accent)">∫ R √−g d⁴x</text>
+      <circle class="dot" cx="362" cy="112" r="8"/>
+      <text class="mathlabel" x="377" y="117" style="fill:var(--accent)">Tμν</text>
+      <text class="lbl" x="106" y="262">边界 ∂M：外曲率 K</text>
+      <text class="lbl" x="106" y="282">诱导度规 h，∮ K√h d³x</text>
+      <line class="grid" x1="452" y1="86" x2="452" y2="274"/>
+      <text class="lbl" x="474" y="96">体项系数</text>
+      <text class="mathlabel" x="474" y="126" style="font-size:17px;fill:var(--accent)">1 / 16πG</text>
+      <text class="lbl" x="474" y="168">边界项系数</text>
+      <text class="mathlabel" x="474" y="198" style="font-size:17px;fill:var(--warm)">1 / 8πG</text>
+      <text class="lbl" x="474" y="232">= 2 × 体项</text>
+      <text class="lbl" x="474" y="266" style="fill:var(--red)">δS = 0 才良定义</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左边一块是体项：曲率 \(R\) 在区域内部处处不为零，物质也住在里面；金色外框是边界，上面住着外曲率 \(K\)。右边两个系数是这张图真正要读的东西：体项 \(1/(16\pi G)\)，边界项 \(1/(8\pi G)\)。旧页用“体项／边界项／合起来”三个按钮切换，这里固定为“合起来”，因为要读的是两块的比值 \(2:1\)，拆开看反而失去对照。系数写成这两个数之后，任何一处把 16 与 8 对调，体项留下的边界项只能被抵消一半，\(\delta S=0\) 对“边界上 \(\delta g=0\) 的一切变分”不成立。</p></figcaption>
+</figure>
+
+<p>图中要看的不是形状，而是两块的系数比。这个 2 倍不是审美，是恒等式的结构：体项的边界项由帕拉蒂尼恒等式的两支拼成，一支给 \(g^{\mu\nu}\delta\Gamma^{\lambda}{}_{\mu\nu}\)，另一支给 \(g^{\mu\lambda}\delta\Gamma^{\nu}{}_{\mu\nu}\)，两份都要消。系数 \(1/16\pi G\) 此刻还是待定的；它不能由坐标不变性、局域性、二阶导数这三条定出来，能定它的只有牛顿极限，那是第 9 课的开头。本页先把结构写完，最后用弱场核对把它钉死。</p>
+
+<h2 id="s-L7-08-03">两个变分，和一个甩不掉的边界项</h2>
+
+<p>变分的第一笔最容易漏：只对 \(R\) 变分，忘了 \(\sqrt{-g}\) 也在变。体积元先算。用 \(\delta\det A=\det A\,\mathrm{tr}(A^{-1}\delta A)\)，取 \(A=-g_{\mu\nu}\)，得 \(\delta\sqrt{-g}=\tfrac12\sqrt{-g}\,g^{\mu\nu}\delta g_{\mu\nu}\)。再由 \(g^{\mu\nu}\delta g_{\mu\nu}=-g_{\mu\nu}\delta g^{\mu\nu}\)（对 \(g^{\mu\nu}g_{\mu\nu}=4\) 变分得到），化成与 \(\delta g^{\mu\nu}\) 配套的形式：</p>
+
+<div class="eq" id="eq-8-3-8-02">
+  \[ \delta\sqrt{-g}=-\tfrac12\sqrt{-g}\,g_{\mu\nu}\,\delta g^{\mu\nu}. \]
+</div>
+
+<p>里奇标量分成两块：\(\delta R=\delta(g^{\mu\nu}R_{\mu\nu})=R_{\mu\nu}\delta g^{\mu\nu}+g^{\mu\nu}\delta R_{\mu\nu}\)。第二块用帕拉蒂尼恒等式。\(\delta\Gamma^{\lambda}{}_{\mu\nu}\) 本身不是张量，但两个联络之差在变分下按张量变换，所以协变导数可以作用在它上面：</p>
+
+<div class="eq" id="eq-8-3-8-03">
+  \[ \delta R_{\mu\nu}=\nabla_{\lambda}\delta\Gamma^{\lambda}{}_{\mu\nu}
+     -\nabla_{\nu}\delta\Gamma^{\lambda}{}_{\mu\lambda},\qquad
+     \delta R=R_{\mu\nu}\delta g^{\mu\nu}+\nabla_{\lambda}v^{\lambda}, \]
+</div>
+
+<div class="eq" id="eq-8-3-8-04">
+  \[ v^{\lambda}=g^{\mu\nu}\delta\Gamma^{\lambda}{}_{\mu\nu}
+     -g^{\mu\lambda}\delta\Gamma^{\nu}{}_{\mu\nu}. \]
+</div>
+
+<p>这条恒等式对任何度规、任何变分都成立，与场方程无关。把两块合起来：</p>
+
+<div class="eq" id="eq-8-3-8-05">
+  \[ \delta S_{g}=\frac{1}{16\pi G}\int\sqrt{-g}\,
+     \Bigl(R_{\mu\nu}-\tfrac12 R\,g_{\mu\nu}\Bigr)\delta g^{\mu\nu}\,\mathrm d^{4}x
+     +\frac{1}{16\pi G}\oint_{\partial} n_{\lambda}v^{\lambda}\sqrt{h}\,\mathrm d^{3}x. \]
+</div>
+
+<p>第一项是体项，系数里的括号就是爱因斯坦张量 \(G_{\mu\nu}\)；它不是另外定义的，是从 \(R_{\mu\nu}-\tfrac12Rg_{\mu\nu}\) 直接缩并出来的。第二项是边界项，里面藏着 \(\delta\Gamma\sim\partial\,\delta g\)，也就是 \(\delta g\) 的<b>法向导数</b>。这一步没有近似，也没有用到运动方程；它是恒等式。若只盯体项，会以为变分到此结束；边界项一冒出来，整个变分原理就得重新检查。</p>
+
+<figure class="lab" id="fig-chain">
+  <div class="lab-head"><span class="fig-no">图 3-02</span><h3>变分链：从 \(\delta g\) 走到场方程，六步</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="引力作用量变分的六个步骤纵向排列，从度规扰动开始，经过两个恒等式、体项和边界项，最后补上边界项">
+      <title>从度规变分到场方程的六步</title>
+      <desc>纵向六个节点，左侧竖线相连。依次是起点 δg、体积元 δ√−g、里奇标量 δR、体项收成爱因斯坦张量、边界项含法向导数、补上吉本斯–霍金–约克项。每个节点右侧写出对应公式与一句说明。</desc>
+      <text class="lbl" x="58" y="28">六步里只有第 1 步是选择，其余是两个恒等式加代数</text>
+      <line class="axis" x1="44" y1="46" x2="44" y2="316"/>
+      <circle class="dot" cx="44" cy="66" r="3.4"/>
+      <circle class="dot" cx="44" cy="112" r="3.4"/>
+      <circle class="dot" cx="44" cy="158" r="3.4"/>
+      <circle class="dot" cx="44" cy="204" r="3.4"/>
+      <circle class="dot2" cx="44" cy="250" r="3.4"/>
+      <circle class="dot" cx="44" cy="296" r="3.4"/>
+      <rect x="58" y="49" width="118" height="34" style="fill:none;stroke:var(--rule);stroke-width:1"/>
+      <rect x="58" y="95" width="118" height="34" style="fill:none;stroke:var(--rule);stroke-width:1"/>
+      <rect x="58" y="141" width="118" height="34" style="fill:none;stroke:var(--rule);stroke-width:1"/>
+      <rect x="58" y="187" width="118" height="34" style="fill:none;stroke:var(--rule);stroke-width:1"/>
+      <rect x="58" y="233" width="118" height="34" style="fill:none;stroke:var(--red);stroke-width:1.2"/>
+      <rect x="58" y="279" width="118" height="34" style="fill:none;stroke:var(--warm);stroke-width:1.4"/>
+      <text class="mathlabel" x="117" y="70" text-anchor="middle" style="font-size:13px;fill:var(--ink)">δg</text>
+      <text class="mathlabel" x="117" y="116" text-anchor="middle" style="font-size:13px;fill:var(--ink)">δ√−g</text>
+      <text class="mathlabel" x="117" y="162" text-anchor="middle" style="font-size:13px;fill:var(--ink)">δR</text>
+      <text class="mathlabel" x="117" y="208" text-anchor="middle" style="font-size:13px;fill:var(--ink)">Gμν</text>
+      <text class="mathlabel" x="117" y="254" text-anchor="middle" style="font-size:13px;fill:var(--red)">∮ n·v</text>
+      <text class="mathlabel" x="117" y="300" text-anchor="middle" style="font-size:13px;fill:var(--warm)">GHY</text>
+      <text class="lbl" x="194" y="70">g + δg，边界上 δg = 0；内部任意，法向导数未约束</text>
+      <text class="lbl" x="194" y="116">−½√−g gμν δgμν；来自 δdet = det·tr(A⁻¹δA)</text>
+      <text class="lbl" x="194" y="162">Rμν δgμν + ∇λ vλ；帕拉蒂尼恒等式，vλ 只含 δΓ</text>
+      <text class="lbl" x="194" y="208">√−g (Rμν − ½R gμν) δgμν；括号就是爱因斯坦张量</text>
+      <text class="lbl" x="194" y="254" style="fill:var(--red)">∮ nλ vλ √h d³x；藏着 ∂δg，边界取零管不住</text>
+      <text class="lbl" x="194" y="300" style="fill:var(--warm)">+(1/8πG)∮ K√h d³x；系数两倍，正好抵消</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>旧页可以逐个点开六个节点；这里固定为整条链同时展开，因为要让“第 5 步的法向导数”与“第 6 步的补丁”同屏对照——分开点时，恰好看不到它们为什么必须成对出现。第 1 步是唯一的物理选择，第 2、3 步是两个恒等式，第 4 步只是合并，第 5 步是变分原理坏掉的地方，第 6 步是补丁。整条链里没有一步用到了运动方程。</p></figcaption>
+</figure>
+
+<h2 id="s-L7-08-04">补一块边界项，系数为什么是两倍</h2>
+
+<p>边界上的条件只说了 \(\delta g_{\mu\nu}=0\)。沿边界移动时，切向导数确实是零，因为函数在整条边界上恒为零。法向导数不受这个条件约束：一条线段上，\(f(x)=\epsilon x\) 在端点 \(x=0\) 处为零，斜率却是 \(\epsilon\)；\(\epsilon\) 取多小都行，端点条件照旧满足。函数在边界上取零，并不妨碍它垂直边界的方向上有任意斜率。</p>
+
+<p>于是 \(\oint n_{\lambda}v^{\lambda}\sqrt{h}\,\mathrm d^{3}x\) 一般不为零，\(\delta S=0\) 对“所有满足 \(\delta g|_{\partial}=0\) 的变分”不成立。变分原理不是良定义的，这不是精度问题。补救的办法是在作用量里加 Gibbons–Hawking 项：</p>
+
+<div class="eq" id="eq-8-3-8-06">
+  \[ S_{\rm GHY}=\frac{1}{8\pi G}\oint_{\partial}K\sqrt{h}\,\mathrm d^{3}x,\qquad
+     K=h^{ab}K_{ab}, \]
+</div>
+
+<p>其中 \(K_{ab}\) 是边界的外曲率，\(h_{ab}\) 是边界上的诱导度规，\(h=\det h_{ab}\)。它只依赖边界度规及其一阶导数，不含 \(\delta g\) 的法向导数；它的变分恰好抵消体项留下的边界项。系数必须是 \(1/8\pi G\)，也就是体项系数的两倍：体项的边界项里，帕拉蒂尼恒等式的两支各贡献一份，合计两份，所以要两份来消。写成 \(1/16\pi G\)，只能消一半。</p>
+
+<p>边界项不改场方程。体项变分给出的 \(G_{\mu\nu}=8\pi G T_{\mu\nu}\) 一个字都不变；GH 项只改作用量的数值，使它在固定边界条件下有定义。它在黑洞热力学里才独立登场：欧几里得继续之后，作用量的数值直接给出熵与温度的关系。类光边界（零类）上 \(K\) 的定义要另补一项，角向还要处理奇性；本页只处理类空与类时边界。</p>
+
+<div class="wrong">
+  <p><b>把 \(1/16\pi G\) 与 \(8\pi G\) 当成“同一个系数的两种写法”。</b>于是从作用量直接写 \(G_{\mu\nu}=16\pi G T_{\mu\nu}\)，或把 GH 项写成 \(1/16\pi G\)。变分后 \(1/16\pi G\) 与 \(-\tfrac12\) 移项才给 \(8\pi G\)；GH 系数是体项的两倍，即 \(1/8\pi G\)。这三个数一旦混用，牛顿极限立刻差一倍。</p>
+</div>
+
+<h2 id="s-L7-08-05">物质一侧：符号是一套约定</h2>
+
+<p>物质怎么进来？不是往方程右边硬塞一个 \(T_{\mu\nu}\)，而是给物质写一个作用量，让它也对度规变分。本卷全篇取</p>
+
+<div class="eq" id="eq-8-3-8-07">
+  \[ S_{\rm m}=-\int\mathcal L_{\rm m}\sqrt{-g}\,\mathrm d^{4}x,\qquad
+     T_{\mu\nu}=-\frac{2}{\sqrt{-g}}\frac{\delta S_{\rm m}}{\delta g^{\mu\nu}}, \]
+</div>
+
+<div class="eq" id="eq-8-3-8-08">
+  \[ \delta S_{\rm m}=-\frac12\int T_{\mu\nu}\,\delta g^{\mu\nu}\sqrt{-g}\,\mathrm d^{4}x. \]
+</div>
+
+<p>把 \(S_{\rm m}\) 的负号代进去：\(T_{\mu\nu}=+\dfrac{2}{\sqrt{-g}}\dfrac{\delta}{\delta g^{\mu\nu}}\int\mathcal L_{\rm m}\sqrt{-g}\,\mathrm d^{4}x\)。对标量场 \(\mathcal L_{\rm m}=\tfrac12(\partial\phi)^{2}-\tfrac12m^{2}\phi^{2}\)，得到 L7-03 的正则张量，\(T^{00}=\tfrac12\dot\phi^{2}+\tfrac12(\nabla\phi)^{2}+\tfrac12m^{2}\phi^{2}>0\)，与 L7-09 的 \(T^{00}=\rho>0\) 接得上。这里的关键不是记住负号，而是记住<b>成套</b>：定义号与作用量号一起换，\(T\) 的数值不变，场方程也不变；只换一边，才会翻出 \(-T\)。</p>
+
+<p>合并体项与物质项，要求对任意 \(\delta g^{\mu\nu}\) 成立：</p>
+
+<div class="eq" id="eq-8-3-8-09">
+  \[ \frac{1}{16\pi G}\Bigl(R_{\mu\nu}-\tfrac12Rg_{\mu\nu}\Bigr)
+     -\frac12T_{\mu\nu}=0
+     \quad\Longrightarrow\quad
+     G_{\mu\nu}=8\pi G\,T_{\mu\nu}. \]
+</div>
+
+<p>因子核对：\(1/(16\pi G)\) 与 \(-\tfrac12\) 移项给 \(8\pi G\)，不是 \(16\pi G\)。散度那条更值得看：\(\nabla^{\mu}G_{\mu\nu}\equiv0\) 是比安基恒等式，对任何度规都成立；场方程右边因此必须满足 \(\nabla^{\mu}T_{\mu\nu}=0\)，否则方程无解。这不是额外加的一条定律，而是“几何逼着物质守恒”。它的根源是作用量的微分同胚不变性，属于诺特定理第二定理；第 10 课收口时把它归进“作用量—对称性—守恒流”三件套。</p>
+
+<table>
+  <tr><th>记账方式</th><th>作用量系数</th><th>场方程</th></tr>
+  <tr><td>SI（\(G,c\) 显式）</td><td>\(c^{3}/16\pi G\)</td><td>\(G_{\mu\nu}=8\pi G T_{\mu\nu}/c^{4}\)</td></tr>
+  <tr><td>\(c=1\)，\(G\) 显式（本卷）</td><td>\(1/16\pi G\)</td><td>\(G_{\mu\nu}=8\pi G T_{\mu\nu}\)</td></tr>
+  <tr><td>纯几何 \(G=c=1\)</td><td>\(1/16\pi\)</td><td>\(G_{\mu\nu}=8\pi T_{\mu\nu}\)</td></tr>
+</table>
+
+<p>三行不是三个理论，只是把 \(G\) 与 \(c\) 藏进单位。把 \(c=1\) 的 \(8\pi G T\) 直接当 SI 用，量纲会差 \(c^{4}\)；把 \(G=c=1\) 的 \(8\pi T\) 直接代千克，会得到无量纲的错数。每次代数字之前先问一句：这一行里 \(G\) 和 \(c\) 各在不在。</p>
+
+<p>表里的 \(8\pi G\) 还不是从观测来的。它要与泊松方程 \(\nabla^{2}\Phi=4\pi G\rho\) 对齐才能定死，而泊松方程属于弱场、慢速极限——第 9 课第一件事就是这本账。若把系数写成 \(16\pi G\)，牛顿引力强度差一倍：水星进动会从 \(43.0''\) 掉到 \(21.5''\)，偏折从 \(1.751''\) 掉到 \(0.876''\)，与观测直接冲突。第 2 题的解答会把这条对齐算一遍。</p>
+
+<h2 id="s-L7-08-06">引力的能量为什么只能写成赝张量</h2>
+
+<p>回到电梯。自由下落的电梯里，一切“引力势”的痕迹都被抹掉：\(g_{\mu\nu}(P)=\eta_{\mu\nu}\)、\(\Gamma^{\lambda}{}_{\mu\nu}(P)=0\)。若“引力场能量密度”是一个张量 \(t^{\mu\nu}\)，它在 \(P\) 点的分量只由该点的张量值决定；在这个参考系里，任何由 \(\Gamma\) 构成的量在 \(P\) 点都为零，于是 \(t^{\mu\nu}(P)=0\)。张量的零是坐标无关的：在一个参考系里某点为零，就在所有参考系里该点为零。</p>
+
+<p>可潮汐是真实的：黎曼张量 \(R^{\mu}{}_{\nu\rho\sigma}(P)\ne0\)。两个人在 \(P\) 点同时自由下落，相对加速度不为零，这是任何参考系都测得到的事实。若能量密度处处为零，却又有非零的潮汐，能量记账自相矛盾。能不能改用黎曼张量拼一个 \(t^{\mu\nu}\)？拼得出来，但它在局部惯性系里不为零，等于承认“自由下落的人也能测到引力能量”，与等效原理冲突；而且这样的量进不了下面那条守恒账。</p>
+
+<p>所以引力能量只能写成<b>赝张量</b>：它在渐近平直、坐标固定的条件下按张量方式变换，换坐标就变。这不是技术缺陷，是等效原理的直接后果。定义与超势是</p>
+
+<div class="eq" id="eq-8-3-8-10">
+  \[ (-g)\bigl(T^{ik}+t^{ik}\bigr)
+     =\frac{1}{16\pi G}\,\partial_{l}\partial_{m}
+     \Bigl[(-g)\bigl(g^{ik}g^{lm}-g^{il}g^{km}\bigr)\Bigr], \]
+</div>
+
+<div class="eq" id="eq-8-3-8-11">
+  \[ h^{ikl}\equiv\frac{1}{16\pi G}\,\partial_{m}
+     \Bigl[(-g)\bigl(g^{ik}g^{lm}-g^{il}g^{km}\bigr)\Bigr],
+     \qquad h^{ikl}=-h^{ilk}. \]
+</div>
+
+<p>逐项读。方括号对 \(k\leftrightarrow l\) 反对称，因此 \(h^{ikl}\) 对后两个指标反对称；而 \(\partial_{k}\partial_{l}\) 对称，缩并必为零。于是</p>
+
+<div class="eq" id="eq-8-3-8-12">
+  \[ \partial_{k}\bigl[(-g)(T^{ik}+t^{ik})\bigr]=0 \]
+</div>
+
+<p>是一条<b>恒等式</b>，不依赖运动方程。这就是“守恒只对物质加引力整体成立”的数学形态：物质的 \(\partial_{k}(-gT^{ik})\) 一般不为零，差额被 \(t^{ik}\) 的散度吃掉。注意它用的是普通散度 \(\partial_{k}\)，不是协变散度；协变的那条是 \(\nabla^{\mu}T_{\mu\nu}=0\)，两者相差联络项，而联络项正好被 \(t^{ik}\) 吸收。\(t^{ik}\) 对称，由 \(\Gamma\) 的二次项组成，量纲与 \(T^{ik}\) 相同。</p>
+
+<p>“换坐标就变”必须说清楚。后面要算的 \(-2.28\times10^{41}\ \mathrm J\) 只在“弱场加渐近笛卡尔坐标”下成立。把径向坐标改成 \(r'=\lambda r\)，同一个物理点上的密度读数按 \(\lambda^{-2}\) 变，球内积分按 \(\lambda\) 变；\(\lambda=2\) 时“场能”就是两倍。这不是物理被改变了，而是记账单位被改变了。凡引用“引力场能量”，必须同时说明坐标与渐近条件——这正是“赝”字的全部含义。反过来，ADM 质量在固定的渐近条件下是确定的，所以“总能量”可以谈，“能量密度分布”不可以。</p>
+
+<figure class="lab" id="fig-pseudo">
+  <div class="lab-head"><span class="fig-no">图 3-03</span><h3>同一团物质，换个坐标尺度，\(t^{00}\) 就读出不同的数</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="赝张量能量密度随半径变化的半对数曲线，坐标尺度固定为 1.5，与尺度 1 的参照曲线比较">
+      <title>坐标尺度改变时能量密度读数的变化</title>
+      <desc>横轴是 r 与 R 之比，纵轴取对数，画出归一后的负 t00。金色虚线是尺度 1 的参照，青色实线是尺度 1.5 的结果，两条曲线形状相同，整体相差 2.25 倍。r 等于 R 处两个读数分别是 1.00 与 0.44。</desc>
+      <line class="axis" x1="80" y1="270" x2="660" y2="270"/>
+      <line class="axis" x1="80" y1="270" x2="80" y2="70"/>
+      <line class="axis" x1="76" y1="251.8" x2="80" y2="251.8"/>
+      <line class="axis" x1="76" y1="222.9" x2="80" y2="222.9"/>
+      <line class="axis" x1="76" y1="191.2" x2="80" y2="191.2"/>
+      <line class="axis" x1="76" y1="162.3" x2="80" y2="162.3"/>
+      <line class="axis" x1="76" y1="130.6" x2="80" y2="130.6"/>
+      <line class="axis" x1="76" y1="101.7" x2="80" y2="101.7"/>
+      <line class="axis" x1="76" y1="75.9" x2="80" y2="75.9"/>
+      <text class="lbl" x="70" y="255.8" text-anchor="end">0.01</text>
+      <text class="lbl" x="70" y="226.9" text-anchor="end">0.03</text>
+      <text class="lbl" x="70" y="195.2" text-anchor="end">0.1</text>
+      <text class="lbl" x="70" y="166.3" text-anchor="end">0.3</text>
+      <text class="lbl" x="70" y="134.6" text-anchor="end">1</text>
+      <text class="lbl" x="70" y="105.7" text-anchor="end">3</text>
+      <text class="lbl" x="70" y="79.9" text-anchor="end">8</text>
+      <line class="axis" x1="80" y1="270" x2="80" y2="274"/>
+      <line class="axis" x1="176.7" y1="270" x2="176.7" y2="274"/>
+      <line class="axis" x1="297.5" y1="270" x2="297.5" y2="274"/>
+      <line class="axis" x1="418.3" y1="270" x2="418.3" y2="274"/>
+      <line class="axis" x1="539.2" y1="270" x2="539.2" y2="274"/>
+      <line class="axis" x1="660" y1="270" x2="660" y2="274"/>
+      <text class="lbl" x="76" y="288">0.6</text>
+      <text class="lbl" x="170" y="288">1</text>
+      <text class="lbl" x="293" y="288">1.5</text>
+      <text class="lbl" x="414" y="288">2</text>
+      <text class="lbl" x="535" y="288">2.5</text>
+      <text class="lbl" x="654" y="288">3</text>
+      <text class="lbl" x="662" y="292">r / R</text>
+      <text class="lbl" x="84" y="60">−t⁰⁰（归一，对数轴）</text>
+      <path class="ghost" style="stroke:var(--warm);stroke-dasharray:5 4" d="M80.0 76.8 L89.7 83.6 L99.3 90.0 L109.0 96.0 L118.7 101.7 L128.3 107.1 L138.0 112.2 L147.7 117.1 L157.3 121.8 L167.0 126.3 L176.7 130.6 L186.3 134.7 L196.0 138.7 L205.7 142.5 L215.3 146.2 L225.0 149.8 L234.7 153.2 L244.3 156.6 L254.0 159.8 L263.7 163.0 L273.3 166.0 L283.0 169.0 L292.7 171.8 L302.3 174.7 L312.0 177.4 L321.7 180.1 L331.3 182.7 L341.0 185.2 L350.7 187.7 L360.3 190.1 L370.0 192.5 L379.7 194.8 L389.3 197.0 L399.0 199.2 L408.7 201.4 L418.3 203.5 L428.0 205.6 L437.7 207.7 L447.3 209.7 L457.0 211.6 L466.7 213.6 L476.3 215.5 L486.0 217.3 L495.7 219.2 L505.3 221.0 L515.0 222.7 L524.7 224.5 L534.3 226.2 L544.0 227.9 L553.7 229.5 L563.3 231.2 L573.0 232.8 L582.7 234.3 L592.3 235.9 L602.0 237.4 L611.7 239.0 L621.3 240.4 L631.0 241.9 L640.7 243.4 L650.3 244.8 L660.0 246.2"/>
+      <path class="curve" d="M80.0 98.2 L89.7 105.0 L99.3 111.3 L109.0 117.3 L118.7 123.0 L128.3 128.4 L138.0 133.6 L147.7 138.5 L157.3 143.1 L167.0 147.6 L176.7 151.9 L186.3 156.1 L196.0 160.0 L205.7 163.9 L215.3 167.5 L225.0 171.1 L234.7 174.6 L244.3 177.9 L254.0 181.1 L263.7 184.3 L273.3 187.3 L283.0 190.3 L292.7 193.2 L302.3 196.0 L312.0 198.7 L321.7 201.4 L331.3 204.0 L341.0 206.5 L350.7 209.0 L360.3 211.4 L370.0 213.8 L379.7 216.1 L389.3 218.4 L399.0 220.6 L408.7 222.8 L418.3 224.9 L428.0 227.0 L437.7 229.0 L447.3 231.0 L457.0 233.0 L466.7 234.9 L476.3 236.8 L486.0 238.7 L495.7 240.5 L505.3 242.3 L515.0 244.1 L524.7 245.8 L534.3 247.5 L544.0 249.2 L553.7 250.9 L563.3 252.5 L573.0 254.1 L582.7 255.7 L592.3 257.2 L602.0 258.8 L611.7 260.3 L621.3 261.8 L631.0 263.3 L640.7 264.7 L650.3 266.1 L660.0 267.6"/>
+      <line class="grid" x1="176.7" y1="270" x2="176.7" y2="130.6" style="stroke-dasharray:3 3"/>
+      <circle class="dot" cx="176.7" cy="130.6" r="4"/>
+      <circle class="dot2" cx="176.7" cy="151.9" r="4"/>
+      <line class="ghost" style="stroke:var(--warm);stroke-dasharray:5 4" x1="500" y1="92" x2="532" y2="92"/>
+      <text class="lbl" x="540" y="96">λ = 1（参照）</text>
+      <line class="curve" x1="500" y1="116" x2="532" y2="116"/>
+      <text class="lbl" x="540" y="120">λ = 1.5（本图）</text>
+      <text class="lbl" x="360" y="310">r = R 处：1.00 → 0.44（乘 λ⁻²）；球内总量乘 λ = 1.5</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>横轴的 \(r\) 用旧坐标，纵轴取对数——\(1/r^{4}\) 在线性轴上贴着横轴，\(\lambda\) 的差别根本看不出来。金色虚线是 \(\lambda=1\) 的参照，青色实线是 \(\lambda=1.5\)。旧页用滑块扫 \(0.5\) 到 \(2\)，这里固定在 \(1.5\)：\(\lambda=1\) 时两条线重合，什么也读不出；\(\lambda=2\) 总量翻倍，读到的还是同一件事。取 \(1.5\)，让“同一点密度乘 \(1/2.25\)、球内总量乘 \(1.5\)”两个数同时出现在图里。\(r=R\) 处两个读数分别是 \(1.00\) 与 \(0.44\)。</p></figcaption>
+</figure>
+
+<p>图里两条曲线形状相同，只差一个整体倍数。这不是巧合：\(t^{00}\) 由 \(\partial\Phi\) 的平方搭成，坐标整体缩放 \(\lambda\) 时，导数出 \(\lambda^{-1}\)，平方出 \(\lambda^{-2}\)，而体积元 \(\mathrm d^{3}x\) 出 \(\lambda^{3}\)，两者相乘得 \(\lambda\)。密度与总量的变换率不同，所以“密度”与“总量”不能同时是不变量。下一节的面积分之所以可引用，是因为它走的是超势那条路，不是密度积分。</p>
+
+<h2 id="s-L7-08-07">超势、面积分与弱场负能</h2>
+
+<p>把恒等式对全空间积分，用 Gauss 定理：</p>
+
+<div class="eq" id="eq-8-3-8-13">
+  \[ P^{i}=\frac{1}{c}\int(-g)\bigl(T^{i0}+t^{i0}\bigr)\mathrm d^{3}x
+     =\oint h^{i0l}\,\mathrm dS_{l}. \]
+</div>
+
+<p>体积分里的密度依赖坐标，但面积分在渐近平直时空里有确定值，这就是 ADM 四动量。它成立的前提很硬：时空在空间无穷远要趋于闵可夫斯基，且坐标在无穷远要取渐近笛卡尔形式。对 FRW 这类大尺度上并不渐近平直的背景，ADM 定义失效，只能换成准局域量（Brown–York 能量等），本卷不展开。引用“总能量”时，先问时空有没有那个“无穷远”。</p>
+
+<p>弱场核对，符号是负的。取 \(g_{00}=1+2\Phi/c^{2}\)，\(|\Phi|\ll c^{2}\)，展开到二阶给</p>
+
+<div class="eq" id="eq-8-3-8-14">
+  \[ t^{00}=-\frac{(\nabla\Phi)^{2}}{8\pi G}<0. \]
+</div>
+
+<p>引力场的能量密度是负的，总能量等于物质正能加场负能。用分部积分核对：\(\int(\nabla\Phi)^{2}\mathrm d^{3}x=-4\pi G\int\rho\Phi\,\mathrm d^{3}x\)，而牛顿势能 \(W=\tfrac12\int\rho\Phi\,\mathrm d^{3}x\)，故</p>
+
+<div class="eq" id="eq-8-3-8-15">
+  \[ E_{\rm field}=-\frac{1}{8\pi G}\int(\nabla\Phi)^{2}\mathrm d^{3}x=W. \]
+</div>
+
+<p>均匀密度球给 \(W=-\dfrac{3GM^{2}}{5R}\)。取太阳 \(M_{\odot}=1.989\times10^{30}\ \mathrm{kg}\)、\(R_{\odot}=6.957\times10^{8}\ \mathrm m\)，得 \(E_{\rm field}=-2.28\times10^{41}\ \mathrm J\)，与静能 \(M_{\odot}c^{2}=1.788\times10^{47}\ \mathrm J\) 之比是 \(-1.27\times10^{-6}\)。引力场只占静能的百万分之 1.27，所以平时可以忽略；但这个负号不是笔误，它是束缚能的来源：把物质从无穷远搬拢，场能降低，差额以辐射形式放掉。</p>
+
+<figure class="lab" id="fig-ledger">
+  <div class="lab-head"><span class="fig-no">图 3-04</span><h3>能量账本：物质正能很大，引力场那一栏是负的</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="能量账本柱状图与负 t00 的径向剖面，物质能为正，引力场能为负且小五个量级">
+      <title>物质能与引力场能的账本</title>
+      <desc>左侧两根柱：青色向上是物质能，归一为 1；朱红向下是场能，放大十万倍后才画出 0.127 的高度。右侧是负 t00 的绝对值的径向剖面，靠近中心时升高，向外迅速趋零，说明负号全程不变。</desc>
+      <line class="axis" x1="70" y1="250" x2="330" y2="250"/>
+      <text class="lbl" x="74" y="268">0</text>
+      <rect x="95" y="100" width="64" height="150" style="fill:var(--accent);fill-opacity:.72"/>
+      <rect x="225" y="250" width="64" height="19" style="fill:var(--red);fill-opacity:.85"/>
+      <text class="lbl" x="127" y="92" text-anchor="middle" style="fill:var(--accent)">+1</text>
+      <text class="lbl" x="127" y="276" text-anchor="middle">物质能</text>
+      <text class="lbl" x="127" y="294" text-anchor="middle">M c² = 1.788×10⁴⁷ J</text>
+      <text class="lbl" x="257" y="284" text-anchor="middle" style="fill:var(--red)">−1.27×10⁻⁶</text>
+      <text class="lbl" x="257" y="302" text-anchor="middle" style="fill:var(--red)">场能，柱高放大 10⁵ 倍</text>
+      <line class="axis" x1="360" y1="230" x2="680" y2="230"/>
+      <line class="axis" x1="360" y1="230" x2="360" y2="70"/>
+      <line class="axis" x1="413.3" y1="230" x2="413.3" y2="234"/>
+      <line class="axis" x1="546.7" y1="230" x2="546.7" y2="234"/>
+      <line class="axis" x1="680" y1="230" x2="680" y2="234"/>
+      <text class="lbl" x="409" y="248">1</text>
+      <text class="lbl" x="542" y="248">2</text>
+      <text class="lbl" x="674" y="248">3</text>
+      <text class="lbl" x="520" y="266">r / R</text>
+      <text class="lbl" x="364" y="60">|t⁰⁰|（任意单位）</text>
+      <text class="lbl" x="588" y="60" style="fill:var(--red)">t⁰⁰ &lt; 0 全程</text>
+      <path class="curve" d="M360.0 70.0 L368.0 70.0 L376.0 81.2 L384.0 121.9 L392.0 149.7 L400.0 169.0 L408.0 182.9 L416.0 193.0 L424.0 200.6 L432.0 206.3 L440.0 210.7 L448.0 214.1 L456.0 216.8 L464.0 219.0 L472.0 220.7 L480.0 222.1 L488.0 223.2 L496.0 224.2 L504.0 225.0 L512.0 225.6 L520.0 226.2 L528.0 226.7 L536.0 227.1 L544.0 227.4 L552.0 227.7 L560.0 227.9 L568.0 228.2 L576.0 228.4 L584.0 228.5 L592.0 228.7 L600.0 228.8 L608.0 228.9 L616.0 229.0 L624.0 229.1 L632.0 229.2 L640.0 229.2 L648.0 229.3 L656.0 229.4 L664.0 229.4 L672.0 229.5 L680.0 229.5"/>
+      <line class="grid" x1="413.3" y1="70" x2="413.3" y2="230" style="stroke-dasharray:3 3"/>
+      <text class="lbl" x="420" y="84">r = R</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>旧页用滑块把密度从 \(100\) 扫到 \(5000\ \mathrm{kg/m^{3}}\)，这里固定在 \(1408\ \mathrm{kg/m^{3}}\)——太阳的平均密度，也是旧页滑块的默认位置。固定它，是因为这张图要读的不是“密度变大柱变高”，而是两栏相差五个量级：物质能归一为 \(+1\)，场能要放大 \(10^{5}\) 倍才画出 \(0.127\) 的高度。这个密度配 \(R_{\odot}\) 给出 \(M\approx1.986\times10^{30}\ \mathrm{kg}\)；正文引用的 \(-2.28\times10^{41}\ \mathrm J\) 用 \(M_{\odot}=1.989\times10^{30}\ \mathrm{kg}\)，两者差不到 \(0.2\%\)，来自密度的四舍五入。比值 \(E_{\rm field}/(Mc^{2})=-\tfrac35\,GM/(Rc^{2})\) 与密度成正比，球越重，负的那一栏占比越大。</p></figcaption>
+</figure>
+
+<p>边界要划清。ADM 能量在渐近平直时空里定义良好，在宇宙学背景上没有对应的“无穷远”；准局域能量（Brown–York 等）各有各的定义，彼此在非球对称时并不相等。第 9 课会走到史瓦西解：那里有一个明确的 \(M\)，\(r_{s}=2GM/c^{2}\)，ADM 质量与度规里的参数对得上。太阳的 \(-2.28\times10^{41}\ \mathrm J\) 是牛顿记账下同一笔束缚能，不是“太阳的引力场密度”，引用时必须带上弱场与坐标条件。</p>
+
+<div class="note">
+  <p><b>算例 8.1　系数与史瓦西半径。</b>取 \(G=6.674\times10^{-11}\ \mathrm{m^{3}\,kg^{-1}\,s^{-2}}\)、\(c=2.998\times10^{8}\ \mathrm{m/s}\)。太阳的 \(GM_{\odot}/c^{2}=1.327\times10^{20}/8.988\times10^{16}=1.477\times10^{3}\ \mathrm m=1.477\ \mathrm{km}\)，史瓦西半径是它的两倍：\(r_{s}=2.954\ \mathrm{km}\)。地球给 \(GM_{\oplus}/c^{2}=4.435\ \mathrm{mm}\)、\(r_{s}=8.87\ \mathrm{mm}\)。这两个数不是同一个：把 \(1.477\ \mathrm{km}\) 报成“史瓦西半径”，或把视界算成 \(1.48\ \mathrm{km}\)，都会让后面的红移与偏折整体差一倍。</p>
+  <p><b>算例 8.2　作用量系数。</b>\(c^{3}/(16\pi G)=(2.998\times10^{8})^{3}/(16\pi\times6.674\times10^{-11})=8.03\times10^{33}\ \mathrm{kg/s}\)；\(8\pi G/c^{4}=1.677\times10^{-9}/8.078\times10^{33}=2.08\times10^{-43}\ \mathrm{m^{-1}\,kg^{-1}\,s^{2}}\)。前者是作用量前面的系数，后者是场方程右边的系数，二者不是倒数关系：一个来自 \(c^{3}/16\pi G\)，一个来自 \(8\pi G/c^{4}\)，中间隔着 \(c\) 与 \(16\pi\) 两个因子。代数字时按页首的表逐行对，不要凭记忆。</p>
+  <p><b>算例 8.3　太阳的场能占比。</b>\(E_{\rm field}=-3GM_{\odot}^{2}/(5R_{\odot})=-2.28\times10^{41}\ \mathrm J\)；\(M_{\odot}c^{2}=1.788\times10^{47}\ \mathrm J\)；比值 \(-1.27\times10^{-6}\)。若把 \(R\) 缩小到 \(R_{\odot}/100\)（白矮星量级），比值放大 \(100\) 倍到 \(-1.27\times10^{-4}\)；缩到 \(10\ \mathrm{km}\)（中子星），比值到 \(-0.13\)，弱场展开已经吃力，这个公式不能再用来报数。</p>
+</div>
+
+<div class="wrong">
+  <p><b>不加 GH 项，声称“固定 \(\delta g|_{\partial}=0\) 就够”。</b>边界项含 \(\delta g\) 的法向导数，边界上取零管不住它。只写体项时，\(\delta S\) 在边界附近不为零，变分原理不良定义。正确做法是补 \(S_{\rm GHY}\)，系数 \(1/8\pi G\)。</p>
+</div>
+
+<div class="wrong">
+  <p><b>把 \(t^{ik}\) 当张量引用。</b>写出“太阳的引力场能量是 \(-2.28\times10^{41}\ \mathrm J\)”而不提坐标，就等于把一个只在特定记账下成立的数当成不变量。换一套坐标，这个数可以差任意倍。可引用的说法是：“在弱场、渐近笛卡尔坐标下，均匀球模型的牛顿场能为 \(-2.28\times10^{41}\ \mathrm J\)，对应 ADM 质量里的束缚能修正约 \(-1.27\times10^{-6}M_{\odot}c^{2}\)。”</p>
+</div>
+
+<h2 id="s-L7-08-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(\delta\sqrt{-g}=-\tfrac12\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}\) 与 \(\delta R=R_{\mu\nu}\delta g^{\mu\nu}+\nabla_{\lambda}v^{\lambda}\) 出发，把 \(\delta S_{g}\) 写成“体项加边界项”，并说明体项为何给出 \(G_{\mu\nu}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\delta(R\sqrt{-g})=\sqrt{-g}\,\delta R+R\,\delta\sqrt{-g}=\sqrt{-g}\bigl(R_{\mu\nu}\delta g^{\mu\nu}+\nabla_{\lambda}v^{\lambda}\bigr)-\tfrac12\sqrt{-g}\,R\,g_{\mu\nu}\delta g^{\mu\nu}=\sqrt{-g}\,G_{\mu\nu}\delta g^{\mu\nu}+\sqrt{-g}\,\nabla_{\lambda}v^{\lambda}\)。第二项是散度，写成 \(\partial_{\lambda}(\sqrt{-g}v^{\lambda})\)，积分后用 Gauss 定理变成 \(\oint n_{\lambda}v^{\lambda}\sqrt{h}\,\mathrm d^{3}x\)。</p>
+    <p>体项里 \(\delta g^{\mu\nu}\) 在内部任意，要让 \(\delta S=0\) 对一切变分成立，系数必须为零，于是 \(G_{\mu\nu}\propto T_{\mu\nu}\)。\(G_{\mu\nu}\) 不是新定义，就是 \(R_{\mu\nu}-\tfrac12Rg_{\mu\nu}\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>把体项系数写成 \(1/(2\kappa)\)，证明场方程是 \(G_{\mu\nu}=\kappa T_{\mu\nu}\)，说明 GH 系数必须是 \(1/\kappa\)，并解释为什么 \(\kappa=8\pi G\) 而不是 \(4\pi G\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>变分：\(\delta S_{g}=\frac{1}{2\kappa}\int\sqrt{-g}\,G_{\mu\nu}\delta g^{\mu\nu}\)，\(\delta S_{\rm m}=-\tfrac12\int\sqrt{-g}\,T_{\mu\nu}\delta g^{\mu\nu}\)。合并得 \(\frac{1}{2\kappa}G_{\mu\nu}-\tfrac12T_{\mu\nu}=0\)，即 \(G_{\mu\nu}=\kappa T_{\mu\nu}\)。GH 项的变分要与体项的边界项相消，而体项边界项带系数 \(1/(2\kappa)\)、帕拉蒂尼恒等式给两份，故 GH 系数是 \(1/\kappa=1/8\pi G\)。</p>
+    <p>弱场静态：\(G_{00}\approx2\nabla^{2}\Phi\)，\(T_{00}=\rho\)，方程给 \(2\nabla^{2}\Phi=\kappa\rho\)。要与泊松 \(\nabla^{2}\Phi=4\pi G\rho\) 一致，必须 \(\kappa=8\pi G\)。取 \(4\pi G\) 会得到 \(\nabla^{2}\Phi=2\pi G\rho\)，所有牛顿引力强度减半：水星进动从 \(43.0''\) 变 \(21.5''\)，偏折从 \(1.751''\) 变 \(0.876''\)，与观测直接冲突。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">综合</span><span>用 \(t^{00}=-(\nabla\Phi)^{2}/(8\pi G)\) 复核太阳场能，并说明这个数在什么条件下才能被引用；再把径向坐标改成 \(r'=2r\)，指出读数怎么变、什么量不变。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>均匀球 \(W=-3GM^{2}/(5R)\)。代入 \(M_{\odot}=1.989\times10^{30}\ \mathrm{kg}\)、\(R_{\odot}=6.957\times10^{8}\ \mathrm m\)：\(GM^{2}=2.640\times10^{50}\)，乘 \(0.6\) 除 \(R\) 得 \(2.277\times10^{41}\ \mathrm J\)，取负号 \(-2.28\times10^{41}\ \mathrm J\)。与 \(M_{\odot}c^{2}=1.788\times10^{47}\ \mathrm J\) 之比 \(-1.27\times10^{-6}\)。</p>
+    <p>引用条件：弱场（\(|\Phi|\ll c^{2}\)）、渐近笛卡尔坐标、均匀球模型。缺一条，这个数就只是记账，不是可观测量。把 \(r'=2r\) 后，同一物理点的密度读数按 \(\lambda^{-2}=1/4\) 变，球内积分按 \(\lambda=2\) 变，即 \(-4.56\times10^{41}\ \mathrm J\)；不变的是 ADM 质量在固定渐近条件下给出的总质量，以及曲率标量、潮汐这类真正的张量。赝张量的数值随坐标变，正是“赝”的含义。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L7-09.html"><span class="dir">下一课 · L7-09</span><span class="to">引力场方程与史瓦西解 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 8 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-05 留数定理与实积分 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-01.html">01</a><a href="L3-02.html">02</a><a href="L3-03.html">03</a>
+    <a href="L3-04.html">04</a><a href="L3-05.html">05</a><a href="L3-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 1 章 · L3-05</span></div>
+  <h1>留数定理与实积分</h1>
+  <p class="standfirst">\(\int_0^\infty\cos x/(x^2+1)\,\mathrm dx\) 这个积分，拿着微积分课本翻遍初等函数表也找不出原函数。可它的值是 \(\pi/\mathrm e\)，一个漂亮的数。拦住路的是“找原函数”这个念头本身：复分析压根不去找，它把实轴当成复平面上的一条线，在上面补一段大圆弧，然后只数围道里圈住了哪几个奇点。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-04 洛朗级数与奇点、L1-16 反常积分</span>
+    <span>这一节解决：留数 · 留数定理 · 三类实积分 · 主值</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
+  <p>一、洛朗展开里 \(c_{-1}\) 这一项，为什么是唯一绕一圈之后活下来的？二、\(1/(z^2+1)\) 的两个奇点在哪里？三、\(\int_{-\infty}^{\infty}\mathrm dx/(1+x^2)\) 用什么初等办法算，结果是多少？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、\((z-z_0)^n\) 在 \(n\ne-1\) 时有单值原函数，闭路一圈回到原值；只有 \(n=-1\) 没有，绕一圈留下 \(2\pi\mathrm i\)。见 <a href="L3-04.html">L3-04</a>。</p>
+    <p>二、\(z=\pm\mathrm i\)，都是位于虚轴上的一阶极点。见 <a href="L3-04.html">L3-04</a> 的奇点分类。</p>
+    <p>三、原函数是 \(\arctan x\)，上下限代入得 \(\pi\)。见 <a href="../vol2/L1-16.html">L1-16</a>。这一课要问的是：没有初等原函数时怎么办。</p>
+  </div></details>
+</div>
+
+<p class="lede">先把场景摆出来。要求 \(\int_{-\infty}^{\infty}\mathrm dx/(1+x^2)\)。被积函数沿实轴处处光滑，衰减得像 \(1/x^2\)，积分收敛。初等办法是把 \(\arctan x\) 拿来，代上下限，得 \(\pi\)。这条路要求你先知道原函数，而那些真正难缠的被积函数——\(\cos x/(x^2+1)\)、\(x\sin x/(x^2+1)\)、\(1/(2+\cos\theta)\)——偏偏没有初等原函数。复分析换了一个问题：不问“原函数是什么”，只问“围道里圈住了几个奇点，每个奇点的洛朗系数 \(c_{-1}\) 是多少”。</p>
+
+<p class="sym-line">先认三个符号：<button type="button" class="sym-hit" data-sym="Res" data-vol="4">Res</button> 留数、<button type="button" class="sym-hit" data-sym="oint" data-vol="4">∮</button> 围道积分、<button type="button" class="sym-hit" data-sym="i" data-vol="4">i</button> 虚数单位。点一下看卡片。</p>
+
+<h2 id="s-L3-05-01">上半平面的大半圆：连续问题压成一本账</h2>
+
+<p>设 \(z_0\) 是 \(f\) 的孤立奇点，在它周围 \(f\) 有洛朗展开 \(f(z)=\sum_{n=-\infty}^{\infty}c_n(z-z_0)^n\)。取一个足够小的圆 \(C_\rho:|z-z_0|=\rho\)，小到圆内除 \(z_0\) 外没有别的奇点，小到级数在闭圆盘上一致收敛——于是可以逐项积分，把求和搬到积分号外面：</p>
+
+<div class="eq" id="eq-4-1-5-01">
+  \[ \oint_{C_\rho}\sum_{n=-\infty}^{\infty}c_n(z-z_0)^n\,\mathrm dz=\sum_{n=-\infty}^{\infty}c_n\oint_{C_\rho}(z-z_0)^n\,\mathrm dz. \]
+</div>
+
+<p>每一项都是上一课算过的基本积分。\(n\ne-1\) 时，\((z-z_0)^n\) 有单值的原函数 \((z-z_0)^{n+1}/(n+1)\)，绕闭合路径一周回到出发点，积分为零。只有 \(n=-1\) 这一项没有原函数：令 \(z=z_0+\rho\mathrm e^{\mathrm i\theta}\)，\(\mathrm dz=\mathrm i\rho\mathrm e^{\mathrm i\theta}\mathrm d\theta\)，被积式恰好化成 \(\mathrm i\,\mathrm d\theta\)，绕一圈得 \(2\pi\mathrm i\)。整串和因此只剩一项：</p>
+
+<div class="eq" id="eq-4-1-5-02">
+  \[ \oint_{C_\rho}f(z)\,\mathrm dz=2\pi\mathrm i\,c_{-1}. \]
+</div>
+
+<p>这个 \(c_{-1}\) 就叫 \(f\) 在 \(z_0\) 处的<b>留数</b>，记作 \(\operatorname{Res}(f,z_0)\)。名字起得直白：绕一圈之后，级数里其余所有项都被“抹平”了，唯一留下来的是这个系数。量纲也值得留意：\(c_{-1}\) 乘的是 \(1/(z-z_0)\)，若 \(f\) 的单位是 \(u\)、\(z\) 的单位是米，则 \(c_{-1}\) 的单位是 \(u\cdot\mathrm m\)。留数不是“函数在奇点的值”——奇点处函数根本没有定义，它是一个展开系数。</p>
+
+<p>接下来把围道放大。设 \(\gamma\) 是一条逆时针的简单闭曲线，内部有有限个孤立奇点 \(z_1,\dots,z_n\)。在 \(\gamma\) 和每个奇点周围的小圆之间挖出通道，得到一个有 \(n\) 个洞的多连通区域，在其上用多连通柯西定理：外边界逆时针、内边界顺时针，总积分为零。移项后内边界全部反号变成逆时针，每个内边界贡献 \(2\pi\mathrm i\operatorname{Res}(f,z_k)\)，于是</p>
+
+<div class="eq" id="eq-4-1-5-03">
+  \[ \oint_\gamma f(z)\,\mathrm dz=2\pi\mathrm i\sum_{k=1}^{n}\operatorname{Res}(f,z_k). \]<span class="no">4.1.21</span>
+</div>
+
+<p>这条式子的分量不在推导，在它砍掉了什么。围道长什么形状、绕得多扭曲，全都不重要了；积分的值只取决于两件事：圈住了谁，圈的哪个方向。一个连续量的问题被压成了一个离散的账目问题。L3-11 的拉普拉斯逆变换、L3-18 的格林函数，都是靠这本账算出来的。</p>
+
+<figure class="lab" id="fig-arc">
+  <div class="lab-head"><span class="fig-no">图 1-10</span><h3>补上大圆弧，再把它抹掉：门槛在 \(R\,M(R)\)</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 400" role="img" aria-label="复平面上的半圆围道，半径四，实轴段从负四到四，虚轴上两个极点正负 i，右侧列出弧上界与乘积">
+      <title>补大圆弧的围道</title>
+      <desc>赭色阴影是上半平面半径四的大半圆，青色粗线是实轴上从负四到四的积分段，金色弧线是补上的大弧。虚轴上正 i 是朱红实心点，在围道内；负 i 是空心点，在围道外。右侧文字给出弧上的界 M 等于十五分之一，乘积 R 乘 M 等于零点二六七，随半径增大趋于零。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>阴影半圆是补上的大弧 \(C_R\)，半径固定 \(R=4\)；青色粗线是实轴上要算的那一段 \([-4,4]\)。被积函数的奇点在 \(z=\pm\mathrm i\)：朱红实心在围道内，空心在围道外。取 \(|f|\sim1/|z|^2\)，弧上的界 \(M(R)=1/(R^2-1)=1/15\approx0.0667\)，乘弧长得到 \(R\,M(R)=4/15\approx0.2667\)。半径一旦拉大，这个乘积按 \(1/R\) 掉下去，弧上的积分跟着消失。若被积函数只按 \(1/|z|\) 衰减，\(R\,M(R)\) 会钉在 \(0.5\) 附近不动——差一次幂，结论差一个世界。</p></figcaption>
+</figure>
+
+<p>图 1-10 把门槛画成了一行乘法。大弧是否“抹得掉”，看的是 \(R\) 乘上弧上的最大模，而不是单看模。弧长随 \(R\) 线性增长，模必须掉得比 \(1/R\) 更快，乘积才归零。</p>
+
+<div class="wrong">
+  <span class="tag">算完留数就当成积分值</span>
+  <p>有人算出 \(\operatorname{Res}(1/(1+z^2),\mathrm i)=1/(2\mathrm i)\)，顺手写 \(\int\mathrm dx/(1+x^2)=1/(2\mathrm i)\)。漏了 \(2\pi\mathrm i\)。自检的法子很便宜：拿最熟的例子试一遍，\(\oint\mathrm dz/z\) 沿单位圆等于 \(2\pi\mathrm i\)，而它的留数是 \(1\)——系数必须是 \(2\pi\mathrm i\)，不是 \(1\)。</p>
+</div>
+
+<h2 id="s-L3-05-02">围道只认圈住了谁</h2>
+
+<p>留数的定义要求写洛朗展开，可实际计算里几乎没人真去展开。三条法则覆盖了绝大多数情形。</p>
+
+<p><b>一阶极点。</b>若 \(z_0\) 是一阶极点，那么 \(f(z)=\dfrac{c_{-1}}{z-z_0}+c_0+c_1(z-z_0)+\cdots\)。两边乘 \((z-z_0)\)，含 \(c_{-1}\) 的那项变成常数，其余每项都带一个正幂因子，取极限全部归零：</p>
+
+<div class="eq" id="eq-4-1-5-04">
+  \[ \operatorname{Res}(f,z_0)=\lim_{z\to z_0}(z-z_0)f(z). \]<span class="no">4.1.22</span>
+</div>
+
+<p>这条公式最容易被记成 \(\operatorname{Res}=f(z_0)\)。差别是致命的：\(f(z_0)\) 根本不存在，\((z-z_0)f(z)\) 才在 \(z_0\) 有极限。乘上去的那个因子是公式的一部分，不是装饰。</p>
+
+<p><b>\(m\) 阶极点。</b>乘 \((z-z_0)^m\) 把最低次项抬到零次：</p>
+
+<div class="eq" id="eq-4-1-5-05">
+  \[ (z-z_0)^mf(z)=\sum_{k=0}^{\infty}c_{-m+k}(z-z_0)^k=c_{-m}+c_{-m+1}(z-z_0)+\cdots+c_{-1}(z-z_0)^{m-1}+\cdots \]
+</div>
+
+<p>要取的 \(c_{-1}\) 坐在 \(k=m-1\) 的位置上。对一个幂级数取 \(k=m-1\) 项，办法是求 \(m-1\) 阶导数再令 \(z\to z_0\)，最后除掉 \((m-1)!\)：</p>
+
+<div class="eq" id="eq-4-1-5-06">
+  \[ \operatorname{Res}(f,z_0)=\frac{1}{(m-1)!}\lim_{z\to z_0}\frac{\mathrm d^{\,m-1}}{\mathrm dz^{m-1}}\left[(z-z_0)^m f(z)\right]. \]<span class="no">4.1.23</span>
+</div>
+
+<p>拿一个具体例子把两条公式的差别摸清楚。\(f(z)=\mathrm e^{\mathrm iz}/(z^2+1)^2\) 在 \(z=\mathrm i\) 处是<b>二阶</b>极点，因为分母含 \((z-\mathrm i)^2\) 而分子不为零。按法则二，\(m=2\)，要求一阶导数：</p>
+
+<div class="eq" id="eq-4-1-5-07">
+  \[ \operatorname{Res}(f,\mathrm i)=\lim_{z\to\mathrm i}\frac{\mathrm d}{\mathrm dz}\left[\frac{\mathrm e^{\mathrm iz}}{(z+\mathrm i)^2}\right] =\lim_{z\to\mathrm i}\mathrm e^{\mathrm iz}\left[\frac{\mathrm i}{(z+\mathrm i)^2}-\frac{2}{(z+\mathrm i)^3}\right]. \]
+</div>
+
+<p>代入 \(z=\mathrm i\)：\((z+\mathrm i)^2=(2\mathrm i)^2=-4\)，\((z+\mathrm i)^3=-8\mathrm i\)，\(\mathrm e^{\mathrm i\cdot\mathrm i}=\mathrm e^{-1}\)。方括号里是 \(\dfrac{\mathrm i}{-4}-\dfrac{2}{-8\mathrm i}=-\dfrac{\mathrm i}{4}+\dfrac{1}{4\mathrm i}=-\dfrac{\mathrm i}{4}-\dfrac{\mathrm i}{4}=-\dfrac{\mathrm i}{2}\)。于是留数 \(=-\dfrac{\mathrm i}{2\mathrm e}\)。这个数后面算 \(\int\cos x/(1+x^2)^2\) 时还要用。</p>
+
+<p><b>零点除零点。</b>若 \(f=\phi/\psi\)，且 \(\psi(z_0)=0\)、\(\psi'(z_0)\ne0\)、\(\phi(z_0)\ne0\)，那么 \(z_0\) 是一阶极点，且</p>
+
+<div class="eq" id="eq-4-1-5-08">
+  \[ \operatorname{Res}(f,z_0)=\frac{\phi(z_0)}{\psi'(z_0)}. \]
+</div>
+
+<p>推导只有一行：\(\lim\limits_{z\to z_0}(z-z_0)\dfrac{\phi(z)}{\psi(z)}=\phi(z_0)\lim\dfrac{z-z_0}{\psi(z)-\psi(z_0)}=\dfrac{\phi(z_0)}{\psi'(z_0)}\)。中间那步把 \(\psi(z)\) 换成 \(\psi(z)-\psi(z_0)\)，因为 \(\psi(z_0)=0\)，减不减一样，但写成差商才认得出导数的定义。这条在处理 \(1/\sin z\)、\(\mathrm e^{\mathrm iz}/(z^2+a^2)\) 这类商时最快，因为求导分母比展开分子便宜得多。</p>
+
+<figure class="lab" id="fig-pole">
+  <div class="lab-head"><span class="fig-no">图 1-11</span><h3>把极点拖进、拖出单位圆：积分只有 \(2\pi\mathrm i\) 与 \(0\) 两种</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 400" role="img" aria-label="单位圆围道与可拖动的极点 a，极点落在圆内时积分等于二派 i，落在圆外时等于零，压在圆上时积分未定义">
+      <title>极点进出围道</title>
+      <desc>青色单位圆是逆时针围道，围道内是浅色区域。赭色点 a 的位置由两个滑块给定。a 在圆内时，右侧读数显示积分为 0 加 6.2832 i；a 在圆外时显示 0；a 正好压在圆上时显示未定义，并用红色虚线圈标出奇点落在围道上。</desc>
+    </svg>
+  </div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-ax">极点实部 Re a <output id="o-ax">0.60</output></label><input id="s-ax" type="range" min="-2.2" max="2.2" step="0.05" value="0.6" data-dp="2"></div>
+    <div class="ctrl"><label for="s-ay">极点虚部 Im a <output id="o-ay">0.00</output></label><input id="s-ay" type="range" min="-2.2" max="2.2" step="0.05" value="0" data-dp="2"></div>
+    <div class="readout" id="pole-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>被积函数取 \(1/(z-a)\)，围道固定为 \(|z|=1\) 的逆时针圆。拖两个滑块把 \(a\) 挪进或挪出圆：\(|a|\lt1\) 时 \(a\) 是围道内的唯一奇点，留数为 \(1\)，积分为 \(2\pi\mathrm i\approx6.2832\mathrm i\)；\(|a|\gt1\) 时围道内解析，积分为 \(0\)。两端之外没有中间态，读数整块换掉。<b>端点说明：</b>把 \(a\) 正好拖到 \(|a|=1\) 上，极点压在围道上，\(1/(z-a)\) 在围道上发散，这个积分没有定义——读数写“未定义”，主值另算，不是 0 也不是 \(2\pi\mathrm i\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-05-03">有理函数：补一段大弧，把它抹掉</h2>
+
+<p>目标积分是 \(\int_{-\infty}^{\infty}R(x)\,\mathrm dx\)，\(R=P/Q\) 为有理函数，实轴上没有极点。围道取“实轴线段加半圆”：\(\gamma=[-R,R]\cup C_R\)，\(C_R\) 是上半平面的大半圆，整个围道逆时针。这样一拆，积分劈成两段：</p>
+
+<div class="eq" id="eq-4-1-5-09">
+  \[ \oint_\gamma R(z)\,\mathrm dz=\int_{-R}^{R}R(x)\,\mathrm dx+\int_{C_R}R(z)\,\mathrm dz. \]
+</div>
+
+<p>右边第一段随 \(R\to\infty\) 就是目标；第二段要证明它消失。设 \(P\) 的次数是 \(p\)、\(Q\) 的次数是 \(q\)。当 \(q\ge p+2\)，对大的 \(|z|\) 有 \(|R(z)|\le \mathrm{const}/|z|^2\)。在 \(C_R\) 上 \(|z|=R\)，于是</p>
+
+<div class="eq" id="eq-4-1-5-10">
+  \[ \left|\int_{C_R}R(z)\,\mathrm dz\right|\le \max_{C_R}|R|\cdot\pi R\le\frac{\mathrm{const}}{R^2}\cdot\pi R=\frac{\mathrm{const}\,\pi}{R}\to0. \]
+</div>
+
+<p>这一步就是<b>大圆弧引理</b>的内容：若在半径 \(R\) 的弧上 \(|f|\le M(R)\) 且 \(R\,M(R)\to0\)，则弧上的积分趋于零。图 1-10 把 \(R\,M(R)\) 直接算给读者看：\(n=2\) 时它按 \(1/R\) 掉，\(n=1\) 时它死钉在 \(0.5\)。门槛差一次，结论差一个世界。</p>
+
+<p>既然大弧消失，取 \(R\to\infty\)，实积分就等于围道内（上半平面）所有极点留数之和乘 \(2\pi\mathrm i\)：</p>
+
+<div class="eq" id="eq-4-1-5-11">
+  \[ \int_{-\infty}^{\infty}R(x)\,\mathrm dx=2\pi\mathrm i\sum_{\operatorname{Im}z_k\gt 0}\operatorname{Res}(R,z_k). \]<span class="no">4.1.24</span>
+</div>
+
+<p>标准例：\(\int_{-\infty}^{\infty}\mathrm dx/(1+x^2)\)。上半平面只有一个极点 \(z=\mathrm i\)，一阶。用零点除零点的法则，\(\phi=1\)、\(\psi=z^2+1\)、\(\psi'=2z\)，留数 \(=1/(2\mathrm i)\)。积分 \(=2\pi\mathrm i\cdot\frac{1}{2\mathrm i}=\pi\)。初等结果 \(\arctan x\big|_{-\infty}^{\infty}=\pi\) 与此一致，但复方法从头到尾没问过原函数长什么样。</p>
+
+<p>要注意的三件事，按踩坑的频率排：实轴上不能有极点，否则积分要么发散、要么只能取主值；次数条件 \(q\ge p+2\) 是大弧消失的充分条件，只差一次时大弧不消失，得另想办法；求和只数上半平面的极点，下半平面的留数属于另一个围道（补下半圆时要反过来取方向）。</p>
+
+<p><b>换一种做法会错在哪：</b>把“补上半圆、数上半平面留数”当成万能钥匙，拿它去算 \(\mathrm{P.V.}\int\mathrm dx/(1+x)\)。错在两处：实轴上 \(x=-1\) 有极点，必须挖小半圆；次数只差一次，弧上的界是 \(\mathrm{const}/R\)，乘 \(\pi R\) 得常数，大弧不消失。换一种做法（改用约当引理配振荡因子）也救不了纯实值、无振荡的 \(1/(1+x)\)——这个积分本身发散，主值那笔账要单独记。</p>
+
+<h2 id="s-L3-05-04">三角积分：把单位圆当围道</h2>
+
+<p>目标积分是 \(\int_0^{2\pi}R(\cos\theta,\sin\theta)\,\mathrm d\theta\)，\(R\) 是 \(\cos\)、\(\sin\) 的有理式。令 \(z=\mathrm e^{\mathrm i\theta}\)，\(\theta\) 从 \(0\) 走到 \(2\pi\)，\(z\) 正好沿单位圆逆时针走一整圈。三个替换式一起写出来：</p>
+
+<div class="eq" id="eq-4-1-5-12">
+  \[ \cos\theta=\frac{z+z^{-1}}{2},\qquad \sin\theta=\frac{z-z^{-1}}{2\mathrm i},\qquad \mathrm d\theta=\frac{\mathrm dz}{\mathrm iz}. \]
+</div>
+
+<p>加起来就是围道积分：</p>
+
+<div class="eq" id="eq-4-1-5-13">
+  \[ \int_0^{2\pi}R(\cos\theta,\sin\theta)\,\mathrm d\theta=\oint_{|z|=1}R\!\left(\frac{z+z^{-1}}{2},\frac{z-z^{-1}}{2\mathrm i}\right)\frac{\mathrm dz}{\mathrm iz}=2\pi\mathrm i\sum_{|z_k|\lt 1}\operatorname{Res}. \]<span class="no">4.1.25</span>
+</div>
+
+<p>关键在“只数单位圆内”。代入后分母通常给出两个零点，一个在圆内、一个在圆外，圆外的那个对这个围道没有任何贡献。很多人在这里栽第二次：圆外的零点也算进去，结果正好是正确答案的两倍。</p>
+
+<p>标准例：\(\int_0^{2\pi}\dfrac{\mathrm d\theta}{2+\cos\theta}\)。代入 \(\cos\theta=(z+z^{-1})/2\)，分母 \(2+\frac{z+z^{-1}}{2}=\frac{z^2+4z+1}{2z}\)，所以</p>
+
+<div class="eq" id="eq-4-1-5-14">
+  \[ \frac{1}{2+\cos\theta}=\frac{2z}{z^2+4z+1},\qquad \frac{2z}{z^2+4z+1}\cdot\frac{1}{\mathrm i z}=\frac{1}{\mathrm i}\cdot\frac{2}{z^2+4z+1}. \]
+</div>
+
+<p>分母零点 \(z=-2\pm\sqrt3\)，即 \(z_1=-2+\sqrt3\approx-0.268\)（圆内）与 \(z_2=-2-\sqrt3\approx-3.732\)（圆外）。分子上的 \(z\) 在乘 \(\mathrm dz/(\mathrm iz)\) 时被约掉，这一步最容易漏。圆内那个一阶极点的留数用 \(\phi/\psi'\)：</p>
+
+<div class="eq" id="eq-4-1-5-15">
+  \[ \frac{1}{\mathrm i}\cdot\frac{2}{2z+4}\Big|_{z=z_1}=\frac{1}{\mathrm i}\cdot\frac{2}{2\sqrt3}=\frac{1}{\mathrm i\sqrt3}. \]
+</div>
+
+<p>故积分 \(=2\pi\mathrm i\cdot\dfrac{1}{\mathrm i\sqrt3}=\dfrac{2\pi}{\sqrt3}\approx3.6276\)。被积函数在 \(\theta=\pi\) 处取最大值 \(1/(2-1)=1\)，在 \(\theta=0\) 处取最小值 \(1/3\approx0.333\)，粗略平均 \(0.577\)，乘 \(2\pi\) 约 \(3.63\)。对得上。</p>
+
+<div class="wrong">
+  <span class="tag">代入时 \(z\) 因子算了两遍</span>
+  <p>先通分得 \(\frac{2z}{z^2+4z+1}\)，再乘 \(\frac{1}{\mathrm iz}\)，有人顺手把 \(\frac{2z}{\mathrm iz}\) 约成 \(\frac{2}{\mathrm i}\) 之后又乘一次 \(\frac{1}{z}\)，结果凭空多一个 \(1/z\)，答案差一倍。稳的做法是把替换式一次写全，让 \(z\) 只出现一次，再动笔约分。</p>
+</div>
+
+<h2 id="s-L3-05-05">带振荡因子：约当引理救命</h2>
+
+<p>第三类目标是 \(\int_{-\infty}^{\infty}R(x)\mathrm e^{\mathrm iax}\,\mathrm dx\)，\(a\gt0\)。这时分子分母的次数只差一次也够了——比如 \(\mathrm e^{\mathrm ix}/(x^2+1)\) 其实分子分母差两次，但 \(x\mathrm e^{\mathrm ix}/(x^2+1)\) 只差一次，前一类办法就失效了。失效的原因是模估计只肯给到 \(\mathrm{const}/R\)，弧长 \(\pi R\) 一乘，不趋于零。</p>
+
+<p>振荡把这条死路救活。在上半平面 \(z=x+\mathrm iy\)，\(y\gt0\)，有</p>
+
+<div class="eq" id="eq-4-1-5-16">
+  \[ \mathrm e^{\mathrm iaz}=\mathrm e^{\mathrm ia(x+\mathrm iy)}=\mathrm e^{\mathrm iax}\mathrm e^{-ay},\qquad |\mathrm e^{\mathrm iaz}|=\mathrm e^{-ay}\le1. \]
+</div>
+
+<p>沿大半圆 \(z=R\mathrm e^{\mathrm i\theta}\)（\(\theta:0\to\pi\)），\(y=R\sin\theta\)，于是 \(|\mathrm e^{\mathrm iaz}|=\mathrm e^{-aR\sin\theta}\)。\(\sin\theta\) 在两端小、在中间大；用 \(\sin\theta\ge2\theta/\pi\)（弦不超过弧的几何事实）把它压住，再分成两段积分，指数衰减足以抵掉弧长 \(R\)：</p>
+
+<div class="eq" id="eq-4-1-5-17">
+  \[ \left|\int_{C_R}R(z)\mathrm e^{\mathrm iaz}\,\mathrm dz\right|\le 2\int_0^{\pi/2}\frac{\mathrm{const}}{R}\mathrm e^{-2aR\theta/\pi}R\,\mathrm d\theta \le\frac{\mathrm{const}}{a}\left(1-\mathrm e^{-aR}\right)\cdot\frac{1}{R}\to0. \]
+</div>
+
+<p>这就是<b>约当引理</b>：只要除振荡因子外剩下的部分在弧上一致趋于零，上半大弧上的积分就消失，次数条件可以放宽到 \(q\ge p+1\)。写成公式：</p>
+
+<div class="eq" id="eq-4-1-5-18">
+  \[ \lim_{R\to\infty}\int_{C_R}R(z)\mathrm e^{\mathrm iaz}\,\mathrm dz=0,\qquad \int_{-\infty}^{\infty}R(x)\mathrm e^{\mathrm iax}\,\mathrm dx=2\pi\mathrm i\sum_{\operatorname{Im}z_k\gt0}\operatorname{Res}\left(R(z)\mathrm e^{\mathrm iaz},z_k\right). \]<span class="no">4.1.26</span>
+</div>
+
+<p>标准例：\(\int_{-\infty}^{\infty}\dfrac{\cos x}{1+x^2}\mathrm dx\)。取 \(f(z)=\dfrac{\mathrm e^{\mathrm iz}}{1+z^2}\)，上半平面极点 \(z=\mathrm i\)，留数 \(\dfrac{\mathrm e^{-1}}{2\mathrm i}\)。积分 \(=2\pi\mathrm i\cdot\dfrac{\mathrm e^{-1}}{2\mathrm i}=\dfrac{\pi}{\mathrm e}\approx1.1557\)。取实部就是余弦的积分；虚部对应 \(\sin x/(1+x^2)\)，被积函数是奇函数，积分本来为零，与虚部为零自洽。</p>
+
+<p>同一个上半圆围道能一次收三笔账，三笔都出自 \(z=a\mathrm i\) 这个一阶极点：\(\int\mathrm dx/(x^2+a^2)=\pi/a\)；\(\int\cos nx/(x^2+a^2)\,\mathrm dx=\frac{\pi}{a}\mathrm e^{-an}\)；\(\int x\sin nx/(x^2+a^2)\,\mathrm dx=\pi\mathrm e^{-an}\)。第二笔在 \(n=0\) 时退回第一笔，说明“取实部”不是空话；第三笔的留数是 \(\mathrm e^{-an}/2\)，比第二笔少一个 \(1/a\)。指数因子 \(\mathrm e^{-an}\) 里，\(a\) 与 \(n\) 的位置对称——极点越高、振荡越快，衰减越狠。</p>
+
+<div class="wrong">
+  <span class="tag">以为“分母次数高就一定够”</span>
+  <p>\(\int_{-\infty}^{\infty}\frac{\mathrm dx}{1+x^2}\) 用大圆弧引理好使，于是有人拿同一套去算 \(\int_{-\infty}^{\infty}\frac{\mathrm dx}{1+x}\)，理由是“分母也是一次幂”。可这个函数在实轴上有极点 \(x=-1\)，而且次数只差一次：弧上的界是 \(\mathrm{const}/R\)，乘 \(\pi R\) 得常数，大弧不消失。差别不在技巧，在被积函数本身：一个收敛，一个发散（主值是 \(\mathrm i\pi\) 的一部分账，不是实数值）。</p>
+</div>
+
+<p>实轴上出现极点时，围道要在极点处挖一个小半圆绕过去。设 \(x_0\) 是实轴上一阶极点，上半平面补大弧，在 \(x_0\) 处挖半径 \(\varepsilon\) 的上半小圆。总围道内没有奇点，总积分为零；大弧按约当引理消失；实轴两段相加取 \(\varepsilon\to0\) 就是主值；剩下小半圆那一段。参数化 \(z=x_0+\varepsilon\mathrm e^{\mathrm i\theta}\)，\(\theta\) 从 \(\pi\) 走到 \(0\)（顺时针），得</p>
+
+<div class="eq" id="eq-4-1-5-19">
+  \[ \int_{\text{小半圆}}f\,\mathrm dz\ \longrightarrow\ -\mathrm i\pi\operatorname{Res}(f,x_0),\qquad \mathrm{P.V.}\int_{-\infty}^{\infty}f(x)\,\mathrm dx=2\pi\mathrm i\!\!\sum_{\operatorname{Im}z_k\gt0}\!\!\operatorname{Res}+\mathrm i\pi\!\!\sum_{\text{实轴}}\!\!\operatorname{Res}. \]
+</div>
+
+<p>半圈只给半个 \(2\pi\mathrm i\)，符号是负的，因为绕过极点时走的是顺时针。这一条在色散关系（Kramers–Kronig）和 L3-11 的逆变换里反复出现，符号错一次，整条色散曲线就翻个个儿。</p>
+
+<div class="note">
+  <p><b>主值不是“积分存在”。</b>\(\mathrm{P.V.}\int_{-1}^{1}\mathrm dx/x=0\)，可这个积分作为普通反常积分根本不收敛：两侧各自对数发散，只是对称地逼近时两边恰好抵消。主值是一个<b>规定</b>——规定挖洞必须对称，换个挖法答案就变。用它之前先问一句：物理问题里的对称性，是否真的允许这种对称挖法？</p>
+</div>
+
+<h2 id="s-L3-05-06">两个带数的算例</h2>
+
+<p><b>算例 5.1.</b>算 \(\int_{-\infty}^{\infty}\dfrac{\mathrm dx}{(x^2+1)(x^2+4)}\)。</p>
+
+<p>分母零点 \(\pm\mathrm i,\pm2\mathrm i\)，上半平面取 \(z_1=\mathrm i\)、\(z_2=2\mathrm i\)。分母四次、分子零次，差四次，条件宽裕。两个都是一阶极点，用 \(\phi/\psi'\)，\(\psi=(z^2+1)(z^2+4)\)、\(\psi'=2z(z^2+4)+2z(z^2+1)\)：</p>
+
+<div class="eq" id="eq-4-1-5-20">
+  \[ \operatorname{Res}(f,\mathrm i)=\frac{1}{2z(z^2+4)}\Big|_{z=\mathrm i}=\frac{1}{2\mathrm i\cdot3}=\frac{1}{6\mathrm i},\qquad \operatorname{Res}(f,2\mathrm i)=\frac{1}{2z(z^2+1)}\Big|_{z=2\mathrm i}=\frac{1}{4\mathrm i\cdot(-3)}=-\frac{1}{12\mathrm i}. \]
+</div>
+
+<p>求和 \(\frac{1}{6\mathrm i}-\frac{1}{12\mathrm i}=\frac{1}{12\mathrm i}\)，积分 \(=2\pi\mathrm i\cdot\frac{1}{12\mathrm i}=\frac{\pi}{6}\approx0.5236\)。</p>
+
+<p>换条路核对：部分分式 \(\frac{1}{(x^2+1)(x^2+4)}=\frac13\left(\frac{1}{x^2+1}-\frac{1}{x^2+4}\right)\)，积分 \(\frac13\left(\pi-\frac{\pi}{2}\right)=\frac{\pi}{6}\)。两条路一致。量纲：若 \(x\) 的单位是米，分母里常数 \(1\) 与 \(4\) 的单位是平方米，被积函数单位是米\(^{-2}\)，积分单位是米\(^{-1}\)；留数单位也是米\(^{-1}\)，乘 \(2\pi\mathrm i\) 之后仍是米\(^{-1}\)，对得上。</p>
+
+<p><b>算例 5.2.</b>算 \(\int_{-\infty}^{\infty}\dfrac{x\sin x}{x^2+1}\mathrm dx\)。</p>
+
+<p>先化成指数：\(x\sin x=\operatorname{Im}\left(x\mathrm e^{\mathrm ix}\right)\)，取 \(f(z)=\dfrac{z\mathrm e^{\mathrm iz}}{z^2+1}\)。分母二次、分子（连 \(z\) 一起）一次，差一次，正好落在约当引理的射程里。上半平面极点 \(z=\mathrm i\) 是一阶，用 \(\phi/\psi'\) 且 \(\psi'=2z\)：</p>
+
+<div class="eq" id="eq-4-1-5-21">
+  \[ \operatorname{Res}(f,\mathrm i)=\frac{\mathrm e^{-1}}{2},\qquad 2\pi\mathrm i\cdot\frac{\mathrm e^{-1}}{2}=\frac{\pi\mathrm i}{\mathrm e}. \]
+</div>
+
+<p>取虚部得 \(\pi/\mathrm e\approx1.1557\)，与余弦那个数相同。这不是巧合：\(x\sin x/(x^2+1)=\sin x-\sin x/(x^2+1)\)，而 \(\int_{-\infty}^{\infty}\sin x\,\mathrm dx\) 作为普通积分不存在——所以这条恒等式不能逐项积分。整块用约当引理，两项的“发散”在围道里互相抵掉，剩下的正好是 \(\pi/\mathrm e\)。</p>
+
+<div class="wrong">
+  <span class="tag">把条件收敛的积分拆成两项分别算</span>
+  <p>见上：\(\sin x\) 那项的积分不存在，拆开就写不下去。凡是被积函数里有 \(\mathrm e^{\mathrm iax}\)、\(\cos ax\)、\(\sin ax\) 且分母只高一次，都要整体走围道，不能先做代数分解再逐项积分。同理，\(\int\frac{\cos x}{x}\mathrm dx\) 也不能拆成 \(\cos x\cdot\frac1x\) 分两段算。</p>
+</div>
+
+<h2 id="s-L3-05-07">边界：门槛、主值与拆项</h2>
+
+<p>三道门槛要一起查。第一道是奇点位置：围道必须圈住该圈的点、避开不该圈的点；实轴上有极点时要挖小半圆，代价是半个留数。第二道是衰减：有理函数要 \(q\ge p+2\)，带 \(\mathrm e^{\mathrm iax}\) 的可以放宽到 \(q\ge p+1\)，但这个放宽靠的是振荡因子的指数衰减，不是靠“分母够高”。第三道是方向：上半平面的围道取逆时针，小半圆从 \(\pi\) 走到 \(0\)，主值公式里的 \(\mathrm i\pi\) 带负号；方向错一次，整页结果翻号。</p>
+
+<p>主值不是万能补丁。挖洞必须对称，换一种挖法——比如只从一侧逼近——答案就变。物理里是否允许这种对称，要看问题本身有没有对称性，不能因为公式好写就默认成立。同理，把条件收敛的积分拆成两项分别算，是把“两项合在一起才收敛”这件事拆散了；这类积分必须整块走围道。</p>
+
+<p>留数定理还管不到两件事。支点：绕一圈不回来的点没有洛朗展开，得剪割线、走 keyhole 围道，上下岸的值差一个相位，不能直接数 \(c_{-1}\)。非孤立奇点：奇点堆成一片时，围道里根本没法逐个圈，洛朗展开不存在。碰到它们，回到参数化定义或割线围道，别硬套这本账。L3-18 的格林函数会同时用到支点与极点，两套账要分开记。</p>
+
+<h2 id="s-L3-05-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>计算 \(\displaystyle\int_0^{2\pi}\frac{\mathrm d\theta}{5+4\cos\theta}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>代换：</b>\(z=\mathrm e^{\mathrm i\theta}\)，\(\cos\theta=\frac{z+z^{-1}}{2}\)，\(\mathrm d\theta=\frac{\mathrm dz}{\mathrm iz}\)。先通分：\(5+4\cos\theta=5+2(z+z^{-1})=\frac{2z^2+5z+2}{z}\)，故</p>
+    <p>\[ \frac{1}{5+4\cos\theta}=\frac{z}{2z^2+5z+2},\qquad \frac{z}{2z^2+5z+2}\cdot\frac{1}{\mathrm iz}=\frac{1}{\mathrm i}\cdot\frac{1}{2z^2+5z+2}. \]</p>
+    <p><b>零点：</b>\(2z^2+5z+2=(2z+1)(z+2)\)，零点 \(z=-\frac12\) 与 \(z=-2\)，只有 \(-\frac12\) 在单位圆内。</p>
+    <p><b>留数：</b>\(\frac{1}{\mathrm i}\cdot\frac{1}{4z+5}\Big|_{z=-1/2}=\frac{1}{\mathrm i}\cdot\frac{1}{3}=\frac{1}{3\mathrm i}\)。积分 \(=2\pi\mathrm i\cdot\frac{1}{3\mathrm i}=\frac{2\pi}{3}\approx2.0944\)。</p>
+    <p><b>公式核对：</b>\(\int_0^{2\pi}\frac{\mathrm d\theta}{a+b\cos\theta}=\frac{2\pi}{\sqrt{a^2-b^2}}\)，\(a=5\)、\(b=4\) 给 \(\frac{2\pi}{\sqrt{25-16}}=\frac{2\pi}{3}\)，一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用留数证明 \(\displaystyle\int_{-\infty}^{\infty}\frac{\cos x}{x^2+a^2}\mathrm dx=\frac{\pi}{a}\mathrm e^{-a}\)（\(a\gt0\)）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>取 \(f(z)=\frac{\mathrm e^{\mathrm iz}}{z^2+a^2}\)：</b>上半平面极点 \(z=\mathrm ia\)（\(a\gt0\) 保证它在上半平面），一阶，留数</p>
+    <p>\[ \operatorname{Res}(f,\mathrm ia)=\frac{\mathrm e^{\mathrm i\cdot\mathrm ia}}{2\mathrm ia}=\frac{\mathrm e^{-a}}{2\mathrm ia}. \]</p>
+    <p><b>积分：</b>\(2\pi\mathrm i\cdot\frac{\mathrm e^{-a}}{2\mathrm ia}=\frac{\pi}{a}\mathrm e^{-a}\)。取实部即得原积分；虚部对应 \(\sin x/(x^2+a^2)\)，奇函数，积分为零。</p>
+    <p><b>条件核对：</b>\(a\gt0\) 时极点在上半平面，补上半大弧；若 \(a\lt0\)，极点落到下半平面，围道要改成下半圆并反号，结果写成 \(\frac{\pi}{|a|}\mathrm e^{-|a|}\) 才对。数值：\(a=1\) 给 \(\pi/\mathrm e\approx1.1557\)，与算例 5.2 一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>为什么 \(\displaystyle\int_{-\infty}^{\infty}\frac{\mathrm e^{\mathrm ix}}{x}\mathrm dx\) 不能直接补上半大弧？它的主值是多少？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>障碍在哪：</b>\(x=0\) 是实轴上的一阶极点。按普通积分，函数在 \(0\) 两侧各自发散，积分不收敛。<b>但大弧不是障碍：</b>\(1/z\) 在弧上只衰减到 \(1/R\)，约当引理恰好管这种“除振荡因子外其余部分一致趋于零”的情形，弧上 \(|\mathrm e^{\mathrm iz}|\le1\)、\(|1/z|\to0\)，所以大弧照样消失。</p>
+    <p><b>挖小半圆：</b>在 \(0\) 处向上挖半径 \(\varepsilon\) 的半圆（顺时针走上半小弧），围道内无极点，总积分为零。大弧贡献为零，于是</p>
+    <p>\[ \mathrm{P.V.}\int_{-\infty}^{\infty}\frac{\mathrm e^{\mathrm ix}}{x}\,\mathrm dx=-\lim_{\varepsilon\to0}\int_{\text{小半圆}}\frac{\mathrm e^{\mathrm iz}}{z}\,\mathrm dz. \]</p>
+    <p><b>小半圆参数化：</b>\(z=\varepsilon\mathrm e^{\mathrm i\theta}\)，\(\theta\) 从 \(\pi\) 走到 \(0\)，\(\mathrm dz=\mathrm i\varepsilon\mathrm e^{\mathrm i\theta}\mathrm d\theta\)，代入后 \(\dfrac{\mathrm e^{\mathrm iz}}{z}\mathrm dz\to\mathrm i\,\mathrm d\theta\)，积分得 \(\mathrm i(0-\pi)=-\mathrm i\pi\)。所以主值 \(=-(-\mathrm i\pi)=\mathrm i\pi\)。</p>
+    <p><b>与直觉核对：</b>主值是纯虚数，说明余弦部分为零、正弦部分是 \(\pi\)。取实部得 \(\mathrm{P.V.}\int\frac{\cos x}{x}\mathrm dx=0\)（奇函数在对称区间上抵消），取虚部得 \(\mathrm{P.V.}\int\frac{\sin x}{x}\mathrm dx=\pi\)，正是 Dirichlet 积分。</p>
+    <p><b>结论：</b>实轴极点不破坏可算性，代价是“挖洞、取主值、给小圆补半个留数”。这套账在 L3-11 的逆拉普拉斯变换和 L3-18 的格林函数里还要再记一遍。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-04.html"><span class="dir">上一课 · L3-04</span><span class="to">← 泰勒级数、洛朗级数与奇点分类</span></a><a class="next" href="L3-06.html"><span class="dir">下一课 · L3-06</span><span class="to">共形映射 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 1-10 补大圆弧与前次数门槛 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-arc svg');
+    if(!svg) return;
+    var CX=300, CY=300, SX=55, SY=42;
+    var gBase = el('g', {}, svg);
+    el('line', {x1:60, y1:CY, x2:540, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:CX, y1:70, x2:CX, y2:360, class:'axis'}, gBase);
+    el('text', {x:548, y:CY+6, class:'lbl', text:'Re'}, gBase);
+    el('text', {x:CX+8, y:78, class:'lbl', text:'Im'}, gBase);
+
+    function draw(){
+      var C = L.tokens();
+      var g = el('g', {}, svg);
+      var R = 4;
+      var d = 'M '+(CX-SX*R)+' '+CY+' A '+(SX*R)+' '+(SY*R)+' 0 0 1 '+(CX+SX*R)+' '+CY+' Z';
+      el('path', {d:d, fill:C.warmSoft, stroke:C.warm, 'stroke-width':1.2}, g);
+      el('line', {x1:CX-SX*R, y1:CY, x2:CX+SX*R, y2:CY, stroke:C.accent, 'stroke-width':2.6}, g);
+      el('text', {x:CX-SX*R+6, y:CY+20, 'font-size':'10.5', fill:C.accent, text:'实轴积分段 [−4, 4]'}, g);
+      el('text', {x:CX+SX*R*0.66+6, y:CY-SY*R*0.72-4, 'font-size':'10.5', fill:C.warm, text:'C(R)'}, g);
+      el('circle', {cx:CX, cy:CY-SY*1, r:5, fill:C.red}, g);
+      el('text', {x:CX+9, y:CY-SY*1+4, 'font-size':'10.5', fill:C.red, text:'i（围道内）', 'paint-order':'stroke', stroke:C.page, 'stroke-width':'3'}, g);
+      el('circle', {cx:CX, cy:CY+SY*1, r:4, fill:'none', stroke:C.red, 'stroke-width':1.3}, g);
+      el('text', {x:CX+9, y:CY+SY*1+4, 'font-size':'10.5', fill:C.red, text:'−i（围道外）', 'paint-order':'stroke', stroke:C.page, 'stroke-width':'3'}, g);
+      el('text', {x:556, y:112, class:'lbl', text:'R = 4　n = 2'}, g);
+      el('text', {x:556, y:140, class:'lbl', text:'M(R) = 1/15 = 0.0667'}, g);
+      el('text', {x:556, y:168, class:'lbl', text:'R·M(R) = 0.2667 → 0'}, g);
+      el('text', {x:556, y:210, class:'lbl', text:'n = 1 时：'}, g);
+      el('text', {x:556, y:236, class:'lbl', text:'R·M(R) = 0.5，'}, g);
+      el('text', {x:556, y:262, class:'lbl', text:'大弧抹不掉'}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-11 极点进出围道（交互） ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-pole svg');
+    if(!svg) return;
+    var CX=320, CY=200, RS=118;
+    var gBase = el('g', {}, svg);
+    el('line', {x1:CX-RS-90, y1:CY, x2:CX+RS+90, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:CX, y1:CY-RS-70, x2:CX, y2:CY+RS+70, class:'axis'}, gBase);
+    el('circle', {cx:CX, cy:CY, r:RS, fill:'none', class:'curve'}, gBase);
+    el('text', {x:CX+RS-46, y:CY-RS+18, class:'lbl', text:'|z| = 1'}, gBase);
+    el('text', {x:CX-RS-84, y:CY+30, class:'lbl', text:'逆时针'}, gBase);
+    el('text', {x:CX-52, y:CY-RS+48, class:'lbl', text:'围道内'}, gBase);
+    el('text', {x:566, y:96, class:'lbl', text:'f(z) = 1/(z − a)'}, gBase);
+    el('text', {x:566, y:124, class:'lbl', text:'Res(f, a) = 1'}, gBase);
+    el('text', {x:566, y:152, class:'lbl', text:'∮ = 2πi（a 在内）'}, gBase);
+    el('text', {x:566, y:180, class:'lbl', text:'∮ = 0（a 在外）'}, gBase);
+    el('text', {x:566, y:208, class:'lbl', text:'|a| = 1：未定义'}, gBase);
+
+    function draw(){
+      var C = L.tokens();
+      var g = el('g', {}, svg);
+      var ax = parseFloat(document.getElementById('s-ax').value);
+      var ay = parseFloat(document.getElementById('s-ay').value);
+      var r = Math.hypot(ax, ay);
+      var onEdge = Math.abs(r - 1) < 0.03;
+      var inside = r < 1 && !onEdge;
+      var px = CX + RS*ax, py = CY - RS*ay;
+      el('circle', {cx:CX, cy:CY, r:RS, fill:C.warmSoft, opacity:0.45}, g);
+      el('circle', {cx:CX, cy:CY, r:RS, fill:'none', stroke:C.accent, 'stroke-width':2.2}, g);
+      el('polygon', {points:(CX+11)+','+(CY+RS)+' '+(CX-2)+','+(CY+RS-7)+' '+(CX-2)+','+(CY+RS+7), fill:C.accent}, g);
+      if(inside){
+        el('circle', {cx:px, cy:py, r:9, fill:'none', stroke:C.warm, 'stroke-width':1.2, 'stroke-dasharray':'3 3'}, g);
+      }
+      el('circle', {cx:px, cy:py, r:6, fill: inside ? C.accent : C.page, stroke: onEdge ? C.red : C.accent, 'stroke-width': onEdge ? 2.4 : 1.6}, g);
+      el('text', {x:px+10, y:py-10, 'font-size':'11', fill: inside ? C.accent : C.red, text:'a', 'paint-order':'stroke', stroke:C.page, 'stroke-width':'3'}, g);
+
+      var out = document.getElementById('pole-read');
+      if(out){
+        var body;
+        if(onEdge){
+          body = '∮ dz/(z−a) = <b>未定义</b>（极点压在围道上，1/(z−a) 在围道上发散）';
+        } else if(inside){
+          body = '∮ dz/(z−a) = 0 + <b>6.2832</b> i　（2πi，留数 1）';
+        } else {
+          body = '∮ dz/(z−a) = <b>0</b>　（围道内解析）';
+        }
+        out.innerHTML = '<span>a = '+num(ax,2)+(ay>=0?' + ':' − ')+num(Math.abs(ay),2)+' i'+
+          '　|a| = '+num(r,3)+
+          '　判定：<b>'+(onEdge?'压在围道上':(inside?'圆内':'圆外'))+'</b><br>'+body+'</span>';
+      }
+    }
+    L.bind('s-ax', draw);
+    L.bind('s-ay', draw);
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

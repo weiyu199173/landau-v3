@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-11 势与规范变换：A、φ 的多余自由度 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 2 章 · L5-11</span></div>
+  <h1>势与规范变换：A、φ 的多余自由度</h1>
+  <p class="standfirst">把一根导线弯成半径 5 cm 的圆环，放进 1 G 的均匀磁场，穿过它的磁通是 78.5 G·cm²。算这个数有两条路：对 \(\mathbf B\) 做面积分，或者让 \(\mathbf A\) 沿圆环走一圈。后一条路要先挑一个 \(\mathbf A\)。挑 \(\mathbf A=(0,B_0x,0)\)，箭头全朝一个方向；挑 \(\mathbf A=\frac12\mathbf B\times\mathbf r\)，箭头绕着轴打转。两套箭头画在纸上毫无相似之处，给出的 \(\mathbf B\) 却分毫不差。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-06 安培定律、L5-07 法拉第定律、L5-09 电磁波</span>
+    <span>这一节解决：矢量势 · 标量势 · 规范变换 · 规范不变量 · 自由度计数</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>记账方式先说清。</b>本节用高斯制，并保留显式 \(1/c\)：\(\mathbf B=\nabla\times\mathbf A\)，\(\mathbf E=-\nabla\phi-\frac1c\partial_t\mathbf A\)。单位：\(\mathbf A\) 为 G·cm，\(\phi\) 与电场为 statV（\(1\ \mathrm{statV}=1\ \mathrm{G\cdot cm}=299.8\ \mathrm V\)），规范函数 \(\chi\) 为 G·cm²。第五卷 Heaviside 记账里的势差一个 \(\sqrt{4\pi}\)，不能直接搬。</p>
+</div>
+
+<p class="lede">多出来的这一层箭头，是数学上的重复，还是物理里的内容？这个问题不能靠“看起来自不自然”回答。要拿三样东西去检验：它能不能被局域测量；它会不会改变可观测的场；它在哪些积分里留下无法抹掉的痕迹。三样都过一遍，就会发现 \(\mathbf A\) 既不是“唯一真实的场”，也不是“可以随手丢掉的辅助量”。它是一个带冗余的描述层次，冗余的规模恰好是一个任意函数。</p>
+
+<h2 id="s-L5-11-01">磁场有势，靠的是无散</h2>
+
+<p>永磁体的磁力线是闭合的，这一点 L5-05 已经反复量过：穿过任意闭合面的磁通总为零，微分形式就是 \(\nabla\cdot\mathbf B=0\)。这条式子表面上只是“不许有磁单极”，实际上还送了一份大礼。</p>
+
+<p>一个散度为零的矢量场，在单连通区域里一定能写成另一个矢量场的旋度。这是矢量分析里的引理，不需要任何电磁学假设。既然 \(\nabla\cdot\mathbf B=0\)，就存在一个矢量场 \(\mathbf A\)，使</p>
+
+<div class="eq" id="eq-6-2-11-01">
+  \[ \mathbf B=\nabla\times\mathbf A. \]
+  <span class="no">(6.2.12)</span>
+</div>
+
+<p>这个 \(\mathbf A\) 叫矢量势。单位可以从式子里直接读出来：\(\mathbf B\) 是 G，\(\nabla\) 是 \(\mathrm{cm^{-1}}\)，所以 \(\mathbf A\) 是 G·cm。这个组合正好是静电势的单位 statV，后面做量纲核对时会反复用到。</p>
+
+<p>立刻得到一件计算工具。把 \(\mathbf B=\nabla\times\mathbf A\) 代进磁通的定义，再用斯托克斯定理把面积分换成边界上的线积分：</p>
+
+<div class="eq" id="eq-6-2-11-02">
+  \[ \Phi_B=\int_S\mathbf B\cdot\mathrm d\mathbf A=\int_S(\nabla\times\mathbf A)\cdot\mathrm d\mathbf A=\oint_L\mathbf A\cdot\mathrm d\mathbf l. \]
+</div>
+
+<p>穿过回路的磁通等于 \(\mathbf A\) 沿回路的环量。L5-07 里算磁通要对面积分，现在可以换成沿边界走一圈；有的几何形状下后者省事得多。代价是先得知道 \(\mathbf A\)。</p>
+
+<p>拿均匀场试一下。设 \(\mathbf B=B_0\hat{\mathbf z}\)，取 \(\mathbf A=\frac12\mathbf B\times\mathbf r=\frac{B_0}{2}(-y,x,0)\)。求旋度：\(\partial_xA_y-\partial_yA_x=\frac{B_0}{2}+\frac{B_0}{2}=B_0\)，对上了。这个 \(\mathbf A\) 绕着 \(z\) 轴打转，像水面的漩涡。换一种取法 \(\mathbf A=(0,B_0x,0)\)，箭头全部朝 \(y\)，旋度仍然是 \(B_0\)。两组箭头，同一个 \(\mathbf B\)。这不是巧合，而是下一节要算清的那笔账。</p>
+
+<p>“单连通”这个条件不能丢。环形螺线管把磁通关在环内，环外的 \(\mathbf A\) 若想在整个空间里处处单值，绕环一圈就会多出一个常数；磁通藏在那个“洞”里，\(\mathbf A\) 只能多值。这个洞后来在 A–B 效应里成了主角，不是数学洁癖。</p>
+
+<h2 id="s-L5-11-02">电场的势，一个梯度不够</h2>
+
+<p>静电情形有 \(\mathbf E=-\nabla\phi\)。\(\phi\) 是标量势，等势面像地形等高线，电势差就是单位电荷走过的“高度差”。可一旦磁场变化，法拉第定律说 \(\nabla\times\mathbf E=-\frac1c\partial_t\mathbf B\)，电场有旋，单靠一个梯度写不出来。</p>
+
+<p>把 \(\mathbf B=\nabla\times\mathbf A\) 代进法拉第定律：</p>
+
+<div class="eq" id="eq-6-2-11-03">
+  \[ \nabla\times\mathbf E=-\frac1c\frac{\partial}{\partial t}(\nabla\times\mathbf A)=-\frac1c\nabla\times\frac{\partial\mathbf A}{\partial t}. \]
+</div>
+
+<p>时间导数与空间导数可以交换次序，所以右边把 \(\partial_t\) 提到了旋度外面。移项：</p>
+
+<div class="eq" id="eq-6-2-11-04">
+  \[ \nabla\times\Big(\mathbf E+\frac1c\frac{\partial\mathbf A}{\partial t}\Big)=0. \]
+</div>
+
+<p>括号里的场无旋。无旋场在单连通区域是某个标量的梯度，于是存在 \(\phi\)，使括号等于 \(-\nabla\phi\)。整理成两条并列的定义：</p>
+
+<div class="eq" id="eq-6-2-11-05">
+  \[ \mathbf E=-\nabla\phi-\frac1c\frac{\partial\mathbf A}{\partial t},\qquad \mathbf B=\nabla\times\mathbf A. \]
+  <span class="no">(6.2.13)</span>
+</div>
+
+<p>两项各有分工。\(-\nabla\phi\) 是无旋部分，来自电荷，沿力线指向低电势；\(-\frac1c\partial_t\mathbf A\) 是有旋部分，来自磁通变化，绕着变化的 \(\mathbf B\) 打转。L5-07 说“感应时电势失效”，失效的不是电势这个概念，而是“电场只等于 \(-\nabla\phi\)”这句话。补上矢势的时间导数，账就平了。</p>
+
+<p>量纲核对：\(\partial_t\mathbf A/c\) 是 \(\mathrm{(G\cdot cm/s)/(cm/s)=G\cdot cm=statV}\)，与 \(\nabla\phi\) 同单位。这里的 \(1/c\) 不是装饰，它把“每秒变化多少 \(\mathbf A\)”折算成“每厘米变化多少 \(\phi\)”。换成 Heaviside 记账，这个 \(1/c\) 的位置会变，公式不能混抄。</p>
+
+<h2 id="s-L5-11-03">规矩可以重定：同时拧两个旋钮</h2>
+
+<p>\(\mathbf B\) 只认 \(\mathbf A\) 的旋度。给 \(\mathbf A\) 加一个梯度 \(\nabla\chi\)，旋度不变，因为梯度的旋度恒为零：</p>
+
+<div class="eq" id="eq-6-2-11-06">
+  \[ \mathbf A'=\mathbf A+\nabla\chi\quad\Longrightarrow\quad \mathbf B'=\nabla\times\mathbf A'=\nabla\times\mathbf A=\mathbf B. \]
+</div>
+
+<p>\(\chi\) 是任意函数，单位 G·cm²——\(\nabla\chi\) 要与 \(\mathbf A\) 同为 G·cm，所以 \(\chi\) 得再乘一个长度。这一步叫规范变换。麻烦在于只改 \(\mathbf A\) 会闯祸：\(\mathbf E\) 的表达式里会多出一项 \(-\frac1c\nabla\partial_t\chi\)。</p>
+
+<p>补偿的办法是把 \(\phi\) 也一起改：</p>
+
+<div class="eq" id="eq-6-2-11-07">
+  \[ \mathbf A\to\mathbf A+\nabla\chi,\qquad \phi\to\phi-\frac1c\frac{\partial\chi}{\partial t}. \]
+  <span class="no">(6.2.14)</span>
+</div>
+
+<p>验算一遍，不跳步：</p>
+
+<div class="eq" id="eq-6-2-11-08">
+  \[ \mathbf E'=-\nabla\Big(\phi-\frac1c\partial_t\chi\Big)-\frac1c\partial_t\big(\mathbf A+\nabla\chi\big)=-\nabla\phi-\frac1c\partial_t\mathbf A+\frac1c\nabla\partial_t\chi-\frac1c\nabla\partial_t\chi=\mathbf E. \]
+</div>
+
+<p>两个补偿项一正一负，正好抵消。\(\chi\) 与时间无关时，\(\phi\) 不动，只有 \(\mathbf A\) 在改；\(\chi\) 随时间变时，两个势一起改。不管哪一种，\(\mathbf E\) 与 \(\mathbf B\) 一动不动。</p>
+
+<p>这就是为什么不能单独规定“\(\mathbf A\) 就是某某”。\(\mathbf A\) 与 \(\phi\) 是一对，规范变换是一对旋钮，必须同步拧。只拧一个，物理场就变了，这是本节最常见的错。</p>
+
+<figure class="lab" id="fig-gaugeB">
+  <div class="lab-head"><span class="fig-no">图 2-14</span><h3>给 \(\mathbf A\) 添一层梯度，箭头变了，旋度没变</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="在均匀磁场的矢势上叠加梯度，箭头方向改变而旋度保持为 1 高斯"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-g">梯度强度 g <output id="o-g">0.3</output> G</label><input id="s-g" type="range" min="-0.6" max="0.6" step="0.05" value="0.3" data-dp="2"></div>
+    <div class="ctrl"><label for="s-a">环路半径 a <output id="o-a">2.0</output> cm</label><input id="s-a" type="range" min="1" max="2.5" step="0.1" value="2" data-dp="1"></div>
+    <div class="readout" id="pot-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>每根青色箭头是 \(\mathbf A\) 在该点的值，背景场取 \(B_0=1\ \mathrm G\)。拖 g：箭头整体被剪斜，形状与长度都变了，因为叠加了 \(\nabla\chi\)（这里取 \(\chi=gxy\)）。赭金虚线圈是积分环路。读数里的 \(B_z\) 由箭头场做数值旋度算出，始终是 1.000 G；环量也始终等于 \(B_0\pi a^2\)。拖 a：环变大，环量与面积同步按 \(a^2\) 长。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-11-04">数一数：多出来的到底是几个</h2>
+
+<p>物理场 \(\mathbf E\)、\(\mathbf B\) 一共 6 个分量。它们不是都能独立乱来：\(\nabla\cdot\mathbf E=4\pi\rho\) 与 \(\nabla\cdot\mathbf B=0\) 是两个约束；两条旋度方程把场的时间导数用空间导数表示，给定此刻的场就决定了下一刻。真正独立的初值只有 2 个，也就是两种偏振。这一点 L5-09 已经算过。</p>
+
+<p>势这边：\(\phi\) 一个，\(\mathbf A\) 三个，共 4 个函数。规范变换 \(\chi\) 用掉 1 个任意函数，剩 3 个；高斯定律把 \(\phi\) 与电荷绑在一起，再消去 1 个，剩 2 个。正好对上。</p>
+
+<p>\(4-1-1=2\)。这个减法就是“势比场多一层冗余”的全部内容。\(\chi\) 不携带独立的能量或动量，改它不改变任何可观测的 \(\mathbf E\)、\(\mathbf B\)。</p>
+
+<p>但“非物理”不等于“没用”。\(\oint\mathbf A\cdot\mathrm d\mathbf l\) 给磁通，是规范不变量；量子力学里 \(\mathbf A\) 沿路径的积分给波函数相位，A–B 效应已经在实验上测到；拉格朗日量必须用势写，光用场写不出来（L5-19 会展开）。势是更基本的描述层次，代价是必须背一个规范冗余。</p>
+
+<figure class="lab" id="fig-gauges">
+  <div class="lab-head"><span class="fig-no">图 2-15</span><h3>三组完全不同的 \(\mathbf A\)，同一个 \(\mathbf B\) 与同一个磁通</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="三种规范下的矢势箭头图，旋度与环量相同"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label>规范选择</label>
+      <div class="seg" role="group" aria-label="规范选择">
+        <button type="button" data-g="sym" aria-pressed="true">对称规范</button>
+        <button type="button" data-g="landau" aria-pressed="false">朗道规范</button>
+        <button type="button" data-g="third" aria-pressed="false">第三种</button>
+      </div>
+    </div>
+    <div class="ctrl"><label for="s-ga">环路半径 a <output id="o-ga">3.0</output> cm</label><input id="s-ga" type="range" min="1.5" max="3.5" step="0.1" value="3" data-dp="1"></div>
+    <div class="readout" id="gauges-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>三种取法分别是 \(\mathbf A=\frac{B_0}{2}(-y,x,0)\)、\(\mathbf A=(0,B_0x,0)\)、\(\mathbf A=(-B_0y,0,0)\)，都取 \(B_0=1\ \mathrm G\)。点按钮切换，箭头整片换掉；赭金点是检验点 \((2,3)\ \mathrm{cm}\)，读数给出该点的 \(\mathbf A\)。三种情形下数值旋度都是 1.000 G，沿虚线圈的环量也都等于 \(B_0\pi a^2\)。拖 a：环量随面积变，三种规范同步变，始终相等。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-11-05">哪些量经得起换规范</h2>
+
+<p>判断一个量是不是“物理量”，最硬的标准是：换一组规范，它变不变。</p>
+
+<p>场不变，上一节已经算过。磁通不变：若 \(\chi\) 单值，\(\oint\nabla\chi\cdot\mathrm d\mathbf l=0\)，环量不动；若区域里有洞、\(\chi\) 多值，环量会差一个常数，而这个常数正好对应洞里藏着的磁通，所以磁通本身仍然确定。这两种情形要分开说，混在一起就会得出“磁通依赖规范”的错结论。</p>
+
+<p>两点的势差只在静态规范变换下不变。\(\partial_t\chi=0\) 时 \(\phi\) 只差一个常数，\(\phi(\mathbf r_2)-\phi(\mathbf r_1)\) 不动；含时的时候，\(\phi\) 会随时间重新分配，“某点电压 5 statV”这种说法就失去了绝对意义。真正不变的是回路电动势 \(\oint\mathbf E\cdot\mathrm d\mathbf l\)。</p>
+
+<p>相位 \(\exp\big(\mathrm iq\oint\mathbf A\cdot\mathrm d\mathbf l/(\hbar c)\big)\) 在单连通区域不变；回路套住磁通时，\(\chi\) 多值，相位会移动。这是干涉仪能测出来的量，不是形式上的漂亮话。</p>
+
+<p>反过来说，规范不变性不是“随便取都行”的许可证，而是对理论的强约束：任何合法的电磁理论，预言都必须在规范变换下不变。写下一个新理论，先做这一项体检，比算三个具体例子更能筛掉坏模型。</p>
+
+<figure class="lab" id="fig-gaugeE">
+  <div class="lab-head"><span class="fig-no">图 2-16</span><h3>含时规范：\(\mathbf A\) 多了纵向分量，\(\mathbf E\) 一点没动</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="平面波势在含时规范变换前后的纵向分量与电场对比"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-chi">规范振幅 <output id="o-chi">1.0</output> G·cm²</label><input id="s-chi" type="range" min="0" max="2" step="0.1" value="1" data-dp="1"></div>
+    <div class="ctrl"><label for="s-z">观测位置 z <output id="o-z">1.57</output> cm</label><input id="s-z" type="range" min="0" max="6.28" step="0.02" value="1.57" data-dp="2"></div>
+    <div class="readout" id="gaugeE-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>取平面波 \(\mathbf A=A_0\cos(kz-\omega t)\hat{\mathbf x}\)、\(\phi=0\)，再叠加 \(\chi=\chi_0\cos(kz-\omega t)\)，其中 \(k=1.0\ \mathrm{cm^{-1}}\)、\(\omega=ck\)。上半图是变换后的 \(A'_z\) 与 \(\phi'\)：两条曲线数值上完全重合（高斯制下 \(\omega/c=k\)），单位分别是 G·cm 与 statV。下半图是电场的两个分量：\(E_x\) 青实线与变换前的朱红虚线重合，\(E_z\) 恒为零。拖规范振幅：纵向势与标量势一起涨，电场纹丝不动。拖 z：读数给出该点的四个数与电场差值。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-11-06">数值算例</h2>
+
+<p><b>算例 11.1 · 均匀磁场的对称矢势。</b>匀强磁场 \(\mathbf B=B_0\hat{\mathbf z}\)，\(B_0=1.0\ \mathrm G\)。取对称规范 \(\mathbf A=\frac12\mathbf B\times\mathbf r\)。求 \((2,3,0)\ \mathrm{cm}\) 处的 \(\mathbf A\)，并用 \(a=5.0\ \mathrm{cm}\) 的圆环核对磁通。</p>
+
+<p>先展开叉积：\(\mathbf B\times\mathbf r=B_0\hat{\mathbf z}\times(x\hat{\mathbf x}+y\hat{\mathbf y})=B_0(-y\hat{\mathbf x}+x\hat{\mathbf y})\)，所以</p>
+
+<div class="eq" id="eq-6-2-11-09">
+  \[ \mathbf A=\frac{B_0}{2}(-y,\ x,\ 0). \]
+</div>
+
+<p>代入 \(x=2.0\ \mathrm{cm}\)、\(y=3.0\ \mathrm{cm}\)：</p>
+
+<div class="eq" id="eq-6-2-11-10">
+  \[ \mathbf A=\frac{1.0}{2}(-3,\ 2,\ 0)=(-1.5,\ 1.0,\ 0)\ \mathrm{G\cdot cm}. \]
+</div>
+
+<p>核对旋度：\(\nabla\times\mathbf A=\big(\partial_xA_y-\partial_yA_x\big)\hat{\mathbf z}=\big(\tfrac{B_0}{2}+\tfrac{B_0}{2}\big)\hat{\mathbf z}=B_0\hat{\mathbf z}\)，通过。核对磁通：圆环上 \(A_\phi=\frac{B_0a}{2}=2.5\ \mathrm{G\cdot cm}\)，沿环积分得 \(\oint\mathbf A\cdot\mathrm d\mathbf l=A_\phi\cdot2\pi a=2.5\times2\pi\times5.0=78.5\ \mathrm{G\cdot cm^2}\)；直接算 \(B_0\pi a^2=1.0\times\pi\times25=78.5\ \mathrm{G\cdot cm^2}\)，也通过。</p>
+
+<p>量纲：\(B_0r\) 为 G·cm；\(A_\phi a\) 为 G·cm²，与磁通同单位。特例检查：\(r=0\) 时 \(\mathbf A=0\)；\(B_0\) 加倍，\(\mathbf A\) 与磁通都加倍；沿 \(z\) 轴 \(A_\phi\propto a\)，磁通 \(\propto a^2\)。适用条件：均匀场、单连通区域、直角坐标。要点：对称规范让 \(\mathbf A\) 绕轴成环，它不是唯一选择，下一个算例给出另一个。</p>
+
+<p><b>算例 11.2 · 两组势描述同一个磁场。</b>同一均匀场 \(B_0=1.0\ \mathrm G\)，另一组势取 \(\mathbf A_1=(0,\ B_0x,\ 0)\)。求使 \(\mathbf A_1+\nabla\chi=\mathbf A_{\text{sym}}\) 的 \(\chi\)，并在 \((2,3,0)\ \mathrm{cm}\) 处数值核对。</p>
+
+<p>设 \(\chi=\chi(x,y)\)。要求 \(\partial_x\chi=-\frac{B_0}{2}y\)、\(\partial_y\chi=\frac{B_0}{2}x-B_0x=-\frac{B_0}{2}x\)，积分得</p>
+
+<div class="eq" id="eq-6-2-11-11">
+  \[ \chi=-\frac{B_0}{2}xy\quad(\text{单位}\ \mathrm{G\cdot cm^2}). \]
+</div>
+
+<p>验证：\(\nabla\chi=\big(-\frac{B_0}{2}y,\ -\frac{B_0}{2}x,\ 0\big)\)，于是 \(\mathbf A_1+\nabla\chi=\big(-\frac{B_0}{2}y,\ B_0x-\frac{B_0}{2}x,\ 0\big)=\big(-\frac{B_0}{2}y,\ \frac{B_0}{2}x,\ 0\big)=\mathbf A_{\text{sym}}\)，正确。</p>
+
+<p>数值：\(\mathbf A_1=(0,\ 2.0,\ 0)\ \mathrm{G\cdot cm}\)，\(\chi=-\frac12(2)(3)=-3.0\ \mathrm{G\cdot cm^2}\)，\(\nabla\chi=(-1.5,\ -1.0,\ 0)\ \mathrm{G\cdot cm}\)，相加得 \((-1.5,\ 1.0,\ 0)\)，与算例 11.1 一致。</p>
+
+<p>场不变：\(\nabla\times\nabla\chi\equiv0\)，两组势给同一个 \(\mathbf B\)；静态下 \(\phi=0\) 不变，\(\mathbf E=0\) 也不变。量纲：\(B_0xy\) 为 G·cm²；\(\nabla\chi\) 为 G·cm，与 \(\mathbf A\) 同。特例检查：\(y=0\) 处 \(\partial_x\chi=0\)，两组 \(A_x\) 相同；\(B_0\to0\) 时 \(\chi\to0\)。适用条件：均匀场、静态、\(\chi\) 单值。要点：同一物理场允许无穷多组势，相差的正是规范变换，不要把其中任何一组当成“唯一正确”。</p>
+
+<div class="wrong">
+  <span class="tag">只改 \(\mathbf A\)，不改 \(\phi\)</span>
+  <p>把 \(\mathbf A\to\mathbf A+\nabla\chi\) 做完，就声称 \(\mathbf E\) 当然不变。错了。只改 \(\mathbf A\) 会让 \(\mathbf E\) 多出 \(-\frac1c\nabla\partial_t\chi\)，这一项在没有别的抵消时是实的。必须同时做 \(\phi\to\phi-\frac1c\partial_t\chi\)，两者才配平。静态问题里 \(\partial_t\chi=0\) 掩盖了这个坑，一到含时情形就露馅。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为 \(\mathbf A\) 纯粹是数学工具</span>
+  <p>“既然不唯一，就该从理论里删掉。”磁通 \(\Phi_B=\oint\mathbf A\cdot\mathrm d\mathbf l\) 是规范不变的，也是可测量的；A–B 效应里，电子路径包围磁通，干涉条纹随磁通移动，而电子经过的区域 \(\mathbf B=0\)。删掉 \(\mathbf A\)，拉格朗日量写不成局域形式，量子耦合 \(q\mathbf A\cdot\mathbf v/c\) 无处安放，推迟势与多极展开也失去自然变量。规范冗余是麻烦，但 \(\mathbf A\) 是更基本的描述层次。</p>
+</div>
+
+<h2 id="s-L5-11-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>由 \(\mathbf B=\nabla\times\mathbf A\) 与法拉第定律推出 \(\mathbf E=-\nabla\phi-\frac1c\partial_t\mathbf A\)，并说明每一步用了什么恒等式。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>代入：</b>\(\nabla\times\mathbf E=-\frac1c\partial_t(\nabla\times\mathbf A)=-\frac1c\nabla\times\partial_t\mathbf A\)，这里用了时间与空间偏导可交换。</p>
+    <p><b>移项：</b>\(\nabla\times(\mathbf E+\frac1c\partial_t\mathbf A)=0\)。旋度为零的场是某标量的梯度，故存在 \(\phi\) 使 \(\mathbf E+\frac1c\partial_t\mathbf A=-\nabla\phi\)。</p>
+    <p><b>用到的恒等式：</b>（i）\(\nabla\times(\nabla\phi)=0\)；（ii）混合偏导可交换。两条都是矢量分析的恒等式，与电荷分布无关。</p>
+    <p><b>要点：</b>这一步只说明 \(\phi\) 存在，没规定它唯一；加常数仍是同一个 \(\mathbf E\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>取 \(\chi=\chi_0\cos(kz-\omega t)\)，\(\chi_0=1.0\ \mathrm{G\cdot cm^2}\)，作用在 \(\mathbf A=A_0\cos(kz-\omega t)\hat{\mathbf x}\)、\(\phi=0\) 上（\(\omega=ck\)）。求 \(\mathbf A'\) 与 \(\phi'\)，并验证 \(\mathbf E'\) 不变。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>梯度：</b>\(\nabla\chi=\partial_z\chi\,\hat{\mathbf z}=-k\chi_0\sin(kz-\omega t)\hat{\mathbf z}\)，故 \(\mathbf A'=A_0\cos(\cdot)\hat{\mathbf x}-k\chi_0\sin(\cdot)\hat{\mathbf z}\)。</p>
+    <p><b>标量势：</b>\(\partial_t\chi=+\omega\chi_0\sin(\cdot)\)，前面带负号，故 \(\phi'=-\frac{\omega\chi_0}{c}\sin(\cdot)\)。</p>
+    <p><b>验证：</b>\(\mathbf E'=-\nabla\phi'-\frac1c\partial_t\mathbf A'\)。\(z\) 分量：\(-\partial_z\phi'=+\frac{\omega k\chi_0}{c}\cos(\cdot)\)；\(-\frac1c\partial_tA'_z=-\frac{\omega k\chi_0}{c}\cos(\cdot)\)。两项相加为零。\(x\) 分量只剩 \(+\frac{\omega A_0}{c}\sin(\cdot)\hat{\mathbf x}\)，正是原来的 \(-\frac1c\partial_t\mathbf A\)。</p>
+    <p><b>要点：</b>规范变换可以给 \(\mathbf A\) 添上纵向分量、给 \(\phi\) 添上非零值，但 \(\mathbf E\)、\(\mathbf B\) 完全不变。含时情形下，\(\phi'\) 与 \(A'_z\) 的符号必须配套，写反一个就抵消不了。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>有人说“既然 \(\mathbf A\) 不唯一，它就没有物理意义，应该从理论里删掉”。用磁通 \(\Phi_B=\oint\mathbf A\cdot\mathrm d\mathbf l\) 与 A–B 效应反驳，并指出删掉 \(\mathbf A\) 会带来什么困难。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>磁通：</b>\(\Phi_B=\oint\mathbf A\cdot\mathrm d\mathbf l\) 在 \(\chi\) 单值时规范不变，而且可测。它把 \(\mathbf A\) 的环量与一个直接可观测的磁通绑在一起，说明 \(\mathbf A\) 的积分有物理内容。</p>
+    <p><b>A–B 效应：</b>电子双缝路径包围磁通，干涉条纹随磁通移动，相位差正比于 \(\oint\mathbf A\cdot\mathrm d\mathbf l\)，即使电子经过的区域 \(\mathbf B=0\)。这里 \(\mathbf A\) 是可观测量的载体，不是记账符号。</p>
+    <p><b>删掉的代价：</b>拉格朗日量无法写成局域的场形式；量子耦合 \(q\mathbf A\cdot\mathbf v/c\) 无处安放；推迟势与辐射的多极展开失去自然变量。规范冗余确实麻烦，但它是“用 4 个势描述 2 个偏振”必须付的费用，不是可以零成本取消的。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-10.html"><span class="dir">上一课 · L5-10</span><span class="to">← 电磁波的能量与动量：坡印廷矢量</span></a><a class="next" href="L5-12.html"><span class="dir">下一课 · L5-12</span><span class="to">库仑规范与洛伦兹规范 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 2-14 加梯度，旋度不变 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-gaugeB svg');
+    var gBase = el('g', {}, svg);
+    var CX = 360, CY = 180, SX = 60, SY = 60;
+    el('line', {x1:70, y1:CY, x2:650, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:CX, y1:45, x2:CX, y2:325, class:'axis'}, gBase);
+    el('text', {x:640, y:CY-8, 'font-size':'10.5', fill:'#7c7566', text:'x'}, gBase);
+    el('text', {x:CX+8, y:54, 'font-size':'10.5', fill:'#7c7566', text:'y'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function Ax(x, y, g){ return -0.5*y + g*y; }
+    function Ay(x, y, g){ return 0.5*x + g*x; }
+
+    function draw(){
+      var g = parseFloat(document.getElementById('s-g').value);
+      var a = parseFloat(document.getElementById('s-a').value);
+      L.clear(gDyn);
+      var xs = [-3,-2,-1,0,1,2,3], ys = [-2,-1,0,1,2], i, j, x, y, px, py;
+      for (i = 0; i < xs.length; i++){
+        for (j = 0; j < ys.length; j++){
+          x = xs[i]; y = ys[j];
+          px = CX + x*SX; py = CY - y*SY;
+          var ax = Ax(x, y, g), ay = Ay(x, y, g);
+          var ex = px + ax*16, ey = py - ay*16;
+          el('line', {x1:px, y1:py, x2:ex, y2:ey, stroke:'#1f5c5f', 'stroke-width':'1.1',
+            'stroke-linecap':'round', opacity:'0.72'}, gDyn);
+          el('circle', {cx:ex, cy:ey, r:1.7, fill:'#1f5c5f', opacity:'0.72'}, gDyn);
+        }
+      }
+      var R = a*SX;
+      el('circle', {cx:CX, cy:CY, r:R, fill:'none', stroke:'#a9853f',
+        'stroke-width':'1.4', 'stroke-dasharray':'5 4'}, gDyn);
+      el('text', {x:CX+R+5, y:CY-R-2, 'font-size':'10', fill:'#a9853f', text:'a'}, gDyn);
+      el('circle', {cx:CX, cy:CY, r:2.5, fill:'#a8442c'}, gDyn);
+
+      var h = 1e-4, x0 = 0.4, y0 = -0.3;
+      var Bz = (Ay(x0+h, y0, g) - Ay(x0-h, y0, g))/(2*h) - (Ax(x0, y0+h, g) - Ax(x0, y0-h, g))/(2*h);
+
+      var N = 240, circ = 0, t0, t1, tm;
+      for (i = 0; i < N; i++){
+        t0 = 2*Math.PI*i/N; t1 = 2*Math.PI*(i+1)/N; tm = (t0+t1)/2;
+        var cxm = a*Math.cos(tm), cym = a*Math.sin(tm);
+        circ += (Ax(cxm, cym, g)*(-a*Math.sin(tm)) + Ay(cxm, cym, g)*(a*Math.cos(tm)))*(t1-t0);
+      }
+      document.getElementById('pot-read').innerHTML =
+        'g = '+num(g,2)+' G　B<sub>z</sub> = '+num(Bz,3)+' G（数值旋度，各点同值）　'+
+        '∮A·dl = '+num(circ,2)+' G·cm²　B₀πa² = '+num(Math.PI*a*a,2)+' G·cm²';
+    }
+    L.bind('s-g', draw);
+    L.bind('s-a', draw);
+    draw();
+  })();
+
+  /* ---------- 图 2-15 三种规范同一磁场 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-gauges svg');
+    var gBase = el('g', {}, svg);
+    var CX = 360, CY = 180, SC = 45;
+    el('line', {x1:70, y1:CY, x2:650, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:CX, y1:40, x2:CX, y2:330, class:'axis'}, gBase);
+    el('text', {x:640, y:CY-8, 'font-size':'10.5', fill:'#7c7566', text:'x'}, gBase);
+    var gDyn = el('g', {}, svg);
+    var mode = 'sym';
+
+    function A(x, y){
+      if (mode === 'landau') return [0, x];
+      if (mode === 'third') return [-y, 0];
+      return [-0.5*y, 0.5*x];
+    }
+
+    function draw(){
+      var a = parseFloat(document.getElementById('s-ga').value);
+      L.clear(gDyn);
+      var xs = [-4,-3,-2,-1,0,1,2,3,4], ys = [-3,-2,-1,0,1,2,3], i, j, x, y, px, py;
+      for (i = 0; i < xs.length; i++){
+        for (j = 0; j < ys.length; j++){
+          x = xs[i]; y = ys[j];
+          px = CX + x*SC; py = CY - y*SC;
+          var v = A(x, y);
+          var ex = px + v[0]*14, ey = py - v[1]*14;
+          el('line', {x1:px, y1:py, x2:ex, y2:ey, stroke:'#1f5c5f', 'stroke-width':'1.05',
+            'stroke-linecap':'round', opacity:'0.68'}, gDyn);
+          el('circle', {cx:ex, cy:ey, r:1.6, fill:'#1f5c5f', opacity:'0.68'}, gDyn);
+        }
+      }
+      var tx = CX + 2*SC, ty = CY - 3*SC;
+      el('circle', {cx:tx, cy:ty, r:5, fill:'none', stroke:'#a9853f', 'stroke-width':'1.8'}, gDyn);
+      el('text', {x:tx+8, y:ty-6, 'font-size':'10', fill:'#a9853f', text:'(2, 3)'}, gDyn);
+
+      var R = a*SC;
+      el('circle', {cx:CX, cy:CY, r:R, fill:'none', stroke:'#7c7566',
+        'stroke-width':'1', 'stroke-dasharray':'4 5'}, gDyn);
+
+      var N = 240, circ = 0, t0, t1, tm, i2;
+      for (i2 = 0; i2 < N; i2++){
+        t0 = 2*Math.PI*i2/N; t1 = 2*Math.PI*(i2+1)/N; tm = (t0+t1)/2;
+        var vv = A(a*Math.cos(tm), a*Math.sin(tm));
+        circ += (vv[0]*(-a*Math.sin(tm)) + vv[1]*(a*Math.cos(tm)))*(t1-t0);
+      }
+      var h = 1e-4;
+      var Bz = (A(0.5+h, 0.2)[1] - A(0.5-h, 0.2)[1])/(2*h)
+             - (A(0.5, 0.2+h)[0] - A(0.5, 0.2-h)[0])/(2*h);
+      var at = A(2, 3);
+      var names = {sym:'对称规范', landau:'朗道规范', third:'第三种规范'};
+      document.getElementById('gauges-read').innerHTML =
+        names[mode]+'　A(2,3) = ('+num(at[0],1)+', '+num(at[1],1)+', 0) G·cm　'+
+        'B<sub>z</sub> = '+num(Bz,3)+' G　∮A·dl = '+num(circ,2)+' G·cm²　'+
+        'B₀πa² = '+num(Math.PI*a*a,2)+' G·cm²';
+    }
+
+    var btns = document.querySelectorAll('#fig-gauges .seg button');
+    Array.prototype.forEach.call(btns, function(b){
+      b.addEventListener('click', function(){
+        mode = b.getAttribute('data-g');
+        Array.prototype.forEach.call(btns, function(o){
+          o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+        });
+        draw();
+      });
+    });
+    L.bind('s-ga', draw);
+    draw();
+  })();
+
+  /* ---------- 图 2-16 含时规范下 E 不变 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-gaugeE svg');
+    var gBase = el('g', {}, svg);
+    var X0 = 90, X1 = 660, ZMAX = 6.283, K = 1.0;
+    var YT = 115, YB = 295, ST = 38, SB = 50;
+
+    el('line', {x1:X0, y1:YT, x2:X1, y2:YT, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:45, x2:X0, y2:185, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:YB, x2:X1, y2:YB, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:230, x2:X0, y2:352, class:'axis'}, gBase);
+    el('text', {x:18, y:52, 'font-size':'10.5', fill:'#7c7566', text:'势'}, gBase);
+    el('text', {x:14, y:238, 'font-size':'10.5', fill:'#7c7566', text:'E'}, gBase);
+    el('text', {x:X1-6, y:YT-8, 'font-size':'10.5', fill:'#7c7566', text:'z'}, gBase);
+    el('text', {x:96, y:YT-ST-6, 'font-size':'10', fill:'#a9853f', text:'A′z 与 φ′'}, gBase);
+    el('text', {x:96, y:YB-SB-6, 'font-size':'10', fill:'#1f5c5f', text:'E x'}, gBase);
+    el('text', {x:96, y:YB+16, 'font-size':'10', fill:'#a8442c', text:'E z = 0'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var chi = parseFloat(document.getElementById('s-chi').value);
+      var z = parseFloat(document.getElementById('s-z').value);
+      L.clear(gDyn);
+
+      var zAt = function(px){ return (px-X0)/(X1-X0)*ZMAX; };
+      var d1 = L.plot(function(px){
+        var zz = zAt(px);
+        return YT - (K*chi*Math.sin(K*zz))*ST;
+      }, X0, X1, 45, 185, 320);
+      el('path', {d:d1, fill:'none', stroke:'#a9853f', 'stroke-width':'2'}, gDyn);
+      el('path', {d:d1, fill:'none', stroke:'#a8442c', 'stroke-width':'1.1',
+        'stroke-dasharray':'4 5'}, gDyn);
+
+      var d2 = L.plot(function(px){
+        var zz = zAt(px);
+        return YB - (K*Math.sin(K*zz))*SB;
+      }, X0, X1, 230, 352, 320);
+      el('path', {d:d2, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.1'}, gDyn);
+      el('path', {d:d2, fill:'none', stroke:'#a8442c', 'stroke-width':'1.1',
+        'stroke-dasharray':'4 5'}, gDyn);
+      el('line', {x1:X0, y1:YB, x2:X1, y2:YB, stroke:'#a8442c', 'stroke-width':'1',
+        'stroke-dasharray':'2 4'}, gDyn);
+
+      var px = X0 + (z/ZMAX)*(X1-X0);
+      el('line', {x1:px, y1:45, x2:px, y2:352, stroke:'#7c7566', 'stroke-width':'0.8',
+        'stroke-dasharray':'3 4'}, gDyn);
+      var vz = -K*chi*Math.sin(K*z);
+      var ex = -K*Math.sin(K*z);
+      el('circle', {cx:px, cy:YT + vz*ST, r:3.5, fill:'#a9853f'}, gDyn);
+      el('circle', {cx:px, cy:YB + ex*SB, r:3.5, fill:'#1f5c5f'}, gDyn);
+
+      document.getElementById('gaugeE-read').innerHTML =
+        'z = '+num(z,2)+' cm　A′z = '+num(vz,3)+' G·cm　φ′ = '+num(vz,3)+' statV　'+
+        'E x = '+num(ex,3)+' statV/cm　E z = 0.000 statV/cm　两组势的 E 差 = 0.000';
+    }
+    L.bind('s-chi', draw);
+    L.bind('s-z', draw);
+    draw();
+  })();
+})();
+</script>
+</body>
+</html>

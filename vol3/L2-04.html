@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2-04 欧拉–拉格朗日方程的两种推导 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 3 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L2-01.html">01</a><a href="L2-02.html">02</a><a href="L2-03.html">03</a>
+    <a href="L2-04.html">04</a><a href="L2-05.html">05</a><a href="L2-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 1 章 · L2-04</span></div>
+  <h1>欧拉–拉格朗日方程的两种推导</h1>
+  <p class="standfirst">两个质量挂在定滑轮两边，一个 \(3.0\ \mathrm{kg}\)，一个 \(1.0\ \mathrm{kg}\)。绳里的张力是多大？它不出现在任何一条约束方程里，也不出现在拉格朗日量里，却能被反推出来。这一节先把上一节“先接受”的那一步逐行补上，再看这套方程从另一条路怎么再推一遍。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L2-03 拉格朗日量、L2-02 速度变换、L1-18 链式法则</span>
+    <span>这一节解决：达朗贝尔原理 · 两条恒等式 · 惯性项改写 · 非保守力</span>
+  </div>
+</header>
+
+<p class="lede">上一课借用了两件东西：惯性项能写成 \(\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}\)，以及 \(L=T-V\) 能生成方程。第二件已经用谐振子和加速系钉死；第一件当时说“只用链式法则”，没写。现在补上，而且补得比“够用”多一点：两条恒等式在约束含时时仍然成立，这一点决定了这套方法能不能处理移动的约束。</p>
+
+<h2 id="s-L2-04-01">把牛顿方程搬到约束面的切空间</h2>
+
+<p>牛顿方程是 \(m_i\ddot{\mathbf r}_i=\mathbf F_i+\mathbf N_i\)，\(\mathbf F_i\) 是主动力，\(\mathbf N_i\) 是约束力。移项，点乘虚位移，对全部质点求和：</p>
+
+<div class="eq" id="eq-3-1-4-01">
+  <div class="no">(3.1.15)</div>
+  \[ \sum_i(\mathbf F_i-m_i\ddot{\mathbf r}_i)\cdot\delta\mathbf r_i=0. \]
+</div>
+
+<p>这个式子不是新假设，是牛顿方程与理想约束的直接组合：\(\sum_i\mathbf N_i\cdot\delta\mathbf r_i=0\)（L2-01），约束力那一项被划掉，剩下主动力与惯性项的虚功互相抵消。它常被叫<b>达朗贝尔原理</b>：把 \(-m_i\ddot{\mathbf r}_i\) 当成一种“惯性力”塞进力的账本，让动力学问题写成静力学的虚功平衡。</p>
+
+<p>“惯性力”这三个字要小心。它不是真实的相互作用，没有施力物体；它只是把加速度项搬到力那一边的记账工具。只有在非惯性系里，类似的东西才以可观测的惯性力出现（L2-03 的 \(maX\)）。</p>
+
+<p><b>几何读数。</b>在冻结时间的约束面上随便挪一点，真实运动与这个“挪动方向”的偏差，用主动力与惯性力的虚功来称。平衡条件说这个虚功为零——翻成几何语言：运动方程在约束面的切空间上的投影为零。约束力整体垂直于切空间，所以它在投影里连影子都没有。</p>
+
+<figure class="lab" id="fig-dal">
+  <div class="lab-head"><span class="fig-no">图 1-10</span><h3>张力可以很大，切向的账上却是零</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="单摆的主动力、约束力、惯性项与虚位移投影"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-dth">摆角 \(\theta\) <output id="o-dth">35</output> °</label><input id="s-dth" type="range" min="-80" max="80" step="1" value="35" data-dp="0"></div>
+    <div class="ctrl"><label for="s-dom">角速度 \(\omega\) <output id="o-dom">2</output> rad/s</label><input id="s-dom" type="range" min="0" max="4" step="0.1" value="2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-dn">假定的张力 \(N\) <output id="o-dn">12</output> N</label><input id="s-dn" type="range" min="0" max="40" step="0.5" value="12" data-dp="1"></div>
+    <div class="readout" id="dal-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青箭头是绳张力 \(N\)，朱红是重力的切向分量，金色 \(\delta\mathbf r\) 沿圆周切向。拖 \(N\)：径向的账（\(mg\cos\theta+ml\omega^2\) 与 \(N\) 是否相等）立刻失衡，读数第二行标红；但切向残差与 \((F-ma)\cdot\delta r\) 永远是 \(0.000\)。约束力垂直于 \(\delta\mathbf r\)，所以它再大也进不了切向方程。拖 \(\theta\) 到 \(0\)，切向分量消失，只剩张力托着向心需求。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-04-02">两条恒等式，含时约束也不破</h2>
+
+<p>由 \(\mathbf r_i=\mathbf r_i(q,t)\)，速度是</p>
+
+<div class="eq" id="eq-3-1-4-02">
+  \[ \dot{\mathbf r}_i=\sum_a\frac{\partial\mathbf r_i}{\partial q^a}\dot q^a+\frac{\partial\mathbf r_i}{\partial t}. \]
+</div>
+
+<p><b>恒等式 1：</b>对 \(\dot q^a\) 求偏导。右边第二项不含 \(\dot q\)，第一项里只有 \(\dot q^a\) 那一个因子留下：</p>
+
+<div class="eq" id="eq-3-1-4-03">
+  <div class="no">(3.1.16)</div>
+  \[ \frac{\partial\dot{\mathbf r}_i}{\partial\dot q^a}=\frac{\partial\mathbf r_i}{\partial q^a}. \]
+</div>
+
+<p><b>恒等式 2：</b>把 \(\partial\mathbf r_i/\partial q^a\) 对时间求全导。它是 \(q\) 与 \(t\) 的函数，所以</p>
+
+<div class="eq" id="eq-3-1-4-04">
+  \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial\mathbf r_i}{\partial q^a}=\sum_b\frac{\partial^2\mathbf r_i}{\partial q^a\partial q^b}\dot q^b+\frac{\partial^2\mathbf r_i}{\partial q^a\partial t}. \]
+</div>
+
+<p>另一方面，\(\partial\dot{\mathbf r}_i/\partial q^a\) 把速度表达式对 \(q^a\) 求偏导，得到的正是同样的两个混合偏导。混合偏导可交换，两式相等：</p>
+
+<div class="eq" id="eq-3-1-4-05">
+  <div class="no">(3.1.17)</div>
+  \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial\mathbf r_i}{\partial q^a}=\frac{\partial\dot{\mathbf r}_i}{\partial q^a}. \]
+</div>
+
+<p>含时约束会不会破坏它们？不会。两条恒等式只用到 \(\mathbf r_i(q,t)\) 的偏导可交换，而 \(\partial\mathbf r_i/\partial t\) 在两边以同样的方式出现——它不含 \(\dot q\)，所以恒等式 1 不受影响；它对 \(q^a\) 的偏导在恒等式 2 的两边也各出现一次。真正会让它们失效的是 \(\mathbf r_i\) 不连续可微，或者坐标本身有奇点。</p>
+
+<figure class="lab" id="fig-ident">
+  <div class="lab-head"><span class="fig-no">图 1-11</span><h3>一根转动的杆，把两条恒等式摊开</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="转动直杆上珠子的位置、速度分解与两条恒等式的数值核对"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-is">珠子距离 \(s\) <output id="o-is">1</output> m</label><input id="s-is" type="range" min="0.3" max="1.5" step="0.05" value="1" data-dp="2"></div>
+    <div class="ctrl"><label for="s-id">径向速度 \(\dot s\) <output id="o-id">0.5</output> m/s</label><input id="s-id" type="range" min="-2" max="2" step="0.1" value="0.5" data-dp="1"></div>
+    <div class="ctrl"><label for="s-iom">杆的角速度 \(\Omega\) <output id="o-iom">1.2</output> rad/s</label><input id="s-iom" type="range" min="0" max="2" step="0.1" value="1.2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-it">时刻 \(t\) <output id="o-it">0.8</output> s</label><input id="s-it" type="range" min="0" max="3" step="0.05" value="0.8" data-dp="2"></div>
+    <div class="readout" id="ident-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>珠子穿在绕端点匀速转动的直杆上，位置 \(\mathbf r=s(\cos\Omega t,\sin\Omega t)\)。青色箭头沿杆，是 \(\partial\mathbf r/\partial s\)；红色箭头垂直杆，是 \(\partial\dot{\mathbf r}/\partial s=\Omega\mathbf e_\varphi\)；深色是合速度。读数把两条恒等式的两个分量并排列出，差恒为 \(0.000\)。把 \(\Omega\) 拖到 \(0\)，红箭头消失，第二条退化成 \(0=0\)；把 \(\dot s\) 拖到 \(0\)，合速度仍不为零——杆在转，珠子即使不沿杆滑也在动。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-04-03">惯性项改写成动能的偏导</h2>
+
+<p>把 \(\delta\mathbf r_i=\sum_a(\partial\mathbf r_i/\partial q^a)\delta q^a\) 代进 (3.1.15)，惯性项按 \(a\) 分组：</p>
+
+<div class="eq" id="eq-3-1-4-06">
+  \[ \sum_i m_i\ddot{\mathbf r}_i\cdot\delta\mathbf r_i =\sum_a\left[\sum_i m_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a}\right]\delta q^a. \]
+</div>
+
+<p>处理方括号。用乘积法则拆开 \(\frac{\mathrm d}{\mathrm dt}\big(m_i\dot{\mathbf r}_i\cdot\partial\mathbf r_i/\partial q^a\big)\)：</p>
+
+<div class="eq" id="eq-3-1-4-07">
+  \[ \sum_i m_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a} =\frac{\mathrm d}{\mathrm dt}\sum_i m_i\dot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a}-\sum_i m_i\dot{\mathbf r}_i\cdot\frac{\mathrm d}{\mathrm dt}\frac{\partial\mathbf r_i}{\partial q^a}. \]
+</div>
+
+<p>第一项用恒等式 1，把 \(\partial\mathbf r_i/\partial q^a\) 换成 \(\partial\dot{\mathbf r}_i/\partial\dot q^a\)；第二项用恒等式 2，把全导换成 \(\partial\dot{\mathbf r}_i/\partial q^a\)。动能是 \(T=\frac12\sum_i m_i\dot{\mathbf r}_i^2\)，于是两个求和分别认出来：</p>
+
+<div class="eq" id="eq-3-1-4-08">
+  \[ \frac{\mathrm d}{\mathrm dt}\sum_i m_i\dot{\mathbf r}_i\cdot\frac{\partial\dot{\mathbf r}_i}{\partial\dot q^a}=\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a},\qquad
+     \sum_i m_i\dot{\mathbf r}_i\cdot\frac{\partial\dot{\mathbf r}_i}{\partial q^a}=\frac{\partial T}{\partial q^a}. \]
+</div>
+
+<p>合起来就是 L2-03 借用的那条：</p>
+
+<div class="eq" id="eq-3-1-4-09">
+  <div class="no">(3.1.18)</div>
+  \[ \sum_i m_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a} =\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}. \]
+</div>
+
+<p>核对两个极端。自由粒子，\(T=\frac12m\dot x^2\)、\(q=x\)：右边是 \(m\ddot x-0\)，左边是 \(m\ddot x\)，一致。单摆，\(T=\frac12ml^2\dot\theta^2\)：右边 \(\frac{\mathrm d}{\mathrm dt}(ml^2\dot\theta)=ml^2\ddot\theta\)；左边是惯性项沿切向的投影，切向加速度为 \(l\ddot\theta\)，也是 \(ml^2\ddot\theta\)，一致。</p>
+
+<h2 id="s-L2-04-04">组装：保守力与非保守力</h2>
+
+<p>把 (3.1.18) 与广义力 \(Q_a=\sum_i\mathbf F_i\cdot\partial\mathbf r_i/\partial q^a\) 放回虚功方程：</p>
+
+<div class="eq" id="eq-3-1-4-10">
+  \[ \sum_a\left[\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}-Q_a\right]\delta q^a=0. \]
+</div>
+
+<p>\(\delta q^a\) 独立，所以每个方括号为零。这句话为何成立，可以反证：若某个 \(a\) 的方括号不为零，就取一条只在那个方向上非零的虚位移（独立性与雅可比满秩保证它存在），整个求和就不为零，与虚功方程矛盾。</p>
+
+<p>若主动力保守，\(Q_a=-\partial V/\partial q^a\)，定义 \(L=T-V\)，得</p>
+
+<div class="eq" id="eq-3-1-4-11">
+  <div class="no">(3.1.19)</div>
+  \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}-\frac{\partial L}{\partial q^a}=0,\qquad a=1,\dots,n. \]
+</div>
+
+<p>若还有不能写进势能的部分，就把它留在右边：</p>
+
+<div class="eq" id="eq-3-1-4-12">
+  <div class="no">(3.1.20)</div>
+  \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}-\frac{\partial L}{\partial q^a}=Q_a^{\mathrm{nc}}. \]
+</div>
+
+<p>摩擦是最常见的 \(Q_a^{\mathrm{nc}}\)。它依赖运动方向，不是位置的函数，硬塞进 \(V\) 会在对 \(\dot q\) 求偏导时出错。一维阻尼振子的写法是 \(L=\frac12m\dot x^2-\frac12kx^2\)、\(Q^{\mathrm{nc}}=-\gamma\dot x\)，方程 \(m\ddot x=-kx-\gamma\dot x\)，阻尼项的量纲与 \(kx\) 一致，都是 N。</p>
+
+<h2 id="s-L2-04-05">另一条路：让路径使作用量驻留</h2>
+
+<p>这一节走的是“牛顿方程 → 虚功 → 欧拉–拉格朗日”。第 2 章会走另一条：“路径使作用量 \(S=\int L\,\mathrm dt\) 取驻值 → 欧拉–拉格朗日”。两条路给出同一组方程，但第二种解释力更强：它不依赖“力”这个概念，直接把对称性变成守恒量（L2-09、L2-10）。</p>
+
+<p>为什么还要第二种？第一种推导的前提是主动力能写成 \(-\nabla V\)；第二种只要 \(L\) 存在，就能处理速度依赖的势（电磁场），也能走到场的拉格朗日密度。它是更普适的语言。两条路会在 L2-08 合拢。</p>
+
+<h2 id="s-L2-04-06">算例：阿特伍德机，一个坐标给出全部运动</h2>
+
+<p>定滑轮两端挂 \(m_1=3.0\ \mathrm{kg}\) 与 \(m_2=1.0\ \mathrm{kg}\)，绳轻且不可伸长，滑轮无摩擦。取 \(x\) 为 \(m_1\) 向下的位移，则 \(m_2\) 向上位移 \(x\)。求加速度与绳张力。</p>
+
+<p><b>动能：</b>两质量速度大小都是 \(\dot x\)，\(T=\frac12(m_1+m_2)\dot x^2\)。<b>势能：</b>\(m_1\) 下降 \(x\)，势能减 \(m_1gx\)；\(m_2\) 上升 \(x\)，势能加 \(m_2gx\)；故 \(V=(m_2-m_1)gx\)。</p>
+
+<div class="eq" id="eq-3-1-4-13">
+  \[ L=\frac12(m_1+m_2)\dot x^2+(m_1-m_2)gx. \]
+</div>
+
+<p><b>方程：</b>\(\partial L/\partial\dot x=(m_1+m_2)\dot x\)，\(\mathrm d/\mathrm dt=(m_1+m_2)\ddot x\)；\(\partial L/\partial x=(m_1-m_2)g\)。于是</p>
+
+<div class="eq" id="eq-3-1-4-14">
+  \[ \ddot x=\frac{m_1-m_2}{m_1+m_2}g=\frac{2.0}{4.0}\times9.8=4.9\ \mathrm{m/s^2}. \]
+</div>
+
+<p><b>张力：</b>对 \(m_2\) 用牛顿方程 \(T-m_2g=m_2a\)，得 \(T=1.0\times(9.8+4.9)=14.7\ \mathrm{N}\)。<b>核对：</b>对 \(m_1\)，\(m_1g-T=3.0\times9.8-14.7=14.7\)，而 \(m_1a=3.0\times4.9=14.7\)，两边相等。</p>
+
+<p><b>端点检查：</b>\(m_1=m_2\) 时 \(a=0\)、\(T=mg=9.8\ \mathrm{N}\)，平衡；\(m_2\to0\) 时 \(a\to g\)、\(T\to0\)，轻的一端自由落体，绳松弛。张力自始至终没进 \(L\)，却能从答案反推——L2-11 会用乘子法把约束力系统地求出来。</p>
+
+<figure class="lab" id="fig-atw">
+  <div class="lab-head"><span class="fig-no">图 1-12</span><h3>一个坐标，两种加速度公式</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="阿特伍德机与两种加速度公式随 m2 变化的曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-m2">质量 \(m_2\) <output id="o-m2">1</output> kg</label><input id="s-m2" type="range" min="0" max="5" step="0.1" value="1" data-dp="1"></div>
+    <div class="readout" id="atw-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左图是装置，右图是加速度随 \(m_2\) 的变化：青色是 \(\frac{m_1-m_2}{m_1+m_2}g\)，朱红虚线是把 \(m_2\) 的动能漏掉之后得到的 \((1-\frac{m_2}{m_1})g\)。拖 \(m_2\) 到 \(3.0\ \mathrm{kg}\)，两条线都过零，看不出差别；拖到 \(1.0\ \mathrm{kg}\)，正确值 \(4.9\)，错公式 \(6.54\)。特例检查要挑质量不等的地方做。</p></figcaption>
+</figure>
+
+<p><b>量纲与条件。</b>\((m_1-m_2)g/(m_1+m_2)\) 是 m/s²，\(T\) 是 N。前提：绳不可伸长、滑轮无质量无摩擦。滑轮若有转动惯量 \(I\)，等效质量会增加 \(I/R^2\)，张力也跟着变，L2-14 处理。</p>
+
+<h2 id="s-L2-04-07">常见错误清单</h2>
+
+<div class="wrong">
+  <span class="tag">把 \(\mathrm d/\mathrm dt\) 写成 \(\partial/\partial t\)</span>
+  <p>表现：对 \(\partial L/\partial\dot q\) 只对显含的时间求导，把经过 \(q,\dot q\) 的依赖全漏了。例：单摆的 \(ml^2\dot\theta\) 若只对 \(t\) 求偏导会得 \(0\)，方程直接丢掉惯性项。</p>
+  <p>纠正：沿轨迹求全导，
+  \(\frac{\mathrm d}{\mathrm dt}=\frac{\partial}{\partial t}+\dot q\frac{\partial}{\partial q}+\ddot q\frac{\partial}{\partial\dot q}\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">忘记 \(\partial T/\partial q\)</span>
+  <p>表现：在曲线坐标里只会写 \(m\ddot q=Q\)。极坐标的 \(T=\frac12m(\dot r^2+r^2\dot\varphi^2)\) 对 \(r\) 求偏导得 \(mr\dot\varphi^2\)，这一项给的是离心力。</p>
+  <p>纠正：曲线坐标下 \(T\) 依赖 \(q\)，这一项必须留。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把非保守力塞进 \(V\)</span>
+  <p>表现：摩擦力写成 \(V=\mu mgx\)。摩擦依赖运动方向，不是位置的函数；这样写等于假设了一个只与位置有关的势，来回运动时会算出能量凭空增加。</p>
+  <p>纠正：写成 \(Q^{\mathrm{nc}}=-\mu mg\,\mathrm{sgn}(\dot x)\)，放在方程右边。</p>
+</div>
+
+<h2 id="s-L2-04-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用极坐标 \((r,\varphi)\) 写出平面粒子的 \(L\)，推导 \(r\) 与 \(\varphi\) 的方程，并指出哪一项是离心力。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(T=\frac12m(\dot r^2+r^2\dot\varphi^2)\)，\(L=T-V(r)\)。</p>
+    <p><b>\(r\) 方程：</b>\(\partial L/\partial\dot r=m\dot r\)，\(\mathrm d/\mathrm dt=m\ddot r\)；\(\partial L/\partial r=mr\dot\varphi^2-V'(r)\)。故</p>
+    <p>\(m\ddot r=mr\dot\varphi^2-V'(r)\)，右边第一项是离心力。</p>
+    <p><b>\(\varphi\) 方程：</b>\(\partial L/\partial\dot\varphi=mr^2\dot\varphi\)，\(\partial L/\partial\varphi=0\)，故 \(\mathrm d/\mathrm dt(mr^2\dot\varphi)=0\)，角动量守恒。</p>
+    <p><b>说明：</b>\(\varphi\) 是循环坐标，方程直接给出守恒量；这正是 L2-09、L2-10 要系统化的内容。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>一维阻尼振子 \(m\ddot x=-kx-\gamma\dot x\)。写出 \(L\) 与 \(Q^{\mathrm{nc}}\)，并验证方程。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(L=\frac12m\dot x^2-\frac12kx^2\)，非保守广义力 \(Q^{\mathrm{nc}}=-\gamma\dot x\)。</p>
+    <p>代入 (3.1.20)：\(\frac{\mathrm d}{\mathrm dt}(m\dot x)-\big(-kx\big)=-\gamma\dot x\)，即 \(m\ddot x+kx=-\gamma\dot x\)，也就是 \(m\ddot x=-kx-\gamma\dot x\)，正确。</p>
+    <p><b>要点：</b>\(Q^{\mathrm{nc}}\) 不能写进 \(V\)；否则把它当位置函数，会对 \(\dot x\) 求导出错。阻尼项的量纲是 N，与 \(kx\) 一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>若把阿特伍德机的绳长约束写成 \(x_1+x_2=\ell\) 后，直接令 \(x_1=x\)、\(x_2=\ell-x\)，再把 \(x_2\) 的动能忽略，会得到什么错误？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>若只写 \(T=\frac12m_1\dot x^2\)，漏掉 \(m_2\) 的动能 \(\frac12m_2\dot x^2\)，则 \(L=\frac12m_1\dot x^2+(m_1-m_2)gx\)，方程给 \(m_1\ddot x=(m_1-m_2)g\)，即 \(a=(1-\frac{m_2}{m_1})g\)。正确结果是 \(\frac{(m_1-m_2)g}{m_1+m_2}\)，两者不同。</p>
+    <p><b>错在哪：</b>约束 \(x_2=\ell-x\) 对时间求导给 \(\dot x_2=-\dot x\)，两质量速度大小相同，\(m_2\) 的动能不能丢。消约束时“位置”和“速度”都要代换，不能只代位置。</p>
+    <p><b>检验：</b>\(m_1=m_2\) 时正确 \(a=0\)，错误公式也“碰巧”给 \(0\)。换 \(m_1=3\)、\(m_2=1\) 才看得出：正确 \(4.9\ \mathrm{m/s^2}\)，错误 \(6.54\ \mathrm{m/s^2}\)。这说明特例检查要选参数不等的情形。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L2-03.html"><span class="dir">上一课 · L2-03</span><span class="to">← 拉格朗日量：为什么是 T−V</span></a><a class="next" href="L2-05.html"><span class="dir">下一课 · L2-05</span><span class="to">第一批算例：单摆、双摆与旋转圆环 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 3 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ var t = L.tokens(); t.redSoft = getComputedStyle(document.documentElement).getPropertyValue('--red-soft').trim(); return t; };
+  var D2R = Math.PI/180;
+  var TEAL=tk().accent, RED=tk().red, GOLD=tk().warm, MUT=tk().muted, INK2=tk().ink2, INK=tk().ink;
+
+  function arw(g,x1,y1,x2,y2,col,w,dash){
+    el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:col,'stroke-width':w,'stroke-dasharray':dash||'0'},g);
+    var dx=x2-x1, dy=y2-y1, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<6) return;
+    dx/=d; dy/=d;
+    var hx=x2-dx*9, hy=y2-dy*9;
+    el('polygon',{points:x2.toFixed(1)+','+y2.toFixed(1)+' '+(hx-dy*4.5).toFixed(1)+','+(hy+dx*4.5).toFixed(1)+' '+(hx+dy*4.5).toFixed(1)+','+(hy-dx*4.5).toFixed(1), fill:col},g);
+  }
+
+  /* ---------- 图 1-10 达朗贝尔原理 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-dal svg');
+    var gb = el('g',{},svg), gd = el('g',{},svg);
+    var PX=300, PY=64, R=196, m=1, l=1, g=9.8;
+    el('path',{d:'M '+(PX-R)+' '+PY+' A '+R+' '+R+' 0 0 0 '+(PX+R)+' '+PY, fill:'none', stroke:GOLD, 'stroke-width':'1.2', 'stroke-dasharray':'6 5'},gb);
+    el('line',{x1:PX-260,y1:PY,x2:PX+260,y2:PY,class:'grid'},gb);
+    el('circle',{cx:PX,cy:PY,r:4,fill:INK},gb);
+    el('text',{x:PX-6,y:PY-10,'font-size':'10',fill:MUT,'text-anchor':'end',text:'悬点'},gb);
+
+    function draw(){
+      var th = parseFloat(document.getElementById('s-dth').value)*D2R;
+      var om = parseFloat(document.getElementById('s-dom').value);
+      var Ns = parseFloat(document.getElementById('s-dn').value);
+      L.clear(gd);
+      var x=PX+R*Math.sin(th), y=PY+R*Math.cos(th);
+      el('path',{d:'M '+PX+' '+(PY+56)+' A 56 56 0 0 1 '+(PX+56*Math.sin(th))+' '+(PY+56*Math.cos(th)),fill:'none',stroke:MUT,'stroke-width':'1'},gd);
+      el('text',{x:PX+34*Math.sin(th)+8,y:PY+56*Math.cos(th)+6,'font-size':'10.5',fill:MUT,text:'θ'},gd);
+      el('line',{x1:PX,y1:PY,x2:x,y2:y,stroke:INK,'stroke-width':'1.6'},gd);
+
+      var nx=(PX-x)/R, ny=(PY-y)/R;
+      var NL = Math.min(Ns*4,150);
+      arw(gd, x, y, x+nx*NL, y+ny*NL, TEAL, 2.4);
+      el('text',{x:x+nx*(NL+10)-ny*13,y:y+ny*(NL+10)+nx*13,'font-size':'11',fill:TEAL,'paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'N'},gd);
+
+      el('line',{x1:x,y1:y,x2:x,y2:y+70,stroke:INK2,'stroke-width':'1.6'},gd);
+      el('polygon',{points:x+','+(y+70)+' '+(x-5)+','+(y+56)+' '+(x+5)+','+(y+56), fill:INK2},gd);
+      el('text',{x:x+8,y:y+66,'font-size':'11',fill:INK2,'paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'mg'},gd);
+
+      var tx=Math.cos(th), ty=-Math.sin(th);
+      var ft=-m*g*Math.sin(th);
+      if(Math.abs(ft)>0.2){
+        arw(gd, x, y, x+tx*ft*8, y+ty*ft*8, RED, 2.2);
+        el('text',{x:x+tx*ft*8+8,y:y+ty*ft*8+16,'font-size':'10',fill:RED,'paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'mg sinθ'},gd);
+      }
+      arw(gd, x, y, x+tx*76, y+ty*76, GOLD, 2);
+      el('text',{x:x+tx*84+4,y:y+ty*84+4,'font-size':'10.5',fill:GOLD,'paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'δr'},gd);
+      el('circle',{cx:x,cy:y,r:7,fill:TEAL},gd);
+
+      var Nreq = m*(g*Math.cos(th)+l*om*om);
+      var rad = m*g*Math.cos(th)+m*l*om*om-Ns;
+      var thdd = -g/l*Math.sin(th);
+      var tanRes = m*l*thdd + m*g*Math.sin(th);
+      var vw = tanRes*0.01;
+      var nDot = (nx*tx+ny*ty);
+      var rd=document.getElementById('dal-read');
+      var bad = Math.abs(rad)>0.05;
+      rd.className = bad ? 'readout bad' : 'readout';
+      rd.innerHTML =
+        'θ = '+num(th/D2R,0)+'°　ω = '+num(om,1)+' rad/s　N = '+num(Ns,1)+' N　所需 N = '+num(Nreq,2)+' N<br>'+
+        '径向残差 = '+num(rad,2)+' N'+(bad?'（<span class="bad">径向方程不成立</span>）':'（径向方程成立）')+
+        '　切向残差 = '+num(tanRes,3)+' N　(F−ma)·δr = '+num(vw,3)+' J　N·δr = '+num(nDot,3)+' J';
+    }
+    L.bind('s-dth', draw);
+    L.bind('s-dom', draw);
+    L.bind('s-dn', draw);
+  })();
+
+  /* ---------- 图 1-11 两条恒等式 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-ident svg');
+    var gb = el('g',{},svg), gd = el('g',{},svg);
+    var PX=250, PY=220, SC=120;
+    el('circle',{cx:PX,cy:PY,r:4,fill:INK},gb);
+    el('text',{x:PX+12,y:PY+26,'font-size':'10',fill:MUT,text:'转轴'},gb);
+    el('text',{x:PX,y:44,'font-size':'10.5',fill:MUT,'text-anchor':'middle',text:'珠子穿在直杆上，杆绕端点以 Ω 匀速转'},gb);
+
+    function draw(){
+      var s = parseFloat(document.getElementById('s-is').value);
+      var sd = parseFloat(document.getElementById('s-id').value);
+      var om = parseFloat(document.getElementById('s-iom').value);
+      var t = parseFloat(document.getElementById('s-it').value);
+      var ph = om*t;
+      var c=Math.cos(ph), sn=Math.sin(ph);
+      L.clear(gd);
+      el('circle',{cx:PX,cy:PY,r:SC*s,fill:'none',stroke:tk().rule,'stroke-width':'1','stroke-dasharray':'4 5'},gd);
+      var bx=PX+SC*s*c, by=PY-SC*s*sn;
+      var rl=Math.max(SC*s+50,200);
+      el('line',{x1:PX-c*40,y1:PY+sn*40,x2:PX+c*rl,y2:PY-sn*rl,stroke:INK2,'stroke-width':'3'},gd);
+      el('text',{x:PX+c*(rl+8),y:PY-sn*(rl+8)+14,'font-size':'10.5',fill:INK2,text:'杆'},gd);
+      el('text',{x:PX+c*70-10*sn,y:PY-sn*70-10*c+4,'font-size':'10',fill:MUT,text:'s'},gd);
+
+      arw(gd, bx, by, bx+c*62, by-sn*62, TEAL, 2.2);
+      el('text',{x:bx+c*62+10,y:by-sn*62+14,'font-size':'10',fill:TEAL,'paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'∂r/∂s'},gd);
+      if(om>0.02){
+        arw(gd, bx, by, bx-sn*45*om, by-c*45*om, RED, 2.2);
+        el('text',{x:bx-sn*(45*om+8)-4,y:by-c*(45*om+8)+4,'font-size':'10',fill:RED,'text-anchor':'end','paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'∂ṙ/∂s'},gd);
+      }
+
+      var vx=sd*c - s*om*sn, vy=sd*sn + s*om*c;
+      arw(gd, bx, by, bx+vx*34, by-vy*34, INK2, 2.2);
+      el('text',{x:bx+vx*34+8,y:by-vy*34+14,'font-size':'10',fill:INK2,'paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'ṙ'},gd);
+      el('circle',{cx:bx,cy:by,r:7,fill:TEAL},gd);
+
+      var h=1e-5;
+      function vAt(sv,sdv){ return [sdv*c - sv*om*sn, sdv*sn + sv*om*c]; }
+      var a1=vAt(s,sd+h), a2=vAt(s,sd-h);
+      var b1=vAt(s+h,sd), b2=vAt(s-h,sd);
+      var d1x=(a1[0]-a2[0])/(2*h)-c, d1y=(a1[1]-a2[1])/(2*h)-sn;
+      var d2x=(b1[0]-b2[0])/(2*h)-(-om*sn), d2y=(b1[1]-b2[1])/(2*h)-(om*c);
+      var rd=document.getElementById('ident-read');
+      rd.innerHTML =
+        's = '+num(s,2)+' m　ṡ = '+num(sd,1)+' m/s　Ω = '+num(om,1)+' rad/s　φ = Ωt = '+num(ph,2)+' rad<br>'+
+        '∂ṙ/∂ṡ = ∂r/∂s = ('+num(c,3)+', '+num(sn,3)+')　差 = ('+num(d1x,3)+', '+num(d1y,3)+')<br>'+
+        'd/dt(∂r/∂s) = ∂ṙ/∂s = ('+num(-om*sn,3)+', '+num(om*c,3)+')　差 = ('+num(d2x,3)+', '+num(d2y,3)+')';
+    }
+    L.bind('s-is', draw);
+    L.bind('s-id', draw);
+    L.bind('s-iom', draw);
+    L.bind('s-it', draw);
+  })();
+
+  /* ---------- 图 1-12 阿特伍德机 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-atw svg');
+    var gb = el('g',{},svg), gd = el('g',{},svg);
+    el('circle',{cx:170,cy:92,r:30,fill:'none',stroke:INK2,'stroke-width':'2'},gb);
+    el('path',{d:'M 140 92 A 30 30 0 0 1 200 92',fill:'none',stroke:INK2,'stroke-width':'2'},gb);
+    el('circle',{cx:170,cy:92,r:4,fill:INK},gb);
+    el('line',{x1:140,y1:92,x2:140,y2:250,stroke:INK2,'stroke-width':'1.4'},gb);
+    el('line',{x1:200,y1:92,x2:200,y2:220,stroke:INK2,'stroke-width':'1.4'},gb);
+    el('rect',{x:118,y:250,width:44,height:38,fill:'none',stroke:TEAL,'stroke-width':'1.6'},gb);
+    el('rect',{x:178,y:220,width:44,height:38,fill:'none',stroke:RED,'stroke-width':'1.6'},gb);
+    el('text',{x:140,y:304,'font-size':'11',fill:TEAL,'text-anchor':'middle',text:'m₁ = 3.0 kg'},gb);
+    var m2lbl=el('text',{x:200,y:274,'font-size':'11',fill:RED,'text-anchor':'middle',text:'m₂ = 1.0 kg'},gb);
+    arw(gb, 258, 250, 258, 300, GOLD, 1.6);
+    el('text',{x:264,y:296,'font-size':'10',fill:GOLD,text:'x'},gb);
+    el('text',{x:96,y:330,'font-size':'10',fill:MUT,text:'m₁ 向下为正，m₂ 同时向上'},gb);
+
+    var PX0=420, PX1=690, PY0=205, AS=13, MS=54;
+    el('line',{x1:PX0-6,y1:PY0,x2:PX1+6,y2:PY0,class:'axis'},gb);
+    el('line',{x1:PX0,y1:70,x2:PX0,y2:340,class:'axis'},gb);
+    [4.9,-4.9].forEach(function(v){
+      el('line',{x1:PX0,y1:PY0-AS*v,x2:PX1,y2:PY0-AS*v,class:'grid'},gb);
+      el('text',{x:PX0-8,y:PY0-AS*v+4,'font-size':'9.5',fill:MUT,'text-anchor':'end',text:num(v,1)},gb);
+    });
+    [1,2,3,4,5].forEach(function(mm){
+      var x=PX0+mm*MS;
+      el('line',{x1:x,y1:PY0-3,x2:x,y2:PY0+3,stroke:MUT,'stroke-width':'1'},gb);
+      el('text',{x:x,y:PY0+16,'font-size':'9.5',fill:MUT,'text-anchor':'middle',text:String(mm)},gb);
+    });
+    el('text',{x:PX0+2.4*MS,y:PY0+40,'font-size':'10',fill:MUT,'text-anchor':'middle',text:'m₂/kg'},gb);
+    el('text',{x:PX0+4,y:64,'font-size':'10',fill:MUT,text:'a/(m/s²)'},gb);
+
+    function aOf(mm){ return (3-mm)/(3+mm)*9.81; }
+    function aBad(mm){ return (1-mm/3)*9.81; }
+    function plotCurve(f,col,dash){
+      var d='';
+      for(var i=0;i<=200;i++){
+        var mm=5*i/200, x=PX0+mm*MS, y=PY0-AS*f(mm);
+        d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+      }
+      el('path',{d:d,fill:'none',stroke:col,'stroke-width':'2.2','stroke-dasharray':dash||'0'},gb);
+    }
+    plotCurve(aOf,TEAL);
+    plotCurve(aBad,RED,'5 4');
+    el('line',{x1:430,y1:298,x2:456,y2:298,stroke:TEAL,'stroke-width':'2.2'},gb);
+    el('text',{x:462,y:302,'font-size':'10',fill:TEAL,text:'正确'},gb);
+    el('line',{x1:430,y1:318,x2:456,y2:318,stroke:RED,'stroke-width':'2.2','stroke-dasharray':'5 4'},gb);
+    el('text',{x:462,y:322,'font-size':'10',fill:RED,text:'漏动能'},gb);
+
+    function draw(){
+      var mm = parseFloat(document.getElementById('s-m2').value);
+      var a=aOf(mm), ab=aBad(mm);
+      L.clear(gd);
+      var x=PX0+mm*MS;
+      el('line',{x1:x,y1:70,x2:x,y2:340,stroke:GOLD,'stroke-width':'1','stroke-dasharray':'3 4'},gd);
+      el('circle',{cx:x,cy:PY0-AS*a,r:6,class:'dot'},gd);
+      el('circle',{cx:x,cy:PY0-AS*ab,r:5,class:'dot2'},gd);
+      var Tn=2*3*mm*9.81/(3+mm);
+      m2lbl.textContent = 'm₂ = '+num(mm,1)+' kg';
+      document.getElementById('atw-read').innerHTML =
+        'm₂ = '+num(mm,1)+' kg　a = '+num(a,1)+' m/s²　漏动能公式 = '+num(ab,2)+' m/s²<br>'+
+        'T = 2m₁m₂g/(m₁+m₂) = '+num(Tn,1)+' N　（m₂ = 3.0 kg 时两条曲线都过零）';
+    }
+    L.bind('s-m2', draw);
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-05 洛伦兹变换的推导 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 1 章 · L4-05</span></div>
+  <h1>洛伦兹变换的推导</h1>
+  <p class="standfirst">三张草稿纸上写着三句话：车厢两头的光不同时到、飞船上的钟走得慢、高速的尺子会缩短。它们看起来互不相干，像是三条要分别背诵的规则。可它们其实是同一张坐标换算表的三个切面——只要把时间也当成坐标，和 \(x\) 一起换，三条结论一次全掉出来。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L4-02、L4-03、L4-04</span>
+    <span>这一节解决：线性约束 · 系数求解 · 快度 · 任意方向</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节的记账方式。</b>第 1 章全程保留显式的 \(c\)：\(\beta=v/c\)、\(\gamma=1/\sqrt{1-\beta^2}\)、\(t'\) 里的 \(vx/c^2\) 都写全。算例里的 \(c\) 按原文取 \(3\times10^8\ \mathrm{m/s}\)，每个数字后面都带单位。第 2 章才把 \(ct\) 与 \(x\) 并成同单位的四维坐标，本节不提前使用那套写法。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="beta" data-vol="5">β</button> 贝塔（v/c）、<button type="button" class="sym-hit" data-sym="gamma" data-vol="5">γ</button> 伽马因子、<button type="button" class="sym-hit" data-sym="phi" data-vol="5">φ</button> fai，快度。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">L4-02 量出同时性偏差，L4-03 量出时间膨胀，L4-04 量出长度收缩。三条公式各含一个 \(v\)，各带一个 \(\gamma\)，长得很像，却不像是从同一个地方长出来的。真正的问题是：如果只知道两个惯性系之间的相对速度，能不能把<b>任意一个事件</b>的四个坐标从一套账本抄到另一套？能。而且抄法只有一种。本章剩下的活儿，就是把这个“只有一种”证出来。</p>
+
+<h2 id="s-L4-05-01">变换的骨架：四条要求</h2>
+
+<p>惯性系这个词的含义是：自由粒子在其中走直线。一个粒子在 \(S\) 里走直线，换到 \(S'\) 里也必须走直线，否则 \(S'\) 就不配叫惯性系，相对性原理也就没有落脚处。直线在坐标变换下仍是直线，这个几何要求等价于<b>变换是线性的</b>：新坐标只能是旧坐标乘常数再相加，不能出现平方、倒数、三角函数。设</p>
+
+<div class="eq" id="eq-5-1-5-01">
+  \[ x'=Ax+Bt,\qquad t'=Cx+Dt,\qquad y'=y,\qquad z'=z. \]
+</div>
+
+<p>垂直方向不动，理由是对称：\(S'\) 只沿 \(x\) 相对运动，把 \(y\) 轴绕 \(x\) 轴翻转半圈，整个装置照旧，所以 \(y'\) 与 \(y\) 只能差一个符号；符号不能随位置跳变，连续取过去只能是 \(+1\)。同理 \(z'=z\)。四个待定系数 \(A,B,C,D\)，全部是 \(v\) 的函数。</p>
+
+<p>换一种做法，允许 \(x'\) 里出现 \(x^2\) 项：自由粒子在 \(S'\) 中就画成抛物线，\(S'\) 不再算惯性系，相对性原理当场失效。线性不是审美偏好，是“直线还得是直线”逼出来的。</p>
+
+<p><b>第二条：原点跟着走。</b>\(S'\) 的原点 \(O'\) 在 \(S\) 中的世界线是 \(x=vt\)，这条线上的事件满足 \(x'=0\)。代进第一式，\(0=Av+Bt\)，于是 \(B=-Av\)，</p>
+
+<div class="eq" id="eq-5-1-5-02">
+  \[ x'=A(x-vt). \]
+</div>
+
+<p>这一步只用了一句“\(O'\) 以 \(v\) 沿 \(+x\) 运动”，就把 \(B\) 消掉了。剩下 \(A\)、\(C\)、\(D\) 三个未知数。</p>
+
+<p><b>第三条：光速不变。</b>沿 \(+x\) 传播的光满足 \(x=ct\)，它在 \(S'\) 里也必须以 \(c\) 传播，即 \(x'=ct'\)；沿 \(-x\) 传播的光满足 \(x=-ct\)，同样有 \(x'=-ct'\)。这两条是全部可用信息里最硬的一条，因为它同时约束了空间与时间的系数。</p>
+
+<p><b>第四条：相对性原理。</b>从 \(S'\) 看 \(S\)，相对速度是 \(-v\)，逆变换必须与正变换写成同一个样子，只把 \(v\) 换成 \(-v\)。这条要求会把 \(A\) 限制成 \(v^2\) 的函数：\(A(v)=A(-v)\)。于是 \(A\) 里不可能出现 \(v\) 的一次项。</p>
+
+<h2 id="s-L4-05-02">两条光线，卡死三个系数</h2>
+
+<p>先把光速不变代进去。沿 \(+x\) 的光：\(x=ct\)，\(x'=A(ct-vt)=A(c-v)t\)；同时 \(t'=Cct+Dt=(Cc+D)t\)，而 \(x'=ct'\)，所以</p>
+
+<div class="eq" id="eq-5-1-5-03">
+  \[ A(c-v)=c(Cc+D). \]
+</div>
+
+<p>沿 \(-x\) 的光：\(x=-ct\)，\(x'=A(-ct-vt)=-A(c+v)t\)，\(t'=(-Cc+D)t\)，由 \(x'=-ct'\) 得</p>
+
+<div class="eq" id="eq-5-1-5-04">
+  \[ A(c+v)=c(-Cc+D). \]
+</div>
+
+<p>两个方程，两个未知组合。相加消去 \(C\)：\(2Ac=2cD\)，故 \(D=A\)。相减消去 \(D\)：\(-2Av=2Cc^2\)，故 \(C=-Av/c^2\)。代回，得到只含一个未知数的变换：</p>
+
+<div class="eq" id="eq-5-1-5-05">
+  \[ x'=A(x-vt),\qquad t'=A\left(t-\frac{vx}{c^2}\right). \]
+</div>
+
+<p>只有一束光是不够的。沿 \(+x\) 的光给出一个方程，里面 \(C\) 与 \(D\) 纠缠在一起；少了沿 \(-x\) 的那束，就分不开它们。两束反向的光像两把卡尺，从两侧把系数夹死。这也说明“光速不变”并不只是在讲光：它给时空坐标定标，作用相当于欧氏几何里“圆规不许变形”。</p>
+
+<figure class="lab" id="fig-lin">
+  <div class="lab-head"><span class="fig-no">图 1-13</span><h3>光速不变怎样卡住时间系数</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="时空图中的光锥与随混合系数变化的光速读数"></svg></div>
+  <figcaption class="lab-foot"><p>左边是 \(S\) 系的时空图，青虚线是两束反向光，金色是 \(S'\) 的两条坐标轴。右边横轴是时间混合系数 \(k\)，纵轴是光在 \(S'\) 中算出的速度（以 \(c\) 为单位）。图中取 \(\beta=0.60\)、\(k=0.60\)：青点正落在“光速 = c”那条金线上，读数精确等于 \(1\)。\(k\) 与 \(\beta\) 一旦拆开，青点离开金线，\(u'\ne c\)，光速不变当场破。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-05-03">逆变换换号，剩下的 A 自己跳出来</h2>
+
+<p>第四条要求还没用完。把 \(x'=A(x-vt)\) 与 \(t'=A(t-vx/c^2)\) 看成关于 \(x,t\) 的方程，用相对性原理反解：从 \(S'\) 回到 \(S\)，形式不变，只把 \(v\) 换成 \(-v\)，</p>
+
+<div class="eq" id="eq-5-1-5-06">
+  \[ x=A(x'+vt'),\qquad t=A\left(t'+\frac{vx'}{c^2}\right). \]
+</div>
+
+<p>把正变换代进第一式：</p>
+
+<div class="eq" id="eq-5-1-5-07">
+  \[ x=A\left[A(x-vt)+vA\left(t-\frac{vx}{c^2}\right)\right]=A^2\left(x-\frac{v^2x}{c^2}\right). \]
+</div>
+
+<p>中间两项 \(-Avt\) 与 \(+Avt\) 正好抵消。两边除以 \(x\)（对任意事件都成立），</p>
+
+<div class="eq" id="eq-5-1-5-08">
+  \[ A^2\left(1-\frac{v^2}{c^2}\right)=1\quad\Rightarrow\quad A=\pm\frac{1}{\sqrt{1-v^2/c^2}}. \]
+</div>
+
+<p>取哪个号？让 \(v\to0\)，两个系重合，变换必须变成恒等变换 \(x'=x\)、\(t'=t\)，此时 \(A\to1\)。所以取正号，记</p>
+
+<div class="eq" id="eq-5-1-5-09">
+  \[ \gamma=\frac{1}{\sqrt{1-v^2/c^2}},\qquad \beta=\frac{v}{c}. \]
+</div>
+
+<p>四个系数到齐，完整的 boost 是</p>
+
+<div class="eq" id="eq-5-1-5-10">
+  \[ x'=\gamma(x-vt),\qquad t'=\gamma\left(t-\frac{vx}{c^2}\right),\qquad y'=y,\qquad z'=z. \]
+</div>
+
+<p>逆变换只需 \(v\to-v\)：\(x=\gamma(x'+vt')\)、\(t=\gamma(t'+vx'/c^2)\)。这条“换号”规则是最快的自检手段：把正变换连做两次，一次用 \(v\)、一次用 \(-v\)，必须回到原坐标。</p>
+
+<p>顺手做一个数检：\(\beta=0.6\) 时 \(1-\beta^2=1-0.36=0.64\)，开方得 \(0.8\)，\(\gamma=1/0.8=1.25\)。若谁算出 \(1.5625\)，那是忘了开方，写成了 \(1/(1-\beta^2)\)。</p>
+
+<h2 id="s-L4-05-04">斜坐标：换系到底改了什么</h2>
+
+<p>把 \(S'\) 的坐标架画到 \(S\) 的时空图上，会看到一件不舒服的事：方格变成了平行四边形。\(ct'\) 轴是 \(O'\) 的世界线，方程 \(x=vt\)，斜率 \(\beta\)；\(x'\) 轴是 \(S'\) 里“同时”的那一串事件，它由光信号校准定出，方程 \(ct=\beta x\)，也斜着。两条轴不再垂直。</p>
+
+<p>轴上的刻度也被拉长。\(S'\) 里的一米，在图上对应 \(\gamma\) 倍的横向距离；\(S'\) 里的一秒，对应 \(\gamma\) 倍的时间。不这么标，光速在图上就不是 \(45^\circ\) 了。换句话说，“斜”和“长”不是画图时的随意选择，而是被光速不变唯一确定的。光的世界线在图上永远 \(45^\circ\)，无论换成哪套斜轴——这就是光速不变的几何版本：换轴可以，光锥不能动。</p>
+
+<figure class="lab" id="fig-skew">
+  <div class="lab-head"><span class="fig-no">图 1-14</span><h3>斜坐标：同一个事件，两套读数</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="时空图上倾斜的S′坐标网格与事件坐标读数"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-b14">相对速度 β=v/c <output id="o-b14">0.50</output></label><input id="s-b14" type="range" min="0" max="0.9" step="0.01" value="0.5" data-dp="2"></div>
+    <div class="ctrl"><label for="s-x14">事件横坐标 x <output id="o-x14">1.4</output></label><input id="s-x14" type="range" min="0" max="3" step="0.1" value="1.4" data-dp="1"></div>
+    <div class="readout" id="skew-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>金线是 \(S'\) 的两条轴，金色细线是 \(S'\) 的等 \(x'\) 线与等 \(ct'\) 线。青点 \(P\) 的事件固定 \(ct=2.4\)，横坐标由滑块给。虚线沿斜轴方向画到两条轴上，交点就是读数。拖 \(\beta\)：网格越剪越斜，\(P\) 在 \(S'\) 中的 \(x'\) 与 \(ct'\) 一起变，但它的固有时（到原点的间隔）不变。拖横坐标，看 \(P\) 怎样沿一条等 \(ct'\) 线滑动。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-05-05">三条结论是同一张表的三个切面</h2>
+
+<p>把新变换的差分写出来：\(\Delta x'=\gamma(\Delta x-v\Delta t)\)，\(\Delta t'=\gamma(\Delta t-v\Delta x/c^2)\)。前三课的三条规则，都是给这两个式子加上不同的“同时”条件。</p>
+
+<p><b>同时性偏差。</b>在 \(S\) 中同时，\(\Delta t=0\)，于是 \(\Delta t'=-\gamma v\Delta x/c^2\)。两个在 \(S\) 中同时的事件，在 \(S'\) 中差一段时间，差多少正比于它们的间距。L4-02 的车厢实验就是这个式子的一个具体例子。</p>
+
+<p><b>时间膨胀。</b>钟静止在 \(S'\) 中，\(\Delta x'=0\)。用逆变换，\(\Delta t=\gamma(\Delta t'+v\Delta x'/c^2)=\gamma\Delta t'\)。\(S\) 看 \(S'\) 的钟，走得慢 \(\gamma\) 倍。</p>
+
+<p><b>长度收缩。</b>杆静止在 \(S'\) 中，\(\Delta x'=L_0\)。在 \(S\) 中量长度必须同时读两端，\(\Delta t=0\)，正变换给 \(\Delta x'=\gamma\Delta x\)，故 \(L=\Delta x=L_0/\gamma\)。</p>
+
+<table>
+  <tr><th>现象</th><th>加的条件</th><th>结果</th></tr>
+  <tr><td>同时性偏差</td><td>\(\Delta t=0\)</td><td>\(\Delta t'=-\gamma v\Delta x/c^2\)</td></tr>
+  <tr><td>时间膨胀</td><td>\(\Delta x'=0\)</td><td>\(\Delta t=\gamma\Delta t'\)</td></tr>
+  <tr><td>长度收缩</td><td>\(\Delta t=0\)，杆在 \(S'\) 静止</td><td>\(L=L_0/\gamma\)</td></tr>
+</table>
+
+<p>三条“独立现象”其实是同一个线性变换的三个切片。记住变换，就不必分别背三条结论；反过来，若只背三条结论，遇到“两边都动”的题就会卡住，因为那时三个条件一个也不满足。</p>
+
+<h2 id="s-L4-05-06">矩阵、快度与任意方向</h2>
+
+<p>把 \((ct,x,y,z)\) 写成列向量，boost 是一张常数矩阵：</p>
+
+<div class="eq" id="eq-5-1-5-11">
+  \[ \begin{pmatrix} ct'\\ x'\\ y'\\ z' \end{pmatrix}=\begin{pmatrix}\gamma&-\gamma\beta&0&0\\-\gamma\beta&\gamma&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}\begin{pmatrix} ct\\ x\\ y\\ z\end{pmatrix}. \]
+</div>
+
+<p>矩阵的对称性与两个对角元的相等，正是逆变换只换号的原因。它和平面旋转矩阵长得很像，只是 \(\cos\) 换成了 \(\cosh\)、\(\sin\) 换成了 \(\sinh\)。令 \(\beta=\tanh\phi\)，则 \(\gamma=\cosh\phi\)、\(\gamma\beta=\sinh\phi\)，矩阵变成</p>
+
+<div class="eq" id="eq-5-1-5-12">
+  \[ \begin{pmatrix}\cosh\phi&-\sinh\phi\\-\sinh\phi&\cosh\phi\end{pmatrix}, \]
+</div>
+
+<p>与旋转矩阵只差一个符号。这个 \(\phi\) 叫<b>快度</b>。它的好处是加法：沿同一方向连做两次 boost，快度直接相加，\(\phi_{13}=\phi_{12}+\phi_{23}\)。速度 \(0.6c\) 对应 \(\phi=\operatorname{artanh}0.6=\frac12\ln 4=0.6931\)，两个 \(0.6c\) 叠起来就是 \(\phi=1.3863\)，\(\beta=\tanh 1.3863=0.8824\)。这正是 L4-06 速度合成公式的来源，一行就能推出来。</p>
+
+<p>若相对速度不沿 \(x\) 轴，做法是先转坐标把 \(\mathbf v\) 转到 \(x\) 轴，做 boost，再转回来。结果是：平行于 \(\mathbf v\) 的分量按 \(\gamma\) 变换，垂直分量在坐标层面不变。注意“坐标不变”不等于“速度不变”——横向速度是长度除以时间，时间被改了，速度就要改，L4-06 会算这笔账。</p>
+
+<figure class="lab" id="fig-hyp">
+  <div class="lab-head"><span class="fig-no">图 1-15</span><h3>boost 把点推着走，间隔却钉在双曲线上</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="时空间隔不变的双曲线与沿曲线移动的事件点"></svg></div>
+  <figcaption class="lab-foot"><p>青曲线是 \(c^2t^2-x^2=6.25\ \mathrm{m^2}\)，金虚线是它的渐近线 \(x=\pm ct\)，外侧还有一条 \(s^2=12.25\ \mathrm{m^2}\) 的参考曲线。图中取 \(\beta=0.40\)：青点落在同一条双曲线上，它在 \(S\) 中的 \(ct\) 与 \(x\) 随所取的系而变，\(S'\) 中量出来却始终是 \(ct'=2.5\ \mathrm{m}\)、\(x'=0\)。变换能把一个事件搬来搬去，搬不动的是它到原点的间隔。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-05-07">低速时必须回到伽利略</h2>
+
+<p>新公式的每一项都要过一关：\(v/c\to0\) 时退回伽利略。展开 \(\gamma=1+\frac12\beta^2+\frac38\beta^4+\cdots\)，于是</p>
+
+<div class="eq" id="eq-5-1-5-13">
+  \[ x'\approx x-vt,\qquad t'\approx t-\frac{vx}{c^2}. \]
+</div>
+
+<p>第一条就是伽利略变换。第二条多出的 \(vx/c^2\) 是相对论的新东西，它的量级是 \(\beta\) 乘 \(x/c\)：对地面上相距一米的两个事件，\(vx/c^2\) 约为 \(10^{-17}\ \mathrm{s}\)，仪器根本分不出。所以日常经验里 \(t'=t\) 好用得惊人，这不是巧合，而是低速极限。</p>
+
+<p>边界也清楚：这两条近似只对 \(v\ll c\) 成立。\(v=c\) 时 \(\gamma\) 无定义，boost 本身不存在——那不是公式差一个修正项，而是这套坐标系根本没写出来。</p>
+
+<p>时间膨胀的修正更小：\(\gamma-1\approx\frac12\beta^2\)，是二阶小量。这两个“小”不一样：\(t'\) 的修正是 \(\beta\) 的一阶，\(\gamma\) 的修正是 \(\beta\) 的二阶。判断一个效应能不能忽略，得先看它是一阶还是二阶；这也是为什么同时性偏差比钟慢更早被察觉。</p>
+
+<figure class="lab" id="fig-slow">
+  <div class="lab-head"><span class="fig-no">图 1-16</span><h3>二阶近似 \(1+\beta^2/2\) 在哪儿开始不够用</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="洛伦兹因子的二阶近似相对误差随速度比变化的曲线"></svg></div>
+  <figcaption class="lab-foot"><p>横轴 \(\beta\)，纵轴是二阶近似 \(1+\beta^2/2\) 相对真值 \(\gamma\) 的误差。曲线在 \(\beta\lt0.1\) 时贴着零，\(\beta=0.5\) 也只有几个百分点，到 \(0.9\) 已接近四成。图中红点取 \(\beta=0.50\)，落在误差还很小的一段曲线上。日常速度在这张图的最左端，误差是 \(10^{-15}\) 量级，肉眼与仪器都看不见。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-05-08">数值算例</h2>
+
+<p><b>算例 5.1 · 同一事件的坐标换算。</b>在 \(S\) 中，一个事件发生在 \(t=1.0\ \mathrm{\mu s}\)、\(x=0.5\ \mathrm{m}\)、\(y=0.2\ \mathrm{m}\)。\(S'\) 以 \(v=0.6c\) 沿 \(+x\) 运动。求它在 \(S'\) 中的坐标。</p>
+
+<p>参数：\(\beta=0.6\)、\(\gamma=1.25\)；\(ct=3\times10^8\ \mathrm{m/s}\times1.0\times10^{-6}\ \mathrm{s}=300\ \mathrm{m}\)。</p>
+
+<p>横坐标：\(x'=\gamma(x-\beta ct)=1.25\times(0.5-0.6\times300)=1.25\times(0.5-180)=-224.4\ \mathrm{m}\)。</p>
+
+<p>时间：\(ct'=\gamma(ct-\beta x)=1.25\times(300-0.6\times0.5)=1.25\times(300-0.3)=374.6\ \mathrm{m}\)，故 \(t'=374.6/(3\times10^8)=1.249\times10^{-6}\ \mathrm{s}=1.249\ \mathrm{\mu s}\)。垂直分量 \(y'=0.2\ \mathrm{m}\) 不变。</p>
+
+<p>核对间隔：\(c^2t^2-x^2=(300)^2-(0.5)^2=89999.75\ \mathrm{m^2}\)。取未舍入的 \(ct'=374.625\ \mathrm{m}\)、\(x'=-224.375\ \mathrm{m}\)，\(c^2t'^2-x'^2=140343.9-50344.1=89999.8\ \mathrm{m^2}\)，与左边同量，末位差 \(0.05\) 来自舍入。若先把 \(ct'\) 圆到 \(374.6\) 再平方，会人为造出 30 \(\mathrm{m^2}\) 的偏差——不变式是严格相等的。</p>
+
+<p>量纲：\(x\) 与 \(vt\) 都是 \(\mathrm{m}\)，\(vx/c^2\) 是 \(\mathrm{s}\)。适用条件：\(v=0.6c\)、坐标轴平行、原点在 \(t=0\) 时重合；若原点不重合，还要加平移项。</p>
+
+<p><b>算例 5.2 · 用快度做两次 boost。</b>飞船 \(A\) 相对地球以 \(0.6c\) 飞，飞船 \(B\) 相对 \(A\) 再以 \(0.6c\) 同向飞。求 \(B\) 相对地球的速度。</p>
+
+<p>快度：\(\phi_1=\operatorname{artanh}(0.6)=\frac12\ln\frac{1.6}{0.4}=0.6931\)，\(\phi_2=0.6931\)。相加得 \(\phi=1.3863\)，故 \(\beta=\tanh(1.3863)=0.8824\)，即 \(v=0.8824c=2.646\times10^8\ \mathrm{m/s}\)。</p>
+
+<p>用速度合成公式对照：\((0.6+0.6)/(1+0.6\times0.6)\,c=(1.2/1.36)\,c=0.8824c\)，一致。再叠一次：\(\phi=2.0794\)，\(\beta=\tanh(2.0794)\approx0.9692\)。叠 \(n\) 次 \(0.6c\)，\(\beta=\tanh(0.6931n)\to1\)，永远不越过 \(1\)。</p>
+
+<p>量纲：\(\phi\) 与 \(\beta\) 都无量纲。适用条件：同向 boost；反向时 \(\phi\) 取负。多次叠加时，快度法比反复代速度公式快得多。</p>
+
+<div class="wrong">
+  <span class="tag">只改 x，忘了改 t</span>
+  <p>写成 \(x'=\gamma(x-vt)\)、\(t'=t\)。这是把洛伦兹变换当成“伽利略变换加一个 \(\gamma\)”。改的恰恰是时间坐标：只要 \(t'\) 里没有 \(-vx/c^2\)，光速就不再不变，同时性偏差也整条消失。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">丢掉 c²</span>
+  <p>写成 \(t'=\gamma(t-vx)\)。\(vx\) 的单位是 \(\mathrm{m^2/s}\)，不是秒；必须除以 \(c^2\) 才变成时间。检查办法：把 \(v=0.6c\)、\(x=300\ \mathrm{m}\)、\(t=1\ \mathrm{\mu s}\) 代进去，看第二项是不是与 \(t\) 同量级。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 boost 当成“物体被加速”</span>
+  <p>说“飞船加速到 \(0.6c\)，所以用 boost”。boost 是两个惯性系之间的坐标关系，不涉及任何加速过程；物体在换系前后都做匀速直线运动。真正的加速要另算，L4-09 才会处理沿世界线的固有时。</p>
+</div>
+
+<h2 id="s-L4-05-09">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>写出 \(S'\) 相对 \(S\) 以 \(v\) 沿 \(-x\) 运动的洛伦兹变换与逆变换。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>正变换：</b>\(x'=\gamma(x+vt)\)、\(t'=\gamma(t+vx/c^2)\)、\(y'=y\)、\(z'=z\)。</p>
+    <p><b>逆变换：</b>\(x=\gamma(x'-vt')\)、\(t=\gamma(t'-vx'/c^2)\)。</p>
+    <p><b>要点：</b>\(S'\) 沿 \(-x\) 等价于把 \(v\) 换成 \(-v\) 代入标准式。检查逆变换最快的方法：把正变换连做两次，看是否回到 \((x,t)\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>证明 \(c^2t^2-x^2\) 在 boost 下不变（\(y,z\) 不变时）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>计算：</b>\(c^2t'^2-x'^2=\gamma^2\big[(ct-\beta x)^2-(x-\beta ct)^2\big]\)。</p>
+    <p><b>展开：</b>\((ct)^2-2\beta ctx+\beta^2x^2-x^2+2\beta ctx-\beta^2c^2t^2=(1-\beta^2)\big[(ct)^2-x^2\big]\)，交叉项相消。</p>
+    <p><b>乘 \(\gamma^2\)：</b>\(\gamma^2(1-\beta^2)=1\)，故 \(c^2t'^2-x'^2=c^2t^2-x^2\)。</p>
+    <p><b>要点：</b>这就是“间隔不变”，L4-07 会把它升格为时空几何的公理。它也是洛伦兹变换被称为“伪正交变换”的原因。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>若 \(v=c\)，洛伦兹变换会怎样？为什么不能有“光速参考系”？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>系数：</b>\(\gamma\to\infty\)，\(x'=\gamma(x-ct)\)、\(t'=\gamma(t-x/c)\) 都发散；对 \(x=ct\) 的光事件，出现 \(0\cdot\infty\) 的不定式。</p>
+    <p><b>物理：</b>若存在光速参考系，光在该系中应当静止；但光速不变说任何惯性系中光速都是 \(c\)，直接矛盾。故“光速参考系”不是合法的惯性系。</p>
+    <p><b>要点：</b>\(v\lt c\) 是 boost 的存在条件；\(v=c\) 只能作为极限，不能当成参考系。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-04.html"><span class="dir">上一课 · L4-04</span><span class="to">← 长度收缩与杆–洞佯谬</span></a><a class="next" href="L4-06.html"><span class="dir">下一课 · L4-06</span><span class="to">速度合成与光行差 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+
+  /* ---------- 图 1-13 线性系数与光速不变 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-lin svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var ox = 170, oy = 275, sc = 95;
+
+    el('line', {x1:24, y1:oy, x2:344, y2:oy, class:'axis'}, gBase);
+    el('line', {x1:ox, y1:oy, x2:ox, y2:64, class:'axis'}, gBase);
+    el('text', {x:336, y:oy+18, 'font-size':'11', fill:tk().muted, text:'x'}, gBase);
+    el('text', {x:ox-26, y:74, 'font-size':'11', fill:tk().muted, text:'ct'}, gBase);
+    el('line', {x1:ox, y1:oy, x2:ox+170, y2:oy-170, stroke:tk().accent, 'stroke-width':'1.6', 'stroke-dasharray':'5 4'}, gBase);
+    el('line', {x1:ox, y1:oy, x2:ox-170, y2:oy-170, stroke:tk().accent, 'stroke-width':'1.6', 'stroke-dasharray':'5 4'}, gBase);
+    el('text', {x:262, y:196, 'font-size':'10.5', fill:tk().accent, text:'x = ct'}, gBase);
+    el('text', {x:10, y:196, 'font-size':'10.5', fill:tk().accent, text:'x = −ct'}, gBase);
+
+    var X0=400, X1=690, Y0=300, Y1=60;
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-2, y:Y1-10, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'k'}, gBase);
+    el('text', {x:X0-40, y:Y1-18, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'u′/c'}, gBase);
+    var i, kx, ky;
+    for(i=0;i<=3;i++){
+      kx=X0+(X1-X0)*i/3;
+      el('line', {x1:kx, y1:Y0, x2:kx, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:kx, y:Y0+19, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:num(i*0.3,1)}, gBase);
+    }
+    for(i=0;i<=2;i++){
+      ky=Y0-(Y0-Y1)*i/2;
+      el('line', {x1:X0-4, y1:ky, x2:X0, y2:ky, stroke:tk().muted}, gBase);
+      el('text', {x:X0-26, y:ky+3, 'font-size':'9.5', fill:tk().muted, text:String(i)}, gBase);
+    }
+    var yone = Y0-(Y0-Y1)/2.2;
+    el('line', {x1:X0, y1:yone, x2:X1, y2:yone, stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gBase);
+    el('text', {x:X0+6, y:yone-6, 'font-size':'10', fill:tk().warm, text:'光速：u′ = c'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var b = 0.6;
+      var k = 0.6;
+      L.clear(gDyn);
+      /* S′ 两条轴 */
+      el('line', {x1:ox, y1:oy, x2:ox+sc*b*1.7, y2:oy-sc*1.7, stroke:tk().warm, 'stroke-width':'2'}, gDyn);
+      el('text', {x:ox+sc*b*1.7+4, y:oy-sc*1.7-4, 'font-size':'10', fill:tk().warm, text:'ct′'}, gDyn);
+      el('line', {x1:ox, y1:oy, x2:ox+sc*1.6, y2:oy-sc*b*1.6, stroke:tk().warm, 'stroke-width':'2'}, gDyn);
+      el('text', {x:ox+sc*1.6+14, y:oy-sc*b*1.6+22, 'font-size':'10', fill:tk().warm, text:'x′'}, gDyn);
+
+      /* 光速曲线 */
+      var d = '', pen = false, u;
+      for(i=0;i<=240;i++){
+        var kk = 0.9*i/240;
+        u = (1-b)/(1-kk);
+        var px = X0+(X1-X0)*kk/0.9;
+        var py = Y0-(Y0-Y1)*u/2.2;
+        if(!isFinite(u) || u<0 || u>2.2){ pen=false; continue; }
+        d += (pen?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);
+        pen = true;
+      }
+      el('path', {d:d, class:'curve'}, gDyn);
+      var xb = X0+(X1-X0)*b/0.9;
+      el('line', {x1:xb, y1:Y0, x2:xb, y2:Y1, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('text', {x:xb+4, y:Y1+12, 'font-size':'9.5', fill:tk().muted, text:'k=β'}, gDyn);
+
+      u = (1-b)/(1-k);
+      var mx = X0+(X1-X0)*k/0.9;
+      var my = Y0-(Y0-Y1)*Math.min(u,2.2)/2.2;
+      el('line', {x1:mx, y1:Y0, x2:mx, y2:my, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:mx, cy:my, r:6, fill:tk().accent}, gDyn);
+      el('text', {x:mx+8, y:my-8, 'font-size':'10.5', fill:tk().accent, text:'u′='+num(u,3)+'c'}, gDyn);
+
+      var ok = Math.abs(u-1) < 0.004;
+    }
+    draw();
+  })();
+
+  /* ---------- 图 1-14 斜坐标 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-skew svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var ox = 150, oy = 300, sc = 90;
+    var i, j;
+
+    el('line', {x1:24, y1:oy, x2:690, y2:oy, class:'axis'}, gBase);
+    el('line', {x1:ox, y1:oy, x2:ox, y2:26, class:'axis'}, gBase);
+    el('text', {x:682, y:oy+19, 'font-size':'11', fill:tk().muted, text:'x'}, gBase);
+    el('text', {x:ox-34, y:44, 'text-anchor':'end', 'font-size':'11', fill:tk().muted, text:'ct'}, gBase);
+    for(i=1;i<=5;i++){
+      el('line', {x1:ox+sc*i, y1:oy, x2:ox+sc*i, y2:26, class:'grid'}, gBase);
+      el('text', {x:ox+sc*i, y:oy+16, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(i)}, gBase);
+    }
+    for(j=1;j<=3;j++){
+      el('line', {x1:24, y1:oy-sc*j, x2:690, y2:oy-sc*j, class:'grid'}, gBase);
+      el('text', {x:ox-12, y:oy-sc*j+3, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:String(j)}, gBase);
+    }
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var b = parseFloat(document.getElementById('s-b14').value);
+      var xt = parseFloat(document.getElementById('s-x14').value);
+      var ct = 2.4;
+      L.clear(gDyn);
+      i = 0;
+      /* S′ 轴 */
+      el('line', {x1:ox, y1:oy, x2:ox+sc*b*3, y2:oy-sc*3, stroke:tk().warm, 'stroke-width':'2.2'}, gDyn);
+      el('text', {x:ox+sc*b*2.9-24, y:oy-sc*2.9+6, 'font-size':'10.5', fill:tk().warm, text:'ct′'}, gDyn);
+      el('line', {x1:ox, y1:oy, x2:ox+sc*3.4, y2:oy-sc*b*3.4, stroke:tk().warm, 'stroke-width':'2.2'}, gDyn);
+      el('text', {x:ox+sc*3.4+4, y:oy-sc*b*3.4+16, 'font-size':'10.5', fill:tk().warm, text:'x′'}, gDyn);
+      /* 等 ct′ 线：ct = τ + βx */
+      for(var t=0.6;t<=2.4;t+=0.6){
+        el('line', {x1:ox+sc*(-0.6), y1:oy-sc*(t+b*(-0.6)), x2:ox+sc*4.2, y2:oy-sc*(t+b*4.2), stroke:tk().warm, 'stroke-width':'0.9', 'stroke-dasharray':'2 4', opacity:'0.45'}, gDyn);
+      }
+      /* 等 x′ 线：x = ξ + βct，只画 ct ≥ 0 的部分 */
+      for(var xi=0;xi<=3;xi+=1){
+        el('line', {x1:ox+sc*xi, y1:oy, x2:ox+sc*(xi+b*3.2), y2:oy-sc*3.2, stroke:tk().warm, 'stroke-width':'0.9', 'stroke-dasharray':'2 4', opacity:'0.45'}, gDyn);
+      }
+      /* 事件与读数 */
+      var g = 1/Math.sqrt(1-b*b);
+      var xp = g*(xt-b*ct);
+      var tp = g*(ct-b*xt);
+      var PX = ox+sc*xt, PY = oy-sc*ct;
+      var F1X = ox+sc*xp, F1Y = oy-sc*(b*xp);
+      var F2X = ox+sc*(b*tp), F2Y = oy-sc*tp;
+      el('line', {x1:PX, y1:PY, x2:F1X, y2:F1Y, stroke:tk().accent, 'stroke-width':'1.1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('line', {x1:PX, y1:PY, x2:F2X, y2:F2Y, stroke:tk().accent, 'stroke-width':'1.1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('circle', {cx:PX, cy:PY, r:6, fill:tk().accent}, gDyn);
+      el('text', {x:PX+9, y:PY-8, 'font-size':'10.5', fill:tk().accent, text:'P'}, gDyn);
+      el('circle', {cx:F1X, cy:F1Y, r:4, fill:tk().warm}, gDyn);
+      el('circle', {cx:F2X, cy:F2Y, r:4, fill:tk().warm}, gDyn);
+
+      document.getElementById('skew-read').innerHTML =
+        'S 中：ct = <b>'+num(ct,1)+'</b> m，x = <b>'+num(xt,1)+'</b> m　→　'+
+        'S′ 中：ct′ = <b>'+num(tp,2)+'</b> m，x′ = <b>'+num(xp,2)+'</b> m　'+
+        '（间隔 '+num(ct*ct-xt*xt,2)+' m²）';
+    }
+    L.bind('s-b14', draw);
+    L.bind('s-x14', draw);
+  })();
+
+  /* ---------- 图 1-15 不变量双曲线 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-hyp svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var ox = 360, oy = 300, sc = 52;
+    var i, x, y, d, pen;
+
+    el('line', {x1:40, y1:oy, x2:680, y2:oy, class:'axis'}, gBase);
+    el('line', {x1:ox, y1:oy, x2:ox, y2:28, class:'axis'}, gBase);
+    el('text', {x:672, y:oy+19, 'font-size':'11', fill:tk().muted, text:'x (m)'}, gBase);
+    el('text', {x:ox-24, y:44, 'text-anchor':'end', 'font-size':'11', fill:tk().muted, text:'ct (m)'}, gBase);
+    el('line', {x1:ox-270, y1:oy-270, x2:ox+270, y2:oy+270, class:'ghost'}, gBase);
+    el('line', {x1:ox+270, y1:oy-270, x2:ox-270, y2:oy+270, class:'ghost'}, gBase);
+
+    function branch(s2, cls){
+      d = ''; pen = false;
+      for(i=0;i<=320;i++){
+        x = -5.4 + 10.8*i/320;
+        y = Math.sqrt(s2+x*x);
+        var px = ox+sc*x, py = oy-sc*y;
+        if(py < 26 || py > oy || px < 36 || px > 686){ pen=false; continue; }
+        d += (pen?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);
+        pen = true;
+      }
+      el('path', {d:d, fill:'none', stroke:cls, 'stroke-width':cls===tk().warm?'1.4':'2.2', 'stroke-dasharray':cls===tk().warm?'5 4':'none'}, gBase);
+    }
+    branch(12.25, tk().warm);
+    branch(6.25, tk().accent);
+    el('text', {x:ox+sc*3.2+6, y:oy-sc*Math.sqrt(6.25+3.2*3.2)-6, 'font-size':'10', fill:tk().accent, text:'s² = 6.25'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var b = 0.4;
+      var g = 1/Math.sqrt(1-b*b);
+      var ct = g*2.5;
+      var xp = b*ct;
+      L.clear(gDyn);
+      var PX = ox+sc*xp, PY = oy-sc*ct;
+      el('line', {x1:ox, y1:PY, x2:PX, y2:PY, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('line', {x1:PX, y1:oy, x2:PX, y2:PY, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:PX, cy:PY, r:7, fill:tk().red}, gDyn);
+      el('text', {x:PX+18, y:PY+24, 'font-size':'10.5', fill:tk().red, text:'ct='+num(ct,2)+', x='+num(xp,2)}, gDyn);
+    }
+    draw();
+  })();
+
+  /* ---------- 图 1-16 低速近似的误差 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-slow svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 90, X1 = 680, Y0 = 280, Y1 = 60;
+    var i, x, y, d = '';
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-6, y:Y0+36, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'β'}, gBase);
+    el('text', {x:X0-56, y:Y1-16, 'font-size':'10.5', fill:tk().muted, text:'相对误差'}, gBase);
+    for(i=0;i<=6;i++){
+      x = X0+(X1-X0)*i/6;
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0+19, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(num(i*0.15,2))}, gBase);
+    }
+    for(i=0;i<=3;i++){
+      y = Y0-(Y0-Y1)*i/3;
+      el('line', {x1:X0-4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0-28, y:y+3, 'font-size':'9.5', fill:tk().muted, text:String(i*15)+'%'}, gBase);
+    }
+    for(i=0;i<=300;i++){
+      var b = 0.9*i/300;
+      var rel = 1-(1+b*b/2)*Math.sqrt(1-b*b);
+      x = X0+(X1-X0)*b/0.9;
+      y = Y0-(Y0-Y1)*rel/0.45;
+      d += (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    el('path', {d:d, class:'curve'}, gBase);
+    el('text', {x:X0+240, y:Y0-150, 'font-size':'10.5', fill:tk().accent, text:'1 − (1+β²/2)/γ'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var b = 0.5;
+      var g = 1/Math.sqrt(1-b*b);
+      var ap = 1+b*b/2;
+      var rel = 1-ap/g;
+      L.clear(gDyn);
+      var px = X0+(X1-X0)*b/0.9;
+      var py = Y0-(Y0-Y1)*rel/0.45;
+      el('line', {x1:px, y1:Y0, x2:px, y2:py, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:6, fill:tk().red}, gDyn);
+    }
+    draw();
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-02 解析函数与柯西–黎曼条件 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-01.html">01</a><a href="L3-02.html">02</a><a href="L3-03.html">03</a>
+    <a href="L3-04.html">04</a><a href="L3-05.html">05</a><a href="L3-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 1 章 · L3-02</span></div>
+  <h1>解析函数与柯西–黎曼条件</h1>
+  <p class="standfirst">站在山坡上，往正东走一步量一次坡度，再往正北走一步量一次坡度。两个数不一样，地形图上处处如此，谁也不会觉得奇怪。复函数没有这份自由：\(z\) 从哪个方向逼近 \(z_0\)，差商都得落到同一个复数上。方向有连续无穷多个，条件一下子紧到苛刻，可最后只压成两条偏微分方程。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-17 偏导数与梯度、L3-01 复数</span>
+    <span>这一节解决：复导数 · C-R 两式 · 调和函数 · 局部旋转缩放</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
+  <p>一、二元函数在一点的几个偏导都存在，能不能保证它在这点可微？二、复数乘法 \((a+\mathrm ib)(c+\mathrm id)\) 的实部、虚部分别是什么？三、判断一个极限是否存在，为什么不能只验有限条路径？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、不能。偏导只沿坐标轴看，别的方向可能对不上；要补一句“偏导连续”，一阶展开才压得住所有方向。见 <a href="../vol2/L1-17.html">L1-17</a>。</p>
+    <p>二、实部 \(ac-bd\)，虚部 \(ad+bc\)。这条就是把差商拆成 \(u\)、\(v\) 分量的依据，见 <a href="L3-01.html">L3-01</a>。</p>
+    <p>三、只要有一条路径的极限不同，极限就不存在；但验过有限条路径一致，也保不住剩下的无穷多条。二元极限的定义要求所有路径一致。</p>
+  </div></details>
+</div>
+
+<p class="lede">先做一笔最便宜的账。取 \(f(z)=\bar z\)，在 \(z_0=0\) 算差商。沿实轴：\(\bar h/h=1\)。沿虚轴：\(\overline{\mathrm ih}/(\mathrm ih)=-\mathrm i\cdot(-\mathrm i)= -1\)。同一个点，两个方向，答案差一个符号。这不是算错了，是“方向”在这门课里要付的真金白银：复导数存在，意味着这些答案必须一致；而它们不一致，导数就不存在。</p>
+
+<p class="sym-line">先认三个符号：<button type="button" class="sym-hit" data-sym="fprime" data-vol="4">f′</button> 复导数、<button type="button" class="sym-hit" data-sym="zbar" data-vol="4">z̄</button> 共轭、<button type="button" class="sym-hit" data-sym="laplace" data-vol="4">∇²</button> 拉普拉斯算符。点一下看卡片。</p>
+
+<h2 id="s-L3-02-01">两条路通向同一个差商</h2>
+
+<p>复导数的写法和实数一字不差：</p>
+
+<div class="eq" id="eq-4-1-2-01">
+  \[ f'(z_0)=\lim_{\Delta z\to 0}\frac{f(z_0+\Delta z)-f(z_0)}{\Delta z}. \]
+  <span class="no">(4.1.7)</span>
+</div>
+
+<p>变的只有 \(\Delta z\) 的走法。实轴上左右两条路；复平面上一整圈方向。先挑最省事的两条：\(\Delta z=\Delta x\) 沿实轴，\(\Delta z=\mathrm i\Delta y\) 沿虚轴。极限若存在，两条路必须给出同一个复数。</p>
+
+<p>沿实轴，\(\Delta u\to0\)、\(\Delta v\to0\)，差商直接读出两个偏导：</p>
+
+<div class="eq" id="eq-4-1-2-02">
+  \[ f'(z_0)=\lim_{\Delta x\to0}\frac{\Delta u+\mathrm i\Delta v}{\Delta x}=u_x+\mathrm i v_x. \]
+</div>
+
+<p>沿虚轴，分母多一个 \(\mathrm i\)。用 \(1/\mathrm i=-\mathrm i\) 把它翻上去：</p>
+
+<div class="eq" id="eq-4-1-2-03">
+  \[ f'(z_0)=\lim_{\Delta y\to0}\frac{\Delta u+\mathrm i\Delta v}{\mathrm i\Delta y}=\frac{u_y+\mathrm i v_y}{\mathrm i}=v_y-\mathrm i u_y. \]
+</div>
+
+<p>两个结果相等，实部对实部、虚部对虚部，得到柯西–黎曼条件：</p>
+
+<div class="eq" id="eq-4-1-2-04">
+  \[ \frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}. \]
+  <span class="no">(4.1.8)</span>
+</div>
+
+<p>念出声来：\(u\) 沿横轴的变化率，等于 \(v\) 沿纵轴的变化率；\(u\) 沿纵轴的变化率，等于 \(v\) 沿横轴变化率的相反数。两条式子交叉配对，第一式管“同向”，第二式管“转向”。第二式那个负号不是笔误，它来自虚数单位平方等于 \(-1\)：分母里的 \(\mathrm i\) 翻到分子上，正负就换了。</p>
+
+<p>两条方程不是额外假设，是“两条路必须一致”的直接翻译。反过来问：只验两个坐标方向，够不够？只验两条不够，这是本页最要紧的一句。若 \(f\) 在 \(z_0\) 可微，则</p>
+
+<div class="eq" id="eq-4-1-2-05">
+  \[ f(z_0+\Delta z)=f(z_0)+A\,\Delta z+o(|\Delta z|),\qquad A=f'(z_0). \]
+</div>
+
+<p>右端 \(A\,\Delta z\) 是一次项：复数乘法，与方向无关，只与 \(\Delta z\) 的长短和夹角有关；误差项比 \(|\Delta z|\) 更高阶。任何方向趋于零，差商都趋于 \(A\)。反过来，只验两个坐标方向，得到的只是“沿这两条线的一阶系数相同”，其余方向上的高阶项还可以乱走。偏导连续时，高阶项被一致压住，两条方向的一致才升级成所有方向的一致。</p>
+
+<p><b>换一种做法会错在哪：</b>有人把 \(\Delta z\) 取成 \(0^\circ\)、\(90^\circ\)、\(45^\circ\) 三条，三边都验一遍，就宣布可导。错在“验过”的是三条直线，导数要求的是任意曲线逼近——沿抛物线、沿螺旋线过来，都得落到同一值。下一节的 \(\sqrt{|xy|}\) 会把这条漏洞撕开：它在原点的四条偏导全为零，C-R 一字不差，差商沿 \(y=x\) 却给出 \((1-\mathrm i)/2\)。</p>
+
+<figure class="lab" id="fig-dir">
+  <div class="lab-head"><span class="fig-no">图 1-04</span><h3>同一个方向、同一个步长，两个差商落在不同位置</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 390" role="img" aria-label="左图复平面上从原点沿三十五度方向取步长零点三的点，右图两个差商：共轭函数的差商落在单位圆上，模方函数的差商缩到原点附近">
+      <title>两种函数的差商位置</title>
+      <desc>左图青点从原点沿三十五度方向伸出零点三；右图金色虚线单位圆上有一个青点，表示共轭函数的差商 q 一，模恒为一；靠近原点的赭色点表示模方函数的差商 q 二，模为零点三。两个点说明方向一致与否之外，还要看模有没有随步长归零。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左边是被逼近的 \(z_0\) 与那条 \(\theta=35^\circ\)、步长 \(h=0.30\) 的方向线。右边两个点：\(f=\bar z\) 时差商 \(q_1=\mathrm e^{-2\mathrm i\theta}\)，模恒为 \(1\)，方向一换它就沿单位圆跑，找不到极限；\(f=|z|^2\) 时差商 \(q_2=h\mathrm e^{-\mathrm i\theta}\)，方向同样乱，模却只有 \(0.30\)，随 \(h\to0\) 一起缩向原点，极限存在且为 \(0\)。同一个“方向不一致”，一个致命，一个无害，分界线就是模有没有被 \(h\) 压掉。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-02-02">两条方程，三种写法</h2>
+
+<p>标准写法已经摆在 (4.1.8)。第二种叫 Wirtinger 写法，把 \(z\) 与 \(\bar z\) 当成两个独立坐标：</p>
+
+<div class="eq" id="eq-4-1-2-06">
+  \[ \frac{\partial}{\partial z}=\frac12\left(\frac{\partial}{\partial x}-\mathrm i\frac{\partial}{\partial y}\right),\qquad \frac{\partial}{\partial\bar z}=\frac12\left(\frac{\partial}{\partial x}+\mathrm i\frac{\partial}{\partial y}\right). \]
+</div>
+
+<p>把 \(f=u+\mathrm iv\) 代进第二式。先算 \(\partial_x f=u_x+\mathrm i v_x\)，再算 \(\mathrm i\partial_y f=\mathrm i u_y-v_y\)，两者相加除以 2：</p>
+
+<div class="eq" id="eq-4-1-2-07">
+  \[ \frac{\partial f}{\partial\bar z}=\frac12\Bigl[(u_x-v_y)+\mathrm i\,(v_x+u_y)\Bigr]. \]
+  <span class="no">(4.1.9)</span>
+</div>
+
+<p>括号里正是 (4.1.8) 的两个残差。于是 C-R 等价于 \(\partial f/\partial\bar z=0\)，一句话：<b>解析函数不依赖 \(\bar z\)，只依赖 \(z\)</b>。一个实可微的二元函数一般同时依赖 \(z\) 与 \(\bar z\)，解析性把后一半锁死为零。顺手算一下 \(\partial f/\partial z=\tfrac12[(u_x+v_y)+\mathrm i(v_x-u_y)]\)，C-R 成立时它正好等于 \(u_x+\mathrm i v_x\)，也就是 \(f'(z)\)。复导数不是新东西，就是 \(f\) 对 \(z\) 的偏导。</p>
+
+<p>第三种是极坐标写法。令 \(x=r\cos\theta\)、\(y=r\sin\theta\)，链式法则给出</p>
+
+<div class="eq" id="eq-4-1-2-08">
+  \[ u_r=u_x\cos\theta+u_y\sin\theta,\qquad u_\theta=-u_x r\sin\theta+u_y r\cos\theta, \]
+</div>
+
+<p>对 \(v\) 同理。把 \(u_x=v_y\)、\(u_y=-v_x\) 代进去，整理 \(u_r\) 与 \(v_\theta/r\)，两串三角项逐项对上：</p>
+
+<div class="eq" id="eq-4-1-2-09">
+  \[ \frac{\partial u}{\partial r}=\frac1r\frac{\partial v}{\partial\theta},\qquad \frac{\partial v}{\partial r}=-\frac1r\frac{\partial u}{\partial\theta}. \]
+  <span class="no">(4.1.10)</span>
+</div>
+
+<p>那个 \(1/r\) 必须留着。量纲上就能看出：\(u_r\) 是“每单位长度”，\(v_\theta\) 是“每弧度”，弧度无量纲但对应的弧长是 \(r\,\mathrm d\theta\)，所以要除以 \(r\) 才补回长度。</p>
+
+<p>拿 \(f(z)=z^2\) 核对。\(u=x^2-y^2\)、\(v=2xy\)，于是 \(u_x=2x=v_y\)、\(u_y=-2y=-v_x\)，两条成立。极坐标里 \(u=r^2\cos2\theta\)、\(v=r^2\sin2\theta\)，\(u_r=2r\cos2\theta\)，而 \(v_\theta=2r^2\cos2\theta\)，除以 \(r\) 恰好相等；第二式 \(v_r=2r\sin2\theta\) 与 \(-u_\theta/r=2r\sin2\theta\) 也对上。三种写法描述同一件事，选哪种只看方便。</p>
+
+<h2 id="s-L3-02-03">等值线为什么十字相交</h2>
+
+<p>把 C-R 的两条式子再求一次导。第一式两边对 \(x\) 求导：\(u_{xx}=v_{yx}\)；第二式两边对 \(y\) 求导：\(u_{yy}=-v_{xy}\)。二阶偏导连续时 \(v_{yx}=v_{xy}\)，两式相加，交叉项抵消：</p>
+
+<div class="eq" id="eq-4-1-2-10">
+  \[ u_{xx}+u_{yy}=0,\qquad v_{xx}+v_{yy}=0. \]
+  <span class="no">(4.1.11)</span>
+</div>
+
+<p>实部虚部各自满足拉普拉斯方程。满足它的函数叫调和函数。这一步把复分析接回了第二卷的偏微分方程：第 3 章正式处理拉普拉斯方程，而这里已经能看出解析函数为什么是它的天然解。</p>
+
+<p>几何含义值得停一下。\(\nabla u=(u_x,u_y)\) 垂直于 \(u\) 的等值线，\(\nabla v=(v_x,v_y)\) 垂直于 \(v\) 的等值线。用 C-R 把 \(\nabla v\) 写成 \((-u_y,u_x)\)，与 \(\nabla u\) 点乘：</p>
+
+<div class="eq" id="eq-4-1-2-11">
+  \[ \nabla u\cdot\nabla v=u_x(-u_y)+u_y(u_x)=0. \]
+</div>
+
+<p>点积为零，两族等值线在交点处正交。而且 \(\nabla v\) 是把 \(\nabla u\) 左转 \(90^\circ\) 再保持长度：\((-u_y,u_x)\) 正是 \((u_x,u_y)\) 逆时针转四分之一圈。所以不只是正交，两族曲线的“疏密”也一致——这是共形映射的雏形。</p>
+
+<figure class="lab" id="fig-cv">
+  <div class="lab-head"><span class="fig-no">图 1-05</span><h3>\(z^2\) 的实部虚部等值线，交点处始终成直角</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 400" role="img" aria-label="z 平方的实部等值线青色双曲线与虚部等值线朱红双曲线在 z 零等于零点九加零点六 i 处十字相交，两支梯度箭头互相垂直">
+      <title>等值线正交</title>
+      <desc>青色实线是 u 等于 x 平方减 y 平方过 z 零的等值线，朱红虚线是 v 等于二 x y 过同一点的等值线。两条曲线在 z 零处十字相交，金色两支箭头分别是两族的梯度，一支指向左上，一支指向右上，点积为零。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>固定取 \(z_0=0.90+0.60\mathrm i\)：\(u_0=0.45\)、\(v_0=1.08\)。青色是 \(u=u_0\) 的双曲线，朱红虚线是 \(v=v_0\) 的双曲线，交点处两条切线互成直角。金色箭头是 \(\nabla u\) 与 \(\nabla v\)，长度都是 \(2|z_0|\approx2.163\)，点积恒为 \(0\)。换 \(z_0\) 只让两条双曲线换位置、换弯曲方向，正交关系不会断——图里把这层“随点移动而保持”的意思一并画在了一帧上。</p></figcaption>
+</figure>
+
+<p>反过来问：给定一个调和函数 \(u\)，能不能补出 \(v\)，使 \(u+\mathrm iv\) 解析？能。用 \(v_y=u_x\) 对 \(y\) 积分，得 \(v=\int u_x\,\mathrm dy+\phi(x)\)；再用 \(v_x=-u_y\) 定 \(\phi\)，\(\phi'(x)=-u_y-\partial_x\int u_x\,\mathrm dy\)，右端只含 \(x\)，积分即得。代价是：这样得到的 \(v\) 一般只定到差一个实常数，而且在多连通区域上可能绕一圈回来差一个常数。单连通区域才保证单值，这一点下一节用围道积分说清楚。</p>
+
+<p>这里有个容易踩的坑：两个调和函数未必拼得成解析函数。各自由 \(\nabla^2=0\) 管着，只说明它们各自没有局部鼓包；要拼成 \(u+\mathrm iv\)，还得让它们满足 C-R 这对交叉方程。随手取 \(u=x^2-y^2\) 与 \(v=x^2-y^2\)，两条 C-R 都不成立，拼出来的东西不可导。调和是“各自合格”，解析是“配对合格”。</p>
+
+<h2 id="s-L3-02-04">镜头推近，只剩一次旋转加一次缩放</h2>
+
+<p>可微的一阶展开 \(f(z_0+\Delta z)\approx f(z_0)+f'(z_0)\Delta z\) 在复平面上有一个很具体的读法。乘一个复数 \(f'(z_0)\)，等于把模放大 \(|f'(z_0)|\) 倍、把辐角转过 \(\arg f'(z_0)\)。所以解析映射在每一点附近只做两件事：旋转、缩放。没有剪切，没有沿某一方向的额外拉伸。</p>
+
+<p>拿 \(f(z)=z^2\) 在 \(z_0=1.2\,\mathrm e^{\mathrm i40^\circ}\) 试。\(f'(z_0)=2z_0\)，缩放倍率 \(2.4\)，像转 \(40^\circ\)。在 \(z_0\) 附近取边长 \(0.3\) 的小方块，它在映射下的真实像与线性近似的像几乎重合；偏差来自二阶项 \(\Delta z^2\)，量级 \(|\Delta z|^2\)，这里约 \(0.3^2/2=0.045\)。方块缩一半，偏差掉到四分之一。“局部”两个字不是修辞，是可以算出误差的。</p>
+
+<p>只做旋转加缩放，就必然保角。两条曲线在 \(z_0\) 处的夹角，被 \(f\) 原样搬到像点。实可微的映射做不到：它一般带剪切，会把直角压成锐角。解析性在这里第一次显出“刚性”。三条后果先记下，证明在后面几节：</p>
+
+<ul>
+  <li>解析必无穷次可导。柯西积分公式把导数写成围道积分，积分号下能一直求导。</li>
+  <li>内部的值由边界值唯一决定。同一条边界上的两个解析函数，内部处处相等。</li>
+  <li>两个解析函数在一个有极限点的集合上相等，就在整个连通区域上相等。</li>
+</ul>
+
+<p>刚性意味着局部信息足够决定整体。实函数没有这个待遇：在小区间上随便改，外面可以光滑接上；解析函数改一点，整片区域都跟着变。这也解释了复变函数为什么能解边值问题——边界一旦给定，内部没有第二种解。</p>
+
+<h2 id="s-L3-02-05">可微一处，不等于解析</h2>
+
+<p>定义要分清两层。<b>可导</b>是逐点的：差商在这一点有极限。<b>解析</b>是区域性的：在 \(z_0\) 的某个邻域内处处可导。记 \(f\in H(\Omega)\) 表示 \(f\) 在区域 \(\Omega\) 内每点解析。这个区别不是文字游戏，下面的例子一件件把它钉住。</p>
+
+<p><b>其一，\(f(z)=|z|^2=x^2+y^2\)。</b>\(u=x^2+y^2\)、\(v=0\)。C-R 要求 \(2x=0\) 且 \(2y=0\)，只有原点满足。所以它只在原点可导，别的点全不可导。原点算不算解析？不算：解析要求邻域内处处可导，而原点任何邻域里都塞着不可导的点。</p>
+
+<p><b>其二，\(f(z)=\bar z=x-\mathrm iy\)。</b>\(u=x\)、\(v=-y\)，\(u_x=1\) 而 \(v_y=-1\)，第一条 C-R 处处失败。沿实轴的差商是 1，沿虚轴的差商是 \(-1\)，两个方向不一致。它处处不可导，更谈不上解析。</p>
+
+<p><b>其三，C-R 成立却不解析的例子。</b>取实值函数 \(f(z)=\sqrt{|xy|}\)。在原点四个偏导都是 0，C-R 成立。但差商沿 \(y=x\) 是 \(\sqrt{x^2}/(x+\mathrm ix)=(1-\mathrm i)/2\)（\(x\to0^+\)），沿 \(y=0\) 是 \(0/x=0\)。两个方向给出不同极限，导数不存在。可见 C-R 单独只是必要条件，充分性要加偏导连续。</p>
+
+<div class="wrong">
+  <span class="tag">验完两条 C-R 就宣布解析</span>
+  <p>把 \(u_x=v_y\)、\(u_y=-v_x\) 对一遍，落笔“故解析”。漏掉的是连续性：C-R 只在两个坐标方向上对齐了线性主部，其余方向靠偏导连续来兜底。\(\sqrt{|xy|}\) 在原点四条偏导全为零，C-R 一字不差，差商却随方向变。补一句“偏导连续”只要五个字，省掉它整段推导就作废。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把“某点可导”说成“该点解析”</span>
+  <p>\(|z|^2\) 在原点导数为 0，于是断言它在原点解析。解析是邻域性质，原点周围布满不可导点，它在这里恰恰不解析。判断时先问一句：这个点周围一小片里，有没有坏点？</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">极坐标 C-R 漏掉 \(1/r\)</span>
+  <p>写成 \(u_r=v_\theta\)、\(v_r=-u_\theta\)。量纲立刻不对：\(u_r\) 是每米，\(v_\theta\) 是每弧度，中间差一个长度。正确形式是 \(u_r=v_\theta/r\)、\(v_r=-u_\theta/r\)。在 \(r=1\) 的圆上两者数值相同，所以只在小圆上验算发现不了这个错。</p>
+</div>
+
+<h2 id="s-L3-02-06">算例：\(z^3\) 的两条路径对账</h2>
+
+<p>设 \(f(z)=z^3\)。先展开成实部虚部：</p>
+
+<div class="eq" id="eq-4-1-2-12">
+  \[ (x+\mathrm iy)^3=x^3+3x^2(\mathrm iy)+3x(\mathrm iy)^2+(\mathrm iy)^3=(x^3-3xy^2)+\mathrm i(3x^2y-y^3). \]
+</div>
+
+<p>故 \(u=x^3-3xy^2\)、\(v=3x^2y-y^3\)。求偏导：\(u_x=3x^2-3y^2\)，\(v_y=3x^2-3y^2\)，第一式相等；\(u_y=-6xy\)，\(v_x=6xy\)，第二式要求 \(u_y=-v_x\)，即 \(-6xy=-6xy\)，也成立。两条处处成立，所以 \(f\) 是整函数。</p>
+
+<p>导数公式给 \(f'(z)=3z^2\)。在 \(z_0=1+\mathrm i\) 处，\(z_0^2=(1+\mathrm i)^2=2\mathrm i\)，故 \(f'(z_0)=6\mathrm i\)。</p>
+
+<p>用两条路径核对。第一条 \(u_x+\mathrm i v_x\)，在 \((1,1)\)：\(u_x=3-3=0\)，\(v_x=6\)，得 \(6\mathrm i\)。第二条 \(v_y-\mathrm i u_y\)：\(v_y=3-3=0\)，\(u_y=-6\)，得 \(0-\mathrm i(-6)=6\mathrm i\)。两条一致。</p>
+
+<p>量纲：\(z\) 无量纲时 \(f'\) 也无量纲；若 \(z\) 的单位是米，\(z^3\) 的单位是立方米，\(f'\) 的单位是平方米。适用条件：C-R 只在可导点成立，这个函数全平面解析，条件自动满足。</p>
+
+<h2 id="s-L3-02-07">边界：这套判据在哪里开始失灵</h2>
+
+<p>三条边界要记牢。第一条是连续性：C-R 加偏导连续才充分，只验方程不验连续，\(\sqrt{|xy|}\) 就是现成的反例。第二条是邻域性：解析是开集上的性质，单点可导说明不了任何事，\(|z|^2\) 在原点就是标本。第三条是拓扑：给调和函数配共轭函数，单连通区域才有单值保证，多连通区域绕一圈可能差一个常数。</p>
+
+<p>极坐标形式还有自己的边界。\(r=0\) 处 \(1/r\) 爆掉，公式在那里没有意义——圆心本身不是极坐标的舞台。圆环上、角域里、割线以外，这套写法都好用；跨过原点就用直角坐标，省得跟 \(1/r\) 打架。</p>
+
+<p>最后一条最容易被忽略：C-R 是局部判据，管不了整体的多值性。\(\ln z\) 在挖掉原点的平面上处处满足 C-R，却不存在单值原函数；解析性本身没问题，问题出在区域有洞。下一节讲复积分时，这个洞会变成 \(2\pi\mathrm i\) 的来源。</p>
+
+<h2 id="s-L3-02-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>设 \(f(z)=\mathrm e^z=\mathrm e^x(\cos y+\mathrm i\sin y)\)。验证 C-R 并求 \(f'(z)\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>实虚部：</b>\(u=\mathrm e^x\cos y\)、\(v=\mathrm e^x\sin y\)。</p>
+    <p><b>C-R：</b>\(u_x=\mathrm e^x\cos y=v_y\)；\(u_y=-\mathrm e^x\sin y=-v_x\)，两条成立，且偏导处处连续，故 \(\mathrm e^z\) 是整函数。</p>
+    <p><b>导数：</b>\(f'=u_x+\mathrm i v_x=\mathrm e^x\cos y+\mathrm i\,\mathrm e^x\sin y=\mathrm e^z\)。另一条路 \(v_y-\mathrm i u_y\) 给同一个结果。\((\mathrm e^z)'=\mathrm e^z\) 与实数情形一致，说明复指数是实指数的自然延拓。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>已知调和函数 \(u=x^2-y^2\)，求共轭调和函数 \(v\)，并写出对应的解析函数 \(f=u+\mathrm iv\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>第一式：</b>\(v_y=u_x=2x\)，对 \(y\) 积分得 \(v=2xy+\phi(x)\)。</p>
+    <p><b>第二式：</b>\(v_x=2y+\phi'(x)=-u_y=2y\)，故 \(\phi'(x)=0\)，\(\phi=C\)。取 \(C=0\)，\(v=2xy\)。</p>
+    <p><b>对应函数：</b>\(f=(x^2-y^2)+2\mathrm ixy=(x+\mathrm iy)^2=z^2\)。核对：\(z^2\) 确实解析。\(v\) 只定到差一个实常数，差常数不改变 \(f\) 的导数，也不改变解析性。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>函数 \(f(z)=1/\bar z\)（\(z\ne0\)）是否解析？它与 \(1/z\) 的差别在哪？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>不解析。</b>写 \(\bar z=x-\mathrm iy\)，\(|\bar z|^2=x^2+y^2\)，故 \(f=(x+\mathrm iy)/(x^2+y^2)\)，即 \(u=x/(x^2+y^2)\)、\(v=y/(x^2+y^2)\)。</p>
+    <p><b>取 \(x=1,y=1\) 验 C-R：</b>\(u_x=(y^2-x^2)/(x^2+y^2)^2=0\)，\(v_y=(x^2-y^2)/(x^2+y^2)^2=0\)，第一式成立；\(u_y=-2xy/(x^2+y^2)^2=-0.5\)，\(v_x=-2xy/(x^2+y^2)^2=-0.5\)，第二式要求 \(u_y=-v_x\)，即 \(-0.5=0.5\)，失败。</p>
+    <p><b>差别：</b>\(1/z\) 在 \(z\ne0\) 解析；\(1/\bar z\) 处处不解析，是“反解析”函数的典型。把 \(z\) 换成 \(\bar z\) 会破坏解析性，这在共形映射里就是“方向反转”的来源。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-01.html"><span class="dir">上一课 · L3-01</span><span class="to">← 复数、复平面与欧拉公式</span></a><a class="next" href="L3-03.html"><span class="dir">下一课 · L3-03</span><span class="to">复积分与柯西定理 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var D2R = Math.PI/180;
+
+  /* ---------- 图 1-04 方向逼近与差商 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-dir svg');
+    if(!svg) return;
+    var PX=215, PY=195, S=150, QX=525, QY=195, QS=88;
+    var gBase = el('g', {}, svg);
+    el('line', {x1:PX-155, y1:PY, x2:PX+155, y2:PY, class:'axis'}, gBase);
+    el('line', {x1:PX, y1:PY-155, x2:PX, y2:PY+155, class:'axis'}, gBase);
+    el('text', {x:PX+145, y:PY-8, class:'lbl', text:'x'}, gBase);
+    el('text', {x:PX+8, y:PY-145, class:'lbl', text:'y'}, gBase);
+    el('text', {x:PX-150, y:PY+148, class:'lbl', text:'z 平面'}, gBase);
+    el('line', {x1:QX-135, y1:QY, x2:QX+135, y2:QY, class:'axis'}, gBase);
+    el('line', {x1:QX, y1:QY-135, x2:QX, y2:QY+135, class:'axis'}, gBase);
+    el('text', {x:QX+118, y:QY-8, class:'lbl', text:'Re q'}, gBase);
+    el('text', {x:QX+8, y:QY-120, class:'lbl', text:'Im q'}, gBase);
+    el('text', {x:QX-130, y:QY+122, class:'lbl', text:'差商'}, gBase);
+
+    function draw(){
+      var C = L.tokens();
+      var g = el('g', {}, svg);
+      var th = 35*D2R, h = 0.30;
+      var px = PX + S*h*Math.cos(th), py = PY - S*h*Math.sin(th);
+      el('line', {x1:PX, y1:PY, x2:px, y2:py, stroke:C.warm, 'stroke-width':1.3, 'stroke-dasharray':'5 4'}, g);
+      el('path', {d:'M '+(PX+46)+' '+PY+' A 46 46 0 0 0 '+(PX+46*Math.cos(th))+' '+(PY-46*Math.sin(th)), fill:'none', stroke:C.warm, 'stroke-width':1.1}, g);
+      el('text', {x:PX+56, y:PY-12, class:'lbl', text:'35°'}, g);
+      el('circle', {cx:PX, cy:PY, r:3, fill:C.ink}, g);
+      el('circle', {cx:px, cy:py, r:5, fill:C.accent}, g);
+      el('text', {x:PX-24, y:PY+18, class:'lbl', text:'z₀'}, g);
+      el('text', {x:px+8, y:py-8, 'font-size':'10.5', fill:C.accent, text:'h = 0.30', 'paint-order':'stroke', stroke:C.page, 'stroke-width':'3'}, g);
+
+      el('circle', {cx:QX, cy:QY, r:QS, fill:'none', stroke:C.warm, 'stroke-width':1.1, 'stroke-dasharray':'5 5'}, g);
+      el('text', {x:QX+QS*0.62+4, y:QY-QS*0.62-8, 'font-size':'10', fill:C.warm, text:'|q| = 1'}, g);
+
+      var a1 = -2*th;
+      var q1x = QX + QS*Math.cos(a1), q1y = QY - QS*Math.sin(a1);
+      el('line', {x1:QX, y1:QY, x2:q1x, y2:q1y, stroke:C.accent, 'stroke-width':1.4}, g);
+      el('circle', {cx:q1x, cy:q1y, r:5, fill:C.accent}, g);
+      el('text', {x:q1x+8, y:q1y+16, 'font-size':'10.5', fill:C.accent, text:'q₁（f = z̄）', 'paint-order':'stroke', stroke:C.page, 'stroke-width':'3'}, g);
+
+      var a2 = -th;
+      var q2x = QX + QS*h*Math.cos(a2), q2y = QY - QS*h*Math.sin(a2);
+      el('line', {x1:QX, y1:QY, x2:q2x, y2:q2y, stroke:C.red, 'stroke-width':1.4, 'stroke-dasharray':'4 3'}, g);
+      el('circle', {cx:q2x, cy:q2y, r:4.5, fill:C.red}, g);
+      el('text', {x:q2x+12, y:q2y+26, 'font-size':'10.5', fill:C.red, text:'q₂（f = |z|²）', 'paint-order':'stroke', stroke:C.page, 'stroke-width':'3'}, g);
+
+      el('text', {x:44, y:374, class:'lbl', text:'θ = 35°，h = 0.30　|q₁| = 1（不随 h 消失）　|q₂| = 0.30（随 h 归零）'}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-05 u、v 等值线正交 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-cv svg');
+    if(!svg) return;
+    var CX=360, CY=200, SC=60;
+    var gBase = el('g', {}, svg);
+    el('line', {x1:CX-300, y1:CY, x2:CX+300, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:CX, y1:CY-185, x2:CX, y2:CY+185, class:'axis'}, gBase);
+    el('text', {x:CX+290, y:CY-8, class:'lbl', text:'x'}, gBase);
+    el('text', {x:CX+8, y:CY-172, class:'lbl', text:'y'}, gBase);
+
+    function mx(x){ return CX + x*SC; }
+    function my(y){ return CY - y*SC; }
+
+    function emit(pts){
+      var d='', pen=false, i, X, Y;
+      for(i=0;i<pts.length;i++){
+        if(!pts[i]){ pen=false; continue; }
+        X = mx(pts[i][0]); Y = my(pts[i][1]);
+        if(X < 30 || X > 690 || Y < 20 || Y > 390){ pen=false; continue; }
+        d += (pen?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1);
+        pen = true;
+      }
+      return d;
+    }
+
+    function uCurve(c){
+      var out=[], i, x, y;
+      if(c > 0.02){
+        for(i=-300;i<=300;i++){ y=i/100; out.push([-Math.sqrt(y*y+c), y]); }
+        out.push(null);
+        for(i=-300;i<=300;i++){ y=i/100; out.push([Math.sqrt(y*y+c), y]); }
+      } else if(c < -0.02){
+        for(i=-300;i<=300;i++){ x=i/100; out.push([x, (x*x+c)>=0 ? -Math.sqrt(x*x+c) : null]); }
+        out.push(null);
+        for(i=-300;i<=300;i++){ x=i/100; out.push([x, (x*x+c)>=0 ? Math.sqrt(x*x+c) : null]); }
+      } else {
+        for(i=-300;i<=300;i++){ x=i/100; out.push([x, x]); }
+        out.push(null);
+        for(i=-300;i<=300;i++){ x=i/100; out.push([x, -x]); }
+      }
+      return out;
+    }
+
+    function vCurve(c){
+      var out=[], i, x;
+      if(Math.abs(c) < 0.02){ c = 0.02; }
+      for(i=1;i<=300;i++){ x=-i/100; out.push([x, c/(2*x)]); }
+      out.push(null);
+      for(i=1;i<=300;i++){ x=i/100; out.push([x, c/(2*x)]); }
+      return out;
+    }
+
+    function draw(){
+      var C = L.tokens();
+      var g = el('g', {}, svg);
+      var x0 = 0.90, y0 = 0.60;
+      var u0 = x0*x0 - y0*y0;
+      var v0 = 2*x0*y0;
+      el('path', {d:emit(uCurve(u0)), fill:'none', stroke:C.accent, 'stroke-width':2}, g);
+      el('path', {d:emit(vCurve(v0)), fill:'none', stroke:C.red, 'stroke-width':2, 'stroke-dasharray':'5 4'}, g);
+
+      function arrow(x0a, y0a, dx, dy, color, label){
+        var ux = dx, uy = dy, len = Math.sqrt(ux*ux+uy*uy);
+        ux /= len; uy /= len;
+        var sx = mx(x0a), sy = my(y0a);
+        var ex = sx + ux*62, ey = sy - uy*62;
+        el('line', {x1:sx, y1:sy, x2:ex, y2:ey, stroke:color, 'stroke-width':1.8}, g);
+        el('polygon', {points:ex+','+ey+' '+(ex-ux*12+uy*5)+','+(ey+uy*12+ux*5)+' '+(ex-ux*12-uy*5)+','+(ey+uy*12-ux*5), fill:color}, g);
+        el('text', {x:ex+ux*8, y:ey-uy*8-4, 'font-size':'10.5', fill:color, text:label, 'paint-order':'stroke', stroke:C.page, 'stroke-width':'3'}, g);
+      }
+      arrow(x0, y0, 2*x0, -2*y0, C.warm, '∇u');
+      arrow(x0, y0, 2*y0, 2*x0, C.warm, '∇v');
+      el('circle', {cx:mx(x0), cy:my(y0), r:5, fill:C.accent}, g);
+      el('text', {x:mx(x0)+9, y:my(y0)-9, 'font-size':'10.5', fill:C.ink, text:'z₀', 'paint-order':'stroke', stroke:C.page, 'stroke-width':'3'}, g);
+      el('text', {x:402, y:30, class:'lbl', text:'u：青实线　v：朱红虚线　∇u·∇v = 0'}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

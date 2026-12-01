@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-15 热传导方程与分离变量 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-13.html">13</a><a href="L3-14.html">14</a><a href="L3-15.html">15</a>
+    <a href="L3-16.html">16</a><a href="L3-17.html">17</a><a href="L3-18.html">18</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 3 章 · L3-15</span></div>
+  <h1>热传导方程与分离变量</h1>
+  <p class="standfirst">一根铜棒，左端插进冰水，右端握在手里。几分钟后，右手先觉得温，再觉得凉，最后整根棒都到了室温。冰水没有“推”任何东西过来，热量只是顺着温度梯度自己往下漏。描述这件事的方程对时间只有一阶导数，却能把初始温度的形状记得一清二楚，又一点一点把它忘掉。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-07 傅里叶级数、L3-13 偏微分方程的分类</span>
+    <span>这一节解决：热方程推导 · 分离变量 · 模态衰减 · 稳态与边界</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该回哪一节补工具。</p>
+  <p>一、\([0,L]\) 上把 \(\sin(n\pi x/L)\) 的系数求出来，前面那个因子是 \(2/L\) 还是 \(1/\pi\)？二、\(X''=-\lambda X\) 配 \(X(0)=X(L)=0\)，\(\lambda\) 为什么不能为负？三、\(\int_{-\infty}^{\infty}\mathrm e^{-x^2}\mathrm dx\) 等于多少？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、是 \(2/L\)，因为 \(\int_0^L\sin^2(n\pi x/L)\,\mathrm dx=L/2\)。\(1/\pi\) 是 \([-\pi,\pi]\) 上的约定，换区间就换因子；见 <a href="L3-07.html">L3-07</a>。</p>
+    <p>二、\(\lambda\lt0\) 时解是 \(\cosh,\sinh\)，两个端点只能同时逼出系数为零；\(\lambda=0\) 时是直线，同样只有零解。只有 \(\lambda\gt0\) 才留得下正弦；见 <a href="../vol2/L1-25.html">L1-25</a> 的常系数方程部分。</p>
+    <p>三、\(\sqrt\pi\)。本节的热核归一化要用它，峰值乘宽度正好把这个常数吃掉。</p>
+  </div></details>
+</div>
+
+<p class="lede">先记账。取棒上一小段，看单位时间里流进多少热、流出多少热，差的那一点就用来升温。账单写得越细，方程越简单：一个时间导数等于扩散率乘两个空间导数。剩下的工作，全在解这个式子。</p>
+
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="laplace" data-vol="4">∇²</button> 拉普拉斯算符、<button type="button" class="sym-hit" data-sym="phi" data-vol="4">φ</button> 场的取值、<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> 本征值、<button type="button" class="sym-hit" data-sym="Fourier" data-vol="4">ℱ</button> 傅里叶变换。点一下看卡片。</p>
+
+<h2 id="s-L3-15-01">一根细棒的热量账本</h2>
+
+<p>细棒上取区间 \([x,x+\mathrm dx]\)。单位长度储存的热量正比于温度：\(\rho c_p u\)，其中 \(\rho\) 是密度、\(c_p\) 是比热、\(u\) 是温度。热流密度记作 \(q\)，单位是 \(\mathrm{W/m^2}\)，方向沿 \(+x\) 为正。傅里叶定律说热流正比于温度梯度，并且往低温方向流：</p>
+
+<div class="eq" id="eq-4-3-15-01">
+  \[ q=-k\,u_x,\qquad k\ \text{是导热系数}. \]
+</div>
+
+<p>这段棒的热量变化率，等于左端流入减去右端流出：</p>
+
+<div class="eq" id="eq-4-3-15-02">
+  \[ \rho c_p\,\frac{\partial u}{\partial t}=-\frac{\partial q}{\partial x}. \]
+</div>
+
+<p>把 \(q=-ku_x\) 代入，负号与空间导数再抵消一次负号，得</p>
+
+<div class="eq" id="eq-4-3-15-03"><span class="no">(4.3.8)</span>
+  \[ u_t=\alpha u_{xx},\qquad \alpha=\frac{k}{\rho c_p}. \]
+</div>
+
+<p>量纲核对。\(k\) 的单位是 \(\mathrm{W/(m\cdot K)}=\mathrm{J/(s\cdot m\cdot K)}\)，\(\rho c_p\) 的单位是 \(\mathrm{J/(m^3\cdot K)}\)，相除得 \(\mathrm{m^2/s}\)。这正是“长度平方除以时间”，与扩散的图像吻合：时间越长，热量走出的距离按 \(\sqrt t\) 增长，而不是按 \(t\) 线性增长。三维情形把 \(u_{xx}\) 换成 \(\nabla^2u\)。</p>
+
+<div class="wrong">
+  <p><b>把导热系数直接当扩散率。</b>写 \(u_t=k u_{xx}\)，再代入铜的 \(k\approx400\ \mathrm{W/(m\cdot K)}\)。方程左边是 K/s，右边是 \((\mathrm{W/(m\cdot K)})\cdot(\mathrm{K/m^2})\)，单位对不上；系数必须是 \(\alpha=k/(\rho c_p)\)，单位 \(\mathrm{m^2/s}\)。铜的 \(\alpha\approx1.1\times10^{-4}\ \mathrm{m^2/s}\)，与 400 差了许多个数量级。量纲不合，数值再准也没有意义。</p>
+</div>
+
+<h2 id="s-L3-15-02">时间一阶，为什么只要一个初值</h2>
+
+<p>方程对时间是一阶的，所以只要 \(u(x,0)\) 一个初始条件，往后每个时刻都被定死；边界条件另给。波动方程对时间是二阶，必须同时知道初始位移和初始速度。差别不在数学技巧，而在物理：热传导没有惯性。温度场没有“动量”可以继承，某一刻的温度分布本身就决定了下一刻往哪边走。</p>
+
+<p>代价是传播速度。抛物型方程不允许特征线，信息向所有方向同时扩散。初值取一个 δ 热点，只要 \(t\gt0\)，整根无限长棒上处处非零，解是高斯型的热核：</p>
+
+<div class="eq" id="eq-4-3-15-04">
+  \[ G(x,t)=\frac{1}{\sqrt{4\pi\alpha t}}\exp\!\left(-\frac{x^2}{4\alpha t}\right),\qquad \int_{-\infty}^{\infty}G\,\mathrm dx=1. \]
+</div>
+
+<p>峰值按 \(1/\sqrt t\) 下降，宽度按 \(\sqrt t\) 增长；峰高乘 \(\sqrt{4\pi\alpha t}\) 恰好是 \(1\)，归一化又让总面积严格保持为 \(1\)。热量既没多也没少，只是摊开了。波动方程的波前以有限速度 \(c\) 推进，波前之外严格为零；热方程没有这样一条干净的边界。把“任意小的时间后全轴都热了”当成悖论，是把扩散当成了推进：它从不搬运物质，只抹平差异。</p>
+
+<figure class="lab" id="fig-heat">
+  <div class="lab-head"><span class="fig-no">图 3-05</span><h3>热核：峰值变矮、宽度变宽，面积始终是一</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="扩散率 0.05 平方米每秒时，时间 0.4 秒的高斯热核峰值约 2，时间 0.8 秒的峰值约 1.41，两者面积都等于一">
+      <title>高斯热核随时间的展宽</title>
+      <desc>横轴 x 从负二到二米，纵轴为热核密度。青色实线是 t 等于 0.4 秒的核，峰高约 1.995；朱红虚线是 t 等于 0.8 秒的核，峰高约 1.41。赭色短线标出各自的半宽，约为 0.283 米与 0.4 米。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>青线是 \(t=0.4\ \mathrm{s}\) 的热核，朱红虚线把时间加倍到 \(0.8\ \mathrm{s}\)。扩散率固定为 \(\alpha=0.05\ \mathrm{m^2/s}\)。峰值从 \(1.995\ \mathrm{m^{-1}}\) 降到 \(1.41\ \mathrm{m^{-1}}\)，半宽从 \(0.283\ \mathrm{m}\) 涨到 \(0.4\ \mathrm{m}\)——正好各自的 \(\sqrt2\) 倍，因为两者只以乘积 \(\alpha t\) 出现。底部的赭色标尺是 \(\pm\sqrt{4\alpha t}\)。曲线变矮变胖，面积仍是 1：热量守恒，只是摊得更开。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-15-03">把 x 与 t 分开，边界把 λ 钉死</h2>
+
+<p>先看无源、两端定为零温的齐次问题：\(u(0,t)=u(L,t)=0\)。设 \(u(x,t)=X(x)T(t)\)，代入 \(u_t=\alpha u_{xx}\)，两边除以 \(\alpha XT\)：</p>
+
+<div class="eq" id="eq-4-3-15-05"><span class="no">(4.3.9)</span>
+  \[ \frac{T'(t)}{\alpha T(t)}=\frac{X''(x)}{X(x)}=-\lambda. \]
+</div>
+
+<p>左边只随 \(t\) 变，右边只随 \(x\) 变。等式对所有 \((x,t)\) 成立，一个只随 \(t\) 变的量等于一个只随 \(x\) 变的量，唯一可能是两者都等于同一个常数。常数写成 \(-\lambda\) 只是习惯，符号马上会被边界条件钉死。</p>
+
+<p>拆成两个常微分方程：\(T'=-\alpha\lambda T\) 与 \(X''=-\lambda X\)，边界转为 \(X(0)=X(L)=0\)。分三种符号讨论。若 \(\lambda=-\mu^2\lt0\)，则 \(X=A\cosh\mu x+B\sinh\mu x\)。\(X(0)=0\) 给 \(A=0\)，\(X(L)=0\) 给 \(B\sinh\mu L=0\)。\(\sinh\mu L\ne0\)，只能 \(B=0\)，只有零解。若 \(\lambda=0\)，\(X=Cx+D\)，两个边界同样逼出 \(C=D=0\)。只剩 \(\lambda\gt0\)，写成 \(\lambda=\mu^2\)：</p>
+
+<div class="eq" id="eq-4-3-15-06">
+  \[ X=A\cos\mu x+B\sin\mu x,\qquad X(0)=0\Rightarrow A=0,\qquad X(L)=0\Rightarrow \sin\mu L=0. \]
+</div>
+
+<p>于是 \(\mu L=n\pi\)，本征值与对应的形状都离散了：</p>
+
+<div class="eq" id="eq-4-3-15-07"><span class="no">(4.3.10)</span>
+  \[ \lambda_n=\left(\frac{n\pi}{L}\right)^2,\qquad X_n(x)=\sin\frac{n\pi x}{L},\qquad n=1,2,3,\dots \]
+</div>
+
+<p>本征值不是可以任选的旋钮，它是“能被两端钉住的驻波频率”。\(n=1\) 是基模，半个正弦；\(n=2\) 是一个完整的正弦，中间多一个节点；每增加一模，空间振荡加倍，本征值按 \(n^2\) 增长。时间因子是</p>
+
+<div class="eq" id="eq-4-3-15-08">
+  \[ T_n(t)=\mathrm e^{-\alpha\lambda_n t}=\mathrm e^{-\alpha n^2\pi^2 t/L^2}, \]
+</div>
+
+<p>只衰减、不振荡。波动方程的时间因子是 \(\mathrm e^{\pm\mathrm i\omega t}\)，热方程没有虚数指数：它不做往返，只朝一个方向走。</p>
+
+<div class="wrong">
+  <p><b>保留负本征值和时间增长项。</b>取 \(\lambda=-4\)，把时间因子写成 \(\mathrm e^{+4\alpha t}\)，还觉得“另一个解”。齐次边界条件已经把 \(\lambda\lt0\) 的支路全部排除；若计算中出现增长的指数，一定是边界符号、方程符号或本征值代入错了。能量法也会给出同一结论：零边界下 \(\lambda\ge0\)。</p>
+</div>
+
+<h2 id="s-L3-15-04">叠加，系数由初值投影出来</h2>
+
+<p>每个乘积 \(X_nT_n\) 都满足方程与边界，线性方程允许把它们加起来：</p>
+
+<div class="eq" id="eq-4-3-15-09"><span class="no">(4.3.11)</span>
+  \[ u(x,t)=\sum_{n=1}^{\infty}b_n\,\mathrm e^{-\alpha n^2\pi^2 t/L^2}\sin\frac{n\pi x}{L},\qquad b_n=\frac{2}{L}\int_0^L u_0(x)\sin\frac{n\pi x}{L}\,\mathrm dx. \]
+</div>
+
+<p>系数来自初值。令 \(t=0\)，要求 \(\sum b_n\sin(n\pi x/L)=u_0(x)\)。两边乘 \(\sin(m\pi x/L)\)，在 \([0,L]\) 上积分，正交性</p>
+
+<div class="eq" id="eq-4-3-15-10">
+  \[ \int_0^L\sin\frac{n\pi x}{L}\sin\frac{m\pi x}{L}\,\mathrm dx=\frac{L}{2}\delta_{nm} \]
+</div>
+
+<p>把无穷和压成一项，解出 \(b_m\)。归一化因子是 \(2/L\)，不是 \(1/\pi\)：区间长度不同，因子就不同；\(1/\pi\) 是 \([-\pi,\pi]\) 上的约定，搬到这里会整体差一个系数。</p>
+
+<p>第 \(n\) 模的时间常数是</p>
+
+<div class="eq" id="eq-4-3-15-11">
+  \[ \tau_n=\frac{1}{\alpha\lambda_n}=\frac{L^2}{\alpha n^2\pi^2},\qquad \tau_1=\frac{L^2}{\alpha\pi^2}. \]
+</div>
+
+<p>高频模按 \(1/n^2\) 缩短寿命：\(n=10\) 的起伏比基模快一百倍消失。“抹平”不是什么神秘的平均，而是高阶谐波先死。又因为只要 \(t\gt0\)，每个指数都严格为正，级数逐项求导任意多次都一致收敛：初值哪怕只有 \(C^0\)，\(t\gt0\) 的解也立刻是 \(C^\infty\)。热方程对初值做的是瞬时消毒。</p>
+
+<figure class="lab" id="fig-modes">
+  <div class="lab-head"><span class="fig-no">图 3-06</span><h3>初值被拆成奇次正弦，高次模先哑</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="单位长度、初温为一的杆在 t 等于 0.02 秒时取到第九个奇次模的部分和，以及一到九各模的当前幅度">
+      <title>模态叠加与各模衰减</title>
+      <desc>左图横轴为位置零到一，金色虚线是均匀初值一，青色曲线是取到 n 等于九的部分和，已经非常贴近初值。右图五根柱子依次是 n 等于一、三、五、七、九的当前幅度，按一点零四五、零点零七二、零点零零一八、近乎零递减。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>取 \(L=1\ \mathrm{m}\)、\(\alpha=1\ \mathrm{m^2/s}\)、初温均匀为 \(1\ \mathrm{K}\)，时刻 \(t=0.02\ \mathrm{s}\)，部分和取到 \(n=9\)。金色虚线是初值，青色曲线是截断和；右柱是各奇次模的当前幅度 \(b_n(t)=\frac{4}{n\pi}\mathrm e^{-n^2\pi^2t}\)。\(n=1\) 还有 \(1.045\)，\(n=3\) 只剩 \(0.0718\)，\(n=5\) 已是 \(0.0018\)，\(n=9\) 基本归零。时间每往前走一点，高阶模掉得比低阶快 \(n^2\) 倍——这就是“抹平”的全部机关，没有别的平均过程。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-15-05">有源时先找稳态</h2>
+
+<p>内部有热源时方程多一项：\(u_t=\alpha u_{xx}+f(x,t)\)，\(f\) 的单位是 K/s。若源与边界都不随时间变，先找不随时间变的 \(w(x)\)：</p>
+
+<div class="eq" id="eq-4-3-15-12"><span class="no">(4.3.12)</span>
+  \[ \alpha w''+f=0\ \Rightarrow\ w(x)=-\frac{1}{\alpha}\int_0^x (x-s)f(s)\,\mathrm ds+C_1x+C_2. \]
+</div>
+
+<p>两个常数由两端实际温度定。特别地，源为常数、两端为零时，两次积分给</p>
+
+<div class="eq" id="eq-4-3-15-13">
+  \[ w(x)=\frac{f}{2\alpha}x(L-x),\qquad w_{\max}=w(L/2)=\frac{fL^2}{8\alpha}. \]
+</div>
+
+<p>形状是抛物线：热量从两端流出，中间最热。设 \(u=w+v\)，代入方程，源被 \(w\) 吸收：</p>
+
+<div class="eq" id="eq-4-3-15-14">
+  \[ v_t=\alpha v_{xx}+(\alpha w''+f)=\alpha v_{xx},\qquad v(0,t)=v(L,t)=0. \]
+</div>
+
+<p>\(v\) 是一个标准的齐次问题，可用上一段的级数解。而 \(v\to0\) 说明 \(u\to w\)：稳态是长时间极限，暂态是指数衰减的尾巴。求稳态直接积分，求暂态才展开成正弦，两套工具不要混用。反过来，拿级数去求稳态也行，但要算无穷多项；拿积分去求暂态则无从下手。</p>
+
+<p>稳态不一定存在。两端绝热时，全棒热量守恒：</p>
+
+<div class="eq" id="eq-4-3-15-15">
+  \[ \frac{\mathrm d}{\mathrm dt}\int_0^L u\,\mathrm dx=\int_0^L f\,\mathrm dx. \]
+</div>
+
+<p>若 \(\int_0^Lf\ne0\)，总热量单调增加或减少，温度整体一直升或一直降，没有稳态。只有源的总收支为零，才谈得上平衡。这不是解方程失败，是物理上真的没有那个终点。</p>
+
+<h2 id="s-L3-15-06">边界换一种，谱就换一套</h2>
+
+<p>三类边界写成</p>
+
+<div class="eq" id="eq-4-3-15-16">
+  \[ \text{Dirichlet}:\ u=0;\qquad \text{Neumann}:\ u_x=0;\qquad \text{Robin}:\ -k u_x=h(u-u_{\mathrm{env}}). \]
+</div>
+
+<p>Dirichlet 是两端固定温度。上面用的谱 \(\lambda_n=(n\pi/L)^2\)、\(n\ge1\) 全为正，所有模指数归零，整条曲线向零下沉。</p>
+
+<p>Neumann 是两端绝热。\(X'(0)=X'(L)=0\) 选出的不是正弦而是余弦，\(\cos(n\pi x/L)\)，并且 \(n=0,1,2,\dots\)。多出来的 \(n=0\) 对应 \(\lambda_0=0\)，本征函数是常数 \(1\)，时间因子 \(\mathrm e^0=1\)，永不衰减。它的物理含义是平均温度守恒：热量出不去，整根棒的平均值只能保持。同一个阶跃初值，Dirichlet 下两端被钉在零、整条曲线沉下去；Neumann 下两端变平、斜率零，平均 \(0.5\) 被锁死，只剩起伏被抹掉。</p>
+
+<div class="wrong">
+  <p><b>绝热棒仍令温度趋于零。</b>解 Neumann 问题时把解写成只有 \(n\ge1\) 的余弦级数，于是 \(t\to\infty\) 时温度归零。零模被漏掉了。正确极限是初值的平均 \(\frac1L\int_0^Lu_0\,\mathrm dx\)：绝热边界把总热量锁死，棒不会冷却到零，只会把起伏抹平，留下一个常数。这个错误在数值上不容易露馅——开头几十步看起来一直对，只有跑得足够久才暴露。</p>
+</div>
+
+<p>Robin 边界把内部导热与外部对流接起来，本征值由超越方程 \(\tan(\mu L)=\frac{h}{k\mu}\) 给出，没有初等显式解。它夹在两者之间：\(h\to\infty\) 时边壁被强行拉到环境温度，退化为 Dirichlet；\(h\to0\) 时边壁几乎不散热，退化为 Neumann。第 17 课的 Sturm–Liouville 理论会把这三类边界放进同一个框架。</p>
+
+<p>本征值非负还有一条不依赖显式解的证明。对零边界，</p>
+
+<div class="eq" id="eq-4-3-15-17">
+  \[ \frac{\mathrm d}{\mathrm dt}\int_0^L u^2\,\mathrm dx=2\int_0^L uu_t\,\mathrm dx=2\alpha\int_0^L uu_{xx}\,\mathrm dx=2\alpha\Bigl[uu_x\Bigr]_0^L-2\alpha\int_0^L u_x^2\,\mathrm dx. \]
+</div>
+
+<p>方括号在 Dirichlet（\(u=0\)）与 Neumann（\(u_x=0\)）下都为零，剩下 \(-2\alpha\int u_x^2\le0\)。\(L^2\) 范数单调不增，等号只在 \(u_x\equiv0\) 时成立。这一条同时给出三件事：\(\lambda\ge0\)、解对初值连续依赖、以及最大值原理的雏形——温度不会凭空造出新的极值。</p>
+
+<h2 id="s-L3-15-07">算例：铜棒冷到中点</h2>
+
+<p><b>算例 15.1。</b>铜棒长 \(L=0.50\ \mathrm m\)，热扩散率 \(\alpha=1.10\times10^{-4}\ \mathrm{m^2/s}\)，两端浸在 \(0\ {}^\circ\mathrm C\)，初始温度均匀 \(100\ {}^\circ\mathrm C\)。求中点温度随时间的变化。</p>
+
+<p>系数：</p>
+
+<div class="eq" id="eq-4-3-15-18">
+  \[ b_n=\frac{2}{L}\int_0^L100\sin\frac{n\pi x}{L}\,\mathrm dx=\frac{200}{n\pi}(1-\cos n\pi)=\frac{400}{n\pi}\quad(n\ \text{奇}), \]
+</div>
+
+<p>偶 \(n\) 为零。时间常数</p>
+
+<div class="eq" id="eq-4-3-15-19">
+  \[ \tau_1=\frac{L^2}{\alpha\pi^2}=\frac{0.25}{1.10\times10^{-4}\times9.8696}=\frac{0.25}{1.0857\times10^{-3}}=230.3\ \mathrm s, \]
+</div>
+
+<p>约 \(3.8\) 分钟。中点 \(x=L/2\) 处 \(\sin(n\pi/2)=1,-1,1,\dots\)（\(n\) 奇），故</p>
+
+<div class="eq" id="eq-4-3-15-20">
+  \[ u(L/2,t)=\frac{400}{\pi}\left[\mathrm e^{-t/\tau_1}-\frac13\mathrm e^{-9t/\tau_1}+\frac15\mathrm e^{-25t/\tau_1}-\cdots\right]. \]
+</div>
+
+<p>代入 \(t=230.3\ \mathrm s\)：\(\mathrm e^{-1}=0.36788\)，\(\mathrm e^{-9}=1.234\times10^{-4}\)，\(\mathrm e^{-25}=1.39\times10^{-11}\)。括号 \(=0.36788+\frac13(1.234\times10^{-4})=0.36792\)，乘 \(400/\pi=127.32\)，得 \(u\approx46.9\ {}^\circ\mathrm C\)。</p>
+
+<p>一个时间常数只降到 \(46.8\%\)。原因不是 \(2/\pi\)：\(2/\pi=0.637\) 是正弦基模在全长上的平均值，而中点的基模值是 \(1\)。均匀初温 \(100\) 在基模上的投影幅度是 \(\frac4\pi\times100=127.3\)，乘 \(\mathrm e^{-1}=0.3679\) 得 \(46.8\)。第三模此时只剩 \(10^{-4}\) 量级，曲线肉眼看上去已是纯正弦。</p>
+
+<p>量纲：\(\tau=L^2/\alpha\) 是 \(\mathrm{(m^2)/(m^2/s)}=\mathrm s\)；指数 \(\alpha\lambda t\) 是 \((\mathrm{m^2/s})(1/\mathrm{m^2})(\mathrm s)\)，无量纲；\(b_n\) 与 \(u\) 同为 K。适用条件：棒足够细、横向温度均匀、\(\alpha\) 为常数、两端理想恒温。</p>
+
+<p><b>算例 15.2。</b>同材料细杆 \(L=0.20\ \mathrm m\)，\(\alpha=1.10\times10^{-4}\ \mathrm{m^2/s}\)，两端 \(0\ {}^\circ\mathrm C\)，内部均匀生热 \(f=1.0\ \mathrm{K/s}\)。稳态满足 \(\alpha w''=-f\)，积分两次并用 \(w(0)=w(L)=0\) 定常数：</p>
+
+<div class="eq" id="eq-4-3-15-21">
+  \[ w(x)=\frac{f}{2\alpha}x(L-x),\qquad w_{\max}=w(L/2)=\frac{fL^2}{8\alpha}. \]
+</div>
+
+<p>数值：</p>
+
+<div class="eq" id="eq-4-3-15-22">
+  \[ w_{\max}=\frac{1.0\times0.04}{8\times1.10\times10^{-4}}=\frac{0.04}{8.8\times10^{-4}}=45.5\ \mathrm K. \]
+</div>
+
+<p>中点温度约 \(45.5\ {}^\circ\mathrm C\)（环境取 \(0\ {}^\circ\mathrm C\)）。核对：\(w''=-f/\alpha\)，故 \(\alpha w''+f=0\)；两端 \(x(L-x)=0\)。抛物线顶点在 \(x=L/2\)，因为源均匀、两端对称。</p>
+
+<p>量纲：\(f/\alpha\) 是 \((\mathrm{K/s})/(\mathrm{m^2/s})=\mathrm{K/m^2}\)，乘 \(x(L-x)\) 的 \(\mathrm{m^2}\) 给 K。适用条件：源与时间无关、边界恒定；若两端绝热且 \(\int f\ne0\)，这个稳态不存在。</p>
+
+<h2 id="s-L3-15-08">边界：把棒当一维、把 α 当常数，什么时候不成立</h2>
+
+<p>“横向温度均匀”这条假设撑起了整个一维模型。它要求棒的毕奥数 \(hL/k\) 很小：内部导热远快于表面散热，横截面上的温差可以忽略。棒变粗、表面散热变强，横向就有了真实的温度梯度，方程必须升到二维或三维，一维解给出的中点温度会偏。铝棒和铜棒能这么算，粗钢锭不能。</p>
+
+<p>\(\alpha\) 为常数也不总成立。导热系数随温度变化时，方程变成 \(u_t=(k(u)u_x)_x/(\rho c_p)\)，是拟线性的，本征值不再固定，叠加原理失效。相变材料更麻烦：熔化潜热会在某个温度上制造一个“热汇”，温度曲线在那里折一下。</p>
+
+<p>最后是“无限传播速度”。热方程把它当成数学事实接受下来，但真实材料里热量由声子、电子搬运，速度有限。当时间短到与载流子弛豫时间可比，热方程失效，要换成 Cattaneo 型方程或直接做动理学。所以这个方程管的是“慢”过程：温度变化的时间尺度远大于微观碰撞时间。它不解释热是什么，只描述热怎么摊平——下一课把时间整个拿掉，只剩平衡，账本会变成另一种形状。</p>
+
+<h2 id="s-L3-15-09">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>杆长 \(\pi\)，\(\alpha=1\)，两端零温，初值 \(u_0(x)=\sin3x\)。求 \(u(x,t)\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>识别本征模：</b>\(L=\pi\) 时本征函数是 \(\sin(nx)\)，本征值 \(\lambda_n=n^2\)。初值恰好是 \(n=3\) 的模，故 \(b_3=1\)，其余为零。</p>
+    <p><b>解：</b>\(u(x,t)=\mathrm e^{-9t}\sin3x\)。<b>核对：</b>\(u_t=-9\mathrm e^{-9t}\sin3x\)，\(u_{xx}=-9\mathrm e^{-9t}\sin3x\)，满足 \(u_t=u_{xx}\)；两端 \(\sin0=\sin3\pi=0\)。</p>
+    <p><b>要点：</b>初值是单一本征函数时，形状不变，幅度按 \(\mathrm e^{-9t}\) 衰减；一般初值才需要无穷叠加。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>杆 \([0,L]\) 两端绝热，初值 \(u_0(x)=x\)。求 \(u(x,t)\) 与 \(t\to\infty\) 的极限。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>余弦展开：</b>Neumann 边界的本征函数是 \(\cos(n\pi x/L)\)，\(n=0,1,2,\dots\)，\(\lambda_n=(n\pi/L)^2\)。常数项 \(a_0/2=\frac1L\int_0^Lx\,\mathrm dx=L/2\)。</p>
+    <p><b>系数：</b>\(a_n=\frac{2}{L}\int_0^Lx\cos\frac{n\pi x}{L}\,\mathrm dx=\frac{2L}{n^2\pi^2}\bigl[(-1)^n-1\bigr]\)。奇 \(n\) 给 \(-4L/(n^2\pi^2)\)，偶 \(n\) 为零。</p>
+    <p><b>解：</b>\(u(x,t)=\frac L2-\frac{4L}{\pi^2}\sum_{n\ \mathrm{odd}}\frac{1}{n^2}\mathrm e^{-\alpha n^2\pi^2t/L^2}\cos\frac{n\pi x}{L}\)。</p>
+    <p><b>两个核对：</b>\(t=0\)、\(x=0\) 时 \(\frac L2-\frac{4L}{\pi^2}\cdot\frac{\pi^2}{8}=0\)（用 \(\sum_{n\ \mathrm{odd}}n^{-2}=\pi^2/8\)）；\(t\to\infty\) 只剩 \(L/2\)，等于初值平均。绝热边界把总热量锁死，平均值无处可去。</p>
+    <p><b>要点：</b>零本征值就是守恒量的数学化身：绝热对称性给出守恒律，守恒律给出不衰减的常数模。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>两端绝热、内部恒源 \(f=1\gt0\)，稳态存在吗？解会长成什么样？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>能量账：</b>\(\frac{\mathrm d}{\mathrm dt}\int_0^L u\,\mathrm dx=\alpha[u_x]_0^L+\int_0^Lf\,\mathrm dx=0+L\)。绝热给 \(u_x=0\)，总热量以恒定速率 \(L\) 增加，稳态不存在。</p>
+    <p><b>解的结构：</b>拆成“线性上升加齐次暂态”：\(u(x,t)=t+C+v(x,t)\)。代回得 \(u_t=1+v_t\)、\(\alpha u_{xx}+f=\alpha v_{xx}+1\)，故 \(v_t=\alpha v_{xx}\)；绝热边界给 \(v_x(0,t)=v_x(L,t)=0\)，展开为余弦模</p>
+    <div class="eq" id="eq-4-3-15-23">\[ v(x,t)=\sum_{n\ge1}a_n\mathrm e^{-\alpha(n\pi/L)^2t}\cos\frac{n\pi x}{L},\qquad u=t+C+v. \]</div>
+    <p>这些模指数衰减，长时间后 \(u\approx t+C\)：整条曲线以恒定速率 \(1\ \mathrm{K/s}\) 平移上升。特解是 \(t\)，不是 \(t+x^2/(2\alpha)\)——把后者代回会多出一个常数源项。</p>
+    <p><b>判据：</b>稳态存在当且仅当源的总收支与边界流出能平衡，即 \(\int_0^Lf\,\mathrm dx+[\alpha u_x]_{\mathrm{boundary}}=0\)。绝热时要求 \(\int f=0\)。找不到稳态不是解方程失败，是温度真的会一直升。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-14.html"><span class="dir">上一课 · L3-14</span><span class="to">← 波动方程与达朗贝尔解</span></a><a class="next" href="L3-16.html"><span class="dir">下一课 · L3-16</span><span class="to">拉普拉斯方程与边值问题 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var el = window.Lab.el;
+
+  /* 图 3-05：热核，静态一帧，t=0.4，alpha=0.05 */
+  (function(){
+    var svg = document.querySelector('#fig-heat svg');
+    var X0 = 55, X1 = 690, Y0 = 280, SC = 95, XMIN = -2, XMAX = 2;
+    var t = 0.4, a = 0.05;
+    function px(x){ return X0 + (x - XMIN) / (XMAX - XMIN) * (X1 - X0); }
+    function py(v){ return Y0 - v * SC; }
+    function G(x, tt){ return Math.exp(-x * x / (4 * a * tt)) / Math.sqrt(4 * Math.PI * a * tt); }
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, svg);
+    el('line', {x1:px(0), y1:Y0 - 232, x2:px(0), y2:Y0 + 16, class:'axis'}, svg);
+    el('text', {x:X1, y:Y0 + 40, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'end', text:'x / m'}, svg);
+    el('text', {x:px(0) + 8, y:Y0 - 238, style:'fill:var(--muted);font-size:10.5px', text:'G / m⁻¹'}, svg);
+    var i;
+    for(i = -2; i <= 2; i++){
+      el('line', {x1:px(i), y1:Y0, x2:px(i), y2:Y0 + 5, class:'axis'}, svg);
+      el('text', {x:px(i), y:Y0 + 20, style:'fill:var(--muted);font-size:10px', 'text-anchor':'middle', text:String(i)}, svg);
+    }
+    for(i = 1; i <= 2; i++){
+      el('line', {x1:X0, y1:py(i), x2:px(-1.94), y2:py(i), class:'grid'}, svg);
+      el('text', {x:X0 - 6, y:py(i) + 4, style:'fill:var(--muted);font-size:10px', 'text-anchor':'end', text:String(i)}, svg);
+    }
+
+    function curve(tt, styleText){
+      var d = '', k, x;
+      for(k = 0; k <= 700; k++){
+        x = XMIN + (XMAX - XMIN) * k / 700;
+        d += (k ? 'L' : 'M') + px(x).toFixed(1) + ' ' + py(G(x, tt)).toFixed(1);
+      }
+      el('path', {d:d, style:'fill:none;' + styleText}, svg);
+    }
+    curve(2 * t, 'stroke:var(--red);stroke-width:1.8;stroke-dasharray:6 4');
+    curve(t, 'stroke:var(--accent);stroke-width:2.4');
+
+    var wd = Math.sqrt(4 * a * t), wd2 = Math.sqrt(8 * a * t);
+    el('line', {x1:px(-wd), y1:Y0 + 8, x2:px(wd), y2:Y0 + 8, style:'stroke:var(--warm);stroke-width:1.6'}, svg);
+    el('line', {x1:px(-wd), y1:Y0 + 3, x2:px(-wd), y2:Y0 + 13, style:'stroke:var(--warm);stroke-width:1.4'}, svg);
+    el('line', {x1:px(wd), y1:Y0 + 3, x2:px(wd), y2:Y0 + 13, style:'stroke:var(--warm);stroke-width:1.4'}, svg);
+    el('line', {x1:px(-wd2), y1:Y0 + 22, x2:px(wd2), y2:Y0 + 22, style:'stroke:var(--red);stroke-width:1.2;stroke-dasharray:5 4'}, svg);
+    el('text', {x:px(wd) + 6, y:Y0 + 11, style:'fill:var(--warm);font-size:10px', text:'±0.283 m'}, svg);
+    el('text', {x:px(0) - 8, y:py(G(0, t)) - 8, style:'fill:var(--accent);font-size:10.5px', 'text-anchor':'end', text:'峰 1.995'}, svg);
+    el('text', {x:px(0.55), y:py(G(0, 2 * t)) - 10, style:'fill:var(--red);font-size:10.5px', text:'峰 1.41'}, svg);
+    el('text', {x:X0 + 4, y:Y0 - 236, style:'fill:var(--muted);font-size:10px', text:'α = 0.05 m²/s，面积恒为 1'}, svg);
+  })();
+
+  /* 图 3-06：模态叠加与衰减，静态一帧，t=0.02，N=9 */
+  (function(){
+    var svg = document.querySelector('#fig-modes svg');
+    var X0 = 55, X1 = 470, Y0 = 275, SC = 140;
+    var BX = 525, BGAP = 31, BW = 18, SCE = 120;
+    var t = 0.02, N = 9;
+    function px(x){ return X0 + x * (X1 - X0); }
+    function py(u){ return Y0 - u * SC; }
+    function coeff(n){ return 4 / (n * Math.PI) * Math.exp(-n * n * Math.PI * Math.PI * t); }
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, svg);
+    el('line', {x1:X0, y1:Y0 - 210, x2:X0, y2:Y0 + 14, class:'axis'}, svg);
+    el('text', {x:X1, y:Y0 + 40, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'end', text:'x'}, svg);
+    el('text', {x:X0 - 6, y:Y0 - 214, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'end', text:'u'}, svg);
+    var i;
+    for(i = 0; i <= 4; i++){
+      el('line', {x1:px(i / 4), y1:Y0, x2:px(i / 4), y2:Y0 + 5, class:'axis'}, svg);
+      el('text', {x:px(i / 4), y:Y0 + 20, style:'fill:var(--muted);font-size:10px', 'text-anchor':'middle', text:(i / 4).toFixed(2)}, svg);
+    }
+    el('line', {x1:BX - 24, y1:Y0, x2:690, y2:Y0, class:'axis'}, svg);
+    el('text', {x:600, y:Y0 + 34, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'middle', text:'模幅度 bₙ(t)'}, svg);
+
+    el('line', {x1:X0, y1:py(1), x2:X1, y2:py(1), style:'stroke:var(--warm);stroke-width:1.3;stroke-dasharray:6 4'}, svg);
+    el('text', {x:X0 + 6, y:py(1) - 8, style:'fill:var(--warm);font-size:10.5px', text:'初值 u₀ = 1'}, svg);
+
+    var d = '', k, x, u, n;
+    for(k = 0; k <= 400; k++){
+      x = k / 400;
+      u = 0;
+      for(n = 1; n <= N; n += 2){ u += coeff(n) * Math.sin(n * Math.PI * x); }
+      d += (k ? 'L' : 'M') + px(x).toFixed(1) + ' ' + py(u).toFixed(1);
+    }
+    el('path', {d:d, style:'fill:none;stroke:var(--accent);stroke-width:2.3;stroke-linejoin:round'}, svg);
+
+    var ns = [1, 3, 5, 7, 9], idx, h, bx;
+    for(idx = 0; idx < ns.length; idx++){
+      n = ns[idx];
+      h = coeff(n) * SCE;
+      bx = BX + idx * BGAP;
+      el('rect', {x:bx, y:Y0 - h, width:BW, height:Math.max(h, 0), style:'fill:var(--ink);opacity:0.82'}, svg);
+      el('text', {x:bx + BW / 2, y:Y0 + 16, style:'fill:var(--muted);font-size:10px', 'text-anchor':'middle', text:String(n)}, svg);
+    }
+    el('text', {x:BX - 26, y:Y0 - 18, style:'fill:var(--accent);font-size:10.5px', text:'N = 9 部分和'}, svg);
+  })();
+})();
+</script>
+</body>
+</html>

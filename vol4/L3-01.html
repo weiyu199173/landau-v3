@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-01 复数、复平面与欧拉公式 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-01.html">01</a><a href="L3-02.html">02</a><a href="L3-03.html">03</a>
+    <a href="L3-04.html">04</a><a href="L3-05.html">05</a><a href="L3-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 1 章 · L3-01</span></div>
+  <h1>复数、复平面与欧拉公式</h1>
+  <p class="standfirst">方格纸上画一支箭头，从原点出发。乘 \(2\)，箭头变长一倍；乘 \(-1\)，箭头掉头；乘 \(0\)，箭头缩成一点。现在要求它逆时针转 \(90^\circ\)，长度不变。你翻遍实数，找不到一个乘数能办到这件事：正的只拉长，负的只掉头。复数就是从这道缺口进来的——先把“左转 \(90^\circ\)”记成一个符号 \(\mathrm i\)，再逼问一句：这套只靠 \(\mathrm i^2=-1\) 撑着的算术，会不会在某一步自相矛盾？</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L0-14 三角恒等式、L1-07 泰勒展开</span>
+    <span>这一节解决：复数四则 · 欧拉公式 · 棣莫弗 · 开方多值 · 主值</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
+  <p>一、\(\cos 2\theta\) 用 \(\cos\theta\)、\(\sin\theta\) 怎么写？二、\(\e^{x}\)、\(\sin x\)、\(\cos x\) 的泰勒级数各是什么？三、两个幂级数相加时，什么时候可以逐项合并？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、\(\cos2\theta=\cos^2\theta-\sin^2\theta\)，\(\sin2\theta=2\sin\theta\cos\theta\)；见 <a href="../sample/L0-14.html">L0-14</a>。</p>
+    <p>二、\(\e^{x}=\sum x^{n}/n!\)，\(\sin x=\sum(-1)^{k}x^{2k+1}/(2k+1)!\)，\(\cos x=\sum(-1)^{k}x^{2k}/(2k)!\)；见 <a href="../vol2/L1-07.html">L1-07</a>。</p>
+    <p>三、两个级数都在同一区间绝对收敛时，可以逐项相加、重排；只有条件收敛时才要小心。这条是本节把两个级数拼成欧拉公式的许可证。</p>
+  </div></details>
+</div>
+
+<p class="lede">先把 \(\mathrm i\) 当成一个动作，而不是一个数。平面上的箭头 \((x,y)\)，规定 \(\mathrm i\cdot(x,y)=(-y,x)\)：横纵坐标互换，第一个加负号。这恰好是逆时针转 \(90^\circ\)。转两次得 \((-x,-y)\)，也就是乘 \(-1\)。所以 \(\mathrm i^2=-1\) 不是硬性规定，是“转两次等于反向”的代数翻译。真正要检查的是：把 \(\mathrm i\) 当符号做加减乘除，会不会算出两个互相矛盾的结果。</p>
+
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="i" data-vol="4">i</button> 虚数单位、<button type="button" class="sym-hit" data-sym="zbar" data-vol="4">z̄</button> 共轭、<button type="button" class="sym-hit" data-sym="euler" data-vol="4">e<sup>iθ</sup></button> 单位圆上的点、<button type="button" class="sym-hit" data-sym="arg" data-vol="4">arg z</button> 辐角。点一下看卡片。</p>
+
+<h2 id="s-L3-01-01">实数为什么不够用</h2>
+
+<p>把平面看成一张复写纸，每个点是一个箭头。乘法要满足两件事：分配律，以及“乘完再乘”能连着算。先只看实数是怎么办到的：乘 \(a>0\) 把箭头拉长 \(a\) 倍，乘 \(-1\) 把箭头转 \(180^\circ\)。长度伸缩与角度旋转，实数只能提供 \(0^\circ\) 和 \(180^\circ\) 两种旋转。</p>
+
+<p>转 \(90^\circ\) 需要一个新的乘数。叫它 \(\mathrm i\)，并要求它对每个箭头的作用是“逆时针转直角”：\((x,y)\mapsto(-y,x)\)。这个动作做两次，\((x,y)\to(-y,x)\to(-x,-y)\)，正是乘 \(-1\)。于是 \(\mathrm i^2=-1\) 不是凭空规定的，它是这条几何动作的必然账目。</p>
+
+<p>接下来把 \(\mathrm i\) 和实数混在一起。一个箭头有横纵两个分量，写成 \(x+\mathrm iy\) 最省事：\(x\) 管横，\(\mathrm iy\) 管纵。加法逐分量，乘法按分配律展开，遇到 \(\mathrm i^2\) 就换 \(-1\)。这套规则如果自洽，复数就是一套合法的数；如果不自洽，早晚会推出 \(1=0\)。</p>
+
+<h2 id="s-L3-01-02">四则运算：把 \(\mathrm i\) 当符号，最后用 \(\mathrm i^2=-1\) 收账</h2>
+
+<p>设 \(z=x+\mathrm iy\)、\(w=u+\mathrm iv\)。加减逐分量；乘法展开：</p>
+
+<div class="eq" id="eq-4-1-1-01">
+  \[ (x+\mathrm iy)(u+\mathrm iv)=(xu-yv)+\mathrm i(xv+yu). \]
+</div>
+
+<p>这一步没有任何新假设，只是分配律加 \(\mathrm i^2=-1\)。除法要多一步：用共轭 \(\bar z=x-\mathrm iy\) 把分母变成实数。因为 \(w\bar w=u^2+v^2=|w|^2\)，所以 \(\dfrac{z}{w}=\dfrac{z\bar w}{|w|^2}\)。两条恒等式在本卷反复出现：</p>
+
+<div class="eq" id="eq-4-1-1-02">
+  \[ z\bar z=|z|^2,\qquad \Re z=\frac{z+\bar z}{2},\qquad \Im z=\frac{z-\bar z}{2\mathrm i}. \]
+</div>
+
+<p>核对一遍。取 \(z=3+4\mathrm i\)：\(|z|^2=9+16=25\)，而 \(z\bar z=(3+4\mathrm i)(3-4\mathrm i)=9+16=25\)。再取 \(z=1+\mathrm i\)：\(\Re z=(1+\mathrm i+1-\mathrm i)/2=1\)，\(\Im z=(2\mathrm i)/(2\mathrm i)=1\)。两条都对。</p>
+
+<p>除法再走一遍具体数。算 \(\dfrac{3+4\mathrm i}{2-\mathrm i}\)，上下同乘 \(2+\mathrm i\)：分母 \((2-\mathrm i)(2+\mathrm i)=5\)，分子 \((3+4\mathrm i)(2+\mathrm i)=6+3\mathrm i+8\mathrm i+4\mathrm i^2=2+11\mathrm i\)，所以商是 \(0.4+2.2\mathrm i\)。验模：\(|3+4\mathrm i|/|2-\mathrm i|=5/\sqrt5=\sqrt5\)，而 \(\sqrt{0.4^2+2.2^2}=\sqrt{0.16+4.84}=\sqrt5\)，两边相等。</p>
+
+<p>这套算术和实数一样自洽：加法有零元，乘法有单位元，每个非零元有倒数，交换律、结合律、分配律都成立。唯一的损失是“大小顺序”——复数不能再排成一条有序的线。这不是缺陷，是因为它本来就是二维的。</p>
+
+<p>还有一个常被忽略的几何事实：乘一个复数，不只是旋转，还带伸缩；除以 \(z\) 等价于乘 \(1/z\)，而 \(1/z=\bar z/|z|^2\) 是“先关于单位圆反演、再关于实轴反射”。这条读法在 L3-06 的共形映射里会变成分式线性变换的基本动作。</p>
+
+<p>把箭头写成列向量，乘法也能写成矩阵：乘 \(x+\mathrm iy\) 就是左乘 \(\begin{pmatrix}x&-y\\ y&x\end{pmatrix}\)。这个矩阵的行列式是 \(x^2+y^2=|z|^2\)，正好是面积伸缩因子；它没有实特征向量（除非 \(y=0\)），所以找不到“方向不变”的箭头——这正是“没有实数能转 \(90^\circ\)”的矩阵版本。</p>
+
+<h2 id="s-L3-01-03">欧拉公式：两个泰勒级数碰头</h2>
+
+<p>设 \(r=|z|\)、\(\theta=\arg z\)，则 \(z=r(\cos\theta+\mathrm i\sin\theta)\)。要看清括号里就是 \(\e^{\mathrm i\theta}\)，把指数函数按第二卷的泰勒级数展开，再把偶次项与奇次项分开：</p>
+
+<div class="eq" id="eq-4-1-1-03">
+  \[ \e^{\mathrm i\theta}=\sum_{n=0}^{\infty}\frac{(\mathrm i\theta)^n}{n!} =\sum_{k=0}^{\infty}\frac{(\mathrm i\theta)^{2k}}{(2k)!}+\sum_{k=0}^{\infty}\frac{(\mathrm i\theta)^{2k+1}}{(2k+1)!}. \]
+</div>
+
+<p>用 \(\mathrm i^{2k}=(-1)^k\)、\(\mathrm i^{2k+1}=\mathrm i(-1)^k\)，两个级数分别就是 \(\cos\theta\) 与 \(\mathrm i\sin\theta\) 的麦克劳林级数。于是</p>
+
+<div class="eq" id="eq-4-1-1-04">
+  \[ \e^{\mathrm i\theta}=\cos\theta+\mathrm i\sin\theta. \]
+</div>
+
+<p>这一步能成立，靠的是收敛半径无穷：相邻项比值是 \(\theta^2/((n+1)(n+2))\to0\)，两个幂级数在整个实轴上绝对收敛，可以逐项重排而不改变和。这里没有偷偷假定“复数能代入指数函数”——\(\e^{\mathrm i\theta}\) 是被级数定义的，欧拉公式是它的计算结果。</p>
+
+<p>端点核对：\(\theta=0\) 给 \(1=1\)；\(\theta=\pi\) 给 \(\e^{\mathrm i\pi}=-1\)；\(\theta=\pi/2\) 给 \(\e^{\mathrm i\pi/2}=\mathrm i\)，正是“左转 \(90^\circ\)”。三个值都对得上。</p>
+
+<figure class="lab" id="fig-euler">
+  <div class="lab-head"><span class="fig-no">图 1-02</span><h3>单位圆上的点，两条正弦曲线的投影</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="单位圆上辐角五十度的点，以及它的余弦、正弦投影曲线">
+      <title>欧拉公式的几何读法</title>
+      <desc>左边单位圆上的青点表示 e 的 iθ 次方，横坐标是余弦（青），纵坐标是正弦（朱红虚线）；右边两条曲线是角度从 0 到 360 度时两个投影的取值，赭色竖线标出当前角度 50 度。</desc>
+      <line x1="400" y1="180" x2="700" y2="180" class="axis"/>
+      <line x1="392" y1="60" x2="392" y2="300" class="axis"/>
+      <path d="392.0 84.0 L393.7 84.1 L395.4 84.2 L397.1 84.5 L398.8 84.9 L400.6 85.5 L402.3 86.1 L404.0 86.9 L405.7 87.7 L407.4 88.7 L409.1 89.8 L410.8 91.0 L412.5 92.3 L414.2 93.7 L416.0 95.2 L417.7 96.9 L419.4 98.6 L421.1 100.4 L422.8 102.3 L424.5 104.4 L426.2 106.5 L427.9 108.7 L429.6 110.9 L431.4 113.3 L433.1 115.8 L434.8 118.3 L436.5 120.9 L438.2 123.6 L439.9 126.3 L441.6 129.1 L443.3 132.0 L445.0 134.9 L446.8 137.9 L448.5 141.0 L450.2 144.0 L451.9 147.2 L453.6 150.3 L455.3 153.5 L457.0 156.8 L458.7 160.0 L460.4 163.3 L462.2 166.6 L463.9 170.0 L465.6 173.3 L467.3 176.6 L469.0 180.0 L470.7 183.4 L472.4 186.7 L474.1 190.0 L475.8 193.4 L477.6 196.7 L479.3 200.0 L481.0 203.2 L482.7 206.5 L484.4 209.7 L486.1 212.8 L487.8 216.0 L489.5 219.0 L491.2 222.1 L493.0 225.1 L494.7 228.0 L496.4 230.9 L498.1 233.7 L499.8 236.4 L501.5 239.1 L503.2 241.7 L504.9 244.2 L506.6 246.7 L508.4 249.1 L510.1 251.3 L511.8 253.5 L513.5 255.6 L515.2 257.7 L516.9 259.6 L518.6 261.4 L520.3 263.1 L522.0 264.8 L523.8 266.3 L525.5 267.7 L527.2 269.0 L528.9 270.2 L530.6 271.3 L532.3 272.3 L534.0 273.1 L535.7 273.9 L537.4 274.5 L539.2 275.1 L540.9 275.5 L542.6 275.8 L544.3 275.9 L546.0 276.0 L547.7 275.9 L549.4 275.8 L551.1 275.5 L552.8 275.1 L554.6 274.5 L556.3 273.9 L558.0 273.1 L559.7 272.3 L561.4 271.3 L563.1 270.2 L564.8 269.0 L566.5 267.7 L568.2 266.3 L570.0 264.8 L571.7 263.1 L573.4 261.4 L575.1 259.6 L576.8 257.7 L578.5 255.6 L580.2 253.5 L581.9 251.3 L583.6 249.1 L585.4 246.7 L587.1 244.2 L588.8 241.7 L590.5 239.1 L592.2 236.4 L593.9 233.7 L595.6 230.9 L597.3 228.0 L599.0 225.1 L600.8 222.1 L602.5 219.0 L604.2 216.0 L605.9 212.8 L607.6 209.7 L609.3 206.5 L611.0 203.2 L612.7 200.0 L614.4 196.7 L616.2 193.4 L617.9 190.0 L619.6 186.7 L621.3 183.4 L623.0 180.0 L624.7 176.6 L626.4 173.3 L628.1 170.0 L629.8 166.6 L631.6 163.3 L633.3 160.0 L635.0 156.8 L636.7 153.5 L638.4 150.3 L640.1 147.2 L641.8 144.0 L643.5 141.0 L645.2 137.9 L647.0 134.9 L648.7 132.0 L650.4 129.1 L652.1 126.3 L653.8 123.6 L655.5 120.9 L657.2 118.3 L658.9 115.8 L660.6 113.3 L662.4 110.9 L664.1 108.7 L665.8 106.5 L667.5 104.4 L669.2 102.3 L670.9 100.4 L672.6 98.6 L674.3 96.9 L676.0 95.2 L677.8 93.7 L679.5 92.3 L681.2 91.0 L682.9 89.8 L684.6 88.7 L686.3 87.7 L688.0 86.9 L689.7 86.1 L691.4 85.5 L693.2 84.9 L694.9 84.5 L696.6 84.2 L698.3 84.1 L700.0 84.0" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
+      <path d="392.0 180.0 L393.7 176.6 L395.4 173.3 L397.1 170.0 L398.8 166.6 L400.6 163.3 L402.3 160.0 L404.0 156.8 L405.7 153.5 L407.4 150.3 L409.1 147.2 L410.8 144.0 L412.5 141.0 L414.2 137.9 L416.0 134.9 L417.7 132.0 L419.4 129.1 L421.1 126.3 L422.8 123.6 L424.5 120.9 L426.2 118.3 L427.9 115.8 L429.6 113.3 L431.4 110.9 L433.1 108.7 L434.8 106.5 L436.5 104.4 L438.2 102.3 L439.9 100.4 L441.6 98.6 L443.3 96.9 L445.0 95.2 L446.8 93.7 L448.5 92.3 L450.2 91.0 L451.9 89.8 L453.6 88.7 L455.3 87.7 L457.0 86.9 L458.7 86.1 L460.4 85.5 L462.2 84.9 L463.9 84.5 L465.6 84.2 L467.3 84.1 L469.0 84.0 L470.7 84.1 L472.4 84.2 L474.1 84.5 L475.8 84.9 L477.6 85.5 L479.3 86.1 L481.0 86.9 L482.7 87.7 L484.4 88.7 L486.1 89.8 L487.8 91.0 L489.5 92.3 L491.2 93.7 L493.0 95.2 L494.7 96.9 L496.4 98.6 L498.1 100.4 L499.8 102.3 L501.5 104.4 L503.2 106.5 L504.9 108.7 L506.6 110.9 L508.4 113.3 L510.1 115.8 L511.8 118.3 L513.5 120.9 L515.2 123.6 L516.9 126.3 L518.6 129.1 L520.3 132.0 L522.0 134.9 L523.8 137.9 L525.5 141.0 L527.2 144.0 L528.9 147.2 L530.6 150.3 L532.3 153.5 L534.0 156.8 L535.7 160.0 L537.4 163.3 L539.2 166.6 L540.9 170.0 L542.6 173.3 L544.3 176.6 L546.0 180.0 L547.7 183.4 L549.4 186.7 L551.1 190.0 L552.8 193.4 L554.6 196.7 L556.3 200.0 L558.0 203.2 L559.7 206.5 L561.4 209.7 L563.1 212.8 L564.8 216.0 L566.5 219.0 L568.2 222.1 L570.0 225.1 L571.7 228.0 L573.4 230.9 L575.1 233.7 L576.8 236.4 L578.5 239.1 L580.2 241.7 L581.9 244.2 L583.6 246.7 L585.4 249.1 L587.1 251.3 L588.8 253.5 L590.5 255.6 L592.2 257.7 L593.9 259.6 L595.6 261.4 L597.3 263.1 L599.0 264.8 L600.8 266.3 L602.5 267.7 L604.2 269.0 L605.9 270.2 L607.6 271.3 L609.3 272.3 L611.0 273.1 L612.7 273.9 L614.4 274.5 L616.2 275.1 L617.9 275.5 L619.6 275.8 L621.3 275.9 L623.0 276.0 L624.7 275.9 L626.4 275.8 L628.1 275.5 L629.8 275.1 L631.6 274.5 L633.3 273.9 L635.0 273.1 L636.7 272.3 L638.4 271.3 L640.1 270.2 L641.8 269.0 L643.5 267.7 L645.2 266.3 L647.0 264.8 L648.7 263.1 L650.4 261.4 L652.1 259.6 L653.8 257.7 L655.5 255.6 L657.2 253.5 L658.9 251.3 L660.6 249.1 L662.4 246.7 L664.1 244.2 L665.8 241.7 L667.5 239.1 L669.2 236.4 L670.9 233.7 L672.6 230.9 L674.3 228.0 L676.0 225.1 L677.8 222.1 L679.5 219.0 L681.2 216.0 L682.9 212.8 L684.6 209.7 L686.3 206.5 L688.0 203.2 L689.7 200.0 L691.4 196.7 L693.2 193.4 L694.9 190.0 L696.6 186.7 L698.3 183.4 L700.0 180.0" style="fill:none;stroke:var(--red);stroke-width:1.8;stroke-dasharray:5 4"/>
+      <line x1="434.8" y1="72" x2="434.8" y2="288" style="stroke:var(--warm);stroke-width:1"/>
+      <circle cx="434.8" cy="118.3" r="4" style="fill:var(--accent)"/>
+      <circle cx="434.8" cy="106.5" r="4" style="fill:var(--red)"/>
+      <line x1="180" y1="180" x2="70" y2="180" class="axis"/>
+      <line x1="180" y1="180" x2="290" y2="180" class="axis"/>
+      <line x1="180" y1="180" x2="180" y2="70" class="axis"/>
+      <line x1="180" y1="180" x2="180" y2="290" class="axis"/>
+      <circle cx="180" cy="180" r="110" fill="none" class="ghost"/>
+      <line x1="180" y1="180" x2="250.7" y2="95.7" style="stroke:var(--ink);stroke-width:1.4"/>
+      <circle cx="250.7" cy="95.7" r="6.5" style="fill:var(--accent)"/>
+      <line x1="250.7" y1="95.7" x2="250.7" y2="180" style="stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3"/>
+      <line x1="250.7" y1="95.7" x2="180" y2="95.7" style="stroke:var(--red);stroke-width:1.2;stroke-dasharray:4 3"/>
+      <text class="lbl" x="255" y="88">e<tspan font-size="9" dy="-4">iθ</tspan></text>
+      <text class="lbl" x="291" y="185">1</text>
+      <text class="lbl" x="174" y="66">i</text>
+      <text class="lbl" x="66" y="185">−1</text>
+      <text class="lbl" x="174" y="304">−i</text>
+      <text class="lbl" x="702" y="185">θ</text>
+      <text class="lbl" x="686" y="74">cos θ</text>
+      <text class="lbl" x="686" y="292">sin θ</text>
+      <text class="lbl" x="426" y="66">50°</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左边：圆上的青点就是 \(\e^{\mathrm i\theta}\)，横坐标是 \(\cos\theta\)（青实线），纵坐标是 \(\sin\theta\)（朱红虚线）。右边：角度从 \(0\) 走到 \(360^\circ\) 时两个投影各画成一条曲线，赭色竖线是当前的 \(50^\circ\)。注意点在圆上转一圈，两条曲线正好各走一个周期——角度加 \(2\pi\)，函数值原样回来。这就是后面“对数多值”的根。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-01-04">乘法几何：模相乘、角相加</h2>
+
+<p>用指数形式相乘：\(r_1\e^{\mathrm i\theta_1}\cdot r_2\e^{\mathrm i\theta_2}=r_1r_2\,\e^{\mathrm i(\theta_1+\theta_2)}\)。读法只有一句：模相乘，角相加。反复自乘 \(n\) 次，得到棣莫弗定理</p>
+
+<div class="eq" id="eq-4-1-1-05">
+  \[ \bigl[r(\cos\theta+\mathrm i\sin\theta)\bigr]^n=r^n\bigl(\cos n\theta+\mathrm i\sin n\theta\bigr). \]
+</div>
+
+<p>几何上，这把“连续转 \(n\) 次相同角度”压缩成“一次转 \(n\theta\)”，长度被乘 \(n\) 次变成 \(r^n\)。取 \(n=2\)，展开左边：实部 \(\cos^2\theta-\sin^2\theta\)，虚部 \(2\sin\theta\cos\theta\)，正是二倍角公式。用复数证三角恒等式，往往比背公式短。</p>
+
+<figure class="lab" id="fig-mul">
+  <div class="lab-head"><span class="fig-no">图 1-01</span><h3>复数乘法：长度相乘，角度相加</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="两个复数的箭头与它们的乘积，乘积的角是两个角之和">
+      <title>复数乘法的几何</title>
+      <desc>青色箭头是模 1.2、辐角 40 度的 z1；赭色虚线箭头是模 0.8、辐角 25 度的 z2；朱红箭头是乘积，模 0.96、辐角 65 度。两段圆弧分别标出 40 度与再加 25 度。</desc>
+      <line x1="70" y1="195" x2="530" y2="195" class="axis"/>
+      <line x1="300" y1="35" x2="300" y2="355" class="axis"/>
+      <text class="lbl" x="534" y="199">Re</text>
+      <text class="lbl" x="308" y="42">Im</text>
+      <circle cx="300" cy="195" r="3" class="dot"/>
+      <line x1="300" y1="195" x2="414.9" y2="98.6" style="stroke:var(--accent);stroke-width:2.2"/>
+      <polygon points="414.9,98.6 408.2,110.8 401.7,103.1" style="fill:var(--accent)"/>
+      <line x1="300" y1="195" x2="390.6" y2="152.7" style="stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5"/>
+      <polygon points="390.6,152.7 381.0,162.8 376.7,153.7" style="fill:var(--warm)"/>
+      <line x1="300" y1="195" x2="350.7" y2="86.2" style="stroke:var(--red);stroke-width:2.2"/>
+      <polygon points="350.7,86.2 349.8,100.1 340.7,95.9" style="fill:var(--red)"/>
+      <path fill="none" d="M 354.0 195.0 A 54 54 0 0 0 341.4 160.3" style="stroke:var(--accent);stroke-width:1.1"/>
+      <path fill="none" d="M 353.6 150.0 A 70 70 0 0 0 329.6 131.6" style="stroke:var(--red);stroke-width:1.1;stroke-dasharray:4 4"/>
+      <text class="lbl" x="424.9" y="116.6">z₁</text>
+      <text class="lbl" x="400.6" y="144.7">z₂</text>
+      <text class="lbl" x="360.7" y="102.2">z₁z₂</text>
+      <text class="lbl" x="348" y="184">40°</text>
+      <text class="lbl" x="330" y="140">+25°</text>
+      <text class="lbl" x="86" y="230">|z₁| = 1.2　|z₂| = 0.8　|z₁z₂| = 0.96</text>
+      <text class="lbl" x="86" y="252">arg(z₁z₂) = 40° + 25° = 65°</text>
+      <text class="lbl" x="86" y="274">长度只被乘，方向只被加</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>青箭头、赭色虚箭头分别是 \(z_1\)、\(z_2\)，朱红箭头是乘积。两个角一加，箭头转到 \(65^\circ\)；两个模一乘，长度缩到 \(0.96\)。把 \(z_2\) 的角取成 \(90^\circ\)，乘积相对 \(z_1\) 正好多转四分之一圈——这就是“乘 \(\mathrm i\) 等于左转 \(90^\circ\)”的图形版本，也是图 1-02 里 \(\e^{\mathrm i\pi/2}=\mathrm i\) 的同一件事。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-01-05">开方：\(n\) 个根把圆等分</h2>
+
+<p>设 \(w^n=z=r\e^{\mathrm i\theta_0}\)，写成 \(w=\rho\e^{\mathrm i\varphi}\)，则 \(\rho^n=r\)、\(n\varphi=\theta_0+2\pi k\)。解出</p>
+
+<div class="eq" id="eq-4-1-1-06">
+  \[ w_k=r^{1/n}\exp\!\left[\mathrm i\left(\frac{\theta_0+2\pi k}{n}\right)\right],\qquad k=0,1,\dots,n-1. \]
+</div>
+
+<p>为什么恰好 \(n\) 个：\(k\) 取 \(n\) 与取 \(0\) 给出同一个角，只差 \(2\pi\)。这 \(n\) 个点等角距 \(2\pi/n\) 排在半径 \(r^{1/n}\) 的圆上，构成正 \(n\) 边形。开方不只是“把长度开方”，它还把整个圆按 \(n\) 等分。</p>
+
+<p>算例：\(z=-8=8\e^{\mathrm i\pi}\)，立方根 \(w_k=2\e^{\mathrm i(\pi+2\pi k)/3}\)。\(k=0\) 给 \(2\e^{\mathrm i\pi/3}=1+\mathrm i\sqrt3\)；\(k=1\) 给 \(2\e^{\mathrm i\pi}=-2\)；\(k=2\) 给 \(2\e^{\mathrm i5\pi/3}=1-\mathrm i\sqrt3\)。三数之和为 \(0\)（正三角形重心在原点），乘积为 \(8\e^{\mathrm i(\pi/3+\pi+5\pi/3)}=8\e^{\mathrm i3\pi}=-8\)，与 \(z\) 一致。</p>
+
+<figure class="lab" id="fig-roots">
+  <div class="lab-head"><span class="fig-no">图 1-03</span><h3>开方：三个根排成正三角形</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="负八的三个立方根在半径二的圆上排成正三角形">
+      <title>立方根在圆上等角分布</title>
+      <desc>半径二的金色虚线圆上，三个朱红点分别在 180 度、300 度、60 度，用青色线连成正三角形；三条赭色辐线从原点指向三个根。</desc>
+      <line x1="120" y1="195" x2="560" y2="195" class="axis"/>
+      <line x1="340" y1="40" x2="340" y2="350" class="axis"/>
+      <text class="lbl" x="564" y="199">Re</text>
+      <text class="lbl" x="348" y="47">Im</text>
+      <circle cx="340" cy="195" r="3" class="dot"/>
+      <circle cx="340" cy="195" r="130" fill="none" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:5 5"/>
+      <path d="M 210.0 195.0 L 405.0 307.6 L 405.0 82.4 Z" fill="none" style="stroke:var(--accent);stroke-width:1.4"/>
+      <line x1="340" y1="195" x2="210.0" y2="195.0" class="axis"/>
+      <line x1="340" y1="195" x2="405.0" y2="307.6" class="axis"/>
+      <line x1="340" y1="195" x2="405.0" y2="82.4" class="axis"/>
+      <circle cx="210.0" cy="195.0" r="5" class="dot2"/>
+      <circle cx="405.0" cy="307.6" r="5" class="dot2"/>
+      <circle cx="405.0" cy="82.4" r="5" class="dot2"/>
+      <text class="lbl" x="192.6" y="199.0">w₀ = −2</text>
+      <text class="lbl" x="422.7" y="291.3">w₁</text>
+      <text class="lbl" x="422.7" y="106.7">w₂</text>
+      <text class="lbl" x="140" y="240">|w| = 2</text>
+      <text class="lbl" x="140" y="262">相邻夹角 120°</text>
+      <text class="lbl" x="140" y="284">三根之和 = 0</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>三个根落在半径 \(2\) 的圆上，相邻夹角 \(120^\circ\)。只画 \(k=0,1,2\) 三个就够，因为 \(k=3\) 会回到 \(k=0\)。注意“根”不是“随便挑一个”：写 \(\sqrt[3]{-8}\) 只给一支，另外两支在复平面上，漏掉它们，后面的留数计算会少算一圈。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-01-06">对数：多值性第一次露头</h2>
+
+<p>由欧拉公式，\(z=r\e^{\mathrm i\theta}\) 的复对数应为 \(\ln r+\mathrm i\theta\)。但 \(\theta\) 可以加任意 \(2\pi k\)，所以</p>
+
+<div class="eq" id="eq-4-1-1-07">
+  \[ \ln z=\ln|z|+\mathrm i\left(\arg z+2\pi k\right),\qquad k\in\mathbb Z. \]
+</div>
+
+<p>实数范围内 \(\ln(-1)\) 无定义；复数范围内它有值 \(\mathrm i\pi\)（主值），因为 \(-1=\e^{\mathrm i\pi}\)。这不是强行规定，而是“指数函数在复平面上不是单射”的必然结果：\(\e^{z+2\pi\mathrm i}=\e^{z}\)，反函数只能多值。</p>
+
+<p>本卷的约定：凡出现 \(\ln\) 与开方，先声明取哪一支（主值，或绕行后的连续支）；沿闭围道积分时，若围道绕过支点，要额外记 \(2\pi\mathrm i\) 的跳变。L3-04 与 L3-05 会反复用到这条约定。</p>
+
+<div class="wrong">
+  <p><b>把主值辐角当成可以随便相加。</b>写 \(\arg(z_1z_2)=\arg z_1+\arg z_2\)，取两个主值相加得到 \(3\pi/2\)，还当它是主值。等式对多值辐角成立；对主值只在模 \(2\pi\) 意义下成立，结果超出 \((-\pi,\pi]\) 时要折回。例如 \(z_1=z_2=\e^{\mathrm i3\pi/4}\)，两主值相加 \(3\pi/2\)，而乘积 \(\e^{\mathrm i3\pi/2}=-\mathrm i\) 的主值是 \(-\pi/2\)。</p>
+</div>
+
+<div class="wrong">
+  <p><b>把 \(\sqrt{z^2}=z\) 搬到复数。</b>写 \(\sqrt{(-1)^2}=-1\)。复开方多值，\(\sqrt{z^2}=\pm z\)；只有规定了支（例如主值且 \(\Re z\gt0\)）才能去符号。同理，\(\sqrt{ab}=\sqrt a\sqrt b\) 对非负实数成立，对复数不保证——两个因子的支可能不一致。</p>
+</div>
+
+<div class="wrong">
+  <p><b>把欧拉公式里的 \(\theta\) 当角度制。</b>代 \(30\) 去算 \(\e^{\mathrm i30}\)。\(\theta\) 必须是弧度；\(30^\circ\) 要写 \(\pi/6\)。图 1-02 的横轴用度数只是为了好读，公式里的 \(\theta\) 一直是弧度。</p>
+</div>
+
+<h2 id="s-L3-01-07">算例：两条路径对账</h2>
+
+<p>计算 \((1+\mathrm i)^8\) 与 \((1+\mathrm i\sqrt3)^6\)。第一式：\(|1+\mathrm i|=\sqrt2\)，\(\arg(1+\mathrm i)=\pi/4\)，故</p>
+
+<div class="eq" id="eq-4-1-1-08">
+  \[ (1+\mathrm i)^8=(\sqrt2)^8\e^{\mathrm i8\pi/4}=16\,\e^{\mathrm i2\pi}=16. \]
+</div>
+
+<p>第二式：\(|1+\mathrm i\sqrt3|=\sqrt{1+3}=2\)，\(\arg=\arctan\sqrt3=\pi/3\)，故 \((1+\mathrm i\sqrt3)^6=2^6\e^{\mathrm i2\pi}=64\)。</p>
+
+<p>直角坐标复核。\((1+\mathrm i)^2=1+2\mathrm i+\mathrm i^2=2\mathrm i\)，\((2\mathrm i)^4=16\mathrm i^4=16\)。第二式：\((1+\mathrm i\sqrt3)^2=1+2\mathrm i\sqrt3+3\mathrm i^2=-2+2\mathrm i\sqrt3\)，再乘 \((1+\mathrm i\sqrt3)\) 得 \((-2+2\mathrm i\sqrt3)(1+\mathrm i\sqrt3)=-2-2\mathrm i\sqrt3+2\mathrm i\sqrt3+6\mathrm i^2=-8\)，平方得 \(64\)。两条路径一致。</p>
+
+<p>量纲检查：幂运算只对无量纲复数有意义，两式都没有单位。适用条件：底数非零时棣莫弗定理对任意整数 \(n\) 成立（负整数用倒数）；\(0^0\) 不在此列。数量级也能先估：\(|1+\mathrm i|=\sqrt2\approx1.414\)，八次方约 \(16\)；若算出 \(256\)，就是忘了开方。</p>
+
+<h2 id="s-L3-01-08">边界：这套写法在哪里开始失灵</h2>
+
+<p>欧拉公式本身对所有实 \(\theta\) 成立，级数在整条实轴上收敛，没有适用域问题。真正会出事的是“把多值对象当成单值来算”：\(\ln\) 与开方在绕支点一圈后不回到原值；主值辐角在 \((-\pi,\pi]\) 的切口上跳变 \(2\pi\)；\(\sqrt{ab}=\sqrt a\sqrt b\) 在支不一致时差一个负号。这些不是符号技巧，是复平面的拓扑事实。</p>
+
+<p>还有一条容易被忽略：本节所有“旋转”都默认逆时针为正。换一个定向（把纸翻过来看），\(\mathrm i\) 就变成顺时针转 \(90^\circ\)，所有公式仍然成立，只是 \(\theta\to-\theta\)。物理里选哪一边是约定，不是定理；下一课讲柯西–黎曼条件时，这个“方向约定”会变成“从哪个方向逼近”的严格问题。</p>
+
+<p>复数只是把平面上的点当成数。真正让这套工具在物理里好用的，是“可导”在复平面上变得极强：要求所有方向的差商收敛到同一个复数。这个条件叫解析，下一课就从它开始。</p>
+
+<h2 id="s-L3-01-09">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>把 \(z=-1+\mathrm i\sqrt3\) 写成极坐标形式，并求 \(z^6\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>模：</b>\(|z|=\sqrt{1+3}=2\)。<b>辐角：</b>点在第二象限，\(\arg z=\pi-\arctan(\sqrt3/1)=\pi-\pi/3=2\pi/3\)。故 \(z=2\e^{\mathrm i2\pi/3}\)。</p>
+    <p><b>六次幂：</b>\(z^6=2^6\e^{\mathrm i4\pi}=64\)。<b>核对：</b>\(z^3=8\e^{\mathrm i2\pi}=8\)，再平方得 \(64\)；与直角坐标 \((-1+\mathrm i\sqrt3)^2=-2-2\mathrm i\sqrt3\) 一路乘下去的结果一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(z^4=16\mathrm i\) 的全部根，并说明它们在复平面上的位置。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>写成极坐标：</b>\(16\mathrm i=16\e^{\mathrm i\pi/2}\)。<b>四等分：</b>\(w_k=2\e^{\mathrm i(\pi/2+2\pi k)/4}=2\e^{\mathrm i(\pi/8+k\pi/2)}\)，\(k=0,1,2,3\)。</p>
+    <p><b>四个根：</b>\(2\e^{\mathrm i\pi/8}\)、\(2\e^{\mathrm i5\pi/8}\)、\(2\e^{\mathrm i9\pi/8}\)、\(2\e^{\mathrm i13\pi/8}\)，都在半径 \(2\) 的圆上，相邻差 \(90^\circ\)，构成正方形。</p>
+    <p><b>核对：</b>四根之和为 \(0\)（方程无三次项）；乘积为 \(2^4\e^{\mathrm i(\pi/8+5\pi/8+9\pi/8+13\pi/8)}=16\e^{\mathrm i7\pi/2}=-16\mathrm i\)，与常数项 \(-16\mathrm i\) 一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>“既然 \(\mathrm i^2=-1\)，那么 \(\mathrm i=\sqrt{-1}\)，所以 \(1=\sqrt1=\sqrt{(-1)(-1)}=\sqrt{-1}\sqrt{-1}=-1\)。”找出这条推理的错误。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>错在开方公式 \(\sqrt{ab}=\sqrt a\sqrt b\) 的适用范围。</b>该式对非负实数成立；对复数，开方多值，乘法与开方的支不保证一致。</p>
+    <p><b>正确算法：</b>\(\sqrt{-1}\) 有两个值 \(\pm\mathrm i\)；\(\sqrt{(-1)(-1)}=\sqrt1=1\) 这一支正确，但写成 \(\sqrt{-1}\sqrt{-1}\) 时若两个因子都取 \(\mathrm i\)，乘积是 \(-1\)，对应的是另一个支，不是 \(\sqrt1\)。错在用“多值函数的两个值相乘”冒充“单值等式”。</p>
+    <p><b>结论：</b>凡多值函数，先定支再运算；定支不一致，任何代数恒等式都可能失效。这与 L3-04 的支割线是同一件事。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L3-02.html"><span class="dir">下一课 · L3-02</span><span class="to">解析函数与柯西–黎曼条件 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

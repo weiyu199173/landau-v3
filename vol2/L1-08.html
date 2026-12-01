@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-08 近似值能信到第几位 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-07.html">07</a><a href="L1-08.html">08</a><a href="L1-09.html">09</a>
+    <a href="L1-10.html">10</a><a href="L1-11.html">11</a><a href="L1-12.html">12</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 1 章 · L1-08</span></div>
+  <h1>近似值能信到第几位</h1>
+  <p class="standfirst">有人报一个近似值，后面跟一句“差不多”。差不多的差是多少？说不上来，这个数就没法用。上一节造出了多项式，也留下了余项；这一节把余项当刻度，去量三件事：极限该取到哪一阶，近似该留到第几项，物理里的小参数到底能小到什么范围。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-07 泰勒公式与余项</span>
+    <span>这一节解决：展开算极限 · 等价无穷小 · 误差设计 · 小角近似 · 相对论修正</span>
+  </div>
+</header>
+
+<p class="lede">先看一个用展开一步就能解决的极限：</p>
+
+<div class="eq" id="eq-2-1-8-01">
+  \[ \lim_{x\to0}\frac{1-\cos x}{x^{2}}. \]
+</div>
+
+<p>L1-02 里靠半角公式绕了一圈。展开直接给答案：\(\cos x=1-\frac{x^{2}}{2}+\frac{x^{4}}{24}-\cdots\)，所以 \(1-\cos x=\frac{x^{2}}{2}-\frac{x^{4}}{24}+\cdots\)，除以 \(x^{2}\) 得 \(\frac12-\frac{x^{2}}{24}+\cdots\to\frac12\)。</p>
+
+<h2 id="s-L1-08-01">谁先露头，极限就听谁的</h2>
+
+<p>关键不在结果，而在“谁先出现”。分母是 \(x^{2}\)，分子里第一个非零项也是 \(x^{2}\)，比值就停在常数上；再高的项除以 \(x^{2}\) 后仍趋于零，不影响极限。展开把各阶项按大小排好了队，极限只看排头。</p>
+
+<p>这也是为什么代数字试算顶不了证明。取 \(x=0.1\)，\((1-\cos0.1)/0.01\approx0.49958\)；取 \(x=0.01\)，得 \(0.499996\)。数字一直在往 0.5 靠，但“靠”不是“等于”。展开给出的是恒等变形：\(1-\cos x=\frac{x^{2}}{2}+O(x^{4})\)，两边同除 \(x^{2}\)，极限被逼成 \(\frac12\)，没有留下猜的空间。</p>
+
+<h2 id="s-L1-08-02">乘除能换，加减要等到抵消之后</h2>
+
+<p>常用等价关系有一串：\(x\to0\) 时</p>
+
+<div class="eq" id="eq-2-1-8-02">
+  \[ \sin x\sim x,\quad \tan x\sim x,\quad 1-\cos x\sim\frac{x^{2}}{2},\quad \ln(1+x)\sim x,\quad e^{x}-1\sim x. \]
+</div>
+
+<p>“\(\sim\)”的意思是比值趋于 1。乘除里替换合法，因为整个式子的比值不变；加减里替换就可能出事。最著名的反例：</p>
+
+<div class="eq" id="eq-2-1-8-03">
+  \[ \tan x-\sin x=\left(x+\frac{x^{3}}{3}+\cdots\right)-\left(x-\frac{x^{3}}{6}+\cdots\right)=\frac{x^{3}}{2}+o(x^{3}). \]
+</div>
+
+<p>两个一阶项正好抵消，剩下的信息全在三阶项里。要是把两个都换成 \(x\)，相减得 0，把真正的 \(x^{3}/2\) 整个丢了。所以规则不是“等价无穷小不能用”，而是<b>加减时必须展开到相消后仍非零的那一阶</b>。</p>
+
+<p>这类相消在物理里也常见：两个几乎相等的量相减，结果由它们的差决定，而差往往比每个量小好几个数量级。这时候低位有效数字全部作废，必须把两边的展开都留够项。</p>
+
+<figure class="lab" id="fig-cancel">
+  <div class="lab-head"><span class="fig-no">图 1-17</span><h3>两条一次项抵消之后</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="tan x 减 sin x 与 x 三次方一半的对比">
+    <title>一次项抵消后剩下的主项</title>
+    <desc>朱红线是 tan x 减 sin x，金色虚线是 x 三次方的一半。两条线从原点出发，越往右越分开，但始终贴得很近；灰色水平线是“两项都换成 x”得到的零。真值贴着三次方项走，近似替换却把它整个抹平。</desc>
+    <g class="plot"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>朱红线是 \(\tan x-\sin x\)，金色虚线是 \(x^{3}/2\)，灰线是“两项都换成 \(x\)”得到的 0。三条线放在同一把纵尺上：真值贴着 \(x^{3}/2\) 走，而近似替换把它整个抹成了零。读数可以自己代：\(x=0.4\) 时真值 \(0.03200\)，\(x^{3}/2\) 也是 \(0.03200\)，比值 \(1.000\)；\(x\) 越小，两条曲线贴得越紧。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">加减里替换等价无穷小</span>
+  <p>算 \(\lim\limits_{x\to0}\dfrac{\tan x-\sin x}{x^{3}}\)，把 \(\tan x\) 与 \(\sin x\) 都换成 \(x\)，分子得 0，答案 0。</p>
+  <p>真值是 \(1/2\)。两个一阶项相减会抵消，剩下的主项在三阶。正确做法是两边都展到三阶：\((x+x^{3}/3)-(x-x^{3}/6)=x^{3}/2\)。乘除可以换，是因为比值不变；加减会改变“谁跟谁抵消”，必须留够项。</p>
+</div>
+
+<h2 id="s-L1-08-03">分母几阶，就展到几阶</h2>
+
+<p>求 \(\lim\limits_{x\to0}\dfrac{\sin x-x}{x^{3}}\)。分子里 \(x\) 与 \(x\) 抵消，需要三阶：</p>
+
+<div class="eq" id="eq-2-1-8-04">
+  \[ \sin x-x=-\frac{x^{3}}{6}+o(x^{3})\quad\Longrightarrow\quad \frac{\sin x-x}{x^{3}}\to-\frac16. \]
+</div>
+
+<p>如果分母是 \(x^{5}\)，只展到三阶就不够：分子此时是 \(-\frac{x^{3}}{6}+\frac{x^{5}}{120}+\cdots\)，除以 \(x^{5}\) 会发散。必须再展一项。判断标准只有一条：<b>展开的阶数不低于分母的阶数</b>；若分子首项相消，还要继续往后展，直到出现不被分母压成零的项。</p>
+
+<p>这条规矩能省掉大量试错。分母是 \(x^{4}\)，就直接把分子展到四阶，不用先试二阶再看结果。反过来，分母是 \(x^{2}\) 却展到十阶，除了多算，不会更准——极限只取排头。</p>
+
+<div class="wrong">
+  <span class="tag">分母四阶，分子只展二阶</span>
+  <p>求 \(\lim\limits_{x\to0}\dfrac{\cos x-1+x^{2}/2}{x^{4}}\)，把 \(\cos x\) 展到二阶，分子得 0，于是说极限是 0。</p>
+  <p>分子确实在二阶上抵消了，可分母是 \(x^{4}\)，真正的主项是四阶：\(\cos x-1+\frac{x^{2}}{2}=\frac{x^{4}}{24}+\cdots\)，极限是 \(1/24\)。分母的阶数就是必须展到的深度，抵消一次就再往后一项。</p>
+</div>
+
+<h2 id="s-L1-08-04">先算阶数，再动笔</h2>
+
+<p>流程固定四步：选展开点与阶数；用余项写出上界 \(\dfrac{M}{(n+1)!}|x-a|^{n+1}\)；解出满足容差的 \(n\)；计算并报告误差。以 \(e^{-1}\) 到 \(10^{-4}\) 为例，\(|f^{(n+1)}|=e^{-\xi}\le1\)，所以 \(|R_n|\le1/(n+1)!\)。</p>
+
+<div class="eq" id="eq-2-1-8-05">
+  \[ \frac1{7!}\approx1.98\times10^{-4}>10^{-4},\qquad \frac1{8!}\approx2.48\times10^{-5}<10^{-4}. \]
+</div>
+
+<p>所以取到 \(n=7\)。部分和 \(0.3678571\)，真值 \(0.3678794\)，误差 \(2.2\times10^{-5}\)，与下一项 \(1/8!\) 同量级。只取到 \(n=6\) 时部分和 \(0.3680556\)，误差 \(1.76\times10^{-4}\)，超了。</p>
+
+<p>“先算阶数”和“事后检查”不是一回事。前者保证一次达标，后者只能告诉你达没达标。报告里写“取七项”，依据是 \(1/8!\) 这个数，不是“多算几项保险”。</p>
+
+<h2 id="s-L1-08-05">θ 多小才算小</h2>
+
+<p>\(\sin\theta\approx\theta\) 的误差是下一项 \(\theta^{3}/6\)。代两个数：\(\theta=0.1\ \mathrm{rad}\) 时误差约 \(1.67\times10^{-4}\)，相对误差 \(0.017\%\)；\(\theta=0.5\ \mathrm{rad}\) 时误差 \(2.1\times10^{-2}\)，相对误差约 \(4.2\%\)。</p>
+
+<p>“小角”不是感觉，是误差指标。要求相对误差低于 \(1\%\)，解 \(\theta^{2}/6&lt;0.01\)，得 \(\theta&lt;0.245\ \mathrm{rad}\approx14^{\circ}\)。要求 \(0.1\%\)，得 \(\theta&lt;0.077\ \mathrm{rad}\approx4.4^{\circ}\)。同一个近似，在不同精度要求下适用范围差三倍。</p>
+
+<p>单摆就是这个故事：回复力正比于 \(\sin\theta\)，换成 \(\theta\) 之后方程变成线性的，才好解。这个替换的合法性完全由振幅决定，不是无条件成立。讲共振时会看到，非线性项在大振幅下会把周期也改掉。</p>
+
+<figure class="lab" id="fig-small">
+  <div class="lab-head"><span class="fig-no">图 1-18</span><h3>小角近似到底差多少</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="正弦曲线与角度直线的比较，标出一度百分之一界线与零点五弧度处的差">
+    <title>正弦与角度</title>
+    <desc>青线是正弦，金色虚线是角度本身。两者在原点相切，向右逐渐分开。灰竖线标出 0.245 弧度，这是相对误差百分之一的界线；在 0.5 弧度处，两条线的差约 0.021，相对误差已经超过百分之四。</desc>
+    <g class="plot"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>青线是 \(\sin\theta\)，金色虚线是 \(\theta\)。两者在原点相切，走得越远分得越开。灰竖线是 \(1\%\) 容差反推出来的界线 \(0.245\)，过了它再叫“小角”就名不副实。到 \(0.5\ \mathrm{rad}\)，差已经 \(0.021\)，相对误差约 \(4.2\%\)；到 \(1.2\ \mathrm{rad}\)，相对误差超过 \(22\%\)。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">把“小角”当成固定标准</span>
+  <p>有人说“小于 \(30^{\circ}\) 就算小角”，于是把 \(30^{\circ}=0.524\ \mathrm{rad}\) 也塞进 \(\sin\theta\approx\theta\)，还写“误差可忽略”。</p>
+  <p>\(30^{\circ}\) 处误差约 \(0.524^{3}/6=0.024\)，相对误差 \(4.5\%\)。要做 \(1\%\) 的账，上限只有 \(0.245\ \mathrm{rad}\)；要做 \(0.1\%\) 的账，上限缩到 \(0.077\ \mathrm{rad}\)。角度阈值不是常数，它由你允许多少误差倒推出来。</p>
+</div>
+
+<h2 id="s-L1-08-06">β 一大，一阶就不够用</h2>
+
+<p>洛伦兹因子 \(\gamma=(1-\beta^{2})^{-1/2}\)，\(\beta=v/c\)。用 \((1+x)^{\alpha}\) 在 \(x=-\beta^{2}\)、\(\alpha=-1/2\) 处展开：</p>
+
+<div class="eq" id="eq-2-1-8-06">
+  \[ \gamma=1+\frac{\beta^{2}}{2}+\frac{3\beta^{4}}{8}+\cdots \]
+</div>
+
+<p>\(\beta=0.1\) 时真值 \(\gamma=1/\sqrt{0.99}=1.0050378\)，一阶修正 \(1+0.005=1.005\)，误差 \(3.78\times10^{-5}\)，恰好等于下一项 \(3\beta^{4}/8=3.75\times10^{-5}\)。动能 \(mc^{2}(\gamma-1)\) 的一阶给出 \(\frac12mv^{2}\)，误差项是 \(\frac38mv^{4}/c^{2}\)——经典力学的适用范围，就写在这个比值里。</p>
+
+<p>\(\beta=0.5\) 时，第二项 \(\beta^{4}=0.0625\)，修正项 \(3\beta^{4}/8\approx0.0234\)，占 1 的 \(2.3\%\)；相对真值 \(1/\sqrt{0.75}=1.1547\) 的误差是 \(2.6\%\)。这时还报“误差很小”就不诚实了；要更高精度，得把二阶项也留下。</p>
+
+<figure class="lab" id="fig-gamma">
+  <div class="lab-head"><span class="fig-no">图 1-19</span><h3>β 一大，一阶修正就不够用</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="洛伦兹因子与一阶、二阶近似曲线">
+    <title>洛伦兹因子及其多项式近似</title>
+    <desc>青线是真值伽马等于一除以根号下一减贝塔平方。朱红虚线是一阶近似一加贝塔平方的一半，金色点线是再加三倍贝塔四次方除以八。低速时三条线几乎重合；贝塔超过零点五后一阶明显掉队，接近一时三条都急速上升、彼此拉开。</desc>
+    <g class="plot"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>青线是真值 \(\gamma=1/\sqrt{1-\beta^{2}}\)，朱红虚线是一阶 \(1+\beta^{2}/2\)，金色点线是二阶 \(1+\beta^{2}/2+3\beta^{4}/8\)。低速时三条线几乎重合；\(\beta\) 超过 0.5 后，一阶明显掉队，二阶还能跟一段；接近 1 时三条都散开，任何有限阶多项式都撑不住。图上标出的 0.5 处，一阶与真值已经差 \(0.030\)。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">β=0.5 还报“误差很小”</span>
+  <p>用 \(\gamma\approx1+\beta^{2}/2\) 算 \(\beta=0.5\)，得 1.125，真值 \(1/\sqrt{0.75}=1.1547\)，相对误差 \(2.6\%\)，却仍写“近似良好”。</p>
+  <p>“良好”必须有指标。下一项 \(3\beta^{4}/8\approx0.0234\)，相对误差就是 \(2\%\) 量级。若目标精度是 \(0.1\%\)，这个近似不合格；要达标得加二阶项，或者干脆用真值。适用范围由误差指标反推，不由感觉决定。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 o(x²) 当具体误差</span>
+  <p>写 \(e^{x}=1+x+\frac{x^{2}}{2}+o(x^{2})\)，然后说“误差约为 \(x^{3}\)”。</p>
+  <p>\(o(x^{2})\) 只表示“比 \(x^{2}\) 更快趋于零”，没有系数，也没有数值。\(x=0.1\) 与 \(x=0.001\) 时它差一百万倍。要报数，用拉格朗日余项；要报阶，才用 \(o\)。两者不能混着说。</p>
+</div>
+
+<p>这套做法的失效边界，落在“小参数”三个字上。\(\sin\theta\approx\theta\) 只在 \(\theta\) 以弧度计、且足够小的时候有效；换成角度制，公式里的系数就变了。相对论展开只在 \(\beta&lt;1\) 时成立，\(\beta\to1\) 时一阶、二阶、三阶全都不够，必须回到 \(1/\sqrt{1-\beta^{2}}\) 本身。一般地，展开阶数由容差反推，容差一变，阶数就得重算；跨出收敛范围，再高阶级数也只是在圈外摆动。再往前，把这些有限项的和放到无穷多项，问的就不是“近似到第几位”，而是“这个无限和到底有没有值”——那是第 2 章级数的题目。</p>
+
+<h2 id="s-L1-08-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用展开求 \(\lim\limits_{x\to0}\dfrac{e^{x}-1-x}{x^{2}}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(e^{x}=1+x+\frac{x^{2}}{2}+o(x^{2})\)，分子 \(=\frac{x^{2}}{2}+o(x^{2})\)。</p>
+    <p>除以 \(x^{2}\) 得 \(\frac12+o(1)\to\frac12\)。核对 \(x=0.01\)：\((1.0100502-1-0.01)/10^{-4}\approx0.5017\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(\lim\limits_{x\to0}\dfrac{\sin x-x}{x^{3}}\)，并说明为什么不能只展到一阶。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\sin x=x-\frac{x^{3}}{6}+o(x^{3})\)，分子 \(=-\frac{x^{3}}{6}+o(x^{3})\)，极限 \(-\frac16\)。</p>
+    <p>只展到一阶时 \(\sin x\approx x\)，分子成为 0，把三阶主项整个丢掉。分母是三阶，分子又发生了一阶抵消，必须展到三阶。核对 \(x=0.1\)：\((\sin0.1-0.1)/0.001\approx-0.16658\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>要求 \(\sin\theta\approx\theta\) 的相对误差低于 \(0.5\%\)，\(\theta\) 最大取多少？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>相对误差约为 \(\dfrac{\theta^{2}}{6}\)。令 \(\dfrac{\theta^{2}}{6}&lt;0.005\)，得 \(\theta&lt;\sqrt{0.03}\approx0.173\ \mathrm{rad}\approx9.9^{\circ}\)。</p>
+    <p>检验：\(\theta=0.173\) 时 \(\sin\theta=0.17214\)，相对误差 \((0.173-0.17214)/0.173\approx0.50\%\)，正好卡线。若要求 \(1\%\)，放宽到 \(0.245\ \mathrm{rad}\approx14^{\circ}\)。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-07.html"><span class="dir">上一课 · L1-07</span><span class="to">← 用多项式冒充一切</span></a><a class="next" href="L1-09.html"><span class="dir">下一课 · L1-09</span><span class="to">一直加下去会怎样 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el;
+
+  /* ---------- 图 1-17 相消：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-cancel svg');
+    var g = svg.querySelector('g.plot');
+    var L0 = 78, R = 672, T = 30, B = 272;
+    var xmin = 0, xmax = 0.62, ymin = 0, ymax = 0.13;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+
+    function draw(){
+      var tk = L.tokens();
+      L.clear(g);
+      var i;
+      for(i = 0; i <= 0.6; i += 0.1){
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, g);
+        el('text', {x: X(i), y: B + 17, 'text-anchor': 'middle', class: 'lbl', text: i.toFixed(1)}, g);
+      }
+      for(i = 0; i <= 0.12; i += 0.03){
+        el('line', {x1: L0, y1: Y(i), x2: R, y2: Y(i), class: 'grid'}, g);
+        el('text', {x: L0 - 9, y: Y(i) + 4, 'text-anchor': 'end', class: 'lbl', text: i.toFixed(2)}, g);
+      }
+      el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, g);
+      el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 'x'}, g);
+
+      el('path', {
+        d: L.plot(function(px){ var x = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(Math.tan(x) - Math.sin(x)); }, L0, R, T, B, 360),
+        class: 'curve2'
+      }, g);
+      el('path', {
+        d: L.plot(function(px){ var x = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(x * x * x / 2); }, L0, R, T, B, 360),
+        style: 'stroke:' + tk.warm + ';stroke-width:1.6;stroke-dasharray:6 4;fill:none'
+      }, g);
+
+      el('text', {x: X(0.44), y: Y(0.088), class: 'lbl', text: 'tan x − sin x', style: 'fill:' + tk.red}, g);
+      el('text', {x: X(0.34), y: Y(0.012) - 6, class: 'lbl', text: 'x³/2', style: 'fill:' + tk.warm}, g);
+      el('text', {x: X(0.02), y: Y(0.02), class: 'lbl', text: '都换成 x 会停在这条线上'}, g);
+
+      var x0 = 0.4, t = Math.tan(x0) - Math.sin(x0);
+      el('line', {x1: X(x0), y1: T, x2: X(x0), y2: B, class: 'ghost'}, g);
+      el('circle', {cx: X(x0), cy: Y(t), r: 4.4, class: 'dot2'}, g);
+      el('circle', {cx: X(x0), cy: Y(x0 * x0 * x0 / 2), r: 4, fill: tk.warm}, g);
+      el('text', {x: X(x0) + 7, y: Y(t) - 8, class: 'lbl', text: '0.03200', style: 'fill:' + tk.red}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-18 小角：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-small svg');
+    var g = svg.querySelector('g.plot');
+    var L0 = 74, R = 672, T = 30, B = 270;
+    var xmin = 0, xmax = 1.25, ymin = 0, ymax = 1.25;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+
+    function draw(){
+      var tk = L.tokens();
+      L.clear(g);
+      var i;
+      for(i = 0; i <= 1.2; i += 0.2){
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, g);
+        el('text', {x: X(i), y: B + 17, 'text-anchor': 'middle', class: 'lbl', text: i.toFixed(1)}, g);
+      }
+      el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, g);
+      el('line', {x1: L0, y1: T, x2: L0, y2: B, class: 'axis'}, g);
+      el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 'θ (rad)'}, g);
+
+      el('path', {
+        d: L.plot(function(px){ var x = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(x); }, L0, R, T, B, 300),
+        style: 'stroke:' + tk.warm + ';stroke-width:1.6;stroke-dasharray:6 4;fill:none'
+      }, g);
+      el('path', {
+        d: L.plot(function(px){ var x = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(Math.sin(x)); }, L0, R, T, B, 340),
+        class: 'curve'
+      }, g);
+      el('text', {x: X(1.16), y: Y(1.17), 'text-anchor': 'end', class: 'lbl', text: 'sin θ', style: 'fill:' + tk.accent}, g);
+      el('text', {x: X(1.03), y: Y(0.97), 'text-anchor': 'end', class: 'lbl', text: 'θ', style: 'fill:' + tk.warm}, g);
+
+      el('line', {x1: X(0.245), y1: T, x2: X(0.245), y2: B, class: 'ghost'}, g);
+      el('text', {x: X(0.245) + 6, y: T + 16, class: 'lbl', text: '1% 的界线 0.245'}, g);
+
+      var th = 0.5, s = Math.sin(th);
+      el('line', {x1: X(th), y1: Y(th), x2: X(th), y2: Y(s),
+        style: 'stroke:' + tk.red + ';stroke-width:2.6'}, g);
+      el('circle', {cx: X(th), cy: Y(s), r: 4.4, class: 'dot'}, g);
+      el('circle', {cx: X(th), cy: Y(th), r: 4, fill: tk.warm}, g);
+      el('text', {x: X(th) + 8, y: Y(th) - 6, class: 'lbl', text: '差 0.021', style: 'fill:' + tk.red}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-19 相对论：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-gamma svg');
+    var g = svg.querySelector('g.plot');
+    var L0 = 74, R = 672, T = 30, B = 270;
+    var xmin = 0, xmax = 0.92, ymin = 1, ymax = 2.4;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+    function gamma(b){ return 1 / Math.sqrt(1 - b * b); }
+    function p1(b){ return 1 + b * b / 2; }
+    function p2(b){ return 1 + b * b / 2 + 3 * Math.pow(b, 4) / 8; }
+
+    function draw(){
+      var tk = L.tokens();
+      L.clear(g);
+      var i;
+      for(i = 0; i <= 0.9; i += 0.1){
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, g);
+        el('text', {x: X(i), y: B + 17, 'text-anchor': 'middle', class: 'lbl', text: i.toFixed(1)}, g);
+      }
+      for(i = 1; i <= 2.4; i += 0.2){
+        el('line', {x1: L0, y1: Y(i), x2: R, y2: Y(i), class: 'grid'}, g);
+        el('text', {x: L0 - 9, y: Y(i) + 4, 'text-anchor': 'end', class: 'lbl', text: i.toFixed(1)}, g);
+      }
+      el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, g);
+      el('line', {x1: L0, y1: T, x2: L0, y2: B, class: 'axis'}, g);
+      el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 'β = v/c'}, g);
+
+      el('path', {
+        d: L.plot(function(px){ var b = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(gamma(b)); }, L0, R, T, B, 420),
+        class: 'curve'
+      }, g);
+      el('path', {
+        d: L.plot(function(px){ var b = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(p1(b)); }, L0, R, T, B, 300),
+        class: 'curve2'
+      }, g);
+      el('path', {
+        d: L.plot(function(px){ var b = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(p2(b)); }, L0, R, T, B, 300),
+        style: 'stroke:' + tk.warm + ';stroke-width:1.5;stroke-dasharray:2 4;fill:none'
+      }, g);
+
+      var lx = X(0.55), ly = Y(2.3);
+      el('line', {x1: lx, y1: ly, x2: lx + 24, y2: ly, class: 'curve'}, g);
+      el('text', {x: lx + 31, y: ly + 4, class: 'lbl', text: '真值 γ'}, g);
+      el('line', {x1: lx, y1: ly + 18, x2: lx + 24, y2: ly + 18, class: 'curve2'}, g);
+      el('text', {x: lx + 31, y: ly + 22, class: 'lbl', text: '1 + β²/2'}, g);
+      el('line', {x1: lx, y1: ly + 36, x2: lx + 24, y2: ly + 36,
+        style: 'stroke:' + tk.warm + ';stroke-width:1.5;stroke-dasharray:2 4'}, g);
+      el('text', {x: lx + 31, y: ly + 40, class: 'lbl', text: '再加 3β⁴/8'}, g);
+
+      var b0 = 0.5;
+      el('line', {x1: X(b0), y1: T, x2: X(b0), y2: B, class: 'ghost'}, g);
+      el('circle', {cx: X(b0), cy: Y(gamma(b0)), r: 4.6, class: 'dot'}, g);
+      el('circle', {cx: X(b0), cy: Y(p1(b0)), r: 4.2, class: 'dot2'}, g);
+      el('text', {x: X(b0) + 8, y: Y(gamma(b0)) - 8, class: 'lbl', text: 'γ = 1.1547', style: 'fill:' + tk.accent}, g);
+      el('text', {x: X(b0) + 8, y: Y(p1(b0)) + 16, class: 'lbl', text: '一阶 1.125', style: 'fill:' + tk.red}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

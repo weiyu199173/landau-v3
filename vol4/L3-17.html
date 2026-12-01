@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-17 Sturm–Liouville 理论：本征函数的统一框架 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-13.html">13</a><a href="L3-14.html">14</a><a href="L3-15.html">15</a>
+    <a href="L3-16.html">16</a><a href="L3-17.html">17</a><a href="L3-18.html">18</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 3 章 · L3-17</span></div>
+  <h1>Sturm–Liouville 理论：本征函数的统一框架</h1>
+  <p class="standfirst">桌上摊着四张纸。第一张画一根弦的振动模态，函数是 \(\sin(n\pi x/L)\)；第二张画圆盘的角向温度，是 \(\cos n\theta\)；第三张画球面上的纬度驻波，是 \(P_l(\cos\theta)\)；第四张画鼓膜的径向波形，是 \(J_n(kr)\)。方程不同，区间不同，边界也不同。可是把四张纸的本征值各排成一列，都是实数、彼此正交、越来越大、趋向无穷——像同一个抽屉里拿出来的四把钥匙。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-07 正交函数系、L3-16 边值问题</span>
+    <span>这一节解决：自伴化 · Lagrange 恒等式 · 实谱与正交 · 带权展开</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该回哪一节补工具。</p>
+  <p>一、\(\int_0^L\sin(n\pi x/L)\sin(m\pi x/L)\,\mathrm dx\) 在 \(n\ne m\) 时等于什么？二、分部积分 \(\int u v''\) 会吐出什么边界项？三、一个实对称矩阵的特征值有什么性质？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、等于零；\(n=m\) 时等于 \(L/2\)。这条正交性后面要被搬成带权版本；见 <a href="L3-07.html">L3-07</a>。</p>
+    <p>二、\(\int u v''=[uv']-\int u'v'\)，边界项 \([uv']\) 是两个端点上的值之差。整堂课的核心问题就是：这个边界项什么时候为零。</p>
+    <p>三、实特征值，不同特征值的特征向量正交。Sturm–Liouville 就是把这套线性代数搬到函数空间，算子换成微分算子，内积带一个权。</p>
+  </div></details>
+</div>
+
+<p class="lede">先看一件小事：把方程乘一个因子，能不能让二阶导数那两项合成一个整体的导数？如果能，后面的所有结论——实谱、正交、完备——都不再依赖具体的函数长相，只依赖这个“整体导数”在边界上的行为。整节课就是把这件事做完。</p>
+
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> 本征值、<button type="button" class="sym-hit" data-sym="Pl" data-vol="4">P<sub>l</sub></button> Legendre 多项式、<button type="button" class="sym-hit" data-sym="Jn" data-vol="4">J<sub>n</sub></button> Bessel 函数、<button type="button" class="sym-hit" data-sym="phi" data-vol="4">φ</button> 场的取值。点一下看卡片。</p>
+
+<h2 id="s-L3-17-01">方程本来长得不一样，壳子只有一个</h2>
+
+<p>分离变量每做一次，都会掉出一个一维问题：一个二阶常微分方程，加一组齐次边界。热方程给出 \(-y''=\lambda y\)，圆盘给出欧拉方程，球面给出 Legendre 方程，柱面给出 Bessel 方程。四个方程的一阶项系数、零阶项系数、自变量区间全不相同。若每道题都单独证一遍“本征值实、本征函数正交”，这一章会变成四份重复劳动。</p>
+
+<p>把一般形式写出来。二阶线性方程总有</p>
+
+<div class="eq" id="eq-4-3-17-01">
+  \[ a_2(x)\,y''+a_1(x)\,y'+a_0(x)\,y=\lambda y,\qquad a_2\gt0. \]
+</div>
+
+<p>除以 \(a_2\)，再乘一个待定的正因子 \(p(x)\)：</p>
+
+<div class="eq" id="eq-4-3-17-02">
+  \[ p\,y''+\frac{p\,a_1}{a_2}\,y'+\frac{p\,a_0}{a_2}\,y=\lambda\frac{p}{a_2}\,y. \]
+</div>
+
+<p>要让前两项合成 \((py')'=py''+p'y'\)，只需 \(p'/p=a_1/a_2\)。这是一个可分离的一阶方程，解是</p>
+
+<div class="eq" id="eq-4-3-17-03">
+  \[ p(x)=\exp\int\frac{a_1(x)}{a_2(x)}\,\mathrm dx\gt0. \]
+</div>
+
+<p>这一步在常微分方程里叫积分因子。用上它，方程变成 \((py')'+p(a_0/a_2)y=\lambda(p/a_2)y\)。两边乘 \(-1\)，并把 \(\lambda\) 整体换号（仍记作 \(\lambda\)），定义</p>
+
+<div class="eq" id="eq-4-3-17-04"><span class="no">(4.3.18)</span>
+  \[ -\bigl(py'\bigr)'+qy=\lambda wy,\qquad q=-\frac{p\,a_0}{a_2},\quad w=\frac{p}{a_2}\gt0. \]
+</div>
+
+<p>核对一遍，不靠记忆。展开左边：\(-p'y'-py''+qy\)。把 \(p'/p=a_1/a_2\) 代进去，\(-p'y'=-p(a_1/a_2)y'\)，再整体除以 \(p\)，得到 \(-y''-(a_1/a_2)y'+(q/p)y\)。而 \(q/p=-a_0/a_2\)，于是回到 \(-[y''+(a_1/a_2)y']-(a_0/a_2)y=-(p/a_2)\lambda y\)，两边乘 \(-p\) 就是原方程。符号与系数都对得上。</p>
+
+<p>这里出现了三个角色：\(p\) 管“二阶项的权重”，\(q\) 管“零阶项（势）”，\(w\) 管“本征值的权重”。同一个壳子，换三组 \((p,q,w)\) 和区间，就能装下整本特殊函数手册：</p>
+
+<table>
+  <thead><tr><th>方程</th><th>\(p\)</th><th>\(q\)</th><th>\(w\)</th><th>区间</th></tr></thead>
+  <tbody>
+    <tr><td>Fourier \(-y''=\lambda y\)</td><td>\(1\)</td><td>\(0\)</td><td>\(1\)</td><td>\([0,L]\)</td></tr>
+    <tr><td>Legendre \(-[(1-x^2)y']'=\lambda y\)</td><td>\(1-x^2\)</td><td>\(0\)</td><td>\(1\)</td><td>\([-1,1]\)</td></tr>
+    <tr><td>Bessel \(-(xy')'+\frac{n^2}{x}y=\lambda xy\)</td><td>\(x\)</td><td>\(n^2/x\)</td><td>\(x\)</td><td>\([0,R]\)</td></tr>
+    <tr><td>Hermite \(-(e^{-x^2}y')'=\lambda e^{-x^2}y\)</td><td>\(e^{-x^2}\)</td><td>\(0\)</td><td>\(e^{-x^2}\)</td><td>\((-\infty,\infty)\)</td></tr>
+    <tr><td>Laguerre \(-(xe^{-x}y')'=\lambda e^{-x}y\)</td><td>\(xe^{-x}\)</td><td>\(0\)</td><td>\(e^{-x}\)</td><td>\([0,\infty)\)</td></tr>
+  </tbody>
+</table>
+
+<p>读表的方法只有一句：本征函数正交，不是因为它们“长得像正弦”，而是因为它们的算子都能写成同一个散度形式。函数长相是壳子的产物，不是原因。</p>
+
+<figure class="lab" id="fig-sl-family">
+  <div class="lab-head"><span class="fig-no">图 3-09</span><h3>同一族本征函数：阶数越高，零点越多，本征值越大</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="区间零到一上的正弦本征函数族，n 等于 2 被高亮，内部有一个零点，本征值约为 39.48">
+      <title>正弦本征函数族</title>
+      <desc>横轴 x 从零到一。灰虚线画出 n 等于一到六的整族正弦曲线，青色实线是 n 等于 2。金色圆点标出 n 等于 2 在 x 等于零点五处的内部零点。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>灰虚线是 \(n=1,\dots,6\) 的整族 \(\sin(n\pi x)\)，青线是 \(n=2\)。灰线往上叠得越密，说明阶数越高、区间里鼓包越多。金点是曲线与横轴的交点：\(n\) 阶正好有 \(n-1\) 个内部零点，这里 \(n=2\) 有一个，在 \(x=0.5\)。本征值 \(\lambda_n=n^2\pi^2\)：\(n=1\) 是 \(9.87\)，\(n=2\) 是 \(39.48\)，按平方跳。同一个壳子（\(p=w=1\)、\(q=0\)）只换了区间长度与边界，函数族就整族换掉。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-17-02">自伴：把边界项算出来，看它是不是零</h2>
+
+<p>壳子的好处在于有一个恒等式，把“两个函数各作用一次算子”的差写成一个全导数。设</p>
+
+<div class="eq" id="eq-4-3-17-05">
+  \[ L=\frac1w\left[-\frac{\mathrm d}{\mathrm dx}\,p\,\frac{\mathrm d}{\mathrm dx}+q\right]. \]
+</div>
+
+<p>对任意两个光滑函数 \(u,v\)，把 \(w\) 乘过去，逐步展开。含 \(q\) 的两项 \(quv-qvu\) 直接相消。含 \(p\) 的部分是</p>
+
+<div class="eq" id="eq-4-3-17-06">
+  \[ -u(pv')'+v(pu')'=-upv''-up'v'+vpu''+vp'u'. \]
+</div>
+
+<p>另一方面，对 \(p(uv'-vu')\) 求导：</p>
+
+<div class="eq" id="eq-4-3-17-07">
+  \[ \bigl[p(uv'-vu')\bigr]'=p'uv'+puv''-p'vu'-pvu''. \]
+</div>
+
+<p>逐项对照，正是上面四项整体取负。于是得到 Lagrange 恒等式</p>
+
+<div class="eq" id="eq-4-3-17-08"><span class="no">(4.3.19)</span>
+  \[ u\,(Lv)-v\,(Lu)=-\frac1w\frac{\mathrm d}{\mathrm dx}\Bigl[p\,(uv'-vu')\Bigr]. \]
+</div>
+
+<p>两边乘 \(w\)，从 \(a\) 积到 \(b\)，右边是全导数，直接积出边界值：</p>
+
+<div class="eq" id="eq-4-3-17-09">
+  \[ \int_a^b w\,\bigl(uLv-vLu\bigr)\,\mathrm dx=-\Bigl[p\,(uv'-vu')\Bigr]_a^b. \]
+</div>
+
+<p>左边是对称的“括号”，右边只剩两个端点。算子是否自伴，就看右边是否恒为零。三类经典边界逐个验：</p>
+
+<ul>
+  <li><b>Dirichlet：</b>\(u(a)=u(b)=v(a)=v(b)=0\)，端点处 \(u,v\) 都是零，\(uv'-vu'=0\)。</li>
+  <li><b>Neumann：</b>\(u'=v'=0\) 在端点成立，同一个式子也为零。</li>
+  <li><b>Robin：</b>\(pu'=\alpha u\)、\(pv'=\alpha v\) 在端点成立，代入得 \(u(\alpha v)-v(\alpha u)=0\)，仍为零。</li>
+  <li><b>周期：</b>\(u(a)=u(b)\)、\(u'(a)=u'(b)\)，且 \(p(a)=p(b)\)，两端的括号值相等、相减为零。</li>
+</ul>
+
+<p>四类边界都让边界项消失，于是 \(\int w\,uLv=\int w\,vLu\)。这就是自伴。注意它不是一个微分表达式的性质，而是“算子加边界”的整体性质：同一个 \(-y''\)，配 Dirichlet 是自伴的，把边界改成 \(y(0)=1\) 这种非齐次条件、或两端条件无法配成同一组 \(\alpha\)，边界项就消不掉，后面的正交定理也随之失效。</p>
+
+<div class="wrong">
+  <p><b>换了边界还在套正交定理。</b>在 \([0,1]\) 上解 \(-y''=\lambda y\)，一端取 \(y(0)=0\)、另一端取 \(y'(1)=1\)。这不是本征问题：非齐次边界让解的叠加失效，边界项也不再为零。正交性、实谱都失去前提。判断能不能用这套机器，先算 \([p(uv'-vu')]_a^b\)，不要看方程长得熟就动手。</p>
+</div>
+
+<h2 id="s-L3-17-03">三条定理，一条一条拆</h2>
+
+<p><b>本征值实数。</b>设 \(Ly=\lambda y\)，边界是实系数的齐次条件。取 \(u=y\)、\(v=\bar y\)。共轭函数满足同一组实边界，因为条件里的系数都是实数。代入 Lagrange 恒等式并积分：</p>
+
+<div class="eq" id="eq-4-3-17-10">
+  \[ (\bar\lambda-\lambda)\int_a^b w\,|y|^2\,\mathrm dx=-\Bigl[p\,(y\bar y'-\bar y y')\Bigr]_a^b=0. \]
+</div>
+
+<p>右边为零用的是自伴。左边积分 \(\int w|y|^2\gt0\)（\(w\gt0\)，且 \(y\) 不恒为零），所以 \(\bar\lambda=\lambda\)。这里必须用一对共轭函数；只取 \(u=v=y\) 会得到另一个东西：</p>
+
+<div class="eq" id="eq-4-3-17-11"><span class="no">(4.3.20)</span>
+  \[ \lambda\int_a^b w\,|y|^2\,\mathrm dx=\int_a^b\Bigl(p\,|y'|^2+q\,|y|^2\Bigr)\,\mathrm dx. \]
+</div>
+
+<p>这条叫 Rayleigh 恒等式，它给的是“本征值等于一个能量比”，不是实谱。两者常被混为一谈：实谱靠 \(u=y,v=\bar y\) 的反对称组合，非负性靠 \(u=v=y\) 的对称组合。拆开看，各自证的东西清清楚楚。</p>
+
+<p>从 (4.3.20) 还能读出一件事：若 \(q\ge0\)，右边是两个非负积分之和，故 \(\lambda\ge0\)。但 \(q\) 完全可以取负。取 \(q=-k^2\)，方程是 \(-y''-k^2y=\lambda y\)，即 \(y''+(\lambda+k^2)y=0\)，Dirichlet 给 \(\lambda_n=(n\pi/L)^2-k^2\)。只要 \(kL\gt\pi\)，最小的本征值就是负的。定理保证的是“实、正交、离散”，从不保证“非负”。</p>
+
+<p><b>本征函数带权正交。</b>设 \(\lambda_n\ne\lambda_m\)，取 \(u=y_n\)、\(v=y_m\)，同样代入并积分，边界项为零：</p>
+
+<div class="eq" id="eq-4-3-17-12"><span class="no">(4.3.21)</span>
+  \[ (\lambda_n-\lambda_m)\int_a^b w\,y_n y_m\,\mathrm dx=0\ \Longrightarrow\ \int_a^b w\,y_n y_m\,\mathrm dx=0. \]
+</div>
+
+<p>证明只有两行，力量却很大：它不关心 \(y_n\) 是正弦、多项式还是 Bessel 函数，只关心它们是不是同一个自伴算子的本征函数。权 \(w\) 必须在积分里，因为算子作用一次会吐出 \(w\)。</p>
+
+<div class="wrong">
+  <p><b>正交积分漏掉权函数。</b>在极坐标里写 \(\int_0^R J_n(k_nr)J_n(k_mr)\,\mathrm dr=0\)。Bessel 的权是 \(w=r\)，正确写法是 \(\int_0^R rJ_n(k_nr)J_n(k_mr)\,\mathrm dr=0\)。漏掉 \(r\) 后积分一般不为零；权不是可以随手取 1 的约定，它由方程与面积元共同决定。</p>
+</div>
+
+<figure class="lab" id="fig-sl-orth">
+  <div class="lab-head"><span class="fig-no">图 3-10</span><h3>正交内积：两个不同模态的乘积，正负面积正好抵消</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="二阶与三阶正弦的乘积曲线正负面积抵消，累计积分在 x 等于一时回到零">
+      <title>两个模态乘积的累计积分</title>
+      <desc>左图是 sin 2πx 乘 sin 3πx 在零到一上的曲线，零点以上的区域填青色、以下填朱红色。右图是累计积分曲线，先升后降，在 x 等于一处回到零。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左图是 \(y_2y_3=\sin2\pi x\sin3\pi x\) 在 \([0,1]\) 上的曲线，青色填正面积、朱红填负面积；右图是从 \(0\) 积到 \(x\) 的累计值 \(0.5[\sin\pi x/\pi-\sin5\pi x/(5\pi)]\)。累计曲线先升后降，最后回到 \(0.0000\)：正负面积精确抵消，这就是正交。把 \(m\) 换成 \(2\)，被积函数变成 \(\sin^22\pi x\)，恒非负，累计一路单调升到 \(0.5\)——同一模态给的是范数，不是零。</p></figcaption>
+</figure>
+
+<p><b>谱离散、无界。</b>把方程改写成积分方程（乘上下一课的格林函数），自伴正算子的谱是离散的，唯一的聚点在 \(+\infty\)。直观理由可以从 Rayleigh 商读出来：</p>
+
+<div class="eq" id="eq-4-3-17-13">
+  \[ \lambda=\frac{\int_a^b\bigl(p\,y'^2+q\,y^2\bigr)\mathrm dx}{\int_a^b w\,y^2\,\mathrm dx}. \]
+</div>
+
+<p>阶数越高，波形在同样区间里来回振荡越多次，\(y'\) 越大，分子被 \(|y'|^2\) 抬得越高，分母只按振幅缩放。所以本征值只能一级一级往上爬，没有上限。可以排序 \(\lambda_1\lt\lambda_2\lt\cdots\to\infty\)，一维正则问题每个本征值单重。</p>
+
+<p>“正则”两个字有具体含义：\(p\) 在闭区间上必须为正。Legendre 的 \(p=1-x^2\) 在 \(x=\pm1\) 为零，Bessel 的 \(p=x\) 在 \(x=0\) 为零，Hermite 与 Laguerre 的区间本身无界。这类叫奇异 Sturm–Liouville 问题。端点不能硬加 Dirichlet，正确的条件是“解在端点有界”或“平方可积”，也叫自然边界条件。离散谱的结论仍然成立，但证明要单独处理端点。</p>
+
+<h2 id="s-L3-17-04">展开与 Parseval：把任意形状拆成模态</h2>
+
+<p>完备性说，\(\{y_n\}\) 张成整个加权平方可积空间。于是源项、初值、边界数据都能展开：</p>
+
+<div class="eq" id="eq-4-3-17-14"><span class="no">(4.3.22)</span>
+  \[ f(x)=\sum_{n=1}^{\infty}c_n y_n(x),\qquad c_n=\frac{\int_a^b w(x)f(x)y_n(x)\,\mathrm dx}{\int_a^b w(x)y_n^2(x)\,\mathrm dx}. \]
+</div>
+
+<p>系数的来历就是正交性：两边乘 \(wy_m\) 再积分，右边只有 \(n=m\) 那一项活着，立刻解出 \(c_m\)。分母是模长的平方，绝不能省。傅里叶系数的 \(2/L\)、Legendre 系数的 \((2l+1)/2\)、Bessel 系数的 \(2/(R^2J_{n+1}^2)\)，全是同一个公式在不同 \(w\) 下的具体值。</p>
+
+<p>把展开式平方再积分，交叉项因正交全部消失，得到 Parseval 等式：</p>
+
+<div class="eq" id="eq-4-3-17-15">
+  \[ \int_a^b w\,f^2\,\mathrm dx=\sum_{n=1}^{\infty}c_n^2\int_a^b w\,y_n^2\,\mathrm dx. \]
+</div>
+
+<p>物理读法是能量账：总能量等于各模态能量之和，没有交叉项偷走能量。第 8 课傅里叶的 Parseval、第 12 课采样定理的能量关系，都是它的特例。</p>
+
+<p>收敛分三层，别混。\(L^2_w\) 收敛只保证 \(\int w(f-S_N)^2\to0\)，允许个别点甚至一整段上偏离；逐点收敛要求 \(f\) 分段光滑且满足边界；一致收敛还要 \(f\) 连续、端点匹配。三层层层加码，不能互相推出。\(f(x)=x\) 在 \([0,1]\) 上用正弦展开就是现成的例子：它满足 \(f(0)=0\) 却不满足 \(f(1)=0\)，能量误差一路归零，端点附近却始终翘着一块，\(N\to\infty\) 时最大偏离约 \(1.18\)，不随 \(N\) 缩小。</p>
+
+<h2 id="s-L3-17-05">装进偏微分方程的四个步骤</h2>
+
+<p>这套框架的用途不在证明，而在“不必每次重证”。拿到一个可分离的线性偏微分方程，按四步走：</p>
+
+<ol>
+  <li><b>化成标准形。</b>把空间本征问题写成 \(-(py')'+qy=\lambda wy\)，读出 \(p,q,w\) 与区间，并检查 \(p\) 在端点是否为零。</li>
+  <li><b>解本征问题。</b>得到 \(\lambda_n\) 与 \(y_n\)，记下模长 \(\int wy_n^2\)。奇异问题用有界性代替端点条件。</li>
+  <li><b>展开源或初值。</b>用 (4.3.22) 算系数，权不能漏。</li>
+  <li><b>代时间因子。</b>热方程乘 \(\mathrm e^{-\alpha\lambda_nt}\)；波动方程乘 \(\cos(c\sqrt{\lambda_n}\,t)\) 与 \(\sin(c\sqrt{\lambda_n}\,t)\)；稳态问题除以 \(\lambda_n\)。</li>
+</ol>
+
+<p>两个常见几何可以直接对照。矩形膜 \(0\lt x\lt a\)、\(0\lt y\lt b\)，本征函数是 \(\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}\)，本征值</p>
+
+<div class="eq" id="eq-4-3-17-16">
+  \[ \lambda_{mn}=\pi^2\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right). \]
+</div>
+
+<p>二维问题被拆成两个一维 SL 问题的乘积，二维本征值就是两个一维本征值之和。这不是新定理，是“乘积分离 + 同一套壳子”的直接结果。圆形膜则是 \(J_n(k_{nm}r)\cos n\theta\)，径向是奇异 SL，本征值由 \(J_n(kR)=0\) 的零点给出，第 19 课细讲。</p>
+
+<h2 id="s-L3-17-06">算例：从正弦族到 Legendre 展开</h2>
+
+<p><b>算例 17.1。</b>取 \(p=w=1\)、\(q=0\)、区间 \([0,1]\)、Dirichlet 边界。验证 \(y_1=\sin\pi x\) 与 \(y_2=\sin2\pi x\) 正交，并算本征值与范数。</p>
+
+<p>正交积分用积化和差：</p>
+
+<div class="eq" id="eq-4-3-17-17">
+  \[ \int_0^1\sin\pi x\sin2\pi x\,\mathrm dx=\frac12\int_0^1\bigl[\cos\pi x-\cos3\pi x\bigr]\mathrm dx=\frac12\left[\frac{\sin\pi x}{\pi}-\frac{\sin3\pi x}{3\pi}\right]_0^1=0. \]
+</div>
+
+<p>两个正弦在端点都取零，边界项消失，结果为零，与定理一致。范数：</p>
+
+<div class="eq" id="eq-4-3-17-18">
+  \[ \int_0^1\sin^2(n\pi x)\,\mathrm dx=\frac12, \]
+</div>
+
+<p>与 \(n\) 无关。第 15 课里那个 \(2/L\) 因子，就是这条在 \(L=1\) 时的样子。Rayleigh 商：\(y_1'=\pi\cos\pi x\)，\(\int_0^1y_1'^2=\pi^2/2\)，分母 \(1/2\)，故 \(\lambda_1=\pi^2=9.8696\)；同理 \(\lambda_2=(2\pi)^2=39.478\)。</p>
+
+<p>数值核对：用梯形法（\(\Delta x=0.01\)）算正交积分，得 \(-3\times10^{-4}\)。非零但接近零，误差全部来自离散化；精确值为 \(0\)。这条小账提醒一件事：数值上“接近零”与“恒等于零”要分开看，定理给的是后者。</p>
+
+<p>量纲：\(\lambda\) 的量纲是 \([p]/([w]\ell^2)\)。本题 \(p=w=1\) 无量纲、\(x\) 以“单位长度”计，故 \(\lambda\) 无量纲；若 \(x\) 以 m 计，则 \(\lambda\) 的单位是 \(\mathrm{m^{-2}}\)。适用条件：\(p=1\gt0\) 在整个闭区间，属于正则问题。</p>
+
+<p><b>算例 17.2。</b>在 \([-1,1]\) 上把 \(f(x)=x^2\) 按 Legendre 多项式展开。已知 \(P_0=1\)、\(P_1=x\)、\(P_2=(3x^2-1)/2\)。</p>
+
+<p>先用对称性剪枝。\(x^2\) 是偶函数，\(P_1\) 是奇函数，带权 \(w=1\) 的正交性直接给 \(c_1=0\)。系数 \(c_0\)：分母 \(\int_{-1}^1P_0^2=2\)，分子 \(\int_{-1}^1x^2\,\mathrm dx=2/3\)，故 \(c_0=1/3\)。</p>
+
+<p>系数 \(c_2\)：分母 \(\int_{-1}^1P_2^2=2/5\)。分子</p>
+
+<div class="eq" id="eq-4-3-17-19">
+  \[ \int_{-1}^1x^2\frac{3x^2-1}{2}\,\mathrm dx=\frac12\left[3\cdot\frac25-\frac23\right]=\frac12\cdot\frac{8}{15}=\frac{4}{15}, \]
+</div>
+
+<p>故 \(c_2=(4/15)/(2/5)=2/3\)。代回去：</p>
+
+<div class="eq" id="eq-4-3-17-20">
+  \[ x^2=\frac13P_0+\frac23P_2=\frac13+\frac13(3x^2-1)=x^2. \]
+</div>
+
+<p>三个系数就把二次多项式精确还原，\(n\ge3\) 全为零。二次多项式落在 \(\{P_0,P_1,P_2\}\) 张成的空间里，展开在有限项截断，这不是近似。</p>
+
+<p>Parseval 核对。左边 \(\int_{-1}^1x^4\,\mathrm dx=2/5\)。右边</p>
+
+<div class="eq" id="eq-4-3-17-21">
+  \[ c_0^2\cdot2+c_2^2\cdot\frac25=\frac19\cdot2+\frac49\cdot\frac25=\frac29+\frac{8}{45}=\frac{18}{45}=\frac25, \]
+</div>
+
+<p>能量账分毫不差。量纲：\(x\) 是无量纲的归一化坐标，系数与 \(f\) 同量纲，Legendre 多项式本身无量纲。适用条件：\(p=1-x^2\) 在 \(\pm1\) 为零，属奇异 SL，端点只要求有界。</p>
+
+<div class="note">
+  <p><b>奇异端点不是漏洞。</b>Legendre 方程在 \(x=\pm1\) 有正则奇点，强加 \(y(\pm1)=0\) 会把合法的多项式解删掉。正确做法是只要求解有界，让方程自己在端点挑选。第 19 课会看到，这个“有界”要求恰好把 \(l\) 逼成非负整数。</p>
+</div>
+
+<h2 id="s-L3-17-07">边界：自伴的账，什么时候不平</h2>
+
+<p>这套框架的前提是一条一条列得出来的：\(p\gt0\)、\(w\gt0\)、区间有限、边界齐次且能把边界项消掉。任何一条不成立，结论就要重证。区间无界时，端点项不再由“边界值”控制，而由解在无穷远的衰减速度控制；衰减不够快，积分发散，自伴和正交都无从谈起。Hermite 与 Laguerre 的多项式要靠权 \(e^{-x^2}\)、\(e^{-x}\) 把积分压住，这不是装饰，是让内积有限的必要条件。</p>
+
+<p>系数的光滑性也要看。\(p\) 在某点为零时，方程在那里是奇点，两个线性无关解里通常有一个发散；我们丢掉发散的支，等于替方程选了一个边界条件。这一步合法，但必须点名：它叫“自然边界条件”，不是“忽略奇点”。</p>
+
+<p>最后，自伴保证谱实、正交、离散，却不保证本征函数有初等表达式。绝大多数变系数问题只有数值谱；理论的价值在于先把“能问什么”框住——系数怎么算、能量怎么算、误差按什么收敛，都从同一个恒等式出来。下一课把 \(1/\lambda_n\) 装进一个积分核，点源的响应就有了闭式表达。</p>
+
+<h2 id="s-L3-17-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>证明 \(\{\sin(n\pi x/L)\}\) 在 \([0,L]\) 上带权 \(1\) 正交，范数为 \(L/2\)，并用 Rayleigh 商求 \(\lambda_n\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>正交：</b>对 \(n\ne m\)，积化和差给 \(\frac12\int_0^L\bigl[\cos\frac{(n-m)\pi x}{L}-\cos\frac{(n+m)\pi x}{L}\bigr]\mathrm dx\)。两项在 \([0,L]\) 上都积了整数个完整周期，各自的积分为零，故整体为零。</p>
+    <p><b>范数：</b>\(n=m\) 时第一项变成 \(\cos0=1\)，积分给 \(L/2\)；第二项仍积一个整周期，为零。所以 \(\int_0^L\sin^2=L/2\)。</p>
+    <p><b>Rayleigh：</b>\(y_n'=(n\pi/L)\cos(n\pi x/L)\)，\(\int y_n'^2=(n\pi/L)^2L/2\)，除以 \(\int y_n^2=L/2\)，得 \(\lambda_n=n^2\pi^2/L^2\)，与直接解 \(-y''=\lambda y\) 一致。</p>
+    <p><b>要点：</b>Rayleigh 商对本征函数取精确值，对试探函数给上界，这是第 22 课变分原理的入口。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>把 \(f(x)=x\) 在 \([0,1]\) 上按 \(\sin(n\pi x)\) 展开，并用 Parseval 核对。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>系数：</b>\(b_n=2\int_0^1x\sin(n\pi x)\,\mathrm dx=2\bigl[-\frac{x\cos n\pi x}{n\pi}+\frac{\sin n\pi x}{n^2\pi^2}\bigr]_0^1=\frac{2(-1)^{n+1}}{n\pi}\)。</p>
+    <p><b>展开：</b>\(x=\sum_{n\ge1}\frac{2(-1)^{n+1}}{n\pi}\sin(n\pi x)\)，\(0\lt x\lt1\)。</p>
+    <p><b>端点：</b>\(x=1\) 时右边所有 \(\sin n\pi=0\)，和为 \(0\)，而 \(f(1)=1\)。这是端点不匹配的典型：级数在端点收敛到跳跃两侧的平均值 \(0\)，与函数值差一整截。靠近端点处最大的过冲约 \(1.18\)，随项数增加只往里挤、不降低。</p>
+    <p><b>Parseval：</b>左边 \(\int_0^1x^2=\frac13\)；右边 \(\sum b_n^2\cdot\frac12=\sum\frac{2}{n^2\pi^2}=\frac{2}{\pi^2}\cdot\frac{\pi^2}{6}=\frac13\)，对上。</p>
+    <p><b>要点：</b>能量账永远成立，逐点行为却要看边界匹配。两条结论可以同时为真。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>取 \(p=w=1\)、\(q=-k^2\lt0\)、区间 \([0,L]\)、Dirichlet 边界。本征值可以为负吗？举例说明。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>方程：</b>\(-y''-k^2y=\lambda y\)，即 \(y''+(\lambda+k^2)y=0\)。Dirichlet 给 \(\lambda+k^2=(n\pi/L)^2\)，故 \(\lambda_n=(n\pi/L)^2-k^2\)。</p>
+    <p><b>负值条件：</b>当 \(kL\gt\pi\)，最小的 \(\lambda_1\) 已经小于零。取 \(L=1\)、\(k=4\)：\(\lambda_1=\pi^2-16=9.8696-16=-6.130\)。</p>
+    <p><b>时间行为：</b>若这是热方程的空间部分，时间因子是 \(\mathrm e^{-\alpha\lambda_1t}=\mathrm e^{+6.13\alpha t}\)，解指数增长。物理上是内部强反应项或负扩散导致的不稳定；数学上完全合法，因为 \(q\lt0\) 推翻了非负性的前提。</p>
+    <p><b>要点：</b>SL 定理保证“实、正交、离散”，不保证非负。把前提写清楚，比记住结论更重要。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-16.html"><span class="dir">上一课 · L3-16</span><span class="to">← 拉普拉斯方程与边值问题</span></a><a class="next" href="L3-18.html"><span class="dir">下一课 · L3-18</span><span class="to">格林函数：点源响应与解的积分表示 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var el = window.Lab.el;
+
+  /* 图 3-09：正弦族，静态一帧，高亮 n=2 */
+  (function(){
+    var svg = document.querySelector('#fig-sl-family svg');
+    var X0 = 80, X1 = 690, PY = 200, A = 118;
+    var focus = 2;
+    function px(x){ return X0 + (X1 - X0) * x; }
+    function py(y){ return PY - A * y; }
+
+    var i, gx;
+    for(i = 0; i <= 4; i++){
+      gx = X0 + (X1 - X0) * i / 4;
+      el('line', {x1:gx, y1:PY - A - 10, x2:gx, y2:PY + A + 10, class:'grid'}, svg);
+      el('text', {x:gx, y:PY + A + 26, style:'fill:var(--muted);font-size:10px', 'text-anchor':'middle', text:(i / 4).toFixed(2)}, svg);
+    }
+    el('line', {x1:X0 - 14, y1:PY, x2:X1 + 10, y2:PY, class:'axis'}, svg);
+    el('line', {x1:X0, y1:PY - A - 16, x2:X0, y2:PY + A + 16, class:'axis'}, svg);
+    el('text', {x:X1 - 6, y:PY - 8, style:'fill:var(--muted);font-size:11px', text:'x'}, svg);
+    el('text', {x:X0 - 6, y:PY - A - 22, style:'fill:var(--muted);font-size:11px', text:'y'}, svg);
+
+    function curve(n, styleText){
+      var d = '', k, x;
+      for(k = 0; k <= 240; k++){
+        x = k / 240;
+        d += (k ? 'L' : 'M') + px(x).toFixed(1) + ' ' + py(Math.sin(n * Math.PI * x)).toFixed(1);
+      }
+      el('path', {d:d, style:'fill:none;stroke-linejoin:round;' + styleText}, svg);
+    }
+    for(i = 1; i <= 6; i++){
+      if(i !== focus) curve(i, 'stroke:var(--muted);stroke-width:0.9;stroke-dasharray:4 5;opacity:0.5');
+    }
+    curve(focus, 'stroke:var(--accent);stroke-width:2.4');
+    el('circle', {cx:px(0.5), cy:py(0), r:4.5, style:'fill:var(--warm)'}, svg);
+    el('text', {x:px(0.5) + 8, y:py(0) - 8, style:'fill:var(--warm);font-size:10.5px', text:'内部零点，n−1 个'}, svg);
+    el('text', {x:X0 + 4, y:PY - A - 30, style:'fill:var(--accent);font-size:10.5px', text:'青线 n = 2，λ = 39.48'}, svg);
+  })();
+
+  /* 图 3-10：正交内积，静态一帧，n=2，m=3 */
+  (function(){
+    var svg = document.querySelector('#fig-sl-orth svg');
+    var X0 = 68, X1 = 400, Y0 = 210, AMP = 110;
+    var X2 = 455, X3 = 690, Y3 = 210, AMP2 = 110;
+    var n = 2, m = 3;
+    function p(x){ return X0 + x * (X1 - X0); }
+    function q(v){ return Y0 - v * AMP; }
+    function p2(x){ return X2 + x * (X3 - X2); }
+    function q2(v){ return Y3 - v * AMP2; }
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, svg);
+    el('line', {x1:X0, y1:Y0 - AMP, x2:X0, y2:Y0 + AMP, class:'axis'}, svg);
+    el('text', {x:X1, y:Y0 + 34, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'end', text:'x'}, svg);
+    el('text', {x:X0, y:Y0 - AMP - 14, style:'fill:var(--muted);font-size:10.5px', text:'y₂y₃'}, svg);
+    el('text', {x:X0, y:Y0 + AMP + 30, style:'fill:var(--muted);font-size:10px', text:'青：正面积　红：负面积'}, svg);
+
+    var k, x, v, d = '';
+    for(k = 0; k <= 300; k++){
+      x = k / 300; v = Math.sin(n * Math.PI * x) * Math.sin(m * Math.PI * x);
+      d += (k ? 'L' : 'M') + p(x).toFixed(1) + ' ' + q(v).toFixed(1);
+    }
+    el('path', {d:d, style:'fill:none;stroke:var(--ink);stroke-width:1.8'}, svg);
+
+    /* 正负面积填充：按 x 采样的多边形 */
+    function band(sign, styleText){
+      var pts = [], kk, xx, vv, started = false, poly = '';
+      for(kk = 0; kk <= 300; kk++){
+        xx = kk / 300; vv = Math.sin(n * Math.PI * xx) * Math.sin(m * Math.PI * xx);
+        if((sign > 0 && vv > 0) || (sign < 0 && vv < 0)){
+          poly += (poly ? 'L' : 'M') + p(xx).toFixed(1) + ' ' + Y0.toFixed(1) + 'L' + p(xx).toFixed(1) + ' ' + q(vv).toFixed(1);
+          started = true;
+        } else if(started){
+          poly += 'L' + p(xx).toFixed(1) + ' ' + Y0.toFixed(1) + 'Z';
+          started = false;
+          el('path', {d:poly, style:styleText}, svg);
+          poly = '';
+        }
+      }
+    }
+    band(1, 'fill:var(--accent);opacity:0.18;stroke:none');
+    band(-1, 'fill:var(--red);opacity:0.16;stroke:none');
+
+    el('line', {x1:X2, y1:Y3, x2:X3, y2:Y3, class:'axis'}, svg);
+    el('line', {x1:X2, y1:Y3 - AMP2 - 10, x2:X2, y2:Y3 + AMP2 + 10, class:'axis'}, svg);
+    el('text', {x:X3, y:Y3 + 34, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'end', text:'x'}, svg);
+    el('text', {x:X2, y:Y3 - AMP2 - 18, style:'fill:var(--muted);font-size:10.5px', text:'∫₀ˣ y₂y₃'}, svg);
+
+    /* 累计积分（解析式）：0.5[sin(pi x)/pi - sin(5 pi x)/(5 pi)] */
+    var d2 = '', val;
+    for(k = 0; k <= 300; k++){
+      x = k / 300;
+      val = 0.5 * (Math.sin(Math.PI * x) / Math.PI - Math.sin(5 * Math.PI * x) / (5 * Math.PI));
+      d2 += (k ? 'L' : 'M') + p2(x).toFixed(1) + ' ' + q2(val * 2 * Math.PI).toFixed(1);
+    }
+    el('path', {d:d2, style:'fill:none;stroke:var(--accent);stroke-width:2.3'}, svg);
+    el('circle', {cx:p2(1), cy:q2(0), r:4.5, style:'fill:var(--accent)'}, svg);
+    el('text', {x:p2(1) - 8, y:q2(0) - 10, style:'fill:var(--accent);font-size:10.5px', 'text-anchor':'end', text:'回到 0'}, svg);
+    el('text', {x:X2, y:Y3 + AMP2 + 30, style:'fill:var(--muted);font-size:10px', text:'累计先升后降，净值为零'}, svg);
+  })();
+})();
+</script>
+</body>
+</html>

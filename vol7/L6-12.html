@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L6-12 史瓦西解：静态球对称真空 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 7 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L6-01.html">01</a><a href="L6-02.html">02</a><a href="L6-03.html">03</a>
+    <a href="L6-04.html">04</a><a href="L6-05.html">05</a><a href="L6-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 7 卷 · 第 3 章 · L6-12</span></div>
+  <h1>史瓦西解：静态球对称真空</h1>
+  <p class="standfirst">1915 年冬天，卡尔·史瓦西在俄国前线的战地气象站里读到爱因斯坦刚发表的场方程，几周后回信，附上一个球对称真空的解。炮弹还在头顶飞，答案已经写完了：一条线元，只有一个常数 \(M\)。它在 \(r=2M\) 处让时间分量归零，却没有让曲率发散。此后所有行星轨道、光线偏折、引力红移和黑洞，都从这条线元出发。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L6-10 场方程、L6-11 牛顿极限</span>
+    <span>这一节解决：球对称 ansatz · 里奇为零 · 2M · Birkhoff</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>单位、号差与里奇符号。</b>正文取 \(G=c=1\)、号差 \((+,-,-,-)\)，于是 \(2M\) 就是 \(2GM/c^{2}\)。里奇张量按 \(R_{\mu\nu}=R^{\rho}{}_{\mu\rho\nu}\) 定义。对 \(e^{2\nu}\mathrm dt^{2}-e^{2\lambda}\mathrm dr^{2}-r^{2}\mathrm d\Omega^{2}\)，三个独立分量取</p>
+  \[
+  R_{tt}=e^{2(\nu-\lambda)}\Bigl[\nu''+\nu'^{2}-\nu'\lambda'+\frac{2\nu'}{r}\Bigr],\quad
+  R_{rr}=-\bigl[\nu''+\nu'^{2}-\nu'\lambda'\bigr]+\frac{2\lambda'}{r},
+  \]
+  \[ R_{\theta\theta}=1-e^{-2\lambda}\bigl[1+r(\nu'-\lambda')\bigr]. \]
+  <p>三式整体乘 \(-1\) 仍是同一个真空方程，但会和 L6-11 的 \(R_{00}=+\nabla^{2}\Phi/c^{2}\) 对不上。本卷统一用这一套，推导时不要在正负号之间跳。\(R_{\phi\phi}=\sin^{2}\theta\,R_{\theta\theta}\)，所以独立方程只有三个。</p>
+</div>
+
+<p class="lede">球对称、静止、真空。三个条件听起来都很“省事”，合起来却把度规逼到没有退路：空间转动群砍掉角度方向的交叉项，时间平移砍掉 \(t\) 的依赖，剩下两个函数还必须满足三个方程。方程比未知数多，居然还有解——这件事本身，就是广义相对论最漂亮的结构之一。</p>
+
+<p class="sym-line">先认一个符号：<button type="button" class="sym-hit" data-sym="dOmega" data-vol="7">dΩ²</button> 球面线元。点一下看卡片。</p>
+<h2 id="s-L6-12-01">对称性先砍掉九个函数</h2>
+
+<p>“球对称”指空间转动群 \(SO(3)\) 是等距群：绕任何过中心的轴转，度规不变。“静态”指存在时间平移的 Killing 矢量，而且 \(t\to-t\) 不改变线元。两条合起来，所有含 \(\mathrm dt\,\mathrm dr\)、\(\mathrm dt\,\mathrm d\theta\)、\(\mathrm dt\,\mathrm d\phi\) 的交叉项都被杀掉，所有显含 \(t\) 的系数也都被杀掉。最一般的形式只剩下</p>
+
+<div class="eq" id="eq-7-3-12-01">
+  \[ \mathrm ds^{2}=e^{2\nu(r)}\mathrm dt^{2}-e^{2\lambda(r)}\mathrm dr^{2}
+     -r^{2}\bigl(\mathrm d\theta^{2}+\sin^{2}\theta\,\mathrm d\phi^{2}\bigr). \]
+  <span class="no">(7.3.1)</span>
+</div>
+
+<p>为什么可以把角向部分写成 \(r^{2}\mathrm d\Omega^{2}\)？球对称只保证它正比于 \(\mathrm d\Omega^{2}\)，比例因子是某个只依赖 \(r\) 的函数，记为 \(A(r)\)。定义 \(r_{\rm new}=\sqrt{A(r)}\)，角向部分就变成 \(r_{\rm new}^{2}\mathrm d\Omega^{2}\)。这不是“挑了一个方便的坐标”，而是把坐标标签与可测量的球面积绑死：标签为 \(r\) 的那张球面，面积恒为 \(4\pi r^{2}\)。\(r\) 因此叫面积半径，它不等于“从中心量出去的米数”。</p>
+
+<p>未知函数只剩两个：\(\nu(r)\) 与 \(\lambda(r)\)。真空场方程 \(R_{\mu\nu}=0\) 有十个分量，对称性把独立方程压到三个：\(tt\)、\(rr\)、\(\theta\theta\)。两个未知数、三个方程，看上去超定。超定方程组一般无解，这里却有解，因为三个方程并不独立到底——它们的组合会自动相容。下面的推导会把这个相容性露出来。</p>
+
+<h2 id="s-L6-12-02">把联络代进去，两个里奇分量相加</h2>
+
+<p>由度规 (7.3.1) 算出的非零联络是</p>
+
+<div class="eq" id="eq-7-3-12-02">
+  \[
+  \Gamma^{t}{}_{tr}=\nu',\quad
+  \Gamma^{r}{}_{tt}=e^{2(\nu-\lambda)}\nu',\quad
+  \Gamma^{r}{}_{rr}=\lambda',\quad
+  \Gamma^{r}{}_{\theta\theta}=-r e^{-2\lambda},
+  \]
+  \[
+  \Gamma^{r}{}_{\phi\phi}=-r\sin^{2}\theta\,e^{-2\lambda},\quad
+  \Gamma^{\theta}{}_{r\theta}=\Gamma^{\phi}{}_{r\phi}=\frac1r,\quad
+  \Gamma^{\theta}{}_{\phi\phi}=-\sin\theta\cos\theta,\quad
+  \Gamma^{\phi}{}_{\theta\phi}=\cot\theta.
+  \]
+</div>
+
+<p>把它们代进 \(R_{\mu\nu}=\partial_{\rho}\Gamma^{\rho}{}_{\mu\nu}-\partial_{\nu}\Gamma^{\rho}{}_{\mu\rho}+\Gamma^{\rho}{}_{\rho\sigma}\Gamma^{\sigma}{}_{\mu\nu}-\Gamma^{\rho}{}_{\nu\sigma}\Gamma^{\sigma}{}_{\mu\rho}\)，缩并后得到三个分量：</p>
+
+<div class="eq" id="eq-7-3-12-03">
+  \[
+  \begin{aligned}
+  R_{tt}&=e^{2(\nu-\lambda)}\Bigl[\nu''+\nu'^{2}-\nu'\lambda'+\frac{2\nu'}{r}\Bigr],\\
+  R_{rr}&=-\bigl[\nu''+\nu'^{2}-\nu'\lambda'\bigr]+\frac{2\lambda'}{r},\\
+  R_{\theta\theta}&=1-e^{-2\lambda}\bigl[1+r(\nu'-\lambda')\bigr].
+  \end{aligned}
+  \]
+  <span class="no">(7.3.2)</span>
+</div>
+
+<p>先看前两个。记 \(A=\nu''+\nu'^{2}-\nu'\lambda'\)，则 \(R_{tt}=e^{2(\nu-\lambda)}(A+2\nu'/r)\)，\(R_{rr}=-A+2\lambda'/r\)。把 \(R_{tt}\) 乘 \(e^{-2(\nu-\lambda)}\) 再与 \(R_{rr}\) 相加，\(A\) 整块抵消：</p>
+
+<div class="eq" id="eq-7-3-12-04">
+  \[
+  e^{-2(\nu-\lambda)}R_{tt}+R_{rr}
+  =\frac{2\nu'}{r}+\frac{2\lambda'}{r}
+  =\frac{2(\nu'+\lambda')}{r}=0
+  \;\Longrightarrow\;
+  \nu'+\lambda'=0.
+  \]
+</div>
+
+<p>于是 \(\nu+\lambda=C\)，一个常数。时间坐标可以整体重标度：令 \(t'=e^{C}t\)，\(\mathrm dt'^{2}=e^{2C}\mathrm dt^{2}\)，\(e^{2\nu}\) 前面对出一个 \(e^{-2C}\)，正好把常数吸收掉。取 \(C=0\)，得 \(\lambda=-\nu\)，也就是 \(g_{tt}g_{rr}=-1\)。这一步只用了一个方程，却把两个未知函数压成一个。</p>
+
+<h2 id="s-L6-12-03">剩下的那个方程给出 f+rf′=1</h2>
+
+<p>把 \(\lambda=-\nu\) 代进 \(R_{\theta\theta}=0\)。此时 \(\nu'-\lambda'=2\nu'\)，\(e^{-2\lambda}=e^{2\nu}\)：</p>
+
+<div class="eq" id="eq-7-3-12-05">
+  \[ 1-e^{2\nu}\bigl(1+2r\nu'\bigr)=0
+     \quad\Longrightarrow\quad
+     e^{2\nu}\bigl(1+2r\nu'\bigr)=1. \]
+</div>
+
+<p>令 \(f(r)=e^{2\nu}\)，则 \(f'=2\nu'e^{2\nu}=2\nu'f\)，所以 \(1+2r\nu'=1+r f'/f\)，方程变成 \(f+rf'=1\)，即 \((rf)'=1\)。积分一次：</p>
+
+<div class="eq" id="eq-7-3-12-06">
+  \[ rf=r-2M, \qquad f(r)=1-\frac{2M}{r}, \]
+</div>
+
+<p>其中 \(2M\) 是积分常数。代回 (7.3.1)：</p>
+
+<div class="eq" id="eq-7-3-12-07">
+  \[
+  \mathrm ds^{2}=\Bigl(1-\frac{2M}{r}\Bigr)\mathrm dt^{2}
+  -\Bigl(1-\frac{2M}{r}\Bigr)^{-1}\mathrm dr^{2}
+  -r^{2}\bigl(\mathrm d\theta^{2}+\sin^{2}\theta\,\mathrm d\phi^{2}\bigr).
+  \]
+  <span class="no">(7.3.3)</span>
+</div>
+
+<p>二阶方程本该有两个积分常数。一个被 \(t\) 的重标度吃掉，另一个就是 \(M\)。所以球对称真空的度规只有一个自由参数——这不是“简化”，而是被方程逼出来的唯一性。</p>
+
+<figure class="lab" id="fig-metric">
+  <div class="lab-head"><span class="fig-no">图 3-01</span><h3>越过 2M 之前：时间变慢，径向尺变长</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="史瓦西度规的时间分量与径向分量随面积半径变化"><title>史瓦西度规的时间分量与径向分量随面积半径变化</title><desc>史瓦西度规的时间分量与径向分量随面积半径变化</desc><g><line x1="153.33333333333334" y1="30" x2="153.33333333333334" y2="312" stroke="var(--rule-soft)" stroke-width="1"></line><text x="153.33333333333334" y="330" font-size="11" fill="var(--muted)" text-anchor="middle">2</text><line x1="280" y1="30" x2="280" y2="312" stroke="var(--rule-soft)" stroke-width="1"></line><text x="280" y="330" font-size="11" fill="var(--muted)" text-anchor="middle">4</text><line x1="406.6666666666667" y1="30" x2="406.6666666666667" y2="312" stroke="var(--rule-soft)" stroke-width="1"></line><text x="406.6666666666667" y="330" font-size="11" fill="var(--muted)" text-anchor="middle">6</text><line x1="533.3333333333333" y1="30" x2="533.3333333333333" y2="312" stroke="var(--rule-soft)" stroke-width="1"></line><text x="533.3333333333333" y="330" font-size="11" fill="var(--muted)" text-anchor="middle">8</text><line x1="660" y1="30" x2="660" y2="312" stroke="var(--rule-soft)" stroke-width="1"></line><text x="660" y="330" font-size="11" fill="var(--muted)" text-anchor="middle">10</text><line x1="90" y1="300" x2="660" y2="300" stroke="var(--rule-soft)" stroke-width="1"></line><text x="82" y="304" font-size="11" fill="var(--muted)" text-anchor="end">0</text><line x1="90" y1="260" x2="660" y2="260" stroke="var(--rule-soft)" stroke-width="1"></line><text x="82" y="264" font-size="11" fill="var(--muted)" text-anchor="end">2</text><line x1="90" y1="220" x2="660" y2="220" stroke="var(--rule-soft)" stroke-width="1"></line><text x="82" y="224" font-size="11" fill="var(--muted)" text-anchor="end">4</text><line x1="90" y1="180" x2="660" y2="180" stroke="var(--rule-soft)" stroke-width="1"></line><text x="82" y="184" font-size="11" fill="var(--muted)" text-anchor="end">6</text><line x1="90" y1="140" x2="660" y2="140" stroke="var(--rule-soft)" stroke-width="1"></line><text x="82" y="144" font-size="11" fill="var(--muted)" text-anchor="end">8</text><line x1="90" y1="100" x2="660" y2="100" stroke="var(--rule-soft)" stroke-width="1"></line><text x="82" y="104" font-size="11" fill="var(--muted)" text-anchor="end">10</text><line x1="90" y1="300" x2="660" y2="300" stroke="var(--muted)" stroke-width="1"></line><text x="375" y="348" font-size="11" fill="var(--muted)" text-anchor="middle">r/r_s</text><text x="26" y="40" font-size="11" fill="var(--muted)">度规分量</text><path d="M90.00 300.00L91.42 299.56L92.85 299.14L94.28 298.74L95.70 298.35L97.13 297.98L98.55 297.62L99.97 297.28L101.40 296.95L102.83 296.63L104.25 296.33L105.67 296.03L107.10 295.75L108.53 295.47L109.95 295.21L111.38 294.95L112.80 294.71L114.22 294.47L115.65 294.23L117.08 294.01L118.50 293.79L119.92 293.58L121.35 293.38L122.78 293.18L124.20 292.99L125.63 292.80L127.05 292.62L128.47 292.44L129.90 292.27L131.32 292.10L132.75 291.94L134.18 291.78L135.60 291.63L137.03 291.48L138.45 291.33L139.88 291.19L141.30 291.05L142.72 290.91L144.15 290.78L145.57 290.65L147.00 290.53L148.43 290.40L149.85 290.28L151.28 290.17L152.70 290.05L154.13 289.94L155.55 289.83L156.97 289.72L158.40 289.62L159.82 289.51L161.25 289.41L162.68 289.31L164.10 289.22L165.53 289.12L166.95 289.03L168.38 288.94L169.80 288.85L171.22 288.76L172.65 288.68L174.07 288.59L175.50 288.51L176.93 288.43L178.35 288.35L179.78 288.27L181.20 288.20L182.63 288.12L184.05 288.05L185.47 287.98L186.90 287.91L188.32 287.84L189.75 287.77L191.18 287.70L192.60 287.63L194.03 287.57L195.45 287.50L196.88 287.44L198.30 287.38L199.72 287.32L201.15 287.26L202.57 287.20L204.00 287.14L205.43 287.09L206.85 287.03L208.28 286.97L209.70 286.92L211.13 286.87L212.55 286.81L213.97 286.76L215.40 286.71L216.82 286.66L218.25 286.61L219.68 286.56L221.10 286.51L222.53 286.47L223.95 286.42L225.38 286.37L226.80 286.33L228.22 286.28L229.65 286.24L231.07 286.20L232.50 286.15L233.93 286.11L235.35 286.07L236.78 286.03L238.20 285.99L239.63 285.95L241.05 285.91L242.47 285.87L243.90 285.83L245.32 285.79L246.75 285.76L248.18 285.72L249.60 285.68L251.03 285.65L252.45 285.61L253.88 285.57L255.30 285.54L256.73 285.51L258.15 285.47L259.57 285.44L261.00 285.41L262.43 285.37L263.85 285.34L265.27 285.31L266.70 285.28L268.13 285.25L269.55 285.22L270.98 285.18L272.40 285.15L273.82 285.12L275.25 285.10L276.68 285.07L278.10 285.04L279.52 285.01L280.95 284.98L282.38 284.95L283.80 284.93L285.23 284.90L286.65 284.87L288.07 284.85L289.50 284.82L290.93 284.79L292.35 284.77L293.77 284.74L295.20 284.72L296.63 284.69L298.05 284.67L299.48 284.64L300.90 284.62L302.32 284.60L303.75 284.57L305.18 284.55L306.60 284.52L308.02 284.50L309.45 284.48L310.88 284.46L312.30 284.43L313.73 284.41L315.15 284.39L316.57 284.37L318.00 284.35L319.43 284.33L320.85 284.31L322.27 284.28L323.70 284.26L325.13 284.24L326.55 284.22L327.98 284.20L329.40 284.18L330.82 284.16L332.25 284.15L333.68 284.13L335.10 284.11L336.52 284.09L337.95 284.07L339.38 284.05L340.80 284.03L342.23 284.01L343.65 284.00L345.07 283.98L346.50 283.96L347.93 283.94L349.35 283.93L350.77 283.91L352.20 283.89L353.63 283.87L355.05 283.86L356.48 283.84L357.90 283.82L359.32 283.81L360.75 283.79L362.18 283.78L363.60 283.76L365.02 283.74L366.45 283.73L367.88 283.71L369.30 283.70L370.73 283.68L372.15 283.67L373.57 283.65L375.00 283.64L376.43 283.62L377.85 283.61L379.27 283.59L380.70 283.58L382.13 283.56L383.55 283.55L384.98 283.54L386.40 283.52L387.82 283.51L389.25 283.49L390.68 283.48L392.10 283.47L393.52 283.45L394.95 283.44L396.38 283.43L397.80 283.41L399.23 283.40L400.65 283.39L402.07 283.37L403.50 283.36L404.93 283.35L406.35 283.34L407.77 283.32L409.20 283.31L410.63 283.30L412.05 283.29L413.48 283.27L414.90 283.26L416.32 283.25L417.75 283.24L419.18 283.23L420.60 283.22L422.02 283.20L423.45 283.19L424.88 283.18L426.30 283.17L427.73 283.16L429.15 283.15L430.57 283.14L432.00 283.13L433.43 283.11L434.85 283.10L436.27 283.09L437.70 283.08L439.13 283.07L440.55 283.06L441.98 283.05L443.40 283.04L444.82 283.03L446.25 283.02L447.68 283.01L449.10 283.00L450.52 282.99L451.95 282.98L453.38 282.97L454.80 282.96L456.23 282.95L457.65 282.94L459.07 282.93L460.50 282.92L461.93 282.91L463.35 282.90L464.77 282.89L466.20 282.88L467.63 282.87L469.05 282.86L470.48 282.85L471.90 282.84L473.32 282.84L474.75 282.83L476.18 282.82L477.60 282.81L479.02 282.80L480.45 282.79L481.88 282.78L483.30 282.77L484.73 282.77L486.15 282.76L487.57 282.75L489.00 282.74L490.43 282.73L491.85 282.72L493.27 282.71L494.70 282.71L496.13 282.70L497.55 282.69L498.98 282.68L500.40 282.67L501.82 282.67L503.25 282.66L504.68 282.65L506.10 282.64L507.52 282.63L508.95 282.63L510.38 282.62L511.80 282.61L513.23 282.60L514.65 282.60L516.08 282.59L517.50 282.58L518.92 282.57L520.35 282.57L521.77 282.56L523.20 282.55L524.63 282.54L526.05 282.54L527.48 282.53L528.90 282.52L530.33 282.51L531.75 282.51L533.17 282.50L534.60 282.49L536.02 282.49L537.45 282.48L538.88 282.47L540.30 282.47L541.73 282.46L543.15 282.45L544.58 282.45L546.00 282.44L547.42 282.43L548.85 282.43L550.27 282.42L551.70 282.41L553.13 282.41L554.55 282.40L555.98 282.39L557.40 282.39L558.83 282.38L560.25 282.37L561.67 282.37L563.10 282.36L564.52 282.36L565.95 282.35L567.38 282.34L568.80 282.34L570.23 282.33L571.65 282.32L573.08 282.32L574.50 282.31L575.92 282.31L577.35 282.30L578.77 282.29L580.20 282.29L581.63 282.28L583.05 282.28L584.48 282.27L585.90 282.27L587.33 282.26L588.75 282.25L590.17 282.25L591.60 282.24L593.02 282.24L594.45 282.23L595.88 282.23L597.30 282.22L598.73 282.21L600.15 282.21L601.58 282.20L603.00 282.20L604.42 282.19L605.85 282.19L607.27 282.18L608.70 282.18L610.13 282.17L611.55 282.17L612.98 282.16L614.40 282.16L615.83 282.15L617.25 282.14L618.67 282.14L620.10 282.13L621.52 282.13L622.95 282.12L624.38 282.12L625.80 282.11L627.23 282.11L628.65 282.10L630.08 282.10L631.50 282.09L632.92 282.09L634.35 282.08L635.77 282.08L637.20 282.07L638.63 282.07L640.05 282.07L641.48 282.06L642.90 282.06L644.33 282.05L645.75 282.05L647.17 282.04L648.60 282.04L650.02 282.03L651.45 282.03L652.88 282.02L654.30 282.02L655.73 282.01L657.15 282.01L658.58 282.00L660.00 282.00" fill="none" stroke="var(--accent)" stroke-width="2.2"></path><path d="M92.85 -164.44L94.28 -16.30L95.70 57.78L97.13 102.22L98.55 131.85L99.97 153.02L101.40 168.89L102.83 181.23L104.25 191.11L105.67 199.19L107.10 205.93L108.53 211.62L109.95 216.51L111.38 220.74L112.80 224.44L114.22 227.71L115.65 230.62L117.08 233.22L118.50 235.56L119.92 237.67L121.35 239.60L122.78 241.35L124.20 242.96L125.63 244.44L127.05 245.81L128.47 247.08L129.90 248.25L131.32 249.35L132.75 250.37L134.18 251.33L135.60 252.22L137.03 253.06L138.45 253.86L139.88 254.60L141.30 255.31L142.72 255.98L144.15 256.61L145.57 257.21L147.00 257.78L148.43 258.32L149.85 258.84L151.28 259.33L152.70 259.80L154.13 260.25L155.55 260.68L156.97 261.09L158.40 261.48L159.82 261.86L161.25 262.22L162.68 262.57L164.10 262.91L165.53 263.23L166.95 263.54L168.38 263.84L169.80 264.13L171.22 264.41L172.65 264.67L174.07 264.93L175.50 265.19L176.93 265.43L178.35 265.66L179.78 265.89L181.20 266.11L182.63 266.32L184.05 266.53L185.47 266.73L186.90 266.93L188.32 267.12L189.75 267.30L191.18 267.48L192.60 267.65L194.03 267.82L195.45 267.99L196.88 268.15L198.30 268.30L199.72 268.46L201.15 268.60L202.57 268.75L204.00 268.89L205.43 269.03L206.85 269.16L208.28 269.29L209.70 269.42L211.13 269.54L212.55 269.66L213.97 269.78L215.40 269.90L216.82 270.01L218.25 270.12L219.68 270.23L221.10 270.34L222.53 270.44L223.95 270.54L225.38 270.64L226.80 270.74L228.22 270.84L229.65 270.93L231.07 271.02L232.50 271.11L233.93 271.20L235.35 271.29L236.78 271.37L238.20 271.45L239.63 271.53L241.05 271.61L242.47 271.69L243.90 271.77L245.32 271.85L246.75 271.92L248.18 271.99L249.60 272.06L251.03 272.13L252.45 272.20L253.88 272.27L255.30 272.34L256.73 272.40L258.15 272.47L259.57 272.53L261.00 272.59L262.43 272.65L263.85 272.71L265.27 272.77L266.70 272.83L268.13 272.89L269.55 272.95L270.98 273.00L272.40 273.06L273.82 273.11L275.25 273.16L276.68 273.21L278.10 273.27L279.52 273.32L280.95 273.37L282.38 273.42L283.80 273.46L285.23 273.51L286.65 273.56L288.07 273.61L289.50 273.65L290.93 273.70L292.35 273.74L293.77 273.78L295.20 273.83L296.63 273.87L298.05 273.91L299.48 273.95L300.90 273.99L302.32 274.03L303.75 274.07L305.18 274.11L306.60 274.15L308.02 274.19L309.45 274.23L310.88 274.27L312.30 274.30L313.73 274.34L315.15 274.37L316.57 274.41L318.00 274.44L319.43 274.48L320.85 274.51L322.27 274.55L323.70 274.58L325.13 274.61L326.55 274.65L327.98 274.68L329.40 274.71L330.82 274.74L332.25 274.77L333.68 274.80L335.10 274.83L336.52 274.86L337.95 274.89L339.38 274.92L340.80 274.95L342.23 274.98L343.65 275.01L345.07 275.03L346.50 275.06L347.93 275.09L349.35 275.12L350.77 275.14L352.20 275.17L353.63 275.20L355.05 275.22L356.48 275.25L357.90 275.27L359.32 275.30L360.75 275.32L362.18 275.35L363.60 275.37L365.02 275.39L366.45 275.42L367.88 275.44L369.30 275.46L370.73 275.49L372.15 275.51L373.57 275.53L375.00 275.56L376.43 275.58L377.85 275.60L379.27 275.62L380.70 275.64L382.13 275.66L383.55 275.69L384.98 275.71L386.40 275.73L387.82 275.75L389.25 275.77L390.68 275.79L392.10 275.81L393.52 275.83L394.95 275.85L396.38 275.87L397.80 275.88L399.23 275.90L400.65 275.92L402.07 275.94L403.50 275.96L404.93 275.98L406.35 276.00L407.77 276.01L409.20 276.03L410.63 276.05L412.05 276.07L413.48 276.08L414.90 276.10L416.32 276.12L417.75 276.14L419.18 276.15L420.60 276.17L422.02 276.19L423.45 276.20L424.88 276.22L426.30 276.23L427.73 276.25L429.15 276.27L430.57 276.28L432.00 276.30L433.43 276.31L434.85 276.33L436.27 276.34L437.70 276.36L439.13 276.37L440.55 276.39L441.98 276.40L443.40 276.42L444.82 276.43L446.25 276.44L447.68 276.46L449.10 276.47L450.52 276.49L451.95 276.50L453.38 276.51L454.80 276.53L456.23 276.54L457.65 276.55L459.07 276.57L460.50 276.58L461.93 276.59L463.35 276.61L464.77 276.62L466.20 276.63L467.63 276.65L469.05 276.66L470.48 276.67L471.90 276.68L473.32 276.70L474.75 276.71L476.18 276.72L477.60 276.73L479.02 276.74L480.45 276.76L481.88 276.77L483.30 276.78L484.73 276.79L486.15 276.80L487.57 276.81L489.00 276.83L490.43 276.84L491.85 276.85L493.27 276.86L494.70 276.87L496.13 276.88L497.55 276.89L498.98 276.90L500.40 276.91L501.82 276.92L503.25 276.93L504.68 276.95L506.10 276.96L507.52 276.97L508.95 276.98L510.38 276.99L511.80 277.00L513.23 277.01L514.65 277.02L516.08 277.03L517.50 277.04L518.92 277.05L520.35 277.06L521.77 277.07L523.20 277.08L524.63 277.09L526.05 277.10L527.48 277.10L528.90 277.11L530.33 277.12L531.75 277.13L533.17 277.14L534.60 277.15L536.02 277.16L537.45 277.17L538.88 277.18L540.30 277.19L541.73 277.20L543.15 277.20L544.58 277.21L546.00 277.22L547.42 277.23L548.85 277.24L550.27 277.25L551.70 277.26L553.13 277.26L554.55 277.27L555.98 277.28L557.40 277.29L558.83 277.30L560.25 277.31L561.67 277.31L563.10 277.32L564.52 277.33L565.95 277.34L567.38 277.35L568.80 277.35L570.23 277.36L571.65 277.37L573.08 277.38L574.50 277.39L575.92 277.39L577.35 277.40L578.77 277.41L580.20 277.42L581.63 277.42L583.05 277.43L584.48 277.44L585.90 277.45L587.33 277.45L588.75 277.46L590.17 277.47L591.60 277.47L593.02 277.48L594.45 277.49L595.88 277.50L597.30 277.50L598.73 277.51L600.15 277.52L601.58 277.52L603.00 277.53L604.42 277.54L605.85 277.54L607.27 277.55L608.70 277.56L610.13 277.56L611.55 277.57L612.98 277.58L614.40 277.58L615.83 277.59L617.25 277.60L618.67 277.60L620.10 277.61L621.52 277.62L622.95 277.62L624.38 277.63L625.80 277.64L627.23 277.64L628.65 277.65L630.08 277.65L631.50 277.66L632.92 277.67L634.35 277.67L635.77 277.68L637.20 277.69L638.63 277.69L640.05 277.70L641.48 277.70L642.90 277.71L644.33 277.71L645.75 277.72L647.17 277.73L648.60 277.73L650.02 277.74L651.45 277.74L652.88 277.75L654.30 277.76L655.73 277.76L657.15 277.77L658.58 277.77L660.00 277.78" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-dasharray="5 4"></path><text x="656" y="204" font-size="11" fill="var(--accent)" text-anchor="end">g_tt</text><text x="656" y="64" font-size="11" fill="var(--red)" text-anchor="end">|g_rr|</text></g><g><line x1="280" y1="285" x2="280" y2="273.3333333333333" stroke="var(--warm)" stroke-width="1" stroke-dasharray="3 3"></line><circle cx="280" cy="285" r="5" fill="var(--accent)"></circle><circle cx="280" cy="273.3333333333333" r="5" fill="var(--red)"></circle></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>青线是 \(g_{tt}=1-r_{\rm s}/r\)，红虚线是 \(g_{rr}=-(1-r_{\rm s}/r)^{-1}\) 的绝对值；横轴是 \(r/r_{\rm s}\)。两条线在 \(r=r_{\rm s}=2M\) 处相遇于零与无穷：青线归零，红线发散；图上默认标在 \(r/r_{\rm s}=4\)，读数 \(g_{tt}=0.75\)、\(|g_{rr}|=1.333\)。把 \(r/r_{\rm s}\) 取到 \(1.1\)，\(|g_{rr}|\) 已经到 \(11\)，再靠近就出了画布；这不是作图失败，是坐标在视界附近失效。把 \(r/r_{\rm s}\) 取到远处，两条线都趋近 1，时空回到平直。</p></figcaption>
+</figure>
+
+<p>解出来之后，回头验算 (7.3.2) 的组合。取 \(r=4M\)，把 \(\nu'\) 与 \(\lambda'\) 当成可调的数，组合 \(e^{-2(\nu-\lambda)}R_{tt}+R_{rr}\) 只正比于 \(\nu'+\lambda'\)。下一幅图把这件事画成一根数轴：只要两个导数互为相反数，组合就落在零线上；落在别处，真空方程就不满足。</p>
+
+<figure class="lab" id="fig-combo">
+  <div class="lab-head"><span class="fig-no">图 3-02</span><h3>两个里奇分量相加，只剩 ν′+λ′</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="里奇分量组合随两个导数取值的变化"><title>里奇分量组合随两个导数取值的变化</title><desc>里奇分量组合随两个导数取值的变化</desc><g><line x1="100" y1="260" x2="650" y2="260" stroke="var(--rule-soft)" stroke-width="1"></line><text x="92" y="264" font-size="11" fill="var(--muted)" text-anchor="end">-2</text><line x1="100" y1="210" x2="650" y2="210" stroke="var(--rule-soft)" stroke-width="1"></line><text x="92" y="214" font-size="11" fill="var(--muted)" text-anchor="end">-1</text><line x1="100" y1="160" x2="650" y2="160" stroke="var(--rule-soft)" stroke-width="1"></line><text x="92" y="164" font-size="11" fill="var(--muted)" text-anchor="end">0</text><line x1="100" y1="110" x2="650" y2="110" stroke="var(--rule-soft)" stroke-width="1"></line><text x="92" y="114" font-size="11" fill="var(--muted)" text-anchor="end">1</text><line x1="100" y1="60" x2="650" y2="60" stroke="var(--rule-soft)" stroke-width="1"></line><text x="92" y="64" font-size="11" fill="var(--muted)" text-anchor="end">2</text><line x1="100" y1="40" x2="100" y2="270" stroke="var(--rule-soft)" stroke-width="1"></line><text x="100" y="288" font-size="11" fill="var(--muted)" text-anchor="middle">-1</text><line x1="375" y1="40" x2="375" y2="270" stroke="var(--rule-soft)" stroke-width="1"></line><text x="375" y="288" font-size="11" fill="var(--muted)" text-anchor="middle">0</text><line x1="650" y1="40" x2="650" y2="270" stroke="var(--rule-soft)" stroke-width="1"></line><text x="650" y="288" font-size="11" fill="var(--muted)" text-anchor="middle">1</text><line x1="100" y1="160" x2="650" y2="160" stroke="var(--warm)" stroke-width="1.2" stroke-dasharray="6 4"></line><line x1="375" y1="40" x2="375" y2="270" stroke="var(--muted)" stroke-width="1"></line><text x="375" y="308" font-size="11" fill="var(--muted)" text-anchor="middle">λ′·M</text><text x="30" y="36" font-size="11" fill="var(--muted)">(ν′+λ′)·M</text></g><g><line x1="100" y1="195" x2="650" y2="95" stroke="var(--accent)" stroke-width="2"></line><circle cx="292.5" cy="160" r="6" fill="var(--accent)"></circle><text x="302.5" y="150" font-size="11" fill="var(--accent)">真空</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>横轴是 \(\lambda'M\)，纵轴是 \((\nu'+\lambda')M\)，金线是 \((\nu'+\lambda')M=0\)。图上默认固定 \(\nu'M=0.30\)，青点落在 \(\lambda'M=-0.30\) 处，读数 \((\nu'+\lambda')M=0\)，即 \(\lambda'=-\nu'\)，此时 \(\nu+\lambda\) 为常数，取零就是 \(\lambda=-\nu\)。把 \(\lambda'M\) 取到 \(0\)，读数变成 \(+0.30\)；取到 \(-1\)（左端），读数 \(-0.70\)；只有 \(\lambda'=-\nu'\) 这一格回到零线。若把 (7.3.2) 的三式整体乘 \(-1\)，这根线会翻到另一侧，零点还是同一个——真空解不变，但和牛顿极限的正号约定就不再一致。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-12-04">M 是从牛顿势里认出来的</h2>
+
+<p>几何单位里 \(M\) 只是一个长度。把它换回物理单位：\(t\to ct\)、\(M\to GM/c^{2}\)，线元变成</p>
+
+<div class="eq" id="eq-7-3-12-08">
+  \[
+  \mathrm ds^{2}=\Bigl(1-\frac{2GM}{rc^{2}}\Bigr)c^{2}\mathrm dt^{2}
+  -\Bigl(1-\frac{2GM}{rc^{2}}\Bigr)^{-1}\mathrm dr^{2}
+  -r^{2}\mathrm d\Omega^{2}.
+  \]
+  <span class="no">(7.3.4)</span>
+</div>
+
+<p>弱场区 \(r\gg 2M\)，把 \(g_{00}\) 展开。令 \(\Phi=-GM/r\)，则 \(2GM/(rc^{2})=-2\Phi/c^{2}\)，于是</p>
+
+<div class="eq" id="eq-7-3-12-09">
+  \[ g_{00}=1-\frac{2GM}{rc^{2}}=1+\frac{2\Phi}{c^{2}}. \]
+</div>
+
+<p>这与 L6-11 的弱场结果逐字相同。那条路是从 \(G_{00}=8\pi GT_{00}/c^{4}\) 反推 \(g_{00}\)，这条路是从真空解直接读；两条路在同一点汇合，说明 \(8\pi G\) 的归一化没有选错，也说明 (7.3.3) 里的常数 \(M\) 就是牛顿意义下的质量。严格说，它是无穷远观者测到的总质量，含引力束缚能的修正，即 ADM 质量。</p>
+
+<p>\(g_{00}=0\) 的位置给出史瓦西半径：</p>
+
+<div class="eq" id="eq-7-3-12-10">
+  \[ r_{\rm s}=\frac{2GM}{c^{2}}=2M. \]
+  <span class="no">(7.3.5)</span>
+</div>
+
+<p>太阳：\(GM_{\odot}/c^{2}=1.477\ \mathrm{km}\)，\(r_{\rm s}=2.954\ \mathrm{km}\)，只有太阳半径 \(6.957\times10^{5}\ \mathrm{km}\) 的 \(4.25\times10^{-6}\)。地球：\(GM_{\oplus}/c^{2}=4.435\ \mathrm{mm}\)，\(r_{\rm s}=8.870\ \mathrm{mm}\)，比乒乓球还小。质量越大，\(r_{\rm s}\) 越大，比例严格是线性的——太阳的 \(r_{\rm s}\) 是地球的 \(3.33\times10^{5}\) 倍，质量比也正好是 \(3.33\times10^{5}\)。</p>
+
+<figure class="lab" id="fig-rs">
+  <div class="lab-head"><span class="fig-no">图 3-03</span><h3>把质量与半径分开拖：视界在物体里面还是外面</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="不同质量与半径下史瓦西半径与物体半径的比较"><title>不同质量与半径下史瓦西半径与物体半径的比较</title><desc>不同质量与半径下史瓦西半径与物体半径的比较</desc></svg></div><div class="lab-controls">
+    <div class="ctrl"><label for="s-mass">质量 M（M☉） <output id="o-mass">1.0</output></label><input id="s-mass" type="range" min="0.5" max="20" step="0.1" value="1" data-dp="1"></div>
+    <div class="ctrl"><label for="s-rad">物体半径 R（km） <output id="o-rad">695700</output></label><input id="s-rad" type="range" min="10" max="1000000" step="10" value="695700" data-dp="0"></div>
+    <div class="readout" id="rs-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>两条横条都按对数画长度：青条是 \(r_{\rm s}=2GM/c^{2}\)，红条是物体实际半径 \(R\)。把质量拖到 \(20\ M_{\odot}\)、半径拖到 \(100\ \mathrm{km}\) 以下，青条越过红条，视界跑到物体外面，外部观者再也收不到光。反过来，太阳的 \(r_{\rm s}\) 只有 \(2.954\ \mathrm{km}\)，红条 \(6.957\times10^{5}\ \mathrm{km}\) 远在青条右侧 \(2.4\times10^{5}\) 倍处——太阳离“视界露出来”还差得很远。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-12-05">t 是谁的钟，r 是谁的尺</h2>
+
+<p>对 \(r=\) 常数的静态观者，四速度只有时间分量，归一化给出 \(u^{t}=1/\sqrt{g_{00}}\)，于是</p>
+
+<div class="eq" id="eq-7-3-12-11">
+  \[ \mathrm d\tau=\sqrt{1-\frac{2M}{r}}\,\mathrm dt. \]
+  <span class="no">(7.3.6)</span>
+</div>
+
+<p>\(r\to\infty\) 处 \(\mathrm d\tau=\mathrm dt\)，所以 \(t\) 是无穷远处静止钟的读数。有限 \(r\) 处的钟走得慢，慢因子是 \(\sqrt{1-2M/r}\)。太阳表面这个因子是 \(1-2.12\times10^{-6}\)，一年慢 \(67\ \mathrm s\)；地球表面是 \(1-6.96\times10^{-10}\)，一年慢 \(22\ \mathrm{ms}\)。这两个数不是“光在爬坡时损失了能量”，而是两地的钟速本来就不同。</p>
+
+<p>\(r\) 是面积半径。固定 \(t\) 与 \(r\) 的曲面是二维球面，诱导度规为 \(r^{2}\mathrm d\Omega^{2}\)，面积 \(4\pi r^{2}\)、周长 \(2\pi r\)。面积和周长都能用尺子和绳子直接量，所以 \(r\) 是可操作的坐标。但沿径向的固有长度不是 \(\Delta r\)：</p>
+
+<div class="eq" id="eq-7-3-12-12">
+  \[ \ell_{12}=\int_{r_{1}}^{r_{2}}\frac{\mathrm dr}{\sqrt{1-2M/r}}
+     \;\approx\;(r_{2}-r_{1})\Bigl(1+\frac{M}{\bar r}\Bigr). \]
+  <span class="no">(7.3.7)</span>
+</div>
+
+<p>总比坐标差大。太阳表面每 \(1\ \mathrm{km}\) 的坐标间隔，实际长度多出 \(2.12\ \mathrm{mm}\)；地球表面每 \(1\ \mathrm{km}\) 多出 \(0.70\ \mathrm{\mu m}\)。日常测量感觉不到这个差别，但 \(r\to2M\) 时积分发散：坐标差一点点，固有长度却可以很长。这不是空间的尽头，是坐标在视界附近失灵。</p>
+
+<p>\(\theta,\phi\) 与平直空间的球坐标含义相同。\(g_{\theta\theta}=r^{2}\) 已经把“面积”钉死，球面上的角度就是普通角度，不需要额外解释。</p>
+
+<h2 id="s-L6-12-06">外部、真空、以及 r=2M 的那条线</h2>
+
+<p>解的前提是 \(T_{\mu\nu}=0\)。太阳内部有物质，度规要换成内部解，史瓦西解只在 \(r>R_{\odot}\) 成立。把外部解一路代进中心，会错误地在 \(r=2M\) 遇到“视界”，而太阳内部根本没有视界。</p>
+
+<p>Birkhoff 定理说：球对称时空的任何真空解，在 \(r>2M\) 区域都局部等距于史瓦西解，因此必然存在额外的 Killing 矢量 \(\partial_{t}\)。物理后果很硬：球对称塌缩的星，其外部度规在整个塌缩过程中都是同一个史瓦西解；球对称没有四极矩，单极辐射又被能量守恒禁止，所以球对称脉动不辐射引力波。引力波至少是四极，这条线索在 L6-21 会接上。</p>
+
+<p>\(r=2M\) 处 \(g_{tt}=0\)、\(g_{rr}\to\infty\)，看上去像灾难。算一个坐标不变量：Kretschmann 标量 \(R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}=48M^{2}/r^{6}\)。在 \(r=2M\) 处它等于 \(3/(4M^{4})\)，完全有限；只在 \(r=0\) 发散。所以 \(r=2M\) 是坐标奇点，换一套坐标就能跨过去；\(r=0\) 才是真正的曲率奇点。这条留给 L6-16 做延拓。</p>
+
+<h2 id="s-L6-12-07">数值算例</h2>
+
+<p><b>算例 12.1 · 太阳与地球：r_s、g00 与钟慢因子。</b>用 \(G=6.674\times10^{-11}\ \mathrm{m^{3}\,kg^{-1}\,s^{-2}}\)、\(c=2.998\times10^{8}\ \mathrm{m/s}\)，算两者的 \(GM/c^{2}\)、\(r_{\rm s}\)、表面 \(g_{00}\) 与一年累积的钟差。</p>
+
+<p><b>太阳：</b>\(GM_{\odot}/c^{2}=6.674\times10^{-11}\times1.989\times10^{30}/(2.998\times10^{8})^{2}=1.477\times10^{3}\ \mathrm m=1.477\ \mathrm{km}\)，故 \(r_{\rm s}=2.954\ \mathrm{km}\)。表面 \(2GM/(R_{\odot}c^{2})=2.954/(6.957\times10^{5})=4.246\times10^{-6}\)，\(g_{00}=1-4.246\times10^{-6}\)。钟慢相对率是 \(\delta t/t=2.123\times10^{-6}\)；一年 \(3.156\times10^{7}\ \mathrm s\)，累积 \(3.156\times10^{7}\times2.123\times10^{-6}=67.0\ \mathrm s\)。</p>
+
+<p><b>地球：</b>\(GM_{\oplus}/c^{2}=6.674\times10^{-11}\times5.972\times10^{24}/(2.998\times10^{8})^{2}=4.435\times10^{-3}\ \mathrm m=4.435\ \mathrm{mm}\)，\(r_{\rm s}=8.870\ \mathrm{mm}\)。表面 \(2GM/(R_{\oplus}c^{2})=8.870\times10^{-3}/(6.371\times10^{6})=1.392\times10^{-9}\)，\(g_{00}=1-1.392\times10^{-9}\)；一年累积 \(3.156\times10^{7}\times6.96\times10^{-10}=22.0\ \mathrm{ms}\)。</p>
+
+<p><b>比值：</b>\(r_{\rm s,\odot}/r_{\rm s,\oplus}=2.954\ \mathrm{km}/8.870\ \mathrm{mm}=3.33\times10^{5}\)，与质量比 \(1.989\times10^{30}/5.972\times10^{24}=3.33\times10^{5}\) 一致，因为 \(r_{\rm s}\propto M\)。</p>
+
+<p><b>量纲：</b>\(GM/c^{2}\) 是 \(\mathrm{(m^{3}\,s^{-2})\cdot kg/(m^{2}\,s^{-2})=m}\)；\(2GM/(Rc^{2})\) 是 \(\mathrm{m/m}\)，无量纲。<b>核对：</b>\(\sqrt{g_{00}}\approx1-GM/(Rc^{2})\)，相对慢率是 \(GM/(Rc^{2})\)，正好是 \(2GM/(Rc^{2})\) 的一半——两个因子不要混用。<b>要点：</b>太阳表面一年慢 \(67\ \mathrm s\)，这个量级已经被原子钟直接验证。</p>
+
+<p><b>算例 12.2 · 面积半径与固有长度：1 km 到底有多长。</b>在太阳与地球表面各取坐标间隔 \(\Delta r=1\ \mathrm{km}\)，用 \(\ell\approx\Delta r(1+M/R)\) 算固有长度的超出量，再用精确式核对。</p>
+
+<p><b>太阳：</b>\(M/R=1.477/6.957\times10^{5}=2.123\times10^{-6}\)，超出 \(1\ \mathrm{km}\times2.123\times10^{-6}=2.12\ \mathrm{mm}\)。精确积分的一阶展开与近似式一致，二阶修正约 \((M/R)^{2}\times1\ \mathrm{km}=4.5\times10^{-9}\ \mathrm{km}=4.5\ \mathrm{\mu m}\)，可忽略。</p>
+
+<p><b>地球：</b>\(M/R=4.435\times10^{-3}/6.371\times10^{6}=6.96\times10^{-10}\)，超出 \(1\ \mathrm{km}\times6.96\times10^{-10}=6.96\times10^{-7}\ \mathrm m=0.70\ \mathrm{\mu m}\)。</p>
+
+<p><b>换成 1 m：</b>太阳 \(2.12\ \mathrm{\mu m}\)，地球 \(0.70\ \mathrm{nm}\)。<b>量纲：</b>\(M/R\) 无量纲，超出量与 \(\Delta r\) 同量纲。<b>核对：</b>\(\sqrt{-g_{rr}}=(1-2M/r)^{-1/2}\approx1+M/r\)，积分一阶即得 \(\Delta r(1+M/R)\)。<b>要点：</b>“1 km 的坐标差”不是“1 km 的固有长度”，差值正是引力红移里的同一个 \(GM/(Rc^{2})\)。</p>
+
+<div class="wrong">
+  <span class="tag">把 r 当欧氏径向距离</span>
+  <p>用 \(r_{2}-r_{1}\) 当固有长度，或者把 \(r=0\) 当成“正中心的一小块”。\(r\) 由面积 \(4\pi r^{2}\) 定义；径向固有长度是 \(\int\mathrm dr/\sqrt{1-2M/r}\)，在弱场里就比 \(\Delta r\) 大，靠近 \(2M\) 时大得没有上限。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 r=2M 当成空间尽头或曲率奇点</span>
+  <p>说“掉到 \(2M\) 就撞上奇点”。\(r=2M\) 只是 \(g_{tt}=0\)、\(g_{rr}\to\infty\) 的坐标失效；\(48M^{2}/r^{6}\) 在那里有限，真正的曲率奇点在 \(r=0\)。换到 Kruskal 坐标，\(r=2M\) 是一条普通的光滑曲面。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把史瓦西解只留给黑洞</span>
+  <p>拿它算太阳内部，或者以为只有黑洞才有 \(2M\)。它是外部真空解：地球、太阳、中子星的外部都用它，只是 \(2M/R\) 很小。太阳内部要换内部解，且在 \(r>R_{\odot}\) 才能接上。</p>
+</div>
+
+<h2 id="s-L6-12-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(\mathrm ds^{2}=e^{2\nu}\mathrm dt^{2}-e^{2\lambda}\mathrm dr^{2}-r^{2}\mathrm d\Omega^{2}\) 出发，用 \(R_{tt}=R_{rr}=0\) 证明 \(\nu+\lambda\) 为常数。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>把 \(R_{tt}\) 乘 \(e^{-2(\nu-\lambda)}\) 后与 \(R_{rr}\) 相加，记 \(A=\nu''+\nu'^{2}-\nu'\lambda'\)：</p>
+    <p>\(e^{-2(\nu-\lambda)}R_{tt}=A+2\nu'/r\)，\(R_{rr}=-A+2\lambda'/r\)，两者相加 \(A\) 抵消，得 \(2(\nu'+\lambda')/r\)。</p>
+    <p>真空要求 \(R_{tt}=R_{rr}=0\)，它们的和当然为零，故 \(\nu'+\lambda'=0\)，积分得 \(\nu+\lambda=C\)。常数 \(C\) 可用 \(t'=e^{C}t\) 吸收，取 \(C=0\)，即 \(\lambda=-\nu\)。</p>
+    <p>注意这里用的是正的 \(R_{tt}\) 与 \(R_{rr}\)。若把两式整体乘 \(-1\)，相加得 \(-2(\nu'+\lambda')/r\)，零点不变；但符号约定必须与 L6-11 保持一致，不能一边用正一边用负。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求太阳表面与地球表面的 \(g_{00}\)，并算各自一年累积的钟差。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>太阳：\(2GM/(R_{\odot}c^{2})=2\times1.477/6.957\times10^{5}=4.246\times10^{-6}\)，\(g_{00}=1-4.246\times10^{-6}\)。相对慢率 \(GM/(Rc^{2})=2.123\times10^{-6}\)，一年 \(3.156\times10^{7}\ \mathrm s\) 累积 \(67.0\ \mathrm s\)。</p>
+    <p>地球：\(2GM/(R_{\oplus}c^{2})=2\times4.435\times10^{-3}/6.371\times10^{6}=1.392\times10^{-9}\)，\(g_{00}=1-1.392\times10^{-9}\)；相对慢率 \(6.96\times10^{-10}\)，一年累积 \(22.0\ \mathrm{ms}\)。</p>
+    <p>两个数都来自 \(\mathrm d\tau=\sqrt{g_{00}}\,\mathrm dt\)，不是“光在势阱里变慢”。钟走的路径不同，读数自然不同。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>证明固定 \(t,r\) 的曲面面积是 \(4\pi r^{2}\)，并说明为什么径向固有长度不等于 \(\Delta r\)。当 \(r\to2M\) 时这个积分会怎样？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>固定 \(t,r\) 时 \(\mathrm dt=\mathrm dr=0\)，诱导度规是 \(r^{2}(\mathrm d\theta^{2}+\sin^{2}\theta\,\mathrm d\phi^{2})\)，即半径 \(r\) 的二维球面，面积 \(4\pi r^{2}\)。这就是“面积半径”这个名字的来源。</p>
+    <p>径向固有长度沿 \(\mathrm d\theta=\mathrm d\phi=0\) 的曲线，\(\mathrm ds^{2}=-(1-2M/r)^{-1}\mathrm dr^{2}\)，故 \(\mathrm d\ell=\mathrm dr/\sqrt{1-2M/r}>\mathrm dr\)。空间部分不是欧氏度规，坐标差 \(\Delta r\) 不是尺子量出的长度。</p>
+    <p>当 \(r\to2M\) 时被积函数发散，积分对数发散：坐标间隔再小，固有长度也可以任意长。这不是空间的边界，而是 \(r\) 这套坐标在视界处失去意义；换到跨视界光滑的坐标，长度仍然是有限的。</p>
+  </div></details>
+</div>
+
+<p>史瓦西解把一个质量问题压缩成一条线元和一个参数。它没有解释“质量为什么弯曲时空”，却把所有可测量的外部效应都摆在了明面上：钟慢、尺长、光线弯、轨道不闭合。下一节拿它去对三个经典数字——\(1.75''\)、\(43''\) 与红移。</p>
+
+<nav class="lesson-nav"><a class="next" href="L6-13.html"><span class="dir">下一课 · L6-13</span><span class="to">三大经典检验：偏折、近日点、红移 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 7 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  function setRead(id, html){
+    document.getElementById(id).innerHTML = '<span>' + html + '</span>';
+  }
+
+  function sci(v, d){
+    if (!isFinite(v) || v === 0) return '0';
+    var s = v < 0 ? '−' : '';
+    var a = Math.abs(v);
+    var e = Math.floor(Math.log10(a));
+    var m = a / Math.pow(10, e);
+    if (m >= 9.995) { m = 1; e += 1; }
+    if (e === 0) return s + num(m, d);
+    return s + num(m, d) + '×10<sup>' + e + '</sup>';
+  }
+
+  var SUP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+  function supText(v){
+    return String(v).split('').map(function(c){ return SUP[c] || c; }).join('');
+  }
+  function sciText(v, d){
+    if (!isFinite(v) || v === 0) return '0';
+    var s = v < 0 ? '−' : '';
+    var a = Math.abs(v);
+    var e = Math.floor(Math.log10(a));
+    var m = a / Math.pow(10, e);
+    if (m >= 9.995) { m = 1; e += 1; }
+    if (e === 0) return s + num(m, d);
+    return s + num(m, d) + '×10' + supText(e);
+  }
+
+  /* ---------- 图 3-03 r_s 与物体半径 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-rs svg');
+    var AX0 = 180, AX1 = 640, LG = 6;
+    var gBase = el('g', {}, svg);
+    var i, x;
+    for (i = 0; i <= 6; i++){
+      x = AX0 + (i / LG) * (AX1 - AX0);
+      el('line', {x1:x, y1:46, x2:x, y2:220, stroke:'var(--rule-soft)', 'stroke-width':'1'}, gBase);
+      el('text', {x:x, y:238, 'font-size':'9.5', fill:'var(--muted)', 'text-anchor':'middle', text:(i === 0 ? '1' : '10' + supText(i))}, gBase);
+    }
+    el('text', {x:AX0-14, y:92, 'font-size':'12', fill:'var(--ink-2)', 'text-anchor':'end', text:'r_s'}, gBase);
+    el('text', {x:AX0-14, y:152, 'font-size':'12', fill:'var(--ink-2)', 'text-anchor':'end', text:'R'}, gBase);
+    el('text', {x:(AX0+AX1)/2, y:268, 'font-size':'10.5', fill:'var(--muted)', 'text-anchor':'middle', text:'长度（km，对数）'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function bar(v, y, col){
+      var w = L.clamp(Math.log10(v) / LG * (AX1 - AX0), 2, AX1 - AX0);
+      el('rect', {x:AX0, y:y, width:w, height:14, fill:col, opacity:'0.82'}, gDyn);
+      el('text', {x:AX0 + w + 6, y:y + 12, 'font-size':'11', fill:col, text:(v < 10 ? num(v, 3) : sciText(v, 2)) + ' km'}, gDyn);
+    }
+
+    function draw(){
+      var m = parseFloat(document.getElementById('s-mass').value);
+      var Rk = parseFloat(document.getElementById('s-rad').value);
+      var rs = 2.9533 * m;
+      L.clear(gDyn);
+      bar(rs, 75, 'var(--accent)');
+      bar(Rk, 135, 'var(--red)');
+      var ratio = rs / Rk;
+      var out = ratio >= 1;
+      el('text', {x:360, y:172, 'font-size':'12', fill:out ? 'var(--red)' : 'var(--accent)', 'text-anchor':'middle', text:out ? '视界在物体外部' : '视界藏在物体内部'}, gDyn);
+      setRead('rs-read',
+        'M = ' + num(m, 1) + ' M☉　r_s = <b>' + num(rs, 3) + '</b> km　R = ' + sciText(Rk, 3) + ' km<br>' +
+        'r_s/R = ' + sciText(ratio, 3) + '　' + (out ? '黑洞' : '普通天体'));
+    }
+    L.bind('s-mass', draw);
+    L.bind('s-rad', draw);
+  L.onTheme(draw);
+  })();
+
+})();
+</script>
+</body>
+</html>

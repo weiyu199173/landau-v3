@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-07 法拉第电磁感应：磁通变化率与涡旋电场 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 2 章 · L5-07</span></div>
+  <h1>法拉第电磁感应：磁通变化率与涡旋电场</h1>
+  <p class="standfirst">把磁铁往线圈里一插，接在线圈两端的电流表猛地一摆；磁铁停在半路，指针回到零；再往外抽，指针朝反方向摆。线圈上没有电池，导线也没有动，是什么在推电荷？法拉第 1831 年把这件事做成了一套可以反复表演的实验，但他给不出解释。解释要等到“电场可以没有电荷也能存在”这个念头出现——而那个念头的定量版本，就是本节这条带负号的公式。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-04、L5-05、L5-06、斯托克斯定理</span>
+    <span>这一节解决：感应 · 涡旋 · 楞次 · 变压器</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节记账。</b>高斯制，保留显式 \(c\)：法拉第定律写成 \(\mathcal E=-\dfrac1c\dfrac{\mathrm d\Phi_B}{\mathrm dt}\)，微分形式 \(\nabla\times\mathbf E=-\dfrac1c\dfrac{\partial\mathbf B}{\partial t}\)。磁通 \(\Phi_B\) 用 \(\mathrm{G\cdot cm^2}\)，电动势 \(\mathcal E\) 与电势同单位 statV，\(1\ \mathrm{statV}=299.79\ \mathrm{V}\)，反过来 \(1\ \mathrm{V}=3.336\times10^{-3}\ \mathrm{statV}\)。核对量纲最快的一条：\((1/c)\mathrm d\Phi/\mathrm dt\) 是 \(\mathrm{(G\cdot cm^2)/(cm/s\cdot s)=G\cdot cm=statV}\)，因为 \(1\ \mathrm G=1\ \mathrm{statV/cm}\)。第五卷 Heaviside 记账里的法拉第方程没有 \(1/c\) 与 \(4\pi\) 的这一套配平，数值不要直接搬。</p>
+</div>
+
+<p class="lede">先把这个现象拆成三类。第一类：磁铁动，线圈不动，有电流。第二类：磁铁不动，线圈动，例如把线圈捏小、或者从磁场里拖出来，也有电流。第三类：磁铁和线圈都不动，但磁场本身在变——比如旁边另一个线圈的电流在变，同样有电流。三类实验的动作完全不同，可它们有一个共同点：穿过线圈的磁通量在变。法拉第抓住的就是这个共同点，剩下的都是它的推论。</p>
+
+<h2 id="s-L5-07-01">一个量，管住三类现象</h2>
+
+<p>法拉第的定量结论短得惊人：只要穿过回路的磁通量在变，回路里就有电动势；变化越快，电动势越大；磁通不变，哪怕强到把铁芯吸住，电动势也是零。</p>
+
+<div class="eq" id="eq-6-2-7-01">
+  \[ \mathcal E=\oint_L\mathbf E\cdot\mathrm d\mathbf l=-\frac1c\frac{\mathrm d\Phi_B}{\mathrm dt},\qquad \Phi_B=\int_S\mathbf B\cdot\mathrm d\mathbf A. \]
+  <span class="no">(6.2.1)</span>
+</div>
+
+<p>式子里没有“导线”“磁铁”“运动”这些词，只有磁通量与它的时间导数。这正是它的力量：磁通变化的原因可以是磁铁动、线圈动、磁场自己变，公式一律照办。法拉第一辈子没能说清“为什么”，但他给出了一条把三类现象装进同一个括号的定量规律。</p>
+
+<p>单位核对值得单独写一行。\(\Phi_B\) 是 \(\mathrm{G\cdot cm^2}\)，除以 \(c\) 的 \(\mathrm{cm/s}\)，再除以时间，得到 \(\mathrm{G\cdot cm}\)；而 \(1\ \mathrm G=1\ \mathrm{statV/cm}\)，所以结果是 statV。若漏掉 \(1/c\)，量纲会差一个速度，数值会错 \(3\times10^{10}\) 倍——这是高斯制里最容易犯、也最容易被“数量级看起来还行”掩盖的错误。</p>
+
+<figure class="lab" id="fig-emf">
+  <div class="lab-head"><span class="fig-no">图 2-01</span><h3>电动势只看磁通变化率：靠近得快，指针摆得大</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="磁铁靠近线圈，以及穿过线圈的磁通随距离变化的曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-z">磁铁到线圈的距离 z <output id="o-z">3.0</output> cm</label><input id="s-z" type="range" min="0.5" max="8" step="0.1" value="3" data-dp="1"></div>
+    <div class="ctrl"><label for="s-v">靠近速度 v <output id="o-v">10</output> cm/s</label><input id="s-v" type="range" min="1" max="40" step="1" value="10" data-dp="0"></div>
+    <div class="readout" id="emf-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左边是线圈与正在靠近的磁铁，箭头是速度；右边是穿过线圈的磁通 \(\Phi_B(z)\)，金色标点是当前距离。拖距离：标点沿曲线滑动，曲线越陡的地方（贴近线圈时）斜率越大。拖速度：磁通不变，但 \(\mathrm d\Phi/\mathrm dt=v\,|\mathrm d\Phi/\mathrm dz|\) 按 \(v\) 成比例涨，读数里的电动势跟着涨。磁铁停住（\(v=0\)）时电动势为零，尽管此刻磁通很大。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-07-02">从一圈回路推到每一点</h2>
+
+<p>式 (6.2.1) 的左边是环路积分，对<em>任意</em>回路都成立。用斯托克斯定理把线积分换成面积分：</p>
+
+<div class="eq" id="eq-6-2-7-02">
+  \[ \oint_L\mathbf E\cdot\mathrm d\mathbf l=\int_S(\nabla\times\mathbf E)\cdot\mathrm d\mathbf A. \]
+</div>
+
+<p>右边把磁通的时间导数写成对同一张曲面的积分。这一步有个前提：曲面 \(S\) 不随时间变（回路固定），时间导数才能搬进积分号并换成偏导：</p>
+
+<div class="eq" id="eq-6-2-7-03">
+  \[ -\frac1c\frac{\mathrm d}{\mathrm dt}\int_S\mathbf B\cdot\mathrm d\mathbf A=-\frac1c\int_S\frac{\partial\mathbf B}{\partial t}\cdot\mathrm d\mathbf A. \]
+</div>
+
+<p>两张面积分对任意 \(S\) 相等，被积函数就必须相等：</p>
+
+<div class="eq" id="eq-6-2-7-04">
+  \[ \nabla\times\mathbf E=-\frac1c\frac{\partial\mathbf B}{\partial t}. \]
+  <span class="no">(6.2.2)</span>
+</div>
+
+<p>这是麦克斯韦四条方程里的第三条，也是物理内容最“新”的一条。在它之前，电场只有一种来源：电荷。现在多了一种：磁通的变化在空间每一点直接生成电场，而且这个电场的<em>旋度</em>不为零。旋度不为零意味着 \(\mathbf E\) 不能写成 \(-\nabla\phi\)：沿闭合回路走一圈，电场做净功。这种力线闭合、绕成一圈一圈的电场，叫涡旋电场。</p>
+
+<p>有一点容易被误读：式 (6.2.2) 并不取消 \(\nabla\cdot\mathbf E=4\pi\rho\)。感应电场可以既有旋度又有散度；一个矢量场由散度、旋度和边界条件唯一确定，两条性质各管一半，互不冲突。实际情形里，涡旋电场常常出现在电荷为零的地方（真空中的电磁波就是），那时散度为零，只剩下旋度。</p>
+
+<h2 id="s-L5-07-03">负号不是习惯：楞次定律与能量账</h2>
+
+<p>很多人把式 (6.2.1) 的负号当成“方向约定”，算完大小再凭手感标箭头。这个习惯会在关键时刻出错，因为负号是能量守恒钉死的。</p>
+
+<p>想一个具体场面：条形磁铁 N 极朝线圈，向线圈推近。穿过线圈的磁通在增大。假设感应电流产生的磁场与磁铁同向——也就是把负号改成正号——那么线圈会<em>吸引</em>磁铁，磁铁被加速，靠近得更快，磁通增长更快，感应电流更大，吸力更大。这是一个正反馈：不推它，它自己加速；线圈还在发热。能量从无到有，永动机成了。</p>
+
+<p>取负号（楞次），感应磁场与磁铁反向，磁铁受到排斥。要让它继续靠近，外力必须做正功；这份机械功正好变成回路里的焦耳热。账本对得上，永动机没有出现。</p>
+
+<p>把账写细一点。磁铁以速度 \(v\) 被推近，外力克服斥力做功，功率 \(P_{\text{机}}=F_{\text{外}}v\)；回路发热 \(P_{\text{热}}=\mathcal E^2/R\)。取正号时 \(P_{\text{机}}\) 变负（磁铁对外输出能量），而 \(P_{\text{热}}\) 仍为正，总能量不守恒。这不是“有点别扭”，是硬矛盾。所以负号是能量守恒允许的唯一符号；楞次定律只是它的文字版：感应效应总是反抗引起它的变化。</p>
+
+<p>楞次定律只定方向，不定大小。大小仍由 \(\mathrm d\Phi_B/\mathrm dt\) 给出；它也不是独立的第五条定律，而是法拉第定律负号的中文翻译。</p>
+
+<figure class="lab" id="fig-lenz">
+  <div class="lab-head"><span class="fig-no">图 2-02</span><h3>速度反号，感应电流与受力一起反号</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="磁铁靠近或远离线圈时，感应电流方向与磁铁受力方向随之改变"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-vv">磁铁速度（正为靠近） <output id="o-vv">10</output> cm/s</label><input id="s-vv" type="range" min="-30" max="30" step="1" value="10" data-dp="0"></div>
+    <div class="readout" id="lenz-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖速度滑块穿过零：速度为零时箭头全部消失，感应电流为零；往正方向（靠近）走，线圈上的箭头是一个绕向，磁铁旁边标“斥”；往负方向（远离）走，绕向反转，标“吸”。读数给出感应磁场与磁铁磁场同向还是反向、磁铁受力的方向，以及功率的正负。无论靠近还是远离，磁力总与速度反向，外力总要做正功——这才是负号的物理内容。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-07-04">动生与感生：同一套通量法则</h2>
+
+<p>导体棒在磁场里以速度 \(\mathbf v\) 滑动，棒内电荷跟着走，受洛伦兹力 \(\mathbf F=(q/c)\mathbf v\times\mathbf B\)。沿棒积分，得到电动势 \(\mathcal E=\dfrac1c\int(\mathbf v\times\mathbf B)\cdot\mathrm d\mathbf l\)。这条路上没有“感应电场”，只有磁场对运动电荷的力，通常叫<em>动生</em>电动势。</p>
+
+<p>换到棒的静止参考系看：磁场在变（棒“看到”的场在变），于是由法拉第定律出现涡旋电场，\(\mathcal E=\oint\mathbf E\cdot\mathrm d\mathbf l\)。两种算法给同一个数。这不是两套定律，而是同一件事在两个参考系里的两种记账；把它们拆成互不相干的“动生定律”和“感生定律”，反而要记两遍、还要担心边界情形。</p>
+
+<p>通量法则统一了它们：无论磁通变化来自场变还是回路动，\(\mathcal E=-\frac1c\mathrm d\Phi_B/\mathrm dt\) 都成立。严格的拆分要用到 \(\nabla\cdot\mathbf B=0\)（L5-05），拆出来的两项分别对应“感生”和“动生”。做计算时不必拆，直接用通量；只有讨论“力是谁给的”时才需要分清。</p>
+
+<p>这里有一个常见的坑：动生电动势里的 \(\mathbf v\) 是<em>导体</em>的速度，不是电荷的热运动速度。导线里电子的随机热运动速度约 \(10^6\ \mathrm{cm/s}\)，方向乱，平均为零，不产生净电动势。若误把热运动速度代进公式，会算出一个巨大且方向随机的“电动势”，与实验完全不符。</p>
+
+<div class="wrong">
+  <span class="tag">“只有磁场变化才会产生感应”</span>
+  <p>回路在静磁场里运动同样有电动势：回路扫过磁力线，穿过它的磁通在变。把一块铜板拖过磁铁两极，板里会出现涡流，把板刹住——这是磁场不动、导体动的标准例子。判断有没有感应，只看磁通有没有变，不看磁场本身动不动。</p>
+</div>
+
+<h2 id="s-L5-07-05">变压器：把磁通变化分给每一匝</h2>
+
+<p>把两个线圈绕在同一个铁芯上，一个接交流电源（原线圈），另一个接负载（副线圈）。铁芯把磁通几乎全部约束在内部，两个线圈每一匝都穿过同一份磁通 \(\Phi_B\)。于是每一匝的电动势都是 \(-\frac1c\mathrm d\Phi_B/\mathrm dt\)，整个线圈的电动势是匝数倍：</p>
+
+<div class="eq" id="eq-6-2-7-05">
+  \[ \mathcal E_1=N_1\left(-\frac1c\frac{\mathrm d\Phi_B}{\mathrm dt}\right),\qquad \mathcal E_2=N_2\left(-\frac1c\frac{\mathrm d\Phi_B}{\mathrm dt}\right). \]
+</div>
+
+<p>两式相除，那个不好算的磁通变化率整个消掉：</p>
+
+<div class="eq" id="eq-6-2-7-06">
+  \[ \frac{\mathcal E_2}{\mathcal E_1}=\frac{N_2}{N_1}=\frac{V_2}{V_1}. \]
+</div>
+
+<p>降压、升压全靠匝比，与频率、铁芯材料、导线粗细都无关（理想情形）。功率也得对上：理想变压器不储存能量，\(V_1I_1=V_2I_2\)，所以电流按匝比反着变——升压必降流，降压可升流。这一点是“变压器不能凭空放大功率”的记账方式，也是远距离输电用高压的理由：同样的功率，电压高十倍，电流就小十倍，线路损耗 \(I^2R\) 小一百倍。</p>
+
+<figure class="lab" id="fig-trans">
+  <div class="lab-head"><span class="fig-no">图 2-03</span><h3>匝比决定电压比：\(V_2/V_1=N_2/N_1\)</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="共铁芯的两个线圈，副线圈匝数改变时输出电压随之改变"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-n1">原线圈匝数 N1 <output id="o-n1">200</output></label><input id="s-n1" type="range" min="50" max="600" step="50" value="200" data-dp="0"></div>
+    <div class="ctrl"><label for="s-n2">副线圈匝数 N2 <output id="o-n2">400</output></label><input id="s-n2" type="range" min="50" max="1200" step="50" value="400" data-dp="0"></div>
+    <div class="readout" id="trans-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左边原线圈、右边副线圈，绕在同一个铁芯上；线圈的圈数随匝数变（示意）。原线圈电压固定为 \(220\ \mathrm{V}\)。拖匝数：每匝电压 \(V_1/N_1\) 与原线圈匝数成反比，副线圈电压 \(V_2=N_2V_1/N_1\) 随 \(N_2\) 线性涨。读数同时给电压比、电流比与副线圈可取的电流（按 \(V_1I_1=V_2I_2\)，取 \(I_1=1\ \mathrm{A}\)）。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-07-06">电势失效，矢势登场</h2>
+
+<p>静电学里 \(\oint\mathbf E\cdot\mathrm d\mathbf l=0\)，所以能定义一个单值的电势 \(\phi\)，两点间的电压与路径无关。感应情形下 \(\oint\mathbf E\cdot\mathrm d\mathbf l=\mathcal E\neq0\)：绕一圈回到原点，电场做了净功。若硬要定义“电压”，沿不同路径会得到不同值——同一对端点，从左边量是 \(3\ \mathrm{V}\)，从右边量可能是 \(5\ \mathrm{V}\)。</p>
+
+<p>这不等于电场不可描述，而是“电势”这个工具在非保守场里失效。替代的工具是矢势 \(\mathbf A\)：</p>
+
+<div class="eq" id="eq-6-2-7-07">
+  \[ \mathbf E=-\nabla\phi-\frac1c\frac{\partial\mathbf A}{\partial t}. \]
+</div>
+
+<p>多出来的 \(-\frac1c\partial_t\mathbf A\) 就是涡旋部分，它沿闭合回路的积分给出电动势；\(-\nabla\phi\) 那部分沿闭合回路积分为零，仍然对应“电荷发出的”静电场。L5-11 会把 \(\mathbf A\) 与规范自由度展开；这里只要知道：感应现象没有推翻电势，只是把它降级为“静电场那部分的势”。</p>
+
+<div class="wrong">
+  <span class="tag">“电动势是力，单位是牛顿”</span>
+  <p>电动势是单位电荷沿回路一周获得的能量，单位是 statV（伏特），不是力。写“感应电动势 \(F=\mathcal E l\)”把两个量混在一起，量纲立刻不对。要算力，得先算电流，再用 \(F=BIl/c\) 这类式子。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">“负号可以按需取，方向事后随手标”</span>
+  <p>负号由能量守恒锁定，方向必须按楞次定律核对一次。图 2-02 里把速度反向，感应电流与受力同时反向；如果只算大小、方向靠猜，一半的题目会错在符号上，而符号错了往往意味着能量账也错了。</p>
+</div>
+
+<h2 id="s-L5-07-07">数值算例</h2>
+
+<p><b>算例 7.1 · 导轨上的动生电动势与能量账。</b>水平导轨间距 \(l=20\ \mathrm{cm}\)，导体棒以 \(v=10\ \mathrm{cm/s}\) 匀速右移；匀强磁场 \(B=0.50\ \mathrm{T}=5.0\times10^3\ \mathrm G\) 垂直纸面向里。回路总电阻 \(R=0.10\ \Omega\)。求电动势、电流、电功率，并用能量守恒核对。</p>
+
+<p>先用 SI：\(\mathcal E=Blv=0.50\times0.20\times0.10=1.0\times10^{-2}\ \mathrm V=10\ \mathrm{mV}\)；\(I=\mathcal E/R=0.10\ \mathrm A\)；\(P_{\text{电}}=\mathcal E I=1.0\times10^{-3}\ \mathrm W\)。</p>
+
+<p>高斯制复算：</p>
+
+<div class="eq" id="eq-6-2-7-08">
+  \[ \mathcal E=\frac{Blv}{c}=\frac{(5.0\times10^3)(20)(10)}{2.998\times10^{10}}\ \mathrm{statV}=3.336\times10^{-5}\ \mathrm{statV}, \]
+</div>
+
+<p>乘以 \(299.79\ \mathrm{V/statV}\) 得 \(1.00\times10^{-2}\ \mathrm V\) \(\checkmark\)。</p>
+
+<p>能量核对：棒受安培力 \(F=BIl=0.50\times0.10\times0.20=1.0\times10^{-2}\ \mathrm N\)，方向与运动相反（楞次）；外力功率 \(P_{\text{机}}=Fv=1.0\times10^{-2}\times0.10=1.0\times10^{-3}\ \mathrm W\)，正好等于 \(P_{\text{电}}\) \(\checkmark\)。</p>
+
+<p>量纲：高斯制 \(Blv/c\) 是 \(\mathrm{(G)(cm)(cm/s)/(cm/s)=G\cdot cm=statV}\) \(\checkmark\)。特例检查：\(v=0\) 时 \(\mathcal E=0\)；\(v\) 加倍则 \(\mathcal E\) 加倍、\(P_{\text{电}}\) 四倍、\(P_{\text{机}}\) 也四倍（\(F\propto I\propto v\)，\(P=Fv\propto v^2\)）\(\checkmark\)。适用条件：\(B\) 均匀、棒垂直于 \(\mathbf B\) 与 \(\mathbf v\)、电阻不随温度变、忽略自感。要点：安培力做负功，外力做正功，数值相等——这就是楞次定律负号的能量内容。</p>
+
+<p><b>算例 7.2 · 线圈中的感生电动势。</b>半径 \(a=2.0\ \mathrm{cm}\) 的圆线圈共 \(N=100\) 匝，处在垂直线圈平面的匀强磁场中。磁场在 \(\Delta t=0.10\ \mathrm s\) 内由 0 均匀增到 \(B=0.50\ \mathrm T\)。求平均电动势，并估算线圈处的感应电场。</p>
+
+<p>每匝磁通：\(\Phi_B=BA=\pi a^2B=\pi(2.0\times10^{-2})^2(0.50)=6.283\times10^{-4}\ \mathrm{Wb}\)。</p>
+
+<div class="eq" id="eq-6-2-7-09">
+  \[ \mathcal E=N\frac{\Delta\Phi_B}{\Delta t}=100\times\frac{6.283\times10^{-4}}{0.10}=0.628\ \mathrm V. \]
+</div>
+
+<p>高斯制复算：\(\Phi_B=6.283\times10^{-4}\ \mathrm{Wb}\times10^8=6.283\times10^{4}\ \mathrm{G\cdot cm^2}\)；</p>
+
+<div class="eq" id="eq-6-2-7-10">
+  \[ \mathcal E=\frac{N}{c}\frac{\Delta\Phi_B}{\Delta t}=\frac{100\times6.283\times10^{4}}{2.998\times10^{10}\times0.10}=2.096\times10^{-3}\ \mathrm{statV}, \]
+</div>
+
+<p>乘以 \(299.79\) 得 \(0.628\ \mathrm V\) \(\checkmark\)。</p>
+
+<p>感应电场：沿线圈一周 \(\mathcal E=E_\phi\cdot2\pi a\)，故 \(E_\phi=\dfrac{0.628}{2\pi\times0.020}=5.0\ \mathrm{V/m}=1.67\times10^{-4}\ \mathrm{statV/cm}\)。</p>
+
+<p>量纲：\(N\Delta\Phi/(c\Delta t)\) 是 \(\mathrm{(G\cdot cm^2)/(cm/s\cdot s)=G\cdot cm=statV}\) \(\checkmark\)。特例检查：\(\Delta t\) 加倍，\(\mathcal E\) 减半；\(a\) 加倍，磁通四倍，\(\mathcal E\) 四倍，而 \(E_\phi=\mathcal E/(2\pi a)\propto a\) 加倍 \(\checkmark\)。适用条件：\(B\) 在空间均匀（否则要做面积分）、变化率恒定（否则取瞬时值）、线圈面积不变。要点：电动势只认“每匝磁通的变化率”，与导线材质无关；\(0.628\ \mathrm V\) 是平均值，若变化不均匀，瞬时值可大可小。</p>
+
+<h2 id="s-L5-07-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>由法拉第定律的积分形式出发，用斯托克斯定理推出微分形式 \(\nabla\times\mathbf E=-\frac1c\partial_t\mathbf B\)，并说明哪一步要求“回路固定”。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\oint_L\mathbf E\cdot\mathrm d\mathbf l=\int_S(\nabla\times\mathbf E)\cdot\mathrm d\mathbf A\)；同时 \(-\dfrac1c\dfrac{\mathrm d}{\mathrm dt}\int_S\mathbf B\cdot\mathrm d\mathbf A=-\dfrac1c\int_S\dfrac{\partial\mathbf B}{\partial t}\cdot\mathrm d\mathbf A\)。</p>
+    <p>后一步把 \(\mathrm d/\mathrm dt\) 移进积分号并换成偏导，要求曲面 \(S\) 不随时间变（固定）。对任意 \(S\) 两面积分相等，得微分形式。</p>
+    <p><b>要点：</b>回路运动时不能直接把时间导数移进积分号，须用通量法则处理动生项。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>边长 \(l=10\ \mathrm{cm}\) 的正方形线圈放在 \(B=2.0\times10^3\ \mathrm G\) 的匀强磁场中，磁场垂直于线圈平面。线圈以角速度 \(\omega=100\ \mathrm{rad/s}\) 绕一条与 \(B\) 垂直的边旋转。求电动势的峰值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>磁通 \(\Phi_B=BA\cos\omega t\)，\(A=l^2=100\ \mathrm{cm^2}\)。</p>
+    <p>\(\mathcal E=\dfrac{BA\omega}{c}\sin\omega t\)，峰值 \(\mathcal E_0=\dfrac{(2.0\times10^3)(100)(100)}{2.998\times10^{10}}=6.67\times10^{-4}\ \mathrm{statV}=0.200\ \mathrm V\)。</p>
+    <p><b>核对：</b>\(BA\omega=2.0\times10^3\times100\times100=2.0\times10^7\ \mathrm{G\cdot cm^2/s}\)，除以 \(c\) 得 \(6.67\times10^{-4}\ \mathrm{statV}\) \(\checkmark\)。</p>
+    <p><b>要点：</b>旋转时磁通按余弦变，电动势按正弦变；峰值只取决于 \(BA\omega\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>假设法拉第定律写成 \(\mathcal E=+\frac1c\mathrm d\Phi_B/\mathrm dt\)（丢掉负号）。用“磁铁靠近线圈”的例子说明这会导致能量自增，并指出哪一步破坏了能量守恒。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>正号下，磁铁靠近时感应电流产生的磁场与磁铁<em>同向</em>，磁铁受吸引力，被加速靠近。</p>
+    <p>于是磁通增长更快，电动势更大，电流更大，吸力更大——正反馈。磁铁动能增加，回路发热也增加，两者都不需要外界输入。</p>
+    <p><b>破坏点：</b>外力做功 \(P_{\text{机}}\) 变为负（磁铁对外输出能量），而 \(P_{\text{热}}\gt 0\)，总能量不守恒。故负号是唯一允许的符号。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L5-08.html"><span class="dir">下一课 · L5-08</span><span class="to">麦克斯韦方程组的完整形式与自洽性 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var TEAL = '#1f5c5f', RED = '#a8442c', GOLD = '#a9853f';
+  var C = 2.99792458e10;
+
+  function sup(n){
+    var map = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+    return String(n).split('').map(function(c){ return map[c] || c; }).join('');
+  }
+  function sci(v, d){
+    if (!isFinite(v)) return '—';
+    if (v === 0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(v)));
+    var m = v / Math.pow(10, e);
+    if (Math.abs(m) >= 9.995) { m /= 10; e += 1; }
+    return m.toFixed(d) + '×10' + sup(e);
+  }
+
+  /* ---------- 图 2-01 通量与电动势 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-emf svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CY = 180, COILX = 150, A = 2;      /* 线圈半径 2 cm */
+    var M0 = 50;                            /* 磁矩参数，决定通量尺度 */
+    var K = 2 * Math.PI * M0 * A * A;
+
+    function phi(z){ return K / Math.pow(A*A + z*z, 1.5); }
+    function dphi(z){ return -3 * K * z / Math.pow(A*A + z*z, 2.5); }
+
+    /* 左侧示意图 */
+    el('line', {x1:30, y1:CY, x2:250, y2:CY, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('text', {x:COILX, y:70, 'text-anchor':'middle', 'font-size':'11.5', 'class':'lbl', text:'线圈（固定）'}, gBase);
+
+    /* 右侧曲线 */
+    var X0 = 330, X1 = 690, YB = 296, YT = 58;
+    el('line', {x1:X0, y1:YB, x2:X1 + 6, y2:YB, 'class':'axis'}, gBase);
+    el('line', {x1:X0, y1:YB, x2:X0, y2:YT - 8, 'class':'axis'}, gBase);
+    var i;
+    for (i = 0; i <= 8; i += 2){
+      el('line', {x1:X0 + i/8*(X1-X0), y1:YB, x2:X0 + i/8*(X1-X0), y2:YT, stroke:'#e9e1d0'}, gBase);
+      el('text', {x:X0 + i/8*(X1-X0), y:YB + 19, 'text-anchor':'middle', 'font-size':'10.5', text:String(i)}, gBase);
+    }
+    el('text', {x:(X0 + X1)/2, y:YB + 40, 'text-anchor':'middle', 'font-size':'11.5', 'class':'lbl', text:'距离 z / cm'}, gBase);
+    el('text', {x:X0, y:YT - 18, 'font-size':'11.5', 'class':'lbl', text:'Φ / (G·cm²)'}, gBase);
+
+    var PMAX = 160;
+    function px(z){ return X0 + z/8*(X1-X0); }
+    function py(p){ return YB - Math.min(p, PMAX)/PMAX*(YB-YT); }
+
+    var d0 = '', z0;
+    for (z0 = 0.2; z0 <= 8.001; z0 += 0.05){
+      d0 += (d0 ? 'L' : 'M') + px(z0).toFixed(1) + ' ' + py(phi(z0)).toFixed(1);
+    }
+    el('path', {d:d0, fill:'none', stroke:TEAL, 'stroke-width':'1.8', opacity:'0.55'}, gBase);
+
+    function draw(){
+      var z = parseFloat(document.getElementById('s-z').value);
+      var v = parseFloat(document.getElementById('s-v').value);
+      L.clear(gDyn);
+
+      /* 线圈 */
+      el('ellipse', {cx:COILX, cy:CY, rx:16, ry:62, fill:'none', stroke:TEAL, 'stroke-width':'2.4'}, gDyn);
+      el('ellipse', {cx:COILX, cy:CY, rx:9, ry:55, fill:'none', stroke:TEAL, 'stroke-width':'1', opacity:'0.35'}, gDyn);
+
+      /* 磁铁：从右侧靠近 */
+      var mx = COILX + 40 + z*8;
+      el('rect', {x:mx, y:CY - 21, width:56, height:42, fill:'#f7e4dd', stroke:RED, 'stroke-width':'1.4'}, gDyn);
+      el('rect', {x:mx, y:CY - 21, width:28, height:42, fill:RED, opacity:'0.26'}, gDyn);
+      el('text', {x:mx + 14, y:CY + 4, 'text-anchor':'middle', 'font-size':'11', fill:RED, text:'N'}, gDyn);
+      el('text', {x:mx + 42, y:CY + 4, 'text-anchor':'middle', 'font-size':'11', fill:'#454137', text:'S'}, gDyn);
+
+      /* 速度箭头与距离标注 */
+      el('line', {x1:mx + 46, y1:CY - 34, x2:mx + 16, y2:CY - 34, stroke:GOLD, 'stroke-width':'1.8'}, gDyn);
+      el('path', {d:'M'+(mx+12)+' '+(CY-34)+' l12 -5 l0 10 z', fill:GOLD}, gDyn);
+      el('text', {x:mx + 50, y:CY - 28, 'font-size':'10.5', fill:GOLD, text:'v'}, gDyn);
+      el('line', {x1:COILX, y1:CY + 78, x2:mx, y2:CY + 78, stroke:'#7c7566', 'stroke-width':'1'}, gDyn);
+      el('line', {x1:COILX, y1:CY + 72, x2:COILX, y2:CY + 84, stroke:'#7c7566'}, gDyn);
+      el('line', {x1:mx, y1:CY + 72, x2:mx, y2:CY + 84, stroke:'#7c7566'}, gDyn);
+      el('text', {x:(COILX + mx)/2, y:CY + 96, 'text-anchor':'middle', 'font-size':'10.5', fill:'#7c7566', text:'z = '+num(z, 1)+' cm'}, gDyn);
+
+      /* 曲线上的标点 */
+      var p = phi(z), dd = Math.abs(dphi(z));
+      el('line', {x1:px(z), y1:YB, x2:px(z), y2:py(p), stroke:GOLD, 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('line', {x1:X0, y1:py(p), x2:px(z), y2:py(p), stroke:GOLD, 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('circle', {cx:px(z), cy:py(p), r:4.5, fill:GOLD}, gDyn);
+      /* 切线斜率 */
+      var slope = dd * v / C;
+      document.getElementById('emf-read').innerHTML =
+        'Φ = <b>'+num(p, 1)+'</b> G·cm²　|dΦ/dz| = <b>'+num(dd, 1)+'</b> G·cm　'+
+        '|ℰ| = v|dΦ/dz|/c = <b>'+sci(slope, 2)+'</b> statV = <b>'+sci(slope*299.79, 2)+'</b> V';
+    }
+    L.bind('s-z', draw);
+    L.bind('s-v', draw);
+  })();
+
+  /* ---------- 图 2-02 楞次方向 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-lenz svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CY = 180, COILX = 230;
+
+    el('line', {x1:30, y1:CY, x2:300, y2:CY, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('ellipse', {cx:COILX, cy:CY, rx:16, ry:64, fill:'none', stroke:TEAL, 'stroke-width':'2.4'}, gBase);
+    el('text', {x:COILX, y:64, 'text-anchor':'middle', 'font-size':'11.5', 'class':'lbl', text:'线圈'}, gBase);
+    el('rect', {x:COILX + 90, y:CY - 21, width:70, height:42, fill:'#f7e4dd', stroke:RED, 'stroke-width':'1.4'}, gBase);
+    el('rect', {x:COILX + 90, y:CY - 21, width:35, height:42, fill:RED, opacity:'0.28'}, gBase);
+    el('text', {x:COILX + 107, y:CY + 4, 'text-anchor':'middle', 'font-size':'11', fill:RED, text:'N'}, gBase);
+    el('text', {x:COILX + 142, y:CY + 4, 'text-anchor':'middle', 'font-size':'11', fill:'#454137', text:'S'}, gBase);
+
+    function draw(){
+      var v = parseFloat(document.getElementById('s-vv').value);
+      L.clear(gDyn);
+      var mag = Math.abs(v);
+      var dir = v > 0 ? -1 : 1;   /* 正为靠近（磁铁向左） */
+
+      /* 电流绕向：靠近时使线圈近端成为 N（排斥），远离时成为 S（吸引） */
+      var a0 = dir === -1 ? 1 : -1;
+      var k, aa, cx, cy, tx, ty;
+      if (mag > 0.5){
+        for (k = 0; k < 4; k++){
+          aa = Math.PI/4 + Math.PI*k/2;
+          cx = COILX + 16*Math.cos(aa); cy = CY - 64*Math.sin(aa);
+          tx = -16*Math.sin(aa)*a0; ty = -64*Math.cos(aa)*a0;
+          var tl = Math.sqrt(tx*tx + ty*ty); tx /= tl; ty /= tl;
+          el('path', {d:'M'+(cx - tx*5)+' '+(cy - ty*5)+' l'+(tx*15 - ty*6)+' '+(ty*15 + tx*6)+' l'+(ty*11)+' '+(-tx*11)+' z', fill:GOLD, opacity:String(0.45 + 0.5*Math.min(mag/20, 1))}, gDyn);
+        }
+        el('text', {x:COILX, y:CY + 96, 'text-anchor':'middle', 'font-size':'10.5', fill:GOLD, text:'感应电流绕向'}, gDyn);
+      }
+
+      /* 速度箭头：只画在线圈与磁铁之间 */
+      var vx0 = COILX + 52, vlen = 34;
+      el('line', {x1:vx0 + (v >= 0 ? vlen : 0), y1:CY, x2:vx0 + (v >= 0 ? 0 : vlen), y2:CY, stroke:TEAL, 'stroke-width':'1.8', opacity: mag > 0.5 ? '1' : '0.2'}, gDyn);
+      el('path', {d:'M'+(vx0 + (v >= 0 ? -4 : vlen + 4))+' '+CY+' l'+(v >= 0 ? 12 : -12)+' -5 l0 10 z', fill:TEAL, opacity: mag > 0.5 ? '1' : '0.2'}, gDyn);
+      el('text', {x:vx0 + vlen/2, y:CY - 34, 'text-anchor':'middle', 'font-size':'10.5', fill:TEAL, text:'v'}, gDyn);
+
+      /* 感应磁场方向条 + 受力 */
+      var nearPole = dir === -1 ? 'N' : 'S';
+      var forceDir = dir === -1 ? 1 : -1;   /* 斥 = 向右；吸 = 向左 */
+      var fx = COILX + 70;
+      el('text', {x:fx, y:CY + 52, 'text-anchor':'middle', 'font-size':'11.5', fill:RED, text: forceDir === 1 ? '斥（向右）' : '吸（向左）'}, gDyn);
+      el('text', {x:COILX, y:CY + 74, 'text-anchor':'middle', 'font-size':'10.5', fill:'#7c7566', text:'线圈近端为 '+nearPole+' 极'}, gDyn);
+
+      var pmech = v * v * 1e-3;
+      document.getElementById('lenz-read').innerHTML =
+        (mag < 0.5 ? '磁铁不动：磁通不变，电动势与电流都为零' :
+          (v > 0 ? '靠近：感应磁场与磁铁<b>反向</b>，磁铁受<b>斥</b>' : '远离：感应磁场与磁铁<b>同向</b>，磁铁受<b>吸</b>')) +
+        (mag < 0.5 ? '' : '　磁力功率 <b>−'+num(pmech, 2)+'</b>　外力 <b>+'+num(pmech, 2)+'</b>　焦耳热 <b>+'+num(pmech, 2)+'</b>（同一比例单位）　'+
+          '从磁铁一侧看电流为 <b>'+(a0 > 0 ? '逆时针' : '顺时针')+'</b>');
+    }
+    L.bind('s-vv', draw);
+  })();
+
+  /* ---------- 图 2-03 变压器 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-trans svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CY = 170;
+
+    /* 铁芯 */
+    el('rect', {x:250, y:60, width:220, height:220, fill:'none', stroke:'#454137', 'stroke-width':'7', opacity:'0.18'}, gBase);
+    el('rect', {x:250, y:60, width:220, height:220, fill:'none', stroke:'#454137', 'stroke-width':'1.2'}, gBase);
+    el('text', {x:360, y:306, 'text-anchor':'middle', 'font-size':'10.5', 'class':'lbl', text:'铁芯（磁通共用）'}, gBase);
+    el('text', {x:120, y:44, 'text-anchor':'middle', 'font-size':'11.5', 'class':'lbl', text:'原线圈 N1'}, gBase);
+    el('text', {x:600, y:44, 'text-anchor':'middle', 'font-size':'11.5', 'class':'lbl', text:'副线圈 N2'}, gBase);
+
+    function coil(cx, n, side){
+      var j, y, y0 = 96, y1 = 244, step = (y1 - y0)/n;
+      for (j = 0; j < n; j++){
+        y = y0 + step*(j + 0.5);
+        el('path', {d:'M'+cx+' '+y.toFixed(1)+' q'+(side*22)+' '+(-step*0.42)+' 0 '+(-step*0.84), fill:'none', stroke:TEAL, 'stroke-width':'1.6'}, gDyn);
+      }
+      el('line', {x1:cx, y1:y0, x2:cx, y2:y0 - 26, stroke:TEAL, 'stroke-width':'1.2'}, gDyn);
+      el('line', {x1:cx, y1:y1, x2:cx, y2:y1 + 26, stroke:TEAL, 'stroke-width':'1.2'}, gDyn);
+      el('line', {x1:cx, y1:y0 - 26, x2:cx + side*44, y2:y0 - 26, stroke:TEAL, 'stroke-width':'1.2'}, gDyn);
+      el('line', {x1:cx, y1:y1 + 26, x2:cx + side*44, y2:y1 + 26, stroke:TEAL, 'stroke-width':'1.2'}, gDyn);
+    }
+
+    function draw(){
+      var n1 = parseFloat(document.getElementById('s-n1').value);
+      var n2 = parseFloat(document.getElementById('s-n2').value);
+      L.clear(gDyn);
+      coil(236, Math.max(3, Math.min(9, Math.round(n1/70))), -1);
+      coil(484, Math.max(3, Math.min(9, Math.round(n2/140))), 1);
+      var v1 = 220, v2 = v1 * n2 / n1, i1 = 1, i2 = i1 * n1 / n2;
+      el('line', {x1:206, y1:70, x2:140, y2:70, stroke:GOLD, 'stroke-width':'1.2'}, gDyn);
+      el('text', {x:112, y:74, 'text-anchor':'middle', 'font-size':'11', fill:GOLD, text:'V1 = 220 V'}, gDyn);
+      el('line', {x1:514, y1:70, x2:596, y2:70, stroke:GOLD, 'stroke-width':'1.2'}, gDyn);
+      el('text', {x:626, y:74, 'text-anchor':'middle', 'font-size':'11', fill:GOLD, text:'V2'}, gDyn);
+
+      document.getElementById('trans-read').innerHTML =
+        '匝比 N2/N1 = <b>'+num(n2/n1, 2)+'</b>　V2 = <b>'+num(v2, 1)+'</b> V　'+
+        '每匝 '+(v1/n1).toFixed(3)+' V　I2 = <b>'+num(i2, 2)+'</b> A（取 I1 = 1 A）　'+
+        'V1I1 = <b>'+num(v1*i1, 0)+'</b> W = V2I2';
+    }
+    L.bind('s-n1', draw);
+    L.bind('s-n2', draw);
+  })();
+})();
+</script>
+</body>
+</html>

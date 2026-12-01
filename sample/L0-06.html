@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-06 两条直线什么时候不相交 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-01.html">01</a><a href="L0-02.html">02</a><a href="L0-03.html">03</a>
+    <a href="L0-04.html">04</a><a href="L0-05.html">05</a><a href="L0-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 1 章 · L0-06</span></div>
+  <h1>两条直线什么时候不相交</h1>
+  <p class="standfirst">3 千克甲种料加 2 千克乙种料共 38 元，1 千克甲加 4 千克乙共 36 元，单价算得出来：甲 8 元，乙 7 元。可要是两份报价单的系数成比例，就一条新信息也没多。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-02 方程、L0-03 不等式</span>
+    <span>这一节要回答：两张账单给出的两条直线，什么时候没有交点？</span>
+  </div>
+</header>
+
+<p class="lede">市场里配两种料。3 千克甲种、2 千克乙种，一共 38 元；1 千克甲种、4 千克乙种，一共 36 元。设甲单价 \(x\) 元、乙单价 \(y\) 元，两张账单就是两个等式：</p>
+
+<div class="eq" id="eq-1-1-6-01">
+  \[ \begin{cases}3x+2y=38,\\ x+4y=36.\end{cases} \]
+</div>
+
+<p>解法很熟。第二式乘 3，得 \(3x+12y=108\)；减去第一式，\(x\) 被消掉，剩 \(10y=70\)，于是 \(y=7\)。代回第二式，\(x+28=36\)，得 \(x=8\)。检验第一式：\(3\times8+2\times7=24+14=38\)，对。甲 8 元/千克，乙 7 元/千克。</p>
+
+<p>先别急着往下算，看一眼两份“报价单”的系数：第一式左边是 \((3,2)\)，第二式是 \((1,4)\)，两个数对不成比例。这意味着两条信息是独立的，能定出唯一一组价格。如果第二式换成 \(6x+4y=76\)，它只是第一式的两倍，一个字的新信息都没带来——两条直线重合，解有无穷多组。如果换成 \(6x+4y=80\)，左边成比例而右边对不上，两条直线平行，无解。</p>
+
+<p>这三种结局，用代数看和用几何看是同一件事。这一节把两边都走一遍，最后落到一个数上：行列式 \(D=a_1b_2-a_2b_1\)。它为零还是不为零，一句话定下结局。</p>
+
+
+<h2 id="s-L0-06-01">消元：两个等式相加仍是等式</h2>
+
+<p>消元的合法性只有一条：<em>两个等式相加，仍是等式</em>。若 \(A=B\)、\(C=D\)，则 \(A+C=B+D\)。给一个等式两边同乘一个常数，也仍是等式。“第一式加上第二式的 \(k\) 倍”由这两条拼成，所以不会改变解集——原来满足两式的点，新式子照样满足；反过来，新式子和被替换掉的旧式子合起来，也能还原出原来两式。</p>
+
+<p>一般地，设</p>
+
+<div class="eq" id="eq-1-1-6-02">
+  \[ \begin{cases}a_1x+b_1y=c_1,\\ a_2x+b_2y=c_2.\end{cases} \]
+</div>
+
+<p>第一式乘 \(b_2\)、第二式乘 \(b_1\)，相减消去 \(y\)：</p>
+
+<div class="eq" id="eq-1-1-6-03">
+  \[ (a_1b_2-a_2b_1)x=c_1b_2-c_2b_1. \]
+</div>
+
+<p>记 \(D=a_1b_2-a_2b_1\)。只要 \(D\ne0\)，就能除，得到 \(x\)；同理消去 \(x\) 得到 \(y\)：</p>
+
+<div class="eq" id="eq-1-1-6-04">
+  \[ x=\frac{c_1b_2-c_2b_1}{D},\qquad y=\frac{a_1c_2-a_2c_1}{D}. \]
+</div>
+
+<p>这两个式子就是二阶的克拉默法则。分母是同一个 \(D\)，分子是把常数列换到对应未知数列后算出的行列式。位置不必硬背，先把 \(D\) 算出来：价格问题里 \(D=3\times4-1\times2=12-2=10\)，不为零，唯一解。分子代进去，\(x=(38\times4-36\times2)/10=(152-72)/10=8\)，\(y=(3\times36-1\times38)/10=(108-38)/10=7\)，和消元的结果一致。</p>
+
+<div class="wrong">
+  <span class="tag">只乘一边</span>
+  <p>把 \(x+4y=36\) 乘 3 时，只把左边乘 3，写成 <span class="strike">\(3x+4y=36\)</span>。</p>
+  <p>等式两边必须同时乘 3，正确是 \(3x+12y=108\)。只乘一边，等于换了一条直线；用它去减第一式，得 \(10y=70\) 这一步就不成立了。消元之前先问一句：两边都乘了吗？</p>
+</div>
+
+<h2 id="s-L0-06-02">每条方程都是一条直线</h2>
+
+<p>\(ax+by=c\) 在平面上是一条直线。取几个点就能看出来：\(x\) 每增加 \(b\)，\(y\) 就减少 \(a\)，方向固定不变。两个方程联立，就是问两条直线在哪里相交；交点的坐标同时满足两个方程，所以它就是解。</p>
+
+<figure class="lab" id="fig-two-lines">
+  <div class="lab-head"><span class="fig-no">图 1-15</span><h3>两张账单，两条直线，一个交点</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="直线 3x 加 2y 等于 38 与直线 x 加 4y 等于 36 相交于 8 逗号 7">
+      <title>两个方程对应两条直线</title>
+      <desc>坐标平面 0 到 14，青线为 3x+2y=38，红线为 x+4y=36，两线交于 8 与 7，用金色点标出。</desc>
+      <g id="fig-two-lines-grid">
+        <line x1="70" y1="295" x2="650" y2="295" class="axis"/>
+        <line x1="142.5" y1="330" x2="142.5" y2="50" class="axis"/>
+        <g class="grid">
+          <line x1="215" y1="50" x2="215" y2="330"/><line x1="287.5" y1="50" x2="287.5" y2="330"/>
+          <line x1="360" y1="50" x2="360" y2="330"/><line x1="432.5" y1="50" x2="432.5" y2="330"/>
+          <line x1="505" y1="50" x2="505" y2="330"/><line x1="577.5" y1="50" x2="577.5" y2="330"/>
+          <line x1="70" y1="260" x2="650" y2="260"/><line x1="70" y1="225" x2="650" y2="225"/>
+          <line x1="70" y1="190" x2="650" y2="190"/><line x1="70" y1="155" x2="650" y2="155"/>
+          <line x1="70" y1="120" x2="650" y2="120"/><line x1="70" y1="85" x2="650" y2="85"/>
+          <line x1="70" y1="50" x2="650" y2="50"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="142.5" y="313">0</text><text x="215" y="313">2</text><text x="287.5" y="313">4</text>
+          <text x="360" y="313">6</text><text x="432.5" y="313">8</text><text x="505" y="313">10</text>
+          <text x="577.5" y="313">12</text><text x="650" y="313">14</text>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="end">
+          <text x="134" y="264">2</text><text x="134" y="229">4</text><text x="134" y="194">6</text>
+          <text x="134" y="159">8</text><text x="134" y="124">10</text><text x="134" y="89">12</text>
+          <text x="134" y="54">14</text>
+        </g>
+        <text x="650" y="332" text-anchor="end" class="lbl">甲（元/千克）</text>
+        <text x="152" y="44" class="lbl">乙（元/千克）</text>
+      </g>
+      <g id="fig-two-lines-lines">
+        <path class="curve" d="M263.3 50 L650 330"/>
+        <path class="curve2" d="M70 128.8 L650 198.8"/>
+        <text x="160" y="78" class="mathlabel" fill="var(--accent)">3x + 2y = 38</text>
+        <text x="648" y="216" text-anchor="end" class="mathlabel" fill="var(--red)">x + 4y = 36</text>
+      </g>
+      <g id="fig-two-lines-point">
+        <circle cx="432.5" cy="172.5" r="5.5" fill="var(--warm)"/>
+        <text x="446" y="152" class="mathlabel" fill="var(--warm)">(8, 7)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>青线的每一个点都满足第一张账单，红线的每一个点满足第二张。只有交点同时满足两张，所以价格只能取 \((8,7)\)。斜率不同，必有交点；斜率相同而截距不同，就永远碰不上。</p></figcaption>
+</figure>
+
+<p>三种情形对应三种位置关系：</p>
+
+<ul>
+  <li>\(D\ne0\)：两条直线斜率不同，交于一点，唯一解。</li>
+  <li>\(D=0\) 且常数项不成同一比例：斜率相同、截距不同，平行，无解。</li>
+  <li>\(D=0\) 且两式成比例：两条直线重合，整条线上的点都是解，无穷多组。</li>
+</ul>
+
+<p>怎么区分后两种？把第一式乘 \(a_2\)、第二式乘 \(a_1\) 相减，得 \(a_2c_1-a_1c_2=0\) 时两式相容；类似地 \(b_2c_1-b_1c_2=0\)。三个二阶行列式全为零才是重合；\(D\) 为零而常数项那个不为零，就是平行。判别时三个一起看，只看 \(D\) 会把“无解”和“无穷多解”混成一类。</p>
+
+<p>斜率能把这个判据说得更直白。\(b\ne0\) 时，\(ax+by=c\) 可以写成 \(y=-\frac ab x+\frac cb\)，斜率是 \(-\frac ab\)。\(D=0\) 即 \(a_1b_2=a_2b_1\)，也就是 \(\frac{a_1}{b_1}=\frac{a_2}{b_2}\)，两条直线斜率相同；常数项再决定它们是平行还是同一条。价格问题里，第一条斜率是 \(-3/2=-1.5\)，第二条是 \(-1/4=-0.25\)，一陡一缓，必然相交。</p>
+
+<div class="wrong">
+  <span class="tag">D=0 还硬除</span>
+  <p>算出 \(D=0\)，仍用 \(x=\dfrac{c_1b_2-c_2b_1}{D}\) 往下算，得到 <span class="strike">除数为零</span>，或者干脆写“无穷大解”。</p>
+  <p>分母为零时这一步根本不合法，不是“答案很大”。先算 \(D\)，为零就停下，改判是平行还是重合；这一步判完，解集要么空，要么是整条直线。</p>
+</div>
+
+<h2 id="s-L0-06-03">消元就是让一条直线绕交点转</h2>
+
+<p>“第一式加第二式的 \(k\) 倍”得到的仍是一条直线。它过不过原来的交点？过。因为交点上两式都成立，相加之后当然也成立。所以新直线一定绕着交点转——这是消元最漂亮的几何解释：你不是在符号上做手术，而是在旋转一条经过交点的直线。</p>
+
+<p>继续用价格问题。第一式 \(3x+2y=38\)，第二式 \(x+4y=36\)，交点是 \((8,7)\)。取组合</p>
+
+<div class="eq" id="eq-1-1-6-05">
+  \[ (3+\lambda)x+(2+4\lambda)y=38+36\lambda. \]
+</div>
+
+<p>\(\lambda\) 一变，直线绕 \((8,7)\) 转。转到某个角度，\(x\) 的系数变成 0，方程里只剩 \(y\)，这就是“消去 \(x\)”；再转到另一个角度，\(y\) 的系数变成 0，只剩 \(x\)。</p>
+
+<div class="eq" id="eq-1-1-6-06">
+  \[ \lambda=-3:\quad(3-3)x+(2-12)y=38-108\iff -10y=-70\iff y=7. \]
+</div>
+
+<div class="eq" id="eq-1-1-6-07">
+  \[ \lambda=-0.5:\quad(3-0.5)x+(2-2)y=38-18\iff 2.5x=20\iff x=8. \]
+</div>
+
+<figure class="lab" id="fig-rotate">
+  <div class="lab-head"><span class="fig-no">图 1-16</span><h3>绕交点旋转，直到一个变量消失</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="两条原直线与组合出的水平线和竖直线，四条线都经过交点 8 逗号 7">
+      <title>消元的几何意义：绕交点旋转</title>
+      <desc>青线与红虚线是原方程，金色水平线是 y 等于 7，金色竖直线是 x 等于 8，全部穿过 8 与 7 的交点。</desc>
+      <g id="fig-rotate-grid">
+        <line x1="80" y1="320" x2="640" y2="320" class="axis"/>
+        <line x1="80" y1="320" x2="80" y2="60" class="axis"/>
+        <g class="grid">
+          <line x1="173.3" y1="60" x2="173.3" y2="320"/><line x1="266.7" y1="60" x2="266.7" y2="320"/>
+          <line x1="360" y1="60" x2="360" y2="320"/><line x1="453.3" y1="60" x2="453.3" y2="320"/>
+          <line x1="546.7" y1="60" x2="546.7" y2="320"/><line x1="640" y1="60" x2="640" y2="320"/>
+          <line x1="80" y1="276.7" x2="640" y2="276.7"/><line x1="80" y1="233.3" x2="640" y2="233.3"/>
+          <line x1="80" y1="190" x2="640" y2="190"/><line x1="80" y1="146.7" x2="640" y2="146.7"/>
+          <line x1="80" y1="103.3" x2="640" y2="103.3"/><line x1="80" y1="60" x2="640" y2="60"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="80" y="338">0</text><text x="173.3" y="338">2</text><text x="266.7" y="338">4</text>
+          <text x="360" y="338">6</text><text x="453.3" y="338">8</text><text x="546.7" y="338">10</text>
+          <text x="640" y="338">12</text>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="end">
+          <text x="72" y="281">2</text><text x="72" y="238">4</text><text x="72" y="195">6</text>
+          <text x="72" y="151">8</text><text x="72" y="108">10</text><text x="72" y="65">12</text>
+        </g>
+        <text x="640" y="356" text-anchor="end" class="lbl">x</text>
+        <text x="90" y="54" class="lbl">y</text>
+      </g>
+      <g id="fig-rotate-lines">
+        <path class="curve" d="M297.8 60 L640 298.3"/>
+        <path class="curve2" d="M80 125 L640 190"/>
+        <line x1="80" y1="168.3" x2="640" y2="168.3" stroke="var(--warm)" stroke-width="2"/>
+        <line x1="453.3" y1="320" x2="453.3" y2="60" stroke="var(--warm)" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="120" y="92" class="mathlabel" fill="var(--accent)">3x + 2y = 38</text>
+        <text x="96" y="118" class="mathlabel" fill="var(--red)">x + 4y = 36</text>
+        <text x="636" y="162" text-anchor="end" class="mathlabel" fill="var(--warm)">λ = −3：y = 7</text>
+        <text x="462" y="300" class="mathlabel" fill="var(--warm)">λ = −0.5：x = 8</text>
+        <circle cx="453.3" cy="168.3" r="5" fill="var(--warm)"/>
+        <text x="466" y="150" class="mathlabel" fill="var(--warm)">(8, 7)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>金色的水平线是把第二式的 \(-3\) 倍加到第一式上得到的，方程为 \(-10y=-70\)；竖线是把 \(-0.5\) 倍加上去得到的，方程为 \(2.5x=20\)。四条线共点，说明组合没有搬动交点，只是换了个角度看它。</p></figcaption>
+</figure>
+
+<p>这正是消元法在做的事：不是“把 \(x\) 变没”这种符号操作，而是把第二条信息旋转到与坐标轴平行的方向，让一个未知数单独露出来。三阶行列式、高斯消元，做的也是同一件事，只是空间更高、旋转的对象换成了平面。</p>
+
+<h2 id="s-L0-06-04">行列式是平行四边形的面积</h2>
+
+<p>\(D=a_1b_2-a_2b_1\) 还有一个几何身份。把两行系数看成两个向量 \(\vec u=(a_1,b_1)\)、\(\vec v=(a_2,b_2)\)，则 \(|D|\) 是以它们为邻边的平行四边形的面积。这件事在二维里可以直接验算：底是 \(|\vec u|\)，高是 \(\vec v\) 到 \(\vec u\) 的垂直距离，乘起来正好是 \(|D|\)。</p>
+
+<figure class="lab" id="fig-det">
+  <div class="lab-head"><span class="fig-no">图 1-17</span><h3>系数向量张成的面积</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="向量 3 逗号 1 与 1 逗号 2 张成面积 5 的平行四边形；向量改为 6 逗号 2 时平行四边形被压扁，面积为零">
+      <title>行列式与平行四边形面积</title>
+      <desc>格点平面上，青色向量 u 为 3 与 1，红色向量 v 为 1 与 2，平行四边形面积标为 5。虚线给出 v 改为 6 与 2 时三条边共线、面积为零的情形。</desc>
+      <g id="fig-det-grid">
+        <line x1="150" y1="300" x2="690" y2="300" class="axis"/>
+        <line x1="230" y1="330" x2="230" y2="90" class="axis"/>
+        <g class="grid">
+          <line x1="276" y1="90" x2="276" y2="330"/><line x1="322" y1="90" x2="322" y2="330"/>
+          <line x1="368" y1="90" x2="368" y2="330"/><line x1="414" y1="90" x2="414" y2="330"/>
+          <line x1="460" y1="90" x2="460" y2="330"/><line x1="506" y1="90" x2="506" y2="330"/>
+          <line x1="552" y1="90" x2="552" y2="330"/><line x1="598" y1="90" x2="598" y2="330"/>
+          <line x1="644" y1="90" x2="644" y2="330"/><line x1="184" y1="90" x2="184" y2="330"/>
+          <line x1="150" y1="254" x2="690" y2="254"/><line x1="150" y1="208" x2="690" y2="208"/>
+          <line x1="150" y1="162" x2="690" y2="162"/><line x1="150" y1="116" x2="690" y2="116"/>
+        </g>
+        <text x="690" y="318" text-anchor="end" class="lbl">x</text>
+        <text x="240" y="84" class="lbl">y</text>
+        <text x="216" y="318" class="lbl">O</text>
+      </g>
+      <g id="fig-det-shape">
+        <path d="M230 300 L368 254 L414 162 L276 208 Z" fill="var(--accent-soft)" fill-opacity=".65" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="322" y="237" text-anchor="middle" class="mathlabel" fill="var(--accent)" font-size="14">面积 = 5</text>
+      </g>
+      <g id="fig-det-ghost">
+        <path d="M368 254 L644 162" fill="none" stroke="var(--red)" stroke-width="1" stroke-dasharray="4 4"/>
+        <path d="M644 162 L506 208" fill="none" stroke="var(--red)" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="230" y1="300" x2="644" y2="162" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="6 4"/>
+        <text x="516" y="236" class="lbl" fill="var(--red)">v 换成 (6, 2)：压扁，面积 0</text>
+      </g>
+      <g id="fig-det-vectors">
+        <defs>
+          <marker id="ar-det-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+          </marker>
+          <marker id="ar-det-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--red)"/>
+          </marker>
+        </defs>
+        <line x1="230" y1="300" x2="362" y2="256" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#ar-det-teal)"/>
+        <line x1="230" y1="300" x2="270" y2="212" stroke="var(--red)" stroke-width="2.4" marker-end="url(#ar-det-red)"/>
+        <text x="380" y="268" class="mathlabel" fill="var(--accent)">u = (3, 1)</text>
+        <text x="262" y="200" text-anchor="end" class="mathlabel" fill="var(--red)">v = (1, 2)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>青色箭头是 \((3,1)\)，红色箭头是 \((1,2)\)，\(\det=3\times2-1\times1=5\)，平行四边形被四边围住的面积正是 5。把第二个向量换成与第一个同向的 \((6,2)\)，平行四边形压成一条线段，面积为零，\(D\) 也跟着为零。</p></figcaption>
+</figure>
+
+<p>取 \(\vec u=(3,1)\)、\(\vec v=(1,2)\)：\(D=3\times2-1\times1=6-1=5\)，面积 5。把 \(\vec v\) 换成 \((6,2)\)，它与 \(\vec u\) 平行，\(D=3\times2-1\times6=6-6=0\)，平行四边形退化成一条线段，面积为零。系数矩阵“压扁”了平面，两条线自然给不出唯一的交点。</p>
+
+<p>符号也有意义。\(D&gt;0\) 和 \(D&lt;0\) 对应两个向量的两种旋转次序，也就是平行四边形的两种定向：从 \(\vec u\) 转到 \(\vec v\) 是逆时针还是顺时针。面积取绝对值，定向取符号。三维里行列式是平行六面体的体积，再高维是“体积”的推广——这一卷只用到二阶，先把这幅图放在眼前，比背公式管用。</p>
+
+<div class="wrong">
+  <span class="tag">行列式顺序写反</span>
+  <p>把 \(D\) 写成 <span class="strike">\(a_1b_1-a_2b_2\)</span>，或者 <span class="strike">\(a_1a_2-b_1b_2\)</span>。</p>
+  <p>正确是“主对角线相乘减副对角线相乘”：\(a_1b_2-a_2b_1\)。用价格问题验：\(3\times4-1\times2=10\)，代进公式能解出 \((8,7)\)；错序会得到 \(3\times2-1\times4=2\)，或者 \(3\times1-2\times4=-5\)，解全错。顺序记不住时，用自己会解的那道题回代一次。</p>
+</div>
+
+<h2 id="s-L0-06-05">齐次方程：零解总是有的</h2>
+
+<p>把常数项全换成 0：</p>
+
+<div class="eq" id="eq-1-1-6-08">
+  \[ \begin{cases}a_1x+b_1y=0,\\ a_2x+b_2y=0.\end{cases} \]
+</div>
+
+<p>\((0,0)\) 永远是解，因为两式左边都变成 0，和常数项 0 对得上。这是齐次方程最特别的地方：它从不缺解，只可能多解。问题于是变成“有没有别的解”。若 \(D\ne0\)，两条过原点的直线只交于原点，只有零解；若 \(D=0\)，两条直线重合，整条直线上的点都是解，无穷多组。</p>
+
+<p>这条结论后面会以“本征值方程有非零解”的面貌反复出现：要让一个齐次线性方程组有非零解，系数行列式必须为零。现在先把入口记住，等线性代数铺开时，这扇门会自动打开。</p>
+
+<h2 id="s-L0-06-06">边界：D 很小，不等于 D 等于零</h2>
+
+<p>两个未知数两条直线，是这一节的全部舞台。三个未知数就是三个平面，可能交于一点、交于一条线、完全不相交，判别要靠三阶行列式和高斯消元。五个、十个未知数靠手算不现实，得交给程序，但判据还是同一个：系数矩阵的“体积”是不是零。</p>
+
+<p>\(D=0\) 这个条件单独用不得。它只说明“不唯一”，具体是平行还是重合，还要看常数项成不成同一比例。把“\(D=0\) 就无解”写进结论，等于把无穷多组解也判成了无解。</p>
+
+<p>还有一个更隐蔽的边界：\(D\) 不为零，但非常接近零。价格问题里，把第二式整个换成一条几乎与第一式平行的方程 \(3.001x+2y=38.002\)——它和第一式 \(3x+2y=38\) 只差 \(0.001x=0.002\) 这一项。两式相减得 \(0.001x=0.002\)，\(x=2\)，代回得 \(y=16\)。系数只差了 0.001，解从 \((8,7)\) 跳到 \((2,16)\)。这种方程组叫病态：数学上唯一解确实存在，实际测量稍有误差，答案就面目全非。真实的数据拟合里，行列式接近零是危险信号，不是可以忽略的小数。</p>
+
+<p>这一章到这里收口：符号、方程、不等式、指数、因式分解、方程组，六件工具都摆在桌面上了。下一章把它们拿去描述运动——位置、速度、加速度，靠的不是新的代数，而是这几件工具的反复组合。</p>
+
+<h2 id="s-L0-06-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>解 \(\begin{cases}3x+2y=12,\\ x+y=5.\end{cases}\)</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>第二式乘 2：\(2x+2y=10\)。两式相减：\(x=2\)。代回第二式：\(2+y=5\)，\(y=3\)。</p>
+    <p>检验第一式：\(6+6=12\)，成立。行列式 \(D=3\times1-1\times2=1\ne0\)，唯一解，与算出来的一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">分类</span><span>\(k\) 取何值时，\(\begin{cases}kx+y=2,\\ x+ky=3\end{cases}\) 没有唯一解？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(D=k\cdot k-1\cdot1=k^{2}-1\)。没有唯一解要求 \(D=0\)，即 \(k=\pm1\)。</p>
+    <p>\(k=1\)：两式变成 \(x+y=2\) 与 \(x+y=3\)，平行，无解。</p>
+    <p>\(k=-1\)：\(-x+y=2\) 与 \(x-y=3\)。第二式即 \(-x+y=-3\)，与第一式平行，也无解。</p>
+    <p>所以两个值都使方程组无解，而不是“无穷多解”。行列式为零只说明不唯一，具体是平行还是重合，还要看常数项。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">构造</span><span>写一个有无穷多解的方程组，并说明它的行列式为什么为零。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取 \(\begin{cases}x+y=2,\\ 2x+2y=4.\end{cases}\) 第二式就是第一式的两倍，两条直线完全重合。</p>
+    <p>\(D=1\times2-2\times1=0\)。常数项也成同一比例（\(4=2\times2\)），所以不是平行而是重合。解集是整条直线 \(y=2-x\)，无穷多组。</p>
+    <p>若把第二式改成 \(2x+2y=5\)，常数项比例对不上，就变成平行、无解。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">几何</span><span>用行列式判断向量 \((2,3)\) 与 \((4,6)\) 是否共线，并求它们张成的平行四边形面积。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(D=2\times6-3\times4=12-12=0\)，所以共线。平行四边形退化成线段，面积为 0。</p>
+    <p>从比例也能看出：\((4,6)=2\times(2,3)\)，两个向量只差一个倍数。面积为零与“成比例”是同一件事的两种说法。</p>
+    <p>对照图 1-17：那里第二个向量是 \((1,2)\)，\(D=5\)，平行四边形立得起来；一旦换成与第一个向量同向的倍数，面积就塌成零。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L0-05.html"><span class="dir">上一课 · L0-05</span><span class="to">← 把和拆成乘积</span></a>
+  <a class="next" href="L0-07.html"><span class="dir">下一课 · L0-07</span><span class="to">第五秒有多高 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

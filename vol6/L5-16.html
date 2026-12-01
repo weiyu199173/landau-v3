@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-16 电感与磁场能量 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 3 章 · L5-16</span></div>
+  <h1>电感与磁场能量</h1>
+  <p class="standfirst">给一个线圈接通电源，电流不是一下子跳到稳定值，而是慢慢爬上来；把开关断开，触点之间会跳出一小段火花。爬升与火花是同一件事的两面：线圈在自己内部造出场，场不愿意被瞬间建立，也不愿意被瞬间撤掉。它把电源做的功暂时存起来，断开时再还回去。存了多少、存在哪里，这一节要算清。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-14、L5-15、L5-07 法拉第定律、L5-10 场能</span>
+    <span>这一节解决：自感 · 磁链 · \(LI^{2}/2c^{2}\) · \(B^{2}/8\pi\)</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>高斯制下的电感以长度为量纲。</b>磁链与电流的关系写作 \(N\Phi=(L/c)I\)，自感电动势 \(\varepsilon=-(L/c^{2})\,\mathrm dI/\mathrm dt\)，于是 \(L\) 的单位是 cm：\(1\ \mathrm H=10^{9}\ \mathrm{cm}\)，\(1\ \mathrm{mH}=10^{6}\ \mathrm{cm}\)，\(1\ \mathrm{cm}=1\ \mathrm{nH}\)。磁通 \(\Phi\) 的单位是 statV·cm，磁场能量密度是 \(u_B=B^{2}/8\pi\)，单位 erg/cm³（\(=0.1\ \mathrm{J/m^{3}}\)）。本节算例里的 \(L\)、\(B\)、\(U\) 都带单位；把 \(U=LI^{2}/2\) 直接搬进 statA 会差一个 \(c^{2}\)。</p>
+</div>
+
+<p class="lede">法拉第定律说：磁通变化会感应出电动势。把这条定律用在一个线圈自己身上，得到的就是自感。线圈通电流，自己产生磁场；电流一变，穿过自己的磁通跟着变，于是感应出一个反抗变化的电动势。这个“自己对自己”的效应，大小只取决于线圈的几何——绕几圈、多粗、多长。至于能量：电源为了把电流推上去而多做的功，没有变成热，也没有留在电子身上，它住进了线圈周围那片场里。</p>
+
+<h2 id="s-L5-16-01">从法拉第定律把 L 定义出来</h2>
+
+<p>一个线圈通电流 \(I\)。它在自己内部产生的磁场正比于 \(I\)——毕奥–萨伐尔定律是线性的，所有电流元都乘同一个 \(I\)。所以穿过每一匝的磁通也正比于 \(I\)。定义比例系数</p>
+
+<div class="eq" id="eq-6-3-16-01">
+  \[ N\Phi=\frac{L}{c}I,\qquad \varepsilon=-\frac{1}{c}\frac{\mathrm d(N\Phi)}{\mathrm dt}=-\frac{L}{c^{2}}\frac{\mathrm dI}{\mathrm dt}. \]
+</div>
+
+<p>\(N\Phi\) 叫磁链，是“穿过所有匝的总通量”。它与磁通本身差一个匝数，因为每一匝都被同样的通量穿过，串联起来电压就叠加 \(N\) 次。</p>
+
+<p>为什么多一个 \(c\)。高斯制里 \(B\) 的单位是 statV/cm，面积是 cm²，所以 \(\Phi\) 的单位是 statV·cm；而 \(I\) 的单位是 esu/s。要让 \(L\) 有“长度”的量纲，必须用 \(c\) 把 esu/s 换成 statV：\(I/c\) 的量纲是 statV。于是 \(L=(c\,N\Phi)/I\) 的量纲为 \(\mathrm{(cm/s)(statV\cdot cm)/(esu/s)=cm}\)。这个 cm 不是笔误，它是高斯制里电感的自然单位。换算：\(1\ \mathrm H=10^{9}\ \mathrm{cm}\)，所以“几厘米的自感”约等于“几纳亨”，毫亨量级对应 \(10^{6}\ \mathrm{cm}\) 量级。</p>
+
+<p>为什么它“抵抗变化”。电流增大时 \(N\Phi\) 增大，法拉第定律给出一个反向的涡旋电场，把电源推着电荷做的功截留一部分。负号不是装饰，是能量守恒的记账方式：电流想涨，线圈先扣下一笔；电流想落，线圈再把那笔还出来。</p>
+
+<h2 id="s-L5-16-02">L 是几何因子</h2>
+
+<p>对给定的线圈形状，\(L\) 与电流大小无关，只由几何（匝数、面积、长度、绕法）和介质决定。三个常用结果值得记住。</p>
+
+<p><b>长螺线管。</b>管内 \(B=4\pi nI/c\)（L5-15），每匝通量 \(\Phi=BA\)，磁链 \(N\Phi=N(4\pi nI/c)A\)。用 \(n=N/\ell\) 与 \(N\Phi=(L/c)I\) 对比，得</p>
+
+<div class="eq" id="eq-6-3-16-02">
+  \[ L=\frac{4\pi N^{2}A}{\ell}. \]
+</div>
+
+<p><b>同轴电缆（单位长度）。</b>间隙里 \(B=2I/(cr)\)，把 \(\int B^{2}/8\pi\,\mathrm dV\) 或 \(\int\mathbf A\cdot\mathbf J\) 算一遍，单位长度自感为 \(L'=2\ln(b/a)\)，量纲上就是“每厘米长度的 cm 数”。</p>
+
+<p><b>单匝圆环。</b>量级 \(L\sim4\pi a\ln(8a/r_0)\)，\(r_0\) 为导线半径。它远小于螺线管，因为只有一圈。</p>
+
+<p>关键在幂次：\(L\propto N^{2}\)，不是 \(N\)。磁场由总电流 \(NI\) 产生，磁链又乘一次 \(N\)，两个 \(N\) 相乘。变压器与电感设计里“多绕几圈效果平方增长”，说的就是这件事。1000 匝的自感是 10 匝的 \(10^{4}\) 倍，不是 100 倍。</p>
+
+<figure class="lab" id="fig-self">
+  <div class="lab-head"><span class="fig-no">图 3-10</span><h3>自感按匝数的平方长</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 370" role="img" aria-label="螺线管自感随匝数平方增长"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-NL">匝数 N <output id="o-NL">1000</output></label><input id="s-NL" type="range" min="0" max="2000" step="10" value="1000" data-dp="0"></div>
+    <div class="ctrl"><label for="s-AL">截面积 A <output id="o-AL">1.0</output> cm²</label><input id="s-AL" type="range" min="0.2" max="5" step="0.1" value="1" data-dp="1"></div>
+    <div class="readout" id="self-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>螺线管长固定 \(10\ \mathrm{cm}\)，纵轴是自感，单位 mH，量程随截面积自动定标。曲线是 \(L=4\pi N^{2}A/\ell\)。拖 \(N\)：金色点沿抛物线爬，\(N\) 加倍，读数里的 \(L\) 变四倍。拖 \(A\)：读数按比例变，曲线形状不变——面积只是乘在前面。读数同时给 cm 与 mH，注意 cm 数除以 \(10^{6}\) 才是 mH。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-16-03">建立电流要花多少功</h2>
+
+<p>把电流从 \(0\) 升到 \(I\)，电源必须一路克服自感电动势。设某时刻电流为 \(i\)，电源多做的功率是 \(-\varepsilon i=(L/c^{2})i\,\mathrm di/\mathrm dt\)，故总功</p>
+
+<div class="eq" id="eq-6-3-16-03">
+  \[ U=\int_0^{I}\frac{L}{c^{2}}\,i\,\mathrm di=\frac{LI^{2}}{2c^{2}}. \]
+</div>
+
+<p>这份功没有消失。它变成了磁场：断开电路时磁场塌缩，自感电动势反过来把能量送回电路，触点间的火花就是这笔能量在空气里找的出路。它与电容的 \(CV^{2}/2\) 完全对偶：电容储电场能，电感储磁场能。两者都是“二次型”储能，都靠一个几何系数把场压缩成一个数。</p>
+
+<p>还有一个诱惑要挡掉：把 \(LI^{2}/2\) 当成“电流的动能”。电子质量是 \(9.1\times10^{-28}\ \mathrm g\)，漂移速度约 \(10^{-2}\ \mathrm{cm/s}\)，每个电子的 \(\frac12mv^{2}\) 约 \(10^{-32}\ \mathrm{erg}\)，与 \(10^{3}\ \mathrm{erg}\) 量级的磁能差三十多个数量级。能量的户头不在电子身上。下一步用场能公式直接验证。</p>
+
+<h2 id="s-L5-16-04">用场能重写，两种算法必须一致</h2>
+
+<p>由 L5-10，电磁场的能量密度是 \((E^{2}+B^{2})/8\pi\)。纯磁情形只剩</p>
+
+<div class="eq" id="eq-6-3-16-04">
+  \[ U=\int\frac{B^{2}}{8\pi}\,\mathrm dV. \]
+</div>
+
+<p><b>拿螺线管验证。</b>管内 \(B=4\pi nI/c\) 均匀，体积 \(A\ell\)，故</p>
+
+<div class="eq" id="eq-6-3-16-05">
+  \[ U=\frac{1}{8\pi}\left(\frac{4\pi nI}{c}\right)^{2}A\ell
+     =\frac{2\pi n^{2}I^{2}A\ell}{c^{2}}. \]
+</div>
+
+<p>代入 \(n=N/\ell\)：\(U=\dfrac{2\pi N^{2}I^{2}A}{\ell c^{2}}=\dfrac{1}{2c^{2}}\left(\dfrac{4\pi N^{2}A}{\ell}\right)I^{2}=\dfrac{LI^{2}}{2c^{2}}\)，与电路算法严格相同。这不是巧合，而是同一个积分的两种写法：一路按电流与几何算，一路按场强逐点累加。</p>
+
+<p>它说明“电感储能”不是独立的电路现象，就是场能 \(\int B^{2}/8\pi\,\mathrm dV\) 在特定几何下的写法。能量住在场占据的空间里，不在铜线里。把线圈做成空心，能量照样存在；把周围换成高磁导率材料，同样电流下 \(B\) 变大，储能跟着变大。</p>
+
+<p><b>量级感。</b>\(B=1\ \mathrm T=10^{4}\ \mathrm G\) 时，\(u_B=10^{8}/(8\pi)=3.98\times10^{6}\ \mathrm{erg/cm^{3}}=3.98\times10^{5}\ \mathrm{J/m^{3}}\)。一立方米的 1 T 场区存约 \(0.4\ \mathrm{MJ}\)——这是 MRI 磁体与超导储能装置的能量尺度。反过来，普通电感存的能量小得可怜：毫亨配 1 A 只有零点几毫焦，所以储能设备用电容与电池，不用电感。</p>
+
+<div class="wrong">
+  <span class="tag">“能量储在导线里，线圈越粗存得越多”</span>
+  <p>\(U=\int B^{2}/8\pi\,\mathrm dV\)，积分跑遍场占据的空间，导线只负责产生场。把导线加粗，若电流不变，场几乎不变，储能也不变；真正决定储能的是场强与场的体积。</p>
+  <p>反过来，把线圈内部填上高磁导率材料，同样电流下 \(B\) 变大，储能才跟着涨。这就是磁芯的作用，与铜线的粗细无关。</p>
+</div>
+
+<figure class="lab" id="fig-udens">
+  <div class="lab-head"><span class="fig-no">图 3-11</span><h3>磁能密度按 \(B^{2}\) 涨，一立方米能存多少</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 370" role="img" aria-label="磁场能量密度随磁感应强度平方增长"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-Bu">磁感应强度 B <output id="o-Bu">5000</output> G</label><input id="s-Bu" type="range" min="0" max="10000" step="100" value="5000" data-dp="0"></div>
+    <div class="ctrl"><label for="s-Vu">场区体积 V <output id="o-Vu">1000</output> cm³</label><input id="s-Vu" type="range" min="1" max="1000" step="1" value="1000" data-dp="0"></div>
+    <div class="readout" id="u-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>曲线是 \(u=B^{2}/8\pi\)，纵轴单位 erg/cm³，横轴到 \(10^{4}\ \mathrm G\)（也就是 1 T）。拖 \(B\)：金色点沿抛物线爬，\(B\) 加倍，\(u\) 变四倍；把 \(B\) 拖到最右端，读数约 \(3.98\times10^{6}\ \mathrm{erg/cm^{3}}\)，换成 J/m³ 要乘 0.1。拖 \(V\)：曲线不动，读数里的总能量 \(U=uV\) 按体积线性变。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-16-05">两个线圈：互感</h2>
+
+<p>两个线圈放在一起，线圈 1 的电流会在穿过线圈 2 的磁通里占一份。线性关系写成</p>
+
+<div class="eq" id="eq-6-3-16-06">
+  \[ \Phi_2=\frac{M}{c}I_1,\qquad \varepsilon_2=-\frac{M}{c^{2}}\frac{\mathrm dI_1}{\mathrm dt}. \]
+</div>
+
+<p>\(M\) 叫互感，单位与 \(L\) 相同（cm）。总磁能也要加交叉项：</p>
+
+<div class="eq" id="eq-6-3-16-07">
+  \[ U=\frac{1}{2c^{2}}\left(L_1I_1^{2}+L_2I_2^{2}+2MI_1I_2\right). \]
+</div>
+
+<p>能量不能为负，这一条给 \(M\) 划了边界：\(M^{2}\le L_1L_2\)。等号对应全耦合，理想变压器就是往这个极限做。\(M\) 可以是正的也可以是负的，取决于两个线圈的绕向；绕向反了，交叉项变号，储能变小。</p>
+
+<p>两个同轴、同半径的圆环，相距 \(z\)，用“环 1 在环 2 处的场近似均匀”来估：环 1 在轴线上的场是 \(2\pi Ia^{2}/[c(a^{2}+z^{2})^{3/2}]\)，乘上环 2 的面积 \(\pi a^{2}\) 得通量，再乘 \(c/I\)，得</p>
+
+<div class="eq" id="eq-6-3-16-08">
+  \[ M(z)=\frac{2\pi^{2}a^{4}}{(a^{2}+z^{2})^{3/2}}. \]
+</div>
+
+<p>\(z\gg a\) 时 \(M\approx2\pi^{2}a^{4}/z^{3}\)，按立方掉，与磁偶极场同幂次。这个近似在 \(z\) 不比 \(a\) 大很多时不精确，但幂次与量级是对的，用来估耦合够用。</p>
+
+<figure class="lab" id="fig-mutual">
+  <div class="lab-head"><span class="fig-no">图 3-12</span><h3>互感随间距按 \(1/z^{3}\) 掉</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 290" role="img" aria-label="两个同轴圆环的互感随间距变化"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-zm">两环间距 z <output id="o-zm">10</output> cm</label><input id="s-zm" type="range" min="0.5" max="20" step="0.5" value="10" data-dp="1"></div>
+    <div class="ctrl"><label for="s-am">圆环半径 a <output id="o-am">10</output> cm</label><input id="s-am" type="range" min="2" max="20" step="0.5" value="10" data-dp="1"></div>
+    <div class="readout" id="mu-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>两个青色椭圆是同轴圆环的侧视，金色虚线是公共轴。拖 \(z\)：右环往右移，读数里的 \(M\) 迅速下降——间距从 1 个半径加到 3 个半径，\(M\) 掉到十几分之一。拖 \(a\)：两个环一起变大，\(M\) 按 \(a\) 线性涨（因为 \(a^{4}/a^{3}=a\)）。读数把 \(M\) 同时给成 cm 与 nH，并给 \(1\ \mathrm{A/s}\) 电流变化时副环的感应电动势。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-16-06">适用边界</h2>
+
+<p><b>线性。</b>\(L\) 与 \(I\) 无关的前提是介质线性。铁芯会饱和：\(B\) 不再正比于 \(I\)，\(L\) 变成 \(I\) 的函数，\(U=LI^{2}/(2c^{2})\) 失效，必须回到 \(\int B^{2}/8\pi\,\mathrm dV\)，并且要考虑磁滞损耗。</p>
+
+<p><b>准静态。</b>推导假设 \(B\) 瞬时跟上 \(I\)。频率高到波长与线圈尺寸可比时，必须按分布参数或传输线处理，\(L\) 不再是集总常数，线圈还会辐射（L5-18）。</p>
+
+<p><b>有电阻。</b>真实线圈有电阻，能量一部分变焦耳热；\(U=LI^{2}/(2c^{2})\) 只算“存进去”的那部分。测量时要把焦耳热扣掉，才能对上磁能。</p>
+
+<p><b>自感与互感。</b>多个线圈要一起算，交叉项不能漏。\(M^{2}\le L_1L_2\) 是硬约束，实验数据若违反，说明测量或模型有错。</p>
+
+<p><b>能量不为负。</b>因为 \(B^{2}\ge0\)，\(U\ge0\)；这也顺带给出 \(L\gt 0\) 的必然性。一个“负电感”的元件不存在于无源电路里。</p>
+
+<h2 id="s-L5-16-07">数值算例</h2>
+
+<p><b>算例 16.1 · 螺线管的自感、磁场与储能。</b>螺线管长 \(\ell=10\ \mathrm{cm}\)、截面积 \(A=1.0\ \mathrm{cm^{2}}\)、\(N=1000\) 匝、通 \(I=1.0\ \mathrm A\)。求自感 \(L\)、管内 \(B\) 与储能 \(U\)。</p>
+
+<p>换高斯制：\(I=1.0\ \mathrm A=2.998\times10^{9}\ \mathrm{statA}\)；\(n=N/\ell=100\ \mathrm{cm^{-1}}\)。自感</p>
+
+<div class="eq" id="eq-6-3-16-09">
+  \[ L=\frac{4\pi N^{2}A}{\ell}=\frac{4\pi\times10^{6}\times1.0}{10}=1.257\times10^{6}\ \mathrm{cm}=1.257\ \mathrm{mH}. \]
+</div>
+
+<p>管内磁场</p>
+
+<div class="eq" id="eq-6-3-16-10">
+  \[ B=\frac{4\pi nI}{c}=\frac{4\pi\times100\times2.998\times10^{9}}{2.998\times10^{10}}=125.7\ \mathrm G. \]
+</div>
+
+<p>储能（场能算法）：体积 \(A\ell=10\ \mathrm{cm^{3}}\)，</p>
+
+<div class="eq" id="eq-6-3-16-11">
+  \[ U=\frac{B^{2}}{8\pi}A\ell=\frac{(125.7)^{2}}{8\pi}\times10=\frac{1.580\times10^{4}}{25.13}\times10=6.29\times10^{3}\ \mathrm{erg}. \]
+</div>
+
+<p>储能（电路算法）：\(U=\dfrac{LI^{2}}{2c^{2}}=\dfrac{1.257\times10^{6}\times(2.998\times10^{9})^{2}}{2\times(2.998\times10^{10})^{2}}=\dfrac{1.257\times10^{6}\times8.988\times10^{18}}{1.798\times10^{21}}=6.29\times10^{3}\ \mathrm{erg}\)，两路一致。</p>
+
+<p>量纲：\(N^{2}A/\ell\) 为 \(\mathrm{cm^{2}/cm=cm}\)；\(B^{2}A\ell\) 为 \(\mathrm{(statV/cm)^{2}\cdot cm^{3}=erg}\)。SI 对照：\(1.257\ \mathrm{mH}\)，\(U=6.29\times10^{-4}\ \mathrm J\)；用 \(\frac12L_{\mathrm{SI}}I^{2}=0.5\times1.257\times10^{-3}\times1=6.29\times10^{-4}\ \mathrm J\) 复算，一致。特例检查：\(N\) 加倍，\(L\) 四倍、\(B\) 加倍、\(U\) 四倍。适用条件：长直密绕（\(\ell=10\ \mathrm{cm}\)、半径约 \(0.56\ \mathrm{cm}\)，比值约 18，可接受）、真空、准静态。要点：毫亨量级的自感配 \(1\ \mathrm A\) 只存 \(0.63\ \mathrm{mJ}\)，比同体积电容小得多。</p>
+
+<p><b>算例 16.2 · 同轴电缆的单位长度自感与储能。</b>同轴电缆内导体半径 \(a=1.0\ \mathrm{cm}\)、外导体半径 \(b=3.0\ \mathrm{cm}\)，长 \(\ell=100\ \mathrm{cm}\)，通 \(I=5.0\ \mathrm A\)。求自感与储能。</p>
+
+<p>单位长度自感：\(L'=2\ln(b/a)=2\ln3=2.197\ \mathrm{cm/cm}\)，故</p>
+
+<div class="eq" id="eq-6-3-16-12">
+  \[ L=L'\ell=2.197\times100=219.7\ \mathrm{cm}=2.197\times10^{-7}\ \mathrm H=0.220\ \mathrm{\mu H}. \]
+</div>
+
+<p>储能：\(I=5.0\ \mathrm A=1.499\times10^{10}\ \mathrm{statA}\)，</p>
+
+<div class="eq" id="eq-6-3-16-13">
+  \[ U=\frac{LI^{2}}{2c^{2}}=\frac{219.7\times(1.499\times10^{10})^{2}}{2\times(2.998\times10^{10})^{2}}
+     =\frac{219.7\times2.247\times10^{20}}{1.798\times10^{21}}=27.5\ \mathrm{erg}. \]
+</div>
+
+<p>场能核对：\(\int B^{2}/8\pi\,\mathrm dV=\dfrac{I^{2}}{c^{2}}\ln\dfrac{b}{a}\cdot\ell=\dfrac{2.247\times10^{20}}{8.988\times10^{20}}\times1.099\times100=27.5\ \mathrm{erg}\)，一致。</p>
+
+<p>量纲：\(L'\ell\) 为 cm；\(LI^{2}/c^{2}\) 为 \(\mathrm{cm\cdot(esu/s)^{2}/(cm/s)^{2}=erg}\)。SI 对照：\(0.220\ \mathrm{\mu H}\)，\(U=2.75\times10^{-6}\ \mathrm J\)；用 \(\frac12L_{\mathrm{SI}}I^{2}=0.5\times2.197\times10^{-7}\times25=2.75\times10^{-6}\ \mathrm J\) 复算，一致。特例检查：\(b/a\) 增大，\(L\) 按对数缓慢增大；\(a=b\) 时 \(\ln1=0\)，\(L=0\)。适用条件：内导体电流均匀、忽略内导体内部磁场、准静态。要点：同轴电缆的自感是“每米零点几微亨”量级，比螺线管小得多；它的储能也极小，所以高频电缆的电感效应主要影响阻抗与信号形状，而不是储能。</p>
+
+<h2 id="s-L5-16-08">常见错误</h2>
+
+<ul>
+  <li><b>把 \(L\) 的单位直接当 H 代入 cgs 公式。</b>算出 \(L=4\pi N^{2}A/\ell\) 后写“1.257 H”。高斯制下结果是 cm，\(1\ \mathrm H=10^{9}\ \mathrm{cm}\)，这里应是 \(1.257\times10^{6}\ \mathrm{cm}=1.257\ \mathrm{mH}\)。</li>
+  <li><b>漏掉 \(c^{2}\)。</b>写 \(U=LI^{2}/2\) 后直接代入 statA。高斯制是 \(U=LI^{2}/(2c^{2})\)，\(c^{2}\) 来自 \(N\Phi=(L/c)I\) 的两次换算。</li>
+  <li><b>以为 \(L\propto N\)。</b>把 1000 匝的自感算成 10 匝的 100 倍。正确的是 \(L\propto N^{2}\)，1000 匝是 10 匝的 \(10^{4}\) 倍。</li>
+  <li><b>对铁芯线圈仍用 \(U=LI^{2}/(2c^{2})\)。</b>忽略饱和。\(L\) 随 \(I\) 变，必须用 \(\int B^{2}/8\pi\,\mathrm dV\)，还要加磁滞损耗。</li>
+  <li><b>把自感电动势的负号当方向约定。</b>随意去掉负号。负号是楞次定律，对应“能量被截留而非凭空产生”，去掉会破坏能量守恒。</li>
+  <li><b>互感交叉项写成减号。</b>两线圈同向绕制时交叉项是加号；绕向相反才变号。写错会让总能量偏小甚至为负。</li>
+</ul>
+
+<h2 id="s-L5-16-09">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>由 \(\varepsilon=-(1/c)\mathrm d(N\Phi)/\mathrm dt\) 与 \(N\Phi=(L/c)I\) 推出 \(\varepsilon=-(L/c^{2})\mathrm dI/\mathrm dt\)，并说明 \(L\) 在高斯制中为什么有长度量纲。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>直接代入：\(\varepsilon=-\dfrac{1}{c}\dfrac{\mathrm d}{\mathrm dt}\left(\dfrac{L}{c}I\right)=-\dfrac{L}{c^{2}}\dfrac{\mathrm dI}{\mathrm dt}\)。</p>
+    <p><b>量纲：</b>\(L=(c\,N\Phi)/I\)，\(c\) 为 cm/s、\(N\Phi\) 为 statV·cm、\(I\) 为 esu/s；而 \(\mathrm{statV=erg/esu=esu/cm}\)，故 \(\mathrm{esu/s=(esu/cm)(cm/s)=statV\cdot cm/s}\)。于是 \(L\) 的量纲为 \(\mathrm{(cm/s)(statV\cdot cm)/(statV\cdot cm/s)=cm}\)。</p>
+    <p><b>要点：</b>那个 \(c\) 不是可选的约定，它把“电流”和“磁通”两种不同来源的单位接上，才让 \(L\) 落到长度。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>把算例 16.1 的螺线管改为 \(N=2000\) 匝、\(A=2.0\ \mathrm{cm^{2}}\)、\(\ell=10\ \mathrm{cm}\)，电流仍 1 A。求 \(L\)、\(B\)、\(U\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(L=\dfrac{4\pi N^{2}A}{\ell}=\dfrac{4\pi\times4\times10^{6}\times2.0}{10}=1.005\times10^{7}\ \mathrm{cm}=10.05\ \mathrm{mH}\)，是原来的 8 倍（\(N^{2}\) 四倍、\(A\) 两倍）。</p>
+    <p>\(n=N/\ell=200\ \mathrm{cm^{-1}}\)，\(B=4\pi nI/c=\dfrac{4\pi\times200\times2.998\times10^{9}}{2.998\times10^{10}}=251.3\ \mathrm G\)，是原来的 2 倍。</p>
+    <p>\(U=\dfrac{B^{2}}{8\pi}A\ell=\dfrac{(251.3)^{2}}{25.13}\times20=\dfrac{6.317\times10^{4}}{25.13}\times20=5.03\times10^{4}\ \mathrm{erg}\)，是原来的 8 倍，与 \(L\) 同比例。</p>
+    <p><b>核对：</b>\(U=LI^{2}/(2c^{2})=\dfrac{1.005\times10^{7}\times8.988\times10^{18}}{1.798\times10^{21}}=5.02\times10^{4}\ \mathrm{erg}\)，一致（末位差来自四舍五入）。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>有人说“电感储能 \(LI^{2}/2\) 是电流的动能，所以断开电路后能量会以电子动能的形式保留”。错在哪？断开瞬间的火花说明什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>错在把磁场的能量误认为电子的动能。电子质量 \(m=9.1\times10^{-28}\ \mathrm g\)、漂移速度约 \(10^{-2}\ \mathrm{cm/s}\)，\(\frac12mv^{2}\) 每电子约 \(10^{-32}\ \mathrm{erg}\)，与 \(10^{3}\ \mathrm{erg}\) 量级的磁能差三十多个数量级。</p>
+    <p><b>能量在哪：</b>\(U=\int B^{2}/8\pi\,\mathrm dV\)，住在场里。断开时电流被迫骤降，\(\mathrm dI/\mathrm dt\) 很大，自感电动势 \(\varepsilon=-L\,\mathrm dI/(c^{2}\mathrm dt)\) 可以远超电源电压，击穿空气形成火花——能量正是从磁场里释放出来的。</p>
+    <p><b>推论：</b>电感不能瞬间断路，必须加续流二极管或灭弧装置；这也说明磁能是真实的、可释放的场能，不是“电子惯性”。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-15.html"><span class="dir">上一课 · L5-15</span><span class="to">← 安培环路定理及其适用边界</span></a><a class="next" href="L5-17.html"><span class="dir">下一课 · L5-17</span><span class="to">推迟势：场的因果传播 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  function sup(n){
+    var m = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+    return String(n).split('').map(function(ch){ return m[ch] || ch; }).join('');
+  }
+  function sci(x, d){
+    if(!isFinite(x) || x === 0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(x)));
+    var m = x/Math.pow(10, e);
+    return num(m, d)+'×10'+sup(e);
+  }
+
+  /* ---------- 图 3-10 自感随匝数 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-self svg');
+    var gBase = el('g', {}, svg);
+    var X0 = 100, Y0 = 300, W = 520, H = 200;
+    var NMAX = 2000;
+    function X(n){ return X0 + n/NMAX*W; }
+    function round2(v){
+      var e = Math.pow(10, Math.floor(Math.log10(v))), m = v/e;
+      return Math.round(m*10)/10*e;
+    }
+    el('text', {x:X0+W, y:Y0+40, 'text-anchor':'end', 'font-size':'10.5', fill:'#7c7566', text:'N'}, gBase);
+    (function(){
+      var i;
+      for(i=0;i<=4;i++){
+        el('text', {x:X(500*i), y:Y0+20, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:num(500*i,0)}, gBase);
+      }
+    })();
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var N = parseFloat(document.getElementById('s-NL').value);
+      var A = parseFloat(document.getElementById('s-AL').value);
+      L.clear(gDyn);
+      function LmH(n){ return 4*Math.PI*n*n*A/(10*1e6); }
+      var lmax = LmH(NMAX);
+      var step = round2(lmax/4);
+      var ymax = step*4*1.08;
+      function Y(l){ return Y0 - l/ymax*H; }
+      var k;
+      el('line', {x1:X0, y1:Y0, x2:X0+W, y2:Y0, class:'axis'}, gDyn);
+      el('line', {x1:X0, y1:Y0, x2:X0, y2:Y0-H, class:'axis'}, gDyn);
+      for(k=1; k*step <= ymax; k++){
+        el('line', {x1:X0, y1:Y(k*step), x2:X0+W, y2:Y(k*step), class:'grid'}, gDyn);
+        el('text', {x:X0-8, y:Y(k*step)+4, 'text-anchor':'end', 'font-size':'10', fill:'#7c7566', text:num(k*step,3)}, gDyn);
+      }
+      el('text', {x:X0, y:Y0-H-14, 'font-size':'10.5', fill:'#7c7566', text:'L (mH)'}, gDyn);
+      var d = '', i, n;
+      for(i=0;i<=200;i++){
+        n = NMAX*i/200;
+        d += (i === 0 ? 'M' : 'L')+X(n).toFixed(1)+' '+Y(LmH(n)).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2'}, gDyn);
+      var Lv = LmH(N);
+      el('circle', {cx:X(N), cy:Y(Lv), r:5, fill:'#a9853f'}, gDyn);
+      el('line', {x1:X(N), y1:Y0, x2:X(N), y2:Y(Lv), stroke:'#a9853f', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      var Lcm = 4*Math.PI*N*N*A/10;
+      document.getElementById('self-read').innerHTML =
+        '<span>N = '+num(N,0)+'</span><span>A = '+num(A,1)+' cm²</span>'+
+        '<span>L = <b>'+sci(Lcm,3)+' cm</b></span><span>= '+num(Lcm/1e6,3)+' mH</span>'+
+        '<span>N 加倍 → L 变四倍</span>';
+    }
+    L.bind('s-NL', draw);
+    L.bind('s-AL', draw);
+  })();
+
+  /* ---------- 图 3-11 磁能密度 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-udens svg');
+    var gBase = el('g', {}, svg);
+    var X0 = 100, Y0 = 300, W = 520, H = 200;
+    var BMAX = 10000, UMAX = 4e6;
+    function X(b){ return X0 + b/BMAX*W; }
+    function Y(u){ return Y0 - u/UMAX*H; }
+    el('line', {x1:X0, y1:Y0, x2:X0+W, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y0-H-14, class:'axis'}, gBase);
+    (function(){
+      var i;
+      for(i=1;i<=4;i++){
+        el('line', {x1:X0, y1:Y(1e6*i), x2:X0+W, y2:Y(1e6*i), class:'grid'}, gBase);
+        el('text', {x:X0-8, y:Y(1e6*i)+4, 'text-anchor':'end', 'font-size':'10', fill:'#7c7566', text:num(i,0)+'×10⁶'}, gBase);
+      }
+      for(i=0;i<=4;i++){
+        el('text', {x:X(2500*i), y:Y0+20, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:num(2500*i,0)}, gBase);
+      }
+      el('text', {x:96, y:Y0-H-24, 'font-size':'10.5', fill:'#7c7566', text:'u (erg/cm³)'}, gBase);
+      el('text', {x:X0+W, y:Y0+40, 'text-anchor':'end', 'font-size':'10.5', fill:'#7c7566', text:'B (G)'}, gBase);
+    })();
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var B = parseFloat(document.getElementById('s-Bu').value);
+      var V = parseFloat(document.getElementById('s-Vu').value);
+      L.clear(gDyn);
+      function u(b){ return b*b/(8*Math.PI); }
+      var d = '', i, b, v;
+      for(i=0;i<=240;i++){
+        b = BMAX*i/240;
+        v = u(b);
+        d += (i === 0 ? 'M' : 'L')+X(b).toFixed(1)+' '+Y(v).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2'}, gDyn);
+      var uv = u(B);
+      el('circle', {cx:X(B), cy:Y(uv), r:5, fill:'#a9853f'}, gDyn);
+      el('line', {x1:X0, y1:Y(uv), x2:X(B), y2:Y(uv), stroke:'#a9853f', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('line', {x1:X(B), y1:Y0, x2:X(B), y2:Y(uv), stroke:'#a9853f', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      document.getElementById('u-read').innerHTML =
+        '<span>B = '+num(B,0)+' G</span><span>V = '+num(V,0)+' cm³</span>'+
+        '<span>u = <b>'+sci(uv,3)+' erg/cm³</b></span><span>= '+sci(uv*0.1,3)+' J/m³</span>'+
+        '<span>U = uV = '+sci(uv*V,3)+' erg</span><span>= '+sci(uv*V*1e-7,3)+' J</span>'+
+        (B >= 9900 ? '<span>约 1 T，一立方米量级 0.4 MJ</span>' : '');
+    }
+    L.bind('s-Bu', draw);
+    L.bind('s-Vu', draw);
+  })();
+
+  /* ---------- 图 3-12 互感 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-mutual svg');
+    var gBase = el('g', {}, svg);
+    var Y = 150, L1X = 190, SC = 20;
+    el('text', {x:80, y:36, 'font-size':'10.5', fill:'#7c7566', text:'两个同轴圆环（侧视），金色虚线为公共轴'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function loop(cx, ry){
+      el('ellipse', {cx:cx, cy:Y, rx:8, ry:ry, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.8'}, gDyn);
+    }
+
+    function draw(){
+      var z = parseFloat(document.getElementById('s-zm').value);
+      var a = parseFloat(document.getElementById('s-am').value);
+      L.clear(gDyn);
+      var ry = Math.min(58, a*3.2);
+      var x2 = Math.min(640, L1X + z*SC);
+      el('line', {x1:120, y1:Y, x2:660, y2:Y, stroke:'#a9853f', 'stroke-width':'1', 'stroke-dasharray':'6 4'}, gDyn);
+      loop(L1X, ry);
+      loop(x2, ry);
+      el('text', {x:L1X-6, y:Y+ry+18, 'text-anchor':'middle', 'font-size':'10', fill:'#1f5c5f', text:'环 1'}, gDyn);
+      el('text', {x:x2+2, y:Y+ry+18, 'text-anchor':'middle', 'font-size':'10', fill:'#1f5c5f', text:'环 2'}, gDyn);
+      el('line', {x1:L1X, y1:Y+ry+30, x2:x2, y2:Y+ry+30, stroke:'#7c7566', 'stroke-width':'1'}, gDyn);
+      el('line', {x1:L1X, y1:Y+ry+25, x2:L1X, y2:Y+ry+35, stroke:'#7c7566'}, gDyn);
+      el('line', {x1:x2, y1:Y+ry+25, x2:x2, y2:Y+ry+35, stroke:'#7c7566'}, gDyn);
+      el('text', {x:(L1X+x2)/2, y:Y+ry+48, 'text-anchor':'middle', 'font-size':'10.5', fill:'#7c7566', text:'z = '+num(z,1)+' cm'}, gDyn);
+      var M = 2*Math.PI*Math.PI*Math.pow(a,4)/Math.pow(a*a+z*z, 1.5);
+      document.getElementById('mu-read').innerHTML =
+        '<span>a = '+num(a,1)+' cm</span><span>z = '+num(z,1)+' cm</span>'+
+        '<span>z/a = '+num(z/a,2)+'</span>'+
+        '<span>M = <b>'+num(M,1)+' cm</b></span><span>= '+num(M,1)+' nH</span>'+
+        '<span>dI₁/dt = 1.0 A/s 时 ε₂ ≈ '+num(M,1)+' nV</span>';
+    }
+    L.bind('s-zm', draw);
+    L.bind('s-am', draw);
+  })();
+})();
+</script>
+</body>
+</html>

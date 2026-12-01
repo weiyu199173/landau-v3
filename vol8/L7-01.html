@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L7-01 从质点力学到场论：为什么需要拉格朗日密度 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 8 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L7-01.html">01</a><a href="L7-02.html">02</a><a href="L7-03.html">03</a>
+    <a href="L7-04.html">04</a><a href="L7-05.html">05</a><a href="L7-06.html">06</a>
+    <a href="L7-07.html">07</a><a href="L7-08.html">08</a><a href="L7-09.html">09</a>
+    <a href="L7-10.html">10</a><a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 8 卷 · 第 1 章 · L7-01</span></div>
+  <h1>从质点力学到场论：为什么需要拉格朗日密度</h1>
+  <p class="standfirst">手指拨一下吉他弦，一个鼓包从琴桥这头跑到那头，用时几毫秒。你要预测它怎么跑。把弦切成一百段，每段记一个位置，写一百个方程；切成一千段，写一千个。可弦上没有刻线，切多少段是我们自己定的，物理答案不该跟着切法变。这个“不该变”，逼着我们换一个未知量：不是一个数，而是一个函数 \(\phi(x,t)\)。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 6 学时</span>
+    <span>前置：第三卷拉格朗日量与最小作用量、第四卷波动方程</span>
+    <span>带着一个问题读：切法变了，答案为什么不该变？</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本卷的记账。</b>理论推导取 \(c=1\)；涉及粒子物理的算例再取 <button type="button" class="sym-hit" data-sym="hbar" data-vol="8">ℏ</button>\(=1\)（约化普朗克常数）。号差 \((+,-,-,-)\)，\(x^0=ct\)。算例恢复 \(c,\hbar\) 显式，每个数带单位。第 3 章保留 \(G\) 显式；只有纯几何估计才令 \(G=1\)，并在页内说明。第 8 卷是全书的收束卷：前面七卷的力学、电磁、相对论、几何，到这里合成一台机器——先写作用量，再变分，再解方程。这一节装的是这台机器的第一颗螺丝。</p>
+</div>
+
+<p class="lede">前七卷一直在做同一件事：先写一个作用量，让它变分为零，再从方程里读出运动。第三卷的 \(L(q,\dot q)\) 管有限个质点，第四卷的波动方程管一整条弦，第六卷的麦克斯韦方程管电磁场。三条路看起来各走各的，其实只差一步：未知量从“几个数”换成“一个函数”。这一步跨过去，拉格朗日量就变成拉格朗日密度，常微分方程就变成偏微分方程，场论也就开始了。</p>
+
+<section class="precheck" aria-label="前备诊断">
+  <p><b>开始前，先查三件旧工具。</b>答不上来就点开，回链在答案末尾；不扣分，也不拦路。</p>
+
+  <div class="ex">
+    <p class="q"><span class="n">1</span><span class="tag">前备</span><span>\(\delta S=0\) 是在要求作用量取最小值吗？</span></p>
+    <details class="sol"><summary>看答案</summary><div class="a">
+      <p>不是。它要求的是驻值：极小、极大、鞍点都可能。物理内容在“变分为零”，不在“数值最小”。回看 <a href="../vol3/L2-07.html">第三卷 L2-07《最小作用量原理：路径的驻值》</a>。</p>
+    </div></details>
+  </div>
+
+  <div class="ex">
+    <p class="q"><span class="n">2</span><span class="tag">前备</span><span>把弦切成 \(N\) 段，让 \(N\to\infty\)，就得到场论了吗？</span></p>
+    <details class="sol"><summary>看答案</summary><div class="a">
+      <p>不够。那只是越来越多的常微分方程。场论要换未知量——每一点一个值——并且保留相邻点的差（梯度项）。只把 \(N\) 取大，得到的是一万个质点，不是一个场。回看 <a href="../vol3/L2-08.html">第三卷 L2-08《从作用量原理推出欧拉–拉格朗日方程》</a>，那里已经在用“对整条路径变分”。</p>
+    </div></details>
+  </div>
+
+  <div class="ex">
+    <p class="q"><span class="n">3</span><span class="tag">前备</span><span>波动方程 \((\partial_t^2-c^2\partial_x^2)\phi=0\) 的通解，为什么写成 \(f(x-ct)+g(x+ct)\)？</span></p>
+    <details class="sol"><summary>看答案</summary><div class="a">
+      <p>令 \(u=x-ct\)、\(v=x+ct\)，方程化为 \(\partial_u\partial_v\phi=0\)，通解就是两个单向波之和。\(c\) 由介质定（弦的 \(\sqrt{T/\rho}\)），不是波源的速度。回看 <a href="../vol4/L3-14.html">第四卷 L3-14《波动方程与达朗贝尔解》</a>。</p>
+    </div></details>
+  </div>
+</section>
+
+<h2 id="s-L7-01-01">一根弦上有多少个未知数</h2>
+
+<p>把弦切成 \(N\) 段，每段的质量记 \(m\)，相邻两段用劲度 \(k\) 的弹簧连着。第 \(n\) 段的位移是 \(q_n(t)\)，整套写法与第三卷的多质点系统一模一样：</p>
+
+<div class="eq" id="eq-8-1-1-01">
+  \[ S[q]=\int_{t_1}^{t_2}L(q,\dot q)\,\mathrm dt. \]
+</div>
+
+<p>变分 \(\delta S=0\)，端点固定 \(\delta q_n(t_1)=\delta q_n(t_2)=0\)，得到每个 \(q_n\) 的欧拉–拉格朗日方程</p>
+
+<div class="eq" id="eq-8-1-1-02">
+  \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q_n}-\frac{\partial L}{\partial q_n}=0. \]
+</div>
+
+<p>这套方程没有错，问题在 \(N\)。取 \(N=10\)，十个方程，手算得动，可鼓包的形状被十个点画成一段折线，拐角全是假的。取 \(N=10^{6}\)，形状够了，方程多到写不下，更别说算。真正让人不安的是第三件事：弦本身没有分段。你按 1 cm 切，我按 0.9 cm 切，两人写出的 \(N\) 不同、\(q_n\) 不同、方程个数不同，可拨的是同一根弦，听到的是同一个音。</p>
+
+<p>物理答案不能依赖切法。要让“切法”从结果里消失，只能换未知量：不再给每一段一个数，而是给每一个位置一个数。位置是连续的，所以未知量是一个二元函数 \(\phi(x,t)\)——弦在位置 \(x\)、时刻 \(t\) 的位移。给定这个函数，整条弦的形状就定了；给定 \(t_0\) 时刻的 \(\phi(x,t_0)\) 与 \(\partial_t\phi(x,t_0)\)，以后怎么动也定了。自由度从“有限个”变成“连续无穷多”，这就是场。</p>
+
+<p>换掉未知量之后，第三卷的 \(L=\sum_n[\cdots]\) 立刻写不下去：求和的上限成了无穷。救它的办法不是把 \(N\) 取到无穷再硬算，而是先把“每一小段贡献多少”写成“单位长度贡献多少”，再对长度积分。那台把“一段的能量”换算成“单位长度能量”的机器，就是拉格朗日密度 <button type="button" class="sym-hit" data-sym="LagDensity" data-vol="8">ℒ</button>。</p>
+
+<h2 id="s-L7-01-02">从求和到积分：连续极限的三步</h2>
+
+<p>先把离散系统的拉格朗日量写全。质量 \(m\)、劲度 \(k\)、格距 \(a\)：</p>
+
+<div class="eq" id="eq-8-1-1-03">
+  \[ L=\sum_{n}\Bigl[\frac12 m\dot q_n^{2}-\frac12 k(q_{n+1}-q_n)^{2}\Bigr]. \]
+</div>
+
+<p>接下来这一步最容易被跳过，但它决定了连续极限保留什么。把 \(m=\rho a\)、\(k=T/a\) 代进去，其中 \(\rho\) 是线密度、\(T\) 是张力：</p>
+
+<div class="eq" id="eq-8-1-1-04">
+  \[ L=\sum_{n} a\Bigl[\frac12\rho\,\dot q_n^{2}
+     -\frac12 T\Bigl(\frac{q_{n+1}-q_n}{a}\Bigr)^{2}\Bigr]. \]
+</div>
+
+<p>为什么偏偏保留 \(\rho\) 与 \(T\)，而不是 \(m\) 与 \(k\)？因为 \(m\)、\(k\) 随切法变：段切得短一半，\(m\) 减半、\(k\) 加倍，它们不是弦的性质。\(\rho=m/a\) 与 \(T=ka\) 在细分下不变，才是弦的性质。连续极限不是“把 \(N\) 取大”，而是“把随切法变的量换掉，只留下不随切法变的组合”。换错了组合，后面算出的波速会跟着 \(N\) 漂。</p>
+
+<p>第二步，把差商认成导数。\(q_n(t)\) 光滑时，\((q_{n+1}-q_n)/a\to\partial_x\phi(x_n,t)\)。第三步，把 \(\sum_n a\) 认成 \(\int\mathrm dx\)。两件事都做完，求和就变成</p>
+
+<div class="eq" id="eq-8-1-1-05">
+  \[ L=\int \mathcal L\,\mathrm dx,\qquad
+     \mathcal L=\frac12\rho\,(\partial_t\phi)^{2}-\frac12T\,(\partial_x\phi)^{2}. \]
+</div>
+
+<p>\(\mathcal L\) 是单位长度的拉格朗日量，量纲是能量每长度。注意它同时含时间导数与空间导数：前者是动能，后者是弹簧储能。少掉空间导数这一项，弦上每一点就各自振动、互不相干，鼓包不会跑——这正是第 4 节要盯住的“局域性”的另一面：相互作用要靠导数把相邻点连起来。</p>
+
+<figure class="lab" id="fig-chain">
+  <div class="lab-head"><span class="fig-no">图 1-01</span><h3>6 个质点画出的弦，与它逼近的那条连续弦</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 300" role="img" aria-label="六个质点沿正弦波形排列，折线连接各点，虚线是同一波形的连续弦">
+      <title>离散质点链与连续弦</title>
+      <desc>青色圆点是十六个等距质点，青色折线连接它们；灰色虚线是同样波形的连续弦。两者差别随格距减小而缩小，但格距为零之前永远存在。</desc>
+      <path class="ghost" d="M60.0 170.0 L66.2 167.4 L72.5 164.8 L78.8 162.2 L85.0 159.6 L91.2 157.1 L97.5 154.7 L103.8 152.3 L110.0 150.0 L116.2 147.8 L122.5 145.6 L128.8 143.6 L135.0 141.7 L141.2 139.9 L147.5 138.3 L153.8 136.7 L160.0 135.4 L166.2 134.1 L172.5 133.0 L178.8 132.1 L185.0 131.4 L191.2 130.8 L197.5 130.3 L203.8 130.1 L210.0 130.0 L216.2 130.1 L222.5 130.3 L228.8 130.8 L235.0 131.4 L241.2 132.1 L247.5 133.0 L253.8 134.1 L260.0 135.4 L266.2 136.7 L272.5 138.3 L278.8 139.9 L285.0 141.7 L291.2 143.6 L297.5 145.6 L303.8 147.8 L310.0 150.0 L316.2 152.3 L322.5 154.7 L328.8 157.1 L335.0 159.6 L341.2 162.2 L347.5 164.8 L353.8 167.4 L360.0 170.0 L366.2 172.6 L372.5 175.2 L378.8 177.8 L385.0 180.4 L391.2 182.9 L397.5 185.3 L403.8 187.7 L410.0 190.0 L416.2 192.2 L422.5 194.4 L428.8 196.4 L435.0 198.3 L441.2 200.1 L447.5 201.7 L453.8 203.3 L460.0 204.6 L466.2 205.9 L472.5 207.0 L478.8 207.9 L485.0 208.6 L491.2 209.2 L497.5 209.7 L503.8 209.9 L510.0 210.0 L516.2 209.9 L522.5 209.7 L528.8 209.2 L535.0 208.6 L541.2 207.9 L547.5 207.0 L553.8 205.9 L560.0 204.6 L566.2 203.3 L572.5 201.7 L578.8 200.1 L585.0 198.3 L591.2 196.4 L597.5 194.4 L603.8 192.2 L610.0 190.0 L616.2 187.7 L622.5 185.3 L628.8 182.9 L635.0 180.4 L641.2 177.8 L647.5 175.2 L653.8 172.6 L660.0 170.0"/>
+      <polyline class="curve" points="60.0,170.0 160.0,135.4 260.0,135.4 360.0,170.0 460.0,204.6 560.0,204.6 660.0,170.0"/>
+      <circle class="dot" cx="60.0" cy="170.0" r="3.6"/>
+      <circle class="dot" cx="160.0" cy="135.4" r="3.6"/>
+      <circle class="dot" cx="260.0" cy="135.4" r="3.6"/>
+      <circle class="dot" cx="360.0" cy="170.0" r="3.6"/>
+      <circle class="dot" cx="460.0" cy="204.6" r="3.6"/>
+      <circle class="dot" cx="560.0" cy="204.6" r="3.6"/>
+      <circle class="dot" cx="660.0" cy="170.0" r="3.6"/>
+      <line class="axis" x1="60" y1="252" x2="660" y2="252"/>
+      <line class="axis" x1="60" y1="247" x2="60" y2="257"/>
+      <line class="axis" x1="660" y1="247" x2="660" y2="257"/>
+      <text class="lbl" x="352" y="272">λ</text>
+      <line class="axis" x1="60" y1="285" x2="160" y2="285"/>
+      <line class="axis" x1="60" y1="280" x2="60" y2="290"/>
+      <line class="axis" x1="160" y1="280" x2="160" y2="290"/>
+      <text class="lbl" x="98" y="301">a</text>
+      <text class="lbl" x="668" y="174">x</text>
+      <text class="lbl" x="64" y="126">φ</text>
+      <text class="lbl" x="470" y="40">虚线：连续弦；折线 + 圆点：N = 6</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>青色圆点是 6 个等距质点，折线是它们此刻的位置；灰色虚线是同一波形的连续弦。格距 \(a=\lambda/6\)。把格点加密，折线朝虚线靠近一步，但“靠近”不等于“相等”：只要 \(a\gt0\)，最短可分辨的波长就是 \(2a\)。图上只画了质点的位置，质点之间的弹簧已经折算进 \(T=ka\)——第 8 节会把这条截断算成具体的误差。</p></figcaption>
+</figure>
+
+<h2 id="s-L7-01-03">三维场：作用量是密度在四维上的积分</h2>
+
+<p>弦是一维的。换成一块鼓面、一炉温度、一片电磁场，思路不变，只是空间从一条线变成三维：</p>
+
+<div class="eq" id="eq-8-1-1-06">
+  \[ S[\phi]=\int\mathcal L(\phi,\partial_\mu\phi)\,\mathrm d^3x\,\mathrm dt
+          =\int\mathcal L(\phi,\partial_\mu\phi)\,\mathrm d^4x. \]
+</div>
+
+<p>\(\mathcal L\) 现在是“单位体积、单位时间”的拉格朗日量。式中的 <button type="button" class="sym-hit" data-sym="dmu" data-vol="8">∂<sub>μ</sub></button> 是四维偏导，\(\partial_\mu=\partial/\partial x^\mu\)；同一个指标一上一下出现，表示对它求和。场的取值可以是标量（温度、压强）、矢量（电磁势 \(A_\mu\)）、张量（度规扰动 \(h_{\mu\nu}\)）——本卷第 4 课与第 8 课会分别用上后两种。分量越多，每点携带的自由度越多，但“作用量是密度的积分”这条骨架一个字不改。</p>
+
+<p>先算量纲，这是最省事的检查。取 \(c=\hbar=1\)，作用量 \(S\) 无量纲（它除以 \(\hbar\) 就是相位）；由于 \([\mathrm d^4x]=L^4\)，必须有</p>
+
+<div class="eq" id="eq-8-1-1-07">
+  \[ [\mathcal L]=L^{-4}=E^{4}. \]
+</div>
+
+<p>每个 \(\partial_\mu\) 带一个能量量纲，所以标量场 \(\phi\) 必须满足 \([\phi]=E\)：\((\partial_\mu\phi)^2\) 才凑得出 \(E^4\)。知道这条，后面写任何一项都能先量纲筛一遍。比如有人把质量项写成 \(m\phi^2\)，量纲立刻不对：\(E\cdot E^2=E^3\)，差一个能量。写成 \(m^2\phi^2\) 才平。
+
+<figure class="lab" id="fig-grid">
+  <div class="lab-head"><span class="fig-no">图 1-02</span><h3>场不是质点方阵：每个格点只有一个数，但彼此独立</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="七乘七网格，每个格点画一个圆，圆的大小表示场值绝对值，颜色表示正负">
+      <title>格点上的场值</title>
+      <desc>七乘七网格，每个格点中心的圆代表该点的场值：圆越大绝对值越大，青色为正、红色为负。四十九个值彼此独立，没有哪一个是其他值的平均。</desc>
+      <g class="grid">
+        <line x1="148" y1="44" x2="428" y2="44"/><line x1="148" y1="84" x2="428" y2="84"/>
+        <line x1="148" y1="124" x2="428" y2="124"/><line x1="148" y1="164" x2="428" y2="164"/>
+        <line x1="148" y1="204" x2="428" y2="204"/><line x1="148" y1="244" x2="428" y2="244"/>
+        <line x1="148" y1="284" x2="428" y2="284"/><line x1="148" y1="324" x2="428" y2="324"/>
+        <line x1="148" y1="44" x2="148" y2="324"/><line x1="188" y1="44" x2="188" y2="324"/>
+        <line x1="228" y1="44" x2="228" y2="324"/><line x1="268" y1="44" x2="268" y2="324"/>
+        <line x1="308" y1="44" x2="308" y2="324"/><line x1="348" y1="44" x2="348" y2="324"/>
+        <line x1="388" y1="44" x2="388" y2="324"/><line x1="428" y1="44" x2="428" y2="324"/>
+      </g>
+      <circle class="dot" cx="168.0" cy="64.0" r="3.2"/>
+      <circle class="dot" cx="208.0" cy="64.0" r="10.7"/>
+      <circle class="dot" cx="248.0" cy="64.0" r="13.7"/>
+      <circle class="dot" cx="288.0" cy="64.0" r="10.3"/>
+      <circle class="dot2" cx="328.0" cy="64.0" r="3.8"/>
+      <circle class="dot2" cx="368.0" cy="64.0" r="11.1"/>
+      <circle class="dot2" cx="408.0" cy="64.0" r="13.7"/>
+      <circle class="dot" cx="168.0" cy="104.0" r="3.2"/>
+      <circle class="dot" cx="208.0" cy="104.0" r="9.8"/>
+      <circle class="dot" cx="248.0" cy="104.0" r="12.4"/>
+      <circle class="dot" cx="288.0" cy="104.0" r="9.4"/>
+      <circle class="dot2" cx="328.0" cy="104.0" r="3.7"/>
+      <circle class="dot2" cx="368.0" cy="104.0" r="10.2"/>
+      <circle class="dot2" cx="408.0" cy="104.0" r="12.4"/>
+      <circle class="dot" cx="168.0" cy="144.0" r="3.2"/>
+      <circle class="dot" cx="208.0" cy="144.0" r="7.3"/>
+      <circle class="dot" cx="248.0" cy="144.0" r="8.9"/>
+      <circle class="dot" cx="288.0" cy="144.0" r="7.0"/>
+      <circle class="dot2" cx="328.0" cy="144.0" r="3.5"/>
+      <circle class="dot2" cx="368.0" cy="144.0" r="7.5"/>
+      <circle class="dot2" cx="408.0" cy="144.0" r="8.9"/>
+      <circle class="dot" cx="168.0" cy="184.0" r="3.2"/>
+      <circle class="dot" cx="208.0" cy="184.0" r="3.7"/>
+      <circle class="dot" cx="248.0" cy="184.0" r="3.9"/>
+      <circle class="dot" cx="288.0" cy="184.0" r="3.7"/>
+      <circle class="dot2" cx="328.0" cy="184.0" r="3.2"/>
+      <circle class="dot2" cx="368.0" cy="184.0" r="3.8"/>
+      <circle class="dot2" cx="408.0" cy="184.0" r="3.9"/>
+      <circle class="dot" cx="168.0" cy="224.0" r="3.2"/>
+      <circle class="dot2" cx="208.0" cy="224.0" r="6.3"/>
+      <circle class="dot2" cx="248.0" cy="224.0" r="7.6"/>
+      <circle class="dot2" cx="288.0" cy="224.0" r="6.2"/>
+      <circle class="dot" cx="328.0" cy="224.0" r="3.5"/>
+      <circle class="dot" cx="368.0" cy="224.0" r="6.5"/>
+      <circle class="dot" cx="408.0" cy="224.0" r="7.6"/>
+      <circle class="dot" cx="168.0" cy="264.0" r="3.2"/>
+      <circle class="dot2" cx="208.0" cy="264.0" r="9.2"/>
+      <circle class="dot2" cx="248.0" cy="264.0" r="11.6"/>
+      <circle class="dot2" cx="288.0" cy="264.0" r="8.9"/>
+      <circle class="dot" cx="328.0" cy="264.0" r="3.7"/>
+      <circle class="dot" cx="368.0" cy="264.0" r="9.6"/>
+      <circle class="dot" cx="408.0" cy="264.0" r="11.6"/>
+      <circle class="dot" cx="168.0" cy="304.0" r="3.2"/>
+      <circle class="dot2" cx="208.0" cy="304.0" r="10.7"/>
+      <circle class="dot2" cx="248.0" cy="304.0" r="13.6"/>
+      <circle class="dot2" cx="288.0" cy="304.0" r="10.2"/>
+      <circle class="dot" cx="328.0" cy="304.0" r="3.8"/>
+      <circle class="dot" cx="368.0" cy="304.0" r="11.1"/>
+      <circle class="dot2" cx="408.0" cy="304.0" r="13.6"/>
+      <text class="lbl" x="462" y="70">n × n 个独立值</text>
+      <text class="lbl" x="462" y="94">这里 n = 7，共 49 个</text>
+      <text class="lbl" x="462" y="132" style="fill:var(--accent)">青色：v &gt; 0</text>
+      <text class="lbl" x="462" y="156" style="fill:var(--red)">红色：v &lt; 0</text>
+      <text class="lbl" x="462" y="194">圆的大小 = |v|</text>
+      <text class="lbl" x="462" y="232">v = sin(0.8 i) cos(0.5 j)</text>
+      <text class="lbl" x="462" y="270">i、j 是格点编号</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>每个格点中心一个圆：圆的面积随 \(|v|\) 变，颜色只分正负。\(7\times7\) 共 49 个值，没有哪一个是其他值的平均；把 \(n\) 改成 14，就从 49 个变成 196 个独立值。场论取 \(n\to\infty\)，每个点都能独立取值。别把这张图读成“49 个质点排成方阵”：没有质点，只有同一个场在 49 个位置的取样。</p></figcaption>
+</figure>
+
+<h2 id="s-L7-01-04">局域性：为什么不能写 \(\phi(x)\phi(y)\)</h2>
+
+<p>现在轮到作用量本身。既然 \(\mathcal L\) 是密度的积分，它就只能依赖“这一点”的场。能不能写一项 \(\phi(x)\phi(y)\)，\(x\ne y\)？数学上式子写得出来，物理上会出事。设想在 \(x\) 处拨一下场，让 \(\phi(x)\) 变一点；如果 \(\mathcal L\) 里有 \(\phi(x)\phi(y)\)，那么 \(y\) 处的项立刻跟着变，变分给出的场方程在 \(x\) 处会含 \(\phi(y)\)。方程不再是偏微分方程，而是积分–微分方程：\(x\) 处的加速度由远处的场决定，扰动传播没有速度上限。</p>
+
+<p>这与第五卷的光锥直接冲突。朗道《场论》§1 开篇说“相互作用以有限速度传播”，翻译成作用量的语言就是一句话：\(\mathcal L\) 只含同一点的场与有限阶导数。这不是“为了计算方便”的近似，而是构造原则。违反了它，洛伦兹不变性通常也保不住——远处的“同时”在不同参考系里不同，跨点配对没有公认的先后。</p>
+
+<p>用泛函导数看更清楚。标量场的作用量变分可以写成</p>
+
+<div class="eq" id="eq-8-1-1-08">
+  \[ \delta S=\int \frac{\delta S}{\delta\phi(x)}\,\delta\phi(x)\,\mathrm d^4x. \]
+</div>
+
+<p>\(\delta S/\delta\phi(x)\) 是“只改 \(x\) 一点的场，作用量变多少”。如果积分里的 \(\mathcal L\) 只依赖 \(\phi(x)\) 与 \(\partial_\mu\phi(x)\)，这个导数就是 \(x\) 的普通函数；如果 \(\mathcal L\) 含 \(\phi(y)\)，它就变成 \(\int K(x,y)\phi(y)\,\mathrm d^4y\) 这样的积分算子。场方程是微分方程还是积分方程，分水岭就在这里。</p>
+
+<figure class="lab" id="fig-sum">
+  <div class="lab-head"><span class="fig-no">图 1-03</span><h3>作用量是逐格相加：每一格只认自己那一点</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="曲线下用八个矩形逼近积分，一条划掉的虚线从一格指向远处另一格">
+      <title>逐格求和与局域性</title>
+      <desc>青色曲线下的面积被八个赭色矩形逼近；一条从第三格指向远处的红色虚线被划掉，表示不允许的跨点配对。</desc>
+      <path class="curve" d="M70.0 200.0 L74.8 197.1 L79.7 194.3 L84.5 191.6 L89.3 188.9 L94.2 186.3 L99.0 183.7 L103.8 181.2 L108.7 178.7 L113.5 176.3 L118.3 174.0 L123.2 171.7 L128.0 169.5 L132.8 167.4 L137.7 165.3 L142.5 163.3 L147.3 161.3 L152.2 159.4 L157.0 157.6 L161.8 155.9 L166.7 154.2 L171.5 152.6 L176.3 151.0 L181.2 149.5 L186.0 148.1 L190.8 146.7 L195.7 145.4 L200.5 144.2 L205.3 143.0 L210.2 141.9 L215.0 140.8 L219.8 139.8 L224.7 138.8 L229.5 137.9 L234.3 137.1 L239.2 136.3 L244.0 135.6 L248.8 134.9 L253.7 134.2 L258.5 133.6 L263.3 133.1 L268.2 132.6 L273.0 132.1 L277.8 131.7 L282.7 131.3 L287.5 130.9 L292.3 130.6 L297.2 130.4 L302.0 130.1 L306.8 129.9 L311.7 129.8 L316.5 129.6 L321.3 129.5 L326.2 129.5 L331.0 129.4 L335.8 129.4 L340.7 129.4 L345.5 129.5 L350.3 129.6 L355.2 129.7 L360.0 129.8 L364.8 130.0 L369.7 130.1 L374.5 130.3 L379.3 130.6 L384.2 130.8 L389.0 131.1 L393.8 131.4 L398.7 131.7 L403.5 132.1 L408.3 132.5 L413.2 132.9 L418.0 133.3 L422.8 133.8 L427.7 134.3 L432.5 134.8 L437.3 135.3 L442.2 135.9 L447.0 136.5 L451.8 137.1 L456.7 137.8 L461.5 138.5 L466.3 139.2 L471.2 140.0 L476.0 140.8 L480.8 141.7 L485.7 142.5 L490.5 143.4 L495.3 144.4 L500.2 145.4 L505.0 146.4 L509.8 147.5 L514.7 148.6 L519.5 149.8 L524.3 151.0 L529.2 152.3 L534.0 153.6 L538.8 155.0 L543.7 156.4 L548.5 157.8 L553.3 159.3 L558.2 160.9 L563.0 162.5 L567.8 164.2 L572.7 165.9 L577.5 167.7 L582.3 169.5 L587.2 171.4 L592.0 173.3 L596.8 175.3 L601.7 177.4 L606.5 179.5 L611.3 181.6 L616.2 183.8 L621.0 186.1 L625.8 188.4 L630.7 190.8 L635.5 193.2 L640.3 195.7 L645.2 198.2 L650.0 200.8"/>
+      <rect class="sumrect" x="70.0" y="179.9" width="72.5" height="110.1" style="fill:var(--warm);fill-opacity:.16;stroke:var(--warm);stroke-width:.7"/>
+      <rect class="sumrect" x="142.5" y="150.3" width="72.5" height="139.7" style="fill:var(--warm);fill-opacity:.16;stroke:var(--warm);stroke-width:.7"/>
+      <rect class="sumrect" x="215.0" y="134.5" width="72.5" height="155.5" style="fill:var(--warm);fill-opacity:.16;stroke:var(--warm);stroke-width:.7"/>
+      <rect class="sumrect" x="287.5" y="129.5" width="72.5" height="160.5" style="fill:var(--warm);fill-opacity:.16;stroke:var(--warm);stroke-width:.7"/>
+      <rect class="sumrect" x="360.0" y="131.6" width="72.5" height="158.4" style="fill:var(--warm);fill-opacity:.16;stroke:var(--warm);stroke-width:.7"/>
+      <rect class="sumrect" x="432.5" y="139.6" width="72.5" height="150.4" style="fill:var(--warm);fill-opacity:.16;stroke:var(--warm);stroke-width:.7"/>
+      <rect class="sumrect" x="505.0" y="155.6" width="72.5" height="134.4" style="fill:var(--warm);fill-opacity:.16;stroke:var(--warm);stroke-width:.7"/>
+      <rect class="sumrect" x="577.5" y="182.7" width="72.5" height="107.3" style="fill:var(--warm);fill-opacity:.16;stroke:var(--warm);stroke-width:.7"/>
+      <line class="axis" x1="70" y1="290" x2="650" y2="290"/>
+      <line x1="251" y1="196" x2="566" y2="82" style="stroke:var(--red);stroke-width:1.2;stroke-dasharray:5 4"/>
+      <line x1="398" y1="129" x2="416" y2="149" style="stroke:var(--red);stroke-width:2"/>
+      <line x1="416" y1="129" x2="398" y2="149" style="stroke:var(--red);stroke-width:2"/>
+      <text class="lbl" x="430" y="120" style="fill:var(--red)">不允许的跨点项</text>
+      <text class="lbl" x="76" y="286">x₁</text>
+      <text class="lbl" x="640" y="286">x</text>
+      <text class="lbl" x="262" y="312">N = 8：求和逼近积分，误差 0.31%</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>金色矩形是 \(\sum_i\mathcal L(x_i)\Delta x\)，青色曲线是 \(\mathcal L(x)\)。\(N=8\) 时相对误差约 \(0.31\%\)；\(N=16\) 降到 \(0.077\%\)，按 \(1/N^{2}\) 走。红色虚线从第三格指向远处，被划掉：每一项只属于自己那一格，不能把 \(x_2\) 的场和远处的场配成一个乘积。局域性就是这条“不许跨格”的规矩。</p></figcaption>
+</figure>
+
+<h2 id="s-L7-01-05">变分：场方程是被推出来的</h2>
+
+<p>有了密度，变分的步骤与第三卷逐字对应。让 \(\phi\to\phi+\delta\phi\)，并要求 \(\delta\phi\) 在时空边界上为零。作用量的变化分成两部分：</p>
+
+<div class="eq" id="eq-8-1-1-09">
+  \[ \delta S=\int\Bigl[\frac{\partial\mathcal L}{\partial\phi}\,\delta\phi
+     +\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}\,\partial_\mu\delta\phi\Bigr]\mathrm d^4x. \]
+</div>
+
+<p>第二项含 \(\partial_\mu\delta\phi\)，做分部积分，把它变成 \(-\partial_\mu\bigl(\partial\mathcal L/\partial(\partial_\mu\phi)\bigr)\delta\phi\)，外加一个边界项。边界项是 \(\int\partial_\mu(\cdots)\,\mathrm d^4x\)，按高斯定理化成边界上的面积分；因为 \(\delta\phi\) 在边界为零，它消失。为什么必须要求边界为零？变分比较的是“同一组边界数据下”的两条历史。边界放开，作用量的差里会混进边界上的变化，\(\delta S=0\) 就不再唯一确定内部的方程。</p>
+
+<div class="eq" id="eq-8-1-1-10">
+  \[ \frac{\partial\mathcal L}{\partial\phi}
+     -\partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}=0. \]
+</div>
+
+<p>这就是场的欧拉–拉格朗日方程。结构与质点情形一样：\(\partial L/\partial q\) 换成 \(\partial\mathcal L/\partial\phi\)，\(\mathrm d/\mathrm dt\) 换成 \(\partial_\mu\)。差别在于现在对四个变量求导，空间导数也参与。把弦的密度代进去：\(\partial\mathcal L/\partial\phi=0\)，\(\partial\mathcal L/\partial(\partial_t\phi)=\rho\,\partial_t\phi\)，\(\partial\mathcal L/\partial(\partial_x\phi)=-T\,\partial_x\phi\)，方程给</p>
+
+<div class="eq" id="eq-8-1-1-11">
+  \[ \rho\,\partial_t^{2}\phi-T\,\partial_x^{2}\phi=0
+     \quad\Longrightarrow\quad
+     \bigl(\partial_t^{2}-c^{2}\partial_x^{2}\bigr)\phi=0,\qquad c=\sqrt{T/\rho}. \]
+</div>
+
+<p>波动方程是推出来的，不是先假设再找拉格朗日量。这个方向很重要：先假设方程，只能事后解释“为什么这个 \(L\) 能给出它”；先写密度，则能预言——换一个密度，方程跟着换，而且换得有理有据。下一课要回答的是：同一个作用量，换一个参考系还成不成立？如果成，四维记号该怎么写？</p>
+
+<h2 id="s-L7-01-06">空间均匀时，第三卷的 \(L=T-V\) 原样回来</h2>
+
+<p>如果场在空间上完全均匀，\(\phi=\phi(t)\)，则 \(\partial_x\phi=0\)，作用量只剩时间积分：</p>
+
+<div class="eq" id="eq-8-1-1-12">
+  \[ S=V\int\mathcal L(\phi,\dot\phi)\,\mathrm dt
+     \quad\Longrightarrow\quad L_{\rm eff}=V\mathcal L. \]
+</div>
+
+<p>把 \(V\) 吸收进坐标重标度，就回到一个单自由度系统的 \(L=T-V\)。所以第三卷的质点拉格朗日不是“被场论推翻”，而是零维场——没有空间梯度——的特例。反过来，场论真正新增的内容全在空间梯度项：它把“相邻点的差异”记成能量，才让扰动以有限速度传播。</p>
+
+<p>这条回望也解释了本卷的位置。前七卷里，力学用有限个 \(q_i\)，电磁用 \(A_\mu(x)\)，引力用 \(g_{\mu\nu}(x)\)；三种写法的骨架是同一个作用量原理。第 8 卷不引入新原理，只是把“密度 + 变分”这套语言推到引力的门口。你在这一节学会的每一步，后面九节会反复用。</p>
+
+<h2 id="s-L7-01-07">三条筛子：密度不能随便写</h2>
+
+<p>知道了“作用量是密度的积分”，还不等于知道 \(\mathcal L\) 该写什么。场论用三条筛子把候选式筛到很少。</p>
+
+<p>第一，\(\mathcal L\) 必须是洛伦兹标量。换参考系时 \(\mathrm d^4x\) 不变（雅可比行列式为 1），要让 \(S\) 不变，\(\mathcal L\) 只能由标量缩并搭出来。单个 \(\partial_\mu\phi\) 不是标量，\(\partial_\mu\phi\,\partial^\mu\phi\) 才是。</p>
+
+<p>第二，只能含同一点的场与有限阶导数。这是上一节的局域性。</p>
+
+<p>第三，导数阶数要低。若 \(\mathcal L\) 含 \((\Box\phi)^2\)（<button type="button" class="sym-hit" data-sym="Box" data-vol="8">□</button> 是达朗贝尔算符，\(\Box=\partial_\mu\partial^\mu\)），变分会给出四阶方程，初值要多给一层，而且这样的系统通常带负能自由度——能量可以往下掉到负无穷，真空不稳定。这条限制不是审美，是稳定性。</p>
+
+<p>三条合起来，最简的标量场密度只剩</p>
+
+<div class="eq" id="eq-8-1-1-13">
+  \[ \mathcal L=\frac12(\partial_\mu\phi)(\partial^\mu\phi)-\frac12m^2\phi^2. \]
+</div>
+
+<p>第一项是动能，系数 \(1/2\) 是为了让变分后的方程取标准形式：变分得 \(\partial^\mu\phi\)，再求导得 \(\Box\phi\)，若系数写成 1，方程里会多一个因子 2。第二项是质量项，负号来自号差 \((+,-,-,-)\)：把势能放进拉格朗日量时要取负，正号会让质量项变成“负势能”，长波不稳定。</p>
+
+<p>加 \(\phi^3\)、\(\phi^4\) 就是加相互作用；加高阶导数就掉进第三只筛子。把这条密度变分一遍会得到什么方程？质量参数 \(m\) 又怎样进入色散关系？第 3 课算的是这笔账。</p>
+
+<p>还有一句要纠正：最小作用量原理要求的是驻值 \(\delta S=0\)，不是“作用量最小”。真实路径可能是极小、极大或鞍点；物理内容在“变分为零”，不在“数值最小”。这也是为什么场论里可以先写密度、再让变分去挑方程，而不必先猜方程。</p>
+
+<h2 id="s-L7-01-08">边界：连续极限在哪一步失效</h2>
+
+<p>前面的推导一路取极限，好像 \(a\to0\) 天经地义。真实材料有原子，原子间距不会为零。离散链的色散关系是精确可算的：把 \(q_n=e^{i(kna-\omega t)}\) 代进离散方程，得</p>
+
+<div class="eq" id="eq-8-1-1-14">
+  \[ \omega=\frac{2c}{a}\Bigl|\sin\frac{ka}{2}\Bigr|,\qquad c=\sqrt{T/\rho}. \]
+</div>
+
+<p>长波时 \(ka\ll1\)，把正弦展开：\(\sin(ka/2)\approx(ka/2)\bigl[1-(ka)^2/24\bigr]\)，于是</p>
+
+<div class="eq" id="eq-8-1-1-15">
+  \[ \omega\approx ck\Bigl[1-\frac{(ka)^{2}}{24}\Bigr]. \]
+</div>
+
+<p>连续弦的 \(\omega=ck\) 是括号里只留 1 的结果。修正项 \((ka)^2/24\) 就是“离散性”的账。要求误差小于 \(1\%\)，需 \(ka\lt0.49\)，即波长大于约 \(12.8a\)；波长再短，连续描述就开始骗人。到 \(ka=\pi\)（布里渊区边界），群速度 \(\mathrm d\omega/\mathrm dk\) 为零，波根本传不动——连续弦却还在说它以 \(c\) 跑。</p>
+
+<figure class="lab" id="fig-disp">
+  <div class="lab-head"><span class="fig-no">图 1-04</span><h3>离散色散：长波重合，短波分家</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="离散链色散曲线与连续弦直线比较，可拖动波数查看误差">
+      <title>离散链与连续弦的色散关系</title>
+      <desc>横轴是无量纲波数 ka，纵轴是角频率除以截断频率。青色实线是离散链的精确色散，金色虚线是连续弦的直线；拖动滑块改变 ka，读数给出两者相对误差。</desc>
+      <line class="axis" x1="80" y1="270" x2="650" y2="270"/>
+      <line class="axis" x1="80" y1="270" x2="80" y2="70"/>
+      <text class="lbl" x="656" y="274">ka</text>
+      <text class="lbl" x="84" y="62">ω / ωmax</text>
+      <text class="lbl" x="636" y="290">π</text>
+      <text class="lbl" x="72" y="292">0</text>
+      <line x1="80" y1="157.5" x2="650" y2="157.5" style="stroke:var(--rule);stroke-width:1;stroke-dasharray:3 4"/>
+      <text class="lbl" x="586" y="152">截断频率</text>
+      <g id="disp-dyn"></g>
+    </svg>
+  </div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-ka">无量纲波数 \(ka\) <output id="o-ka">0.60</output></label><input id="s-ka" type="range" min="0.05" max="3.14" step="0.01" value="0.6" data-dp="2"></div>
+    <div class="readout" id="disp-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青色实线是离散链的精确色散 \(\omega/\omega_{\max}=\sin(ka/2)\)，金色虚线是连续弦的 \(\omega/\omega_{\max}=ka/2\)。拖 \(ka\)：\(ka\lt0.3\) 时两条线几乎重合；\(ka=0.6\) 时相对误差约 \(1.5\%\)；滑到 \(ka=\pi\)，青色线走平（群速度为零），金色线已经超出图顶，误差 \(36\%\)。连续弦在短波处不是“稍微不准”，而是完全失效。</p></figcaption>
+</figure>
+
+<p>这张图给本卷定了一条纪律：凡是用连续场论算出的结果，都要问一句“波长比格距大多少”。弦的格距是原子间距，电磁场的“格距”目前没测到，引力的“格距”可能接近普朗克长度。场论是低能有效描述，不是终极答案——第 10 节收束全书时会把这句话再说一遍。</p>
+
+<div class="wrong">
+  <p><b>把 \(L\) 与 \(\mathcal L\) 混为一谈。</b>写出 \(S=\int L\,\mathrm d^4x\) 就错了。\(L=\int\mathcal L\,\mathrm d^3x\) 是总拉格朗日量，\(S=\int L\,\mathrm dt\)；量纲上 \([L]=E\)，\([\mathcal L]=E/L^{3}\)。</p>
+</div>
+
+<div class="wrong">
+  <p><b>以为场论只是“把质点取得足够多”。</b>\(N\to\infty\) 只给出格点模型；连续极限的关键是换未知量、保留梯度项。没有 \((\partial_x\phi)^2\)，就没有波，也没有有限传播速度。反过来，只把 \(N\) 取大而不换未知量，你得到的是一万个常微分方程，不是一个场方程。</p>
+</div>
+
+<div class="note">
+  <p><b>算例 1.1　钢丝的声速。</b>线密度 \(\rho=2.0\times10^{-3}\ \mathrm{kg/m}\)，张力 \(T=80\ \mathrm N\)。连续弦给 \(c=\sqrt{T/\rho}=\sqrt{80/(2.0\times10^{-3})}=200\ \mathrm{m/s}\)。若看成间距 \(a=0.5\ \mathrm{mm}\) 的质点链，则 \(m=\rho a=1.0\times10^{-6}\ \mathrm{kg}\)，\(k=T/a=1.6\times10^{5}\ \mathrm{N/m}\)，长波波速 \(c=a\sqrt{k/m}=5.0\times10^{-4}\times4.0\times10^{5}=200\ \mathrm{m/s}\)。两条路径必须给出同一个数，否则 \(\rho=m/a\)、\(T=ka\) 的识别就错了。</p>
+  <p><b>算例 1.2　连续极限何时失效。</b>取原子链间距 \(a=0.3\ \mathrm{nm}\)、长波声速 \(c=500\ \mathrm{m/s}\)。离散色散 \(\omega=(2c/a)|\sin(ka/2)|\) 的截断频率是 \(\omega_{\max}=2c/a=3.33\times10^{12}\ \mathrm{s^{-1}}\)，即 \(\nu_{\max}=5.3\times10^{11}\ \mathrm{Hz}\)。在 \(k=1.0\times10^{9}\ \mathrm{m^{-1}}\) 处，\(ka=0.30\)，修正 \((ka)^2/24=3.75\times10^{-3}\)，约 \(0.375\%\)。要求误差小于 \(1\%\)，需 \(ka\lt0.49\)，即 \(\lambda\gt12.8a\)。</p>
+</div>
+
+<h2 id="s-L7-01-09">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从弦的 \(\mathcal L=\frac12\rho(\partial_t\phi)^2-\frac12T(\partial_x\phi)^2\) 出发，推出波动方程，并说明 \(c=\sqrt{T/\rho}\) 的量纲。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\partial\mathcal L/\partial\phi=0\)，\(\partial\mathcal L/\partial(\partial_t\phi)=\rho\,\partial_t\phi\)，\(\partial\mathcal L/\partial(\partial_x\phi)=-T\,\partial_x\phi\)。代入场方程得 \(-\rho\,\partial_t^2\phi+T\,\partial_x^2\phi=0\)，即 \((\partial_t^2-c^2\partial_x^2)\phi=0\)，\(c^2=T/\rho\)。</p>
+    <p>量纲：\(T\) 是 \(\mathrm{kg\cdot m/s^2}\)，\(\rho\) 是 \(\mathrm{kg/m}\)，比值 \(\mathrm{m^2/s^2}\)，开方得 \(\mathrm{m/s}\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>若场在空间上均匀，\(\phi=\phi(t)\)，从三维作用量 \(S=\int[\frac12(\partial_t\phi)^2-\frac12m^2\phi^2]\mathrm d^3x\,\mathrm dt\) 推出有效拉格朗日量，并与谐振子对照。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>空间均匀时 \(\nabla\phi=0\)，作用量化为 \(S=V\int[\frac12\dot\phi^2-\frac12m^2\phi^2]\mathrm dt\)，故 \(L_{\rm eff}=V[\frac12\dot\phi^2-\frac12m^2\phi^2]\)。令 \(q=\sqrt V\phi\)，则 \(L_{\rm eff}=\frac12\dot q^2-\frac12m^2q^2\)，是频率 \(\omega=m\) 的谐振子。这里的 \(m\) 是场的质量参数，不是质点质量。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>取 \(\hbar=c=1\)，已知 \([\mathcal L]=E^4\)。若标量场作用量写成 \(\mathcal L=\frac12(\partial_\mu\phi)^2-\frac12m^2\phi^2\)，求 \([\phi]\) 与 \([m]\)；换成矢量场 \(A_\mu\)，量纲是否改变？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\((\partial_\mu\phi)^2\) 的量纲是 \(E^2[\phi]^2\)，要求等于 \(E^4\)，故 \([\phi]=E\)。质量项 \(m^2\phi^2\) 给 \([m]^2E^2=E^4\)，故 \([m]=E\)。矢量场在 \(-\frac14F_{\mu\nu}F^{\mu\nu}\) 中每项含两个导数，要求 \(E^2[A]^2=E^4\)，故 \([A_\mu]=E\)，与标量场相同。</p>
+    <p>注意：这是自然单位下的结论；恢复 \(\hbar,c\) 后量纲会变，别把两套单位混用。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L7-02.html"><span class="dir">下一课 · L7-02</span><span class="to">场的相对论性不变性与四维记号 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 8 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var svg = document.querySelector('#fig-disp svg');
+  var gDyn = document.getElementById('disp-dyn');
+  var x0 = 80, x1 = 650, y0 = 270, h = 180, ymax = 1.6;
+
+  function X(ka){ return x0 + (x1 - x0) * ka / Math.PI; }
+  function Y(v){ return y0 - v / ymax * h; }
+
+  function draw(){
+    var ka = parseFloat(document.getElementById('s-ka').value);
+    L.clear(gDyn);
+
+    var d1 = '', d2 = '', k, t, x;
+    for(k = 0; k <= 160; k++){
+      t = Math.PI * k / 160;
+      x = X(t);
+      d1 += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + Y(Math.sin(t / 2)).toFixed(1) + ' ';
+      d2 += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + Y(t / 2).toFixed(1) + ' ';
+    }
+    el('path', {d:d2, class:'ghost', style:'stroke:var(--warm);stroke-dasharray:5 4'}, gDyn);
+    el('path', {d:d1, class:'curve'}, gDyn);
+
+    var xm = X(ka), yEx = Y(Math.sin(ka / 2)), yCo = Y(ka / 2);
+    el('line', {x1:xm, y1:y0, x2:xm, y2:yEx, class:'axis', style:'stroke-dasharray:3 3'}, gDyn);
+    el('circle', {cx:xm, cy:yEx, r:4.6, class:'dot'}, gDyn);
+    if(yCo > 70){ el('circle', {cx:xm, cy:yCo, r:4.0, class:'dot2'}, gDyn); }
+
+    var cont = ka / 2, ratio = Math.sin(ka / 2) / cont;
+    var err = (1 - ratio) * 100;
+    var tail;
+    if(ka > 3.0){ tail = '　连续描述失效：群速度趋于零，误差 ' + num(err, 1) + '%'; }
+    else if(ka < 0.3){ tail = '　长波极限，两者几乎重合'; }
+    else { tail = '　相对误差 ' + num(err, 2) + '%'; }
+    document.getElementById('disp-read').textContent =
+      'ka = ' + num(ka, 2) + '　离散 ω/ωmax = ' + num(Math.sin(ka / 2), 3) +
+      '　连续 ka/2 = ' + num(cont, 3) + tail;
+  }
+
+  L.bind('s-ka', draw);
+  draw();
+  L.onTheme(draw);
+})();
+</script>
+</body>
+</html>

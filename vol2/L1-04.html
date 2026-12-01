@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-04 四则运算的导数账本 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-01.html">01</a><a href="L1-02.html">02</a><a href="L1-03.html">03</a>
+    <a href="L1-04.html">04</a><a href="L1-05.html">05</a><a href="L1-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 1 章 · L1-04</span></div>
+  <h1>四则运算的导数账本</h1>
+  <p class="standfirst">每求一次导都写一遍差商、约分、取极限，微积分就只能当展览品。真正的问题是：两个会求导的东西拼起来，拼出来的导数能不能从零件的导数算出来？和、积、商、复合各有各的拼法，账也各有各的记法——乘积那一项为什么多出来，链式那一乘为什么不能漏，都得回到差商去对账。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-03 导数定义</span>
+    <span>这一节解决：和差 · 乘积 · 商 · 链式法则</span>
+  </div>
+</header>
+
+<p class="lede">先看四个式子，它们长得不一样，麻烦也不一样：</p>
+
+<div class="eq" id="eq-2-1-4-01">
+  \[ x^{2}\sin x,\qquad \frac{x}{x^{2}+1},\qquad (3x+1)^{5},\qquad \sin(x^{2}). \]
+</div>
+
+<p>第一个是乘积，两个因子都在动；第二个是商，分母也在动；第三个是复合，外面五次方、里面一次式；第四个也是复合，只是内外换了位置。四条法则正好对应这四种拼法。公式可以背，但背之前得先看清每一项是从哪来的——尤其是乘积里那一项、链式里那一乘。</p>
+
+<h2 id="s-L1-04-01">四条法则，对着四种结构</h2>
+
+<p>把四个式子摊在桌上，各自缺什么一目了然。\(x^{2}\) 和 \(\sin x\) 都会求导，可它们的乘积不会自己长出导数；\(\dfrac{x}{x^{2}+1}\) 的分子分母都会求导，商也不会；\((3x+1)^{5}\) 的里外两层都会求导，叠在一起同样不会。拼装方式变了，差商的结构就变了。</p>
+
+<p>这四条法则不是新定义，而是把“差商的极限”这一件事按四种结构各做了一遍。每一笔都能追回定义，追不回的地方，就是法则不成立的边界。</p>
+
+<h2 id="s-L1-04-02">和与数乘：极限能逐项走</h2>
+
+<p>若 \(f,g\) 都在 \(x\) 处可导，\(c\) 是常数，则</p>
+
+<div class="eq" id="eq-2-1-4-02">
+  \[ (f\pm g)'=f'\pm g',\qquad (cf)'=cf'. \]
+</div>
+
+<p>证明只需把差商拆开：</p>
+
+<div class="eq" id="eq-2-1-4-03">
+  \[ \frac{(f+g)(x+h)-(f+g)(x)}{h}=\frac{f(x+h)-f(x)}{h}+\frac{g(x+h)-g(x)}{h}. \]
+</div>
+
+<p>右边两个差商各自收敛到 \(f'(x)\) 与 \(g'(x)\)，极限的四则运算允许逐项取极限，于是和为 \(f'+g'\)。数乘更简单，常数因子直接提到极限外面。</p>
+
+<p>逐项这个动作有前提：两项都得收敛。\(|x|+x\) 在 \(0\) 处，\(|x|\) 不可导，法则用不了；直接算差商，左边是 \(0\)、右边是 \(2\)，和确实不可导。先把法则摆出来再检查前提，顺序不能倒。</p>
+
+<h2 id="s-L1-04-03">乘积法则多出来的那一项</h2>
+
+<p>目标是 \((fg)'\)。差商是</p>
+
+<div class="eq" id="eq-2-1-4-04">
+  \[ \frac{f(x+h)g(x+h)-f(x)g(x)}{h}. \]
+</div>
+
+<p>它不像和那样能直接拆成两个差商：第一项配的是 \(g(x+h)\)，第二项配的是 \(g(x)\)，配不上。办法是插入一项再减去同一项：</p>
+
+<div class="eq" id="eq-2-1-4-05">
+  \[ f(x+h)g(x+h)-f(x)g(x)=g(x+h)\big[f(x+h)-f(x)\big]+f(x)\big[g(x+h)-g(x)\big]. \]
+</div>
+
+<p>右边展开正好回到左边，恒等。除以 \(h\)：</p>
+
+<div class="eq" id="eq-2-1-4-06">
+  \[ \underbrace{\frac{f(x+h)-f(x)}{h}}_{\to f'(x)}\,g(x+h)+\underbrace{\frac{g(x+h)-g(x)}{h}}_{\to g'(x)}\,f(x). \]
+</div>
+
+<p>第一项里 \(g(x+h)\to g(x)\)，因为可导必连续；第二项里 \(f(x)\) 与 \(h\) 无关，是常数。两块极限分别是 \(f'(x)g(x)\) 与 \(f(x)g'(x)\)，所以</p>
+
+<div class="eq" id="eq-2-1-4-07">
+  \[ (fg)'=f'g+fg'. \]
+</div>
+
+<p>几何上更好记。矩形两边是 \(f\) 与 \(g\)，各自伸长一点，面积增量由两条长条和一个角落小方块组成：长条面积是 \(g\Delta f\) 与 \(f\Delta g\)，小方块是 \(\Delta f\Delta g\)。除以 \(h\) 之后，小方块是 \(O(h)\)，取极限时消失。多出来的那一项不是修正项，是两条边同时变化时本来就有的两块。</p>
+
+<figure class="lab" id="fig-product-area">
+  <div class="lab-head"><span class="fig-no">图 1-08</span><h3>两条长条，一个小方块</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="边长 2 的正方形扩出两条长条与角落小方块，对应乘积法则的三块面积">
+    <title>矩形面积的增量分解</title>
+    <desc>一个边长为 2 的正方形，向右与向上各扩出 0.4。右侧竖条面积 0.8，上方横条面积 0.8，右上角小方块面积 0.16，总面积增量 1.76。除以增量 0.4 得到差商 4.4，随增量缩小趋近 4。</desc>
+    <g class="scene"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>取 \(f=g=x\) 在 \(x=2\) 处，正方形边长 2，增量 \(h=0.4\)。右侧长条面积 \(2h=0.8\)，上方长条 \(2h=0.8\)，角落小方块 \(h^{2}=0.16\)，总面积增量 \(4h+h^{2}=1.76\)。除以 \(h\) 得差商 \(4+h=4.4\)。\(h\) 越小，小方块占总增量的比例越低，差商越贴近 4——正是 \((x^{2})'=2x\) 在 \(x=2\) 的值。忘掉角落那一块，等于把它白送了。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">把乘积的导数写成两个导数相乘</span>
+  <p>\((fg)'=f'g'\)，看着对称，写起来也省事。</p>
+  <p>取 \(f=g=x\) 在 \(x=1\) 代入：左边 \((x^{2})'=2\)，右边 \(1\times1=1\)，差着一倍。正确的账是 \(f'g+fg'=1\cdot1+1\cdot1=2\)。乘积法则是“先变一个、再变另一个”，两项都得记账；只记一项，等于假设另一个因子在变化过程中不动。</p>
+</div>
+
+<h2 id="s-L1-04-04">商法则的减号</h2>
+
+<p>先处理倒数。由链式法则（下一段会写清依据）或直接用定义，都能得到</p>
+
+<div class="eq" id="eq-2-1-4-08">
+  \[ \left(\frac1g\right)'=-\frac{g'}{g^{2}}\quad(g\ne0). \]
+</div>
+
+<p>再用乘积法则把 \(\dfrac fg=f\cdot\dfrac1g\) 展开：</p>
+
+<div class="eq" id="eq-2-1-4-09">
+  \[ \left(\frac fg\right)'=f'\cdot\frac1g+f\cdot\left(-\frac{g'}{g^{2}}\right)=\frac{f'g-fg'}{g^{2}}. \]
+</div>
+
+<p>口诀是“分母乘分子导，减去分子乘分母导，再除以分母平方”。符号为什么是减？因为分母变大时整个分数变小，贡献是负的。用 \(f=1,\ g=x\) 检验：\((1/x)'=-1/x^{2}\)，公式给出 \((0\cdot x-1\cdot1)/x^{2}=-1/x^{2}\)，一致。</p>
+
+<p>拿 \(h(x)=\dfrac{x}{\sqrt{x^{2}+1}}\) 走一遍，让商与链式合练。分母写成 \((x^{2}+1)^{1/2}\)，其导数是 \(\dfrac{x}{\sqrt{x^{2}+1}}\)：</p>
+
+<div class="eq" id="eq-2-1-4-10">
+  \[ h'(x)=\frac{1\cdot\sqrt{x^{2}+1}-x\cdot\dfrac{x}{\sqrt{x^{2}+1}}}{x^{2}+1}
+  =\frac{(x^{2}+1)-x^{2}}{(x^{2}+1)^{3/2}}=\frac{1}{(x^{2}+1)^{3/2}}. \]
+</div>
+
+<p>\(h'(1)=1/2^{3/2}=1/(2\sqrt2)\approx0.353553\)。用差商核对：\(h(1.001)=1.001/\sqrt{2.002001}\approx0.707460\)，\(h(1)\approx0.707107\)，差 \(0.000353\)，除以 \(0.001\) 得 \(0.353\)。若 \(x\) 无量纲，则 \(h\) 与 \(h'\) 都无量纲；当 \(x\to+\infty\) 时 \(h\to1\) 且增速变慢，导数应为正且递减，\((x^{2}+1)^{-3/2}\) 正合此意。</p>
+
+<h2 id="s-L1-04-05">链式法则：两级放大串起来</h2>
+
+<p>复合函数是函数的函数：\(y=f(u)\)，而 \(u=g(x)\)。\(x\) 动一点，先经 \(g\) 放大成 \(u\) 的变化，再经 \(f\) 放大成 \(y\) 的变化。两级放大串起来，总放大倍数就是两个倍数相乘：</p>
+
+<div class="eq" id="eq-2-1-4-11">
+  \[ \frac{\mathrm dy}{\mathrm dx}=f'(g(x))\,g'(x),\qquad\text{即}\qquad \frac{\mathrm dy}{\mathrm dx}=\frac{\mathrm dy}{\mathrm du}\cdot\frac{\mathrm du}{\mathrm dx}. \]
+</div>
+
+<p>写成“分数约掉”只是记法。真要当分数约，得假设 \(\Delta u\ne0\)，可 \(\Delta u\) 完全可能在某些点上等于零。严格的走法是把可导改写成线性近似：</p>
+
+<div class="eq" id="eq-2-1-4-12">
+  \[ f(u+\Delta u)-f(u)=f'(u)\Delta u+r(\Delta u),\qquad \frac{r(\Delta u)}{\Delta u}\to0. \]
+</div>
+
+<p>再对 \(u=g(x)\) 做同样的展开，两式代进去，除以 \(\Delta x\)，让 \(\Delta x\to0\)。即使 \(\Delta u=0\)，\(r(0)=0\)，式子仍然成立，不出现除以零。结论不变，但“约分证明”这块遮羞布被拿掉了。</p>
+
+<p>用法只有一句话：认准内层。\(\sin(x^{2})\) 的内层是 \(x^{2}\)，外导 \(\cos(x^{2})\)，内导 \(2x\)，结果是 \(2x\cos(x^{2})\)。\(e^{-x}\) 的内层是 \(-x\)，外导 \(e^{-x}\)，内导 \(-1\)，结果是 \(-e^{-x}\)。\((3x+1)^{5}\) 的内层是 \(3x+1\)，外导 \(5(3x+1)^{4}\)，内导 3，结果是 \(15(3x+1)^{4}\)。</p>
+
+<figure class="lab" id="fig-chain-stage">
+  <div class="lab-head"><span class="fig-no">图 1-09</span><h3>两级传动，倍数相乘</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="从 x 到 u 到 y 的两级变化率串联示意，两个倍数标在箭头上">
+    <title>复合函数的两级放大</title>
+    <desc>三个节点从左到右依次是 x 等于 1、u 等于 x 平方加 1 等于 2、y 等于根号 u 等于 1.414。第一段箭头标放大倍数 2，第二段标 0.354，两段相乘得整条链的斜率 0.707。</desc>
+    <g class="scene"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>取 \(u=x^{2}+1\)、\(y=\sqrt u\)，在 \(x=1\) 处：第一段放大 \(2\) 倍，\(u\) 从 1 走到 2；第二段放大 \(0.354\) 倍，\(y\) 从 1 走到 \(1.414\)。整条链的斜率是 \(2\times0.354=0.707\)。把 \(x\) 挪到 0，第一段倍数为零，整条链的斜率也就为零；挪到 ±1，两段都接近 1，乘出来仍温和。哪一级卡住，整条链就卡住。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">链式法则漏掉内层导数</span>
+  <p>\(\sin(x^{2})\) 求导，写成 \(\cos(x^{2})\)，理由是“\(\sin\) 的导数是 \(\cos\)”。</p>
+  <p>少了内层的 \(2x\)。检验很简单：\(\sin(x^{2})\) 在 \(0\) 附近约等于 \(x^{2}\)，导数在 0 处应该是 0；而 \(\cos0=1\)，明显不对。正确结果 \(2x\cos(x^{2})\) 在 0 处为 0。外导乘内导，一级都不能省。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 sin²x 的导数写成 2sin x</span>
+  <p>看到平方，就把指数拉下来，得 \(2\sin x\)。</p>
+  <p>\(\sin^{2}x\) 是 \((\sin x)^{2}\)，外层是平方、内层是 \(\sin x\)：外导 \(2\sin x\)，内导 \(\cos x\)，乘起来是 \(2\sin x\cos x=\sin2x\)。用 \(x=0\) 检验：原函数在 0 附近像 \(x^{2}\)，导数应为 0；\(2\sin0=0\) 碰巧对，换 \(x=\pi/2\) 一验，\(2\sin(\pi/2)=2\)，而真导数是 \(\sin\pi=0\)，立刻露馅。单点巧合不能当证明。</p>
+</div>
+
+<h2 id="s-L1-04-06">合起来用，再拿差商验一次</h2>
+
+<p>\(F(x)=x^{2}\sin x\)，乘积法则：</p>
+
+<div class="eq" id="eq-2-1-4-13">
+  \[ F'(x)=2x\sin x+x^{2}\cos x. \]
+</div>
+
+<p>\(x=1\) 时 \(F'(1)=2\sin1+\cos1\approx2(0.84147)+0.54030=2.22324\)。用 \(h=10^{-4}\) 的差商核对，得 \(2.2232\)，四位有效数字对得上。</p>
+
+<p>\(G(x)=(3x+1)^{5}\)，链式法则给出 \(G'(x)=15(3x+1)^{4}\)。在 \(x=1\) 处 \(15\times4^{4}=3840\)，差商同样给出 \(3840\)。这种核对值得养成习惯：法则不是新定义，而是定义推出来的捷径，任何时候怀疑，回差商验一次就好。</p>
+
+<h2 id="s-L1-04-07">边界：前提比公式重要</h2>
+
+<p>四条法则全都写成等式，可每一条前面都藏着一个“若”。和法则要求两个加项都可导；乘积法则要求两个因子都可导；商法则除了可导，还要求分母不为零；链式法则要求外层在对应点上可导。前提缺一条，等式就不成立，哪怕两边算出来碰巧相等。</p>
+
+<p>反方向也不通：乘积可导推不出每个因子可导。\(|x|\cdot|x|=x^{2}\) 处处可导，两个因子却都在 0 处不可导。法则只是充分条件，不是必要条件。拿法则去判“可导”，只在前提已经确认时才算数。</p>
+
+<p>边界还体现在“用在哪”。这些法则都是逐点陈述：在 \(x=a\) 处成立，不保证在整个定义域上成立。分段函数的分界点、绝对值、开方这些地方，先单独检查可导性，再决定能不能套公式。</p>
+
+<h2 id="s-L1-04-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(f(x)=x^{3}+2x\) 与 \(g(x)=x\sin x\) 的导数。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(f'(x)=3x^{2}+2\)（和法则与数乘）。</p>
+    <p>\(g'(x)=1\cdot\sin x+x\cos x=\sin x+x\cos x\)（乘积法则）。</p>
+    <p>核对：\(x=0\) 时 \(g'(0)=0\)，与 \(x\sin x\approx x^{2}\) 在 0 附近一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(y=\dfrac{x}{x^{2}+1}\) 与 \(y=\sin(x^{2})\) 的导数，并各取一点核对。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>前者用商法则：\(\dfrac{1(x^{2}+1)-x(2x)}{(x^{2}+1)^{2}}=\dfrac{1-x^{2}}{(x^{2}+1)^{2}}\)。在 \(x=\pm1\) 导数为 0，与原函数在这两点取极值（最大值 \(1/2\)）一致。</p>
+    <p>后者用链式：\(\cos(x^{2})\cdot2x=2x\cos(x^{2})\)。\(x=0\) 时为 0，与 \(\sin(x^{2})\approx x^{2}\) 一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>说明乘积法则在 \(f=g=|x|\)、\(x=0\) 处为什么不能使用，并直接验证 \((x^{2})'\) 在 0 的值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(|x|\) 在 0 不可导（左右差商 \(-1\) 与 \(+1\)），法则要求两个因子都可导，前提不满足，不能写 \((fg)'=f'g+fg'\)。</p>
+    <p>但乘积 \(|x|\cdot|x|=x^{2}\) 处处可导，\((x^{2})'=2x\)，在 0 为 0。这说明乘积可导推不出每个因子可导，法则的逆命题不成立。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-03.html"><span class="dir">上一课 · L1-03</span><span class="to">← 切线从哪儿来</span></a><a class="next" href="L1-05.html"><span class="dir">下一课 · L1-05</span><span class="to">再导一次 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 1-08 矩形面积增量：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-product-area svg');
+    var scene = svg.querySelector('g.scene');
+    var ox=170, oy=302, U=88, side=2*U, hpx=0.4*U;
+    function draw(){
+      var tk = L.tokens();
+      L.clear(scene);
+      var x0=ox, y0=oy-side;
+
+      el('rect', {x:x0, y:y0, width:side, height:side, fill:'none', style:'stroke:'+tk.ink+';stroke-width:1.8'}, scene);
+      el('rect', {x:x0+side, y:y0, width:hpx, height:side, fill:tk.accent, opacity:'.22',
+        style:'stroke:'+tk.accent+';stroke-width:1'}, scene);
+      el('rect', {x:x0, y:y0-hpx, width:side, height:hpx, fill:tk.red, opacity:'.18',
+        style:'stroke:'+tk.red+';stroke-width:1'}, scene);
+      el('rect', {x:x0+side, y:y0-hpx, width:hpx, height:hpx, fill:tk.warm, opacity:'.38',
+        style:'stroke:'+tk.warm+';stroke-width:1'}, scene);
+
+      el('text', {x:x0+side/2, y:oy+22, 'text-anchor':'middle', class:'lbl', text:'f = 2'}, scene);
+      el('text', {x:x0-12, y:y0+side/2, 'text-anchor':'end', class:'lbl', text:'g = 2'}, scene);
+      el('text', {x:x0+side+hpx/2, y:y0+side/2+4, 'text-anchor':'middle', class:'lbl', text:'gΔf'}, scene);
+      el('text', {x:x0+side/2, y:y0-hpx/2+4, 'text-anchor':'middle', class:'lbl', text:'fΔg'}, scene);
+
+      el('line', {x1:x0+side+hpx, y1:y0-hpx/2, x2:450, y2:y0-hpx/2,
+        style:'stroke:'+tk.warm+';stroke-width:1;stroke-dasharray:3 3'}, scene);
+      el('text', {x:456, y:y0-hpx/2+4, class:'lbl', text:'ΔfΔg = 0.16', style:'fill:'+tk.warm}, scene);
+
+      el('line', {x1:x0, y1:oy+34, x2:x0+side, y2:oy+34, class:'axis'}, scene);
+      el('line', {x1:x0+side, y1:oy+34, x2:x0+side+hpx, y2:oy+34,
+        style:'stroke:'+tk.accent+';stroke-width:2.4'}, scene);
+      el('text', {x:x0+side+hpx/2, y:oy+52, 'text-anchor':'middle', class:'lbl', text:'Δf = 0.4', style:'fill:'+tk.accent}, scene);
+
+      el('text', {x:456, y:150, class:'lbl', text:'面积增量'}, scene);
+      el('text', {x:456, y:176, class:'lbl', text:'Δ(fg) = 1.76', style:'fill:'+tk.ink}, scene);
+      el('text', {x:456, y:202, class:'lbl', text:'两条长条 1.60'}, scene);
+      el('text', {x:456, y:228, class:'lbl', text:'小方块 0.16', style:'fill:'+tk.warm}, scene);
+      el('text', {x:456, y:266, class:'lbl', text:'差商 4 + h = 4.40', style:'fill:'+tk.accent}, scene);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-09 两级放大：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-chain-stage svg');
+    var scene = svg.querySelector('g.scene');
+    function draw(){
+      var tk = L.tokens();
+      L.clear(scene);
+      var xs = [120, 360, 600], y = 160;
+      var labels = [
+        {t:'x', v:'1'},
+        {t:'u = x² + 1', v:'2'},
+        {t:'y = √u', v:'1.414'}
+      ];
+      xs.forEach(function(x, i){
+        el('circle', {cx:x, cy:y, r:6, style:'fill:'+(i===1?tk.red:(i===2?tk.accent:tk.ink))}, scene);
+        el('text', {x:x, y:86, 'text-anchor':'middle', class:'lbl', text:labels[i].t}, scene);
+        el('text', {x:x, y:y+30, 'text-anchor':'middle', class:'lbl', text:labels[i].v}, scene);
+      });
+
+      el('line', {x1:xs[0]+16, y1:y, x2:xs[1]-16, y2:y, style:'stroke:'+tk.red+';stroke-width:2'}, scene);
+      el('path', {d:'M'+(xs[1]-30)+' '+(y-7)+' L'+(xs[1]-16)+' '+y+' L'+(xs[1]-30)+' '+(y+7),
+        fill:'none', style:'stroke:'+tk.red+';stroke-width:2'}, scene);
+      el('text', {x:(xs[0]+xs[1])/2, y:y-18, 'text-anchor':'middle', class:'lbl', text:'×2', style:'fill:'+tk.red}, scene);
+      el('text', {x:(xs[0]+xs[1])/2, y:y+26, 'text-anchor':'middle', class:'lbl', text:'du/dx = 2x'}, scene);
+
+      el('line', {x1:xs[1]+16, y1:y, x2:xs[2]-16, y2:y, style:'stroke:'+tk.accent+';stroke-width:2'}, scene);
+      el('path', {d:'M'+(xs[2]-30)+' '+(y-7)+' L'+(xs[2]-16)+' '+y+' L'+(xs[2]-30)+' '+(y+7),
+        fill:'none', style:'stroke:'+tk.accent+';stroke-width:2'}, scene);
+      el('text', {x:(xs[1]+xs[2])/2, y:y-18, 'text-anchor':'middle', class:'lbl', text:'×0.354', style:'fill:'+tk.accent}, scene);
+      el('text', {x:(xs[1]+xs[2])/2, y:y+26, 'text-anchor':'middle', class:'lbl', text:'dy/du = 1/(2√u)'}, scene);
+
+      el('line', {x1:xs[0]+16, y1:y+56, x2:xs[2]-16, y2:y+56, style:'stroke:'+tk.warm+';stroke-width:2'}, scene);
+      el('path', {d:'M'+(xs[2]-30)+' '+(y+49)+' L'+(xs[2]-16)+' '+(y+56)+' L'+(xs[2]-30)+' '+(y+63),
+        fill:'none', style:'stroke:'+tk.warm+';stroke-width:2'}, scene);
+      el('text', {x:(xs[0]+xs[2])/2, y:y+82, 'text-anchor':'middle', class:'lbl',
+        text:'整条链：dy/dx = 2 × 0.354 = 0.707', style:'fill:'+tk.warm}, scene);
+
+      el('text', {x:360, y:262, 'text-anchor':'middle', class:'lbl', text:'内层先放大，外层再放大；两级倍数相乘'}, scene);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-03 库仑定律的场形式与叠加原理 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 1 章 · L5-03</span></div>
+  <h1>库仑定律的场形式与叠加原理</h1>
+  <p class="standfirst">把两个带电小球放在桌上，退后一步看：小球周围每一处空间，都藏着一个答案——在这一点放一个单位正电荷，它受多大的力、朝哪个方向。库仑定律只管两个电荷之间的力，这个答案得自己写出来。写法不难，难在方向：分子上是谁减谁，符号一颠倒，整幅场图就翻个面。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-01、L5-02、第二卷曲线积分</span>
+    <span>这一节解决：点电荷场 · 矢量叠加 · 连续分布 · 量级</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节记账。</b>仍用高斯制：点电荷的场就是 \(E=q/r^2\)，不带 \(4\pi\varepsilon_0\)；\(4\pi\) 留在高斯定律里（L5-04 用）。电场单位 statV/cm，电荷单位 esu，\(1\ \mathrm{esu}=3.33564\times10^{-10}\ \mathrm{C}\)，\(1\ \mathrm{statV/cm}=2.9979\times10^{4}\ \mathrm{V/m}\)。文中每个数都带单位；若与第五卷的 Heaviside 场对照，先做 \(E_G=\sqrt{4\pi}E_{\rm HL}\)。</p>
+</div>
+
+<p class="lede">先从最简单的场面开始：空间里只有一个点电荷，没有别的干扰。这时“场”就是一张完整的图，每一处都有箭头。箭头从正电荷射出、向负电荷汇入，长度按距离的平方掉。把这张图写成一个公式，只需要三样东西：源的位置、场点的位置、两者之差。</p>
+
+<h2 id="s-L5-03-01">把力改写成场</h2>
+
+<p>两个点电荷 \(q_1,q_2\) 相距 \(r\)，库仑力大小 \(F=q_1q_2/r^2\)，方向沿连线。把 \(q_2\) 换成检验电荷 \(q_0\)，力除以 \(q_0\)，得到 \(q_1\) 在 \(q_0\) 处造的场：</p>
+
+<div class="eq" id="eq-6-1-3-01">
+  \[ \mathbf E(\mathbf r)=\frac{q}{r^2}\,\hat{\mathbf r},\qquad \hat{\mathbf r}=\frac{\mathbf r-\mathbf r_q}{|\mathbf r-\mathbf r_q|}. \]
+</div>
+
+<p>方向：\(q\gt 0\) 时场沿 \(\hat{\mathbf r}\) 向外，\(q\lt0\) 时向内。大小只依赖 \(r\)，与方向无关——这是球对称。单位：esu 除以 \(\mathrm{cm^2}\)，即 statV/cm。</p>
+
+<p>为什么能写成场：库仑力正比于 \(q_0\)，除以 \(q_0\) 之后与 \(q_0\) 无关，剩下的只是空间点的属性。这是 L5-01 场定义的直接后果，不是新加的公设。</p>
+
+<p>公式里 \(\hat{\mathbf r}\) 的定义值得盯两秒。它由“场点减源点”给出，指向从源到场点。只要源挪了位置，\(\hat{\mathbf r}\) 跟着变，场的方向也变。点电荷模型本身有边界：观察点落到电荷所在处时 \(E\to\infty\)，经典公式失效；真实电荷总有尺度，本节只在 \(r\) 远大于电荷尺度时使用。</p>
+
+<figure class="lab" id="fig-point">
+  <div class="lab-head"><span class="fig-no">图 1-08</span><h3>一个点电荷的场：箭头按 1/r² 缩，曲线也按 1/r² 落</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="点电荷周围径向场的箭头长度与右侧的 E 随 r 曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-qq">电量 q <output id="o-qq">4.0</output> esu</label><input id="s-qq" type="range" min="1" max="10" step="0.5" value="4" data-dp="1"></div>
+    <div class="ctrl"><label for="s-rp">观察距离 r <output id="o-rp">2.0</output> cm</label><input id="s-rp" type="range" min="1" max="10" step="0.5" value="2" data-dp="1"></div>
+    <div class="readout" id="point-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左边十二根青色箭头从电荷射出，长度按 \(1/r^2\) 缩；右边是同一条 \(E(r)=q/r^2\) 的曲线，圆点标出当前 \(r\)。拖 \(q\)：箭头整体变长、曲线整体抬高。拖 \(r\)：箭头一起缩短，圆点沿曲线右移，读数里的 \(E\) 按平方掉。把 \(r\) 从 1 拖到 2，\(E\) 正好变四分之一——这是指数 2 的直接后果，也是下一节高斯定律的全部资本。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-03-02">多电荷：先算有向距离</h2>
+
+<p>有 \(N\) 个点电荷 \(q_i\) 位于 \(\mathbf r_i\)，在场点 \(\mathbf r\) 的总场是</p>
+
+<div class="eq" id="eq-6-1-3-02">
+  \[ \mathbf E(\mathbf r)=\sum_{i=1}^{N}\frac{q_i}{|\mathbf r-\mathbf r_i|^2}\,\frac{\mathbf r-\mathbf r_i}{|\mathbf r-\mathbf r_i|}. \]
+</div>
+
+<p>这不是新假设，是力的叠加加场定义：每个 \(q_i\) 对检验电荷的力独立相加，除以 \(q_0\) 后仍是矢量和。</p>
+
+<p>算法固定成三步：先算有向距离 \(\mathbf R_i=\mathbf r-\mathbf r_i\)，再算 \(\mathbf E_i=q_i\mathbf R_i/R_i^3\)，最后按分量相加。分母写成三次方时，分子 \(\mathbf R_i\) 自带一个长度，约掉之后才是 \(1/R_i^2\)。两种写法都行，混着写最危险。</p>
+
+<p>不要先算大小再随便“加”。两个垂直的场，大小是 \(0.2\) 与 \(0.2\)，合场是 \(0.283\)，不是 \(0.4\)。只有各场同向时，大小才能直接相加。</p>
+
+<p>对称性能省一半工作量。若各源关于某平面对称、电荷符号也对称，总场必在该平面内；若位置对称而符号相反，总场垂直该平面。先看对称性再动笔，常常能直接看出某个分量为零。</p>
+
+<figure class="lab" id="fig-sum">
+  <div class="lab-head"><span class="fig-no">图 1-09</span><h3>两个电荷的场在中垂线上怎么相加</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="两个电荷在场点产生的两个场矢量及其合矢量"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-a">半间距 a <output id="o-a">3.0</output> cm</label><input id="s-a" type="range" min="1" max="6" step="0.5" value="3" data-dp="1"></div>
+    <div class="ctrl"><label for="s-h">场点高度 h <output id="o-h">4.0</output> cm</label><input id="s-h" type="range" min="0" max="8" step="0.5" value="4" data-dp="1"></div>
+    <div class="ctrl"><label for="s-qs">电量 q <output id="o-qs">5.0</output> esu</label><input id="s-qs" type="range" min="1" max="8" step="0.5" value="5" data-dp="1"></div>
+    <div class="seg" role="group" aria-label="右侧电荷符号">
+      <button id="b-plus" type="button" aria-pressed="true">右侧 +q</button>
+      <button id="b-minus" type="button" aria-pressed="false">右侧 −q</button>
+    </div>
+    <div class="readout" id="sum-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>两个电荷位于 \(\pm a\)，场点在中垂线上高 \(h\) 处。青色与朱红是从场点画出的两个分场，赭金是合场。拖 \(h\)：同号时两个竖直分量同向相加，\(h=0\) 处完全抵消；把右侧电荷切成负号，竖直分量反而相消、水平分量留下来，合场横指——偶极场的雏形。读数给出 \(E_x\)、\(E_y\) 与合场大小。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-03-03">连续分布：求和变积分</h2>
+
+<p>电荷多到数不清，就把 \(q_i\) 换成 \(\mathrm dq'\)，求和变积分：</p>
+
+<div class="eq" id="eq-6-1-3-03">
+  \[ \mathbf E(\mathbf r)=\int \frac{\mathrm dq'}{|\mathbf r-\mathbf r'|^2}\,\frac{\mathbf r-\mathbf r'}{|\mathbf r-\mathbf r'|}=\int \mathrm dq'\,\frac{\mathbf r-\mathbf r'}{|\mathbf r-\mathbf r'|^3}. \]
+</div>
+
+<p>三种密度对应三种电荷元：\(\mathrm dq'=\rho(\mathbf r')\mathrm dV'\)、\(\sigma(\mathbf r')\mathrm dA'\)、\(\lambda(\mathbf r')\mathrm dl'\)。积分变量是源点 \(\mathbf r'\)，场点 \(\mathbf r\) 在积分时是常数。</p>
+
+<p>方向最容易错：分子必须是“场点减源点”\(\mathbf r-\mathbf r'\)。写成 \(\mathbf r'-\mathbf r\)，整个场反号。分母是距离的三次方，不是二次方——分子 \(\mathbf r-\mathbf r'\) 本身带一个长度，约掉后才是 \(1/r^2\)。</p>
+
+<p>量纲检查：\(\mathrm dq'/|\mathbf r-\mathbf r'|^2\) 是 \(\mathrm{esu/cm^2}\)，与 \(E\) 同。积分完若量纲不是 statV/cm，一定是漏了密度或长度因子。</p>
+
+<p>两种典型分布能积出闭式，图里对比的就是它们。均匀带电细杆，线密度 \(\lambda\)，长 \(L\)，在中垂线上距杆心 \(d\) 处：</p>
+
+<div class="eq" id="eq-6-1-3-04">
+  \[ E_\perp=\frac{\lambda L}{d\sqrt{d^2+L^2/4}}, \]
+</div>
+
+<p>沿杆方向的分量为零，上下两半对称抵消。\(L\gg d\) 时 \(E_\perp\to2\lambda/d\)，正是无限长线的场；\(L\ll d\) 时 \(E_\perp\to\lambda L/d^2=Q/d^2\)，退回点电荷。</p>
+
+<p>均匀带电圆环，总电荷 \(Q\)，半径 \(R\)，轴线上距环心 \(h\) 处：</p>
+
+<div class="eq" id="eq-6-1-3-05">
+  \[ E=\frac{Qh}{(h^2+R^2)^{3/2}}, \]
+</div>
+
+<p>方向沿轴。\(h=0\) 时 \(E=0\)，环上各电荷元成对抵消；\(h\gg R\) 时 \(E\to Q/h^2\)，也退回点电荷。两个极限都合理，说明公式没写错。</p>
+
+<figure class="lab" id="fig-cont">
+  <div class="lab-head"><span class="fig-no">图 1-10</span><h3>杆的侧面与环的轴上：两种连续分布</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="均匀带电细杆中垂线上的场与均匀带电圆环轴线上的场"></svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="电荷分布">
+      <button id="b-rod" type="button" aria-pressed="true">直杆</button>
+      <button id="b-ring" type="button" aria-pressed="false">圆环</button>
+    </div>
+    <div class="ctrl"><label for="s-size"><span id="lb-size">杆长 L</span> <output id="o-size">6.0</output> cm</label><input id="s-size" type="range" min="2" max="10" step="0.5" value="6" data-dp="1"></div>
+    <div class="ctrl"><label for="s-dist"><span id="lb-dist">距离 d</span> <output id="o-dist">3.0</output> cm</label><input id="s-dist" type="range" min="1" max="10" step="0.5" value="3" data-dp="1"></div>
+    <div class="readout" id="cont-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>按“直杆”或“圆环”换分布，滑块的含义跟着变（杆长与被测距离、环半径与轴高）。赭金圆点是场点，青色箭头是那里的场。直杆取线密度 \(\lambda=1\ \mathrm{esu/cm}\)，圆环取总电荷 \(Q=5\ \mathrm{esu}\)。拖尺寸：杆越长越接近 \(2\lambda/d\)，环半径越大轴上的场越小；拖距离：两种场都往 \(Q/d^2\) 退。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-03-04">场叠加，能量不叠加</h2>
+
+<p>叠加原理对场成立，对能量不成立。两个场各自为 \(\mathbf E_1,\mathbf E_2\)，合场的能量密度是</p>
+
+<div class="eq" id="eq-6-1-3-06">
+  \[ \frac{(\mathbf E_1+\mathbf E_2)^2}{8\pi}=\frac{E_1^2}{8\pi}+\frac{E_2^2}{8\pi}+\frac{\mathbf E_1\cdot\mathbf E_2}{4\pi}. \]
+</div>
+
+<p>多出来的交叉项是相互作用能，可正可负：同向叠加时能量变大，反向相消时能量变小。算能量必须用总场，不能先算各人的能量再相加。</p>
+
+<p>具体到两个等量同号电荷 \(q\) 相距 \(2a\)，把第二个电荷从无穷远搬到距离 \(2a\) 处，外力做功 \(q^2/(2a)\)，这就是交叉项对全空间的积分 \(\int(\mathbf E_1\cdot\mathbf E_2)/(4\pi)\,\mathrm dV\)。点电荷的自能是发散的，单独算没有意义，能测的只有这份相互作用能。</p>
+
+<p>叠加为什么成立：真空中的麦克斯韦方程对 \(\rho\) 是线性的，方程里没有 \(\rho^2\) 或 \(E^2\) 这样的源项。介质中若 \(\varepsilon\) 随 \(E\) 变，非线性使叠加失效；量子电动力学里光子–光子散射也会破坏场的线性相加。本卷默认真空线性。</p>
+
+<h2 id="s-L5-03-05">导体把场图改掉，但不破坏叠加</h2>
+
+<p>把导体放进外场，自由电荷重排，产生附加场。总场仍是“外场 + 所有电荷的场”的叠加，但“所有电荷”必须包括感应电荷。实际计算时通常不解这个积分，而用边值问题：给出导体表面的边界条件，解拉普拉斯方程。</p>
+
+<p>静电平衡的判据：导体内部 \(\mathbf E=0\)，表面场垂直表面。这不是叠加原理失效，而是感应电荷的场恰好把外场抵消干净。理解这一点，后面算电容、算屏蔽就不会把“感应”漏掉。</p>
+
+<h2 id="s-L5-03-06">数值算例</h2>
+
+<p><b>算例 3.1 · 氢原子基态半径处的质子场。</b>把质子当点电荷 \(e=4.803\times10^{-10}\ \mathrm{esu}\)，玻尔半径 \(a_0=0.529\times10^{-8}\ \mathrm{cm}\)。求电子所在处的电场强度，并换 SI 复算。</p>
+
+<p>高斯制：</p>
+
+<div class="eq" id="eq-6-1-3-07">
+  \[ E=\frac{e}{a_0^2}=\frac{4.803\times10^{-10}}{(0.529\times10^{-8})^2}\ \mathrm{statV/cm}, \]
+  \[ E=\frac{4.803\times10^{-10}}{2.798\times10^{-17}}=1.716\times10^{7}\ \mathrm{statV/cm}. \]
+</div>
+
+<p>SI 复算：\(E=\frac{1}{4\pi\varepsilon_0}\frac{e}{a_0^2}=8.99\times10^{9}\times\frac{1.602\times10^{-19}}{(5.29\times10^{-11})^2}\ \mathrm{V/m}=5.14\times10^{11}\ \mathrm{V/m}\)。</p>
+
+<p>换算核对：\(1.716\times10^{7}\times2.998\times10^{4}\ \mathrm{V/m}=5.14\times10^{11}\ \mathrm{V/m}\)，一致。量纲：\(\mathrm{esu/cm^2}=\mathrm{statV/cm}\)。特例检查：距离加倍，场变四分之一（\(4.29\times10^{6}\)）；电荷加倍，场加倍。适用条件：把质子当点电荷；在 \(a_0\) 处质子的有限尺度（约 \(10^{-13}\ \mathrm{cm}\)）带来的修正约 \((10^{-13}/10^{-8})^2=10^{-10}\)，可忽略。</p>
+
+<p><b>算例 3.2 · 两个等量同号电荷在中垂线上的场。</b>两个电荷 \(q_1=q_2=5\ \mathrm{esu}\)，分别位于 \(x=-3\ \mathrm{cm}\) 与 \(x=+3\ \mathrm{cm}\)，\(y=0\)。求 \((0,4\ \mathrm{cm})\) 处的总场。</p>
+
+<p>几何：场点到每个电荷的距离 \(r=\sqrt{3^2+4^2}=5\ \mathrm{cm}\)。每个电荷的场大小 \(E_1=E_2=5/5^2=0.2\ \mathrm{statV/cm}\)。</p>
+
+<p>分量：\(x\) 分量等大反向，抵消；\(y\) 分量各为 \(0.2\times(4/5)=0.16\)，同向相加：</p>
+
+<div class="eq" id="eq-6-1-3-08">
+  \[ E_y=2\times0.16=0.32\ \mathrm{statV/cm},\qquad E_x=0. \]
+</div>
+
+<p>闭式核对：\(E=\frac{2qh}{(a^2+h^2)^{3/2}}=\frac{2\times5\times4}{(3^2+4^2)^{3/2}}=\frac{40}{125}=0.32\)。量纲：\(\mathrm{esu\cdot cm/cm^3}=\mathrm{esu/cm^2}=\mathrm{statV/cm}\)。特例检查：中点 \(h=0\) 处 \(E=0\)，对称抵消；\(h\gg a\) 时 \(E\approx2q/h^2\)，像把两个电荷并成一个 \(2q\)。适用条件：真空、两电荷固定。把 \(q_2\) 改成 \(-5\ \mathrm{esu}\)，\(y\) 分量抵消、\(x\) 分量相加，得 \(E_x=2\times0.2\times(3/5)=0.24\ \mathrm{statV/cm}\)，方向沿 \(x\)——偶极场的雏形。</p>
+
+<h2 id="s-L5-03-07">三个容易踩的坑</h2>
+
+<div class="wrong">
+  <span class="tag">方向写成源点减场点</span>
+  <p>写 \(\mathbf E=q(\mathbf r'-\mathbf r)/|\mathbf r'-\mathbf r|^3\)。正电荷的场必须从源指向外，只有 \(\mathbf R=\mathbf r-\mathbf r'\) 才向外。符号反了，整幅场图转 \(180^\circ\)，叠加结果也跟着错。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把场强大小直接相加</span>
+  <p>两个互相垂直、大小各为 \(0.2\ \mathrm{statV/cm}\) 的场，写成 \(0.4\)。正确做法是先分解再按分量相加，合场是 \(\sqrt{0.2^2+0.2^2}=0.283\ \mathrm{statV/cm}\)。只有同向时，大小才能直接加。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">在高斯制里多写 4πε₀</span>
+  <p>写 \(E=q/(4\pi\varepsilon_0r^2)\)，或者连续分布积分里塞进 \(1/(4\pi\varepsilon_0)\)。高斯制的点电荷场就是 \(q/r^2\)，\(4\pi\) 只在高斯定律 \(\nabla\cdot\mathbf E=4\pi\rho\) 里出现。多写一次，场小 \(4\pi\) 倍。</p>
+</div>
+
+<h2 id="s-L5-03-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>写出位于 \(\mathbf r_0\) 的点电荷 \(q\) 在 \(\mathbf r\) 处的场，并说明 \(q\lt0\) 时方向如何。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\mathbf E(\mathbf r)=\dfrac{q}{|\mathbf r-\mathbf r_0|^2}\dfrac{\mathbf r-\mathbf r_0}{|\mathbf r-\mathbf r_0|}\)。</p>
+    <p>\(q\lt0\) 时负号让场指向源，即沿 \(-(\mathbf r-\mathbf r_0)\)；大小仍为 \(|q|/|\mathbf r-\mathbf r_0|^2\)。</p>
+    <p><b>要点：</b>公式只写一次，符号交给 \(q\) 的代数符号，不要另外改方向。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>三个电荷 \(+q\) 位于等边三角形三个顶点，边长为 \(a\)。求中心处的总场，并解释结果。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>中心到每个顶点的距离 \(r=a/\sqrt3\)，三个场大小都是 \(q/r^2=3q/a^2\)，方向沿三条半径向外，两两夹角 \(120^\circ\)。</p>
+    <p>三个等大、互成 \(120^\circ\) 的矢量之和为零：把三个矢量投影到任意一条轴上，余弦之和为零，正弦之和也为零。故 \(\mathbf E_{\text{中心}}=0\)。</p>
+    <p><b>要点：</b>对称性比硬算快；但“中心为零”不表示附近都为零，稍一偏离就有场。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>有人说“既然场叠加，能量也该叠加，两个电荷的能量就是各自能量之和”。举一个具体配置说明这句话错在哪里，并算出交叉项。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取两个等量同号电荷 \(q\) 相距 \(2a\)。各自场能是发散的（点电荷自能），不能直接相加；能测的是<b>相互作用能</b>：把第二个电荷从无穷远移到距离 \(2a\) 处，外力做功 \(q^2/(2a)\)（高斯制），这就是交叉项对全空间的积分 \(\int(\mathbf E_1\cdot\mathbf E_2)/(4\pi)\,\mathrm dV\)。</p>
+    <p><b>结论：</b>总能量 = 自能（发散，需重正化）+ 相互作用能 \(q^2/(2a)\)。若错误地“能量相加”，会漏掉 \(q^2/(2a)\)，还把发散的自能重复算两次。</p>
+    <p><b>要点：</b>场线性、能量二次；这是整个电动力学里最容易混的一对概念。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-02.html"><span class="dir">上一课 · L5-02</span><span class="to">← 高斯单位制：先定记账方式</span></a><a class="next" href="L5-04.html"><span class="dir">下一课 · L5-04</span><span class="to">高斯定律：从通量到散度 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 1-08 点电荷场 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-point svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CX = 210, CY = 185;
+
+    /* 右侧曲线坐标系 */
+    el('line', {x1:420, y1:290, x2:680, y2:290, class:'axis'}, gBase);
+    el('line', {x1:420, y1:290, x2:420, y2:60, class:'axis'}, gBase);
+    el('text', {x:690, y:294, 'font-size':'10.5', fill:'#7c7566', text:'r'}, gBase);
+    el('text', {x:404, y:54, 'font-size':'10.5', fill:'#7c7566', text:'E'}, gBase);
+    el('text', {x:428, y:308, 'font-size':'10', fill:'#7c7566', text:'1'}, gBase);
+    el('text', {x:545, y:308, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:'5'}, gBase);
+    el('text', {x:668, y:308, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:'10'}, gBase);
+    el('text', {x:550, y:330, 'text-anchor':'middle', 'font-size':'10.5', fill:'#7c7566', text:'r / cm'}, gBase);
+
+    function draw(){
+      var q = parseFloat(document.getElementById('s-qq').value);
+      var r = parseFloat(document.getElementById('s-rp').value);
+      var E = q / (r * r);
+      var Emax = q;
+      L.clear(gDyn);
+      var i, a, len;
+      for (i = 0; i < 12; i++) {
+        a = 2 * Math.PI * i / 12;
+        len = 10 + 80 * (E / Emax);
+        var x1 = CX + 13 * Math.cos(a), y1 = CY - 13 * Math.sin(a);
+        var x2 = CX + (13 + len) * Math.cos(a), y2 = CY - (13 + len) * Math.sin(a);
+        el('line', {x1:x1, y1:y1, x2:x2, y2:y2, stroke:'#1f5c5f', 'stroke-width':'1.5'}, gDyn);
+        el('circle', {cx:x2, cy:y2, r:1.8, fill:'#1f5c5f'}, gDyn);
+      }
+      el('circle', {cx:CX, cy:CY, r:9, fill:'#a8442c'}, gDyn);
+      el('text', {x:CX, y:CY + 4, 'text-anchor':'middle', 'font-size':'11', fill:'#fffdf6', text:'q'}, gDyn);
+      el('text', {x:CX, y:320, 'text-anchor':'middle', 'font-size':'10.5', fill:'#7c7566', text:'箭头长度 ∝ E'}, gDyn);
+
+      var d = L.plot(function(px){
+        var rr = (px - 420) / 26;
+        if (rr < 1) rr = 1;
+        return 290 - 200 * (q / (rr * rr)) / Emax;
+      }, 426, 680, 60, 290, 300);
+      el('path', {d:d, class:'curve'}, gDyn);
+      var px = 420 + 26 * r;
+      var py = 290 - 200 * (E / Emax);
+      el('line', {x1:px, y1:290, x2:px, y2:py, stroke:'#a9853f', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:4.5, fill:'#a9853f'}, gDyn);
+      el('text', {x:px + 6, y:py - 6, 'font-size':'10', fill:'#a9853f', text:'r=' + num(r, 1)}, gDyn);
+
+      document.getElementById('point-read').innerHTML =
+        'q = ' + num(q, 1) + ' esu　r = ' + num(r, 1) + ' cm　E = q/r² = ' + num(E, 4) +
+        ' statV/cm　比 r = 1 cm 处小 ' + num(r * r, 1) + ' 倍';
+    }
+    L.bind('s-qq', draw);
+    L.bind('s-rp', draw);
+  })();
+
+  /* ---------- 图 1-09 两电荷叠加 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-sum svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var OX = 220, OY = 250, SC = 22;
+    var sign = 1;
+
+    el('line', {x1:60, y1:OY, x2:420, y2:OY, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('line', {x1:OX, y1:60, x2:OX, y2:320, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('text', {x:60, y:274, 'font-size':'10', fill:'#7c7566', text:'y'}, gBase);
+    el('text', {x:404, y:OY + 4, 'font-size':'10', fill:'#7c7566', text:'x'}, gBase);
+
+    function vec(x, y, dx, dy, color){
+      var len = Math.sqrt(dx * dx + dy * dy);
+      if (len < 0.5) return;
+      var ux = dx / len, uy = dy / len;
+      el('line', {x1:x, y1:y, x2:x + dx, y2:y + dy, stroke:color, 'stroke-width':'2'}, gDyn);
+      el('line', {x1:x + dx, y1:y + dy, x2:x + dx - 9 * ux + 4 * uy, y2:y + dy - 9 * uy - 4 * ux, stroke:color, 'stroke-width':'2'}, gDyn);
+      el('line', {x1:x + dx, y1:y + dy, x2:x + dx - 9 * ux - 4 * uy, y2:y + dy - 9 * uy + 4 * ux, stroke:color, 'stroke-width':'2'}, gDyn);
+    }
+
+    function draw(){
+      var a = parseFloat(document.getElementById('s-a').value);
+      var h = parseFloat(document.getElementById('s-h').value);
+      var q = parseFloat(document.getElementById('s-qs').value);
+      var r2 = a * a + h * h;
+      var r = Math.sqrt(r2);
+      var E1 = q / r2;
+      var Ex = (q * a) / (r2 * r) * (1 - sign);
+      var Ey = (q * h) / (r2 * r) * (1 + sign);
+      L.clear(gDyn);
+      var xl = OX - a * SC, xr = OX + a * SC;
+      var px = OX, py = OY - h * SC;
+      el('circle', {cx:xl, cy:OY, r:7, fill:'#a8442c'}, gDyn);
+      el('circle', {cx:xr, cy:OY, r:7, fill: sign === 1 ? '#a8442c' : '#1f5c5f'}, gDyn);
+      el('text', {x:xl, y:OY + 22, 'text-anchor':'middle', 'font-size':'10.5', fill:'#7c7566', text:'(−a,0)'}, gDyn);
+      el('text', {x:xr, y:OY + 22, 'text-anchor':'middle', 'font-size':'10.5', fill:'#7c7566', text:'(a,0)'}, gDyn);
+      el('line', {x1:xl, y1:OY, x2:px, y2:py, stroke:'#d5ccb9', 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('line', {x1:xr, y1:OY, x2:px, y2:py, stroke:'#d5ccb9', 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('circle', {cx:px, cy:py, r:5, fill:'#a9853f'}, gDyn);
+      el('text', {x:px - 16, y:py - 10, 'font-size':'10.5', fill:'#a9853f', text:'P'}, gDyn);
+      el('text', {x:OX + 6, y:OY - h * SC / 2, 'font-size':'10', fill:'#7c7566', text:'h=' + num(h, 1)}, gDyn);
+
+      var k = 90 / Math.max(E1, 0.001);
+      var mag = Math.sqrt(Ex * Ex + Ey * Ey);
+      k = 90 / Math.max(E1, mag, 0.001);
+      var ax1 = E1 * k * a / r, ay1 = -E1 * k * h / r;
+      vec(px, py, ax1, ay1, '#1f5c5f');
+      vec(px, py, -ax1 * sign, ay1 * sign, '#a8442c');
+      vec(px, py, Ex * k, -Ey * k, '#a9853f');
+      el('text', {x:px + ax1 / 2 + 5, y:py + ay1 / 2 - 4, 'font-size':'10', fill:'#1f5c5f', text:'E₁'}, gDyn);
+      el('text', {x:px - ax1 * sign / 2 - 18, y:py + ay1 * sign / 2 - 4, 'font-size':'10', fill:'#a8442c', text:'E₂'}, gDyn);
+
+      document.getElementById('sum-read').innerHTML =
+        'r = ' + num(r, 2) + ' cm　E₁ = E₂ = ' + num(E1, 3) + ' statV/cm　Ex = ' + num(Ex, 3) +
+        '　Ey = ' + num(Ey, 3) + '　|E| = ' + num(mag, 3) + ' statV/cm' +
+        (mag < 1e-6 ? '　两场抵消' : '');
+    }
+
+    function setSign(s){
+      sign = s;
+      document.getElementById('b-plus').setAttribute('aria-pressed', s === 1 ? 'true' : 'false');
+      document.getElementById('b-minus').setAttribute('aria-pressed', s === -1 ? 'true' : 'false');
+      draw();
+    }
+    document.getElementById('b-plus').addEventListener('click', function(){ setSign(1); });
+    document.getElementById('b-minus').addEventListener('click', function(){ setSign(-1); });
+    L.bind('s-a', draw);
+    L.bind('s-h', draw);
+    L.bind('s-qs', draw);
+  })();
+
+  /* ---------- 图 1-10 连续分布 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-cont svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CX = 220, CY = 180;
+    var mode = 'rod';
+
+    el('line', {x1:60, y1:CY, x2:560, y2:CY, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('text', {x:60, y:CY - 10, 'font-size':'10', fill:'#7c7566', text:'对称轴'}, gBase);
+
+    function draw(){
+      var size = parseFloat(document.getElementById('s-size').value);
+      var d = parseFloat(document.getElementById('s-dist').value);
+      var E, label;
+      if (mode === 'rod') {
+        E = size / (d * Math.sqrt(d * d + size * size / 4));
+        label = 'λ = 1 esu/cm';
+      } else {
+        E = 5 * d / Math.pow(d * d + size * size, 1.5);
+        label = 'Q = 5 esu';
+      }
+      L.clear(gDyn);
+      var px = CX + d * 14;
+      if (mode === 'rod') {
+        el('line', {x1:CX, y1:CY - size * 9, x2:CX, y2:CY + size * 9, stroke:'#a8442c', 'stroke-width':'5'}, gDyn);
+        el('text', {x:CX, y:CY - size * 9 - 10, 'text-anchor':'middle', 'font-size':'10.5', fill:'#a8442c', text:'L = ' + num(size, 1) + ' cm'}, gDyn);
+        el('text', {x:CX - 16, y:CY + size * 9 + 34, 'font-size':'10', fill:'#a8442c', text:'均匀带电细杆'}, gDyn);
+      } else {
+        el('ellipse', {cx:CX, cy:CY, rx:9, ry:size * 9, fill:'none', stroke:'#a8442c', 'stroke-width':'3'}, gDyn);
+        el('text', {x:CX, y:CY - size * 9 - 10, 'text-anchor':'middle', 'font-size':'10.5', fill:'#a8442c', text:'R = ' + num(size, 1) + ' cm'}, gDyn);
+        el('text', {x:CX - 24, y:CY + size * 9 + 34, 'font-size':'10', fill:'#a8442c', text:'均匀带电圆环（侧视）'}, gDyn);
+      }
+      el('line', {x1:CX, y1:CY, x2:px, y2:CY, stroke:'#7c7566', 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      var len = Math.min(150, 12 + 90 * E);
+      el('line', {x1:px, y1:CY, x2:px + len, y2:CY, stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('line', {x1:px + len, y1:CY, x2:px + len - 9, y2:CY - 4, stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('line', {x1:px + len, y1:CY, x2:px + len - 9, y2:CY + 4, stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('circle', {cx:px, cy:CY, r:5, fill:'#a9853f'}, gDyn);
+      el('text', {x:px, y:CY + 44, 'text-anchor':'middle', 'font-size':'10.5', fill:'#7c7566', text:(mode === 'rod' ? 'd = ' : 'h = ') + num(d, 1) + ' cm'}, gDyn);
+      el('text', {x:CX + 18, y:CY + size * 9 + 14, 'font-size':'10', fill:'#7c7566', text:label}, gDyn);
+
+      document.getElementById('cont-read').innerHTML = mode === 'rod'
+        ? '直杆：L = ' + num(size, 1) + ' cm，d = ' + num(d, 1) + ' cm　E⊥ = λL/(d√(d²+L²/4)) = ' + num(E, 4) + ' statV/cm　无限长极限 2λ/d = ' + num(2 / d, 3)
+        : '圆环：R = ' + num(size, 1) + ' cm，h = ' + num(d, 1) + ' cm　E = Qh/(h²+R²)^1.5 = ' + num(E, 4) + ' statV/cm　远场 Q/h² = ' + num(5 / (d * d), 3);
+    }
+
+    function setMode(m){
+      mode = m;
+      document.getElementById('b-rod').setAttribute('aria-pressed', m === 'rod' ? 'true' : 'false');
+      document.getElementById('b-ring').setAttribute('aria-pressed', m === 'ring' ? 'true' : 'false');
+      document.getElementById('lb-size').textContent = m === 'rod' ? '杆长 L' : '环半径 R';
+      document.getElementById('lb-dist').textContent = m === 'rod' ? '距离 d' : '轴高 h';
+      draw();
+    }
+    document.getElementById('b-rod').addEventListener('click', function(){ setMode('rod'); });
+    document.getElementById('b-ring').addEventListener('click', function(){ setMode('ring'); });
+    L.bind('s-size', draw);
+    L.bind('s-dist', draw);
+  })();
+})();
+</script>
+</body>
+</html>

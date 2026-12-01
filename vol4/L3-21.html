@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-21 渐近积分：大参数下只留峰与驻点 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-19.html">19</a><a href="L3-20.html">20</a><a href="L3-21.html">21</a>
+    <a href="L3-22.html">22</a><a href="L3-23.html">23</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 4 章 · L3-21</span></div>
+  <h1>渐近积分：大参数下只留峰与驻点</h1>
+  <p class="standfirst">\(J_0(1000)\) 的积分表示里，相位从 \(1000\) 转到 \(-1000\)，在积分区间上绕了几百圈。用梯形公式硬算，步长必须小于千分之一，否则每一圈都采不到；可答案的振幅、周期、相移，几乎只由两处相位停住的地方决定。问题不是“要不要近似”，而是“凭什么只留两个点，误差还说得清”。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-06 复变、L3-19 Bessel、L3-20 特殊函数</span>
+    <span>这一节解决：渐近级数 · Laplace 法 · 驻相 · 最速下降</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
+  <p>一、高斯积分 \(\int_{-\infty}^{\infty}\mathrm e^{-xt^2}\,\mathrm d t\) 等于多少？二、把积分路径在复平面上挪动而值不变，依据是哪条定理？三、\(J_0(x)=\frac1\pi\int_0^\pi\mathrm e^{\mathrm ix\cos\theta}\,\mathrm d\theta\) 的相位在哪些角度停住？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、\(\sqrt{\pi/x}\)（\(x\gt0\)）。这个结果在 L3-08 讲高斯傅里叶变换时用过，也是 Laplace 法最后一步的来源。</p>
+    <p>二、Cauchy 定理：端点不动、路径变形不跨过奇点，积分值不变。见 <a href="../vol4/L3-03.html">L3-03</a>。</p>
+    <p>三、\(f=\cos\theta\)，\(f'=-\sin\theta\)，驻点是 \(\theta=0\) 与 \(\theta=\pi\)。见 <a href="../vol4/L3-19.html">L3-19</a> 的 Bessel 积分表示。</p>
+  </div></details>
+</div>
+
+<p class="lede">先把“渐近”与“收敛”分开。收敛级数问的是 \(N\to\infty\) 时余项是否趋于零；渐近级数问的是固定 \(N\)、让参数变大时，余项是否比保留的最后一项更小。两个量词的顺序不同，结论就完全不同：渐近级数可以整体发散，却在最优截断处给出极高精度。下面先把这个“越算越差”的机制拆开。</p>
+
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="asymp" data-vol="4">∼</button> 渐近等于、<button type="button" class="sym-hit" data-sym="Gamma" data-vol="4">Γ</button> 围道、<button type="button" class="sym-hit" data-sym="kvec" data-vol="4">k</button> 波数、<button type="button" class="sym-hit" data-sym="omega4" data-vol="4">ω</button> 角频率。点一下看卡片。</p>
+
+<h2 id="s-L3-21-01">一个处处发散的级数，怎样给出准确答案</h2>
+
+<p>写 \(f(x)\sim\sum_{n\ge0}a_nx^{-n}\)，意思是：对每一个固定的 \(N\)，</p>
+
+<div class="eq" id="eq-4-4-21-01">
+  \[ f(x)-\sum_{n=0}^{N}a_nx^{-n}=O\bigl(x^{-(N+1)}\bigr),\qquad x\to+\infty. \]
+</div>
+
+<p>量词的顺序是关键。先固定截断项数 \(N\)，再让 \(x\) 变大；级数本身完全不必收敛。它要求的是“每一项都比下一项大得多”，于是把尾巴一刀切掉之后，剩下的误差由第一个被丢掉的项控制。收敛级数要求 \(N\to\infty\) 时余项趋于零，渐近级数只要求固定 \(N\) 时余项按幂次缩小。两个条件互不包含。</p>
+
+<p>标准例子是 \(I(x)=\int_x^\infty \mathrm e^{-t}t^{-1}\,\mathrm d t\)。分部积分一次，</p>
+
+<div class="eq" id="eq-4-4-21-02">
+  \[ I(x)=\frac{\mathrm e^{-x}}{x}-\int_x^\infty \mathrm e^{-t}t^{-2}\,\mathrm d t, \]
+</div>
+
+<p>再来一次，得到 \(+\frac{1!}{x^{3}}\mathrm e^{-x}\) 减去一个更小的积分。做 \(n\) 次之后，</p>
+
+<div class="eq" id="eq-4-4-21-03">
+  \[ I(x)=\mathrm e^{-x}\Bigl[\frac1x-\frac{1}{x^2}+\frac{2!}{x^3}-\cdots+\frac{(-1)^n n!}{x^{n+1}}\Bigr]+(-1)^{n+1}(n+1)!\int_x^\infty\frac{\mathrm e^{-t}}{t^{n+2}}\,\mathrm d t. \]
+</div>
+
+<p>余项的量级是 \(n!/x^{n+1}\)。注意它随 \(n\) 的变化：分母的幂次让前几项迅速变小，可分子的阶乘最终会赢。两项之比约为 \(n/x\)，所以 \(n\lt x\) 时越算越准，\(n\approx x\) 附近达到最好，再往后误差反弹，级数整体发散。最优截断在 \(n\approx x\)，最小误差约为 \(\mathrm e^{-x}\)。这就是“多算几项更准，再多算反而更差”的全部来历——它不是数值巧合，是阶乘与幂函数赛跑的结果。</p>
+
+<div class="note">
+  <p><b>什么时候停手。</b>把相邻两项的绝对值比一比：当 \(|a_{n+1}x^{-(n+1)}|/|a_nx^{-n}|\) 第一次超过 \(1\)，下一项就不再提供新信息，应停在前一项。对上面的 \(I(x)\)，这个位置正是 \(n\approx x\)。把“最小项”当成截断点，比背“渐近级数不收敛”这句话管用得多。</p>
+</div>
+
+<h2 id="s-L3-21-02">Laplace：只算峰尖附近的高斯</h2>
+
+<p>换一类积分：\(\int g(t)\mathrm e^{xf(t)}\,\mathrm d t\)，\(x\) 很大，\(f\) 是实函数。若 \(f\) 在区间内部某点 \(t_0\) 取唯一极大，且 \(f''(t_0)<0\)、\(g(t_0)\ne0\)，那么被积函数的模在 \(t_0\) 处最高，向两侧按指数掉下去。把 \(f\) 在 \(t_0\) 展开到二阶，\(g\) 只取零阶：</p>
+
+<div class="eq" id="eq-4-4-21-04">
+  \[ f(t)=f(t_0)+\tfrac12 f''(t_0)(t-t_0)^2+\cdots,\qquad g(t)\approx g(t_0). \]
+</div>
+
+<p>指数因子拆成 \(\mathrm e^{xf(t_0)}\) 乘 \(\exp\bigl[\tfrac x2 f''(t_0)(t-t_0)^2\bigr]\)。第二个因子在 \(|t-t_0|\gtrsim 1/\sqrt{x|f''(t_0)|}\) 之外已经小到可以忽略，所以积分限可以推到 \(\pm\infty\)，多出来的部分指数小。剩下的高斯积分给出</p>
+
+<div class="eq" id="eq-4-4-21-05">
+  \[ \int g(t)\mathrm e^{xf(t)}\,\mathrm d t\sim g(t_0)\sqrt{\frac{2\pi}{x|f''(t_0)|}}\;\mathrm e^{xf(t_0)}. \]
+</div>
+
+<p>指数 \(x^{-1/2}\) 从哪来：令 \(u=\sqrt{x|f''(t_0)|}\,(t-t_0)\)，积分变成 \(1/\sqrt{x|f''(t_0)|}\) 乘一个与 \(x\) 无关的常数。峰宽按 \(x^{-1/2}\) 缩，峰高不变，面积自然按 \(x^{-1/2}\) 缩。峰越尖（\(|f''|\) 越大），或者 \(x\) 越大，宽度越窄；宽度与高度一起决定了积分值。</p>
+
+<p>极大点不在内部时，结论换一副样子。设 \(f\) 在 \([0,\infty)\) 上单调下降，最大值在端点 \(t=0\)。把 \(f\) 展开成 \(f(0)+f'(0)t\)，积分近似为 \(g(0)\int_0^\infty \mathrm e^{xf'(0)t}\,\mathrm d t=g(0)/(x|f'(0)|)\)。幂次从 \(x^{-1/2}\) 变成 \(1/x\)，弱了一档。原因很直观：内点峰两侧都能展开，宽度贡献一个平方根；端点只有一侧，被“切掉一半”之后剩下的是一维的指数衰减。判断峰在内点还是端点，是每次动手前的第一件事。</p>
+
+<p>换一种做法会错在哪：见到 \(\int g\mathrm e^{xf}\) 就套 \(\sqrt{2\pi/(x|f''|)}\)，不先找极大点。若极大在端点，正确的幂次是 \(1/x\)；套内点公式会得出一个不存在的 \(x^{-1/2}\) 主导，数值上还会因为 \(f''\) 在端点没有定义而算出 NaN 或乱数。练习 1 的 \(f=t+t^2\) 就是这种陷阱：驻点在 \(t=-1/2\)，落在区间外，只剩端点贡献。</p>
+
+<figure class="lab" id="fig-laplace">
+  <div class="lab-head"><span class="fig-no">图 4-05</span><h3>峰越尖，积分越只认峰顶</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="大参数下指数积分的尖峰，以及高斯宽度随参数的变化">
+      <title>Laplace 法的峰与宽度</title>
+      <desc>左图是 x 等于 20 时的被积函数，峰在 t 等于 0，朱红竖线标出高斯宽度 0.224，横线是 e 的负二分之一次方的高度。右图是根号二派除以 x 随 x 下降的曲线，青点标出 x 等于 20 的位置。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左图是归一化的被积函数 \(\mathrm e^{x f(t)}\)，取 \(x=20\)、\(f(t)=-\tfrac12t^2+0.06t^3\)，峰在 \(t=0\)。朱红两条竖线标出高斯宽度 \(1/\sqrt{x}=0.224\)，横线是 \(\mathrm e^{-1/2}\) 的高度。右图是 \(\sqrt{2\pi/x}\) 随 \(x\) 的下降，青点固定在 \(x=20\)。此点 Laplace 首项 \(0.5605\)，直接数值积分 \(0.5613\)，差 \(0.14\%\)。峰再窄，曲线下面也只剩峰顶那一小块；宽度按 \(x^{-1/2}\) 缩，这是读图能看出的唯一标度。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-21-03">驻相：让相位停住</h2>
+
+<p>复指数积分 \(\int g(t)\mathrm e^{\mathrm i xf(t)}\,\mathrm d t\) 的模不靠峰。在 \(f'\ne0\) 的地方，被积函数在复平面上转得飞快，相邻小段的矢量方向差很多，积分时互相抵消。只有 \(f'(t_j)=0\) 的驻点附近，相位一阶不动，二阶主导，转得最慢，才留下净贡献。把 \(f\) 在每个驻点展开到二阶，积分化为 Fresnel 型：</p>
+
+<div class="eq" id="eq-4-4-21-06">
+  \[ \int \mathrm e^{\mathrm i\lambda u^2/2}\,\mathrm d u=\sqrt{\frac{2\pi}{|\lambda|}}\;\mathrm e^{\mathrm i\,\mathrm{sgn}(\lambda)\pi/4}. \]
+</div>
+
+<p>于是每个驻点贡献一个“半高斯”：</p>
+
+<div class="eq" id="eq-4-4-21-07">
+  \[ \int g(t)\mathrm e^{\mathrm ixf(t)}\,\mathrm d t\sim\sum_j g(t_j)\sqrt{\frac{2\pi}{x|f''(t_j)|}}\;\mathrm e^{\mathrm ixf(t_j)+\mathrm i\sigma_j\pi/4},\qquad \sigma_j=\mathrm{sgn}\,f''(t_j). \]
+</div>
+
+<p>相位因子 \(\mathrm e^{\mathrm i\sigma_j\pi/4}\) 不是装饰。它记录的是 Fresnel 积分在复平面上的转向：\(f''>0\) 给 \(+\pi/4\)，\(f''<0\) 给 \(-\pi/4\)。两个驻点挨在一起时，这两个相位决定它们的贡献是相加还是相消，也就是干涉条纹的亮暗。</p>
+
+<p>以 \(J_0\) 为例。从积分表示 \(J_0(x)=\frac1\pi\int_0^\pi \mathrm e^{\mathrm i x\cos\theta}\,\mathrm d\theta\) 出发，\(f=\cos\theta\)，\(f'=-\sin\theta\)，驻点在 \(\theta=0\) 与 \(\theta=\pi\)。\(f''=-\cos\theta\)，在两端分别是 \(-1\) 与 \(+1\)。两端各给 \(\sqrt{2\pi/x}\) 的振幅，相位分别是 \(\mathrm e^{\mathrm i x-\mathrm i\pi/4}\) 与 \(\mathrm e^{-\mathrm i x+\mathrm i\pi/4}\)。相加得</p>
+
+<div class="eq" id="eq-4-4-21-08">
+  \[ 2\sqrt{\frac{2\pi}{x}}\cos\Bigl(x-\frac{\pi}{4}\Bigr), \]
+</div>
+
+<p>再除以 \(\pi\)，就是 \(J_0(x)\sim\sqrt{2/(\pi x)}\cos(x-\pi/4)\)。振幅里的 \(\sqrt{2/\pi}\) 来自两个驻点的叠加，单个驻点只能给出 \(\sqrt{2\pi/x}\) 的一半。远场的余弦振荡与四分之一波的相移，全都写在驻点的二阶导数里。</p>
+
+<p>端点没有驻相，但积分只覆盖“半个”振荡区，留下一项量级 \(1/x\) 的贡献，通常比驻点的 \(x^{-1/2}\) 小。若区间里根本没有驻点，端点就是唯一来源，这时不能因为“驻相公式给零”就宣布积分为零。有没有驻点、端点是否同阶，两个问题要一起问。</p>
+
+<div class="wrong">
+  <span class="tag">只写振幅，丢掉 \(\mathrm e^{\mathrm i\sigma\pi/4}\)</span>
+  <p>看到 \(\sqrt{2\pi/(x|f''|)}\) 就收笔，把两个驻点当成两个正的实数相加。\(J_0\) 的余弦正是相位因子造出来的：两端相位差为 \(2x-\pi/2\)，相加才成 \(\cos(x-\pi/4)\)。漏掉 \(\pi/4\)，条纹的峰谷会整体平移八分之一周期；只取振幅，连“两个驻点会相消”都看不出来。</p>
+</div>
+
+<figure class="lab" id="fig-phase">
+  <div class="lab-head"><span class="fig-no">图 4-06</span><h3>振荡越快，净面积越只由驻点决定</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="驻相积分的快速振荡曲线与累积积分收敛到菲涅耳值">
+      <title>驻相积分与累积积分平台</title>
+      <desc>左图是 x 等于 8 时余弦 x t 平方在负 1.6 到 1.6 上的快速振荡，右图是从 0 开始累加的积分，很快贴到水平虚线 0.313 上不再变化。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左图是 \(\cos(xt^2)\) 在 \([-1.6,1.6]\) 上的样子，取 \(x=8\)；右图是从 \(0\) 开始累加的积分 \(\int_0^T\cos(xt^2)\,\mathrm d t\)。振荡加密后，累计曲线很快贴到金色虚线 \((1/2)\sqrt{\pi/x}=0.313\) 上，不再变化：后面几圈的贡献两两抵消。对全区间积分，数值 \(|I|=0.663\)，渐近 \(\sqrt{\pi/8}=0.627\)，相位 \(46.8^\circ\)，都朝 Fresnel 值靠拢。差值主要来自区间只取到 \(\pm1.6\)，不是公式错了。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-21-04">最速下降：把路径搬到复平面</h2>
+
+<p>有些积分沿实轴既没有峰，也谈不上“相位停住”，被积函数一路振荡。办法是把积分路径当作复平面上的曲线，整体挪一个位置。设 \(f(z)\) 解析，\(\mathrm e^{xf(z)}\) 的模是 \(\mathrm e^{x\mathrm{Re}f}\)。沿 \(\mathrm{Re}f\) 下降的方向走，模迅速变小，积分收敛；沿上升方向走，模指数爆炸。鞍点 \(z_0\) 由 \(f'(z_0)=0\) 给出，它是“山口”：有些方向上升，有些方向下降。选一条 \(\mathrm{Im}f=\mathrm{const}\) 的下降线，沿着它 \(\mathrm e^{xf}\) 就退化成实轴上的高斯，Laplace 方法可以原样搬过来：</p>
+
+<div class="eq" id="eq-4-4-21-09">
+  \[ \int_C g(z)\mathrm e^{xf(z)}\,\mathrm d z\sim g(z_0)\sqrt{\frac{2\pi}{x|f''(z_0)|}}\;\mathrm e^{xf(z_0)}. \]
+</div>
+
+<p>路径可以随便挪，前提是积分值不变。Cauchy 定理管的正是这件事：端点不动、路径变形过程中不跨过奇点，积分值就不变。若变形时绕过了极点或割线，必须补上留数或跨割线的跳变。“最速下降”不是换一条好看的路线，而是在保持积分值的前提下，把路线换到最陡的下坡上。</p>
+
+<p>鞍点附近的方向判断可以算得很具体。取 \(f(z)=z^2\)，沿方向 \(z=r(\cos\theta+\mathrm i\sin\theta)\)，有 \(\mathrm{Re}f=r^2\cos2\theta\)，故 \(\partial_r\mathrm{Re}f=2r\cos2\theta\)。\(\theta=\pm90^\circ\) 时导数为 \(-2r\)，沿虚轴下降；\(\theta=0\) 时导数为 \(+2r\)，沿实轴上升；\(\theta=\pm45^\circ\) 时导数为零，是等值线方向，不能当积分路径。原先那张等值线与方向箭头的图，结论就是这三行。</p>
+
+<p>Stirling 公式是这套办法最干净的产物。从 Gamma 积分出发，</p>
+
+<div class="eq" id="eq-4-4-21-10">
+  \[ n!=\int_0^\infty t^n\mathrm e^{-t}\,\mathrm d t=\int_0^\infty \mathrm e^{\,n\ln t-t}\,\mathrm d t=\int_0^\infty \mathrm e^{\,n(\ln t-t/n)}\,\mathrm d t. \]
+</div>
+
+<p>把大参数认成 \(n\)，\(f(t)=\ln t-t/n\)。\(f'=1/t-1/n\)，零点 \(t_0=n\)；\(f''=-1/t^2\)，在 \(t_0\) 处等于 \(-1/n^2\)。代入最速下降公式：</p>
+
+<div class="eq" id="eq-4-4-21-11">
+  \[ n!\sim\sqrt{\frac{2\pi}{n\cdot(1/n^2)}}\;\mathrm e^{\,n\ln n-n}=\sqrt{2\pi n}\Bigl(\frac{n}{\mathrm e}\Bigr)^n. \]
+</div>
+
+<p>三个因子各有来源：\(\sqrt{2\pi n}\) 是宽度 \(\sqrt n\) 与高度 \((n/\mathrm e)^n\) 的乘积，\((n/\mathrm e)^n\) 是峰顶的指数高度，\(\sqrt n\) 是峰的宽度。它们不是背出来的常数，而是鞍点位置、二阶导数、高斯积分三样东西的直接读数。下一项修正 \(1+1/(12n)\) 来自三阶与四阶导数，算例里会看到它把误差从千分之八压到十万分之六。</p>
+
+<h2 id="s-L3-21-05">公式会在哪里失效</h2>
+
+<p>四种情况在实战里最常见，见到就先停下来检查。</p>
+
+<p><b>驻点退化。</b>\(f''=0\) 时标准驻相公式的分母为零，幂次不再是 \(x^{-1/2}\)。例如 \(\int \mathrm e^{\mathrm ixt^3}\,\mathrm d t\)，驻点在 \(t=0\)，\(f''=6t=0\)。令 \(t=x^{-1/3}s\) 可把积分化成 \(x^{-1/3}\int \mathrm e^{\mathrm is^3}\mathrm d s\)，宽度按 \(x^{-1/3}\) 缩，结果与 Airy 函数相连。一般规则是：第一个不为零的导数阶数为 \(k\)，宽度按 \(x^{-1/k}\)。</p>
+
+<p><b>两个驻点靠得太近。</b>间距小到 \(\lesssim x^{-1/2}\) 时，两个高斯重叠，不能各算各的再相加，要用一致渐近展开。Airy 函数正是为“两个驻点即将合并”准备的。</p>
+
+<p><b>端点落在驻点上。</b>半高斯只积一半，系数差 \(1/2\)，还要另加端点项。把驻点放在区间端点上直接套内点公式，答案会大整整一倍。</p>
+
+<p><b>变形路径跨过奇点。</b>绕过极点要加留数，跨过割线要记跳变。最速下降的合法性来自 Cauchy 定理，不是来自“换个路径看起来更顺”。</p>
+
+<div class="wrong">
+  <span class="tag">退化驻点仍写 \(x^{-1/2}\)</span>
+  <p>对 \(\int \mathrm e^{\mathrm ixt^3}\,\mathrm d t\) 照抄 \(\sqrt{2\pi/(x|f''|)}\)，分母里 \(f''(0)=0\)，于是除零，或者随手把 \(f''\) 换成 \(f'''\) 却保留平方根。正确做法是先做标度变换看幂次：三次相位给 \(x^{-1/3}\)，不是 \(x^{-1/2}\)。幂次由“相位变化多快达到 1”决定，不由公式的外形决定。</p>
+</div>
+
+<h2 id="s-L3-21-06">两个带数的算例</h2>
+
+<p><b>算例 21.1 · 用 Stirling 公式算 \(10!\)。</b>精确值 \(10!=3628800\)。首项：\(\sqrt{20\pi}=7.9266\)，\((10/\mathrm e)^{10}=(3.67879)^{10}\)。取对数，\(\ln3.67879=1.30260\)，乘 10 得 \(13.0260\)，\(\mathrm e^{13.0260}=4.5399\times10^5\)；再乘 \(7.9266\)，得 \(3.5986\times10^6\)。与精确值相比，误差 \((3.6288-3.5986)/3.6288=0.0083\)，即 \(0.83\%\)，正好等于理论值 \(1/(12n)=1/120=0.83\%\)。</p>
+
+<p>加上修正项：\(3.5986\times(1+1/120)=3.5986\times1.00833=3.6286\times10^6\)，误差降到 \(0.006\%\)。修正项几乎精确到四位。量纲：纯数，无量纲。适用条件：\(n\gg1\)；\(n=1\) 时首项给 \(0.922\)，误差 \(8\%\)，不能直接用于小 \(n\)。</p>
+
+<p><b>算例 21.2 · \(J_0(10)\) 的渐近值。</b>用 \(J_0(x)\approx\sqrt{2/(\pi x)}\cos(x-\pi/4)\)。代入 \(x=10\)：振幅 \(\sqrt{2/(31.416)}=\sqrt{0.06366}=0.25234\)；相位 \(10-\pi/4=10-0.78540=9.21460\)。把相位折回主区间：\(9.2146-2\pi=2.9314\)，而 \(2.9314=\pi-0.2102\)，故 \(\cos(9.2146)=-\cos(0.2102)=-0.9780\)。于是 \(J_0(10)\approx0.25234\times(-0.9780)=-0.2468\)。精确值 \(-0.24594\)，相对误差 \(0.35\%\)，这个量级正好对应首项之后的 \(1/(8x)\) 修正。量纲：无量纲。适用条件：\(x\gg1\)；\(x\lesssim1\) 时要用幂级数 \(J_0\approx1-x^2/4+\cdots\)。</p>
+
+<p>读法：两个驻点各给 \(\sqrt{2\pi/x}\,\mathrm e^{\pm\mathrm i(x\mp\pi/4)}\)，相加成余弦。振幅里的 \(\sqrt{2/\pi}\) 是两个驻点叠加的产物，不是单个高斯的高度。把 \(x\) 换成 100、1000，同样的结构继续成立，误差按 \(1/x\) 缩小。</p>
+
+<h2 id="s-L3-21-07">边界：大参数到底要多大</h2>
+
+<p>“渐近”两个字没有给出数值门槛，门槛得自己估。Laplace 法的相对误差量级是 \(1/(x|f''|)\) 与 \(g''/(x|f''|g)\) 的较大者；\(x=20\) 时图 4-05 的误差是 \(0.14\%\)，\(x=2\) 时同一个积分已经差 \(1.5\%\)。Stirling 首项在 \(n=10\) 差 \(0.83\%\)，\(n=1\) 差 \(8\%\)；\(J_0\) 的驻相式在 \(x=10\) 差 \(0.35\%\)，\(x=1\) 时不能用，必须回到幂级数。</p>
+
+<p>尺度再往下走，失效方式不止一种。参数不够大，误差项不再小；驻点退化，幂次换阶；两个驻点合并，单点展开失效；区间端点参与，半高斯系数要改；路径跨奇点，还要补留数。把这五条记成一张检查表，比记五个公式稳。真正危险的不是近似本身，而是不知道近似从哪一刻开始不可信。</p>
+
+<p>还有一条常被忽略：渐近展开的系数通常依赖问题的局部数据（\(f''\)、\(g\) 在驻点的值），对全局形状不敏感。两个完全不同的积分，只要峰的位置、高度、曲率一样，首项就一样。这既是它的威力，也是它的盲区：需要分辨更细的结构时，必须往下一阶走，而下一阶的系数往往更难算。下一课换一条路：不近似积分，直接对整条曲线求驻值。</p>
+
+<h2 id="s-L3-21-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用 Laplace 方法求 \(I(x)=\int_0^\infty \mathrm e^{-x(t+t^2)}\,\mathrm d t\) 的首项（\(x\to\infty\)）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>找极大：</b>\(f=t+t^2\)，\(f'=1+2t=0\) 给 \(t_0=-1/2\)，不在 \([0,\infty)\)。所以没有内点极大，贡献只能来自端点 \(t=0\)。</p>
+    <p><b>端点展开：</b>在 \(t=0\) 附近 \(f\approx t\)，\(\int_0^\infty \mathrm e^{-xt}\,\mathrm d t=1/x\)，故首项 \(I\sim1/x\)。</p>
+    <p><b>夹逼核对：</b>因为 \(t^2\ge0\)，有 \(I\le\int_0^\infty \mathrm e^{-xt}\,\mathrm d t=1/x\)；另一侧在 \(0\le t\le1/x\) 上 \(t+t^2\le2/x\)，故 \(I\ge\mathrm e^{-2}/x\)。两边同阶，\(I=\Theta(1/x)\)。</p>
+    <p><b>要点：</b>先判断极大在哪儿，比套公式重要。若误用内点公式，会得到不存在的“\(x^{-1/2}\) 主导”。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用驻相法求 \(\int_{-\infty}^{\infty}\mathrm e^{\mathrm ixt^2}\,\mathrm d t\)，并与 Fresnel 积分核对。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>驻点：</b>\(f=t^2\)，\(f'=2t=0\) 给 \(t=0\)；\(f''=2>0\)，故 \(\sigma=+1\)。</p>
+    <p><b>公式：</b>\(\sqrt{2\pi/(2x)}\,\mathrm e^{\mathrm i\pi/4}=\sqrt{\pi/x}\,\mathrm e^{\mathrm i\pi/4}\)。</p>
+    <p><b>Fresnel 核对：</b>\(\int_{-\infty}^\infty \mathrm e^{\mathrm ixt^2}\,\mathrm d t=\sqrt{\pi/x}\,\mathrm e^{\mathrm i\pi/4}\) 是精确公式（\(x>0\)）。驻相给的首项对本积分恰好精确，因为被积函数只有二次相位，二阶展开没有余项。若在相位里加一个 \(t^4\) 小项，公式才退化为近似。</p>
+    <p><b>要点：</b>纯二次相位是“驻相公式的精确实现”。这也解释了相位因子为什么是 \(\pi/4\)：它来自高斯积分在复平面上的转向，不是人为约定。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>求 \(\int_{-\infty}^{\infty}\mathrm e^{\mathrm ixt^3}\,\mathrm d t\) 的量级，并说明标准驻相公式为何失效。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>标度：</b>令 \(t=x^{-1/3}s\)，\(\mathrm d t=x^{-1/3}\mathrm d s\)，积分变成 \(x^{-1/3}\int_{-\infty}^\infty \mathrm e^{\mathrm is^3}\,\mathrm d s\)，故量级 \(x^{-1/3}\)。</p>
+    <p><b>为何失效：</b>驻点 \(t=0\) 处 \(f''=6t=0\)，标准公式要求 \(f''\ne0\)，分母为零。真正的展宽不是 \(x^{-1/2}\) 而是 \(x^{-1/3}\)——它由“相位变化 \(xt^3\sim1\)”定出，而不是“\(xt^2\sim1\)”。</p>
+    <p><b>结果：</b>\(\int \mathrm e^{\mathrm is^3}\,\mathrm d s\) 可化为 Airy 函数，说明三次相位对应转折点问题，需要 Airy 一致展开。这正是量子力学 WKB 在转折点失效、必须用 Airy 函数衔接的原因。</p>
+    <p><b>要点：</b>驻点阶数决定幂次：\(f''\ne0\) 给 \(x^{-1/2}\)；\(f''=0,\ f'''\ne0\) 给 \(x^{-1/3}\)。这个阶数判据比记公式本身更有用。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L3-20.html"><span class="dir">上一课 · L3-20</span><span class="to">← 谐振子与氢原子：无穷远怎样把能级逼成离散</span></a>
+  <a class="next" href="L3-22.html"><span class="dir">下一课 · L3-22</span><span class="to">变分法：让整条曲线自己找驻值 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var T = L.tokens();
+
+  /* ---------- 图 4-05 Laplace 峰与宽度（静态，x=20） ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-laplace svg');
+    var X0=70, X1=430, Y0=332, Y1=64;
+    var X2=520, X3=690, XV=20;
+    var gBase = el('g', {}, svg);
+
+    function tx(t){ return X0 + (t+4)/8*(X1-X0); }
+    function ty(v){ return Y0 - v*(Y0-Y1-12); }
+
+    el('line', {x1:X0, y1:Y0, x2:X1+8, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1+4, y:Y0+18, 'font-size':'11', style:'fill:var(--muted)', text:'t'}, gBase);
+    el('text', {x:X0-34, y:Y1+4, 'font-size':'11', style:'fill:var(--muted)', text:'exp(xf)'}, gBase);
+    el('line', {x1:tx(0), y1:Y0, x2:tx(0), y2:Y1, class:'grid'}, gBase);
+    el('text', {x:tx(0)-4, y:Y0+18, 'font-size':'10', style:'fill:var(--muted)', text:'0'}, gBase);
+    el('text', {x:tx(-3), y:Y0+18, 'font-size':'10', style:'fill:var(--muted)', text:'−3'}, gBase);
+    el('text', {x:tx(3)-8, y:Y0+18, 'font-size':'10', style:'fill:var(--muted)', text:'3'}, gBase);
+
+    el('line', {x1:X2, y1:Y0, x2:X3+4, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X2, y1:Y0, x2:X2, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X3-8, y:Y0+18, 'font-size':'10.5', style:'fill:var(--muted)', text:'x'}, gBase);
+    el('text', {x:X2-30, y:Y1+2, 'font-size':'10.5', style:'fill:var(--muted)', text:'√(2π/x)'}, gBase);
+    var dr='', i, xv, yv, px, py;
+    for(i=0;i<=240;i++){
+      xv = 1 + 59*i/240;
+      yv = Math.sqrt(2*Math.PI/xv)/2.8;
+      px = X2 + (xv-1)/59*(X3-X2);
+      py = Y0 - yv*(Y0-Y1-12);
+      dr += (i?'L':'M') + px.toFixed(1) + ' ' + py.toFixed(1);
+    }
+    el('path', {d:dr, fill:'none', style:'stroke:var(--warm)', 'stroke-width':'1.6', 'stroke-dasharray':'5 4'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function f(t){ return -0.5*t*t + 0.06*t*t*t; }
+
+    var d='', k, t, v;
+    for(k=0;k<=500;k++){
+      t = -4 + 8*k/500;
+      v = Math.exp(XV*f(t));
+      d += (k?'L':'M') + tx(t).toFixed(1) + ' ' + ty(v).toFixed(1);
+    }
+    el('path', {d:d, fill:'none', style:'stroke:var(--accent)', 'stroke-width':'2'}, gDyn);
+    var sig = Math.sqrt(1/XV);
+    var yh = ty(0.6065);
+    el('line', {x1:tx(-sig), y1:Y0, x2:tx(-sig), y2:yh, style:'stroke:var(--red)', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+    el('line', {x1:tx(sig), y1:Y0, x2:tx(sig), y2:yh, style:'stroke:var(--red)', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+    el('line', {x1:tx(-sig), y1:yh, x2:tx(sig), y2:yh, style:'stroke:var(--red)', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+    el('text', {x:tx(sig)+4, y:yh-5, 'font-size':'10', style:'fill:var(--red)', text:'1/√20 = 0.224'}, gDyn);
+    var wx = Math.sqrt(2*Math.PI/XV);
+    var qx = X2 + (XV-1)/59*(X3-X2);
+    var qy = Y0 - (wx/2.8)*(Y0-Y1-12);
+    el('circle', {cx:qx, cy:qy, r:4.5, style:'fill:var(--accent)'}, gDyn);
+    el('text', {x:qx-8, y:qy-10, 'font-size':'10', style:'fill:var(--accent)', 'text-anchor':'end', text:'0.5605'}, gDyn);
+  })();
+
+  /* ---------- 图 4-06 驻相与累积积分（静态，x=8） ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-phase svg');
+    var X0=70, X1=410, CY=210, AMP=105;
+    var X2=480, X3=690, YB=320, YT=70, XV=8;
+    var gBase = el('g', {}, svg);
+
+    el('line', {x1:X0, y1:CY, x2:X1, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:CY-AMP-20, x2:X0, y2:CY+AMP+20, class:'axis'}, gBase);
+    el('text', {x:X1-6, y:CY+18, 'font-size':'11', style:'fill:var(--muted)', text:'t'}, gBase);
+    el('text', {x:X0-26, y:CY-AMP-24, 'font-size':'10.5', style:'fill:var(--muted)', text:'+1'}, gBase);
+    el('text', {x:X0-26, y:CY+AMP+30, 'font-size':'10.5', style:'fill:var(--muted)', text:'−1'}, gBase);
+    el('text', {x:X0+8, y:CY-AMP-24, 'font-size':'10.5', style:'fill:var(--accent)', text:'cos(x t²)'}, gBase);
+    el('line', {x1:X2, y1:YB, x2:X3, y2:YB, class:'axis'}, gBase);
+    el('line', {x1:X2, y1:YB, x2:X2, y2:YT, class:'axis'}, gBase);
+    el('text', {x:X3-14, y:YB+18, 'font-size':'10.5', style:'fill:var(--muted)', text:'T'}, gBase);
+    el('text', {x:X2-38, y:YT+2, 'font-size':'10.5', style:'fill:var(--muted)', text:'∫ cos'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function tx2(t){ return X0 + (t+1.6)/3.2*(X1-X0); }
+
+    var d='', k, t, px, py;
+    for(k=0;k<=600;k++){
+      t = -1.6 + 3.2*k/600;
+      px = tx2(t);
+      py = CY - AMP*Math.cos(XV*t*t);
+      d += (k?'L':'M') + px.toFixed(1) + ' ' + py.toFixed(1);
+    }
+    el('path', {d:d, fill:'none', style:'stroke:var(--accent)', 'stroke-width':'1.5'}, gDyn);
+
+    var n=600, dt=3.0/n, run=0, sd='', rs=[], i;
+    for(i=0;i<=n;i++){
+      t = i*dt;
+      if(i>0){ var tm=(i-0.5)*dt; run += Math.cos(XV*tm*tm)*dt; }
+      rs.push([t, run]);
+    }
+    var maxv=0.9;
+    for(i=0;i<=n;i++){
+      var qx = X2 + rs[i][0]/3.0*(X3-X2);
+      var qy = YB - rs[i][1]/maxv*(YB-YT);
+      sd += (i?'L':'M') + qx.toFixed(1) + ' ' + qy.toFixed(1);
+    }
+    el('path', {d:sd, fill:'none', style:'stroke:var(--red)', 'stroke-width':'2'}, gDyn);
+    var asym = 0.5*Math.sqrt(Math.PI/XV);
+    var ay = YB - asym/maxv*(YB-YT);
+    el('line', {x1:X2, y1:ay, x2:X3, y2:ay, style:'stroke:var(--warm)', 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gDyn);
+    el('text', {x:X3-78, y:ay-6, 'font-size':'10', style:'fill:var(--warm)', text:'(1/2)√(π/8) = 0.313'}, gDyn);
+    el('circle', {cx:X3, cy:YB-rs[n][1]/maxv*(YB-YT), r:4, style:'fill:var(--red)'}, gDyn);
+  })();
+})();
+</script>
+</body>
+</html>

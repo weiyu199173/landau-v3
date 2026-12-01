@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2-03 拉格朗日量：为什么是 T−V · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 3 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L2-01.html">01</a><a href="L2-02.html">02</a><a href="L2-03.html">03</a>
+    <a href="L2-04.html">04</a><a href="L2-05.html">05</a><a href="L2-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 1 章 · L2-03</span></div>
+  <h1>拉格朗日量：为什么是 T−V</h1>
+  <p class="standfirst">把摆球拉到 \(0.10\ \mathrm{m}\) 处松手，一秒之后它在哪儿？按正确的方程，它回到 \(0.028\ \mathrm{m}\) 附近；若把拉格朗日量里的减号写成加号，它已经在 \(7.4\ \mathrm{m}\) 之外，而且还在加速远离。一个符号，决定运动是来回摆，还是一去不回。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 5 学时</span>
+    <span>前置：L2-02 广义坐标、L1-06 极值、L1-25 二阶线性方程</span>
+    <span>这一节解决：减号的来历 · 加号的后果 · 加速系判据 · 规范自由度</span>
+  </div>
+</header>
+
+<p class="lede">坐标选好之后，下一个问题是拿什么函数生成运动方程。牛顿力学用矢量力，每个质点三个分量；分析力学想要一个标量 \(L\)，只依赖广义坐标、广义速度与时间，对它求偏导就能得到全部方程。最顺手的候选是能量 \(T+V\)。正确答案却是 \(T-V\)，而且这个减号不是约定。</p>
+
+<h2 id="s-L2-03-01">把力的账本并成一个标量</h2>
+
+<p>设第 \(i\) 个质点受主动力 \(\mathbf F_i=-\nabla_iV\)，约束理想，约束力不做虚功（L2-01）。把牛顿方程 \(m_i\ddot{\mathbf r}_i=\mathbf F_i+\mathbf N_i\) 移项，点乘虚位移再求和，约束力那一项整个消失：</p>
+
+<div class="eq" id="eq-3-1-3-01">
+  \[ \sum_i(m_i\ddot{\mathbf r}_i-\mathbf F_i)\cdot\delta\mathbf r_i=0. \]
+</div>
+
+<p>代入 L2-02 的虚位移表达式 \(\delta\mathbf r_i=\sum_a(\partial\mathbf r_i/\partial q^a)\delta q^a\)，把对质点的求和挤进括号，得到对 \(a\) 的求和：</p>
+
+<div class="eq" id="eq-3-1-3-02">
+  \[ \sum_a\left[\sum_i m_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a}-Q_a\right]\delta q^a=0,\qquad Q_a=\sum_i\mathbf F_i\cdot\frac{\partial\mathbf r_i}{\partial q^a}. \]
+</div>
+
+<p>\(Q_a\) 叫<b>广义力</b>：真实力沿着“\(q^a\) 变化时质点怎么动”的方向投影之后的分量。它不是力，量纲也不一定是 N——角坐标对应的广义力是力矩，单位 N·m；无量纲坐标对应的广义力又是另一种单位。这一点在检查方程时很有用。</p>
+
+<p>\(\delta q^a\) 彼此独立，每个方括号必须为零。接下来要把惯性项 \(\sum_i m_i\ddot{\mathbf r}_i\cdot\partial\mathbf r_i/\partial q^a\) 写成动能的偏导。完整的逐行推导在 L2-04，这里先用结果：</p>
+
+<div class="eq" id="eq-3-1-3-03">
+  <div class="no">(3.1.10)</div>
+  \[ \sum_i m_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a} =\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}. \]
+</div>
+
+<p>这个恒等式只用链式法则，没有夹带任何物理假设，所以先放心使用。注意力放在下一步：减号从哪里冒出来。</p>
+
+<h2 id="s-L2-03-02">减号是一笔符号账</h2>
+
+<p>力由势能生成，\(\mathbf F_i=-\nabla_iV\)，投影到广义方向就是 \(Q_a=-\partial V/\partial q^a\)。把它放进方括号：</p>
+
+<div class="eq" id="eq-3-1-3-04">
+  \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}+\frac{\partial V}{\partial q^a}=0. \]
+</div>
+
+<p>\(V\) 只依赖位置与时间，对 \(\dot q^a\) 的偏导为零，所以让 \(V\) 也进到 \(\partial/\partial\dot q^a\) 里不会造成任何影响。既然如此，就把 \(T\) 与 \(V\) 合成一个函数，定义</p>
+
+<div class="eq" id="eq-3-1-3-05">
+  <div class="no">(3.1.11)</div>
+  \[ L(q,\dot q,t)=T(q,\dot q,t)-V(q,t). \]
+</div>
+
+<p>验证一下：\(\partial L/\partial\dot q^a=\partial T/\partial\dot q^a\)，而 \(\partial L/\partial q^a=\partial T/\partial q^a-\partial V/\partial q^a\)。代回上式，减号把 \(-\partial V/\partial q^a\) 变成 \(+\partial V/\partial q^a\)，正好抵消。于是</p>
+
+<div class="eq" id="eq-3-1-3-06">
+  <div class="no">(3.1.12)</div>
+  \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}-\frac{\partial L}{\partial q^a}=0,\qquad a=1,\dots,n. \]
+</div>
+
+<p>减号的来历可以一句话说清：真正的力是 \(-\partial V/\partial q^a\)，而方程里 \(V\) 是以 \(+\partial V/\partial q^a\) 的形式被移过去的；要让“对 \(L\) 求偏导再减去”这套统一动作把这个负号自动带出来，\(V\) 就只能以负号进入 \(L\)。换句话说，减号不是审美选择，是移项之后必须留在账上的符号。</p>
+
+<p><b>\(L\) 不是能量。</b>能量是 \(T+V\)，守恒；\(L=T-V\) 一般不守恒，在振子的转折点还能是负的（\(T=0\)、\(V&gt;0\)）。两者通过勒让德变换相联系，那是 L2-15 至 L2-17 的事。把 \(L\) 叫“能量”会在后面每一步都付利息。</p>
+
+<h2 id="s-L2-03-03">换成加号，摆就不摆了</h2>
+
+<p>硬用 \(L_+=T+V\) 会怎样？这时 \(\partial L_+/\partial q^a=\partial T/\partial q^a+\partial V/\partial q^a\)，方程变成</p>
+
+<div class="eq" id="eq-3-1-3-07">
+  <div class="no">(3.1.13)</div>
+  \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}=\frac{\partial V}{\partial q^a}. \]
+</div>
+
+<p>右边是 \(+\partial V/\partial q\)，等效于力 \(+\nabla V\)，与真实的 \(-\nabla V\) 方向相反。拿一维谐振子试：\(T=\frac12m\dot x^2\)、\(V=\frac12kx^2\)，</p>
+
+<div class="eq" id="eq-3-1-3-08">
+  \[ L=T-V\ \Rightarrow\ m\ddot x=-kx;\qquad L_+=T+V\ \Rightarrow\ m\ddot x=+kx. \]
+</div>
+
+<p>取 \(m=0.2\ \mathrm{kg}\)、\(k=5\ \mathrm{N/m}\)，则 \(\omega=\sqrt{k/m}=5\ \mathrm{rad/s}\)。从 \(x(0)=0.1\ \mathrm{m}\)、\(\dot x(0)=0\) 释放：正确方程给 \(x=0.1\cos(5t)\)，周期 \(2\pi/5=1.257\ \mathrm{s}\)，永远待在 \([-0.1,0.1]\) 内；错误方程给 \(x=0.1\cosh(5t)\)，\(t=1\ \mathrm{s}\) 时 \(x=0.1\cosh5=7.43\ \mathrm{m}\)，\(t=2\ \mathrm{s}\) 时 \(x=0.1\cosh10=1.1\times10^3\ \mathrm{m}\)，一公里开外。</p>
+
+<p>指数发散不是“另一种振荡”，是另一套物理：恢复力变成了排斥力。两条曲线在 \(t=0\) 附近前几阶展开相同（都从 \(0.1(1+\frac12(5t)^2)\) 起步），所以短时间内看不出差别——这正是符号错误最危险的地方。</p>
+
+<figure class="lab" id="fig-sign">
+  <div class="lab-head"><span class="fig-no">图 1-07</span><h3>同一个初值，两条命运</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="正确与错误符号下谐振子位置的对比曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-ts">时刻 \(t\) <output id="o-ts">0.6</output> s</label><input id="s-ts" type="range" min="0" max="1" step="0.01" value="0.6" data-dp="2"></div>
+    <div class="readout" id="sign-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>两幅图的纵轴不一样：左边只到 \(\pm0.1\ \mathrm{m}\) 附近，右边从 \(0\) 画到 \(8\ \mathrm{m}\)，否则放不下同一个时刻的两个值。拖 \(t\)：左点来回摆，右点一路向上，到 \(t=1.0\ \mathrm{s}\) 已经 \(7.42\ \mathrm{m}\)。读数里也把两个量并列：\(0.025\ \mathrm{J}\) 的机械能，和 \(-0.025\ \mathrm{J}\) 的怪异守恒量。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-03-04">没有势能，减号照样被逼出来</h2>
+
+<p>上面的判据用了 \(V\)，容易让人以为减号只是为了把 \(-\nabla V\) 的方向摆对。那就换一个没有势能的场合：自由粒子。把它放进一个沿 \(+x\) 方向以加速度 \(a\) 运动的参考系，惯性系坐标 \(x\) 与参考系坐标 \(X\) 满足 \(x=X+\frac12at^2\)，于是 \(\dot x=\dot X+at\)。惯性系里 \(L=\frac12m\dot x^2\)，代入：</p>
+
+<div class="eq" id="eq-3-1-3-09">
+  \[ L=\frac12m(\dot X+at)^2=\frac12m\dot X^2+mat\dot X+\frac12ma^2t^2. \]
+</div>
+
+<p>中间那项 \(mat\dot X\) 很碍眼。注意它是总时间导数的一部分：</p>
+
+<div class="eq" id="eq-3-1-3-10">
+  \[ \frac{\mathrm d}{\mathrm dt}(matX)=maX+mat\dot X. \]
+</div>
+
+<p>减去这个总导数，再丢掉只含 \(t\) 的 \(\frac12ma^2t^2\)（它也是总导数 \(\frac{\mathrm d}{\mathrm dt}\big(\frac16ma^2t^3\big)\)），得到等效的拉格朗日量</p>
+
+<div class="eq" id="eq-3-1-3-11">
+  <div class="no">(3.1.14)</div>
+  \[ L_{\mathrm{eff}}=\frac12m\dot X^2-maX. \]
+</div>
+
+<p>它的方程是 \(m\ddot X=-ma\)：在加速系里，自由粒子受到一个大小 \(ma\)、方向与加速度相反的惯性力。这个结果完全正确——电梯启动时人向后仰，刹停时向前扑，都是它。</p>
+
+<p>减号在这里的角色更清楚：\(L_{\mathrm{eff}}\) 的形状是“动能减去 \(maX\)”，等于说加速系给自由粒子造出了一个等效势 \(V_{\mathrm{eff}}=maX\)。参考系朝 \(+x\) 加速，等效势沿 \(+x\) 升高，力指向 \(-x\)。若用 \(T+V\)，等效势变成 \(-maX\)，力指向 \(+x\)，粒子会“顺着加速度跑”，与所有加速系实验相反。</p>
+
+<p>这件事反直觉的地方在于：自由粒子在惯性系里根本没有势能，换一个参考系却凭空长出一个。可见势能不只是物体之间的相互作用能，它也可以是参考系的选择写进 \(L\) 的项。减号保证这个“凭空”的势给出正确的惯性力方向，而它不依赖任何具体的 \(V\)，所以比谐振子的判据更根本。</p>
+
+<figure class="lab" id="fig-lift">
+  <div class="lab-head"><span class="fig-no">图 1-08</span><h3>电梯里凭空长出的势</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="加速参考系中自由粒子的漂移与等效势"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-acc">加速度 \(a\) <output id="o-acc">2</output> m/s²</label><input id="s-acc" type="range" min="-3" max="3" step="0.1" value="2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-tl">时间 \(t\) <output id="o-tl">0.6</output> s</label><input id="s-tl" type="range" min="0" max="1" step="0.05" value="0.6" data-dp="2"></div>
+    <div class="seg" role="group" aria-label="拉格朗日量的符号">
+      <button type="button" id="sg-minus" aria-pressed="true">L = T−V</button>
+      <button type="button" id="sg-plus" aria-pressed="false">L = T+V</button>
+    </div>
+    <div class="readout" id="lift-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左格是电梯参考系里看到的位置：球被松开后不碰壁，只是相对电梯向加速度的反方向漂，漂的距离 \(X=-\frac12at^2\) 由两个滑块决定。右格是等效势 \(V_{\mathrm{eff}}=maX\)，金点是球此刻的位置，箭头是力 \(-\mathrm dV_{\mathrm{eff}}/\mathrm dX\)。切到 \(L=T+V\)，势线翻面、箭头掉头，读数里的结论会变成“球顺着加速度跑”——那不是实验里发生的事。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-03-05">边界，以及 \(L\) 不唯一</h2>
+
+<p>适用条件要摆明：主动力保守（或至少能写成与速度无关的势能）、约束理想、\(V\) 不依赖速度。此时 \(L=T-V\) 给出与牛顿方程完全等价的 \(n\) 个二阶方程。</p>
+
+<p>不适用时要另想办法。有摩擦，摩擦力不做可逆功，必须作为非保守广义力 \(Q_a^{\mathrm{nc}}\) 显式放到方程右边（L2-04）。势能依赖速度的典型是电磁场：带电粒子的拉格朗日量是</p>
+
+<div class="eq" id="eq-3-1-3-12">
+  \[ L=\frac12m\mathbf v^2-q\phi+q\mathbf A\cdot\mathbf v, \]
+</div>
+
+<p>它不是 \(T-V\) 的形状，却依然能生成洛伦兹力。这说明“\(L=T-V\)”是标准情形的公式，而不是 \(L\) 的定义。</p>
+
+<p>还有一层：\(L\) 不唯一。若 \(L'=L+\mathrm dF(q,t)/\mathrm dt\)，则作用量的变化是边界项 \([\delta F]_{\text{端点}}\)，端点固定时为零，方程一模一样。这叫<b>规范自由度</b>。加常数、加上面那种线性于 \(\dot q\) 的总导数，都属于这一类。</p>
+
+<p>但“随便加一项”通常是要出事的。给自由粒子加 \(cx\)：若它是总导数，得存在 \(F(x,t)\) 使 \(F_t+F_x\dot x=cx\) 对任意 \(\dot x\) 成立；这要求 \(F_x=0\)，于是 \(F_t=cx\)，可 \(F\) 不含 \(x\) 时 \(F_t\) 也不含 \(x\)，矛盾。所以 \(cx\) 不是总导数，方程从 \(m\ddot x=0\) 变成 \(m\ddot x=c\)，凭空多出一个恒力。练习 2 会把这件事算到底。</p>
+
+<figure class="lab" id="fig-gauge">
+  <div class="lab-head"><span class="fig-no">图 1-09</span><h3>附加项是不是总导数，看这块面积</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="两种附加项的积分与边界值对比"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-ga">路径幅度 \(A\) <output id="o-ga">0.8</output> m</label><input id="s-ga" type="range" min="0.2" max="1" step="0.05" value="0.8" data-dp="2"></div>
+    <div class="ctrl"><label for="s-gt">总时长 \(T\) <output id="o-gt">1</output> s</label><input id="s-gt" type="range" min="0.5" max="2" step="0.1" value="1" data-dp="1"></div>
+    <div class="ctrl"><label for="s-gc">系数 \(c\) <output id="o-gc">1.5</output> N</label><input id="s-gc" type="range" min="0.5" max="3" step="0.1" value="1.5" data-dp="1"></div>
+    <div class="seg" role="group" aria-label="附加项">
+      <button type="button" id="gt-two" aria-pressed="true">\(cx+ct\dot x\)</button>
+      <button type="button" id="gt-one" aria-pressed="false">只有 cx</button>
+    </div>
+    <div class="readout" id="gauge-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>路径取 \(x=A\sin\frac{\pi t}{2T}\)，从 \(0\) 走到 \(A\)。曲线下的面积就是 \(\int_0^T(\text{附加项})\,\mathrm dt\)。拖 \(A\)、\(T\)、\(c\)：面积和右端值一起变。切到 \(cx+ct\dot x\)，两行读数永远相等，差是 \(0\)；切到只有 \(cx\)，面积固定在 \(0.637\,cAT\)，总比右端值 \(cAT\) 矮三成多，差不为零。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-03-06">算例：两种符号，一秒之后</h2>
+
+<p>质量 \(m=0.20\ \mathrm{kg}\)，弹簧常数 \(k=5.0\ \mathrm{N/m}\)，初始 \(x(0)=0.10\ \mathrm{m}\)、\(\dot x(0)=0\)。分别用 \(L=T-V\) 与 \(L_+=T+V\) 求 \(t=1.0\ \mathrm{s}\) 的位置，并比较能量。</p>
+
+<p><b>正确方程：</b>\(\omega=\sqrt{k/m}=\sqrt{25}=5.0\ \mathrm{rad/s}\)，\(x=0.10\cos(5t)\)。在 \(t=1.0\ \mathrm{s}\)，\(5t=5\ \mathrm{rad}\)，\(\cos5=0.28366\)，得</p>
+
+<div class="eq" id="eq-3-1-3-13">
+  \[ x=0.10\times0.28366=0.02837\ \mathrm{m}. \]
+</div>
+
+<p>能量 \(E=\frac12kx_0^2=0.5\times5\times0.01=0.025\ \mathrm{J}\)，守恒。</p>
+
+<p><b>错误方程：</b>\(m\ddot x=+kx\)，解为 \(x=0.10\cosh(5t)\)。在 \(t=1.0\ \mathrm{s}\)，\(\cosh5=74.2099\)，得 \(x=7.421\ \mathrm{m}\)。这个“能量” \(\frac12m\dot x^2-\frac12kx^2\) 也守恒，但等于 \(-0.025\ \mathrm{J}\)，是负的，位置还无界。</p>
+
+<p><b>核对：</b>正确解在 \(t=\pi/10\approx0.314\ \mathrm{s}\) 过零点，在 \(t=\pi/5\approx0.628\ \mathrm{s}\) 到 \(-0.1\ \mathrm{m}\)，周期 \(1.257\ \mathrm{s}\)；错误解单调增大，永不回头。两者在 \(t=0\) 附近前几阶展开相同，短时间看不出差别，这正是符号错误最会藏身的地方。</p>
+
+<p><b>量纲与条件。</b>\(k/m\) 的单位是 \(\mathrm{s^{-2}}\)，\(\omega\) 是 rad/s；\(kx_0^2\) 是 N·m，即 J。前提是小位移、线性弹簧、无阻尼。弹簧非线性时 \(L=T-V\) 仍然对，但要换成真实的势能函数，\(V\) 不再是 \(\frac12kx^2\)。</p>
+
+<h2 id="s-L2-03-07">常见错误清单</h2>
+
+<div class="wrong">
+  <span class="tag">把 \(L\) 当能量</span>
+  <p>表现：写“拉格朗日量守恒，所以能量守恒”。\(L\) 一般不守恒，振子过平衡位置时 \(L\) 最大，到端点变负。</p>
+  <p>纠正：守恒的是 \(H=p\dot q-L\)（L2-09），标准情形下才恰好等于 \(T+V\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">为了让能量出现，改用 \(T+V\)</span>
+  <p>表现：\(L=T+V\)，理由是“这样量纲一看就是能量”。后果：\(m\ddot x=+kx\)，谐振子指数发散，\(1\ \mathrm{s}\) 后跑到 \(7.42\ \mathrm{m}\)。</p>
+  <p>纠正：力是 \(-\nabla V\)，\(L\) 里的 \(V\) 必须带负号，否则方程右边的符号整个反过来。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为 \(L\) 唯一，换个 \(L\) 就说物理变了</span>
+  <p>表现：看到 \(L\) 与 \(L+\mathrm dF/\mathrm dt\) 不同，就断定运动不同。差一个总时间导数，端点固定时作用量的变分不变，方程相同。</p>
+  <p>纠正：但要检查“加的那一项”真能写成 \(\mathrm dF/\mathrm dt\)。\(cx\) 写不出来，它对应一个恒力，物理确实变了。</p>
+</div>
+
+<h2 id="s-L2-03-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>写出自由粒子在均匀重力场中的 \(L\)，求欧拉–拉格朗日方程，并说明为什么 \(L\) 可以取 \(\frac12m\dot z^2-mgz\) 而不是 \(\frac12m\dot z^2+mgz\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取 \(z\) 向上，\(L=\frac12m\dot z^2-mgz\)。于是 \(\partial L/\partial\dot z=m\dot z\)，\(\mathrm d/\mathrm dt=m\ddot z\)；\(\partial L/\partial z=-mg\)。方程给出</p>
+    <p>\(m\ddot z=-mg\)，即 \(\ddot z=-g\)。</p>
+    <p><b>符号：</b>势能 \(V=mgz\) 随高度增加，力应为 \(-\mathrm dV/\mathrm dz=-mg\)。用 \(T-V\) 自动给出这个符号；用 \(T+V\) 得到 \(m\ddot z=+mg\)，石头会往上飞。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>设 \(L=\frac12m\dot x^2\)（自由粒子）。判断 \(L_1=\frac12m\dot x^2+cx\) 与 \(L_2=\frac12m\dot x^2+cx+ct\dot x\) 是否与 \(L\) 等价，并求各自的方程。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>\(L_2\)：</b>\(cx+ct\dot x=\mathrm d(ct\,x)/\mathrm dt\)，所以 \(L_2=L+\mathrm dF/\mathrm dt\)，是规范变换，方程仍是 \(m\ddot x=0\)。</p>
+    <p><b>\(L_1\)：</b>若 \(cx\) 是总导数，必须存在 \(F(x,t)\) 使 \(\mathrm dF/\mathrm dt=cx\)，即 \(F_t+F_x\dot x=cx\) 对任意 \(\dot x\) 成立。比较 \(\dot x\) 的系数得 \(F_x=0\)，于是 \(F_t=cx\)；但 \(F\) 不含 \(x\) 时 \(F_t\) 也不含 \(x\)，矛盾。故 \(cx\) 不是总导数。</p>
+    <p><b>\(L_1\) 的方程：</b>\(\partial L_1/\partial x=c\)，\(\partial L_1/\partial\dot x=m\dot x\)，得 \(m\ddot x=c\)，是一个恒定力，不是自由粒子。</p>
+    <p><b>要点：</b>“加一个 \(x\) 的项”不等于“规范变换”；必须能写成 \(\mathrm dF/\mathrm dt\)。\(L_2\) 才是。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>在加速系判据中，若参考系以 \(a=-g\) 向下加速（自由落体电梯），求等效 \(L\) 与等效势，并解释“自由粒子在电梯里向上加速”。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取惯性系 \(z\) 向上，电梯坐标 \(Z\)，\(z=Z-\frac12gt^2\)，\(\dot z=\dot Z-gt\)。于是 \(L=\frac12m(\dot Z-gt)^2\)。减去总导数 \(\mathrm d(-mgtZ)/\mathrm dt=-mgZ-mgt\dot Z\)，丢掉纯时间项，得</p>
+    <p>\(L_{\mathrm{eff}}=\frac12m\dot Z^2+mgZ\)，等效势 \(V_{\mathrm{eff}}=-mgZ\)，方程给 \(m\ddot Z=+mg\)。</p>
+    <p><b>解释：</b>电梯自己向下掉，里面的自由粒子相对电梯就向上加速。\(V_{\mathrm{eff}}=-mgZ\) 随 \(Z\) 增大而降低，力指向 \(+Z\)，方向正确。等效势的符号由参考系加速度决定，减号保证“力与加速度反向”。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L2-02.html"><span class="dir">上一课 · L2-02</span><span class="to">← 广义坐标与位形空间</span></a><a class="next" href="L2-04.html"><span class="dir">下一课 · L2-04</span><span class="to">欧拉–拉格朗日方程的两种推导 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 3 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ var t = L.tokens(); t.redSoft = getComputedStyle(document.documentElement).getPropertyValue('--red-soft').trim(); return t; };
+  var TEAL=tk().accent, RED=tk().red, GOLD=tk().warm, MUT=tk().muted, INK2=tk().ink2, INK=tk().ink;
+
+  function arw(g,x1,y1,x2,y2,col,w){
+    el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:col,'stroke-width':w},g);
+    var dx=x2-x1, dy=y2-y1, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<5) return;
+    dx/=d; dy/=d;
+    var hx=x2-dx*9, hy=y2-dy*9;
+    el('polygon',{points:x2.toFixed(1)+','+y2.toFixed(1)+' '+(hx-dy*4.5).toFixed(1)+','+(hy+dx*4.5).toFixed(1)+' '+(hx+dy*4.5).toFixed(1)+','+(hy-dx*4.5).toFixed(1), fill:col},g);
+  }
+
+  /* τ∈[0,1] 的函数，映射到 [x0,x1] 的屏幕折线 */
+  function pathOf(f,x0,x1,n){
+    var d='';
+    for(var i=0;i<=n;i++){
+      var px=x0+(x1-x0)*i/n, py=f(i/n);
+      d+=(i?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);
+    }
+    return d;
+  }
+
+  /* ---------- 图 1-07 两种符号的谐振子 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-sign svg');
+    var gb = el('g',{},svg), gd = el('g',{},svg);
+    var AX0=64, AX1=336, ZY=200, AY=720;
+    el('line',{x1:AX0-4,y1:ZY,x2:AX1+12,y2:ZY,class:'axis'},gb);
+    el('line',{x1:AX0,y1:74,x2:AX0,y2:330,class:'axis'},gb);
+    [0.1,-0.1].forEach(function(v){
+      var y=ZY-AY*v;
+      el('line',{x1:AX0,y1:y,x2:AX1,y2:y,class:'grid'},gb);
+      el('text',{x:AX0-8,y:y+4,'font-size':'9.5',fill:MUT,'text-anchor':'end',text:(v>0?'0.1':'−0.1')},gb);
+    });
+    el('text',{x:AX0-8,y:64,'font-size':'10',fill:MUT,'text-anchor':'end',text:'x/m'},gb);
+    el('text',{x:AX1+16,y:ZY+4,'font-size':'10',fill:MUT,text:'t/s'},gb);
+    el('text',{x:AX0+6,y:64,'font-size':'11',fill:TEAL,text:'L = T − V'},gb);
+    el('path',{d:pathOf(function(u){return ZY-AY*0.1*Math.cos(5*u);},AX0,AX1,400),class:'curve'},gb);
+
+    var BX0=420, BX1=692, BY=330, BS=30;
+    el('line',{x1:BX0-4,y1:BY,x2:BX1+10,y2:BY,class:'axis'},gb);
+    el('line',{x1:BX0,y1:80,x2:BX0,y2:BY+4,class:'axis'},gb);
+    [2,4,6,8].forEach(function(v){
+      var y=BY-BS*v;
+      el('line',{x1:BX0,y1:y,x2:BX1,y2:y,class:'grid'},gb);
+      el('text',{x:BX0-8,y:y+4,'font-size':'9.5',fill:MUT,'text-anchor':'end',text:String(v)},gb);
+    });
+    el('text',{x:BX0-8,y:70,'font-size':'10',fill:MUT,'text-anchor':'end',text:'x/m'},gb);
+    el('text',{x:BX1+12,y:BY+4,'font-size':'10',fill:MUT,text:'t/s'},gb);
+    el('text',{x:BX0+4,y:64,'font-size':'11',fill:RED,text:'L = T + V'},gb);
+    el('text',{x:BX0+4,y:82,'font-size':'9.5',fill:MUT,text:'纵轴 0–8 m'},gb);
+    el('path',{d:pathOf(function(u){return BY-BS*0.1*Math.cosh(5*u);},BX0,BX1,300),class:'curve2'},gb);
+
+    function draw(){
+      var t = parseFloat(document.getElementById('s-ts').value);
+      L.clear(gd);
+      var px=AX0+(AX1-AX0)*t;
+      var xc=0.1*Math.cos(5*t);
+      el('line',{x1:px,y1:74,x2:px,y2:330,stroke:GOLD,'stroke-width':'1','stroke-dasharray':'3 4'},gd);
+      el('circle',{cx:px,cy:ZY-AY*xc,r:6,class:'dot'},gd);
+      var qx=BX0+(BX1-BX0)*t;
+      var xw=0.1*Math.cosh(5*t);
+      el('line',{x1:qx,y1:80,x2:qx,y2:BY,stroke:GOLD,'stroke-width':'1','stroke-dasharray':'3 4'},gd);
+      el('circle',{cx:qx,cy:BY-BS*xw,r:6,class:'dot2'},gd);
+      document.getElementById('sign-read').innerHTML =
+        't = '+num(t,2)+' s　正确 x = '+num(xc,3)+' m　错误 x = '+num(xw,3)+' m<br>'+
+        '机械能 E = 0.025 J（守恒）　错误方程的不变量 = −0.025 J（也守恒，但是负的）';
+    }
+    L.bind('s-ts', draw);
+  })();
+
+  /* ---------- 图 1-08 加速系中的自由粒子 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-lift svg');
+    var gb = el('g',{},svg), gd = el('g',{},svg);
+    el('rect',{x:88,y:150,width:286,height:100,fill:'none',stroke:INK2,'stroke-width':'1.4'},gb);
+    el('line',{x1:88,y1:250,x2:374,y2:250,stroke:INK,'stroke-width':'2.2'},gb);
+    el('text',{x:96,y:270,'font-size':'10',fill:MUT,text:'电梯参考系（内部坐标 X）'},gb);
+    var CX=231, SC=55;
+    el('line',{x1:CX-2*SC-14,y1:228,x2:CX+2*SC+14,y2:228,class:'axis'},gb);
+    [-2,-1,0,1,2].forEach(function(x){
+      el('line',{x1:CX+x*SC,y1:224,x2:CX+x*SC,y2:232,stroke:MUT,'stroke-width':'1'},gb);
+      el('text',{x:CX+x*SC,y:244,'font-size':'9','fill':MUT,'text-anchor':'middle',text:(x===0?'0':(x>0?'':'−')+Math.abs(x))},gb);
+    });
+    el('text',{x:CX+3*SC+4,y:244,'font-size':'9.5',fill:MUT,text:'X/m'},gb);
+
+    var VX=555, VY=300, XS=55, VS=16;
+    el('line',{x1:445,y1:VY,x2:678,y2:VY,class:'axis'},gb);
+    el('line',{x1:VX,y1:84,x2:VX,y2:VY+4,class:'axis'},gb);
+    el('text',{x:VX+6,y:96,'font-size':'10',fill:MUT,text:'V_eff / J'},gb);
+    el('text',{x:676,y:VY+18,'font-size':'10',fill:MUT,'text-anchor':'end',text:'X/m'},gb);
+
+    var minus=true;
+    function draw(){
+      var a = parseFloat(document.getElementById('s-acc').value);
+      var t = parseFloat(document.getElementById('s-tl').value);
+      var sgn = minus ? 1 : -1;
+      var X = -0.5*a*t*t;
+      L.clear(gd);
+      el('line',{x1:CX,y1:168,x2:CX,y2:250,stroke:GOLD,'stroke-width':'1','stroke-dasharray':'3 4'},gd);
+      el('text',{x:CX,y:162,'font-size':'9.5',fill:GOLD,'text-anchor':'middle',text:'释放点 X = 0'},gd);
+      el('circle',{cx:CX+SC*X,cy:196,r:7,class:'dot'},gd);
+      el('line',{x1:CX+SC*X,y1:203,x2:CX+SC*X,y2:228,stroke:TEAL,'stroke-width':'1','stroke-dasharray':'2 3'},gd);
+      if(Math.abs(a)>0.05){
+        arw(gd, CX, 132, CX + a*16, 132, RED, 2);
+        el('text',{x:CX+a*16+(a>0?8:-8),y:128,'font-size':'10',fill:RED,'text-anchor':a>0?'start':'end',text:'a = '+num(a,1)+' m/s²'},gd);
+      }
+      el('text',{x:CX,y:284,'font-size':'10',fill:TEAL,'text-anchor':'middle',text:'球的位置 X = '+num(X,2)+' m'},gd);
+
+      var d='', pen=false;
+      for(var x=-2;x<=2.0001;x+=0.02){
+        var v=sgn*a*x;
+        var y=VY-VS*v;
+        if(y<88 || y>376){ pen=false; continue; }
+        d+=(pen?'L':'M')+(VX+XS*x).toFixed(1)+' '+y.toFixed(1);
+        pen=true;
+      }
+      el('path',{d:d,fill:'none',stroke:sgn>0?TEAL:RED,'stroke-width':'2.2'},gd);
+      var Vv=sgn*a*X;
+      el('circle',{cx:VX+XS*X,cy:VY-VS*Vv,r:6,fill:GOLD},gd);
+      if(Math.abs(Vv)>0.02){
+        el('line',{x1:VX+XS*X,y1:VY-VS*Vv,x2:VX+XS*X,y2:VY,stroke:MUT,'stroke-width':'1','stroke-dasharray':'2 3'},gd);
+      }
+      var f=-sgn*a;
+      if(Math.abs(f)>0.05){
+        var fx = VX+XS*X;
+        var tipx = fx + f*12;
+        arw(gd, fx, VY, tipx, VY, sgn>0?TEAL:RED, 2.2);
+        var right = (f>0 && tipx>620);
+        el('text',{x:right?tipx-8:tipx+8,y:VY-9,'font-size':'10',fill:sgn>0?TEAL:RED,'text-anchor':right?'end':'start','paint-order':'stroke',stroke:tk().page,'stroke-width':'4',text:'F = '+(f>0?'+':'')+num(f,1)+' N'},gd);
+      }
+
+      var rd=document.getElementById('lift-read');
+      rd.className = 'readout';
+      rd.innerHTML =
+        'a = '+num(a,1)+' m/s²　t = '+num(t,2)+' s　X = −½at² = '+num(X,2)+' m<br>'+
+        'V_eff = '+(minus?'maX':'−maX')+' = '+num(Vv,2)+' J　F = '+(f>0?'+':'')+num(f,1)+' N　'+
+        (minus ? '球向加速度的反方向漂，与实验一致'
+               : '<span class="bad">球顺着加速度跑，与实验相反</span>');
+    }
+    document.getElementById('sg-minus').addEventListener('click',function(){
+      minus=true; this.setAttribute('aria-pressed','true');
+      document.getElementById('sg-plus').setAttribute('aria-pressed','false'); draw();
+    });
+    document.getElementById('sg-plus').addEventListener('click',function(){
+      minus=false; this.setAttribute('aria-pressed','true');
+      document.getElementById('sg-minus').setAttribute('aria-pressed','false'); draw();
+    });
+    L.bind('s-acc', draw);
+    L.bind('s-tl', draw);
+  })();
+
+  /* ---------- 图 1-09 规范自由度 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-gauge svg');
+    var gb = el('g',{},svg), gd = el('g',{},svg);
+    var GX0=96, GX1=600, GY=300, GS=46;
+    el('line',{x1:GX0-4,y1:GY,x2:GX1+12,y2:GY,class:'axis'},gb);
+    el('line',{x1:GX0,y1:92,x2:GX0,y2:GY+4,class:'axis'},gb);
+    [1,2,3,4].forEach(function(v){
+      var y=GY-GS*v;
+      el('line',{x1:GX0,y1:y,x2:GX1,y2:y,class:'grid'},gb);
+      el('text',{x:GX0-8,y:y+4,'font-size':'9.5',fill:MUT,'text-anchor':'end',text:String(v)},gb);
+    });
+    el('text',{x:GX0-8,y:86,'font-size':'10',fill:MUT,'text-anchor':'end',text:'被积函数'},gb);
+    el('text',{x:GX1+12,y:GY+4,'font-size':'10',fill:MUT,text:'t/T'},gb);
+    el('text',{x:GX0,y:GY+22,'font-size':'9.5',fill:MUT,text:'0'},gb);
+    el('text',{x:GX1,y:GY+22,'font-size':'9.5',fill:MUT,'text-anchor':'end',text:'1'},gb);
+    el('text',{x:GX0,y:80,'font-size':'10.5',fill:MUT,text:'x = A sin(πt/2T)，从 0 走到 A'},gb);
+
+    var term=1;
+
+    function draw(){
+      var A = parseFloat(document.getElementById('s-ga').value);
+      var T = parseFloat(document.getElementById('s-gt').value);
+      var c = parseFloat(document.getElementById('s-gc').value);
+      function xOf(u){ return A*Math.sin(Math.PI*u/2); }
+      function integ(u){
+        var t=u*T;
+        var xd=A*Math.PI/(2*T)*Math.cos(Math.PI*u/2);
+        return term===1 ? c*xOf(u)+c*t*xd : c*xOf(u);
+      }
+      L.clear(gd);
+      var pts=[], i, u, v;
+      for(i=0;i<=300;i++){
+        u=i/300; v=integ(u);
+        pts.push([GX0+(GX1-GX0)*u, GY-GS*v]);
+      }
+      var d='', area='M '+GX0+' '+GY+' ';
+      for(i=0;i<pts.length;i++){
+        d+=(i?'L':'M')+pts[i][0].toFixed(1)+' '+pts[i][1].toFixed(1);
+        area+=pts[i][0].toFixed(1)+' '+pts[i][1].toFixed(1)+' ';
+      }
+      area+='L '+GX1+' '+GY+' Z';
+      el('path',{d:area,fill:GOLD,'fill-opacity':'0.16',stroke:'none'},gd);
+      el('path',{d:d,class:'curve'},gd);
+
+      var sum=0;
+      for(i=0;i<300;i++){
+        var u1=i/300, u2=(i+1)/300;
+        sum += 0.5*(integ(u1)+integ(u2))*(u2-u1);
+      }
+      sum*=T;
+      var bnd=c*T*A;
+      var diff=sum-bnd;
+      var rd=document.getElementById('gauge-read');
+      rd.className = 'readout';
+      rd.innerHTML =
+        '∫₀ᵀ（附加项）dt = '+num(sum,3)+' J　c·T·x(T) = '+num(bnd,3)+' J　差 = '+num(diff,3)+' J<br>'+
+        (term===1
+          ? '差为 0：附加项是 d(ctx)/dt，方程不变'
+          : '<span class="bad">差不为 0：cx 不是总导数，方程多出恒力 c</span>');
+    }
+    document.getElementById('gt-two').addEventListener('click',function(){
+      term=1; this.setAttribute('aria-pressed','true');
+      document.getElementById('gt-one').setAttribute('aria-pressed','false'); draw();
+    });
+    document.getElementById('gt-one').addEventListener('click',function(){
+      term=0; this.setAttribute('aria-pressed','true');
+      document.getElementById('gt-two').setAttribute('aria-pressed','false'); draw();
+    });
+    L.bind('s-ga', draw);
+    L.bind('s-gt', draw);
+    L.bind('s-gc', draw);
+  })();
+})();
+</script>
+</body>
+</html>

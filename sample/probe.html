@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+<p id="p">Inline \(x^2+1\) and $$y=2$$</p>
+<p id="s"></p>
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script>
+try{
+  document.getElementById('s').textContent = 'katex='+(typeof katex)+' render='+(typeof renderMathInElement)+' ver='+(katex&&katex.version);
+  renderMathInElement(document.getElementById('p'), {delimiters:[{left:'\\(',right:'\\)',display:false},{left:'$$',right:'$$',display:true}]});
+  document.getElementById('s').textContent += ' | afterHTML='+document.getElementById('p').innerHTML.slice(0,80);
+}catch(e){document.getElementById('s').textContent='ERR '+e.message;}
+</script></body></html>

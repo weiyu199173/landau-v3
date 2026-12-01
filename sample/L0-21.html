@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-21 换个方向看同一个箭头 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-20.html">20</a><a href="L0-21.html" aria-current="page">21</a>
+    <a href="L0-22.html">22</a><a href="L0-23.html">23</a><a href="L0-24.html">24</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 4 章 · L0-21</span></div>
+  <h1>换个方向看同一个箭头</h1>
+  <p class="standfirst">两个人看同一支箭头。一个说“横 3 竖 4”，另一个把坐标轴拧了 \(30^\circ\)，报出的数完全不同。可箭头没动，长度也没变——变的是读数。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-14 和角公式、L0-20 矢量</span>
+    <span>这一节要回答：转一下坐标轴，哪些数变了、哪些没变？</span>
+  </div>
+</header>
+
+<p class="lede">上一节把矢量拆成两个数。那两个数是谁的？是箭头的，还是那把尺子的？答案在换一次尺子的时候才看得清。</p>
+
+<p>拿一支长 5 的箭头，尖端在 \((3,4)\)。把坐标轴逆时针拧 \(30^\circ\)，箭头一动不动，可重新读数变成 \((4.60,\ 1.96)\)。两个数与原来完全不同，平方和却还是 25。这不是巧合，而是一整套“读数会变、事实不变”的算法。</p>
+
+<p>这件事在物理里不是花边。观察者可以随便摆坐标轴，物理定律不能跟着改。分清哪些是读数、哪些是事实，才写得出对谁都成立的式子。</p>
+
+
+<h2 id="s-L0-21-01">两把尺子，一支箭头</h2>
+
+<p>二维平面需要两把互相垂直、长度都是 1 的尺子，叫基矢量。习惯取 \(\mathbf i=(1,0)\) 朝东、\(\mathbf j=(0,1)\) 朝北。任何矢量都能写成两个分量分别乘以尺子再相加：</p>
+
+<div class="eq" id="eq-1-4-21-01">
+  \[ \mathbf A=A_x\mathbf i+A_y\mathbf j. \]
+</div>
+
+<p>把整组基逆时针转过 \(\theta\)，新基在旧坐标里是</p>
+
+<div class="eq" id="eq-1-4-21-02">
+  \[ \mathbf i'=(\cos\theta,\ \sin\theta),\qquad \mathbf j'=(-\sin\theta,\ \cos\theta). \]
+</div>
+
+<p>这两个方向就是单位圆上相隔 \(90^\circ\) 的两点：\(\mathbf i'\) 转过 \(\theta\)，\(\mathbf j'\) 再往前 \(90^\circ\)。长度都是 \(\cos^2\theta+\sin^2\theta=1\)，又互相垂直，所以还是一组合法的尺子，只是摆歪了。第二把尺子的横坐标带负号，是因为它跑到左边去了：\(\theta=30^\circ\) 时 \(\mathbf j'=(-0.5,\ 0.866)\)，指向左上。</p>
+
+<p>新分量怎么读？投影。矢量在新尺子方向上的影子长度，就是新分量。求 \(\mathbf i'\) 方向上的投影，把 \(\mathbf A\) 的两个旧分量分别投过去：\(\mathbf i\) 与 \(\mathbf i'\) 的夹角是 \(\theta\)，投影是 \(\cos\theta\)；\(\mathbf j\) 与 \(\mathbf i'\) 的夹角是 \(90^\circ-\theta\)，投影是 \(\sin\theta\)。于是</p>
+
+<div class="eq" id="eq-1-4-21-03">
+  \[ A_{x'}=A_x\cos\theta+A_y\sin\theta. \]
+</div>
+
+<p>\(\mathbf j'\) 方向同理，两项各带一个负号，得到</p>
+
+<div class="eq" id="eq-1-4-21-04">
+  \[ A_{x'}=A_x\cos\theta+A_y\sin\theta,\qquad A_{y'}=-A_x\sin\theta+A_y\cos\theta. \]
+</div>
+
+<p>写成矩阵就是那个反复出现的旋转矩阵。注意这套公式里 \(\sin\) 的符号：横式取正号，纵式取负号。代 \((3,4)\)、\(\theta=30^\circ\) 验一遍：\(A_{x'}=3\times0.866+4\times0.5=2.598+2=4.598\approx4.60\)；\(A_{y'}=-3\times0.5+4\times0.866=-1.5+3.464=1.964\approx1.96\)。</p>
+
+<figure class="lab" id="fig-axis-rotation">
+  <div class="lab-head"><span class="fig-no">图 4-04</span><h3>拧坐标轴，读数跟着变</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="坐标轴逆时针转 30 度后，矢量 (3,4) 的新分量是 4.60 与 1.96">
+      <title>坐标轴旋转后同一矢量的分量变化</title>
+      <desc>红色箭头固定在 (3,4)，青色两条线是逆时针转 30 度的新坐标轴。虚线把箭头投影到新轴上，得到新横分量约 4.60、新纵分量约 1.96，平方和仍为 25。</desc>
+      <defs>
+        <marker id="ar-21-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/>
+        </marker>
+      </defs>
+      <g id="fig-rot-axes">
+        <line x1="56" y1="280" x2="690" y2="280" class="grid"/>
+        <line x1="320" y1="16" x2="320" y2="332" class="grid"/>
+        <line x1="248" y1="322" x2="553" y2="146" stroke="var(--accent)" stroke-width="1.2"/>
+        <line x1="320" y1="280" x2="253" y2="164" stroke="var(--accent)" stroke-width="1.2" stroke-opacity="0.55"/>
+        <text x="560" y="142" class="mathlabel" fill="var(--accent)">x′</text>
+        <text x="243" y="158" class="mathlabel" fill="var(--accent)">y′</text>
+        <text x="690" y="276" class="mathlabel">x</text>
+        <text x="326" y="20" class="mathlabel">y</text>
+        <text x="334" y="298" class="lbl">O</text>
+        <path d="M382 280 A62 62 0 0 0 373.7 249" fill="none" stroke="var(--warm)" stroke-width="1.2"/>
+        <text x="397" y="264" class="mathlabel" fill="var(--warm)">30°</text>
+      </g>
+      <g id="fig-rot-vector">
+        <line x1="446" y1="112" x2="487.2" y2="183.4" class="ghost"/>
+        <line x1="446" y1="112" x2="278.8" y2="208.6" class="ghost"/>
+        <line x1="320" y1="280" x2="487.2" y2="183.4" stroke="var(--warm)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="320" y1="280" x2="278.8" y2="208.6" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="320" y1="280" x2="446" y2="112" stroke="var(--ink)" stroke-width="2.6" marker-end="url(#ar-21-ink)"/>
+        <text x="456" y="104" class="mathlabel">A (3, 4)</text>
+        <text x="500" y="198" class="mathlabel" fill="var(--warm)">新横分量 4.60</text>
+        <text x="268" y="226" text-anchor="end" class="mathlabel" fill="var(--red)">新纵分量 1.96</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>红箭头一直是 \((3,4)\)，青色两条线是新坐标轴，虚线是箭头在新轴上的投影。拧到 \(90^\circ\)，读数变成 \((4,-3)\)：两个数换了位置、其中一个变号，平方和始终是 25。</p></figcaption>
+</figure>
+
+<p>把箭头本身转 \(\theta\)、坐标轴不动，得到的矩阵是另一个：横式里是 \(\cos\) 减 \(\sin\)。两种操作在纸上看起来很像，物理含义相反——一个是“换尺子”，一个是“转物体”。换尺子时物体没动，读数变了；转物体时尺子没动，读数也变了。两个矩阵互为逆，混用会把方向转反，这是力学里符号错误的常见来源。</p>
+
+<h2 id="s-L0-21-02">长度为什么不变</h2>
+
+<p>把两个新分量平方相加，展开：</p>
+
+<div class="eq" id="eq-1-4-21-05">
+  \[ A_{x'}^2+A_{y'}^2=(A_x\cos\theta+A_y\sin\theta)^2+(-A_x\sin\theta+A_y\cos\theta)^2. \]
+</div>
+
+<p>第一式给出 \(A_x^2\cos^2\theta+2A_xA_y\sin\theta\cos\theta+A_y^2\sin^2\theta\)，第二式给出 \(A_x^2\sin^2\theta-2A_xA_y\sin\theta\cos\theta+A_y^2\cos^2\theta\)。两个交叉项一正一负，正好抵消；剩下的按 \(\cos^2\theta+\sin^2\theta=1\) 收拢：</p>
+
+<div class="eq" id="eq-1-4-21-06">
+  \[ A_{x'}^2+A_{y'}^2=A_x^2+A_y^2=|\mathbf A|^2. \]
+</div>
+
+<p>交叉项能抵消，靠的是新基仍然正交。要是两把尺子夹角 \(60^\circ\)，平方和里会剩下一个 \(2A_xA_y\cos60^\circ\)，长度就不等于 \(\sqrt{A_x^2+A_y^2}\) 了。所以“正交”不是装饰，是这条公式的前提；也说明为什么教材一律先取正交基，斜交基的计算留到需要的时候再补交叉项。</p>
+
+<p>这条式子还顺手证了一件事：长度只依赖箭头本身。换谁来看、轴怎么摆，算出来的 \(|\mathbf A|\) 都是同一个数。分量的数值可以变，长度不能变——否则“同一支箭头”这个说法就站不住了。</p>
+
+<h2 id="s-L0-21-03">转两次，等于转一次</h2>
+
+<p>先转 \(\theta_1\) 再转 \(\theta_2\)，应该等于一次转 \(\theta_1+\theta_2\)。把两个矩阵乘起来，左上角那个元素是</p>
+
+<div class="eq" id="eq-1-4-21-07">
+  \[ \cos\theta_2\cos\theta_1-\sin\theta_2\sin\theta_1=\cos(\theta_1+\theta_2). \]
+</div>
+
+<p>其余三个元素分别是 \(-\sin(\theta_1+\theta_2)\)、\(\sin(\theta_1+\theta_2)\)、\(\cos(\theta_1+\theta_2)\)。正好拼成 \(R(\theta_1+\theta_2)\)。</p>
+
+<p>四个元素全部对上，靠的是第 14 课的和角公式。矩阵乘法在这里不是新东西，它只是把“转两次”这个几何操作翻译成代数，翻译的结果必须和角公式一致——否则几何就自相矛盾了。换句话说，和角公式不是背下来的恒等式，它是“转两次等于转一次”的代数写法。</p>
+
+<figure class="lab" id="fig-two-rotations">
+  <div class="lab-head"><span class="fig-no">图 4-05</span><h3>转两次，落在一次的位置上</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="原矢量先转 40 度再转 30 度，落在累计 70 度的位置">
+      <title>两次旋转合成一次旋转</title>
+      <desc>灰色虚线是原矢量，青色箭头是转过 40 度的位置，红色箭头是再转 30 度、累计 70 度的位置。两段圆弧分别标出 40 度与累计 70 度。</desc>
+      <defs>
+        <marker id="ar-21-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+        </marker>
+        <marker id="ar-21-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--red)"/>
+        </marker>
+      </defs>
+      <g id="fig-twist-axes">
+        <line x1="56" y1="280" x2="690" y2="280" class="grid"/>
+        <line x1="330" y1="16" x2="330" y2="332" class="grid"/>
+        <text x="690" y="276" class="mathlabel">x</text>
+        <text x="336" y="20" class="mathlabel">y</text>
+        <text x="322" y="298" text-anchor="end" class="lbl">O</text>
+      </g>
+      <g id="fig-twist-arrows">
+        <path d="M378 216 A80 80 0 0 0 325.6 200.1" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+        <path d="M393 196 A105 105 0 0 0 272.6 192" fill="none" stroke="var(--red)" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="358" y="196" class="mathlabel" fill="var(--accent)">40°</text>
+        <line x1="330" y1="280" x2="468" y2="96" class="ghost"/>
+        <line x1="330" y1="280" x2="317.4" y2="50.3" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#ar-21-teal)"/>
+        <line x1="330" y1="280" x2="204.3" y2="87.4" stroke="var(--red)" stroke-width="2.6" marker-end="url(#ar-21-red)"/>
+        <text x="476" y="118" class="lbl">原方向</text>
+        <text x="324" y="40" text-anchor="end" class="lbl" fill="var(--accent)">先转 40°</text>
+        <text x="196" y="80" text-anchor="end" class="lbl" fill="var(--red)">共 70°</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>灰色是原矢量，第一个转角固定为 \(40^\circ\)；青色是转一次的位置，红色是再转一次的位置。第二次转 \(30^\circ\)，红线落在累计 \(70^\circ\) 处；若第二次转 \(50^\circ\)，它就落在 \(90^\circ\) 上，和直接转 \(90^\circ\) 完全重合。角度相加，矩阵相乘。</p></figcaption>
+</figure>
+
+<h2 id="s-L0-21-04">哪些量是客观的</h2>
+
+<p>换基以后，分量变了，长度没变，两支箭头的夹角也没变。这类“换坐标也不变”的量叫不变量。二维旋转下，长度平方 \(A_x^2+A_y^2\) 和点积 \(A_xB_x+A_yB_y\) 都是不变量；下一节会证明点积。</p>
+
+<p>这件事的份量比看上去大。物理定律不能依赖观察者怎么摆坐标轴——换个人来测，定律得是同一句话。所以定律要写成矢量式、张量式，让两边在换坐标时同步变形；而质量、长度、能量这些标量，压根不受影响。第五卷讲狭义相对论时，洛伦兹变换换的不再是空间方向，但“定律形式不变”这条要求一模一样。</p>
+
+<div class="wrong">
+  <span class="tag">把换基当成转矢量</span>
+  <p>题目说“坐标轴逆时针转 \(90^\circ\)”，有人套了主动旋转的矩阵，算出 \(A_{x'}=3\cos90^\circ-4\sin90^\circ=-4\)。</p>
+  <p>代回图 4-04 看一眼：坐标轴转 \(90^\circ\) 后，新 \(x'\) 轴指向原 \(y\) 方向，箭头在新横轴上的影子应当等于原来的纵分量 4，是正的。正确答案是 \((4,-3)\)。两个矩阵只差一个 \(\sin\) 的符号，选错就把整个矢量镜像了。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">用斜交基也套平方和</span>
+  <p>两把尺子夹角 \(60^\circ\)，矢量在这两个方向上分量都是 1，于是长度算成 \(\sqrt{1+1}=\sqrt2\)。</p>
+  <p>画出来看：两个单位矢量夹角 \(60^\circ\)，首尾相接后的合成长度是 \(\sqrt{1+1+2\cos60^\circ}=\sqrt3\approx1.732\)，不是 \(\sqrt2\approx1.414\)。平方和公式只在正交基下成立。斜交基要补上交叉项，这也是为什么教材一律先取正交基。</p>
+</div>
+
+<h2 id="s-L0-21-05">边界：转轴不是转物体，二维也不是三维</h2>
+
+<p>整套公式有一条前提：基是正交的，两把尺子长度都是 1。换成斜交基，投影公式里会出现额外的分母，长度平方要补交叉项。换个长度不为 1 的尺子，分量还得除以尺子长度。教材先取标准正交基，就是为了让这些因子都等于 1，式子干净。</p>
+
+<p>转轴和转物体是两件相反的事。轴逆时针转 \(\theta\)，等于让所有矢量在旧坐标里顺时针转 \(\theta\)；两者的矩阵互为逆。题目里出现“坐标轴转”还是“物体转”，先分清，再选矩阵。选错的后果不是符号难看，而是结果整体镜像，图上一眼能看出来。</p>
+
+<p>角度相加只对绕同一根轴有效。二维里只有一根轴，随便转都交换；到了三维，绕 \(x\) 轴转 \(90^\circ\) 再绕 \(y\) 轴转 \(90^\circ\)，与反过来做，结果不同——旋转的次序开始起作用。这也是三维转动比二维难的原因，本卷不展开。</p>
+
+<p>下一节把“投影”单独做成一种乘法。长度不变量已经证明，点积不变量只差一步。</p>
+
+<h2 id="s-L0-21-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">代公式</span><span>\(\mathbf A=(1,0)\)，基逆时针转 \(60^\circ\)，求新分量。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(A_{x'}=1\times\frac12+0\times\frac{\sqrt3}{2}=\frac12\)，\(A_{y'}=-1\times\frac{\sqrt3}{2}+0\times\frac12=-\frac{\sqrt3}{2}\approx-0.866\)。</p>
+    <p>长度检验：\(\frac14+\frac34=1\)。新纵分量为负，说明原来的正东方向在新坐标里偏向右下，与坐标轴逆时针转 \(60^\circ\) 的几何一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">特殊方向</span><span>\(\mathbf A=(2,2)\)，新基逆时针转 \(45^\circ\)，求新分量。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\cos45^\circ=\sin45^\circ=\frac{\sqrt2}{2}\)：\(A_{x'}=2\times\frac{\sqrt2}{2}+2\times\frac{\sqrt2}{2}=2\sqrt2\approx2.828\)，\(A_{y'}=-2\times\frac{\sqrt2}{2}+2\times\frac{\sqrt2}{2}=0\)。</p>
+    <p>\((2,2)\) 本来就沿 \(45^\circ\) 方向，把新横轴转到这个方向，矢量整个落在新横轴上，纵分量为零。长度 \(2\sqrt2=\sqrt8\)，没变。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>基转 \(360^\circ\) 与 \(180^\circ\) 时，新分量各是什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(360^\circ\)：\(\cos=1\)、\(\sin=0\)，新分量等于旧分量。转一整圈回到原处。</p>
+    <p>\(180^\circ\)：\(\cos=-1\)、\(\sin=0\)，新分量是 \((-A_x,-A_y)\)，整体变号。两根轴同时反向，读数全反，长度不变。三维里只反一根轴才会改变手性，二维没有这个问题。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">综合</span><span>\(\mathbf A=(0,5)\)，坐标轴逆时针转 \(60^\circ\)，求新分量并核对长度。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(A_{x'}=0\times0.5+5\times\frac{\sqrt3}{2}=5\times0.866\approx4.330\)。</p>
+    <p>\(A_{y'}=-0\times\frac{\sqrt3}{2}+5\times0.5=2.5\)。</p>
+    <p>核对：\(4.330^2+2.5^2=18.75+6.25=25\)，开方得 5。箭头原来正朝北，轴逆时针转 \(60^\circ\) 后，它在新坐标里偏向左上，横分量大、纵分量小，与几何相符。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L0-20.html"><span class="dir">上一课 · L0-20</span><span class="to">← 有方向的量</span></a>
+  <a class="next" href="L0-22.html"><span class="dir">下一课 · L0-22</span><span class="to">顺着多少，绕着多少 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

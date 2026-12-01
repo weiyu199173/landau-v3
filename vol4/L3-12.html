@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-12 采样定理与不确定性 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-01.html">01</a><a href="L3-02.html">02</a><a href="L3-03.html">03</a>
+    <a href="L3-04.html">04</a><a href="L3-05.html">05</a><a href="L3-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 2 章 · L3-12</span></div>
+  <h1>采样定理与不确定性</h1>
+  <p class="standfirst">一张 \(44.1\ \mathrm{kHz}\) 采样率的 CD，把每秒的声音切成了四万四千个数字。放出来却听不出切口。反过来，老电影里飞速转动的车轮会突然倒转，赛车明明向前，轮辐却慢慢向后爬。前者说明离散样本够密时能还原连续信号，后者说明不够密时高频会伪装成低频。两件事背后是同一个频谱图像。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-08 傅里叶变换、L3-09 δ 与卷积</span>
+    <span>这一节解决：频谱复制 · Nyquist 率 · 混叠 · 时频宽度下限</span>
+  </div>
+</header>
+
+<p class="lede">采样不是“丢掉中间的点”，而是乘上一列 δ。δ 梳的傅里叶变换还是 δ 梳，乘 δ 梳在频域就是与 δ 梳卷积——卷积 δ 等于平移。所以采样后的频谱，是原频谱以 \(\omega_s=2\pi/T\) 为周期做的无限次复制。副本之间留不留空隙，只看一件事：原谱有多宽，复制间隔有多大。空隙在，原谱就取得回来；空隙没了，副本叠在一起，谁也分不开。</p>
+
+<h2 id="s-L3-12-01">采样后的频谱是一排复制品</h2>
+
+<p>理想采样写成一处乘法。取间隔 \(T\)，把连续信号 \(f(t)\) 乘上梳子 \(\delta_T(t)=\sum_n\delta(t-nT)\)：</p>
+
+<div class="eq" id="eq-4-2-12-01">
+  \[ f_s(t)=f(t)\sum_{n=-\infty}^{\infty}\delta(t-nT)=f(t)\,\delta_T(t). \]
+</div>
+
+<p>这个式子看起来只是记号，其实已经包含了全部信息：乘 δ 等于取值，\(\int f(t)\delta(t-nT)\mathrm dt=f(nT)\)，所以 \(f_s\) 就是样本序列。接下来到频域。\(\delta_T\) 的傅里叶变换是另一列梳子，间隔换成 \(\omega_s\)：</p>
+
+<div class="eq" id="eq-4-2-12-02">
+  \[ \mathcal F[\delta_T]=\frac{2\pi}{T}\sum_{k=-\infty}^{\infty}\delta(\omega-k\omega_s),\qquad \omega_s=\frac{2\pi}{T}. \]
+</div>
+
+<p>时域相乘对应频域卷积，于是</p>
+
+<div class="eq" id="eq-4-2-12-03">
+  \[ \hat f_s(\omega)=\frac{1}{2\pi}\hat f*\mathcal F[\delta_T]=\frac{1}{T}\sum_{k=-\infty}^{\infty}\hat f(\omega-k\omega_s). \]
+</div>
+
+<p>读法是逐字的：原谱被搬到了 \(k\omega_s\) 的每个位置，幅度都是原来的 \(1/T\)。不是近似，是等式（在广义函数意义下）。采样越密，\(T\) 越小，\(\omega_s\) 越大，复制品之间离得越远。</p>
+
+<p>这也解释了“为什么离散样本能携带连续信号的全部信息”。样本看上去只有一串数，但在频域里，它把原谱连同无穷多份副本一起存了下来。只要副本不重叠，取其中任意一份就能恢复原谱。</p>
+
+<figure class="lab" id="fig-alias">
+  <div class="lab-head"><span class="fig-no">图 2-15</span><h3>频谱的复制品，什么时候会压到一起</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="带限频谱以采样频率为周期复制，以及重叠区域"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-fs">采样率 \(f_s\) <output id="o-fs">800</output> Hz</label><input id="s-fs" type="range" min="500" max="1500" step="10" value="800" data-dp="0"></div>
+    <div class="ctrl"><label for="s-bw">信号半带宽 \(B\) <output id="o-bw">300</output> Hz</label><input id="s-bw" type="range" min="50" max="600" step="10" value="300" data-dp="0"></div>
+    <div class="readout" id="alias-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青色的三角是原谱，半宽 \(B\)；金色三角是按 \(f_s\) 的整数倍平移到两侧的复制品。把 \(B\) 往上推，或把 \(f_s\) 往下拉，盯住两条 \(f_s/2\) 界线：一旦 \(B\gt f_s/2\)，相邻三角的裙边交错，交错的那段用朱红标出，这就是混叠带。读数给出重叠宽度与判定，单位 Hz。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-12-02">2 倍这个数从哪来</h2>
+
+<p>要让副本不重叠，最低要求是原谱的支撑不超过相邻副本间距的一半。若 \(\hat f\) 只在 \(|\omega|\lt\omega_{\max}\) 内非零，条件就是</p>
+
+<div class="eq" id="eq-4-2-12-04">
+  \[ \omega_s\gt2\omega_{\max}\qquad\Longleftrightarrow\qquad T\lt\frac{\pi}{\omega_{\max}}\qquad\Longleftrightarrow\qquad f_s\gt2f_{\max}. \]
+</div>
+
+<p>“2 倍”没有神秘来源，它只是“两份半宽加起来不能超过一份间隔”：原谱半宽 \(B\)，两边各占 \(B\)，相邻副本中心距 \(f_s\)，不重叠要求 \(2B\lt f_s\)。等号时两副本刚好在 \(f_s/2\) 处尖对尖接触，边界上的分量既属于左边也属于右边，相位无法确定。</p>
+
+<p>满足条件后，用一个理想低通（截止 \(f_s/2\)）把 \(k=0\) 那份孤零零地框出来，就恢复了原谱。低通的频率响应是矩形，矩形窗的逆变换是 sinc，所以重建公式是一串 sinc 的和：</p>
+
+<div class="eq" id="eq-4-2-12-05">
+  \[ f(t)=\sum_{n=-\infty}^{\infty}f(nT)\,\mathrm{sinc}\!\left(\frac{t-nT}{T}\right),\qquad \mathrm{sinc}(u)=\frac{\sin\pi u}{\pi u}. \]
+</div>
+
+<p>为什么偏偏是 sinc：它在 \(t=nT\) 处取 \(1\)，在其他所有样本点 \(mT\)（\(m\ne n\)）处取 \(0\)。这条插值性质保证了重建在采样点上精确复现。每个样本配一把这样的“帽子”，帽子之间互不干扰，加起来就是原信号。sinc 的尾巴衰减很慢（按 \(1/t\)），所以重建对样本的微小误差敏感——这也是实际系统宁可在采样前多滤一道的原因。</p>
+
+<p>工程上的数字都贴着这条定理。音频上限 \(20\ \mathrm{kHz}\)，理论采样率须高于 \(40\ \mathrm{kHz}\)；CD 取 \(44.1\ \mathrm{kHz}\)，多出的 \(4.1\ \mathrm{kHz}\) 是给抗混叠滤波器的过渡带。电话语音带限 \(3.4\ \mathrm{kHz}\)，采样 \(8\ \mathrm{kHz}\)，同样留了余量。定理给的是下限，工程给的是下限加余量。</p>
+
+<h2 id="s-L3-12-03">折叠：混叠为什么修不回来</h2>
+
+<p>把采样率降下来，副本开始重叠。此时 \([-\omega_s/2,\omega_s/2]\) 里的谱是好几份的和，高频的那份被“折”了进来。具体地，任何频率 \(\omega\) 与</p>
+
+<div class="eq" id="eq-4-2-12-06">
+  \[ \omega'=\omega-k\omega_s\quad(k\ \text{使}\ \omega'\in[-\omega_s/2,\omega_s/2]) \]
+</div>
+
+<p>在样本上完全不可区分。原因是离散时刻的复指数只认模 \(2\pi/T\)：</p>
+
+<div class="eq" id="eq-4-2-12-07">
+  \[ \mathrm e^{\mathrm i\omega nT}=\mathrm e^{\mathrm i(\omega-k\omega_s)nT}\cdot\mathrm e^{\mathrm ik\omega_snT}=\mathrm e^{\mathrm i\omega' nT}, \]
+</div>
+
+<p>最后一步用了 \(\mathrm e^{\mathrm ik\omega_snT}=\mathrm e^{2\pi\mathrm ikn}=1\)。两个频率在所有采样时刻给出完全相同的值，那么任何只看样本的后处理都无法把它们分开。这不是“算法不够好”，是信息在采样那一刻就已经合并了。</p>
+
+<p>算例 12.1 用 \(f_s=800\ \mathrm{Hz}\) 走一遍。规则是把 \(f\) 减去最接近的整数倍 \(f_s\)，使结果落进 \([-400,400]\ \mathrm{Hz}\)，再取绝对值。\(1000\ \mathrm{Hz}\) 折成 \(1000-800=200\ \mathrm{Hz}\)；\(1200\ \mathrm{Hz}\) 折成 \(1200-800=400\ \mathrm{Hz}\)（正好落在 Nyquist 边界，幅度与相位都会失真）；\(1800\ \mathrm{Hz}\) 折成 \(1800-2\times800=200\ \mathrm{Hz}\)；\(2600\ \mathrm{Hz}\) 折成 \(2600-3\times800=200\ \mathrm{Hz}\)。三个完全不同的输入，折成同一个 \(200\ \mathrm{Hz}\)。</p>
+
+<p>逐点验算最清楚。取 \(1000\ \mathrm{Hz}\)，样本为 \(\cos(2\pi\cdot1000\,n/800)=\cos(2\pi\cdot200\,n/800+2\pi n)=\cos(2\pi\cdot200\,n/800)\)。多出来的 \(2\pi n\) 是整圈，余弦看不见。所以这两条曲线在 \(n=0,1,2,\dots\) 上完全重合，中间那段的差别全部丢失。</p>
+
+<p>唯一有效的防线在采样之前：模拟抗混叠低通，把超过 \(f_s/2\) 的分量先压掉。所有 ADC 的第一级都是这个滤波器。采样之后再谈“去混叠”，等于要把已经合并的两份信息重新拆开，没有数学依据。</p>
+
+<div class="wrong">
+  <span class="tag">把 Nyquist 条件写成 \(f_s=2f_{\max}\)</span>
+  <p>“两倍就够了”是常见的记法错误。等号时两副本在 \(f_s/2\) 处相切，该频率上的分量在两份里的相位不同，重建结果依赖你取哪一份，取法不同答案不同。真正的条件是严格大于。工程上还要再留 \(10\%\) 以上的余量，因为抗混叠滤波器不可能做成理想矩形。</p>
+</div>
+<h2 id="s-L3-12-04">时宽与带宽的乘积有硬下限</h2>
+
+<p>采样定理谈的是“够不够”，还有一个问题更基本：一个信号能不能同时在时间上很窄、在频率上也很窄？答案是不能，而且下限可以算出来。</p>
+
+<p>设信号已归一化，\(\int|f|^2\mathrm dt=1\)，能量为 \(1\)。用二阶矩定义两个宽度：</p>
+
+<div class="eq" id="eq-4-2-12-08">
+  \[ \Delta t^2=\int t^2|f(t)|^2\,\mathrm dt,\qquad \Delta\omega^2=\frac{1}{2\pi}\int\omega^2|\hat f(\omega)|^2\,\mathrm d\omega. \]
+</div>
+
+<p>\(\Delta t\) 是能量分布的标准差，\(\Delta\omega\) 是频谱的标准差。两个都是“弥散程度”，不是峰宽，也不是半高宽。定义换成半高宽，常数会变，结论不变。</p>
+
+<p>先把频域的宽度换成时域的积分。由 Parseval，\(\int|f'|^2\mathrm dt=\frac{1}{2\pi}\int\omega^2|\hat f|^2\mathrm d\omega\)。求导在频域就是乘 \(\mathrm i\omega\)，取模平方后 \(\mathrm i\) 消失，只剩 \(\omega^2\)。于是 \(\Delta\omega^2=\int|f'|^2\mathrm dt\)。</p>
+
+<p>现在对 \(tf\) 与 \(f'\) 用 Cauchy–Schwarz：</p>
+
+<div class="eq" id="eq-4-2-12-09">
+  \[ \left(\int|tf|^2\mathrm dt\right)^{1/2}\left(\int|f'|^2\mathrm dt\right)^{1/2}\ge\left|\int tf\,\overline{f'}\,\mathrm dt\right|, \]
+</div>
+
+<p>左边正是 \(\Delta t\,\Delta\omega\)。右边这个积分可以凑成全导数：\(f\bar f'+f'\bar f=\dfrac{\mathrm d}{\mathrm dt}|f|^2\)，所以</p>
+
+<div class="eq" id="eq-4-2-12-10">
+  \[ \Delta t\,\Delta\omega\ge\frac12\left|\int t\,\frac{\mathrm d}{\mathrm dt}|f|^2\,\mathrm dt\right|=\frac12\left|\Bigl[t|f|^2\Bigr]_{-\infty}^{\infty}-\int|f|^2\mathrm dt\right|=\frac12. \]
+</div>
+
+<p>分部积分给出两项。第一项是边界项：\(t|f|^2\) 在两端必须趋于零，否则 \(\Delta t\) 发散，宽度本身就没有意义。第二项是总能量 \(1\)。取绝对值后得到 \(\tfrac12\)。</p>
+
+<p>等号什么时候成立？Cauchy–Schwarz 取等要求两个函数成比例：\(f'\propto tf\)。解这个方程，\(f\propto\mathrm e^{-t^2/(2\sigma^2)}\)，就是高斯。换任何别的形状，乘积都严格大于 \(\tfrac12\)。这也解释了为什么高斯在时域和频域看起来都“最紧凑”——它是唯一同时把两个宽度压到下限的形状。</p>
+
+<p>算例 12.2 把高斯的数算出来。取 \(f(t)=\mathrm e^{-t^2/(2\sigma^2)}\)，它的变换是 \(\hat f(\omega)=\sigma\sqrt{2\pi}\,\mathrm e^{-\sigma^2\omega^2/2}\)。归一化后 \(|f|^2\propto\mathrm e^{-t^2/\sigma^2}\)，是标准差 \(\sigma/\sqrt2\) 的高斯，故 \(\Delta t=\sigma/\sqrt2\)；\(|\hat f|^2\propto\mathrm e^{-\sigma^2\omega^2}\) 的标准差是 \(1/(\sigma\sqrt2)\)，故 \(\Delta\omega=1/(\sigma\sqrt2)\)。两者相乘 \(\dfrac{\sigma}{\sqrt2}\cdot\dfrac{1}{\sigma\sqrt2}=\dfrac12\)，恰好取等。取 \(\sigma=1\)：\(\Delta t\approx0.707\)、\(\Delta\omega\approx0.707\)，乘积 \(0.5\)；把 \(\sigma\) 减半，\(\Delta t\) 减半、\(\Delta\omega\) 加倍，乘积仍是 \(0.5\)。矩形与三角的乘积都严格大于 \(0.5\)。</p>
+
+<p>图 2-16 把三种常见形状的宽度量出来。拖宽度参数，曲线在时域变胖、在频域变瘦，两个读数此消彼长；按形状按钮，乘积跳到一个固定的数：高斯 \(0.5\)，三角 \(0.866\)，双边指数 \(1\)。宽度参数怎么拖，乘积都不动——这是不等式在起作用，不是数值巧合。</p>
+<figure class="lab" id="fig-unc">
+  <div class="lab-head"><span class="fig-no">图 2-16</span><h3>把信号压窄，频谱就摊开：三种形状的宽度乘积</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="三种脉冲波形及其频谱宽度，宽度乘积读数"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-sig">宽度参数 \(\sigma\) <output id="o-sig">1</output></label><input id="s-sig" type="range" min="0.6" max="2" step="0.1" value="1" data-dp="1"></div>
+    <div class="seg" role="group" aria-label="波形选择">
+      <button type="button" id="b-gauss" aria-pressed="true">高斯</button>
+      <button type="button" id="b-tri" aria-pressed="false">三角</button>
+      <button type="button" id="b-exp" aria-pressed="false">双边指数</button>
+    </div>
+    <div class="readout" id="unc-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左图是波形 \(f(t)\)（按峰值归一），右图是归一化的频谱幅度。青线是当前形状，灰虚线是同一 \(\sigma\) 下的高斯作参照。把 \(\sigma\) 从 \(0.6\) 拖到 \(2\)：左图变窄时右图明显变宽，两个宽度读数交换大小，但乘积那一栏纹丝不动。换成三角或双边指数，乘积立刻跳到更大的值。</p></figcaption>
+</figure>
+
+<p>量子力学里的那条不等式是同一件事换了单位。波函数 \(\psi(x)\) 与动量空间波函数 \(\phi(p)\) 互为傅里叶变换，\(p=\hbar k\)，于是</p>
+
+<div class="eq" id="eq-4-2-12-11">
+  \[ \Delta x\,\Delta p\ge\frac{\hbar}{2}. \]
+</div>
+
+<p>推导逐字相同：把 \(t\) 换成 \(x\)，把 \(\omega\) 换成 \(k=p/\hbar\)，常数 \(\tfrac12\) 乘上 \(\hbar\) 就成了 \(\hbar/2\)。\(\hbar\) 的作用只是单位换算，不是“量子效应”的来源。真正的来源是傅里叶变换本身：任何一对共轭变量都受这条约束，与测量仪器无关。</p>
+
+<div class="wrong">
+  <span class="tag">把不确定性当成仪器精度不够</span>
+  <p>“换个更好的探测器，就能同时测准位置和动量。”这句话混淆了两件事。仪器误差是统计意义上的，多做几次平均会变小；\(\Delta x\Delta p\ge\hbar/2\) 说的是同一个量子态上两个分布的标准差之积，重复测量同一个态，分布不会变窄。高斯波包已经取等号，再好的仪器也只能到这个下限。要同时压窄两个宽度，唯一的办法是改变态本身，而那要付出能量代价。</p>
+</div>
+
+<p>再泼一盆冷水给“完美重建”。定理的前提是严格带限：频谱在某个 \(f_{\max}\) 之外严格为零。任何只在有限时间内存在的信号，频谱都无限宽——矩形脉冲的频谱是 sinc，旁瓣按 \(1/f\) 衰减到无穷远处。所以真实信号永远不满足前提，重建只能是近似的，误差由被折回来的那部分旁瓣能量决定。采样定理描述的是一个理想极限，工程做的是在这个极限附近讨价还价。</p>
+
+<h2 id="s-L3-12-05">有限记录：窗、泄漏与分辨率</h2>
+
+<p>实际采样只能取有限长的一段，\(N\) 个点。这在数学上等于把无限长信号乘一个窗 \(w(t)\)，最常用的是矩形窗（在记录区间内为 \(1\)，外面为 \(0\)）。时域相乘，频域卷积，观测到的频谱是</p>
+
+<div class="eq" id="eq-4-2-12-12">
+  \[ \hat f_{\text{obs}}=\hat f*\hat w. \]
+</div>
+
+<p>矩形窗的频谱是 sinc，它有主瓣，也有一串衰减很慢的旁瓣。于是两个后果。</p>
+
+<p>第一是泄漏。一个纯粹的单频信号，被截断之后频谱不再是一根竖线，而是 sinc 型的主瓣加两侧的旁瓣。能量从那一根线“漏”到了邻近频率上。录得越短，主瓣越宽，漏得越厉害。</p>
+
+<p>第二是分辨率。记录长度 \(T_{\text{rec}}\) 决定频率分辨率 \(\Delta f\sim1/T_{\text{rec}}\)。要分开相差 \(1\ \mathrm{Hz}\) 的两个音，至少要录 \(1\ \mathrm{s}\)；要分开 \(0.1\ \mathrm{Hz}\)，至少要 \(10\ \mathrm{s}\)。这不是算法限制，是 \(\Delta t\Delta\omega\ge\tfrac12\) 的直接后果：时间窗口给定，频率窗口就有下限。</p>
+
+<p>补救的办法是换窗。汉宁窗、汉明窗、Blackman 窗让两端逐渐降到零，旁瓣被压低一两个数量级，泄漏随之减少。代价是主瓣变宽，分辨率下降。压低旁瓣与保持分辨率不可兼得，这正是那条不等式在工程里的样子——窗函数无非是在两个宽度之间选一个折中点。</p>
+
+<div class="note">
+  <p><b>三个数一起记比背公式有用。</b>采样率决定副本间距，带宽决定副本胖瘦，两者一比就知道有没有混叠；记录长度决定频率分辨率，它与采样率无关——采样率再高，只录 \(1\ \mathrm{ms}\)，也分不开 \(1\ \mathrm{kHz}\) 附近的两个音。最后，任何“先采样后修混叠”的说法都不成立，抗混叠滤波只能放在 ADC 前面。</p>
+</div>
+
+<h2 id="s-L3-12-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>要数字化最高频率 \(20\ \mathrm{kHz}\) 的音频，最低采样率是多少？为什么 CD 用 \(44.1\ \mathrm{kHz}\) 而不是 \(40\ \mathrm{kHz}\)？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>最低：</b>条件是 \(f_s\gt2\times20=40\ \mathrm{kHz}\)，严格大于，所以最低值只是“略高于 \(40\ \mathrm{kHz}\)”，\(40\ \mathrm{kHz}\) 本身不合格。</p>
+    <p><b>为什么 44.1：</b>抗混叠滤波器不是理想矩形，从通带到阻带需要一个过渡带，\(40\) 到 \(44.1\ \mathrm{kHz}\) 之间的 \(4.1\ \mathrm{kHz}\) 就是留给它的；此外这个数与早期视频场频等历史标准兼容，略高于理论值也能容忍时钟抖动。</p>
+    <p><b>要点：</b>Nyquist 是数学下限，工程要在下限之上留余量；余量的大小由滤波器的阶数与成本决定。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>采样率 \(1000\ \mathrm{Hz}\)，输入 \(1500\ \mathrm{Hz}\) 与 \(2500\ \mathrm{Hz}\)，表观频率各是多少？两者在样本上是否相同？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>折叠：</b>\(1500-1000=500\ \mathrm{Hz}\)；\(2500-2\times1000=500\ \mathrm{Hz}\)。都落在 \(f_s/2=500\ \mathrm{Hz}\) 这条边界上。</p>
+    <p><b>逐点核对：</b>\(\cos(2\pi\cdot1500\,n/1000)=\cos(3\pi n)=\cos(\pi n)\)；\(\cos(2\pi\cdot2500\,n/1000)=\cos(5\pi n)=\cos(\pi n)\)。\(n\) 为整数时两者恒等，样本完全相同。</p>
+    <p><b>注意：</b>这是“临界混叠”。两个频率都正好压在 Nyquist 边界上，表观频率同为 \(500\ \mathrm{Hz}\)，且相位信息已经丢失——只用样本无法判断输入是 \(1500\) 还是 \(2500\)。这也说明条件必须写成严格大于，等号处没有安全余量。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>一个只持续 \(1\ \mathrm{ms}\) 的脉冲，频谱宽度大约多少？为什么它不可能被有限采样率完美重建？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>量级：</b>由 \(\Delta t\,\Delta f\ge\dfrac{1}{4\pi}\)（把 \(\Delta\omega=2\pi\Delta f\) 代进去），\(\Delta t\sim1\ \mathrm{ms}\) 给 \(\Delta f\sim\dfrac{1}{4\pi\times10^{-3}}\approx80\ \mathrm{Hz}\)。这只是标准差意义上的宽度。</p>
+    <p><b>真正的问题：</b>矩形脉冲的频谱是 sinc，支撑是无限宽，旁瓣按 \(1/f\) 衰减但永不截断，不是“\(80\ \mathrm{Hz}\) 以内”。标准差小，不等于支撑有限。</p>
+    <p><b>结论：</b>有限时长 \(\Rightarrow\) 频谱无限宽 \(\Rightarrow\) 不满足严格带限 \(\Rightarrow\) Nyquist 定理的前提不成立。任何有限采样率都会把无穷宽的高频折回来，只能近似：先低通到 \(f_s/2\)，把脉冲当作“带限近似”，误差由被切掉的旁瓣能量决定。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-11.html"><span class="dir">上一课 · L3-11</span><span class="to">← 用变换法解微分方程</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  /* ---------- 图 2-15 频谱复制与混叠 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-alias svg');
+    var FMIN=-2400, FMAX=2400, X0=86, X1=678, AX=252;
+    function px(f){ return X0 + (f-FMIN)/(FMAX-FMIN)*(X1-X0); }
+    function py(v){ return AX - v*100; }
+    var gBase = el('g', {}, svg), i, f;
+    el('line', {x1:X0, y1:AX, x2:X1+4, y2:AX, class:'axis'}, gBase);
+    el('text', {x:X1-4, y:AX+34, 'font-size':'10', fill:'#7c7566', 'text-anchor':'end', text:'f (Hz)'}, gBase);
+    el('text', {x:px(0), y:AX+18, 'font-size':'9.5', fill:'#7c7566', 'text-anchor':'middle', text:'0'}, gBase);
+    for(i=-2000;i<=2000;i+=1000){
+      if(i===0) continue;
+      el('line', {x1:px(i), y1:AX, x2:px(i), y2:AX+4, class:'axis'}, gBase);
+      el('text', {x:px(i), y:AX+18, 'font-size':'9.5', fill:'#7c7566', 'text-anchor':'middle', text:num(i,0)}, gBase);
+    }
+    el('text', {x:X0, y:40, 'font-size':'10.5', fill:'#1f5c5f', text:'原谱与它的复制品，幅度各为 1/T'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function tri(g, fc, B, color, h, dash, lab){
+      var pts = px(fc-B)+','+AX+' '+px(fc)+','+py(h)+' '+px(fc+B)+','+AX;
+      el('polygon', {points:pts, fill:'none', stroke:color, 'stroke-width':dash?'1.4':'2.2', 'stroke-dasharray':dash?'5 4':'0', 'stroke-linejoin':'round'}, g);
+      if(lab) el('text', {x:px(fc), y:py(h)-8, 'font-size':'10', fill:color, 'text-anchor':'middle', text:lab}, g);
+    }
+    function draw(){
+      var fs = parseFloat(document.getElementById('s-fs').value);
+      var B = parseFloat(document.getElementById('s-bw').value);
+      L.clear(gDyn);
+      var half = px(fs/2);
+      el('line', {x1:half, y1:60, x2:half, y2:AX, stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'6 4'}, gDyn);
+      el('line', {x1:px(-fs/2), y1:60, x2:px(-fs/2), y2:AX, stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'6 4'}, gDyn);
+      el('text', {x:half+4, y:54, 'font-size':'9.5', fill:'#a9853f', text:'f_s/2 = '+num(fs/2,0)}, gDyn);
+      var k;
+      for(k=-4;k<=4;k++){
+        if(k===0) continue;
+        if(k*fs-B > FMAX || k*fs+B < FMIN) continue;
+        tri(gDyn, k*fs, B, '#a9853f', 0.72, true, 'k='+num(k,0));
+      }
+      tri(gDyn, 0, B, '#1f5c5f', 1, false, 'k=0');
+      var ov = 2*B - fs;
+      if(ov > 0){
+        el('rect', {x:px(fs-B), y:py(0.44), width:(px(B)-px(fs-B)), height:(AX-py(0.44)), fill:'#a8442c', opacity:'0.16'}, gDyn);
+        el('rect', {x:px(-B), y:py(0.44), width:(px(B-fs)-px(-B)), height:(AX-py(0.44)), fill:'#a8442c', opacity:'0.16'}, gDyn);
+        el('text', {x:px(fs/2), y:py(0.52), 'font-size':'10', fill:'#a8442c', 'text-anchor':'middle', text:'重叠 '+num(ov,0)+' Hz'}, gDyn);
+      }
+      var verdict = ov > 0 ? '混叠' : '无混叠';
+      document.getElementById('alias-read').innerHTML =
+        'f_s = '+num(fs,0)+' Hz　B = '+num(B,0)+' Hz　f_s/2 = '+num(fs/2,0)+' Hz　'+
+        '重叠宽度 = '+num(Math.max(ov,0),0)+' Hz　判定：<b>'+verdict+'</b>';
+    }
+    L.bind('s-fs', draw);
+    L.bind('s-bw', draw);
+  })();
+
+  /* ---------- 图 2-16 时频宽度乘积 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-unc svg');
+    var gBase = el('g', {}, svg);
+    var TL=64, TR=342, CY=232, AMP=132;
+    var WL=392, WR=676, WAMP=132, WMAX=6;
+    function tx(t){ return TL + (t+5)/10*(TR-TL); }
+    function ty(v){ return CY - v*AMP; }
+    function wx(w){ return WL + w/WMAX*(WR-WL); }
+    function wy(v){ return CY - v*WAMP; }
+    function panel(x0,x1,lab){
+      el('line', {x1:x0, y1:CY, x2:x1, y2:CY, class:'axis'}, gBase);
+      el('line', {x1:x0, y1:52, x2:x0, y2:CY, class:'axis'}, gBase);
+      el('line', {x1:x0, y1:ty(0.5), x2:x1, y2:ty(0.5), class:'grid'}, gBase);
+      el('text', {x:x0-8, y:ty(1)+4, 'font-size':'10', fill:'#7c7566', 'text-anchor':'end', text:'1'}, gBase);
+      el('text', {x:x1, y:CY+32, 'font-size':'10', fill:'#7c7566', 'text-anchor':'end', text:lab}, gBase);
+    }
+    panel(TL,TR,'t (s)');
+    panel(WL,WR,'ω (rad/s)');
+    el('text', {x:TL, y:42, 'font-size':'10.5', fill:'#7c7566', text:'时域'}, gBase);
+    el('text', {x:WL, y:42, 'font-size':'10.5', fill:'#7c7566', text:'频域（幅度归一）'}, gBase);
+    var ticks = [1,2,3,4,5,6], i;
+    for(i=0;i<ticks.length;i++){
+      el('text', {x:wx(ticks[i]), y:CY+18, 'font-size':'9.5', fill:'#7c7566', 'text-anchor':'middle', text:String(ticks[i])}, gBase);
+    }
+    var gDyn = el('g', {}, svg);
+    var shape = 'gauss';
+
+    function tf(t,s){
+      if(shape==='gauss') return Math.exp(-t*t/(2*s*s));
+      if(shape==='tri') return Math.max(0, 1-Math.abs(t)/s);
+      return Math.exp(-Math.abs(t)/s);
+    }
+    function Fw(w,s){
+      if(shape==='gauss') return Math.exp(-s*s*w*w/2);
+      if(shape==='tri'){ var u=s*w/2; return u===0?1:Math.pow(Math.sin(u)/u,2); }
+      return 1/(1+s*s*w*w);
+    }
+    function curve(fn, lo, hi, n, xf, yf){
+      var d='', j, x, y, v, pen=false;
+      for(j=0;j<=n;j++){
+        x = lo + (hi-lo)*j/n;
+        v = fn(x);
+        y = yf(v);
+        d += (pen?'L':'M')+xf(x).toFixed(1)+' '+y.toFixed(1);
+        pen = true;
+      }
+      return d;
+    }
+    function draw(){
+      var s = parseFloat(document.getElementById('s-sig').value);
+      L.clear(gDyn);
+      el('path', {d:curve(function(t){ return Math.exp(-t*t/(2*s*s)); }, -5, 5, 300, tx, ty),
+        fill:'none', stroke:'#7c7566', 'stroke-width':'1.1', 'stroke-dasharray':'3 4'}, gDyn);
+      el('path', {d:curve(function(w){ return Math.exp(-s*s*w*w/2); }, 0, WMAX, 300, wx, wy),
+        fill:'none', stroke:'#7c7566', 'stroke-width':'1.1', 'stroke-dasharray':'3 4'}, gDyn);
+      el('path', {d:curve(function(t){ return tf(t,s); }, -5, 5, 400, tx, ty),
+        fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2', 'stroke-linejoin':'round'}, gDyn);
+      el('path', {d:curve(function(w){ return Fw(w,s); }, 0, WMAX, 400, wx, wy),
+        fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2', 'stroke-linejoin':'round'}, gDyn);
+      var dt, dw, nm;
+      if(shape==='gauss'){ dt = s/Math.SQRT2; dw = 1/(s*Math.SQRT2); nm='高斯'; }
+      else if(shape==='tri'){ dt = s/2; dw = Math.sqrt(3)/s; nm='三角'; }
+      else { dt = Math.SQRT2*s; dw = 1/(Math.SQRT2*s); nm='双边指数'; }
+      var note = Math.abs(dt*dw-0.5) < 1e-9 ? '取等' : '严格大于 1/2';
+      document.getElementById('unc-read').innerHTML =
+        nm+'　σ = '+num(s,1)+' s　Δt = '+num(dt,3)+' s　Δω = '+num(dw,3)+' rad/s　'+
+        'ΔtΔω = <b>'+num(dt*dw,3)+'</b>　'+note;
+    }
+    function setShape(name, btn){
+      shape = name;
+      ['b-gauss','b-tri','b-exp'].forEach(function(id){
+        document.getElementById(id).setAttribute('aria-pressed', id===btn ? 'true' : 'false');
+      });
+      draw();
+    }
+    L.bind('s-sig', draw);
+    document.getElementById('b-gauss').addEventListener('click', function(){ setShape('gauss','b-gauss'); });
+    document.getElementById('b-tri').addEventListener('click', function(){ setShape('tri','b-tri'); });
+    document.getElementById('b-exp').addEventListener('click', function(){ setShape('exp','b-exp'); });
+  })();
+
+})();
+</script>
+</body>
+</html>

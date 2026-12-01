@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-20 能量、动量与能动张量 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 3 章 · L4-20</span></div>
+  <h1>能量、动量与能动张量</h1>
+  <p class="standfirst">一束激光打在镜面上，镜面会感到压力。能量密度、能流、动量密度、动量流，这四样东西在实验室系里各有读数；换到跟着光跑的系，它们按一套线性规则重新分配。要把“重新分配”写成协变的形式，四个分量不够，得用一张 \(4\times4\) 的表。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L4-10 四维动量、L4-19 场的作用量</span>
+    <span>这一节解决：为何是二阶张量 · 场的 T · 坡印廷与应力 · 理想流体 · 守恒律</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节取 \(c=1\)，并把 \(\varepsilon_0=\mu_0=1\)（Heaviside 记账）。</b>能量密度、能流、动量密度、应力同单位，\(T^{00}=\frac12(E^2+B^2)\)、\(T^{0i}=+(\mathbf E\times\mathbf B)_i\)、\(T^{\mu\nu}=(\rho+p)u^\mu u^\nu-pg^{\mu\nu}\)。算例里凡出现 \(\mathrm{J/m^3}\)、\(\mathrm{GeV/fm^3}\) 等 SI 或实验单位，都在该处说明换算，恢复单位时显式放回 \(\varepsilon_0,\mu_0\) 与 \(c\)，不与 \(c=1\) 的式子混写。L4-17 的 SI 场公式不能直接代进本节。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="T" data-vol="5">T<sup>μν</sup></button> 能动张量、<button type="button" class="sym-hit" data-sym="u4" data-vol="5">u<sup>μ</sup></button> 四维速度、<button type="button" class="sym-hit" data-sym="eta" data-vol="5">η<sub>μν</sub></button> 闵可夫斯基度规。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">四维动量 \(P^\mu\) 是一个粒子的事。场与流体是连续分布的，每个时空点都要有“多少能量、往哪流、多少动量、往哪流”。四个守恒量，每个都有密度与流，正好排成 \(4\times4\)。守恒律随之压成一条 \(\partial_\nu T^{\mu\nu}=0\)；能量守恒与动量守恒不再是两条独立的账，而是同一张表的两行。</p>
+
+<h2 id="s-L4-20-01">为什么是 4×4，而不是四个</h2>
+
+<p>先数账。能量守恒写成 \(\partial_t u+\nabla\cdot\mathbf S=0\)：\(u\) 是能量密度，\(\mathbf S\) 是能流，三个分量。动量守恒也写成同样的形状：\(\partial_t\mathbf g+\nabla\cdot\boldsymbol{\sigma}=0\)：\(\mathbf g\) 是动量密度（三个分量），\(\boldsymbol{\sigma}\) 是动量流（\(3\times3\)，每给一个方向就有一个三维流）。把“密度”放在第 0 列、“流”放在空间列，四行四列正好装下：</p>
+
+<div class="eq" id="eq-5-3-20-01">
+  \[ \partial_\nu T^{\mu\nu}=0. \]
+  <span class="no">5.3.14</span>
+</div>
+
+<p>读法要固定：\(\mu\) 标记“哪一个守恒量”（0 是能量，1、2、3 是动量分量），\(\nu\) 标记“往哪个方向流”（0 是时间方向，即密度随时间变；\(i\) 是空间方向，即流出去了）。所以 \(T^{00}\) 是能量密度，\(T^{0i}\) 是能流，\(T^{i0}\) 是动量密度，\(T^{ij}\) 是动量流。四个守恒量各有四个数，十六个格子，一个不少。</p>
+
+<p>对称性把独立分量减到 10 个。角动量守恒要求 \(T^{\mu\nu}=T^{\nu\mu}\)，于是 \(T^{0i}=T^{i0}\)：能流等于动量密度乘 \(c^2\)（\(c=1\) 时相等）。这不是巧合，而是“能量流动必然带着动量”的定量版本。太阳光照在镜面上，既传能量又传动量，两个数按同一张表的对称位置摆放。</p>
+
+<h2 id="s-L4-20-02">电磁场的能动张量</h2>
+
+<p>场的作用量对度规变分，或者对平移取诺特流，得到</p>
+
+<div class="eq wide" id="eq-5-3-20-02">
+  \[ T^{\mu\nu}=-F^{\mu\alpha}F^{\nu\beta}g_{\alpha\beta}+\frac14g^{\mu\nu}F_{\rho\sigma}F^{\rho\sigma}. \]
+  <span class="no">5.3.15</span>
+</div>
+
+<p>取 \(00\) 分量。\(F^{00}=0\)，只剩空间指标：</p>
+
+<div class="eq" id="eq-5-3-20-03">
+  \[ T^{00}=-F^{0i}F^{0j}g_{ij}+\frac14g^{00}F^2=E^2+\frac14\cdot2(B^2-E^2)=\frac12(E^2+B^2). \]
+</div>
+
+<p>第一项里 \(F^{0i}=-E_i\)、\(g_{ij}=-\delta_{ij}\)，两个负号加前面一个负号，给出 \(+E^2\)；第二项用第一不变量 \(F^2=2(B^2-E^2)\)。合起来正是电场能量密度 \(\frac12E^2\) 加磁场能量密度 \(\frac12B^2\)。这一步也顺带解释了为什么 L4-17 说不变量与能量密度“相关但不同”：\(T^{00}\) 是 \(B^2-E^2\) 与 \(B^2+E^2\) 的线性组合。</p>
+
+<p>取 \(0i\) 分量。\(\alpha\)、\(\beta\) 中有一个为 0，另一个为空间指标，算出来</p>
+
+<div class="eq" id="eq-5-3-20-04">
+  \[ T^{0i}=+(\mathbf E\times\mathbf B)_i,\qquad T_{0i}=-(\mathbf E\times\mathbf B)_i. \]
+</div>
+
+<p>正负号的差别来自降指标：度规 \((+,-,-,-)\) 下每降一个空间指标变一次号。物理的能流是 \(T^{0i}=+\mathbf E\times\mathbf B\)，也就是坡印廷矢量。取迹：</p>
+
+<div class="eq" id="eq-5-3-20-05">
+  \[ T^\mu{}_\mu=-F_{\alpha\beta}F^{\alpha\beta}+\frac14\cdot4F^2=0. \]
+</div>
+
+<p>电磁能动张量的迹为零。这不是“能量为零”，而是“能量密度与三个主应力之和为零”：辐射型的应力是各向异性的，压强在某两个方向上为正、另一个方向为负，加起来抵消。无质量场的这个特征，在引力理论里会直接导致“光子不贡献迹反常”的结论。</p>
+
+<figure class="lab" id="fig-T">
+  <div class="lab-head"><span class="fig-no">图 3-20</span><h3>一张表里的四个角色：拖 β 看它们怎么重排</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 350" role="img" aria-label="电磁场能动张量矩阵随boost速度变化"></svg></div>
+  <figcaption class="lab-foot"><p>取 \(\mathbf E=1.0\hat y\)、\(\mathbf B=0.5\hat z\)（自然单位），沿 \(x\) 方向 Boost。表里青框标出左上 \(2\times2\) 块（\(T^{00}\)、\(T^{01}\)、\(T^{10}\)、\(T^{11}\)），朱框标出 \(T^{22}\) 与 \(T^{33}\) 这一对。拖滑块：能量密度与能流一起变，两个应力的符号始终相反，迹恒为零。读数给出 \(E'\)、\(B'\)、\(u\)、\(S_x\) 与迹。\(\beta=0.6\) 时 \(T^{00}\) 从 \(0.625\) 掉到 \(0.391\)，能流甚至变成负的——换系可以把“往右流”读成“往左流”。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-20-03">守恒律拆成能量与动量</h2>
+
+<p>无源时 \(\partial_\nu T^{\mu\nu}=0\)。取 \(\mu=0\)：</p>
+
+<div class="eq" id="eq-5-3-20-06">
+  \[ \partial_t u+\partial_iT^{0i}=0,\qquad u=\frac12(E^2+B^2),\quad T^{0i}=S_i=(\mathbf E\times\mathbf B)_i. \]
+</div>
+
+<p>这正是坡印廷定理：能量密度的减少等于能流的外泄。取 \(\mu=i\)：</p>
+
+<div class="eq" id="eq-5-3-20-07">
+  \[ \partial_tT^{i0}+\partial_jT^{ij}=0. \]
+</div>
+
+<p>\(T^{i0}=S_i\) 是动量密度，\(T^{ij}\) 是麦克斯韦应力张量：</p>
+
+<div class="eq" id="eq-5-3-20-08">
+  \[ T^{ij}=-E_iE_j-B_iB_j+\frac12\delta^{ij}(E^2+B^2). \]
+</div>
+
+<p>它的对角元是“沿某个方向的拉力/压力”，非对角元是“剪切”。对一个闭合曲面积分 \(T^{ij}\mathrm dS_j\)，得到场通过该面传给内部物体的动量流率——也就是场对物体施加的力。光压就是这么算出来的：一束强度为 \(I\) 的光被完全吸收，动量流率是 \(I/c\)（恢复 SI），作用在面积 \(A\) 上的力是 \(IA/c\)。</p>
+
+<p>有电荷电流时，右边不再为零：</p>
+
+<div class="eq" id="eq-5-3-20-09">
+  \[ \partial_\nu T^{\mu\nu}_{\mathrm{field}}=-F^{\mu\nu}j_\nu. \]
+</div>
+
+<p>场把能量动量交给粒子，自己的账不再闭合；把粒子的能动张量加进来，总和仍守恒。这条分离很重要：看到“场的能量不守恒”不要慌，先看有没有漏掉粒子那一项。加速电荷辐射时，场带走的能量正是从粒子的机械能里扣的。图 3-21 把无源时的这条账做成一个移动的脉冲：拖时间看探针处 \(\partial_t u\) 变号，拖“能流系数”看两项什么时候抵消。</p>
+
+<figure class="lab" id="fig-poy">
+  <div class="lab-head"><span class="fig-no">图 3-21</span><h3>坡印廷定理：能量的账在每一点上当场结平</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="能量密度脉冲与能流随时间和能流系数变化"></svg></div>
+  <figcaption class="lab-foot"><p>上格是能量密度 \(u\)，下格是能流 \(S\)，横轴是位置 \(z\)。脉冲形状固定为高斯，整体以速度 1 右移。拖时间：脉冲穿过金色探针，探针处 \(\partial_t u\) 由正变负。拖第二个滑块：\(S/u=1\) 时 \(\partial_z S\) 与 \(\partial_t u\) 等值反号，和恒为零；偏到 1.4 时和不零，说明“能量以光速输运”正是坡印廷定理成立的条件。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-20-04">理想流体：静止系里最简</h2>
+
+<p>理想流体指在自身静止系里各向同性、没有黏性、没有热流。静止系里 \(u^\mu=(1,\mathbf 0)\)，没有能流也没有剪切，只剩</p>
+
+<div class="eq" id="eq-5-3-20-10">
+  \[ T^{00}=\rho,\qquad T^{ij}=p\,\delta^{ij}. \]
+</div>
+
+<p>要把这两条写成协变形式，只能用 \(\rho,p\) 与 \(u^\mu\)，再允许一个 \(g^{\mu\nu}\)：</p>
+
+<div class="eq" id="eq-5-3-20-11">
+  \[ T^{\mu\nu}=(\rho+p)u^\mu u^\nu-p\,g^{\mu\nu}. \]
+  <span class="no">5.3.16</span>
+</div>
+
+<p>核对静止系：\(u^0=1\)，\(T^{00}=(\rho+p)-p=\rho\)；\(T^{ij}=-p\,g^{ij}=p\,\delta^{ij}\)，因为 \(g^{ij}=-\delta^{ij}\)。两项的系数不是随手配的：\(u^\mu u^\nu\) 在静止系只点亮 \(00\)，\(g^{\mu\nu}\) 在静止系给空间对角元，两个待定系数正好由 \(\rho\) 与 \(p\) 定出。</p>
+
+<p>换到运动系，\(u^\mu=\gamma(1,\boldsymbol{\beta})\)：</p>
+
+<div class="eq" id="eq-5-3-20-12">
+  \[ T^{00}=\gamma^2(\rho+p)-p,\qquad T^{0i}=\gamma^2(\rho+p)\beta_i. \]
+</div>
+
+<p>若只写 \(\gamma^2\rho\)，就漏掉了压强。压强为什么有惯性？因为它也是能量密度的一部分：对气体做功、压缩体积，要克服压强；这部分能量也参与惯性。相对论流体的 \(T^{00}\) 比“\(\gamma^2\times\) 静止能量密度”大，差值随 \(w=p/\rho\) 增长。中子星内部 \(w\) 可以到 \(0.1\) 量级，这个修正不能忽略。</p>
+
+<figure class="lab" id="fig-fluid">
+  <div class="lab-head"><span class="fig-no">图 3-22</span><h3>理想流体：压强也带惯性</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 350" role="img" aria-label="理想流体能动张量分量随速度和状态方程参数变化"></svg></div>
+  <figcaption class="lab-foot"><p>静止系取 \(\rho=1.0\ \mathrm{GeV/fm^3}\)，压强 \(p=w\rho\)。三根柱子分别是 \(T^{00}=\gamma^2(\rho+p)-p\)、\(T^{01}=\gamma^2(\rho+p)\beta\)、\(T^{11}=\gamma^2(\rho+p)\beta^2+p\)，灰色细柱是“只做 \(\gamma^2\rho\)”的错误对照。拖两个滑块：\(w=0\) 时压强项消失，灰柱与青柱重合；\(w=1/3\) 时青柱明显高出灰柱，多出来的就是压强的惯性。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-20-05">把守恒律投影成流体方程</h2>
+
+<p>把 \(\partial_\nu T^{\mu\nu}=0\) 沿 \(u^\mu\) 与垂直于 \(u^\mu\) 的方向各投影一次，得到两个方程。沿 \(u\) 投影，用 \(u_\mu\partial_\nu T^{\mu\nu}=0\)：</p>
+
+<div class="eq" id="eq-5-3-20-13">
+  \[ u^\nu\partial_\nu\rho+(\rho+p)\partial_\nu u^\nu=0. \]
+</div>
+
+<p>这是连续性方程：能量密度沿流线的变化率，加上流体膨胀带来的稀释。垂直投影用 \(P^\mu{}_\nu=g^\mu{}_\nu-u^\mu u_\nu\)（\(u_\mu P^{\mu\nu}=0\)）：</p>
+
+<div class="eq" id="eq-5-3-20-14">
+  \[ (\rho+p)u^\nu\partial_\nu u^\mu=(g^{\mu\nu}-u^\mu u^\nu)\partial_\nu p. \]
+</div>
+
+<p>这是相对论欧拉方程：压强梯度使流体加速，惯性系数是 \(\rho+p\) 而不是 \(\rho\)。低速下 \(p\ll\rho\)，退回 \( \rho\,\mathrm d\mathbf v/\mathrm dt=-\nabla p\)。两个方程都来自同一个张量方程，只是投影方向不同；这也是“能量守恒与动量守恒必须写在一起”的具体样子。</p>
+
+<p>因果性给 \(p\) 与 \(\rho\) 加了一条约束。声速 \(c_s^2=\mathrm dp/\mathrm d\rho\)，要求 \(c_s\le1\)（\(c=1\)）。若 \(p\gt\rho\)，声速会超过光速，流体模型自相矛盾。练习 3 会看到 \(v\to1\) 时 \(T^{00}\to\infty\)，那也是同一个信号：有限能量密度的理想流体不能整体达到光速。</p>
+
+<h2 id="s-L4-20-06">数值算例</h2>
+
+<p><b>算例 20.1 · 平行板电容器的能量密度。</b>\(E=1.0\times10^6\ \mathrm{V/m}\)、\(B=0\)。求能量密度；若体积 \(1.0\times10^{-4}\ \mathrm{m^3}\)，总能量多少？</p>
+
+<p>恢复 SI：\(u=\frac12\varepsilon_0E^2=0.5\times8.85\times10^{-12}\times10^{12}=4.43\ \mathrm{J/m^3}\)；总能量 \(U=uV=4.43\times10^{-4}\ \mathrm{J}\)。自然单位核对：同一配置的 \(T^{00}\) 是 \(\frac12E^2\)；\(\varepsilon_0\) 在 \(c=1\) 的 Heaviside 单位里为 1，所以两种写法差一个单位换算，不是物理差异。</p>
+
+<p>量纲：\(\varepsilon_0E^2\) 是 \(\mathrm{(C^2/(N\cdot m^2))(V^2/m^2)=J/m^3}\)。适用条件：静场、真空。要点：\(T^{00}\) 是能量密度，不是“总能量”；总能量要体积分，且不同系里体积分不等——体积随系收缩，能量密度随系变，乘积不一定是不变量。对闭合的有限系统，总四维动量才按矢量变换。</p>
+
+<p><b>算例 20.2 · 运动理想流体的 T^{00}。</b>静止系 \(\rho=1.0\ \mathrm{GeV/fm^3}\)、\(p=\rho/3\)，整体以 \(v=0.6\) 运动。求实验室系的能量密度。</p>
+
+<p>代入：\(\gamma=1.25\)，\(T^{00}=\gamma^2(\rho+p)-p=1.5625\times\frac43\rho-\frac13\rho=1.750\ \mathrm{GeV/fm^3}\)。对照：若只做“\(\gamma^2\rho\)”会得 \(1.5625\)，少掉 \(0.1875\)；差的就是压强项的惯性。</p>
+
+<p>量纲：\(\rho+p\) 与 \(\rho\) 同，\(\gamma^2\) 无量纲，结果仍是能量密度。适用条件：理想流体、整体匀速。要点：压强对惯性有贡献，这是相对论流体与牛顿流体的关键差别。\(w=1/3\) 是辐射型流体的状态参数，此时 \(T^{00}=1.75\rho\)，比 \(\gamma^2\rho\) 高 \(12\%\)。</p>
+
+<div class="wrong">
+  <span class="tag">把 T⁰⁰ 当成“总能量”</span>
+  <p>直接拿 \(T^{00}\) 乘固有体积，说“这就是总能量”。总能量是 \(\int T^{00}\mathrm d^3x\)，积分体积随系变；\(T^{00}\) 本身只是密度。对运动物体，能量密度变大、体积变小，两个效应都要算，不能只乘一个。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为能动张量只有四个分量</span>
+  <p>只写能量密度与能流，漏掉动量密度与应力。四个守恒量各有密度与流，共 16 格；对称后 10 个独立分量。漏掉 \(T^{ij}\) 就无法算光压、无法把场对物体的力写成面积分。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">理想流体公式里漏掉 p</span>
+  <p>写 \(T^{00}=\gamma^2\rho\)，以为压强只进空间分量。运动系里 \(T^{00}=\gamma^2(\rho+p)-p\)，压强也带惯性。\(w=1/3\)、\(\beta=0.6\) 时漏掉的那一项是 \(0.1875\ \mathrm{GeV/fm^3}\)，相对误差约 \(12\%\)，在天体物理里是量级问题。</p>
+</div>
+
+<h2 id="s-L4-20-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>取 \(E=B=1\)（自然单位）、\(\mathbf E\perp\mathbf B\)。求 \(T^{00}\) 与 \(|T_{0i}|\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>数：</b>\(T^{00}=\frac12(E^2+B^2)=\frac12(1+1)=1\)；\(|T_{0i}|=|\mathbf E\times\mathbf B|=1\)（垂直）。</p>
+    <p><b>核对：</b>平面波有 \(E=B\)，能流大小等于能量密度，这正是“以光速输运”的标志：单位时间穿过单位面积的能量，等于能量密度乘 \(c\)（\(c=1\) 时为 1）。</p>
+    <p><b>要点：</b>\(T_{0i}\) 与 \(T^{0i}\) 差一个负号，取绝对值比较；两者的大小都等于 \(EB\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>无源时由 \(\partial_\nu T^{\mu\nu}=0\) 的 \(\mu=0\) 分量推出坡印廷定理，并说明 \(\mu=i\) 给什么。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>μ=0：</b>\(\partial_0T^{00}+\partial_iT^{0i}=0\)，即 \(\partial_t[\frac12(E^2+B^2)]+\nabla\cdot(\mathbf E\times\mathbf B)=0\)（符号按本卷 \(T^{0i}\) 约定）。</p>
+    <p><b>μ=i：</b>\(\partial_tT^{i0}+\partial_jT^{ij}=0\)，是动量密度与动量流（麦克斯韦应力）的守恒；对闭合面积分给“场对物体施加的总力”。</p>
+    <p><b>要点：</b>四条守恒律不是四条独立公设，而是同一个张量方程的不同分量。能量与动量必须放在一张表里，才能看出能流等于动量密度。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>取 \(\rho=1\)、\(p=\rho/3\)、\(v=1\)（\(c=1\)）。\(T^{00}\) 还有定义吗？说明为什么 \(v\to1\) 时理想流体模型失效。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>发散：</b>\(\gamma\to\infty\)，\(T^{00}=\gamma^2(\rho+p)-p\to\infty\)；有限能量密度的流体不能整体达到光速。</p>
+    <p><b>物理：</b>\(v=1\) 要求 \(m=0\) 的组分，而理想流体假设有静止系、有 \(u^\mu\) 可归一；无质量流体（如辐射）要另写 \(T^{\mu\nu}=\rho u^\mu u^\nu-pg^{\mu\nu}\) 且 \(p=\rho/3\)，但 \(u^\mu\) 不能是“粒子速度”，要定义为能流方向。</p>
+    <p><b>要点：</b>“压强不超过能量密度”与“声速不超过光速”是同一类因果性条件；\(p\gt\rho\) 会导致声速超光速，模型在因果上坏掉。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-19.html"><span class="dir">上一课 · L4-19</span><span class="to">← 相对论作用量与通往电动力学</span></a><a class="next" href="L4-21.html"><span class="dir">下一课 · L4-21</span><span class="to">加速电荷为什么辐射 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+
+  /* ---------- 图 3-20 电磁能动张量 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-T svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var W = 58, H = 32, X0 = 84, Y0 = 84;
+    var E0 = 1.0, B0 = 0.5;
+
+    function grid(g, vals, hi){
+      var mu, nu, x, y;
+      for(mu=0;mu<4;mu++){
+        for(nu=0;nu<4;nu++){
+          x = X0+nu*W; y = Y0+mu*H;
+          var cls = hi[mu+','+nu];
+          el('rect', {x:x, y:y, width:W, height:H,
+            fill:cls==='a'?tk().accentSoft:(cls==='b'?tk().term:tk().page),
+            stroke:cls?tk().muted:tk().rule, 'stroke-width':cls?'1.4':'0.9'}, g);
+          el('text', {x:x+W/2, y:y+H/2+4, 'text-anchor':'middle', 'font-size':'10.5',
+            fill:cls==='b'?tk().red:(cls==='a'?tk().accent:tk().ink2), text:vals[mu][nu]}, g);
+        }
+      }
+      for(nu=0;nu<4;nu++){
+        el('text', {x:X0+nu*W+W/2, y:Y0-8, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:'ν='+nu}, g);
+      }
+      for(mu=0;mu<4;mu++){
+        el('text', {x:X0-14, y:Y0+mu*H+H/2+3.5, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:'μ='+mu}, g);
+      }
+    }
+
+    el('text', {x:X0, y:54, 'font-size':'11.5', fill:tk().ink2, text:'电磁场 T μν（自然单位，E = 1.0，B = 0.5）'}, gBase);
+    var hi = {'0,0':'a','0,1':'a','1,0':'a','1,1':'a','2,2':'b','3,3':'b'};
+
+    function draw(){
+      var b = 0.6;
+      var g = 1/Math.sqrt(1-b*b);
+      var Ep = g*(E0-b*B0);
+      var Bp = g*(B0-b*E0);
+      var u = 0.5*(Ep*Ep+Bp*Bp);
+      var S = Ep*Bp;
+      var v22 = 0.5*(Bp*Bp-Ep*Ep);
+      var v33 = 0.5*(Ep*Ep-Bp*Bp);
+      var vals = [
+        [num(u,2), num(S,2), '0', '0'],
+        [num(S,2), num(u,2), '0', '0'],
+        ['0','0', num(v22,2), '0'],
+        ['0','0','0', num(v33,2)]
+      ];
+      L.clear(gDyn);
+      grid(gDyn, vals, hi);
+      el('text', {x:X0, y:Y0+4*H+26, 'font-size':'10.5', fill:tk().ink2,
+        text:'青：T⁰⁰（能量密度）与 T⁰¹（能流）　朱：T²²、T³³（应力）'}, gDyn);
+      el('text', {x:X0, y:Y0+4*H+46, 'font-size':'10.5', fill:tk().accent,
+        text:'E′ = '+num(Ep,2)+'　B′ = '+num(Bp,2)+'　迹 = '+num(u-u+v22+v33,2)}, gDyn);
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-21 理想流体 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-fluid svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var Z=190, SC=62;
+
+    el('line', {x1:Z, y1:54, x2:Z, y2:286, stroke:tk().muted, 'stroke-width':'1'}, gBase);
+    el('text', {x:26, y:98, 'font-size':'11', fill:tk().accent, text:'T⁰⁰ 能量密度'}, gBase);
+    el('text', {x:26, y:172, 'font-size':'11', fill:tk().accent, text:'T⁰¹ 能流'}, gBase);
+    el('text', {x:26, y:246, 'font-size':'11', fill:tk().accent, text:'T¹¹ 动量流'}, gBase);
+    el('text', {x:Z, y:304, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:'零线（GeV/fm³，ρ = 1.0）'}, gBase);
+
+    function bar(g, y, v, color, label){
+      var x2=Z+v*SC;
+      el('rect', {x:Math.min(Z,x2), y:y, width:Math.max(1,Math.abs(x2-Z)), height:13, fill:color, 'fill-opacity':'0.85'}, g);
+      el('text', {x:(v>=0?x2+7:x2-7), y:y+10, 'text-anchor':(v>=0?'start':'end'), 'font-size':'10', fill:color, text:label}, g);
+    }
+
+    function draw(){
+      var b=0.6;
+      var w=0.33;
+      var g=1/Math.sqrt(1-b*b);
+      var rho=1.0;
+      var p=w*rho;
+      var t00=g*g*(rho+p)-p;
+      var t01=g*g*(rho+p)*b;
+      var t11=g*g*(rho+p)*b*b+p;
+      L.clear(gDyn);
+      bar(gDyn, 82, g*g*rho, tk().rule, num(g*g*rho,2));
+      bar(gDyn, 100, t00, tk().accent, num(t00,2));
+      bar(gDyn, 164, t01, tk().accent, num(t01,2));
+      bar(gDyn, 230, t11, tk().accent, num(t11,2));
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-22 坡印廷与守恒 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-poy svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0=92, X1=672, ZM=10;
+    var YU=120, YS=248, AMP=62, AMPS=62, SIG=0.7, A=1.0, ZP=5.0;
+
+    function px(z){ return X0+(X1-X0)*z/ZM; }
+    el('line', {x1:X0, y1:YU, x2:X1, y2:YU, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:YS, x2:X1, y2:YS, class:'axis'}, gBase);
+    el('text', {x:24, y:YU-70, 'font-size':'11', fill:tk().accent, text:'u 能量密度'}, gBase);
+    el('text', {x:24, y:YS-70, 'font-size':'11', fill:tk().red, text:'S 能流'}, gBase);
+    el('text', {x:X1-34, y:YS+30, 'font-size':'10', fill:tk().muted, text:'z'}, gBase);
+    var i, zz;
+    for(i=0;i<=5;i++){
+      zz=px(i*2);
+      el('line', {x1:zz, y1:YS, x2:zz, y2:YS+5, stroke:tk().muted}, gBase);
+      el('text', {x:zz, y:YS+18, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(i*2)}, gBase);
+    }
+    el('line', {x1:px(ZP), y1:YU-AMP-10, x2:px(ZP), y2:YS+AMP*0.5, stroke:tk().warm, 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gBase);
+    el('text', {x:px(ZP)+6, y:YU-AMP-16, 'font-size':'10', fill:tk().warm, text:'探针 z = 5.0'}, gBase);
+
+    function draw(){
+      var t=3.5;
+      var s=1;
+      L.clear(gDyn);
+      var d1='', d2='', j, z, xx, uu, ss;
+      for(j=0;j<=480;j++){
+        z=ZM*j/480;
+        xx=px(z);
+        uu=A*Math.exp(-Math.pow(z-t,2)/(2*SIG*SIG));
+        ss=s*uu;
+        d1+=(j?'L':'M')+xx.toFixed(1)+' '+(YU-AMP*uu).toFixed(1);
+        d2+=(j?'L':'M')+xx.toFixed(1)+' '+(YS-AMPS*Math.min(1.4,ss)).toFixed(1);
+      }
+      el('path', {d:d1, fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+      el('path', {d:d2, fill:'none', stroke:tk().red, 'stroke-width':'2.2', 'stroke-dasharray':'6 4'}, gDyn);
+      var u=A*Math.exp(-Math.pow(ZP-t,2)/(2*SIG*SIG));
+      var dtu=u*(ZP-t)/(SIG*SIG);
+      var dzS=-s*u*(ZP-t)/(SIG*SIG);
+      var sum=dtu+dzS;
+    }
+    draw();
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

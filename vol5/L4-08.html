@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-08 四维矢量与指标约定 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 2 章 · L4-08</span></div>
+  <h1>四维矢量与指标约定</h1>
+  <p class="standfirst">黑板上写着一行 \(c^2\Delta t^2-\Delta x^2-\Delta y^2-\Delta z^2\)。写三遍还行，写三十遍就要出事：每换一个参考系，四个平方项都要重新代入，符号一滑，结论就反了。L4-07 已经证明这个组合换系不变；现在要做的，是让“不变”这件事变成一套可以照着抄的记号，而不是每次从头展开。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L4-07 时空间隔与因果结构</span>
+    <span>这一节解决：四维矢量 · 度规 · 升降指标 · 五条自查</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节的记账。</b>保留显式的 \(c\)：四维位移写成 \(x^\mu=(ct,x,y,z)\)，度规取 \(\eta_{\mu\nu}=\mathrm{diag}(1,-1,-1,-1)\)，即“时间正、空间负”。这一节不把 \(c\) 取成 1；图 2-01 的横纵坐标直接标 \(ct\) 与 \(x\)，单位米。所有数值算例都带单位。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="eta" data-vol="5">η<sub>μν</sub></button> 闵可夫斯基度规、<button type="button" class="sym-hit" data-sym="xmu" data-vol="5">x<sup>μ</sup></button> 四维坐标、<button type="button" class="sym-hit" data-sym="Lambda" data-vol="5">Λ<sup>μ</sup><sub>ν</sub></button> 拉姆达，洛伦兹矩阵。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">先看一个笨办法。要确认两事件的间隔是 \(3\ \mathrm{m^2}\)，在 \(S\) 系展开一次，再在 \(S'\) 系展开一次，两串数字要对上。这种做法能验证，却不能告诉你为什么必然对上，也挡不住下一次抄错符号。换个问法：如果时间与空间本来就是同一个对象的四个分量，那么“换系”就只是把这个对象在一组新轴上的投影重新读一遍，间隔不变就是“箭头长度与坐标轴选取无关”的一句话。本课把这套语言搭起来。</p>
+
+<h2 id="s-L4-08-01">四个坐标，一个箭头</h2>
+
+<p>把一个事件记成四个数，第 0 个是时间乘光速，后三个是空间坐标：</p>
+
+<div class="eq" id="eq-5-2-8-01">
+  \[ x^\mu=(x^0,x^1,x^2,x^3)=(ct,x,y,z). \]
+  <span class="no">(5.2.1)</span>
+</div>
+
+<p>上标 \(\mu\) 不是指数，是编号。希腊字母 \(\mu,\nu,\rho,\sigma\) 跑 \(0,1,2,3\) 四个值；拉丁字母 \(i,j,k\) 只跑 \(1,2,3\)，专指空间部分。第 0 分量乘 \(c\) 不是装饰：\(ct\) 与 \(x\) 同为长度，四个分量量纲一致，后面加减才不会出现“米加秒”。这一点看似琐碎，却是最常见的翻车点。</p>
+
+<p>两个事件的差记作 \(\Delta x^\mu=(c\Delta t,\Delta x,\Delta y,\Delta z)\)。沿 \(x\) 方向做 boost，变换写成矩阵乘矢量的形式：</p>
+
+<div class="eq" id="eq-5-2-8-02">
+  \[ \Delta x'^\mu=\Lambda^\mu{}_\nu\Delta x^\nu,\qquad
+  \Lambda=\begin{pmatrix}\gamma&-\gamma\beta&0&0\\-\gamma\beta&\gamma&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}. \]
+</div>
+
+<p>把第 0 行单独抄出来核对：\(\Delta x'^0=\gamma(\Delta x^0-\beta\Delta x^1)=c\gamma(\Delta t-v\Delta x/c)\)。右边正是 \(c\Delta t'\)，与 L4-05 的洛伦兹变换逐字相同。矩阵里那个 \(\Lambda^\mu{}_\nu\) 的写法，上标是输出的行、下标是输入的列，中间的空白提醒你：这个符号有两个指标，不是一个字母加两个脚注。</p>
+
+<p>“四维矢量”的关键不在“四个数排成一列”，而在“整体按同一个矩阵变换”。单独把 \(\Delta t\) 拎出来问“它在 \(S'\) 系是多少”，问题本身就不完整，因为 \(\Delta t'\) 同时依赖 \(\Delta t\) 与 \(\Delta x\)。三维矢量的 \(x\) 分量在绕 \(z\) 轴转动后也会混进 \(y\)，道理一样：分量只是投影，箭头才是对象。温度、电荷、静止质量是标量，换系不变；\(x^0\) 单独不是标量，它会变。若硬把 \(\Delta t\) 拎出来单独变换，得到的“时间膨胀”会漏掉 \(\Delta x\) 的贡献，正好差掉同时性那一项。</p>
+
+<figure class="lab" id="fig-mix">
+  <div class="lab-head"><span class="fig-no">图 2-01</span><h3>boost 把时间与空间搅在一起，间隔却钉在双曲线上</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="洛伦兹变换下事件分量改变但时空间隔保持不变"></svg></div>
+  <figcaption class="lab-foot"><p>左图坐标是 \(ct\) 与 \(x\)，单位米。金色虚线是光锥，青色虚线双曲线是 \(s^2=3\ \mathrm{m^2}\) 的等值线，事件 \(A\) 被钉在这条线上。图中取 \(\beta=0.60\)：分量从初始的 \((2,1)\) 变成 \(A'^0=1.75\ \mathrm{m}\)、\(A'^1=-0.25\ \mathrm{m}\)，箭头沿双曲线滑动，两边的平方差始终是 \(3.00\ \mathrm{m^2}\)。右条是分量的账本，正负与长短都会跟着变，只有底下那行不变量不动。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-08-02">两套指标，一个带符号的平方</h2>
+
+<p>只有上标也能算，但点积写不出来。为此引入协变分量，用度规把上标降下来：</p>
+
+<div class="eq" id="eq-5-2-8-03">
+  \[ A_\mu=\eta_{\mu\nu}A^\nu=(A^0,-A^1,-A^2,-A^3). \]
+</div>
+
+<p>口诀是“时间分量不变号，空间分量变号”。再降一次要回到原样，靠的是 \(\eta^{\mu\nu}\eta_{\nu\rho}=\delta^\mu{}_\rho\)：先降后升等于没动。度规在这里不是可有可无的符号游戏；它决定了“长度”怎么算，也决定了后面 \(E^2-p^2c^2\) 的正负。本卷全书统一 \((+,-,-,-)\)，跨书对照时先把对方的约定换过来，别在一行算式里混两种。</p>
+
+<p>两个四维矢量的点积定义成一上一下的缩并：</p>
+
+<div class="eq" id="eq-5-2-8-04">
+  \[ A\cdot B\equiv A^\mu B_\mu=A^0B^0-A^1B^1-A^2B^2-A^3B^3=A^0B^0-\mathbf A\cdot\mathbf B. \]
+</div>
+
+<p>写成 \(A^\mu B^\mu\) 是两个上标，不合法；写成 \(A_\mu B_\mu\) 是两个下标，同样不合法。这不是排版洁癖：爱因斯坦求和约定只对“一上一下的同一个指标”生效，两个上标放在一起，你不知道该用 \(\eta\) 的哪一种缩并，式子本身没有定义。</p>
+
+<p>点积为什么是不变量，一行就够。设 \(A'^\mu=\Lambda^\mu{}_\nu A^\nu\)、\(B'_\mu=\Lambda_\mu{}^\sigma B_\sigma\)，则</p>
+
+<div class="eq" id="eq-5-2-8-05">
+  \[ A'^\mu B'_\mu=\Lambda^\mu{}_\nu\Lambda_\mu{}^\sigma A^\nu B_\sigma=\delta^\sigma{}_\nu A^\nu B_\sigma=A^\nu B_\nu. \]
+</div>
+
+<p>中间那步用了 \(\Lambda^\mu{}_\nu\Lambda_\mu{}^\sigma=\delta^\sigma{}_\nu\)，也就是“洛伦兹矩阵的逆等于它自己换个指标位置”。普通转动矩阵满足 \(R^{\mathsf T}R=I\)，洛伦兹矩阵多一个 \(\eta\)，所以叫伪正交。名字不重要，重要的是这条恒等式让所有“换系再缩并”的计算一步归零。</p>
+
+<p>把位移代进去：\(\Delta x^\mu\Delta x_\mu=c^2\Delta t^2-\Delta\mathbf x^2=s^2\)，正是 L4-07 的间隔。间隔不变于是不再是孤立的一条定理，而是“四维点积不变”的特例。符号也有几何含义：\(s^2\gt0\) 类时，\(s^2=0\) 类光，\(s^2\lt0\) 类空。这三种分类在换系下不变，因为 \(s^2\) 本身不变；但“谁先谁后”只在类时情形下对所有惯性系一致，这一点 L4-07 已经讲透。</p>
+
+<figure class="lab" id="fig-lower">
+  <div class="lab-head"><span class="fig-no">图 2-02</span><h3>升指标与降指标：时间不动，空间翻号</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="同一矢量的逆变分量与协变分量对比，以及带符号平方"></svg></div>
+  <figcaption class="lab-foot"><p>左半边是上标分量 \(A^\mu\)，右半边是降下来的 \(A_\mu\)。图中取 \(A^0=2.0\ \mathrm{m}\)、\(A^1=1.0\ \mathrm{m}\)：时间条在两边完全一样，空间条在右边被翻到零线的另一侧——这就是“空间变号”。此时 \(A^\mu A_\mu=(A^0)^2-(A^1)^2=3.00\ \mathrm{m^2}\)，欧氏平方和 \((A^0)^2+(A^1)^2=5.00\ \mathrm{m^2}\)；前者才是洛伦兹标量，两者差一个 \(2(A^1)^2\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-08-03">五条自查，把错式挡在门外</h2>
+
+<p>指标记号最大的好处，是许多错误不用算就能看出来。下面五条按检查顺序排列，拿到一个式子先扫一眼，多数毛病在十秒内现形。</p>
+
+<ul>
+  <li><b>自由指标必须两边同侧。</b>等式两边没被缩并掉的指标叫自由指标，位置要一致。\(p'^\mu=\Lambda^\mu{}_\nu p^\nu\) 合法：右边的 \(\nu\) 一上一下缩掉，剩下 \(\mu\) 在上，与左边相配。\(p'^\mu=\Lambda^\mu{}_\nu p_\nu\) 不合法：右边缩并后没有自由指标，左边却有一个 \(\mu\)，两边不匹配。</li>
+  <li><b>重复指标只能一上一下。</b>同一个字母在一项里出现两次，必须一次上标一次下标，才触发求和。两次都在上方，或两次都在下方，都不是合法缩并。</li>
+  <li><b>同一指标不得出现三次。</b>出现三次，求和方式无法确定：先跟谁配？这种式子一律视为写错，不要试图解释。</li>
+  <li><b>量纲要齐。</b>\(x^0=ct\) 与 \(x^1\) 同为长度；四维动量 \(p^0=E/c\) 与 \(p^i\) 同为动量。量纲不齐，说明某个 \(c\) 放错了位置。</li>
+  <li><b>低速极限要回到三维。</b>令 \(\gamma\to1\)、\(c\to\infty\)，四维式子应退化成熟悉的牛顿形式。回不去，多半是符号或 \(c\) 的幂次错了。</li>
+</ul>
+
+<p>这五条不是证明工具，是筛子。它筛不掉“系数算错”，但能筛掉绝大多数“结构上就不成立”的写法。考试时先过筛子，再动笔算，省下的时间比检查多。</p>
+
+<p>把常用对象列成一张字典，后面几节会逐个填满：</p>
+
+<table>
+  <thead><tr><th>三维对象</th><th>四维写法</th><th>第 0 分量</th><th>空间分量</th></tr></thead>
+  <tbody>
+    <tr><td>位移</td><td>\(x^\mu\)</td><td>\(ct\)</td><td>\(\mathbf x\)</td></tr>
+    <tr><td>速度</td><td>\(u^\mu\)</td><td>\(\gamma c\)</td><td>\(\gamma\mathbf u\)</td></tr>
+    <tr><td>动量</td><td>\(p^\mu\)</td><td>\(E/c\)</td><td>\(\mathbf p\)</td></tr>
+    <tr><td>电流</td><td>\(j^\mu\)</td><td>\(c\rho\)</td><td>\(\mathbf j\)</td></tr>
+    <tr><td>四维势</td><td>\(A^\mu\)</td><td>\(\phi/c\)</td><td>\(\mathbf A\)</td></tr>
+  </tbody>
+</table>
+
+<p>规律很清楚：第 0 分量装“时间、能量、电荷密度”这类在三维里没有方向的东西，空间三个分量装三维矢量；整体乘一个 \(c\) 或除一个 \(c\)，把量纲配平。速度那条要等 L4-09，动量那条要等 L4-10，现在只需记住位置。还有一个易混点：三维矢量 \(\mathbf p\) 与四维空间分量 \(p^i\) 用同一个字母，写 \(p^\mu=(p^0,\mathbf p)\) 时 \(\mathbf p\) 是三维矢量，不要与 \(p^\mu\) 混为一谈。</p>
+
+<p>四维基的几何图像值得单独说一句。boost 不是转动：转动让两根空间轴一起转，夹角保持 \(90^\circ\)；boost 让时间轴与空间轴朝光锥方向挤压，夹角变小。挤压的后果是“同时”的切片倾斜，这正是 L4-02 的内容。但有一件事不变：由 \(e_0'\) 与 \(e_1'\) 张成的单元格面积。因为 \(\det\Lambda=1\)，面积保持不变，形状却被压扁；光锥本身也不动，它由 \(ct=\pm x\) 定义，换系后还是 \(ct'=\pm x'\)。这两条合起来说明：洛伦兹变换是“保持光锥与面积”的剪切，不是把时空揉皱。</p>
+
+<figure class="lab" id="fig-basis">
+  <div class="lab-head"><span class="fig-no">图 2-03</span><h3>四维基被压向光锥，光锥自己不动</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="洛伦兹boost下四维基矢量向光锥挤压"></svg></div>
+  <figcaption class="lab-foot"><p>坐标是 \(ct\) 与 \(x\)，金色虚线是光锥 \(ct=\pm x\)。青色箭头是新的时间基 \(e_0'\)，朱红箭头是新的空间基 \(e_1'\)，赭金虚线画出它们张成的单元格。图中取 \(\beta=0.40\)、\(\gamma=1.091\)：两根箭头一起向光锥靠，单元格越来越扁，但面积保持 \(1\)；\(\beta\to1\) 时两箭头几乎并到同一条光线上，坐标架“退化”，这正对应 \(\gamma\) 发散。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-08-04">数值算例</h2>
+
+<p><b>算例 8.1 · 点积的计算。</b>在 \(S\) 系中，\(A^\mu=(2\ \mathrm{m},1\ \mathrm{m},0,0)\)、\(B^\mu=(3\ \mathrm{m},0,1\ \mathrm{m},0)\)。求 \(A^\mu B_\mu\)；再在 \(v=0.6c\) 的 \(S'\) 系中重算，验证不变。</p>
+
+<p><b>直接算：</b>\(A^\mu B_\mu=2\times3-1\times0-0\times1-0=6\ \mathrm{m^2}\)。注意第二项是 \(A^1B^1=1\times0=0\)，第三项是 \(A^2B^2=0\times1=0\)，都带负号但数值为零，不影响结果。</p>
+
+<p><b>变换 \(A\)：</b>\(\gamma=1.25\)，\(A'^0=\gamma(2-0.6\times1)=1.25\times1.4=1.75\ \mathrm{m}\)；\(A'^1=\gamma(1-0.6\times2)=1.25\times(-0.2)=-0.25\ \mathrm{m}\)。</p>
+
+<p><b>变换 \(B\)：</b>\(B'^0=1.25(3-0)=3.75\ \mathrm{m}\)；\(B'^1=1.25(0-0.6\times3)=-2.25\ \mathrm{m}\)；\(B'^2=1\ \mathrm{m}\)。</p>
+
+<p><b>在 \(S'\) 系点积：</b>\(A'^\mu B'_\mu=1.75\times3.75-(-0.25)(-2.25)-0\times1=6.5625-0.5625=6.0\ \mathrm{m^2}\)。与直接计算一致。四个分量各自都变了，缩并的结果没变。</p>
+
+<p><b>量纲：</b>两个长度四维矢量的点积为 \(\mathrm{m^2}\)，正确。<b>适用条件：</b>度规 \((+,-,-,-)\)。若换用 \((-,+,+,+)\)，点积整体变号，类时/类空的判语也要跟着换；本卷不这样做，只在对照其他书时换算一次。</p>
+
+<p><b>算例 8.2 · 指标自查。</b>判断下列式子是否合法，并说明理由：<b>（a）</b>\(p^\mu=\Lambda^\mu{}_\nu p^\nu\)；<b>（b）</b>\(s^2=x^\mu x^\mu\)；<b>（c）</b>\(A^\mu B_\mu=C\)；<b>（d）</b>\(A^\mu=B^\mu+C^\mu\)。</p>
+
+<p><b>（a）合法。</b>右边 \(\nu\) 一上一下缩掉，剩下自由指标 \(\mu\) 在上，与左边同侧。<b>（b）不合法。</b>\(x^\mu x^\mu\) 两个上标，不是合法缩并；应写 \(x^\mu x_\mu\)。<b>（c）合法。</b>左边把全部指标缩并掉，右边是标量 \(C\)，两边都没有自由指标。<b>（d）合法。</b>三边自由指标都在上方，逐个分量相等，是三个等式合写。</p>
+
+<p><b>要点：</b>判断合法性只看位置与重复次数，不需要知道数值，也不需要知道度规的具体形式。唯一要养成的习惯是：写下一个式子，先用眼睛数一遍每个指标出现了几次、在什么位置。</p>
+
+<p>边界也要说清：这套上标下标的规则在平直时空的惯性系之间最干净。坐标一旦任意化，\(\Lambda\) 要换成逐点的雅可比矩阵，\(\eta\) 要换成 \(g_{\mu\nu}\)；缩并的写法不变，缩并的对象变了。</p>
+
+<div class="wrong">
+  <span class="tag">把 \(x^0\) 写成 \(t\)</span>
+  <p>表现是四维矢量量纲不齐：三个分量是米，一个分量是秒，点积里出现“米乘秒”。纠正：\(x^0=ct\)，四个分量同为长度。同理 \(p^0=E/c\)，不是 \(E\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">两个上标直接缩并</span>
+  <p>写 \(A^\mu B^\mu\) 或 \(x^\mu x^\mu\)，然后照抄三维点积的算法。纠正：先把其中一个降下来，写 \(A^\mu B_\mu\)；空间部分自动带负号，这正是时空间隔与欧氏距离的区别。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 \(A^0\) 当成不变量</span>
+  <p>说“能量是第 0 分量，所以换系不变”。分量会变，而且变得很厉害：本页图 2-01 里 \(A'^0\) 从 \(2.00\) 一路滑到 \(4.67\)。不变的是缩并 \(A^\mu A_\mu\)。把“分量”与“不变量”分开，是这一节最要紧的一步。</p>
+</div>
+
+<h2 id="s-L4-08-05">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>写出 \(A^\mu=(5,1,2,3)\) 的协变分量，并求 \(A^\mu A_\mu\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>协变：</b>\(A_\mu=(5,-1,-2,-3)\)，只把三个空间分量变号。</p>
+    <p><b>点积：</b>\(25-1-4-9=11\)。结果为正，说明这是类时矢量；若为负则类空，为零则类光。</p>
+    <p><b>要点：</b>“类时”不是“时间分量大”，而是平方差为正。\(A^0=5\) 与空间模 \(\sqrt{14}\approx3.74\) 比较，\(5\gt3.74\)，所以类时；这个比较与平方差的符号是同一件事。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>证明 \(\Lambda^\mu{}_\nu\Lambda_\mu{}^\sigma=\delta^\sigma{}_\nu\) 对沿 \(x\) 方向的 boost 成立。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>只看子块：</b>boost 只动 \((0,1)\) 两行两列，该子块为 \(\begin{pmatrix}\gamma&-\gamma\beta\\-\gamma\beta&\gamma\end{pmatrix}\)，其余方向是单位阵，自动满足。</p>
+    <p><b>等价形式：</b>用 \(\eta\) 降指标后，这条恒等式就是 \(\Lambda^{\mathsf T}\eta\Lambda=\eta\)。直接乘：左上角 \(\gamma^2-\gamma^2\beta^2=\gamma^2(1-\beta^2)=1\)；非对角项 \(-\gamma^2\beta+\gamma^2\beta=0\)；右下角同样是 \(-\gamma^2\beta^2+\gamma^2=1\)。</p>
+    <p><b>要点：</b>这就是伪正交。普通正交矩阵满足 \(R^{-1}=R^{\mathsf T}\)，洛伦兹矩阵满足 \(\Lambda^{-1}=\eta\Lambda^{\mathsf T}\eta\)，差别全来自 \(\eta\) 的那个负号。逆变换把 \(\beta\) 换成 \(-\beta\)，也可以直接从这条式子读出来。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>有人说：“四维矢量就是四个独立的数，所以 \(A^0\) 与 \(A^1\) 可以分别换系。”错在哪？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>错在定义：</b>四维矢量要求四个分量按同一洛伦兹矩阵整体变换。\(A'^0=\gamma(A^0-\beta A^1)\) 依赖两个分量，\(A'^1=\gamma(A^1-\beta A^0)\) 也依赖两个分量，谁也离不开谁。</p>
+    <p><b>三维类比：</b>一根斜放的水平杆，绕竖直轴转 \(90^\circ\) 后，原来的 \(x\) 分量整个跑到 \(y\) 上。没有人会说“\(x\) 分量自己换系”。</p>
+    <p><b>要点：</b>“四维矢量”是一个整体对象，分量只是它在某组轴上的投影。把投影当成对象，就会写出“时间单独洛伦兹收缩”这类不存在的效应。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L4-09.html"><span class="dir">下一课 · L4-09</span><span class="to">固有时与四维速度 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+
+  /* ---------- 图 2-01 洛伦兹混合与不变量 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-mix svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var OX = 196, OY = 226, S = 38;
+    function px(x){ return OX + S*x; }
+    function py(t){ return OY - S*t; }
+
+    el('line', {x1:58, y1:OY, x2:400, y2:OY, class:'axis'}, gBase);
+    el('line', {x1:OX, y1:OY+48, x2:OX, y2:34, class:'axis'}, gBase);
+    el('text', {x:368, y:OY+22, 'font-size':'10.5', fill:tk().muted, text:'x (m)'}, gBase);
+    el('text', {x:OX-36, y:44, 'font-size':'10.5', fill:tk().muted, text:'ct (m)'}, gBase);
+    var i;
+    for(i=0;i<=4;i++){
+      el('line', {x1:px(i), y1:OY, x2:px(i), y2:OY+5, stroke:tk().muted}, gBase);
+      el('text', {x:px(i), y:OY+19, 'text-anchor':'middle', 'font-size':'9', fill:tk().muted, text:String(i)}, gBase);
+      el('line', {x1:OX-5, y1:py(i), x2:OX, y2:py(i), stroke:tk().muted}, gBase);
+      el('text', {x:OX-18, y:py(i)+3, 'text-anchor':'end', 'font-size':'9', fill:tk().muted, text:String(i)}, gBase);
+    }
+    el('line', {x1:px(-1.2), y1:py(-1.2), x2:px(3.6), y2:py(3.6), stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'6 5'}, gBase);
+    el('line', {x1:px(-1.2), y1:py(1.2), x2:px(2.4), y2:py(-2.4), stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'6 5'}, gBase);
+    el('text', {x:px(3.0)+4, y:py(3.0)+14, 'font-size':'9.5', fill:tk().warm, text:'光锥'}, gBase);
+
+    var d = '', j;
+    for(j=0;j<=70;j++){
+      var ct = 1.75 + (4.1-1.75)*j/70;
+      var xx = Math.sqrt(ct*ct-3);
+      d += (j?'L':'M') + px(xx).toFixed(1) + ' ' + py(ct).toFixed(1);
+    }
+    el('path', {d:d, fill:'none', stroke:tk().accent, 'stroke-width':'1.5', 'stroke-dasharray':'4 4'}, gBase);
+    d = '';
+    for(j=0;j<=70;j++){
+      var ct2 = 1.75 + (4.1-1.75)*j/70;
+      var xx2 = -Math.sqrt(ct2*ct2-3);
+      d += (j?'L':'M') + px(xx2).toFixed(1) + ' ' + py(ct2).toFixed(1);
+    }
+    el('path', {d:d, fill:'none', stroke:tk().accent, 'stroke-width':'1.2', 'stroke-dasharray':'4 4', opacity:'0.5'}, gBase);
+    el('text', {x:px(2.05)+6, y:py(3.05)-6, 'font-size':'9.5', fill:tk().accent, text:'s² = 3 m²'}, gBase);
+
+    /* 右侧账本 */
+    el('text', {x:448, y:56, 'font-size':'11', fill:tk().muted, text:'分量的账本'}, gBase);
+    el('line', {x1:600, y1:78, x2:600, y2:208, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gBase);
+    el('text', {x:448, y:80, 'font-size':'10', fill:tk().muted, text:'A′⁰ = ct′'}, gBase);
+    el('text', {x:448, y:140, 'font-size':'10', fill:tk().muted, text:'A′¹ = x′'}, gBase);
+    el('text', {x:448, y:232, 'font-size':'10', fill:tk().accent, text:'s² = (A′⁰)² − (A′¹)²'}, gBase);
+    el('text', {x:448, y:250, 'font-size':'10', fill:tk().accent, text:'= 3.00 m²，始终不动'}, gBase);
+    el('text', {x:448, y:284, 'font-size':'9.5', fill:tk().muted, text:'固定事件 A：A⁰ = 2 m，A¹ = 1 m'}, gBase);
+    el('text', {x:448, y:300, 'font-size':'9.5', fill:tk().muted, text:'（S 系中的初始分量）'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function bar(y, v, color){
+      var w = v*17;
+      el('rect', {x:(w>=0?600:600+w), y:y, width:Math.abs(w), height:15, fill:color, opacity:'0.82'}, gDyn);
+      el('text', {
+        x:(w>=0?600+w+6:600+w-6), y:y+12,
+        'text-anchor':(w>=0?'start':'end'),
+        'font-size':'9.5', fill:color, text:num(v,2)
+      }, gDyn);
+    }
+
+    function draw(){
+      var b = 0.6;
+      var g = 1/Math.sqrt(1-b*b);
+      var a0 = g*(2 - b*1);
+      var a1 = g*(1 - b*2);
+      L.clear(gDyn);
+
+      var X = px(a1), Y = py(a0);
+      el('line', {x1:px(0), y1:Y, x2:X, y2:Y, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('line', {x1:X, y1:py(0), x2:X, y2:Y, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('line', {x1:px(0), y1:py(0), x2:X, y2:Y, stroke:tk().red, 'stroke-width':'2'}, gDyn);
+      el('circle', {cx:X, cy:Y, r:5.5, class:'dot'}, gDyn);
+      el('text', {x:X+9, y:Y+15, 'font-size':'9.5', fill:tk().muted, text:'('+num(a0,2)+', '+num(a1,2)+')'}, gDyn);
+
+      bar(86, a0, tk().accent);
+      bar(146, a1, tk().red);
+    }
+  })();
+
+  /* ---------- 图 2-02 升降指标 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-lower svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var S = 20;
+    var Z1 = 250, Z2 = 590;
+
+    el('text', {x:56, y:40, 'font-size':'11', fill:tk().muted, text:'上标：逆变分量 A↑'}, gBase);
+    el('text', {x:432, y:40, 'font-size':'11', fill:tk().muted, text:'下标：协变分量 A↓'}, gBase);
+    el('line', {x1:Z1, y1:66, x2:Z1, y2:200, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gBase);
+    el('line', {x1:Z2, y1:66, x2:Z2, y2:200, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gBase);
+    el('text', {x:56, y:96, 'font-size':'10.5', fill:tk().accent, text:'A⁰'}, gBase);
+    el('text', {x:56, y:156, 'font-size':'10.5', fill:tk().red, text:'A¹'}, gBase);
+    el('text', {x:432, y:96, 'font-size':'10.5', fill:tk().accent, text:'A₀'}, gBase);
+    el('text', {x:432, y:156, 'font-size':'10.5', fill:tk().red, text:'A₁'}, gBase);
+    el('text', {x:Z1, y:216, 'text-anchor':'middle', 'font-size':'9', fill:tk().muted, text:'0'}, gBase);
+    el('text', {x:Z2, y:216, 'text-anchor':'middle', 'font-size':'9', fill:tk().muted, text:'0'}, gBase);
+    el('text', {x:56, y:250, 'font-size':'10', fill:tk().muted, text:'时间条不翻号'}, gBase);
+    el('text', {x:432, y:250, 'font-size':'10', fill:tk().muted, text:'空间条翻到另一侧'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function barAt(zero, y, v, color){
+      var w = v*S;
+      el('rect', {x:(w>=0?zero:zero+w), y:y, width:Math.abs(w), height:15, fill:color, opacity:'0.82'}, gDyn);
+      el('text', {
+        x:(w>=0?zero+w+6:zero+w-6), y:y+12,
+        'text-anchor':(w>=0?'start':'end'),
+        'font-size':'9.5', fill:color, text:num(v,1)
+      }, gDyn);
+    }
+
+    function draw(){
+      var a0 = 2;
+      var a1 = 1;
+      L.clear(gDyn);
+      barAt(Z1, 84, a0, tk().accent);
+      barAt(Z1, 144, a1, tk().red);
+      barAt(Z2, 84, a0, tk().accent);
+      barAt(Z2, 144, -a1, tk().red);
+
+      var inv = a0*a0 - a1*a1;
+      var euc = a0*a0 + a1*a1;
+      var kind = inv>0.0001 ? '类时' : (inv<-0.0001 ? '类空' : '类光');
+    }
+  })();
+
+  /* ---------- 图 2-03 四维基与光锥 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-basis svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var CX = 360, CY = 180, S = 55;
+    function px(x){ return CX + S*x; }
+    function py(t){ return CY - S*t; }
+
+    el('line', {x1:70, y1:CY, x2:650, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:CX, y1:40, x2:CX, y2:328, class:'axis'}, gBase);
+    el('text', {x:622, y:CY+20, 'font-size':'10.5', fill:tk().muted, text:'x'}, gBase);
+    el('text', {x:CX-30, y:52, 'font-size':'10.5', fill:tk().muted, text:'ct'}, gBase);
+    el('line', {x1:px(-2.6), y1:py(-2.6), x2:px(2.6), y2:py(2.6), stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'6 5'}, gBase);
+    el('line', {x1:px(-2.6), y1:py(2.6), x2:px(2.6), y2:py(-2.6), stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'6 5'}, gBase);
+    el('text', {x:px(2.1)+6, y:py(2.1)-8, 'font-size':'9.5', fill:tk().warm, text:'光锥 ct = x'}, gBase);
+    el('text', {x:px(2.1)+6, y:py(-2.1)+14, 'font-size':'9.5', fill:tk().warm, text:'光锥 ct = −x'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function arrow(x1, y1, x2, y2, color){
+      el('line', {x1:x1, y1:y1, x2:x2, y2:y2, stroke:color, 'stroke-width':'2.4'}, gDyn);
+      var a = Math.atan2(y2-y1, x2-x1), len = 10;
+      el('polygon', {
+        points:(x2)+','+(y2)+' '+
+          (x2-len*Math.cos(a-0.38))+','+(y2-len*Math.sin(a-0.38))+' '+
+          (x2-len*Math.cos(a+0.38))+','+(y2-len*Math.sin(a+0.38)),
+        fill:color
+      }, gDyn);
+    }
+
+    function draw(){
+      var b = 0.4;
+      var g = 1/Math.sqrt(1-b*b);
+      L.clear(gDyn);
+
+      var e0x = g*b, e0t = g;
+      var e1x = g, e1t = g*b;
+      var X0 = px(e0x), Y0 = py(e0t);
+      var X1 = px(e1x), Y1 = py(e1t);
+      var X2 = px(e0x+e1x), Y2 = py(e0t+e1t);
+
+      el('line', {x1:CX, y1:CY, x2:X2, y2:Y2, stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'4 4'}, gDyn);
+      el('line', {x1:X0, y1:Y0, x2:X2, y2:Y2, stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'4 4'}, gDyn);
+      el('line', {x1:X1, y1:Y1, x2:X2, y2:Y2, stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'4 4'}, gDyn);
+
+      arrow(CX, CY, X0, Y0, tk().accent);
+      arrow(CX, CY, X1, Y1, tk().red);
+      el('text', {x:X0+8, y:Y0-8, 'font-size':'10.5', fill:tk().accent, text:'e₀′'}, gDyn);
+      el('text', {x:X1+8, y:Y1+14, 'font-size':'10.5', fill:tk().red, text:'e₁′'}, gDyn);
+      el('text', {x:X2+6, y:Y2, 'font-size':'9.5', fill:tk().warm, text:'单元格'}, gDyn);
+
+      var ang = Math.atan(b)*180/Math.PI;
+    }
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-02 在哪儿断，就在哪儿补 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-01.html">01</a><a href="L1-02.html">02</a><a href="L1-03.html">03</a>
+    <a href="L1-04.html">04</a><a href="L1-05.html">05</a><a href="L1-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 1 章 · L1-02</span></div>
+  <h1>在哪儿断，就在哪儿补</h1>
+  <p class="standfirst">把 \(x=1\) 塞进 \(\dfrac{x^{2}-1}{x-1}\)，计算器当场报错：分母是零。可 \(x\) 每挪近一步，这个商也朝 2 挪一步——\(1.1\) 给出 \(2.1\)，\(1.01\) 给出 \(2.01\)，\(1.001\) 给出 \(2.001\)。要谈那一点之外的走向，就得允许 \(x\) 永远不等于 1。极限的全部便宜，都从这个“不等于”里来。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-01 数列极限</span>
+    <span>这一节解决：\(\varepsilon\text{-}\delta\) · 夹逼 · 连续 · 三类间断 · 介值定理</span>
+  </div>
+</header>
+
+<p class="sym-line">先认一个符号：<button type="button" class="sym-hit" data-sym="delta" data-vol="2">δ</button> 输入容差，也就是 \(x\) 与 \(a\) 之间允许的距离。点一下看卡片。</p>
+
+<p class="lede">先把这句不体面的等式写下来：</p>
+
+<div class="eq" id="eq-2-1-2-01">
+  \[ \frac{x^{2}-1}{x-1}=x+1\quad(x\ne1). \]
+</div>
+
+<p>左边在 \(x=1\) 处没有值，右边有，值是 2。按“函数必须处处有值”的标准，它们不是同一个函数；按“只看附近”的标准，它们在 \(x=1\) 的去心邻域里逐点相等，所以极限也相等。极限不关心那一点上发生了什么，甚至连那一点有没有定义都不问。</p>
+
+<p>不过，“商在朝 2 走”和“商就是 2”之间隔着一道坎。\(1.1\)、\(1.01\)、\(1.001\) 只说明你挑的三个点听话。有人可以挑 \(x=1+10^{-20}\)，你的表里没有这一行。要堵住这种挑法，得给出一句能被逐字核对的话。</p>
+
+<h2 id="s-L1-02-01">把 \(1\) 塞进去，机器先卡住</h2>
+
+<p>卡住的原因很具体：分子、分母在这一刻同时归零，商的信息被这一层同时归零盖住了。换个角度看，\((x^{2}-1)/(x-1)\) 与 \(x+1\) 的差别只在一处——一个洞。洞的存在让直接代入失效，却不让周围的值改变分毫。</p>
+
+<p>于是自然的做法是绕开洞：在 \(x\ne1\) 上做恒等变形，再让 \(x\) 靠近 1。可“靠近”这个词本身还不合格。\(1.0001\) 算不算靠近？\(1+10^{-9}\) 呢？不同的人会给不同的答案，而极限要求这个答案不取决于谁来问。</p>
+
+<h2 id="s-L1-02-02">输入也得给一个容差</h2>
+
+<p>数列只有一个方向可走；函数不一样，\(x\) 可以从左边来，也可以从右边来，还可以沿着一条弯弯曲曲的路径绕过来。要保证“无论怎么来都落进同一个范围”，就得同时管住两头：输出误差小于 \(\varepsilon\)，输入的偏离小于某个 \(\delta\)。</p>
+
+<div class="eq" id="eq-2-1-2-02">
+  \[ \lim_{x\to a}f(x)=L\quad\Longleftrightarrow\quad \forall\varepsilon>0,\ \exists\delta>0,\ 0&lt;|x-a|&lt;\delta\ \Rightarrow\ |f(x)-L|&lt;\varepsilon. \]
+</div>
+
+<p>那个 \(0&lt;|x-a|\) 是整条定义里最要紧的细节。它明说 \(x\ne a\)：挖掉圆心，只留一个环。极限描述的是靠近的过程，不是到达的那一刻。</p>
+
+<p>验一条最简单的直线：</p>
+
+<div class="eq" id="eq-2-1-2-03">
+  \[ \lim_{x\to2}(3x-1)=5,\qquad |(3x-1)-5|=3|x-2|. \]
+</div>
+
+<p>要让 \(3|x-2|&lt;\varepsilon\)，取 \(\delta=\varepsilon/3\) 就行。代数字：\(\varepsilon=0.01\) 时 \(\delta\approx0.00333\)；取 \(x=2.003\)，函数值 \(5.009\)，离 5 差 \(0.009\)，在容差里。\(\delta\) 是输入端的容差，\(\varepsilon\) 是输出端的容差，两者之间隔着一个放大倍数 3。线越陡，同样的输出精度就要求更严的输入精度——这个倍数在下一课会拿到名字。</p>
+
+<figure class="lab" id="fig-epsd">
+  <div class="lab-head"><span class="fig-no">图 1-03</span><h3>输出容差一宽，输入窗口就跟着松</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="直线 y 等于 3x 减 1 上的输出容差带与输入窗口，两者宽度之比等于斜率">
+    <title>ε-δ 的横向窗口与纵向容差</title>
+    <desc>坐标轴范围 x 从 0 到 3.2，y 从负 2 到 12。青线是 y 等于 3x 减 1。纵向浅青带是 y 在 5 加减 1 之间，横向浅青带是 x 在 2 加减三分之一之间，两条边界用金色虚线标出。点 (2,5) 画成空心圆。窗口中取一点 x 等于 2.003，函数值 5.009。</desc>
+    <g class="scene"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>青线是 \(y=3x-1\)，空心点是 \((2,5)\)：极限看的是它周围，不是它本身。横向浅带是 \(0&lt;|x-2|&lt;\delta\)，纵向浅带是 \(|y-5|&lt;\varepsilon\)。这里斜率 3，所以 \(\delta=\varepsilon/3\)；把斜率换成 6，同样的 \(\varepsilon\) 就要把横向窗口砍掉一半。两条带的宽窄之比，正是那条线的陡峭程度，也是下一课导数的雏形。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">把 ε 与 δ 的位置对调</span>
+  <p>写成 \(\exists\delta>0\ \forall\varepsilon>0\)，读起来像“总能找到一个窗口”，比原句省事。</p>
+  <p>量词一换，意思就变了：那个 \(\delta\) 必须先定下来，然后对一切 \(\varepsilon>0\) 都管用，包括任意小的 \(\varepsilon\)。这等于要求窗口里每个点的函数值都无限接近 \(L\)，也就是 \(f\) 在这圈环里恒等于 \(L\)。极限被偷偷加强成了“局部常数”。原句允许 \(\delta\) 跟着 \(\varepsilon\) 走：精度越苛刻，窗口越窄，那才是靠近。</p>
+</div>
+
+<h2 id="s-L1-02-03">约分能成立，是因为取样点从来不是 1</h2>
+
+<p>回到分式。在 \(x\ne1\) 上，分子分解成 \((x-1)(x+1)\)，约掉公因子得 \(x+1\)。这是恒等变形：定义域内每个点，两边算出同一个数。极限只在去心邻域取样，取样点全在定义域里，所以两边的极限相同：</p>
+
+<div class="eq" id="eq-2-1-2-04">
+  \[ \lim_{x\to1}\frac{x^{2}-1}{x-1}=\lim_{x\to1}(x+1)=2. \]
+</div>
+
+<p>能不能先把洞补上再算？补一个 \(f(1)=2\) 只是让图好看，对极限没有半点贡献；极限压根没走到那一点。真正起作用的是绕开洞，不是填上洞。这也是可去间断与跳跃间断的分水岭：前者补一点就接好，后者补多少点都接不上。</p>
+
+<p>同类的还有有理化。求 \(\lim\limits_{x\to0}\dfrac{\sqrt{x+1}-1}{x}\)，直接代是 \(0/0\)，分子分母同乘 \(\sqrt{x+1}+1\)：</p>
+
+<div class="eq" id="eq-2-1-2-05">
+  \[ \frac{\sqrt{x+1}-1}{x}=\frac{(x+1)-1}{x(\sqrt{x+1}+1)}=\frac{1}{\sqrt{x+1}+1}\quad(x\ne0). \]
+</div>
+
+<p>右边在 \(x=0\) 处有值，是 \(1/2\)。代数字核对：\(x=0.01\) 时 \(\sqrt{1.01}=1.0049876\)，原式 \(=0.0049876/0.01=0.498756\)；\(x=10^{-6}\) 时约 \(0.49999975\)。\(0/0\) 不是结论，是“该变形了”的信号。</p>
+
+<p>量纲上提一句：这类题里 \(x\) 必须是无量纲的纯数。若 \(x\) 以米计，\(x+1\) 就是把米和 1 相加，式子从第一步就不成立，得先无量纲化再谈极限。</p>
+
+<h2 id="s-L1-02-04">\(\sin x/x\)：几何把两条边夹死</h2>
+
+<p>\(\dfrac{\sin x}{x}\) 在 \(x=0\) 处没有定义，而它连约分都救不了——分子分母没有公因子。只能换工具：用面积把它夹住。</p>
+
+<p>在单位圆上取圆心角 \(x\in(0,\pi/2)\)，半径 \(OA=1\)，\(B\) 是圆上一点，\(T\) 是过 \(A\) 的切线与 \(OB\) 延长线的交点。三块图形套在一起：三角形 \(OAB\)、扇形 \(OAB\)、三角形 \(OAT\)。面积分别是</p>
+
+<div class="eq" id="eq-2-1-2-06">
+  \[ S_{\triangle OAB}=\frac12\sin x,\qquad S_{\text{扇}}=\frac12x,\qquad S_{\triangle OAT}=\frac12\tan x. \]
+</div>
+
+<p>嵌套给出 \(\sin x&lt;x&lt;\tan x\)。三边同除 \(\sin x\)（正数，不等号不变），再取倒数，得到</p>
+
+<div class="eq" id="eq-2-1-2-07">
+  \[ \cos x&lt;\frac{\sin x}{x}&lt;1. \]
+</div>
+
+<p>上界是常数 1，下界 \(\cos x\) 还得自己会走。不能拿 \(\sin x/x\to1\) 去证 \(\cos x\to1\)，那是拿结论证前提。换一条独立的路：弦长不超过弧长，\(|\sin t|\le|t|\)，于是</p>
+
+<div class="eq" id="eq-2-1-2-08">
+  \[ 0\le1-\cos x=2\sin^{2}\frac x2\le2\left(\frac x2\right)^{2}=\frac{x^{2}}{2}\to0. \]
+</div>
+
+<p>这才把 \(\cos x\to1\) 落实，夹逼的下界站得住，后面用 \(\sin x/x\to1\) 去求 \((\sin x)'\) 也不再有循环论证。代数字：\(x=0.1\) 时 \(\sin0.1/0.1\approx0.998334\)；\(x=0.01\) 时约 \(0.999983\)，误差按 \(x^{2}/6\) 缩小——正是后面泰勒展开的第一项。</p>
+
+<figure class="lab" id="fig-sandwich">
+  <div class="lab-head"><span class="fig-no">图 1-04</span><h3>三块面积一层套一层，把 sin x / x 卡在中间</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="单位圆上圆心角 0.6 弧度处三角形、扇形与切线三角形三块面积的嵌套">
+    <title>三角形、扇形、切线三角形的面积夹逼</title>
+    <desc>圆半径 1，圆心角 x 取 0.6 弧度。三角形 OAB 面积 0.2823，扇形 OAB 面积 0.3000，切线三角形 OAT 面积 0.3421，三者从内到外嵌套。右侧列出 sin x 除以 x 等于 0.9411，cos x 等于 0.8253，上界为 1。</desc>
+    <g class="scene"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>朱红三角形 \(OAB\) 的面积是 \(\tfrac12\sin x\)，金色扇形是 \(\tfrac12x\)，青色切线三角形 \(OAT\) 是 \(\tfrac12\tan x\)，三者从里到外一层套一层。取 \(x=0.6\)，三块面积是 \(0.2823\)、\(0.3000\)、\(0.3421\)，中间的 \(\sin x/x=0.9411\) 被 \(\cos x=0.8253\) 和 1 夹住。缝还很宽——这套夹逼只在 \(x\to0\) 时收拢，角度一大就松了。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">上下界各走各的，也敢报答案</span>
+  <p>要证 \(\lim\limits_{x\to0}\dfrac{\sin x}{x}=1\)，写出 \(0&lt;\dfrac{\sin x}{x}&lt;2\)，因为“它确实夹在 0 和 2 之间”，就宣布极限是 1。</p>
+  <p>夹逼要求上下界收敛到同一个数。0 和 2 各奔东西，只能说明有界，既不能说明极限存在，更不能说明等于 1。管用的是 \(\cos x\) 与 1：两者都去 1，中间那个没有别的去处。至于 \(\cos x\to1\)，刚才用 \(1-\cos x\le x^{2}/2\) 单独证过，不是从结论倒推的。</p>
+</div>
+
+<h2 id="s-L1-02-05">连续要三条，三种断法</h2>
+
+<p>连续不是“图像好看”，是可以逐条检查的三件事：\(f(a)\) 有定义；\(\lim_{x\to a}f(x)\) 存在；两者相等。写成一行就是</p>
+
+<div class="eq" id="eq-2-1-2-09">
+  \[ \lim_{x\to a}f(x)=f(a). \]
+</div>
+
+<p>缺哪一条，就断哪一类。可去间断：极限存在，但函数值缺失或不等，比如 \(\dfrac{x^{2}-1}{x-1}\) 在 \(x=1\)，补上 \(f(1)=2\) 就接好了。跳跃间断：左右极限都存在但不相等，比如 \(|x|/x\) 在 \(x=0\)，左边 \(-1\)、右边 \(+1\)，差着 2，补一个点救不回来。无穷或振荡间断：\(1/x\) 在 \(x=0\) 附近无界，\(\sin(1/x)\) 在 \(x=0\) 附近无限次摆动，左右极限压根不存在。</p>
+
+<figure class="lab" id="fig-discont">
+  <div class="lab-head"><span class="fig-no">图 1-05</span><h3>三种断法，三种修法</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="可去、跳跃、无穷三种间断并排画在一起，每格带一条坐标轴">
+    <title>三类间断并排对照</title>
+    <desc>左格是可去间断，直线 y 等于 x 加 1 在点 (1,2) 处画成空心圆；中格是跳跃间断，x 小于 0 时取负 1，x 大于 0 时取正 1，两端都是空心圆；右格是无穷间断，y 等于 1 除以 x，在 x 等于 0 两侧分别趋向正负无穷，竖轴用红色虚线标出。</desc>
+    <g class="scene"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>空心点是“这里没有这个值”，实心点才是“这里确实取到了”。可去型两边朝同一个高度走，差的只是那一个点；跳跃型两边各走各的，差 2，补不回来；无穷型连有限的左右极限都没有。判断顺序固定：先看 \(f(a)\) 有没有定义，再分别算左右极限，最后比较。顺序一乱，容易把可去间断写成跳跃间断。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">只算右极限就写双侧极限</span>
+  <p>求 \(|x|/x\) 在 \(x=0\) 的极限，取 \(x=0.01\) 得 1，写下 \(\lim=1\)。</p>
+  <p>再取 \(x=-0.01\)，得 \(-1\)。左右各奔一个值，双侧极限不存在。记号 \(\lim_{x\to0}\) 默认两侧都算；只想算一侧，必须写成 \(x\to0^{+}\) 或 \(x\to0^{-}\)。差 2 不是小数目，约分、补点都救不回来。</p>
+</div>
+
+<h2 id="s-L1-02-06">闭区间上的三个保证</h2>
+
+<p>若 \(f\) 在闭区间 \([a,b]\) 上连续，那么它①有界，②一定取到最大值与最小值，③不跳过任何中间值。第三条叫介值定理，最好用：</p>
+
+<div class="eq" id="eq-2-1-2-10">
+  \[ f(a)&lt;c&lt;f(b)\quad\Longrightarrow\quad \exists\xi\in(a,b):\ f(\xi)=c. \]
+</div>
+
+<p>判断方程有没有根，只要找两端异号。比如 \(f(x)=x^{3}-x-1\) 在 \([1,2]\) 上连续，\(f(1)=-1\)，\(f(2)=5\)，所以 \((1,2)\) 内至少有一个根。二分十次，区间长度从 1 缩到 \(1/2^{10}\approx0.00098\)，根的位置就锁到千分之一以内。</p>
+
+<p>介值定理给的是“有一个”，不是“是几”。它保证根存在，却不告诉你在哪；要数值，得靠二分、试位或牛顿法一层层逼近。这条性质看着朴素，后面的中值定理全靠它：先构造辅助函数，把“导数为零”翻译成“两端异号”，再把点揪出来。</p>
+
+<p>条件也不能松。把闭区间换成开区间，\(1/x\) 在 \((0,1)\) 上处处连续，却无界，最大值最小值都取不到；把连续换成有间断，\(f(x)=0\)（\(x\ne0\)）、\(f(0)=1\) 在 \([-1,1]\) 上会跳过 0 与 1 之间的所有值。</p>
+
+<h2 id="s-L1-02-07">边界：这套工具验什么，不算什么</h2>
+
+<p>\(\varepsilon\text{-}\delta\) 只负责检验一个已经猜到的 \(L\)，不负责把 \(L\) 找出来。找 \(L\) 靠化简、靠几何、靠数值试探；证 \(L\) 才轮到这套量词。把两件事混在一起，就会写出“由定义可知极限为 2”这种循环论证。</p>
+
+<p>\(0/0\) 只是“该变形了”的信号，不是通行证。有些 \(0/0\) 怎么变形都救不回来：\(\sin(1/x)\) 在 0 附近来回摆，任何 \(L\) 都锁不住；\(|x|/x\) 左右各走一边。遇到这两类，约分与有理化都无从下手，只能回到定义或左右极限逐条检查。</p>
+
+<p>连续也不等于可导。图 1-05 里的跳跃与尖角看着都“是一笔画出来的”，可切线在那里要么没有，要么竖着。这条缝留到下一课，正好用来定义导数。</p>
+
+<p>最后，数值表永远只是抽样。\(x=1.001\) 给出 \(2.001\) 令人安心，但抽样再密也覆盖不了“任意 \(\varepsilon\)”。表可以帮你猜，不能替你证。</p>
+
+<h2 id="s-L1-02-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(\lim\limits_{x\to3}\dfrac{x^{2}-9}{x-3}\)，并说明每一步的依据。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>因式分解：\(\dfrac{x^{2}-9}{x-3}=\dfrac{(x-3)(x+3)}{x-3}=x+3\)（\(x\ne3\)）。</p>
+    <p>约分在去心邻域内是恒等变形，极限只看 \(x\ne3\)，所以等于 \(\lim_{x\to3}(x+3)=6\)。</p>
+    <p>核对：\(x=3.001\) 时原式 \(=(9.006001-9)/0.001=6.001\)；\(x=2.999\) 时 \(=5.999\)，双侧一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(\lim\limits_{x\to0}\dfrac{1-\cos x}{x^{2}}\)，只许使用 \(\lim\limits_{t\to0}\dfrac{\sin t}{t}=1\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>半角公式 \(1-\cos x=2\sin^{2}(x/2)\)，于是</p>
+    <p>\(\dfrac{1-\cos x}{x^{2}}=\dfrac{2\sin^{2}(x/2)}{x^{2}}=\dfrac12\left(\dfrac{\sin(x/2)}{x/2}\right)^{2}\)。</p>
+    <p>令 \(t=x/2\to0\)，括号趋向 1，所以极限为 \(\dfrac12\)。核对 \(x=0.01\)：\((1-\cos0.01)/10^{-4}\approx0.4999958\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>讨论 \(f(x)=|x|/x\)（\(x\ne0\)）在 \(x=0\) 的极限与连续性；再举一个“极限存在但函数在该点无定义”的例子。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(x\to0^{+}\) 时 \(f=1\)；\(x\to0^{-}\) 时 \(f=-1\)。左右不等，双侧极限不存在，且 \(f(0)\) 无定义，自然不连续。</p>
+    <p>另一个例子：\(g(x)=\dfrac{x^{2}-1}{x-1}\) 在 \(x=1\) 无定义，但 \(\lim_{x\to1}g(x)=2\)。补上 \(g(1)=2\) 就连续，这叫可去间断。两个例子的差别在于左右极限是否走到同一处。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-01.html"><span class="dir">上一课 · L1-01</span><span class="to">← 越来越近，算不上一句话</span></a><a class="next" href="L1-03.html"><span class="dir">下一课 · L1-03</span><span class="to">切线从哪儿来 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 1-03 ε-δ 的窗口与容差：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-epsd svg');
+    var scene = svg.querySelector('g.scene');
+    var L0=64, R=690, T=26, B=288;
+    var xmin=0, xmax=3.2, ymin=-2, ymax=12;
+    function X(v){ return L0 + (v-xmin)/(xmax-xmin)*(R-L0); }
+    function Y(v){ return B - (v-ymin)/(ymax-ymin)*(B-T); }
+    function draw(){
+      var tk = L.tokens();
+      L.clear(scene);
+      var i;
+      for(i=1;i<=3;i++){
+        el('line', {x1:X(i), y1:T, x2:X(i), y2:B, class:'grid'}, scene);
+        el('text', {x:X(i), y:B+16, 'text-anchor':'middle', class:'lbl', text:i}, scene);
+      }
+      for(i=2;i<=12;i+=2){
+        el('line', {x1:L0, y1:Y(i), x2:R, y2:Y(i), class:'grid'}, scene);
+        el('text', {x:L0-9, y:Y(i)+4, 'text-anchor':'end', class:'lbl', text:i}, scene);
+      }
+      el('line', {x1:L0, y1:Y(0), x2:R, y2:Y(0), class:'axis'}, scene);
+      el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, scene);
+      el('text', {x:R, y:Y(0)+30, 'text-anchor':'end', class:'lbl', text:'x'}, scene);
+      el('text', {x:L0-8, y:T-6, class:'lbl', text:'y'}, scene);
+
+      var a = 2, y0 = 5, eps = 1, d = eps/3;
+      el('rect', {x:X(a-d), y:T, width:X(a+d)-X(a-d), height:B-T, fill:tk.accentSoft, opacity:'.5'}, scene);
+      el('rect', {x:L0, y:Y(y0+eps), width:R-L0, height:Y(y0-eps)-Y(y0+eps), fill:tk.accentSoft, opacity:'.9'}, scene);
+      el('line', {x1:L0, y1:Y(y0), x2:R, y2:Y(y0), style:'stroke:'+tk.accent+';stroke-width:1.2;stroke-dasharray:6 4'}, scene);
+      el('line', {x1:X(a-d), y1:T, x2:X(a-d), y2:B, style:'stroke:'+tk.warm+';stroke-width:1.2;stroke-dasharray:4 3'}, scene);
+      el('line', {x1:X(a+d), y1:T, x2:X(a+d), y2:B, style:'stroke:'+tk.warm+';stroke-width:1.2;stroke-dasharray:4 3'}, scene);
+      el('line', {x1:X(xmin), y1:Y(3*xmin-1), x2:X(xmax), y2:Y(3*xmax-1), class:'curve'}, scene);
+      el('circle', {cx:X(a), cy:Y(y0), r:5, fill:tk.page, stroke:tk.accent, 'stroke-width':2}, scene);
+
+      el('text', {x:X(2.5), y:Y(3*2.5-1)-16, class:'lbl', text:'y = 3x − 1', style:'fill:'+tk.accent}, scene);
+      el('text', {x:X(a)+10, y:Y(y0)-10, class:'lbl', text:'(2, 5)'}, scene);
+      el('text', {x:X(a-d)-8, y:T+14, 'text-anchor':'end', class:'lbl', text:'2−δ', style:'fill:'+tk.warm}, scene);
+      el('text', {x:X(a+d)+8, y:T+14, class:'lbl', text:'2+δ', style:'fill:'+tk.warm}, scene);
+      el('text', {x:R-8, y:Y(y0+eps)-6, 'text-anchor':'end', class:'lbl', text:'5+ε'}, scene);
+      el('text', {x:R-8, y:Y(y0-eps)+16, 'text-anchor':'end', class:'lbl', text:'5−ε'}, scene);
+      el('text', {x:L0+10, y:B-10, class:'lbl', text:'δ = ε/3 = 0.33', style:'fill:'+tk.warm}, scene);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-04 三块面积夹逼：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-sandwich svg');
+    var scene = svg.querySelector('g.scene');
+    var ox=200, oy=300, Rr=170, x=0.6;
+    function draw(){
+      var tk = L.tokens();
+      L.clear(scene);
+      el('line', {x1:80, y1:oy, x2:392, y2:oy, class:'axis'}, scene);
+      el('line', {x1:ox, y1:54, x2:ox, y2:oy, class:'axis'}, scene);
+      el('circle', {cx:ox, cy:oy, r:Rr, fill:'none', style:'stroke:'+tk.rule+';stroke-width:1.2'}, scene);
+
+      var bx = ox + Rr*Math.cos(x), by = oy - Rr*Math.sin(x);
+      var tx = ox + Rr, ty = oy - Rr*Math.tan(x);
+
+      /* 扇形 */
+      var pts = [];
+      for(var i=0;i<=24;i++){
+        var a = x*i/24;
+        pts.push((ox+Rr*Math.cos(a)).toFixed(2)+' '+(oy-Rr*Math.sin(a)).toFixed(2));
+      }
+      el('path', {d:'M'+ox+' '+oy+' L'+(ox+Rr)+' '+oy+' L'+pts.join(' L')+' Z',
+        fill:tk.warm, opacity:'.14', stroke:'none'}, scene);
+
+      /* 切线三角形 OAT */
+      el('path', {d:'M'+ox+' '+oy+' L'+tx+' '+oy+' L'+tx+' '+ty+' Z',
+        fill:'none', style:'stroke:'+tk.accent+';stroke-width:1.4;stroke-dasharray:5 4'}, scene);
+
+      /* 三角形 OAB */
+      el('path', {d:'M'+ox+' '+oy+' L'+(ox+Rr)+' '+oy+' L'+bx+' '+by+' Z',
+        fill:tk.red, opacity:'.16', style:'stroke:'+tk.red+';stroke-width:1.4'}, scene);
+
+      el('line', {x1:ox, y1:oy, x2:bx, y2:by, class:'axis'}, scene);
+      el('line', {x1:ox, y1:oy, x2:tx, y2:ty, style:'stroke:'+tk.muted+';stroke-width:1;stroke-dasharray:2 3'}, scene);
+
+      el('circle', {cx:bx, cy:by, r:4, class:'dot'}, scene);
+      el('circle', {cx:ox+Rr, cy:oy, r:4, class:'dot'}, scene);
+      el('circle', {cx:tx, cy:ty, r:4, class:'dot2'}, scene);
+
+      el('text', {x:ox-14, y:oy+18, 'text-anchor':'end', class:'lbl', text:'O'}, scene);
+      el('text', {x:ox+Rr-6, y:oy+20, class:'lbl', text:'A'}, scene);
+      el('text', {x:bx+9, y:by-8, class:'lbl', text:'B'}, scene);
+      el('text', {x:tx+8, y:ty-6, class:'lbl', text:'T', style:'fill:'+tk.accent}, scene);
+
+      el('path', {d:'M'+(ox+42)+' '+oy+' A42 42 0 0 0 '+(ox+42*Math.cos(x))+' '+(oy-42*Math.sin(x)),
+        fill:'none', style:'stroke:'+tk.warm+';stroke-width:1.4'}, scene);
+      el('text', {x:ox+50, y:oy-18, class:'lbl', text:'x', style:'fill:'+tk.warm}, scene);
+
+      var s = Math.sin(x)/x, c = Math.cos(x);
+      el('text', {x:424, y:92, class:'lbl', text:'sin x / x = '+s.toFixed(4)}, scene);
+      el('text', {x:424, y:118, class:'lbl', text:'cos x = '+c.toFixed(4), style:'fill:'+tk.red}, scene);
+      el('text', {x:424, y:144, class:'lbl', text:'上界 1'}, scene);
+      el('text', {x:424, y:188, class:'lbl', text:'三块面积：'}, scene);
+      el('text', {x:424, y:212, class:'lbl', text:'△OAB = '+(0.5*Math.sin(x)).toFixed(4), style:'fill:'+tk.red}, scene);
+      el('text', {x:424, y:236, class:'lbl', text:'扇形 = '+(0.5*x).toFixed(4), style:'fill:'+tk.warm}, scene);
+      el('text', {x:424, y:260, class:'lbl', text:'△OAT = '+(0.5*Math.tan(x)).toFixed(4), style:'fill:'+tk.accent}, scene);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-05 三类间断：静态三连格 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-discont svg');
+    var scene = svg.querySelector('g.scene');
+    var T=52, B=252;
+    var panels = [
+      {l:46, r:238, title:'可去'},
+      {l:266, r:458, title:'跳跃'},
+      {l:486, r:678, title:'无穷'}
+    ];
+    function makeMap(p){
+      return {
+        X: function(v){ return p.l + (v+2)/4*(p.r-p.l); },
+        Y: function(v){ return B - (v+2.2)/4.4*(B-T); }
+      };
+    }
+    function frame(p){
+      var m = makeMap(p);
+      el('line', {x1:m.X(-2), y1:m.Y(0), x2:m.X(2), y2:m.Y(0), class:'axis'}, scene);
+      el('line', {x1:m.X(0), y1:T, x2:m.X(0), y2:B, class:'axis'}, scene);
+      el('text', {x:(p.l+p.r)/2, y:34, 'text-anchor':'middle', class:'lbl', text:p.title}, scene);
+      return m;
+    }
+    function draw(){
+      var tk = L.tokens();
+      L.clear(scene);
+      var p, m;
+
+      /* 可去：y = x + 1，洞在 (1,2) */
+      p = panels[0]; m = frame(p);
+      el('line', {x1:m.X(-2), y1:m.Y(-1), x2:m.X(1.18), y2:m.Y(2.18), class:'curve'}, scene);
+      el('circle', {cx:m.X(1), cy:m.Y(2), r:5.5, fill:tk.page, stroke:tk.accent, 'stroke-width':2}, scene);
+      el('text', {x:m.X(1)+9, y:m.Y(2)-10, class:'lbl', text:'洞在 (1, 2)', style:'fill:'+tk.accent}, scene);
+      el('text', {x:m.X(2)-2, y:m.Y(0)+18, 'text-anchor':'end', class:'lbl', text:'1'}, scene);
+
+      /* 跳跃：左右两层 */
+      p = panels[1]; m = frame(p);
+      el('line', {x1:m.X(-2), y1:m.Y(-1), x2:m.X(0), y2:m.Y(-1), class:'curve'}, scene);
+      el('line', {x1:m.X(0), y1:m.Y(1), x2:m.X(2), y2:m.Y(1), class:'curve'}, scene);
+      el('circle', {cx:m.X(0), cy:m.Y(-1), r:5, fill:tk.page, stroke:tk.red, 'stroke-width':2}, scene);
+      el('circle', {cx:m.X(0), cy:m.Y(1), r:5, fill:tk.page, stroke:tk.accent, 'stroke-width':2}, scene);
+      el('text', {x:m.X(0)+10, y:m.Y(1)+4, class:'lbl', text:'+1', style:'fill:'+tk.accent}, scene);
+      el('text', {x:m.X(0)-10, y:m.Y(-1)+4, 'text-anchor':'end', class:'lbl', text:'−1', style:'fill:'+tk.red}, scene);
+
+      /* 无穷：1/x */
+      p = panels[2]; m = frame(p);
+      el('path', {d:L.plot(function(px){
+        var v = -2 + (px-m.X(-2))/(m.X(2)-m.X(-2))*4;
+        return m.Y(1/v);
+      }, m.X(-2), m.X(-0.06), T, B, 200), class:'curve'}, scene);
+      el('path', {d:L.plot(function(px){
+        var v = -2 + (px-m.X(-2))/(m.X(2)-m.X(-2))*4;
+        return m.Y(1/v);
+      }, m.X(0.06), m.X(2), T, B, 200), class:'curve'}, scene);
+      el('line', {x1:m.X(0), y1:T, x2:m.X(0), y2:B, style:'stroke:'+tk.red+';stroke-width:1;stroke-dasharray:4 4'}, scene);
+      el('text', {x:m.X(0)+9, y:T+16, class:'lbl', text:'无界', style:'fill:'+tk.red}, scene);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

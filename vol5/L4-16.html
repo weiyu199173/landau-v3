@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-16 四维势、规范与波动方程 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 3 章 · L4-16</span></div>
+  <h1>四维势、规范与波动方程</h1>
+  <p class="standfirst">电场与磁场一共六个分量，但六个并不都是独立的：\(\mathbf E\) 与 \(\mathbf B\) 都能由标量势 \(\varphi\) 与矢量势 \(\mathbf A\) 求出来，四个分量就够。多出来的自由度不是浪费，而是规范自由——同一个场可以有无数种势。选哪种？相对论给了一个天然答案。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L4-15 四维电流</span>
+    <span>这一节解决：势为何是四维矢量 · 规范不变 · 洛伦茨规范 · 推迟势</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节保留显式 \(c\)，按 SI 记账。</b>标量势 \(\varphi\) 用 \(\mathrm{V}\)，矢量势 \(\mathbf A\) 用 \(\mathrm{Wb/m}\)，四维势写成 \(A^\mu=(\varphi/c,\mathbf A)\)；麦克斯韦方程与波动方程里显式保留 \(\mu_0,\varepsilon_0\)，并用 \(\mu_0\varepsilon_0=1/c^2\)。本节不把 \(c\) 取成 1，也不把 \(\mu_0\) 取成 1；第 3 章后面讲作用量的课节才换 Heaviside 记账，不要混用。算例给出的数字一律带单位。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="A" data-vol="5">A<sup>μ</sup></button> 四维势、<button type="button" class="sym-hit" data-sym="dalembert" data-vol="5">□</button> 达朗贝尔算符、<button type="button" class="sym-hit" data-sym="eta" data-vol="5">η<sub>μν</sub></button> 闵可夫斯基度规。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">先问一个很土的问题：为什么四维势的第零分量是 \(\varphi/c\)，不是 \(\varphi\)？答案是量纲，没有更深的道理。四维矢量的四个分量必须同单位。\(\mathbf B=\nabla\times\mathbf A\)，而 \(\mathbf B\) 的单位是 \(\mathrm{T=Wb/m^2}\)，旋度每米求一次导，所以 \(\mathbf A\) 的单位是 \(\mathrm{Wb/m}\)。再看 \(\varphi/c\)：\(\mathrm{V/(m/s)=V\cdot s/m=Wb/m}\)。两者同单位，可以并排坐进一个四维矢量。</p>
+
+<div class="eq" id="eq-5-3-16-01">
+  \[ A^\mu=\left(\frac{\varphi}{c},\mathbf A\right),\qquad \mathbf E=-\nabla\varphi-\frac{\partial\mathbf A}{\partial t},\qquad \mathbf B=\nabla\times\mathbf A. \]
+  <span class="no">5.3.3</span>
+</div>
+
+<p>第二个问题是：这个排列凭什么在换系下是矢量？光靠定义保证不了，必须验证。逻辑是这样的：\(\mathbf E,\mathbf B\) 按上一节的六条公式变换；如果 \(\varphi,\mathbf A\) 也按同一套 \(\gamma\) 规则变换，那么由它们算出的场自然满足那六条。这件事可以反过来查：把 \(A^\mu\) 当矢量做一次 boost，再算 \(F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu\)，看结果是不是上一节的场变换。第五步会给出这个构造。</p>
+
+<p>有一个便宜的自检量：若 \(A^\mu\) 是矢量，则 \(A^\mu A_\mu=\varphi^2/c^2-\mathbf A^2\) 是标量。它在物理上出现得不多，因为规范一变它就变；但在同一规范下换系，它必须不变。拿它核对一次 boost，比逐条核六个场分量省事。</p>
+
+<h2 id="s-L4-16-01">规范自由：加一个梯度，场一点不动</h2>
+
+<p>定义场张量</p>
+
+<div class="eq" id="eq-5-3-16-02">
+  \[ F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu. \]
+</div>
+
+<p>作规范变换 \(A^\mu\to A^\mu+\partial^\mu\chi\)，其中 \(\chi(x)\) 是任意光滑函数。代进去：</p>
+
+<div class="eq" id="eq-5-3-16-03">
+  \[ F^{\mu\nu}\to F^{\mu\nu}+\partial^\mu\partial^\nu\chi-\partial^\nu\partial^\mu\chi=F^{\mu\nu}, \]
+</div>
+
+<p>因为偏导数可交换，两项严格抵消。这就是"规范不变"的全部数学内容：不是近似，不是小量，而是恒等为零。换成三维语言：\(\varphi\to\varphi+\partial_t\chi\)、\(\mathbf A\to\mathbf A-\nabla\chi\)，于是 \(\mathbf B=\nabla\times\mathbf A\) 不变（旋度杀掉梯度），\(\mathbf E=-\nabla\varphi-\partial_t\mathbf A\) 也不变（两个梯度项一正一负相消）。</p>
+
+<p>为什么必须有这个自由？数一数自由度。\(A^\mu\) 有四个分量；而无质量的矢量粒子只有两个物理偏振，平面波的两个横向极化。四个减去两个，多出两个必须被某种"冗余"吸收掉，否则同一个场会被配上不同数目的独立变量，理论立刻不自洽。规范自由正是这个冗余：不同的 \(\chi\) 描述同一个场，不是同一个场的不同近似。</p>
+
+<p>代价也要说清楚：方程不能唯一确定 \(A^\mu\)。给定场，你可以加任意 \(\chi\)，得到无穷多个势。要解方程，必须额外加一个"选规范"的条件。这个条件选得好不好，直接决定方程是四个解耦的标量方程，还是一团互相耦合的式子。</p>
+
+<figure class="lab" id="fig-gauge">
+  <div class="lab-head"><span class="fig-no">图 3-08</span><h3>势在变，场不动：规范变换的一次现场核对</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="规范变换下势的分量改变而电场保持不变"></svg></div>
+  <figcaption class="lab-foot"><p>初始取 \(\mathbf E=E_0\hat x\)、\(\mathbf B=0\)，用势 \(\varphi=-E_0x\)、\(\mathbf A=0\) 表示（\(E_0=1\ \mathrm{V/m}\)，在 \(x=1\ \mathrm{m}\) 处读值，故原势 \(\varphi=-1\ \mathrm{V}\)）。取 \(\chi=\beta t-\alpha x\)，则 \(\varphi\to\varphi+\beta\)、\(A_x\to A_x+\alpha\)。拖两个滑块：青色是原势，朱红是变换后的势，两根柱子明显分开；最右的电场柱纹丝不动，读数里的 \(E_x\) 恒为 \(1.000\ \mathrm{V/m}\)，\(\mathbf B\) 恒为零。这正是"势没有物理意义、场才有"的直观版本。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-16-02">洛伦茨规范：把条件写成标量</h2>
+
+<p>规范条件怎么选？最省事的一种是让四维势的四维散度为零：</p>
+
+<div class="eq" id="eq-5-3-16-04">
+  \[ \partial_\mu A^\mu=\frac1{c^2}\frac{\partial\varphi}{\partial t}+\nabla\cdot\mathbf A=0. \]
+  <span class="no">5.3.4</span>
+</div>
+
+<p>怎么做到？要求新势也满足，即 \(\partial_\mu(A^\mu+\partial^\mu\chi)=0\)，也就是</p>
+
+<div class="eq" id="eq-5-3-16-05">
+  \[ \Box\chi=-\partial_\mu A^\mu,\qquad \Box=\frac1{c^2}\frac{\partial^2}{\partial t^2}-\nabla^2. \]
+</div>
+
+<p>这是一个标量波方程。对足够好的源，它总有解，所以洛伦茨规范总能达到。注意这里的逻辑：不是因为"洛伦茨规范更漂亮"才选它，而是因为它把条件写成了一个标量方程，换系自动保持；而任何标量方程都能通过选 \(\chi\) 满足。</p>
+
+<p>但规范还没锁死。若 \(\chi\) 本身满足 \(\Box\chi=0\)，变换后仍然满足洛伦茨条件。这叫剩余规范自由，它正好对应两个物理偏振：四个分量减去一个规范条件，还剩三个；再减去一个剩余自由，剩两个。数目的账必须对得上，否则理论会多出不该有的自由度。</p>
+
+<p>与库仑规范对比一下。库仑规范是 \(\nabla\cdot\mathbf A=0\)，只看空间部分。它在某个选定系里当然可以用，但换系后 \(\nabla'\cdot\mathbf A'\ne0\)——它不是洛伦兹不变的。用一个具体例子看最清楚：一个静止点电荷，在它的静止系里 \(\mathbf A=0\)，库仑条件平凡成立；换到电荷运动的系，\(\mathbf A'\) 沿着运动方向、随位置变化，散度不为零。可洛伦茨条件在那边仍然成立，因为 \(\partial_{t'}\varphi'\) 正好补上。图 3-09 把这个抵消画成了两根柱子。</p>
+
+<figure class="lab" id="fig-lorenz">
+  <div class="lab-head"><span class="fig-no">图 3-09</span><h3>库仑条件会破，洛伦茨条件不会</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="运动点电荷的势在两个规范条件下的散度对比"></svg></div>
+  <figcaption class="lab-foot"><p>把静止点电荷的势 \(A^\mu=(\varphi/c,0)\) 做一次 boost，得到 \(\varphi'=\gamma\varphi\)、\(A'_x=-v\varphi'/c^2\)。在 \(t'=0\)、横向距离 \(1\ \mathrm{m}\) 处取观测点，拖两个滑块：青色柱是 \(\nabla'\cdot\mathbf A'\)，朱红柱是 \((1/c^2)\partial_{t'}\varphi'\)，两者大小相等、符号相反，合起来恒为零——这就是洛伦茨条件。青色柱本身不为零，说明库仑条件 \(\nabla'\cdot\mathbf A'=0\) 在这个系里已经失效。β=0 时两柱都塌回零，回到静止系。</p></figcaption>
+</figure>
+
+<p>还有一个名字上的坑。"洛伦茨"（L. Lorenz）与"洛伦兹"（H. A. Lorentz）是两个人。中文常混，本卷统一写"洛伦茨规范"，指 \(\partial_\mu A^\mu=0\) 这个条件；"洛伦兹变换"则出自 H. A. Lorentz。记不住名字没关系，记住条件是那个四维散度就行。</p>
+
+<h2 id="s-L4-16-03">波动方程与推迟势</h2>
+
+<p>把 \(\mathbf E=-\nabla\varphi-\partial_t\mathbf A\)、\(\mathbf B=\nabla\times\mathbf A\) 代入麦克斯韦方程，会得到</p>
+
+<div class="eq wide" id="eq-5-3-16-06">
+  \[ \Box A^\mu-\partial^\mu(\partial_\nu A^\nu)=-\mu_0j^\mu. \]
+</div>
+
+<p>第二项是耦合项，四个分量搅在一起。此时用洛伦茨条件 \(\partial_\nu A^\nu=0\) 把它砍掉，四个分量各自满足一个标量波方程：</p>
+
+<div class="eq" id="eq-5-3-16-07">
+  \[ \Box A^\mu=-\mu_0j^\mu,\qquad \Box=\partial_\nu\partial^\nu=\frac1{c^2}\frac{\partial^2}{\partial t^2}-\nabla^2. \]
+  <span class="no">5.3.5</span>
+</div>
+
+<p>这就是"选规范"的实际好处：不是审美，是解耦。每个分量独立传播，速度都是 \(c\)。若不做规范固定就套这个方程，等于偷偷把耦合项扔了，解出来的势不满足麦克斯韦方程。</p>
+
+<p>解的形式用格林函数写出来，就是推迟势：</p>
+
+<div class="eq wide" id="eq-5-3-16-08">
+  \[ A^\mu(\mathbf r,t)=\frac{\mu_0}{4\pi}\int\frac{j^\mu(\mathbf r',t-|\mathbf r-\mathbf r'|/c)}{|\mathbf r-\mathbf r'|}\,\mathrm dV'. \]
+</div>
+
+<p>对 \(\mu=0\) 分量核对一下单位与系数。\(\mu_0j^0=\mu_0\rho c\)，而 \(\mu_0=1/(\varepsilon_0c^2)\)，所以 \(\mu_0\rho c=\rho/(\varepsilon_0c)\)。代进去得 \(\varphi/c=\frac{1}{4\pi\varepsilon_0c}\int\rho(\text{推迟})/r\,\mathrm dV'\)，两边乘 \(c\) 就是熟悉的 \(\varphi=\frac{1}{4\pi\varepsilon_0}\int\rho(\text{推迟})/r\,\mathrm dV'\)。系数没有错，\(c\) 也没有丢。</p>
+
+<p>为什么时间必须是 \(t-r/c\)？这是因果性。波动方程的特征面是光锥，格林函数只在光锥上非零；源在 \(t'\) 时刻发出的扰动，只能在 \(t=t'+r/c\) 到达。不是"我们选择用推迟解"，而是超前解违反因果：它让观测者在自己被扰动之前就知道源要做什么。数学上超前解也是方程的解，物理上被边界条件淘汰。</p>
+
+<figure class="lab" id="fig-ret">
+  <div class="lab-head"><span class="fig-no">图 3-10</span><h3>推迟：源的正弦，晚到 r/c 才被听见</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="源与观测点的正弦信号之间的时间延迟"></svg></div>
+  <figcaption class="lab-foot"><p>两条曲线是同一个 \(100\ \mathrm{MHz}\) 正弦源：青色在源处，朱红在观测点，浅灰是"没有推迟"的对照曲线。横轴是时间，一格 \(2\ \mathrm{ns}\)，源的一个周期是 \(10\ \mathrm{ns}\)。拖距离 r：朱红曲线整体右移，虚线标出峰值从源到观测点晚到的时间 \(r/c\)。读数同时给出以度数为单位的相位滞后 \(360^\circ f r/c\)。r=3 m 时延迟 \(10\ \mathrm{ns}\)，正好一个整周期，两条曲线看起来又对齐了——但物理上晚了整整一圈。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-16-04">从势造出场张量</h2>
+
+<p>最后把 \(A^\mu\) 代回 \(F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu\)，逐分量算。时间–空间部分：</p>
+
+<div class="eq" id="eq-5-3-16-09">
+  \[ F^{0i}=\partial^0A^i-\partial^iA^0=\frac1c\partial_tA^i+\frac1c\partial_i\varphi=-\frac{E_i}{c}, \]
+</div>
+
+<p>因为 \(\mathbf E=-\nabla\varphi-\partial_t\mathbf A\)。空间部分：</p>
+
+<div class="eq" id="eq-5-3-16-10">
+  \[ F^{ij}=\partial^iA^j-\partial^jA^i=-(\nabla\times\mathbf A)_k\epsilon^{ijk}=-B_k\epsilon^{ijk}. \]
+</div>
+
+<p>核对一个分量：\(F^{01}=(1/c)\partial_tA_x+(1/c)\partial_x\varphi=-(1/c)(\partial_tA_x+\partial_x\varphi)=-E_x/c\)。空间部分给出 \(F^{12}=-B_z\)、\(F^{23}=-B_x\)、\(F^{31}=-B_y\)，与上一节练习 2 用的约定一致。这说明什么？场张量是势的"旋度"。\(A^\mu\) 是矢量、\(\partial^\mu\) 是矢量，它们的反对称组合必然是二阶张量。于是"场按张量变换"不再需要逐条背诵，它是"势是矢量"加"求导是张量运算"的直接推论。</p>
+
+<h2 id="s-L4-16-05">数值算例</h2>
+
+<p><b>算例 16.1 · 均匀时变电场的势。</b>一个区域里有均匀电场 \(\mathbf E=E_0\hat x\)（不随时间变），磁场为零。求一组 \((\varphi,\mathbf A)\)，并验证洛伦茨条件与 \(F^{01}\)。取 \(E_0=1.0\times10^3\ \mathrm{V/m}\)。</p>
+
+<p>取法：令 \(\varphi=0\)，由 \(\mathbf E=-\partial_t\mathbf A\) 得 \(A_x=-E_0t\)，于是 \(\mathbf A=(-E_0t,0,0)\)。验证磁场：\(\mathbf B=\nabla\times\mathbf A=0\)，因为 \(\mathbf A\) 只依赖 \(t\)，空间导数全为零。验证洛伦茨条件：\(\nabla\cdot\mathbf A+(1/c^2)\partial_t\varphi=0+0=0\)。验证场张量：\(F^{01}=(1/c)\partial_tA_x+(1/c)\partial_x\varphi=(-E_0)/c\)，故 \(E_x=-cF^{01}=E_0\)。</p>
+
+<p>量纲：\(E_0t\) 为 \(\mathrm{(V/m)s=V\cdot s/m=Wb/m}\)，与 \(\mathbf A\) 同。适用条件：均匀场是理想化；真实场在有限区域内必有边缘效应，那时 \(\mathbf A\) 需要额外的空间依赖。要点：同一物理场可以写成别的势，例如取 \(\varphi=-E_0x\)、\(\mathbf A=0\)——这就是规范自由的一个具体例子，也是图 3-08 那两个滑块在做的事。</p>
+
+<p><b>算例 16.2 · 静止点电荷的势，换到运动系。</b>点电荷 \(q\) 在 \(S\) 系静止于原点，\(\varphi=q/(4\pi\varepsilon_0r)\)、\(\mathbf A=0\)。换到沿 \(+x\) 以 \(v\) 运动的 \(S'\) 系，求 \(A'^\mu\)，并读出 \(\varphi'\) 与 \(A'_x\)。</p>
+
+<p>变换：\(A^0=\varphi/c\)、\(A^1=0\)，故</p>
+
+<div class="eq" id="eq-5-3-16-11">
+  \[ A'^0=\gamma\left(A^0-\beta A^1\right)=\gamma\frac{\varphi}{c},\qquad A'^1=\gamma\left(A^1-\beta A^0\right)=-\gamma\beta\frac{\varphi}{c}=-\frac{\gamma v\varphi}{c^2}. \]
+</div>
+
+<p>读出：\(\varphi'=cA'^0=\gamma\varphi\)，\(A'_x=-\gamma v\varphi/c^2\)。核对：由 \(A'_x\) 算磁场，应与 L4-14 的"运动电荷的磁场"一致；量级上 \(B'\sim(v/c^2)E'\)，正是 \(1/c^2\) 的经典因子。量纲：\(\gamma v\varphi/c^2\) 为 \(\mathrm{(m/s)(V)/(m^2/s^2)=V\cdot s/m=Wb/m}\)。</p>
+
+<p>适用条件：匀速运动、忽略加速度辐射。要点："静止系只有 \(\varphi\)"这一简单事实，换系后必然生出 \(\mathbf A'\)。磁场不是新增的实体，是 \(\varphi\) 的时间分量被"倾斜"出来的空间分量——与 L4-15 的电流完全同构。</p>
+
+<div class="wrong">
+  <span class="tag">把零分量写成 φ</span>
+  <p>写成 \(A^\mu=(\varphi,\mathbf A)\) 会导致量纲不一致、换系算错。零分量必须是 \(\varphi/c\)：\(\mathrm{V/(m/s)=Wb/m}\)，才能与 \(\mathbf A\) 并排。常见后果是算出的 \(\varphi'\) 大了 \(c\) 倍，或者 \(A'\) 小了 \(c\) 倍，量纲检查一过就能抓出来。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为规范变换改变物理</span>
+  <p>说"换成洛伦茨规范后电场变了"。变的只有势的数值，\(F^{\mu\nu}\) 严格不变。图 3-08 里两根势柱分开得很远，电场柱一动不动，就是为了把这件事看死。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">不做规范固定就套波动方程</span>
+  <p>直接写 \(\Box A^\mu=-\mu_0j^\mu\)，却不管 \(\partial_\nu A^\nu\) 是否为零。这个形式要求先取洛伦茨规范，否则会漏掉 \(\partial^\mu(\partial_\nu A^\nu)\) 的耦合项。也有相反的错误：把推迟势当成"近似解"，以为精确解还要加修正。推迟势是波动方程在给定边界条件下的精确解，\(t-r/c\) 是因果性的体现。</p>
+</div>
+
+<h2 id="s-L4-16-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>已知 \(\mathbf A=(0,0,B_0x)\)、\(\varphi=0\)。求 \(\mathbf B\)、\(\mathbf E\)，并检验洛伦茨条件是否满足。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>磁场：</b>\(\mathbf B=\nabla\times\mathbf A=(0,B_0,0)\)，因为 \(A_z=B_0x\) 对 \(x\) 求导给 \(B_y\)。</p>
+    <p><b>电场：</b>\(\mathbf E=-\nabla\varphi-\partial_t\mathbf A=0\)，两者都不含 \(t\)。</p>
+    <p><b>洛伦茨：</b>\(\nabla\cdot\mathbf A=\partial_z(B_0x)=0\)，\(\partial_t\varphi=0\)，故满足。要点：这是均匀磁场的一个合法势，它还可以加任意 \(\partial^\mu\chi\)（例如 \(\chi=\text{const}\cdot z\)）而不改变 \(\mathbf B\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>证明：若原势满足洛伦茨规范，则新势仍满足洛伦茨规范当且仅当 \(\Box\chi=0\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>直接算：</b>\(\partial_\mu(A^\mu+\partial^\mu\chi)=\partial_\mu A^\mu+\Box\chi\)。</p>
+    <p><b>条件：</b>原式 \(\partial_\mu A^\mu=0\)，故新式的四维散度等于 \(\Box\chi\)；它为零当且仅当 \(\Box\chi=0\)。</p>
+    <p><b>物理读法：</b>剩余规范自由由"无源波动方程的解"参数化，正是两个偏振自由度。若不加这个限制，一次规范变换就会破坏洛伦茨条件，波动方程也就不再是四个解耦的标量方程。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>有人主张"取 φ=0 总可以"，因为电场可由 \(\mathbf A\) 全权承担。这个主张在什么条件下成立？举一个不成立的例子。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>成立的条件：</b>只要 \(\mathbf E\) 能写成 \(-\partial_t\mathbf A\)，即 \(\nabla\times\mathbf E=-\partial_t\mathbf B\) 与 \(\nabla\cdot\mathbf E=0\) 同时满足（无源区域）。此时取 \(\varphi=0\) 是合法的规范。</p>
+    <p><b>不成立的例子：</b>区域内有一个静止点电荷，\(\mathbf E=q\hat r/(4\pi\varepsilon_0r^2)\)，\(\partial_t\mathbf E=0\)。若强行取 \(\varphi=0\)，则需要 \(\partial_t\mathbf A=-\mathbf E\)，于是 \(\mathbf A=-\mathbf E t\) 随时间线性增长、无界，且 \(\nabla\cdot\mathbf A=-(\nabla\cdot\mathbf E)t=-(\rho/\varepsilon_0)t\ne0\)，洛伦茨条件被破坏。</p>
+    <p><b>结论：</b>\(\varphi=0\) 的规范只在特定场配置下可用；有源时不能全局取零。要点：规范自由是"加梯度"，不是"随便设某个分量为零"。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-15.html"><span class="dir">上一课 · L4-15</span><span class="to">← 四维电流与电荷守恒</span></a><a class="next" href="L4-17.html"><span class="dir">下一课 · L4-17</span><span class="to">场强张量与两个不变量 →</span></a></nav>
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+  var C = 2.99792458e8;
+
+  /* ---------- 图 3-08 规范变换 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-gauge svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var Z = 320;
+    el('line', {x1:Z, y1:52, x2:Z, y2:264, stroke:tk().muted, 'stroke-width':'1'}, gBase);
+    el('text', {x:26, y:92, 'font-size':'11', fill:tk().ink2, text:'标量势 φ（V）'}, gBase);
+    el('text', {x:26, y:164, 'font-size':'11', fill:tk().ink2, text:'矢量势 A x（Wb/m）'}, gBase);
+    el('text', {x:26, y:236, 'font-size':'11', fill:tk().ink2, text:'电场 E x（V/m）'}, gBase);
+    el('text', {x:Z, y:282, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:'零'}, gBase);
+
+    function bar(g, y, v, sc, color, label){
+      var x2 = Z + v*sc;
+      el('rect', {x:Math.min(Z,x2), y:y, width:Math.max(1,Math.abs(x2-Z)), height:12, fill:color, 'fill-opacity':'0.85'}, g);
+      el('text', {x:(v>=0?x2+6:x2-6), y:y+10, 'text-anchor':(v>=0?'start':'end'), 'font-size':'10', fill:color, text:label}, g);
+    }
+
+    function draw(){
+      var al = 0.4;
+      var be = 0.6;
+      L.clear(gDyn);
+      var phi0 = -1.0;
+      bar(gDyn, 78, phi0, 50, tk().accent, num(phi0,1));
+      bar(gDyn, 94, phi0+be, 50, tk().red, 'φ = '+num(phi0+be,1));
+      bar(gDyn, 150, 0, 50, tk().accent, '0');
+      bar(gDyn, 166, al, 50, tk().red, 'A = '+num(al,1));
+      bar(gDyn, 222, 1, 60, tk().accent, 'E = 1.0');
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-09 洛伦茨条件 vs 库仑条件 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-lorenz svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var Z = 430, SC = 150;
+    el('line', {x1:Z, y1:50, x2:Z, y2:288, stroke:tk().muted, 'stroke-width':'1'}, gBase);
+    el('text', {x:26, y:98, 'font-size':'11', fill:tk().ink2, text:'库仑条件：∂x′A′x'}, gBase);
+    el('text', {x:26, y:178, 'font-size':'11', fill:tk().ink2, text:'洛伦茨的另一项：(1/c²)∂t′φ′'}, gBase);
+    el('text', {x:26, y:258, 'font-size':'11', fill:tk().ink2, text:'两项之和 = 四维散度'}, gBase);
+    el('text', {x:Z+6, y:304, 'font-size':'9.5', fill:tk().muted, text:'单位：nT（1 nT = 10⁻⁹ T）'}, gBase);
+
+    function bar(g, y, v, color, label){
+      var x2 = Z + v*SC;
+      el('rect', {x:Math.min(Z,x2), y:y, width:Math.max(1,Math.abs(x2-Z)), height:14, fill:color, 'fill-opacity':'0.85'}, g);
+      el('text', {x:(v>=0?x2+7:x2-7), y:y+11, 'text-anchor':(v>=0?'start':'end'), 'font-size':'10', fill:color, text:label}, g);
+    }
+
+    function draw(){
+      var b = 0.6;
+      var x = 0.5;
+      var g = 1/Math.sqrt(1-b*b);
+      var den = g*g*x*x + 1;
+      var phi = g/Math.sqrt(den);
+      var dph = -g*g*g*x/Math.pow(den,1.5);
+      var divA = -(b/C)*dph;
+      var dphi = (b/C)*dph;
+      var va = divA*1e9, vb = dphi*1e9, vs = va+vb;
+      L.clear(gDyn);
+      bar(gDyn, 92, va, tk().accent, num(va,3));
+      bar(gDyn, 172, vb, tk().red, num(vb,3));
+      bar(gDyn, 252, vs, tk().warm, num(vs,3));
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-10 推迟势 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-ret svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0=76, X1=690, TMAX=12;
+    var YS=112, YO=224, AMP=34;
+    function px(t){ return X0 + (X1-X0)*t/TMAX; }
+    var i, t, xx;
+    el('line', {x1:X0, y1:YS, x2:X1, y2:YS, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:YO, x2:X1, y2:YO, class:'axis'}, gBase);
+    el('text', {x:30, y:YS-14, 'font-size':'11', fill:tk().accent, text:'源处'}, gBase);
+    el('text', {x:30, y:YO-14, 'font-size':'11', fill:tk().red, text:'观测点'}, gBase);
+    el('text', {x:X1-46, y:YO+30, 'font-size':'10', fill:tk().muted, text:'t (ns)'}, gBase);
+    for(i=0;i<=6;i++){
+      t=i*2;
+      xx=px(t);
+      el('line', {x1:xx, y1:YS, x2:xx, y2:YS+5, stroke:tk().muted}, gBase);
+      el('line', {x1:xx, y1:YO, x2:xx, y2:YO+5, stroke:tk().muted}, gBase);
+      el('text', {x:xx, y:YO+18, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(t)}, gBase);
+    }
+    var d1='', d2='';
+    for(i=0;i<=600;i++){
+      t=TMAX*i/600;
+      xx=px(t);
+      d1+=(i?'L':'M')+xx.toFixed(1)+' '+(YS-AMP*Math.sin(2*Math.PI*0.1*t)).toFixed(1);
+      d2+=(i?'L':'M')+xx.toFixed(1)+' '+(YO-AMP*Math.sin(2*Math.PI*0.1*t)).toFixed(1);
+    }
+    el('path', {d:d1, fill:'none', stroke:tk().accent, 'stroke-width':'1.8'}, gBase);
+    el('path', {d:d2, fill:'none', stroke:tk().rule, 'stroke-width':'1.8'}, gBase);
+
+    function draw(){
+      var r = 1.5;
+      var delay = r/C*1e9;
+      L.clear(gDyn);
+      var d='', j, tt, ph;
+      for(j=0;j<=600;j++){
+        tt=TMAX*j/600;
+        ph=2*Math.PI*0.1*(tt-delay);
+        d+=(j?'L':'M')+px(tt).toFixed(1)+' '+(YO-AMP*Math.sin(ph)).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:tk().red, 'stroke-width':'2'}, gDyn);
+      var t0=2.5, t1=2.5+delay;
+      el('line', {x1:px(t0), y1:YS-AMP, x2:px(t0), y2:YO+AMP, stroke:tk().accent, 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gDyn);
+      el('line', {x1:px(t1), y1:YS-AMP, x2:px(t1), y2:YO+AMP, stroke:tk().red, 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gDyn);
+      el('text', {x:(px(t0)+px(t1))/2, y:YS-AMP-8, 'text-anchor':'middle', 'font-size':'10.5', fill:tk().warm, text:'r/c = '+num(delay,2)+' ns'}, gDyn);
+    }
+    draw();
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

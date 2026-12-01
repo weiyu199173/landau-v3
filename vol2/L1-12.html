@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-12 定积分与微积分基本定理 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-07.html">07</a><a href="L1-08.html">08</a><a href="L1-09.html">09</a>
+    <a href="L1-10.html">10</a><a href="L1-11.html">11</a><a href="L1-12.html">12</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 2 章 · L1-12</span></div>
+  <h1>定积分与微积分基本定理</h1>
+  <p class="standfirst">上一节的积分没有上下限，吐出来是一族函数。给上下限，它就得吐一个数——曲线下的有向面积。麻烦在于曲边面积没有现成公式，只能切条、求和、取极限。这一节先定义这个极限，再说明为什么最后不必真的切无穷多条，只要两次代值。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-11 不定积分、L1-09 级数</span>
+    <span>这一节解决：黎曼和 · 面积函数 · 基本定理 · 有向面积 · 变上限求导</span>
+  </div>
+</header>
+
+<p class="lede">先算一个用初等几何算不出来的面积：\(y=x^2\) 在 \([0,1]\) 上与横轴围出的那块。</p>
+
+<p>矩形、三角形都有面积公式，曲边图形没有。唯一的出路是逼近：把它切成许多窄条，每条当成矩形，再把条数加多。切 10 条和切 1000 条给出的答案不同，却会越来越靠近同一个数——那个数就是定积分。</p>
+
+<h2 id="s-L1-12-01">把面积切成窄条</h2>
+
+<p>把 \([a,b]\) 分成 \(n\) 段，第 \(i\) 段宽 \(\Delta x_i\)，在段内任取一点 \(\xi_i\)，用高 \(f(\xi_i)\) 的矩形代替那一条。总和</p>
+
+<div class="eq" id="eq-2-2-12-01">
+  \[ \sum_i f(\xi_i)\Delta x_i \]
+</div>
+
+<p>叫黎曼和。让最大步长趋于零，如果所有取法都趋于同一个数，就把这个数定义为定积分：</p>
+
+<div class="eq" id="eq-2-2-12-02">
+  \[ \int_a^b f(x)\,\mathrm dx=\lim_{\max\Delta x_i\to0}\sum_i f(\xi_i)\Delta x_i. \]
+</div>
+
+<p>“与取法无关”是定义的一部分，不是附注。左端点、右端点、中点，有限条时给的和都不一样，但极限相同；若不同取法给出不同极限，这个函数就不可积。这句话后面还要用：它说明近似值之间的差别不是错误，只是还没取极限。</p>
+
+<p>对 \(f=x^2\)、\([0,1]\)，右端点取法的和是</p>
+
+<div class="eq" id="eq-2-2-12-03">
+  \[ R_n=\frac1n\sum_{k=1}^{n}\left(\frac{k}{n}\right)^2=\frac{(n+1)(2n+1)}{6n^2}=\frac13+\frac1{2n}+\frac1{6n^2}. \]
+</div>
+
+<p>\(n=10\) 时 \(R_{10}=0.385\)，比 \(1/3\) 多 \(0.0517\)；左端点取法给 \(0.285\)，少 \(0.0483\)。两个近似把真值夹在中间，误差都按 \(1/(2n)\) 缩小。这也解释了为什么两边取平均会更准——误差的主项正好抵消。</p>
+
+<figure class="lab" id="fig-riem">
+  <div class="lab-head"><span class="fig-no">图 2-10</span><h3>条数加上去，和就定住了</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="黎曼和逼近抛物线下的面积">
+    <title>右端点黎曼和逼近抛物线下的面积</title>
+    <desc>横轴 x 从 0 到 1，纵轴 0 到 1.08。青线是 y 等于 x 平方。柱子的高度取每段右端点处的函数值，所以柱顶总是略高于曲线，总和偏大。滑块控制条数 n，从 4 到 80。n 等于 10 时和为 0.3850，比真值三分之一多 0.0517；n 等于 80 时和降到 0.3396。</desc>
+  </svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-rn">条数 \(n\) <output id="o-rn">10</output></label><input id="s-rn" type="range" min="4" max="80" step="1" value="10" data-dp="0"></div>
+    <div class="readout" id="riem-read">n = 10　黎曼和 0.3850　1/3 = 0.3333　多出 0.0517</div>
+  </div>
+  <figcaption class="lab-foot"><p>每根柱子用右端点的高度，所以柱顶略微高出曲线，和也总是偏大。左端拉到 \(n=4\)，和是 \(0.4688\)，锯齿粗得能看见；\(n=10\) 时 \(0.3850\)；推到 \(n=80\)，锯齿细成一条边，和降到 \(0.3396\)，还差 \(0.0063\)。它没有“变成”那块面积——它逼近一个数，那个数才叫面积。误差按 \(1/(2n)\) 缩小，\(n\) 翻十倍，误差掉十倍。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-12-02">面积长得多快，等于曲线多高</h2>
+
+<p>固定下限 \(a\)，让上限走动，得到一个新函数</p>
+
+<div class="eq" id="eq-2-2-12-04">
+  \[ A(x)=\int_a^x f(t)\,\mathrm dt, \]
+</div>
+
+<p>叫面积函数。它表示“从 \(a\) 累积到 \(x\) 的面积”。考察它增加一点点时的增量：</p>
+
+<div class="eq" id="eq-2-2-12-05">
+  \[ A(x+h)-A(x)=\int_x^{x+h}f(t)\,\mathrm dt. \]
+</div>
+
+<p>在 \([x,x+h]\) 上，\(f\) 连续，所以取得到最小值 \(m_h\) 与最大值 \(M_h\)，那一段面积被两个矩形夹住：</p>
+
+<div class="eq" id="eq-2-2-12-06">
+  \[ m_hh\le A(x+h)-A(x)\le M_hh\quad\Longrightarrow\quad m_h\le\frac{A(x+h)-A(x)}{h}\le M_h. \]
+</div>
+
+<p>\(h\to0\) 时，\(m_h\) 与 \(M_h\) 都被挤向 \(f(x)\)（连续性），夹逼给出 \(A'(x)=f(x)\)。这条结论的分量在于：<b>面积长得有多快，正好等于曲线当前有多高</b>。累积与瞬时在这里接上了头。</p>
+
+<figure class="lab" id="fig-accum">
+  <div class="lab-head"><span class="fig-no">图 2-11</span><h3>面积长大一寸，高度就是 \(f(x)\)</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="变上限积分的阴影面积">
+    <title>变上限积分与当前高度</title>
+    <desc>横轴 t 从 0 到 1.6，纵轴 0 到 2.6。青线是 f 等于 t 平方，阴影是从 0 积到 x 等于 0.9 的面积，朱红竖线标出上限。读数 A 等于 0.2430，而 A 的导数等于该处高度 0.8100。</desc>
+  </svg></div>
+  <figcaption class="lab-foot"><p>阴影是 \(\int_0^x t^2\,\mathrm dt\)，朱红竖线是当前上限 \(x=0.9\)。面积 \(A=x^3/3\) 在这一处是 \(0.2430\)，而它增长的速度 \(A'(x)=x^2\) 恰好等于竖线位置处曲线的高度 \(0.8100\)。右端越远，阴影加厚得越快，因为曲线更高——这就是基本定理第一部分的全部内容。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-12-03">两次代值，跨过极限</h2>
+
+<p>刚证出 \(A'(x)=f(x)\)，说明 \(A\) 是 \(f\) 的一个原函数。而 L1-11 说过，任意两个原函数只差常数，所以 \(A(x)=F(x)-F(a)\)。令 \(x=b\)：</p>
+
+<div class="eq" id="eq-2-2-12-07">
+  \[ \int_a^b f(x)\,\mathrm dx=F(b)-F(a). \]
+</div>
+
+<p>这就是微积分基本定理。它的实际效果是把“无穷多条求和”换成“两次代值”：</p>
+
+<div class="eq" id="eq-2-2-12-08">
+  \[ \int_0^1x^2\,\mathrm dx=\left.\frac{x^3}{3}\right|_0^1=\frac13. \]
+</div>
+
+<p>用黎曼和核对，\(n=10\) 得 \(0.385\)，差 \(0.0517\)——不是算错，是还没取极限。基本定理一步跨过了那个极限过程，代价是要先找到一个原函数。</p>
+
+<p>前提得说清：\(f\) 在 \([a,b]\) 上连续，\(F\) 在整个区间上是真正的原函数。两条缺一条，等式就不可靠。最典型的反例是 \(\int_{-1}^{1}\frac{\mathrm dx}{x^2}\)：硬代 \(F=-1/x\) 得 \(-2\)，可是被积函数在 0 附近无界，积分按定义发散到 \(+\infty\)。负数是荒谬的，荒谬的根源是前提不满足。</p>
+
+<h2 id="s-L1-12-04">有向面积：正负两块会抵消</h2>
+
+<p>线性：\(\int(\alpha f+\beta g)=\alpha\int f+\beta\int g\)，和不定积分一样。区间可加：\(\int_a^b=\int_a^c+\int_c^b\)，把面积从中间切开。交换上下限变号：\(\int_a^b=-\int_b^a\)，因为“有向”面积的方向反了。保号：\(f\ge0\) 时积分非负。</p>
+
+<p>最有用的是一条对称性：在 \([-L,L]\) 上，奇函数的积分为零，偶函数的积分是 \([0,L]\) 上积分的两倍。前半句的意思是有向面积正负相抵——右边的正面积与左边的负面积一样大。</p>
+
+<div class="eq" id="eq-2-2-12-09">
+  \[ \int_{-L}^{L}f(x)\,\mathrm dx=0\qquad(f\ \text{为奇函数}). \]
+</div>
+
+<p>用它之前要检查两件事：区间真的对称，函数真的有奇偶性。区间挪一点，结论立刻失效。</p>
+
+<figure class="lab" id="fig-odd">
+  <div class="lab-head"><span class="fig-no">图 2-12</span><h3>正负两块，刚好抵消</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="奇函数在对称区间上的有向面积">
+    <title>奇函数在对称区间上的有向面积</title>
+    <desc>横轴 x 从负 1.6 到 1.6，纵轴从负 3.6 到 3.6。灰线是 x 立方。青色阴影在 x 从 0 到 1.2 的轴上方，朱红阴影在 x 从负 1.2 到 0 的轴下方。两块面积各为 0.5184，符号相反，加起来为零。</desc>
+  </svg></div>
+  <figcaption class="lab-foot"><p>曲线是 \(x^3\)，青色那块在轴上方，朱红那块在轴下方。区间取 \([-L,L]\)，两块一起伸缩：\(L=1.2\) 时各是 \(0.5184\)，数值相反，加起来是零。这不是巧合，是奇函数 \(f(-x)=-f(x)\) 在面积上的直接翻译。\(L\) 换成别的正数，“和 0”照样成立。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">定积分恒为正</span>
+  <p>算 \(\int_{-1}^{1}x\,\mathrm dx\)，看图是两个三角形，面积各 \(\frac12\)，于是答 1。</p>
+  <p>正确答案是 0。横轴下方那块的贡献是负的，两块正好抵消。定积分是“有向面积”，不是“面积”；要正的面积，得对 \(|f|\) 积分，那是另一回事。</p>
+</div>
+
+<h2 id="s-L1-12-05">上限自己也在动</h2>
+
+<p>若上限本身是函数 \(g(x)\)，那就是面积函数与链式法则的复合：</p>
+
+<div class="eq" id="eq-2-2-12-10">
+  \[ \frac{\mathrm d}{\mathrm dx}\int_a^{g(x)}f(t)\,\mathrm dt=f(g(x))\,g'(x). \]
+</div>
+
+<p>例如 \(\dfrac{\mathrm d}{\mathrm dx}\int_0^{x^2}\sin t\,\mathrm dt=\sin(x^2)\cdot2x\)。核对：先积出 \(-\cos(x^2)+\cos0\)，求导得 \(2x\sin(x^2)\)，一致。漏掉 \(2x\) 是最常见的错，和 L1-04 漏内层导数是同一个毛病：外层的规则记住了，内层的速度忘了乘。</p>
+
+<div class="wrong">
+  <span class="tag">变上限求导漏链式</span>
+  <p>写 \(\dfrac{\mathrm d}{\mathrm dx}\int_0^{x^2}\sin t\,\mathrm dt=\sin(x^2)\)。</p>
+  <p>还差一个内层导数 \(2x\)。上限走得多快，面积就长得多快；\(g(x)=x^2\) 在 \(x=3\) 处的速度是 6，漏掉它就少了 6 倍。正确结果是 \(2x\sin(x^2)\)。</p>
+</div>
+
+<h2 id="s-L1-12-06">变力做功，两笔账对得上</h2>
+
+<p>力 \(F(x)=3x\ \mathrm N\) 沿 \(x\) 轴作用，物体从 \(x=0\) 移到 \(x=2\ \mathrm m\)。功是力对位移的累积：</p>
+
+<div class="eq" id="eq-2-2-12-11">
+  \[ W=\int_0^2 3x\,\mathrm dx=\left.\frac{3x^2}{2}\right|_0^2=6\ \mathrm J. \]
+</div>
+
+<p>量纲：\(\mathrm N\cdot\mathrm m=\mathrm J\)。合理性：力从 0 线性增到 \(6\ \mathrm N\)，平均 \(3\ \mathrm N\)，位移 \(2\ \mathrm m\)，功 \(3\times2=6\ \mathrm J\)，与积分一致。若力与位移反向，这个积分会给负功——有向面积在这里就是“做正功还是做负功”。</p>
+
+<div class="wrong">
+  <span class="tag">上下限代反</span>
+  <p>算 \(\int_0^1x^2\,\mathrm dx\)，写成 \(F(0)-F(1)=0-\frac13=-\frac13\)。</p>
+  <p>永远是上限减下限：\(F(1)-F(0)=\frac13\)。写成反的顺序不只是符号错，它对应的是从 1 积到 0，方向反了，答案自然差一个负号。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">对不连续函数直接用基本定理</span>
+  <p>算 \(\int_{-1}^{1}\frac{\mathrm dx}{x^2}\)，代原函数得 \(-1-1=-2\)。</p>
+  <p>被积函数在 0 处无界，区间跨过它，积分按定义发散，根本没有有限值。\(-2\) 是硬套公式的产物，不是答案。这类积分要按反常积分单独定义（L1-16），先判收敛再谈值。</p>
+</div>
+
+<h2 id="s-L1-12-07">定理管不到的地方</h2>
+
+<p>基本定理的前提不是客套。<b>\(f\) 连续、\(F\) 在整个闭区间上是原函数</b>，两条同时满足才允许代值。区间中间藏着一个无界点，或者原函数在区间内断开，代出来的数没有意义。判断之前，先扫一遍被积函数在区间上有没有断点。</p>
+
+<p>黎曼和这边也有边界。定义要求“所有取法趋于同一个数”；有界但振荡得太厉害的函数，不同取法可以给出不同极限，那就不可积。连续是充分条件，不是必要条件；有有限个跳跃的函数照样可积，但基本定理要分段使用。</p>
+
+<p>积分是“有向”的。把它当面积用，只在 \(f\ge0\) 时成立；符号变了，面积含义也跟着变。奇函数那条结论只在对称区间上成立，区间一挪，抵消就没了。这些都不是公式的缺陷，是使用时要报出的前提。</p>
+
+<p>下一节处理“原函数不好找”的常见情形。复合函数的内层导数如果恰好在被积式里，换一个变量就能把积分退回表内——前提是换元时把上下限也一起换掉。</p>
+
+<h2 id="s-L1-12-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(\displaystyle\int_1^2(2x+1)\,\mathrm dx\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>原函数 \(x^2+x\)，代上下限：\((4+2)-(1+1)=6-2=4\)。</p>
+    <p>核对：被积函数在 \([1,2]\) 上从 3 增到 5，平均 4，区间长 1，面积 4。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(\displaystyle\int_{-1}^{1}x^3\,\mathrm dx\)，并说明用了哪条性质。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(x^3\) 是奇函数，区间 \([-1,1]\) 对称，由奇偶性直接得 0。</p>
+    <p>也可以算：原函数 \(x^4/4\)，代值得 \(\frac14-\frac14=0\)，一致。正负面积相等，所以抵消。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(\displaystyle\int_{-1}^{1}\frac{\mathrm dx}{x^2}\) 能否用原函数 \(-1/x\) 直接算？结果说明什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>若直接代：\(\left(-\frac11\right)-\left(-\frac1{-1}\right)=-1-1=-2\)。</p>
+    <p>但被积函数在 0 附近无界，区间跨过 0，积分按定义发散（\(\int_0^1x^{-2}\mathrm dx=+\infty\)）。所以 \(-2\) 没有意义。</p>
+    <p>说明基本定理要求被积函数在闭区间上连续。前提不满足时必须回到定义，或按反常积分处理（L1-16）。判断一个积分能不能代原函数，先看被积函数在区间上有没有断点。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-11.html"><span class="dir">上一课 · L1-11</span><span class="to">← 原函数与不定积分</span></a><a class="next" href="L1-13.html"><span class="dir">下一课 · L1-13</span><span class="to">换元积分法 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 2-10 黎曼和：全页唯一的交互图 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-riem svg');
+    var L0 = 82, R = 668, T = 34, B = 262;
+    var ymin = 0, ymax = 1.08;
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    function X(v){ return L0 + v * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+
+    for(var i = 0; i <= 10; i++){
+      var xv = i / 10;
+      el('line', {x1: X(xv), y1: T, x2: X(xv), y2: B, class: 'grid'}, gBase);
+      el('text', {x: X(xv), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: xv.toFixed(1)}, gBase);
+    }
+    for(var j = 0; j <= 1; j += 0.25){
+      el('line', {x1: L0, y1: Y(j), x2: R, y2: Y(j), class: 'grid'}, gBase);
+      el('text', {x: L0 - 10, y: Y(j) + 4, 'text-anchor': 'end', class: 'lbl', text: num(j, 2)}, gBase);
+    }
+    el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, gBase);
+    el('line', {x1: L0, y1: T, x2: L0, y2: B, class: 'axis'}, gBase);
+    el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 'x'}, gBase);
+    el('path', {d: L.plot(function(px){
+      var x = (px - L0) / (R - L0);
+      return Y(x * x);
+    }, L0, R, T, B, 300), class: 'curve'}, gBase);
+    el('text', {x: X(0.78), y: Y(0.84), 'text-anchor': 'middle', class: 'lbl',
+      style: 'fill:var(--accent)', text: 'y = x²'}, gBase);
+
+    L.bind('s-rn', function(nv){
+      var n = Math.round(nv);
+      if(!isFinite(n) || n < 1) n = 4;
+      L.clear(gDyn);
+      var s = 0, w = (R - L0) / n;
+      for(var k = 1; k <= n; k++){
+        var xk = k / n, hgt = xk * xk;
+        s += hgt / n;
+        el('rect', {
+          x: X((k - 1) / n) + 0.4,
+          y: Y(hgt),
+          width: Math.max(w - 0.8, 0.4),
+          height: Math.max(Y(0) - Y(hgt), 0),
+          style: 'fill:var(--accent);fill-opacity:0.18;stroke:var(--accent);stroke-width:' + (n > 40 ? '0.3' : '0.7')
+        }, gDyn);
+      }
+      var out = document.getElementById('riem-read');
+      if(out) out.textContent = 'n = ' + n + '　黎曼和 ' + s.toFixed(4) +
+        '　1/3 = 0.3333　多出 ' + (s - 1 / 3).toFixed(4);
+    });
+    L.onTheme(function(){
+      /* 网格与曲线已用类名与变量，重绘时只需刷新动态层 */
+      var inp = document.getElementById('s-rn');
+      if(inp) L.setVal('s-rn', inp.value);
+    });
+  })();
+
+  /* ---------- 图 2-11 变上限积分：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-accum svg');
+    var L0 = 82, R = 668, T = 34, B = 262;
+    var xmin = 0, xmax = 1.6, ymin = 0, ymax = 2.6;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+    function draw(){
+      L.clear(svg);
+      var i, j;
+      for(i = 0; i <= 1.5; i += 0.3){
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, svg);
+        el('text', {x: X(i), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: num(i, 1)}, svg);
+      }
+      for(j = 0; j <= 2.4; j += 0.4){
+        el('line', {x1: L0, y1: Y(j), x2: R, y2: Y(j), class: 'grid'}, svg);
+        el('text', {x: L0 - 10, y: Y(j) + 4, 'text-anchor': 'end', class: 'lbl', text: num(j, 1)}, svg);
+      }
+      el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, svg);
+      el('line', {x1: L0, y1: T, x2: L0, y2: B, class: 'axis'}, svg);
+      el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 't'}, svg);
+
+      var x0 = 0.9, h0 = x0 * x0;
+      var d = 'M' + X(0).toFixed(2) + ' ' + Y(0).toFixed(2);
+      for(var k = 1; k <= 60; k++){
+        var t = x0 * k / 60;
+        d += 'L' + X(t).toFixed(2) + ' ' + Y(t * t).toFixed(2);
+      }
+      d += 'L' + X(x0).toFixed(2) + ' ' + Y(0).toFixed(2) + 'Z';
+      el('path', {d: d, style: 'fill:var(--accent);fill-opacity:0.14;stroke:none'}, svg);
+
+      el('path', {d: L.plot(function(px){
+        var x = xmin + (px - L0) / (R - L0) * (xmax - xmin);
+        return Y(x * x);
+      }, L0, R, T, B, 300), class: 'curve'}, svg);
+      el('line', {x1: X(x0), y1: Y(0), x2: X(x0), y2: Y(h0),
+        style: 'stroke:var(--red);stroke-width:2.4'}, svg);
+      el('circle', {cx: X(x0), cy: Y(h0), r: 4.5, class: 'dot2'}, svg);
+
+      el('text', {x: X(0.36), y: Y(0.10), class: 'lbl', style: 'fill:var(--accent)', text: 'A(0.9) = 0.2430'}, svg);
+      el('text', {x: X(1.0), y: Y(2.35), class: 'lbl', text: 'f(0.9) = 0.8100'}, svg);
+      el('text', {x: X(1.38), y: Y(2.52), 'text-anchor': 'middle', class: 'lbl',
+        style: 'fill:var(--accent)', text: 'f(t) = t²'}, svg);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 2-12 奇函数有向面积：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-odd svg');
+    var L0 = 76, R = 668, T = 36, B = 262;
+    var xmin = -1.6, xmax = 1.6, ymin = -3.6, ymax = 3.6;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+    function draw(){
+      L.clear(svg);
+      var i, j;
+      for(i = -1.5; i <= 1.5001; i += 0.5){
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, svg);
+        el('text', {x: X(i), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: num(i, 1)}, svg);
+      }
+      for(j = -3; j <= 3; j += 1){
+        el('line', {x1: L0, y1: Y(j), x2: R, y2: Y(j), class: 'grid'}, svg);
+        el('text', {x: L0 - 10, y: Y(j) + 4, 'text-anchor': 'end', class: 'lbl', text: String(j)}, svg);
+      }
+      el('line', {x1: X(0), y1: T, x2: X(0), y2: B, class: 'axis'}, svg);
+      el('line', {x1: L0, y1: Y(0), x2: R, y2: Y(0), class: 'axis'}, svg);
+      el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 'x'}, svg);
+
+      var Lv = 1.2;
+      var d1 = 'M' + X(0).toFixed(2) + ' ' + Y(0).toFixed(2);
+      for(var k = 1; k <= 50; k++){
+        var t = Lv * k / 50;
+        d1 += 'L' + X(t).toFixed(2) + ' ' + Y(t * t * t).toFixed(2);
+      }
+      d1 += 'L' + X(Lv).toFixed(2) + ' ' + Y(0).toFixed(2) + 'Z';
+      el('path', {d: d1, style: 'fill:var(--accent);fill-opacity:0.22;stroke:none'}, svg);
+
+      var d2 = 'M' + X(0).toFixed(2) + ' ' + Y(0).toFixed(2);
+      for(var m = 1; m <= 50; m++){
+        var u = -Lv * m / 50;
+        d2 += 'L' + X(u).toFixed(2) + ' ' + Y(u * u * u).toFixed(2);
+      }
+      d2 += 'L' + X(-Lv).toFixed(2) + ' ' + Y(0).toFixed(2) + 'Z';
+      el('path', {d: d2, style: 'fill:var(--red);fill-opacity:0.20;stroke:none'}, svg);
+
+      el('path', {d: L.plot(function(px){
+        var x = xmin + (px - L0) / (R - L0) * (xmax - xmin);
+        return Y(x * x * x);
+      }, L0, R, T, B, 320), style: 'fill:none;stroke:var(--muted);stroke-width:1.8'}, svg);
+
+      el('line', {x1: X(-Lv), y1: T, x2: X(-Lv), y2: B, class: 'ghost'}, svg);
+      el('line', {x1: X(Lv), y1: T, x2: X(Lv), y2: B, class: 'ghost'}, svg);
+      el('text', {x: X(0.62), y: Y(1.42), class: 'lbl', style: 'fill:var(--accent)', text: '0.5184'}, svg);
+      el('text', {x: X(-0.62), y: Y(-1.62), 'text-anchor': 'middle', class: 'lbl',
+        style: 'fill:var(--red)', text: '−0.5184'}, svg);
+      el('text', {x: X(-Lv) - 8, y: Y(-3.2), 'text-anchor': 'end', class: 'lbl', text: 'x³'}, svg);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

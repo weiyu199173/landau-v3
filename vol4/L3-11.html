@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-11 用变换法解微分方程 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-01.html">01</a><a href="L3-02.html">02</a><a href="L3-03.html">03</a>
+    <a href="L3-04.html">04</a><a href="L3-05.html">05</a><a href="L3-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 2 章 · L3-11</span></div>
+  <h1>用变换法解微分方程</h1>
+  <p class="standfirst">一根半无限长的金属杆，左端温度在 \(t=0\) 那一刻从 \(0\) 跳到 \(1\)，杆里其余各处还是 \(0\)。问一米深处什么时候热起来。这个问题没有初值积分可以套，也没有一条现成的解曲线可查：边界在 \(x=0\)，区间只到无穷，方程既含时间又含空间。变换法就是为这种“条件散落在不同变量上”的场面准备的。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-08 傅里叶变换、L3-10 拉普拉斯变换</span>
+    <span>这一节解决：对哪个变量变换 · 边界怎么进代数式 · 热核卷积</span>
+  </div>
+</header>
+
+<p class="lede">变换法的全部内容可以压成一句话：把最难处理的那个自变量换掉，让求导变成乘法。常系数线性方程里，\(\mathrm d/\mathrm dt\) 在拉普拉斯像里只是乘 \(s\)，\(\partial/\partial x\) 在傅里叶像里只是乘 \(\mathrm i k\)。微分方程因此降成代数方程，或者降成少一个自变量的常微分方程。解出来再逆变换，就回到原来的变量。代价是：边界条件与初值条件必须跟着一起变换，选错变量，条件就无处安放。</p>
+
+<h2 id="s-L3-11-01">阻尼振子：初值被“吃”进代数式</h2>
+
+<p>拿一个最熟的例子开局。\(y''+2y'+5y=0\)，\(y(0)=1\)、\(y'(0)=0\)。这是单位质量的阻尼振子，阻尼系数 \(2\ \mathrm{s^{-1}}\)，弹簧常数 \(5\ \mathrm{s^{-2}}\)。用特征方程也能解，但先看拉普拉斯怎么做，因为它把“待定常数”这一步整个删掉了。</p>
+
+<p>对 \(y\) 取拉普拉斯变换 \(Y(s)=\int_0^\infty y(t)\mathrm e^{-st}\mathrm dt\)。逐项变换，二阶导那项要分部积分两次：</p>
+
+<div class="eq" id="eq-4-2-11-01">
+  \[ \mathcal L[y'']=s^2Y-s\,y(0)-y'(0),\qquad \mathcal L[y']=sY-y(0). \]
+</div>
+
+<p>代入方程，得 \((s^2+2s+5)Y=s\,y(0)+y'(0)+2y(0)=s+2\)，于是</p>
+
+<div class="eq" id="eq-4-2-11-02">
+  \[ Y(s)=\frac{s+2}{s^2+2s+5}=\frac{s+2}{(s+1)^2+4}. \]
+</div>
+
+<p>分母配方成 \((s+1)^2+4\)，两个极点在 \(s=-1\pm2\mathrm i\)。接下来拆项，把分子凑成 \(s+1\) 与常数两块：\(\dfrac{s+2}{(s+1)^2+4}=\dfrac{s+1}{(s+1)^2+4}+\dfrac{1}{(s+1)^2+4}\)。查表 \(\dfrac{s}{s^2+4}\Longleftrightarrow\cos2t\)、\(\dfrac{2}{s^2+4}\Longleftrightarrow\sin2t\)，再各带一个平移因子 \(\mathrm e^{-t}\)（第一移位定理），得</p>
+
+<div class="eq" id="eq-4-2-11-03">
+  \[ y(t)=\mathrm e^{-t}\left(\cos2t+\frac12\sin2t\right). \]
+</div>
+
+<p>核对。\(t=0\)：\(1\cdot(1+0)=1\)，初值对上。求导：\(y'=\mathrm e^{-t}\left[-\cos2t-\frac12\sin2t-2\sin2t+\cos2t\right]=\mathrm e^{-t}\left(-\frac52\sin2t\right)\)，\(t=0\) 给 \(0\)，速度初值也对上。全程没有出现待定常数 \(A\)、\(B\)：初值在第一步就被吃进 \(sY-y(0)\) 里了。</p>
+
+<p>更值得看的是极点。\(s=-1\pm2\mathrm i\) 的实部 \(-1\) 是衰减率，虚部 \(2\ \mathrm{rad/s}\) 是振荡角频率。这两个数不必解方程就能从分母读出：分母是 \(s\) 的二次式，根的位置就是解的形态。实部为负则衰减，实部为正则增长，虚部为零则单调。图 2-13 把这条读法画成了可拖的实验。</p>
+
+<p>把解写成单一余弦，包络与时相就露出来了。振幅 \(\sqrt{1+1/4}=\sqrt{1.25}\approx1.118\)，相位 \(\varphi=\arctan(1/2)\approx0.4636\ \mathrm{rad}\)：</p>
+
+<div class="eq" id="eq-4-2-11-04">
+  \[ y(t)=1.118\,\mathrm e^{-t}\cos(2t-0.4636). \]
+</div>
+
+<figure class="lab" id="fig-step">
+  <div class="lab-head"><span class="fig-no">图 2-12</span><h3>一阶系统对阶跃的响应：时间常数决定爬到多快</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="一阶系统阶跃响应曲线与时间常数标记"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-tau">时间常数 \(\tau\) <output id="o-tau">1</output> s</label><input id="s-tau" type="range" min="0.4" max="3" step="0.1" value="1" data-dp="1"></div>
+    <div class="readout" id="step-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青线是 \(y=1-\mathrm e^{-t/\tau}\)，金虚线标出 \(t=\tau\) 的位置。拖 \(\tau\)：曲线整体被横向拉伸或压扁，但 \(t=\tau\) 处的读数永远是 \(0.632\)，\(t=3\tau\) 处是 \(0.950\)。记这两个数比记公式管用——看到一个升温曲线，量出爬到 63% 用了多久，那就是 \(\tau\)。</p></figcaption>
+</figure>
+
+<p>算例 11.1 把这些数落到具体时刻上。\(t=0\) 给 \(1\)；\(t=\pi/4\approx0.785\ \mathrm s\) 时 \(\mathrm e^{-0.785}\approx0.4559\)，而 \(\cos(\pi/2)=0\)、\(\sin(\pi/2)=1\)，故 \(y\approx0.4559\times0.5\approx0.228\)；\(t=\pi/2\approx1.571\ \mathrm s\) 时 \(\mathrm e^{-1.571}\approx0.208\)，\(\cos\pi=-1\)、\(\sin\pi=0\)，故 \(y\approx-0.208\)。极值满足 \(\tan(2t-\varphi)=-1/2\)，即 \(t=0,\ \pi/2,\ \pi,\dots\)，间隔 \(\pi/2\approx1.571\ \mathrm s\)。注意 \(t=\pi/2\) 是负峰，不是零点；零点是 \(\cos(2t-\varphi)=0\)，第一个在 \(t\approx1.017\ \mathrm s\)，之后每隔 \(\pi/2\) 一次。</p>
+
+<p>量纲也要过一遍。若 \(t\) 以 s 计，系数 \(2\) 的单位是 \(\mathrm{s^{-1}}\)，\(5\) 是 \(\mathrm{s^{-2}}\)，\(s\) 本身是 \(\mathrm{s^{-1}}\)，三项 \(s^2+2s+5\) 量纲一致。若换一个时间单位，三个系数要按 1、2 次幂一起换，否则方程本身就不对。</p>
+<h2 id="s-L3-11-02">半无限杆：对时间做变换</h2>
+
+<p>杆的问题：\(u_t=a u_{xx}\)（\(x\gt0\)、\(t\gt0\)），初值 \(u(x,0)=0\)，边界 \(u(0,t)=g(t)\)，远处 \(u\to0\)（\(x\to\infty\)）。热扩散率 \(a\) 的单位是 \(\mathrm{m^2/s}\)。</p>
+
+<p>为什么对 \(t\) 变换、不对 \(x\) 变换？边界条件落在 \(x=0\) 上，而 \(x\) 的定义域只有正半轴。若对 \(x\) 做全空间傅里叶变换，等于偷偷把杆向负方向延拓，延拓的方式无中生有——它决定了边界值，而边界值本来是我们的输入。对 \(t\) 变换没有这个问题：\(t\) 的区间 \([0,\infty)\) 正好是拉普拉斯的定义域，初值在 \(t=0\) 上，也在它的管辖内。</p>
+
+<p>令 \(U(x,s)=\int_0^\infty u(x,t)\mathrm e^{-st}\mathrm dt\)。方程两边变换，左端 \(\mathcal L[u_t]=sU-u(x,0)=sU\)（初值为零），右端 \(aU_{xx}\)。得到一个关于 \(x\) 的常微分方程：</p>
+
+<div class="eq" id="eq-4-2-11-05">
+  \[ sU=aU_{xx}\qquad\Longrightarrow\qquad U_{xx}-\frac{s}{a}U=0. \]
+</div>
+
+<p>通解 \(U=A\mathrm e^{x\sqrt{s/a}}+B\mathrm e^{-x\sqrt{s/a}}\)。\(x\to\infty\) 时 \(u\) 有界，故 \(A=0\)；边界 \(U(0,s)=G(s)\) 给 \(B=G(s)\)。于是</p>
+
+<div class="eq" id="eq-4-2-11-06">
+  \[ U(x,s)=G(s)\,\mathrm e^{-x\sqrt{s/a}}. \]
+</div>
+
+<p>这一步已经把偏微分方程解决了一半：剩下的只是查逆变换。\(\mathrm e^{-x\sqrt{s/a}}\) 的逆变换是 \(\dfrac{x}{\sqrt{4\pi a t^3}}\mathrm e^{-x^2/(4at)}\)，它可以由 \(\mathcal L\left[\mathrm e^{-x^2/(4at)}/\sqrt{t}\right]\) 直接验证，也可以从拉普拉斯逆变换的相似性得到。代进卷积定理：</p>
+
+<div class="eq" id="eq-4-2-11-07">
+  \[ u(x,t)=\int_0^t g(\tau)\,\frac{x}{\sqrt{4\pi a(t-\tau)^3}}\exp\left[-\frac{x^2}{4a(t-\tau)}\right]\mathrm d\tau. \]
+</div>
+
+<p>当 \(g\equiv1\)（左端温度跳上去就不再动），这个积分算得出来，结果是误差函数的补：</p>
+
+<div class="eq" id="eq-4-2-11-08">
+  \[ u(x,t)=\mathrm{erfc}\!\left(\frac{x}{2\sqrt{at}}\right),\qquad \mathrm{erfc}(z)=1-\frac{2}{\sqrt\pi}\int_0^z\mathrm e^{-u^2}\mathrm du. \]
+</div>
+
+<p>核对两端。\(x=0\) 给 \(\mathrm{erfc}(0)=1\)，边界值对；\(t\to0^+\) 时 \(x/(2\sqrt{at})\to\infty\)，而 \(\mathrm{erfc}(\infty)=0\)，初值 \(u=0\) 也对。中间靠什么？靠 \(2\sqrt{at}\) 这个长度尺度：它叫扩散长度，与 \(\sqrt t\) 成正比。距离边界一个扩散长度处，温度约 \(0.48\)（因为 \(\mathrm{erfc}(0.5)\approx0.4795\)）；两个扩散长度处只剩 \(0.0047\)。</p>
+
+<figure class="lab" id="fig-pole">
+  <div class="lab-head"><span class="fig-no">图 2-13</span><h3>极点在地图上的位置，就是解的样子</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="复平面上传递函数的极点位置与对应的时域响应"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-re">实部 \(\sigma\) <output id="o-re">−1</output> \(\mathrm{s^{-1}}\)</label><input id="s-re" type="range" min="-2" max="1" step="0.1" value="-1" data-dp="1"></div>
+    <div class="ctrl"><label for="s-im">虚部 \(\omega_d\) <output id="o-im">2</output> rad/s</label><input id="s-im" type="range" min="0" max="4" step="0.1" value="2" data-dp="1"></div>
+    <div class="readout" id="pole-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左边是 \(s\) 平面，两个共轭极点 \(s=\sigma\pm\mathrm i\omega_d\)；右边是它对应的 \(y=\mathrm e^{\sigma t}\left(\cos\omega_d t-\frac{\sigma}{\omega_d}\sin\omega_d t\right)\)，初值仍是 \(y(0)=1\)、\(y'(0)=0\)。拖 \(\sigma\) 穿过 \(0\)：极点半平面一换，曲线从衰减翻成增长。拖 \(\omega_d\) 到 \(0\)：两个极点并在实轴上，振荡消失，只剩指数下降（此时 \(y=(1-\sigma t)\mathrm e^{\sigma t}\)，是一条先鼓后落的曲线）。</p></figcaption>
+</figure>
+
+<p>两个算例把数值坐实。算例 11.2 取 \(a=1\ \mathrm{m^2/s}\)、\(x=1\ \mathrm m\)、\(t=1\ \mathrm s\)，则 \(z=x/(2\sqrt{at})=0.5\)，\(\mathrm{erf}(0.5)\approx0.5205\)，\(u\approx1-0.5205=0.4795\)。一米深处，一秒之后温度约为边界值的一半——扩散长度 \(2\sqrt{at}=2\ \mathrm m\)，与距离同量级，正好落在过渡带上。再把时间放到 \(t=4\ \mathrm s\)：\(z=1/4=0.25\)，\(\mathrm{erf}(0.25)\approx0.2763\)，\(u\approx0.7237\)。时间翻四倍，温度从 \(0.48\) 升到 \(0.72\)，因为扩散长度翻倍，探头的相对深度减半。</p>
+
+<p>渐近公式也要看清适用范围。\(z\gg1\) 时 \(\mathrm{erfc}(z)\approx\dfrac{\mathrm e^{-z^2}}{z\sqrt\pi}\)。取 \(z=2\)：真值 \(\mathrm{erfc}(2)\approx0.004678\)，首项给 \(\dfrac{\mathrm e^{-4}}{2\sqrt\pi}\approx0.005167\)，偏大约 \(10.5\%\)。这说明 \(z=2\) 远不算“大参数”，首项不能当 \(4\%\) 精度的公式用；要精度就得再取下一项。</p>
+
+<p>图 2-14 把误差函数连同它的渐近近似放到一张图上。拖 \(z\)（即把探头的深度按扩散长度折算），读数给出该点温度占边界值的百分比；同时能看到首项渐近从哪里开始贴住真曲线——大约在 \(z\gt2.5\) 以后误差才降到百分之一量级。</p>
+
+<div class="wrong">
+  <span class="tag">对半无限杆的空间变量做全空间傅里叶变换</span>
+  <p>写成 \(\hat u_t=-ak^2\hat u\)，解得 \(\hat u=\hat f\mathrm e^{-ak^2t}\)，然后套热核卷积。问题出在 \(\hat f\)：杆的初值在 \(x\gt0\) 上是零，在 \(x\lt0\) 上根本没有定义。为了做变换必须补一段，补零等于声明杆向负方向无限延伸，\(x=0\) 不再是边界而只是内点。解出来的温度在 \(x=0\) 处一般不等于给定的 \(g(t)\)。补别的值就是另一个问题。边界在哪儿，决定了能用哪种变换，这条比公式重要。</p>
+</div>
+
+<p>还有一处容易漏的因子。\(\mathrm e^{-x\sqrt{s/a}}\) 不是 \(\delta(t)\) 型的东西，它是 \(t^{-3/2}\mathrm e^{-x^2/(4at)}\) 型，带一个 \(x/\sqrt{4\pi a}\) 的系数。漏掉 \(x\)，量纲立刻不对：温度的逆变换必须让 \(u\) 与 \(g\) 同量纲，而 \(g\) 是温度、\(\mathrm d\tau\) 是时间，核的时间量纲必须是 \(\mathrm{s^{-1}}\)。带 \(t^{-3/2}\) 的核乘 \(\mathrm d\tau\) 恰好无量纲，这才对得上。查表之前先量纲过一遍，能省不少错。</p>
+
+<figure class="lab" id="fig-erfc">
+  <div class="lab-head"><span class="fig-no">图 2-14</span><h3>误差函数的补，和它什么时候能用首项代替</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="erfc 曲线及其渐近近似，随深度参数移动的读数"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-z">深度参数 \(z=x/(2\sqrt{at})\) <output id="o-z">0.5</output></label><input id="s-z" type="range" min="0.1" max="5" step="0.1" value="0.5" data-dp="1"></div>
+    <div class="readout" id="erfc-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青线是 \(\mathrm{erfc}(z)\)，金虚线是首项渐近 \(\mathrm e^{-z^2}/(z\sqrt\pi)\)，朱红竖线是当前 \(z\)，两个圆点是真值与渐近值。把 \(z\) 往左拖到 \(0.1\) 附近：渐近公式远高于真值，甚至超过了 \(1\)，公式失效；往右拖到 \(2.5\) 以后，两线才贴住。图下方读数给出百分误差，它随 \(z\) 增大而单调下降——这就是“大参数渐近”四个字的真实含义。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-11-03">全空间：对空间做傅里叶</h2>
+
+<p>换一个区域，变换的选法也跟着换。设 \(x\in\mathbb R\)，没有边界，\(u(x,0)=f(x)\)。这时对 \(x\) 做傅里叶变换才是对的：</p>
+
+<div class="eq" id="eq-4-2-11-09">
+  \[ \hat u(k,t)=\int_{-\infty}^{\infty}u(x,t)\mathrm e^{-\mathrm ikx}\mathrm dx. \]
+</div>
+
+<p>变换把 \(u_{xx}\) 变成 \((\mathrm ik)^2\hat u=-k^2\hat u\)，偏微分方程降成一阶常微分方程：</p>
+
+<div class="eq" id="eq-4-2-11-10">
+  \[ \hat u_t=-ak^2\hat u\qquad\Longrightarrow\qquad \hat u(k,t)=\hat f(k)\,\mathrm e^{-ak^2t}. \]
+</div>
+
+<p>这一步的读法很直接：每个波数 \(k\) 是一个独立的振子，它以速率 \(ak^2\) 衰减，波数越大衰减越快。没有耦合，没有求和，因为傅里叶基把常系数算子对角化了。</p>
+
+<p>逆变换需要 \(\mathrm e^{-ak^2t}\) 的原函数。由 L3-08 的高斯对偶：高斯函数的傅里叶变换还是高斯，宽度互为倒数。具体地，\(\mathrm e^{-ak^2t}\) 是 \(\dfrac{1}{\sqrt{4\pi at}}\mathrm e^{-x^2/(4at)}\) 的傅里叶变换。于是逆变换给出卷积</p>
+
+<div class="eq" id="eq-4-2-11-11">
+  \[ u(x,t)=\frac{1}{\sqrt{4\pi a t}}\int_{-\infty}^{\infty}f(y)\exp\left[-\frac{(x-y)^2}{4at}\right]\mathrm dy=(K_t*f)(x), \]
+</div>
+
+<p>其中的核就是热核：</p>
+
+<div class="eq" id="eq-4-2-11-12">
+  \[ K(x,t)=\frac{1}{\sqrt{4\pi at}}\exp\left(-\frac{x^2}{4at}\right). \]
+</div>
+
+<p>热核满足三件事：\(K_t=aK_{xx}\)（它自己是方程的解）、\(K(x,0)=\delta(x)\)（初值是一个点源）、\(\int K\,\mathrm dx=1\)（总热量守恒）。第一、二条合起来说明它是“基本解”——在原点放一个单位热源，之后温度的分布就是它。一般初值不是点源，但可以看成无穷多个点源的叠加，叠加就是卷积。这就是 \(u=K*f\) 的全部来历。</p>
+
+<p>从核的形状能读出热方程的性格。宽度 \(\sqrt{4at}\sim\sqrt t\)，随时间变宽；峰值 \(1/\sqrt{4\pi at}\) 同比变矮；面积恒为 \(1\)。三个事实互相制约，缺一个就不守恒。高频分量被 \(\mathrm e^{-ak^2t}\) 指数压死，所以哪怕初值是一个方波、一个跳变，只要 \(t\gt0\)，解立刻无穷次可导。热方程是强平滑的。这一点与波动方程正相反，下一段就见分晓。</p>
+
+<p>顺带把量纲核一遍。\(K\) 的单位必须是 \(\mathrm{m^{-1}}\)（一维密度），因为 \(\int K\,\mathrm dx\) 无量纲。公式里 \(\sqrt{at}\) 是长度，故 \(1/\sqrt{at}\) 是 \(\mathrm{m^{-1}}\)，对。指数里的 \(x^2/(4at)\) 是长度平方比长度平方，无量纲，也对。</p>
+
+<h2 id="s-L3-11-04">波动方程：变换之后还剩振荡</h2>
+
+<p>同一个空间变换，换到波动方程上，时间方向的二阶性保留下来。\(u_{tt}=c^2u_{xx}\)，初值 \(u(x,0)=f(x)\)、\(u_t(x,0)=g(x)\)。对 \(x\) 变换：</p>
+
+<div class="eq" id="eq-4-2-11-13">
+  \[ \hat u_{tt}=-c^2k^2\hat u\qquad\Longrightarrow\qquad \hat u(k,t)=\hat f(k)\cos(ckt)+\frac{\hat g(k)}{ck}\sin(ckt). \]
+</div>
+
+<p>这不是衰减，是振荡：每个波数以自己的频率 \(ck\) 转圈，振幅不随时间减小。逆变换要用两个已知对：\(\cos(ckt)\) 对应两个半 δ 的叠加（左右各走一半），\(\sin(ckt)/(ck)\) 对应一段区间上的积分（一个宽 \(2ct\) 的方波）。合起来就是 d'Alembert 公式</p>
+
+<div class="eq" id="eq-4-2-11-14">
+  \[ u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}+\frac{1}{2c}\int_{x-ct}^{x+ct}g(y)\,\mathrm dy. \]
+</div>
+
+<p>读法：初值位移分成左右两列行波，各以速度 \(c\) 走；初值速度在光锥 \([x-ct,x+ct]\) 内累积。跳变沿特征线 \(x\pm ct=\) 常数原样传播，不被抹平。这里没有 \(\mathrm e^{-c^2k^2t}\) 那样的压制因子，因为时间方向是二阶的，解里只有 \(\cos\) 与 \(\sin\)。一个抹平、一个保形，差别不在系数大小，在方程的类型——L3-13 会把这件事讲成判别式的符号。</p>
+
+<div class="note">
+  <p><b>对哪个变量变换，看条件给在哪儿。</b>常微分方程：初值给在 \(t=0\)，用拉普拉斯。全空间热/波方程：区域是全实轴、无边界，初值给在 \(t=0\)，对 \(x\) 用傅里叶，时间方向保留为常微分方程。半无限域：边界给在 \(x=0\)，对 \(t\) 用拉普拉斯。有限域：两边都有边界，全空间傅里叶会把解周期延拓、丢边界，改用分离变量或正弦/余弦变换。四条规则，一条依据：变换的变量，其定义域必须与问题的定义域吻合。</p>
+</div>
+
+<h2 id="s-L3-11-05">有限域：为什么冒出正弦和余弦</h2>
+
+<p>把杆截成 \(0\lt x\lt L\)，两端有边界。全空间傅里叶在这里彻底不适用：解会被周期延拓到整个实轴，延拓出来的那段不满足任何边界条件。两条正路。</p>
+
+<p><b>第一条是分离变量。</b>令 \(u=X(x)T(t)\)，代入 \(u_t=au_{xx}\) 得 \(T'/T=aX''/X\)。左边只含 \(t\)，右边只含 \(x\)，只能同等于一个常数，记作 \(-a\lambda\)。于是 \(T'=-a\lambda T\)、\(X''=-\lambda X\)。边界 \(X(0)=X(L)=0\) 把 \(\lambda\) 钉成离散值 \(\lambda_n=(n\pi/L)^2\)，本征函数是 \(\sin(n\pi x/L)\)。解写成</p>
+
+<div class="eq" id="eq-4-2-11-15">
+  \[ u(x,t)=\sum_{n=1}^{\infty}A_n\sin\frac{n\pi x}{L}\exp\left[-a\left(\frac{n\pi}{L}\right)^2t\right]. \]
+</div>
+
+<p>系数 \(A_n\) 由初值投影得到：\(A_n=\dfrac2L\int_0^L f(x)\sin\dfrac{n\pi x}{L}\mathrm dx\)。这条式子是“离散版的傅里叶变换”：连续的 \(k\) 换成离散的 \(n\pi/L\)，积分换成求和。</p>
+
+<p><b>第二条是正弦/余弦变换。</b>把 \(f\) 奇延拓到负半轴，延拓后的函数在 \(x=0\) 处自动为零，因为奇函数的原点值是零。于是 \(u(0,t)=0\) 这个边界条件被编进了延拓方式里，之后对整个实轴做傅里叶变换，边界条件不必再单独处理。偶延拓则相反：偶函数的导数在原点为零，对应 \(u_x(0,t)=0\)。</p>
+
+<p>选择规则只有一行：</p>
+
+<div class="eq" id="eq-4-2-11-16">
+  \[ \text{边界给函数值（Dirichlet）}\Rightarrow\text{正弦变换};\qquad \text{边界给导数（Neumann）}\Rightarrow\text{余弦变换}. \]
+</div>
+
+<p>若边界值不是零，先减去一个满足边界的简单函数（比如线性函数），把问题化成齐次边界，再延拓。这一步不做，奇延拓就不奇了，边界条件还是丢。</p>
+
+<p>图 2-12 到 2-14 覆盖了三种典型场面：常微分的阶跃响应、极点与解形态的对应、误差函数的数值与渐近。它们各自的变换选择不同，用的却是同一套动作——换变量、降价、解、换回。把这个动作练熟，后面第 3 章的所有定解问题都只是换一层皮。</p>
+
+<div class="wrong">
+  <span class="tag">变换后把非零初值当成零</span>
+  <p>热方程初值 \(f\ne0\)，却直接写 \(U=G\mathrm e^{-x\sqrt{s/a}}\)。错在 \(\mathcal L[u_t]=sU-u(x,0)\)，那个 \(-u(x,0)\) 不能丢。初值非零时，方程变成 \(sU-u(x,0)=aU_{xx}\)，齐次解之外还要加一个特解，或者先把初值吸收进 \(U\) 的常数项。丢掉这一项，解在 \(t=0\) 处就与初值对不上；而在 \(t=0\) 对不上，后面全错。</p>
+</div>
+
+<h2 id="s-L3-11-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用拉普拉斯变换解 \(y'+y=1\)，\(y(0)=0\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>变换：</b>\(sY-y(0)+Y=\dfrac1s\)，即 \((s+1)Y=\dfrac1s\)，故 \(Y=\dfrac{1}{s(s+1)}=\dfrac1s-\dfrac1{s+1}\)。</p>
+    <p><b>逆变换：</b>\(y=1-\mathrm e^{-t}\)。<b>核对：</b>\(y(0)=1-1=0\)；\(y'=\mathrm e^{-t}\)，\(y'+y=\mathrm e^{-t}+1-\mathrm e^{-t}=1\)。稳态 \(y(\infty)=1\)，时间常数 \(1\ \mathrm s\)，与图 2-12 的 \(\tau=1\) 那条曲线完全重合。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用傅里叶变换解全空间热方程，初值 \(f(x)=\delta(x)\)，验证解是热核。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>变换：</b>\(\hat f(k)=1\)，故 \(\hat u(k,t)=\mathrm e^{-ak^2t}\)。</p>
+    <p><b>逆变换：</b>\(u(x,t)=\dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{\infty}\mathrm e^{-ak^2t}\mathrm e^{\mathrm ikx}\mathrm dk=\dfrac{1}{\sqrt{4\pi at}}\mathrm e^{-x^2/(4at)}\)。最后一步是高斯积分：配方后 \(\int\mathrm e^{-a t(k-\mathrm ix/(2at))^2}\mathrm dk=\sqrt{\pi/(at)}\)。</p>
+    <p><b>核对：</b>\(t\to0^+\) 时宽度趋于 \(0\)、高度趋于无穷、积分恒为 \(1\)，正是 \(\delta\)。对任意 \(t\gt0\)，\(\int u\,\mathrm dx=1\)，总热量守恒。量纲：\(u\) 是 \(\mathrm{m^{-1}}\)，因为 \(a=1\ \mathrm{m^2/s}\)、\(t=1\ \mathrm s\) 时 \(1/\sqrt{4\pi at}\approx0.282\ \mathrm{m^{-1}}\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>为什么不能用全空间傅里叶变换解 \(0\lt x\lt L\) 上的热方程？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>两个问题。</b>其一，全空间变换要求函数在整个实轴上定义，有限域之外没有定义；强行补零会在 \(x=0\)、\(x=L\) 处造出人为跳变，变换后出现虚假的高频。其二，边界 \(u(0,t)=u(L,t)=0\) 在变换里没有位置，解出来的是无限长杆的答案，不满足有限域的边界。</p>
+    <p><b>正确做法：</b>分离变量或正弦变换。分离变量给出离散本征值 \(k_n=n\pi/L\) 与级数解 \(\sum A_n\sin(k_nx)\mathrm e^{-ak_n^2t}\)，也就是有限域的傅里叶级数。</p>
+    <p><b>物理图像：</b>有限域的解会被边界反射回来，全空间解只会向外走、不回头。边界是物理信息，补零糊不过去。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-10.html"><span class="dir">上一课 · L3-10</span><span class="to">← 拉普拉斯变换</span></a><a class="next" href="L3-12.html"><span class="dir">下一课 · L3-12</span><span class="to">采样定理与不确定性 →</span></a></nav>
+
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 2-12 一阶阶跃响应 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-step svg');
+    var X0=76, X1=670, Y0=40, Y1=296, TMAX=9;
+    function px(t){ return X0 + t/TMAX*(X1-X0); }
+    function py(v){ return Y1 - v*(Y1-Y0); }
+    var gBase = el('g', {}, svg);
+    var i;
+    for(i=0;i<=4;i++){
+      var v=i/4;
+      el('line', {x1:X0, y1:py(v), x2:X1, y2:py(v), class:'grid'}, gBase);
+      el('text', {x:X0-10, y:py(v)+4, 'font-size':'10', fill:'#7c7566', 'text-anchor':'end', text:num(v,2)}, gBase);
+    }
+    for(i=0;i<=9;i++){
+      el('line', {x1:px(i), y1:Y1, x2:px(i), y2:Y1+4, class:'axis'}, gBase);
+      if(i%3===0){
+        el('text', {x:px(i), y:Y1+17, 'font-size':'10', fill:'#7c7566', 'text-anchor':'middle', text:String(i)}, gBase);
+      }
+    }
+    el('line', {x1:X0, y1:Y1, x2:X1, y2:Y1, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0-6, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-8, y:Y1+34, 'font-size':'10', fill:'#7c7566', 'text-anchor':'end', text:'t (s)'}, gBase);
+    el('text', {x:X0-8, y:Y0-12, 'font-size':'10', fill:'#7c7566', 'text-anchor':'end', text:'u'}, gBase);
+    el('line', {x1:X0, y1:py(1), x2:X1, y2:py(1), stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'6 4'}, gBase);
+    var gDyn = el('g', {}, svg);
+    function draw(){
+      var tau = parseFloat(document.getElementById('s-tau').value);
+      L.clear(gDyn);
+      var d='', j, t, v;
+      for(j=0;j<=400;j++){
+        t = j/400*TMAX;
+        v = 1-Math.exp(-t/tau);
+        d += (j?'L':'M')+px(t).toFixed(1)+' '+py(v).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2', 'stroke-linejoin':'round'}, gDyn);
+      var t1 = Math.min(tau, TMAX);
+      el('line', {x1:px(t1), y1:Y1, x2:px(t1), y2:py(0.632), stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'4 4'}, gDyn);
+      el('line', {x1:X0, y1:py(0.632), x2:px(t1), y2:py(0.632), stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'4 4'}, gDyn);
+      el('circle', {cx:px(t1), cy:py(0.632), r:5, fill:'#a8442c'}, gDyn);
+      el('text', {x:px(t1)+8, y:py(0.632)-8, 'font-size':'10.5', fill:'#a8442c', text:'(τ, 0.632)', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gDyn);
+      var t2 = Math.min(3*tau, TMAX);
+      el('circle', {cx:px(t2), cy:py(1-Math.exp(-3)), r:5, fill:'#1f5c5f'}, gDyn);
+      el('text', {x:px(t2)+8, y:py(1-Math.exp(-3))-8, 'font-size':'10.5', fill:'#1f5c5f', text:'(3τ, 0.950)', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gDyn);
+      document.getElementById('step-read').innerHTML =
+        'τ = '+num(tau,1)+' s　y(τ) = '+num(1-Math.exp(-1),3)+'　y(3τ) = '+num(1-Math.exp(-3),3)+
+        '　终值 = '+num(1,0)+'（无量纲）';
+    }
+    L.bind('s-tau', draw);
+  })();
+
+  /* ---------- 图 2-13 极点与解的形态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-pole svg');
+    var gBase = el('g', {}, svg);
+    function sx(s){ return 80 + (s+2)/3*240; }
+    function sy(w){ return 200 - w*30; }
+    el('line', {x1:80, y1:200, x2:322, y2:200, class:'axis'}, gBase);
+    el('line', {x1:240, y1:66, x2:240, y2:330, class:'axis'}, gBase);
+    el('text', {x:326, y:204, 'font-size':'10', fill:'#7c7566', text:'σ'}, gBase);
+    el('text', {x:246, y:72, 'font-size':'10', fill:'#7c7566', text:'iω'}, gBase);
+    el('text', {x:100, y:330, 'font-size':'10', fill:'#7c7566', text:'s 平面'}, gBase);
+    var k;
+    for(k=1;k<=2;k++){
+      el('line', {x1:sx(k), y1:196, x2:sx(k), y2:204, class:'axis'}, gBase);
+      el('text', {x:sx(k), y:218, 'font-size':'9.5', fill:'#7c7566', 'text-anchor':'middle', text:String(k)}, gBase);
+    }
+    for(k=-2;k<=-1;k++){
+      el('line', {x1:sx(k), y1:196, x2:sx(k), y2:204, class:'axis'}, gBase);
+      el('text', {x:sx(k), y:218, 'font-size':'9.5', fill:'#7c7566', 'text-anchor':'middle', text:num(k,0)}, gBase);
+    }
+    el('text', {x:sx(0)-6, y:218, 'font-size':'9.5', fill:'#a9853f', 'text-anchor':'end', text:'0'}, gBase);
+    /* 右图坐标 */
+    var T0=402, T1=686, CY=200;
+    function px(t){ return T0 + t/6*(T1-T0); }
+    function py(v){ return CY - v*58; }
+    el('line', {x1:T0, y1:CY, x2:T1, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:T0, y1:64, x2:T0, y2:336, class:'axis'}, gBase);
+    for(k=1;k<=5;k++){
+      el('line', {x1:px(k), y1:CY, x2:px(k), y2:CY+4, class:'axis'}, gBase);
+      el('text', {x:px(k), y:CY+17, 'font-size':'9.5', fill:'#7c7566', 'text-anchor':'middle', text:String(k)}, gBase);
+    }
+    el('text', {x:T1-4, y:CY+34, 'font-size':'9.5', fill:'#7c7566', 'text-anchor':'end', text:'t (s)'}, gBase);
+    el('text', {x:T0-6, y:72, 'font-size':'9.5', fill:'#7c7566', 'text-anchor':'end', text:'y'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function shape(s, w){
+      return function(t){
+        if (w < 0.05) return (1-s*t)*Math.exp(s*t);
+        return Math.exp(s*t)*(Math.cos(w*t) - (s/w)*Math.sin(w*t));
+      };
+    }
+    function draw(){
+      var s = parseFloat(document.getElementById('s-re').value);
+      var w = parseFloat(document.getElementById('s-im').value);
+      L.clear(gDyn);
+      el('line', {x1:240, y1:66, x2:240, y2:330, stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'6 4'}, gDyn);
+      var col = s > 0.001 ? '#a8442c' : '#1f5c5f';
+      el('circle', {cx:sx(s), cy:sy(w), r:6, fill:col}, gDyn);
+      el('circle', {cx:sx(s), cy:sy(-w), r:6, fill:col}, gDyn);
+      el('text', {x:sx(s)+10, y:sy(w)-6, 'font-size':'10', fill:col, text:'σ+iω', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gDyn);
+      var f = shape(s, w), j, t, v, d='', pen=false, y0;
+      for(j=0;j<=600;j++){
+        t = j/600*6;
+        v = f(t);
+        if (!isFinite(v) || v > 2.3 || v < -2.3){ pen = false; continue; }
+        d += (pen?'L':'M')+px(t).toFixed(1)+' '+py(v).toFixed(1);
+        pen = true;
+      }
+      el('path', {d:d, fill:'none', stroke:col, 'stroke-width':'2.2', 'stroke-linejoin':'round'}, gDyn);
+      /* 包络 */
+      var ampEnv = w < 0.05 ? 1 : Math.sqrt(1 + (s/w)*(s/w));
+      el('path', {d:'M '+px(0)+' '+py(ampEnv).toFixed(1)+' L '+px(6)+' '+py(ampEnv*Math.exp(s*6)).toFixed(1), fill:'none', stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'4 4'}, gDyn);
+      y0 = py(1);
+      el('circle', {cx:px(0), cy:y0, r:4.5, fill:'#1c1b18'}, gDyn);
+      var kind = s < -0.001 ? '衰减' : (s > 0.001 ? '增长' : '等幅');
+      var extra = w < 0.05 ? '，无振荡（重根，单调型）' : '，角频率 '+num(w,1)+' rad/s';
+      document.getElementById('pole-read').innerHTML =
+        '极点 s = '+num(s,1)+' ± '+num(w,1)+'i s⁻¹　'+kind+extra+
+        '　y(1) = '+num(f(1),3)+'　包络 e^{σt}';
+    }
+    L.bind('s-re', draw);
+    L.bind('s-im', draw);
+  })();
+
+  /* ---------- 图 2-14 erfc 与渐近 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-erfc svg');
+    var X0=76, X1=676, Y0=44, Y1=300;
+    function px(z){ return X0 + z/5*(X1-X0); }
+    function py(v){ return Y1 - Math.min(v,1.12)*250; }
+    function erf(z){
+      var t = 1/(1+0.3275911*z);
+      var poly = t*(0.254829592 + t*(-0.284496736 + t*(1.421413741 + t*(-1.453152027 + t*1.061405429))));
+      return 1 - poly*Math.exp(-z*z);
+    }
+    function erfc(z){ return 1-erf(z); }
+    function asym(z){ return Math.exp(-z*z)/(z*Math.sqrt(Math.PI)); }
+    var gBase = el('g', {}, svg), i;
+    for(i=0;i<=5;i++){
+      el('line', {x1:px(i), y1:Y0, x2:px(i), y2:Y1, class:'grid'}, gBase);
+      el('line', {x1:px(i), y1:Y1, x2:px(i), y2:Y1+4, class:'axis'}, gBase);
+      el('text', {x:px(i), y:Y1+17, 'font-size':'10', fill:'#7c7566', 'text-anchor':'middle', text:String(i)}, gBase);
+    }
+    for(i=0;i<=4;i++){
+      var v=i/4;
+      el('line', {x1:X0, y1:py(v), x2:X1, y2:py(v), class:'grid'}, gBase);
+      el('text', {x:X0-10, y:py(v)+4, 'font-size':'10', fill:'#7c7566', 'text-anchor':'end', text:num(v,2)}, gBase);
+    }
+    el('line', {x1:X0, y1:Y1, x2:X1, y2:Y1, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0-8, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-4, y:Y1+33, 'font-size':'10', fill:'#7c7566', 'text-anchor':'end', text:'z = x / (2√(at))'}, gBase);
+    el('text', {x:X0-8, y:Y0-14, 'font-size':'10', fill:'#7c7566', 'text-anchor':'end', text:'u'}, gBase);
+    var d1='', j, zz, aa, pen=false;
+    for(j=0;j<=400;j++){
+      zz = 0.08 + j/400*(5-0.08);
+      d1 += (pen?'L':'M')+px(zz).toFixed(1)+' '+py(erfc(zz)).toFixed(1);
+      pen = true;
+    }
+    el('path', {d:d1, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2'}, gBase);
+    var d2='';
+    pen = false;
+    for(j=0;j<=400;j++){
+      zz = 0.08 + j/400*(5-0.08);
+      aa = asym(zz);
+      if (aa > 1.12){ pen=false; continue; }
+      d2 += (pen?'L':'M')+px(zz).toFixed(1)+' '+py(aa).toFixed(1);
+      pen = true;
+    }
+    el('path', {d:d2, fill:'none', stroke:'#a9853f', 'stroke-width':'1.4', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:px(0.5)+10, y:py(0.48)-14, 'font-size':'10.5', fill:'#1f5c5f', text:'erfc z', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gBase);
+    el('text', {x:px(1.5), y:py(0.3), 'font-size':'10.5', fill:'#a9853f', text:'e^{−z²} / (z√π)', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gBase);
+    var gDyn = el('g', {}, svg);
+    function draw(){
+      var z = parseFloat(document.getElementById('s-z').value);
+      L.clear(gDyn);
+      var tv = erfc(z), av = asym(z);
+      el('line', {x1:px(z), y1:Y0, x2:px(z), y2:Y1, stroke:'#a8442c', 'stroke-width':'1.2'}, gDyn);
+      el('circle', {cx:px(z), cy:py(tv), r:5, fill:'#1f5c5f'}, gDyn);
+      el('circle', {cx:px(z), cy:py(Math.min(av,1.12)), r:5, fill:'#a9853f'}, gDyn);
+      el('text', {x:px(z)-9, y:py(tv)-8, 'font-size':'10', fill:'#1f5c5f', 'text-anchor':'end', text:num(tv,3), 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gDyn);
+      var err = (av-tv)/tv*100;
+      document.getElementById('erfc-read').innerHTML =
+        'z = '+num(z,1)+'　erfc z = '+num(tv,4)+'（温度占边界值的 '+num(tv*100,1)+' %）'+
+        '　首项渐近 = '+num(av,4)+'　偏差 '+num(err,1)+' %';
+    }
+    L.bind('s-z', draw);
+  })();
+})();
+</script>
+</body>
+</html>

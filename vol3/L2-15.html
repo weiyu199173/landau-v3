@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2-15 勒让德变换：从速度到动量 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 3 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L2-01.html">01</a><a href="L2-02.html">02</a><a href="L2-03.html">03</a>
+    <a href="L2-04.html">04</a><a href="L2-05.html">05</a><a href="L2-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 4 章 · L2-15</span></div>
+  <h1>勒让德变换：从速度到动量</h1>
+  <p class="standfirst">把一把直尺贴在一条向上弯的曲线上，让它始终相切。直尺的斜率是一个数，它在竖轴上的截距是另一个数。曲线上的每一点给出一对“斜率、截距”；反过来，知道所有切线，也就知道了整条曲线。勒让德变换就是把这本账从“横坐标—函数值”翻到“斜率—截距”。力学里的哈密顿量，正是拉格朗日量翻过来的那一面。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L2-03 拉格朗日量、L2-04 欧拉–拉格朗日方程</span>
+    <span>这一节解决：共轭动量 · 切线对偶 · \(H=p\dot q-L\) · 凸性的作用</span>
+  </div>
+</header>
+
+<p class="lede">欧拉–拉格朗日方程是二阶的：给 \(q(0)\) 与 \(\dot q(0)\)，解出 \(q(t)\)。二阶方程的状态要“位置加速度”两组数，画成几何图形时总有点别扭。哈密顿想把它拆成两组一阶方程，用 \((q,p)\) 当坐标。拆之前，先得把速度换成动量；这一步不是改个名字，而是一次有几何内容的换坐标。</p>
+
+<h2 id="s-L2-15-01">速度为什么不够用</h2>
+
+<p>在笛卡尔坐标、普通势场里，\(p=m\dot q\)，动量与速度只差一个常数。用哪个当变量都行，方程的模样差不多。真正逼着人换变量的，是下面三种情形。</p>
+
+<p><b>电磁场。</b>拉格朗日量里有一项 \(q\dot{\mathbf r}\cdot\mathbf A\)，\(\mathbf A\) 是矢势。对速度求偏导，动量变成</p>
+
+<div class="eq" id="eq-3-4-15-01">
+  \[ \mathbf p=\frac{\partial L}{\partial\dot{\mathbf r}}=m\dot{\mathbf r}+q\mathbf A. \]
+</div>
+
+<p>它与 \(m\dot{\mathbf r}\) 差一个矢量势。场的这部分动量不在质量乘速度里，硬用 \(m\dot{\mathbf r}\) 当坐标，方程会漏掉磁力。</p>
+
+<p><b>相对论。</b>\(p=\gamma m\dot{\mathbf r}\)，速度有上限 \(c\)，动量没有上限。速度接近光速时，动量的变化比速度剧烈得多；用动量当坐标，相空间的图不会被挤在一条边界上。</p>
+
+<p><b>约束系统。</b>约束力会改变 \(m\dot q\)，但正则方程只用 \(p\) 与 \(H\)。这不是说约束力消失了，而是说它在新的账本里被并进了 \(H\) 的形状。</p>
+
+<p>还有一条更根本的理由：哈密顿方程要写成</p>
+
+<div class="eq" id="eq-3-4-15-02">
+  \[ \dot q=\frac{\partial H}{\partial p},\qquad \dot p=-\frac{\partial H}{\partial q}, \]
+</div>
+
+<p>一个对 \(p\) 求导，一个对 \(q\) 求导，形式对称。对称要求两个变量地位相同。\(q\) 与 \(p\) 正好是一对共轭变量；\(q\) 与 \(m\dot q\) 不满足这种对偶关系。下一课把方程推出来，这一点会看得更清楚。</p>
+
+<p>先把定义写下来：</p>
+
+<div class="eq" id="eq-3-4-15-03">
+  \[ p_b=\frac{\partial L}{\partial\dot q^b}. \]
+</div>
+
+<p>这叫<b>共轭动量</b>。它是一个定义，不是从牛顿第二定律推出来的。定义得好不好，要看它能不能把方程变简单；后面会验证。</p>
+
+<h2 id="s-L2-15-02">把曲线翻成切线族</h2>
+
+<p>先离开力学，看一条严格凸的曲线 \(y=f(x)\)。“严格凸”在这里只用一个性质：斜率 \(f'(x)\) 随 \(x\) 严格增大。曲线像一只向上的碗，每一点的切线都贴在曲线下方，不会穿过曲线。</p>
+
+<p>斜率严格增大，意味着每一个斜率值 \(p\) 只对应一个切点 \(x\)。于是可以反过来，用 \(p\) 当自变量。定义</p>
+
+<div class="eq" id="eq-3-4-15-04">
+  \[ p=f'(x),\qquad g(p)=px-f(x). \]
+  <span class="no">(3.4.1)</span>
+</div>
+
+<p>几何意义藏在一条直线方程里。过切点 \((x,f(x))\)、斜率为 \(p\) 的切线，写成</p>
+
+<div class="eq" id="eq-3-4-15-05">
+  \[ Y=f(x)+p(X-x)=pX-\left[px-f(x)\right]=pX-g(p). \]
+</div>
+
+<p>所以 \(g(p)\) 是切线在 \(Y\) 轴截距的相反数：截距是 \(-g(p)\)。知道曲线，就能画出所有切线；反过来，知道所有切线，把它们的包络描出来，也能还原曲线。信息没有丢，只是换了一种记法。</p>
+
+<p>对 \(g(p)\) 求导，把 \(x\) 也看成 \(p\) 的函数。用链式法则：</p>
+
+<div class="eq" id="eq-3-4-15-06">
+  \[ \frac{\mathrm dg}{\mathrm dp}
+  =x+p\frac{\mathrm dx}{\mathrm dp}-f'(x)\frac{\mathrm dx}{\mathrm dp}
+  =x+p\frac{\mathrm dx}{\mathrm dp}-p\frac{\mathrm dx}{\mathrm dp}=x. \]
+</div>
+
+<p>中间两项抵消，靠的正是 \(f'(x)=p\)。于是 \(g'(p)=x\)：新函数的导数把斜率送回原来的横坐标。<b>再对 \(g\) 做一次同样的变换，会回到 \(f\)</b>。验证：把 \(g\) 的斜率变量记作 \(x\)（因为 \(g'=x\)），新函数</p>
+
+<div class="eq" id="eq-3-4-15-07">
+  \[ h(x)=x\,p-g(p)=xp-(px-f(x))=f(x). \]
+</div>
+
+<p>这叫<b>对合</b>：变换两次回到原处。勒让德变换不是近似，也不是丢掉高阶项，它是可逆的换变量。</p>
+
+<p>拿抛物线试一遍。\(f(x)=\frac12ax^2\)，则 \(p=ax\)，\(x=p/a\)，</p>
+
+<div class="eq" id="eq-3-4-15-08">
+  \[ g(p)=px-\frac12ax^2=p\cdot\frac{p}{a}-\frac12a\frac{p^2}{a^2}
+  =\frac{p^2}{2a}. \]
+</div>
+
+<p>抛物线翻过去还是抛物线。再核对 \(g'(p)=p/a=x\)，对合成立。</p>
+
+<p>定义域要跟着走。\(p=f'(x)\) 只能取到 \(f'\) 的值域。\(f(x)=\mathrm e^x\) 的斜率全是正数，所以 \(g(p)=p\ln p-p\) 只在 \(p\gt0\) 上有定义。力学里这条限制会变成“动量能取到哪些值”。</p>
+
+<figure class="lab" id="fig-legendre">
+  <div class="lab-head"><span class="fig-no">图 4-01</span><h3>切线滚动，截距画出对偶曲线</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 400" role="img" aria-label="凸曲线的切线、截距与对偶函数"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-a01">曲率参数 \(a\) <output id="o-a01">1.00</output></label><input id="s-a01" type="range" min="0.4" max="2" step="0.05" value="1" data-dp="2"></div>
+    <div class="ctrl"><label for="s-x01">切点 \(x_0\) <output id="o-x01">1.20</output></label><input id="s-x01" type="range" min="-2" max="2" step="0.05" value="1.2" data-dp="2"></div>
+    <div class="readout" id="legendre-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左边青色曲线是 \(f(x)=\frac12ax^2\)，金色直线是 \(x_0\) 处的切线。拖 \(x_0\)，切线沿曲线滚动，它在竖轴上的截距跟着变；朱红点标出截距 \(-g\)。右边朱红曲线是翻过来的 \(g(p)=p^2/(2a)\)，青色点标出当前的 \(p\) 与 \(g\)。把 \(x_0\) 拖到 \(0\)，切线变水平，\(p=0\)、\(g=0\)；把 \(a\) 调大，两只碗一起变陡。读数里 \(g'(p)=x_0\) 始终成立。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-15-03">搬进力学：\(H=p\dot q-L\)</h2>
+
+<p>力学有多个广义坐标，\(L(q^1,\dots,q^n,\dot q^1,\dots,\dot q^n,t)\)。勒让德变换只翻速度那一半，坐标 \(q\) 站在旁边当参数。把 \(x\to\dot q^b\)、\(f\to L\)、\(p\to p_b\) 逐个替换，多元版本是</p>
+
+<div class="eq" id="eq-3-4-15-09">
+  \[ H(q,p,t)=\sum_b p_b\dot q^b-L(q,\dot q,t),\qquad
+  p_b=\frac{\partial L}{\partial\dot q^b}. \]
+  <span class="no">(3.4.2)</span>
+</div>
+
+<p>\(H\) 叫<b>哈密顿量</b>。定义式右边还有 \(\dot q\)，必须用 \(p_b=\partial L/\partial\dot q^b\) 反解出 \(\dot q(q,p,t)\)，全部代掉，最后只剩 \(q,p,t\)。</p>
+
+<p>反解什么时候可行？看二阶偏导组成的矩阵</p>
+
+<div class="eq" id="eq-3-4-15-10">
+  \[ M_{bc}=\frac{\partial^2L}{\partial\dot q^b\partial\dot q^c}. \]
+</div>
+
+<p>普通粒子的动能是 \(\frac12M_{bc}\dot q^b\dot q^c\)，\(M_{bc}\) 就是质量矩阵，正定。正定意味着 \(p_b=M_{bc}\dot q^c\) 这把线性映射可逆，\(\dot q=M^{-1}p\)。更一般地，只要 \(M_{bc}\) 在关心的点附近正定，反函数定理保证局部能解出 \(\dot q\)，信息不丢。</p>
+
+<p>把 \(H\) 的微分算出来。先对定义式求微分，记住 \(p_b=\partial L/\partial\dot q^b\)：</p>
+
+<div class="eq" id="eq-3-4-15-11">
+  \[ \mathrm dH=\sum_b\left(\dot q^b\mathrm dp_b+p_b\mathrm d\dot q^b\right)
+  -\sum_b\left(\frac{\partial L}{\partial q^b}\mathrm dq^b
+  +\frac{\partial L}{\partial\dot q^b}\mathrm d\dot q^b\right)
+  -\frac{\partial L}{\partial t}\mathrm dt. \]
+</div>
+
+<p>含 \(\mathrm d\dot q^b\) 的两项是 \(p_b\mathrm d\dot q^b\) 与 \(-\frac{\partial L}{\partial\dot q^b}\mathrm d\dot q^b\)，按 \(p_b\) 的定义正好抵消。剩下</p>
+
+<div class="eq" id="eq-3-4-15-12">
+  \[ \mathrm dH=\sum_b\dot q^b\mathrm dp_b
+  -\sum_b\frac{\partial L}{\partial q^b}\mathrm dq^b
+  -\frac{\partial L}{\partial t}\mathrm dt. \]
+  <span class="no">(3.4.3)</span>
+</div>
+
+<p>这个抵消是整件事的核心：\(H\) 里不再有 \(\mathrm d\dot q\)，说明 \(\dot q\) 已经被 \(p\) 吃掉了。</p>
+
+<p>另一方面，把 \(H\) 当成 \((q,p,t)\) 的函数，微分是</p>
+
+<div class="eq" id="eq-3-4-15-13">
+  \[ \mathrm dH=\sum_b\frac{\partial H}{\partial q^b}\mathrm dq^b
+  +\sum_b\frac{\partial H}{\partial p_b}\mathrm dp_b
+  +\frac{\partial H}{\partial t}\mathrm dt. \]
+</div>
+
+<p>\(q,p,t\) 是独立变量，比较两式中 \(\mathrm dq\)、\(\mathrm dp\)、\(\mathrm dt\) 的系数：</p>
+
+<div class="eq" id="eq-3-4-15-14">
+  \[ \frac{\partial H}{\partial p_b}=\dot q^b,\qquad
+  \frac{\partial H}{\partial q^b}=-\frac{\partial L}{\partial q^b},\qquad
+  \frac{\partial H}{\partial t}=-\frac{\partial L}{\partial t}. \]
+</div>
+
+<p>这三条就是下一课的种子。第一式说“对动量求导得到速度”，第二式说“对坐标求导得到广义力，差一个负号”。负号不是约定，它来自 \(p\dot q-L\) 里那个减号。</p>
+
+<h2 id="s-L2-15-04">两个标准答案</h2>
+
+<p><b>非相对论粒子。</b>\(L=\frac12m\dot x^2-V(x)\)。对速度求导：</p>
+
+<div class="eq" id="eq-3-4-15-15">
+  \[ p=\frac{\partial L}{\partial\dot x}=m\dot x,\qquad \dot x=\frac{p}{m}. \]
+</div>
+
+<p>代进定义：</p>
+
+<div class="eq" id="eq-3-4-15-16">
+  \[ H=p\dot x-L=p\cdot\frac{p}{m}-\left(\frac12m\frac{p^2}{m^2}-V\right)
+  =\frac{p^2}{2m}+V(x). \]
+  <span class="no">(3.4.4)</span>
+</div>
+
+<p>这里 \(H\) 正好是动能加势能。别把这个结果当成定义；它成立有前提，L2-17 专门处理反例。</p>
+
+<p><b>相对论粒子。</b>取</p>
+
+<div class="eq" id="eq-3-4-15-17">
+  \[ L=-mc^2\sqrt{1-\frac{\dot x^2}{c^2}}-V(x). \]
+</div>
+
+<p>对速度求导，链式法则要算两层。设 \(\beta=\dot x/c\)，根号是 \(\sqrt{1-\beta^2}\)，它对 \(\dot x\) 的导数是 \(-\dot x/(c^2\sqrt{1-\beta^2})\)。乘上 \(-mc^2\)：</p>
+
+<div class="eq" id="eq-3-4-15-18">
+  \[ p=\frac{\partial L}{\partial\dot x}
+  =\frac{m\dot x}{\sqrt{1-\dot x^2/c^2}}=\gamma m\dot x,\qquad
+  \gamma=\frac{1}{\sqrt{1-\dot x^2/c^2}}. \]
+</div>
+
+<p>代进 \(H=p\dot x-L\)：</p>
+
+<div class="eq" id="eq-3-4-15-19">
+  \[ H=\gamma m\dot x^2+mc^2\sqrt{1-\beta^2}+V
+  =\gamma m\dot x^2+\frac{mc^2}{\gamma}+V. \]
+</div>
+
+<p>把两项通分。\(\gamma m\dot x^2=\gamma m\beta^2c^2\)，而 \(mc^2/\gamma=\gamma mc^2(1-\beta^2)\)，相加得 \(\gamma mc^2\)：</p>
+
+<div class="eq" id="eq-3-4-15-20">
+  \[ H=\gamma mc^2+V. \]
+</div>
+
+<p>再用 \(p=\gamma m\dot x\) 把 \(\gamma\) 换掉。由 \(\gamma^2(1-\beta^2)=1\) 和 \(\beta=p/(\gamma mc)\)，得</p>
+
+<div class="eq" id="eq-3-4-15-21">
+  \[ \gamma^2=1+\frac{p^2}{m^2c^2},\qquad
+  H=\sqrt{p^2c^2+m^2c^4}+V. \]
+  <span class="no">(3.4.5)</span>
+</div>
+
+<p>核对：\(H^2-p^2c^2=m^2c^4\)，与 \(E^2-p^2c^2=m^2c^4\) 一致。低速展开，\(p\ll mc\)：</p>
+
+<div class="eq" id="eq-3-4-15-22">
+  \[ H=mc^2\sqrt{1+\frac{p^2}{m^2c^2}}+V
+  \approx mc^2+\frac{p^2}{2m}+V. \]
+</div>
+
+<p>多出来的 \(mc^2\) 是静能。非相对论公式把这个常数丢掉了，因为常数不影响运动方程；但在相对论里，它和动量项绑在同一个根号里，不能随手丢。</p>
+
+<figure class="lab" id="fig-ham">
+  <div class="lab-head"><span class="fig-no">图 4-02</span><h3>斜率是动量，截距是负的 \(H\)</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 400" role="img" aria-label="拉格朗日量曲线与哈密顿量曲线，非相对论与相对论对比"></svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="粒子类型">
+      <button type="button" id="q-non15" aria-pressed="true">非相对论</button>
+      <button type="button" id="q-rel15" aria-pressed="false">相对论</button>
+    </div>
+    <div class="ctrl"><label for="s-v02">速度 \(v/c\) <output id="o-v02">0.50</output></label><input id="s-v02" type="range" min="0" max="0.9" step="0.01" value="0.5" data-dp="2"></div>
+    <div class="readout" id="ham-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左边是 \(L(v)\)，金色直线是当前速度处的切线；切线的斜率就是 \(p\)，它在竖轴上的截距是 \(-H\)。右边是由此翻出来的 \(H(p)\)，青点标出当前状态。切到“相对论”，把 \(v/c\) 拖到 \(0.9\)：\(L\) 曲线贴着 \(0\) 变平，切线越来越陡，\(p\) 与 \(H\) 一起往上冲；切回“非相对论”，同样的速度下 \(p\) 只是 \(0.9\)。这里是 \(m=c=1\)、\(V=0\) 的单位制，所以读数没有单位。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-15-05">变换失败的样子</h2>
+
+<p>整套换变量依赖一件事：\(p=\partial L/\partial\dot q\) 能反解。若 \(L\) 对速度不是凸的，\(p(\dot q)\) 可能不单调，同一个 \(p\) 对应几个 \(\dot q\)，\(H(q,p)\) 就成了多值函数；也可能斜率根本不取某些值，反解不存在。</p>
+
+<p>看一个具体的坏例子：</p>
+
+<div class="eq" id="eq-3-4-15-23">
+  \[ L=\dot q^4. \]
+</div>
+
+<p>求导得 \(p=4\dot q^3\)。它其实还能反解：</p>
+
+<div class="eq" id="eq-3-4-15-24">
+  \[ \dot q=\left(\frac{p}{4}\right)^{1/3}. \]
+</div>
+
+<p>代进 \(H\)：</p>
+
+<div class="eq" id="eq-3-4-15-25">
+  \[ H=p\dot q-\dot q^4=4\dot q^4-\dot q^4=3\dot q^4
+  =3\left(\frac{p}{4}\right)^{4/3}
+  =\frac{3p^{4/3}}{4^{4/3}}\approx0.4725\,p^{4/3}. \]
+</div>
+
+<p>不是 \(0.75\,p^{4/3}\)。\(4^{4/3}=4\cdot4^{1/3}\approx6.3496\)，\(3/6.3496\approx0.4725\)。把系数算错，后面的方程全歪。</p>
+
+<p>这个例子里 \(p^{4/3}\) 在 \(p=0\) 仍然可微，导数 \((4/3)p^{1/3}\) 在 \(0\) 处等于 \(0\)。失效的不是“可微”，而是更细的一层：二阶导</p>
+
+<div class="eq" id="eq-3-4-15-26">
+  \[ \frac{\mathrm d^2H}{\mathrm dp^2}\propto p^{-2/3} \]
+</div>
+
+<p>在 \(p=0\) 发散。于是 \(\dot q=\partial H/\partial p\propto p^{1/3}\) 在原点附近的变化率无限大，不满足解唯一性所需的那条“变化率有界”的条件。初值稍稍一偏，解可能立刻分叉，或者根本接不下去。说“\(H\) 在 \(0\) 不可微”会把失败机制讲错：它可微，只是不够光滑。</p>
+
+<p><b>判据。</b>先算 \(\partial^2L/\partial\dot q^2\) 是否处处为正。为零或为负的点要单独处理：为零可能只是这一点的质量矩阵退化，为负则说明 \(L\) 不是凸的，变换会多值。更一般的情形叫奇异拉格朗日量，规范理论里到处都是，需要另一套办法（约束算法），不能硬代公式。</p>
+
+<figure class="lab" id="fig-fail">
+  <div class="lab-head"><span class="fig-no">图 4-03</span><h3>曲线没断，曲率却炸了</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 400" role="img" aria-label="L 等于速度四次方时的动量映射与哈密顿量曲率"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-v03">速度 \(\dot q\) <output id="o-v03">0.80</output></label><input id="s-v03" type="range" min="-1" max="1" step="0.02" value="0.8" data-dp="2"></div>
+    <div class="readout" id="fail-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左边是 \(p=4\dot q^3\)，曲线在原点变平但仍在上升；右边是 \(H\approx0.4725\,|p|^{4/3}\)，金色短线是当前的切线，斜率就是 \(\dot q\)。把 \(\dot q\) 慢慢拖过 \(0\)：\(H\) 曲线没有断，切线也连续地转平，可它的弯曲程度在原点附近越来越剧烈，读数里的 \(H''\) 会冲向无穷。失效发生在二阶导，不在函数值，也不在一阶导。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-15-06">算例 3.15：一个正在振动的质量</h2>
+
+<p>\(m=0.50\ \mathrm{kg}\)、\(k=2.0\ \mathrm{N/m}\)。某时刻 \(x=0.10\ \mathrm{m}\)、\(\dot x=2.0\ \mathrm{m/s}\)。求 \(p\)、\(L\)、\(H\)，并核对 \(H=E\)。</p>
+
+<p><b>第一步，动量。</b></p>
+
+<div class="eq" id="eq-3-4-15-27">
+  \[ p=m\dot x=0.50\times2.0=1.0\ \mathrm{kg\cdot m/s}. \]
+</div>
+
+<p><b>第二步，拉格朗日量。</b></p>
+
+<div class="eq" id="eq-3-4-15-28">
+  \[ L=\frac12m\dot x^2-\frac12kx^2
+  =\frac12\times0.50\times2.0^2-\frac12\times2.0\times0.10^2
+  =1.000-0.010=0.990\ \mathrm{J}. \]
+</div>
+
+<p><b>第三步，哈密顿量。</b></p>
+
+<div class="eq" id="eq-3-4-15-29">
+  \[ H=p\dot x-L=1.0\times2.0-0.990=2.000-0.990=1.010\ \mathrm{J}. \]
+</div>
+
+<p><b>第四步，与能量核对。</b></p>
+
+<div class="eq" id="eq-3-4-15-30">
+  \[ E=T+V=\frac12mv^2+\frac12kx^2
+  =1.000+0.010=1.010\ \mathrm{J}, \]
+</div>
+
+<p>与 \(H\) 相同。</p>
+
+<p><b>第五步，换相对论公式做量纲对照。</b>取 \(mc^2=1\) 的能量单位、\(\dot x=0.6c\)：\(\gamma=1.25\)，\(p=\gamma m\dot x=0.75\,mc\)，\(H=\gamma mc^2=1.25\,mc^2\)。核对 \(H^2-p^2c^2=1.5625-0.5625=1.000=(mc^2)^2\)，与 \(E^2-p^2c^2=m^2c^4\) 一致。</p>
+
+<p>量纲：\(p\dot x\) 是 \((\mathrm{kg\cdot m/s})(\mathrm{m/s})=\mathrm{kg\cdot m^2/s^2}=\mathrm{J}\)；\(H\) 与 \(L\) 同量纲。合理性：\(H=E\) 在这里成立，因为 \(V\) 不依赖速度、约束不含时——这两个条件缺一不可。特例：\(\dot x=0\) 时 \(L=-0.010\ \mathrm{J}\)、\(H=0.010\ \mathrm{J}\)，\(L\) 可以取负，\(H\) 在这里为正。</p>
+
+<h2 id="s-L2-15-07">最容易算错的三处</h2>
+
+<div class="wrong">
+  <span class="tag">把 \(H\) 当成 \(L\) 换个符号</span>
+  <p>写 \(H=T+V\) 就完事，或者写 \(H=-L\)。定义是 \(H=p\dot q-L\)；先算 \(p\)，再代入。含速度相关的项（电磁场、相对论）一漏，\(H\) 就少了半截。</p>
+  <p>另一个常见尾巴：算完 \(H(q,p)\) 里还留着 \(\dot q\)。这不是 \(H\) 的函数形式，必须用 \(p=\partial L/\partial\dot q\) 把 \(\dot q\) 全部消掉。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为 \(p=m\dot q\) 总成立</span>
+  <p>电磁场里直接用 \(p=m\dot x\)，会把矢势那一份丢掉。正确做法是回到定义 \(p=\partial L/\partial\dot q\)，让拉格朗日量自己告诉你动量是什么。磁场里的正则动量与机械动量不是一回事。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">忽略凸性，或者把 \(H\) 当“总能量”的别名</span>
+  <p>对 \(L\propto|\dot q|\) 也硬做变换。\(\partial^2L/\partial\dot q^2\) 为零或负时，反解多值或不存在，\(H\) 不是一个正常的函数。</p>
+  <p>“能量守恒，所以 \(H\) 守恒”也不对。\(\mathrm dH/\mathrm dt=-\partial L/\partial t\) 只在外显不含时为零；\(H\) 与 \(E\) 是两件事，L2-17 专门给反例。</p>
+</div>
+
+<h2 id="s-L2-15-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(f(x)=\mathrm e^x\) 的勒让德变换 \(g(p)\)，并验证 \(g'(p)=\ln p\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(p=f'(x)=\mathrm e^x\)，所以 \(x=\ln p\)。代进定义：</p>
+    <p>\(g(p)=px-f(x)=p\ln p-p\)。</p>
+    <p>求导：\(g'=\ln p+p\cdot\frac1p-1=\ln p+1-1=\ln p=x\)，验证通过。</p>
+    <p>定义域是 \(p\gt0\)，因为 \(\mathrm e^x\) 的值域是正数。要点：\(g\) 的定义域不是全体实数，而是 \(f'\) 的值域；在力学里，这对应“动量能取到哪些值”。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>粒子在电磁场中 \(L=\frac12m\dot{\mathbf r}^2-q\phi+q\dot{\mathbf r}\cdot\mathbf A\)。求 \(\mathbf p\) 与 \(H\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>对速度求偏导：</p>
+    <p>\(\mathbf p=\frac{\partial L}{\partial\dot{\mathbf r}}=m\dot{\mathbf r}+q\mathbf A\)，故 \(\dot{\mathbf r}=(\mathbf p-q\mathbf A)/m\)。</p>
+    <p>代入 \(H=\mathbf p\cdot\dot{\mathbf r}-L\)：</p>
+    <p>\(H=\mathbf p\cdot\frac{\mathbf p-q\mathbf A}{m}-\frac12m\left(\frac{\mathbf p-q\mathbf A}{m}\right)^2+q\phi-q\frac{\mathbf p-q\mathbf A}{m}\cdot\mathbf A\)。</p>
+    <p>令 \(\boldsymbol\pi=\mathbf p-q\mathbf A\)。第一项是 \(\mathbf p\cdot\boldsymbol\pi/m\)，第二项是 \(-\boldsymbol\pi^2/(2m)\)，第三项里 \(-\boldsymbol\pi\cdot q\mathbf A/m\)。把含 \(\mathbf p\) 的两项并起来：\(\mathbf p\cdot\boldsymbol\pi-\boldsymbol\pi\cdot q\mathbf A=\boldsymbol\pi\cdot(\mathbf p-q\mathbf A)=\boldsymbol\pi^2\)。于是</p>
+    <p>\(H=\frac{\boldsymbol\pi^2}{2m}+q\phi=\frac{(\mathbf p-q\mathbf A)^2}{2m}+q\phi\)。</p>
+    <p>要点：\(H\) 里出现的是“机械动量” \(\mathbf p-q\mathbf A\)，正则动量 \(\mathbf p\) 本身不直接进入动能。这是规范场里最常见的混淆点。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(L=\frac12m\dot q^2-\frac12kq^2\) 与 \(L'=\frac12m\dot q^2+\frac12kq^2\)（符号反了）分别给出什么 \(H\)？哪个对应真实振子？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>两者 \(p=m\dot q\) 相同。对 \(L\)：</p>
+    <p>\(H=p\dot q-L=\frac{p^2}{m}-\left(\frac12m\frac{p^2}{m^2}-\frac12kq^2\right)=\frac{p^2}{2m}+\frac12kq^2\)。</p>
+    <p>对 \(L'\)：</p>
+    <p>\(H'=p\dot q-L'=\frac{p^2}{2m}-\frac12kq^2\)。</p>
+    <p>\(L\) 给正定的 \(H\)，等能线是椭圆，轨道闭合，对应真实振子；\(L'\) 给不定的 \(H\)，等能线是双曲线，轨道逃逸。符号反了以后运动方程变成 \(\ddot q=+(k/m)q\)，解是指数 \(\mathrm e^{\pm\sqrt{k/m}\,t}\)，不是振动。</p>
+    <p>判据：真实振子的 \(H\) 正定、相轨道闭合。这正是 L2-03“为什么是 \(T-V\)”的同一件事，只是换到 \(H\) 的语言。</p>
+  </div></details>
+</div>
+
+<p>这一课只做了一次换变量，但换得很彻底：速度退场，动量登台；拉格朗日量退到幕后，哈密顿量站到前面。下一课把 \(H\) 的微分拆成两组方程，再把这些方程画到 \((q,p)\) 平面上。</p>
+
+<nav class="lesson-nav"><a class="next" href="L2-16.html"><span class="dir">下一课 · L2-16</span><span class="to">哈密顿正则方程与相空间 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 3 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ var t = L.tokens(); t.redSoft = getComputedStyle(document.documentElement).getPropertyValue('--red-soft').trim(); return t; };
+  var D2R = Math.PI/180;
+
+  function arrow(g, x1, y1, x2, y2, color, w){
+    el('line', {x1:x1, y1:y1, x2:x2, y2:y2, stroke:color, 'stroke-width':(w||1.8)}, g);
+    var a = Math.atan2(y2-y1, x2-x1), h = 8;
+    el('polygon', {points: x2+','+y2+' '+(x2-h*Math.cos(a-0.42))+','+(y2-h*Math.sin(a-0.42))+' '+(x2-h*Math.cos(a+0.42))+','+(y2-h*Math.sin(a+0.42)), fill:color}, g);
+  }
+
+  function curvePath(fn, a, b, n){
+    var d='', pen=false;
+    for(var i=0;i<=n;i++){
+      var x=a+(b-a)*i/n, y=fn(x);
+      if(!isFinite(y)){ pen=false; continue; }
+      d += (pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+      pen=true;
+    }
+    return d;
+  }
+
+  /* ---------- 图 4-01 一元勒让德变换的几何 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-legendre svg');
+    var defs = el('defs', {}, svg);
+    var cp = el('clipPath', {id:'clip41'}, defs);
+    el('rect', {x:44, y:24, width:320, height:360}, cp);
+    var cp2 = el('clipPath', {id:'clip41b'}, defs);
+    el('rect', {x:400, y:45, width:260, height:290}, cp2);
+    var g = el('g', {}, svg);
+
+    var OX = 200, OY = 205, XS = 52, YS = 38;
+    var PX = 520, PY = 300, PS = 28, GS = 55;
+
+    function draw(){
+      L.clear(g);
+      var a = parseFloat(document.getElementById('s-a01').value);
+      var x0 = parseFloat(document.getElementById('s-x01').value);
+      var p = a*x0;
+      var gval = 0.5*a*x0*x0;
+      var f0 = 0.5*a*x0*x0;
+
+      /* 左：坐标轴 */
+      el('line', {x1:60, y1:OY, x2:370, y2:OY, class:'axis'}, g);
+      el('line', {x1:OX, y1:30, x2:OX, y2:388, class:'axis'}, g);
+      el('text', {x:366, y:OY-8, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:'x'}, g);
+      el('text', {x:OX+8, y:42, 'font-size':'10', fill:tk().muted, text:'f'}, g);
+      el('text', {x:OX+8, y:OY+16, 'font-size':'9.5', fill:tk().muted, text:'O'}, g);
+
+      var gc = el('g', {'clip-path':'url(#clip41)'}, g);
+      var fpath = curvePath(function(px){
+        var x = (px-OX)/XS;
+        return OY - 0.5*a*x*x*YS;
+      }, 60, 370, 200);
+      el('path', {d:fpath, class:'curve'}, gc);
+
+      /* 切线 Y = pX - g */
+      var tpath = curvePath(function(px){
+        var X = (px-OX)/XS;
+        return OY - (p*X - gval)*YS;
+      }, 60, 370, 2);
+      el('path', {d:tpath, stroke:tk().warm, 'stroke-width':'1.8'}, gc);
+
+      /* 切点与截距 */
+      var tx = OX + x0*XS, ty = OY - f0*YS;
+      el('line', {x1:tx, y1:ty, x2:tx, y2:OY, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 4'}, g);
+      el('circle', {cx:tx, cy:ty, r:5, class:'dot'}, g);
+      el('text', {x:tx+7, y:ty-8, 'font-size':'10.5', fill:tk().accent, text:'x₀', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+
+      var iy = OY + gval*YS;
+      if(iy < 386){
+        el('circle', {cx:OX, cy:iy, r:5, class:'dot2'}, g);
+        el('line', {x1:OX, y1:iy, x2:tx, y2:ty, stroke:tk().red, 'stroke-width':'0.8', 'stroke-dasharray':'2 4', opacity:'0.6'}, g);
+        el('text', {x:OX+8, y:iy+16, 'font-size':'10.5', fill:tk().red, text:'−g', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+      }
+      el('text', {x:275, y:66, 'font-size':'10.5', fill:tk().warm, text:'斜率 p', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+
+      /* 右：g(p) */
+      el('line', {x1:400, y1:PY, x2:660, y2:PY, class:'axis'}, g);
+      el('line', {x1:PX, y1:50, x2:PX, y2:330, class:'axis'}, g);
+      el('text', {x:656, y:PY-8, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:'p'}, g);
+      el('text', {x:PX+8, y:62, 'font-size':'10', fill:tk().muted, text:'g'}, g);
+
+      var gr = el('g', {'clip-path':'url(#clip41b)'}, g);
+      var gpath = curvePath(function(px){
+        var pp = (px-PX)/PS;
+        return PY - (pp*pp/(2*a))*GS;
+      }, 402, 658, 200);
+      el('path', {d:gpath, class:'curve2'}, gr);
+
+      var gx = PX + p*PS, gy = PY - gval*GS;
+      if(gx >= 402 && gx <= 658 && gy >= 50 && gy <= 330){
+        el('circle', {cx:gx, cy:gy, r:4.5, class:'dot'}, g);
+        el('line', {x1:gx, y1:gy, x2:gx, y2:PY, stroke:tk().accent, 'stroke-width':'0.8', 'stroke-dasharray':'3 4', opacity:'0.6'}, g);
+      }
+
+      var rd = document.getElementById('legendre-read');
+      rd.innerHTML = 'a = ' + num(a,2) + '　x₀ = ' + num(x0,2) + '　p = ax₀ = <b>' + num(p,3) + '</b>　g = p²/(2a) = <b>' + num(gval,3) + '</b>　g′(p) = ' + num(x0,3);
+    }
+    L.bind('s-a01', draw);
+    L.bind('s-x01', draw);
+    draw();
+  })();
+
+  /* ---------- 图 4-02 力学里的勒让德变换 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-ham svg');
+    var defs = el('defs', {}, svg);
+    var cp = el('clipPath', {id:'clip42a'}, defs);
+    el('rect', {x:86, y:96, width:292, height:278}, cp);
+    var g = el('g', {}, svg);
+    var rel = false;
+
+    var OX = 100, OY = 160, XS = 260, YS = 80;
+    var HX = 520, HY = 340, HS = 60, VS = 75;
+
+    function draw(){
+      L.clear(g);
+      var v0 = parseFloat(document.getElementById('s-v02').value);
+      var gam = 1/Math.sqrt(1-v0*v0);
+      var p, L0, H0;
+      if(rel){
+        p = v0*gam;
+        L0 = -Math.sqrt(1-v0*v0);
+        H0 = gam;
+      } else {
+        p = v0;
+        L0 = 0.5*v0*v0;
+        H0 = 0.5*p*p;
+      }
+
+      /* 左：L(v) */
+      el('line', {x1:82, y1:OY, x2:380, y2:OY, class:'axis'}, g);
+      el('line', {x1:OX, y1:100, x2:OX, y2:372, class:'axis'}, g);
+      el('text', {x:376, y:OY-8, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:'v / c'}, g);
+      el('text', {x:OX+8, y:110, 'font-size':'10', fill:tk().muted, text:'L'}, g);
+
+      var gc = el('g', {'clip-path':'url(#clip42a)'}, g);
+      var lpath = curvePath(function(px){
+        var vv = (px-OX)/XS;
+        if(vv < 0 || vv > 0.999) return NaN;
+        var LL = rel ? -Math.sqrt(1-vv*vv) : 0.5*vv*vv;
+        return OY - LL*YS;
+      }, 92, 358, 240);
+      el('path', {d:lpath, class:'curve'}, gc);
+
+      /* 切线 */
+      var tpath = curvePath(function(px){
+        var vv = (px-OX)/XS;
+        var LL = L0 + p*(vv-v0);
+        return OY - LL*YS;
+      }, 92, 358, 2);
+      el('path', {d:tpath, stroke:tk().warm, 'stroke-width':'1.8'}, gc);
+
+      var px = OX + v0*XS, py = OY - L0*YS;
+      el('line', {x1:px, y1:py, x2:px, y2:OY, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 4'}, g);
+      el('circle', {cx:px, cy:py, r:5, class:'dot'}, g);
+      el('text', {x:px+7, y:py-8, 'font-size':'10.5', fill:tk().accent, text:'v₀', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+
+      /* 竖轴截距 -H */
+      var iy = OY + H0*YS;
+      if(iy < 370){
+        el('circle', {cx:OX, cy:iy, r:4.5, class:'dot2'}, g);
+        el('text', {x:OX+8, y:iy+15, 'font-size':'10.5', fill:tk().red, text:'−H', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+      }
+
+      /* 右：H(p) */
+      el('line', {x1:440, y1:HY, x2:680, y2:HY, class:'axis'}, g);
+      el('line', {x1:HX, y1:60, x2:HX, y2:352, class:'axis'}, g);
+      el('text', {x:676, y:HY-8, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:'p'}, g);
+      el('text', {x:HX+8, y:72, 'font-size':'10', fill:tk().muted, text:'H'}, g);
+
+      var hpath = curvePath(function(qx){
+        var pp = (qx-HX)/HS;
+        if(pp < 0) return NaN;
+        var HH = rel ? Math.sqrt(1+pp*pp) : 0.5*pp*pp;
+        return HY - HH*VS;
+      }, 442, 676, 240);
+      el('path', {d:hpath, class:'curve2'}, g);
+
+      var hx = HX + p*HS, hy = HY - H0*VS;
+      if(hx <= 676 && hy >= 60){
+        el('circle', {cx:hx, cy:hy, r:4.5, class:'dot'}, g);
+      }
+
+      var rd = document.getElementById('ham-read');
+      var s = (rel?'相对论':'非相对论') + '　v/c = ' + num(v0,2) + '　p = <b>' + num(p,3) + '</b>　L = <b>' + num(L0,3) + '</b>　H = <b>' + num(H0,3) + '</b>';
+      if(rel) s += '　γ = ' + num(gam,3);
+      s += '　p·v − L = ' + num(p*v0-L0,3);
+      rd.innerHTML = s;
+    }
+    document.getElementById('q-non15').addEventListener('click', function(){
+      rel = false; this.setAttribute('aria-pressed','true');
+      document.getElementById('q-rel15').setAttribute('aria-pressed','false'); draw();
+    });
+    document.getElementById('q-rel15').addEventListener('click', function(){
+      rel = true; this.setAttribute('aria-pressed','true');
+      document.getElementById('q-non15').setAttribute('aria-pressed','false'); draw();
+    });
+    L.bind('s-v02', draw);
+    draw();
+  })();
+
+  /* ---------- 图 4-03 凸性失效 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-fail svg');
+    var g = el('g', {}, svg);
+    var A = 3/Math.pow(4,4/3);
+
+    var VX = 200, VY = 210, VS = 110, PS = 40;
+    var HX = 520, HY = 330, HS = 38, HSY = 72;
+
+    function draw(){
+      L.clear(g);
+      var v = parseFloat(document.getElementById('s-v03').value);
+      var p = 4*v*v*v;
+      var H0 = A*Math.pow(Math.abs(p),4/3);
+      var hp = (4/3)*A*Math.sign(p)*Math.pow(Math.abs(p),1/3);
+      var hpp = (4/9)*A/Math.pow(Math.abs(p),2/3);
+
+      /* 左：p = 4v³ */
+      el('line', {x1:80, y1:VY, x2:330, y2:VY, class:'axis'}, g);
+      el('line', {x1:VX, y1:50, x2:VX, y2:372, class:'axis'}, g);
+      el('text', {x:326, y:VY-8, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:'v'}, g);
+      el('text', {x:VX+8, y:62, 'font-size':'10', fill:tk().muted, text:'p'}, g);
+
+      var ppath = curvePath(function(px){
+        var vv = (px-VX)/VS;
+        if(vv < -1 || vv > 1) return NaN;
+        return VY - 4*vv*vv*vv*PS;
+      }, 88, 312, 200);
+      el('path', {d:ppath, class:'curve'}, g);
+
+      var mx = VX + v*VS, my = VY - p*PS;
+      el('line', {x1:mx, y1:my, x2:mx, y2:VY, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 4'}, g);
+      el('circle', {cx:mx, cy:my, r:5, class:'dot'}, g);
+      el('text', {x:mx+7, y:my-8, 'font-size':'10.5', fill:tk().accent, text:'v', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+
+      /* 右：H(p) */
+      el('line', {x1:360, y1:HY, x2:682, y2:HY, class:'axis'}, g);
+      el('line', {x1:HX, y1:80, x2:HX, y2:352, class:'axis'}, g);
+      el('text', {x:678, y:HY-8, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:'p'}, g);
+      el('text', {x:HX+8, y:92, 'font-size':'10', fill:tk().muted, text:'H'}, g);
+
+      var hpath = curvePath(function(qx){
+        var pp = (qx-HX)/HS;
+        if(Math.abs(pp) > 4) return NaN;
+        return HY - A*Math.pow(Math.abs(pp),4/3)*HSY;
+      }, 368, 672, 300);
+      el('path', {d:hpath, class:'curve2'}, g);
+
+      var hx = HX + p*HS, hy = HY - H0*HSY;
+      if(hx >= 368 && hx <= 672 && hy >= 80){
+        el('circle', {cx:hx, cy:hy, r:4.5, class:'dot'}, g);
+        /* 切线 */
+        if(Math.abs(p) < 3.85){
+          var dpp = 0.6;
+          var y1 = H0 - hp*dpp, y2 = H0 + hp*dpp;
+          el('line', {x1:HX+(p-dpp)*HS, y1:HY-y1*HSY, x2:HX+(p+dpp)*HS, y2:HY-y2*HSY, stroke:tk().warm, 'stroke-width':'1.6'}, g);
+        }
+      }
+
+      var rd = document.getElementById('fail-read');
+      var s = 'v = ' + num(v,2) + '　p = 4v³ = <b>' + num(p,3) + '</b>　H = <b>' + num(H0,3) + '</b>　H′ = <b>' + num(hp,3) + '</b>';
+      if(Math.abs(p) < 0.05){
+        s += '　<span class="bad">H″ → ∞（曲率发散）</span>';
+      } else {
+        s += '　H″ = ' + num(hpp,2);
+      }
+      rd.innerHTML = s;
+    }
+    L.bind('s-v03', draw);
+    draw();
+  })();
+
+})();
+</script>
+</body>
+</html>

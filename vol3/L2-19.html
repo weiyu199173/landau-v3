@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2-19 正则变换与作用量–角变量 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 3 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L2-01.html">01</a><a href="L2-02.html">02</a><a href="L2-03.html">03</a>
+    <a href="L2-04.html">04</a><a href="L2-05.html">05</a><a href="L2-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 4 章 · L2-19</span></div>
+  <h1>正则变换与作用量–角变量</h1>
+  <p class="standfirst">双摆的哈密顿量写出来是一团交叉项，磁性陀螺的更没法看。谐振子的 \(H\) 却只是两个平方相加。差别不在物理，在坐标。能不能换一组 \((Q,P)\)，让新哈密顿量只剩一个变量，甚至变成常数？对周期运动，答案是可以：换到作用量–角变量，一圈运动被摊成一条水平线，角变量像钟表指针一样匀速走。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L2-15 勒让德变换、L2-16 正则方程、L2-18 泊松括号</span>
+    <span>这一节解决：正则变换 · 生成函数 \(F_2\) · 作用量 \(J\) · 角变量 \(\theta\) · 谐振子 \(J=E/\omega\)</span>
+  </div>
+</header>
+
+<p class="lede">L2-18 给了一台机器：与 \(H\) 做泊松括号就能求导、判守恒。机器再好，也得有一个足够简单的 \(H\) 才好用。换坐标是分析力学剩下的那条路。可换坐标不能乱换：换完之后 \(\dot Q=\partial K/\partial P\)、\(\dot P=-\partial K/\partial Q\) 还得成立。满足这条的变换叫正则变换。作用量–角变量是它最有用的一族产物。</p>
+
+<h2 id="s-L2-19-01">合法的换坐标：作用量只差一个全微分</h2>
+
+<p>正则方程来自作用量的驻值条件</p>
+
+<div class="eq" id="eq-3-4-19-01">
+  \[ \delta\int\left(p\,\mathrm dq-H\,\mathrm dt\right)=0. \]
+</div>
+
+<p>换到 \((Q,P)\) 之后，新变量必须给出同一组运动方程。两只被积式不必逐字相等，只差一个全微分就够了：</p>
+
+<div class="eq" id="eq-3-4-19-02">
+  \[ p\,\mathrm dq-H\,\mathrm dt=P\,\mathrm dQ-K\,\mathrm dt+\mathrm dF. \]
+  <span class="no">(3.4.19)</span>
+</div>
+
+<p>为什么允许差 \(\mathrm dF\)：变分时 \(\int\mathrm dF\) 只贡献端点项，而端点固定（\(\delta q=0\) 于两端），端点项为零。驻值条件不变。<b>这就是“合法”的全部内容。</b></p>
+
+<p>一维的判据可以直接算。换坐标时，相面积元乘一个雅可比行列式：</p>
+
+<div class="eq" id="eq-3-4-19-03">
+  \[ \mathrm dQ\,\mathrm dP=\det\frac{\partial(Q,P)}{\partial(q,p)}\,\mathrm dq\,\mathrm dp. \]
+</div>
+
+<p>正则变换要求面积不变，所以行列式等于 1。而这个 \(2\times2\) 行列式正是</p>
+
+<div class="eq" id="eq-3-4-19-04">
+  \[ \det\frac{\partial(Q,P)}{\partial(q,p)}
+  =\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}
+  -\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}
+  =\{Q,P\}_{q,p}. \]
+</div>
+
+<p>于是判据写成</p>
+
+<div class="eq" id="eq-3-4-19-05">
+  \[ \{Q,P\}_{q,p}=1. \]
+</div>
+
+<p>高维时要求所有基本括号：\(\{Q^a,P_b\}=\delta^a_b\)、\(\{Q^a,Q^b\}=0\)、\(\{P_a,P_b\}=0\)。一维只有一对变量，条件就一条。</p>
+
+<p>这不是“\(Q\) 只能依赖 \(q\)”的点变换。取 \(Q=p\)、\(P=-q\)，则</p>
+
+<div class="eq" id="eq-3-4-19-06">
+  \[ \{Q,P\}=\{p,-q\}=-\{p,q\}=-(-1)=1, \]
+</div>
+
+<p>合法。坐标和动量可以混着换，甚至互换角色。L2-18 里 \(\{q,p\}=1\) 是正则结构的标志，这里它变成了“换完之后结构还在”的检验。</p>
+
+<figure class="lab" id="fig-ct">
+  <div class="lab-head"><span class="fig-no">图 4-13</span><h3>换坐标可以歪，但面积不能变</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 420" role="img" aria-label="四种线性相空间换坐标对网格与单位面积的作用"></svg></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="选择线性变换">
+      <button type="button" id="c-id" aria-pressed="true">恒等</button>
+      <button type="button" id="c-swap" aria-pressed="false">交换 q↔p</button>
+      <button type="button" id="c-shear" aria-pressed="false">剪切</button>
+      <button type="button" id="c-scale" aria-pressed="false">缩放</button>
+    </div>
+    <div class="ctrl"><label for="s-ck">参数 \(k\) <output id="o-ck">0.60</output></label><input id="s-ck" type="range" min="0" max="1.5" step="0.05" value="0.6" data-dp="2"></div>
+    <div class="readout" id="ct-read" style="display:block;flex:1 1 100%"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左边是原来的 \((q,p)\) 网格，右边是换坐标后的网格，金色方块是单位面积。按钮切换四种线性变换：恒等、交换 \(q\) 与 \(p\)、剪切、缩放。前三种的行列式都是 \(1\)，金色方块面积不变，\(\{Q,P\}=1\)；缩放的面积变成 \(1+k\)，\(\{Q,P\}=1+k\)，正则方程不再保持。拖 \(k\)：剪切只把网格推歪，面积不动；缩放把两边的格子一起撑大，面积跟着变。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-19-02">生成函数：让新旧变量各出一半</h2>
+
+<p>式 (3.4.19) 里的 \(F\) 叫生成函数。它不是随便找的标量，而是“旧变量与新变量各取一半”的函数；对它求偏导，就能把换坐标公式解出来。</p>
+
+<p>先取 \(F=F_1(q,Q,t)\)。把全微分展开：</p>
+
+<div class="eq" id="eq-3-4-19-07">
+  \[ \mathrm dF_1=\frac{\partial F_1}{\partial q}\mathrm dq+\frac{\partial F_1}{\partial Q}\mathrm dQ+\frac{\partial F_1}{\partial t}\mathrm dt. \]
+</div>
+
+<p>代进 (3.4.19)，把同类项排在一起：</p>
+
+<div class="eq" id="eq-3-4-19-08">
+  \[ p\,\mathrm dq-H\,\mathrm dt
+  =P\,\mathrm dQ-K\,\mathrm dt
+  +\frac{\partial F_1}{\partial q}\mathrm dq+\frac{\partial F_1}{\partial Q}\mathrm dQ+\frac{\partial F_1}{\partial t}\mathrm dt. \]
+</div>
+
+<p>\(\mathrm dq\)、\(\mathrm dQ\)、\(\mathrm dt\) 彼此独立，比较系数：</p>
+
+<div class="eq" id="eq-3-4-19-09">
+  \[ p=\frac{\partial F_1}{\partial q},\qquad
+  P=-\frac{\partial F_1}{\partial Q},\qquad
+  K=H+\frac{\partial F_1}{\partial t}. \]
+</div>
+
+<p>\(P\) 前的负号来自“\(P\,\mathrm dQ\) 在等号右边”。移项时它跑到左边，系数比较就多一个负号。</p>
+
+<p>\(F_1\) 的自变量是旧坐标 \(q\) 和新坐标 \(Q\)。实际用起来，\(Q\) 往往正是要解出来的东西，不好当自变量。于是换一半：用新动量 \(P\) 替掉 \(Q\)。令</p>
+
+<div class="eq" id="eq-3-4-19-10">
+  \[ F_1(q,Q,t)=F_2(q,P,t)-QP. \]
+</div>
+
+<p>则</p>
+
+<div class="eq" id="eq-3-4-19-11">
+  \[ \mathrm dF_1=\mathrm dF_2-P\,\mathrm dQ-Q\,\mathrm dP. \]
+</div>
+
+<p>代回 (3.4.19)。右边原来有 \(P\,\mathrm dQ\)，被 \(-P\,\mathrm dQ\) 抵消：</p>
+
+<div class="eq" id="eq-3-4-19-12">
+  \[ p\,\mathrm dq-H\,\mathrm dt
+  =\frac{\partial F_2}{\partial q}\mathrm dq
+  +\left(\frac{\partial F_2}{\partial P}-Q\right)\mathrm dP
+  +\left(\frac{\partial F_2}{\partial t}-K\right)\mathrm dt. \]
+</div>
+
+<p>比较系数：</p>
+
+<div class="eq" id="eq-3-4-19-13">
+  \[ p=\frac{\partial F_2}{\partial q},\qquad
+  Q=\frac{\partial F_2}{\partial P},\qquad
+  K=H+\frac{\partial F_2}{\partial t}. \]
+  <span class="no">(3.4.20)</span>
+</div>
+
+<p>记忆法：<b>\(F_2\) 对旧坐标求偏导给旧动量，对新动量求偏导给新坐标。</b>剩下两类 \(F_3(p,Q,t)\)、\(F_4(p,P,t)\) 只是把 \(q\) 或 \(Q\) 换成 \(p\)，符号按 \(F=F_3+pq\)、\(F=F_4+pq-QP\) 调整；常用的是 \(F_1\) 和 \(F_2\)。</p>
+
+<p>关键一句：\(K=H+\partial F/\partial t\)。生成函数不显含 \(t\) 时，\(K\) 就是 \(H\) 换元后的表达式，数值不变；显含 \(t\) 时，多出来的 \(\partial F/\partial t\) 正是“换到运动参考系”带来的能量项，漏了就丢掉了离心势那类东西。</p>
+
+<p>拿两个小例子试手。\(F_1(q,Q)=qQ\)：</p>
+
+<div class="eq" id="eq-3-4-19-14">
+  \[ p=\frac{\partial F_1}{\partial q}=Q,\qquad
+  P=-\frac{\partial F_1}{\partial Q}=-q. \]
+</div>
+
+<p>即 \(Q=p\)、\(P=-q\)，正是上面那个交换变换。\(F_2(q,P)=qP\)：</p>
+
+<div class="eq" id="eq-3-4-19-15">
+  \[ p=\frac{\partial F_2}{\partial q}=P,\qquad
+  Q=\frac{\partial F_2}{\partial P}=q, \]
+</div>
+
+<p>恒等变换，\(K=H\)。</p>
+
+<p>这两个例子说明生成函数只负责换坐标。下一步把这套机器用到周期运动上：找一个 \(F_2(q,J)\)，让新动量 \(J\) 直接守恒。</p>
+
+<h2 id="s-L2-19-03">作用量：闭合轨道的面积除以 \(2\pi\)</h2>
+
+<p>设运动在相图上是闭合轨道，振动或转动都行。定义</p>
+
+<div class="eq" id="eq-3-4-19-16">
+  \[ J=\frac{1}{2\pi}\oint p\,\mathrm dq. \]
+  <span class="no">(3.4.21)</span>
+</div>
+
+<p>积分沿整条闭合轨道走一圈，方向取使积分为正的那一边。量纲：\(p\,\mathrm dq\) 是作用量，单位 \(\mathrm{J\cdot s}\)，所以 \(J\) 的单位也是 \(\mathrm{J\cdot s}\)。不是无量纲数。</p>
+
+<p>为什么除以 \(2\pi\)：为了让角变量一个周期正好增加 \(2\pi\)。若定义成面积本身，角变量一圈只增加 \(2\pi\) 的某个倍数，后面的 \(\dot\theta=\omega\) 就要多带常数。</p>
+
+<p>做法分三步。先用 \(H(q,p)=E\) 解出 \(p=p(q,E)\)；再沿一圈积分，把 \(J\) 算成 \(E\) 的函数；最后反解出 \(E=H(J)\)。于是</p>
+
+<div class="eq" id="eq-3-4-19-17">
+  \[ H=H(J),\qquad \dot\theta=\frac{\partial H}{\partial J}=\omega(J),\qquad \theta=\omega t+\theta_0. \]
+  <span class="no">(3.4.22)</span>
+</div>
+
+<p>新哈密顿量只依赖 \(J\)，所以 \(J\) 是循环坐标：</p>
+
+<div class="eq" id="eq-3-4-19-18">
+  \[ \dot J=-\frac{\partial H}{\partial\theta}=0,\qquad \dot\theta=\frac{\partial H}{\partial J}=\omega. \]
+</div>
+
+<p>\(J\) 守恒，\(\theta\) 匀速增加。整个周期运动被压成一只匀速转动的钟。周期只靠一个导数就能算：</p>
+
+<div class="eq" id="eq-3-4-19-19">
+  \[ T=\frac{2\pi}{\omega}=\frac{2\pi}{\mathrm dH/\mathrm dJ}. \]
+</div>
+
+<figure class="lab" id="fig-action">
+  <div class="lab-head"><span class="fig-no">图 4-14</span><h3>作用量就是椭圆面积除以 \(2\pi\)</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="谐振子相椭圆及其面积与作用量"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-ae">能量 \(E\) <output id="o-ae">0.100</output> J</label><input id="s-ae" type="range" min="0.02" max="0.30" step="0.005" value="0.1" data-dp="3"></div>
+    <div class="readout" id="action-read" style="display:block;flex:1 1 100%"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青色椭圆是谐振子的相轨道，浅青面积就是 \(\oint p\,\mathrm dq\)。拖 \(E\)：椭圆变大，面积和 \(J\) 一起变大，但比值 \(J=E/\omega\) 始终成立。读数里面积 \(=2\pi J\)，\(J=E/\omega\)；取 \(m=0.20\ \mathrm{kg}\)、\(k=5.0\ \mathrm{N/m}\)，\(\omega=5.0\ \mathrm{rad/s}\)。面积不是“图好看”，它就是作用量变量的定义。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-19-04">谐振子：\(J=E/\omega\)</h2>
+
+<p>把谐振子的椭圆算到底。由</p>
+
+<div class="eq" id="eq-3-4-19-20">
+  \[ H=\frac{p^2}{2m}+\frac12m\omega^2q^2=E \]
+</div>
+
+<p>解出</p>
+
+<div class="eq" id="eq-3-4-19-21">
+  \[ p=\pm\sqrt{2mE-m^2\omega^2q^2}
+  =\pm m\omega\sqrt{a^2-q^2},\qquad a=\sqrt{\frac{2E}{m\omega^2}}. \]
+</div>
+
+<p>\(a\) 是振幅，\(p_{\max}=m\omega a=\sqrt{2mE}\)。椭圆面积是 \(\pi a p_{\max}\)，所以</p>
+
+<div class="eq" id="eq-3-4-19-22">
+  \[ \oint p\,\mathrm dq=\pi a\,p_{\max}
+  =\pi\sqrt{\frac{2E}{m\omega^2}}\sqrt{2mE}
+  =\frac{2\pi E}{\omega}. \]
+</div>
+
+<p>除以 \(2\pi\)：</p>
+
+<div class="eq" id="eq-3-4-19-23">
+  \[ J=\frac{E}{\omega},\qquad H=\omega J. \]
+</div>
+
+<p>这就是全卷最后要收的那个式子。作用量与能量只差一个频率因子；频率是常数时，\(H\) 对 \(J\) 是一条过原点的直线，斜率就是 \(\omega\)。</p>
+
+<p>生成函数也能显式写出来。取</p>
+
+<div class="eq" id="eq-3-4-19-24">
+  \[ F_2(q,J)=\int_0^q p(q',J)\,\mathrm dq',\qquad a=\sqrt{\frac{2J}{m\omega}}. \]
+</div>
+
+<p>把 \(p=m\omega\sqrt{a^2-q'^2}\) 代进去积分：</p>
+
+<div class="eq" id="eq-3-4-19-25">
+  \[ F_2=m\omega\left[\frac q2\sqrt{a^2-q^2}+\frac{a^2}{2}\arcsin\frac qa\right]. \]
+</div>
+
+<p>对 \(q\) 求偏导，回到 \(p\)：</p>
+
+<div class="eq" id="eq-3-4-19-26">
+  \[ p=\frac{\partial F_2}{\partial q}=m\omega\sqrt{a^2-q^2}. \]
+</div>
+
+<p>对 \(J\) 求偏导要给 \(\theta\)。先把 \(a\) 当中间变量：</p>
+
+<div class="eq" id="eq-3-4-19-27">
+  \[ \frac{\partial F_2}{\partial a}
+  =m\omega\left[\frac{qa}{2\sqrt{a^2-q^2}}+a\arcsin\frac qa-\frac{qa}{2\sqrt{a^2-q^2}}\right]
+  =m\omega a\arcsin\frac qa. \]
+</div>
+
+<p>而 \(a^2=2J/(m\omega)\) 给</p>
+
+<div class="eq" id="eq-3-4-19-28">
+  \[ 2a\frac{\mathrm da}{\mathrm dJ}=\frac{2}{m\omega}
+  \quad\Longrightarrow\quad
+  \frac{\mathrm da}{\mathrm dJ}=\frac{1}{m\omega a}. \]
+</div>
+
+<p>两者相乘：</p>
+
+<div class="eq" id="eq-3-4-19-29">
+  \[ \theta=\frac{\partial F_2}{\partial J}
+  =\frac{\partial F_2}{\partial a}\frac{\mathrm da}{\mathrm dJ}
+  =\arcsin\frac qa. \]
+</div>
+
+<p>反过来解出</p>
+
+<div class="eq" id="eq-3-4-19-30">
+  \[ q=a\sin\theta,\qquad p=m\omega a\cos\theta. \]
+  <span class="no">(3.4.23)</span>
+</div>
+
+<p>核对能量：</p>
+
+<div class="eq" id="eq-3-4-19-31">
+  \[ H=\frac{(m\omega a\cos\theta)^2}{2m}+\frac12m\omega^2(a\sin\theta)^2
+  =\frac12m\omega^2a^2=\omega J, \]
+</div>
+
+<p>与 \(\theta\) 无关。这就是“换元把 \(H\) 变成常数”的具体样子。</p>
+
+<p>定义域要交代：\(|q|\le a\)，\(\arcsin\) 取主值 \([-\pi/2,\pi/2]\)。\(\theta\) 越过 \(\pm\pi/2\) 后，由 \(p\) 的符号决定象限；整条轨道上 \(\theta\) 从 \(0\) 走到 \(2\pi\)，\(q,p\) 回到原值。这也是为什么 \(J\) 必须是整条闭合轨道的积分，而不是单值分支上的积分。</p>
+
+<h2 id="s-L2-19-05">为什么这组变量最省事</h2>
+
+<p>把 \(H=\omega J\) 代进正则方程：</p>
+
+<div class="eq" id="eq-3-4-19-32">
+  \[ \dot J=-\frac{\partial H}{\partial\theta}=0,\qquad
+  \dot\theta=\frac{\partial H}{\partial J}=\omega. \]
+</div>
+
+<p>两条直线：\(J\) 停着，\(\theta\) 匀速走。原来 \((q,p)\) 里的椭圆运动，换到 \((\theta,J)\) 以后就是一条水平线。走到 \(\theta=2\pi\)，回到 \(\theta=0\)，这是圆周上的同一点，不是两条轨道。</p>
+
+<p>用处一：周期只靠一个导数。\(T=2\pi/\omega=2\pi/(\mathrm dH/\mathrm dJ)\)。谐振子的 \(H=\omega J\) 是直线，斜率处处相同，所以周期与能量无关——等时性在 \((\theta,J)\) 图里就是“水平线走一圈的速度不变”。</p>
+
+<p>用处二：慢变系统。若 \(H\) 随时间缓慢变化（摆长缓慢缩短、磁场缓慢增强），可以证明 \(J\) 近似不变，叫绝热不变量。这是量子化条件 \(\oint p\,\mathrm dq=nh\) 的经典前身：普朗克把相空间面积切成一份一份，每份 \(h\)，而 \(J\) 正是面积除以 \(2\pi\)。</p>
+
+<p>边界也要说清：作用量–角变量只对可积系统好用。单自由度周期运动、多个独立频率的条件周期系统，都能给每个自由度配一个 \(J\)；双摆的混沌区、三体问题里，不存在这样的全局变量。硬找会得到一张局部成立、全局拼接不起来的图。</p>
+
+<figure class="lab" id="fig-angle">
+  <div class="lab-head"><span class="fig-no">图 4-15</span><h3>椭圆被摊成一条水平线</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="相空间椭圆与角变量作用量平面上的水平线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-aE">能量 \(E\) <output id="o-aE">0.100</output> J</label><input id="s-aE" type="range" min="0.02" max="0.30" step="0.005" value="0.1" data-dp="3"></div>
+    <div class="ctrl"><label for="s-at">时间 \(t\) <output id="o-at">0.30</output> s</label><input id="s-at" type="range" min="0" max="1.6" step="0.01" value="0.3" data-dp="2"></div>
+    <div class="readout" id="angle-read" style="display:block;flex:1 1 100%"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左边是 \((q,p)\) 椭圆，右边是把同一时刻的点画到 \((\theta,J)\) 平面上：\(J\) 不变，\(\theta\) 匀速向右走。拖 \(t\)，两个点同步移动；走满一个周期，\(\theta\) 从 \(0\) 到 \(2\pi\)，\(q,p\) 回到起点。右边的点走到最右端会从左端回来，那是圆周上的同一点。拖 \(E\)，椭圆和 \(J\) 一起变，但 \(\theta\) 的速度由 \(\omega=\mathrm dH/\mathrm dJ\) 定；谐振子里 \(\omega=5.0\ \mathrm{rad/s}\)，与 \(E\) 无关。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-19-06">算例 3.19：谐振子的作用量–角变量</h2>
+
+<p>\(m=0.20\ \mathrm{kg}\)、\(k=5.0\ \mathrm{N/m}\)、\(E=0.100\ \mathrm{J}\)。求 \(\omega\)、\(A\)、\(J\)、\(p_{\max}\)，并在 \(t=0.200\ \mathrm{s}\)（初始取 \(q=A\)、\(p=0\)）核对 \(H=\omega J\)。</p>
+
+<p><b>第一步，频率。</b></p>
+
+<div class="eq" id="eq-3-4-19-33">
+  \[ \omega=\sqrt{\frac{k}{m}}=\sqrt{\frac{5.0}{0.20}}=\sqrt{25}=5.0\ \mathrm{rad/s}, \]
+</div>
+
+<p>周期 \(T=2\pi/\omega=1.257\ \mathrm{s}\)。</p>
+
+<p><b>第二步，振幅与最大动量。</b></p>
+
+<div class="eq" id="eq-3-4-19-34">
+  \[ A=\sqrt{\frac{2E}{k}}=\sqrt{\frac{0.200}{5.0}}=\sqrt{0.0400}=0.200\ \mathrm{m}, \]
+  \[ p_{\max}=\sqrt{2mE}=\sqrt{2\times0.20\times0.100}=\sqrt{0.0400}=0.200\ \mathrm{kg\cdot m/s}. \]
+</div>
+
+<p>核对：\(m\omega A=0.20\times5.0\times0.200=0.200\)，一致。</p>
+
+<p><b>第三步，作用量。</b></p>
+
+<div class="eq" id="eq-3-4-19-35">
+  \[ J=\frac{1}{2\pi}\oint p\,\mathrm dq=\frac{2\pi E/\omega}{2\pi}=\frac{E}{\omega}=\frac{0.100}{5.0}=0.0200\ \mathrm{J\cdot s}. \]
+</div>
+
+<p>这与 \(a=\sqrt{2J/(m\omega)}=\sqrt{0.0400/1.0}=0.200\ \mathrm{m}\) 吻合，\(a\) 就是振幅 \(A\)。</p>
+
+<p><b>第四步，走一段再核对。</b>初始取 \(q=A\)、\(p=0\)，即 \(\theta=\pi/2\)。由 \(\dot\theta=\omega\gt0\)，相位随时间增加：</p>
+
+<div class="eq" id="eq-3-4-19-36">
+  \[ \theta=\frac{\pi}{2}+\omega t=1.5708+5.0\times0.200=2.5708\ \mathrm{rad}. \]
+</div>
+
+<p>于是</p>
+
+<div class="eq" id="eq-3-4-19-37">
+  \[ q=A\sin\theta=0.200\times0.5403=0.1081\ \mathrm{m}, \]
+  \[ p=m\omega A\cos\theta=0.200\times(-0.8415)=-0.1683\ \mathrm{kg\cdot m/s}. \]
+</div>
+
+<p>\(p\lt0\) 表示 \(q\) 正在减小，与 \(q=A\cos\omega t\) 一致；若写成 \(\theta=\pi/2-\omega t\)，等于把 \(\dot\theta\) 改成 \(-\omega\)，与正则方程 \(\dot\theta=\omega\) 矛盾。</p>
+
+<p>能量核对：</p>
+
+<div class="eq" id="eq-3-4-19-38">
+  \[ \frac{p^2}{2m}=\frac{(-0.1683)^2}{0.40}=0.0708\ \mathrm{J},\qquad
+  \frac12kq^2=2.50\times0.01168=0.0292\ \mathrm{J}, \]
+</div>
+
+<p>合计 \(0.1000\ \mathrm{J}=E\)。而 \(\omega J=5.0\times0.0200=0.100\ \mathrm{J}\)，两路一致。</p>
+
+<p>量纲：\(J\) 的单位 \(\mathrm{J\cdot s}\)（作用量），\(\omega J\) 的单位 \(\mathrm{s^{-1}\cdot J\cdot s=J}\)，与 \(H\) 一致。合理性：\(E\to0\) 时 \(A\to0\)、\(J\to0\)，退回静止于原点；\(E\) 加倍则 \(J\) 加倍（\(J\propto E\)）。极端：\(k\to\infty\) 时 \(\omega\to\infty\)、\(J=E/\omega\to0\)，刚性极限下“没有可用的角度”。</p>
+
+<h2 id="s-L2-19-07">几处容易写错的地方</h2>
+
+<div class="wrong">
+  <span class="tag">把 \(F_1\) 与 \(F_2\) 的偏导记混</span>
+  <p>用 \(F_2(q,P)\) 却写 \(P=-\partial F_2/\partial Q\)。\(F_2\) 的自变量是 \((q,P)\)，偏导给 \(p=\partial F_2/\partial q\)、\(Q=\partial F_2/\partial P\)；只有 \(F_1(q,Q)\) 才给 \(P=-\partial F_1/\partial Q\)。记混的后果是把新坐标和新动量整体换了位置。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">漏掉 \(K=H+\partial F/\partial t\) 里的时间偏导</span>
+  <p>含时生成函数下仍写 \(K=H\)。取 \(F_2=(q-ut)P\) 换到匀速运动参考系，正确的 \(K=P^2/2m-uP\)；写成 \(K=P^2/2m\) 会得到 \(\dot Q=P/m\)，而 \(Q=q-ut\) 求导给 \(\dot Q=\dot q-u\)，差一项 \(-u\)。这一项正是 \(-\partial F_2/\partial t=uP\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 \(J\) 当成无量纲数</span>
+  <p>写出 \(J=2\pi E/\omega\) 还声称“无量纲”。\(J\) 是作用量，单位 \(\mathrm{J\cdot s}\)；\(E/\omega\) 恰好是 \(\mathrm{J\cdot s}\)。角变量 \(\theta\) 才是无量纲的。量纲错了，后面 \(H=\omega J\) 的加法也会跟着错。</p>
+</div>
+
+<h2 id="s-L2-19-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>取 \(F_2(q,P)=qP+\frac12P^2\)，写出新变量 \((Q,P)\) 与旧变量 \((q,p)\) 的关系，验证 \(\{Q,P\}=1\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(p=\partial F_2/\partial q=P\)；\(Q=\partial F_2/\partial P=q+P\)。</p>
+    <p><b>验证：</b>\(\{Q,P\}=\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p}-\frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}=1\times1-0=1\)。合法。</p>
+    <p><b>读法：</b>这是“把动量当成新坐标、把坐标平移 \(p\) 当成新动量”的变换。生成函数不含时间，故 \(K=H\)（只换元）。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>一维盒中粒子：\(|q|\le L\)，\(V=0\) 内部、壁处无穷高，能量 \(E\)。求 \(J(E)\)，再由 \(\omega=\mathrm dH/\mathrm dJ\) 求往返频率，并与 \(v/(2L)\) 比较。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>内部 \(|p|=\sqrt{2mE}\) 恒定。一个周期来回走 \(4L\)，在相图上是一条矩形回路，面积</p>
+    <p>\(2L\times2\sqrt{2mE}=4L\sqrt{2mE}\)。</p>
+    <p>所以</p>
+    <p>\(J=\frac{1}{2\pi}\times4L\sqrt{2mE}=\frac{2L\sqrt{2mE}}{\pi}\)，故 \(H(J)=\frac{\pi^2J^2}{8mL^2}\)。</p>
+    <p>\(\omega=\frac{\mathrm dH}{\mathrm dJ}=\frac{\pi^2J}{4mL^2}=\frac{\pi\sqrt{2mE}}{2mL}=\frac{\pi v}{2L}\)。</p>
+    <p><b>与 \(v/(2L)\) 比较：差一个 \(\pi\)。</b>原因是两种“频率”定义不同：\(v/(2L)\) 是“每秒撞墙次数”（往复一次算两次穿越），而 \(\omega\) 是角频率（每周期 \(2\pi\)）。换成普通频率 \(\nu=\omega/2\pi=v/(2L)\)，完全一致。</p>
+    <p><b>要点：</b>角变量走一圈是 \(2\pi\) 而不是 1，\(\pi\) 的差别不是错误。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>取 \(F_2(q,P,t)=(q-ut)P\)（\(u\) 是常速度），自由粒子 \(H=p^2/2m\)。求 \(Q,P,K\)，并说明漏掉 \(\partial F_2/\partial t\) 会错在哪。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(p=\partial F_2/\partial q=P\)，\(Q=\partial F_2/\partial P=q-ut\)。这是“换到以 \(u\) 匀速运动的参考系”，\(ut\) 与 \(q\) 同量纲（长度），变换本身合法。</p>
+    <p>\(K=H+\partial F_2/\partial t=\frac{P^2}{2m}-uP\)。</p>
+    <p><b>核对正则方程：</b>\(\dot Q=\partial K/\partial P=P/m-u\)，正是“实验室速度减参考系速度”；\(\dot P=-\partial K/\partial Q=0\)，动量守恒。</p>
+    <p><b>漏项的后果：</b>若取 \(K=H=P^2/2m\)，则 \(\dot Q=P/m\)，等于 \(\dot q\)，与 \(Q=q-ut\) 求导得到的 \(\dot Q=\dot q-u\) 差一项 \(-u\)。差别正是 \(-\partial F_2/\partial t=uP\)。</p>
+    <p><b>要点：</b>含时生成函数下 \(K\ne H\)。这里 \(K\) 与运动参考系中的动能 \(\frac12m\dot Q^2\) 只差常数 \(-\frac12mu^2\)，不影响运动方程（相当于作用量再加一个全微分）。</p>
+  </div></details>
+</div>
+
+<p>回到谐振子：\(E=0.100\ \mathrm{J}\)、\(\omega=5.0\ \mathrm{rad/s}\)，\(J=E/\omega=0.0200\ \mathrm{J\cdot s}\)，\(H=\omega J=0.100\ \mathrm{J}\)，相椭圆面积 \(2\pi J=0.126\ \mathrm{J\cdot s}\)。一个周期 \(1.257\ \mathrm{s}\)，\(\theta\) 走 \(2\pi\)。第三卷从约束力讲到这只匀速走的钟：牛顿的力、拉格朗日的作用量、哈密顿的相空间、正则变换，最后都收在 \(J\) 和 \(\theta\) 上。下一卷把这些工具交给数学物理方法：变分法变成泛函极值，相空间变成辛几何，周期运动变成傅里叶级数。</p>
+
+<nav class="lesson-nav"><a href="L2-18.html"><span class="dir">上一课 · L2-18</span><span class="to">← 泊松括号、守恒量与刘维尔定理</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 3 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ var t = L.tokens(); t.redSoft = getComputedStyle(document.documentElement).getPropertyValue('--red-soft').trim(); return t; };
+  var D2R = Math.PI/180;
+
+  /* ---------- 图 4-13 线性正则变换与面积 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-ct svg');
+    var g = el('g', {}, svg);
+    var LX = 170, RX = 512, CY = 195, S = 38;
+    var mode = 'id';
+
+    function map(q, p, k){
+      if(mode === 'swap') return [p, -q];
+      if(mode === 'shear') return [q, p+k*q];
+      if(mode === 'scale') return [(1+k)*q, p];
+      return [q, p];
+    }
+    function det(k){
+      if(mode === 'scale') return 1+k;
+      return 1;
+    }
+
+    function draw(){
+      L.clear(g);
+      var k = parseFloat(document.getElementById('s-ck').value);
+      var extX = 2*S, extY = 2*S;
+      if(mode === 'scale') extX = (1+k)*2*S;
+      if(mode === 'shear') extY = (2+2*k)*S;
+      var ax = Math.min(200, Math.max(82, extX+12));
+      var ay = Math.min(190, Math.max(82, extY+12));
+
+      /* 两个坐标系 */
+      el('line', {x1:92, y1:CY, x2:250, y2:CY, class:'axis'}, g);
+      el('line', {x1:LX, y1:118, x2:LX, y2:272, class:'axis'}, g);
+      el('text', {x:247, y:CY-7, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:'q'}, g);
+      el('text', {x:LX+7, y:128, 'font-size':'9.5', fill:tk().muted, text:'p'}, g);
+      el('text', {x:LX, y:288, 'text-anchor':'middle', 'font-size':'10.5', fill:tk().muted, text:'原坐标'}, g);
+
+      el('line', {x1:RX-ax, y1:CY, x2:RX+ax, y2:CY, class:'axis'}, g);
+      el('line', {x1:RX, y1:CY-ay, x2:RX, y2:CY+ay, class:'axis'}, g);
+      el('text', {x:RX+ax-2, y:CY-7, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:'Q'}, g);
+      el('text', {x:RX+7, y:CY-ay+12, 'font-size':'9.5', fill:tk().muted, text:'P'}, g);
+      el('text', {x:RX, y:CY+ay+24, 'text-anchor':'middle', 'font-size':'10.5', fill:tk().muted, text:'新坐标'}, g);
+
+      /* 网格 */
+      for(var c=-2; c<=2.001; c+=0.5){
+        var a1 = map(c, -2, k), a2 = map(c, 2, k);
+        el('line', {x1:RX+a1[0]*S, y1:CY-a1[1]*S, x2:RX+a2[0]*S, y2:CY-a2[1]*S, stroke:tk().ruleSoft, 'stroke-width':'1'}, g);
+        var b1 = map(-2, c, k), b2 = map(2, c, k);
+        el('line', {x1:RX+b1[0]*S, y1:CY-b1[1]*S, x2:RX+b2[0]*S, y2:CY-b2[1]*S, stroke:tk().ruleSoft, 'stroke-width':'1'}, g);
+      }
+      for(var c2=-2; c2<=2.001; c2+=0.5){
+        el('line', {x1:LX+c2*S, y1:CY-2*S, x2:LX+c2*S, y2:CY+2*S, stroke:tk().ruleSoft, 'stroke-width':'1'}, g);
+        el('line', {x1:LX-2*S, y1:CY-c2*S, x2:LX+2*S, y2:CY-c2*S, stroke:tk().ruleSoft, 'stroke-width':'1'}, g);
+      }
+
+      /* 单位方块 */
+      var sq = [[0,0],[1,0],[1,1],[0,1]];
+      var left = sq.map(function(pt){ return (LX+pt[0]*S)+','+(CY-pt[1]*S); }).join(' ');
+      el('polygon', {points:left, fill:tk().warmSoft, 'fill-opacity':'0.75', stroke:tk().warm, 'stroke-width':'1.5'}, g);
+      var right = sq.map(function(pt){ var m=map(pt[0],pt[1],k); return (RX+m[0]*S)+','+(CY-m[1]*S); }).join(' ');
+      el('polygon', {points:right, fill:tk().warmSoft, 'fill-opacity':'0.75', stroke:tk().warm, 'stroke-width':'1.5'}, g);
+
+      var d = det(k);
+      var rd = document.getElementById('ct-read');
+      var name = mode==='id' ? '恒等' : (mode==='swap' ? '交换 q↔p' : (mode==='shear' ? '剪切' : '缩放'));
+      var ss = name+'　k = '+num(k,2)+'<br>'+
+        'Q = '+(mode==='swap'?'p':(mode==='scale'?num(1+k,2)+'q':'q'))+
+        '　P = '+(mode==='swap'?'−q':(mode==='shear'?'p + '+num(k,2)+'q':'p'))+'<br>'+
+        '{Q,P} = det = '+num(d,3)+'　面积比 = '+num(d,3)+'<br>';
+      if(Math.abs(d-1) < 1e-9) ss += '<b>正则变换</b>：面积不变，方程保持';
+      else ss += '<b>不是正则变换</b>：面积被放大，正则方程不保持';
+      rd.innerHTML = ss;
+    }
+
+    var ids = {'id':'c-id','swap':'c-swap','shear':'c-shear','scale':'c-scale'};
+    Object.keys(ids).forEach(function(key){
+      document.getElementById(ids[key]).addEventListener('click', function(){
+        mode = key;
+        Object.keys(ids).forEach(function(k2){
+          document.getElementById(ids[k2]).setAttribute('aria-pressed', k2===key?'true':'false');
+        });
+        draw();
+      });
+    });
+    L.bind('s-ck', draw);
+    draw();
+  })();
+
+  /* ---------- 图 4-14 作用量与椭圆面积 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-action svg');
+    var g = el('g', {}, svg);
+    var CX = 360, CY = 190, S = 380;
+    var m = 0.20, k = 5.0, w = Math.sqrt(k/m);
+
+    function draw(){
+      L.clear(g);
+      var E = parseFloat(document.getElementById('s-ae').value);
+      var A = Math.sqrt(2*E/(m*w*w));
+      var pm = Math.sqrt(2*m*E);
+
+      el('line', {x1:80, y1:CY, x2:640, y2:CY, class:'axis'}, g);
+      el('line', {x1:CX, y1:28, x2:CX, y2:352, class:'axis'}, g);
+      el('text', {x:636, y:CY-8, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:'q (m)'}, g);
+      el('text', {x:CX+8, y:40, 'font-size':'10', fill:tk().muted, text:'p'}, g);
+
+      el('ellipse', {cx:CX, cy:CY, rx:A*S, ry:pm*S, fill:tk().accentSoft, 'fill-opacity':'0.55', stroke:tk().accent, 'stroke-width':'2.2'}, g);
+      el('line', {x1:CX, y1:CY, x2:CX+A*S, y2:CY, stroke:tk().warm, 'stroke-width':'1.3', 'stroke-dasharray':'6 4'}, g);
+      el('line', {x1:CX, y1:CY, x2:CX, y2:CY-pm*S, stroke:tk().warm, 'stroke-width':'1.3', 'stroke-dasharray':'6 4'}, g);
+      el('text', {x:CX+A*S/2, y:CY+18, 'text-anchor':'middle', 'font-size':'10', fill:tk().warm, text:'A'}, g);
+      el('text', {x:CX+8, y:CY-pm*S/2, 'font-size':'10', fill:tk().warm, text:'p_max'}, g);
+
+      var area = Math.PI*A*pm;
+      var J = area/(2*Math.PI);
+      var rd = document.getElementById('action-read');
+      rd.innerHTML = 'E = '+num(E,3)+' J　A = '+num(A,3)+' m　p<sub>max</sub> = '+num(pm,3)+' kg·m/s<br>'+
+        '面积 ∮p dq = '+num(area,4)+' J·s　J = 面积/2π = '+num(J,4)+' J·s<br>'+
+        'E/ω = '+num(E/w,4)+' J·s　ω = '+num(w,2)+' rad/s';
+    }
+    L.bind('s-ae', draw);
+    draw();
+  })();
+
+  /* ---------- 图 4-15 椭圆到 (θ,J) 水平线 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-angle svg');
+    var g = el('g', {}, svg);
+    var CX = 200, CY = 190, S = 300;
+    var m = 0.20, k = 5.0, w = Math.sqrt(k/m);
+    var T = 2*Math.PI/w;
+
+    function draw(){
+      L.clear(g);
+      var E = parseFloat(document.getElementById('s-aE').value);
+      var t = parseFloat(document.getElementById('s-at').value);
+      var A = Math.sqrt(2*E/(m*w*w));
+      var pm = Math.sqrt(2*m*E);
+      var J = E/w;
+      var th = (w*t) % (2*Math.PI);
+
+      /* 左：相椭圆 */
+      el('line', {x1:CX-135, y1:CY, x2:CX+135, y2:CY, class:'axis'}, g);
+      el('line', {x1:CX, y1:CY-125, x2:CX, y2:CY+125, class:'axis'}, g);
+      el('text', {x:CX+132, y:CY-7, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:'q'}, g);
+      el('text', {x:CX+7, y:CY-118, 'font-size':'9.5', fill:tk().muted, text:'p'}, g);
+      el('ellipse', {cx:CX, cy:CY, rx:A*S, ry:pm*S, fill:'none', stroke:tk().accent, 'stroke-width':'2'}, g);
+
+      var q = A*Math.sin(th), p = m*w*A*Math.cos(th);
+      el('circle', {cx:CX+q*S, cy:CY-p*S, r:6, class:'dot'}, g);
+      el('text', {x:CX+q*S+8, y:CY-p*S-8, 'font-size':'10', fill:tk().accent, text:'(q,p)', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+
+      /* 右：θ-J 平面 */
+      var X0 = 405, X1 = 680, Y0 = 70, Y1 = 310;
+      var Jmax = 0.065;
+      function thx(a){ return X0 + a/(2*Math.PI)*(X1-X0); }
+      function jy(v){ return Y1 - (v/Jmax)*(Y1-Y0); }
+
+      el('line', {x1:X0, y1:Y1, x2:X1, y2:Y1, class:'axis'}, g);
+      el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, g);
+      el('text', {x:X1+10, y:Y1+30, 'text-anchor':'start', 'font-size':'9.5', fill:tk().muted, text:'θ'}, g);
+      el('text', {x:X0-8, y:Y0-6, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:'J'}, g);
+      [0, Math.PI, 2*Math.PI].forEach(function(a, i){
+        var xx = thx(a);
+        el('line', {x1:xx, y1:Y1, x2:xx, y2:Y1+4, class:'axis'}, g);
+        el('text', {x:xx, y:Y1+17, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:i===0?'0':(i===1?'π':'2π')}, g);
+      });
+      [0, 0.02, 0.04, 0.06].forEach(function(v){
+        el('line', {x1:X0-4, y1:jy(v), x2:X0, y2:jy(v), class:'axis'}, g);
+        el('text', {x:X0-7, y:jy(v)+4, 'text-anchor':'end', 'font-size':'9', fill:tk().muted, text:num(v,2)}, g);
+      });
+
+      el('line', {x1:X0, y1:jy(J), x2:X1, y2:jy(J), stroke:tk().accent, 'stroke-width':'2'}, g);
+      el('circle', {cx:thx(th), cy:jy(J), r:6, class:'dot'}, g);
+      el('text', {x:X1-4, y:jy(J)-8, 'text-anchor':'end', 'font-size':'10', fill:tk().accent, text:'J = '+num(J,3)+' J·s', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+
+      var rd = document.getElementById('angle-read');
+      rd.innerHTML = 'E = '+num(E,3)+' J　J = E/ω = '+num(J,4)+' J·s　ω = '+num(w,2)+' rad/s<br>'+
+        't = '+num(t,2)+' s　θ = '+num(th,3)+' rad = '+num(th/D2R,1)+'°<br>'+
+        'q = '+num(q,3)+' m　p = '+num(p,3)+' kg·m/s　周期 T = '+num(T,3)+' s';
+    }
+    L.bind('s-aE', draw);
+    L.bind('s-at', draw);
+    draw();
+  })();
+
+})();
+</script>
+</body>
+</html>

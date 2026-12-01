@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-18 麦克斯韦方程的四维形式 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 3 章 · L4-18</span></div>
+  <h1>麦克斯韦方程的四维形式</h1>
+  <p class="standfirst">四个方程抄在一页纸上。换一个惯性系，纸上的 \(\mathbf E\)、\(\mathbf B\)、\(\rho\)、\(\mathbf j\) 全要按变换公式改写，改完还得逐条验证四个方程仍然成立。一条基本定律不该是这样——它应当换个系还长同一个样子，连验证都不必重做。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L4-16 四维势、L4-17 场强张量</span>
+    <span>这一节解决：两行张量方程 · 分量拆分 · 自动协变 · 电荷守恒 · 波动方程</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节取 \(c=1\)，并把 \(\varepsilon_0=\mu_0=1\)（Heaviside 记账）。</b>场与电流的分量写成 \(F^{0i}=-E_i\)、\(j^\mu=(\rho,\mathbf j)\)，电场与磁场同单位，四个分量才能并排进张量。这与 L4-17 保留显式 \(c\) 的 SI 写法不同：那边写 \(E/c\)、\(B^2-E^2/c^2\)，这边写 \(E\)、\(B^2-E^2\)。换成 SI 时，时间分量要整体改写：\(j^0=c\rho\)、\(F^{0i}=-E_i/c\)，源方程右边多出 \(\mu_0\)。本节凡给出 SI 数字，都单独标注“恢复单位”，不与 \(c=1\) 的式子写在同一行。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="F" data-vol="5">F<sup>μν</sup></button> 场强张量、<button type="button" class="sym-hit" data-sym="j" data-vol="5">j<sup>μ</sup></button> 四维电流、<button type="button" class="sym-hit" data-sym="A" data-vol="5">A<sup>μ</sup></button> 四维势。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">上一节把六个场分量装进一张反对称表，换系成了表的整体转动。可麦克斯韦方程本身还是四行三维式子：两行含源，两行齐次。如果相对论是对的，这四行应当能写成两行张量方程——一行管源，一行管“场来自势”。写成之后，协变性不再需要逐条验证，电荷守恒也不再是额外的公设。</p>
+
+<h2 id="s-L4-18-01">源方程：一行装下高斯与安培</h2>
+
+<p>沿用 L4-17 的分量约定，只把 \(c\) 取成 1：\(F^{0i}=-E_i\)、\(F^{ij}=-\epsilon^{ijk}B_k\)。四维电流是 \(j^\mu=(\rho,\mathbf j)\)，连续性方程在 L4-15 已经写成 \(\partial_\mu j^\mu=0\)。源方程只有一行：</p>
+
+<div class="eq" id="eq-5-3-18-01">
+  \[ \partial_\mu F^{\mu\nu}=j^\nu. \]
+  <span class="no">5.3.7</span>
+</div>
+
+<p>指标 \(\nu\) 取四个值，就得到四个三维方程。先看 \(\nu=0\)。左边只有空间指标能贡献，因为 \(F^{00}=0\)：</p>
+
+<div class="eq" id="eq-5-3-18-02">
+  \[ \partial_iF^{i0}=\partial_iE_i=\nabla\cdot\mathbf E. \]
+</div>
+
+<p>右边 \(j^0=\rho\)。合起来 \(\nabla\cdot\mathbf E=\rho\)，正是高斯定律。再看 \(\nu=j\)（取 1、2、3 中的任一个）：</p>
+
+<div class="eq" id="eq-5-3-18-03">
+  \[ \partial_0F^{0j}+\partial_iF^{ij}=-\partial_tE_j-(\nabla\times\mathbf B)_j=j_j. \]
+</div>
+
+<p>移项得 \(\nabla\times\mathbf B-\partial_t\mathbf E=\mathbf j\)，正是安培–麦克斯韦定律。中间那一步用到了 \(F^{ij}=-\epsilon^{ijk}B_k\)：对 \(i\) 求导再缩并 \(\epsilon\)，出来的就是旋度的第 \(j\) 分量，符号由 \(\epsilon\) 的顺序定死。</p>
+
+<p>数一数：一个张量方程，四个 \(\nu\) 值，四个三维方程。这不是把四个方程“并排”，而是把它们当成同一个四维对象的不同切片。切片的方式由指标决定：\(\nu=0\) 切出“电场的散度”，\(\nu=i\) 切出“磁场的旋度减电场的时变率”。图 3-14 把这张表与四个切片放在一起：点一个 \(\nu\)，表里对应的一列亮起来，右边列出这一列四个导数项的值与总和。</p>
+
+<figure class="lab" id="fig-split">
+  <div class="lab-head"><span class="fig-no">图 3-14</span><h3>一个方程，四列切片：点 ν 看它拆成哪条三维方程</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="源方程按指标nu拆成四个三维方程，矩阵对应列高亮"></svg></div>
+  <figcaption class="lab-foot"><p>取样板场 \(\mathbf E=(2x,3y,0)\)、\(\mathbf B=(0,0,4y)\)（自然单位，\(x,y\) 以米计），在 \(x=y=1\) 处读数。点四个按钮：亮起的是 \(F\) 的第 \(\nu\) 列，右边逐项列出 \(\partial_\mu F^{\mu\nu}\) 的四个值。\(\nu=0\) 给 \(2+3=5=\rho\)；\(\nu=1\) 给 \(\partial_yB_z=4=j_x\)；\(\nu=2,3\) 全为零，因为该方向的电流为零。表里的符号与右边的数是同一件事的两种写法。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-18-02">齐次行：无磁单极与法拉第是同一件事</h2>
+
+<p>另外两个方程不含源。它们来自“场是势的旋度”，写成对偶张量的散度：</p>
+
+<div class="eq" id="eq-5-3-18-04">
+  \[ \partial_\mu\tilde F^{\mu\nu}=0,\qquad \tilde F^{\mu\nu}=\frac12\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}. \]
+  <span class="no">5.3.8</span>
+</div>
+
+<p>拆 \(\nu=0\)。对偶张量的时间–空间分量是 \(\tilde F^{0i}=-B_i\)（在 \(c=1\)、\(\epsilon^{0123}=+1\) 的约定下），于是 \(\partial_i\tilde F^{i0}=\partial_iB_i=\nabla\cdot\mathbf B=0\)。这就是“无磁单极”。拆 \(\nu=j\)，得到 \(\nabla\times\mathbf E+\partial_t\mathbf B=0\)，即法拉第定律。</p>
+
+<p>为什么这两个看起来无关的方程会在同一行？因为它们都不是独立的动力学定律，而是 \(F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu\) 的自动结果。把势代进对偶张量，求导时出现 \(\partial_\mu\partial_\rho A_\sigma\)；\(\partial_\mu\partial_\rho\) 对 \(\mu,\rho\) 对称，\(\epsilon^{\mu\nu\rho\sigma}\) 对 \(\mu,\rho\) 反对称，缩并必为零。这就是比安基恒等式：</p>
+
+<div class="eq" id="eq-5-3-18-05">
+  \[ \partial_\mu F_{\nu\rho}+\partial_\nu F_{\rho\mu}+\partial_\rho F_{\mu\nu}=0. \]
+</div>
+
+<p>三个指标轮换求和，每一项都在另一项的负号里找到搭档。它不是“另一条公设”，而是“反对称张量由势导出”的算术结果。若哪天发现了磁单极，这一行右边才会出现磁荷–磁流项，\(\nabla\cdot\mathbf B=0\) 也随之失效。</p>
+
+<p><b>“无磁单极”与“存在势”是同一件事的两面。</b>在单连通的空域里，\(\nabla\cdot\mathbf B=0\) 保证局部存在矢量势 \(\mathbf A\)；反过来，只要 \(\mathbf B=\nabla\times\mathbf A\)，散度自动为零。狄拉克弦、磁单极这类拓扑情形会让势必须分段定义，但那是另一层讨论。本节所有推导都默认空域单连通。</p>
+
+<h2 id="s-L4-18-03">为什么换系不用重算</h2>
+
+<p>设源方程在 \(S\) 系成立。换到 \(S'\) 系，导数、场、电流各按自己的张量规则变：</p>
+
+<div class="eq wide" id="eq-5-3-18-06">
+  \[ \partial'_\mu=(\Lambda^{-1})^\alpha{}_\mu\partial_\alpha,\qquad F'^{\mu\nu}=\Lambda^\mu{}_\alpha\Lambda^\nu{}_\beta F^{\alpha\beta},\qquad j'^\nu=\Lambda^\nu{}_\beta j^\beta. \]
+</div>
+
+<p>代进左边：\(\partial'_\mu F'^{\mu\nu}=(\Lambda^{-1})^\alpha{}_\mu\Lambda^\mu{}_\beta\Lambda^\nu{}_\gamma\partial_\alpha F^{\beta\gamma}\)。前两个 \(\Lambda\) 是一个变换与它的逆，缩并成 \(\delta^\alpha{}_\beta\)——不是迹，只是把 \(\beta\) 换成 \(\alpha\)。于是左边变成 \(\Lambda^\nu{}_\gamma\partial_\alpha F^{\alpha\gamma}=\Lambda^\nu{}_\gamma j^\gamma=j'^\nu\)。右边也正是 \(j'^\nu\)，方程在 \(S'\) 系保持同一形式。</p>
+
+<p>这一步值得慢慢看：没有任何一条三维方程被单独验证。协变性是“指标配对的算术”带来的，不是物理上的巧合。反过来，如果某个方程写不成张量方程，换系后形式就会变，那它要么不是基本定律，要么漏掉了某个分量。这也是为什么把麦克斯韦方程写成两行有价值：它把“换系后还成立”从一件需要检查的事，变成一件结构上必然的事。</p>
+
+<h2 id="s-L4-18-04">电荷守恒是推出来的，不是假设的</h2>
+
+<p>对源方程两边取四维散度：</p>
+
+<div class="eq" id="eq-5-3-18-07">
+  \[ \partial_\nu j^\nu=\partial_\nu\partial_\mu F^{\mu\nu}. \]
+</div>
+
+<p>右边是“对称的二次导数”缩并“反对称的 \(F\)”。把 \(\mu,\nu\) 对调，\(\partial_\nu\partial_\mu\) 不变、\(F^{\mu\nu}\) 变号，整个和必须等于自己的相反数，只能是零。于是</p>
+
+<div class="eq" id="eq-5-3-18-08">
+  \[ \partial_\nu j^\nu=\partial_t\rho+\nabla\cdot\mathbf j=0. \]
+  <span class="no">5.3.9</span>
+</div>
+
+<p>这就是 L4-15 的连续性方程。逻辑顺序要摆正：不是“先假设电荷守恒，再要求麦克斯韦方程兼容”，而是“麦克斯韦方程的左边自动无散度，所以右边必须守恒”。前者把电荷守恒当成第五条公设，后者把它当成前四条的推论。若实验真的发现电荷不守恒，坏掉的不只是连续性方程，而是整行源方程——因为左边无论如何都散度为零。</p>
+
+<p>图 3-16 把这件事做成可以调的：给一个行波形式的电荷密度与电流，拖“波数/频率”的比值。比值等于 1 时，\(\partial_t\rho\) 与 \(\nabla\cdot\mathbf j\) 两根柱子等高反号，和为零；偏离 1 时两根柱子对不上，多出来的那部分就是“电荷凭空产生或消失”的速率。真实的电磁场不会允许这个偏差，因为它根本不会给出这样的 \(\rho\) 与 \(\mathbf j\) 组合。</p>
+
+<h2 id="s-L4-18-05">规范与波动方程</h2>
+
+<p>\(A_\mu\to A_\mu+\partial_\mu\chi\) 使 \(F_{\mu\nu}\) 不变，两行方程都不变。规范自由还在，要解方程得选一个条件。取洛伦茨规范 \(\partial_\mu A^\mu=0\)，源方程化为</p>
+
+<div class="eq" id="eq-5-3-18-09">
+  \[ \partial_\mu(\partial^\mu A^\nu-\partial^\nu A^\mu)=j^\nu\ \Longrightarrow\ \Box A^\nu=j^\nu\quad(\partial_\mu A^\mu=0). \]
+</div>
+
+<p>\(\partial_\mu\partial^\mu=\Box=\partial_t^2-\nabla^2\)，规范条件把 \(\partial^\nu\partial_\mu A^\mu\) 那一项删掉，四个分量各自满足一个标量波方程。L4-16 已经在势的层面得到过这个结果；这里只是把它放回场方程的统一写法。规范条件不能丢：只写 \(\Box A^\nu=j^\nu\) 而不要求 \(\partial_\mu A^\mu=0\)，等于偷偷多留了一个纵向自由度，解出来的势不满足原来的源方程。</p>
+
+<p>平面波是最好的检验场。取 \(\mathbf E=E_0\hat x\cos(\omega t-kz)\)、\(\mathbf B=B_0\hat y\cos(\omega t-kz)\)。高斯定律给 \(\nabla\cdot\mathbf E=0\)、\(\nabla\cdot\mathbf B=0\)，因为两个场都不随自己的方向变。法拉第定律要求 \(kE_0=\omega B_0\)，安培定律要求同样的关系。两行方程在平面波上退化成同一个条件：</p>
+
+<div class="eq" id="eq-5-3-18-10">
+  \[ \omega=kc\quad(c=1\ \text{时}\ \omega=k). \]
+</div>
+
+<p>这不是“光速碰巧等于 1”，而是“取 \(c=1\) 之后，色散关系读作 \(\omega=k\)”。恢复 SI 时它写成 \(\omega=kc\)，\(k=2\pi/\lambda\)，相速 \(\omega/k=c\)。图 3-15 拖的是 \(\omega\)：波数跟着变，波长跟着变，但 \(\omega/k\) 始终是 1，法拉第与安培的残差始终为零。</p>
+
+<figure class="lab" id="fig-disp">
+  <div class="lab-head"><span class="fig-no">图 3-15</span><h3>平面波：拖频率，波长跟着变，ω/k 不动</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="平面波的电场与磁场随频率改变波长而相速度保持不变"></svg></div>
+  <figcaption class="lab-foot"><p>上格青色是 \(E_y\)，下格朱红虚线是 \(B_z\)，横轴是传播方向 \(z\)（米）。取 \(E_0=B_0=1.0\)、\(\omega=k\)。拖滑块：两条曲线的波长一起缩短，峰仍然对齐，振幅仍然相等。读数给出 \(\omega\)、\(k\)、\(\lambda=2\pi/k\)、相速 \(\omega/k\) 与两行方程的残差，残差恒为 0。频率越高，同样长度里塞进的波峰越多。</p></figcaption>
+</figure>
+
+<figure class="lab" id="fig-cont">
+  <div class="lab-head"><span class="fig-no">图 3-16</span><h3>电荷守恒：两根柱子什么时候正好抵消</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="电荷密度的时变率与电流散度在色散关系成立时相互抵消"></svg></div>
+  <figcaption class="lab-foot"><p>取 \(\rho=\rho_0\cos(\omega t-kz)\)、\(j_z=\rho_0\cos(\omega t-kz)\)，在 \(\sin=1\) 的相位上读数。青色柱是 \(\partial_t\rho=-\omega\rho_0\)，朱红柱是 \(\nabla\cdot\mathbf j=+k\rho_0\)，金色柱是两者之和。拖滑块：只在 \(k/\omega=1\) 时两根柱子等高反号、和为零；偏到 1.4 时和变成 \(+0.8\rho_0\)，电荷不再守恒。真实场不会给出这种组合，因为源方程的左手边不允许。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-18-06">数值算例</h2>
+
+<p><b>算例 18.1 · 从张量方程读出高斯定律。</b>设 \(\mathbf E=(E_x,0,0)\)、\(\mathbf B=0\)，且 \(E_x\) 只随 \(x\) 变。用 \(\partial_\mu F^{\mu0}=j^0\) 求电荷密度。</p>
+
+<p>代入：\(F^{10}=E_x\)，其余空间分量 \(F^{20}=F^{30}=0\)；\(\partial_1F^{10}=\mathrm dE_x/\mathrm dx\)。故 \(j^0=\rho=\mathrm dE_x/\mathrm dx\)。核对：高斯定律 \(\nabla\cdot\mathbf E=\mathrm dE_x/\mathrm dx=\rho\)。再取 \(\nu=2\)：\(j^2=\partial_0F^{02}+\partial_1F^{12}=0+0=0\)，因为 \(E_y=0\)、\(B_z=0\)。电流的 \(y\) 分量为零，与“静止电荷分布”一致。</p>
+
+<p>量纲要单独说清。在 \(c=1\) 的记账里，\(\mathrm dE/\mathrm dx\) 是 \(\mathrm{(V/m)/m=V/m^2}\)，乘 \(\varepsilon_0\) 才是 \(\mathrm{C/m^3}\)；本卷把 \(\varepsilon_0\) 吸收进单位，所以读数是“自然单位下的电荷密度”。恢复 SI 时，源方程写成 \(\partial_\mu F^{\mu\nu}=\mu_0j^\nu\)，零分量两边整理后给出 \(\nabla\cdot\mathbf E=\rho/\varepsilon_0\)，而 \(j^0=c\rho\)。这两个式子只在这一句里出现，不与上面的 \(c=1\) 式子混写。适用条件：惯性系、直角坐标。要点：“读方程”就是把指标拆开，四个三维形式不必单独背。</p>
+
+<p><b>算例 18.2 · 平面波满足两行方程。</b>取 \(\mathbf E=E_0\hat x\cos(\omega t-kz)\)、\(\mathbf B=B_0\hat y\cos(\omega t-kz)\)，且 \(E_0=B_0\)、\(\omega=k\)。验证两行方程在无源区成立。</p>
+
+<p>高斯：\(\nabla\cdot\mathbf E=0\)（\(E_x\) 不随 \(x\) 变），\(\nabla\cdot\mathbf B=0\)。法拉第：\(\nabla\times\mathbf E=-\partial_zE_x\hat y=kE_0\sin(\omega t-kz)\hat y\)；\(-\partial_t\mathbf B=-\partial_t[B_0\cos(\omega t-kz)]\hat y=\omega B_0\sin(\omega t-kz)\hat y\)；\(k=\omega\)、\(E_0=B_0\)，两边相等。安培：\(\nabla\times\mathbf B=-\partial_zB_y\hat x=-kB_0\sin(\cdots)\hat x\)；\(+\partial_t\mathbf E=+\partial_t[E_0\cos(\cdots)]\hat x=-\omega E_0\sin(\cdots)\hat x\)，同样相等。</p>
+
+<p>量纲：\(E_0=B_0\) 只在 \(c=1\) 下成立；恢复 SI 时应写 \(E_0=cB_0\)，即 \(B_0=E_0/c\)。若取 \(E_0=3.0\times10^5\ \mathrm{V/m}\)，则 \(B_0=1.0\times10^{-3}\ \mathrm{T}\)，与 L4-17 图 3-13 用的是同一组数。适用条件：真空平面波、无源区。要点：两行方程在平面波上退化为同一个色散关系 \(\omega=k\)，这也是“光速为 1”的另一种读法。</p>
+
+<div class="wrong">
+  <span class="tag">把两行方程的指标写混</span>
+  <p>把源方程写成 \(\partial_\mu F^{\nu\mu}\)，还当成另一个独立方程。\(F\) 反对称，\(\partial_\mu F^{\mu\nu}\) 与 \(\partial_\mu F^{\nu\mu}\) 只差一个负号，不是新东西。真正独立的两行是“源”和“齐次”，不是四种指标排列。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把电荷守恒当成第五条公设</span>
+  <p>把连续性方程与麦克斯韦方程并列，说“五个假设”。连续性方程是源方程取四维散度的推论：\(\partial_\nu\partial_\mu F^{\mu\nu}=0\) 是恒等式。若把它当公设，就看不出“电荷不守恒会直接毁掉源方程”这一层。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">忘记 F^{0i} 的负号</span>
+  <p>从 \(\partial_iF^{i0}\) 读出 \(-\nabla\cdot\mathbf E\)，整条高斯定律符号全反。约定是 \(F^{0i}=-E_i\)，所以 \(F^{i0}=+E_i\)；先把这一条写下来再拆指标。SI 里还要多一个 \(1/c\)：\(F^{0i}=-E_i/c\)，漏了它量纲立刻不对。</p>
+</div>
+
+<h2 id="s-L4-18-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>取 \(\mathbf B=(0,0,B_z)\)、\(\mathbf E=0\)，\(B_z\) 只随 \(y\) 变。用 \(\partial_\mu F^{\mu1}=j^1\) 求 \(j^1\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>分量：</b>\(F^{31}=-B_y=0\)；\(F^{21}=-\epsilon^{213}B_3=+B_z\)。求导只有 \(\partial_2F^{21}=\partial_yB_z\) 一项，故 \(j^1=\partial_yB_z\)。</p>
+    <p><b>核对：</b>安培定律的 \(x\) 分量 \((\nabla\times\mathbf B)_x=\partial_yB_z-\partial_zB_y=\partial_yB_z\)，无电场时 \(\partial_tE=0\)，两边一致。</p>
+    <p><b>要点：</b>符号全由 \(F^{ij}=-\epsilon^{ijk}B_k\) 决定。\(\epsilon^{213}=-1\)，所以 \(F^{21}=+B_z\)；先把 \(\epsilon\) 展开再求导，不要凭印象写负号。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>证明：若 \(F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu\)，则 \(\partial_\mu\tilde F^{\mu\nu}=0\) 自动成立。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>代入：</b>\(\tilde F^{\mu\nu}=\frac12\epsilon^{\mu\nu\rho\sigma}(\partial_\rho A_\sigma-\partial_\sigma A_\rho)=\epsilon^{\mu\nu\rho\sigma}\partial_\rho A_\sigma\)，因为两项在 \(\rho\leftrightarrow\sigma\) 下相同。</p>
+    <p><b>求导：</b>\(\partial_\mu\tilde F^{\mu\nu}=\epsilon^{\mu\nu\rho\sigma}\partial_\mu\partial_\rho A_\sigma\)。\(\partial_\mu\partial_\rho\) 对 \(\mu,\rho\) 对称，\(\epsilon\) 反对称，缩并为零。</p>
+    <p><b>结论：</b>“场来自势”直接给出齐次方程；反过来，在单连通的空域里 \(\mathrm dF=0\) 也保证局部存在势（庞加莱引理）。这不是“磁单极不存在”的动力学结论，而是定义加拓扑的结果；空间有洞时，势要分段定义。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>若真的存在磁单极，两行方程怎么改？哪一行不再“自动”成立？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>改法：</b>\(\partial_\mu\tilde F^{\mu\nu}=j^\nu_{\mathrm m}\)，其中 \(j^\nu_{\mathrm m}=(\rho_{\mathrm m},\mathbf j_{\mathrm m})\) 是磁荷–磁流四矢量；对应 \(\nabla\cdot\mathbf B=\rho_{\mathrm m}\) 与 \(\nabla\times\mathbf E+\partial_t\mathbf B=-\mathbf j_{\mathrm m}\)。</p>
+    <p><b>哪一行坏掉：</b>齐次行不再自动成立，因为 \(F\) 不能再写成全局的 \(\mathrm dA\)——势在磁单极处有奇点。源行仍可写，但电荷守恒与磁荷守恒要各自成立。</p>
+    <p><b>实验现状：</b>磁单极未被发现，\(j_{\mathrm m}=0\)，所以本卷用齐次行；但“能不能写势”与“有没有磁单极”是同一个问题的两面。</p>
+    <p><b>要点：</b>“齐次行自动成立”依赖拓扑平凡；一旦允许磁单极，它就从恒等式降级为一条真正的动力学方程。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-17.html"><span class="dir">上一课 · L4-17</span><span class="to">← 场强张量与两个不变量</span></a><a class="next" href="L4-19.html"><span class="dir">下一课 · L4-19</span><span class="to">相对论作用量与通往电动力学 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+
+  /* ---------- 图 3-14 按 nu 拆分源方程 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-split svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var W = 50, H = 30, X0 = 70, Y0 = 84;
+    var sym = [
+      ['0','−Ex','−Ey','0'],
+      ['Ex','0','−Bz','0'],
+      ['Ey','Bz','0','0'],
+      ['0','0','0','0']
+    ];
+    var vals = [
+      [0,2,3,0],
+      [0,0,4,0],
+      [0,0,0,0],
+      [0,0,0,0]
+    ];
+    var rhs = [5,4,0,0];
+    var eqs = ['高斯定律：∇·E = ρ','安培–麦克斯韦，x 分量','安培–麦克斯韦，y 分量','安培–麦克斯韦，z 分量'];
+    var mu, nu, x, y;
+
+    el('text', {x:X0, y:52, 'font-size':'11', fill:tk().muted, text:'样板场：E=(2x, 3y, 0)，B=(0, 0, 4y)，在 x = y = 1 处读数'}, gBase);
+    for(nu=0;nu<4;nu++){
+      el('text', {x:X0+nu*W+W/2, y:Y0-8, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:'ν='+nu}, gBase);
+    }
+    for(mu=0;mu<4;mu++){
+      el('text', {x:X0-14, y:Y0+mu*H+H/2+3.5, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:'μ='+mu}, gBase);
+      for(nu=0;nu<4;nu++){
+        x = X0+nu*W; y = Y0+mu*H;
+        el('rect', {x:x, y:y, width:W, height:H, fill:tk().page, stroke:tk().rule, 'stroke-width':'0.9'}, gBase);
+        el('text', {x:x+W/2, y:y+H/2+3.5, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().ink2, text:sym[mu][nu]}, gBase);
+      }
+    }
+
+    var cur = 0;
+    function draw(){
+      L.clear(gDyn);
+      var x0 = X0 + cur*W;
+      for(mu=0;mu<4;mu++){
+        el('rect', {x:x0, y:Y0+mu*H, width:W, height:H, fill:tk().accentSoft, 'fill-opacity':'0.55', stroke:tk().accent, 'stroke-width':'1.6'}, gDyn);
+      }
+      var TX = 340, TY = 86, i;
+      el('text', {x:TX, y:TY, 'font-size':'11.5', fill:tk().accent, text:'源方程第 ν = '+cur+' 分量'}, gDyn);
+      var sum = 0;
+      for(i=0;i<4;i++){
+        sum += vals[cur][i];
+        var txt;
+        if(cur===0){ txt = ['∂₀F⁰⁰','∂₁F¹⁰','∂₂F²⁰','∂₃F³⁰'][i]; }
+        else if(cur===1){ txt = ['∂₀F⁰¹','∂₁F¹¹','∂₂F²¹','∂₃F³¹'][i]; }
+        else if(cur===2){ txt = ['∂₀F⁰²','∂₁F¹²','∂₂F²²','∂₃F³²'][i]; }
+        else { txt = ['∂₀F⁰³','∂₁F¹³','∂₂F²³','∂₃F³³'][i]; }
+        el('text', {x:TX, y:TY+26+i*22, 'font-size':'10.5', fill:vals[cur][i]?tk().accent:tk().muted, text:txt+' = '+num(vals[cur][i],1)}, gDyn);
+      }
+      el('line', {x1:TX, y1:TY+112, x2:TX+300, y2:TY+112, stroke:tk().rule}, gDyn);
+      el('text', {x:TX, y:TY+134, 'font-size':'11', fill:tk().red, text:'左式和 = '+num(sum,1)+'　右式 j'+['⁰','¹','²','³'][cur]+' = '+num(rhs[cur],1)}, gDyn);
+      el('text', {x:TX, y:TY+160, 'font-size':'11', fill:tk().ink2, text:eqs[cur]}, gDyn);
+    }
+
+    var btns = L.$$('#fig-split .seg button');
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        cur = parseInt(btn.getAttribute('data-nu'), 10);
+        btns.forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true' : 'false'); });
+        draw();
+      });
+    });
+    draw();
+  })();
+
+  /* ---------- 图 3-15 平面波色散 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-disp svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0=92, X1=668, ZM=8;
+    var YE=104, YB=244, AMP=50;
+
+    function px(z){ return X0+(X1-X0)*z/ZM; }
+    el('line', {x1:X0, y1:YE, x2:X1, y2:YE, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:YB, x2:X1, y2:YB, class:'axis'}, gBase);
+    el('text', {x:24, y:YE-58, 'font-size':'11', fill:tk().accent, text:'E y'}, gBase);
+    el('text', {x:24, y:YB-58, 'font-size':'11', fill:tk().red, text:'B z'}, gBase);
+    el('text', {x:X1-10, y:YB+38, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:'z (m)'}, gBase);
+    var i, zz;
+    for(i=0;i<=4;i++){
+      zz=px(i*2);
+      el('line', {x1:zz, y1:YB, x2:zz, y2:YB+5, stroke:tk().muted}, gBase);
+      el('text', {x:zz, y:YB+18, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(i*2)}, gBase);
+    }
+    el('text', {x:X0+8, y:34, 'font-size':'10', fill:tk().muted, text:'E0 = B0 = 1.0（自然单位，c=1）'}, gBase);
+
+    function draw(){
+      var om=2;
+      var k=om;
+      L.clear(gDyn);
+      var d1='', d2='', j, z, xx;
+      for(j=0;j<=480;j++){
+        z=ZM*j/480;
+        xx=px(z);
+        d1+=(j?'L':'M')+xx.toFixed(1)+' '+(YE-AMP*Math.cos(k*z)).toFixed(1);
+        d2+=(j?'L':'M')+xx.toFixed(1)+' '+(YB-AMP*Math.cos(k*z)).toFixed(1);
+      }
+      el('path', {d:d1, fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+      el('path', {d:d2, fill:'none', stroke:tk().red, 'stroke-width':'2.2', 'stroke-dasharray':'6 4'}, gDyn);
+      var lam=2*Math.PI/k;
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-16 电荷守恒 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-cont svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var Z=380, SC=95, OM=2.0, RHO=1.0;
+
+    el('line', {x1:Z, y1:52, x2:Z, y2:284, stroke:tk().muted, 'stroke-width':'1'}, gBase);
+    el('text', {x:26, y:96, 'font-size':'11', fill:tk().ink2, text:'∂tρ'}, gBase);
+    el('text', {x:26, y:166, 'font-size':'11', fill:tk().ink2, text:'∇·j'}, gBase);
+    el('text', {x:26, y:236, 'font-size':'11', fill:tk().ink2, text:'两者之和'}, gBase);
+    el('text', {x:Z, y:302, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:'零线（自然单位，ρ0 = 1.0）'}, gBase);
+
+    function bar(g, y, v, color, label){
+      var x2 = Z + v*SC;
+      el('rect', {x:Math.min(Z,x2), y:y, width:Math.max(1,Math.abs(x2-Z)), height:14, fill:color, 'fill-opacity':'0.85'}, g);
+      el('text', {x:(v>=0?x2+7:x2-7), y:y+11, 'text-anchor':(v>=0?'start':'end'), 'font-size':'10', fill:color, text:label}, g);
+    }
+
+    function draw(){
+      var r=1;
+      var k=r*OM;
+      var dt=-OM*RHO;
+      var dj=k*RHO;
+      var sum=dt+dj;
+      L.clear(gDyn);
+      bar(gDyn, 80, dt, tk().accent, num(dt,2));
+      bar(gDyn, 150, dj, tk().red, num(dj,2));
+      bar(gDyn, 220, sum, tk().warm, num(sum,2));
+    }
+    draw();
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

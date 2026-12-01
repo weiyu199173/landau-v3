@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-20 谐振子与氢原子：无穷远怎样把能级逼成离散 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-19.html">19</a><a href="L3-20.html">20</a><a href="L3-21.html">21</a>
+    <a href="L3-22.html">22</a><a href="L3-23.html">23</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 4 章 · L3-20</span></div>
+  <h1>谐振子与氢原子：无穷远怎样把能级逼成离散</h1>
+  <p class="standfirst">一根被弹簧拉住的粒子，最低能量不是零，而是 \(\hbar\omega/2\)；一个氢原子里的电子，能量只能取 \(-13.6/n^2\ \mathrm{eV}\) 这一串值。两件事看起来都是“量子力学的公设”，其实只用到一条边界要求：波函数在无穷远必须衰减到零。级数若不停，衰减因子压不住它；唯一出路是让级数在某一项断掉。断在第几项，就是第几个能级。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-17 Sturm–Liouville、L3-19 特殊函数</span>
+    <span>这一节解决：能级量子化 · Hermite 与 Laguerre · 权等于衰减平方 · 束缚与散射</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
+  <p>一、二阶线性方程在无穷远附近先剥渐近因子，剩下多项式方程，这一步凭什么合法？二、Sturm–Liouville 问题的“奇异区间”指什么，端点无界时谱还离散吗？三、\(r\to0\) 时氢原子径向解的 \(r^l\) 行为从哪里读出来？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、先把方程在 \(|\xi|\to\infty\) 的主导项解出来，得到两个指数支；可归一化只允许衰减那支，把它整体提出去，剩下的函数满足一个规则的多项式方程。见 <a href="../vol4/L3-17.html">L3-17</a>。</p>
+    <p>二、区间无界，或端点处 \(p\) 为零，叫奇异 SL 问题。边界条件换成“平方可积”，谱仍可离散，但需要逐题检查。见 <a href="../vol4/L3-17.html">L3-17</a>。</p>
+    <p>三、离心项 \(l(l+1)/r^2\) 在原点主导，试 \(R\sim r^\alpha\) 得 \(\alpha=l\) 或 \(-l-1\)；有界性只留 \(r^l\)。见 <a href="../vol4/L3-19.html">L3-19</a>。</p>
+  </div></details>
+</div>
+
+<p class="lede">先算一个会被问出口的数。取 \(m\omega/\hbar=1\)，长度单位 \(x_0=1\)，基态波函数在 \(\xi=1\) 处等于 \(0.4556\)，第一激发态在同一点等于 \(0.6443\)。两个数都不是随手写的，它们由归一化常数 \(N_0=0.7511\)、\(N_1=0.5311\) 与多项式 \(H_0=1\)、\(H_1=2\xi\) 乘出来。要得到这套归一化，先得知道级数为什么在第 \(n\) 项断掉。</p>
+
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="Hn" data-vol="4">H<sub>n</sub></button> Hermite 多项式、<button type="button" class="sym-hit" data-sym="Ln" data-vol="4">L<sub>n</sub></button> Laguerre 多项式、<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> 第 n 个本征值、<button type="button" class="sym-hit" data-sym="phi" data-vol="4">φ</button> 波函数或场。点一下看卡片。</p>
+
+<h2 id="s-L3-20-01">无穷远先开口：能级为什么不能连续</h2>
+
+<p>一维谐振子的定态方程是</p>
+
+<div class="eq" id="eq-4-4-20-01">
+  \[ -\frac{\hbar^2}{2m}\psi''+\frac12m\omega^2x^2\psi=E\psi. \]
+</div>
+
+<p>三个常数 \(\hbar,m,\omega\) 只能拼出一个长度，令</p>
+
+<div class="eq" id="eq-4-4-20-02">
+  \[ \xi=\frac{x}{x_0},\qquad x_0=\sqrt{\frac{\hbar}{m\omega}},\qquad \epsilon=\frac{2E}{\hbar\omega}. \]
+</div>
+
+<p>代入并除以 \(\hbar\omega/2\)，方程化成</p>
+
+<div class="eq" id="eq-4-4-20-03"><span class="no">(4.4.7)</span>
+  \[ \psi''+(\epsilon-\xi^2)\psi=0. \]
+</div>
+
+<p>先看 \(|\xi|\to\infty\)。此时 \(\epsilon\) 相对 \(\xi^2\) 可以忽略，方程近似 \(\psi''\approx\xi^2\psi\)，解像 \(\mathrm e^{\pm\xi^2/2}\)。可归一化要求 \(\psi\to0\)，只能取负号那一支。于是设</p>
+
+<div class="eq" id="eq-4-4-20-04">
+  \[ \psi(\xi)=h(\xi)\,\mathrm e^{-\xi^2/2}. \]
+</div>
+
+<p>求导两次代回：\(\psi''=(h''-2\xi h'+(\xi^2-1)h)\mathrm e^{-\xi^2/2}\)，与 \((\epsilon-\xi^2)\psi\) 相消掉 \(\xi^2h\)，剩下</p>
+
+<div class="eq" id="eq-4-4-20-05">
+  \[ h''-2\xi h'+(\epsilon-1)h=0. \]
+</div>
+
+<p>这是 Hermite 方程，只要令 \(2n=\epsilon-1\)。把 \(h=\sum a_k\xi^k\) 代入，比较同次幂，得两项递推</p>
+
+<div class="eq" id="eq-4-4-20-06">
+  \[ a_{k+2}=\frac{2k+1-\epsilon}{(k+2)(k+1)}\,a_k. \]
+</div>
+
+<p>\(k\) 很大时比值约为 \(2/k\)，与 \(\mathrm e^{\xi^2}\) 的泰勒系数同阶。若 \(h\) 是无穷幂级数，它在大的 \(\xi\) 处就渐近于 \(\mathrm e^{\xi^2}\)，乘回 \(\mathrm e^{-\xi^2/2}\) 仍然按 \(\mathrm e^{+\xi^2/2}\) 发散，不可归一。唯一出路是级数在某一项终止：分子在 \(k=n\) 处为零，</p>
+
+<div class="eq" id="eq-4-4-20-07">
+  \[ \epsilon-1=2n,\qquad n=0,1,2,\dots \]
+</div>
+
+<p>于是能级和波函数一起出来：</p>
+
+<div class="eq" id="eq-4-4-20-08">
+  \[ E_n=\Bigl(n+\frac12\Bigr)\hbar\omega,\qquad \psi_n(\xi)=N_nH_n(\xi)\,\mathrm e^{-\xi^2/2}. \]
+</div>
+
+<p>能级等距，间隔 \(\hbar\omega\)，最低一格不是零而是 \(\hbar\omega/2\)。零点能不是“随便加一个常数”。把粒子关在宽度约 \(x_0\) 的区域，位置不确定度取 \(x_0\)，动量至少 \(\hbar/(2x_0)\)，能量下界约</p>
+
+<div class="eq" id="eq-4-4-20-09">
+  \[ E(x_0)=\frac{\hbar^2}{8mx_0^2}+\frac12m\omega^2x_0^2. \]
+</div>
+
+<p>对 \(x_0\) 求极小：\(-\hbar^2/(4mx_0^3)+m\omega^2x_0=0\)，得 \(x_0=\sqrt{\hbar/(2m\omega)}\)。代回两项各为 \(\hbar\omega/4\)，合计 \(\hbar\omega/2\)。数量级与精确值一致，说明零点能是测不准关系与势能竞争的结果，不是人为平移。</p>
+
+<p>换一种做法会错在哪：只在有限区间 \([-\Lambda,\Lambda]\) 上要求平方可积，把 \(\Lambda\) 取得足够大就收工。此时任意 \(\epsilon\) 都有解，谱是连续的，好像“量子化”根本不需要。代价在 \(\Lambda\to\infty\) 的极限：归一化积分按 \(\mathrm e^{\xi^2}\) 爆掉，波函数不再属于希尔伯特空间。截断本身不是错，错在把截断后的连续谱当成物理谱。</p>
+
+<h2 id="s-L3-20-02">从一次求导读出 Hermite 族</h2>
+
+<p>节点数随能量递增，这不是巧合。第 17 课的谱排序加上振荡定理保证：第 \(n\) 个本征函数在区间内部恰好有 \(n\) 个零点。图 4-03 的金点可以当作目视核对——取 \(n=3\)，三个零点一个不多一个不少。节点越多，波函数弯得越厉害，动能期望越大，能量越高；这条图像在谐振子、氢原子、鼓膜上都成立。</p>
+
+<p>Hermite 多项式有一个 Rodrigues 型定义：</p>
+
+<div class="eq" id="eq-4-4-20-10">
+  \[ H_n(x)=(-1)^n\mathrm e^{x^2}\frac{\mathrm d^n}{\mathrm dx^n}\mathrm e^{-x^2}. \]
+</div>
+
+<p>前四个直接算：\(H_0=1\)、\(H_1=2x\)、\(H_2=4x^2-2\)、\(H_3=8x^3-12x\)。\((-1)^n\) 不能漏，否则 \(H_1\) 会差一个负号，后面的递推与归一化全体错位。</p>
+
+<p>正交性带权 \(\mathrm e^{-x^2}\)。把方程写成 SL 标准形：</p>
+
+<div class="eq" id="eq-4-4-20-11">
+  \[ -\bigl(\mathrm e^{-x^2}y'\bigr)'=2n\,\mathrm e^{-x^2}y, \]
+</div>
+
+<p>读出 \(p=w=\mathrm e^{-x^2}\)、\(\lambda=2n\)。由第 17 课的定理，</p>
+
+<div class="eq" id="eq-4-4-20-12"><span class="no">(4.4.8)</span>
+  \[ \int_{-\infty}^{\infty}\mathrm e^{-x^2}H_m(x)H_n(x)\,\mathrm dx=2^n n!\sqrt{\pi}\,\delta_{mn}. \]
+</div>
+
+<p>递推与生成函数是同一族的另外两种写法：</p>
+
+<div class="eq" id="eq-4-4-20-13"><span class="no">(4.4.9)</span>
+  \[ H_{n+1}(x)=2xH_n(x)-2nH_{n-1}(x),\qquad \mathrm e^{2xt-t^2}=\sum_{n=0}^{\infty}\frac{H_n(x)}{n!}t^n. \]
+</div>
+
+<p>生成函数怎么用：对 \(t\) 求导，比较 \(t^n\) 的系数，得递推；对 \(x\) 求导，得 \(H_n'=2nH_{n-1}\)；令 \(x=0\)，得奇偶性，奇数阶在原点为零。一个式子顶半张表。归一化常数是</p>
+
+<div class="eq" id="eq-4-4-20-14">
+  \[ N_n=\bigl(2^nn!\sqrt{\pi}\bigr)^{-1/2}, \]
+</div>
+
+<p>它保证 \(\int|\psi_n|^2\mathrm d\xi=1\)。范数也能由递推反推：由 \(H_n'=2nH_{n-1}\) 分部积分一次，得 \(\int\mathrm e^{-x^2}H_n^2=2n\int\mathrm e^{-x^2}H_{n-1}^2\)，一路下降到 \(\sqrt\pi\)，累乘就是 \(2^nn!\sqrt\pi\)。这比把 \(H_n^2\) 展开再逐项积分省事得多，也是范数公式的来源。</p>
+
+<div class="wrong">
+  <span class="tag">正交积分漏掉高斯权</span>
+  <p>写 \(\int_{-\infty}^{\infty}H_mH_n\,\mathrm dx=\delta_{mn}\)。不带权的积分发散：\(H_n\) 是多项式，增长比任何幂都快，乘在一起更发散。正确写法必须带 \(\mathrm e^{-x^2}\)，范数是 \(2^nn!\sqrt\pi\) 而不是 1；只有 \(n=0\) 时范数才恰好是 \(\sqrt\pi\)。</p>
+</div>
+
+<figure class="lab" id="fig-hermite">
+  <div class="lab-head"><span class="fig-no">图 4-03</span><h3>谐振子波函数：第 n 个态有 n 个节点</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="谐振子本征波函数随无量纲坐标的变化与节点">
+      <title>谐振子本征函数与节点计数</title>
+      <desc>横轴是无量纲坐标 xi，灰虚线是 n 从 0 到 6 的整族波函数，青线是 n 等于 3 的当前态，金点标出它的三个节点。曲线在 xi 大于 3 以后迅速贴回零。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>横轴是无量纲坐标 \(\xi\)，青线是 \(n=3\) 的 \(\psi_3\)，灰虚线是其余各态。金点是节点：\(n\) 阶正好 \(n\) 个，与能量排序一一对应。此态的 \(E_3=(3+\tfrac12)\hbar\omega=3.5\,\hbar\omega\)，节点三个，\(\psi_3(0)=0\)（奇函数）。所有曲线在 \(|\xi|\gt3\) 后都迅速贴回零，这就是“束缚”的图形版本。图只画到 \(n=6\)；再高的态节点更密，用第 21 课的渐近方法读更省力。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-20-03">权函数为什么正好是衰减因子的平方</h2>
+
+<p>波函数是 \(\psi_n=N_nH_n\mathrm e^{-\xi^2/2}\)。正交性 \(\int\psi_m\psi_n\,\mathrm d\xi=0\) 拆开，就是 \(\int\mathrm e^{-\xi^2}H_mH_n\,\mathrm d\xi=0\)。权 \(\mathrm e^{-\xi^2}\) 不是额外规定，是“两个波函数各带一个 \(\mathrm e^{-\xi^2/2}\)”乘出来的。</p>
+
+<p>这条规律对一般 SL 问题都成立。若方程写成 \(-(py')'+qy=\lambda wy\)，把解写成 \(y=u\cdot(\text{衰减因子})\)，那么 \(u\) 满足的多项式方程，其权函数就是衰减因子的平方（最多差一个常数）。Hermite 的衰减是 \(\mathrm e^{-x^2/2}\)，权就是 \(\mathrm e^{-x^2}\)；Laguerre 的衰减是 \(x^{k/2}\mathrm e^{-x/2}\)，权就是 \(x^k\mathrm e^{-x}\)。</p>
+
+<p>于是“背特殊函数表”可以换成“记三条”：方程、区间、权。正交、递推、归一化都能从这三条推出来。第 17 课的定理在这里一次性兑现：实谱、正交、完备，不需要为每个函数族重证一遍。</p>
+
+<h2 id="s-L3-20-04">氢原子：径向方程也被无穷远截断</h2>
+
+<p>氢原子在球坐标分离后，径向部分（原子单位）是</p>
+
+<div class="eq" id="eq-4-4-20-15">
+  \[ -\frac12R''-\frac1rR'+\frac{l(l+1)}{2r^2}R-\frac1rR=ER. \]
+</div>
+
+<p>令 \(x=2r/(na_0)\)，先剥掉两端的渐近因子：\(r\to0\) 时离心项占主导，解像 \(r^l\)；\(r\to\infty\) 时 \(E\lt0\) 给指数衰减 \(\mathrm e^{-r/(na_0)}\)。设</p>
+
+<div class="eq" id="eq-4-4-20-16">
+  \[ R(r)=x^l\mathrm e^{-x/2}L(x), \]
+</div>
+
+<p>剩下的 \(L\) 满足连带 Laguerre 方程：</p>
+
+<div class="eq" id="eq-4-4-20-17"><span class="no">(4.4.10)</span>
+  \[ xL''+(k+1-x)L'+n_rL=0\ \Longleftrightarrow\ L=L_{n_r}^{(k)}(x),\qquad k=2l+1. \]
+</div>
+
+<p>离散谱从这里出来：\(r\to\infty\) 必须衰减，要求 \(n_r\) 为整数，级数才会截断。主量子数定义为</p>
+
+<div class="eq" id="eq-4-4-20-18">
+  \[ n=n_r+l+1,\qquad n_r=0,1,2,\dots \]
+</div>
+
+<p>为什么 \(n_r\) 必须是整数，可以照抄谐振子的论证。把 \(L=\sum b_kx^k\) 代入，比较同次幂，系数比值 \(b_{k+1}/b_k\to1/k\)，级数在大 \(x\) 处像 \(\mathrm e^{x}\)；乘回 \(\mathrm e^{-x/2}\) 后变成 \(\mathrm e^{+x/2}\)，仍然发散。只有当 \(n_r\) 为非负整数时，级数在第 \(n_r\) 项终止成多项式，径向函数才可归一。截断的位置决定 \(n_r\)，再加上 \(l\) 与 \(1\)，就是主量子数 \(n\)。</p>
+
+<p>同一个机制又出现一次：无穷远边界条件逼截断，截断指标就是量子数。氢原子的能量只依赖 \(n\)，\(E_n=-13.6/n^2\ \mathrm{eV}\)，而给定的 \(n\) 下 \(l\) 可以取 \(0,1,\dots,n-1\)，所以能级有简并。</p>
+
+<p>正交性带权 \(x^k\mathrm e^{-x}\)：</p>
+
+<div class="eq" id="eq-4-4-20-19"><span class="no">(4.4.11)</span>
+  \[ \int_0^\infty \mathrm e^{-x}x^kL_m^{(k)}(x)L_n^{(k)}(x)\,\mathrm dx=\frac{(n+k)!}{n!}\,\delta_{mn}. \]
+</div>
+
+<p>前两个：\(L_0^{(k)}=1\)、\(L_1^{(k)}=k+1-x\)。氢原子基态 \(n=1,l=0\) 给 \(k=1,n_r=0\)，径向函数只有 \(\mathrm e^{-r/a_0}\)，没有多项式因子，所以 1s 是纯指数。</p>
+
+<div class="wrong">
+  <span class="tag">把连带 Laguerre 当成简单 Laguerre</span>
+  <p>氢原子径向用 \(L_n\)，而不是 \(L_n^{(2l+1)}\)。上标 \(k=2l+1\) 不能丢：\(l=0\) 时 \(k=1\)，与 \(L_n^{(0)}\) 已经不是一个函数；\(l=1\) 时 \(k=3\)，差别更大。连带与简单的混淆会让径向节点数与归一化同时出错。记住指标：\(k=2l+1\)、\(n_r=n-l-1\)。</p>
+</div>
+
+<figure class="lab" id="fig-hydrogen">
+  <div class="lab-head"><span class="fig-no">图 4-04</span><h3>氢原子径向函数：节点数由 n 减 l 决定</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="氢原子径向函数与径向概率随半径的变化">
+      <title>3p 态的径向函数与径向概率</title>
+      <desc>横轴是半径除以玻尔半径。青线是 n 等于 3、l 等于 1 的径向函数，按峰值归一；朱红虚线是径向概率 r 平方乘 R 平方，按峰值归一。曲线有一个径向节点，概率峰在 12 个玻尔半径处。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>横轴是 \(r/a_0\)。青线是 \(R_{31}\)（按峰值归一），朱红虚线是径向概率 \(P=r^2R^2\)（按峰值归一）。\(n=3,l=1\) 给 \(n-l-1=1\) 个径向节点，离心势把波函数推离原点，所以 \(R_{31}(0)=0\)；概率峰落在 \(r=12.0\,a_0\)，能量 \(E_3=-13.6/9=-1.51\ \mathrm{eV}\)。图中只画 \(n=3,l=1\) 这一个有代表性的态；\(l=0\) 时才在原点附近有值，这一读法在正文里给出。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-20-05">生成函数：一个二元函数装下整族</h2>
+
+<p>\(\mathrm e^{2xt-t^2}\) 对 \(t\) 展开，系数正好是 \(H_n(x)/n!\)。这句话的信息量比看上去大：一个二元函数编码了整族多项式，求一次导就能读出递推，取一次极限就能读出端点值。</p>
+
+<p>展开核对。把两个指数各自展开再相乘：</p>
+
+<div class="eq" id="eq-4-4-20-20">
+  \[ \mathrm e^{2xt}\mathrm e^{-t^2}=\Bigl(1+2xt+\frac{4x^2t^2}{2}+\frac{8x^3t^3}{6}+\cdots\Bigr)\Bigl(1-t^2+\cdots\Bigr). \]
+</div>
+
+<p>\(t^2\) 的系数是 \(2x^2-1\)，应等于 \(H_2/2!\)，故 \(H_2=4x^2-2\)。\(t^3\) 的系数是 \(4x^3/3-2x\)，应等于 \(H_3/3!\)，故 \(H_3=8x^3-12x\)。两项都与递推一致。原先那张“截断级数逼近指数”的图可以省掉，结论一句话就够：这是普通幂级数，收敛半径无穷，取到 \(N\) 项后误差的量级由下一个系数决定，与渐近级数“越算越差”不是一回事。</p>
+
+<div class="wrong">
+  <span class="tag">生成函数展开漏掉 \(1/n!\)</span>
+  <p>把 \(\mathrm e^{2xt-t^2}\) 读成 \(\sum H_n(x)t^n\)，于是 \(H_2\) 读成 \(2x^2-1\)，比正确值少一半。定义里明明写着 \(H_n/n!\)；漏掉阶乘，递推系数、归一化、导数关系会一起错。检验办法：令 \(x=0\)，展开给出 \(H_2(0)=-2\)、\(H_3(0)=0\)，与多项式对得上才算读对。</p>
+</div>
+
+<h2 id="s-L3-20-06">束缚与散射：谱什么时候离散</h2>
+
+<p>四个经典特殊函数可以收进一张表，每行只记三样：方程、区间、权。</p>
+
+<table>
+  <thead><tr><th>族</th><th>\(p\)</th><th>\(w\)</th><th>区间</th><th>衰减因子</th></tr></thead>
+  <tbody>
+    <tr><td>Hermite</td><td>\(\mathrm e^{-x^2}\)</td><td>\(\mathrm e^{-x^2}\)</td><td>\((-\infty,\infty)\)</td><td>\(\mathrm e^{-x^2/2}\)</td></tr>
+    <tr><td>Laguerre</td><td>\(x^{k+1}\mathrm e^{-x}\)</td><td>\(x^k\mathrm e^{-x}\)</td><td>\([0,\infty)\)</td><td>\(x^{k/2}\mathrm e^{-x/2}\)</td></tr>
+  </tbody>
+</table>
+
+<p>两行都是奇异 SL 问题：区间无界，\(p\) 在端点为零或趋于零。边界条件换成“平方可积”或“有界”，离散谱的结论仍然成立。原因不神秘：无穷远要求衰减，衰减把幂级数逼停，停在第几项就是第几个本征值。</p>
+
+<p>反面对照是自由粒子。方程 \(-\psi''=k^2\psi\) 的解是 \(\mathrm e^{\pm\mathrm ikx}\)，对任意 \(k\) 都不衰减，不能平方归一，只能归一化成 δ 函数，谱是连续的。束缚与散射的分界，不在方程阶数，而在势在无穷远的行为：势趋于无穷，粒子被关住，谱离散；势趋于常数或零，粒子能跑远，谱连续。</p>
+
+<p>所以“量子化”不是量子力学额外加的公设。它是“可归一”三个字的数学翻译，和 L3-19 里“两极有界逼 \(l\) 为整数”是同一条逻辑。把“可归一”换成“有界”，把“平方可积”换成“端点有限”，同一条推理在球面上就给出 \(l\) 的整数性；在圆膜上给出 Bessel 零点，在弦上给出半波整数。</p>
+
+<p>正交性的图形读法也值得记一笔。取 \(m=0,n=2\)，被积函数 \(\mathrm e^{-x^2}H_0H_2\) 是偶函数，正负两瓣面积相等，累计积分升上去又落回零；把 \(n\) 调到与 \(m\) 相同，被积函数变成平方，恒非负，累计积分单调升到范数 \(2^nn!\sqrt\pi\)。这正是“不同阶正交、同阶给范数”的一句话证明，不需要再画一张图。</p>
+
+<h2 id="s-L3-20-07">算例：基态数值与 1s 的峰值半径</h2>
+
+<p><b>算例 20.1。</b>取 \(m\omega/\hbar=1\)（长度单位 \(x_0=1\)）。求 \(\psi_0\)、\(\psi_1\) 在 \(\xi=1\) 的值，并核对正交与归一。</p>
+
+<p>归一化：</p>
+
+<div class="eq" id="eq-4-4-20-21">
+  \[ N_0=\Bigl(\frac1\pi\Bigr)^{1/4}=0.7511,\qquad N_1=\bigl(2\sqrt\pi\bigr)^{-1/2}=0.5311, \]
+</div>
+
+<p>后者因为 \(2^1\cdot1!\sqrt\pi=2\sqrt\pi=3.5449\)。取值：</p>
+
+<div class="eq" id="eq-4-4-20-22">
+  \[ \psi_0(1)=0.7511\,\mathrm e^{-0.5}=0.7511\times0.6065=0.4556, \]
+</div>
+
+<div class="eq" id="eq-4-4-20-23">
+  \[ \psi_1(1)=0.5311\times2\times1\times0.6065=0.6443. \]
+</div>
+
+<p>正交核对：\(\int\psi_0\psi_1\,\mathrm d\xi\propto\int\mathrm e^{-\xi^2}\xi\,\mathrm d\xi=0\)，奇函数在对称区间上积分为零。节点：\(\psi_0\) 无节点；\(\psi_1\propto\xi\mathrm e^{-\xi^2/2}\) 在 \(\xi=0\) 有一个节点。节点数等于 \(n\)，与能量排序一致。</p>
+
+<p>量纲：\(\xi=x/x_0\) 无量纲，\(x_0=\sqrt{\hbar/(m\omega)}\) 是长度；一维归一化 \(\int|\psi|^2\mathrm dx=1\) 给 \(\psi\) 的量纲 \(1/\text{长度}^{1/2}\)。适用条件：势严格二次、无微扰；\(x_0\) 是零点涨落的尺度。</p>
+
+<p><b>算例 20.2。</b>取 \(a_0=0.529\ \text{Å}\)，\(R_{10}=2a_0^{-3/2}\mathrm e^{-r/a_0}\)。求径向概率密度 \(P(r)=r^2R^2\) 的峰值位置与峰值。</p>
+
+<p>\(P\propto r^2\mathrm e^{-2r/a_0}\)。求导：</p>
+
+<div class="eq" id="eq-4-4-20-24">
+  \[ \frac{\mathrm dP}{\mathrm dr}\propto 2r\mathrm e^{-2r/a_0}-\frac{2}{a_0}r^2\mathrm e^{-2r/a_0}=0\ \Longrightarrow\ r=a_0. \]
+</div>
+
+<p>峰值：</p>
+
+<div class="eq" id="eq-4-4-20-25">
+  \[ P(a_0)=\frac{4}{a_0}\mathrm e^{-2}=\frac{4\times0.13534}{0.529}=1.023\ \text{Å}^{-1}. \]
+</div>
+
+<p>核对归一：</p>
+
+<div class="eq" id="eq-4-4-20-26">
+  \[ \int_0^\infty\frac{4}{a_0^3}r^2\mathrm e^{-2r/a_0}\,\mathrm dr=\frac{4}{a_0^3}\cdot\frac{2}{(2/a_0)^3}=\frac{4}{a_0^3}\cdot\frac{a_0^3}{4}=1. \]
+</div>
+
+<p>读法：\(|\psi|^2\) 在 \(r=0\) 最大，但球壳体积 \(4\pi r^2\mathrm dr\) 在原点为零，两者相乘把峰值推到 \(a_0\)。“最可能半径”与“最可能位置”不是同一个问题。量纲：\(R\) 是长度\(^{-3/2}\)，\(P=r^2R^2\) 是 1/长度，故 \(P(a_0)=1.023\ \text{Å}^{-1}\) 表示“每 Å 径向距离的概率约 1.02”；壳层很薄时数值可以大于 1。</p>
+
+<h2 id="s-L3-20-08">边界：离散谱成立的三条前提</h2>
+
+<p>第一，势必须真的把粒子关住。谐振子的 \(x^2\) 与库仑的 \(-1/r\) 都在无穷远给出束缚；一旦势在无穷远趋于常数，连续谱就回来了，δ 函数归一化取代平方可积。判据是势的渐近行为，不是方程长得像不像。</p>
+
+<p>第二，截断必须是“自然截断”，不能外加。递推关系里分子为零给出终止，这是方程自己的性质；如果为了凑一个能级而手动把级数砍断，剩下的函数既不满足方程，也不满足边界，归一化只是形式上的。</p>
+
+<p>第三，奇异 SL 的边界项要在两端分别检查。\(x=0\) 处离心项主导，必须取 \(r^l\)；\(x\to\infty\) 处必须取衰减支。只查一端，会得到看似平方可积、实际在另一端发散的解。L3-19 里 \(Q_0\) 的教训在这里重演：定义域内每一点都要过关，缺一处就整支作废。下一课换一个方向：不再追求精确解，而是在大参数下只保留主导项。</p>
+
+<h2 id="s-L3-20-09">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用生成函数展开到 \(t^3\)，读出 \(H_2\) 与 \(H_3\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>展开：</b>\(\mathrm e^{2xt-t^2}=\bigl(1+2xt+\frac{(2xt)^2}{2!}+\frac{(2xt)^3}{3!}+\cdots\bigr)\bigl(1-t^2+\cdots\bigr)\)。</p>
+    <p><b>\(t^2\) 系数：</b>\(\frac{4x^2}{2}-1=2x^2-1=H_2/2!\)，故 \(H_2=4x^2-2\)。</p>
+    <p><b>\(t^3\) 系数：</b>\(\frac{8x^3}{6}-2x=\frac{4x^3}{3}-2x=H_3/3!\)，故 \(H_3=6\bigl(\frac{4x^3}{3}-2x\bigr)=8x^3-12x\)。</p>
+    <p><b>核对递推：</b>\(H_3=2xH_2-2\cdot2H_1=2x(4x^2-2)-4(2x)=8x^3-12x\)。两条路给同一个答案，这是最好的自检。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>验证 \(\int_{-\infty}^\infty\mathrm e^{-x^2}H_0H_2\,\mathrm dx=0\)，并算 \(\int\mathrm e^{-x^2}H_2^2\,\mathrm dx\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>正交：</b>\(H_0H_2=4x^2-2\)，积分 \(4\int\mathrm e^{-x^2}x^2\mathrm dx-2\int\mathrm e^{-x^2}\mathrm dx=4\cdot\frac{\sqrt\pi}{2}-2\sqrt\pi=0\)。</p>
+    <p><b>范数：</b>\(H_2^2=16x^4-16x^2+4\)。用 \(\int\mathrm e^{-x^2}x^4=\frac{3\sqrt\pi}{4}\)、\(\int\mathrm e^{-x^2}x^2=\frac{\sqrt\pi}{2}\)、\(\int\mathrm e^{-x^2}=\sqrt\pi\)，得 \(12\sqrt\pi-8\sqrt\pi+4\sqrt\pi=8\sqrt\pi\)。</p>
+    <p><b>对照：</b>\(2^2\cdot2!\sqrt\pi=8\sqrt\pi\)，一致。</p>
+    <p><b>要点：</b>高斯矩 \(\int\mathrm e^{-x^2}x^{2k}=(2k-1)!!\sqrt\pi/2^k\) 是这类计算的通用工具，不必每次分部积分。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>若把谐振子势换成常数势 \(V=0\)（自由粒子），Hermite 多项式还出现吗？谱变成什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>方程：</b>\(-\psi''=k^2\psi\)，解 \(\mathrm e^{\pm\mathrm ikx}\)。没有“无穷远衰减”的要求，级数不需要截断，也没有多项式骨架。</p>
+    <p><b>谱：</b>\(E=\hbar^2k^2/(2m)\)，\(k\) 取任意实数，连续谱。波函数不能平方归一，只能归一化为 δ 函数 \(\langle k|k'\rangle=\delta(k-k')\)。</p>
+    <p><b>对照：</b>谐振子势在 \(x\to\pm\infty\) 趋于无穷，粒子被关住，截断发生，谱离散；常数势不关人，谱连续。同一个二阶方程类型，边界行为决定谱型。</p>
+    <p><b>要点：</b>“离散”不是“尺度小”的结果，是“束缚”的结果。第 21 课的渐近方法会把这条对照推到 \(n\to\infty\) 的半经典极限。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L3-19.html"><span class="dir">上一课 · L3-19</span><span class="to">← 球面与圆膜：边界形状怎样挑出基底</span></a>
+  <a class="next" href="L3-21.html"><span class="dir">下一课 · L3-21</span><span class="to">渐近积分：大参数下只留峰与驻点 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var T = L.tokens();
+
+  function hermite(n, x){
+    if(n===0) return 1;
+    var h0=1, h1=2*x, k, h2;
+    for(k=1;k<n;k++){
+      h2=2*x*h1-2*k*h0;
+      h0=h1; h1=h2;
+    }
+    return h1;
+  }
+
+  function fact(n){ var f=1, i; for(i=2;i<=n;i++) f*=i; return f; }
+
+  function laguerre(n, k, x){
+    if(n===0) return 1;
+    var l0=1, l1=1+k-x, i, l2;
+    for(i=1;i<n;i++){
+      l2=((2*i+1+k-x)*l1-(i+k)*l0)/(i+1);
+      l0=l1; l1=l2;
+    }
+    return l1;
+  }
+
+  /* ---------- 图 4-03 谐振子波函数（静态，n=3） ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-hermite svg');
+    var X0=80, X1=690, PY=190, SY=120, XMAX=4, NN=3;
+    function px(x){ return X0+(X1-X0)*(x+XMAX)/(2*XMAX); }
+    function py(y){ return PY-SY*y; }
+    var gBase = el('g', {}, svg);
+    var i;
+    for(i=0;i<=4;i++){
+      var gx=X0+(X1-X0)*i/4;
+      el('line', {x1:gx, y1:PY-SY-8, x2:gx, y2:PY+SY+8, class:'grid'}, gBase);
+      el('text', {x:gx, y:PY+SY+24, 'font-size':'10', style:'fill:var(--muted)', 'text-anchor':'middle', text:num(-XMAX+i*2*XMAX/4,0)}, gBase);
+    }
+    el('line', {x1:X0-8, y1:PY, x2:X1+8, y2:PY, class:'axis'}, gBase);
+    el('line', {x1:px(0), y1:PY-SY-14, x2:px(0), y2:PY+SY+14, class:'axis'}, gBase);
+    el('text', {x:X1-4, y:PY-8, 'font-size':'10', style:'fill:var(--muted)', text:'ξ'}, gBase);
+    el('text', {x:px(0)+8, y:PY-SY-18, 'font-size':'10', style:'fill:var(--muted)', text:'ψ'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function norm(n){ return 1/Math.sqrt(Math.pow(2,n)*fact(n)*Math.sqrt(Math.PI)); }
+    function psi(n, x){ return norm(n)*hermite(n,x)*Math.exp(-x*x/2); }
+
+    function curve(n, color, width, dash){
+      var j, d='', M=420;
+      for(j=0;j<=M;j++){
+        var x=-XMAX+2*XMAX*j/M;
+        d += (j?'L':'M')+px(x).toFixed(1)+' '+py(psi(n,x)).toFixed(1);
+      }
+      var a={d:d, fill:'none', stroke:color, 'stroke-width':width};
+      if(dash) a['stroke-dasharray']=dash;
+      return el('path', a, gDyn);
+    }
+
+    var k;
+    for(k=0;k<=6;k++){
+      if(k===NN) continue;
+      curve(k,T.muted,1,'3 5').setAttribute('stroke-opacity','0.42');
+    }
+    curve(NN,T.accent,2.3,null);
+    var zs=[], j, prev=hermite(NN,-XMAX), x, y;
+    for(j=1;j<=600;j++){
+      x=-XMAX+2*XMAX*j/600; y=hermite(NN,x);
+      if(prev*y<0 || (y===0 && prev!==0)){
+        var lo=x-2*XMAX/600, hi=x, mid, m;
+        for(m=0;m<40;m++){
+          mid=0.5*(lo+hi);
+          if(hermite(NN,lo)*hermite(NN,mid)<=0) hi=mid; else lo=mid;
+        }
+        zs.push(0.5*(lo+hi));
+      }
+      prev=y;
+    }
+    for(k=0;k<zs.length;k++){
+      el('circle', {cx:px(zs[k]), cy:PY, r:3.6, style:'fill:var(--warm)'}, gDyn);
+    }
+    el('text', {x:px(-XMAX)+12, y:PY-SY+10, 'font-size':'11', style:'fill:var(--accent)', text:'n = '+NN}, gDyn);
+  })();
+
+  /* ---------- 图 4-04 氢原子径向（静态，n=3,l=1） ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-hydrogen svg');
+    var X0=80, X1=690, RY=300, RS=232, RMAX=32, NN=3, LL=1;
+    function px(r){ return X0+(X1-X0)*r/RMAX; }
+    var gBase = el('g', {}, svg);
+    var i;
+    for(i=0;i<=4;i++){
+      var gx=X0+(X1-X0)*i/4;
+      el('line', {x1:gx, y1:60, x2:gx, y2:RY, class:'grid'}, gBase);
+      el('text', {x:gx, y:RY+20, 'font-size':'10', style:'fill:var(--muted)', 'text-anchor':'middle', text:num(i*RMAX/4,0)}, gBase);
+    }
+    el('line', {x1:X0, y1:RY, x2:X1+8, y2:RY, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:58, x2:X0, y2:RY, class:'axis'}, gBase);
+    el('text', {x:X1-6, y:RY+38, 'font-size':'10', style:'fill:var(--muted)', 'text-anchor':'end', text:'r/a₀'}, gBase);
+    el('text', {x:X0-8, y:70, 'font-size':'10', style:'fill:var(--muted)', 'text-anchor':'end', text:'R，P'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function radial(n, l, r){
+      var x=2*r/n;
+      if(x>160) return 0;
+      return Math.pow(x,l)*Math.exp(-x/2)*laguerre(n-l-1, 2*l+1, x);
+    }
+
+    var M=600, j, r, v, rmaxAbs=1e-12, pmax=1e-12;
+    for(j=0;j<=M;j++){
+      r=RMAX*j/M;
+      v=radial(NN,LL,r);
+      if(Math.abs(v)>rmaxAbs) rmaxAbs=Math.abs(v);
+      var p=r*r*v*v;
+      if(p>pmax) pmax=p;
+    }
+    var d1='', d2='', bestR=0, bestP=-1;
+    for(j=0;j<=M;j++){
+      r=RMAX*j/M;
+      v=radial(NN,LL,r);
+      var pp=r*r*v*v/pmax;
+      if(pp>bestP){ bestP=pp; bestR=r; }
+      d1 += (j?'L':'M')+px(r).toFixed(1)+' '+(RY-RS*(v/rmaxAbs)*0.92).toFixed(1);
+      d2 += (j?'L':'M')+px(r).toFixed(1)+' '+(RY-RS*pp*0.92).toFixed(1);
+    }
+    el('path', {d:d1, fill:'none', style:'stroke:var(--accent)', 'stroke-width':'2.2'}, gDyn);
+    el('path', {d:d2, fill:'none', style:'stroke:var(--red)', 'stroke-width':'2', 'stroke-dasharray':'6 4'}, gDyn);
+    el('line', {x1:px(bestR), y1:RY, x2:px(bestR), y2:RY-RS*0.92, style:'stroke:var(--warm)', 'stroke-width':'1', 'stroke-dasharray':'4 3'}, gDyn);
+    el('circle', {cx:px(bestR), cy:RY-RS*0.92, r:4.5, style:'fill:var(--warm)'}, gDyn);
+  })();
+})();
+</script>
+</body>
+</html>

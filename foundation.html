@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基座示例页 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="sample/assets/katex.css">
+<link rel="stylesheet" href="sample/assets/base.css">
+<link rel="stylesheet" href="assets/paper.css">
+<link rel="stylesheet" href="assets/symbols.css">
+<style>
+  /* 只服务本示例页：代码块与符号表分组的局部样式，不改共享 CSS。 */
+  .code{
+    font-family:var(--mono); font-size:12.5px; line-height:1.75;
+    white-space:pre; overflow-x:auto; max-width:100%;
+    background:var(--page); color:var(--ink-2);
+    border:1px solid var(--rule); border-left:3px solid var(--accent);
+    padding:12px 14px; margin:0 0 1.6em; tab-size:2;
+  }
+  .sym-demo{
+    margin:0 0 1.2em; max-height:520px; overflow:auto;
+    border:1px solid var(--rule); background:var(--page); padding:0 12px 10px;
+  }
+  .sym-demo h2{
+    display:block; font-family:var(--sans); font-size:13px; font-weight:600;
+    letter-spacing:.12em; color:var(--muted); border:0; padding:0; margin:24px 0 6px;
+  }
+  .sym-demo h2::before{content:none}
+  .hint{font-family:var(--sans); font-size:13px; line-height:1.8; color:var(--muted)}
+</style>
+<script src="assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 基座</span></a>
+  <nav class="topnav" aria-label="导航">
+    <a href="index.html">总目录</a>
+    <a href="spec.html">规范</a>
+    <a href="foundation.html" aria-current="page">基座说明</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>基座 · 活示例</span></div>
+  <h1>基座示例：深链接、符号、组件、笔记锚点</h1>
+  <p class="standfirst">这一页用四个小例子，把新写一节要用到的接口各跑一遍：带 id 的小节与编号公式、符号表与符号卡片、双摆与光锥、公式级笔记锚点。写法与课页完全一致。</p>
+  <div class="byline">
+    <span><b>基座维护者</b></span>
+    <span><a href="index.html">← 返回首页</a></span>
+    <span><a href="docs/FOUNDATION.md">docs/FOUNDATION.md</a></span>
+    <span><a href="spec.html">视觉与图文规范</a></span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>这是基座示例页，不是课程内容。</b>页面里的编号（第 7 卷 · 第 6 章 · L6-23）只为演示命名形态，站内并没有这一节。要写新节，先读 <a href="docs/FOUNDATION.md">docs/FOUNDATION.md</a>，再回<a href="index.html">首页</a>选卷。</p>
+</div>
+
+<h2 id="s-L6-23-01">深链接：小节与公式各有一个稳定 id</h2>
+
+<p>每个小节标题的 id 是 <code>s-&lt;lesson&gt;-&lt;nn&gt;</code>，每个编号公式的 id 是 <code>eq-&lt;vol&gt;-&lt;chapter&gt;&lt;lessonNo&gt;-&lt;nn&gt;</code>。本页借用 L6-23 的形态：这一节是 <code>s-L6-23-01</code>，下面这个式子是 <code>eq-7-6-23-01</code>。</p>
+
+<p>可点的锚点：<a href="#s-L6-23-01">#s-L6-23-01</a>　<a href="#eq-7-6-23-01">#eq-7-6-23-01</a>。整页 URL 后面直接加 <code>#id</code> 就是深链接，不需要额外脚本；导航、搜索结果、笔记都复用这套 id。</p>
+
+<div class="eq" id="eq-7-6-23-01">
+  \[ \mathrm ds^{2}=g_{\mu\nu}\,\mathrm dx^{\mu}\mathrm dx^{\nu},\qquad
+     g=\det(g_{\mu\nu}). \]
+</div>
+
+<p>度规 \(g_{\mu\nu}\) 是对称矩阵，反对称部分乘上 \(\mathrm dx^{\mu}\mathrm dx^{\nu}\) 自动为零，所以只有对称部分有物理意义。公式块用 <code>div.eq</code> 包一段 <code>\[...\]</code>。行内公式写 <code>\(g_{\mu\nu}\)</code>，不要用 Unicode 上下标。要显示式号就在公式后加 <code>&lt;span class="no"&gt;(3.4.14)&lt;/span&gt;</code>，式号自己维护，工具只保证 id 稳定。</p>
+
+<h2 id="s-L6-23-02">符号：一处数据，三处显示</h2>
+
+<p class="sym-line">点这三个看卡片：<button type="button" class="sym-hit" data-sym="g" data-vol="7">g<sub>μν</sub></button> 度规、<button type="button" class="sym-hit" data-sym="Christoffel" data-vol="7">Γ<sup>λ</sup><sub>μν</sub></button> 克里斯托费尔符号、<button type="button" class="sym-hit" data-sym="Ricci" data-vol="7">R<sub>μν</sub></button> 里奇张量。</p>
+
+<p>下面这张表由 <code>SymbolData.renderAll(容器, 查询词)</code> 直接生成，按卷分组；数据和卷首表、全站符号页、上面的卡片是同一份 <code>data/symbols.json</code>。查询传空字符串渲染全部，传词则只留命中项。整表放在一个固定高度的框里，框内上下滚动，不把正文撑长。</p>
+
+<div class="sym-demo" id="sym-demo"></div>
+
+<h2 id="s-L6-23-03">组件：只在真的要动的时候才上</h2>
+
+<p>判断标准很简单：现象本身是动态的，而且读者不动手就抓不住——双摆的小角度差导致指数分离、光锥里拖事件点看 <code>s²</code> 变号。能用一张静态 SVG 说清的结构与定义，就别挂组件，用静态 SVG 加可展开推导。一节最多一个重组件，默认不自动播放。</p>
+
+<figure class="lab" id="demo-dp-fig">
+  <div class="lab-head"><span class="fig-no">示例 A</span><h3>双摆：可跑、可暂停、可切慢模 / 快模</h3></div>
+  <div id="demo-dp"></div>
+  <figcaption class="lab-foot"><p>点「开始」看末端轨迹；切「慢模 / 快模」看两个角同相与反相。读数给出 <code>t</code>、两个角、能量与能量漂移，漂移应保持在千分之一量级。</p></figcaption>
+</figure>
+
+<pre class="code">&lt;div id="demo-dp"&gt;&lt;/div&gt;
+&lt;script&gt;
+Lab.widgets.doublePendulum(document.getElementById('demo-dp'), {
+  l1: 0.5, l2: 0.5, m1: 1, m2: 1,
+  theta1: 18, theta2: -12,   // 初始角，度
+  height: 320, trail: true,
+  autoplay: false            // 默认不自动跑
+});
+&lt;/script&gt;</pre>
+
+<p class="hint">返回 <code>{ play, pause, reset, setMode('slow'|'fast'|'free'), destroy }</code>。组件内部固定用滑块 id <code>s-dp-t1</code> / <code>s-dp-t2</code>，所以一页只能挂一个双摆。</p>
+
+<figure class="lab" id="demo-lc-fig">
+  <div class="lab-head"><span class="fig-no">示例 B</span><h3>光锥：拖事件点，读 s² 与因果类型</h3></div>
+  <div id="demo-lc"></div>
+  <figcaption class="lab-foot"><p>横轴 <code>x</code>，纵轴 <code>ct</code>。点可以拖动，也可以用方向键微调。<code>s² = t² − x²</code>：大于零类时、等于零类光、小于零类空。窄栏里把 <code>compact</code> 设成 <code>true</code>，省掉右侧图例。</p></figcaption>
+</figure>
+
+<pre class="code">&lt;div id="demo-lc"&gt;&lt;/div&gt;
+&lt;script&gt;
+Lab.widgets.lightCone(document.getElementById('demo-lc'), {
+  height: 320, range: 3,      // 坐标范围 [-3,3]，c=1
+  event: [0.8, 0.4],          // 事件点 (x, ct)
+  showGrid: true, showLabels: true,
+  compact: false
+});
+&lt;/script&gt;</pre>
+
+<h2 id="s-L6-23-04">笔记锚点：挂在式子上，而不是段落序号上</h2>
+
+<p>公式级锚点只认 <code>target</code>。下面这条会挂在 <code>eq-7-6-23-01</code> 那个式子上：式子的下一个兄弟位置插入卡片，序号挂在公式末尾，不切断 KaTeX。目标 id 不在了，这条注会落到本节末尾的「本节补充注」并注明原因，不会静默消失。</p>
+
+<pre class="code">{
+  "id": "L6-23-f1",
+  "lesson": "L6-23",
+  "anchor": {
+    "kind": "formula",
+    "target": "eq-7-6-23-01",
+    "quote": "", "before": "", "after": "", "path": "", "fp": ""
+  },
+  "body": {
+    "understanding": "度规是坐标微分的二次型系数表；换卡只换编号，间隔不变。",
+    "check": "这里有没有说清“分量在变、几何不变”？"
+  },
+  "question": null,
+  "result": null,
+  "schema": 3
+}</pre>
+
+<p class="hint">文本级锚点不记段落序号，记「原句 + 前后各约 20 字」，定位时按六级降级；段落重排不需要改锚点。种子写在 <code>notes/volN.json</code>，跑 <code>node tools/make-note-seeds.mjs</code> 生成 <code>notes/data/volN.js</code>；导出与导入在 <code>notes/manage.html</code>。本页不在 <code>Lx-xx.html</code> 路径上，所以笔记层不会自动注入，上面只是一条示例数据。</p>
+
+<nav class="lesson-nav">
+  <a href="docs/FOUNDATION.md"><span class="dir">基座文档</span><span class="to">← docs/FOUNDATION.md</span></a>
+  <a class="next" href="index.html"><span class="dir">总目录</span><span class="to">回首页 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 基座示例页 · 断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="sample/assets/katex.min.js"></script>
+<script src="sample/assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/widgets.js"></script>
+<script src="assets/symbols-data.js"></script>
+<script src="assets/symbols.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  SymbolData.renderAll(document.getElementById('sym-demo'), '');
+
+  Lab.widgets.doublePendulum(document.getElementById('demo-dp'), {
+    l1: 0.5, l2: 0.5, m1: 1, m2: 1,
+    theta1: 18, theta2: -12,
+    height: 320, trail: true,
+    autoplay: false
+  });
+
+  Lab.widgets.lightCone(document.getElementById('demo-lc'), {
+    height: 320, range: 3,
+    event: [0.8, 0.4],
+    showGrid: true, showLabels: true,
+    compact: false
+  });
+})();
+</script>
+</body>
+</html>

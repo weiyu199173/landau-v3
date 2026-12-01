@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-09 狄拉克 δ 函数与卷积 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-01.html">01</a><a href="L3-02.html">02</a><a href="L3-03.html">03</a>
+    <a href="L3-04.html">04</a><a href="L3-05.html">05</a><a href="L3-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 2 章 · L3-09</span></div>
+  <h1>狄拉克 δ 函数与卷积</h1>
+  <p class="standfirst">两颗台球相撞，接触时间不到千分之一秒。把撞击力对时间画出来，是一个又窄又高的尖峰：峰下的面积是冲量，能测、能算；峰有多高，却没有物理意义——再快的传感器也追不上那个瞬间。物理里这样的对象到处都有：点电荷、质点、一次瞬时采样。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-08 傅里叶变换、L1-15 定积分的应用</span>
+    <span>这一节解决：δ 的三种逼近 · 筛选与缩放 · 卷积定理 · 冲激响应</span>
+  </div>
+</header>
+
+<p class="lede">积分要求函数有宽度。一个只在一点非零、积分为 \(1\) 的东西，按普通函数的定义根本不存在：除一点外处处为零，积分只能是零。狄拉克的做法是换一套规则——不问它每点取什么值，只问它跟别的函数相乘再积分时给出什么。</p>
+
+<h2 id="s-L3-09-01">一个点上的单位质量</h2>
+
+<p>先看三张图，它们描述的是同一个对象。</p>
+
+<p><b>极限序列。</b>取 \(f_\epsilon(x)=\dfrac{1}{\pi}\dfrac{\epsilon}{x^2+\epsilon^2}\)，一条柯西峰。它的积分是</p>
+
+<div class="eq" id="eq-4-2-9-01">
+  \[ \int_{-\infty}^{\infty}f_\epsilon(x)\,\mathrm dx=\frac{1}{\pi}\Bigl[\arctan\frac{x}{\epsilon}\Bigr]_{-\infty}^{\infty}=1, \]
+</div>
+
+<p>与 \(\epsilon\) 无关。峰高 \(1/(\pi\epsilon)\)，半高宽 \(2\epsilon\)。\(\epsilon\to0^+\) 时，峰越挤越窄、越升越高，面积始终是 \(1\)。</p>
+
+<p><b>矩形脉冲。</b>取 \(\delta_\epsilon(x)=1/(2\epsilon)\)（\(|x|\lt\epsilon\)），其余为零。面积恒为 \(2\epsilon\cdot1/(2\epsilon)=1\)，高度 \(1/(2\epsilon)\)。这个版本最容易画，也最容易在数值上做。</p>
+
+<p><b>配对定义。</b>不指定任何极限，只规定它对光滑的“检验函数” \(\phi\) 的作用：</p>
+
+<div class="eq" id="eq-4-2-9-02">
+  \[ \langle\delta,\phi\rangle=\int_{-\infty}^{\infty}\delta(x)\,\phi(x)\,\mathrm dx=\phi(0). \]
+</div>
+
+<p>三条路指向同一个东西：宽度为零、高度无穷、面积为 \(1\)。前两条靠极限，第三条直接把“面积”提升成定义。为什么必须绕开逐点取值？假设 \(\delta\) 是普通函数，除 \(0\) 外处处为零。改变一个点上的值不影响积分，所以积分只能是零；要它等于 \(1\)，\(\delta(0)\) 就得是无穷大。无穷大不是实数，四则运算对它没有定义。分布绕开的正是这个死结：它不逐点取值，只在积分里出现。</p>
+
+<p>物理上，点电荷的电荷密度、质点的质量密度、瞬时冲量，都是这个意义下的分布。“密度”在一点上没有有限值，但把它乘上体积元再积分，得到的是有限的电荷、质量、冲量。</p>
+
+<figure class="lab" id="fig-delta">
+  <div class="lab-head"><span class="fig-no">图 2-07</span><h3>越挤越高，面积不动</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="左为宽度 epsilon 的高斯核与矩形核，右为核在 a 处夹出函数值"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-eps">核宽 \(\epsilon\) <output id="o-eps">0.10</output></label><input id="s-eps" type="range" min="0.05" max="0.4" step="0.01" value="0.1" data-dp="2"></div>
+    <div class="ctrl"><label for="s-da">取样点 \(a\) <output id="o-da">2</output></label><input id="s-da" type="range" min="0.6" max="3" step="0.1" value="2" data-dp="1"></div>
+    <div class="readout" id="delta-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左图青线是归一化高斯核 \(\delta_\epsilon\)，朱红虚线是矩形核，两者面积都是 \(1\)。拖 \(\epsilon\) 变小：峰冲出画框，宽度缩到看不见，读数里的“峰高”按 \(1/\epsilon\) 增长。右图把核搬到 \(a\) 处，金色曲线是 \(f(x)=x^2+1\)；核扫过的地方被加权平均，读数给出 \(\int f\delta_\epsilon(x-a)\mathrm dx=f(a)+\epsilon^2\)，\(\epsilon\to0\) 时精确回到 \(f(a)\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-09-02">筛选：把某一点的值夹出来</h2>
+
+<p>由定义直接读出筛选性质：</p>
+
+<div class="eq" id="eq-4-2-9-03">
+  \[ \int_{-\infty}^{\infty}f(x)\,\delta(x-a)\,\mathrm dx=f(a). \]
+</div>
+
+<p>δ 像一把镊子，从整条曲线上只夹 \(x=a\) 那一处的值。检验函数 \(f\) 只需在 \(a\) 附近连续；若 \(f\) 光滑，把 \(f\) 在 \(a\) 处展开，逐项积分就得到一条有用的误差公式：</p>
+
+<div class="eq" id="eq-4-2-9-04">
+  \[ \int f(x)\,\delta_\epsilon(x-a)\,\mathrm dx=f(a)+\frac{\epsilon^2}{2}f''(a)+\cdots, \]
+</div>
+
+<p>偶数阶项留下，奇数阶项因核对称而消掉。算例 9.1 会拿它核对一个具体数。</p>
+
+<p><b>缩放。</b>对 \(a\ne0\)，</p>
+
+<div class="eq" id="eq-4-2-9-05">
+  \[ \delta(ax)=\frac{1}{|a|}\delta(x),\qquad \delta(x-a)=\delta(a-x). \]
+</div>
+
+<p>换元 \(u=ax\)，\(\mathrm dx=\mathrm du/|a|\)（\(a\lt0\) 时上下限互换，绝对值从那里来）：</p>
+
+<div class="eq" id="eq-4-2-9-06">
+  \[ \int\delta(ax)\phi(x)\,\mathrm dx=\frac{1}{|a|}\int\delta(u)\phi(u/a)\,\mathrm du=\frac{\phi(0)}{|a|}. \]
+</div>
+
+<p>右边正是 \(\frac{1}{|a|}\langle\delta,\phi\rangle\)。量纲上，δ 的单位是自变量单位的倒数：若 \(x\) 以 m 计，δ 的单位是 \(\mathrm m^{-1}\)。写成 \(\delta(2x)=\delta(x)\)，量纲立刻对不上。</p>
+
+<p><b>导数。</b>分部积分，边界项因 δ 支在原点而消失：</p>
+
+<div class="eq" id="eq-4-2-9-07">
+  \[ \langle\delta',\phi\rangle=\int\delta'(x)\phi(x)\,\mathrm dx=-\int\delta(x)\phi'(x)\,\mathrm dx=-\phi'(0). \]
+</div>
+
+<p>所以 \(\delta'\) 筛出来的是斜率，不是函数值，还带一个负号。它对应“一正一负两个相邻点”的极限：电偶极子的电荷密度、力偶的分布，都是这个形状。</p>
+
+<h2 id="s-L3-09-03">δ 的频谱，平得像一条直线</h2>
+
+<p>把 δ 代进傅里叶变换，积分被筛选性质一击即中：</p>
+
+<div class="eq" id="eq-4-2-9-08">
+  \[ \mathcal F[\delta(t)]=\int\delta(t)\,\mathrm e^{-\mathrm i\omega t}\,\mathrm dt=1,\qquad \mathcal F[1]=2\pi\delta(\omega). \]
+</div>
+
+<p>理想脉冲在所有频率上等幅。这一条解释了为什么敲一下能听出物体的全部共振：冲激把所有模态同时点燃，之后听到的是系统自己的衰减。反过来，常数只含零频一个成分，它的频谱是一根立在原点的 δ。</p>
+
+<p>把 \(\frac{1}{2\pi}\int\mathrm e^{\mathrm i(\omega-\omega')t}\mathrm dt=\delta(\omega-\omega')\) 看成连续频率基的正交归一，δ 就是连续指标下的 Kronecker 符号。傅里叶级数的 \(\delta_{mn}\) 与这里的 \(\delta(\omega-\omega')\) 是同一件事的两个版本：一个数离散的指标，一个数连续的指标。</p>
+
+<div class="wrong">
+  <span class="tag">把 δ 当普通函数做四则运算</span>
+  <p>写 \(\delta(0)=\infty\)，再算 \(\delta(x)^2\) 或 \(\delta(x)/x\)。这些表达式没有定义。δ 只在积分里、与检验函数配对时才有意义；\(\delta^2\) 连“面积”都无从谈起。真要处理两个 δ 相乘，得先回到具体的逼近序列，算完再取极限，而结果依赖逼近方式。</p>
+</div>
+
+<h2 id="s-L3-09-04">卷积：翻转、平移、量重叠</h2>
+
+<p>定义</p>
+
+<div class="eq" id="eq-4-2-9-09">
+  \[ (f*g)(t)=\int_{-\infty}^{\infty}f(\tau)\,g(t-\tau)\,\mathrm d\tau. \]
+</div>
+
+<p>四步动作：把 \(g\) 关于纵轴翻转，平移 \(t\)，与 \(f\) 逐点相乘，再积分。结果是一个关于 \(t\) 的函数：\(t\) 每动一下，窗口滑过一段，积出来的数就是两者的“重叠面积”。</p>
+
+<p>四条性质。交换律靠换元 \(u=t-\tau\)：</p>
+
+<div class="eq" id="eq-4-2-9-10">
+  \[ (f*g)(t)=\int f(\tau)g(t-\tau)\,\mathrm d\tau=\int f(t-u)g(u)\,\mathrm du=(g*f)(t). \]
+</div>
+
+<p>结合律来自二重积分的换序；平移律 \((f(t-t_0))*g=(f*g)(t-t_0)\) 只动指标。最要紧的是第四条：</p>
+
+<div class="eq" id="eq-4-2-9-11">
+  \[ (f*\delta)(t)=\int f(\tau)\,\delta(t-\tau)\,\mathrm d\tau=f(t). \]
+</div>
+
+<p>δ 是卷积的单位元。与它卷积，函数原样不动。用系统的语言说：一个冲激响应为 δ 的系统，对任何输入都原样输出，它就是恒等系统。</p>
+
+<figure class="lab" id="fig-conv">
+  <div class="lab-head"><span class="fig-no">图 2-08</span><h3>滑动窗口下的重叠面积</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="左为两个矩形函数翻转平移后的重叠，右为卷积结果随 t 变化"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-ct">平移量 \(t\) <output id="o-ct">0.6</output></label><input id="s-ct" type="range" min="-0.4" max="2.6" step="0.05" value="0.6" data-dp="2"></div>
+    <div class="ctrl"><label for="s-cw">第二脉冲宽 \(w\) <output id="o-cw">1</output></label><input id="s-cw" type="range" min="0.5" max="1.5" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="conv-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左图青线是 \(f(\tau)=\mathbf 1_{[0,1]}\)，朱红虚线是翻转平移后的 \(g(t-\tau)\)，浅青块是两者的重叠。拖 \(t\)：窗口从左扫到右，重叠先增后减，右图的红点同步画出一条折线。\(w=1\) 时是等腰三角形，峰高 \(1\)、底边 \([0,2]\)；把 \(w\) 拖到 \(1.5\)，顶部出现一段平台，峰高仍是 \(1\)。面积始终等于两脉冲面积之积。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-09-05">卷积定理：时域滑动，频域相乘</h2>
+
+<p>把卷积的傅里叶变换写出来，交换积分次序（绝对可积时 Fubini 定理保证合法）：</p>
+
+<div class="eq" id="eq-4-2-9-12">
+  \[ \mathcal F[f*g]=\int\left[\int f(\tau)g(t-\tau)\,\mathrm d\tau\right]\mathrm e^{-\mathrm i\omega t}\,\mathrm dt \]
+</div>
+
+<div class="eq" id="eq-4-2-9-13">
+  \[ =\int f(\tau)\mathrm e^{-\mathrm i\omega\tau}\,\mathrm d\tau\int g(u)\mathrm e^{-\mathrm i\omega u}\,\mathrm du=\hat f(\omega)\,\hat g(\omega). \]
+</div>
+
+<p>两行就完了。时域里一次滑动加权，频域里只是一个逐频率相乘。这条定理把卷积从积分降成乘法，后面解微分方程、设计滤波器全靠它。</p>
+
+<p>本卷的约定下，定理右边没有 \(2\pi\)。若正变换取 \(1/\sqrt{2\pi}\)，形式会变，出现因子之前先确认约定，别两头各挂一半。</p>
+
+<h2 id="s-L3-09-06">敲一下，就知道它对一切输入的反应</h2>
+
+<p>设线性时不变系统 \(L[\cdot]\)，输入 \(f\)，输出 \(y\)。若 \(h\) 满足</p>
+
+<div class="eq" id="eq-4-2-9-14">
+  \[ L[h]=\delta(t),\qquad h(t)=0\ (t\lt0), \]
+</div>
+
+<p>则 \(y=h*f\) 满足 \(L[y]=f\)。理由一行：\(L[h*f]=(Lh)*f=\delta*f=f\)。第一步用了线性与时不变，第二步用了卷积的单位元性质。解任意输入的微分方程，从此降成“解一次冲激响应，再做一次卷积”。频域里更省事：\(\hat y=\hat h\hat f\)，输出频谱等于传递函数乘输入频谱。</p>
+
+<p><b>RC 电路。</b>取 \(L=\dfrac{\mathrm d}{\mathrm dt}+\dfrac{1}{RC}\)。解 \(h'+\frac{1}{RC}h=\delta\)：\(t\gt0\) 时方程齐次，\(h=A\mathrm e^{-t/RC}\)；在 \(t=0\) 两侧积分，\(\int_{0^-}^{0^+}h'\,\mathrm dt=h(0^+)=1\)（右端 δ 的贡献），故 \(A=1\)，</p>
+
+<div class="eq" id="eq-4-2-9-15">
+  \[ h(t)=\mathrm e^{-t/RC}\quad(t\gt0). \]
+</div>
+
+<p>量纲核对：\(L[h]=\delta\) 两边同量纲。若把系数写成 \((1/RC)\mathrm e^{-t/RC}\)，则 \(h(0^+)=1/(RC)\)，与跳变条件矛盾，还会在方程里留下 \((1/RC)\delta\) 的残差。因果性体现在 \(t\lt0\) 时 \(h=0\)：系统不会提前响应。稳定性要看 \(\int|h|\mathrm dt=RC\lt\infty\)，有界输入给有界输出。</p>
+
+<p>同一个系统在频率域是一个低通：\(H(\mathrm i\omega)=1/(1+\mathrm i\omega RC)\)。频率越高，增益 \(1/\sqrt{1+(\omega RC)^2}\) 越小，相位滞后越多。图 2-09 把三个频率成分同时送进去，拖截止频率就能看到高频怎样被削掉。</p>
+
+<figure class="lab" id="fig-lp">
+  <div class="lab-head"><span class="fig-no">图 2-09</span><h3>低通：截止频率以下放行，以上削掉</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="三个正弦成分叠加的输入与一阶低通后的输出"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-wcl">截止频率 \(\omega_c\) <output id="o-wcl">2.0</output> rad/s</label><input id="s-wcl" type="range" min="0.5" max="20" step="0.1" value="2" data-dp="1"></div>
+    <div class="readout" id="lp-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>灰色虚线是输入 \(\sin t+0.7\sin6t+0.4\sin14t\)，青线是经过 \(H=1/(1+\mathrm i\omega/\omega_c)\) 之后的输出。把 \(\omega_c\) 拖到 \(1\) 附近：只剩慢的那一项，曲线变成一条近乎干净的正弦；拖到 \(20\)：三条曲线几乎重合，高频细节全回来。读数给出三个频率各自的增益，\(1/\sqrt{1+(\omega/\omega_c)^2}\)。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">缩放漏掉 \(1/|a|\)</span>
+  <p>写 \(\delta(2x)=\delta(x)\)。拿积分检验：\(\int\delta(2x)\mathrm dx=\frac12\int\delta(u)\mathrm du=\frac12\)，不等于 \(1\)。正确写法 \(\delta(2x)=\frac12\delta(x)\)。凡是 δ 的自变量被缩放，面积就要按比例补回来。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把卷积当成逐点乘积</span>
+  <p>写 \((f*g)(t)=f(t)g(t)\)。两者维数都不一样：两个矩形脉冲的卷积是三角形，不是矩形；乘积会把支撑集取交集，卷积把支撑集相加。只有与 δ 卷积时才“像没动过”，那是单位元的性质，不是乘法的性质。</p>
+</div>
+
+<h2 id="s-L3-09-07">两个带数的算例</h2>
+
+<p><b>算例 9.1（δ 的近似序列与筛选）。</b>取高斯核 \(\delta_\epsilon(x)=\dfrac{1}{\sqrt{2\pi}\,\epsilon}\mathrm e^{-x^2/(2\epsilon^2)}\)，\(\epsilon=0.1\)。</p>
+
+<p>归一化保证 \(\int\delta_\epsilon\,\mathrm dx=1\)，对任何 \(\epsilon\) 严格成立。峰值 \(\delta_\epsilon(0)=1/(\sqrt{2\pi}\cdot0.1)=1/0.25066\approx3.989\)。半高宽由 \(\mathrm e^{-x^2/(2\epsilon^2)}=1/2\) 得 \(x=\pm\epsilon\sqrt{2\ln2}=\pm0.1177\)，宽 \(2.355\epsilon=0.2355\)。</p>
+
+<p>取 \(f(x)=x^2+1\)，算 \(\int f(x)\delta_\epsilon(x-2)\mathrm dx\)。核以 \(2\) 为中心、方差 \(0.01\)，二阶矩有限，可以展开：</p>
+
+<div class="eq" id="eq-4-2-9-16">
+  \[ \int f\,\delta_\epsilon(x-2)\,\mathrm dx=f(2)+\frac{\epsilon^2}{2}f''(2)+\cdots=5+\frac{0.01}{2}\cdot2=5.01. \]
+</div>
+
+<p>直接算也一样：高斯核下 \(\int(x^2+1)\delta_\epsilon(x-2)\mathrm dx=(2^2+\epsilon^2)+1=5.01\)。\(\epsilon\to0\) 时严格给 \(5\)。量纲：\(\delta_\epsilon\) 的单位是 \(1/[x]\)，\(\epsilon\) 与 \(x\) 同单位，指数无量纲，整式单位 \(\mathrm m^{-1}\)，正确。适用条件：\(f\) 在 \(2\) 附近二阶可导。换成柯西核，二阶矩发散，这个 \(\epsilon^2\) 展开就不成立，只能谈一阶加权，不能谈方差。</p>
+
+<p><b>算例 9.2（两个矩形脉冲的卷积是三角形）。</b>取 \(f=g=\mathbf 1_{[0,1]}\)。</p>
+
+<p>直接算：\((f*f)(t)=\int_0^1\mathbf 1_{[0,1]}(t-\tau)\,\mathrm d\tau\)。条件 \(0\lt t-\tau\lt1\) 即 \(t-1\lt\tau\lt t\)，与 \(0\lt\tau\lt1\) 的交集长度：\(0\lt t\lt1\) 时为 \(t\)；\(1\lt t\lt2\) 时为 \(2-t\)；其余为零。图形是底边 \([0,2]\)、峰高 \(1\)、峰位 \(1\) 的三角形。</p>
+
+<p>面积核对：三角形面积 \(\frac12\cdot2\cdot1=1\)，等于两个矩形面积之积 \(1\cdot1\)。卷积保持总面积，因为 \(\int(f*g)=\int f\int g\)。频域核对：\(\hat f(\omega)=\dfrac{1-\mathrm e^{-\mathrm i\omega}}{\mathrm i\omega}\)，</p>
+
+<div class="eq" id="eq-4-2-9-17">
+  \[ |\hat f|^2=\frac{2-2\cos\omega}{\omega^2}=\frac{4\sin^2(\omega/2)}{\omega^2}, \]
+</div>
+
+<p>而三角形的变换正是 \(\hat f^2\)，与卷积定理一致。</p>
+
+<div class="note">
+  <p><b>δ 的量纲。</b>\(x\) 以 m 计时，\(\delta(x)\) 的单位是 \(\mathrm m^{-1}\)，不是无量纲。量纲换算时漏掉 \(1/|a|\)，多半就是忘了这一条。冲激响应 \(h\) 也一样：\(L[h]=\delta\) 里 \(L\) 带一个 \(1/\mathrm s\)，所以 \(h\) 无量纲。</p>
+</div>
+
+<h2 id="s-L3-09-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>计算 \(\displaystyle\int_{-\infty}^{\infty}(x^2+1)\,\delta(2x-4)\,\mathrm dx\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>缩放：</b>\(\delta(2x-4)=\delta\bigl(2(x-2)\bigr)=\frac12\delta(x-2)\)。</p>
+    <p><b>筛选：</b>\(\frac12\int(x^2+1)\delta(x-2)\,\mathrm dx=\frac12(4+1)=2.5\)。</p>
+    <p><b>顺序：</b>先缩放、再筛选，不能反。若直接写 \(f(2)=5\)，就漏了 \(1/2\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(f(t)=\mathrm e^{-t}\mathbf 1_{[0,\infty)}(t)\) 与 \(g(t)=\mathbf 1_{[0,1]}(t)\) 的卷积。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>分段：</b>\((f*g)(t)=\int_0^1\mathrm e^{-(t-\tau)}\mathbf 1_{[0,\infty)}(t-\tau)\,\mathrm d\tau\)，被积函数要求 \(\tau\lt t\)。</p>
+    <p><b>\(0\lt t\lt1\)：</b>\(\int_0^{t}\mathrm e^{-(t-\tau)}\mathrm d\tau=\mathrm e^{-t}(\mathrm e^{t}-1)=1-\mathrm e^{-t}\)。</p>
+    <p><b>\(t\gt1\)：</b>\(\int_0^{1}\mathrm e^{-(t-\tau)}\mathrm d\tau=\mathrm e^{-t}(\mathrm e-1)=(1-\mathrm e^{-1})\mathrm e^{-t}\)。</p>
+    <p><b>\(t\lt0\)：</b>\(0\)，因果。核对：\(t\to\infty\) 时输出按 \(\mathrm e^{-t}\) 衰减，矩形脉冲的面积 \(1\) 被系统记住后慢慢释放，这正是 RC 电路对矩形脉冲的响应形状。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>计算 \(\displaystyle\int_{-\infty}^{\infty}f(x)\,\delta'(x)\,\mathrm dx\)，并说明为什么不是 \(f(0)\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>分部积分：</b>\(\int f\delta'=[f\delta]_{-\infty}^{\infty}-\int f'\delta=-f'(0)\)。边界项为零，因为 δ 支在原点。</p>
+    <p><b>结论：</b>筛出来的是 \(-f'(0)\)，不是 \(f(0)\)。\(\delta'\) 像偶极子：一正一负两个相邻点，夹住的是斜率。负号来自定义 \(\langle\delta',\phi\rangle=-\phi'(0)\) 里已经固定下来的方向。</p>
+    <p><b>物理对应：</b>电偶极子的电荷密度是 \(-\mathbf p\cdot\nabla\delta\)，力偶的分布是 \(\delta'\)。多极展开在第 6 卷电动力学里系统出现。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-08.html"><span class="dir">上一课 · L3-08</span><span class="to">← 傅里叶变换</span></a><a class="next" href="L3-10.html"><span class="dir">下一课 · L3-10</span><span class="to">拉普拉斯变换 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 2-07 δ 的逼近与筛选 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-delta svg');
+    var LX0=64, LX1=332, RX0=412, RX1=686, YB=318, YT=64;
+    var XM=1.2, YML=9, YMR=15;
+    function xL(x){ return LX0 + (x+XM)/(2*XM)*(LX1-LX0); }
+    function yL(v){ return YB - (Math.min(v,YML)/YML)*(YB-YT); }
+    function xR(x){ return RX0 + (x/3.6)*(RX1-RX0); }
+    function yR(v){ return YB - (Math.min(v,YMR)/YMR)*(YB-YT); }
+
+    var g0 = el('g', {}, svg);
+    el('line', {x1:LX0-6, y1:YB, x2:LX1+8, y2:YB, class:'axis'}, g0);
+    el('line', {x1:xL(0), y1:YB+4, x2:xL(0), y2:YT-14, class:'axis'}, g0);
+    el('line', {x1:RX0-6, y1:YB, x2:RX1+8, y2:YB, class:'axis'}, g0);
+    el('line', {x1:RX0, y1:YB+4, x2:RX0, y2:YT-14, class:'axis'}, g0);
+    el('text', {x:LX1-8, y:YB+20, 'font-size':'10.5', fill:'#7c7566', text:'x'}, g0);
+    el('text', {x:LX0-4, y:YT-22, 'font-size':'11', fill:'#7c7566', text:'δ_ε'}, g0);
+    el('text', {x:RX1-14, y:YB+20, 'font-size':'10.5', fill:'#7c7566', text:'x'}, g0);
+    el('text', {x:RX0-2, y:YT-22, 'font-size':'11', fill:'#7c7566', text:'f'}, g0);
+    el('text', {x:LX0-16, y:YB+18, 'font-size':'10', fill:'#7c7566', text:'0'}, g0);
+    el('text', {x:RX0-12, y:YB+18, 'font-size':'10', fill:'#7c7566', text:'0'}, g0);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var e = parseFloat(document.getElementById('s-eps').value);
+      var a = parseFloat(document.getElementById('s-da').value);
+      L.clear(gDyn);
+
+      /* 左：高斯核与矩形核 */
+      var d='', i, x, v;
+      for(i=0;i<=600;i++){
+        x = -XM + 2*XM*i/600;
+        v = Math.exp(-x*x/(2*e*e))/(Math.sqrt(2*Math.PI)*e);
+        d += (i?'L':'M') + xL(x).toFixed(1) + ' ' + yL(v).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':2.2, 'stroke-linejoin':'round'}, gDyn);
+
+      var hr = 1/(2*e), dxr = xL(e)-xL(0);
+      d = 'M'+(xL(0)-dxr).toFixed(1)+' '+YB+' L'+(xL(0)-dxr).toFixed(1)+' '+yL(hr).toFixed(1)+
+          ' L'+(xL(0)+dxr).toFixed(1)+' '+yL(hr).toFixed(1)+' L'+(xL(0)+dxr).toFixed(1)+' '+YB;
+      el('path', {d:d, fill:'none', stroke:'#a8442c', 'stroke-width':2, 'stroke-dasharray':'5 4'}, gDyn);
+
+      /* 右：f(x)=x^2+1 与 a 处的核 */
+      el('rect', {x:xR(Math.max(0,a-2*e)), y:YT-10, width:(xR(Math.min(3.6,a+2*e))-xR(Math.max(0,a-2*e))), height:YB-YT+10, fill:'#dbe8e6'}, gDyn);
+
+      d='';
+      for(i=0;i<=360;i++){
+        x = 3.6*i/360;
+        d += (i?'L':'M') + xR(x).toFixed(1) + ' ' + yR(x*x+1).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#a9853f', 'stroke-width':2.2}, gDyn);
+
+      var hk = 1/(Math.sqrt(2*Math.PI)*e);
+      d='';
+      for(i=0;i<=180;i++){
+        x = a-3*e + 6*e*i/180;
+        v = hk*Math.exp(-(x-a)*(x-a)/(2*e*e));
+        d += (i?'L':'M') + xR(x).toFixed(1) + ' ' + yR(v).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':2.2}, gDyn);
+
+      el('circle', {cx:xR(a), cy:yR(a*a+1), r:5, fill:'#a8442c'}, gDyn);
+      el('text', {x:xR(a)+7, y:yR(a*a+1)-9, 'font-size':'10.5', fill:'#a8442c', text:'f(a)', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, gDyn);
+
+      var val = a*a + 1 + e*e;
+      document.getElementById('delta-read').innerHTML =
+        'ε = '+num(e,2)+'　峰高 = '+num(hk,2)+'　半高宽 = '+num(2.355*e,3)+'　面积 = 1.000　'+
+        '∫f δ_ε(x−a)dx = '+num(val,3)+'　f(a) = '+num(a*a+1,2)+'　差 = '+num(e*e,3);
+    }
+    L.bind('s-eps', draw);
+    L.bind('s-da', draw);
+    draw();
+  })();
+
+  /* ---------- 图 2-08 卷积的重叠面积 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-conv svg');
+    var LX0=64, LX1=332, RX0=414, RX1=686, YB=296, H=104;
+    var TMIN=-0.4, TMAX=2.6;
+    function xL(t){ return LX0 + (t-TMIN)/(TMAX-TMIN)*(LX1-LX0); }
+    function xR(t){ return RX0 + (t-TMIN)/(TMAX-TMIN)*(RX1-RX0); }
+    function yR(v){ return YB - (Math.min(v,1.05)/1.05)*H; }
+
+    var g0 = el('g', {}, svg);
+    el('line', {x1:LX0-6, y1:YB, x2:LX1+8, y2:YB, class:'axis'}, g0);
+    el('line', {x1:RX0-6, y1:YB, x2:RX1+8, y2:YB, class:'axis'}, g0);
+    el('text', {x:LX1-16, y:YB+20, 'font-size':'10.5', fill:'#7c7566', text:'τ'}, g0);
+    el('text', {x:RX1-16, y:YB+20, 'font-size':'10.5', fill:'#7c7566', text:'t'}, g0);
+    el('text', {x:LX0-14, y:YB+18, 'font-size':'10', fill:'#7c7566', text:'0'}, g0);
+    el('text', {x:xL(1)-2, y:YB+18, 'font-size':'10', fill:'#7c7566', text:'1'}, g0);
+    el('text', {x:RX0-10, y:YB-H-14, 'font-size':'11', fill:'#7c7566', text:'(f*g)'}, g0);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var t = parseFloat(document.getElementById('s-ct').value);
+      var w = parseFloat(document.getElementById('s-cw').value);
+      L.clear(gDyn);
+
+      /* 重叠块 */
+      var lo = Math.max(0, t-w), hi = Math.min(1, t);
+      if(hi > lo){
+        el('rect', {x:xL(lo), y:YB-H, width:xL(hi)-xL(lo), height:H, fill:'#dbe8e6'}, gDyn);
+      }
+      /* f 与 g */
+      var d = 'M'+xL(0)+' '+YB+' L'+xL(0)+' '+(YB-H)+' L'+xL(1)+' '+(YB-H)+' L'+xL(1)+' '+YB;
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':2.2}, gDyn);
+      d = 'M'+xL(t-w)+' '+YB+' L'+xL(t-w)+' '+(YB-H)+' L'+xL(t)+' '+(YB-H)+' L'+xL(t)+' '+YB;
+      el('path', {d:d, fill:'none', stroke:'#a8442c', 'stroke-width':2, 'stroke-dasharray':'5 4'}, gDyn);
+
+      function ov(s){
+        var A = Math.max(0, s-w), B = Math.min(1, s);
+        return Math.max(0, B-A);
+      }
+      d='';
+      var i, s, v;
+      for(i=0;i<=600;i++){
+        s = TMIN + (TMAX-TMIN)*i/600;
+        v = ov(s);
+        d += (i?'L':'M') + xR(s).toFixed(1) + ' ' + yR(v).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':2.2, 'stroke-linejoin':'round'}, gDyn);
+
+      var vt = ov(t);
+      el('line', {x1:xR(t), y1:YB-H-10, x2:xR(t), y2:YB, stroke:'#a9853f', 'stroke-width':1.2, 'stroke-dasharray':'5 4'}, gDyn);
+      el('circle', {cx:xR(t), cy:yR(vt), r:5, fill:'#a8442c'}, gDyn);
+
+      document.getElementById('conv-read').innerHTML =
+        't = '+num(t,2)+'　w = '+num(w,2)+'　重叠长度 = '+num(vt,3)+
+        '　峰值 = '+num(Math.min(1,w),2)+'　支撑区间 = ['+num(0,0)+', '+num(1+w,2)+']';
+    }
+    L.bind('s-ct', draw);
+    L.bind('s-cw', draw);
+    draw();
+  })();
+
+  /* ---------- 图 2-09 一阶低通 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-lp svg');
+    var X0=64, X1=690, CY=200, AMP=66, TMAX=12;
+    function x(t){ return X0 + (t/TMAX)*(X1-X0); }
+    function y(v){ return CY - v*AMP; }
+
+    var g0 = el('g', {}, svg);
+    el('line', {x1:X0-6, y1:CY, x2:X1+6, y2:CY, class:'axis'}, g0);
+    el('line', {x1:X0, y1:CY-AMP*2.4, x2:X0, y2:CY+AMP*2.4, class:'axis'}, g0);
+    el('text', {x:X1-62, y:CY+AMP*2.4+22, 'font-size':'10.5', fill:'#7c7566', text:'t (s)'}, g0);
+    el('text', {x:X0-18, y:CY-AMP*2.4-8, 'font-size':'11', fill:'#7c7566', text:'y'}, g0);
+    el('text', {x:X0-12, y:CY+18, 'font-size':'10', fill:'#7c7566', text:'0'}, g0);
+
+    var gDyn = el('g', {}, svg);
+
+    function input(t){
+      return Math.sin(t) + 0.7*Math.sin(6*t) + 0.4*Math.sin(14*t);
+    }
+
+    function draw(){
+      var wc = parseFloat(document.getElementById('s-wcl').value);
+      var ws = [1, 6, 14], amps = [1, 0.7, 0.4];
+      var gains = [], phases = [], k;
+      for(k=0;k<3;k++){
+        var r = ws[k]/wc;
+        gains.push(1/Math.sqrt(1+r*r));
+        phases.push(-Math.atan(r));
+      }
+      function output(t){
+        var s = 0;
+        for(k=0;k<3;k++) s += amps[k]*gains[k]*Math.sin(ws[k]*t + phases[k]);
+        return s;
+      }
+
+      L.clear(gDyn);
+      var d='', i, t, v, peak=0;
+      for(i=0;i<=720;i++){
+        t = TMAX*i/720;
+        d += (i?'L':'M') + x(t).toFixed(1) + ' ' + y(input(t)).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#7c7566', 'stroke-width':1.4, 'stroke-dasharray':'4 4'}, gDyn);
+
+      d='';
+      for(i=0;i<=720;i++){
+        t = TMAX*i/720;
+        v = output(t);
+        if(Math.abs(v) > peak) peak = Math.abs(v);
+        d += (i?'L':'M') + x(t).toFixed(1) + ' ' + y(v).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':2.2, 'stroke-linejoin':'round'}, gDyn);
+
+      el('text', {x:X0+8, y:CY-AMP*2.4-8, 'font-size':'10.5', fill:'#7c7566', text:'灰虚线：输入　青线：输出'}, gDyn);
+
+      document.getElementById('lp-read').innerHTML =
+        'ω_c = '+num(wc,1)+' rad/s　增益：1 rad/s → '+num(gains[0],3)+
+        '　6 rad/s → '+num(gains[1],3)+'　14 rad/s → '+num(gains[2],3)+
+        '　输出峰值 = '+num(peak,2);
+    }
+    L.bind('s-wcl', draw);
+    draw();
+  })();
+})();
+</script>
+</body>
+</html>

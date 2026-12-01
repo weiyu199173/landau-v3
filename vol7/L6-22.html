@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L6-22 全卷复盘：依赖图、必推清单与误区 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 7 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L6-01.html">01</a><a href="L6-02.html">02</a><a href="L6-03.html">03</a>
+    <a href="L6-04.html">04</a><a href="L6-05.html">05</a><a href="L6-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 7 卷 · 第 5 章 · L6-22</span></div>
+  <h1>全卷复盘：依赖图、必推清单与误区</h1>
+  <p class="standfirst">把书合上，在一张白纸上从左上角画一个点，写“度规”。往右下画箭头，写“联络”；再画箭头，写“黎曼”。一直画到“史瓦西解”。如果这张图你能不看笔记画出来，这一卷的主干就长在你身上了；如果画到一半卡住，卡住的那个箭头，就是需要回去重做的那一课。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：全卷 L6-01 至 L6-21</span>
+    <span>这一节解决：依赖图 · 两条主链 · 数字账本 · 误区 · 第 8 卷接口</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>复盘的记账口径。</b>几何单位 \(G=c=1\)，号差 \((+,-,-,-)\)。场方程 \(G_{\mu\nu}=\kappa T_{\mu\nu}\)，\(\kappa=8\pi G/c^{4}\)，只有一个写法。黑洞温度记 \(T_{\rm H}\)，表面引力记 \(\varkappa\)，与场方程的 \(\kappa\) 分开。年龄有三个数：\(1/H_{0}=14.0\ \mathrm{Gyr}\) 是量级尺，纯物质 \(2/(3H_{0})=9.3\ \mathrm{Gyr}\)，\(\Lambda\)CDM 积分给 \(13.3\ \mathrm{Gyr}\)。13.3 与 14.0 相差 4.7%，可以同时出现，但不能把 13.3 写成 \(1/H_{0}\)。</p>
+</div>
+
+<p class="lede">复盘不是把二十几课再念一遍。真正要带走的是三样东西：一张依赖图，告诉你哪个公式从哪来；两条主链，告诉你哪几推导必须能自己动手；一张误区表，告诉你哪里最容易自我欺骗。公式可以查，这三样查不到。</p>
+
+<h2 id="s-L6-22-01">依赖图：箭头是推导方向，不是教学顺序</h2>
+
+<p>全卷的主干是一条单向链，后面的每一课只依赖前面的课。输入只有一个：度规 \(g_{\mu\nu}\)。它告诉你两点之间的间隔怎么算。对度规求一次导数，得到联络 \(\Gamma^{\lambda}{}_{\mu\nu}\)；对联络再求导并组合，得到黎曼张量 \(R^{\rho}{}_{\sigma\mu\nu}\)；缩并一次得到里奇张量 \(R_{\mu\nu}\)，再缩并得到标量曲率 \(R\)；把里奇与标量按特定比例组合，得到爱因斯坦张量 \(G_{\mu\nu}\)；令它正比于物质，就是场方程；解一个具体的对称性，得到史瓦西度规；最后把几何量翻译成观测量，才有偏折、进动、红移、视界。</p>
+
+<p>读这张图有三条规则。第一，箭头表示“可以由前者算出后者”，不表示“上课必须先讲前者”。历史上人类先有牛顿引力，再有场方程，最后才理解度规；教材为了逻辑清楚，把顺序倒过来。第二，分支不改变主干。场方程右边换成理想流体，得到 FRW 宇宙学；史瓦西解往深处走，得到视界与黑洞热力学；把场方程线性化，得到引力波。三条分支都从主干上长出去，不互相依赖。第三，图上的每个节点都要能说出一句“它解决什么问题”，否则那个节点只是背下来的名词。</p>
+
+<figure class="lab" id="fig-dep">
+  <div class="lab-head"><span class="fig-no">图 5-01</span><h3>知识依赖图：一条主干，三条分支</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 400" role="img" aria-label="广义相对论知识的依赖图，主干从度规到史瓦西解，分支到引力波、热力学与宇宙学"><title>广义相对论知识的依赖图，主干从度规到史瓦西解，分支到引力波、热力学与宇宙学</title><desc>广义相对论知识的依赖图，主干从度规到史瓦西解，分支到引力波、热力学与宇宙学</desc><g><line x1="160" y1="60" x2="160" y2="73" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="160,73 156.5,66 163.5,66" fill="var(--muted)"></polygon><line x1="160" y1="103" x2="160" y2="116" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="160,116 156.5,109 163.5,109" fill="var(--muted)"></polygon><line x1="160" y1="146" x2="160" y2="159" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="160,159 156.5,152 163.5,152" fill="var(--muted)"></polygon><line x1="160" y1="189" x2="160" y2="202" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="160,202 156.5,195 163.5,195" fill="var(--muted)"></polygon><line x1="160" y1="232" x2="160" y2="245" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="160,245 156.5,238 163.5,238" fill="var(--muted)"></polygon><line x1="160" y1="275" x2="160" y2="288" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="160,288 156.5,281 163.5,281" fill="var(--muted)"></polygon><line x1="160" y1="318" x2="160" y2="331" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="160,331 156.5,324 163.5,324" fill="var(--muted)"></polygon><line x1="174.2924956150299" y1="255.44757547076824" x2="415.7075043849701" y2="178.55242452923176" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="415.7075043849701,178.55242452923176 410.0999054881102,184.0118049530469 407.9754407078021,177.34197366603294" fill="var(--muted)"></polygon><line x1="174.95045234404688" y1="261.2181850058112" x2="415.0495476559531" y2="280.7818149941888" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="415.0495476559531,280.7818149941888 407.7884267273753,283.70176753842117 408.3569130634205,276.72488977786594" fill="var(--muted)"></polygon><line x1="174.81331744424577" y1="305.35915796334285" x2="415.1866825557542" y2="343.64084203665715" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="415.1866825557542,343.64084203665715 407.72333089032617,345.9963423907545 408.8242712732195,339.08346091677316" fill="var(--muted)"></polygon></g><g style="cursor:pointer"><circle cx="160" cy="45" r="14" fill="var(--page)" stroke="var(--muted)" stroke-width="1.4"></circle><text x="140" y="49" font-size="11" text-anchor="end" fill="var(--ink-2)">度规</text></g><g style="cursor:pointer"><circle cx="160" cy="88" r="14" fill="var(--page)" stroke="var(--muted)" stroke-width="1.4"></circle><text x="140" y="92" font-size="11" text-anchor="end" fill="var(--ink-2)">联络</text></g><g style="cursor:pointer"><circle cx="160" cy="131" r="14" fill="var(--page)" stroke="var(--muted)" stroke-width="1.4"></circle><text x="140" y="135" font-size="11" text-anchor="end" fill="var(--ink-2)">黎曼</text></g><g style="cursor:pointer"><circle cx="160" cy="174" r="14" fill="var(--page)" stroke="var(--muted)" stroke-width="1.4"></circle><text x="140" y="178" font-size="11" text-anchor="end" fill="var(--ink-2)">里奇</text></g><g style="cursor:pointer"><circle cx="160" cy="217" r="14" fill="var(--page)" stroke="var(--muted)" stroke-width="1.4"></circle><text x="140" y="221" font-size="11" text-anchor="end" fill="var(--ink-2)">爱因斯坦</text></g><g style="cursor:pointer"><circle cx="160" cy="260" r="14" fill="var(--page)" stroke="var(--muted)" stroke-width="1.4"></circle><text x="140" y="264" font-size="11" text-anchor="end" fill="var(--ink-2)">场方程</text></g><g style="cursor:pointer"><circle cx="160" cy="303" r="14" fill="var(--page)" stroke="var(--muted)" stroke-width="1.4"></circle><text x="140" y="307" font-size="11" text-anchor="end" fill="var(--ink-2)">史瓦西解</text></g><g style="cursor:pointer"><circle cx="160" cy="346" r="14" fill="var(--page)" stroke="var(--muted)" stroke-width="1.4"></circle><text x="140" y="350" font-size="11" text-anchor="end" fill="var(--ink-2)">三大检验</text></g><g style="cursor:pointer"><circle cx="430" cy="174" r="14" fill="var(--page)" stroke="var(--muted)" stroke-width="1.4"></circle><text x="450" y="178" font-size="11" text-anchor="start" fill="var(--ink-2)">引力波</text></g><g style="cursor:pointer"><circle cx="430" cy="282" r="14" fill="var(--page)" stroke="var(--muted)" stroke-width="1.4"></circle><text x="450" y="286" font-size="11" text-anchor="start" fill="var(--ink-2)">FRW</text></g><g style="cursor:pointer"><circle cx="430" cy="346" r="14" fill="var(--page)" stroke="var(--muted)" stroke-width="1.4"></circle><text x="450" y="350" font-size="11" text-anchor="start" fill="var(--ink-2)">热力学</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>左侧青色主干是几何链：度规 → 联络 → 黎曼 → 里奇 → 爱因斯坦张量 → 场方程 → 史瓦西解 → 三大检验。右侧三条分支分别通向引力波（L6-21）、黑洞热力学（L6-17）与 FRW 宇宙学（L6-18）。节点可点击，悬停会加深描边；读出的课号按本卷目录，不按原文顺序。箭头方向是推导方向：从度规出发，一路算到可观测量。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-22-02">必推清单 A：几何主链</h2>
+
+<p>“必推”的意思是：合上书，拿一张纸，能从度规算到史瓦西，中间不查公式。五步，每一步只用一个公式。</p>
+
+<p><b>第一步，度规到联络。</b></p>
+
+<div class="eq" id="eq-7-5-22-01">
+  \[ \Gamma^{\lambda}{}_{\mu\nu}
+     =\tfrac12 g^{\lambda\sigma}
+     \bigl(\partial_{\mu}g_{\nu\sigma}+\partial_{\nu}g_{\mu\sigma}-\partial_{\sigma}g_{\mu\nu}\bigr). \]
+</div>
+
+<p>这条公式必须能对具体度规手算。最便宜的练习是二维球面 \(\mathrm ds^{2}=a^{2}(\mathrm d\theta^{2}+\sin^{2}\theta\,\mathrm d\phi^{2})\)：非零分量只有 \(\Gamma^{\theta}{}_{\phi\phi}=-\sin\theta\cos\theta\) 与 \(\Gamma^{\phi}{}_{\theta\phi}=\cot\theta\)。算完再用测地线方程检查：赤道上的大圆满足 \(\ddot\theta=0\)、\(\ddot\phi=0\)，说明“直线”在球面上就是大圆。</p>
+
+<p><b>第二步，联络到黎曼。</b></p>
+
+<div class="eq" id="eq-7-5-22-02">
+  \[ R^{\rho}{}_{\sigma\mu\nu}
+     =\partial_{\mu}\Gamma^{\rho}{}_{\nu\sigma}
+     -\partial_{\nu}\Gamma^{\rho}{}_{\mu\sigma}
+     +\Gamma^{\rho}{}_{\mu\lambda}\Gamma^{\lambda}{}_{\nu\sigma}
+     -\Gamma^{\rho}{}_{\nu\lambda}\Gamma^{\lambda}{}_{\mu\sigma}. \]
+</div>
+
+<p>要能说清一件事：\(\Gamma\) 不是张量，\(R\) 是张量。判据不是“看起来像”，而是“换坐标后按张量规则变换”。联络多出来的那两项，正好在求导与乘积的组合里抵消。黎曼张量有 20 个独立分量，这个数字来自对称性计数：先有 \(4^{4}=256\)，再用反对称、循环恒等式逐层砍。</p>
+
+<p><b>第三步，黎曼到里奇与标量。</b></p>
+
+<div class="eq" id="eq-7-5-22-03">
+  \[ R_{\mu\nu}=R^{\rho}{}_{\mu\rho\nu},
+     \qquad R=g^{\mu\nu}R_{\mu\nu}. \]
+</div>
+
+<p>史瓦西是真空解，所以 \(R_{\mu\nu}=0\)、\(R=0\)，但黎曼不为零——潮汐还在。这个“里奇为零而曲率不为零”的事实，是理解引力波与黑洞的关键：真空不等于平直。手算至少检查一个分量，比如 \(R_{tt}=0\)，用 L6-12 的公式对一遍。</p>
+
+<p><b>第四步，里奇到爱因斯坦张量。</b></p>
+
+<div class="eq" id="eq-7-5-22-04">
+  \[ G_{\mu\nu}=R_{\mu\nu}-\tfrac12 R g_{\mu\nu},
+     \qquad \nabla^{\mu}G_{\mu\nu}\equiv0. \]
+</div>
+
+<p>为什么偏偏是这个组合？因为只有它的协变散度恒为零，而物质的 \(\nabla^{\mu}T_{\mu\nu}=0\) 是守恒律。比安基恒等式不是可选的技巧，它是场方程“右边必须守恒”的数学保证。若换成 \(R_{\mu\nu}\) 直接等于 \(T_{\mu\nu}\)，散度不为零，能量会凭空消失。</p>
+
+<p><b>第五步，场方程。</b></p>
+
+<div class="eq" id="eq-7-5-22-05">
+  \[ G_{\mu\nu}=\kappa T_{\mu\nu},
+     \qquad \kappa=\frac{8\pi G}{c^{4}}. \]
+</div>
+
+<p>系数不能背，要由牛顿极限定出来。这一步放在物理主链里做。几何主链到此结束：再往下就是解具体的度规，不再是恒等式。</p>
+
+<figure class="lab" id="fig-chain">
+  <div class="lab-head"><span class="fig-no">图 5-02</span><h3>必推公式链：点一步，展开一步</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="从度规到联络、黎曼、里奇、爱因斯坦张量、场方程与史瓦西解的公式链"><title>从度规到联络、黎曼、里奇、爱因斯坦张量、场方程与史瓦西解的公式链</title><desc>从度规到联络、黎曼、里奇、爱因斯坦张量、场方程与史瓦西解的公式链</desc><g><g style="cursor:pointer"><rect x="38" y="67" width="124" height="56" rx="2" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"></rect><text x="100" y="91" font-size="11.5" text-anchor="middle" fill="var(--muted)" style="fill: rgb(255, 253, 246);">度规</text><text x="100" y="109" font-size="11" text-anchor="middle" fill="var(--muted)" style="fill: rgb(255, 253, 246);">gμν</text></g><g style="cursor:pointer"><rect x="178" y="67" width="124" height="56" rx="2" fill="var(--rule-soft)" stroke="var(--rule)" stroke-width="1.2"></rect><text x="240" y="91" font-size="11.5" text-anchor="middle" fill="var(--muted)" style="fill: rgb(124, 117, 102);">联络</text><text x="240" y="109" font-size="11" text-anchor="middle" fill="var(--muted)" style="fill: rgb(124, 117, 102);">Γλμν</text></g><g style="cursor:pointer"><rect x="318" y="67" width="124" height="56" rx="2" fill="var(--rule-soft)" stroke="var(--rule)" stroke-width="1.2"></rect><text x="380" y="91" font-size="11.5" text-anchor="middle" fill="var(--muted)" style="fill: rgb(124, 117, 102);">黎曼</text><text x="380" y="109" font-size="11" text-anchor="middle" fill="var(--muted)" style="fill: rgb(124, 117, 102);">Rρσμν</text></g><g style="cursor:pointer"><rect x="458" y="67" width="124" height="56" rx="2" fill="var(--rule-soft)" stroke="var(--rule)" stroke-width="1.2"></rect><text x="520" y="91" font-size="11.5" text-anchor="middle" fill="var(--muted)" style="fill: rgb(124, 117, 102);">里奇</text><text x="520" y="109" font-size="11" text-anchor="middle" fill="var(--muted)" style="fill: rgb(124, 117, 102);">Rμν</text></g><g style="cursor:pointer"><rect x="458" y="217" width="124" height="56" rx="2" fill="var(--rule-soft)" stroke="var(--rule)" stroke-width="1.2"></rect><text x="520" y="241" font-size="11.5" text-anchor="middle" fill="var(--muted)" style="fill: rgb(124, 117, 102);">爱因斯坦</text><text x="520" y="259" font-size="11" text-anchor="middle" fill="var(--muted)" style="fill: rgb(124, 117, 102);">Gμν</text></g><g style="cursor:pointer"><rect x="318" y="217" width="124" height="56" rx="2" fill="var(--rule-soft)" stroke="var(--rule)" stroke-width="1.2"></rect><text x="380" y="241" font-size="11.5" text-anchor="middle" fill="var(--muted)" style="fill: rgb(124, 117, 102);">场方程</text><text x="380" y="259" font-size="11" text-anchor="middle" fill="var(--muted)" style="fill: rgb(124, 117, 102);">G=κT</text></g><g style="cursor:pointer"><rect x="178" y="217" width="124" height="56" rx="2" fill="var(--rule-soft)" stroke="var(--rule)" stroke-width="1.2"></rect><text x="240" y="241" font-size="11.5" text-anchor="middle" fill="var(--muted)" style="fill: rgb(124, 117, 102);">史瓦西解</text><text x="240" y="259" font-size="11" text-anchor="middle" fill="var(--muted)" style="fill: rgb(124, 117, 102);">r=2M</text></g></g><g><line x1="162" y1="95" x2="178" y2="95" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="178,95 171,98.5 171,91.5" fill="var(--muted)"></polygon><line x1="302" y1="95" x2="318" y2="95" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="318,95 311,98.5 311,91.5" fill="var(--muted)"></polygon><line x1="442" y1="95" x2="458" y2="95" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="458,95 451,98.5 451,91.5" fill="var(--muted)"></polygon><line x1="520" y1="123" x2="520" y2="217" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="520,217 516.5,210 523.5,210" fill="var(--muted)"></polygon><line x1="458" y1="245" x2="442" y2="245" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="442,245 449,241.5 449,248.5" fill="var(--muted)"></polygon><line x1="318" y1="245" x2="302" y2="245" stroke="var(--muted)" stroke-width="1.1"></line><polygon points="302,245 309,241.5 309,248.5" fill="var(--muted)"></polygon></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>七个方框按推导顺序排成一条蛇形：上排从左到右是度规、联络、黎曼、里奇，下排从右到左是爱因斯坦张量、场方程、史瓦西解。未展开的框是灰的；点“下一步”逐格点亮，并在下方给出该步的公式与一句理由。也可以直接点已点亮的框回看。全部点亮后，这条链就是本卷的骨架。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-22-03">必推清单 B：物理主链</h2>
+
+<p><b>（1）弱场定 \(8\pi\)。</b>设 \(g_{00}=1+2\Phi/c^{2}\)，\(|\Phi|\ll c^{2}\)。静态弱场里 \(G_{00}\approx2\nabla^{2}\Phi/c^{2}\)，而 \(T_{00}=\rho c^{2}\)。代入 \(G_{00}=\kappa T_{00}\)：</p>
+
+<div class="eq" id="eq-7-5-22-06">
+  \[ \frac{2\nabla^{2}\Phi}{c^{2}}
+     =\frac{8\pi G}{c^{4}}\,\rho c^{2}
+     \quad\Longrightarrow\quad
+     \nabla^{2}\Phi=4\pi G\rho. \]
+</div>
+
+<p>这就是 \(8\pi\) 的来源。若把系数写成 \(4\pi G/c^{4}\)，泊松方程会变成 \(\nabla^{2}\Phi=2\pi G\rho\)，引力弱一半，行星轨道、恒星结构与太阳寿命全错。系数不是约定，是被牛顿极限锁死的。</p>
+
+<p><b>（2）史瓦西到三大检验。</b></p>
+
+<div class="eq" id="eq-7-5-22-07">
+  \[ \mathrm ds^{2}=\Bigl(1-\frac{2M}{r}\Bigr)\mathrm dt^{2}
+     -\Bigl(1-\frac{2M}{r}\Bigr)^{-1}\mathrm dr^{2}
+     -r^{2}\mathrm d\Omega^{2}. \]
+</div>
+
+<p>三个数要记准：水星近日点每世纪多转 \(43''\)；光线偏折 \(1.75''\)，牛顿值只有 \(0.876''\)，正好一半；引力红移 \(z=GM/(Rc^{2})\)。第一项来自 \(g_{00}\) 的时间部分，第二项有一半来自空间弯曲、一半来自时间弯曲，第三项是钟速比。三个检验共用同一个度规，不是三条独立假设。</p>
+
+<p><b>（3）线性化到引力波。</b>\(\Box\bar h_{\mu\nu}=-16\pi T_{\mu\nu}\)，TT 规范只剩 \(h_{+}\) 与 \(h_{\times}\)。单极被能量守恒禁掉，偶极被动量守恒禁掉，领头是四极：</p>
+
+<div class="eq" id="eq-7-5-22-08">
+  \[ P=\frac{32}{5}\frac{G^{4}}{c^{5}}
+     \frac{(m_{1}m_{2})^{2}(m_{1}+m_{2})}{a^{5}}. \]
+</div>
+
+<p><b>（4）视界到热力学。</b>\(r=2M\) 是坐标奇点，Kretschmann 标量 \(K=48M^{2}/r^{6}\) 在那里等于 \(3/(4M^{4})\)，有限；\(r=0\) 才是曲率奇点。视界面积 \(A=16\pi M^{2}\)，熵 \(S/k_{\rm B}=A/(4\ell_{\rm P}^{2})\)，温度 \(T_{\rm H}=\hbar c^{3}/(8\pi GMk_{\rm B})\)，蒸发时标 \(t_{\rm ev}\propto M^{3}\)。四个量里，熵与面积成正比，温度与质量成反比，寿命与质量立方成正比，指数不要混。</p>
+
+<p><b>（5）FRW 到暗能量。</b>几何单位下</p>
+
+<div class="eq" id="eq-7-5-22-09">
+  \[ H^{2}=\frac{8\pi\rho}{3}-\frac{k}{a^{2}}+\frac{\Lambda}{3},
+     \qquad
+     \frac{\ddot a}{a}=-\frac{4\pi}{3}(\rho+3p)+\frac{\Lambda}{3}. \]
+</div>
+
+<p>临界密度 \(\rho_{c}=3H^{2}/(8\pi G)\)，加速条件 \(\rho+3p<0\)，等价于 \(w<-1/3\)。这三个式子是 L6-18 至 L6-20 的全部骨架；剩下的工作是把 \(\rho\) 按 \(a\) 的幂次拆成物质、辐射、曲率、暗能量四项。</p>
+
+<h2 id="s-L6-22-04">数字账本：六个与三个</h2>
+
+<p>先看 \(1\,M_{\odot}\) 黑洞的六个数。它们不是六个独立事实，而是一条链上的六个刻度：</p>
+
+<div class="eq" id="eq-7-5-22-10">
+  \[ r_{\rm s}=\frac{2GM}{c^{2}},\quad A=4\pi r_{\rm s}^{2},\quad
+     \frac{S}{k_{\rm B}}=\frac{A}{4\ell_{\rm P}^{2}}, \]
+  \[ T_{\rm H}=\frac{\hbar c^{3}}{8\pi GMk_{\rm B}},\quad
+     L=\frac{\hbar c^{6}}{15360\pi G^{2}M^{2}},\quad
+     t_{\rm ev}=\frac{5120\pi G^{2}M^{3}}{\hbar c^{4}}. \]
+</div>
+
+<p>代入 \(M=1.989\times10^{30}\ \mathrm{kg}\)：\(r_{\rm s}=2.954\ \mathrm{km}\)，\(A=1.096\times10^{8}\ \mathrm{m^{2}}\)，\(S/k_{\rm B}=1.05\times10^{77}\)，\(T_{\rm H}=6.17\times10^{-8}\ \mathrm K\)，\(L=9.0\times10^{-29}\ \mathrm W\)，\(t_{\rm ev}=2.1\times10^{67}\ \mathrm{yr}\)。标度关系是 \(r_{\rm s}\propto M\)、\(A\propto M^{2}\)、\(S\propto M^{2}\)、\(T_{\rm H}\propto1/M\)、\(L\propto1/M^{2}\)、\(t_{\rm ev}\propto M^{3}\)。质量翻倍，六个数依次乘 \(2,4,4,1/2,1/4,8\)。这组倍数是最好的自检：算完对不上，先查指数，再查常数。</p>
+
+<p>再看宇宙学三个数。取 \(H_{0}=70\ \mathrm{km/s/Mpc}=2.27\times10^{-18}\ \mathrm{s^{-1}}\)、\(\Omega_{m}=0.31\)、\(\Omega_{\Lambda}=0.69\)：</p>
+
+<div class="eq" id="eq-7-5-22-11">
+  \[ \rho_{c}=\frac{3H_{0}^{2}}{8\pi G}=9.20\times10^{-27}\ \mathrm{kg/m^{3}},
+     \quad
+     \frac{1}{H_{0}}=14.0\ \mathrm{Gyr},
+     \quad
+     q_{0}=\frac{\Omega_{m}}{2}-\Omega_{\Lambda}=-0.535. \]
+</div>
+
+<p>三个判断跟着三个数走：\(\Omega_{m}+\Omega_{\Lambda}=1.00\)，空间平坦；\(q_{0}<0\)，现在加速；\(1/H_{0}\) 只是“年龄的量级尺”，不是年龄本身。纯物质宇宙的年龄是 \(2/(3H_{0})=9.3\ \mathrm{Gyr}\)，\(\Lambda\)CDM 的积分是 \(13.3\ \mathrm{Gyr}\)。13.3 比 14.0 小 4.7%，因为暗能量让膨胀史在早期更慢、晚期更快，积分结果不等于瞬时膨胀率的倒数。把 13.3 写成 \(1/H_{0}\)，是把两个不同的量硬凑成一个。</p>
+
+<figure class="lab" id="fig-quiz">
+  <div class="lab-head"><span class="fig-no">图 5-03</span><h3>量级自测：四个数，选错也告诉你正确值</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="四道量级选择题的答题账本，答对显示青色，答错显示朱红并给出赭金的正确值"><title>四道量级选择题的答题账本，答对显示青色，答错显示朱红并给出赭金的正确值</title><desc>四道量级选择题的答题账本，答对显示青色，答错显示朱红并给出赭金的正确值</desc><g><line x1="40" y1="38" x2="680" y2="38" class="grid"></line><text x="44" y="74" font-size="12" fill="var(--ink-2)">1 M☉ 黑洞的 r_s</text><text x="310" y="74" font-size="12" fill="var(--muted)" style="fill: rgb(124, 117, 102);">待答</text><text x="310" y="92" font-size="11" fill="var(--warm)" style="fill: rgb(169, 133, 63);"></text><line x1="40" y1="118" x2="680" y2="118" class="grid"></line><text x="44" y="154" font-size="12" fill="var(--ink-2)">1 M☉ 黑洞的 S/kB</text><text x="310" y="154" font-size="12" fill="var(--muted)" style="fill: rgb(124, 117, 102);">待答</text><text x="310" y="172" font-size="11" fill="var(--warm)" style="fill: rgb(169, 133, 63);"></text><line x1="40" y1="198" x2="680" y2="198" class="grid"></line><text x="44" y="234" font-size="12" fill="var(--ink-2)">H0=70 时的 ρc</text><text x="310" y="234" font-size="12" fill="var(--muted)" style="fill: rgb(124, 117, 102);">待答</text><text x="310" y="252" font-size="11" fill="var(--warm)" style="fill: rgb(169, 133, 63);"></text><line x1="40" y1="278" x2="680" y2="278" class="grid"></line><text x="44" y="314" font-size="12" fill="var(--ink-2)">H0=70 时的 1/H0</text><text x="310" y="314" font-size="12" fill="var(--muted)" style="fill: rgb(124, 117, 102);">待答</text><text x="310" y="332" font-size="11" fill="var(--warm)" style="fill: rgb(169, 133, 63);"></text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>每题只有一个正确量级。答对：该行显示青色“对”与数值；答错：显示朱红“错”、你选的数值，并在下一行用赭金给出正确值。四个正确值分别是 \(2.954\ \mathrm{km}\)、\(1.05\times10^{77}\)、\(9.20\times10^{-27}\ \mathrm{kg/m^{3}}\)、\(14.0\ \mathrm{Gyr}\)。第三题的 \(8.43\times10^{-27}\) 对应 \(H_{0}=67\)，第四题的 \(13.3\) 是 \(\Lambda\)CDM 年龄而不是 \(1/H_{0}\)——两个干扰项都不是乱编的，各自对应一个真实的量。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-22-05">误区总表</h2>
+
+<p>下面六条是全卷最容易反复出错的地方。每一条都给出“错在哪”和“正确说法”，并且都能在前面的课里找到对应算例。</p>
+
+<table>
+  <tr><th>常见说法</th><th>错在哪</th><th>正确说法</th></tr>
+  <tr>
+    <td>\(r=2M\) 是曲率奇点</td>
+    <td>把度规分量发散当成几何发散</td>
+    <td>坐标奇点；\(K=48M^{2}/r^{6}\) 在 \(2M\) 处为 \(3/(4M^{4})\)，有限；\(r=0\) 才是曲率奇点</td>
+  </tr>
+  <tr>
+    <td>牛顿给了光线偏折 \(1.75''\)</td>
+    <td>把 GR 的结果记到牛顿头上</td>
+    <td>牛顿值 \(0.876''\)，GR 值 \(1.75''\)，恰好两倍；多出的一半来自空间弯曲</td>
+  </tr>
+  <tr>
+    <td>引力波领头是偶极</td>
+    <td>照搬电磁波的偶极辐射</td>
+    <td>单极被能量守恒禁掉，偶极被动量守恒禁掉，领头是四极</td>
+  </tr>
+  <tr>
+    <td>黑洞熵 \(S\propto M^{3}\)</td>
+    <td>把熵与蒸发时标混成一个标度</td>
+    <td>\(S/k_{\rm B}=A/(4\ell_{\rm P}^{2})\propto M^{2}\)；\(t_{\rm ev}\propto M^{3}\)</td>
+  </tr>
+  <tr>
+    <td>\(1/H_{0}\) 就是宇宙年龄</td>
+    <td>把瞬时膨胀率的倒数当积分结果</td>
+    <td>\(1/H_{0}=14.0\ \mathrm{Gyr}\) 只是量级；\(\Lambda\)CDM 为 \(13.3\ \mathrm{Gyr}\)，纯物质为 \(9.3\ \mathrm{Gyr}\)</td>
+  </tr>
+  <tr>
+    <td>\(\kappa\) 只有一种含义</td>
+    <td>把场方程耦合常数与表面引力混用</td>
+    <td>场方程 \(\kappa=8\pi G/c^{4}\)；表面引力记 \(\varkappa\)，是另一个量，本卷温度记 \(T_{\rm H}\) 以避开混淆</td>
+  </tr>
+</table>
+
+<div class="wrong">
+  <span class="tag">把 1/H0 当年龄，顺手把 13.3 也写成 1/H0</span>
+  <p>\(1/H_{0}=14.0\ \mathrm{Gyr}\) 是“按现在的膨胀率一直匀速膨胀”所需的时长，不是真实年龄。\(\Lambda\)CDM 的年龄是积分 \(\int_{0}^{1}\mathrm da/(aH)\) 的结果，\(13.3\ \mathrm{Gyr}\)。差 4.7%，这个差正是暗能量存在的独立证据之一。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把黑洞熵的标度记成 M 的立方</span>
+  <p>\(S\propto M^{2}\) 来自面积 \(A\propto M^{2}\)；\(M^{3}\) 是蒸发时标 \(t_{\rm ev}\) 的标度。两个指数都出现，但属于不同的量。质量翻倍，熵乘 4，寿命乘 8。</p>
+</div>
+
+<h2 id="s-L6-22-06">与第 8 卷的接口</h2>
+
+<p>第七卷把“引力是几何”讲到了场方程、史瓦西解与宇宙学。第八卷要讲场论，两卷的接缝在四个地方，每一个都能用本卷的语言说清。</p>
+
+<p><b>第一，爱因斯坦–希尔伯特作用量。</b>场方程可以由一个作用量变分得到：</p>
+
+<div class="eq" id="eq-7-5-22-12">
+  \[ S_{\rm EH}=\frac{c^{4}}{16\pi G}\int R\sqrt{-g}\,\mathrm d^{4}x. \]
+</div>
+
+<p>对 \(g^{\mu\nu}\) 变分，\(\delta R\) 里的二阶导数项化成边界项，剩下的正是 \(G_{\mu\nu}\)。系数 \(c^{4}/(16\pi G)\) 与场方程的 \(\kappa=8\pi G/c^{4}\) 互为倒数，\(16\pi=2\times8\pi\) 又是那个迹反转的因子 2。若后续课程讲路径积分，这个作用量就是引力的“动能项”；第八卷本身只到经典场方程与史瓦西解，不展开路径积分。</p>
+
+<p><b>第二，弯曲时空上的量子场论。</b>把标量场放到弯曲背景里，\(\Box_{g}\phi+m^{2}\phi=0\)，其中 \(\Box_{g}=g^{\mu\nu}\nabla_{\mu}\nabla_{\nu}\)。平直时空的粒子概念依赖“正频分解”，弯曲时空没有全局时间，正频与负频的划分变成观察者依赖的。霍金辐射与 Unruh 效应都从这里来：加速观察者的真空，在惯性观察者眼里有温度。第七卷给的 \(T_{\rm H}\) 是这条线的第一个定量结果。</p>
+
+<p><b>第三，\(\nabla^{\mu}T_{\mu\nu}=0\)。</b>平直时空的守恒律 \(\partial_{\mu}T^{\mu\nu}=0\) 在弯曲时空升级为协变守恒。它不再给出一个全局守恒的积分量，因为在弯曲时空里“把所有空间加起来”需要选切片，而不同切片的结果不同。比安基恒等式保证 \(G_{\mu\nu}\) 的散度为零，所以场方程的右边必须协变守恒；这不是额外假设，是几何的自动结果。</p>
+
+<p><b>第四，\(S=A/4\)。</b>黑洞熵正比于视界面积而不是体积，这是全息原理最早的定量线索。把它写成 \(S/k_{\rm B}=A/(4\ell_{\rm P}^{2})\)，能看到普朗克长度在起 cutoff 的作用。若后续课程讲重整化与有效场论，会反复遇到“自由度按面积而不是体积计数”的怪事；这条公式是它的第一个样本；第八卷本身不展开重整化。</p>
+
+<p>四个接口可以压成一句话：第七卷把引力写成几何，第八卷要问“几何上的量子场怎么算”。前者给你 \(R\)、\(G_{\mu\nu}\)、\(S=A/4\)，第八卷讲经典场论，路径积分与重整化留待后续课程。两卷之间的桥，就是上面这四个式子。</p>
+
+<h2 id="s-L6-22-07">数值算例</h2>
+
+<p><b>算例 22.1 · 1 M☉ 黑洞的六个数。</b>取 \(M=1.989\times10^{30}\ \mathrm{kg}\)，\(G=6.674\times10^{-11}\ \mathrm{m^{3}/(kg\cdot s^{2})}\)，\(c=2.998\times10^{8}\ \mathrm{m/s}\)。</p>
+
+<p><b>史瓦西半径：</b>\(r_{\rm s}=2GM/c^{2}=2\times6.674\times10^{-11}\times1.989\times10^{30}/(2.998\times10^{8})^{2}=2.654\times10^{20}/8.988\times10^{16}=2.954\times10^{3}\ \mathrm m=2.954\ \mathrm{km}\)。</p>
+
+<p><b>面积：</b>\(A=4\pi r_{\rm s}^{2}=4\pi\times(2.954\times10^{3})^{2}=4\pi\times8.726\times10^{6}=1.096\times10^{8}\ \mathrm{m^{2}}\)。</p>
+
+<p><b>熵：</b>\(\ell_{\rm P}^{2}=2.612\times10^{-70}\ \mathrm{m^{2}}\)，\(4\ell_{\rm P}^{2}=1.045\times10^{-69}\ \mathrm{m^{2}}\)，\(S/k_{\rm B}=1.096\times10^{8}/1.045\times10^{-69}=1.05\times10^{77}\)。</p>
+
+<p><b>温度：</b>\(\hbar c^{3}/(8\pi Gk_{\rm B})=1.227\times10^{23}\ \mathrm{K\cdot kg}\)，除以 \(1.989\times10^{30}\ \mathrm{kg}\)，得 \(6.17\times10^{-8}\ \mathrm K\)。</p>
+
+<p><b>亮度与寿命：</b>\(L=9.0\times10^{-29}\ \mathrm W\)，\(t_{\rm ev}=2.1\times10^{67}\ \mathrm{yr}\)。<b>量纲：</b>长度、面积、无量纲、温度、功率、时间，逐项对齐；标度 \(2,4,4,1/2,1/4,8\) 也逐项对齐。<b>核对：</b>\(L\) 与 \(T_{\rm H}^{4}A\) 的标度一致：\((M^{-1})^{4}\cdot M^{2}=M^{-2}\)。</p>
+
+<p><b>算例 22.2 · 宇宙学三个数。</b>取 \(H_{0}=70\ \mathrm{km/s/Mpc}\)。</p>
+
+<p><b>换单位：</b>\(70\ \mathrm{km/s/Mpc}=70\times10^{3}/(3.086\times10^{22})\ \mathrm{s^{-1}}=2.27\times10^{-18}\ \mathrm{s^{-1}}\)。</p>
+
+<p><b>临界密度：</b>\(H_{0}^{2}=5.15\times10^{-36}\ \mathrm{s^{-2}}\)，\(3H_{0}^{2}=1.545\times10^{-35}\)，\(8\pi G=1.677\times10^{-9}\)，\(\rho_{c}=9.20\times10^{-27}\ \mathrm{kg/m^{3}}\)。</p>
+
+<p><b>哈勃时间：</b>\(1/H_{0}=4.41\times10^{17}\ \mathrm s=4.41\times10^{17}/(3.156\times10^{7})\ \mathrm{yr}=1.40\times10^{10}\ \mathrm{yr}=14.0\ \mathrm{Gyr}\)。</p>
+
+<p><b>减速参数：</b>\(q_{0}=\Omega_{m}/2-\Omega_{\Lambda}=0.155-0.69=-0.535\)。<b>量纲：</b>\(\rho_{c}\) 是 \(\mathrm{kg/m^{3}}\)，\(q_{0}\) 无量纲。<b>核对：</b>\(q_{0}\) 只由 \(\Omega\) 决定，与 \(H_{0}\) 的具体值无关；把 \(H_{0}\) 换成 67，\(\rho_{c}\) 变 \(8.43\times10^{-27}\)，\(q_{0}\) 仍是 \(-0.535\)。</p>
+
+<h2 id="s-L6-22-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>把算例 22.1 的六个数字换成 \(10\,M_{\odot}\)，写出 \(r_{\rm s}\)、\(A\)、\(S/k_{\rm B}\)、\(T_{\rm H}\) 四个量，并说明各自乘了几倍。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>半径：</b>\(r_{\rm s}\propto M\)，乘 10，\(29.54\ \mathrm{km}=2.954\times10^{4}\ \mathrm m\)。</p>
+    <p><b>面积：</b>\(A\propto M^{2}\)，乘 100，\(1.096\times10^{10}\ \mathrm{m^{2}}\)。</p>
+    <p><b>熵：</b>\(S\propto A\propto M^{2}\)，乘 100，\(1.05\times10^{79}\)。</p>
+    <p><b>温度：</b>\(T_{\rm H}\propto1/M\)，乘 \(1/10\)，\(6.17\times10^{-9}\ \mathrm K\)。</p>
+    <p><b>提醒：</b>不要顺手把熵写成 \(10^{3}\) 倍；\(M^{3}\) 是寿命的标度，不是熵的。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">综合</span><span>取 \(H_{0}=67\ \mathrm{km/s/Mpc}\)、\(\Omega_{m}=0.31\)、\(\Omega_{\Lambda}=0.69\)，求 \(H_{0}\)（\(\mathrm{s^{-1}}\)）、\(\rho_{c}\)、\(1/H_{0}\)、\(q_{0}\)，并与 \(H_{0}=70\) 的结果比较。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>换单位：</b>\(67/70\times2.27\times10^{-18}=2.17\times10^{-18}\ \mathrm{s^{-1}}\)。</p>
+    <p><b>临界密度：</b>\(\rho_{c}\propto H_{0}^{2}\)，\((67/70)^{2}=0.916\)，\(9.20\times10^{-27}\times0.916=8.43\times10^{-27}\ \mathrm{kg/m^{3}}\)。</p>
+    <p><b>哈勃时间：</b>\(1/H_{0}\propto1/H_{0}\)，\(14.0\times70/67=14.6\ \mathrm{Gyr}\)。</p>
+    <p><b>减速参数：</b>\(q_{0}=0.155-0.69=-0.535\)，与 \(H_{0}\) 无关。</p>
+    <p><b>比较：</b>\(H_{0}\) 降 4.3%，\(\rho_{c}\) 降 8.4%（平方），\(1/H_{0}\) 升 4.5%，\(q_{0}\) 不变。这组对比说明哪些量对 \(H_{0}\) 敏感、哪些只由组分决定。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>判断下列说法，并各用一句话纠正：（a）\(r=2M\) 是曲率奇点；（b）牛顿偏折是 \(1.75''\)；（c）引力波领头是偶极；（d）黑洞熵 \(S\propto M^{3}\)；（e）\(1/H_{0}\) 就是宇宙年龄。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>（a）错。坐标奇点，\(K=48M^{2}/r^{6}\) 在 \(2M\) 处有限；\(r=0\) 才是曲率奇点。</p>
+    <p>（b）错。牛顿值 \(0.876''\)，GR 才是 \(1.75''\)，两者正好差一倍。</p>
+    <p>（c）错。单极与偶极分别被能量、动量守恒禁掉，领头是四极。</p>
+    <p>（d）错。\(S=A/4\propto M^{2}\)；\(M^{3}\) 是蒸发时标。</p>
+    <p>（e）错。\(1/H_{0}=14.0\ \mathrm{Gyr}\) 只是量级尺；\(\Lambda\)CDM 年龄 \(13.3\ \mathrm{Gyr}\)，纯物质 \(9.3\ \mathrm{Gyr}\)。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 7 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

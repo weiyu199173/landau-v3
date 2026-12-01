@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-01 超距作用为什么不可接受：场的引入 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 1 章 · L5-01</span></div>
+  <h1>超距作用为什么不可接受：场的引入</h1>
+  <p class="standfirst">桌上两个带电小球，中间抽成真空，力照样在。库仑定律写得很准：\(F=q_1q_2/r^2\)。可它只说力有多大，没说这个力是谁从这头搬到那头的。把中间抽空以后，搬运工住在哪里？</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：第一卷矢量、第三卷力学、第五卷相对论</span>
+    <span>这一节解决：超距 · 场 · 局域性 · 场线与场能量</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>这一卷换了记账方式，先交代清楚。</b>全卷用高斯制并保留显式的 \(c\)：库仑定律 \(F=q_1q_2/r^2\)，电场能量密度 \(u_E=E^2/(8\pi)\)，能流 \(\mathbf S=\frac{c}{4\pi}\mathbf E\times\mathbf B\)。长度用 cm、质量用 g、时间用 s，电荷单位是 esu。\(4\pi\) 记在“源与通量”这一边，不记在库仑定律里。</p>
+  <p>换成 SI 时：\(1\ \mathrm{statV/cm}=2.998\times10^{4}\ \mathrm{V/m}\)，\(1\ \mathrm{G}=10^{-4}\ \mathrm{T}\)，\(1\ \mathrm{C}=2.998\times10^{9}\ \mathrm{esu}\)。第 5 卷用的是 Heaviside 记账，同一物理量会差一个 \(\sqrt{4\pi}\)；到了第 10 节算能流，公式里如果冒出 \(4\pi\varepsilon_0\)，那不是新物理，是把两套记账抄混了。完整换算表在 L5-02。</p>
+</div>
+
+<div class="def">
+  <span class="tag">先检查手里的工具</span>
+  <p>① 两个点电荷相距 \(r\)，距离加倍，静电力变成原来的几分之几？</p>
+  <details class="sol"><summary>看答案</summary><div class="a"><p>\(1/4\)。库仑力按 \(1/r^2\) 走，这是平方反比，不是线性反比。</p></div></details>
+  <p>② 光从太阳到地球大约要多久？这个时间在第五卷里意味着什么？</p>
+  <details class="sol"><summary>看答案</summary><div class="a"><p>约 \(8.3\ \mathrm{min}\)。它同时是任何信号、任何“力的改变”能跑得最快的极限：真空光速 \(c\)。</p></div></details>
+</div>
+
+<p class="lede">超距作用的问题不在于“听起来不自然”。它要求一件能被实验否掉的事：源在这一头动一下，那一头的力立刻跟着改。第五卷已经把信号速度的上限钉在 \(c\)。另一个麻烦更隐蔽：把两个同号电荷慢慢推近，你做了功，可两个电荷的动能没变、温度也没变，这份能量记在谁名下？两头都记不上，只能记在中间。中间若是真空，就得承认真空能存能量。</p>
+
+<h2 id="s-L5-01-01">力是谁搬过去的</h2>
+
+<p>先做一个具体的账。两个小球，电量各 \(1\ \mathrm{statC}\)，相距 \(3\ \mathrm{m}\)。库仑定律给出 \(F=1/9\ \mathrm{dyn}\)，小得几乎测不到。这个数没错，争议也不在数上。争议在时间：如果把左边的小球猛地挪开一厘米，右边的小球什么时候感到力的方向变了？</p>
+
+<p>“直接作用”的答案是零秒。它把 \(r\) 当成“此刻两球的距离”，公式里根本没有时间这个变量。可 \(3\ \mathrm{m}\) 的距离，光也要走</p>
+
+<div class="eq" id="eq-6-1-1-01">
+  \[ \Delta t=\frac{r}{c}=\frac{3.0\ \mathrm{m}}{2.998\times10^{8}\ \mathrm{m/s}}=1.0\times10^{-8}\ \mathrm{s}=10\ \mathrm{ns}. \]
+</div>
+
+<p>十纳秒。老式示波器看不出来，现代示波器绰绰有余。也就是说，这不是“两种说法都对、只是解释不同”的问题：一个说法预言延迟为零，另一个预言延迟 \(r/c\)，两者可以分辨。</p>
+
+<p>第二个账更硬。两个同号电荷从远处慢慢推近到 \(r\)，外力做的功是 \(q^2/r\)（高斯制）。推的过程中动能不变，也没有摩擦生热，这份功必须存起来。它不在 \(q_1\) 里，也不在 \(q_2\) 里；它只能存在两球之间的空间。若说“空间什么都没有”，这份能量就无处安放。承认中间有场，等于给这份能量开了一个账户——账目立刻对得上。</p>
+
+<figure class="lab" id="fig-delay">
+  <div class="lab-head"><span class="fig-no">图 1-01</span><h3>超距说“立刻”，场说“等 \(r/c\)”</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="源电荷移动后，场的变化以有限速度传向检验电荷">
+      <line x1="60" y1="200" x2="660" y2="200" class="axis"/>
+      <line x1="140" y1="120" x2="470" y2="120" class="curve2"/>
+      <text x="305" y="108" text-anchor="middle" class="lbl" fill="var(--red)">超距描述：Δt = 0</text>
+      <path d="M 431 45 A 330 330 0 0 1 431 355" class="curve"/>
+      <text x="452" y="62" class="lbl" fill="var(--accent)">场前沿 ct = 3.0 m</text>
+      <circle cx="140" cy="200" r="7" class="dot"/>
+      <text x="126" y="228" class="lbl">q₁（刚被推开）</text>
+      <circle cx="470" cy="200" r="7" fill="var(--warm)"/>
+      <text x="450" y="228" class="lbl">q₂（检验电荷）</text>
+      <line x1="140" y1="265" x2="470" y2="265" class="axis"/>
+      <line x1="140" y1="259" x2="140" y2="271" class="axis"/>
+      <line x1="470" y1="259" x2="470" y2="271" class="axis"/>
+      <text x="305" y="288" text-anchor="middle" class="lbl">r = 3.0 m，对应 r/c = 10.0 ns</text>
+      <text x="60" y="330" class="lbl">青色圆弧扫过 q₂ 的那一刻，它才开始按新的场受力。</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>红色虚线是“直接作用”的说法：不管多远，同一时刻改。青色弧是场的说法：改变以 \(c\) 向外铺，半径 \(ct\)。这里取 \(t=12\ \mathrm{ns}\)，弧已经越过 \(q_2\)；若把时间倒回 \(8\ \mathrm{ns}\)，弧还没碰到它，\(q_2\) 仍在按旧场受力。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">以为静电场也“瞬时建立”</span>
+  <p>把库仑定律当成任意时刻都严格成立。源不动时它确实够用；源一动，场要按推迟的方式重排，库仑定律退化成静态极限。L5-17 会把推迟时间写成公式，那里能看到 \(r/c\) 从方程里自己长出来。</p>
+</div>
+
+<h2 id="s-L5-01-02">把力除以电荷，剩下的就是场</h2>
+
+<p>要把“中间有东西”变成可计算的量，需要一个操作定义。在空间某点放一个足够小的检验电荷 \(q_0\)，测它受的力，再除以 \(q_0\)：</p>
+
+<div class="eq" id="eq-6-1-1-02">
+  \[ \mathbf E(\mathbf r)=\lim_{q_0\to0}\frac{\mathbf F(\mathbf r)}{q_0}. \]
+</div>
+
+<p>取极限不是为了数学洁癖。\(q_0\) 自己也产生场，会在导体上感应电荷，把原来那一点的场改掉。只有 \(q_0\to0\)，测量才不扰动被测对象。这个定义还说明了一件事：场是每一点上的局域量，单位是 \(\mathrm{statV/cm}\)，不是力的单位 dyn。差一个检验电荷，量纲就不同。</p>
+
+<p>对单个点电荷，把库仑定律代进去，立刻得到</p>
+
+<div class="eq" id="eq-6-1-1-03">
+  \[ \mathbf E(\mathbf r)=\frac{q}{r^{2}}\,\hat{\mathbf r},\qquad \hat{\mathbf r}=\frac{\mathbf r-\mathbf r_q}{|\mathbf r-\mathbf r_q|}. \]
+</div>
+
+<p>这个式子里的 \(r\) 是“场点到现在这个电荷位置”的距离。源一动，整张 \(\mathbf E(\mathbf r)\) 的图样就要跟着重画；而重画的消息只能以 \(c\) 传播。场的语言把“谁搬力”换成了一个可以局部测量的对象，代价是必须处理传播时间。</p>
+
+<p class="sym-line">先认符号：<button type="button" class="sym-hit" data-sym="E" data-vol="6"><b>E</b></button> 是电场，单位电荷受的力；<button type="button" class="sym-hit" data-sym="B" data-vol="6"><b>B</b></button> 是磁感应强度。点一下看卡片。</p>
+
+<p>法拉第没有微积分语言，他画线。规则三条：线的切线方向是场的方向；线的疏密表示场强；线从正电荷出发，到负电荷终止，或伸向无穷远。这三条能解释静电感应（导体里的自由电荷沿力线重排，直到内部场为零），也能解释尖端放电（力线在尖端挤密）。但别把力线当成粒子轨迹：带电粒子的轨迹由 \(m\mathbf a=q\mathbf E\) 和初速度一起决定，只有初速为零、场线又是直线时，两者才重合。</p>
+
+<figure class="lab" id="fig-flux">
+  <div class="lab-head"><span class="fig-no">图 1-02</span><h3>同样多的线穿过更大的球面：密度按 \(1/r^2\) 掉</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="点电荷的力线穿过两个同心球面，线数相同而面积不同">
+      <g stroke="var(--accent)" stroke-width="1.05" fill="none">
+        <line x1="289.0" y1="180.0" x2="430.0" y2="180.0"/>
+        <line x1="288.3" y1="176.6" x2="418.6" y2="122.6"/>
+        <line x1="286.4" y1="173.6" x2="386.1" y2="73.9"/>
+        <line x1="283.4" y1="171.7" x2="337.4" y2="41.4"/>
+        <line x1="280.0" y1="171.0" x2="280.0" y2="30.0"/>
+        <line x1="276.6" y1="171.7" x2="222.6" y2="41.4"/>
+        <line x1="273.6" y1="173.6" x2="173.9" y2="73.9"/>
+        <line x1="271.7" y1="176.6" x2="141.4" y2="122.6"/>
+        <line x1="271.0" y1="180.0" x2="130.0" y2="180.0"/>
+        <line x1="271.7" y1="183.4" x2="141.4" y2="237.4"/>
+        <line x1="273.6" y1="186.4" x2="173.9" y2="286.1"/>
+        <line x1="276.6" y1="188.3" x2="222.6" y2="318.6"/>
+        <line x1="280.0" y1="189.0" x2="280.0" y2="330.0"/>
+        <line x1="283.4" y1="188.3" x2="337.4" y2="318.6"/>
+        <line x1="286.4" y1="186.4" x2="386.1" y2="286.1"/>
+        <line x1="288.3" y1="183.4" x2="418.6" y2="237.4"/>
+      </g>
+      <circle cx="280" cy="180" r="75" class="ghost"/>
+      <circle cx="280" cy="180" r="150" fill="none" stroke="var(--warm)" stroke-width="1.3" stroke-dasharray="6 4"/>
+      <circle cx="280" cy="180" r="5" class="dot2"/>
+      <text x="280" y="204" text-anchor="middle" class="lbl">q</text>
+      <text x="360" y="174" class="lbl" fill="var(--warm)">外球 r</text>
+      <text x="306" y="174" class="lbl">内球 r/2</text>
+      <text x="470" y="80" class="lbl">线数一样：外球面积是内球的 4 倍，</text>
+      <text x="470" y="100" class="lbl">线密度只有 1/4，所以 E ∝ 1/r²。</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>十六根线从中心射出，穿过内球（半径 \(r/2\)）与外球（半径 \(r\)）。把线数完：两个球面上都是十六根，可外球面积是四倍。\(E\) 按 \(1/r^2\) 掉不是额外假设，是三维空间里面积按 \(r^2\) 长的几何后果。下一节的高斯定律就是把这句话写成积分。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">把 \(\mathbf E\) 当成力</span>
+  <p>写 \(F=E\)，或者把 \(\mathrm{statV/cm}\) 和 \(\mathrm{dyn}\) 混着用。电场是单位电荷受的力，\(\mathbf E=\mathbf F/q_0\)。同一个场，检验电荷加倍，力就加倍，但场一点没变——这正是场值得单独命名的理由。</p>
+</div>
+
+<h2 id="s-L5-01-03">场带电，也带能量</h2>
+
+<p>承认场存在，就要给它记账。真空中静电场的能量密度是</p>
+
+<div class="eq" id="eq-6-1-1-04">
+  \[ u_E=\frac{E^{2}}{8\pi}. \]
+</div>
+
+<p>磁场同样有 \(u_B=B^2/(8\pi)\)。电磁波里两者相等，总能量密度 \(u=(E^2+B^2)/(8\pi)\)。能流密度由坡印廷矢量给出：</p>
+
+<div class="eq" id="eq-6-1-1-05">
+  \[ \mathbf S=\frac{c}{4\pi}\,\mathbf E\times\mathbf B. \]
+</div>
+
+<p class="sym-line">能流用 <button type="button" class="sym-hit" data-sym="S" data-vol="6"><b>S</b></button> 表示，单位是 \(\mathrm{erg/(cm^2\cdot s)}\)，读作“每秒穿过单位面积的能量”。</p>
+
+<p>对平面波，\(E=B\)、\(\mathbf E\perp\mathbf B\)，于是 \(S=cu\)：能量整体以光速搬运。能量不在电荷身上，也不贴着电荷走，它就在场里，按场自己的速度前进。场还带动量，动量密度 \(\mathbf g=\mathbf S/c^2\)；光压、电磁炮的反冲都靠这一项记账。若把场只当数学工具，这些可测的反冲就没有户头。</p>
+
+<figure class="lab" id="fig-energy">
+  <div class="lab-head"><span class="fig-no">图 1-03</span><h3>能量密度按场强的平方涨</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="电场能量密度随场强平方增长，场强加倍时能量密度变为四倍">
+      <line x1="120" y1="280" x2="620" y2="280" class="axis"/>
+      <line x1="120" y1="40" x2="120" y2="280" class="axis"/>
+      <text x="96" y="48" class="lbl">u</text>
+      <text x="120" y="302" text-anchor="middle" class="lbl">0</text>
+      <rect x="250" y="220" width="90" height="60" fill="var(--accent)" opacity="0.22"/>
+      <rect x="250" y="220" width="90" height="60" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+      <text x="295" y="210" text-anchor="middle" class="lbl" fill="var(--accent)">3.98×10⁻²</text>
+      <text x="295" y="306" text-anchor="middle" class="lbl">E = 1.0</text>
+      <rect x="430" y="40" width="90" height="240" fill="var(--red)" opacity="0.16"/>
+      <rect x="430" y="40" width="90" height="240" fill="none" stroke="var(--red)" stroke-width="1.4"/>
+      <text x="475" y="30" text-anchor="middle" class="lbl" fill="var(--red)">1.59×10⁻¹</text>
+      <text x="475" y="306" text-anchor="middle" class="lbl">E = 2.0</text>
+      <line x1="340" y1="220" x2="430" y2="220" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="560" y="120" class="lbl">柱高之比</text>
+      <text x="560" y="142" class="lbl">= 1 : 4</text>
+      <text x="560" y="176" class="lbl">场强只翻倍，</text>
+      <text x="560" y="198" class="lbl">能量翻四倍。</text>
+      <text x="120" y="330" class="lbl">单位：statV/cm 与 erg/cm³；换成 SI 再乘 0.1 得 J/m³。</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左边柱是 \(E=1\ \mathrm{statV/cm}\) 时的 \(u=E^2/(8\pi)\)，右边把场强加到 \(2E\)。高度不是二倍，是四倍。读数按 \(u(2E)/u(E)=4\) 走，与 \(E\) 从哪来无关；这条平方关系在介质、在波里都不变。</p></figcaption>
+</figure>
+
+<p>这里有一个容易忽略的性质：能量是二次量，场可以线性叠加，能量不能。两个场各自为 \(E_1,E_2\)，合场能量是 \((E_1+E_2)^2/8\pi\)，比两项之和多出交叉项 \(E_1E_2/4\pi\)。这一项不是代数手滑，它对应两束光叠加后的干涉能量分布：亮的条纹更亮，暗的条纹把能量挪走。</p>
+
+<h2 id="s-L5-01-04">库仑定律没有被废掉，只是退了位</h2>
+
+<p>引入场，不是说库仑定律错了。静电场仍由 \(E=q/r^2\) 描述，算静电力它仍是最简的公式。改变的是解释：力不从 \(q_1\) 直接跳到 \(q_2\)，而是 \(q_1\) 在空间里造场，\(q_2\) 感受本地场。源一动，场按推迟的方式重排，库仑定律退化成静态极限。这一层关系要在后面反复用：先写局域方程，再取“源不随时间变”的极限，库仑定律就会自己回来。</p>
+
+<p>适用范围也要说清。这一卷讲经典场：场值在每一点可以同时确定，能量连续分布。\(\hbar\) 不可忽略时，场要量子化（第八卷）；引力显著时，时空本身弯曲，“场住在时空里”这句话要重写（第七卷）。在原子以外、速度远小于 \(c\) 的尺度，经典场精确到实验精度。</p>
+
+<p>最后留一个记账的提醒。这一卷的库仑定律前面没有 \(4\pi\varepsilon_0\)，这不是漏写，是把 \(4\pi\) 挪到了高斯定律那边。读第 10 节能流时如果觉得“少了个常数”，先翻回 L5-02 的换算表，再决定要不要补。</p>
+
+<h2 id="s-L5-01-05">把数字代进去</h2>
+
+<p><b>算例 1.1 · \(1\ \mathrm{statV/cm}\) 的场里存了多少能量。</b>真空中有一片静电场，场强 \(E=1\ \mathrm{statV/cm}\)。求能量密度，并换回 SI 用 \(\frac12\varepsilon_0E^2\) 复算。</p>
+
+<p>高斯制直接代：\(u=E^2/(8\pi)=1/(8\pi)\ \mathrm{erg/cm^3}=3.98\times10^{-2}\ \mathrm{erg/cm^3}\)。换 SI：\(1\ \mathrm{erg/cm^3}=0.1\ \mathrm{J/m^3}\)，所以 \(u=3.98\times10^{-3}\ \mathrm{J/m^3}\)。</p>
+
+<p>SI 复算，先把场强换过去：\(E=1\ \mathrm{statV/cm}=2.998\times10^{4}\ \mathrm{V/m}\)。</p>
+
+<div class="eq" id="eq-6-1-1-06">
+  \[ u=\tfrac12\varepsilon_0E^2=\tfrac12(8.854\times10^{-12})(2.998\times10^{4})^2=3.98\times10^{-3}\ \mathrm{J/m^3}. \]
+</div>
+
+<p>两套一致。量纲核对：高斯制里 \(E^2\) 的单位是 \(\mathrm{statV^2/cm^2}=\mathrm{erg/cm^3}\)；SI 里 \(\varepsilon_0E^2\) 是 \(\mathrm{J/m^3}\)。特例检查：\(E\) 加倍，\(u\) 变四倍。适用条件：真空、静场；介质中要换成 \(\mathbf D\cdot\mathbf E/8\pi\)。</p>
+
+<p><b>算例 1.2 · 太阳的场要多久到地球。</b>太阳到地球的距离取 \(r=1.496\times10^{13}\ \mathrm{cm}\)，光速 \(c=2.998\times10^{10}\ \mathrm{cm/s}\)。若太阳的电磁状态突然改变，地球上的场要多久才跟着变？</p>
+
+<div class="eq" id="eq-6-1-1-07">
+  \[ \Delta t=\frac{r}{c}=\frac{1.496\times10^{13}}{2.998\times10^{10}}\ \mathrm{s}=4.99\times10^{2}\ \mathrm{s}\approx8.3\ \mathrm{min}. \]
+</div>
+
+<p>超距描述要求 \(\Delta t=0\)；场描述给 \(499\ \mathrm{s}\)。二者不是精度差别，是定性差别。量纲：\(\mathrm{cm/(cm/s)}=\mathrm{s}\)。特例检查：距离换成 1 光年，时间就是 1 年。容易犯的错是把 \(c\) 写成 \(3\times10^{8}\ \mathrm{cm/s}\)（那是 m/s 的数值），结果会差两个量级——厘米制里最常见的坑。</p>
+
+<h2 id="s-L5-01-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>写出用电场定义测场的操作步骤，并说明为什么必须取 \(q_0\to0\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>步骤：</b>把电量足够小的检验电荷 \(q_0\) 放到待测点，测它受到的力 \(\mathbf F\)，算 \(\mathbf E=\mathbf F/q_0\)，方向取正电荷受力方向。</p>
+    <p><b>为什么取极限：</b>\(q_0\) 自己也产生场，会改变原来的源分布（导体上还会感应电荷）。\(q_0\to0\) 保证测量不扰动被测场。</p>
+    <p><b>要点：</b>场是每点的局域量，不是“总力”。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>两个点电荷固定。有人说“两力等大反向，所以中间不需要场”。用场的语言重述这条牛顿第三定律，并指出它在什么情况下失效。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>场的重述：</b>\(q_1\) 在 \(q_2\) 处造场 \(\mathbf E_1\)，\(q_2\) 受力 \(q_2\mathbf E_1\)；反过来 \(q_1\) 受力 \(q_1\mathbf E_2\)。静态时两力等大反向。</p>
+    <p><b>失效情形：</b>电荷加速运动时，场的变化要推迟传播，两力不再严格等大反向；差额由场带走的动量补上。这时牛顿第三定律对电荷单独不成立，对“电荷 + 场”整体成立。</p>
+    <p><b>要点：</b>场把第三定律从“两个电荷的直接关系”改成“电荷与场的局域交换”。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>假设有人坚持超距作用，说“场只是把库仑定律换了个说法”。设计一个能区分两种说法的观测，并说明预期差别。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>观测：</b>让一个电荷突然加速（例如撞一下），在远处放一个检验电荷，测它受力方向改变的时刻。</p>
+    <p><b>超距预言：</b>远处检验电荷“同时”感到变化，延迟为零。<b>场预言：</b>延迟 \(r/c\)；例如 \(r=3\ \mathrm{m}\) 时约 \(10\ \mathrm{ns}\)。</p>
+    <p><b>要点：</b>现代示波器完全能分辨 \(10\ \mathrm{ns}\)；这类延迟已被大量实验证实。两种说法不是“解释不同、预言相同”，而是预言就不同。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L5-02.html"><span class="dir">下一课 · L5-02</span><span class="to">高斯单位制：先定记账方式 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

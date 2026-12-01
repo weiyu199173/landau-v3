@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-06 山顶在哪儿 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-01.html">01</a><a href="L1-02.html">02</a><a href="L1-03.html">03</a>
+    <a href="L1-04.html">04</a><a href="L1-05.html">05</a><a href="L1-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 1 章 · L1-06</span></div>
+  <h1>山顶在哪儿</h1>
+  <p class="standfirst">手里只有一张坡度图：每走一步，图上标出脚下的倾斜。有人指着 \(x=0\) 那一格说，坡度为零，到顶了。可左脚还在下坡，右脚还在上坡，0 只是半腰上一段临时的平台。坡度为零只说明此刻不升不降，没说明下一刻往哪边倒。要把单点的坡度翻译成一整段的高低，中间得搭一座桥。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-05 高阶导数与导数表</span>
+    <span>这一节解决：中值定理 · 单调判别 · 极值检验 · 闭区间最值 · 线性近似误差</span>
+  </div>
+</header>
+
+<p class="lede">把山画成曲线 \(f(x)=x^{3}\)。\(f'(0)=0\)，图上那一点确实躺平了。往左一步函数在降，往右一步又在升，0 只是穿过水平位置的一个瞬间，不是峰顶。这个反例先把一句口头禅拆掉：导数为零，只能把人筛进候选名单，不能宣布当选。</p>
+
+<h2 id="s-L1-06-01">坡度为 0 的那一格，未必是山顶</h2>
+
+<p>要定案，先回答一个更基础的问题：一个点的导数，凭什么能说明整段函数的升降？两点之间的平均变化率是弦的斜率，某一点的导数是切线的斜率，两者之间隔着一条定理。</p>
+
+<p>在曲线上取两端 \(A(a,f(a))\)、\(B(b,f(b))\)，连成弦，弦的斜率是平均变化率 \(\dfrac{f(b)-f(a)}{b-a}\)。把这条弦整体上下平移，总有一个位置与曲线相切。切点处的切线斜率，就等于弦的斜率：</p>
+
+<div class="eq" id="eq-2-1-6-01">
+  \[ \exists\,\xi\in(a,b):\quad f'(\xi)=\frac{f(b)-f(a)}{b-a}. \]
+</div>
+
+<p>这句话换成路况：一段路的平均速度是 \(60\ \mathrm{km/h}\)，路上至少有一刻，速度表恰好指着 60。注意“至少有一刻”，定理不告诉你哪一刻，也不保证只有一刻；要具体位置，还得解方程或数值搜索。</p>
+
+<p>成立条件是 \(f\) 在闭区间 \([a,b]\) 上连续、在开区间 \((a,b)\) 内可导。两条都不是客套。看 \(f(x)=|x|\) 在 \([-1,1]\) 上：连续，平均斜率是 \((1-1)/2=0\)，可它在 0 处不可导，区间内导数处处是 \(\pm1\)，没有一处等于 0。结论真的不成立，因为开区间可导这张许可证被收走了。</p>
+
+<p>证明的骨架是罗尔定理：两端函数值相等时，内部必有一点的导数为零。把原函数减去弦那条直线，</p>
+
+<div class="eq" id="eq-2-1-6-02">
+  \[ g(x)=f(x)-\left[f(a)+\frac{f(b)-f(a)}{b-a}(x-a)\right], \]
+</div>
+
+<p>则 \(g(a)=g(b)=0\)。\(g\) 在闭区间连续，必取到最大值与最小值（L1-02）。两端都是零；若最值全落在端点，则 \(g\) 恒为零，任一内点都满足 \(g'=0\)；若最值落在内部某点，那一点是内点极值，导数必为零。于是 \(g'(\xi)=0\)，移项就是中值定理。整个证明只用了“连续”“可导”“端点相等”，没有一步靠看图。</p>
+
+<figure class="lab" id="fig-mvt">
+  <div class="lab-head"><span class="fig-no">图 1-13</span><h3>弦的斜率，总有一点接得住</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="中值定理：曲线两端连成的弦，与两条平行切线">
+    <title>弦与平行切线</title>
+    <desc>青线是 f 等于 x 三次方减 3x。朱红实线是从 a 等于负 1.6 到 b 等于 1.6 的弦，斜率约负 0.44。金色虚线与它平行，切点约在 x 等于负 0.92；右侧 x 等于 0.92 处还有一条同样平行的切线。两端之间至少有一个切点，但切点不必落在正中间。</desc>
+    <g class="plot"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>青线是 \(f=x^{3}-3x\)。朱红实线是 \(a=-1.6\) 到 \(b=1.6\) 的弦，斜率 \(-0.44\)；金色虚线是与之平行的切线，切点 \(\xi\approx-0.92\)。定理只保证“至少一点”，图上右侧 \(\xi'\approx0.92\) 处还有一条同样平行的切线——“中值”说的是平均值被某点取到，不是说切点坐在正中间。把两端往中间收，弦变短，切点跟着挪，等式照样成立。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">把中值定理读成中点定理</span>
+  <p>题目给 \(a=-1\)、\(b=2\)，有人直接在 \(x=0.5\) 处算 \(f'\)，说“这就是那个 \(\xi\)”。</p>
+  <p>定理只保证 \(\xi\) 存在于开区间里，位置由弦的斜率决定，与 \(a,b\) 的中点没有关系。图上这个例子更直接：同一条弦，左右各有一个平行切点，谁也不是中点。要找 \(\xi\)，得解 \(f'(\xi)=\dfrac{f(b)-f(a)}{b-a}\)，或者数值搜索。</p>
+</div>
+
+<h2 id="s-L1-06-02">斜率是正还是负，整段就往哪边走</h2>
+
+<p>中值定理一落地，单调性就是一句话。设 \(x_1&lt;x_2\)，在 \([x_1,x_2]\) 上用定理：</p>
+
+<div class="eq" id="eq-2-1-6-03">
+  \[ f(x_2)-f(x_1)=f'(\xi)(x_2-x_1),\qquad \xi\in(x_1,x_2). \]
+</div>
+
+<p>\(x_2-x_1&gt;0\)，所以函数值之差的符号完全由 \(f'(\xi)\) 的符号决定。若区间内处处 \(f'&gt;0\)，则 \(f(x_2)&gt;f(x_1)\)，严格递增；处处 \(f'&lt;0\)，严格递减。逐点比较函数值这件麻烦事，被换成了一个解不等式的活。</p>
+
+<p>拿 \(f(x)=x^{3}-3x\) 开刀。\(f'(x)=3x^{2}-3=3(x-1)(x+1)\)，两个零点把数轴切成三段：\((-\infty,-1)\) 上为正，\((-1,1)\) 上为负，\((1,\infty)\) 上为正。于是函数先增、再减、再增；\(x=-1\) 是极大点，\(x=1\) 是极小点。</p>
+
+<p>条件可以松一点，但不能松错方向。\(f'&gt;0\) 处处成立是充分条件，不是必要条件。\(f(x)=x^{3}\) 在整个实轴上严格递增，可 \(f'(0)=0\)。导数在孤立点取零、其余处为正，函数照样一路上行；把“零点”当成“转向点”，就会把 \(x^{3}\) 的 0 误判成极值。真正要看的是导数在零点两侧<em>是否变号</em>。</p>
+
+<h2 id="s-L1-06-03">同一个零点，x³ 穿过去，x⁴ 停下来</h2>
+
+<p>一阶导检验看符号变不变：\(f'(a)=0\)，左侧为正、右侧为负，先升后降，极大；反过来极小；两侧同号，不是极值。\(x^{3}\) 在 0 就是最后一种，左右都为正，直接穿了过去。</p>
+
+<p>二阶导检验看弯曲方向。\(f'(a)=0\) 且 \(f''(a)&gt;0\)，曲线在 \(a\) 附近向上弯，像一个开口朝上的碗，斜率为零处只能是碗底，极小；\(f''(a)&lt;0\) 是极大。它更省事，只算一个数，但要求 \(f''\) 存在且不为零。</p>
+
+<p>一旦 \(f''(a)=0\)，二阶检验当场失效，得退回一阶。\(f(x)=x^{4}\) 在 0 处 \(f'=f''=0\)，可 \(x^{4}\ge0=f(0)\)，0 是极小；\(f(x)=x^{5}\) 同样 \(f'(0)=f''(0)=0\)，两侧导数都为正，0 不是极值。两个函数在 0 处的“二阶读数”一模一样，命运却相反，说明这个读数在临界点上没有分辨力。</p>
+
+<div class="wrong">
+  <span class="tag">导数为零就当极值</span>
+  <p>\(f(x)=x^{3}\)，\(f'(0)=0\)，于是写“\(x=0\) 是极小值”。</p>
+  <p>看两侧：\(x&lt;0\) 时 \(f'&gt;0\)，\(x&gt;0\) 时 \(f'&gt;0\)，符号没变，函数一路递增，0 不是极值。要定案，必须检查符号是否改变，或者看 \(f''\)：这里 \(f''(0)=0\)，二阶检验也失效，只能回一阶。候选点三个字，重点在“候选”。</p>
+</div>
+
+<h2 id="s-L1-06-04">闭区间的冠军，端点也要排队</h2>
+
+<p>极值和最值是两件事。极值是某个小邻域里的最高或最低，一个函数可以有好几个极大值，彼此还分不出谁高；最值是整个区间上的冠军，只有一个数值（取值点可能不止一个）。问“山顶在哪儿”，如果山只有一段边界清楚的地盘，问的其实是后者。</p>
+
+<p>闭区间上连续函数一定取到最大值与最小值（L1-02），候选集只有两类：内部的临界点，加上两个端点。流程固定：<b>列出内部临界点，补上两个端点，全部算值，再比较。</b></p>
+
+<p>\(f(x)=x^{3}-3x\) 在 \([-2,2]\) 上：临界点 \(x=\pm1\)，\(f(-1)=2\)、\(f(1)=-2\)；端点 \(f(-2)=-2\)、\(f(2)=2\)。最大 2，在 \(x=-1\) 与 \(x=2\) 同时取到；最小 \(-2\)，在 \(x=1\) 与 \(x=-2\) 同时取到。端点与内部打平，谁也不能漏。</p>
+
+<div class="wrong">
+  <span class="tag">求最值时只看临界点</span>
+  <p>\(f(x)=x\) 在 \([0,1]\) 上，\(f'=1\) 从不为零，于是判“没有最值”。</p>
+  <p>它在 \(x=0\) 取最小值 0，在 \(x=1\) 取最大值 1，两个都在端点。闭区间最值的候选集是“内部临界点 ∪ 两个端点”，缺一不可。最值出现在边界，恰恰是闭区间问题的常态，不是例外。</p>
+</div>
+
+<h2 id="s-L1-06-05">切线当替身，能顶多远要写清楚</h2>
+
+<p>在 \(a\) 附近，切线是曲线最省事的替身：</p>
+
+<div class="eq" id="eq-2-1-6-04">
+  \[ f(x)\approx f(a)+f'(a)(x-a). \]
+</div>
+
+<p>但“近似”必须配“误差”，否则不知道结果能不能用。若在区间上 \(|f''|\le M\)，则</p>
+
+<div class="eq" id="eq-2-1-6-05">
+  \[ \left|f(x)-f(a)-f'(a)(x-a)\right|\le\frac{M}{2}(x-a)^{2}. \]
+</div>
+
+<p>误差随距离平方增长，弯曲越厉害（\(M\) 越大）偏得越远。这个上界下一节会用泰勒公式重新推一遍，现在先拿它做估算。</p>
+
+<p>估 \(\sqrt{9.2}\)。取 \(a=9\)，\(f(9)=3\)，\(f'(9)=\dfrac{1}{2\sqrt{9}}=\dfrac16\)：</p>
+
+<div class="eq" id="eq-2-1-6-06">
+  \[ \sqrt{9.2}\approx3+\frac16(0.2)=3.033333. \]
+</div>
+
+<p>真值 \(3.0331502\)，误差 \(1.83\times10^{-4}\)。上界：\(f''(x)=-\dfrac{1}{4x^{3/2}}\)，在 \([9,9.2]\) 上 \(|f''|\le\dfrac{1}{108}\approx0.00926\)，于是</p>
+
+<div class="eq" id="eq-2-1-6-07">
+  \[ \text{误差}\le\frac12\cdot\frac1{108}\cdot(0.2)^{2}=\frac{0.02}{108}\approx1.85\times10^{-4}. \]
+</div>
+
+<p>上界与实际误差几乎相等，说明估计是紧的：区间只有 0.2 宽，\(M\) 在整段上几乎不变，余项的大小基本由 \((x-a)^{2}\) 在右端取到最大决定。这不是巧合：最值定理保证 \(M\) 是一段区间上的真上界，中值定理保证余项公式里的 \(\xi\) 落在区间内，两个界一夹，估计就贴住了实测。</p>
+
+<figure class="lab" id="fig-lin">
+  <div class="lab-head"><span class="fig-no">图 1-14</span><h3>走得越远，切线偏得越多</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="平方根曲线与其在九处的切线，标出九点二与十二处的误差">
+    <title>切线近似的误差随距离增长</title>
+    <desc>青线是 y 等于根号 x，金色虚线是 x 等于 9 处的切线 y 等于 3 加 x 减 9 除以 6。在 x 等于 9.2 处两者相差约 1.83 乘十的负四次方，肉眼看不出来；在 x 等于 12 处相差 0.036，已经明显分离。误差按距离平方增长。</desc>
+    <g class="plot"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>青线是 \(y=\sqrt{x}\)，金色虚线是 \(x=9\) 处的切线 \(y=3+(x-9)/6\)。\(9.2\) 处两条线几乎叠在一起，差 \(1.83\times10^{-4}\)，在这把纵尺上画不出来；拉到 \(12\)，差涨到 \(0.036\)，肉眼可见。误差按 \((x-9)^{2}\) 增长，距离翻倍，差变四倍。图上两个数都是实测，不是预先写死的估计。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">线性近似不限范围</span>
+  <p>用 \(x=9\) 的切线去估 \(\sqrt{25}\)，得 \(3+16/6\approx5.667\)，真值 5，差 0.667，还辩解说“切线近似本来就差不多”。</p>
+  <p>误差上界里有 \((x-a)^{2}\)，距离拉大，上界平方级膨胀。在 \(x=25\) 处 \(M\) 也不再是 \(1/108\)。近似必须写明“在 \(a\) 附近”，并给出区间与上界；离开了这个范围，切线不是“不太准”，是“没有资格”。</p>
+</div>
+
+<p>这条误差界失效的边界要交代清楚。它要求 \(f\) 在 \([a,x]\)（或 \([x,a]\)）上二阶可导，且 \(M\) 是这段区间上的上界；区间一换，\(M\) 就得重算，不能把 \(1/108\) 带到 \(x=25\) 去用。它给的是绝对值上界，不说明偏差朝哪边；想判断偏高还是偏低，得看 \(f''\) 的符号。中值定理本身只保证切点存在，不给出位置，也不说明区间端点是否可导以外的任何光滑性。再往前一步，把一阶换成 \(n\) 阶、把 \((x-a)^{2}\) 换成 \((x-a)^{n+1}\)，就是下一节的事。</p>
+
+<h2 id="s-L1-06-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(f(x)=x^{2}-4x+1\) 的最小值，用两种方法核对。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>求导：\(f'=2x-4\)，临界点 \(x=2\)。\(f''=2&gt;0\)，是极小点，最小值 \(f(2)=4-8+1=-3\)。</p>
+    <p>配方：\(f=(x-2)^{2}-3\ge-3\)，最小值确为 \(-3\)。两种方法一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用线性近似估 \(\sqrt{9.2}\)，并证明误差不超过 \(2\times10^{-4}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>在 \(a=9\) 处：\(\sqrt{9.2}\approx3+\dfrac{0.2}{6}=3.033333\)；真值 \(3.0331502\)，误差 \(1.83\times10^{-4}&lt;2\times10^{-4}\)。</p>
+    <p>上界：\(|f''(x)|=1/(4x^{3/2})\le1/108\)（\(x\ge9\)），误差 \(\le\frac12\cdot\frac1{108}\cdot0.04=1.85\times10^{-4}\)，故不超过 \(2\times10^{-4}\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>举三个函数，在 \(x=0\) 都有 \(f'(0)=0\)：一个不是极值、一个是极小、一个 \(f''(0)=0\) 但既非极大也非极小。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(f_1=x^{3}\)：\(f_1'(0)=0\)，两侧导数都为正，单调递增，0 不是极值。</p>
+    <p>\(f_2=x^{4}\)：\(f_2'(0)=0\)，且 \(f_2\ge0=f_2(0)\)，0 是极小。</p>
+    <p>\(f_3=x^{5}\)：\(f_3'(0)=f_3''(0)=0\)，两侧导数都为正，单调递增，既非极大也非极小。三个例子说明“导数为零”只是候选，必须再检验。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-05.html"><span class="dir">上一课 · L1-05</span><span class="to">← 再导一次</span></a><a class="next" href="L1-07.html"><span class="dir">下一课 · L1-07</span><span class="to">用多项式冒充一切 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 1-13 中值定理：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-mvt svg');
+    var g = svg.querySelector('g.plot');
+    var L0 = 64, R = 680, T = 30, B = 286;
+    var xmin = -2.2, xmax = 2.2, ymin = -3.6, ymax = 3.6;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+    function f(x){ return x * x * x - 3 * x; }
+
+    function draw(){
+      var tk = L.tokens();
+      L.clear(g);
+
+      var i;
+      for(i = -2; i <= 2; i++){
+        if(i === 0) continue;
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, g);
+        el('text', {x: X(i), y: B + 17, 'text-anchor': 'middle', class: 'lbl', text: i}, g);
+      }
+      for(i = -3; i <= 3; i++){
+        if(i === 0) continue;
+        el('line', {x1: L0, y1: Y(i), x2: R, y2: Y(i), class: 'grid'}, g);
+        el('text', {x: L0 - 9, y: Y(i) + 4, 'text-anchor': 'end', class: 'lbl', text: num(i, 0)}, g);
+      }
+      el('line', {x1: L0, y1: Y(0), x2: R, y2: Y(0), class: 'axis'}, g);
+      el('line', {x1: X(0), y1: T, x2: X(0), y2: B, class: 'axis'}, g);
+      el('text', {x: R, y: Y(0) + 18, 'text-anchor': 'end', class: 'lbl', text: 'x'}, g);
+      el('text', {x: X(0) + 8, y: T + 4, class: 'lbl', text: 'y'}, g);
+
+      el('path', {
+        d: L.plot(function(px){ var x = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(f(x)); }, L0, R, T, B, 420),
+        class: 'curve'
+      }, g);
+      el('text', {x: X(-2.12), y: Y(3.25), class: 'lbl', text: 'f = x³ − 3x', style: 'fill:' + tk.accent}, g);
+
+      var a = -1.6, b = 1.6;
+      var fa = f(a), fb = f(b), m = (fb - fa) / (b - a);
+      var xi = Math.sqrt((m + 3) / 3);
+
+      el('line', {
+        x1: X(a), y1: Y(fa), x2: X(b), y2: Y(fb),
+        style: 'stroke:' + tk.red + ';stroke-width:2.1'
+      }, g);
+      el('text', {x: X(0.28), y: Y(-0.42), class: 'lbl', text: '弦 k = ' + num(m, 2), style: 'fill:' + tk.red}, g);
+
+      [xi, -xi].forEach(function(x0, idx){
+        var y0 = f(x0), k = 3 * x0 * x0 - 3;
+        var x1 = x0 - 0.75, x2 = x0 + 0.75;
+        el('line', {
+          x1: X(x1), y1: Y(y0 + k * (x1 - x0)), x2: X(x2), y2: Y(y0 + k * (x2 - x0)),
+          style: 'stroke:' + tk.warm + ';stroke-width:1.7;stroke-dasharray:6 4;opacity:' + (idx ? '.55' : '1')
+        }, g);
+        el('circle', {cx: X(x0), cy: Y(y0), r: 4.6, fill: tk.warm}, g);
+      });
+      el('text', {x: X(-0.98), y: Y(2.35), 'text-anchor': 'end', class: 'lbl', text: 'ξ', style: 'fill:' + tk.warm}, g);
+      el('text', {x: X(1.02), y: Y(-2.45), class: 'lbl', text: 'ξ′', style: 'fill:' + tk.warm}, g);
+
+      el('circle', {cx: X(a), cy: Y(fa), r: 4.6, class: 'dot2'}, g);
+      el('circle', {cx: X(b), cy: Y(fb), r: 4.6, class: 'dot2'}, g);
+      el('text', {x: X(a) - 4, y: Y(fa) + 20, 'text-anchor': 'middle', class: 'lbl', text: 'a'}, g);
+      el('text', {x: X(b) + 4, y: Y(fb) + 20, 'text-anchor': 'middle', class: 'lbl', text: 'b'}, g);
+
+      var lx = X(0.45), ly = Y(-2.75);
+      el('line', {x1: lx, y1: ly, x2: lx + 24, y2: ly, style: 'stroke:' + tk.red + ';stroke-width:2'}, g);
+      el('text', {x: lx + 31, y: ly + 4, class: 'lbl', text: '弦（平均斜率）'}, g);
+      el('line', {x1: lx, y1: ly + 19, x2: lx + 24, y2: ly + 19, style: 'stroke:' + tk.warm + ';stroke-width:1.7;stroke-dasharray:6 4'}, g);
+      el('text', {x: lx + 31, y: ly + 23, class: 'lbl', text: '切线（同一斜率）'}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-14 线性近似：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-lin svg');
+    var g = svg.querySelector('g.plot');
+    var L0 = 68, R = 660, T = 34, B = 276;
+    var xmin = 8.6, xmax = 12, ymin = 2.85, ymax = 3.55;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+    function line(x){ return 3 + (x - 9) / 6; }
+
+    function draw(){
+      var tk = L.tokens();
+      L.clear(g);
+
+      var i;
+      for(i = 9; i <= 12; i++){
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, g);
+        el('text', {x: X(i), y: B + 17, 'text-anchor': 'middle', class: 'lbl', text: i}, g);
+      }
+      for(i = 2.9; i <= 3.5; i += 0.1){
+        el('line', {x1: L0, y1: Y(i), x2: R, y2: Y(i), class: 'grid'}, g);
+        el('text', {x: L0 - 9, y: Y(i) + 4, 'text-anchor': 'end', class: 'lbl', text: i.toFixed(1)}, g);
+      }
+      el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, g);
+      el('line', {x1: L0, y1: T, x2: L0, y2: B, class: 'axis'}, g);
+      el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 'x'}, g);
+
+      el('path', {
+        d: L.plot(function(px){ var x = xmin + (px - L0) / (R - L0) * (xmax - xmin); return Y(Math.sqrt(x)); }, L0, R, T, B, 360),
+        class: 'curve'
+      }, g);
+      el('text', {x: X(11.35), y: Y(3.44), class: 'lbl', text: 'y = √x', style: 'fill:' + tk.accent}, g);
+
+      el('line', {x1: X(8.7), y1: Y(line(8.7)), x2: X(12), y2: Y(line(12)),
+        style: 'stroke:' + tk.warm + ';stroke-width:1.6;stroke-dasharray:6 4'}, g);
+      el('text', {x: X(10.35), y: Y(line(10.35)) + 20, class: 'lbl', text: '切线', style: 'fill:' + tk.warm}, g);
+
+      el('line', {x1: X(9.2), y1: T, x2: X(9.2), y2: B, class: 'ghost'}, g);
+      el('text', {x: X(9.2), y: B + 32, 'text-anchor': 'middle', class: 'lbl', text: '9.2'}, g);
+      el('circle', {cx: X(9.2), cy: Y(Math.sqrt(9.2)), r: 4.6, class: 'dot2'}, g);
+      el('text', {x: X(9.28), y: Y(3.30), class: 'lbl', text: '差 1.83×10⁻⁴', style: 'fill:' + tk.red}, g);
+      el('text', {x: X(9.28), y: Y(3.30) + 16, class: 'lbl', text: '这里画不出来'}, g);
+
+      var xt = 12, yt = Math.sqrt(xt), yl = line(xt);
+      el('line', {x1: X(xt), y1: Y(yt), x2: X(xt), y2: Y(yl),
+        style: 'stroke:' + tk.red + ';stroke-width:2.4'}, g);
+      el('circle', {cx: X(xt), cy: Y(yt), r: 4.6, class: 'dot'}, g);
+      el('circle', {cx: X(xt), cy: Y(yl), r: 4.2, fill: tk.warm}, g);
+      el('text', {x: X(xt) - 8, y: Y((yt + yl) / 2) + 4, 'text-anchor': 'end', class: 'lbl', text: '差 0.036', style: 'fill:' + tk.red}, g);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

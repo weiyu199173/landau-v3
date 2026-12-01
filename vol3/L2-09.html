@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2-09 诺特定理（一）：时间平移与能量 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 3 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L2-01.html">01</a><a href="L2-02.html">02</a><a href="L2-03.html">03</a>
+    <a href="L2-04.html">04</a><a href="L2-05.html">05</a><a href="L2-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 2 章 · L2-09</span></div>
+  <h1>诺特定理（一）：时间平移与能量</h1>
+  <p class="standfirst">把摆球拉开 \(30^\circ\) 松手，它来回摆。同一套装置，明天再做一遍，周期一样、轨迹一样。物理规律不认得“今天”和“明天”。这句话像一句正确的废话，可一旦写成“\(L\) 里根本没有 \(t\)”，它就会逼出一个守恒量——而且这个守恒量的样子，事先谁也猜不到。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L2-08 作用量推出方程、L2-06 全变分</span>
+    <span>这一节解决：循环坐标 · 哈密顿量 · \(H=T+V\) 的三个条件 · \(\mathrm dH/\mathrm dt=-\partial L/\partial t\)</span>
+  </div>
+</header>
+
+<p class="lede">上一课把 \(\delta S=0\) 翻译成了方程。方程能用，但每问一个具体问题，还是要写一遍、解一遍。换一个问法：如果 \(L\) 的表达式里某个字母根本没出现，能不能不写方程，直接说出某个量不变？能。先做最常用的一条：\(L\) 不显含时间，能量守恒。</p>
+
+<h2 id="s-L2-09-01">直接求导，先把守恒量找出来</h2>
+
+<p>设 \(\partial L/\partial t=0\)，也就是 \(L\) 的表达式里没有 \(t\) 这个字母。沿真实路径走，\(q\) 与 \(\dot q\) 都是时间的函数，\(L=L(q(t),\dot q(t))\) 仍然随 \(t\) 变化。对它求导，链式法则给两项：</p>
+
+<div class="eq" id="eq-3-2-9-01">
+  \[ \frac{\mathrm dL}{\mathrm dt}=\frac{\partial L}{\partial q^a}\dot q^a+\frac{\partial L}{\partial\dot q^a}\ddot q^a. \]
+</div>
+
+<p>式子里没有 \(\partial L/\partial t\) 那一项，因为题设就是它为零。第一项里的 \(\partial L/\partial q^a\) 不好处理，可欧拉–拉格朗日方程恰好给出它等于什么：</p>
+
+<div class="eq" id="eq-3-2-9-02">
+  \[ \frac{\partial L}{\partial q^a}=\frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}. \]
+</div>
+
+<p>代进去，第一项换掉：</p>
+
+<div class="eq" id="eq-3-2-9-03">
+  \[ \frac{\mathrm dL}{\mathrm dt}=\left(\frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}\right)\dot q^a+\frac{\partial L}{\partial\dot q^a}\ddot q^a. \]
+</div>
+
+<p>右边这堆东西眼熟。乘积 \(\dot q^a\partial L/\partial\dot q^a\) 求导，按乘积法则拆开是 \(\ddot q^a\partial L/\partial\dot q^a+\dot q^a\frac{\mathrm d}{\mathrm dt}(\partial L/\partial\dot q^a)\)，与上式只差两项书写的先后：</p>
+
+<div class="eq" id="eq-3-2-9-04">
+  \[ \frac{\mathrm d}{\mathrm dt}\left(\dot q^a\frac{\partial L}{\partial\dot q^a}\right)=\ddot q^a\frac{\partial L}{\partial\dot q^a}+\dot q^a\frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}. \]
+</div>
+
+<p>所以 \(\mathrm dL/\mathrm dt\) 正好等于某个组合的导数。移项，把导数提到括号外面：</p>
+
+<div class="eq" id="eq-3-2-9-05">
+  \[ \frac{\mathrm d}{\mathrm dt}\left(\dot q^a\frac{\partial L}{\partial\dot q^a}-L\right)=0. \]
+  <span class="no">(3.2.14)</span>
+</div>
+
+<p>括号里的量叫哈密顿量：</p>
+
+<div class="eq" id="eq-3-2-9-06">
+  \[ H=p_a\dot q^a-L,\qquad p_a=\frac{\partial L}{\partial\dot q^a}. \]
+  <span class="no">(3.2.15)</span>
+</div>
+
+<p>写的时候别漏掉 \(\dot q^a\) 上的点：是 \(p_a\dot q^a\)，动量乘速度。写成 \(p_a q^a\) 是动量乘位置，量纲立刻对不上，也不再是能量。</p>
+
+<h2 id="s-L2-09-02">这个量为什么不是 L 本身</h2>
+
+<p>单摆的 \(L=\frac12ml^2\dot\theta^2+mgl\cos\theta\)。摆球往下走，\(\cos\theta\) 变大，\(L\) 跟着变大；它安静不下来。守恒的是把 \(L\) 对速度的依赖用 \(p_\theta\) 抵掉一次之后剩下的东西。</p>
+
+<p>拿端点验一验就很直观。摆到最低点 \(\theta=0\)：动能最大、势能最小，\(L=T-V\) 取最大值；\(H=T+V\) 反而取最小值。两个量反着走，一个在动，一个不动。把摆提到最高点，情况反过来：\(L\) 最小，\(H\) 最大。</p>
+
+<p>量纲上说得通：\(p\dot q\) 的单位是 \(\mathrm{(kg\cdot m/s)\cdot(m/s)=J}\)，与 \(L\) 同量纲，相减才有意义。\(p\dot q-L\) 也不是临时凑的系数，它把“\(L\) 怎样依赖速度”这件事整体翻了一个面。L2-15 会从勒让德变换的角度把这套手续讲清楚，那时它会有自己的名字和用途。</p>
+
+<figure class="lab" id="fig-lh">
+  <div class="lab-head"><span class="fig-no">图 2-09</span><h3>沿单摆运动：L 在爬坡，H 是地平线</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="单摆的拉格朗日量随摆角变化，哈密顿量保持水平"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-th0">释放角 \(\theta_0\) <output id="o-th0">60</output> °</label><input id="s-th0" type="range" min="10" max="100" step="1" value="60" data-dp="0"></div>
+    <div class="ctrl"><label for="s-th">当前摆角 \(\theta\) <output id="o-th">30</output> °</label><input id="s-th" type="range" min="0" max="60" step="1" value="30" data-dp="0"></div>
+    <div class="readout" id="lh-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>取 \(m=0.20\ \mathrm{kg}\)、\(l=0.50\ \mathrm{m}\)，摆球从 \(\theta_0\) 静止释放，速度由能量关系定出。青线是 \(L(\theta)\)，金虚线是 \(H\) 的高度。把 \(\theta\) 从 \(60^\circ\) 拖到 \(0^\circ\)，青点沿曲线从 \(0.49\ \mathrm{J}\) 爬到 \(1.47\ \mathrm{J}\)，读数里的 \(L\) 一路在变，\(H\) 却始终停在 \(-0.49\ \mathrm{J}\)。再改 \(\theta_0\)：金线整体换高度，仍然是水平的。换一个初始能量，能量还是守恒。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-09-03">H 与 T+V 之间差三个条件</h2>
+
+<p>标准情形 \(L=T-V\)，且 \(V\) 只管位置、不管速度。动能写成 \(T=\frac12M_{ab}(q)\dot q^a\dot q^b\)，质量矩阵 \(M_{ab}\) 只依赖坐标。这样的 \(T\) 是速度的二次齐次函数：所有速度同时乘 \(\lambda\)，\(T\) 就乘 \(\lambda^2\)。</p>
+
+<p>对这种函数有一条欧拉定理：把每个速度乘上它自己的偏导数，再加起来，得到 \(2T\)。</p>
+
+<div class="eq" id="eq-3-2-9-07">
+  \[ \dot q^a\frac{\partial T}{\partial\dot q^a}=2T. \]
+</div>
+
+<p>一个坐标时可以直接验：\(T=\frac12m\dot q^2\)，\(\dot q\cdot m\dot q=m\dot q^2=2T\)。多个坐标时，每一项都这样从平方里掉下一个 \(2\)，加起来还是 \(2T\)。于是</p>
+
+<div class="eq" id="eq-3-2-9-08">
+  \[ H=p_a\dot q^a-L=\dot q^a\frac{\partial T}{\partial\dot q^a}-(T-V)=2T-T+V=T+V. \]
+  <span class="no">(3.2.17)</span>
+</div>
+
+<p>中间那步用到 \(p_a=\partial L/\partial\dot q^a=\partial T/\partial\dot q^a\)——\(V\) 不含速度，对速度求偏导时整项没了。这一步是整个等式的关键，也是三个条件里第一条的用处。</p>
+
+<p>三个条件得同时成立，缺一个，\(H=T+V\) 就不成立：</p>
+
+<ol>
+  <li><b>势能不依赖速度。</b>带电粒子在磁场里，广义势含 \(\dot{\mathbf r}\cdot\mathbf A\) 这样的项，\(p\) 里混进了 \(V\) 的贡献，\(p\dot q\) 不再是 \(2T\)，\(H\ne E\)。</li>
+  <li><b>动能对速度是二次齐次。</b>坐标变换若不显含时间，\(\mathbf r_i=\mathbf r_i(q)\)，速度是 \(\dot q\) 的一次式，\(T\) 自然是二次的。变换一旦显含时间，一次项和零次项就会冒出来。</li>
+  <li><b>约束面本身不动。</b>旋转的圆环、被拉长或收短的绳，都让 \(\partial\mathbf r/\partial t\ne0\)，\(T\) 里多出 \(T_1\) 与 \(T_0\)，此时 \(H=T_2-T_0+V\)，与 \(T+V\) 差一截。</li>
+</ol>
+
+<p>第 2 条与第 3 条其实是一件事的两头：约束随时间动是因，\(T\) 不再是纯二次是果。写条件时按因果写一遍，不容易漏。</p>
+
+<p>量纲核对：\(p\dot q\) 是 \(\mathrm{J}\)，\(L\) 是 \(\mathrm{J}\)，相减仍是 \(\mathrm{J}\)。\(H\) 的单位永远是焦耳，不管它等不等于 \(T+V\)。</p>
+
+<figure class="lab" id="fig-he">
+  <div class="lab-head"><span class="fig-no">图 2-10</span><h3>绳子一边转一边被拉：H 与 E 分家</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="含时约束下哈密顿量与总能量随绳长变化率分离"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-u">绳长变化率 \(\dot l\) <output id="o-u">1.50</output> m/s</label><input id="s-u" type="range" min="-3" max="3" step="0.1" value="1.5" data-dp="2"></div>
+    <div class="ctrl"><label for="s-heth">摆角 \(\theta\) <output id="o-heth">30</output> °</label><input id="s-heth" type="range" min="0" max="90" step="1" value="30" data-dp="0"></div>
+    <div class="readout" id="he-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>摆球穿在一根正在被拉长（\(\dot l&gt;0\)）或收短（\(\dot l&lt;0\)）的绳上，绳长 \(l=0.50\ \mathrm{m}\) 的这一瞬间，\(m=0.20\ \mathrm{kg}\)、\(\dot\theta=2.0\ \mathrm{rad/s}\)。青线是 \(H(\dot l)\)，金虚线是 \(E(\dot l)\)。把 \(\dot l\) 拖到 \(0\)，两条线在一点相交，\(H=E\)；一拉开，青线往下、金线往上，读数里的差正好是 \(-m\dot l^2\)，同时 \(\mathrm dH/\mathrm dt\) 不再为零。含时约束同时破坏了两件事：\(H\) 不再等于 \(E\)，\(H\) 自己也不再守恒。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-09-04">L 显含时间：H 每天变多少</h2>
+
+<p>若 \(L\) 里明明白白写着 \(t\)，上面那条推导就多出一项。老老实实把 \(H=p_a\dot q^a-L\) 对时间求导，四项加一个尾巴：</p>
+
+<div class="eq" id="eq-3-2-9-09">
+  \[ \frac{\mathrm dH}{\mathrm dt}=\dot q^a\dot p_a+p_a\ddot q^a-\frac{\partial L}{\partial q^a}\dot q^a-\frac{\partial L}{\partial\dot q^a}\ddot q^a-\frac{\partial L}{\partial t}. \]
+</div>
+
+<p>逐项消。\(p_a=\partial L/\partial\dot q^a\)，所以第二项与第四项一模一样，相消。E-L 说 \(\dot p_a=\frac{\mathrm d}{\mathrm dt}(\partial L/\partial\dot q^a)=\partial L/\partial q^a\)，所以第一项与第三项也相消。剩下</p>
+
+<div class="eq" id="eq-3-2-9-10">
+  \[ \frac{\mathrm dH}{\mathrm dt}=-\frac{\partial L}{\partial t}. \]
+  <span class="no">(3.2.18)</span>
+</div>
+
+<p>含义很直白：\(H\) 的变化率等于 \(L\) 对外显时间偏导的负值。外界随时间改参数——电机改变圆环转速、重力场随时间起伏、弹簧的劲度被慢慢拧动——\(H\) 就不守恒，外界在往系统里送能量或者抽能量。</p>
+
+<div class="note">
+  <p><b>\(H\) 不守恒，不等于能量不守恒。</b>总能量（系统加外界那套装置）仍然守恒，只是 \(H\) 这本账上没有记外界那部分。相当于只记自己的钱包，别人给你转账时余额变了，但总钱数没变。要把账做平，得把外界自由度也写进 \(L\)。</p>
+</div>
+
+<h2 id="s-L2-09-05">诺特：边界项没有消失，它变成了守恒量</h2>
+
+<p>直接求导证明得快，可它没有回答一个问题：对称性究竟在哪儿起作用？整个过程只用了 \(\partial L/\partial t=0\) 这一条，然后就靠方程硬算。诺特换了一个做法：把“时间平移”本身当成一次变分，让守恒量从边界项里掉出来。</p>
+
+<p>把整条路径沿时间轴挪动 \(\epsilon\)：\(q'(t)=q(t-\epsilon)\)。一阶展开是</p>
+
+<div class="eq" id="eq-3-2-9-11">
+  \[ q'(t)\approx q(t)-\epsilon\dot q(t),\qquad \Delta q=-\epsilon\dot q. \]
+</div>
+
+<p>\(L\) 不显含 \(t\)，所以把 \(q\) 换成 \(q'\) 只相当于把整条曲线沿时间轴平移了一下，\(L\) 的取值跟着平移：</p>
+
+<div class="eq" id="eq-3-2-9-12">
+  \[ L(q'(t),\dot q'(t))=L(q(t-\epsilon),\dot q(t-\epsilon))=L(q(t),\dot q(t))-\epsilon\frac{\mathrm dL}{\mathrm dt}+O(\epsilon^2). \]
+</div>
+
+<p>整条路径积一遍，作用量的变化是</p>
+
+<div class="eq" id="eq-3-2-9-13">
+  \[ S'-S=-\epsilon\int_{t_1}^{t_2}\frac{\mathrm dL}{\mathrm dt}\,\mathrm dt=-\epsilon\big[L\big]_{t_1}^{t_2}. \]
+  <span class="no">(3.2.16)</span>
+</div>
+
+<p>这是第一种算法：直接搬动整条曲线，用全导数积分。还有第二种算法：把 \(q'\) 当成一条变分路径，变分 \(\Delta q=-\epsilon\dot q\)。在真实路径上 E-L 成立，所以一阶变分的体积分项为零，只剩边界项：</p>
+
+<div class="eq" id="eq-3-2-9-14">
+  \[ S'-S=\left[\frac{\partial L}{\partial\dot q^a}\Delta q^a\right]_{t_1}^{t_2}=-\epsilon\big[p_a\dot q^a\big]_{t_1}^{t_2}. \]
+</div>
+
+<p>两种算法算的是同一个 \(S'-S\)，令它们相等：</p>
+
+<div class="eq" id="eq-3-2-9-15">
+  \[ -\epsilon\big[L\big]_{t_1}^{t_2}=-\epsilon\big[p_a\dot q^a\big]_{t_1}^{t_2}\quad\Longrightarrow\quad\big[p_a\dot q^a-L\big]_{t_1}^{t_2}=0. \]
+</div>
+
+<p>这个等式对任意区间都成立。区间右端可以随便挑，所以括号里的量沿路径是常数。这就是 \(H\) 守恒的第二种证明。</p>
+
+<p>注意它和上一课的区别。L2-08 里端点固定，\(\delta q(t_1)=\delta q(t_2)=0\)，边界项被按死；这里 \(\Delta q(t_1)=-\epsilon\dot q(t_1)\ne0\)，端点跟着整条路径一起挪，边界项活着，而且它恰好就是守恒量。同一个边界项，在两个问题里扮演两个角色：端点固定时它是障碍，端点自由时它是答案。</p>
+
+<figure class="lab" id="fig-shift">
+  <div class="lab-head"><span class="fig-no">图 2-11</span><h3>整条路径沿时间轴挪一下，端点那笔账就是 H</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="整条路径沿时间轴平移后，在固定区间两端产生差异，与边界项比较"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-sh">平移量 \(\epsilon\) <output id="o-sh">0.10</output> s</label><input id="s-sh" type="range" min="-0.25" max="0.25" step="0.01" value="0.1" data-dp="2"></div>
+    <div class="readout" id="sh-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>\(q=\sin t\) 是真实路径（青），金色虚线是把整条路径沿时间轴挪 \(\epsilon\) 后的 \(q(t-\epsilon)\)（\(\epsilon&gt;0\) 时晚到 \(\epsilon\)）；两条竖线是固定的 \(t_1=0\)、\(t_2=2.0\)。拖 \(\epsilon\)：金线滑出去，读数里直接积分的 \(\Delta S\) 跟着变。旁边的 \(-\epsilon[L]\) 与 \(-\epsilon[p\dot q]\) 在任何 \(\epsilon\) 下都严格相等——它们相等就是 \(H\) 守恒；而 \(\Delta S\) 只在 \(\epsilon\to0\) 时贴上去，差值是 \(\epsilon^2\) 量级。守恒量不是硬加的，它就是端点那一笔账。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-09-06">单摆：把数字代进去</h2>
+
+<p>\(L=\frac12ml^2\dot\theta^2+mgl\cos\theta\)，\(\partial L/\partial t=0\)。广义动量 \(p_\theta=ml^2\dot\theta\)，于是</p>
+
+<div class="eq" id="eq-3-2-9-16">
+  \[ H=p_\theta\dot\theta-L=ml^2\dot\theta^2-\left(\frac12ml^2\dot\theta^2+mgl\cos\theta\right)=\frac12ml^2\dot\theta^2-mgl\cos\theta. \]
+</div>
+
+<p>与 L2-05 的能量表达式一致。代一组数：\(m=0.20\ \mathrm{kg}\)、\(l=0.50\ \mathrm{m}\)、\(\theta=30^\circ\)、\(\dot\theta=2.0\ \mathrm{rad/s}\)，取 \(g=9.8\ \mathrm{m/s^2}\)：</p>
+
+<div class="eq" id="eq-3-2-9-17">
+  \[ H=\frac12(0.20)(0.50)^2(2.0)^2-(0.20)(9.8)(0.50)\cos30^\circ=0.1000-0.8487=-0.7487\ \mathrm{J}. \]
+</div>
+
+<p>换一个位置核对。\(\theta=0\)、\(\dot\theta=2.0\) 时 \(H=0.1000-0.9800=-0.8800\ \mathrm{J}\)，比刚才更负——最低点势能最小，能量也最低。但这两个状态不是同一条运动：\(\theta=30^\circ\) 处还有速度为 \(2.0\) 时，总能量是 \(-0.7487\ \mathrm{J}\)，摆到最低点会更快。</p>
+
+<p>若从 \(\theta=30^\circ\) 静止释放，能量是 \(-0.8487\ \mathrm{J}\)。摆到最低点时</p>
+
+<div class="eq" id="eq-3-2-9-18">
+  \[ \dot\theta^2=\frac{2g(1-\cos30^\circ)}{l}=\frac{2\times9.8\times0.134}{0.5}=5.2528\ \mathrm{s^{-2}}, \]
+</div>
+
+<div class="eq" id="eq-3-2-9-19">
+  \[ H=\frac12(0.20)(0.50)^2(5.2528)-0.9800=0.1313-0.9800=-0.8487\ \mathrm{J}. \]
+</div>
+
+<p>与释放时一模一样。这就是守恒的意思：不是“每次算都差不多”，是沿途每一步都等于同一个数。</p>
+
+<h3>算例 3.9 · 单摆的哈密顿量与能量</h3>
+
+<p>接上面的数据：\(m=0.20\ \mathrm{kg}\)、\(l=0.50\ \mathrm{m}\)、\(\theta=30^\circ\)、\(\dot\theta=2.0\ \mathrm{rad/s}\)、\(g=9.8\ \mathrm{m/s^2}\)。求 \(T\)、\(V\)、\(H\)、\(p_\theta\)，并验证 \(H=T+V\)。</p>
+
+<p>动能：\(T=\frac12ml^2\dot\theta^2=0.5\times0.20\times0.25\times4.0=0.100\ \mathrm{J}\)。</p>
+
+<p>势能：\(V=-mgl\cos\theta=-0.20\times9.8\times0.50\times0.8660=-0.8487\ \mathrm{J}\)。</p>
+
+<p>能量：\(E=T+V=0.100-0.8487=-0.7487\ \mathrm{J}\)。</p>
+
+<p>动量：\(p_\theta=ml^2\dot\theta=0.20\times0.25\times2.0=0.100\ \mathrm{kg\cdot m^2/s}\)。</p>
+
+<p>哈密顿量：\(H=p_\theta\dot\theta-L=0.100\times2.0-(0.100+0.8487)=0.200-0.9487=-0.7487\ \mathrm{J}\)，与 \(E\) 相等。</p>
+
+<p>核对：\(p_\theta\dot\theta=0.200=2T\)，正是“\(T\) 二次齐次”的体现；\(H=2T-(T-V)=T+V\)。端点检查：\(\theta=0\) 时 \(V=-0.980\ \mathrm{J}\)，若 \(\dot\theta=0\)，\(H=-0.980\ \mathrm{J}\)，比 \(\theta=30^\circ\) 静止时的 \(-0.8487\ \mathrm{J}\) 更低，符合“最低点势能最小”。</p>
+
+<p><b>量纲与条件。</b>\(ml^2\dot\theta\) 是 \(\mathrm{kg\cdot m^2/s}\)；\(p_\theta\dot\theta\) 是 \(\mathrm{J}\)；\(mgl\) 是 \(\mathrm{J}\)。算例的前提是绳长固定、\(L\) 不显含时间。绳长若随时间变，\(H\ne E\)，但 \(H\) 是否守恒要另看 \(\partial L/\partial t\)——这两件事不要绑在一起。</p>
+
+<div class="wrong">
+  <span class="tag">把 \(\partial L/\partial t=0\) 当成 \(\mathrm dL/\mathrm dt=0\)</span>
+  <p>“\(L\) 里没有 \(t\)，所以 \(L\) 沿运动不变。”前半句是条件，后半句是错的。\(L\) 通过 \(q(t)\)、\(\dot q(t)\) 强烈依赖时间，单摆的 \(L\) 就在两个极值之间来回走。守恒的是 \(H=p\dot q-L\)，不是 \(L\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">任何系统都写 \(H=T+V\)</span>
+  <p>\(H=p\dot q-L\) 是定义，\(H=T+V\) 是需要证明的结论。含时约束、非惯性系、速度依赖的势，都会让两者分开。图 2-10 那个例子里差一个 \(-m\dot l^2\)，直接写 \(H=T+V\) 就会把能量算错。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">诺特推导里把边界项划掉</span>
+  <p>习惯性地用“\(\delta q\) 在端点为零”去简化，结果时间平移的守恒量被自己删掉了。时间平移的变分是整条路径一起挪，端点跟着走，\(\Delta q(t_1)\ne0\)。边界项在这一推导里不是麻烦，是唯一的产出。</p>
+</div>
+
+<h2 id="s-L2-09-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>自由粒子 \(L=\frac12m\dot x^2\)，求 \(p\)、\(H\)，并验证 \(H\) 守恒。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(p=m\dot x\)，\(H=p\dot x-L=m\dot x^2-\frac12m\dot x^2=\frac12m\dot x^2\)。</p>
+    <p>由 \(m\ddot x=0\)，\(\dot x\) 是常数，\(H\) 也就是常数。也可以直接引用 \(\partial L/\partial t=0\)。</p>
+    <p>核对：\(H=T\)，没有势能；\(E=T+V=\frac12m\dot x^2\)，两者相等。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>设 \(L=\frac12m\dot x^2-kx\)（线性势）。求 \(p\)、\(H\)，验证 \(\mathrm dH/\mathrm dt=0\)，并写出欧拉–拉格朗日方程。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(p=m\dot x\)，\(H=p\dot x-L=\frac12m\dot x^2+kx\)。</p>
+    <p>E-L：\(\partial L/\partial x=-k\)，\(\frac{\mathrm d}{\mathrm dt}(\partial L/\partial\dot x)=m\ddot x\)，故 \(m\ddot x=-k\)，是一个恒定力。</p>
+    <p>验证：\(\mathrm dH/\mathrm dt=m\dot x\ddot x+k\dot x=\dot x(-k+k)=0\)。这里 \(V=kx\)，\(H=T+V\)，标准关系成立；只是线性势整体没有下界，只能当局部模型用。</p>
+    <p>要点：\(H\) 守恒来自 \(\partial L/\partial t=0\)，与势能是不是线性无关；但 \(H=T+V\) 仍要 \(T\) 二次齐次、\(V\) 不含速度。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例·极端</span><span>一维谐振子 \(L=\frac12m\dot x^2-\frac12m\omega^2x^2\)，但频率随时间变，\(\omega=\omega(t)\)。求 \(\mathrm dH/\mathrm dt\)，并解释它的意思。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(H=\frac12m\dot x^2+\frac12m\omega(t)^2x^2\)。由 (3.2.18)，\(\mathrm dH/\mathrm dt=-\partial L/\partial t\)。显含时间只来自 \(\omega(t)\)：</p>
+    <p>\(\partial L/\partial t=-\frac12m\cdot2\omega\dot\omega\,x^2=-m\omega\dot\omega x^2\)，故 \(\mathrm dH/\mathrm dt=+m\omega\dot\omega x^2\)。</p>
+    <p>物理意义：频率被外界慢慢调大时，\(H\) 增加，外界通过“压缩弹簧的参数”对振子做功；调小时 \(H\) 减少。若 \(\omega\) 恒定，\(\dot\omega=0\)，\(H\) 守恒。</p>
+    <p>提醒：这不违背总能量守恒；参数源那套装置的能量没有记进 \(H\)。</p>
+  </div></details>
+</div>
+
+<p>时间平移给出了能量。同样的骨架换一种变换，还能给出别的东西：把整个系统在空间里挪一挪，把整个系统转一个角度。下一课做这两条，顺便看清一个新问题——角动量到底是绕哪一点的角动量。</p>
+
+<nav class="lesson-nav"><a href="L2-08.html"><span class="dir">上一课 · L2-08</span><span class="to">← 从作用量原理推出欧拉–拉格朗日方程</span></a><a class="next" href="L2-10.html"><span class="dir">下一课 · L2-10</span><span class="to">诺特定理（二）：平移、转动与动量、角动量 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 3 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ var t = L.tokens(); t.redSoft = getComputedStyle(document.documentElement).getPropertyValue('--red-soft').trim(); return t; };
+  var D2R = Math.PI/180;
+
+  /* ---------- 图 2-09 L 与 H ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-lh svg');
+    var gBase = el('g', {}, svg), gDyn = el('g', {}, svg);
+    var m = 0.20, l = 0.50, g = 9.8, MGL = m*g*l;
+    function X(deg){ return 360 + 2.3*deg; }
+    function Y(J){ return 200 - 70*J; }
+
+    el('line', {x1:100, y1:Y(0), x2:642, y2:Y(0), class:'axis'}, gBase);
+    el('line', {x1:360, y1:46, x2:360, y2:318, class:'axis'}, gBase);
+    el('line', {x1:100, y1:Y(1), x2:642, y2:Y(1), class:'grid'}, gBase);
+    el('line', {x1:100, y1:Y(-1), x2:642, y2:Y(-1), class:'grid'}, gBase);
+    [-90,-45,0,45,90].forEach(function(d){
+      el('line', {x1:X(d), y1:52, x2:X(d), y2:312, class:'grid'}, gBase);
+      el('text', {x:X(d), y:330, 'text-anchor':'middle', 'font-size':'10', fill:tk().muted, text:(d===0?'0':(d>0?d+'°':'−'+Math.abs(d)+'°'))}, gBase);
+    });
+    el('text', {x:352, y:40, 'text-anchor':'end', 'font-size':'11', fill:tk().muted, text:'J'}, gBase);
+    el('text', {x:646, y:Y(0)+4, 'font-size':'11', fill:tk().muted, text:'θ'}, gBase);
+    el('text', {x:104, y:Y(1)+4, 'font-size':'10', fill:tk().muted, text:'1'}, gBase);
+    el('text', {x:104, y:Y(-1)+4, 'font-size':'10', fill:tk().muted, text:'−1'}, gBase);
+
+    function draw(){
+      var th0 = parseFloat(document.getElementById('s-th0').value);
+      var thIn = document.getElementById('s-th');
+      var th = Math.min(parseFloat(thIn.value), th0);
+      var c0 = Math.cos(th0*D2R), c1 = Math.cos(th*D2R);
+      var T = MGL*(c1 - c0), V = -MGL*c1;
+      var Lg = T - V, H = -MGL*c0;
+      L.clear(gDyn);
+
+      var d='', i, n=140, ang;
+      for(i=0;i<=n;i++){
+        ang = -th0 + 2*th0*i/n;
+        var val = MGL*(2*Math.cos(ang*D2R) - c0);
+        d += (i?'L':'M') + X(ang).toFixed(1) + ' ' + Y(val).toFixed(1) + ' ';
+      }
+      el('path', {d:d, fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+      el('line', {x1:100, y1:Y(H), x2:642, y2:Y(H), stroke:tk().warm, 'stroke-width':'1.4', 'stroke-dasharray':'7 5'}, gDyn);
+      el('text', {x:104, y:Y(H)-8, 'font-size':'11', fill:tk().warm, text:'H', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+      el('text', {x:X(th0)-6, y:Y(MGL*(2*c0-c0))-10, 'text-anchor':'end', 'font-size':'11', fill:tk().accent, text:'L', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+
+      el('line', {x1:X(th), y1:Y(H), x2:X(th), y2:Y(Lg), stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gDyn);
+      el('circle', {cx:X(th), cy:Y(Lg), r:5.5, fill:tk().accent}, gDyn);
+      el('circle', {cx:X(th), cy:Y(H), r:5.5, fill:tk().page, stroke:tk().warm, 'stroke-width':'2'}, gDyn);
+
+      var rd = document.getElementById('lh-read');
+      rd.innerHTML = 'θ₀ = ' + num(th0,0) + '°　θ = ' + num(th,0) + '°'
+        + '　T = ' + num(T,4) + ' J　V = ' + num(V,4) + ' J'
+        + '　L = ' + num(Lg,4) + ' J　H = ' + num(H,4) + ' J';
+    }
+    L.bind('s-th', draw);
+    L.bind('s-th0', function(v){
+      var inp = document.getElementById('s-th');
+      inp.max = v;
+      if(parseFloat(inp.value) > v){
+        inp.value = v;
+        document.getElementById('o-th').textContent = num(v,0);
+      }
+      draw();
+    });
+  })();
+
+  /* ---------- 图 2-10 H 与 E 分家 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-he svg');
+    var gBase = el('g', {}, svg), gDyn = el('g', {}, svg);
+    var m = 0.20, l = 0.50, g = 9.8, thd = 2.0;
+    var T2 = 0.5*m*l*l*thd*thd;
+    function X(u){ return 360 + 93*u; }
+    function Y(J){ return 300 - (J+1.9)*(260/3.0); }
+
+    el('line', {x1:70, y1:Y(0), x2:660, y2:Y(0), class:'axis'}, gBase);
+    el('line', {x1:360, y1:36, x2:360, y2:312, class:'axis'}, gBase);
+    [-1.5,-1,-0.5,0].forEach(function(v){
+      el('line', {x1:74, y1:Y(v), x2:652, y2:Y(v), class:'grid'}, gBase);
+      el('text', {x:66, y:Y(v)+4, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:(v===0?'0':(v>0?'':'−'+Math.abs(v)))}, gBase);
+    });
+    [-3,-2,-1,0,1,2,3].forEach(function(v){
+      el('line', {x1:X(v), y1:38, x2:X(v), y2:306, class:'grid'}, gBase);
+      el('text', {x:X(v), y:326, 'text-anchor':'middle', 'font-size':'10', fill:tk().muted, text:(v<0?'−'+Math.abs(v):''+v)}, gBase);
+    });
+    el('text', {x:664, y:Y(0)+4, 'font-size':'11', fill:tk().muted, text:'l̇'}, gBase);
+    el('text', {x:352, y:30, 'text-anchor':'end', 'font-size':'11', fill:tk().muted, text:'J'}, gBase);
+
+    function draw(){
+      var u = parseFloat(document.getElementById('s-u').value);
+      var th = parseFloat(document.getElementById('s-heth').value)*D2R;
+      var V = -m*g*l*Math.cos(th);
+      var H = T2 - 0.5*m*u*u + V;
+      var E = T2 + 0.5*m*u*u + V;
+      var dHdt = -m*u*(l*thd*thd + g*Math.cos(th));
+      L.clear(gDyn);
+
+      function curve(sign){
+        var d='', i, n=120, uu, val;
+        for(i=0;i<=n;i++){
+          uu = -3 + 6*i/n;
+          val = T2 + sign*0.5*m*uu*uu + V;
+          d += (i?'L':'M') + X(uu).toFixed(1) + ' ' + Y(val).toFixed(1) + ' ';
+        }
+        return d;
+      }
+      el('path', {d:curve(1), fill:'none', stroke:tk().warm, 'stroke-width':'2', 'stroke-dasharray':'6 4'}, gDyn);
+      el('path', {d:curve(-1), fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+      el('line', {x1:X(u), y1:40, x2:X(u), y2:304, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gDyn);
+      el('circle', {cx:X(u), cy:Y(H), r:5.5, fill:tk().accent}, gDyn);
+      el('circle', {cx:X(u), cy:Y(E), r:5.5, fill:tk().page, stroke:tk().warm, 'stroke-width':'2'}, gDyn);
+      el('text', {x:X(-2.9)+6, y:Y(T2-0.5*m*9+V)+20, 'font-size':'11', fill:tk().accent, text:'H', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+      el('text', {x:X(-2.9)+6, y:Y(T2+0.5*m*9+V)-10, 'font-size':'11', fill:tk().warm, text:'E', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+
+      var rd = document.getElementById('he-read');
+      rd.innerHTML = 'l̇ = ' + num(u,2) + ' m/s　θ = ' + num(th/D2R,0) + '°'
+        + '　H = ' + num(H,4) + ' J　E = ' + num(E,4) + ' J'
+        + '　H−E = ' + num(H-E,4) + ' J　dH/dt = ' + num(dHdt,2) + ' W';
+    }
+    L.bind('s-u', draw);
+    L.bind('s-heth', draw);
+  })();
+
+  /* ---------- 图 2-11 时间平移的边界项 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-shift svg');
+    var gBase = el('g', {}, svg), gDyn = el('g', {}, svg);
+    var T1 = 0, T2 = 2.0;
+    function X(t){ return 110 + (560/2.6)*t; }
+    function Y(q){ return 176 - 92*q; }
+
+    el('line', {x1:96, y1:Y(0), x2:688, y2:Y(0), class:'axis'}, gBase);
+    el('line', {x1:110, y1:52, x2:110, y2:300, class:'axis'}, gBase);
+    el('line', {x1:X(T1), y1:56, x2:X(T1), y2:296, stroke:tk().warm, 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gBase);
+    el('line', {x1:X(T2), y1:56, x2:X(T2), y2:296, stroke:tk().warm, 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gBase);
+    el('text', {x:X(T1)-6, y:312, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'t₁'}, gBase);
+    el('text', {x:X(T2), y:312, 'text-anchor':'middle', 'font-size':'10.5', fill:tk().muted, text:'t₂'}, gBase);
+    el('text', {x:692, y:Y(0)+4, 'font-size':'11', fill:tk().muted, text:'t'}, gBase);
+    el('text', {x:104, y:44, 'text-anchor':'end', 'font-size':'11', fill:tk().muted, text:'q'}, gBase);
+
+    function draw(){
+      var eps = parseFloat(document.getElementById('s-sh').value);
+      L.clear(gDyn);
+
+      function dstr(fn){
+        var d='', i, t, n=160;
+        for(i=0;i<=n;i++){
+          t = 2.6*i/n;
+          d += (i?'L':'M') + X(t).toFixed(1) + ' ' + Y(fn(t)).toFixed(1) + ' ';
+        }
+        return d;
+      }
+      el('path', {d:dstr(function(t){ return Math.sin(t); }), fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+      el('path', {d:dstr(function(t){ return Math.sin(t-eps); }), fill:'none', stroke:tk().warm, 'stroke-width':'2', 'stroke-dasharray':'6 4'}, gDyn);
+
+      var qA = Math.sin(T2), qB = Math.sin(T2-eps);
+      el('circle', {cx:X(T2), cy:Y(qA), r:5, fill:tk().accent}, gDyn);
+      el('circle', {cx:X(T2), cy:Y(qB), r:5, fill:tk().page, stroke:tk().warm, 'stroke-width':'2'}, gDyn);
+      if(Math.abs(qB-qA) > 0.01){
+        el('line', {x1:X(T2)+6, y1:Y(qA), x2:X(T2)+6, y2:Y(qB), stroke:tk().red, 'stroke-width':'2'}, gDyn);
+        el('text', {x:X(T2)+12, y:(Y(qA)+Y(qB))/2+4, 'font-size':'10.5', fill:tk().red, text:'Δq', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, gDyn);
+      }
+
+      function S(e){ return 0.25*(Math.sin(2*(T2-e)) - Math.sin(2*(T1-e))); }
+      var S0 = 0.25*(Math.sin(2*T2) - Math.sin(2*T1));
+      var dS = S(eps) - S0;
+      var bL = 0.5*Math.cos(2*T2) - 0.5*Math.cos(2*T1);
+      var bP = Math.cos(T2)*Math.cos(T2) - Math.cos(T1)*Math.cos(T1);
+      var predL = -eps*bL, predP = -eps*bP;
+
+      var rd = document.getElementById('sh-read');
+      rd.innerHTML = 'ε = ' + num(eps,2) + ' s'
+        + '　ΔS = ' + num(dS,4) + ' J·s'
+        + '　−ε[L] = ' + num(predL,4) + ' J·s'
+        + '　−ε[pq̇] = ' + num(predP,4) + ' J·s'
+        + '　误差 = ' + num(dS-predL,4);
+    }
+    L.bind('s-sh', draw);
+  })();
+})();
+</script>
+</body>
+</html>

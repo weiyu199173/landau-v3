@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-04 翻倍九次之后 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-01.html">01</a><a href="L0-02.html">02</a><a href="L0-03.html">03</a>
+    <a href="L0-04.html">04</a><a href="L0-05.html">05</a><a href="L0-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 1 章 · L0-04</span></div>
+  <h1>翻倍九次之后</h1>
+  <p class="standfirst">培养皿里 100 个细菌，每 20 分钟翻一倍。三小时后是 51200 个。可要是问“什么时候到 1000 个”，整数次翻倍就不够用了——得反着问：2 要乘几次才到 10？</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-01 幂运算、L0-03 不等式</span>
+    <span>这一节要回答：每次翻倍，九次以后是多少？</span>
+  </div>
+</header>
+
+<p class="lede">培养皿里起初有 100 个细菌，每 20 分钟总数翻一倍。3 小时以后有多少？3 小时是 180 分钟，180 除以 20 得 9，一共翻了 9 次。每次乘 2，乘 9 次就是乘 \(2^9=512\)：</p>
+
+<div class="eq" id="eq-1-1-4-01">
+  \[ N=100\times 2^{9}=100\times 512=51200. \]
+</div>
+
+<p>这个数不小，但还算得出来：五万一千二百个。麻烦的是反过来问。什么时候到 1000 个？方程写成 \(100\cdot 2^{n}=1000\)，两边除以 100，得 \(2^{n}=10\)。这个 \(n\) 不是整数——\(2^3=8\) 太小，\(2^4=16\) 太大——也不像平方根那样有个现成的符号可写。</p>
+
+<p>“已知底数和结果，反求指数”，这就是对数要干的事。它不是什么新运算，只是把指数式倒过来读。后面描述放射性衰变、电容器放电、复利、声强，用的都是同一套语言：先有一个“每次乘同一个数”的规则，再问“乘了几次”。</p>
+
+
+<h2 id="s-L0-04-01">指数律只说一件事：数因数</h2>
+
+<p>\(a^m a^n=a^{m+n}\) 的道理很朴素：\(m\) 个 \(a\) 后面接上 \(n\) 个 \(a\)，一共 \(m+n\) 个，没有别的机关。同理，\((a^m)^n\) 是 \(n\) 组、每组 \(m\) 个，一共 \(mn\) 个，所以 \((a^m)^n=a^{mn}\)。这两条对正整数成立，后面所有指数规则，都是为了在扩大的范围里保住它们不失效。</p>
+
+<p>零次幂和负次幂是这样补出来的。要求 \(a^n\cdot a^{-n}=a^{0}\)，而 \(a^n\cdot(1/a^n)=1\)，那么 \(a^0\) 只能等于 1；同理 \(a^{-n}\) 只能是 \(1/a^n\)。条件是 \(a\ne0\)，因为 \(1/0\) 没有意义。分数指数也一样：要让 \((a^{1/n})^n=a\) 成立，\(a^{1/n}\) 必须是那个“\(n\) 次方等于 \(a\)”的数，也就是算术根。</p>
+
+<p>这些在 L0-01 已经推过，这里只留一句：<em>指数规则不是一堆积木，是一件事的几种写法——数因数</em>。所以 \(2^{10}\) 就是十个 2 相乘，得 1024。</p>
+
+<div class="note"><p>顺手记一个估算：\(2^{10}=1024\approx10^{3}\)，误差只有 \(2.4\%\)。它把“翻十倍”和“翻十次倍”接上了。算声强、算复利、估计一个程序要跑多久，都靠这一句先估个数量级，再谈精确值。</p></div>
+
+<h2 id="s-L0-04-02">对数：把指数拿下来</h2>
+
+<p>定义很直接。设 \(a&gt;0\)、\(a\ne1\)，对 \(x&gt;0\)，\(\log_a x\) 就是“\(a\) 的多少次方等于 \(x\)”里的那个次数：</p>
+
+<div class="eq" id="eq-1-1-4-02">
+  \[ y=\log_a x\iff a^{y}=x. \]
+</div>
+
+<p>所以 \(\log_2 8=3\)，因为 \(2^3=8\)；\(\log_{10}0.001=-3\)，因为 \(10^{-3}=0.001\)。两条限制各有来由。真数必须为正，因为 \(a^y\) 永远为正，不可能等于 0 或负数；底数不能为 1，因为 \(1^y\) 永远是 1，问“1 的几次方等于 5”根本没有答案。底数还必须为正，负底数的整数次幂会正负乱跳，谈不上“次数”。</p>
+
+<p>对数的运算律不是新规定，是把指数律翻译一遍。设 \(x=a^u\)、\(y=a^v\)，则 \(xy=a^{u}\cdot a^{v}=a^{u+v}\)，两边取对数，次数就是 \(u+v\)：</p>
+
+<div class="eq" id="eq-1-1-4-03">
+  \[ \log_a(xy)=\log_a x+\log_a y. \]
+</div>
+
+<p>同理，\(x/y=a^{u-v}\) 给出 \(\log_a(x/y)=\log_a x-\log_a y\)；\(x^{k}=a^{ku}\) 给出 \(\log_a(x^{k})=k\log_a x\)。<b>乘变加、除变减、乘方变乘法</b>——这正是对数能把跨度极大的数量压成一把可读刻度的原因：细菌从 100 涨到 5 万，普通坐标上后段几乎贴着墙，取对数后只跨了不到三个刻度。</p>
+
+<p>但它<em>不</em>管加法。\(\log_a(x+y)\) 没有简化公式，既不是 \(\log_a x+\log_a y\)，也不是别的什么。取 \(x=y=1\)、\(a=2\)：左边 \(\log_2 2=1\)，右边 \(0+0=0\)，一眼就假。</p>
+
+<div class="wrong">
+  <span class="tag">把加法塞进对数</span>
+  <p>算 \(\log(2+3)\) 时写成 <span class="strike">\(\log2+\log3\)</span>。</p>
+  <p>\(\log10=1\)，而 \(\log2+\log3\approx0.301+0.477=0.778\)，差着一截。对数只把乘法变成加法，对和式没有简化公式。这条错法在换底、解方程时最常冒出来，看到括号里是加号就停下来。</p>
+</div>
+
+<h2 id="s-L0-04-03">换底：计算器只认两种底</h2>
+
+<p>计算器上通常只有 \(\ln\) 或 \(\log_{10}\)，遇到 \(\log_2 5\) 要换底。设 \(y=\log_a b\)，则 \(a^{y}=b\)，两边取自然对数，\(y\ln a=\ln b\)，于是</p>
+
+<div class="eq" id="eq-1-1-4-04">
+  \[ \log_a b=\frac{\ln b}{\ln a}. \]
+</div>
+
+<p>两边取对数是“把指数拿下来”的标准动作，它要求 \(\ln\) 是单射：不同的正数有不同的对数，否则约掉之后会丢信息。\(b&gt;0\) 这个条件也来自这里，负数和零根本没有对数。</p>
+
+<p>拿它算一个没有快捷键的数：\(\log_2 5\)。查表得 \(\ln5\approx1.6094\)、\(\ln2\approx0.6931\)，相除得 \(1.6094/0.6931\approx2.32\)。回头验一下：\(2^{2.32}=e^{2.32\times0.6931}=e^{1.608}\approx5.0\)，对得上。培养皿那个 \(n=\log_2 10\approx3.32\)，也是这一步算出来的。</p>
+
+<h2 id="s-L0-04-04">e 是从复利里长出来的数</h2>
+
+<p>年利率 100%，一年结一次，年初 1 元到年底变 2 元。要是半年结一次，每次利率减半，一年结两次：\((1+\frac12)^2=2.25\)。按季度结：\((1+\frac14)^4\approx2.441\)。按月结：\((1+\frac1{12})^{12}\approx2.613\)。按周结，\(n=52\)：\((1+\frac1{52})^{52}\approx2.6926\)。按天结算，\(n=365\)：\((1+\frac1{365})^{365}\approx2.7146\)。</p>
+
+<p>结算越密，结果越大，但涨幅越来越小。每小时结一次（\(n=8760\)，一年 8760 小时）得约 \(2.71813\)；每秒结一次（\(n\approx3.15\times10^{7}\)，一年约 \(3.15\times10^{7}\) 秒）得约 \(2.71828\)。它不是无限涨上去的，而是顶在 2.71828 附近，再密也只能更贴近，不能越过。</p>
+
+<figure class="lab" id="fig-e-limit">
+  <div class="lab-head"><span class="fig-no">图 1-09</span><h3>结算越密，越靠近 2.71828</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="横轴为结算次数 n 的对数刻度，纵轴为复利结果，序列从 2 一路爬到 2.71828 附近的水平线">
+      <title>复利序列逼近 e</title>
+      <desc>横轴 n 取 1 到 100000 对数刻度，纵轴从 2.0 到 2.8。八个点依次为 n=1、2、4、12、52、365、8760、100000 时的 2、2.25、2.441、2.613、2.6926、2.7146、2.71813、2.71828，越来越贴近金色虚线的 2.71828。</desc>
+      <g id="fig-e-limit-axes">
+        <line x1="70" y1="282" x2="690" y2="282" class="axis"/>
+        <line x1="70" y1="282" x2="70" y2="50" class="axis"/>
+        <g class="grid">
+          <line x1="70" y1="245.6" x2="690" y2="245.6"/>
+          <line x1="70" y1="196.7" x2="690" y2="196.7"/>
+          <line x1="70" y1="147.8" x2="690" y2="147.8"/>
+          <line x1="70" y1="98.9" x2="690" y2="98.9"/>
+          <line x1="70" y1="50" x2="690" y2="50"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="end">
+          <text x="60" y="249">2.0</text><text x="60" y="200">2.2</text>
+          <text x="60" y="151">2.4</text><text x="60" y="102">2.6</text>
+          <text x="60" y="54">2.8</text>
+        </g>
+        <g class="axis">
+          <line x1="70" y1="276" x2="70" y2="288"/><line x1="190" y1="276" x2="190" y2="288"/>
+          <line x1="310" y1="276" x2="310" y2="288"/><line x1="430" y1="276" x2="430" y2="288"/>
+          <line x1="550" y1="276" x2="550" y2="288"/><line x1="670" y1="276" x2="670" y2="288"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="70" y="302">1</text><text x="190" y="302">10</text>
+          <text x="310" y="302">100</text><text x="430" y="302">1000</text>
+          <text x="550" y="302">10000</text><text x="668" y="302">100000</text>
+        </g>
+        <text x="690" y="318" text-anchor="end" class="lbl">一年结算次数 n</text>
+        <text x="70" y="42" class="lbl">复利结果</text>
+      </g>
+      <g id="fig-e-limit-series">
+        <path class="curve" d="M70 245.6 L106.1 184.4 L142.2 137.7 L199.5 95.7 L275.9 76.3 L377.5 70.9 L543.1 70 L670 70"/>
+        <circle cx="70" cy="245.6" r="4.5" class="dot"/>
+        <circle cx="106.1" cy="184.4" r="4.5" class="dot"/>
+        <circle cx="142.2" cy="137.7" r="4.5" class="dot"/>
+        <circle cx="199.5" cy="95.7" r="4.5" class="dot"/>
+        <circle cx="275.9" cy="76.3" r="4.5" class="dot"/>
+        <circle cx="377.5" cy="70.9" r="4.5" class="dot"/>
+        <circle cx="543.1" cy="70" r="4.5" class="dot"/>
+        <circle cx="670" cy="70" r="4.5" class="dot"/>
+        <text x="82" y="266" class="mathlabel" fill="var(--accent)">n = 1：2.000</text>
+        <text x="150" y="168" class="mathlabel" fill="var(--accent)">n = 4：2.441</text>
+        <text x="208" y="122" class="mathlabel" fill="var(--accent)">n = 12：2.613</text>
+        <text x="660" y="58" text-anchor="end" class="mathlabel" fill="var(--accent)">n = 100000：2.71828</text>
+      </g>
+      <g id="fig-e-limit-asymptote">
+        <line x1="70" y1="70" x2="690" y2="70" stroke="var(--warm)" stroke-width="1.4" stroke-dasharray="7 5"/>
+        <text x="86" y="62" class="mathlabel" fill="var(--warm)">e = 2.71828…</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>横轴是 \(\log\) 刻度，所以 \(n\) 从 1 涨到 10 万只拉开几格。折线一开始爬得陡，后来越来越平，最后整条压在金色虚线上。虚线不是“达到过又超过”，是头顶的天花板。</p></figcaption>
+</figure>
+
+<p>这个极限记作 \(e\)：</p>
+
+<div class="eq" id="eq-1-1-4-05">
+  \[ e=\lim_{n\to\infty}\left(1+\frac1n\right)^{n}=2.718281828\ldots \]
+</div>
+
+<p>它之所以“自然”，不是因为长得好看，而是因为以 \(e\) 为底的指数函数，瞬时增长率恰好等于它自身。第二卷会用导数证明这一点。现在只需要知道：凡是“增长速度正比于当前数量”的过程，都可以写成</p>
+
+<div class="eq" id="eq-1-1-4-06">
+  \[ N(t)=N_0e^{kt}. \]
+</div>
+
+<p>\(k&gt;0\) 是增长，\(k&lt;0\) 是衰减。\(k\) 的单位是“1/时间”，所以 \(kt\) 无量纲——指数上不能挂单位，这是后面所有代入计算的铁律。若翻倍时间是 \(T\)，则 \(e^{kT}=2\)，取对数得 \(k=\ln2/T\approx0.693/T\)；反过来，衰减到一半的时间（半衰期）是 \(T_{1/2}=\ln2/|k|\)。初始量 \(N_0\) 不影响半衰期，这是指数过程最有用的一条性质。</p>
+
+<h2 id="s-L0-04-05">细菌、对数坐标与半衰期</h2>
+
+<p>回到培养皿。数量是 \(N=100\cdot2^{t/T}\)，\(T\) 是倍增时间，\(t\) 是经过的时间。\(T=20\,\mathrm{min}\)、\(t=180\,\mathrm{min}\) 时，\(t/T=9\)，\(N=51200\)，和开头一致。</p>
+
+<figure class="lab" id="fig-growth-log">
+  <div class="lab-head"><span class="fig-no">图 1-10</span><h3>同一条曲线，换一根纵轴就变直</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="左边线性纵轴上细菌曲线后段几乎竖直，右边对数纵轴上同一条曲线变成一条直线">
+      <title>指数增长的两种画法</title>
+      <desc>左图横轴 0 到 240 分钟，纵轴 0 到 5.5 万，曲线 h 形，180 分钟处标出 51200。右图同一组数据改用对数纵轴，曲线成为一条直线，同样标出 180 分钟与 51200。</desc>
+      <g id="fig-growth-log-left">
+        <text x="195" y="34" text-anchor="middle" class="lbl">线性纵轴：后段几乎竖直</text>
+        <line x1="50" y1="290" x2="350" y2="290" class="axis"/>
+        <line x1="50" y1="290" x2="50" y2="60" class="axis"/>
+        <g class="grid">
+          <line x1="50" y1="206.4" x2="350" y2="206.4"/>
+          <line x1="50" y1="122.7" x2="350" y2="122.7"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="end">
+          <text x="42" y="294">0</text>
+          <text x="42" y="210">2万</text>
+          <text x="42" y="126">4万</text>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="50" y="308">0</text><text x="122.5" y="308">60</text>
+          <text x="195" y="308">120</text><text x="267.5" y="308">180</text>
+          <text x="340" y="308">240</text>
+        </g>
+        <path class="curve" d="M50 289.6 L74 289.2 L98 288.3 L122 286.7 L147 283.3 L171 276.6 L195 263.2 L219 236.5 L243 183 L267 75.9 L270 61"/>
+        <line x1="50" y1="285.8" x2="340" y2="285.8" stroke="var(--warm)" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="62" y="280" class="lbl" fill="var(--warm)">1000 个</text>
+        <line x1="267.5" y1="290" x2="267.5" y2="75.9" class="ghost"/>
+        <circle cx="267.5" cy="75.9" r="5" class="dot2"/>
+        <text x="258" y="66" text-anchor="end" class="mathlabel" fill="var(--red)">51200</text>
+      </g>
+      <g id="fig-growth-log-right">
+        <line x1="370" y1="60" x2="370" y2="290" stroke="var(--rule)" stroke-width="1"/>
+        <text x="545" y="34" text-anchor="middle" class="lbl">对数纵轴：曲线变直线</text>
+        <line x1="400" y1="290" x2="690" y2="290" class="axis"/>
+        <line x1="400" y1="290" x2="400" y2="60" class="axis"/>
+        <g class="grid">
+          <line x1="400" y1="213.3" x2="690" y2="213.3"/>
+          <line x1="400" y1="136.7" x2="690" y2="136.7"/>
+          <line x1="400" y1="60" x2="690" y2="60"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="end">
+          <text x="392" y="294">100</text>
+          <text x="392" y="217">1000</text>
+          <text x="392" y="141">10000</text>
+          <text x="392" y="64">10万</text>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="400" y="308">0</text><text x="472.5" y="308">60</text>
+          <text x="545" y="308">120</text><text x="617.5" y="308">180</text>
+          <text x="690" y="308">240</text>
+        </g>
+        <path class="curve" d="M400 290 L472.5 220.8 L545 151.5 L617.5 82.3 L647.7 57"/>
+        <line x1="617.5" y1="290" x2="617.5" y2="82.3" class="ghost"/>
+        <circle cx="617.5" cy="82.3" r="5" class="dot2"/>
+        <text x="608" y="72" text-anchor="end" class="mathlabel" fill="var(--red)">51200</text>
+      </g>
+      <g id="fig-growth-log-axis-note">
+        <text x="690" y="330" text-anchor="end" class="lbl">t（min）</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左图的纵轴是普通刻度，50000 以上的部分几乎挤在一起，曲线像撞上了天花板；右图把纵轴换成对数，同样九个“翻倍”变成等距的九步，于是成了一条直线。实验数据画在半对数纸上是一条直线，基本可以断定它按指数规律变化。</p></figcaption>
+</figure>
+
+<p>什么时候到 1000 个？解 \(100\cdot2^{n}=1000\)，即 \(2^{n}=10\)。两边取对数，用换底公式：</p>
+
+<div class="eq" id="eq-1-1-4-07">
+  \[ n=\log_2 10=\frac{\ln 10}{\ln 2}\approx\frac{2.3026}{0.6931}\approx3.32. \]
+</div>
+
+<p>翻 3.32 次，每次 20 分钟，\(t\approx3.32\times20=66.4\,\mathrm{min}\)。合理性检查：60 分钟翻 3 次，\(100\times8=800\) 个；80 分钟翻 4 次，\(100\times16=1600\) 个。1000 应该落在 60 到 80 分钟之间，66.4 正好在中间偏左。</p>
+
+<p>单位要盯住。\(t/T\) 是纯数，指数必须无量纲。若 \(t\) 用小时、\(T\) 用分钟，会算出 \(3/20\)，整整差 60 倍，结果从五万掉到 111。换成 \(e\) 的写法也一样：\(k=\ln2/T\)，\(T\) 用分钟，\(k\) 的单位就是 \(\mathrm{min^{-1}}\)，不能拿秒去配。</p>
+
+<p>把 \(k\) 取负，同一个公式就描述衰减。每过一个半衰期，剩下一半；两个半衰期，剩四分之一；三个，剩八分之一。按这个模型，它永远为正，只是越来越小——图上就是一条贴着横轴往下走、却始终不碰到的曲线。</p>
+
+<p>“经过两个半衰期就衰变完了”是句常见的错话。两个半衰期剩 \(1/4\)，四个剩 \(1/16\)，十个剩 \(1/2^{10}\approx0.1\%\)。六个半衰期剩 \(1/64=1.5625\%\)。放射性物质在物理上当然有原子个数有限的尽头，但指数模型描述的是大量原子的平均行为，不会在某个时刻突然归零。碳-14 的半衰期约 5730 年，考古测年靠的就是这个比例，而不是绝对数量。</p>
+
+<div class="wrong">
+  <span class="tag">半衰期当“用完”</span>
+  <p>说 1 克放射性物质过两个半衰期就“衰变完了”，剩下 <span class="strike">0 克</span>。</p>
+  <p>两个半衰期剩 \(1/4\)，即 0.25 克；二十个半衰期还有约 \(1/1000000\)。模型里它永远不到零，只是小到测不出来。把“少到测不出”说成“没有”，在核物理和药物代谢里都会出事。</p>
+</div>
+
+<h2 id="s-L0-04-06">指数与对数是一对镜像</h2>
+
+<p>把 \(y=2^{x}\) 和 \(y=\log_2 x\) 画在同一张图上，两条曲线关于直线 \(y=x\) 对称。原因只有一句：前者的点是 \((t,2^{t})\)，把横纵坐标对调，就成了后者的点 \((2^{t},t)\)。一个问“给定次数，结果多少”，另一个问“给定结果，次数多少”，问的是同一件事的两个方向。</p>
+
+<figure class="lab" id="fig-mirror">
+  <div class="lab-head"><span class="fig-no">图 1-11</span><h3>把指数式倒过来读</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="指数曲线 y 等于 2 的 x 次方与对数曲线 y 等于 log2 x 关于虚线 y 等于 x 对称，点 1.5 与 2.828 互换横纵坐标">
+      <title>指数与对数的镜像关系</title>
+      <desc>坐标轴上有青色指数曲线与红色对数曲线，虚线 y=x 是镜面。青色点坐标 1.5 与 2.828，红色点坐标对调，两点之间的虚线方框边长相同。</desc>
+      <g id="fig-mirror-axes">
+        <line x1="130" y1="330" x2="610" y2="330" class="axis"/>
+        <line x1="150" y1="352" x2="150" y2="40" class="axis"/>
+        <g class="axis">
+          <line x1="196" y1="326" x2="196" y2="334"/><line x1="242" y1="326" x2="242" y2="334"/>
+          <line x1="288" y1="326" x2="288" y2="334"/><line x1="334" y1="326" x2="334" y2="334"/>
+          <line x1="380" y1="326" x2="380" y2="334"/><line x1="426" y1="326" x2="426" y2="334"/>
+          <line x1="472" y1="326" x2="472" y2="334"/><line x1="518" y1="326" x2="518" y2="334"/>
+          <line x1="564" y1="326" x2="564" y2="334"/>
+        </g>
+        <g class="axis">
+          <line x1="146" y1="284" x2="154" y2="284"/><line x1="146" y1="238" x2="154" y2="238"/>
+          <line x1="146" y1="192" x2="154" y2="192"/><line x1="146" y1="146" x2="154" y2="146"/>
+          <line x1="146" y1="100" x2="154" y2="100"/><line x1="146" y1="54" x2="154" y2="54"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="196" y="348">1</text><text x="242" y="348">2</text><text x="288" y="348">3</text>
+          <text x="334" y="348">4</text><text x="380" y="348">5</text><text x="426" y="348">6</text>
+          <text x="472" y="348">7</text><text x="518" y="348">8</text><text x="564" y="348">9</text>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="end">
+          <text x="138" y="288">1</text><text x="138" y="242">2</text><text x="138" y="196">3</text>
+          <text x="138" y="150">4</text><text x="138" y="104">5</text><text x="138" y="58">6</text>
+        </g>
+        <text x="610" y="352" text-anchor="end" class="lbl">x</text>
+        <text x="160" y="38" class="lbl">y</text>
+      </g>
+      <g id="fig-mirror-diagonal">
+        <line x1="150" y1="330" x2="426" y2="54" class="ghost"/>
+        <text x="404" y="48" text-anchor="end" class="mathlabel" fill="var(--muted)">y = x</text>
+      </g>
+      <g id="fig-mirror-curves">
+        <path class="curve" d="M150 284 L173 265 L196 238 L219 200 L242 146 L256 104 L267 60"/>
+        <path class="curve2" d="M196 330 L242 284 L334 238 L426 211 L518 192 L564 184"/>
+        <text x="272" y="56" class="mathlabel" fill="var(--accent)">y = 2<tspan baseline-shift="super" font-size="8">x</tspan></text>
+        <text x="566" y="172" text-anchor="end" class="mathlabel" fill="var(--red)">y = log₂ x</text>
+      </g>
+      <g id="fig-mirror-points">
+        <rect x="219" y="200" width="61" height="61" fill="none" stroke="var(--warm)" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <circle cx="219" cy="200" r="5" class="dot"/>
+        <circle cx="280" cy="261" r="5" class="dot2"/>
+        <text x="212" y="190" text-anchor="end" class="mathlabel" fill="var(--accent)">(1.5, 2.828)</text>
+        <text x="290" y="278" text-anchor="start" class="mathlabel" fill="var(--red)">(2.828, 1.5)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>青点是指数曲线上的 \((t,2^{t})\)，红点是对数曲线上的 \((2^{t},t)\)，两点关于虚线 \(y=x\) 对称。方框的两条边分别是 \(t\) 和 \(2^{t}\)，边长就是答案。图上取 \(t=1.5\)，得 \(2^{1.5}\approx2.828\)，反过来问 \(\log_2 2.828\)，回到 1.5。</p></figcaption>
+</figure>
+
+<p>镜像关系还有一个实际用途：对数坐标把乘法变成加法，把指数曲线拉成直线。图 1-10 右边那一半就是这件事。以后看到实验数据在单对数坐标上排成直线，基本可以断定它按指数规律变化；斜率直接给出 \(k\)，截距给出 \(N_0\)。</p>
+
+<h2 id="s-L0-04-07">边界：模型在哪里开始说谎</h2>
+
+<p>\(N=100\cdot2^{t/20}\) 有三个前提：营养无限、空间无限、没有天敌。真实培养皿里，细菌迟早会撞上资源上限，曲线会从指数段拐进平台段，长成 S 形。指数只是起步阶段的样子，不是全程。用这条式子外推三天，会算出比地球还重的细菌，那不是数学错了，是模型被用到了它不该管的范围。</p>
+
+<p>衰减也有边界。半衰期描述的是大量原子的平均行为，单个原子没有“半衰期”，它要么还没衰变，要么已经衰变。样本只剩几个原子时，这条平滑曲线就没有意义了，涨落会盖过规律。核废料的长期风险、药物的代谢时间，都要在“样本足够大”这个前提下列算。</p>
+
+<p>还有一条最容易被忽略：\(k\) 必须是常数。温度变了、压强变了、催化剂加了，\(k\) 就变，指数曲线立刻失效。单位也必须统一到同一套时间上，\(kt\) 无量纲这条铁律没有例外。</p>
+
+<p>对数的边界更硬：真数必须为正，底数必须为正且不等于 1。解对数方程之后一定要回代验根，因为变形可能引进使真数为负的解，那种解在定义域外，必须扔掉。</p>
+
+<div class="wrong">
+  <span class="tag">忽略定义域</span>
+  <p>写 \(\log(-2)\) 或 \(\log 0\)，还算出一个数来。</p>
+  <p>真数必须为正。\(10^{y}\) 永远为正，不可能等于 \(-2\) 或 0，所以这样的对数根本不存在。解方程时更隐蔽：如果中间步骤两边平方过，可能得到一个“看着像解”的负数，回代一看真数是负的，只能舍掉。</p>
+</div>
+
+<p>第 5 节要回答的是：\(x^{3}-2x^{2}-5x+6\) 这样的式子，怎么拆成几个因子的乘积？</p>
+
+<h2 id="s-L0-04-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>计算 \(\log_2 32\)、\(\log_{10}0.001\)、\(\ln e^{3}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>把每个数写成底的幂：\(32=2^{5}\)，所以 \(\log_2 32=5\)；\(0.001=10^{-3}\)，所以 \(\log_{10}0.001=-3\)；\(\ln e^{3}=3\)。</p>
+    <p>注意第三式的读法：问的是“\(e\) 的几次方等于 \(e^{3}\)”，答案是 3，不是 \(e^{3}\) 这个数本身。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>解 \(3^{x}=81\) 与 \(e^{2x}=7\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(81=3^{4}\)，底数相同则指数相同，所以 \(x=4\)。</p>
+    <p>第二式两边取自然对数：\(2x=\ln7\)，\(x=\ln7/2\approx1.9459/2\approx0.973\)。</p>
+    <p>检验：\(e^{2\times0.973}=e^{1.946}\approx7.00\)，对得上。指数上没有任何单位，\(2x\) 是纯数。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>举一个 \(a^{m+n}=a^{m}+a^{n}\) 成立的例子，并说明它为什么不能当公式用。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取 \(a=2\)、\(m=n=1\)：左边 \(2^{2}=4\)，右边 \(2+2=4\)，碰巧成立。</p>
+    <p>但取 \(m=1,n=2\)：左边 \(2^{3}=8\)，右边 \(2+4=6\)，立刻不成立。</p>
+    <p>一个特例不能证明恒等式；要推翻它，只需一组反例。这就是“代数字检验”的用处：它不能证明对，但能迅速证明错。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">变形</span><span>把 \(2^{t}\) 改写成以 \(e\) 为底，并说明增长率为什么是 \(\ln 2\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(2=e^{\ln2}\)，所以 \(2^{t}=(e^{\ln2})^{t}=e^{(\ln2)t}\)，其中 \(\ln2\approx0.693\)。</p>
+    <p>以 \(e\) 为底时，\(e^{kt}\) 的瞬时相对增长率 \(f'/f\) 恰好是常数 \(k\)（第二卷证明）。这里 \(k=\ln2\approx0.693\)，意思是每一瞬间，函数值都按每秒 \(0.693\) 的比例增长——不是“每秒变成 1.693 倍”。</p>
+    <p>核对 \(t=1\)：\(e^{0.693}\approx2\)，与 \(2^{1}=2\) 一致。量纲：指数必须无量纲，若 \(t\) 以秒计，则 \(k=0.693\,\mathrm{s^{-1}}\)；若 \(t\) 换成分钟，同一个过程要写成 \(k=0.693/60\approx0.0116\,\mathrm{min^{-1}}\)，数值变了，物理没变。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L0-03.html"><span class="dir">上一课 · L0-03</span><span class="to">← 一根杆子的合格范围</span></a>
+  <a class="next" href="L0-05.html"><span class="dir">下一课 · L0-05</span><span class="to">把和拆成乘积 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

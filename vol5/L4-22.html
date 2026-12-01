@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-22 相对论性流体：从粒子到连续介质 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 3 章 · L4-22</span></div>
+  <h1>相对论性流体：从粒子到连续介质</h1>
+  <p class="standfirst">一次重离子碰撞，探测器里同时飞出上千个粒子。没有人会为其中某一个写运动方程——也写不出来，因为强相互作用在碰撞末段把一切都搅在一起。能用的只有几张宏观的图：能量密度、压强、流速，各取一个数，随位置缓慢变化。可这几张图必须能在任意惯性系里用，换系之后仍然成立。流体描述就是为这件事准备的。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L4-20 能动张量</span>
+    <span>这一节解决：粒子流 · 两个投影 · 压强的惯性 · 声速的因果上限</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节取 \(c=1\)，并用自然单位。</b>时间与长度同单位，密度、压强、能量密度同量纲；数密度用 \(\mathrm{fm^{-3}}\)，能量密度用 \(\mathrm{GeV/fm^3}\) 或 \(\mathrm{fm^{-4}}\)。公式里不再保留 \(c\)，也不再出现 \(\varepsilon_0\)、\(\mu_0\)。这一节的所有算例都在这套账里，数字带 \(\mathrm{fm}\) 或 \(\mathrm{GeV}\)；上一节 L4-21 是 SI，两节之间不做同行代换，复盘时再统一说明换算。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="T" data-vol="5">T<sup>μν</sup></button> 能动张量、<button type="button" class="sym-hit" data-sym="u4" data-vol="5">u<sup>μ</sup></button> 四维速度、<button type="button" class="sym-hit" data-sym="P" data-vol="5">P</button> 压强。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">单个粒子的四维动量已经会算了：\(p^\mu=(E,\mathbf p)\)，模方给出质量。可一团介质里粒子数在 \(10^{10}\) 量级，逐粒子追踪既不可能也无必要。真正决定演化的是几个粗粒化的量：单位体积有多少粒子、总能量多少、各方向推得多狠、整体往哪流。把这几个量装进张量，守恒律就自动带上了相对论的形式。</p>
+
+<h2 id="s-L4-22-01">什么时候可以把粒子当成流体</h2>
+
+<p>流体描述的前提不是“粒子多”，而是“局部平衡”。取一个比宏观尺度小、比粒子间距大的小盒子，盒子里粒子频繁碰撞，速度和能量很快达到一个只由盒子位置与时刻决定的分布。这时才能说“这里的温度是 \(T\)、流速是 \(\mathbf v\)”。判据是克努森数：粒子平均自由程除以宏观长度。远小于 1，流体描述成立；接近或大于 1，比如稀薄的束流、早期宇宙的某些阶段，就得回到动理学方程。</p>
+
+<p>“理想流体”还要再加两条：没有黏性，没有热传导。这不是说流体“简单”，而是说不把耗散算进来。真实流体总有黏性，能不能忽略要看具体的雷诺数与时间尺度；重离子碰撞的早期、中子星并合的某些阶段，黏性恰恰是关键物理，不能一上来就理想化。</p>
+
+<h2 id="s-L4-22-02">粒子数流：γ 来自长度收缩</h2>
+
+<p>把“单位体积的粒子数”与“单位时间穿过单位面积的粒子数”装成一个四维矢量：</p>
+
+<div class="eq" id="eq-5-3-22-01">
+  \[ N^\mu=n\,u^\mu, \]
+</div>
+
+<p>其中 \(n\) 是流体静止系的数密度，\(u^\mu\) 是四维速度。在静止系 \(u^\mu=(1,\mathbf 0)\)，于是 \(N^0=n\)。换到实验室系，\(N^0=\gamma n\equiv n_{\mathrm{lab}}\)。这就是“长度收缩使密度变大”的协变写法：粒子数不变，体积按 \(1/\gamma\) 缩小，密度按 \(\gamma\) 增大。粒子没有变多，只是同一段体积里挤进了更多。</p>
+
+<p>守恒律写成四维散度为零：</p>
+
+<div class="eq" id="eq-5-3-22-02">
+  \[ \partial_\mu N^\mu=\partial_t n_{\mathrm{lab}}+\nabla\cdot(n_{\mathrm{lab}}\mathbf v)=0. \]
+  <span class="no">5.3.19</span>
+</div>
+
+<p>读法很直接：这是普通的连续性方程，只是密度换成了 \(\gamma n\)。注意 \(n_{\mathrm{lab}}\mathbf v\) 不是“静止系密度乘速度”那么简单，\(\gamma\) 已经吸进 \(n_{\mathrm{lab}}\) 里；若把它拆开写成 \(n\mathbf v\)，通量会少一个 \(\gamma\)，反应率整体偏低。</p>
+
+<figure class="lab" id="fig-beam">
+  <div class="lab-head"><span class="fig-no">图 3-26</span><h3>束流越快，实验室系里的数密度越高</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="束流粒子间距随速度收缩，以及实验室系数密度随伽马线性增长"></svg></div>
+  <figcaption class="lab-foot"><p>左边是同一段束流在两个系里的样子：青色竖划是粒子，γ 越大，实验室系里间距越窄；右边横轴 γ、纵轴 \(n_{\mathrm{lab}}\)，青色直线斜率就是 \(n_0\)。拖 γ 从 1 到 20：密度从 \(n_0\) 线性涨到 \(20n_0\)，而粒子的总数一个没变。拖 \(n_0\) 则整条线整体抬高或压低。读数同时给出 \(v\) 与通过 \(1\ \mathrm{fm^2}\) 截面的通量。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-22-03">能动张量的两个投影</h2>
+
+<p>能量与动量的守恒写成 \(\partial_\nu T^{\mu\nu}=0\)。理想流体的能动张量是</p>
+
+<div class="eq" id="eq-5-3-22-03">
+  \[ T^{\mu\nu}=(\rho+p)u^\mu u^\nu-p\,g^{\mu\nu}, \]
+</div>
+
+<p>\(\rho\) 是静止系能量密度，\(p\) 是静止系压强，\(g^{\mu\nu}\) 取 \((+,-,-,-)\)。这个形式不是猜的：在静止系 \(u^\mu=(1,\mathbf 0)\)，它退化成 \(T^{00}=\rho\)、\(T^{ij}=p\delta^{ij}\)、\(T^{0i}=0\)，正是“能量密度加各向同性压强”的定义。换系之后所有分量一起变，形式不变。</p>
+
+<p>守恒方程有四个分量，但物理上可以拆成“沿流动方向”与“垂直流动方向”两块。沿 \(u^\mu\) 投影，即用 \(u_\mu\) 缩并：</p>
+
+<div class="eq" id="eq-5-3-22-04">
+  \[ u_\mu\partial_\nu T^{\mu\nu}=0\;\Longrightarrow\;u^\nu\partial_\nu\rho+(\rho+p)\partial_\nu u^\nu=0. \]
+</div>
+
+<p>这是能量连续性。流体膨胀（\(\partial_\nu u^\nu>0\)）时密度下降，压缩时上升；压强在这一条里做 \(p\,\partial_\nu u^\nu\) 的功。垂直投影用 \((g^{\mu\alpha}+u^\mu u^\alpha)\) 把沿流方向的分量滤掉，得到相对论欧拉方程：</p>
+
+<div class="eq" id="eq-5-3-22-05">
+  \[ (\rho+p)u^\nu\partial_\nu u^\mu=-(g^{\mu\nu}+u^\mu u^\nu)\partial_\nu p. \]
+  <span class="no">5.3.20</span>
+</div>
+
+<p>低速核对：\(u^\mu\approx(1,\mathbf v)\)，空间分量给出 \((\rho+p)\,\mathrm d\mathbf v/\mathrm dt\approx-\nabla p\)。这就是牛顿的欧拉方程，唯一的改动是惯性密度从 \(\rho\) 换成了 \(\rho+p\)。这个“多出来的 \(p\)”是本节最容易被忽略、也最容易被考到的一处。</p>
+
+<figure class="lab" id="fig-inertia">
+  <div class="lab-head"><span class="fig-no">图 3-27</span><h3>压强进了惯性：同样的速度，能量密度比静止系高出一截</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="运动流体的能量密度与有效惯性密度随速度比变化"></svg></div>
+  <figcaption class="lab-foot"><p>横轴 β，纵轴是以静止系 \(\rho\) 为单位的量。青色曲线是运动系的能量密度 \(T^{00}/\rho=\gamma^2(1+w)-w\)，赭金水平线是有效惯性密度 \((\rho+p)/\rho=1+w\)，灰色虚线是 \(1\)（无压强的静止尘埃）。拖 β：青色从 1 抬头，β→1 时发散；拖 w 到 1：赭金线升到 2，青色在同样 β 下更高。压强确实带着能量一起参与惯性，不只是“推一下”。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-22-04">压强为什么也有惯性</h2>
+
+<p>静止系里压强各向同性，看起来只是“向外的推力”，似乎不该跟着流体一起被加速。但换系时 \(T^{ij}=p\delta^{ij}\) 会混进 \(T^{00}\)：对沿 \(x\) 的 boost，</p>
+
+<div class="eq" id="eq-5-3-22-06">
+  \[ T^{00}=\gamma^2(\rho+p)-p. \]
+</div>
+
+<p>多出的 \(\gamma^2p\) 就是压强携带的惯性。物理图像可以这样想：一团有压强的流体被压缩时，必须同时对“约束它的容器”做功，这部分能量也计入总惯量；要把这团东西整体加速，推动的不只是它的静止能量，还有维持压强所需的约束能量。极端情形 \(p=\rho\)（所谓硬物质）给出 \(c_s=1\)，声速顶到光速，这已经是因果允许的上限。</p>
+
+<p>反过来，若只用 \(\rho\) 当惯性密度，运动流体的能量密度会被低估，早期宇宙的膨胀率、中子星的最大质量都会算偏。这不是小修正：辐射主导时期 \(p=\rho/3\)，\(T^{00}\) 比 \(\rho\) 多出约 \(4\gamma^2/3\) 的份额。</p>
+
+<h2 id="s-L4-22-05">状态方程与声速</h2>
+
+<p>流体方程要闭合，还差一个关系 \(p=p(\rho,s)\)。把声速定义为</p>
+
+<div class="eq" id="eq-5-3-22-07">
+  \[ c_s^2=\left(\frac{\partial p}{\partial\rho}\right)_s. \]
+</div>
+
+<p>为什么是这个组合？把 \(\partial_\nu T^{\mu\nu}=0\) 在均匀背景上加一个小扰动 \(\delta\rho\)、\(\delta p=c_s^2\delta\rho\)，线性化后得到波动方程</p>
+
+<div class="eq" id="eq-5-3-22-08">
+  \[ \left(\partial_t^2-c_s^2\nabla^2\right)\delta\rho=0. \]
+</div>
+
+<p>扰动以速度 \(c_s\) 传播。若 \(c_s>1\)，扰动会跑到光锥外：存在某个惯性系，它“先到后发”，因果顺序被颠倒，闭合因果环成为可能。若 \(c_s^2<0\)，则是声学不稳定——压强越压越小，介质会自发塌缩成团。两条合起来给出一条硬边界：</p>
+
+<div class="eq" id="eq-5-3-22-09">
+  \[ 0\le c_s^2=\left(\frac{\partial p}{\partial\rho}\right)_s\le1. \]
+  <span class="no">5.3.21</span>
+</div>
+
+<p>常见例子排成一张表：</p>
+
+<table>
+  <thead><tr><th>介质</th><th>状态方程</th><th>\(w=p/\rho\)</th><th>\(c_s\)</th></tr></thead>
+  <tbody>
+    <tr><td>冷尘埃</td><td>\(p\approx0\)</td><td>0</td><td>0</td></tr>
+    <tr><td>辐射流体</td><td>\(p=\rho/3\)</td><td>0.333</td><td>\(1/\sqrt3=0.577\)</td></tr>
+    <tr><td>硬物质</td><td>\(p=\rho\)</td><td>1</td><td>1（上限）</td></tr>
+    <tr><td>人为构造</td><td>\(p=2\rho\)</td><td>2</td><td>\(\sqrt2=1.41\)（违反因果）</td></tr>
+  </tbody>
+</table>
+
+<p>前三行都在允许范围内：冷尘埃的声速接近零，扰动几乎不传；辐射流体把 \(c_s\) 顶到 \(0.577\)；硬物质顶到 1，恰好是光速。第四行不是“另一种模型”，而是必须排除的病态：声速超过光速，因果结构被破坏。</p>
+
+<figure class="lab" id="fig-sound">
+  <div class="lab-head"><span class="fig-no">图 3-28</span><h3>声速把状态方程分成“允许”与“违反因果”两段</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="声速随状态参数变化，超过光速的区域被标为违反因果"></svg></div>
+  <figcaption class="lab-foot"><p>横轴 \(w=p/\rho\)，纵轴声速 \(c_s=\sqrt{\mathrm dp/\mathrm d\rho}\)（以 \(c\) 为单位）。青色曲线在 \(w\le1\) 段；朱红区 \(w>1\) 对应 \(c_s>1\)，扰动越出光锥，必须排除。赭金虚线是 \(c_s=1\) 的上限。拖滑块到 0、0.333、1：分别读到 0（尘埃）、0.577（辐射）、1（硬物质）；再往右拖，读数变红，提示“违反因果”。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-22-06">熵流与“理想”的含义</h2>
+
+<p>理想流体没有黏性、没有热传导，熵沿流线守恒：\(s^\mu=s u^\mu\)，\(\partial_\mu s^\mu=0\)。有耗散时，熵产生非负，\(\partial_\mu s^\mu\ge0\)，这是第二定律的协变形式。注意“理想”不等于“无相互作用”：理想流体里的粒子可以频繁碰撞、可以有状态方程，只是碰撞不产生熵。</p>
+
+<p>这条判据在数值模拟里很实用。重离子碰撞的流体模型在早期用理想流体，后来发现必须加黏性才能对上椭圆流的数据；黏性系数与熵密度之比 \(\eta/s\) 成了刻画介质“有多接近完美流体”的关键参数。理想化是起点，不是终点。</p>
+
+<p><b>两套账不要混。</b>本节所有公式取 \(c=1\)，所以 \(p\)、\(\rho\)、\(n\) 的量纲彼此相通，\(c_s\) 是纯数。若要把 \(c_s=0.577\) 写成 SI，只需乘回 \(c=2.998\times10^8\ \mathrm{m/s}\)，得 \(1.73\times10^8\ \mathrm{m/s}\)——这是“恢复单位”，不是在公式里塞进 \(c\)。同理，能量密度 \(\rho=1\ \mathrm{GeV/fm^3}\) 换算成 SI 要乘 \(1.602\times10^{35}\ \mathrm{J/m^3}\)。</p>
+
+<h2 id="s-L4-22-07">数值算例</h2>
+
+<p><b>算例 22.1 · 束流的数密度。</b>质子束在自身静止系的数密度 \(n_0=1.0\ \mathrm{fm^{-3}}\)，以 \(\gamma=10\) 运动。求实验室系密度与粒子流。</p>
+
+<p>密度直接乘 \(\gamma\)：\(n=\gamma n_0=10\times1.0=10\ \mathrm{fm^{-3}}\)。对应速度 \(v=\sqrt{1-1/\gamma^2}=\sqrt{1-0.01}=0.995\)，于是空间分量 \(N^3=nv^3=10\times0.995=9.95\ \mathrm{fm^{-3}}\)，原文取整为 \(10\ \mathrm{fm^{-3}}\)。若束截面 \(A=1\ \mathrm{fm^2}\)，单位自然时间通过截面的粒子数为 \(N^3A=10\ \mathrm{fm^{-1}}\)——自然单位里时间以 \(\mathrm{fm}\) 计，所以量纲是 \(\mathrm{fm^{-3}}\cdot\mathrm{fm^2}=\mathrm{fm^{-1}}\)。</p>
+
+<p>量纲：\(N^\mu\) 为 \(\mathrm{fm^{-3}}\)，时间与长度同单位，四维散度 \(\partial_\mu N^\mu\) 为 \(\mathrm{fm^{-4}}\)，与 \(N^\mu/\mathrm{fm}\) 一致。适用条件：稳态束流、忽略束内相互作用。要点是 \(\gamma\) 因子来自长度收缩，不是“粒子变多”；总数仍按 \(N^\mu\) 的通量守恒。</p>
+
+<p><b>算例 22.2 · 辐射流体的声速。</b>取 \(p=\rho/3\)。求 \(c_s\)，并判断扰动能否用于“超光速通信”。</p>
+
+<p>声速平方 \(c_s^2=\mathrm dp/\mathrm d\rho=1/3\)，故 \(c_s=1/\sqrt3=0.577\)，写成带 \(c\) 的形式是 \(0.577c=1.73\times10^8\ \mathrm{m/s}\)。扰动沿 \(x=\pm c_st\) 传播，斜率 \(0.577\) 小于 1，整条世界线落在光锥 \(|x|\le t\) 内部，因此不能用来传超光速信号。量纲：\(\mathrm dp/\mathrm d\rho\) 无量纲（\(c=1\)），\(c_s\) 是纯数。适用条件：绝热、线性扰动。要点是 \(c_s<1\) 不是工程细节，而是因果性对状态方程的硬约束。</p>
+
+<div class="wrong">
+  <span class="tag">把实验室系密度当成静止系密度</span>
+  <p>算反应率时直接代 \(n\)，忘了束流已经被压扁。实验室系的数密度是 \(n_{\mathrm{lab}}=\gamma n\)；反应率还要再乘相对流因子。\( \gamma=10\) 时少乘一个 10，亮度就低估一个量级。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为压强只产生力、不增加惯性</span>
+  <p>写 \(\rho\,\mathrm d\mathbf v/\mathrm dt=-\nabla p\)，把惯性密度当成 \(\rho\)。相对论里压强本身带能量，有效惯性密度是 \(\rho+p\)；\(p=\rho/3\) 时惯性大出三分之一，加速同样难度的流体需要更大的力。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把“理想流体”当成“无相互作用的粒子气体”</span>
+  <p>理想流体恰恰要求粒子频繁碰撞、局部达到热平衡；没有相互作用的稀薄气体连温度都定义不了。判断能不能用流体描述，看克努森数，不看“理想”两个字。</p>
+</div>
+
+<h2 id="s-L4-22-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>\(n_0=0.16\ \mathrm{fm^{-3}}\)、\(\gamma=2.5\)。求实验室系数密度。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>代入：</b>\(n=\gamma n_0=2.5\times0.16=0.40\ \mathrm{fm^{-3}}\)。</p>
+    <p><b>量纲：</b>\(\gamma\) 无量纲，结果与 \(n_0\) 同为 \(\mathrm{fm^{-3}}\)。</p>
+    <p><b>要点：</b>长度收缩使密度按 \(\gamma\) 增大；若束流有横向尺寸变化，还要另算通量与亮度，不能只拿这一个数当反应率。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>从 \(T^{\mu\nu}=(\rho+p)u^\mu u^\nu-pg^{\mu\nu}\) 出发，取 \(u^\mu=(1,\mathbf v)\)（\(v\ll1\)），推出牛顿欧拉方程与能量方程的首阶形式。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>欧拉：</b>\(\partial_\nu T^{i\nu}=0\) 给 \(\partial_t[(\rho+p)v^i]+\partial_j[(\rho+p)v^iv^j+p\delta^{ij}]=0\)。丢掉 \(v^2\) 项，并用 \(\partial_t\rho+\nabla\cdot(\rho\mathbf v)=0\) 消去密度的时间导数，得 \(\rho\,\mathrm dv^i/\mathrm dt=-\partial_ip\)。首阶上 \(p\) 对惯性项的修正为 \(O(v^2)\)，可以丢。</p>
+    <p><b>能量：</b>\(\partial_\nu T^{0\nu}=0\) 给 \(\partial_t\rho+\nabla\cdot[(\rho+p)\mathbf v]=0\)，等价于 \(\mathrm d\rho/\mathrm dt=-(\rho+p)\nabla\cdot\mathbf v\)。</p>
+    <p><b>要点：</b>低速下 \(p\) 对惯性项的修正是高阶的，但在能量方程里 \(p\) 做功 \(p\nabla\cdot\mathbf v\) 是首阶效应，不能丢。两条方程的“首阶”地位不同，这是最容易漏的地方。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>构造一个 \(c_s>1\) 的状态方程，并说明它在物理上对应什么荒谬情形。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>例子：</b>取常数状态方程 \(p=2\rho\)，则 \(c_s^2=\mathrm dp/\mathrm d\rho=2>1\)，\(c_s=1.41\)。</p>
+    <p><b>荒谬：</b>声波扰动沿 \(x=1.41t\) 传播，整条世界线跑到光锥外。总能找到一个惯性系，使扰动“先到后发”；把两条这样的信号首尾接起来，就能构造闭合因果环。这不是“技术难题”，是逻辑上不允许。</p>
+    <p><b>物理约束：</b>真实状态方程必须满足 \(p\le\rho\)（零内力条件），以及更细的因果与稳定性不等式；\(p=\rho\) 是声速恰好为 1 的极限。再往上，模型必须被截断或替换。</p>
+    <p><b>要点：</b>“状态方程自由选择”是错觉；因果性、稳定性、正能量条件共同把它限制在一个窄区间里。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-21.html"><span class="dir">上一课 · L4-21</span><span class="to">← 加速电荷为什么辐射</span></a><a class="next" href="L4-23.html"><span class="dir">下一课 · L4-23</span><span class="to">全卷复盘：四维语言的最小清单 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+
+  /* ---------- 图 3-26 束流密度 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-beam svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    el('text', {x:56, y:52, 'font-size':'10.5', fill:tk().muted, text:'静止系'}, gBase);
+    el('text', {x:56, y:132, 'font-size':'10.5', fill:tk().muted, text:'实验室系'}, gBase);
+    el('line', {x1:56, y1:76, x2:300, y2:76, stroke:tk().ink2, 'stroke-width':'1'}, gBase);
+    el('line', {x1:56, y1:156, x2:300, y2:156, stroke:tk().ink2, 'stroke-width':'1'}, gBase);
+    el('text', {x:56, y:190, 'font-size':'10', fill:tk().muted, text:'同一段体积，粒子数不变'}, gBase);
+    /* 右图 */
+    var X0 = 390, X1 = 690, Y0 = 276, Y1 = 56;
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1 - 8, y:Y0 + 36, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'γ'}, gBase);
+    el('text', {x:X0 - 54, y:Y1 - 12, 'font-size':'10.5', fill:tk().muted, text:'n (fm⁻³)'}, gBase);
+    var i, x, y;
+    var gticks = [1, 5, 10, 15, 20];
+    for(i = 0; i < gticks.length; i++){
+      x = X0 + (X1 - X0) * (gticks[i] - 1) / 19;
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0 + 5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0 + 20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(gticks[i])}, gBase);
+    }
+    for(i = 0; i <= 4; i++){
+      y = Y0 - (Y0 - Y1) * i / 4;
+      el('line', {x1:X0 - 4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0 - 30, y:y + 3, 'font-size':'9.5', fill:tk().muted, text:String(i * 10)}, gBase);
+    }
+    var gCurve = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var g = 10;
+      var n0 = 1;
+      var n = g * n0;
+      L.clear(gCurve); L.clear(gDyn);
+      /* 左：两排刻度 */
+      var sp0 = L.clamp(26 / n0, 4, 52), sp = L.clamp(26 / n, 2, 52);
+      var xi;
+      for(xi = 0; xi < 240; xi += sp0){
+        el('line', {x1:60 + xi, y1:60, x2:60 + xi, y2:92, stroke:tk().accent, 'stroke-width':'2.4'}, gDyn);
+      }
+      for(xi = 0; xi < 240; xi += sp){
+        el('line', {x1:60 + xi, y1:140, x2:60 + xi, y2:172, stroke:tk().red, 'stroke-width':'2.4'}, gDyn);
+      }
+      el('text', {x:56, y:214, 'font-size':'10.5', fill:tk().accent, text:'间距 ∝ 1/n₀'}, gDyn);
+      el('text', {x:56, y:232, 'font-size':'10.5', fill:tk().red, text:'间距 ∝ 1/(γn₀)，压缩 γ 倍'}, gDyn);
+      /* 右：直线 n=γ n0 */
+      var xx = X0 + (X1 - X0) * (g - 1) / 19;
+      var yy = Y0 - (Y0 - Y1) * Math.min(40, n) / 40;
+      el('line', {x1:X0 + (X1 - X0) * (1 - 1) / 19, y1:Y0 - (Y0 - Y1) * Math.min(40, n0) / 40,
+        x2:X1, y2:Y0 - (Y0 - Y1) * Math.min(40, n0 * 20) / 40,
+        stroke:tk().accent, 'stroke-width':'1.8'}, gCurve);
+      el('line', {x1:xx, y1:Y0, x2:xx, y2:yy, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:xx, cy:yy, r:6, fill:tk().red}, gDyn);
+      el('text', {x:xx + 8, y:yy - 8, 'font-size':'10.5', fill:tk().red, text:'n=' + num(n, 2)}, gDyn);
+      var v = Math.sqrt(1 - 1 / (g * g));
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-27 压强的惯性 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-inertia svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 90, X1 = 680, Y0 = 280, Y1 = 58, YMAX = 20;
+    function X(b){ return X0 + (X1 - X0) * b / 0.95; }
+    function Y(v){ return Y0 - (Y0 - Y1) * L.clamp(v, 0, YMAX) / YMAX; }
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1 - 8, y:Y0 + 36, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'β'}, gBase);
+    el('text', {x:X0 - 58, y:Y1 - 12, 'font-size':'10.5', fill:tk().muted, text:'比值 / ρ'}, gBase);
+    var i, x, y;
+    for(i = 0; i <= 5; i++){
+      y = Y0 - (Y0 - Y1) * i * 4 / YMAX;
+      el('line', {x1:X0, y1:y, x2:X1, y2:y, class:'grid'}, gBase);
+      el('line', {x1:X0 - 4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0 - 22, y:y + 3, 'font-size':'9.5', fill:tk().muted, text:String(i * 4)}, gBase);
+    }
+    for(i = 0; i <= 5; i++){
+      x = X(0.95 * i / 5);
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0 + 5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0 + 20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:num(0.95 * i / 5, 2)}, gBase);
+    }
+    el('line', {x1:X0, y1:Y(1), x2:X1, y2:Y(1), stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gBase);
+    el('text', {x:X0 + 8, y:Y(1) - 6, 'font-size':'10', fill:tk().muted, text:'1（无压强极限）'}, gBase);
+    var gCurve = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var w = 0.333;
+      var b = 0.6;
+      L.clear(gCurve); L.clear(gDyn);
+      var d = '', i2, bb, gg, t0;
+      for(i2 = 0; i2 <= 300; i2++){
+        bb = 0.95 * i2 / 300;
+        gg = 1 / Math.sqrt(1 - bb * bb);
+        t0 = gg * gg * (1 + w) - w;
+        d += (i2 ? 'L' : 'M') + X(bb).toFixed(1) + ' ' + Y(t0).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gCurve);
+      el('line', {x1:X0, y1:Y(1 + w), x2:X1, y2:Y(1 + w), stroke:tk().warm, 'stroke-width':'1.8'}, gCurve);
+      el('text', {x:X1 - 118, y:Y(1 + w) - 7, 'font-size':'10', fill:tk().warm, text:'(ρ+p)/ρ = ' + num(1 + w, 2)}, gCurve);
+      var g = 1 / Math.sqrt(1 - b * b);
+      var cur = g * g * (1 + w) - w;
+      var px = X(b), py = Y(cur);
+      el('line', {x1:px, y1:Y0, x2:px, y2:py, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:6, fill:tk().red}, gDyn);
+      el('text', {x:px + 8, y:py - 8, 'font-size':'10.5', fill:tk().red, text:'T⁰⁰=' + num(cur, 2)}, gDyn);
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-28 声速与因果 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-sound svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 90, X1 = 680, Y0 = 280, Y1 = 58;
+    function X(w){ return X0 + (X1 - X0) * w / 2; }
+    function Y(c){ return Y0 - (Y0 - Y1) * c / 1.6; }
+    el('rect', {x:X(1), y:Y1 - 8, width:X1 - X(1), height:Y0 - Y1 + 8, fill:tk().term}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1 - 10, y:Y0 + 38, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'w = p/ρ'}, gBase);
+    el('text', {x:X0 - 52, y:Y1 - 12, 'font-size':'10.5', fill:tk().muted, text:'c_s（以 c 计）'}, gBase);
+    var i, x, y;
+    for(i = 0; i <= 4; i++){
+      x = X(i * 0.5);
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0 + 5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0 + 20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:num(i * 0.5, 1)}, gBase);
+    }
+    for(i = 0; i <= 4; i++){
+      y = Y(i * 0.4);
+      el('line', {x1:X0 - 4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0 - 26, y:y + 3, 'font-size':'9.5', fill:tk().muted, text:num(i * 0.4, 1)}, gBase);
+    }
+    el('line', {x1:X(1), y1:Y(1), x2:X1, y2:Y(1), stroke:tk().warm, 'stroke-width':'1.4', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:X(1) + 10, y:Y(1) - 14, 'font-size':'10', fill:tk().warm, text:'c_s = 1 上限'}, gBase);
+    el('text', {x:X(1.18), y:Y1 + 18, 'font-size':'10', fill:tk().red, text:'违反因果'}, gBase);
+    var d = '', j, ww;
+    for(j = 0; j <= 220; j++){
+      ww = 2 * j / 220;
+      d += (j ? 'L' : 'M') + X(ww).toFixed(1) + ' ' + Y(Math.min(1.6, Math.sqrt(ww))).toFixed(1);
+    }
+    el('path', {d:d, fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gBase);
+    [[0, '尘埃'], [1 / 3, '辐射'], [1, '硬物质']].forEach(function(p){
+      el('circle', {cx:X(p[0]), cy:Y(Math.sqrt(p[0])), r:4, fill:tk().warm}, gBase);
+      el('text', {x:X(p[0]) + 7, y:Y(Math.sqrt(p[0])) + 4, 'font-size':'10', fill:tk().muted, text:p[1]}, gBase);
+    });
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var w = 0.333;
+      var cs = Math.sqrt(w);
+      var csd = Math.min(1.6, cs);
+      L.clear(gDyn);
+      var px = X(w), py = Y(csd);
+      el('line', {x1:px, y1:Y0, x2:px, y2:py, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:6, fill:w > 1 ? tk().red : tk().accent}, gDyn);
+      el('text', {x:px + 8, y:py - 8, 'font-size':'10.5', fill:w > 1 ? tk().red : tk().accent, text:'c_s=' + num(cs, 2)}, gDyn);
+    }
+    draw();
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

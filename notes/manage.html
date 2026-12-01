@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>笔记管理 · 从初中到朗道场论</title>
+<link rel="stylesheet" href="../vol3/assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="notes.css">
+<style>
+.nm{max-width:900px;margin:0 auto;padding:44px 24px 80px}
+.nm h1{font-size:30px;margin:0 0 10px}
+.nm .intro{font-family:var(--sans);font-size:14px;line-height:1.8;color:var(--muted);margin:0 0 24px}
+.nm-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.nm-actions button,.nm-actions label{
+  font-family:var(--sans);font-size:13px;padding:8px 14px;border:1px solid var(--ink);
+  background:transparent;color:var(--ink);cursor:pointer;border-radius:2px;
+}
+.nm-actions button:hover,.nm-actions label:hover{background:var(--ink);color:var(--page)}
+.nm-actions input{display:none}
+.nm-table{width:100%;border-collapse:collapse;font-size:13.5px;font-family:var(--sans);margin:0 0 24px}
+.nm-table th,.nm-table td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule-soft)}
+.nm-table th{font-size:11.5px;letter-spacing:.06em;color:var(--muted);border-bottom-color:var(--rule)}
+.nm-note{border-left:2px solid var(--teal);padding:8px 12px;margin:0 0 12px;background:var(--page)}
+.nm-note .id{font-family:var(--mono);font-size:11px;color:var(--teal)}
+.nm-note .q{font-size:14px;color:var(--ink-2);margin:4px 0 2px}
+.nm-note .b{font-size:13px;color:var(--muted)}
+.nm-log{font-family:var(--mono);font-size:12px;color:var(--teal);min-height:1.5em}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><b>从初中到朗道场论</b><span>笔记管理</span></a>
+  <nav class="topnav"><a href="../index.html">总目录</a><a href="../vol7/L6-13.html">回课页</a></nav>
+</header>
+
+<main class="nm">
+  <h1>笔记管理</h1>
+  <p class="intro">笔记数据是 v3 格式：每条有稳定 id、锚点（文本 / 公式）、理解与待查两格。本地改动存在浏览器 IndexedDB，导入按 id 与章节合并，不覆盖同 id 以外的内容。</p>
+
+  <div class="nm-actions">
+    <button type="button" id="nm-export">导出全部笔记（JSON）</button>
+    <label for="nm-file">导入 JSON<input type="file" id="nm-file" accept="application/json,.json"></label>
+    <button type="button" id="nm-clear">清空本地改动</button>
+  </div>
+  <p class="nm-log" id="nm-log"></p>
+
+  <table class="nm-table">
+    <thead><tr><th>卷</th><th>笔记条数</th><th>本地覆盖</th></tr></thead>
+    <tbody id="nm-stats"></tbody>
+  </table>
+
+  <h2 style="font-size:18px;margin:26px 0 10px">全部笔记</h2>
+  <div id="nm-list"></div>
+</main>
+
+<script src="store.js"></script>
+<script>
+(function(){
+  NoteStore.base = '../notes/';
+  var log = document.getElementById('nm-log');
+  var list = document.getElementById('nm-list');
+  var stats = document.getElementById('nm-stats');
+
+  function say(t){ log.textContent = t; }
+
+  function nameOf(v){ return v===1 ? '第 1 卷' : '第 ' + v + ' 卷'; }
+
+  function render(){
+    Promise.all([NoteStore.all(), NoteStore.local()]).then(function(pair){
+      var all = pair[0], loc = pair[1], byVol = {}, localIds = {};
+      loc.forEach(function(e){ localIds[e.id] = true; });
+      all.forEach(function(e){
+        var v = parseInt((e.lesson.match(/^L(\d)/)||[,'0'])[1],10);
+        byVol[v] = (byVol[v]||0)+1;
+      });
+      stats.innerHTML = '';
+      [1,2,3,4,5,6,7,8].forEach(function(v){
+        var tr=document.createElement('tr');
+        var n = byVol[v]||0;
+        var lc = all.filter(function(e){ return e.lesson.indexOf('L'+(v-1)+'-')===0 && localIds[e.id]; }).length;
+        tr.innerHTML='<td>'+nameOf(v)+'</td><td>'+n+'</td><td>'+(lc||'—')+'</td>';
+        stats.appendChild(tr);
+      });
+      list.innerHTML='';
+      if(!all.length){ list.innerHTML='<p class="nm-log">还没有笔记。</p>'; return; }
+      all.sort(function(a,b){ return a.lesson < b.lesson ? -1 : 1; }).forEach(function(e){
+        var d=document.createElement('div'); d.className='nm-note';
+        var q=(e.anchor&&(e.anchor.quote||e.anchor.text))||'';
+        var b=(e.body&&e.body.understanding)||e.note||'';
+        d.innerHTML='<div class="id">'+e.lesson+' · '+e.id+(localIds[e.id]?' · 本地':'')+'</div>'+
+          '<div class="q">'+q.replace(/[<>&]/g,'')+'</div>'+
+          '<div class="b">'+b.replace(/[<>&]/g,'').slice(0,90)+'</div>';
+        list.appendChild(d);
+      });
+    }).catch(function(err){ say('读取失败：'+err.message); });
+  }
+
+  document.getElementById('nm-export').addEventListener('click', function(){
+    NoteStore.exportJSON().then(function(obj){
+      var blob = new Blob([JSON.stringify(obj,null,2)], {type:'application/json'});
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='landau-notes-v3-'+new Date().toISOString().slice(0,10)+'.json';
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+      say('已导出 '+obj.entries.length+' 条。');
+    }).catch(function(err){ say('导出失败：'+err.message); });
+  });
+
+  document.getElementById('nm-file').addEventListener('change', function(e){
+    var f=e.target.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){
+      try {
+        var obj=JSON.parse(r.result);
+        NoteStore.importJSON(obj).then(function(res){
+          say('导入完成：'+res.imported+' 条，跳过 '+res.skipped+' 条。');
+          render();
+        }, function(err){ say('导入失败：'+err.message); });
+      } catch(err){ say('文件不是合法 JSON：'+err.message); }
+    };
+    r.readAsText(f);
+  });
+
+  document.getElementById('nm-clear').addEventListener('click', function(){
+    if(!confirm('清空浏览器里的本地改动？种子笔记不会被删除。')) return;
+    NoteStore.clear().then(function(){ say('本地改动已清空。'); render(); });
+  });
+
+  render();
+})();
+</script>
+<script src="../assets/landau-pack.js"></script>
+</body>
+</html>

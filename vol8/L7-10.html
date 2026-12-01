@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L7-10 引力波、宇宙学与结课 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 8 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L7-01.html">01</a><a href="L7-02.html">02</a><a href="L7-03.html">03</a>
+    <a href="L7-04.html">04</a><a href="L7-05.html">05</a><a href="L7-06.html">06</a>
+    <a href="L7-07.html">07</a><a href="L7-08.html">08</a><a href="L7-09.html">09</a>
+    <a href="L7-10.html">10</a><a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 8 卷 · 第 3 章 · L7-10</span></div>
+  <h1>引力波、宇宙学与结课</h1>
+  <p class="standfirst">2015 年 9 月 14 日，两束激光在 4 公里长的真空管里来回跑；两个黑洞并合的最后一瞬，让一面镜子相对另一面挪了约 \(2\times10^{-18}\ \mathrm m\)。同一套方程也写在星系的谱线上：一条本该落在 589 nm 的钠 D 线，出现在 1180 nm，说明光出发时宇宙的尺度只有今天的一半。这一课把波与膨胀装进同一台机器，再看这台机器是怎么一节一节搭起来的。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 6 学时</span>
+    <span>前置：L7-09 场方程与史瓦西解、L6-20 FRW 宇宙学</span>
+    <span>这一节解决：TT 两偏振 · 四极辐射 · FRW 红移 · 八卷收束</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本课的单位与宇宙学口径。</b>推导取 \(c=1\)、\(G\) 显式，号差 \((+,-,-,-)\)；算例恢复 \(c\) 与 SI。宇宙学数字用全书主口径：\(H_{0}=70\ \mathrm{km\,s^{-1}\,Mpc^{-1}}=2.27\times10^{-18}\ \mathrm{s^{-1}}\)，\(1/H_{0}=14.0\ \mathrm{Gyr}\)，宇宙年龄 \(13.3\ \mathrm{Gyr}\)。若引 Planck 的 \(67.4\ \mathrm{km\,s^{-1}\,Mpc^{-1}}\)，必须标明“Planck 值”，它与主口径不是同一组参数，不能混着算。这是第 8 卷最后一课，数字与前九课共用一套单位，不换口径。</p>
+</div>
+
+<p class="lede">第 9 课把场方程放进球对称静态的笼子里，解出了史瓦西度规。笼子一拆，方程的脾气就露出来：真空里它允许一种横波，源一动就往外送能量；铺到整座宇宙上，均匀各向同性逼出一个尺度因子 \(a(t)\)，光的波长跟着 \(a\) 一起被拉长。两条路共用线性化这一步，分岔只在源的尺度——一边是几公里的镜子，一边是整片天空。最后把八卷的零件重新摆一遍，说明这条路为什么只能这样走。</p>
+
+<p class="sym-line">先认一个符号：<button type="button" class="sym-hit" data-sym="hmunu" data-vol="8">h<sub>μν</sub></button> 度规对平直背景的小扰动。点一下看卡片。</p>
+
+<h2 id="s-L7-10-01">线性化：场方程先变成波动方程</h2>
+
+<p>引力波探测器的真空管里挂着镜子，管子抽到 \(10^{-9}\ \mathrm{Torr}\) 以下。镜子在自由落体，彼此的距离该一动不动；可 2015 年那次信号到达时，4 公里臂长的相对变化只有 \(10^{-21}\) 量级。度规离平直就差这一丁点，正好允许把场方程按 \(h\) 展开，只保留一阶。</p>
+
+<p>把度规写成平直背景加一层小皱纹：</p>
+
+<div class="eq" id="eq-8-3-10-01">
+  \[ g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu},\qquad
+     \bar h_{\mu\nu}=h_{\mu\nu}-\tfrac12\eta_{\mu\nu}h,\qquad
+     \partial_{\mu}\bar h^{\mu\nu}=0,\qquad
+     \Box\bar h_{\mu\nu}=-16\pi G\,T_{\mu\nu}. \]
+</div>
+
+<p>第一个等号是定义，\(h_{\mu\nu}\) 对称，十个独立分量。第二个等号把迹翻了个号：\(h=\eta^{\mu\nu}h_{\mu\nu}\)，于是 \(\bar h=\bar h^{\mu}{}_{\mu}=-h\)。换用 \(\bar h\) 不是图省事。里奇张量按 \(h\) 展开后会吐出一串 \(\partial\partial h\) 与 \(\partial\partial\) 迹的组合，用 \(\bar h\) 重写，爱因斯坦张量正好收成 \(-\tfrac12\Box\bar h_{\mu\nu}\) 加上几个散度项。散度项最碍事，它们让方程不像波动方程。</p>
+
+<p>第三个等号就是拿来清掉散度项的。坐标作一次小挪动 \(x^{\mu}\to x^{\mu}+\xi^{\mu}\)，度规扰动跟着变 \(h_{\mu\nu}\to h_{\mu\nu}-\partial_{\mu}\xi_{\nu}-\partial_{\nu}\xi_{\mu}\)。要让新的散度为零，只需解 \(\Box\xi^{\nu}=\partial_{\mu}\bar h^{\mu\nu}\)。这个方程总有解，所以谐和规范不是运气，是四个函数换来的四个条件。散度项一没，剩下的就是最右边那个方程：每个分量各自被源 \(T_{\mu\nu}\) 驱动，形式与第四卷的波动方程一模一样。</p>
+
+<p>真空里 \(T_{\mu\nu}=0\)，方程变成 \(\Box\bar h_{\mu\nu}=0\)。试平面波 \(\bar h_{\mu\nu}=\varepsilon_{\mu\nu}e^{ik_{\lambda}x^{\lambda}}\)，两次导数各吐出一个 \(ik\)，得 \(-k^{2}\bar h_{\mu\nu}=0\)，即 \(k^{2}=0\)。恢复三维写法就是 \(\omega^{2}=|\mathbf k|^{2}\)，再恢复 \(c\) 得 \(\omega=c|\mathbf k|\)。传播速度是光速，没有质量项——这是“引力只有两个传播自由度”的第一层原因，第二层在下一节。</p>
+
+<p>写出 \(c\) 的完整形式，做数值题时不容易漏因子：\(\Box\to\partial_{t}^{2}/c^{2}-\nabla^{2}\)，右边补 \(1/c^{4}\)，即 \(\Box\bar h_{\mu\nu}=-16\pi G T_{\mu\nu}/c^{4}\)。分子里的 \(G\) 很小，分母里的 \(c^{4}\) 很大，两个一起把引力波压得极弱；这也解释了为什么探测要等一百年。</p>
+
+<p>规范还没有用完。满足 \(\Box\xi=0\) 的残余变换依然能把 \(h\) 改来改去，四个函数在真空里仍然自由。下一节会拿它们把时间分量和迹一并抹掉，只留下空间里的横向部分。线性化也有边界：\(|h|\sim1\) 时展开失效，并合末段必须解完整的数值场方程；探测器处的 \(h\sim10^{-21}\)，线性方程在那里准得绰绰有余。</p>
+
+
+<h2 id="s-L7-10-02">TT 规范：横向、无迹、两个偏振</h2>
+
+<p>想象一圈检验粒子在真空里自由漂浮，彼此之间没有弹簧，也没有电磁力。引力波经过时，没有谁“推”谁；每一颗都沿自己的测地线走，可测地线之间的距离会变。两颗粒子之间的坐标间隔是 \(\mathrm dx^{i}\)，固有距离的平方按 \(g_{ij}\mathrm dx^{i}\mathrm dx^{j}\) 算，于是距离的相对变化直接由 \(h_{ij}\) 读出。探测器里的镜子就是这圈粒子中的两颗。</p>
+
+<p>在真空、远离源的地方，残余规范还能再挤掉四个分量。取 \(h_{0\mu}=0\)、\(h^{i}{}_{i}=0\)、\(\partial_{i}h_{ij}=0\)：第一组消掉时间分量与混合分量，第二组抹掉迹，第三组要求波在传播方向上没有变化，只剩横向。三组合起来叫 TT 规范——transverse、traceless。</p>
+
+<div class="eq" id="eq-8-3-10-02">
+  \[ h^{TT}_{ij}=h_{+}\,e^{+}_{ij}+h_{\times}\,e^{\times}_{ij},\qquad
+     e^{+}=\begin{pmatrix}1&0&0\\0&-1&0\\0&0&0\end{pmatrix},\qquad
+     e^{\times}=\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix}. \]
+</div>
+
+<p>写成矩阵元就是 \(h_{xx}=-h_{yy}=h_{+}\)、\(h_{xy}=h_{yx}=h_{\times}\)，其余为零。沿 \(z\) 传播的波只在 \(xy\) 平面里做“拉伸—压缩”：\(h_{+}\) 把 \(x\) 方向拉长、\(y\) 方向压短，\(h_{\times}\) 沿两条 \(45^{\circ}\) 对角线一拉一压。两种形变都保持面积到一阶，因为矩阵的行列式是 \(1-h_{+}^{2}-h_{\times}^{2}\)，一阶项为零。圆环被拉成椭圆，椭圆的面积不变，形状在变。</p>
+
+<p>没有纵模。若有人写一个沿传播方向的压缩，那个分量可以用残余规范消掉；有质量的矢量波才带纵模，引力波无质量，纵模没有位置。把坐标系绕传播轴转 \(45^{\circ}\)，\(+\) 与 \(\times\) 互换；转 \(90^{\circ}\)，\(+\) 回到同一条轴、符号取反。这个变换性质说明它们是张量分量，不是矢量分量。量子化以后，无质量自旋 2 的粒子只有 \(\pm2\) 两个螺旋度态，与这里的两个偏振一一对应。</p>
+
+<figure class="lab" id="fig-tt">
+  <div class="lab-head"><span class="fig-no">图 3-09</span><h3>TT 的两个偏振：圆环被拉成椭圆，方向差 \(45^{\circ}\)</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="三个检验粒子圆环：未扰动、h 加沿坐标轴拉压、h 叉沿四十五度对角线拉压">
+      <title>TT 规范下的两个偏振</title>
+      <desc>左为未扰动的圆形检验粒子环；中为 h 加把圆环拉成沿 x 轴长、y 轴短的椭圆；右为 h 叉把圆环拉成沿两条四十五度对角线方向长短交替的椭圆。形变都放大到 h 等于 0.35。</desc>
+      <text class="lbl" x="360" y="28" text-anchor="middle">波沿 z 方向垂直纸面传播；形变放大到 h = 0.35</text>
+      <line class="axis" x1="45" y1="160" x2="215" y2="160"/>
+      <line class="axis" x1="130" y1="78" x2="130" y2="242"/>
+      <text class="lbl" x="220" y="164">x</text>
+      <text class="lbl" x="124" y="74" text-anchor="end">y</text>
+      <ellipse class="ghost" cx="130" cy="160" rx="72.0" ry="72.0"/>
+      <circle class="dot" cx="202.0" cy="160.0" r="3.4"/>
+      <circle class="dot" cx="192.4" cy="196.0" r="3.4"/>
+      <circle class="dot" cx="166.0" cy="222.4" r="3.4"/>
+      <circle class="dot" cx="130.0" cy="232.0" r="3.4"/>
+      <circle class="dot" cx="94.0" cy="222.4" r="3.4"/>
+      <circle class="dot" cx="67.6" cy="196.0" r="3.4"/>
+      <circle class="dot" cx="58.0" cy="160.0" r="3.4"/>
+      <circle class="dot" cx="67.6" cy="124.0" r="3.4"/>
+      <circle class="dot" cx="94.0" cy="97.6" r="3.4"/>
+      <circle class="dot" cx="130.0" cy="88.0" r="3.4"/>
+      <circle class="dot" cx="166.0" cy="97.6" r="3.4"/>
+      <circle class="dot" cx="192.4" cy="124.0" r="3.4"/>
+      <ellipse class="ghost" cx="360" cy="160" rx="72.0" ry="72.0"/>
+      <ellipse class="curve" cx="360" cy="160" rx="84.6" ry="59.4"/>
+      <circle class="dot" cx="444.6" cy="160.0" r="3.4"/>
+      <circle class="dot" cx="433.3" cy="189.7" r="3.4"/>
+      <circle class="dot" cx="402.3" cy="211.4" r="3.4"/>
+      <circle class="dot" cx="360.0" cy="219.4" r="3.4"/>
+      <circle class="dot" cx="317.7" cy="211.4" r="3.4"/>
+      <circle class="dot" cx="286.7" cy="189.7" r="3.4"/>
+      <circle class="dot" cx="275.4" cy="160.0" r="3.4"/>
+      <circle class="dot" cx="286.7" cy="130.3" r="3.4"/>
+      <circle class="dot" cx="317.7" cy="108.6" r="3.4"/>
+      <circle class="dot" cx="360.0" cy="100.6" r="3.4"/>
+      <circle class="dot" cx="402.3" cy="108.6" r="3.4"/>
+      <circle class="dot" cx="433.3" cy="130.3" r="3.4"/>
+      <ellipse class="ghost" cx="590" cy="160" rx="72.0" ry="72.0"/>
+      <ellipse cx="590" cy="160" rx="84.6" ry="59.4" transform="rotate(45 590 160)" style="fill:none;stroke:var(--warm);stroke-width:2.2"/>
+      <circle class="dot" cx="662.0" cy="172.6" r="3.4"/>
+      <circle class="dot" cx="658.7" cy="206.9" r="3.4"/>
+      <circle class="dot" cx="636.9" cy="228.7" r="3.4"/>
+      <circle class="dot" cx="602.6" cy="232.0" r="3.4"/>
+      <circle class="dot" cx="564.9" cy="216.1" r="3.4"/>
+      <circle class="dot" cx="533.9" cy="185.1" r="3.4"/>
+      <circle class="dot" cx="518.0" cy="147.4" r="3.4"/>
+      <circle class="dot" cx="521.3" cy="113.1" r="3.4"/>
+      <circle class="dot" cx="543.1" cy="91.3" r="3.4"/>
+      <circle class="dot" cx="577.4" cy="88.0" r="3.4"/>
+      <circle class="dot" cx="615.1" cy="103.9" r="3.4"/>
+      <circle class="dot" cx="646.1" cy="134.9" r="3.4"/>
+      <text class="lbl" x="130" y="258" text-anchor="middle">未扰动</text>
+      <text class="lbl" x="130" y="278" text-anchor="middle">圆环，h = 0</text>
+      <text class="lbl" x="360" y="258" text-anchor="middle">h<tspan baseline-shift="sub" font-size="9">+</tspan></text>
+      <text class="lbl" x="360" y="278" text-anchor="middle">x 拉长 · y 压缩</text>
+      <text class="lbl" x="590" y="258" text-anchor="middle">h<tspan baseline-shift="sub" font-size="9">×</tspan></text>
+      <text class="lbl" x="590" y="278" text-anchor="middle">45° 对角线拉压</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>灰色虚圆是未受扰动的一圈检验粒子；青色椭圆是 \(h_{+}\)，金色倾斜椭圆是 \(h_{\times}\)。两个椭圆都相对虚圆放大了 \(h=0.35\)，真实应变约 \(10^{-21}\)，放大只改图形，不改“横向、无迹”两条性质。中间与右侧的虚圆保留作对照，能看出拉伸与压缩是同时发生的，面积到一阶不变。</p></figcaption>
+</figure>
+
+<p>数一遍分量。对称的 \(h_{\mu\nu}\) 有 10 个；坐标变换有 4 个函数，用掉 4 个；真空场方程的时间–时间与时间–空间分量再给 4 条约束，剩 \(10-4-4=2\)。少掉的第一个 4 是“同一物理换坐标”，第二个 4 是“真空不允许那些分量自己传播”。两个偏振不是从 10 个里随便挑的两个，是被两轮减法逼出来的两个。</p>
+
+<p>探测器量的不是 \(h\) 本身，而是两臂长度的相对差 \(\Delta L/L\sim h/2\)。LIGO 的 \(h\sim10^{-21}\)，4 公里臂长对应 \(2\times10^{-18}\ \mathrm m\)。质子半径约 \(0.84\times10^{-15}\ \mathrm m\)，这个位移是质子半径的四百分之一。理论早就写下了 \(h\)，难的是造一把能量到四百分之一质子半径的尺子，还要把地震、海浪、空气声的噪声压到同一水平以下。</p>
+
+
+<h2 id="s-L7-10-03">四极辐射：单极与偶极都被守恒律禁掉</h2>
+
+<p>两个黑洞绕共同质心转，像一副哑铃在转。按电磁学的经验，旋转的偶极会辐射；于是有人写下 \(P\propto\ddot{\mathbf D}^{2}\)，预言引力波来自质量的“电偶极”。这条类比第一步就撞墙：电荷有正有负，正负电荷可以分开、可以振荡；质量只有一种符号，总质量守恒，质心也守恒。</p>
+
+<p>把 \(T_{\mu\nu}\) 的空间分量在远区、非相对论源下按多极展开。单极项对应总质量 \(M=\int\rho\,\mathrm d^{3}x\)，孤立系统 \(\dot M=0\)，不辐射。偶极项对应质心位置 \(\mathbf D=\int\rho\mathbf x\,\mathrm d^{3}x\)，动量守恒让 \(\ddot{\mathbf D}=0\)，也不辐射。最低能变的是四极矩：它的二阶导数不必为零，还能随时间变。</p>
+
+<div class="eq" id="eq-8-3-10-03">
+  \[ P=\frac{32}{5}\frac{G^{4}}{c^{5}}\frac{(m_{1}m_{2})^{2}(m_{1}+m_{2})}{a^{5}},
+     \qquad Q_{ij}=\int\rho\Bigl(x_{i}x_{j}-\tfrac13\delta_{ij}r^{2}\Bigr)\mathrm d^{3}x. \]
+</div>
+
+<div class="eq" id="eq-8-3-10-04">
+  \[ h_{ij}\approx\frac{2G}{c^{4}r}\ddot Q_{ij}^{\rm TT},
+     \qquad F=\frac{1}{32\pi G}\langle\dot h_{ij}\dot h^{ij}\rangle. \]
+</div>
+
+<p>公式里每个系数都有来路。\(2G/(c^{4}r)\) 来自线性化方程的格林函数：源在远处产生的扰动按 \(1/r\) 衰减，两个时间导数来自四极矩的“二阶变”。\(1/5\) 来自对球面角的平均，把不同方向辐射的功率积掉。\(1/32\pi G\) 是引力波的有效能流系数，和电磁波的 \(1/\mu_{0}\) 位置相当。圆轨道双星的 \(32/5\) 是把四极矩代入后组合出来的，不能凭量纲猜；漏掉它，答案差 6.4 倍。</p>
+
+<p>量纲核对：\(Q\sim ML^{2}\)，\(\dddot Q\sim ML^{2}/T^{3}\)，\(G\dddot Q^{2}/c^{5}\) 的量纲是 \(ML^{2}/T^{3}\)，正是功率。反过来，如果只写 \(G\ddot Q^{2}/c^{5}\)，量纲会多一个 \(1/T\)，立刻对不上。电磁偶极功率 \(\sim p^{2}\omega^{4}\)，引力四极是 \(\sim GQ^{2}\omega^{6}/c^{5}\)，多两个时间导数，再乘一个很小的 \(G/c^{5}\)。两个因子叠在一起，让引力波比电磁波弱得离谱。</p>
+
+<p>GW150914 是这套公式最干净的广告：两个黑洞 \(36\,M_{\odot}\) 与 \(29\,M_{\odot}\) 并合，末态 \(62\,M_{\odot}\)，约 \(3\,M_{\odot}\) 以引力波形式辐射出去，峰值功率约 \(3.6\times10^{49}\ \mathrm W\)。这个功率超过可观测宇宙所有恒星的光度总和，但只持续几十毫秒，所以总能量仍是几个太阳质量。Hulse–Taylor 双星是间接验证：轨道周期每世纪缩短，对应功率 \(7.77\times10^{24}\ \mathrm W\)，与四极公式在 \(1\%\) 内吻合。</p>
+
+<figure class="lab" id="fig-chirp">
+  <div class="lab-head"><span class="fig-no">图 3-10</span><h3>chirp：越靠近并合，频率越高、振幅越大</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 330" role="img" aria-label="双星并合前最后零点二秒的引力波应变波形，以及同一段时间里上升的频率曲线">
+      <title>双星并合的 chirp 波形与频率</title>
+      <desc>上格是应变随时间的振荡，越靠右振幅越大、周期越短；下格是同一段时间里的频率，从约三十赫兹升到接近一百九十赫兹。两条曲线都终止在并合时刻。</desc>
+      <text class="lbl" x="82" y="58">应变 h（放大，最后 0.2 s）</text>
+      <line class="axis" x1="74" y1="110" x2="664" y2="110"/>
+      <polyline class="curve" points="74,103 75,102 77,100 78,99 80,97 81,96 83,95 84,94 86,93 87,92 89,91 90,90 92,89 93,89 95,88 96,88 98,88 99,88 101,88 102,88 104,89 105,89 106,90 108,91 109,92 111,93 112,94 114,95 115,96 117,97 118,99 120,100 121,102 123,103 124,105 126,106 127,108 129,109 130,110 132,112 133,113 134,114 136,115 137,116 139,117 140,117 142,118 143,118 145,118 146,119 148,118 149,118 151,118 152,117 154,117 155,116 157,115 158,114 160,113 161,111 162,110 164,108 165,107 167,105 168,104 170,102 171,101 173,99 174,98 176,96 177,95 179,93 180,92 182,91 183,90 185,89 186,88 188,88 189,87 191,87 192,87 193,87 195,87 196,88 198,88 199,89 201,90 202,91 204,92 205,93 207,95 208,96 210,98 211,99 213,101 214,103 216,104 217,106 219,108 220,109 221,111 223,112 224,114 226,115 227,116 229,117 230,118 232,118 233,119 235,119 236,119 238,119 239,119 241,119 242,118 244,117 245,116 247,115 248,114 250,113 251,111 252,109 254,108 255,106 257,104 258,103 260,101 261,99 263,97 264,96 266,94 267,93 269,91 270,90 272,89 273,88 275,87 276,87 278,86 279,86 280,86 282,87 283,87 285,88 286,89 288,90 289,91 291,92 292,94 294,95 295,97 297,99 298,101 300,103 301,105 303,107 304,108 306,110 307,112 309,114 310,115 311,116 313,117 314,118 316,119 317,120 319,120 320,120 322,120 323,120 325,119 326,118 328,117 329,116 331,115 332,113 334,111 335,110 337,108 338,106 340,104 341,102 342,100 344,98 345,96 347,94 348,92 350,90 351,89 353,88 354,87 356,86 357,86 359,85 360,85 362,86 363,86 365,87 366,88 368,89 369,90 370,92 372,94 373,96 375,98 376,100 378,102 379,105 381,107 382,109 384,111 385,113 387,115 388,116 390,118 391,119 393,120 394,121 396,121 397,121 398,121 400,121 401,120 403,119 404,118 406,116 407,114 409,112 410,110 412,108 413,106 415,103 416,101 418,98 419,96 421,94 422,92 424,90 425,88 427,87 428,86 429,85 431,84 432,84 434,84 435,85 437,86 438,87 440,88 441,90 443,92 444,94 446,96 447,99 449,102 450,104 452,107 453,110 455,112 456,114 458,116 459,118 460,120 462,121 463,122 465,123 466,123 468,122 469,122 471,121 472,119 474,118 475,115 477,113 478,111 480,108 481,105 483,102 484,99 486,96 487,93 488,91 490,88 491,86 493,85 494,84 496,83 497,82 499,83 500,83 502,84 503,86 505,88 506,90 508,93 509,95 511,99 512,102 514,105 515,108 516,112 518,115 519,117 521,120 522,122 524,123 525,124 527,125 528,124 530,124 531,122 533,121 534,118 536,115 537,112 539,109 540,105 542,101 543,98 545,94 546,91 547,88 549,85 550,83 552,81 553,80 555,80 556,81 558,82 559,84 561,87 562,90 564,93 565,97 567,102 568,106 570,110 571,115 573,118 574,122 576,124 577,126 578,127 580,127 581,127 583,125 584,122 586,119 587,115 589,110 590,105 592,100 593,94 595,89 596,85 598,81 599,79 601,77 602,77 604,78 605,80 606,83 608,88 609,93 611,99 612,105 614,112 615,118 617,123 618,128 620,131 621,132 623,131 624,129 626,124 627,118 629,111 630,103 632,94 633,86 634,79 636,74 637,71 639,71 640,74 642,80 643,89 645,101 646,113 648,125 649,135 651,141 652,142 654,135 655,121 657,101 658,77 660,56 661,53 663,67 664,93"/>
+      <text class="lbl" x="664" y="36" text-anchor="end">并合 →</text>
+      <text class="lbl" x="82" y="194">频率（旋近段）</text>
+      <line class="axis" x1="74" y1="290" x2="664" y2="290"/>
+      <line class="axis" x1="74" y1="290" x2="74" y2="200"/>
+      <polyline class="curve2" points="74,285 80,285 86,285 92,285 98,284 104,284 109,284 115,284 121,284 127,284 133,284 139,284 145,284 151,284 157,284 162,284 168,284 174,284 180,283 186,283 192,283 198,283 204,283 210,283 216,283 221,283 227,283 233,283 239,283 245,283 251,282 257,282 263,282 269,282 275,282 280,282 286,282 292,282 298,282 304,281 310,281 316,281 322,281 328,281 334,281 340,281 345,281 351,280 357,280 363,280 369,280 375,280 381,280 387,280 393,279 398,279 404,279 410,279 416,279 422,278 428,278 434,278 440,278 446,278 452,277 458,277 463,277 469,277 475,276 481,276 487,276 493,275 499,275 505,275 511,274 516,274 522,273 528,273 534,273 540,272 546,272 552,271 558,270 564,270 570,269 576,268 581,267 587,266 593,265 599,264 605,263 611,261 617,260 623,258 629,255 634,252 640,248 646,241 652,232 658,211 664,201"/>
+      <text class="lbl" x="68" y="288" text-anchor="end">20</text>
+      <text class="lbl" x="68" y="269" text-anchor="end">60</text>
+      <text class="lbl" x="68" y="250" text-anchor="end">100</text>
+      <text class="lbl" x="68" y="231" text-anchor="end">140</text>
+      <text class="lbl" x="68" y="208" text-anchor="end">180</text>
+      <text class="lbl" x="40" y="212" text-anchor="end">f/Hz</text>
+      <text class="lbl" x="664" y="308" text-anchor="end">t</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>上格是 \(36+29\,M_{\odot}\) 并合最后 \(0.2\ \mathrm s\) 的应变波形（示意，牛顿四极近似），下格是同一段时间里的频率，从约 \(30\ \mathrm{Hz}\) 升到接近 \(190\ \mathrm{Hz}\)。越靠右，轨道越近，频率越高，振幅按 \(f^{2/3}\) 长。真实波形在并合瞬间要数值相对论，本图只画旋近段；峰值功率 \(3.6\times10^{49}\ \mathrm W\) 出现在并合附近，不在四极公式的适用范围内。</p></figcaption>
+</figure>
+
+<p>能量怎么记？短波近似下，把许多个波长的平均当作有效能流 \(F\)，单色波才有上式那样干净的定义。强场、波长与曲率同尺度时，这个平均失效。原因仍是第 8 课那条：引力场的能量没有局域张量。四极公式给的是“波带走了多少”，不是“场里存了多少”。这两句话在弱场远区能对上，在并合附近只能分开说。</p>
+
+
+<h2 id="s-L7-10-04">FRW：把场方程用到整座宇宙</h2>
+
+<p>夜里把望远镜对准一个星系，拍下它的光谱。实验室里钠 D 线在 589 nm，这条星系的同一条线却在 1180 nm。两条线的间距、相对强度、吸收轮廓都一样，唯独整体被拉长了一倍。不是星系里的钠原子坏了，是光在路上被拉长了——它出发时宇宙的尺度只有今天的一半。</p>
+
+<p>均匀、各向同性写进度规，就是 FRW：</p>
+
+<div class="eq" id="eq-8-3-10-05">
+  \[ \mathrm ds^{2}=\mathrm dt^{2}-a^{2}(t)\Bigl[\frac{\mathrm dr^{2}}{1-kr^{2}}+r^{2}\,\mathrm d\Omega^{2}\Bigr],
+     \qquad k=0,\pm1. \]
+</div>
+
+<p>\(a(t)\) 是尺度因子，\(k\) 是空间曲率的符号。这个度规没有“中心”：每一点都等价，星系不是在一个静止空间的边缘往外飞。星系是 comoving 的，坐标 \(r\) 不动，物理距离 \(d=a\chi\) 随 \(a\) 变大。这句话必须咬住，否则后面的红移会被误读成“星系在静止空间里飞散”，接着就会拿狭义相对论的速度相加去算，算出超光速的假象。</p>
+
+<p>把度规代进 \(G_{00}=8\pi G T_{00}\)，时间–时间分量给 Friedmann 方程：</p>
+
+<div class="eq" id="eq-8-3-10-06">
+  \[ H^{2}\equiv\Bigl(\frac{\dot a}{a}\Bigr)^{2}
+     =\frac{8\pi G}{3}\rho-\frac{k}{a^{2}}+\frac{\Lambda}{3}. \]
+</div>
+
+<p>三项读法：\(8\pi G\rho/3\) 是物质与辐射的吸引项，\(-k/a^{2}\) 是空间曲率的账，\(\Lambda/3\) 是真空能。今天观测给 \(\Omega_{\Lambda}\approx0.69\)、\(\Omega_{m}\approx0.31\)、\(k\approx0\)，数值细节回第 7 卷 L6-20。本课只补“从场方程到 \(H^{2}\)”这一步：方程左边是膨胀率，右边是各种能量，谁多谁少决定 \(a(t)\) 怎么弯。</p>
+
+<p>红移从零锥来。沿径向传播的光满足 \(\mathrm ds^{2}=0\)，于是 \(\mathrm dt/a=\mathrm dr/\sqrt{1-kr^{2}}\)。考虑两个相邻波峰：发射时刻差 \(\delta t_{e}\)、到达时刻差 \(\delta t_{0}\)，两者走过同一段 comoving 距离，右边的积分相同。把两段积分相减，只剩端点项：\(\delta t_{0}/a_{0}=\delta t_{e}/a_{e}\)。频率是周期的倒数，所以 \(\nu_{0}/\nu_{e}=a_{e}/a_{0}\)，波长反过来：</p>
+
+<div class="eq" id="eq-8-3-10-07">
+  \[ 1+z=\frac{a(t_{0})}{a(t_{e})}=\frac{\lambda_{0}}{\lambda_{e}},
+     \qquad \frac{T(t_{0})}{T(t_{e})}=\frac{a(t_{e})}{a(t_{0})}. \]
+</div>
+
+<p>公式的方向不能写反：观测时刻的尺度因子在分子。\(a_{e}\lt a_{0}\) 时 \(1+z\gt1\)，才是红移；写成 \(a_{e}/a_{0}\) 会得到 \(z\lt0\)，把红移算成蓝移。温度按 \(T\propto1/a\) 变化，因为辐射的温度与波长成反比。CMB 的 \(z=1089.9\)，\(1+z=1090.9\)，今天 \(T_{0}=2.7255\ \mathrm K\)，复合时期 \(T=T_{0}(1+z)=2973\ \mathrm K\)，与“约 \(3000\ \mathrm K\)”的教科书说法一致。对应的尺度因子是 \(a_{e}=1/1090.9=9.17\times10^{-4}\)。</p>
+
+<p>哈勃常数用全书主口径：\(H_{0}=70\ \mathrm{km\,s^{-1}\,Mpc^{-1}}=2.27\times10^{-18}\ \mathrm{s^{-1}}\)，\(1/H_{0}=14.0\ \mathrm{Gyr}\)，宇宙年龄 \(13.3\ \mathrm{Gyr}\)。年龄小于哈勃时间，是因为早期由辐射与物质主导、后来又被暗能量加速，膨胀史不是匀速直线。Planck 2018 给 \(67.4\ \mathrm{km\,s^{-1}\,Mpc^{-1}}\)，引用时必须写明“Planck 值”，不能把这个数与主口径的 \(70\) 混进同一个算例。</p>
+
+<p>与多普勒的区别在这里变得关键。对 \(z\ll1\)，\(1+z\approx1+H_{0}d/c\)，\(cz\approx H_{0}d\)，数值上像多普勒速度；但物理来源仍是度规膨胀，不是星系在空间里跑。\(z\sim1\) 时 \(cz\) 可以超过 \(c\)，这不违反狭义相对论：狭义相对论限制的是局域惯性系里的速度，星系从来没有“在静止空间里”运动。把 \(v=cz\) 外推到 \(z=2\)，会得到 \(6.0\times10^{5}\ \mathrm{km/s}\) 的两倍光速假象。</p>
+
+<figure class="lab" id="fig-frw">
+  <div class="lab-head"><span class="fig-no">图 3-11</span><h3>尺度因子、波长与温度：同一条 \(1/a\) 的账</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="左侧是对数坐标下的尺度因子随时间增长曲线与移动的发射时刻标记，右侧是波长条与温度标记，拖动红移滑块读数随之改变">
+      <title>宇宙学红移：尺度因子、波长与温度</title>
+      <desc>左格是物质主导期尺度因子随时间的增长曲线，标出今天与宇宙微波背景的尺度；右格上方是发射波长与拉长后的观测波长，下方是温度的对数刻度。拖动滑块改变红移，标记与读数一起移动。</desc>
+      <text class="lbl" x="70" y="58">尺度因子 a(t)（对数坐标）</text>
+      <line class="axis" x1="70" y1="285" x2="340" y2="285"/>
+      <line class="axis" x1="70" y1="285" x2="70" y2="70"/>
+      <text class="lbl" x="62" y="66" text-anchor="end">a</text>
+      <text class="lbl" x="340" y="322" text-anchor="end">t / t₀</text>
+      <text class="lbl" x="70" y="302">10⁻⁵</text>
+      <text class="lbl" x="124" y="302" text-anchor="middle">10⁻⁴</text>
+      <text class="lbl" x="178" y="302" text-anchor="middle">10⁻³</text>
+      <text class="lbl" x="232" y="302" text-anchor="middle">10⁻²</text>
+      <text class="lbl" x="286" y="302" text-anchor="middle">10⁻¹</text>
+      <text class="lbl" x="340" y="302" text-anchor="end">1</text>
+      <text class="lbl" x="64" y="289" text-anchor="end">10⁻⁴</text>
+      <text class="lbl" x="64" y="235" text-anchor="end">10⁻³</text>
+      <text class="lbl" x="64" y="182" text-anchor="end">10⁻²</text>
+      <text class="lbl" x="64" y="128" text-anchor="end">10⁻¹</text>
+      <text class="lbl" x="64" y="74" text-anchor="end">1</text>
+      <polyline class="ghost" points="70,249 73,247 77,245 80,242 84,240 87,238 90,236 94,233 97,231 100,229 104,227 107,225 110,222 114,220 117,218 121,216 124,213 127,211 131,209 134,207 138,204 141,202 144,200 148,198 151,195 154,193 158,191 161,189 164,186 168,184 171,182 175,180 178,178 181,175 185,173 188,171 192,169 195,166 198,164 202,162 205,160 208,157 212,155 215,153 218,151 222,148 225,146 229,144 232,142 235,139 239,137 242,135 246,133 249,130 252,128 256,126 259,124 262,122 266,119 269,117 272,115 276,113 279,110 283,108 286,106 289,104 293,101 296,99 300,97 303,95 306,92 310,90 313,88 316,86 320,83 323,81 326,79 330,77 333,74 337,72 340,70"/>
+      <line x1="340" y1="285" x2="340" y2="70" style="stroke:var(--warm);stroke-width:1;stroke-dasharray:3 4"/>
+      <text class="lbl" x="336" y="84" text-anchor="end" style="fill:var(--warm)">今天 a₀ = 1</text>
+      <line x1="70" y1="233" x2="340" y2="233" style="stroke:var(--red);stroke-width:1;stroke-dasharray:3 4"/>
+      <text class="lbl" x="336" y="229" text-anchor="end" style="fill:var(--red)">CMB：a = 1/1090</text>
+      <text class="lbl" x="88" y="264">物质主导 a ∝ t<tspan baseline-shift="super" font-size="8">2/3</tspan></text>
+      <text class="lbl" x="400" y="74">波长</text>
+      <line x1="452" y1="92" x2="478" y2="92" style="stroke:var(--warm);stroke-width:3"/>
+      <text class="lbl" x="484" y="96" style="fill:var(--warm)">λₑ</text>
+      <text class="lbl" x="452" y="160">λ₀ = (1+z) λₑ</text>
+      <text class="lbl" x="400" y="208">温度</text>
+      <text class="lbl" x="452" y="226">T = T₀(1+z)</text>
+      <line class="axis" x1="452" y1="250" x2="682" y2="250"/>
+      <line class="axis" x1="452" y1="246" x2="452" y2="254"/>
+      <line class="axis" x1="531" y1="246" x2="531" y2="254"/>
+      <line class="axis" x1="607" y1="246" x2="607" y2="254"/>
+      <line class="axis" x1="682" y1="246" x2="682" y2="254"/>
+      <text class="lbl" x="452" y="270">2.725 K</text>
+      <text class="lbl" x="531" y="270" text-anchor="middle">30 K</text>
+      <text class="lbl" x="607" y="270" text-anchor="middle">300 K</text>
+      <text class="lbl" x="682" y="270" text-anchor="end">2973 K</text>
+      <g id="frw-dyn"></g>
+    </svg>
+  </div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-z">红移 \(z\) <output id="o-z">0.99</output></label><input id="s-z" type="range" min="0" max="1000" step="1" value="97" data-dp="2"></div>
+    <div class="readout" id="frw-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>滑块按 \(z=1089.9\,u^{3}\) 映射，\(u\) 是滑块的归一化位置：低红移段因此有足够行程，读数直接给真实 \(z\)。左端 \(z=0\) 是今天，\(a=1\)，\(T=2.725\ \mathrm K\)；右端 \(z=1089.9\) 是 CMB 的复合时期，\(1+z=1090.9\)，\(T=2973\ \mathrm K\)。中间任取一点，波长被拉长 \(1+z\) 倍，温度同倍压低；只有 \(z\ll1\) 时，\(cz\) 才近似多普勒速度。</p></figcaption>
+</figure>
+
+
+
+<h2 id="s-L7-10-05">场论在宇宙学尺度的五条边界</h2>
+
+<p>前面四节的推导一步步都成立，但每一步都有适用范围。把范围写清楚，比多背一个公式有用：下面五条边界，每一条都对应一个“硬算就会出错”的地方。</p>
+
+<p><b>第一，没有渐近平直背景。</b>平坦空间里的 \(S\) 矩阵、粒子数、真空态都依赖“无穷远是什么”。FRW 没有渐近平直的无穷远，宇宙学里不能直接搬 \(S\) 矩阵，只能算局域观测量：红移、角功率谱、\(n\) 点关联。把粒子物理的散射截面照抄到早期宇宙，先要问一句“这里的入态和出态定义在哪张背景上”。</p>
+
+<p><b>第二，真空不是唯一的。</b>弯曲时空里“哪个态是真空”依赖观察者与全局选择，不同真空之间粒子数不同，会产生粒子创造。霍金温度 \(T_{H}=\hbar c^{3}/(8\pi GMk_{B})\) 对太阳质量约 \(6.2\times10^{-8}\ \mathrm K\)，远低于 CMB 的 \(2.725\ \mathrm K\)，所以恒星质量黑洞今天不蒸发；原初小黑洞的 \(T_H\) 可以很高，蒸发在原理上允许。黑洞蒸发的末段仍然是开放问题。</p>
+
+<p><b>第三，引力不可重整。</b>\(G\) 的量纲是质量 \(-2\)（\(\hbar=c=1\)），引力子交换的圈图发散需要无穷多个反项，只能当有效场论，截断在普朗克能标 \(M_{\rm Pl}\approx1.22\times10^{19}\ \mathrm{GeV}\)。这不是说低能计算没意义：低能下有效场论给出有限的预言，只是不能把截断以上的自由度当成不存在。</p>
+
+<p><b>第四，能量非局域。</b>引力场的能量动量没有局域张量，第 8 课的 \(t^{ik}\) 与这里的 \(F\) 都只在特定近似下有效。暗能量与真空能也是同一类记账问题：把 \(\Lambda\) 当真空能，量子场论零点能估计与观测差约 \(120\) 个量级，这不是“算错一个因子”，是引力与真空能耦合的开放问题。</p>
+
+<p><b>第五，奇点。</b>经典奇点定理说，在合理能量条件下测地线会不完备；\(r=0\) 与宇宙学初始奇点都说明经典理论在某个尺度必须被量子引力取代。场论在普朗克尺度失效，不是理论自相矛盾，是适用范围到头。把奇点当作“密度无穷大的一个点”只是经典解的读法，量子引力在那里会给出另一套描述，目前没有定论。</p>
+
+<p>五条边界合起来看，有一个共同点：它们都出在“把局部的场论结论向全局外推”的地方。红移公式本身在 \(z=1089.9\) 处仍然好用，因为它是度规的直接后果；把 \(v=cz\) 外推到同一处才会出事。分清哪一步是度规、哪一步是近似，比记住边界清单更重要。</p>
+
+
+<h2 id="s-L7-10-06">算例：从 chirp 到 CMB</h2>
+
+<p>把四极公式、并合能量、哈勃常数与 CMB 温度放在一起算一遍。三组数字分别对应三种尺度：双星轨道、黑洞并合、整片天空。每组都先把单位换干净，再代入。</p>
+
+<div class="note">
+  <p><b>算例 10.1　双星四极功率。</b>\(m_{1}=1.4398\,M_{\odot}\)、\(m_{2}=1.3888\,M_{\odot}\)、\(P_{b}=2.79\times10^{4}\ \mathrm s\)、\(e=0.617\)。由 Kepler 得 \(a=1.949\times10^{9}\ \mathrm m\)；偏心率因子 \(f(e)=11.83\)；代入偏心率修正的四极公式给 \(P_{\rm GW}=7.77\times10^{24}\ \mathrm W\)。与观测的 \(\dot P_{b}\) 换算出的 \(7.83\times10^{24}\ \mathrm W\) 相差约 \(0.8\%\)，在舍入与观测误差之内。这是四极公式最早、最干净的一次检验。</p>
+  <p><b>算例 10.2　并合的量级。</b>\(36+29\to62\,M_{\odot}\)，质量亏损 \(3\,M_{\odot}\)，对应能量 \(3\times1.989\times10^{30}\times(2.998\times10^{8})^{2}=5.4\times10^{47}\ \mathrm J\)，约 \(3\,M_{\odot}c^{2}\)。若在 \(0.2\ \mathrm s\) 内放完，平均功率 \(2.7\times10^{48}\ \mathrm W\)，峰值 \(3.6\times10^{49}\ \mathrm W\) 是同量级偏上。别把峰值当平均：波形是 chirp，末段最亮。</p>
+  <p><b>算例 10.3　CMB 温度与哈勃时间。</b>\(H_{0}=70\ \mathrm{km\,s^{-1}\,Mpc^{-1}}=7.0\times10^{4}/(3.086\times10^{22})=2.27\times10^{-18}\ \mathrm{s^{-1}}\)；\(1/H_{0}=4.41\times10^{17}\ \mathrm s=14.0\ \mathrm{Gyr}\)。CMB：\(1+z=1090.9\)，\(T=2.7255\times1090.9=2973\ \mathrm K\)，\(a_{e}=1/1090.9=9.17\times10^{-4}\)。年龄 \(13.3\ \mathrm{Gyr}\) 小于 \(14.0\ \mathrm{Gyr}\)，差额来自膨胀史不是匀速。</p>
+</div>
+
+<p>三组数字的量级差得很远：\(7.77\times10^{24}\ \mathrm W\)、\(3.6\times10^{49}\ \mathrm W\)、\(2973\ \mathrm K\)。它们却由同一个 \(G_{\mu\nu}=8\pi G T_{\mu\nu}\) 管着。第一组检验四极公式，第二组检验强场并合的能量账，第三组检验 FRW 红移。三个检验各管一段，不能拿一个的成功去担保另一个。</p>
+
+<div class="wrong">
+  <p><b>在源附近取 TT 规范。</b>源附近 \(T_{\mu\nu}\ne0\)，\(h_{0\mu}\) 与迹分量由源决定，不能随意抹掉。TT 只在真空远区成立；在源附近要保留 \(h_{0\mu}\) 与迹，或用谐和规范解完整的线性化方程。在源附近硬取 TT，算出的辐射与源的能量损失对不上。</p>
+</div>
+
+<div class="wrong">
+  <p><b>以为引力波有偶极辐射。</b>写出 \(P\propto\ddot D^{2}\)，或拿两个质量块的“电偶极”类比。总质量守恒禁掉单极，动量守恒禁掉偶极，最低阶是四极。四极公式里的 \(1/5\) 来自球面角平均，圆轨道的 \(32/5\) 是代入后的组合系数，漏掉就是差 5 倍或 6.4 倍。</p>
+</div>
+
+<div class="wrong">
+  <p><b>用 \(v=cz\) 算高红移的退行速度。</b>\(z=2\) 给 \(6\times10^{5}\ \mathrm{km/s}\)，两倍光速，于是宣称“星系超光速”。正确读法是 \(1+z=a_{0}/a_{e}\)：\(z=2\) 时光出发时宇宙尺度是今天的 \(1/3\)。\(v=cz\) 只在 \(z\ll1\) 时近似局域速度；把公式的适用域外推，才会得到超光速的假象。</p>
+</div>
+
+
+<h2 id="s-L7-10-07">收束：一根弦、一个光锥、一次日食、一张 CMB 图</h2>
+
+<p>桌上放四样东西：一段拨动过的弦、一张画着光锥的草稿纸、1919 年日食的底片、一张标着 \(2.725\ \mathrm K\) 的 CMB 天图。四样东西来自四个不同的年代，看上去互不相干。可要解释其中任何一样，最后都会落到同一行方程上。</p>
+
+<p>先看弦。手指一拨，鼓包从琴桥跑到琴头。把弦切成一百段，写一百个方程，答案随切法变；切成一千段，答案又变。要让切法从结果里消失，只能把未知量从“每段一个数”换成“每一点一个数”，再把“每段的能量”换成“单位长度的能量”。这一步逼出了拉格朗日密度与场方程。弦的波速 \(c_{s}=\sqrt{T/\rho}\) 由张力和线密度定，是弦自己的性质，不是观察者的选择。这个“速度由场本身定”的种子，后面会长成光速不变。</p>
+
+<p>再看光锥。把弦抽掉，光不需要介质也能走。麦克斯韦方程给出的也是波动方程，速度是 \(c\)。若不同参考系看到的光速不同，麦克斯韦方程就会挑出一个特殊参考系；可实验找不到这个参考系。于是只能要求时空间隔 \(s^{2}=c^{2}t^{2}-x^{2}\) 在所有参考系里不变。间隔不变逼出四维记号、上下标、场强张量，也逼出“作用量必须是洛伦兹标量”。第四卷与第六卷的电磁场论，就是这条要求的具体产物。没有它，写下的方程换一个参考系就变形，后续的场论全部散架。</p>
+
+<p>日食底片把问题推到引力。光线经过太阳边缘会弯，弯的角度只由 \(GM/c^{2}\) 与碰撞参数定；同一组 \(GM/c^{2}\) 也决定水星近日点进动与引力红移。三个检验共用一个参数，不能各调一个数去凑。要做到这一点，引力不能只是“一种力”叠在平直时空上，它必须改变时空本身的度规。等效原理说，所有物体在同一点以同样方式下落；引力又耦合一切能量，于是“把引力几何化”成了唯一自洽的写法。爱因斯坦方程 \(G_{\mu\nu}=8\pi G T_{\mu\nu}\) 不是从天上掉下来的，它是“引力源是全部能量”与“自由落体普适”这两条要求挤出来的。</p>
+
+<p>CMB 天图把尺度因子摊开给人看。宇宙早期是一锅 \(3000\ \mathrm K\) 左右的等离子体，自由电子把光子抓得死死的；温度降到约 \(3000\ \mathrm K\)，电子与质子结合成氢，光子才脱身。那些光子走了约 \(133\) 亿年，波长被 \(a(t)\) 拉长了 \(1090.9\) 倍，温度从 \(2973\ \mathrm K\) 压到 \(2.725\ \mathrm K\)。天图上的每一块冷斑热斑，都是复合时刻的密度起伏；它们的角尺度，又反过来量出空间的曲率。红移公式 \(1+z=a_{0}/a_{e}\) 在这里不是一条练习题，是读这张图的尺子。</p>
+
+<p>这条路为什么必须这样走？因为每一次旧描述都撞上一个具体的墙，而墙的位置决定了下一层结构。不换未知量，弦的答案随切法漂；不要求间隔不变，麦克斯韦方程换参考系就变形；不把引力几何化，三个检验没法共用一个 \(GM/c^{2}\)；不把 \(T_{\mu\nu}\) 当源，场方程找不到右边。每一步都不是“换个更高级的数学”，而是“不这样写就自相矛盾”。八卷的顺序，本质上是这些矛盾的解决顺序。</p>
+
+<p>两端的数字最能说明这条链有多长：一端是 4 公里臂长上 \(2\times10^{-18}\ \mathrm m\) 的位移，另一端是 \(13.3\ \mathrm Gyr\) 前 \(2973\ \mathrm K\) 的余辉。一个来自四极公式的 \(h\)，一个来自 FRW 的 \(1+z\)，中间隔着线性化、格林函数、尺度因子与复合物理，却都从同一行方程出发。把这些零件拆开，任何一件都只是数学；装回去，它们能同时预言镜子的抖动与天空的温度。</p>
+
+<p>方程还留着没合上的角：引力的紫外完备没有定论，真空能与 \(\Lambda\) 的账差约 \(120\) 个量级，奇点处经典理论失效。这些不是这一卷能解决的问题，也不是加一个修正项就能糊过去的。页到这里为止，黑板上留下的还是那一行 \(G_{\mu\nu}=8\pi G T_{\mu\nu}\)，以及它旁边两个刚算完的数。</p>
+
+<figure class="lab" id="fig-map">
+  <div class="lab-head"><span class="fig-no">图 3-12</span><h3>八卷依赖图：每块零件最后都装进同一个方程</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 350" role="img" aria-label="八个卷的节点排成一条链，第三、第六、第七卷用暖色虚线指向终点的爱因斯坦方程">
+      <title>八卷的依赖关系</title>
+      <desc>上排八个节点按顺序连接，每个节点标出卷号与主题；节点下方用暖色虚线把第三卷的作用量、第六卷的四维写法、第七卷的度规与曲率汇入终点方框，方框里是爱因斯坦场方程。</desc>
+      <text class="lbl" x="360" y="18" text-anchor="middle">顺序：上一卷向下一卷移交工具；暖色虚线：这几卷的产出直接进入终点</text>
+      <line class="axis" x1="69" y1="88" x2="123" y2="88"/><path d="M123 88 L116 84 L116 92 Z" style="fill:var(--muted)"/>
+      <line class="axis" x1="157" y1="88" x2="211" y2="88"/><path d="M211 88 L204 84 L204 92 Z" style="fill:var(--muted)"/>
+      <line class="axis" x1="245" y1="88" x2="299" y2="88"/><path d="M299 88 L292 84 L292 92 Z" style="fill:var(--muted)"/>
+      <line class="axis" x1="333" y1="88" x2="387" y2="88"/><path d="M387 88 L380 84 L380 92 Z" style="fill:var(--muted)"/>
+      <line class="axis" x1="421" y1="88" x2="475" y2="88"/><path d="M475 88 L468 84 L468 92 Z" style="fill:var(--muted)"/>
+      <line class="axis" x1="509" y1="88" x2="563" y2="88"/><path d="M563 88 L556 84 L556 92 Z" style="fill:var(--muted)"/>
+      <line class="axis" x1="597" y1="88" x2="651" y2="88"/><path d="M651 88 L644 84 L644 92 Z" style="fill:var(--muted)"/>
+      <line x1="228" y1="106" x2="280" y2="234" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:4 4;opacity:.75"/>
+      <line x1="492" y1="106" x2="450" y2="234" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:4 4;opacity:.75"/>
+      <line x1="580" y1="106" x2="520" y2="234" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:4 4;opacity:.75"/>
+      <circle cx="52" cy="88" r="17" style="fill:var(--page);stroke:var(--accent);stroke-width:1.6"/>
+      <circle cx="140" cy="88" r="17" style="fill:var(--page);stroke:var(--accent);stroke-width:1.6"/>
+      <circle cx="228" cy="88" r="17" style="fill:var(--page);stroke:var(--accent);stroke-width:1.6"/>
+      <circle cx="316" cy="88" r="17" style="fill:var(--page);stroke:var(--accent);stroke-width:1.6"/>
+      <circle cx="404" cy="88" r="17" style="fill:var(--page);stroke:var(--accent);stroke-width:1.6"/>
+      <circle cx="492" cy="88" r="17" style="fill:var(--page);stroke:var(--accent);stroke-width:1.6"/>
+      <circle cx="580" cy="88" r="17" style="fill:var(--page);stroke:var(--accent);stroke-width:1.6"/>
+      <circle cx="668" cy="88" r="17" style="fill:var(--page);stroke:var(--accent);stroke-width:1.6"/>
+      <text class="lbl" x="52" y="42" text-anchor="middle">第 1 卷</text>
+      <text class="lbl" x="140" y="42" text-anchor="middle">第 2 卷</text>
+      <text class="lbl" x="228" y="42" text-anchor="middle">第 3 卷</text>
+      <text class="lbl" x="316" y="42" text-anchor="middle">第 4 卷</text>
+      <text class="lbl" x="404" y="42" text-anchor="middle">第 5 卷</text>
+      <text class="lbl" x="492" y="42" text-anchor="middle">第 6 卷</text>
+      <text class="lbl" x="580" y="42" text-anchor="middle">第 7 卷</text>
+      <text class="lbl" x="668" y="42" text-anchor="middle">第 8 卷</text>
+      <text class="lbl" x="52" y="58" text-anchor="middle">数系</text>
+      <text class="lbl" x="140" y="58" text-anchor="middle">微积分</text>
+      <text class="lbl" x="228" y="58" text-anchor="middle">力学</text>
+      <text class="lbl" x="316" y="58" text-anchor="middle">电磁</text>
+      <text class="lbl" x="404" y="58" text-anchor="middle">统计</text>
+      <text class="lbl" x="492" y="58" text-anchor="middle">四维场论</text>
+      <text class="lbl" x="580" y="58" text-anchor="middle">几何</text>
+      <text class="lbl" x="668" y="58" text-anchor="middle">本卷</text>
+      <text class="lbl" x="52" y="93" text-anchor="middle" style="fill:var(--accent)">1</text>
+      <text class="lbl" x="140" y="93" text-anchor="middle" style="fill:var(--accent)">2</text>
+      <text class="lbl" x="228" y="93" text-anchor="middle" style="fill:var(--accent)">3</text>
+      <text class="lbl" x="316" y="93" text-anchor="middle" style="fill:var(--accent)">4</text>
+      <text class="lbl" x="404" y="93" text-anchor="middle" style="fill:var(--accent)">5</text>
+      <text class="lbl" x="492" y="93" text-anchor="middle" style="fill:var(--accent)">6</text>
+      <text class="lbl" x="580" y="93" text-anchor="middle" style="fill:var(--accent)">7</text>
+      <text class="lbl" x="668" y="93" text-anchor="middle" style="fill:var(--accent)">8</text>
+      <rect x="120" y="236" width="480" height="54" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+      <text x="360" y="270" text-anchor="middle" class="mathlabel" style="fill:var(--accent);font-size:17px">G<tspan baseline-shift="sub" font-size="11">μν</tspan> = 8πG T<tspan baseline-shift="sub" font-size="11">μν</tspan></text>
+      <text class="lbl" x="360" y="322" text-anchor="middle">第 3 卷的作用量、第 6 卷的四维写法、第 7 卷的度规与曲率，在终点合流</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>八个节点按顺序连成一条链，箭头只表示工具的移交，不表示时间先后。暖色虚线把三条直接依赖单独标出：力学的作用量、电磁场论的四维写法、几何的度规与曲率，都绕不开地进入终点方框。其余节点提供语言、连续变化、场与统计，缺一块，终点那一行就写不出来。图里没有第九卷的预设，终点只到本卷最后一页。</p></figcaption>
+</figure>
+
+
+
+<h2 id="s-L7-10-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(\Box\bar h_{\mu\nu}=0\) 出发，取平面波 \(\bar h_{\mu\nu}=\varepsilon_{\mu\nu}e^{ik_{\lambda}x^{\lambda}}\)，证明 \(k^{2}=0\) 与 \(k_{\mu}\varepsilon^{\mu\nu}=0\)；再说明 TT 如何把 10 个分量减到 2 个。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>把平面波代进 \(\Box\bar h_{\mu\nu}=0\)：\(\Box e^{ikx}=-k^{2}e^{ikx}\)，故 \(k^{2}=0\)，即 \(\omega^{2}=|\mathbf k|^{2}\)（\(c=1\)）。谐和规范 \(\partial_{\mu}\bar h^{\mu\nu}=0\) 给 \(k_{\mu}\varepsilon^{\mu\nu}=0\)：振幅与 \(k\) 正交，四个分量被约束。</p>
+    <p>计数：\(\varepsilon_{\mu\nu}\) 对称给 10；谐和规范 4 条减到 6；残余规范 \(\xi^{\mu}\)（满足 \(\Box\xi=0\)）再用 4 条，其中 \(h_{0\mu}=0\) 三条、\(h^{i}{}_{i}=0\) 一条，减到 2；\(\partial_{i}h_{ij}=0\) 是谐和规范剩下的纵向条件，不再额外减。结果就是 \(h_{+}\) 与 \(h_{\times}\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>两个 \(1.4\,M_{\odot}\) 中子星在圆轨道上互绕，间距 \(2.0\times10^{5}\ \mathrm m\)。用 \(P=\frac{32}{5}\frac{G^{4}}{c^{5}}\frac{(m_{1}m_{2})^{2}(m_{1}+m_{2})}{a^{5}}\) 算功率；再把间距改成 \(1.0\times10^{6}\ \mathrm m\)，验证 \(P\propto a^{-5}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(m_{1}=m_{2}=2.785\times10^{30}\ \mathrm{kg}\)，\(m_{1}+m_{2}=5.570\times10^{30}\ \mathrm{kg}\)，\((m_{1}m_{2})^{2}(m_{1}+m_{2})=3.351\times10^{152}\ \mathrm{kg^{5}}\)。\(a=2.0\times10^{5}\ \mathrm m\) 时 \(a^{5}=3.2\times10^{26}\ \mathrm{m^{5}}\)，\(P=6.4\times8.193\times10^{-84}\times3.351\times10^{152}/(3.2\times10^{26})=5.49\times10^{43}\ \mathrm W\)。</p>
+    <p>改 \(a=1.0\times10^{6}\ \mathrm m\)：\(a^{5}=1.0\times10^{30}\ \mathrm{m^{5}}\)，给 \(1.76\times10^{40}\ \mathrm W\)。距离放大 5 倍，\(5^{5}=3125\)，\(5.49\times10^{43}/3125=1.76\times10^{40}\ \mathrm W\)，与直接代入一致。量纲：\(G^{4}/c^{5}\) 是 \(L^{7}M^{-4}T^{-3}\)，乘 \(M^{5}\) 除 \(L^{5}\) 给 \(ML^{2}T^{-3}\)，功率。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">综合</span><span>取 \(H_{0}=70\ \mathrm{km\,s^{-1}\,Mpc^{-1}}\)，算 \(H_{0}\) 的 SI 值、哈勃时间；再用 \(z=0.05\) 与 \(z=2\) 分别说明 \(v=cz\) 何时可用、何时失效。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(H_{0}=7.0\times10^{4}/3.086\times10^{22}=2.27\times10^{-18}\ \mathrm{s^{-1}}\)；\(1/H_{0}=4.41\times10^{17}\ \mathrm s=14.0\ \mathrm{Gyr}\)。这是“匀速膨胀的假想年龄”，实际年龄 \(13.3\ \mathrm{Gyr}\) 更小，因为膨胀史有加速与减速两段。</p>
+    <p>\(z=0.05\)：\(v=cz=1.5\times10^{4}\ \mathrm{km/s}\)，与 \(H_{0}d\) 的偏差在 \(z^{2}/2\) 量级（约 \(0.1\%\)），可当退行速度用。\(z=2\)：\(v=cz=6.0\times10^{5}\ \mathrm{km/s}\)，两倍光速；正确读法是 \(a_{e}=a_{0}/3\)，波长被拉长 3 倍。此时“速度”不是局域速度，狭义相对论没有被违反。</p>
+  </div></details>
+</div>
+
+
+<nav class="lesson-nav"><a href="L7-09.html"><span class="dir">上一课 · L7-09</span><span class="to">← 引力场方程与史瓦西解</span></a><a class="next" href="index.html"><span class="dir">返回</span><span class="to">第 8 卷目录 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 8 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var gDyn = document.getElementById('frw-dyn');
+  var X0 = 70, X1 = 340, Y0 = 285, Y1 = 70;
+  var TX0 = 452, TX1 = 682, TY = 250;
+  var logT0 = Math.log10(2.725), logT1 = Math.log10(2973);
+
+  function X(t){ return X0 + (Math.log10(t) + 5) / 5 * (X1 - X0); }
+  function Y(a){ return Y0 - (Math.log10(a) + 4) / 4 * (Y0 - Y1); }
+  function TX(T){ return TX0 + (Math.log10(T) - logT0) / (logT1 - logT0) * (TX1 - TX0); }
+
+  function draw(){
+    var tk = L.tokens();
+    var u = parseFloat(document.getElementById('s-z').value) / 1000;
+    var z = 1089.9 * Math.pow(u, 3);
+    var onez = 1 + z, a = 1 / onez, Te = 2.725 * onez;
+    var te = Math.pow(a, 1.5);
+    L.clear(gDyn);
+
+    var x = X(te), y = Y(a);
+    el('line', {x1:x, y1:Y0, x2:x, y2:y, class:'axis', style:'stroke-dasharray:3 3'}, gDyn);
+    el('line', {x1:X0, y1:y, x2:x, y2:y, class:'axis', style:'stroke-dasharray:3 3'}, gDyn);
+    el('circle', {cx:x, cy:y, r:5, fill:tk.accent, stroke:tk.page, 'stroke-width':1.5}, gDyn);
+    el('text', {x:x + 8, y:y - 7, class:'mathlabel', fill:tk.accent, text:'aₑ'}, gDyn);
+
+    var frac = Math.log10(onez) / Math.log10(1090.9);
+    var len = 26 + 174 * frac;
+    el('line', {x1:TX0, y1:128, x2:TX0 + len, y2:128, stroke:tk.accent, 'stroke-width':3, 'stroke-linecap':'round'}, gDyn);
+    el('text', {x:TX0 + len + 8, y:132, class:'mathlabel', fill:tk.muted, text:'×' + num(onez, onez < 10 ? 2 : 1)}, gDyn);
+
+    var tx = TX(Te);
+    el('line', {x1:tx, y1:TY - 6, x2:tx, y2:TY + 6, stroke:tk.red, 'stroke-width':2}, gDyn);
+    el('circle', {cx:tx, cy:TY, r:4.2, fill:tk.red}, gDyn);
+
+    document.getElementById('o-z').textContent = num(z, z < 10 ? 2 : 1);
+    var tail;
+    if(z < 0.001){ tail = '　今天：1+z = 1，T = 2.725 K'; }
+    else if(z < 0.1){ tail = '　z≪1：cz 近似多普勒速度'; }
+    else if(z > 1000){ tail = '　CMB 复合时期：T ≈ 2973 K'; }
+    else if(z < 1){ tail = '　z≳0.1：cz 只是线性近似'; }
+    else { tail = '　cz 已不是速度，读 a₀/aₑ'; }
+    document.getElementById('frw-read').textContent =
+      '1+z = ' + num(onez, onez < 10 ? 3 : 1) +
+      '　a/a₀ = ' + num(a, a > 0.01 ? 4 : 5) +
+      '　T = ' + num(Te, Te < 10 ? 3 : 0) + ' K' +
+      '　z = ' + num(z, z < 10 ? 2 : 1) + tail;
+  }
+
+  L.bind('s-z', draw);
+  draw();
+  L.onTheme(draw);
+})();
+</script>
+</body>
+</html>

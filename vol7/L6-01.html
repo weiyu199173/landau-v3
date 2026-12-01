@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L6-01 为什么平直空间不够：从第五公设到内蕴曲率 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 7 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L6-01.html">01</a><a href="L6-02.html">02</a><a href="L6-03.html">03</a>
+    <a href="L6-04.html">04</a><a href="L6-05.html">05</a><a href="L6-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 7 卷 · 第 1 章 · L6-01</span></div>
+  <h1>为什么平直空间不够：从第五公设到内蕴曲率</h1>
+  <p class="standfirst">一间没有窗的电梯，钢缆断了。你松手，苹果不往下掉，悬在你面前；你跳一下，会慢慢飘到天花板上。在这个几米见方的铁盒里，引力像被谁关掉了。可电梯两端各挂一个铅锤，两个锤尖会慢慢靠近——引力并没有全没，它留下了一个“差”。这个差，就是时空弯曲的第一条线索。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：第一卷平面几何、第二卷微积分、第五卷相对论</span>
+    <span>这一节解决：第五公设 · 内蕴曲率 · 等效原理 · 潮汐</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本卷的单位记账。</b>正文与公式取 \(G=c=1\)，度规号差 \((+,-,-,-)\)；算例恢复 SI，每个数带单位。这一节只讲几何与等效原理，还没出现 \(G\)，但“长度由度规决定”的口径从这里就定下：此后说“弯曲”，一律指内蕴曲率；说“平”，一律指存在坐标使度规为闵可夫斯基形式。</p>
+</div>
+
+<p class="lede">先问一个纯几何的问题：一个人被关在一张曲面上，没有“外面”可看，只靠卷尺和量角器，能不能知道自己脚下弯不弯？高斯给出的答案是能。再问：这件事和引力有什么关系？关系在电梯里——引力能被参考系局部消掉，说明它不是普通的力；而消不掉的残差（潮汐）恰好是曲率。两条线在 1915 年合在一起，就是广义相对论。</p>
+
+<h2 id="s-L6-01-01">第五公设为什么证明不了</h2>
+
+<p>欧几里得把五条公设摆在《几何原本》最前面。前四条都很轻：两点连一条线、线段可以延长、以任意点为心作圆、直角都相等。第五条却很长：过直线外一点，只能作一条与它不相交的直线。两千年里，上百次“证明”都失败了。</p>
+
+<p>失败的原因不是技巧不够，而是每一个“证明”都暗中用了与第五条等价的假设。高斯反过来做：假设第五条不成立，看会不会出矛盾。把“恰有一条平行线”换成“至少有两条”，得到的几何里三角形内角和小于 \(180^\circ\)；换成“一条也没有”，内角和大于 \(180^\circ\)。两种都与前四条相容，都能在三维空间里找到曲面模型——伪球面与球面。所以第五条是独立的：它不能被证明，只能被选择。</p>
+
+<p>关键转折在这里：“三角形内角和等于 \(180^\circ\)”从此不是无条件的逻辑真理，而是一个可以被测量检验的经验命题。测出它偏离 \(180^\circ\)，就等于测出了空间的弯曲。</p>
+
+<h2 id="s-L6-01-02">高斯的内蕴曲率：不用“外面”也能测</h2>
+
+<p>高斯 1827 年证明了一件他称为“绝妙定理”的事：曲率可以只由曲面上的长度测量确定。住在曲面上的人不需要第三维，只需要卷尺和量角器。两个可操作的判据是角度盈余与圆周比。先看角度盈余：</p>
+
+<div class="eq" id="eq-7-1-1-01">
+  \[ K=\lim_{A\to0}\frac{\alpha+\beta+\gamma-\pi}{A}. \]
+</div>
+
+<p>在待测区域画一个尽量小的三角形，量三个内角，求超出 \(\pi\) 的部分，再除以面积。\(K\gt0\) 是球面型，\(K\lt0\) 是马鞍型，\(K=0\) 是平坦。为什么“除以面积”能得到一个与三角形大小无关的数：球面上角度盈余严格正比于面积，比例系数就是 \(1/a^2\)；平面上盈余恒为零。</p>
+
+<figure class="lab" id="fig-excess">
+  <div class="lab-head"><span class="fig-no">图 1-01</span><h3>球面三角形：三个角加起来超过 \(180^\circ\)</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="球面上的三角形，随经度差增大角度盈余增大"><title>球面上的三角形，随经度差增大角度盈余增大</title><desc>球面上的三角形，随经度差增大角度盈余增大</desc><g><circle cx="360" cy="180" r="112" fill="none" stroke="var(--muted)" stroke-width="1.1"></circle><ellipse cx="360" cy="180" rx="112" ry="33.6" fill="none" stroke="var(--rule-soft)" stroke-width="1"></ellipse><text x="356" y="60" font-size="11" fill="var(--muted)">N</text></g><g><path d="M 360 68 Q 316.4422222789087 146.4 280.8040405071067 204.26733331632738" fill="none" stroke="var(--accent)" stroke-width="1.8"></path><path d="M 360 68 Q 403.5577777210913 146.4 439.1959594928933 204.26733331632738" fill="none" stroke="var(--accent)" stroke-width="1.8"></path><path d="M 280.8040405071067 204.26733331632738 Q 360 222.1873333163274 439.1959594928933 204.26733331632738" fill="none" stroke="var(--accent)" stroke-width="1.8"></path><circle cx="360" cy="68" r="4" fill="var(--red)"></circle><circle cx="280.8040405071067" cy="204.26733331632738" r="4" fill="var(--red)"></circle><circle cx="439.1959594928933" cy="204.26733331632738" r="4" fill="var(--red)"></circle><text x="342" y="86" font-size="11" fill="var(--red)">Δφ</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>顶点在北极，另外两点在赤道上，图中取经度差 \(\Delta\phi=90^\circ\)。两个赤道角都是 \(90^\circ\)，北极角等于 \(\Delta\phi\)，所以内角和 \(180^\circ+\Delta\phi=270^\circ\)，盈余 \(90^\circ\)。把 \(\Delta\phi\) 缩到接近零，三角形退化成一点，盈余趋于零，回到平面；单位球面上 \(K=1\)，盈余的弧度数正好等于面积（球面度）。</p></figcaption>
+</figure>
+
+<p>第二个判据用圆周。以一点为心、以面内测地距离 \(r\) 为半径画圆，量周长 \(C(r)\)。弯曲面上 \(C\) 不再精确等于 \(2\pi r\)：</p>
+
+<div class="eq" id="eq-7-1-1-02">
+  \[ C(r)=2\pi r\left(1-\frac{K r^{2}}{6}+\cdots\right)
+     \quad\Longrightarrow\quad
+     K\approx\frac{6}{r^{2}}\left(1-\frac{C(r)}{2\pi r}\right). \]
+</div>
+
+<p>这两个判据里没有出现任何“嵌入三维空间”的量：三角形边长、内角、圆的周长，全是面内测量。高斯称它“绝妙”，正是因为曲率属于曲面本身，而不属于它被摆放的方式。</p>
+
+<figure class="lab" id="fig-circum">
+  <div class="lab-head"><span class="fig-no">图 1-02</span><h3>圆周比：弯曲面上的圆，周长偏短</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="球面上测地圆的周长与平面圆周长的比较"><title>球面上测地圆的周长与平面圆周长的比较</title><desc>球面上测地圆的周长与平面圆周长的比较</desc><g><circle cx="360" cy="180" r="120" fill="none" stroke="var(--muted)" stroke-width="1.1"></circle><circle cx="360" cy="180" r="2.5" fill="var(--red)"></circle><text x="366" y="174" font-size="11" fill="var(--red)">N</text></g><g><circle cx="360" cy="180" r="60" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 4"></circle><circle cx="360" cy="180" r="57.53106463250436" fill="none" stroke="var(--accent)" stroke-width="2"></circle><line x1="360" y1="180" x2="417.53106463250435" y2="180" stroke="var(--warm)" stroke-width="1.1" stroke-dasharray="3 3"></line><text x="385.88897908462695" y="172" font-size="11" fill="var(--warm)">sin(r/a)</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>从北极俯视单位球面：青色实线是球面上的测地圆，灰色虚线是同样面内半径的平面圆。球面圆的真实周长 \(C=2\pi a\sin(r/a)\)，比 \(2\pi r\) 短；图中取 \(r/a=0.5\)，两条线只差百分之几。把半径推到 \(r/a\to2\)，圆周比公式的一阶展开失效，偏差明显变大——那不是曲率变了，是公式只在小圆极限下成立。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-01-03">圆柱、圆锥与一张纸：看起来弯不等于内蕴弯</h2>
+
+<p>把一张纸卷成圆筒。从外面看，它弯了；可是纸上任意两点间的距离没变，任意三角形的内角和仍是 \(180^\circ\)。用柱坐标写它的度规：\(\mathrm ds^{2}=\mathrm dz^{2}+a^{2}\mathrm d\phi^{2}\)。令 \(u=a\phi\)，就变成 \(\mathrm ds^{2}=\mathrm du^{2}+\mathrm dz^{2}\)——平面度规。所以圆柱的 \(K=0\)。</p>
+
+<p>圆锥同理：剪开摊平，除顶点外处处与平面等距，\(K=0\)。反过来，球面不能在不撕裂、不拉伸的情况下摊平：任何世界地图都必然有变形。这正是 \(K\ne0\) 的直接后果——若 \(K\) 为零，就存在保距的平面地图。</p>
+
+<p>这里要分清局部与整体。圆柱面局部处处平，但沿 \(\phi\) 方向绕一圈的闭曲线长度为 \(2\pi a\)，它在面上无法收缩成一个点；平面上任何闭曲线都能收缩。这是拓扑差异，不是局部曲率差异。局部曲率决定“小范围”的几何，整体性质还要看拓扑。</p>
+
+<h2 id="s-L6-01-04">等效原理：引力能被坐标局部消掉</h2>
+
+<p>牛顿引力是超距的：太阳一动，地球立刻感到力变，与第五、六卷的光速上限冲突。更麻烦的是等效原理。在自由下落的电梯里，引力局部消失；在均匀加速的电梯里，又凭空出现一个“引力”。既然引力可以被参考系局部消掉，它就不该被当作力，而应该是时空的几何。</p>
+
+<p>几何版的推理只要三步，不用张量。第一，自由下落的粒子走“最直”的路径；平直时空里“最直”就是直线，不同初速的粒子走不同直线，彼此匀速分离。第二，真实引力场里，两个从同一高度、同一速度释放的粒子会相对加速——潮汐。第三，要让“最直的路径”也能相对加速，唯一的办法是让“直线”这个概念本身依赖位置，也就是让时空弯曲。平直空间不够，不是因为图画得不好看，而是因为平直空间的测地线给不出潮汐。</p>
+
+<figure class="lab" id="fig-tide">
+  <div class="lab-head"><span class="fig-no">图 1-03</span><h3>潮汐：自由落体实验室里的两个铅锤会分开</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="自由下落实验室中沿竖直方向排列的两个小球逐渐分开"><title>自由下落实验室中沿竖直方向排列的两个小球逐渐分开</title><desc>自由下落实验室中沿竖直方向排列的两个小球逐渐分开</desc><g><path d="M 60 330 Q 360 250 660 330" fill="none" stroke="var(--ink-2)" stroke-width="1.2"></path><text x="580" y="318" font-size="11" fill="var(--muted)">地球表面</text><line x1="360" y1="90" x2="360" y2="300" stroke="var(--rule-soft)" stroke-width="1"></line></g><g><circle cx="360" cy="182" r="7" fill="var(--accent)"></circle><circle cx="360" cy="318" r="7" fill="var(--accent)"></circle><circle cx="360" cy="182" r="3.2" fill="var(--page)"></circle><circle cx="360" cy="318" r="3.2" fill="var(--page)"></circle><line x1="392" y1="182" x2="392" y2="318" stroke="var(--muted)" stroke-width="1"></line><line x1="387" y1="182" x2="397" y2="182" stroke="var(--muted)"></line><line x1="387" y1="318" x2="397" y2="318" stroke="var(--muted)"></line><text x="400" y="254" font-size="11" fill="var(--muted)">L = 1 km</text><line x1="330" y1="142.00627844922303" x2="330" y2="182" stroke="var(--red)" stroke-width="1.2"></line><line x1="330" y1="318" x2="330" y2="357.99372155077697" stroke="var(--red)" stroke-width="1.2"></line><text x="242" y="138.00627844922303" font-size="11" fill="var(--red)">拉开 1.54 mm</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>两个小球沿竖直方向上下排列，离地心远的那个受引力略小，于是“落后”，间距被拉开。图中取 \(L=1\ \mathrm{km}\)、\(t=1\ \mathrm{s}\)，拉开量约 \(1.5\ \mathrm{mm}\)：\(\Delta a=2gL/R\)，\(\Delta L=\frac12\Delta a t^{2}\)。间距越大，引力差越大；时间越长，分开量按 \(t^{2}\) 涨。这个量在封闭电梯里就能测到，不需要看外面。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-01-05">哪些地方这套说法会失效</h2>
+
+<p>局部平坦是精确的极限陈述。任何弯曲空间在足够小的邻域内都近似平直，误差是 \(O(r^{2}K)\)。所以“小范围测不出曲率”不是矛盾，而是说测量精度要够、范围要够大。地球表面在 \(1\ \mathrm{km}\) 尺度上几乎平，但在 \(1000\ \mathrm{km}\) 尺度上圆周比会偏约 \(0.4\%\)（下面算例 1.1 与练习 2）。</p>
+
+<p>曲率也不是“空间的形状”。同一个 \(K=0\) 的度规可以配不同的整体拓扑：平坦环面局部处处平，但绕一圈回来长度会“对不上”，且某些闭合曲线无法收缩。</p>
+
+<p>最后，弯曲的是四维时空，不只是三维空间。太阳附近时间也“弯”；光线偏折有一半来自 \(g_{00}\) 的时间部分。只画三维空间的弯曲图，会漏掉一半效应。这一节没有张量，是因为二维曲率只要一个数；四维时空的曲率有 20 个独立分量，必须用张量——从 L6-02 起进入这门语言。</p>
+
+<h2 id="s-L6-01-06">数值算例</h2>
+
+<p><b>算例 1.1 · 用角度盈余测地球的曲率。</b>取地球表面（近似球面，半径 \(a=6371\ \mathrm{km}\)）上的三角形：顶点在北极，另外两个顶点在赤道上、经度相差 \(90^\circ\)。求三个内角、角度盈余与高斯曲率，并与 \(1/a^{2}\) 比较。</p>
+
+<p><b>三个内角：</b>赤道上两点处的经线与赤道垂直，故两角都是 \(90^\circ\)；北极处的两条经线夹角等于经度差 \(90^\circ\)。所以 \(\alpha+\beta+\gamma=270^\circ\)。</p>
+
+<p><b>角度盈余：</b>\(270^\circ-180^\circ=90^\circ=\pi/2=1.571\ \mathrm{rad}\)。<b>面积：</b>这个三角形是球面的八分之一，\(A=\frac18\cdot4\pi a^{2}=\frac{\pi}{2}a^{2}\)。代入 \(a=6371\ \mathrm{km}\)，\(a^{2}=4.059\times10^{7}\ \mathrm{km^{2}}\)，\(A=\frac{\pi}{2}\times4.059\times10^{7}=6.376\times10^{7}\ \mathrm{km^{2}}\)。</p>
+
+<p><b>曲率：</b>\(K=1.571/(6.376\times10^{7})=2.464\times10^{-8}\ \mathrm{km^{-2}}\)；而 \(1/a^{2}=1/(4.059\times10^{7})=2.464\times10^{-8}\ \mathrm{km^{-2}}\)，一致。</p>
+
+<p><b>量纲：</b>角度盈余无量纲，面积量纲 \([L^{2}]\)，故 \(K\) 的量纲是 \([L^{-2}]\)。<b>换单位：</b>\(2.464\times10^{-8}\ \mathrm{km^{-2}}=2.464\times10^{-14}\ \mathrm{m^{-2}}\)。<b>特例检查：</b>\(a\to\infty\) 时 \(K\to0\)、盈余趋于零，回到平面。<b>适用条件：</b>球面近似；三角形边长与 \(a\) 同量级时不能用小三角形极限公式，但球面上盈余与面积严格成正比，所以这个结果精确。</p>
+
+<p><b>算例 1.2 · 潮汐：自由落体实验室里也能测到曲率。</b>在地球表面，一个自由下落的实验室里，两个小球从静止释放，彼此相距 \(L=1.0\ \mathrm{km}\)（沿竖直方向上下排列）。求 \(t=1.0\ \mathrm{s}\) 后它们间距的变化。取 \(g=9.8\ \mathrm{m/s^{2}}\)、\(R=6.371\times10^{6}\ \mathrm{m}\)。</p>
+
+<p><b>相对加速度：</b>离地心较远的那个受的引力小。两个位置的引力加速度差为</p>
+
+<div class="eq" id="eq-7-1-1-03">
+  \[ \Delta a=\frac{GM}{r^{2}}-\frac{GM}{(r+L)^{2}}\approx\frac{2GM}{r^{3}}L=\frac{2g}{R}L. \]
+</div>
+
+<p>代入：\(\Delta a=2\times9.8\times1000/(6.371\times10^{6})=3.077\times10^{-3}\ \mathrm{m/s^{2}}\)。两球沿径向排列，相对加速度使它们拉开（远离地心的那个加速度小，等于“落后”），间距增加。</p>
+
+<p><b>一秒后的变化：</b>\(\Delta L=\frac12\Delta a\,t^{2}=\frac12\times3.077\times10^{-3}\times1.0^{2}=1.54\times10^{-3}\ \mathrm{m}=1.5\ \mathrm{mm}\)。</p>
+
+<p><b>量纲：</b>\([2gL/R]=\mathrm{(m/s^{2})(m)/m=m/s^{2}}\)，乘 \([t^{2}]=\mathrm{s^{2}}\) 得 \(\mathrm m\)。<b>特例检查：</b>\(L\to0\) 时 \(\Delta a\to0\)，局部极限下引力被“关掉”，这正是等效原理；\(L\) 越大近似越差，因为用了 \(L\ll R\)。<b>要点：</b>这个 \(1.5\ \mathrm{mm}\) 是实验室内部测得到的，不需要看外面；它就是曲率（测地偏离）的第一次露面。</p>
+
+<div class="wrong">
+  <span class="tag">以为第五公设“其实能证明”</span>
+  <p>用“平行线不相交”之类直觉去补一步。所有这类“证明”都暗中假设了等价命题；非欧几何的模型证明第五条独立。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把“看起来弯”当成内蕴曲率</span>
+  <p>说圆柱面弯曲所以 \(K\ne0\)。圆柱可展成平面，\(K=0\)；判据是面内测量，不是从外面看。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为弯曲的只是“三维空间”</span>
+  <p>只画空间弯，不算时间部分。弯曲发生在四维时空；光线偏折有一半来自 \(g_{00}\) 的时间部分，L6-13 会算这个因子。</p>
+</div>
+
+<h2 id="s-L6-01-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>在半径 \(a=2.0\ \mathrm{m}\) 的球面上取一个很小的等边三角形，量得每个内角为 \(61.0^\circ\)，面积为 \(0.010\ \mathrm{m^{2}}\)。求 \(K\)，并与 \(1/a^{2}\) 比较。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>角度盈余：</b>\(3\times61.0^\circ-180^\circ=3.0^\circ=0.05236\ \mathrm{rad}\)。</p>
+    <p><b>曲率：</b>\(K=0.05236/0.010=5.24\ \mathrm{m^{-2}}\)；而 \(1/a^{2}=0.25\ \mathrm{m^{-2}}\)。两者不等，说明这个三角形不够小，或角度读数有误差。方法本身是对的，但要在 \(A\ll a^{2}\) 时才有 \(K\approx\) 常数。</p>
+    <p><b>教训：</b>角度盈余公式是 \(A\to0\) 的极限；面积不够小，测得的是平均曲率，不是点曲率。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>在地球表面以 \(r=1000\ \mathrm{km}\) 为测地半径画圆，量得周长 \(C=6257\ \mathrm{km}\)。用圆周比公式反解 \(K\)，并与 \(1/a^{2}\) 比较（\(a=6371\ \mathrm{km}\)）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>圆周比：</b>\(2\pi r=6283.2\ \mathrm{km}\)，\(C/(2\pi r)=0.99583\)，\(1-C/(2\pi r)=4.17\times10^{-3}\)。</p>
+    <p><b>反解：</b>\(K\approx\frac{6}{r^{2}}(4.17\times10^{-3})=\frac{6\times4.17\times10^{-3}}{1.0\times10^{6}}=2.50\times10^{-8}\ \mathrm{km^{-2}}\)。</p>
+    <p><b>比较：</b>与 \(1/a^{2}=2.46\times10^{-8}\ \mathrm{km^{-2}}\) 相差约 \(2\%\)。剩余差异来自 \(r/a=0.157\) 不够小、展开截断在 \(r^{3}\) 项；若用精确球面公式 \(C=2\pi a\sin(r/a)\)，可得 \(K=1/a^{2}\) 精确。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>“既然圆柱面的 \(K=0\)，它就和平面完全一样。”这句话哪里对、哪里错？构造一个圆柱面上做得到、平面上做不到的测量。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>对的部分：</b>局部（不绕一圈）的所有内蕴测量都相同：任意两点沿面最短距离、三角形内角和、圆周比，全部与平面一致，因为圆柱面可展成平面且保距。</p>
+    <p><b>错的部分：</b>整体拓扑不同。圆柱面上沿 \(\phi\) 方向绕一圈回到原点的闭曲线，长度为 \(2\pi a\)，它在面上无法收缩成一个点；平面上任何闭曲线都能收缩。</p>
+    <p><b>结论：</b>局部曲率 \(K\) 只决定“小范围”的几何；整体性质还要看拓扑。平坦环面是同一道理更纯粹的例子。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L6-02.html"><span class="dir">下一课 · L6-02</span><span class="to">度规：把“距离”写成一个二次型 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 7 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

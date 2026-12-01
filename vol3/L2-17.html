@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2-17 哈密顿量为什么不必等于能量 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 3 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L2-01.html">01</a><a href="L2-02.html">02</a><a href="L2-03.html">03</a>
+    <a href="L2-04.html">04</a><a href="L2-05.html">05</a><a href="L2-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 3 卷 · 第 4 章 · L2-17</span></div>
+  <h1>哈密顿量为什么不必等于能量</h1>
+  <p class="standfirst">一根水平金属丝以 \(2.0\ \mathrm{m/s}\) 匀速向上提。丝上有一颗 \(0.20\ \mathrm{kg}\) 的珠子，正以 \(1.0\ \mathrm{m/s}\) 沿丝向右滑。取 \(t=1.0\ \mathrm{s}\)，把数代进 \(T+V\)，得 \(4.42\ \mathrm{J}\)；代进 \(p\dot q-L\)，得 \(3.62\ \mathrm{J}\)。差的 \(0.80\ \mathrm{J}\) 不是算错，也不是舍入。两个量都叫“能量”的时候，事情就已经含混了。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L2-15 勒让德变换、L2-16 正则方程、L2-02 含时约束</span>
+    <span>这一节解决：动能三拆 · H=E 的条件 · 匀速金属丝反例 · 旋转系</span>
+  </div>
+</header>
+
+<p class="lede">L2-16 用 \(H\) 当能量画椭圆，一切顺手。可那是谐振子，一个太乖的例子：约束不动，动能是速度的干净二次型，\(H\) 和 \(T+V\) 碰巧相等。换一根会动的丝，两个量立刻分家。分家不是哈密顿力学的毛病，是“哈密顿量”和“机械能”本来就由两种不同的构造产生。这一节只做一件事：把动能按速度的次数拆开，看清它们什么时候重合。</p>
+
+<h2 id="s-L2-17-01">速度里多出来的一截</h2>
+
+<p>设第 \(i\) 个质点的位置由广义坐标和时间给出：</p>
+
+<div class="eq" id="eq-3-4-17-01">
+  \[ \mathbf r_i=\mathbf r_i(q^1,\dots,q^n,t). \]
+</div>
+
+<p>对时间求导，链式法则给</p>
+
+<div class="eq" id="eq-3-4-17-02">
+  \[ \dot{\mathbf r}_i=\sum_b\frac{\partial\mathbf r_i}{\partial q^b}\dot q^b+\frac{\partial\mathbf r_i}{\partial t}. \]
+</div>
+
+<p>右边第一项是“坐标在动”带来的速度，第二项是“坐标没动、约束自己在动”带来的速度。把第一项记作 \(\mathbf A_i\)，第二项记作 \(\mathbf b_i\)。平方：</p>
+
+<div class="eq" id="eq-3-4-17-03">
+  \[ |\mathbf A_i+\mathbf b_i|^2=|\mathbf A_i|^2+2\mathbf A_i\cdot\mathbf b_i+|\mathbf b_i|^2. \]
+</div>
+
+<p>乘 \(\frac12m_i\) 再对 \(i\) 求和，动能自然分成三块：</p>
+
+<div class="eq" id="eq-3-4-17-04">
+  \[ T=T_2+T_1+T_0, \]
+  <span class="no">(3.4.9)</span>
+</div>
+
+<div class="eq" id="eq-3-4-17-05">
+  \[ T_2=\frac12\sum_i m_i\left|\sum_b\frac{\partial\mathbf r_i}{\partial q^b}\dot q^b\right|^2, \]
+  \[ T_1=\sum_i m_i\left(\sum_b\frac{\partial\mathbf r_i}{\partial q^b}\dot q^b\right)\cdot\frac{\partial\mathbf r_i}{\partial t}, \]
+  \[ T_0=\frac12\sum_i m_i\left|\frac{\partial\mathbf r_i}{\partial t}\right|^2. \]
+</div>
+
+<p>\(T_2\) 是广义速度的二次型，\(T_1\) 是一次型，\(T_0\) 完全不含 \(\dot q\)。如果坐标变换不显含 \(t\)，也就是 \(\partial\mathbf r_i/\partial t=0\)，那么 \(T_1\) 和 \(T_0\) 一起消失，只剩 \(T_2\)。这就是“约束不动”的全部含义。</p>
+
+<p>拿一根水平丝看两遍。丝沿 \(x\) 方向，珠子在丝上的位置记作 \(x\)。</p>
+
+<p>丝竖直向上平移，速度 \(v\)：位置 \(\mathbf r=(x,vt)\)，于是 \(\partial\mathbf r/\partial x=(1,0)\)、\(\partial\mathbf r/\partial t=(0,v)\)。两个方向垂直，交叉项为零：</p>
+
+<div class="eq" id="eq-3-4-17-06">
+  \[ T_2=\frac12m\dot x^2,\qquad T_1=0,\qquad T_0=\frac12mv^2. \]
+</div>
+
+<p>丝沿自己的方向向右平移，速度 \(v\)：位置 \(\mathbf r=(x+vt,0)\)，于是 \(\partial\mathbf r/\partial x=(1,0)\)、\(\partial\mathbf r/\partial t=(v,0)\)。两个方向平行，交叉项最大：</p>
+
+<div class="eq" id="eq-3-4-17-07">
+  \[ T_2=\frac12m\dot x^2,\qquad T_1=mv\dot x,\qquad T_0=\frac12mv^2. \]
+</div>
+
+<p>同样是匀速丝，同样大小的 \(v\)，\(T_1\) 一个为零、一个不为零。差别不在速度大小，在丝的运动方向与珠子允许的运动方向是不是垂直。</p>
+
+<figure class="lab" id="fig-tdecomp">
+  <div class="lab-head"><span class="fig-no">图 4-07</span><h3>动能的三只抽屉</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="珠子在运动金属丝上的速度分解与动能三项"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-v17">丝速 \(v\) <output id="o-v17">2.0</output> m/s</label><input id="s-v17" type="range" min="0" max="3" step="0.05" value="2" data-dp="2"></div>
+    <div class="ctrl"><label for="s-a17">丝速与丝的夹角 \(\alpha\) <output id="o-a17">90</output> °</label><input id="s-a17" type="range" min="0" max="180" step="1" value="90" data-dp="0"></div>
+    <div class="ctrl"><label for="s-x17">珠子相对丝的速度 \(\dot x\) <output id="o-x17">1.0</output> m/s</label><input id="s-x17" type="range" min="0" max="2" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="t17-read" style="display:block;flex:1 1 100%"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左边是速度的分解：青箭头是珠子相对丝的速度 \(\dot x\)，金箭头是丝的速度 \(v\)，朱红虚线是两者的合速度。右边三根横条是 \(T_2\)、\(T_1\)、\(T_0\)。拖 \(\dot x\)，看 \(T_2\) 怎样按平方长；拖 \(v\)，看 \(T_0\) 怎样按平方长、\(T_1\) 跟着变；拖 \(\alpha\)，看 \(T_1\) 什么时候过零。把 \(\alpha\) 停在 \(90^\circ\)，丝的速度与丝垂直，\(T_1=0\)，但 \(T_0\) 不为零，\(E-H\) 仍然等于 \(mv^2\)。读数里的 \(E-H\) 应始终等于 \(-T_1-2T_0\)。这里先取 \(V=0\)，只看动能三项；重力的情形留给图 4-08。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-17-02">勒让德变换把 \(T_0\) 的符号翻过来</h2>
+
+<p>现在算 \(H\)。设势能 \(V=V(q,t)\) 不含速度，于是</p>
+
+<div class="eq" id="eq-3-4-17-08">
+  \[ p_b=\frac{\partial L}{\partial\dot q^b}=\frac{\partial T}{\partial\dot q^b}. \]
+</div>
+
+<p>对 \(T_2\) 用欧拉齐次定理。\(T_2\) 是 \(\dot q\) 的二次齐次函数：把所有 \(\dot q^b\) 同时乘 \(\lambda\)，\(T_2\) 乘 \(\lambda^2\)。对 \(\lambda\) 求导再令 \(\lambda=1\)，得</p>
+
+<div class="eq" id="eq-3-4-17-09">
+  \[ \sum_b\dot q^b\frac{\partial T_2}{\partial\dot q^b}=2T_2. \]
+</div>
+
+<p>同理，\(T_1\) 是一次齐次，给 \(\sum_b\dot q^b\partial T_1/\partial\dot q^b=T_1\)；\(T_0\) 与 \(\dot q\) 无关，贡献为零。合起来</p>
+
+<div class="eq" id="eq-3-4-17-10">
+  \[ \sum_b\dot q^bp_b=\sum_b\dot q^b\frac{\partial T}{\partial\dot q^b}=2T_2+T_1. \]
+</div>
+
+<p>代入 \(H=\sum_b\dot q^bp_b-L\)：</p>
+
+<div class="eq" id="eq-3-4-17-11">
+  \[ H=(2T_2+T_1)-(T_2+T_1+T_0-V)=T_2-T_0+V. \]
+  <span class="no">(3.4.10)</span>
+</div>
+
+<p>机械能则是</p>
+
+<div class="eq" id="eq-3-4-17-12">
+  \[ E=T+V=T_2+T_1+T_0+V. \]
+</div>
+
+<p>两者相减，\(T_2\) 和 \(V\) 抵消，\(T_1\) 只剩负号，\(T_0\) 被减了两次：</p>
+
+<div class="eq" id="eq-3-4-17-13">
+  \[ H-E=-T_1-2T_0. \]
+</div>
+
+<p>所以 \(H=E\) 当且仅当 \(T_1=T_0=0\)，而且这个“等于零”要对所有可能的 \(\dot q\) 成立，不是对某一条轨道成立。\(T_0=0\) 要求每个质点的 \(\partial\mathbf r_i/\partial t=0\)；一旦这个成立，\(T_1\) 也自动为零。反过来，如果 \(T_0\) 对所有 \(\dot q\) 都为零，那么 \(\partial\mathbf r_i/\partial t=0\) 先被逼出来。两个条件同源：<b>坐标变换不含时</b>，或者等价地说，约束本身不含时。</p>
+
+<p><b>“某条轨道上 \(T_1\) 恰好为零”不等于 \(H=E\)。</b>水平丝竖直上移时，珠子只能沿丝走，丝的速度与允许速度垂直，所以 \(T_1\) 对所有沿丝的 \(\dot q\) 都是零；但 \(T_0=\frac12mv^2\ne0\)，\(H\) 仍然比 \(E\) 少 \(mv^2\)。要比较的是两个函数，不是一次取样。</p>
+
+<p>还有一层：\(H\) 的自变量是 \((q,p,t)\)，\(E\) 的自变量是 \((q,\dot q,t)\)。说它们相等，先得用 \(p=\partial L/\partial\dot q\) 把两者写到同一组变量上。否则比较的是两个不同空间里的函数。</p>
+
+<h2 id="s-L2-17-03">匀速上移的丝：差的是背景动能</h2>
+
+<p>把 L2-02 的算例重新排一遍。丝水平，取 \(x\) 沿丝，\(y=vt\) 向上为正。珠子的绝对速度有两个分量：沿丝的 \(\dot x\)，和丝带它向上的 \(v\)。于是</p>
+
+<div class="eq" id="eq-3-4-17-14">
+  \[ T=\frac12m(\dot x^2+v^2),\qquad V=mgvt,\qquad L=\frac12m(\dot x^2+v^2)-mgvt. \]
+  <span class="no">(3.4.11)</span>
+</div>
+
+<p>对照三拆：\(T_2=\frac12m\dot x^2\)、\(T_1=0\)、\(T_0=\frac12mv^2\)。代 (3.4.10)：</p>
+
+<div class="eq" id="eq-3-4-17-15">
+  \[ H=\frac12m\dot x^2-\frac12mv^2+mgvt. \]
+  <span class="no">(3.4.12)</span>
+</div>
+
+<p>而</p>
+
+<div class="eq" id="eq-3-4-17-16">
+  \[ E=T+V=\frac12m\dot x^2+\frac12mv^2+mgvt, \]
+</div>
+
+<p>所以</p>
+
+<div class="eq" id="eq-3-4-17-17">
+  \[ E-H=mv^2. \]
+</div>
+
+<p>读法：\(\frac12mv^2\) 是丝带着珠子整体上下走的动能。它不属于珠子相对丝的运动，却被计入了 \(T\)。在 \(E\) 里它以 \(+T_0\) 出现，在 \(H\) 里它以 \(-T_0\) 出现，一进一出差 \(2T_0=mv^2\)。丝越快，这份“背景动能”越大，两个量分得越开。</p>
+
+<p>那 \(H\) 还守恒吗？这个拉格朗日量显含 \(t\)：\(\partial L/\partial t=-mgv\)。由 L2-16 的结论，</p>
+
+<div class="eq" id="eq-3-4-17-18">
+  \[ \frac{\mathrm dH}{\mathrm dt}=-\frac{\partial L}{\partial t}=mgv. \]
+</div>
+
+<p>\(H\) 不守恒。\(E\) 也不守恒，因为丝在托着珠子做功，机械能随时间长。两个都不守恒，并不能推出它们相等；这是两件独立的事。</p>
+
+<p>反过来也有另一种组合。若约束不含时、势显含时，例如 \(V=\frac12kq^2+\lambda t\)，则 \(T_1=T_0=0\)，\(H=T+V=E\)，但 \(\partial L/\partial t=-\lambda\ne0\)，故 \(\mathrm dH/\mathrm dt=\lambda\)：相等，但不守恒。</p>
+
+<p><b>相等与守恒，分开看。</b>相等看 \(T_1,T_0\)；守恒看 \(\partial L/\partial t\)。四种组合都出现过：</p>
+
+<p>静态约束、静态势：\(H=E\)，守恒。匀速上移的丝：\(H\ne E\)，不守恒。静态约束、显含时势：\(H=E\)，不守恒。恒定角速度的转盘：\(H\ne E\)，但 \(\partial L/\partial t=0\)，\(H\) 守恒。</p>
+
+<figure class="lab" id="fig-wire">
+  <div class="lab-head"><span class="fig-no">图 4-08</span><h3>两条能量线，中间夹着 \(mv^2\)</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="匀速上移金属丝上珠子的机械能与哈密顿量随时间变化"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-wv">丝速 \(v\) <output id="o-wv">2.0</output> m/s</label><input id="s-wv" type="range" min="0" max="3" step="0.05" value="2" data-dp="2"></div>
+    <div class="ctrl"><label for="s-wt">时刻 \(t\) <output id="o-wt">1.0</output> s</label><input id="s-wt" type="range" min="0" max="2" step="0.02" value="1" data-dp="2"></div>
+    <div class="readout" id="wire-read" style="display:block;flex:1 1 100%"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青线是 \(E(t)=T+V\)，朱红虚线是 \(H(t)=p\dot x-L\)，中间的金色带是差值 \(mv^2\)。拖 \(v\)：\(v=0\) 时两条线重合；\(v\) 越大，带子越宽，而且 \(H\) 的起点可能落到零以下。拖 \(t\)：两条线一起以斜率 \(mgv\) 上升，差值不变。读数里 \(E-H\) 始终等于 \(mv^2\)，\(\mathrm dH/\mathrm dt\) 始终等于 \(mgv\)。这里固定 \(m=0.20\ \mathrm{kg}\)、\(\dot x=1.0\ \mathrm{m/s}\)、\(g=9.8\ \mathrm{m/s^2}\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-17-04">转盘上为什么少一项 \(\boldsymbol\Omega\cdot\mathbf J\)</h2>
+
+<p>把珠子固定在转盘上半径 \(r\) 处，转盘以角速度 \(\Omega\) 绕竖直轴转。转盘坐标里珠子不动，所以 \(T_2=0\)、\(T_1=0\)；但它在惯性系里沿着半径 \(r\) 的圆走，速度大小 \(\Omega r\)，于是</p>
+
+<div class="eq" id="eq-3-4-17-19">
+  \[ T_0=\frac12m(\Omega r)^2,\qquad E=T=\frac12m\Omega^2r^2,\qquad H=T_2-T_0=-\frac12m\Omega^2r^2. \]
+</div>
+
+<p>差</p>
+
+<div class="eq" id="eq-3-4-17-20">
+  \[ E-H=m\Omega^2r^2. \]
+</div>
+
+<p>而珠子在惯性系里的角动量 \(J_z=mr^2\Omega\)，所以 \(E-H=\Omega J_z\)，即</p>
+
+<div class="eq" id="eq-3-4-17-21">
+  \[ H=E-\boldsymbol\Omega\cdot\mathbf J. \]
+  <span class="no">(3.4.13)</span>
+</div>
+
+<p>更一般地，转盘坐标里的坐标变换显含 \(t\)，\(T_1\) 一般不为零。把惯性系速度写成相对速度加 \(\boldsymbol\Omega\times\mathbf r\)，则 \(T_1=m\dot{\mathbf r}'\cdot(\boldsymbol\Omega\times\mathbf r)\)、\(T_0=\frac12m|\boldsymbol\Omega\times\mathbf r|^2\)；而由 \(\mathbf J=m\mathbf r\times(\dot{\mathbf r}'+\boldsymbol\Omega\times\mathbf r)\) 展开，\(\boldsymbol\Omega\cdot\mathbf J=m\dot{\mathbf r}'\cdot(\boldsymbol\Omega\times\mathbf r)+m|\boldsymbol\Omega\times\mathbf r|^2\)，正好是 \(T_1+2T_0\)。所以 \(E-H=T_1+2T_0=\boldsymbol\Omega\cdot\mathbf J\)，固定珠子只是 \(T_1=0\) 的特例。</p>
+
+<p>这条式子的意思是：在旋转系里写哈密顿量，等于把惯性系能量减去“转盘带着系统一起转”的那一份。珠子固定时 \(H\) 是负的，不是能量为负，而是 \(H\) 已经把 \(\frac12m\Omega^2r^2\) 这份背景动能扣掉了。</p>
+
+<figure class="lab" id="fig-rot">
+  <div class="lab-head"><span class="fig-no">图 4-09</span><h3>转盘上的能量账本</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 350" role="img" aria-label="固定在转盘上的珠子的惯性速度、角动量与能量梯"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-om">角速度 \(\Omega\) <output id="o-om">4.0</output> rad/s</label><input id="s-om" type="range" min="0" max="6" step="0.1" value="4" data-dp="1"></div>
+    <div class="ctrl"><label for="s-rr">半径 \(r\) <output id="o-rr">0.40</output> m</label><input id="s-rr" type="range" min="0.10" max="0.50" step="0.01" value="0.40" data-dp="2"></div>
+    <div class="readout" id="rot-read" style="display:block;flex:1 1 100%"></div>
+  </div>
+  <figcaption class="lab-foot"><p>俯视图里，珠子固定在转盘半径 \(r\) 处，青箭头是它在惯性系里的速度 \(\Omega r\)，弧线箭头是转盘的转向。右边能量梯：\(E\) 在零线上方 \(\frac12m\Omega^2r^2\)，\(H\) 在下方同样的距离，间隔正好是 \(\Omega J=m\Omega^2r^2\)。拖 \(\Omega\) 或 \(r\)，看两边一起按平方变大；\(\Omega=0\) 时 \(E\) 与 \(H\) 都回到零。这里 \(m=0.20\ \mathrm{kg}\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L2-17-05">算例 3.17：移动金属丝上的珠子</h2>
+
+<p>\(m=0.20\ \mathrm{kg}\)、丝速 \(v=2.0\ \mathrm{m/s}\) 向上、珠子相对丝的速度 \(\dot x=1.0\ \mathrm{m/s}\)、\(t=1.0\ \mathrm{s}\)、\(g=9.8\ \mathrm{m/s^2}\)。求 \(H\)、\(E\) 与差。</p>
+
+<p><b>第一步，动能与势能。</b></p>
+
+<div class="eq" id="eq-3-4-17-22">
+  \[ T=\frac12\times0.20\times(1.0^2+2.0^2)=0.10\times5.0=0.500\ \mathrm{J}, \]
+  \[ V=mgvt=0.20\times9.8\times2.0\times1.0=3.92\ \mathrm{J}. \]
+</div>
+
+<p><b>第二步，机械能。</b></p>
+
+<div class="eq" id="eq-3-4-17-23">
+  \[ E=T+V=0.500+3.92=4.42\ \mathrm{J}. \]
+</div>
+
+<p><b>第三步，哈密顿量。</b></p>
+
+<div class="eq" id="eq-3-4-17-24">
+  \[ H=\frac12m\dot x^2-\frac12mv^2+mgvt=0.100-0.400+3.92=3.62\ \mathrm{J}. \]
+</div>
+
+<p><b>第四步，核对差值。</b></p>
+
+<div class="eq" id="eq-3-4-17-25">
+  \[ E-H=4.42-3.62=0.80\ \mathrm{J}, \]
+</div>
+
+<p>而 \(mv^2=0.20\times4.0=0.80\ \mathrm{J}\)，一致。</p>
+
+<p><b>第五步，核对变化率。</b></p>
+
+<div class="eq" id="eq-3-4-17-26">
+  \[ -\frac{\partial L}{\partial t}=mgv=0.20\times9.8\times2.0=3.92\ \mathrm{W}. \]
+</div>
+
+<p>若 \(\dot x\) 保持不变，\(H\) 的增长率就是 \(mgv\)。\(H\ne E\)，但两者各自的变化率相同，因为差是常数 \(mv^2\)。</p>
+
+<p>量纲：\(mv^2\) 是 \(\mathrm J\)，\(mgv\) 是 \(\mathrm W\)。合理性：\(v=0\) 时 \(E-H=0\)，退化为静止丝，\(H=E\)。极限：\(v\) 越大，\(H\) 比 \(E\) 小得越多；取 \(v=2\)、\(\dot x=1\)、\(t=0\)，\(H=0.100-0.400=-0.300\ \mathrm{J}\)。哈密顿量可以取负，这不是错误。</p>
+
+<h2 id="s-L2-17-06">几处容易写错的地方</h2>
+
+<div class="wrong">
+  <span class="tag">把 \(H\) 一律写成 \(T+V\)</span>
+  <p>含时约束下直接抄机械能。匀速丝的例子会立刻对不上：\(T+V=4.42\ \mathrm{J}\)，\(p\dot x-L=3.62\ \mathrm{J}\)。正确做法是先拆 \(T_2,T_1,T_0\)，再用 \(H=T_2-T_0+V\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把“\(H\) 不守恒”与“\(H\ne E\)”混为一谈</span>
+  <p>看到 \(H\) 随时间变小，就说“所以它不是能量”。两件事独立。静态约束加显含时的势，\(H=E\)，但 \(H\) 照样不守恒；恒定转速的转盘，\(H\ne E\)，\(H\) 却可以守恒。判断相等看 \(T_1,T_0\)，判断守恒看 \(\partial L/\partial t\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">忘记 \(T_0\) 前面的减号</span>
+  <p>写成 \(H=T_2+T_0+V\)。匀速丝的例子会给出 \(0.100+0.400+3.92=4.42\ \mathrm{J}\)，正好等于 \(E\)，把真正的差别藏掉了。勒让德变换里 \(T_0\) 是以 \(-T_0\) 进入 \(H\) 的：\(\sum\dot qp=2T_2+T_1\)，减去 \(T_2+T_1+T_0\)，剩下 \(T_2-T_0\)。</p>
+</div>
+
+<p><b>速度相关势要另算。</b>若 \(V=V(q,\dot q,t)\)，例如电磁场里的 \(q\dot{\mathbf r}\cdot\mathbf A\)，则 \(p_b=\partial L/\partial\dot q^b\) 里含有 \(\partial V/\partial\dot q^b\)，\(\sum\dot qp\) 不再等于 \(2T_2+T_1\)。这时不能套 \(H=T_2-T_0+V\)，要老老实实先算 \(p\)，再代 \(p\dot q-L\)。后面的练习 2 就是这种情形。</p>
+
+<h2 id="s-L2-17-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>珠子在水平金属丝上滑，丝以恒定速度 \(v\) 水平移动，无重力。写出 \(H\) 与 \(E\)，并判断是否相等。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>设 \(x\) 是珠子相对丝的位置，则绝对速度是 \(\dot x+v\)：</p>
+    <p>\(T=\frac12m(\dot x+v)^2\)，\(V=0\)。</p>
+    <p>展开：\(T=\frac12m\dot x^2+mv\dot x+\frac12mv^2\)。所以 \(T_2=\frac12m\dot x^2\)、\(T_1=mv\dot x\)、\(T_0=\frac12mv^2\)。</p>
+    <p>动量 \(p=m\dot x+mv\)，故</p>
+    <p>\(H=p\dot x-L=\frac12m\dot x^2-\frac12mv^2\)；</p>
+    <p>而 \(E=T=\frac12m\dot x^2+mv\dot x+\frac12mv^2\)。</p>
+    <p>差 \(E-H=mv\dot x+mv^2\ne0\)（只要 \(v\ne0\)）。这里 \(T_1\ne0\)，正是“动约束”的一次项。若丝静止，\(v=0\)，两项都消失，\(H=E\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>\(L=\frac12m\dot q^2-U(q)+\dot qA(q)\)（速度相关项）。求 \(p\)、\(H\)，并说明 \(H\) 与 \(T+U\) 的关系。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(p=\partial L/\partial\dot q=m\dot q+A\)，所以 \(\dot q=(p-A)/m\)。</p>
+    <p>\(H=p\dot q-L=\frac12m\dot q^2+U(q)=\frac{(p-A)^2}{2m}+U(q)\)。</p>
+    <p><b>关系：</b>\(H=T+U\)，但 \(H\ne T+V\)，因为这里的“势”\(V=U-\dot qA\) 含速度。所以“\(H\) 等于能量”要看你把“能量”定义成 \(T+U\) 还是 \(T+V\)。本卷统一把 \(E=T+V\) 叫机械能，故这里 \(H\ne E\)。</p>
+    <p>核对：若 \(A=0\)，退回普通势，\(H=T+U\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>构造一个系统：\(H=E\) 但 \(H\) 不守恒。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取 \(L=\frac12m\dot q^2-V(q,t)\)，\(V\) 显含 \(t\)，例如 \(V=\frac12kq^2+\lambda t\)。</p>
+    <p>约束不含时，故 \(T_1=T_0=0\)，\(H=T+V=E\)。</p>
+    <p>但 \(\partial L/\partial t=-\partial V/\partial t=-\lambda\ne0\)，故 \(\mathrm dH/\mathrm dt=-\partial L/\partial t=\lambda\)，不守恒。</p>
+    <p><b>要点：</b>相等看 \(T_1,T_0\)，守恒看 \(\partial L/\partial t\)。两者互不推出。</p>
+  </div></details>
+</div>
+
+<p>这一课把 \(H\) 与 \(E\) 的关系拆清楚了：\(H\) 是勒让德变换的产物，\(E\) 是动能加势能；含时坐标变换会在 \(T\) 里塞进背景动能，\(H\) 把它扣掉，\(E\) 不扣。下一课换一个方向：给定任意一个相空间函数 \(f(q,p,t)\)，怎样一步判断它是否守恒？答案是一台叫泊松括号的机器。</p>
+
+<nav class="lesson-nav"><a href="L2-16.html"><span class="dir">上一课 · L2-16</span><span class="to">← 哈密顿正则方程与相空间</span></a><a class="next" href="L2-18.html"><span class="dir">下一课 · L2-18</span><span class="to">泊松括号、守恒量与刘维尔定理 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 3 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ var t = L.tokens(); t.redSoft = getComputedStyle(document.documentElement).getPropertyValue('--red-soft').trim(); return t; };
+  var D2R = Math.PI/180;
+
+  function arrow(g, x1, y1, x2, y2, color, w, dash){
+    if(Math.abs(x2-x1)+Math.abs(y2-y1) < 0.6) return;
+    var ln = el('line', {x1:x1, y1:y1, x2:x2, y2:y2, stroke:color, 'stroke-width':(w||1.6)}, g);
+    if(dash) ln.setAttribute('stroke-dasharray', dash);
+    var a = Math.atan2(y2-y1, x2-x1), h = 7;
+    el('polygon', {points: x2+','+y2+' '+(x2-h*Math.cos(a-0.45))+','+(y2-h*Math.sin(a-0.45))+' '+(x2-h*Math.cos(a+0.45))+','+(y2-h*Math.sin(a+0.45)), fill:color}, g);
+  }
+
+  /* ---------- 图 4-07 动能三拆 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-tdecomp svg');
+    var g = el('g', {}, svg);
+    var m = 0.20;
+
+    function draw(){
+      L.clear(g);
+      var v = parseFloat(document.getElementById('s-v17').value);
+      var al = parseFloat(document.getElementById('s-a17').value)*D2R;
+      var xd = parseFloat(document.getElementById('s-x17').value);
+      var T2 = 0.5*m*xd*xd;
+      var T1 = m*xd*v*Math.cos(al);
+      var T0 = 0.5*m*v*v;
+      var T = T2+T1+T0;
+      var H = T2-T0;
+      var E = T;
+      var diff = E-H;
+
+      /* 左侧：丝与速度 */
+      var wx0 = 46, wx1 = 330, wy = 220;
+      el('line', {x1:wx0, y1:wy, x2:wx1, y2:wy, class:'axis'}, g);
+      el('text', {x:wx1-4, y:wy+18, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:'丝'}, g);
+      el('circle', {cx:wx0, cy:wy, r:2.5, fill:tk().muted}, g);
+      el('circle', {cx:wx1, cy:wy, r:2.5, fill:tk().muted}, g);
+
+      var bx = 180, by = wy;
+      el('circle', {cx:bx, cy:by, r:6, class:'dot'}, g);
+
+      /* 相对速度 */
+      arrow(g, bx, by, bx+70*xd, by, tk().accent, 2.2);
+      el('text', {x:bx+70*xd+7, y:by+16, 'font-size':'10.5', fill:tk().accent, text:'ẋ'}, g);
+
+      /* 丝速 */
+      var vx = bx+68*(v/3)*Math.cos(al);
+      var vy = by-68*(v/3)*Math.sin(al);
+      arrow(g, bx, by, vx, vy, tk().warm, 2.2);
+      el('text', {x:vx+7, y:vy-4, 'font-size':'10.5', fill:tk().warm, text:'v'}, g);
+
+      /* 夹角弧 */
+      var ar = 40;
+      var ax = bx+ar*Math.cos(al), ay = by-ar*Math.sin(al);
+      el('path', {d:'M '+(bx+ar)+' '+by+' A '+ar+' '+ar+' 0 0 0 '+ax+' '+ay, fill:'none', stroke:tk().muted, 'stroke-width':'1'}, g);
+      el('text', {x:bx+ar*Math.cos(al/2)+7, y:by-ar*Math.sin(al/2)-5, 'font-size':'10', fill:tk().muted, text:'α'}, g);
+
+      /* 合速度 */
+      var ux = (xd+v*Math.cos(al))/3.5;
+      var uy = (v*Math.sin(al))/3.5;
+      arrow(g, bx, by, bx+68*ux, by-68*uy, tk().red, 2, '5 4');
+      el('text', {x:bx+68*ux+7, y:by-68*uy-4, 'font-size':'10.5', fill:tk().red, text:'ẋ+v'}, g);
+
+      /* 右侧：三根横条 */
+      var zx = 478, scale = 68;
+      el('line', {x1:zx, y1:76, x2:zx, y2:286, class:'axis'}, g);
+      el('text', {x:zx, y:302, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:'0'}, g);
+      el('line', {x1:zx+scale, y1:286, x2:zx+scale, y2:290, class:'axis'}, g);
+      el('text', {x:zx+scale, y:302, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:'1 J'}, g);
+
+      var items = [
+        {lab:'T₂', val:T2, col:tk().accent},
+        {lab:'T₁', val:T1, col:tk().warm},
+        {lab:'T₀', val:T0, col:tk().red}
+      ];
+      items.forEach(function(it, i){
+        var y = 96+i*54;
+        el('text', {x:zx+4, y:y-4, 'font-size':'11', fill:it.col, text:it.lab}, g);
+        var w = it.val*scale;
+        el('rect', {x:(w>=0?zx:zx+w), y:y, width:Math.abs(w), height:19, fill:it.col, opacity:'0.82'}, g);
+        el('text', {x:(w>=0?zx+w+6:zx+w-6), y:y+14, 'text-anchor':(w>=0?'start':'end'), 'font-size':'10', fill:it.col, text:num(it.val,3)+' J'}, g);
+      });
+
+      var rd = document.getElementById('t17-read');
+      rd.innerHTML = 'v = '+num(v,2)+' m/s　α = '+num(al/D2R,0)+'°　ẋ = '+num(xd,2)+' m/s<br>'+
+        'T₂ = '+num(T2,3)+' J　T₁ = '+num(T1,3)+' J　T₀ = '+num(T0,3)+' J<br>'+
+        'T = '+num(T,3)+' J　H = '+num(H,3)+' J　E−H = '+num(diff,3)+' J';
+    }
+    L.bind('s-v17', draw);
+    L.bind('s-a17', draw);
+    L.bind('s-x17', draw);
+    draw();
+  })();
+
+  /* ---------- 图 4-08 两条能量线 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-wire svg');
+    var g = el('g', {}, svg);
+    var m = 0.20, xd = 1.0, g0 = 9.8;
+    var X0 = 84, X1 = 654, Y0 = 40, Y1 = 306;
+    var ymin = -2, ymax = 14;
+
+    function px(t){ return X0 + (t/2)*(X1-X0); }
+    function py(val){ return Y1 - (val-ymin)/(ymax-ymin)*(Y1-Y0); }
+    function Eof(v,t){ return 0.5*m*(xd*xd+v*v) + m*g0*v*t; }
+    function Hof(v,t){ return 0.5*m*xd*xd - 0.5*m*v*v + m*g0*v*t; }
+
+    function draw(){
+      L.clear(g);
+      var v = parseFloat(document.getElementById('s-wv').value);
+      var t = parseFloat(document.getElementById('s-wt').value);
+
+      el('line', {x1:X0, y1:Y1, x2:X1, y2:Y1, class:'axis'}, g);
+      el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, g);
+      el('text', {x:X1-4, y:Y1-8, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:'t (s)'}, g);
+      el('text', {x:X0+8, y:Y0+14, 'font-size':'10', fill:tk().muted, text:'能量 (J)'}, g);
+
+      [0, 4, 8, 12].forEach(function(val){
+        el('line', {x1:X0, y1:py(val), x2:X1, y2:py(val), class:'grid'}, g);
+        el('text', {x:X0-8, y:py(val)+4, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:String(val)}, g);
+      });
+      [0, 0.5, 1, 1.5, 2].forEach(function(tt){
+        el('line', {x1:px(tt), y1:Y1, x2:px(tt), y2:Y1+4, class:'axis'}, g);
+        el('text', {x:px(tt), y:Y1+17, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:num(tt,1)}, g);
+      });
+
+      var E0 = Eof(v,0), E2 = Eof(v,2), H0 = Hof(v,0), H2 = Hof(v,2);
+      el('path', {d:'M '+px(0)+' '+py(E0)+' L '+px(2)+' '+py(E2)+' L '+px(2)+' '+py(H2)+' L '+px(0)+' '+py(H0)+' Z', fill:tk().warmSoft, stroke:'none'}, g);
+
+      el('line', {x1:px(0), y1:py(E0), x2:px(2), y2:py(E2), class:'curve'}, g);
+      el('line', {x1:px(0), y1:py(H0), x2:px(2), y2:py(H2), class:'curve2'}, g);
+
+      var Ev = Eof(v,t), Hv = Hof(v,t);
+      el('line', {x1:px(t), y1:Y0, x2:px(t), y2:Y1, stroke:tk().rule, 'stroke-width':'1'}, g);
+      el('circle', {cx:px(t), cy:py(Ev), r:5, class:'dot'}, g);
+      el('circle', {cx:px(t), cy:py(Hv), r:5, class:'dot2'}, g);
+
+      el('text', {x:px(2)+6, y:py(E2)+4, 'font-size':'10.5', fill:tk().accent, text:'E', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+      el('text', {x:px(2)+6, y:py(H2)+4, 'font-size':'10.5', fill:tk().red, text:'H', 'paint-order':'stroke', stroke:tk().page, 'stroke-width':'4'}, g);
+
+      var rd = document.getElementById('wire-read');
+      var ss = 'v = '+num(v,2)+' m/s　t = '+num(t,2)+' s<br>'+
+        'E = '+num(Ev,3)+' J　H = '+num(Hv,3)+' J　E−H = '+num(Ev-Hv,3)+' J<br>'+
+        'mv² = '+num(m*v*v,3)+' J　dH/dt = mgv = '+num(m*g0*v,2)+' W';
+      rd.innerHTML = ss;
+    }
+    L.bind('s-wv', draw);
+    L.bind('s-wt', draw);
+    draw();
+  })();
+
+  /* ---------- 图 4-09 转盘能量账本 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-rot svg');
+    var g = el('g', {}, svg);
+    var m = 0.20, cx = 208, cy = 178, R = 118;
+
+    function draw(){
+      L.clear(g);
+      var Om = parseFloat(document.getElementById('s-om').value);
+      var r = parseFloat(document.getElementById('s-rr').value);
+      var v = Om*r, J = m*Om*r*r, E = 0.5*m*v*v, H = E-Om*J;
+
+      /* 转盘 */
+      el('circle', {cx:cx, cy:cy, r:R, fill:'none', stroke:tk().rule, 'stroke-width':'1.2'}, g);
+      el('circle', {cx:cx, cy:cy, r:R-10, fill:'none', stroke:tk().ruleSoft, 'stroke-width':'1'}, g);
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
+        el('line', {x1:cx+d[0]*18, y1:cy-d[1]*18, x2:cx+d[0]*(R-14), y2:cy-d[1]*(R-14), class:'grid'}, g);
+      });
+      el('circle', {cx:cx, cy:cy, r:4, fill:tk().ink}, g);
+
+      /* 转向弧 */
+      el('path', {d:'M '+(cx-44)+' '+(cy-R-8)+' A '+(R+8)+' '+(R+8)+' 0 0 1 '+(cx+44)+' '+(cy-R-8), fill:'none', stroke:tk().red, 'stroke-width':'1.6'}, g);
+      el('polygon', {points:(cx+44)+','+(cy-R-8)+' '+(cx+34)+','+(cy-R-14)+' '+(cx+36)+','+(cy-R-1), fill:tk().red}, g);
+      el('text', {x:cx, y:cy-R-18, 'text-anchor':'middle', 'font-size':'10.5', fill:tk().red, text:'Ω'}, g);
+
+      /* 珠子与速度 */
+      var rr = r/0.5*(R-14);
+      var bx = cx+rr, by = cy;
+      el('line', {x1:cx, y1:cy, x2:bx, y2:by, class:'axis'}, g);
+      el('circle', {cx:bx, cy:by, r:7, class:'dot'}, g);
+      var vl = Math.min(92, 20+22*Om);
+      arrow(g, bx, by, bx, by-vl, tk().accent, 2.3);
+      el('text', {x:bx+7, y:by-vl-4, 'font-size':'10', fill:tk().accent, text:'Ωr'}, g);
+      el('text', {x:cx+rr/2, y:cy+16, 'text-anchor':'middle', 'font-size':'10', fill:tk().muted, text:'r'}, g);
+
+      /* 能量梯 */
+      var zx = 430, zy = 182, sc = 100;
+      el('line', {x1:zx, y1:zy, x2:690, y2:zy, class:'axis'}, g);
+      el('text', {x:zx-6, y:zy+4, 'text-anchor':'end', 'font-size':'10', fill:tk().muted, text:'0'}, g);
+
+      var hE = Math.max(0, E*sc), hH = Math.max(0, -H*sc);
+      el('rect', {x:520, y:zy-hE, width:34, height:hE, fill:tk().accent, opacity:'0.82'}, g);
+      el('text', {x:537, y:zy-hE-8, 'text-anchor':'middle', 'font-size':'10.5', fill:tk().accent, text:'E'}, g);
+      el('rect', {x:610, y:zy, width:34, height:hH, fill:tk().red, opacity:'0.82'}, g);
+      el('text', {x:627, y:zy+hH+16, 'text-anchor':'middle', 'font-size':'10.5', fill:tk().red, text:'H'}, g);
+
+      if(hE+hH > 8){
+        el('line', {x1:675, y1:zy-hE, x2:675, y2:zy+hH, stroke:tk().warm, 'stroke-width':'1.4', 'stroke-dasharray':'5 3'}, g);
+        el('text', {x:682, y:zy-(hE-hH)/2+4, 'font-size':'9.5', fill:tk().warm, text:'ΩJ'}, g);
+      }
+
+      var rd = document.getElementById('rot-read');
+      rd.innerHTML = 'Ω = '+num(Om,1)+' rad/s　r = '+num(r,2)+' m　v = Ωr = '+num(v,2)+' m/s<br>'+
+        'J = mr²Ω = '+num(J,3)+' kg·m²/s　E = ½mv² = '+num(E,3)+' J<br>'+
+        'ΩJ = '+num(Om*J,3)+' J　H = E−ΩJ = '+num(H,3)+' J';
+    }
+    L.bind('s-om', draw);
+    L.bind('s-rr', draw);
+    draw();
+  })();
+
+})();
+</script>
+</body>
+</html>

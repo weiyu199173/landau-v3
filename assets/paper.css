@@ -1,0 +1,214 @@
+/* ==========================================================================
+   paper.css · 纸感主题覆盖层（追加在 base.css 之后加载）
+   只改令牌与可读性，不改 base.css 的结构与 KaTeX 的任何规则。
+   ========================================================================== */
+
+/* ---------- 默认（D1）：象牙纸 · 黛青强调 ---------- */
+:root,
+html[data-palette="a"]{
+  --paper:#F7F2E7;
+  --page:#FFFDF7;
+  --ink:#1B1A17;
+  --ink-2:#3E3A33;
+  --muted:#736C5E;
+  --rule:#DCD3C1;
+  --rule-soft:#EBE4D6;
+  --term:#F0EADC;
+
+  --accent:#1E5B5E;
+  --accent-2:#2C7A7D;
+  --accent-soft:#DCE9E7;
+  --warm:#A67C3D;
+  --warm-soft:#F2E8D2;
+
+  /* 旧类名映射：让 base.css 里的 --teal / --gold 跟着新令牌走 */
+  --teal:var(--accent);
+  --teal-2:var(--accent-2);
+  --teal-soft:var(--accent-soft);
+  --gold:var(--warm);
+  --gold-soft:var(--warm-soft);
+  --red:#A8432B;
+  --red-soft:#F6E3DD;
+
+  --measure:43rem;
+  color-scheme:light;
+}
+
+/* ---------- 对照方案：象牙纸 · 朱砂 ---------- */
+html[data-palette="b"]{
+  --paper:#F8F2E8;
+  --page:#FFFDFA;
+  --ink:#1B1917;
+  --ink-2:#40382F;
+  --muted:#766B5F;
+  --rule:#DED1BD;
+  --rule-soft:#F0E6D6;
+  --term:#F1E8DA;
+
+  --accent:#9C3B26;
+  --accent-2:#B6523A;
+  --accent-soft:#F5E3DB;
+  --warm:#2F5F63;
+  --warm-soft:#E2EBE9;
+
+  --teal:var(--accent);
+  --teal-2:var(--accent-2);
+  --teal-soft:var(--accent-soft);
+  --gold:var(--warm);
+  --gold-soft:var(--warm-soft);
+  --red:#9C3B26;
+  --red-soft:#F5E3DB;
+
+  color-scheme:light;
+}
+
+/* ---------- 夜读（低对比，非默认） ---------- */
+html[data-mode="night"]{
+  --paper:#121417;
+  --page:#171A1E;
+  --ink:#E8E3D6;
+  --ink-2:#C9C2B4;
+  --muted:#8E8778;
+  --rule:#2B2F34;
+  --rule-soft:#20242A;
+  --term:#1B1F24;
+
+  --accent:#7FB8B1;
+  --accent-2:#9ACFC8;
+  --accent-soft:#1E3234;
+  --warm:#C9A45F;
+  --warm-soft:#332B1D;
+
+  --teal:var(--accent);
+  --teal-2:var(--accent-2);
+  --teal-soft:var(--accent-soft);
+  --gold:var(--warm);
+  --gold-soft:var(--warm-soft);
+  --red:#E08A72;
+  --red-soft:#332320;
+
+  color-scheme:dark;
+}
+html[data-mode="night"][data-palette="b"]{
+  --accent:#E0896D;
+  --accent-2:#EDA184;
+  --accent-soft:#3A2621;
+  --warm:#C9A45F;
+  --warm-soft:#332B1D;
+}
+
+/* ---------- 纸感与正文可读性 ---------- */
+body{
+  font-size:18.5px;
+  line-height:1.86;
+  -webkit-font-smoothing:auto;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,0) 260px);
+}
+html[data-mode="night"] body{
+  -webkit-font-smoothing:antialiased;
+  background-image:none;
+}
+html[data-mode="night"] .takeaway{background:var(--term); color:var(--ink); border:1px solid var(--rule)}
+html[data-mode="night"] .takeaway .tag{color:var(--accent)}
+html[data-mode="night"] ::selection{background:var(--accent-soft); color:var(--ink)}
+html[data-mode="night"] .lab-foot{background:var(--term)}
+html[data-mode="night"] .topbar{background:color-mix(in srgb, var(--paper) 92%, transparent)}
+
+a{border-bottom-color:color-mix(in srgb, var(--accent) 30%, transparent)}
+a:hover{border-bottom-color:var(--accent)}
+
+/* 公式：只调外框，不碰 KaTeX 内部布局 */
+.katex{font-size:1.08em; color:var(--ink)}
+.katex-display{margin:.6em 0; padding:2px 0}
+.eq .no{color:var(--muted)}
+
+/* 首字下沉收一点，避免三行段落被撕开 */
+.lede::first-letter{font-size:2.7em; line-height:.92; padding:.05em .12em 0 0}
+
+@media (max-width:560px){
+  .katex-display{font-size:.98em}
+  .eq{font-size:1em}
+}
+
+/* SVG 里的数学标签：不走宋体 */
+.mathlabel{
+  font-family:"KaTeX_Main","STIX Two Math","Apple Symbols","Segoe UI Symbol",serif;
+  font-size:12px;
+}
+/* SVG 全部文字与读数：符号字符回退到数学/符号字体，避免宋体缺字 */
+svg text{
+  font-family:"KaTeX_Main","STIX Two Math","Apple Symbols","Segoe UI Symbol",serif;
+}
+.readout,.widget-read{
+  font-family:var(--mono),"Apple Symbols","Segoe UI Symbol",serif;
+}
+
+/* 夜读按钮 */
+.theme-toggle[aria-pressed="true"]{
+  border-color:var(--accent); color:var(--accent);
+  background:var(--accent-soft);
+}
+
+/* ---------- 窄屏：手绘图保持可读字号，容器内横滚（规则在 base.css，8 卷共用） ---------- */
+.cap-narrow{display:none}
+@media (max-width:560px){
+  .cap-wide{display:none}
+  .cap-narrow{display:inline}
+}
+
+/* ---------- 组件外壳 ---------- */
+.widget{display:block}
+.widget-stage{padding:12px 14px 2px}
+.widget svg{display:block; width:100%; height:auto; touch-action:manipulation}
+.widget--compact .widget-stage{padding:10px 14px 0}
+.widget--compact svg{max-width:380px; margin:0 auto}
+.widget-controls{
+  display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center;
+  padding:10px 20px 14px; border-top:1px dashed var(--rule);
+}
+.widget-read{
+  display:flex; flex-wrap:wrap; gap:6px 16px;
+  padding:8px 20px 12px; border-top:1px solid var(--rule-soft);
+  font-family:var(--mono); font-size:12px; color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.widget-read b{color:var(--accent); font-weight:500}
+.widget-read .neg{color:var(--red)}
+.widget-read .pos{color:var(--accent)}
+
+.wseg{display:inline-flex; border:1px solid var(--rule); border-radius:3px; overflow:hidden}
+.wseg button{
+  font-family:var(--sans); font-size:12px; letter-spacing:.03em;
+  border:0; background:transparent; color:var(--muted);
+  padding:6px 11px; cursor:pointer;
+}
+.wseg button + button{border-left:1px solid var(--rule)}
+.wseg button[aria-pressed="true"]{background:var(--ink); color:var(--page)}
+.wseg button:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+
+.wbtn{
+  font-family:var(--sans); font-size:12px; letter-spacing:.04em;
+  border:1px solid var(--ink); background:transparent; color:var(--ink);
+  padding:6px 12px; border-radius:2px; cursor:pointer; transition:.18s var(--ease);
+}
+.wbtn:hover{background:var(--ink); color:var(--page)}
+.wbtn:active{transform:translateY(1px)}
+
+.widget .ctrl{min-width:120px}
+.widget .ctrl input[type="range"]{touch-action:pan-y}
+.widget .readout{
+  font-family:var(--mono); font-size:11.5px; color:var(--muted);
+  display:flex; gap:12px; flex-wrap:wrap;
+}
+
+.lc-note{
+  font-family:var(--sans); font-size:12.5px; line-height:1.7;
+  color:var(--ink-2);
+}
+
+@media (max-width:560px){
+  .widget-controls{gap:8px 14px; padding:10px 14px 12px}
+  .widget-read{padding:8px 14px 10px; font-size:11px; gap:4px 10px}
+  .widget .ctrl{min-width:44%; flex:1 1 44%}
+  .wseg button{padding:6px 9px}
+}

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L6-02 度规：把“距离”写成一个二次型 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 7 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L6-01.html">01</a><a href="L6-02.html">02</a><a href="L6-03.html">03</a>
+    <a href="L6-04.html">04</a><a href="L6-05.html">05</a><a href="L6-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 7 卷 · 第 1 章 · L6-02</span></div>
+  <h1>度规：把“距离”写成一个二次型</h1>
+  <p class="standfirst">一张经纬网地图摊在桌上。北京与乌鲁木齐的经度差大约 \(24^\circ\)；同样的 \(24^\circ\)，在赤道上折合 \(2670\ \mathrm{km}\)，在北纬 \(40^\circ\) 只剩 \(2047\ \mathrm{km}\)。两组数字长得一样，脚下的长度却差了四分之一。坐标只告诉你“第几格”，不告诉你“几米”。中间缺的那台换算机器，就是这一节要造的度规。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L6-01 内蕴曲率、第二卷偏导数与雅可比</span>
+    <span>这一节解决：流形 · 坐标卡 · 度规 · 号差 · 固有时</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节的记账。</b>正文与公式取 \(G=c=1\)，号差 \((+,-,-,-)\)；算例恢复 SI，每个数带单位。度规一律写成 \(\mathrm ds^{2}=g_{\mu\nu}\mathrm dx^{\mu}\mathrm dx^{\nu}\)，四维指标用希腊字母，二维与三维空间指标用拉丁字母；行列式记 \(g=\det(g_{\mu\nu})\)，不变体积元用 \(\sqrt{|g|}\,\mathrm d^{4}x\)。取 \(c=1\) 时时间坐标记 \(x^{0}=t\)；凡写出 \(c\) 的地方，时间坐标一律是 \(x^{0}=ct\)，同一节里不换。极坐标、球面、闵可夫斯基三种度规共用这一套记号。</p>
+</div>
+
+<p class="lede">坐标是标签，距离是几何。上一节用角度盈余和圆周比证明了曲率是内蕴的，可那些测量都要先能量出“长度”。在平面上，长度靠勾股定理；在球面上，勾股定理要改。改法不止一种，但所有改法都能塞进同一个模板：一小步的间隔平方，是坐标微分的二次型。度规就是这二次型的系数表。它既管长度，也管时间，还顺手规定了什么叫“直”。</p>
+
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="g" data-vol="7">g<sub>μν</sub></button> 度规、<button type="button" class="sym-hit" data-sym="Christoffel" data-vol="7">Γ<sup>λ</sup><sub>μν</sub></button> 克里斯托费尔符号、<button type="button" class="sym-hit" data-sym="Ricci" data-vol="7">R<sub>μν</sub></button> 里奇张量、<button type="button" class="sym-hit" data-sym="Lambda" data-vol="7">Λ</button> 宇宙学常数。点一下看卡片。</p>
+
+<h2 id="s-L6-02-01">一张卡不够：流形与坐标卡</h2>
+
+<p>球面是最老实的例子。站在你家附近，地面看起来就是平面，铺一张方格纸就能标坐标，误差随距离平方增长。可没有一张平面地图能保距地盖住整个球面：任何世界地图都把某处拉长或压扁。要覆盖球面，至少两张卡。从北极作球极投影，得到一张缺南极点的卡；从南极再投一次，得到一张缺北极点的卡。两张卡在南半球重叠，重叠区里用一套换标签的规则对接。</p>
+
+<p>这样的对象叫流形：每一点都有一个邻域，同胚于 \(\mathbb R^{n}\) 的开集；这些邻域（坐标卡）光滑地拼接，覆盖整个空间。定义只要求“每点附近像 \(\mathbb R^{n}\)”，不要求“整体像 \(\mathbb R^{n}\)”。四维时空正是如此，不存在一张全局卡同时光滑地盖住黑洞内外——L6-16 会看到史瓦西坐标在视界处失效。</p>
+
+<p>两张卡之间的换算叫微分同胚：\(x'^{\mu}=f^{\mu}(x)\)，\(f\) 光滑、一一，逆也光滑。局部信息全在雅可比矩阵里：</p>
+
+<div class="eq" id="eq-7-1-2-01">
+  \[ J^{\mu}{}_{\nu}=\frac{\partial x'^{\mu}}{\partial x^{\nu}},\qquad
+     (J^{-1})^{\nu}{}_{\mu}=\frac{\partial x^{\nu}}{\partial x'^{\mu}}. \]
+</div>
+
+<p>它可逆，所以 \(\det J\ne0\)。坐标变换不移动任何点，像素也没变，只是同一个点换了个编号。这一点听上去像废话，后面所有“分量在变、几何不变”的说法都从这里来。雅可比还负责体积换算：\(\mathrm d^{n}x'=|\det J|\,\mathrm d^{n}x\)。</p>
+
+<h2 id="s-L6-02-02">坐标差不是长度：极坐标算一遍</h2>
+
+<p>把直角坐标换成极坐标，是最简单的换卡练习：</p>
+
+<div class="eq" id="eq-7-1-2-02">
+  \[ x=r\cos\theta,\qquad y=r\sin\theta. \]
+</div>
+
+<p>逐项微分，不要跳步：</p>
+
+<div class="eq" id="eq-7-1-2-03">
+  \[ \mathrm dx=\cos\theta\,\mathrm dr-r\sin\theta\,\mathrm d\theta,\qquad
+     \mathrm dy=\sin\theta\,\mathrm dr+r\cos\theta\,\mathrm d\theta. \]
+</div>
+
+<p>平方，把每一项写全。交叉项先留着，看它到底会不会消：</p>
+
+<div class="eq" id="eq-7-1-2-04">
+  \[ \mathrm dx^{2}=\cos^{2}\theta\,\mathrm dr^{2}
+     -2r\sin\theta\cos\theta\,\mathrm dr\,\mathrm d\theta
+     +r^{2}\sin^{2}\theta\,\mathrm d\theta^{2}, \]
+  \[ \mathrm dy^{2}=\sin^{2}\theta\,\mathrm dr^{2}
+     +2r\sin\theta\cos\theta\,\mathrm dr\,\mathrm d\theta
+     +r^{2}\cos^{2}\theta\,\mathrm d\theta^{2}. \]
+</div>
+
+<p>两式相加。交叉项系数是 \(-2r\sin\theta\cos\theta\) 与 \(+2r\sin\theta\cos\theta\)，恰好抵消；\(\mathrm dr^{2}\) 的系数是 \(\cos^{2}\theta+\sin^{2}\theta=1\)；\(\mathrm d\theta^{2}\) 的系数是 \(r^{2}(\sin^{2}\theta+\cos^{2}\theta)=r^{2}\)。于是</p>
+
+<div class="eq" id="eq-7-1-2-05">
+  \[ \mathrm ds^{2}=\mathrm dx^{2}+\mathrm dy^{2}
+     =\mathrm dr^{2}+r^{2}\,\mathrm d\theta^{2}. \]
+</div>
+
+<p>读数：\(g_{rr}=1\)、\(g_{\theta\theta}=r^{2}\)、\(g_{r\theta}=0\)。度规矩阵是 \(\mathrm{diag}(1,r^{2})\)，不是单位阵。但这只是刻度不同：沿 \(\theta\) 方向走 \(\mathrm d\theta\)，实际长度是 \(r\,\mathrm d\theta\)，离原点越远，同样 \(1^\circ\) 越长。空间没有弯曲，\(K=0\)；换回直角坐标，度规立刻变回 \(\mathrm{diag}(1,1)\)。</p>
+
+<p>数值感：在 \(r=2.0\ \mathrm{m}\) 处，\(\mathrm d\theta=1^\circ=0.01745\ \mathrm{rad}\) 对应长度 \(0.0349\ \mathrm{m}\)；在 \(r=1.0\ \mathrm{m}\) 处同样 \(1^\circ\) 只有 \(0.01745\ \mathrm{m}\)。坐标差一样，长度差一倍。谁要是把 \(\Delta\theta=1\) 直接读成“一米”，就会在地图上走出完全错误的距离。</p>
+
+<figure class="lab" id="fig-metric">
+  <div class="lab-head"><span class="fig-no">图 1-04</span><h3>同一张极坐标网格，度规矩阵随半径变</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="极坐标网格上的圆弧长度随半径变化，右侧显示度规矩阵"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-r">半径 r（米） <output id="o-r">2.0</output></label><input id="s-r" type="range" min="0.5" max="4" step="0.1" value="2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-dd">圆心角 Δθ（度） <output id="o-dd">60</output></label><input id="s-dd" type="range" min="10" max="180" step="5" value="60" data-dp="0"></div>
+    <div class="readout" id="metric-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>左侧青色弧是半径 \(r\)、圆心角 \(\Delta\theta\) 的一段圆弧，赭金细线是两条半径。右侧是这一刻的度规矩阵：\(g_{rr}=1\) 始终不动，\(g_{\theta\theta}=r^{2}\) 随半径增长，行列式也是 \(r^{2}\)。拖半径：\(r\) 从 \(1\ \mathrm{m}\) 到 \(2\ \mathrm{m}\)，同样的 \(1^\circ\) 从 \(0.0175\ \mathrm{m}\) 变成 \(0.0349\ \mathrm{m}\)，可矩阵里仍是一个平的平面。拖圆心角：弧长严格正比于 \(\Delta\theta\)。度规不是单位阵，不等于空间弯。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-02-03">度规：一台双线性的长度机器</h2>
+
+<p>把每一点的一个对称、非退化矩阵 \(g_{\mu\nu}(x)\) 摆在那里，给定一条曲线 \(x^{\mu}(\lambda)\)，两个邻近点的间隔平方就是</p>
+
+<div class="eq" id="eq-7-1-2-06">
+  \[ \mathrm ds^{2}=g_{\mu\nu}(x)\,\mathrm dx^{\mu}\mathrm dx^{\nu}. \]
+</div>
+
+<p>为什么必然是二次型？间隔要对每一小步线性——走两步的间隔是两步之和，不能在一步内部掺入 \(\mathrm dx^{2}\) 之外的高次项；又要对整段可加，才能积分出有限长度。满足这两条的最一般形式就是二次型。\(g_{\mu\nu}\) 的对称性来自 \(\mathrm dx^{\mu}\mathrm dx^{\nu}=\mathrm dx^{\nu}\mathrm dx^{\mu}\)：反对称部分乘上去自动为零，只有对称部分有物理意义，所以不必区分 \(g_{\mu\nu}\) 与 \(g_{\nu\mu}\)。</p>
+
+<p>四维中，\(4\times4\) 矩阵有 16 个元素，对称减掉 6 个，剩 10 个独立分量。这个 10 不是巧合：场方程正好 10 条。10 条里有 4 条是比安基恒等式，独立方程降到 6 条；再扣掉 4 个坐标自由度，真正能传播的只剩 2 个——引力波的两种偏振。这个计数后面还会用到，先记在这里。</p>
+
+<p>怎么判断一个量是不是几何量？标准只有一条：换坐标后它按张量规则变，且由它算出的可测量（长度、时间、角度）不变。坐标本身不符合这条。\(\Delta x=1\ \mathrm{cm}\) 在直角坐标里是 1 cm，在极坐标里 \(\Delta\theta=1\) 却是 \(r\) cm，随位置变。度规符合这条，所以它是几何量；它的分量会变，它给出的间隔不变。</p>
+
+<h2 id="s-L6-02-04">换一套坐标，二次型不变</h2>
+
+<p>极坐标只是换卡的第一种。抛物坐标更刁钻一点：</p>
+
+<div class="eq" id="eq-7-1-2-07">
+  \[ x=\tfrac12(u^{2}-v^{2}),\qquad y=uv. \]
+</div>
+
+<p>微分：\(\mathrm dx=u\,\mathrm du-v\,\mathrm dv\)，\(\mathrm dy=v\,\mathrm du+u\,\mathrm dv\)。平方相加，交叉项是 \(-2uv\,\mathrm du\,\mathrm dv\) 与 \(+2uv\,\mathrm du\,\mathrm dv\)，照例抵消；\(\mathrm du^{2}\) 的系数是 \(u^{2}+v^{2}\)，\(\mathrm dv^{2}\) 的系数也是 \(u^{2}+v^{2}\)：</p>
+
+<div class="eq" id="eq-7-1-2-08">
+  \[ \mathrm ds^{2}=\mathrm dx^{2}+\mathrm dy^{2}
+     =(u^{2}+v^{2})\left(\mathrm du^{2}+\mathrm dv^{2}\right). \]
+</div>
+
+<p>度规矩阵是 \((u^{2}+v^{2})\,\mathrm{diag}(1,1)\)。它仍然描述那个平坦的平面，可矩阵里出现了一个随位置变的前因子。这种“整体因子乘单位矩阵”的形式叫共形，共形度规保持角度不变，只改变局部尺度。平面用抛物坐标写出来是共形的；球面在二维上也可以写成共形形式，曲率则藏在因子的具体形状里。</p>
+
+<figure class="lab" id="fig-parab">
+  <div class="lab-head"><span class="fig-no">图 1-05</span><h3>抛物坐标：两套标签，同一个 \( \mathrm ds^{2} \)</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="抛物坐标网格与一点处的两个坐标方向，读数比较两种算法得到的间隔平方"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-u">坐标 u（米） <output id="o-u">0.80</output></label><input id="s-u" type="range" min="0.3" max="1.4" step="0.05" value="0.8" data-dp="2"></div>
+    <div class="ctrl"><label for="s-v">坐标 v（米） <output id="o-v">0.60</output></label><input id="s-v" type="range" min="0.3" max="1.4" step="0.05" value="0.6" data-dp="2"></div>
+    <div class="readout" id="parab-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青色曲线是 \(u=\) 常数，赭金曲线是 \(v=\) 常数，两族抛物线处处正交。红点是当前 \((u,v)\)，两支箭头分别是沿 \(u\) 与沿 \(v\) 走 \(0.20\) 的一小步。读数并排给出两个数：用 \((u^{2}+v^{2})(\mathrm du^{2}+\mathrm dv^{2})\) 算的间隔平方，和用 \(\mathrm dx^{2}+\mathrm dy^{2}\) 算的间隔平方。它们永远相等，读数里一个数字都不差。矩阵随点变，间隔不变——这就是“坐标只是标签”的定量版本。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-02-05">号差：为什么非要一个负号</h2>
+
+<p>先把约定摆明，再说它为什么不是随手挑的。本卷统一取号差 \((+,-,-,-)\)：时间项取正，三个空间项取负。平直时空在笛卡尔坐标下，恢复 \(c\) 显式是</p>
+
+<div class="eq" id="eq-7-1-2-09">
+  \[ \mathrm ds^{2}=c^{2}\mathrm dt^{2}-\mathrm dx^{2}-\mathrm dy^{2}-\mathrm dz^{2}, \]
+</div>
+
+<p>取 \(c=1\) 就是 \(\mathrm ds^{2}=\mathrm dt^{2}-\mathrm dx^{2}-\mathrm dy^{2}-\mathrm dz^{2}\)。于是间隔分三类：类时 \(\mathrm ds^{2}\gt0\)，粒子能走，有固有时；类空 \(\mathrm ds^{2}\lt0\)，光也到不了，没有固有时；零 \(\mathrm ds^{2}=0\)，光线。这是第五卷已经建立的因果结构，现在只是换成了 \(g_{\mu\nu}\) 的写法。</p>
+
+<p>很自然会问：四个方向全取正行不行？写起来更对称，算起来还少几个负号。不行，原因不在美观，而在光。四个方向同号，度规就是四维欧几里得空间，所有方向的“距离”都为正，光速失去特殊地位，洛伦兹变换也不再保持 \(\mathrm ds^{2}\)。那个负号不是记号偏好，它在说一件物理事实：时间方向与空间方向不是同一种方向。代价是行列式为负，\(\eta=\mathrm{diag}(1,-1,-1,-1)\)，\(\det\eta=-1\)；换来的是一张有内外的光锥。</p>
+
+<figure class="lab" id="fig-cone">
+  <div class="lab-head"><span class="fig-no">图 1-06</span><h3>光锥：空间刻度一改，锥的张角就变</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="不同空间刻度下光锥的张角，以及类时类空区域的划分"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-f">空间刻度系数 f <output id="o-f">1.00</output></label><input id="s-f" type="range" min="0.25" max="4" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="cone-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>度规取 \(\mathrm ds^{2}=\mathrm dt^{2}-f\,\mathrm dx^{2}\)，光走零间隔，斜率是 \(\mathrm dx/\mathrm dt=1/\sqrt{f}\)。拖 \(f\)：\(f=1\) 是标准光锥，两条边成 \(45^\circ\)；\(f=4\) 时空间刻度被拉长，锥收窄到约 \(26.6^\circ\)；\(f=0.25\) 时锥张开到约 \(63.4^\circ\)。锥的形状随坐标变，可“光走零间隔、类时在锥内、类空在锥外”这三句话一句没变。红点是一次检验步长 \(\mathrm dt=0.7\)、\(\mathrm dx=0.5\)，读数给出它的 \(\mathrm ds^{2}\) 与类型。坐标刻度不是几何，但光锥的包含关系是。</p></figcaption>
+</figure>
+
+<div class="note">
+  <p><b>两种时间坐标，别混着用。</b>恢复 \(c\) 时取 \(x^{0}=ct\)，\(g_{00}=1\)，\(\mathrm ds^{2}\) 的量纲是长度平方；取 \(c=1\) 时 \(x^{0}=t\)，数值相同、单位不同。同一节只能用一种并写明。混用最典型的后果，是把 \(\mathrm dt\) 与 \(c\,\mathrm dt\) 写进同一个式子，量纲立刻对不上；再往后，能量密度的 \(c^{2}\) 因子也会跟着错位。</p>
+</div>
+
+<figure class="lab" id="fig-cone2">
+  <div class="lab-head"><span class="fig-no">图 1-06b</span><h3>一个事件落在锥内还是锥外，由度规的符号决定</h3></div>
+  <div id="cone-demo2"></div>
+  <figcaption class="lab-foot"><p>这张图把 \(c=1\) 的平直度规画出来：横轴 \(x\)，纵轴 \(t\)。拖红点，读数给出 \(\mathrm ds^{2}=t^{2}-x^{2}\) 的数值与类型。落在锥内 \(\mathrm ds^{2}\gt0\)，是粒子来得及走的类时方向；落在线上为类光；落在左右两片 \(\mathrm ds^{2}\lt0\)，光也到不了。号差换一个约定，正负会整体翻，但“锥内/锥外”的划分不变——变的只是记账符号，不是因果结构。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-02-06">球面：同一台机器写出一张弯的曲面</h2>
+
+<p>把半径 \(a\) 的球面嵌进三维欧氏空间：</p>
+
+<div class="eq" id="eq-7-1-2-10">
+  \[ x=a\sin\theta\cos\phi,\qquad y=a\sin\theta\sin\phi,\qquad z=a\cos\theta. \]
+</div>
+
+<p>逐项微分，\(a\) 是常数：</p>
+
+<div class="eq" id="eq-7-1-2-11">
+  \[ \mathrm dx=a(\cos\theta\cos\phi\,\mathrm d\theta-\sin\theta\sin\phi\,\mathrm d\phi), \]
+  \[ \mathrm dy=a(\cos\theta\sin\phi\,\mathrm d\theta+\sin\theta\cos\phi\,\mathrm d\phi),\qquad
+     \mathrm dz=-a\sin\theta\,\mathrm d\theta. \]
+</div>
+
+<p>先算 \(\mathrm dx^{2}+\mathrm dy^{2}\)。交叉项是 \(-2a^{2}\sin\theta\cos\theta\sin\phi\cos\phi\,\mathrm d\theta\,\mathrm d\phi\) 与 \(+2a^{2}\sin\theta\cos\theta\sin\phi\cos\phi\,\mathrm d\theta\,\mathrm d\phi\)，抵消；\(\mathrm d\theta^{2}\) 的系数是 \(a^{2}\cos^{2}\theta(\cos^{2}\phi+\sin^{2}\phi)=a^{2}\cos^{2}\theta\)；\(\mathrm d\phi^{2}\) 的系数是 \(a^{2}\sin^{2}\theta(\sin^{2}\phi+\cos^{2}\phi)=a^{2}\sin^{2}\theta\)。相加得</p>
+
+<div class="eq" id="eq-7-1-2-12">
+  \[ \mathrm dx^{2}+\mathrm dy^{2}=a^{2}\cos^{2}\theta\,\mathrm d\theta^{2}+a^{2}\sin^{2}\theta\,\mathrm d\phi^{2}. \]
+</div>
+
+<p>再加上 \(\mathrm dz^{2}=a^{2}\sin^{2}\theta\,\mathrm d\theta^{2}\)，\(\mathrm d\theta^{2}\) 的系数合并成 \(a^{2}(\cos^{2}\theta+\sin^{2}\theta)=a^{2}\)：</p>
+
+<div class="eq" id="eq-7-1-2-13">
+  \[ \mathrm ds^{2}=a^{2}\left(\mathrm d\theta^{2}+\sin^{2}\theta\,\mathrm d\phi^{2}\right). \]
+</div>
+
+<p>读数：\(g_{\theta\theta}=a^{2}\)、\(g_{\phi\phi}=a^{2}\sin^{2}\theta\)、\(g_{\theta\phi}=0\)。赤道 \(\theta=\pi/2\) 处 \(\sin\theta=1\)，沿 \(\phi\) 的刻度最长；两极 \(\sin\theta=0\)，沿 \(\phi\) 的长度为零——不是球面在那里坏了，是 \(\phi\) 这个坐标在两极失效。行列式 \(g=a^{4}\sin^{2}\theta\)，在 \(\theta=0\) 处退化，退化的原因同样出在坐标上，不在曲面上。</p>
+
+<p>这个度规和上一节的角度盈余对得上：从它出发算高斯曲率，得到 \(K=1/a^{2}\)，正是球面的曲率。也就是说，同一台“长度机器”既写出了平面（极坐标、抛物坐标），也写出了球面；区别不在矩阵长得像不像单位阵，而在矩阵怎么随位置变、以及由它算出的曲率。</p>
+
+<h2 id="s-L6-02-07">逆度规、指标升降与体积元</h2>
+
+<p>定义逆矩阵 \(g^{\mu\nu}\) 为 \(g_{\mu\nu}\) 的逆：</p>
+
+<div class="eq" id="eq-7-1-2-14">
+  \[ g^{\mu\nu}g_{\nu\lambda}=\delta^{\mu}{}_{\lambda}. \]
+</div>
+
+<p>它用来升降指标：\(V^{\mu}=g^{\mu\nu}V_{\nu}\)，\(V_{\mu}=g_{\mu\nu}V^{\nu}\)。极坐标的 \(g=\mathrm{diag}(1,r^{2})\)，逆是 \(g^{-1}=\mathrm{diag}(1,1/r^{2})\)。对角情形取倒数即可，有非对角元时必须做真正的矩阵求逆，不能只对对角元取倒数就交差。</p>
+
+<p>升降指标不是形式游戏。它给出矢量与对偶矢量的自然对应：同一个物理对象，\(V^{\mu}\) 与 \(V_{\mu}\) 的数值不同（差一个 \(g\)），但缩并 \(V^{\mu}V_{\mu}=g_{\mu\nu}V^{\mu}V^{\nu}\) 是坐标无关的标量。L6-03 会把这件事讲透。</p>
+
+<p>行列式还有一个用处：不变体积元是 \(\sqrt{|g|}\,\mathrm d^{4}x\)。极坐标里 \(\sqrt{g}=r\)，正是上一节算出的雅可比行列式；球面上 \(\sqrt{g}=a^{2}\sin\theta\)，乘 \(\mathrm d\theta\,\mathrm d\phi\) 就是球面面积元 \(a^{2}\sin\theta\,\mathrm d\theta\,\mathrm d\phi\)。坐标体积元 \(\mathrm d\theta\,\mathrm d\phi\) 不是面积，差的就是这个因子。</p>
+
+<h2 id="s-L6-02-08">闵可夫斯基度规与固有时</h2>
+
+<p>平直时空的度规，在笛卡尔坐标下是</p>
+
+<div class="eq" id="eq-7-1-2-15">
+  \[ \eta_{\mu\nu}=\mathrm{diag}(1,-1,-1,-1),\qquad
+     \mathrm ds^{2}=\mathrm dt^{2}-\mathrm dx^{2}-\mathrm dy^{2}-\mathrm dz^{2}. \]
+</div>
+
+<p>换成球坐标，空间部分照搬球面结果，再加时间项：</p>
+
+<div class="eq" id="eq-7-1-2-16">
+  \[ \mathrm ds^{2}=\mathrm dt^{2}-\mathrm dr^{2}-r^{2}\left(\mathrm d\theta^{2}+\sin^{2}\theta\,\mathrm d\phi^{2}\right). \]
+</div>
+
+<p>矩阵在这里随 \(r,\theta\) 变，可时空仍然平直，曲率处处为零。只看矩阵会误判，判断弯曲要看曲率张量。</p>
+
+<p>固有时是“度规沿曲线积分”的直接推论。粒子以速度 \(v\) 运动，\(\mathrm dt=\gamma\,\mathrm d\tau\)，空间位移 \(\mathrm dx=v\,\mathrm dt\)，代入得</p>
+
+<div class="eq" id="eq-7-1-2-17">
+  \[ \mathrm ds^{2}=\mathrm dt^{2}-v^{2}\mathrm dt^{2}=\mathrm dt^{2}(1-v^{2})=\mathrm d\tau^{2}
+     \quad (c=1), \]
+</div>
+
+<p>所以沿类时世界线 \(\tau=\int\sqrt{\mathrm ds^{2}}\)，恢复 \(c\) 时 \(\tau=\frac1c\int\sqrt{\mathrm ds^{2}}\)。第五卷的钟慢公式，在这里只是“度规沿曲线积分”的一个特例。静止的钟 \(v=0\)，\(\tau=\Delta t\)，走得最快；运动越快的钟读得越少。这个结论不依赖坐标，因为 \(\mathrm ds^{2}\) 本身是标量。</p>
+
+<h2 id="s-L6-02-09">数值算例</h2>
+
+<p><b>算例 2.1 · 坐标差不是长度。</b>在极坐标中取 \(r=1.5\ \mathrm{m}\) 的圆，沿圆周走 \(\Delta\theta=2\pi\)（坐标差 \(6.283\)），实际走了多长？再从 \(r=1.0\ \mathrm{m}\) 沿径向走到 \(r=2.0\ \mathrm{m}\)（坐标差 \(\Delta r=1.0\)），又走了多长？</p>
+
+<p><b>圆周：</b>\(s=\int\sqrt{g_{\theta\theta}}\,\mathrm d\theta=\int_{0}^{2\pi}1.5\,\mathrm d\theta=1.5\times2\pi=9.42\ \mathrm{m}\)。<b>径向：</b>\(s=\int\sqrt{g_{rr}}\,\mathrm dr=\int_{1}^{2}1.0\,\mathrm dr=1.00\ \mathrm{m}\)。</p>
+
+<p><b>量纲：</b>\(\sqrt{g_{\theta\theta}}\,\mathrm d\theta\) 的量纲是 \(\mathrm{m\cdot rad}\)，弧度无量纲，故为米。<b>特例检查：</b>\(r\to0\) 时圆周趋于零，符合“半径为零”；\(r\) 加倍，同样 \(\Delta\theta\) 的弧长也加倍。<b>要点：</b>\(\Delta\theta=6.283\) 本身没有长度含义，乘上 \(\sqrt{g_{\theta\theta}}=r\) 才是米。</p>
+
+<p><b>算例 2.2 · 雅可比行列式与面积元。</b>用极坐标算圆环 \(1.0\ \mathrm{m}\le r\le2.0\ \mathrm{m}\) 的面积，并与直角坐标核对。</p>
+
+<p><b>雅可比：</b>\(x=r\cos\theta\)、\(y=r\sin\theta\)，故</p>
+
+<div class="eq" id="eq-7-1-2-18">
+  \[ \det J=\begin{vmatrix}\cos\theta & -r\sin\theta\\ \sin\theta & r\cos\theta\end{vmatrix}
+     =r\cos^{2}\theta+r\sin^{2}\theta=r. \]
+</div>
+
+<p><b>面积元：</b>\(\mathrm dx\,\mathrm dy=|\det J|\,\mathrm dr\,\mathrm d\theta=r\,\mathrm dr\,\mathrm d\theta\)。<b>积分：</b>\(A=\int_{0}^{2\pi}\int_{1}^{2}r\,\mathrm dr\,\mathrm d\theta=2\pi\cdot\frac12(4-1)=3\pi=9.42\ \mathrm{m^{2}}\)。</p>
+
+<p><b>直角核对：</b>外圆 \(\pi\times2^{2}=12.57\ \mathrm{m^{2}}\)，内圆 \(\pi\times1^{2}=3.14\ \mathrm{m^{2}}\)，差 \(9.43\ \mathrm{m^{2}}\)，与 \(9.42\) 一致（末位差来自四舍五入）。<b>漏掉 \(r\) 的代价：</b>写成 \(\int\mathrm dr\,\mathrm d\theta\) 会得到 \(2\pi\times1=6.28\ \mathrm{m^{2}}\)，比真值小三分之一。<b>要点：</b>\(|\det J|=\sqrt{|g|}=r\)，雅可比行列式就是度规行列式的平方根。</p>
+
+<p><b>算例 3.1 · 地球上 \(1^\circ\) 纬线与 \(1^\circ\) 经线各有多长。</b>把地球近似成半径 \(a=6371\ \mathrm{km}\) 的球面。求沿经线走 \(1^\circ\) 的弧长，以及北纬 \(40^\circ\) 处沿纬线走 \(1^\circ\) 经度的弧长。</p>
+
+<p><b>经线：</b>沿 \(\theta\) 方向，\(\mathrm ds=a\,\mathrm d\theta\)；\(1^\circ=0.017453\ \mathrm{rad}\)。故 \(s=a\Delta\theta=6371\times0.017453=111.2\ \mathrm{km}\)。</p>
+
+<p><b>纬线：</b>北纬 \(40^\circ\) 对应极角 \(\theta=90^\circ-40^\circ=50^\circ\)，\(\sin50^\circ=0.7660\)。沿 \(\phi\) 方向 \(\mathrm ds=a\sin\theta\,\mathrm d\phi\)，故 \(s=6371\times0.7660\times0.017453=85.2\ \mathrm{km}\)。</p>
+
+<p><b>量纲：</b>\(a\,\mathrm d\theta\) 的量纲是 \(\mathrm{km\cdot rad=km}\)。<b>特例检查：</b>\(\theta\to0\)（北极）时纬线长度趋于零；\(\theta=\pi/2\)（赤道）时 \(\sin\theta=1\)，\(1^\circ\) 经度最长，\(111.2\ \mathrm{km}\)。两数之比 \(85.2/111.2=0.766=\cos40^\circ\)，正是纬线收缩因子。<b>要点：</b>同一个 \(\Delta\phi=1^\circ\)，长度随纬度变，这就是 \(g_{\phi\phi}=a^{2}\sin^{2}\theta\) 的物理含义。</p>
+
+<p><b>算例 3.2 · 用间隔判断类时、类空，并算固有时。</b>两个事件的时间差 \(\Delta t=1.0\ \mu\mathrm s\)，空间距离分别为 ① \(\Delta x=100\ \mathrm{m}\)、② \(\Delta x=400\ \mathrm{m}\)。判断间隔类型；能算固有时的算出来，不能算的给出同时系中的距离。取 \(c=2.998\times10^{8}\ \mathrm{m/s}\)。</p>
+
+<p><b>先把时间折成长度：</b>\(c\Delta t=2.998\times10^{8}\times1.0\times10^{-6}=299.8\ \mathrm{m}\)，故 \((c\Delta t)^{2}=8.988\times10^{4}\ \mathrm{m^{2}}\)。</p>
+
+<p><b>① \(\Delta x=100\ \mathrm{m}\)：</b>\(\mathrm ds^{2}=8.988\times10^{4}-1.000\times10^{4}=7.988\times10^{4}\ \mathrm{m^{2}}\gt0\)，类时。固有时 \(\tau=\sqrt{\mathrm ds^{2}}/c=282.6/(2.998\times10^{8})=9.43\times10^{-7}\ \mathrm{s}=0.943\ \mu\mathrm s\)。</p>
+
+<p><b>② \(\Delta x=400\ \mathrm{m}\)：</b>\(\mathrm ds^{2}=8.988\times10^{4}-1.600\times10^{5}=-7.01\times10^{4}\ \mathrm{m^{2}}\lt0\)，类空。没有固有时；同时系中的距离是 \(\sqrt{-\mathrm ds^{2}}=265\ \mathrm{m}\)。</p>
+
+<p><b>量纲：</b>\((c\Delta t)^{2}\) 与 \(\Delta x^{2}\) 都是 \(\mathrm{m^{2}}\)，故 \(\mathrm ds^{2}\) 为 \(\mathrm{m^{2}}\)；\(\sqrt{\mathrm ds^{2}}/c\) 得秒。<b>特例检查：</b>\(\Delta x=c\Delta t\) 时 \(\mathrm ds^{2}=0\)，光线；\(\Delta x\to0\) 时 \(\tau\to\Delta t=1.0\ \mu\mathrm s\)，静止钟走得最快。<b>要点：</b>同一个 \(\Delta t\)，空间距离越大，固有时越小；超过光速对应的距离，任何粒子都走不了。</p>
+
+<h2 id="s-L6-02-10">坐标奇点不是几何奇点</h2>
+
+<p>极坐标在 \(r=0\) 处 \(\theta\) 没有定义；经纬度在南北两极没有定义；球面度规的行列式在 \(\theta=0\) 处为零。这些叫坐标奇点：空间本身光滑，只是这张卡在那里失效。判据很朴素：换一张卡，重新算几何量，看曲率与距离是否仍然有限。球面在两极换用球极投影卡，一切正常。</p>
+
+<p>另一类叫几何奇点：曲率不变量真的发散，换任何卡都救不了。史瓦西解的 \(r=2M\) 是坐标奇点（视界），\(r=0\) 是几何奇点，L6-16 会用曲率标量把两者分开。看到某个度规分量发散，先别喊“时空坏了”，先问一句：这是哪张卡？</p>
+
+<p>一张卡不够用，是常态而非例外。球面至少两张卡；黑洞外部与内部也需要不同的卡——爱丁顿–芬克尔斯坦、克鲁斯卡尔–塞凯赖什，都是为这件事发明的。流形定义里的“局部卡加拼接”，到了这里成了具体的施工方案。</p>
+
+<h2 id="s-L6-02-11">边界与常见误解</h2>
+
+<div class="wrong">
+  <span class="tag">把坐标差当成长度</span>
+  <p>“\(\Delta\theta=1\)，所以走了 \(1\ \mathrm{cm}\)。”长度是 \(\sqrt{g_{\theta\theta}}\,\Delta\theta=r\,\Delta\theta\)，随位置变。半径 \(2\ \mathrm{m}\) 处，\(1^\circ\) 是 \(3.49\ \mathrm{cm}\)；半径 \(1\ \mathrm{m}\) 处只有 \(1.75\ \mathrm{cm}\)。坐标差不是米。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">看到度规不是单位阵就说空间弯</span>
+  <p>把 \(g_{\theta\theta}=r^{2}\) 当成曲率证据。极坐标只是平直空间的另一套标签，\(K=0\)。弯曲与否要看曲率张量，不看矩阵长相。</p>
+</div>
+
+<p>还有一条边界要说清：度规分量随坐标变，不等于时空随时间变。闵可夫斯基度规在球坐标下 \(g_{\phi\phi}=r^{2}\sin^{2}\theta\)，处处随位置变，时空却严格平直。判断“是否真的在演化”，同样要靠曲率与物质，而不是盯着某个分量。</p>
+
+<h2 id="s-L6-02-12">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>柱坐标 \(\rho,\phi,z\) 与直角坐标的关系是 \(x=\rho\cos\phi\)、\(y=\rho\sin\phi\)、\(z=z\)。推导 \(\mathrm ds^{2}=\mathrm d\rho^{2}+\rho^{2}\mathrm d\phi^{2}+\mathrm dz^{2}\)，写出度规矩阵，并给出体积元。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>微分：</b>\(\mathrm dx=\cos\phi\,\mathrm d\rho-\rho\sin\phi\,\mathrm d\phi\)，\(\mathrm dy=\sin\phi\,\mathrm d\rho+\rho\cos\phi\,\mathrm d\phi\)，\(\mathrm dz=\mathrm dz\)。</p>
+    <p><b>平方相加：</b>交叉项 \(-2\rho\sin\phi\cos\phi\,\mathrm d\rho\,\mathrm d\phi+2\rho\sin\phi\cos\phi\,\mathrm d\rho\,\mathrm d\phi=0\)；\(\mathrm d\rho^{2}\) 的系数 \(\cos^{2}\phi+\sin^{2}\phi=1\)；\(\mathrm d\phi^{2}\) 的系数 \(\rho^{2}\)。再加 \(\mathrm dz^{2}\) 即得。</p>
+    <p><b>矩阵与体积元：</b>\(g=\mathrm{diag}(1,\rho^{2},1)\)，\(\det g=\rho^{2}\)，故体积元 \(\rho\,\mathrm d\rho\,\mathrm d\phi\,\mathrm dz\)。这也是圆柱坐标的雅可比行列式。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>抛物坐标 \(x=\frac12(u^{2}-v^{2})\)、\(y=uv\)。证明 \(\mathrm ds^{2}=(u^{2}+v^{2})(\mathrm du^{2}+\mathrm dv^{2})\)，并问：这个度规是共形的吗？共形因子是多少？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>微分：</b>\(\mathrm dx=u\,\mathrm du-v\,\mathrm dv\)，\(\mathrm dy=v\,\mathrm du+u\,\mathrm dv\)。</p>
+    <p><b>展开：</b>\(\mathrm dx^{2}+\mathrm dy^{2}=u^{2}\mathrm du^{2}-2uv\,\mathrm du\,\mathrm dv+v^{2}\mathrm dv^{2}+v^{2}\mathrm du^{2}+2uv\,\mathrm du\,\mathrm dv+u^{2}\mathrm dv^{2}\)。交叉项抵消，合并得 \((u^{2}+v^{2})\mathrm du^{2}+(u^{2}+v^{2})\mathrm dv^{2}\)。</p>
+    <p><b>共形：</b>是。度规是整体因子乘单位矩阵，\(g_{ij}=\Omega^{2}\delta_{ij}\)，\(\Omega^{2}=u^{2}+v^{2}\)。共形度规保持两方向的夹角，只改变局部尺度；在 \(u=v=0\) 处 \(\Omega^{2}=0\)，那张卡在那里退化。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>有人用一张平面地图，按 \(x=a\theta\)、\(y=a\phi\) 把球面摊开，并声称“球面的度规就是 \(\mathrm ds^{2}=a^{2}\mathrm d\theta^{2}+a^{2}\mathrm d\phi^{2}\)”。错在哪里？为什么必须用两张卡？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>错误在 \(y=a\phi\)：</b>同一纬度 \(\theta\) 处，经度差 \(\mathrm d\phi\) 对应的弧长是 \(a\sin\theta\,\mathrm d\phi\)，不是 \(a\,\mathrm d\phi\)。正确度规是 \(\mathrm ds^{2}=a^{2}\mathrm d\theta^{2}+a^{2}\sin^{2}\theta\,\mathrm d\phi^{2}\)。</p>
+    <p><b>为什么一张卡不够：</b>这张地图上，两极 \(\theta=0,\pi\) 处所有经度对应同一个点，\(\phi\) 没有定义，映射不是一一的；而且它把球面压扁，不保距——\(K\ne0\) 的曲面无法保距摊平。必须用两张球极投影卡，各自缺一个极点，在重叠区拼接。</p>
+    <p><b>检查：</b>若用声称的度规算赤道周长，得到 \(2\pi a\)，看似对；算北纬 \(60^\circ\) 的纬线周长，会得到 \(2\pi a\)，而真值是 \(2\pi a\sin30^\circ=\pi a\)，差一倍。错误在纬线收缩因子上暴露。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L6-01.html"><span class="dir">上一课 · L6-01</span><span class="to">← 为什么平直空间不够：从第五公设到内蕴曲率</span></a><a class="next" href="L6-03.html"><span class="dir">下一课 · L6-03</span><span class="to">张量：为什么必须带指标 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 7 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootAll(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+  var D2R = Math.PI/180;
+
+  /* ---------- 图 1-04 极坐标度规矩阵 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-metric svg');
+    L.clear(svg);
+    var CX=210, CY=186, MX=430, MY=58;
+    var gBase = el('g', {}, svg);
+    el('line', {x1:CX-170, y1:CY, x2:CX+170, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:CX, y1:CY+152, x2:CX, y2:CY-152, class:'axis'}, gBase);
+    el('text', {x:CX+150, y:CY-8, 'font-size':'11.5', fill:tk().muted, text:'x'}, gBase);
+    el('text', {x:CX+8, y:CY-146, 'font-size':'11.5', fill:tk().muted, text:'y'}, gBase);
+    el('text', {x:MX, y:MY-14, class:'lbl', text:'度规矩阵 g'}, gBase);
+    el('rect', {x:MX, y:MY, width:250, height:150, fill:'none', stroke:tk().rule, 'stroke-width':'1'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var r = parseFloat(document.getElementById('s-r').value);
+      var d = parseFloat(document.getElementById('s-dd').value);
+      L.clear(gDyn);
+      var R = r*34;
+      var a0 = -90*D2R, a1 = a0 + d*D2R;
+      var x0 = CX + R*Math.cos(a0), y0 = CY + R*Math.sin(a0);
+      var x1 = CX + R*Math.cos(a1), y1 = CY + R*Math.sin(a1);
+      el('circle', {cx:CX, cy:CY, r:R, fill:'none', stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('line', {x1:CX, y1:CY, x2:x0, y2:y0, stroke:tk().warm, 'stroke-width':'1.1'}, gDyn);
+      el('line', {x1:CX, y1:CY, x2:x1, y2:y1, stroke:tk().warm, 'stroke-width':'1.1'}, gDyn);
+      el('path', {d:'M '+x0+' '+y0+' A '+R+' '+R+' 0 '+(d>180?1:0)+' 1 '+x1+' '+y1,
+                  fill:'none', stroke:tk().accent, 'stroke-width':'3'}, gDyn);
+      el('circle', {cx:CX, cy:CY, r:3, fill:tk().red}, gDyn);
+      el('circle', {cx:x1, cy:y1, r:4, fill:tk().red}, gDyn);
+      var am = a0 + d*D2R/2;
+      el('text', {x:CX+(R+22)*Math.cos(am)-8, y:CY+(R+22)*Math.sin(am)+4, 'font-size':'11.5', fill:tk().accent, text:'Δθ'}, gDyn);
+      el('text', {x:CX+8, y:CY+18, 'font-size':'11.5', fill:tk().muted, text:'r = '+num(r,1)+' m'}, gDyn);
+      /* 矩阵 */
+      el('line', {x1:MX+125, y1:MY, x2:MX+125, y2:MY+150, stroke:tk().ruleSoft, 'stroke-width':'1'}, gDyn);
+      el('line', {x1:MX, y1:MY+75, x2:MX+250, y2:MY+75, stroke:tk().ruleSoft, 'stroke-width':'1'}, gDyn);
+      el('text', {x:MX+16, y:MY+34, 'font-size':'12', fill:tk().ink2, text:'g_rr = 1.00'}, gDyn);
+      el('text', {x:MX+16, y:MY+62, 'font-size':'11.5', fill:tk().muted, text:'（无量纲）'}, gDyn);
+      el('text', {x:MX+140, y:MY+34, 'font-size':'12', fill:tk().ink2, text:'g_rθ = 0'}, gDyn);
+      el('text', {x:MX+16, y:MY+102, 'font-size':'12', fill:tk().ink2, text:'g_θr = 0'}, gDyn);
+      el('text', {x:MX+140, y:MY+102, 'font-size':'12', fill:tk().red, text:'g_θθ = '+num(r*r,2)+' m²'}, gDyn);
+      el('text', {x:MX+16, y:MY+136, 'font-size':'12', fill:tk().accent, text:'det g = r² = '+num(r*r,2)+' m²'}, gDyn);
+      var arc = r*d*D2R;
+      document.getElementById('metric-read').innerHTML =
+        'r = '+num(r,1)+' m　Δθ = '+num(d,0)+'° = '+num(d*D2R,3)+' rad　'+
+        '弧长 = '+num(arc,3)+' m　同样 1° = '+num(r*D2R,4)+' m';
+    }
+    L.bind('s-r', draw);
+    L.bind('s-dd', draw);
+    draw();
+  })();
+
+  /* ---------- 图 1-05 抛物坐标 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-parab svg');
+    L.clear(svg);
+    var CX=300, CY=335, SC=148;
+    function pt(u,v){ return [CX + ((u*u-v*v)/2)*SC, CY - u*v*SC]; }
+    var gBase = el('g', {}, svg);
+    var i, j, k, path, uv, vv;
+    var us = [0.35, 0.65, 0.95, 1.25], vs = [0.35, 0.65, 0.95, 1.25];
+    for(i=0;i<us.length;i++){
+      path='';
+      for(k=0;k<=40;k++){
+        vv = 0.15 + (1.45-0.15)*k/40;
+        var p = pt(us[i], vv);
+        path += (k===0?'M':'L') + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' ';
+      }
+      el('path', {d:path, fill:'none', stroke:tk().accent, 'stroke-width':'1.1', opacity:'0.6'}, gBase);
+    }
+    for(j=0;j<vs.length;j++){
+      path='';
+      for(k=0;k<=40;k++){
+        uv = 0.15 + (1.45-0.15)*k/40;
+        var q = pt(uv, vs[j]);
+        path += (k===0?'M':'L') + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' ';
+      }
+      el('path', {d:path, fill:'none', stroke:tk().warm, 'stroke-width':'1.1', opacity:'0.75'}, gBase);
+    }
+    var lu = pt(1.25, 1.32), lv = pt(1.32, 1.25);
+    el('text', {x:lu[0]+2, y:lu[1]-6, 'font-size':'11.5', fill:tk().accent, text:'u'}, gBase);
+    el('text', {x:lv[0]+4, y:lv[1]+2, 'font-size':'11.5', fill:tk().warm, text:'v'}, gBase);
+    el('text', {x:470, y:120, class:'lbl', text:'ds² = (u² + v²)(du² + dv²)'}, gBase);
+    el('text', {x:470, y:148, class:'lbl', text:'= dx² + dy²'}, gBase);
+    el('text', {x:470, y:190, class:'lbl', text:'青线：u = 常数（0.35 到 1.25）'}, gBase);
+    el('text', {x:470, y:212, class:'lbl', text:'赭线：v = 常数（0.35 到 1.25）'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var u = parseFloat(document.getElementById('s-u').value);
+      var v = parseFloat(document.getElementById('s-v').value);
+      L.clear(gDyn);
+      var P = pt(u,v);
+      var du=0.2, dv=0.2;
+      var Ax = P[0] + u*du*SC, Ay = P[1] - v*du*SC;
+      var Bx = P[0] - v*dv*SC, By = P[1] - u*dv*SC;
+      el('line', {x1:P[0], y1:P[1], x2:Ax, y2:Ay, stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+      el('circle', {cx:Ax, cy:Ay, r:3, fill:tk().accent}, gDyn);
+      el('line', {x1:P[0], y1:P[1], x2:Bx, y2:By, stroke:tk().warm, 'stroke-width':'2.2'}, gDyn);
+      el('circle', {cx:Bx, cy:By, r:3, fill:tk().warm}, gDyn);
+      el('line', {x1:P[0], y1:P[1], x2:Ax+Bx-P[0], y2:Ay+By-P[1], stroke:tk().red, 'stroke-width':'1.3', 'stroke-dasharray':'4 3'}, gDyn);
+      el('circle', {cx:P[0], cy:P[1], r:4.5, fill:tk().red}, gDyn);
+      el('text', {x:P[0]+12, y:P[1]+24, 'font-size':'11.5', fill:tk().red, text:'('+num(u,2)+', '+num(v,2)+')'}, gDyn);
+      var dx = u*du - v*dv, dy = v*du + u*dv;
+      var d1 = (u*u+v*v)*(du*du+dv*dv);
+      var d2 = dx*dx+dy*dy;
+      document.getElementById('parab-read').innerHTML =
+        'u = '+num(u,2)+' m　v = '+num(v,2)+' m　u²+v² = '+num(u*u+v*v,3)+' m²　'+
+        '(u²+v²)(du²+dv²) = '+num(d1,4)+' m²　dx²+dy² = '+num(d2,4)+' m²';
+    }
+    L.bind('s-u', draw);
+    L.bind('s-v', draw);
+    draw();
+  })();
+
+  /* ---------- 图 1-06 光锥 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-cone svg');
+    L.clear(svg);
+    var CX=330, CY=250, K=120;
+    var gBase = el('g', {}, svg);
+    el('line', {x1:CX-260, y1:CY, x2:CX+260, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:CX, y1:CY+20, x2:CX, y2:CY-210, class:'axis'}, gBase);
+    el('text', {x:CX+246, y:CY-8, 'font-size':'11.5', fill:tk().muted, text:'x'}, gBase);
+    el('text', {x:CX+8, y:CY-202, 'font-size':'11.5', fill:tk().muted, text:'t'}, gBase);
+    el('text', {x:CX+150, y:CY-30, class:'lbl', text:'类空'}, gBase);
+    el('text', {x:CX-186, y:CY-30, class:'lbl', text:'类空'}, gBase);
+    el('text', {x:CX-16, y:CY-140, class:'lbl', text:'类时'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var f = parseFloat(document.getElementById('s-f').value);
+      L.clear(gDyn);
+      var dx = K/Math.sqrt(f);
+      el('polygon', {points:CX+','+CY+' '+(CX-dx)+','+(CY-K)+' '+(CX+dx)+','+(CY-K),
+                     fill:tk().accentSoft, opacity:'0.75', stroke:'none'}, gDyn);
+      el('line', {x1:CX, y1:CY, x2:CX-dx, y2:CY-K, stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+      el('line', {x1:CX, y1:CY, x2:CX+dx, y2:CY-K, stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+      el('text', {x:CX+dx+6, y:CY-K+12, 'font-size':'11.5', fill:tk().accent, text:'ds²=0'}, gDyn);
+      /* 检验步长 dt=0.7, dx=0.5 */
+      var dt = 0.7, sxx = 0.5;
+      var px = CX + sxx*K, py = CY - dt*K;
+      var ds2 = dt*dt - f*sxx*sxx;
+      var col = ds2 > 0 ? tk().accent : (ds2 < 0 ? tk().red : tk().warm);
+      el('line', {x1:CX, y1:CY, x2:px, y2:py, stroke:col, 'stroke-width':'1.3', 'stroke-dasharray':'4 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:5, fill:col}, gDyn);
+      el('text', {x:px+8, y:py+4, 'font-size':'11.5', fill:col, text:'ds² = '+num(ds2,2)}, gDyn);
+      var ratio = 1/Math.sqrt(f);
+      document.getElementById('cone-read').innerHTML =
+        'f = '+num(f,2)+'　光速 dx/dt = 1/√f = '+num(ratio,3)+'　'+
+        '检验步长 dt=0.7、dx=0.5：ds² = '+num(ds2,3)+'　'+
+        (ds2>0?'（类时）':(ds2<0?'（类空）':'（光线）'));
+    }
+    L.bind('s-f', draw);
+    draw();
+  })();
+}
+bootAll();
+window.Lab.onTheme(bootAll);
+</script>
+<script>
+  Lab.widgets.lightCone(document.getElementById('cone-demo2'), {
+    height: 260, range: 3, compact: true, event: [1.2, 0.6]
+  });
+</script>
+</body>
+</html>

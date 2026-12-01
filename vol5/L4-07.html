@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-07 时空间隔与因果结构 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 1 章 · L4-07</span></div>
+  <h1>时空间隔与因果结构</h1>
+  <p class="standfirst">中午十二点，你在教室里翻书；同一时刻，四光年外的一粒尘埃被星光照到。这两件事谁先谁后？问了也白问——它们隔得太远，任何信号都来不及在两者之间跑一趟，“先后”没有操作意义。可要是另一件事发生在你桌上，晚一纳秒，先后就是铁打的。区分这两种“远”，只需要一个带负号的平方和。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L4-05、L4-06</span>
+    <span>这一节解决：间隔不变 · 三类因果 · 光锥 · 固有时</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节的记账方式。</b>继续保留显式 \(c\)，间隔写成 \(s^2=c^2\Delta t^2-|\Delta\mathbf x|^2\)，单位是 \(\mathrm{m^2}\)，类时为正。算例里的 \(c\) 取 \(3\times10^8\ \mathrm{m/s}\)，光年取 \(9.46\times10^{15}\ \mathrm{m}\)，与原文一致。四维矢量与指标升降留到第 2 章；本节只用 \(ct\) 与 \(x\) 两个坐标画图。</p>
+</div>
+
+<p class="lede">前六课讲的都是“变”：同时变、钟变慢、尺变短、速度合成变。如果一切都在变，物理就没有稳定的东西了。这一节要找那个不变的核心：两个事件之间的时空间隔。它像欧氏几何里的距离，却带一个负号；正是这个负号，把时间与空间缝成一张时空，并决定了谁能影响谁。</p>
+
+<p class="sym-line">这一节反复用四个符号：<button type="button" class="sym-hit" data-sym="beta" data-vol="5">β</button> 速度比、<button type="button" class="sym-hit" data-sym="gamma" data-vol="5">γ</button> 洛伦兹因子、<button type="button" class="sym-hit" data-sym="s2" data-vol="5">s²</button> 时空间隔、<button type="button" class="sym-hit" data-sym="tau" data-vol="5">Δτ</button> 固有时。点一下看卡片。</p>
+
+<h2 id="s-L4-07-01">从变换里挖出不变量</h2>
+
+<p>L4-05 的练习已经算过：沿 \(x\) 的 boost 下，\(c^2t^2-x^2\) 不变。把垂直方向补进去，两个事件之间的间隔定义为</p>
+
+<div class="eq" id="eq-5-1-7-01">
+  \[ s^2=c^2\Delta t^2-\Delta x^2-\Delta y^2-\Delta z^2=c^2\Delta t'^2-\Delta x'^2-\Delta y'^2-\Delta z'^2. \]
+</div>
+
+<p>验证只消代一次：\(ct'=\gamma(ct-\beta x)\)、\(x'=\gamma(x-\beta ct)\)，平方相减，交叉项 \(-2\beta ctx\) 与 \(+2\beta ctx\) 相消，剩下 \(\gamma^2(1-\beta^2)(c^2t^2-x^2)\)，而 \(\gamma^2(1-\beta^2)=1\)。垂直分量在 boost 下不动，所以完整的四维式子成立。</p>
+
+<p>这件事的意义可以借平面几何对照。平面上转一个角，\(x^2+y^2\) 不变；那是“长度”。时空里做 boost，\(c^2t^2-x^2-y^2-z^2\) 不变；那是“间隔”。洛伦兹变换就是时空中的旋转，只是时间轴与空间轴之间的“角”是双曲的，所以不变量里出现的是平方差而不是平方和。换成快度写，\(ct'\) 与 \(x'\) 是 \(ct\) 与 \(x\) 的双曲旋转，间隔不变与 \(\cosh^2\phi-\sinh^2\phi=1\) 是同一句话。</p>
+
+<p>时间与空间各自都随参考系变，它们的这个组合不变。这一点必须先站稳，否则后面所有“因果”“先后”的讨论都悬空。举一个数：\(ct=300\ \mathrm{m}\)、\(x=200\ \mathrm{m}\)，间隔 \(90000-40000=50000\ \mathrm{m^2}\)。换到 \(0.6c\) 的系，\(ct'=1.25(300-0.6\times200)=225\ \mathrm{m}\)、\(x'=1.25(200-180)=25\ \mathrm{m}\)，间隔 \(50625-625=50000\ \mathrm{m^2}\)，一毫不差。</p>
+
+<h2 id="s-L4-07-02">三种间隔，三种因果地位</h2>
+
+<p>间隔是一个带符号的量，符号比大小重要。按 \(s^2\) 的符号分成三类。</p>
+
+<p><b>类时（\(s^2\gt0\)）：</b>\(|\Delta\mathbf x|\lt c|\Delta t|\)。两事件之间来得及用比光慢的东西走一趟。存在一个惯性系使二者同地：取 \(v=\Delta x/\Delta t\)，因为 \(|v|\lt c\)，这个系合法；在该系中 \(\Delta x'=0\)，时间差 \(\Delta t'=\sqrt{s^2}/c\)。这个值还是所有惯性系中<b>最小</b>的时间差，它就是沿惯性世界线的固有时。</p>
+
+<p><b>类光（\(s^2=0\)）：</b>\(|\Delta\mathbf x|=c|\Delta t|\)。只有以光速传播的信号能连接两者。不存在使它们同地或同时的惯性系。光锥面就是这一类点的集合。</p>
+
+<p><b>类空（\(s^2\lt0\)）：</b>\(|\Delta\mathbf x|\gt c|\Delta t|\)。连光都来不及。存在一个惯性系使二者同时：取 \(v=c^2\Delta t/\Delta x\)，由类空条件得 \(|v|\lt c\)，合法；不存在使它们同地的惯性系。先后顺序可以因系而变。</p>
+
+<p>因果性只沿类时或类光方向传播。若两事件类空，任何信号都来不及从其一到另一，“谁先谁后”没有物理意义。这句话不是哲学表态，它有构造性的证明：同时系的速度就摆在那里，算得出来，而且小于 \(c\)。</p>
+
+<figure class="lab" id="fig-cone">
+  <div class="lab-head"><span class="fig-no">图 1-20</span><h3>光锥把时空分成可达、可被影响、够不着</h3></div>
+  <div id="cone-demo"></div>
+  <figcaption class="lab-foot"><p>横轴 \(x\)，纵轴 \(ct\)，原点是一个事件 \(P\)。两条 \(45^\circ\) 线是光的世界线，上方楔形是未来光锥，下方是过去光锥，左右两片是类空区。直接拖动红点，或在图上用方向键微移：落在楔形里是类时（存在同地系），落在线上是类光，落在左右是类空（存在同时系）。读数同时给出 \(s^2\) 的数值、符号与因果类型，类时还给出固有时。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-07-03">先后能不能反转：把判据算成数</h2>
+
+<p>L4-02 说类空事件的先后可以反转，当时只有定性的车厢图。现在给定量判据。时间差的变换是</p>
+
+<div class="eq" id="eq-5-1-7-02">
+  \[ \Delta t'=\gamma\left(\Delta t-\frac{v\Delta x}{c^2}\right). \]
+</div>
+
+<p>要让两事件在 \(S'\) 中同时，令括号为零：\(v=c^2\Delta t/\Delta x\)。若间隔类空，\(|\Delta x|\gt c|\Delta t|\)，于是 \(|v|=c^2|\Delta t|/|\Delta x|\lt c\)，这个 \(S'\) 合法——确实存在一个惯性系让两事件同时。把 \(v\) 取成略大或略小于这个值，\(\Delta t'\) 就变号，先后反转。反转的临界速度正是“同时系”的速度。</p>
+
+<p>类时情形反过来。要 \(\Delta t'=0\) 仍需 \(v=c^2\Delta t/\Delta x\)，但类时给 \(|\Delta x|\lt c|\Delta t|\)，于是 \(|v|\gt c\)，不合法。所以类时事件的先后不可能反转。因果不被推翻，靠的就是这个不等式，不需要额外的公理。</p>
+
+<figure class="lab" id="fig-order">
+  <div class="lab-head"><span class="fig-no">图 1-21</span><h3>换系时时间差怎样变号</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="不同空间间隔下时间差随参考系速度变化的曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-x21">空间间隔 Δx（米） <output id="o-x21">2.0</output></label><input id="s-x21" type="range" min="0" max="3" step="0.1" value="2" data-dp="1"></div>
+    <div class="ctrl"><label for="s-b21">参考系速度 β=v/c <output id="o-b21">0.40</output></label><input id="s-b21" type="range" min="-0.95" max="0.95" step="0.01" value="0.4" data-dp="2"></div>
+    <div class="readout" id="order-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>固定 \(c\Delta t=1\ \mathrm{m}\)，横轴是 \(S'\) 的速度 \(\beta\)，纵轴是 \(S'\) 中的 \(c\Delta t'\)。零线（图左标着“同时：Δt′ = 0”）就是同时面。\(\Delta x\lt1\) 时曲线整体在零线上方，怎么换系都翻不过去；\(\Delta x\gt1\) 时曲线穿过零线，穿越点的速度就是同时系的速度 \(c/\Delta x\)，两侧符号相反。拖 \(\Delta x\) 看曲线从“不穿”变成“穿”，拖 \(\beta\) 读当前的时间差。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-07-04">光锥：谁能影响谁</h2>
+
+<p>现在把三类间隔画到同一张图上。为什么非要画？因为因果不是一个代数不等式，而是一块区域——“从这里出发，哪些地方来得及去”。取事件 \(P\) 为原点，横轴 \(x\)、纵轴 \(ct\)。光速不变在这里变成一句很硬的话：光的世界线斜率只能是 \(\pm1\)。于是 \(x=\pm ct\) 两条 \(45^\circ\) 直线把整张图切开，三个区域各对应一种间隔符号。先看图，再回去看式子，会发现它们是同一件事的两种写法。</p>
+
+<p><b>未来光锥内部：</b>\(ct\gt|x|\)，即 \(s^2\gt0\) 且 \(t\gt0\)。这是 \(P\) 能施加影响的全部区域。任何从 \(P\) 出发的粒子或信号，世界线都必须落在锥内或锥面上；想落到锥外，就得有超光速，而 L4-06 已经证明那不可能。</p>
+
+<p><b>过去光锥内部：</b>\(ct\lt-|x|\)，即 \(s^2\gt0\) 且 \(t\lt0\)。这是能影响 \(P\) 的全部区域。天文观测看到的都是这个区域里的事件：星光从过去光锥面进入望远镜。</p>
+
+<p><b>锥外（类空区）：</b>\(|ct|\lt|x|\)。与 \(P\) 无因果联系。这里要小心一个措辞：“没有因果联系”不等于“不存在”。这些事件照样真实发生，只是任何信号都来不及在它们与 \(P\) 之间跑一趟。在某个惯性系中，它们与 \(P\) 同时；换一个系，先后就颠倒。先后都能翻，说明它本来就不是一个物理上有意义的顺序——不是我们不知道，而是“同时”这件事本身依赖参考系。</p>
+
+<p>图上的“同时面”也值得看一眼。在 \(S\) 中同时的事件连成水平线；在 \(S'\) 中同时的事件连成斜线，斜率是 \(\beta\)。换系就是倾斜同时面。倾斜之后，原本水平的同时面扫过的“上下”不同——这就是同时性相对性的几何图像，也是 L4-02 那节车厢实验的底图。所以判断因果只需要两步：先画锥，再看点落在哪边；代数上就是算 \(s^2\) 的符号。图与式子互为验算。</p>
+
+<h2 id="s-L4-07-05">固有时：世界线的“长度”</h2>
+
+<p>沿一条世界线运动，每一小段的间隔除以 \(c\) 就是这一小段经历的固有时：</p>
+
+<div class="eq" id="eq-5-1-7-03">
+  \[ \mathrm d\tau=\frac{1}{c}\sqrt{c^2\mathrm dt^2-\mathrm d\mathbf x^2}=\mathrm dt\sqrt{1-\frac{u^2}{c^2}}=\frac{\mathrm dt}{\gamma}. \]
+</div>
+
+<p>整条世界线的固有时是积分：</p>
+
+<div class="eq" id="eq-5-1-7-04">
+  \[ \Delta\tau=\frac1c\int\sqrt{\mathrm ds^2}. \]
+</div>
+
+<p>在 \(x\)-\(ct\) 图上，惯性世界线是直线，它的固有时最大；折线（掉头）的积分更小。这与欧氏几何“两点之间直线最短”正好相反——闵可夫斯基几何里，<b>直线最长</b>。原因还是那个负号：空间绕路会增加被减去的项，于是剩下的“时间长度”变小。</p>
+
+<p>双生子就是这条定理的算术版。地球世界线近似直线，固有时 20 年；飞船折线，固有时 12 年。谁的“路径”更长，由 \(\int\sqrt{\mathrm ds^2}\) 决定，不需要“谁绝对静止”这种说法。飞船掉头时确实有加速度，但固有时是沿世界线逐段累加的，加速度只影响飞船自己那一段的积分，不改变“直线最长”的几何结论。</p>
+
+<figure class="lab" id="fig-tau">
+  <div class="lab-head"><span class="fig-no">图 1-22</span><h3>纸面更长的折线，固有时反而更短</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="双生子世界线：直线与折线的固有时对比"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-b22">飞船速度 β=v/c <output id="o-b22">0.80</output></label><input id="s-b22" type="range" min="0.1" max="0.95" step="0.01" value="0.8" data-dp="2"></div>
+    <div class="readout" id="tau-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>竖线是留在地球的世界线，朱红折线是飞船：出去五年、回来五年（坐标时间共十年）。等比例画图，所以光的世界线是 \(45^\circ\) 虚线。拖 \(\beta\)：\(\beta\) 越大，折线越平，飞船在图上走过的“路”越长，可它的固有时 \(10/\gamma\) 越短。\(\beta=0.8\) 时地球过 10 年，飞船只过 6 年——与图上哪条线更长无关。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-07-06">数值算例</h2>
+
+<p><b>算例 7.1 · 判定间隔类型。</b>在 \(S\) 中，两事件相隔 \(\Delta t=1.0\ \mathrm{\mu s}\)、\(\Delta x=200\ \mathrm{m}\)。求 \(s^2\) 并判定类型；能否找到惯性系使两事件同时？同地？</p>
+
+<p>光走过的距离：\(c\Delta t=3\times10^8\ \mathrm{m/s}\times1.0\times10^{-6}\ \mathrm{s}=300\ \mathrm{m}\)。间隔：\(s^2=(300)^2-(200)^2=90000-40000=50000\ \mathrm{m^2}\gt0\)，类时。</p>
+
+<p>同地系：取 \(v=\Delta x/\Delta t=200/(1.0\times10^{-6})=2.0\times10^8\ \mathrm{m/s}=0.667c\)，此时 \(\Delta x'=0\)；\(\gamma=1.342\)，\(\Delta t'=\Delta t/\gamma=7.45\times10^{-7}\ \mathrm{s}\)，与 \(\sqrt{s^2}/c=223.6/(3\times10^8)=7.45\times10^{-7}\ \mathrm{s}\) 一致。</p>
+
+<p>能否同时：需 \(v=c^2\Delta t/\Delta x=9\times10^{16}\times10^{-6}/200=4.5\times10^8\ \mathrm{m/s}\gt c\)，不合法。故不存在使两事件同时的惯性系——这正是类时间隔的特征。</p>
+
+<p>量纲：\(s^2\) 是 \(\mathrm{m^2}\)，\(\sqrt{s^2}/c\) 是 \(\mathrm{s}\)。适用条件：平直时空、惯性系；若两事件沿任意方向，用 \(|\Delta\mathbf x|\) 而不是单个分量。</p>
+
+<p><b>算例 7.2 · 类空间隔的“同时系”。</b>两事件在 \(S\) 中相隔 \(\Delta x=1.0\ \mathrm{ly}\)、\(\Delta t=0\)。求 \(s^2\)，并求使它们同时的 \(S'\) 速度；再求使先后反转所需的速度范围。</p>
+
+<p>间隔：\(s^2=0-(1.0\ \mathrm{ly})^2\lt0\)，类空。</p>
+
+<p>同时系：\(v=c^2\Delta t/\Delta x=0\)，在 \(S\) 中已经同时；任何 \(v\ne0\) 的系都会让它们不同时，且符号随 \(v\) 变号。</p>
+
+<p>先后反转：取 \(v=0.5c\)，\(\Delta t'=\gamma(0-v\Delta x/c^2)=-\gamma v\Delta x/c^2\lt0\)；取 \(v=-0.5c\)，变正。两类速度都合法（\(|v|\lt c\)），故先后确实可反转。</p>
+
+<p>数值：\(1\ \mathrm{ly}=9.46\times10^{15}\ \mathrm{m}\)，\(v\Delta x/c^2=0.5\times9.46\times10^{15}/(9\times10^{16})=0.0526\ \mathrm{s}\)。量纲：\(v\Delta x/c^2\) 是 \(\mathrm{s}\)。适用条件：类空；若 \(s^2\gt0\)，同样的 \(v\) 不能反转先后（需 \(v\gt c\)）。</p>
+
+<div class="wrong">
+  <span class="tag">符号约定前后打架</span>
+  <p>把 \(s^2\) 写成 \(\Delta\mathbf x^2-c^2\Delta t^2\)，却仍称“类时为正”。本卷统一取 \(s^2=c^2\Delta t^2-\Delta\mathbf x^2\)，类时为正、类空为负。换约定不是不行，但必须全卷统一；半路换号，光锥会翻，因果判断会整片作废。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">用空间距离单独判因果</span>
+  <p>说“相距一光年、只隔一秒，所以能影响”，或者反过来“离得近就一定能影响”。判据只有一个：算 \(s^2\)。相距再近，若 \(\Delta t=0\) 且 \(\Delta x\ne0\)，仍是类空；相距再远，只要 \(c|\Delta t|\) 更大，就是类时。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把“折线纸面更长”当成固有时更大</span>
+  <p>用尺子在图上量折线与直线，得出“飞船走的路更长，所以更老”。纸面长度不是固有时；固有时要按 \(\int\sqrt{\mathrm ds^2}\) 逐段累加。负号让折线的积分变小，所以掉头的那位更年轻。图上长短只反映坐标，不反映钟。</p>
+</div>
+
+<h2 id="s-L4-07-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>两事件在 \(S\) 中 \(\Delta t=2\ \mathrm{\mu s}\)、\(\Delta x=0.5\ \mathrm{m}\)。求 \(s^2\) 并判定类型。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>计算：</b>\(c\Delta t=600\ \mathrm{m}\)；\(s^2=600^2-0.5^2=359999.75\ \mathrm{m^2}\gt0\)，类时。</p>
+    <p><b>固有时：</b>\(\Delta\tau=\sqrt{s^2}/c=599.9998/(3\times10^8)=2.0\ \mathrm{\mu s}\)，几乎等于 \(\Delta t\)，因为 \(\Delta x\) 极小。</p>
+    <p><b>要点：</b>类时间隔给“可被同一物体经历”的时间；\(\Delta x\) 越小，固有时越接近坐标时间。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>证明：若 \(s^2\lt0\)，则存在惯性系使 \(\Delta t'=0\)；并求该系的速度。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>求速度：</b>令 \(\Delta t'=\gamma(\Delta t-v\Delta x/c^2)=0\)，得 \(v=c^2\Delta t/\Delta x\)。</p>
+    <p><b>合法性：</b>类空给 \(|\Delta x|\gt c|\Delta t|\)，故 \(|v|=c^2|\Delta t|/|\Delta x|\lt c\)，是合法惯性系。</p>
+    <p><b>要点：</b>这就是“类空事件可同时”的构造性证明；反过来，类时事件要“同时”需 \(|v|\gt c\)，不合法。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>若两事件间隔恰好为零（\(s^2=0\)），它们是否一定“由光连接”？若在 \(S\) 中 \(\Delta x=c\Delta t\)，换到 \(S'\) 后还是 \(\Delta x'=c\Delta t'\) 吗？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>第一问：</b>是。类光间隔意味着存在一条光的世界线连接两者（平直时空中）；\(s^2=0\) 的定义就是“光速可达”。</p>
+    <p><b>第二问：</b>是。由间隔不变，\(s^2=0\) 在任何惯性系都是 0，故 \(\Delta x'=c\Delta t'\)。这就是“光速不变”的几何表述。</p>
+    <p><b>要点：</b>\(s^2=0\) 是洛伦兹变换不动的那张光锥；所有光事件都在锥面上，换系只是沿锥面重新参数化。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-06.html"><span class="dir">上一课 · L4-06</span><span class="to">← 速度合成与光行差</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootAll(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+
+  /* ---------- 图 1-21 先后反转 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-order svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 90, X1 = 680, Y0 = 190, Y1 = 70, Y2 = 310;
+    var i, x, y;
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y2, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-6, y:Y0+36, 'text-anchor':'end', 'font-size':'11.5', fill:tk().muted, text:'β'}, gBase);
+    el('text', {x:X0-52, y:Y1-16, 'font-size':'11.5', fill:tk().muted, text:'cΔt′ (m)'}, gBase);
+    for(i=0;i<=6;i++){
+      x = X0+(X1-X0)*i/6;
+      var bv = -0.95+1.9*i/6;
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0+19, 'text-anchor':'middle', 'font-size':'11.5', fill:tk().muted, text:num(bv,2)}, gBase);
+    }
+    for(i=0;i<=6;i++){
+      y = Y2-(Y2-Y1)*i/6;
+      var yv = -3+6*i/6;
+      el('line', {x1:X0-4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0-24, y:y+3, 'text-anchor':'end', 'font-size':'11.5', fill:tk().muted, text:String(yv)}, gBase);
+    }
+    el('text', {x:X0+8, y:Y0-8, 'font-size':'11.5', fill:tk().warm, text:'同时：Δt′ = 0'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var dx = parseFloat(document.getElementById('s-x21').value);
+      var b = parseFloat(document.getElementById('s-b21').value);
+      L.clear(gDyn);
+      var d = '', pen = false;
+      for(i=0;i<=400;i++){
+        var bb = -0.95+1.9*i/400;
+        var g = 1/Math.sqrt(1-bb*bb);
+        var val = g*(1-bb*dx);
+        x = X0+(X1-X0)*(bb+0.95)/1.9;
+        y = Y0-(Y2-Y1)*0.5*val/3;
+        if(!isFinite(val) || val > 3.1 || val < -3.1){ pen = false; continue; }
+        d += (pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+        pen = true;
+      }
+      el('path', {d:d, class:'curve'}, gDyn);
+
+      /* 零交点 */
+      if(dx > 1.01){
+        var b0 = 1/dx;
+        var xz = X0+(X1-X0)*(b0+0.95)/1.9;
+        el('line', {x1:xz, y1:Y1, x2:xz, y2:Y2, stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'4 4'}, gDyn);
+        el('text', {x:xz+5, y:Y1+14, 'font-size':'11.5', fill:tk().warm, text:'β='+num(b0,2)}, gDyn);
+        el('circle', {cx:xz, cy:Y0, r:4, fill:tk().warm}, gDyn);
+      }
+
+      var g2 = 1/Math.sqrt(1-b*b);
+      var v2 = g2*(1-b*dx);
+      var px = X0+(X1-X0)*(b+0.95)/1.9;
+      var py = Y0-(Y2-Y1)*0.5*v2/3;
+      el('circle', {cx:px, cy:Math.min(Math.max(py,Y1),Y2), r:6, fill:tk().red}, gDyn);
+
+      var s2 = 1-dx*dx;
+      var typ = s2 > 0.01 ? '类时' : (s2 < -0.01 ? '类空' : '类光');
+      document.getElementById('order-read').innerHTML =
+        'Δx = <b>'+num(dx,1)+'</b> m　β = <b>'+num(b,2)+'</b>　'+
+        's² = <b>'+num(s2,2)+' m²</b>（'+typ+'）　cΔt′ = <b>'+num(v2,2)+' m</b>'+
+        (dx > 1.01 ? '　同时系 β = '+num(1/dx,2) : '　曲线不穿零线，先后翻不过来');
+    }
+    L.bind('s-x21', draw);
+    L.bind('s-b21', draw);
+  })();
+
+  /* ---------- 图 1-22 固有时 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-tau svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var ox = 220, oy = 330, sc = 26;
+    var i;
+
+    el('line', {x1:60, y1:oy, x2:690, y2:oy, class:'axis'}, gBase);
+    el('line', {x1:ox, y1:oy, x2:ox, y2:44, class:'axis'}, gBase);
+    el('text', {x:684, y:oy+19, 'font-size':'11.5', fill:tk().muted, text:'x'}, gBase);
+    el('text', {x:ox-34, y:44, 'text-anchor':'end', 'font-size':'11.5', fill:tk().muted, text:'ct'}, gBase);
+    for(i=1;i<=10;i++){
+      el('line', {x1:ox-sc*10, y1:oy-sc*i, x2:ox+sc*5, y2:oy-sc*i, class:'grid'}, gBase);
+      if(i%2===0){
+        el('text', {x:ox-8, y:oy-sc*i+4, 'text-anchor':'end', 'font-size':'11.5', fill:tk().muted, text:String(i)}, gBase);
+      }
+    }
+    for(i=0;i<=4;i++){
+      el('line', {x1:ox+sc*i, y1:oy, x2:ox+sc*i, y2:oy+5, stroke:tk().muted}, gBase);
+      el('text', {x:ox+sc*i, y:oy+18, 'text-anchor':'middle', 'font-size':'11.5', fill:tk().muted, text:String(i)}, gBase);
+    }
+    /* 光的世界线 */
+    el('line', {x1:ox, y1:oy, x2:ox+sc*10, y2:oy-sc*10, class:'ghost'}, gBase);
+    el('line', {x1:ox, y1:oy, x2:ox-sc*8, y2:oy-sc*8, class:'ghost'}, gBase);
+    el('text', {x:ox+sc*10-30, y:oy-sc*10+4, 'font-size':'11.5', fill:tk().muted, text:'光'}, gBase);
+    /* 地球世界线 */
+    el('line', {x1:ox, y1:oy, x2:ox, y2:oy-sc*10, stroke:tk().accent, 'stroke-width':'2.4'}, gBase);
+    el('text', {x:ox+8, y:oy-sc*8, 'font-size':'11.5', fill:tk().accent, text:'地球'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var b = parseFloat(document.getElementById('s-b22').value);
+      L.clear(gDyn);
+      var d = b*5;
+      var ax = ox+sc*d, ay = oy-sc*5;
+      el('line', {x1:ox, y1:oy, x2:ax, y2:ay, stroke:tk().red, 'stroke-width':'2.4', 'stroke-dasharray':'7 4'}, gDyn);
+      el('line', {x1:ax, y1:ay, x2:ox, y2:oy-sc*10, stroke:tk().red, 'stroke-width':'2.4', 'stroke-dasharray':'7 4'}, gDyn);
+      el('circle', {cx:ax, cy:ay, r:5, fill:tk().red}, gDyn);
+      el('text', {x:ax+8, y:ay-8, 'font-size':'11.5', fill:tk().red, text:'掉头'}, gDyn);
+      el('circle', {cx:ox, cy:oy, r:5, fill:tk().ink}, gDyn);
+      el('circle', {cx:ox, cy:oy-sc*10, r:5, fill:tk().ink}, gDyn);
+      el('text', {x:ox+10, y:oy-6, 'font-size':'11.5', fill:tk().muted, text:'出发'}, gDyn);
+      el('text', {x:ox+10, y:oy-sc*10+14, 'font-size':'11.5', fill:tk().muted, text:'重逢'}, gDyn);
+
+      var g = 1/Math.sqrt(1-b*b);
+      var tau = 10/g;
+      document.getElementById('tau-read').innerHTML =
+        'β = <b>'+num(b,2)+'</b>　γ = <b>'+num(g,3)+'</b>　'+
+        '地球固有时 = <b>10 年</b>　飞船固有时 = <b>'+num(tau,2)+' 年</b>　'+
+        '差距 = <b>'+num(10-tau,2)+' 年</b>';
+    }
+    L.bind('s-b22', draw);
+  })();
+}
+bootAll();
+window.Lab.onTheme(bootAll);
+</script>
+<script>
+  Lab.widgets.lightCone(document.getElementById('cone-demo'), {
+    height: 340, range: 3.4, event: [2, 1.5]
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L6-08 里奇张量与标量曲率：把曲率缩成一个“体积账” · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 7 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L6-01.html">01</a><a href="L6-02.html">02</a><a href="L6-03.html">03</a>
+    <a href="L6-04.html">04</a><a href="L6-05.html">05</a><a href="L6-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 7 卷 · 第 2 章 · L6-08</span></div>
+  <h1>里奇张量与标量曲率：把曲率缩成一个“体积账”</h1>
+  <p class="standfirst">二十个分量，十条方程。数字对不上。爱因斯坦当年盯着的就是这个缺口：黎曼张量把曲率讲得最全，可物质的能动张量只有十个分量，谁也拿二十个去配十个。中间必须有一道“压缩”的手续，压出来的东西还得正好剩下十条。这道手续叫缩并，压出来的东西叫里奇张量。问题是：能压的方式不止一种，凭什么只留一种？留下来的那一种，几何上又量的是什么？</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L6-07 黎曼曲率张量</span>
+    <span>这一节解决：缩并的唯一性 · 球面的里奇 · 体积亏损 · 里奇与外尔的分工</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本卷的单位记账。</b>正文与公式取 \(G=c=1\)，度规号差 \((+,-,-,-)\)；算例恢复 SI，每个数带单位。这一节从头到尾只有几何量，没有出现 \(G\)，所以 \(G=c=1\) 在这里暂时只是“长度就是时间”的约定：度规分量的量纲统一，缩并时不必一路背着 \(c\) 的幂次。里奇张量的定义固定为 \(R_{\mu\nu}=R^{\rho}{}_{\mu\rho\nu}\)，全书不改；换一本书对照之前，先查它的黎曼张量是怎么定号的。</p>
+</div>
+
+<p class="lede">办公室的地板上摊着一张世界地图。格陵兰比非洲还大，南极洲被拉成一条横贯底边的白带。这不是制图员偷懒，是球面放不进平面。可如果你只允许自己在球面上量——量三角形的内角和，量一个圆的周长——你照样能发现脚下是弯的，而且量出来的那个“弯的程度”，换任何一张地图都不变。里奇张量想干的事，比这更细一层：它不问“整块曲面有多弯”，它问“在这一点上，一个小球的体积比平直空间里同样半径的球少了多少”。少掉的那一点，恰好可以由十个分量记账。</p>
+
+<h2 id="s-L6-08-01">四种缩并，三种是零</h2>
+
+<p>黎曼张量 \(R^{\rho}{}_{\sigma\mu\nu}\) 上上下下四个指标。要把它降成二阶，就得挑一个上指标和一个下指标，令它们同名求和。四个指标里上指标只有 \(\rho\) 一个，所以可挑的只有三对：\((\rho,\sigma)\)、\((\rho,\mu)\)、\((\rho,\nu)\)。三种缩法，结果分别是什么？</p>
+
+<p>先看 \((\rho,\sigma)\)：</p>
+
+<div class="eq" id="eq-7-2-8-01">
+  \[ R^{\rho}{}_{\rho\mu\nu}=g^{\rho\sigma}R_{\rho\sigma\mu\nu}=0. \]
+</div>
+
+<p>为什么是零，不用算，看对称性。黎曼张量对前两个指标反对称，\(R_{\rho\sigma\mu\nu}=-R_{\sigma\rho\mu\nu}\)；度规 \(g^{\rho\sigma}\) 对这两个指标对称。把一个对称张量和一个反对称张量完全缩并，等于把同一堆数正着加一遍、再倒着加一遍：</p>
+
+<div class="eq" id="eq-7-2-8-02">
+  \[ g^{\rho\sigma}R_{\rho\sigma\mu\nu}=-g^{\rho\sigma}R_{\sigma\rho\mu\nu}=-g^{\sigma\rho}R_{\sigma\rho\mu\nu}=-g^{\rho\sigma}R_{\rho\sigma\mu\nu}. \]
+</div>
+
+<p>中间那步只是把哑指标改个名字。于是这个量等于它自己的相反数，只能是零。同样的道理用在 \((\rho,\nu)\) 上：那时缩的是一、四两个指标，而成对交换对称给 \(R_{\rho\sigma\mu\nu}=R_{\mu\nu\rho\sigma}\)，一、四之间没有现成的反对称可用——这一步要小心，缩 \((\rho,\nu)\) 得到的并不是零，而是 \(g^{\rho\sigma}R_{\rho\sigma\mu\nu}=g^{\rho\sigma}R_{\mu\nu\rho\sigma}\)，它等于负的里奇。所以真正非零的缩法只有两种，互为相反数，差一个整体符号。</p>
+
+<p>约定取 \((\rho,\mu)\) 这一种，并且把位置写死：</p>
+
+<div class="eq" id="eq-7-2-8-03">
+  \[ R_{\mu\nu}=R^{\rho}{}_{\mu\rho\nu}=g^{\rho\sigma}R_{\rho\mu\sigma\nu}. \]
+  <span class="no">7.2.4</span>
+</div>
+
+<p>注意指标的位置不是装饰。\(R^{\rho}{}_{\mu\rho\nu}\) 里，被缩掉的是第一和第三；写成 \(R^{\rho}{}_{\mu\nu\rho}\) 就是另一个张量，整体差一个负号。这个负号会一路传到标量曲率，传到爱因斯坦张量，最后把场方程的右边搬到左边。本卷从这里定死，后面不再提醒。</p>
+
+<p>里奇张量还有一个白送的性质：对称。</p>
+
+<div class="eq" id="eq-7-2-8-04">
+  \[ R_{\mu\nu}=R_{\nu\mu}. \]
+</div>
+
+<p>证明要用黎曼的成对交换对称与第一比安基（L6-07 的两条）：把 \(R_{\rho\mu\sigma\nu}\) 循环置换三次，再用成对交换翻两次符号，正好回到自身。四维里，一个对称二阶张量有 \(4\times5/2=10\) 个独立分量。二十缩成十，数目对上了。这不是巧合，它是场方程只能有十条的根本原因。</p>
+
+<p>顺手记下另一个常用的量。把里奇再缩一次，得到标量曲率：</p>
+
+<div class="eq" id="eq-7-2-8-05">
+  \[ R=g^{\mu\nu}R_{\mu\nu}. \]
+</div>
+
+<p>黎曼的四个指标全被缩光，剩下的当然是一个标量——一个与坐标无关的数。一个点上只有一个数，这就是它能被叫作“曲率标尺”的原因。</p>
+
+<h2 id="s-L6-08-02">球面：三个分量，逐项数出来</h2>
+
+<p>抽象的定义谁都会写，真要看懂，得把一个具体的曲面算到底。仍旧用单位球面：</p>
+
+<div class="eq" id="eq-7-2-8-06">
+  \[ \mathrm ds^{2}=\mathrm d\theta^{2}+\sin^{2}\theta\,\mathrm d\phi^{2}. \]
+</div>
+
+<p>L6-07 已经算过它的非零黎曼分量：\(R^{\theta}{}_{\phi\theta\phi}=\sin^{2}\theta\)、\(R^{\phi}{}_{\theta\phi\theta}=1\)，以及它们的反对称伙伴。这里只做一件事：按定义把 \(\mu\nu\) 取遍 \(\theta\theta\)、\(\phi\phi\)、\(\theta\phi\) 三种，逐项代进去。</p>
+
+<p><b>先算 \(R_{\theta\theta}\)。</b>按定义要让 \(\rho\) 跑遍 \(\theta,\phi\)：</p>
+
+<div class="eq" id="eq-7-2-8-07">
+  \[ R_{\theta\theta}=R^{\rho}{}_{\theta\rho\theta}=R^{\theta}{}_{\theta\theta\theta}+R^{\phi}{}_{\theta\phi\theta}. \]
+</div>
+
+<p>第一项的两个下指标都是 \(\theta\)，黎曼对最后两个指标反对称，这一项恒为零。第二项就是上面列出的 \(1\)。所以</p>
+
+<div class="eq" id="eq-7-2-8-08">
+  \[ R_{\theta\theta}=1. \]
+</div>
+
+<p><b>再算 \(R_{\phi\phi}\)。</b>同样展开：</p>
+
+<div class="eq" id="eq-7-2-8-09">
+  \[ R_{\phi\phi}=R^{\rho}{}_{\phi\rho\phi}=R^{\theta}{}_{\phi\theta\phi}+R^{\phi}{}_{\phi\phi\phi}=\sin^{2}\theta+0=\sin^{2}\theta. \]
+</div>
+
+<p><b>最后算 \(R_{\theta\phi}\)。</b></p>
+
+<div class="eq" id="eq-7-2-8-10">
+  \[ R_{\theta\phi}=R^{\rho}{}_{\theta\rho\phi}=R^{\theta}{}_{\theta\theta\phi}+R^{\phi}{}_{\theta\phi\phi}. \]
+</div>
+
+<p>第一项里第一、第三两个下指标都是 \(\theta\)，按缩并定义它等于 \(g^{\theta\sigma}R_{\sigma\theta\theta\phi}\)，而 \(R_{\sigma\theta\theta\phi}\) 最后两个指标相同，为零。第二项的最后两个下指标都是 \(\phi\)，同样为零。于是 \(R_{\theta\phi}=0\)，与对称性给的结果一致。</p>
+
+<div class="eq" id="eq-7-2-8-11">
+  \[ R_{\theta\theta}=1,\qquad R_{\phi\phi}=\sin^{2}\theta,\qquad R_{\theta\phi}=0. \]
+  <span class="no">7.2.5</span>
+</div>
+
+<p>把这三个数摆在桌上，有一件事值得停一下：它们里面没有 \(a\)。球面放大一倍，里奇分量一个都不变。这不是算错。\(\Gamma^{\theta}{}_{\phi\phi}=-\sin\theta\cos\theta\)、\(\Gamma^{\phi}{}_{\theta\phi}=\cot\theta\) 这些联络系数本来就不含 \(a\)——\(\theta,\phi\) 是无量纲的角度坐标，联络里出现的只有角度的函数。\(a\) 藏在度规的 \(g_{\phi\phi}=a^{2}\sin^{2}\theta\) 和逆度规里，要等到缩成标量时才出场。</p>
+
+<figure class="lab" id="fig-contract">
+  <div class="lab-head"><span class="fig-no">图 2-05</span><h3>缩并路径：四个指标怎么剩两个、再剩一个</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 400" role="img" aria-label="黎曼张量的指标缩并路径与球面里奇分量随半径的变化"><title>黎曼张量的指标缩并路径与球面里奇分量随半径的变化</title><desc>黎曼张量的指标缩并路径与球面里奇分量随半径的变化</desc><g><rect x="34" y="40" width="220" height="58" fill="var(--page)" stroke="var(--rule)" stroke-width="1"></rect><text x="144" y="65" font-size="13" text-anchor="middle" fill="var(--ink)">黎曼张量 R（四个指标）</text><text x="144" y="85" font-size="11" text-anchor="middle" fill="var(--muted)">独立分量 20</text><rect x="34" y="166" width="220" height="58" fill="var(--page)" stroke="var(--rule)" stroke-width="1"></rect><text x="144" y="191" font-size="13" text-anchor="middle" fill="var(--ink)">里奇张量 Rμν</text><text x="144" y="211" font-size="11" text-anchor="middle" fill="var(--muted)">独立分量 10</text><rect x="34" y="292" width="220" height="58" fill="var(--page)" stroke="var(--rule)" stroke-width="1"></rect><text x="144" y="317" font-size="13" text-anchor="middle" fill="var(--ink)">标量曲率 R</text><text x="144" y="337" font-size="11" text-anchor="middle" fill="var(--muted)">1 个数</text><line x1="144" y1="98" x2="144" y2="166" stroke="var(--accent)" stroke-width="1.4"></line><path d="M 139 160 L 144 166 L 149 160" fill="none" stroke="var(--accent)" stroke-width="1.4"></path><line x1="144" y1="224" x2="144" y2="292" stroke="var(--accent)" stroke-width="1.4"></line><path d="M 139 286 L 144 292 L 149 286" fill="none" stroke="var(--accent)" stroke-width="1.4"></path><text x="258" y="130" font-size="11" fill="var(--muted)">缩 (ρ,μ)</text><text x="258" y="258" font-size="11" fill="var(--muted)">缩 (μ,ν)</text></g><g><text x="258" y="147" font-size="11" fill="var(--red)">Rθθ = +1</text><text x="460" y="80" font-size="11" fill="var(--muted)" text-anchor="middle">球面的里奇分量</text><rect x="400" y="92" width="122" height="52" fill="var(--accent-soft)" stroke="var(--rule)" stroke-width="1"></rect><text x="461" y="112" font-size="11" text-anchor="middle" fill="var(--muted)">Rθθ</text><text x="461" y="132" font-size="14" text-anchor="middle" fill="var(--accent)">+1</text><rect x="522" y="92" width="122" height="52" fill="var(--page)" stroke="var(--rule)" stroke-width="1"></rect><text x="583" y="112" font-size="11" text-anchor="middle" fill="var(--muted)">Rθφ</text><text x="583" y="132" font-size="14" text-anchor="middle" fill="var(--muted)">0</text><rect x="400" y="144" width="122" height="52" fill="var(--page)" stroke="var(--rule)" stroke-width="1"></rect><text x="461" y="164" font-size="11" text-anchor="middle" fill="var(--muted)">Rφθ</text><text x="461" y="184" font-size="14" text-anchor="middle" fill="var(--muted)">0</text><rect x="522" y="144" width="122" height="52" fill="var(--page)" stroke="var(--rule)" stroke-width="1"></rect><text x="583" y="164" font-size="11" text-anchor="middle" fill="var(--muted)">Rφφ</text><text x="583" y="184" font-size="14" text-anchor="middle" fill="var(--accent)">+sin²θ</text><path d="M 390 92 L 384 92 L 384 196 L 390 196" fill="none" stroke="var(--ink-2)" stroke-width="1.2"></path><path d="M 654 92 L 660 92 L 660 196 L 654 196" fill="none" stroke="var(--ink-2)" stroke-width="1.2"></path><text x="400" y="262" font-size="12" fill="var(--ink-2)">R = gθθRθθ + gφφRφφ = 2/a² = 2 m⁻²</text><text x="400" y="284" font-size="12" fill="var(--ink-2)">K = R/2 = 1/a² = 1 m⁻²</text><text x="400" y="306" font-size="11" fill="var(--muted)">缩 (ρ,ν) 得同一张量，只是整体变号</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>左侧三级漏斗：二十个分量的黎曼张量缩掉一对指标得十个分量的里奇，再缩一次得标量曲率一个数，箭头旁注明每一步缩的是哪一对。图上取 \(a=1\ \mathrm{m}\)、缩第一与第三（缩 \((\rho,\mu)\)），得 \(R_{\theta\theta}=+1\)；右侧四格是球面里奇分量 \(R_{\theta\theta}=+1\)、\(R_{\theta\phi}=R_{\phi\theta}=0\)、\(R_{\phi\phi}=+\sin^{2}\theta\)，底下同时列出 \(R=2/a^{2}=2\ \mathrm{m^{-2}}\) 与 \(K=R/2=1/a^{2}=1\ \mathrm{m^{-2}}\)。把缩并位置换到第一与第四（缩 \((\rho,\nu)\)），同一张量整体变号，\(R_{\theta\theta}=-1\)。把半径 \(a\) 取到 \(2\ \mathrm{m}\)，\(R_{\theta\theta}\) 仍是 \(+1\)（里奇分量与 \(a\) 无关），\(R\) 与 \(K\) 则按 \(1/a^{2}\) 各降到四分之一，即 \(0.5\ \mathrm{m^{-2}}\) 与 \(0.25\ \mathrm{m^{-2}}\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-08-03">缩成标量：两个方向各贡献一份</h2>
+
+<p>半径 \(a\) 的球面，逆度规是 \(g^{\theta\theta}=1/a^{2}\)、\(g^{\phi\phi}=1/(a^{2}\sin^{2}\theta)\)。把上一段的结果代进去：</p>
+
+<div class="eq" id="eq-7-2-8-12">
+  \[
+  R=g^{\theta\theta}R_{\theta\theta}+g^{\phi\phi}R_{\phi\phi}
+  =\frac{1}{a^{2}}\cdot1+\frac{1}{a^{2}\sin^{2}\theta}\cdot\sin^{2}\theta
+  =\frac{2}{a^{2}}.
+  \]
+</div>
+
+<p>两个方向，各贡献 \(1/a^{2}\)。\(\sin^{2}\theta\) 在分母和分子上各出现一次，正好抵掉。这一步很像变魔术：里奇分量明明随 \(\theta\) 变（\(R_{\phi\phi}\) 在赤道最大、在两极最小），缩完却与 \(\theta\) 完全无关。它必须无关——球面上每一点的地位相同，标量曲率要是随 \(\theta\) 变，就等于说北极和赤道不一样弯，那还叫什么球面。</p>
+
+<div class="eq" id="eq-7-2-8-13">
+  \[ R=\frac{2}{a^{2}},\qquad K=\frac{R}{2}=\frac{1}{a^{2}}. \]
+  <span class="no">7.2.6</span>
+</div>
+
+<p>二维里 \(R=2K\) 是恒等式，不是巧合。二维的黎曼张量只有一个独立分量，里奇张量作为对称二阶张量有三个分量但只由那一个决定，所以里奇必然正比于度规：</p>
+
+<div class="eq" id="eq-7-2-8-14">
+  \[ R_{\mu\nu}=\tfrac12 R\,g_{\mu\nu}\quad(\text{二维}). \]
+</div>
+
+<p>把这条拿去算爱因斯坦张量，会得到一个让人不太舒服的结果：</p>
+
+<div class="eq" id="eq-7-2-8-15">
+  \[ G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}=\tfrac12Rg_{\mu\nu}-\tfrac12Rg_{\mu\nu}=0. \]
+</div>
+
+<p>二维的爱因斯坦张量恒等于零。这意味着在二维里写 \(G_{\mu\nu}=\kappa T_{\mu\nu}\)，左边永远是零，物质能动张量只能也为零。二维没有引力动力学，没有引力波，没有“二维版广义相对论”。这个结论不是数学游戏，它说明引力必须活在四维或更高维——二维太窄，装不下引力的自由度。</p>
+
+<figure class="lab" id="fig-ricci">
+  <div class="lab-head"><span class="fig-no">图 2-06</span><h3>球面的里奇分量：随纬度变的是 \(R_{\phi\phi}\)，不变的是标量</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="球面上一点随纬度移动时里奇分量与标量曲率的对比"><title>球面上一点随纬度移动时里奇分量与标量曲率的对比</title><desc>球面上一点随纬度移动时里奇分量与标量曲率的对比</desc><g><circle cx="178" cy="186" r="116" fill="none" stroke="var(--muted)" stroke-width="1.1"></circle><ellipse cx="178" cy="186" rx="48.72" ry="116" fill="none" stroke="var(--rule-soft)" stroke-width="1"></ellipse><ellipse cx="178" cy="186" rx="116" ry="34.8" fill="none" stroke="var(--rule-soft)" stroke-width="1"></ellipse><path d="M 178 70 A 58 116 0 0 0 178 302" fill="none" stroke="var(--rule-soft)" stroke-width="1"></path><text x="182" y="62" font-size="11" fill="var(--muted)">θ = 0</text><text x="182" y="318" font-size="11" fill="var(--muted)">θ = 180°</text><line x1="392" y1="302" x2="648" y2="302" stroke="var(--ink-2)" stroke-width="1"></line></g><g><line x1="178" y1="186" x2="236" y2="186" stroke="var(--rule-soft)" stroke-width="1" stroke-dasharray="3 3"></line><circle cx="236" cy="186" r="6" fill="var(--red)"></circle><line x1="222" y1="186" x2="250" y2="186" stroke="var(--accent)" stroke-width="1.4"></line><line x1="236" y1="172" x2="236" y2="200" stroke="var(--warm)" stroke-width="1.4"></line><text x="254" y="190" font-size="11" fill="var(--red)">θ = 90°</text><rect x="410" y="247" width="40" height="55" fill="var(--accent)" opacity="0.85"></rect><text x="430" y="318" font-size="11" text-anchor="middle" fill="var(--muted)">Rθθ</text><text x="430" y="240" font-size="11" text-anchor="middle" fill="var(--ink)">1</text><rect x="478" y="247" width="40" height="55" fill="var(--red)" opacity="0.85"></rect><text x="498" y="318" font-size="11" text-anchor="middle" fill="var(--muted)">Rφφ</text><text x="498" y="240" font-size="11" text-anchor="middle" fill="var(--ink)">1</text><rect x="546" y="192" width="40" height="110" fill="var(--warm)" opacity="0.85"></rect><text x="566" y="318" font-size="11" text-anchor="middle" fill="var(--muted)">a²R</text><text x="566" y="185" font-size="11" text-anchor="middle" fill="var(--ink)">2</text><text x="566" y="184" font-size="11" text-anchor="middle" fill="var(--warm)">常数</text><text x="498" y="223" font-size="11" text-anchor="middle" fill="var(--red)">sin²θ</text><text x="392" y="96" font-size="11" fill="var(--muted)">柱高按 a²R = 2 定标</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>左边是单位球面的侧视：红点是考察点，青、赭两根短线分别是 \(\phi\) 方向与 \(\theta\) 方向的切矢，圆上标出 \(\theta=0\)（北极）、\(\theta=90^\circ\)（赤道）、\(\theta=180^\circ\)（南极）。红点停在赤道 \(\theta=90^\circ\)，右边三根柱子依次是 \(R_{\theta\theta}=1\)、\(R_{\phi\phi}=\sin^{2}\theta=1\)、\(a^{2}R=2\)，柱高按 \(a^{2}R=2\) 定标，所以 \(R_{\theta\theta}\) 的柱子永远是一半高。把 \(\theta\) 取到 \(0^\circ\) 或 \(180^\circ\)（两极），\(R_{\phi\phi}\) 掉到 \(0\)，这根柱子缩成一条线，而 \(a^{2}R=2\) 一动不动——里奇随点变，标量不随点变。把 \(a\) 取到 \(2\ \mathrm{m}\)，三根柱子的绝对读数按 \(1/a^{2}\) 一起缩到四分之一，相对高度不变。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-08-04">体积账：小球为什么装得少一点</h2>
+
+<p>到这里，\(R=2/a^{2}\) 还只是一个算出来的数。它凭什么值得占据场方程左边的核心位置？答案要回到“测量”上：\(R\) 是某个可以直接用卷尺量出来的东西的一阶系数。</p>
+
+<p>选黎曼正规坐标，在待测点把度规摆成闵可夫斯基形式，一阶导数全为零。度规行列式在这里展开：</p>
+
+<div class="eq" id="eq-7-2-8-16">
+  \[ \sqrt{-g}=1-\frac{1}{6}R_{\mu\nu}x^{\mu}x^{\nu}+O(x^{3}). \]
+</div>
+
+<p>为什么是里奇而不是整个黎曼？因为 \(\sqrt{-g}\) 只对指标对称的部分敏感，而 \(x^{\mu}x^{\nu}\) 本身对称，黎曼里反对称的那些部分一乘就抵消。二十个分量里，只有缩并过的十个能在这里露面。这不是谁选的，是体积这个东西本身只认对称的部分。</p>
+
+<p>在一个半径 \(r\) 的小测地球上积分 \(\sqrt{-g}\)，得到</p>
+
+<div class="eq" id="eq-7-2-8-17">
+  \[ V(r)=V_{0}\left(1-\frac{R}{6(n+2)}r^{2}+\cdots\right), \]
+</div>
+
+<p>其中 \(n\) 是空间维数，\(V_{0}\) 是欧几里得空间里同半径球的体积。三维空间 \(n=3\)，系数是 \(1/30\)；二维曲面 \(n=2\)，系数是 \(1/24\)，此时 \(V\) 应读成面积 \(A\)：</p>
+
+<div class="eq" id="eq-7-2-8-18">
+  \[ A=A_{0}\left(1-\frac{R\,r^{2}}{24}+\cdots\right). \]
+</div>
+
+<p>拿球面验一下。球面上半径 \(r\) 的测地圆，精确面积是 \(A=2\pi a^{2}\left(1-\cos\frac{r}{a}\right)\)。把余弦展开到四阶：</p>
+
+<div class="eq" id="eq-7-2-8-19">
+  \[ 1-\cos\frac{r}{a}=\frac{r^{2}}{2a^{2}}-\frac{r^{4}}{24a^{4}}+\cdots,
+     \qquad A=\pi r^{2}\left(1-\frac{r^{2}}{12a^{2}}+\cdots\right). \]
+</div>
+
+<p>而公式给的是 \(1-Rr^{2}/24=1-(2/a^{2})r^{2}/24=1-r^{2}/(12a^{2})\)。两边一模一样。体积亏损公式不是凑出来的近似，它就是球面几何在原点附近的第一阶展开。</p>
+
+<p>符号读法很直白。\(R\gt0\)，球面型，体积比欧几里得小，因为经线在极点汇聚，半径往外走一点，圆周就比 \(2\pi r\) 短，围出的面积自然少；\(R\lt0\)，马鞍型，体积偏大；\(R=0\)，一阶没有亏损。但 \(R=0\) 不等于平直——一阶账本是平的，二阶可能还有潮汐，史瓦西外部就是这样。</p>
+
+<div class="wrong">
+  <span class="tag">把 \(R=0\) 当成“没有引力”</span>
+  <p>史瓦西外部 \(R_{\mu\nu}=0\)，于是宣布那儿是平直时空。错。真空里里奇的十个分量全为零，但黎曼的另外十个分量（外尔部分）可以非零，潮汐力、光线偏折、行星进动全靠它。\(R_{\mu\nu}=0\) 说的是“体积不变形”，不是“时空不弯”。</p>
+</div>
+
+<div class="note">
+  <p><b>缩并位置能改吗？</b>能，但那等于换一套符号约定。缩第一与第四得到的张量与本节的定义整体差一个负号，标量曲率随之反号，爱因斯坦张量也反号，场方程右边跟着搬。物理一点没变，公式全变。麻烦出在混用：一半公式按这套写、另一半按那套写，就会出现“\(R_{00}\) 一会儿正一会儿负”的怪事。本卷从 L6-07 到 L6-22 只用一套。</p>
+</div>
+<h2 id="s-L6-08-05">里奇管体积，外尔管形状</h2>
+
+<p>把黎曼张量按“有迹部分 + 无迹部分”拆开，会得到两块性质完全不同的东西。有迹的那块就是里奇：它决定一个小球在体积上是被压还是被胀。无迹的那块叫外尔张量 \(C_{\mu\nu\rho\sigma}\)，它决定小球被拉成什么样——沿一个方向伸长、沿另一个方向压扁，但总体积不变。一个球被捏成椭球，体积可以一点没变，形状却全变了。里奇看不见这种变形。</p>
+
+<p>这个分工解决了一个长期的困惑：真空中 \(R_{\mu\nu}=0\)，太阳外面就是（近似）。按“里奇等于曲率”的朴素想法，那儿该是平的。可地球明明在绕太阳转，光线明明被太阳偏折。原因就在这里：真空里体积不亏损，但形状仍然被剪切，剪切由外尔张量携带。</p>
+
+<p>引力波为什么能在真空中传播，也在这句话里。引力波是外尔张量的振荡：一列引力波扫过，一排静止的粒子先被横向拉长、纵向压短，半个周期后反过来。每个小球的体积一阶不变——这正是 \(R_{\mu\nu}=0\) 允许的——但形状在周期性地扭。想让里奇不为零，就必须有物质在场；想让形状扭起来，真空就够了。</p>
+
+<figure class="lab" id="fig-deficit">
+  <div class="lab-head"><span class="fig-no">图 2-07</span><h3>测地圆里的粒子束：正曲率让它们收拢</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="一束测地线在正负曲率和零曲率空间中的汇聚与发散"><title>一束测地线在正负曲率和零曲率空间中的汇聚与发散</title><desc>一束测地线在正负曲率和零曲率空间中的汇聚与发散</desc><g><line x1="210" y1="64" x2="210" y2="342" stroke="var(--rule-soft)" stroke-width="1" stroke-dasharray="3 4"></line><text x="210" y="366" font-size="11" text-anchor="middle" fill="var(--muted)">同一点出发的测地线束</text><line x1="430" y1="300" x2="690" y2="300" stroke="var(--ink-2)" stroke-width="1"></line><line x1="430" y1="112" x2="430" y2="312" stroke="var(--ink-2)" stroke-width="1"></line><line x1="430" y1="190" x2="690" y2="190" stroke="var(--rule-soft)" stroke-width="1" stroke-dasharray="4 4"></line><text x="422" y="194" font-size="11" text-anchor="end" fill="var(--muted)">1</text><text x="692" y="314" font-size="11" fill="var(--muted)">r</text><text x="430" y="100" font-size="11" fill="var(--muted)">面积比 / 体积比</text></g><g><path d="M210.0 82.0L208.0 89.5L206.0 97.0L204.1 104.5L202.1 112.0L200.2 119.5L198.3 127.0L196.4 134.5L194.5 142.0L192.7 149.5L190.9 157.0L189.2 164.5L187.5 172.0L185.8 179.5L184.2 187.0L182.7 194.5L181.2 202.0L179.8 209.5L178.5 217.0L177.2 224.5L176.0 232.0" fill="none" stroke="var(--accent)" stroke-width="1.4" opacity="0.75"></path><path d="M210.0 82.0L208.7 89.5L207.4 97.0L206.1 104.5L204.8 112.0L203.5 119.5L202.2 127.0L200.9 134.5L199.7 142.0L198.5 149.5L197.3 157.0L196.1 164.5L195.0 172.0L193.9 179.5L192.8 187.0L191.8 194.5L190.8 202.0L189.9 209.5L189.0 217.0L188.1 224.5L187.4 232.0" fill="none" stroke="var(--accent)" stroke-width="1.4" opacity="0.75"></path><path d="M210.0 82.0L209.3 89.5L208.7 97.0L208.0 104.5L207.4 112.0L206.7 119.5L206.1 127.0L205.5 134.5L204.8 142.0L204.2 149.5L203.6 157.0L203.1 164.5L202.5 172.0L201.9 179.5L201.4 187.0L200.9 194.5L200.4 202.0L199.9 209.5L199.5 217.0L199.1 224.5L198.7 232.0" fill="none" stroke="var(--accent)" stroke-width="1.4" opacity="0.75"></path><path d="M210.0 82.0L210.0 89.5L210.0 97.0L210.0 104.5L210.0 112.0L210.0 119.5L210.0 127.0L210.0 134.5L210.0 142.0L210.0 149.5L210.0 157.0L210.0 164.5L210.0 172.0L210.0 179.5L210.0 187.0L210.0 194.5L210.0 202.0L210.0 209.5L210.0 217.0L210.0 224.5L210.0 232.0" fill="none" stroke="var(--accent)" stroke-width="2.2" opacity="1"></path><path d="M210.0 82.0L210.7 89.5L211.3 97.0L212.0 104.5L212.6 112.0L213.3 119.5L213.9 127.0L214.5 134.5L215.2 142.0L215.8 149.5L216.4 157.0L216.9 164.5L217.5 172.0L218.1 179.5L218.6 187.0L219.1 194.5L219.6 202.0L220.1 209.5L220.5 217.0L220.9 224.5L221.3 232.0" fill="none" stroke="var(--accent)" stroke-width="1.4" opacity="0.75"></path><path d="M210.0 82.0L211.3 89.5L212.6 97.0L213.9 104.5L215.2 112.0L216.5 119.5L217.8 127.0L219.1 134.5L220.3 142.0L221.5 149.5L222.7 157.0L223.9 164.5L225.0 172.0L226.1 179.5L227.2 187.0L228.2 194.5L229.2 202.0L230.1 209.5L231.0 217.0L231.9 224.5L232.6 232.0" fill="none" stroke="var(--accent)" stroke-width="1.4" opacity="0.75"></path><path d="M210.0 82.0L212.0 89.5L214.0 97.0L215.9 104.5L217.9 112.0L219.8 119.5L221.7 127.0L223.6 134.5L225.5 142.0L227.3 149.5L229.1 157.0L230.8 164.5L232.5 172.0L234.2 179.5L235.8 187.0L237.3 194.5L238.8 202.0L240.2 209.5L241.5 217.0L242.8 224.5L244.0 232.0" fill="none" stroke="var(--accent)" stroke-width="1.4" opacity="0.75"></path><circle cx="210" cy="82" r="4" fill="var(--red)"></circle><text x="220" y="85" font-size="11" fill="var(--red)">出发点</text><path d="M430.0 190.0L434.3 190.0L438.7 190.0L443.0 190.1L447.3 190.2L451.7 190.3L456.0 190.4L460.3 190.6L464.7 190.7L469.0 190.9L473.3 191.1L477.7 191.4L482.0 191.7L486.3 191.9L490.7 192.2L495.0 192.6L499.3 192.9L503.7 193.3L508.0 193.7L512.3 194.1L516.7 194.6L521.0 195.1L525.3 195.5L529.7 196.1L534.0 196.6L538.3 197.2L542.7 197.7L547.0 198.4L551.3 199.0L555.7 199.6L560.0 200.3L564.3 201.0L568.7 201.7L573.0 202.5L577.3 203.2L581.7 204.0L586.0 204.8L590.3 205.7L594.7 206.5L599.0 207.4L603.3 208.3L607.7 209.3L612.0 210.2L616.3 211.2L620.7 212.2L625.0 213.2L629.3 214.2L633.7 215.3L638.0 216.4L642.3 217.5L646.7 218.6L651.0 219.8L655.3 221.0L659.7 222.2L664.0 223.4L668.3 224.7L672.7 225.9L677.0 227.2L681.3 228.5L685.7 229.9L690.0 231.3" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray=""></path><path d="M430.0 190.0L434.3 190.0L438.7 190.0L443.0 190.1L447.3 190.1L451.7 190.2L456.0 190.3L460.3 190.4L464.7 190.6L469.0 190.7L473.3 190.9L477.7 191.1L482.0 191.3L486.3 191.5L490.7 191.8L495.0 192.1L499.3 192.3L503.7 192.6L508.0 193.0L512.3 193.3L516.7 193.7L521.0 194.0L525.3 194.4L529.7 194.8L534.0 195.3L538.3 195.7L542.7 196.2L547.0 196.7L551.3 197.2L555.7 197.7L560.0 198.3L564.3 198.8L568.7 199.4L573.0 200.0L577.3 200.6L581.7 201.2L586.0 201.9L590.3 202.5L594.7 203.2L599.0 203.9L603.3 204.7L607.7 205.4L612.0 206.2L616.3 206.9L620.7 207.7L625.0 208.6L629.3 209.4L633.7 210.2L638.0 211.1L642.3 212.0L646.7 212.9L651.0 213.8L655.3 214.8L659.7 215.7L664.0 216.7L668.3 217.7L672.7 218.7L677.0 219.8L681.3 220.8L685.7 221.9L690.0 223.0" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"></path><text x="580" y="223.25" font-size="11" fill="var(--accent)">A/A₀（n=2）</text><text x="580" y="241" font-size="11" fill="var(--red)">V/V₀（n=3）</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>左图是同一点（红点）发出的一束测地线：中间一条沿轴笔直，两侧各三条按等角间隔铺开，横向间隔随 \(r\) 匀速增大，作为对照的基准束。右下角把曲率的修正算成两条比值曲线：\(A/A_{0}=1-Kr^{2}/24\)（二维）与 \(V/V_{0}=1-Kr^{2}/30\)（三维，取 \(R=2K\)），纵轴上的 \(1\) 是曲率为零时的水平线。图上默认取 \(K>0\)，到右端 \(Kr^{2}=1\) 处两条曲线分别落到约 \(0.958\) 与 \(0.967\)，都在 \(1\) 之下，正是测地圆收拢、体积亏损的意思。把 \(K\) 取到 \(0\)，两条曲线都压在 \(1\) 上，一阶账本变平；若 \(K<0\)，两条线翻到 \(1\) 上方，对应负曲率下的散开。</p></figcaption>
+</figure>
+
+<p>剩下的账目可以列成一张表。四维里，黎曼 20 个独立分量；里奇拿走 10 个；外尔拿走另外 10 个；标量曲率是里奇的迹，只占 1 个。爱因斯坦张量 \(G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}\) 与里奇同阶、同样 10 个分量，但它满足 \(\nabla^{\mu}G_{\mu\nu}=0\)，那四条恒等式把 10 条方程压成 6 条独立的。这就是 L6-09 要拆的东西：为什么偏偏是这个组合自动守恒，以及守恒这件事到底逼出了什么。</p>
+
+<div class="wrong">
+  <span class="tag">把二维的 \(R=2K\) 往四维里套</span>
+  <p>“标量曲率就是高斯曲率的两倍。”这句话只在二维成立。二维只有一个独立曲率分量，一个数就够描述全部弯曲；四维有二十个，一个标量连方向都分不清。四维里 \(R=0\) 的点完全可以非常弯，史瓦西外部就是例子。</p>
+</div>
+
+<h2 id="s-L6-08-06">数值算例</h2>
+
+<p><b>算例 8.1 · 地球表面的里奇标量与曲率标尺。</b>把地球表面当半径 \(a=6371\ \mathrm{km}\) 的球面。求 \(R\)、\(K\) 与曲率标尺 \(1/\sqrt{R}\)，并与 L6-07 的黎曼分量对照。</p>
+
+<p><b>标量曲率：</b>\(R=2/a^{2}=2/(6371\ \mathrm{km})^{2}=4.928\times10^{-8}\ \mathrm{km^{-2}}=4.928\times10^{-14}\ \mathrm{m^{-2}}\)。</p>
+
+<p><b>高斯曲率：</b>\(K=R/2=2.464\times10^{-14}\ \mathrm{m^{-2}}\)，也就是 \(1/a^{2}=1/(6.371\times10^{6}\ \mathrm m)^{2}=2.464\times10^{-14}\ \mathrm{m^{-2}}\)，两者一致。</p>
+
+<p><b>曲率标尺：</b>\(1/\sqrt{R}=1/\sqrt{4.928\times10^{-14}}=4.51\times10^{6}\ \mathrm m\approx0.71a\)。这个数有点反直觉：地球曲率弱到日常完全察觉不到，可“曲率起作用的尺度”只有几千公里，还不到一个地球半径。原因是曲率是长度平方的倒数，长度一大，平方一压，效应立刻显形。</p>
+
+<p><b>与黎曼分量核对：</b>赤道处（\(\theta=90^\circ\)）的协变分量 \(R_{\theta\phi\theta\phi}=a^{2}\sin^{2}\theta=4.059\times10^{13}\ \mathrm{m^{2}}\)。缩并两次要用两个逆度规因子，每个约 \(1/a^{2}=2.464\times10^{-14}\ \mathrm{m^{-2}}\)，于是贡献 \(4.059\times10^{13}\times(2.464\times10^{-14})^{2}=2.46\times10^{-14}\ \mathrm{m^{-2}}\)；两个方向各一份，相加 \(4.93\times10^{-14}\ \mathrm{m^{-2}}\) \(\checkmark\)。</p>
+
+<p><b>量纲：</b>\(R\) 的量纲是 \(\mathrm{m^{-2}}\)，\(1/\sqrt R\) 是 \(\mathrm m\) \(\checkmark\)。<b>要点：</b>地球的曲率弱得可怜，曲率标尺却只有几千公里——弱不等于可以忽略，它只是要求你看得足够远。</p>
+
+<p><b>算例 8.2 · 一公里测地圆：少掉的面积是多少。</b>在地球表面画一个测地半径 \(r=1\ \mathrm{km}\) 的圆。用 \(A=A_{0}(1-Rr^{2}/24)\) 估算面积亏损，\(A_{0}=\pi r^{2}\)。</p>
+
+<p><b>平面面积：</b>\(A_{0}=\pi(1000\ \mathrm m)^{2}=3.1416\times10^{6}\ \mathrm{m^{2}}\)。</p>
+
+<p><b>相对亏损：</b>\(Rr^{2}/24=(4.928\times10^{-14}\ \mathrm{m^{-2}})(10^{6}\ \mathrm{m^{2}})/24=2.053\times10^{-9}\)。\(Rr^{2}\) 无量纲，这一步不用换单位。</p>
+
+<p><b>绝对亏损：</b>\(\Delta A=3.1416\times10^{6}\ \mathrm{m^{2}}\times2.053\times10^{-9}=6.45\times10^{-3}\ \mathrm{m^{2}}\)，约 \(64.5\ \mathrm{cm^{2}}\)。</p>
+
+<p><b>精确公式复核：</b>球面上 \(A=2\pi a^{2}(1-\cos(r/a))\)。这里 \(r/a=1000/6.371\times10^{6}=1.569\times10^{-4}\)，小到展开的前两项就够：\(1-\cos x\approx x^{2}/2-x^{4}/24\)，代回得 \(A\approx\pi r^{2}(1-r^{2}/(12a^{2}))=\pi r^{2}(1-Rr^{2}/24)\) \(\checkmark\)。<b>量纲：</b>两头都是 \(\mathrm{m^{2}}\)。<b>要点：</b>一公里见方的圆，面积只少六十多平方厘米——用最好的卷尺也量不出来。可这个亏损是内蕴的，换个坐标系它一分不少。</p>
+
+<h2 id="s-L6-08-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(R_{\mu\nu}=R^{\rho}{}_{\mu\rho\nu}\) 出发，说明为什么 \(R^{\rho}{}_{\rho\mu\nu}=0\)，并写出四维里奇张量的独立分量数。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>缩并为零：</b>\(R^{\rho}{}_{\rho\mu\nu}=g^{\rho\sigma}R_{\rho\sigma\mu\nu}\)。黎曼对前两个指标反对称，\(R_{\rho\sigma\mu\nu}=-R_{\sigma\rho\mu\nu}\)；度规对这两个指标对称，\(g^{\rho\sigma}=g^{\sigma\rho}\)。于是</p>
+    <p>\[ g^{\rho\sigma}R_{\rho\sigma\mu\nu}=-g^{\rho\sigma}R_{\sigma\rho\mu\nu}=-g^{\sigma\rho}R_{\sigma\rho\mu\nu}=-g^{\rho\sigma}R_{\rho\sigma\mu\nu}, \]</p>
+    <p>量等于自身相反数，故为零。同理，缩最后两个指标也是零。</p>
+    <p><b>分量数：</b>四维对称二阶张量有 \(4\times5/2=10\) 个独立分量。里奇对称（由第一比安基与成对交换可证），所以是 10 个，正好等于场方程的条数。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>对半径 \(a\) 的球面，验证 \(R_{\theta\theta}=1\) 与 \(R_{\phi\phi}=\sin^{2}\theta\) 在 \(a\ne1\) 时仍成立，并说明量纲去了哪里。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>联络与 \(a\) 无关：</b>\(\Gamma^{\theta}{}_{\phi\phi}=-\sin\theta\cos\theta\)、\(\Gamma^{\phi}{}_{\theta\phi}=\cot\theta\)，都不含 \(a\)。原因是 \(\theta,\phi\) 是无量纲的角度坐标，度规里 \(a^{2}\) 只乘在 \(\mathrm d\phi^{2}\) 前面，而 \(\mathrm d\phi\) 本身无量纲——比值 \(g_{\phi\phi,\theta}/g_{\phi\phi}\) 里的 \(a^{2}\) 上下相消。</p>
+    <p><b>分量不变：</b>于是 \(R^{\theta}{}_{\phi\theta\phi}=\sin^{2}\theta\)、\(R^{\phi}{}_{\theta\phi\theta}=1\)，与 \(a=1\) 时完全一样。按定义缩并，\(R_{\theta\theta}=R^{\phi}{}_{\theta\phi\theta}=1\)、\(R_{\phi\phi}=R^{\theta}{}_{\phi\theta\phi}=\sin^{2}\theta\)。</p>
+    <p><b>量纲的去处：</b>缩成标量时，\(g^{\theta\theta}=1/a^{2}\)、\(g^{\phi\phi}=1/(a^{2}\sin^{2}\theta)\)，两个因子各带一个 \(1/a^{2}\)，所以 \(R=(1/a^{2})+(1/a^{2})=2/a^{2}\)，量纲 \(\mathrm m^{-2}\) \(\checkmark\)。里奇分量本身无量纲，因为它用的是角度坐标；一旦换成固有长度坐标，量纲就搬进度规里了。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>在二维中证明 \(R_{\mu\nu}=\tfrac12Rg_{\mu\nu}\)，并由此说明 \(G_{\mu\nu}\equiv0\)。若有人拿二维结果去算四维的真空解，会在哪一步出错？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>正比于度规：</b>二维里 \(R_{\mu\nu}\) 是对称二阶张量，形式上三个分量；但二维黎曼只有一个独立分量，里奇的两个独立分量全由它决定。二维没有第三个独立方向能让里奇“偏离”度规，所以必有 \(R_{\mu\nu}=c\,g_{\mu\nu}\)，\(c\) 是标量函数。</p>
+    <p><b>定出系数：</b>缩并得 \(R=g^{\mu\nu}R_{\mu\nu}=c\,g^{\mu\nu}g_{\mu\nu}=2c\)，因为二维 \(g^{\mu\nu}g_{\mu\nu}=\delta^{\mu}{}_{\mu}=2\)。于是 \(c=R/2\)，即 \(R_{\mu\nu}=\tfrac12Rg_{\mu\nu}\)。</p>
+    <p><b>爱因斯坦张量为零：</b>\(G_{\mu\nu}=\tfrac12Rg_{\mu\nu}-\tfrac12Rg_{\mu\nu}=0\)。二维里场方程左边恒为零，物质只能也为零，没有传播自由度。</p>
+    <p><b>错在哪：</b>错在把“独立分量只有一个”这个二维事实带进四维。四维里 \(R_{\mu\nu}\) 有 10 个独立分量，黎曼有 20 个，里奇远不足以决定度规，更不可能正比于度规。真空中四维的 \(R_{\mu\nu}=0\) 与 \(R=0\) 并不等价于平直，外尔部分还在。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L6-07.html"><span class="dir">上一课 · L6-07</span><span class="to">← 黎曼的张量结构：对称性、独立分量与 Bianchi</span></a><a class="next" href="L6-09.html"><span class="dir">下一课 · L6-09</span><span class="to">爱因斯坦张量与比安基恒等式：哪个二阶张量自动守恒 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 7 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

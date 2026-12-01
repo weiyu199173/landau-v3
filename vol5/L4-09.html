@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-09 固有时与四维速度 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 2 章 · L4-09</span></div>
+  <h1>固有时与四维速度</h1>
+  <p class="standfirst">一束宇宙线打在高空，产生一个 μ 子，寿命约 \(2.2\ \mathrm{\mu s}\)，以 \(0.99c\) 朝地面飞。按牛顿的算法，它最多走 \(650\ \mathrm{m}\)，到不了地面；可地面的探测器偏偏收到了它。原因不在“寿命变长”这句口号，而在这颗粒子自己带的那只钟：从产生到衰变，它只走了 \(2.2\ \mathrm{\mu s}\)，地面却记下了约 \(15.6\ \mathrm{\mu s}\)。哪只钟才是“速度”该用的分母？</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L4-03 固有时、L4-08 四维矢量</span>
+    <span>这一节解决：固有时积分 · 四维速度 · 归一化 · 四维加速度</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节的记账。</b>保留显式的 \(c\)：四维速度写成 \(u^\mu=\gamma(c,\mathbf u)\)，固有时与坐标时间的关系是 \(\mathrm d\tau=\mathrm dt/\gamma\)，算例给 SI 数字。图 2-05 为了把归一化双曲线画成标准形，在图内单独取 \(c=1\)（读数写成 \(u^0=\gamma\)、\(u^1=\gamma\beta\)），图注会标明；正文公式不跟着改。图 2-06 也取 \(c=1\)，长度用光年、时间用年，同样在图内说明。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="tau" data-vol="5">Δτ</button> 固有时、<button type="button" class="sym-hit" data-sym="u4" data-vol="5">u<sup>μ</sup></button> 四维速度、<button type="button" class="sym-hit" data-sym="gamma" data-vol="5">γ</button> 伽马因子。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">每颗粒子都带着一只钟。这只钟不受参考系影响：它记录的是粒子自己经历的时间，叫固有时 \(\tau\)。地面实验室的钟记录坐标时间 \(t\)，两者相差一个 \(\gamma\)。三维速度 \(\mathbf u=\mathrm d\mathbf x/\mathrm dt\) 用的分母是实验室的钟，所以换系时它的变换规则是一个分式——L4-06 已经领教过。若改用固有时作分母，分子是四维矢量、分母是标量，商自然还是四维矢量，换系时按洛伦兹矩阵整体走。这一步换分母，换来的是整章计算的干净。</p>
+
+<h2 id="s-L4-09-01">用哪只钟来求导</h2>
+
+<p>先把“为什么不能对 \(t\) 求导”说清楚。\(\mathrm dt\) 不是洛伦兹标量，它随参考系变；\(\mathrm d\tau\) 是。区别在于：两只事件之间的坐标时间差可以因换系而缩短甚至变号（同时性的相对性），而沿一条世界线累计的固有时是所有观察者都同意的——它就是那只钟表盘上走过的刻度。用一个不变量作分母，导数才不会在换系时多出乱七八糟的项。</p>
+
+<p>固有时与坐标时间的关系，L4-03 已经给出：</p>
+
+<div class="eq" id="eq-5-2-9-01">
+  \[ \mathrm d\tau=\frac{\mathrm dt}{\gamma},\qquad \gamma=\frac{1}{\sqrt{1-u^2/c^2}}. \]
+</div>
+
+<p>以 \(u=0.6c\) 的粒子为例，\(\gamma\) 已经明显大于 \(1\)，它自己的钟比坐标钟慢了一截。沿一条世界线积分，\(\tau=\int\sqrt{1-u^2/c^2}\,\mathrm dt\)。这个积分就是“跟着物体走的钟一共走了多久”。两条世界线连接同样的两个事件，积分一般不同：直线（惯性运动）给出最大值，绕路的那条给出较小的固有时。这不是数学游戏，双生子佯谬的差值就来自这里。</p>
+
+<p>用 \(\tau\) 对位移求导，定义四维速度：</p>
+
+<div class="eq" id="eq-5-2-9-02">
+  \[ u^\mu=\frac{\mathrm dx^\mu}{\mathrm d\tau}=\gamma\frac{\mathrm d}{\mathrm dt}(ct,\mathbf x)=\gamma(c,\mathbf u). \]
+  <span class="no">(5.2.2)</span>
+</div>
+
+<p>注意两个分量都乘了 \(\gamma\)。时间分量是 \(\gamma c\)，不是 \(c\)；空间分量是 \(\gamma\mathbf u\)，不是 \(\mathbf u\)。这一点是本节最常见的错法：把四维速度写成 \((c,\mathbf u)\)，归一化立刻差一个 \(\gamma^2\)，后面所有式子跟着歪。有人会说，低速下反正 \(\gamma\approx1\)，先写 \((c,\mathbf u)\) 再补也行；可一补就要补两个分量、还要补变换规则，等于把整段推导重做。</p>
+
+<p>低速检验：\(u\ll c\) 时 \(\gamma\approx1\)，\(u^\mu\approx(c,\mathbf u)\)，时间分量近似为常数。牛顿力学里“时间对所有物体一样流过”，在这个近似里就是“所有四维速度的第 0 分量都等于 \(c\)”。相对论把这个常数换成了 \(\gamma c\)，差值正是时间膨胀。</p>
+
+<figure class="lab" id="fig-tau">
+  <div class="lab-head"><span class="fig-no">图 2-04</span><h3>同一段坐标时间里，飞得越快，自己的钟走得越少</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="世界线上的固有时刻度与坐标时间刻度对比"></svg></div>
+  <figcaption class="lab-foot"><p>左图横轴 \(x\)、纵轴 \(ct\)，都按 \(cT\) 归一。竖直轴上的短横是坐标时间每 \(0.1\ \mathrm{\mu s}\) 一格；朱红世界线上的短划是这只粒子自己的钟每 \(0.1\ \mathrm{\mu s}\) 一格。图中取 \(\beta=0.60\)：世界线越斜，线上的刻度越稀，总数越少。右边两根条把同一段 \(T=1.00\ \mathrm{\mu s}\) 与固有时 \(\tau=T/\gamma\) 并排放，此时 \(\tau=0.80\ \mathrm{\mu s}\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-09-02">长度恒为 c</h2>
+
+<p>把四维速度与自己的协变分量缩并。用 \((+,-,-,-)\)：</p>
+
+<div class="eq" id="eq-5-2-9-03">
+  \[ u^\mu u_\mu=\gamma^2c^2-\gamma^2u^2=\gamma^2c^2\left(1-\frac{u^2}{c^2}\right)=c^2. \]
+</div>
+
+<p>右边能约成 \(c^2\)，全靠 \(\gamma\) 的定义。也就是说，四维速度的“长度”是一个常数，与粒子跑多快无关。三维速度越大，\(\gamma\) 越大，时间分量 \(\gamma c\) 与空间分量 \(\gamma u\) 都变大，但两者的平方差被牢牢钉在 \(c^2\)。这不是额外加的规矩，是固有时定义的自然结果：既然分母 \(\mathrm d\tau\) 与分子 \(\mathrm dx^\mu\) 来自同一条世界线，比值的“长度”就只能由时空度规决定。</p>
+
+<p>几何上，物理的四维速度全部落在双曲面 \((u^0)^2-|\mathbf u|^2=c^2\) 上。静止粒子在顶点 \((c,\mathbf 0)\)；速度增大时点沿曲面往上滑，\(u\to c\) 时 \(\gamma\to\infty\)，两个分量都发散，但始终贴着曲面，不会离开。若取 \(c=1\)，同一件事写成 \(u^\mu=(\gamma,\gamma\beta)\)，曲面就是 \((u^0)^2-(u^1)^2=1\) 的标准双曲线，图 2-05 画的是这一版。</p>
+
+<figure class="lab" id="fig-norm">
+  <div class="lab-head"><span class="fig-no">图 2-05</span><h3>归一化：四维速度在双曲线上滑动</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="四维速度的分量随速度变化，平方差恒为一"></svg></div>
+  <figcaption class="lab-foot"><p>本图取 \(c=1\)，所以纵轴读 \(u^0=\gamma\)、横轴读 \(u^1=\gamma\beta\)，单位无量纲。青色曲线是归一化双曲线 \((u^0)^2-(u^1)^2=1\)，朱红箭头是当前的四维速度。图中取 \(\beta=0.50\)：箭头停在 \((1.155,0.577)\)，两条投影都变，平方差始终是 \(1\)；\(\beta\) 取负值时箭头滑到左支，对应反向运动，长度照样是 \(1\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-09-03">四维加速度：只转弯，不拉长</h2>
+
+<p>对 \(u^\mu u_\mu=c^2\) 两边求 \(\tau\) 的导数。右边是常数，导数为零：</p>
+
+<div class="eq" id="eq-5-2-9-04">
+  \[ \frac{\mathrm d}{\mathrm d\tau}(u^\mu u_\mu)=2u^\mu a_\mu=0\quad\Rightarrow\quad a^\mu u_\mu=0, \]
+</div>
+
+<p>其中 \(a^\mu=\mathrm du^\mu/\mathrm d\tau\)。这条正交关系不是巧合，它说的是：四维加速度只能改变四维速度的方向，不能改变它的长度。长度已经被固有时钉死，剩下的自由度只有“在双曲面上往哪边滑”。三维语言里的“加速”，在四维里就是“转弯”。</p>
+
+<p>在粒子的瞬时静止系里看最清楚：\(u^\mu=(c,\mathbf 0)\)，正交条件给出 \(a^0c-\mathbf a\cdot\mathbf 0=0\)，于是 \(a^0=0\)，四维加速度只剩空间分量，而那个空间分量就是普通的三维加速度。换到别的系，\(a^0\) 一般不为零；但只要回到瞬时静止系，它一定消失。这也是“加速度是纯空间矢量”这句话的准确含义。</p>
+
+<p>与三维加速度的完整换算是</p>
+
+<div class="eq" id="eq-5-2-9-05">
+  \[ a^\mu=\gamma^4\left(\frac{\mathbf a\cdot\mathbf u}{c},\ \mathbf a_\parallel+\frac{\mathbf a_\perp}{\gamma^2}\right), \]
+</div>
+
+<p>其中 \(\mathbf a_\parallel\) 与 \(\mathbf a_\perp\) 分别是加速度平行、垂直于速度的部分。两个因子值得记住：纵向分量带 \(\gamma^4\)，横向分量带 \(\gamma^2\)（外面那个 \(\gamma^4\) 乘上里面的 \(1/\gamma^2\)）。速度越大，同样大小的推力造成的“转弯”越剧烈，纵向尤其难。这就是 L4-13 里“惯性随速度增大”的来源。</p>
+
+<p>匀速圆周运动是一个干净的检验。速率恒定，\(\gamma\) 恒定，三维加速度 \(a=u^2/r\) 指向圆心，且 \(\mathbf a\cdot\mathbf u=0\)。代入上式，时间分量消失，空间部分乘 \(\gamma^2\)：</p>
+
+<div class="eq" id="eq-5-2-9-06">
+  \[ a^\mu=\gamma^2(0,\mathbf a),\qquad |\mathbf a_{\text{空间}}|=\gamma^2\frac{u^2}{r}. \]
+</div>
+
+<p>为什么不是 \(\gamma^4\)？因为圆周运动是纯横向，\(\mathbf a\cdot\mathbf u=0\)，时间分量本来就为零，纵向那个 \(\gamma^4\) 没有机会出现。粒子在瞬时静止系里确实感受到向心加速度，但换到实验室系，这个加速度被 \(\gamma^2\) 放大。高速转弯极难，储存环要造得很大，原因就在这里。</p>
+
+<p>把“恒定固有加速度”一路积下去，会得到双曲运动。设固有加速度为 \(\alpha\)，从静止出发，世界线是</p>
+
+<div class="eq" id="eq-5-2-9-07">
+  \[ x=\frac{c^2}{\alpha}\left(\cosh\frac{\alpha\tau}{c}-1\right),\qquad ct=\frac{c^2}{\alpha}\sinh\frac{\alpha\tau}{c}, \]
+</div>
+
+<p>速度 \(\beta=\tanh(\alpha\tau/c)\)。双曲函数保证 \(\beta\lt1\) 永远成立：\(\tau\to\infty\) 时 \(\beta\to1\)，但达不到。这条曲线在时空图上是双曲线的一支，渐近线平行于光锥。坐一艘固有加速度恒为 \(1g\) 的飞船，船上的人感觉与站在地面一样；一年后飞船速度约 \(0.77c\)，两年后约 \(0.97c\)，永远差最后一点。图 2-06 把这条曲线画了出来。</p>
+
+<figure class="lab" id="fig-hyp">
+  <div class="lab-head"><span class="fig-no">图 2-06</span><h3>恒定固有加速度：世界线是双曲线，光锥是渐近线</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="双曲运动的世界线与光速渐近线"></svg></div>
+  <figcaption class="lab-foot"><p>本图取 \(c=1\)，长度单位光年、时间单位年，所以 \(\alpha=1\) 约等于 \(1g\)。青线是这艘船的世界线，赭金虚线是它的光速渐近线 \(t=x+1/\alpha\)，灰虚线是过原点的光锥。图中取 \(\alpha=0.80\)、\(\tau=1.00\)：标记点停在曲线上，\(\beta=\tanh(\alpha\tau)=0.664\) 仍小于 \(1\)，\(\gamma=\cosh(\alpha\tau)=1.337\) 则一路增大；加大 \(\alpha\) 曲线更贴近渐近线。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-09-04">换系自动给出速度合成</h2>
+
+<p>最后验证四维速度确实是四维矢量。在沿 \(x\) 的 boost 下，\(u'^\mu=\Lambda^\mu{}_\nu u^\nu\)，写出前两个分量：</p>
+
+<div class="eq" id="eq-5-2-9-08">
+  \[ u'^0=\gamma_v(u^0-\beta_v u^1)=\gamma_v\gamma_u c(1-\beta_v\beta_u), \]
+</div>
+
+<div class="eq" id="eq-5-2-9-09">
+  \[ u'^1=\gamma_v(u^1-\beta_v u^0)=\gamma_v\gamma_u c(\beta_u-\beta_v). \]
+</div>
+
+<p>两式相除，\(c\) 与两个 \(\gamma\) 一起约掉：</p>
+
+<div class="eq" id="eq-5-2-9-10">
+  \[ \beta'_u=\frac{u'^1}{u'^0}=\frac{\beta_u-\beta_v}{1-\beta_u\beta_v}. \]
+</div>
+
+<p>这正是 L4-06 的速度合成公式。那里是靠光速不变加线性变换硬推出来的，这里只是把一个四维矢量换了个系，公式自己掉出来。同理，\(u'^0=\gamma_{u'}c\)，两边比较可得 \(\gamma_{u'}=\gamma_v\gamma_u(1-\beta_v\beta_u)\)，这也是 L4-06 里那个看起来很别扭的 \(\gamma\) 变换式。</p>
+
+<p>四维语言的价值就在这里：一个变换规则管住所有对象。位移这样变，速度这样变，将来的动量、电流、势也这样变。每换一个物理量，不必重新推导一遍合成公式，只需确认它排成了四维矢量。这是本卷后面所有推导的省力办法。</p>
+
+<p>边界：这套写法只对 \(u\lt c\) 的有质量粒子成立。光子没有固有时，\(u^\mu\) 无定义，要改用四维波矢；有引力时惯性系只在局部成立，\(\gamma\) 也得逐点算。</p>
+
+<h2 id="s-L4-09-05">数值算例</h2>
+
+<p><b>算例 9.1 · 四维速度的分量。</b>粒子以 \(u=0.6c\) 沿 \(+x\) 运动。写出 \(u^\mu\)，验证归一化，并求它在 \(v=0.6c\) 的 \(S'\) 系中的分量。</p>
+
+<p><b>参数：</b>\(\gamma_u=1/\sqrt{1-0.36}=1.25\)。</p>
+
+<p><b>分量：</b>\(u^\mu=1.25(c,0.6c,0,0)=(1.25c,0.75c,0,0)\)。时间分量 \(1.25c=3.75\times10^8\ \mathrm{m/s}\) 超过 \(c\)，空间分量 \(0.75c=2.25\times10^8\ \mathrm{m/s}\) 也已经很大；这都不违反相对论——四维速度的分量不是三维速度。</p>
+
+<p><b>归一化：</b>\((1.25c)^2-(0.75c)^2=(1.5625-0.5625)c^2=c^2\)，通过。</p>
+
+<p><b>变换：</b>\(u'^0=\gamma_v(u^0-\beta_vu^1)=1.25(1.25c-0.6\times0.75c)=1.25(1.25-0.45)c=1.00c\)；\(u'^1=1.25(0.75c-0.6\times1.25c)=1.25(0.75-0.75)c=0\)。</p>
+
+<p><b>读法：</b>在 \(S'\) 系里粒子静止，空间分量为零，时间分量正好是 \(c\)——静止粒子的四维速度 \((c,\mathbf 0)\)。这个结果同时说明：boost 到“与粒子同速”的系，就是把四维速度转到顶点的操作。</p>
+
+<p><b>量纲：</b>四维速度各分量为 \(\mathrm{m/s}\)。<b>适用条件：</b>\(u\lt c\)。若 \(u=c\)，\(\gamma\) 发散，固有时不再随坐标时间增长，四维速度没有定义；光子要另用四维波矢，L4-19 会讲。</p>
+
+<p><b>算例 9.2 · 圆周运动的四维加速度。</b>粒子以 \(u=0.8c\) 做半径 \(r=10\ \mathrm{m}\) 的匀速圆周运动。求三维加速度与四维加速度的空间分量大小。</p>
+
+<p><b>参数：</b>\(\gamma=1/\sqrt{1-0.64}=1/\sqrt{0.36}=1.667\)。</p>
+
+<p><b>三维：</b>\(a=u^2/r=(0.8\times3.00\times10^8)^2/10=5.76\times10^{15}\ \mathrm{m/s^2}\)。这个数看起来荒唐，是因为半径只有 \(10\ \mathrm{m}\) 而速度已到 \(0.8c\)；换成 \(100\ \mathrm{m}\) 半径就降一个量级。</p>
+
+<p><b>四维空间分量：</b>\(a_{\text{空间}}=\gamma^2a=2.778\times5.76\times10^{15}=1.60\times10^{16}\ \mathrm{m/s^2}\)。</p>
+
+<p><b>四维大小：</b>因 \(a^0=0\)，\(a^\mu a_\mu=-(a_{\text{空间}})^2\)，为类空矢量。四维加速度的“长度”没有静止系里的直接读数，它的符号只说明这是类空的。</p>
+
+<p><b>量纲：</b>\(u^2/r\) 为 \(\mathrm{m/s^2}\)，乘 \(\gamma^2\) 无量纲，仍是 \(\mathrm{m/s^2}\)。<b>适用条件：</b>纯横向加速、速率恒定。若同时有切向加速，还要加 \(\gamma^4\mathbf a_\parallel\) 与 \(a^0\) 项，不能只乘 \(\gamma^2\)。</p>
+
+<div class="wrong">
+  <span class="tag">把四维速度写成 \((c,\mathbf u)\)</span>
+  <p>忘记 \(\gamma\) 是最常见的错。后果：归一化算出 \(c^2-u^2\ne c^2\)，变换后也对不上速度合成。纠正：\(u^\mu=\gamma(c,\mathbf u)\)，时间与空间两个分量都乘 \(\gamma\)。检验办法是当场算一次归一化：正确写法给 \(c^2\)，漏掉 \(\gamma\) 的写法给 \(c^2-u^2\)，差多少一眼可见。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">对坐标时间求导，然后说“这就是四维速度”</span>
+  <p>写 \(\mathrm dx^\mu/\mathrm dt=(c,\mathbf u)\)，再声称它按洛伦兹矩阵变换。它不按。\(\mathrm dt\) 会变，商就不是四维矢量。纠正：分母必须是固有时 \(\mathrm d\tau\)。判断一个量是不是四维矢量，看它的变换行为，不看它有几个分量。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 \(u^\mu u_\mu=c^2\) 读成“速度大小不变”</span>
+  <p>以为相对论里物体速度恒为 \(c\)。固定的是四维长度，三维速度 \(u\) 可以从 \(0\) 变到接近 \(c\)。图 2-05 里箭头沿双曲线滑动，长度不动而方向一直在变，正是这件事的图像。</p>
+</div>
+
+<h2 id="s-L4-09-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>粒子以 \(0.8c\) 运动。写出 \(u^\mu\) 并验证归一化。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>参数：</b>\(\gamma=1/\sqrt{1-0.64}=1.667\)。</p>
+    <p><b>分量：</b>\(u^\mu=(1.667c,1.333c,0,0)\)。空间分量 \(1.333c=4.00\times10^8\ \mathrm{m/s}\)，超过 \(c\) 是正常的。</p>
+    <p><b>归一化：</b>\((1.667^2-1.333^2)c^2=(2.778-1.778)c^2=c^2\)，通过。</p>
+    <p><b>要点：</b>除静止情形外，\(u^0=\gamma c\) 总大于 \(c\)，因为 \(\gamma\ge1\)。把这一点记住，就不会把 \(u^0\) 误认成三维速度。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>证明：若 \(a^\mu u_\mu=0\)，且粒子在某系中瞬时静止，则在该系中 \(a^0=0\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>瞬时静止：</b>\(u^\mu=(c,\mathbf 0)\)。</p>
+    <p><b>正交条件：</b>\(a^\mu u_\mu=a^0c-\mathbf a\cdot\mathbf 0=a^0c=0\)，故 \(a^0=0\)。</p>
+    <p><b>要点：</b>在瞬时静止系里，四维加速度只有空间分量，这个空间分量就是普通三维加速度。换到别的系，\(a^0\) 一般不为零；它的大小由 \(\gamma^4\mathbf a\cdot\mathbf u/c\) 给出，正是“功率改变能量”的那一项。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>若粒子速度趋近 \(c\)，四维速度的时间与空间分量各趋于什么？这说明“继续加速”有什么困难？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>极限：</b>\(\gamma\to\infty\)，于是 \(u^0=\gamma c\to\infty\)、\(|\gamma\mathbf u|\to\infty\)，但差值 \((u^0)^2-|\gamma\mathbf u|^2=c^2\) 保持不变。</p>
+    <p><b>困难：</b>要让三维速度再增加一点，四维速度的两个分量都得给出越来越大的增量，而这份增量对应能量与动量的投入（L4-10）。投入趋于无穷，速度却只趋近 \(c\)，永远到不了。</p>
+    <p><b>要点：</b>“趋近”与“达到”是两回事。\(\gamma\) 发散不是数学事故，它是“有质量粒子达到光速需要无限能量”的准确信号。光子能跑 \(c\)，是因为它没有静止质量，也不存在自己的固有时。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-08.html"><span class="dir">上一课 · L4-08</span><span class="to">← 四维矢量与指标约定</span></a><a class="next" href="L4-10.html"><span class="dir">下一课 · L4-10</span><span class="to">四维动量与相对论能量 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+  var C = 2.99792458e8;
+
+  /* ---------- 图 2-04 固有时积分 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-tau svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var OX = 140, OY = 300, WX = 280, WY = 240;
+    function px(x){ return OX + WX*x; }
+    function py(t){ return OY - WY*t; }
+
+    el('line', {x1:80, y1:OY, x2:450, y2:OY, class:'axis'}, gBase);
+    el('line', {x1:OX, y1:OY+14, x2:OX, y2:52, class:'axis'}, gBase);
+    el('text', {x:390, y:348, 'text-anchor':'middle', 'font-size':'10.5', fill:tk().muted, text:'x / cT'}, gBase);
+    el('text', {x:OX-36, y:42, 'font-size':'10.5', fill:tk().muted, text:'ct / cT'}, gBase);
+
+    var i, y, x;
+    for(i=0;i<=5;i++){
+      y = py(i/5);
+      el('line', {x1:OX-5, y1:y, x2:OX, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:OX-12, y:y+3, 'text-anchor':'end', 'font-size':'9', fill:tk().muted, text:num(i/5,1)}, gBase);
+      x = px(i/5);
+      el('line', {x1:x, y1:OY, x2:x, y2:OY+5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:OY+18, 'text-anchor':'middle', 'font-size':'9', fill:tk().muted, text:num(i/5,1)}, gBase);
+    }
+    el('text', {x:80, y:OY+42, 'font-size':'9.5', fill:tk().muted, text:'* 横纵都用 cT = 299.8 m 归一'}, gBase);
+
+    /* 右侧条 */
+    var BX = 490, BW = 200;
+    el('text', {x:BX, y:80, 'font-size':'10.5', fill:tk().muted, text:'同一段过程的两种记时'}, gBase);
+    el('line', {x1:BX, y1:96, x2:BX, y2:214, stroke:tk().muted, 'stroke-width':'1'}, gBase);
+    el('text', {x:BX+8, y:118, 'font-size':'10', fill:tk().warm, text:'坐标时间 T = 1.00 μs'}, gBase);
+    el('text', {x:BX+8, y:172, 'font-size':'10', fill:tk().accent, text:'固有时 τ = T/γ'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var b = 0.6;
+      var g = 1/Math.sqrt(1-b*b);
+      var tau = 1/g;
+      L.clear(gDyn);
+
+      var ex = px(b), ey = py(1);
+      el('line', {x1:OX, y1:OY, x2:ex, y2:ey, stroke:tk().red, 'stroke-width':'2.4'}, gDyn);
+
+      /* 坐标时间刻度 */
+      var k;
+      for(k=1;k<=9;k++){
+        el('line', {x1:OX-4, y1:py(k/10), x2:OX+4, y2:py(k/10), stroke:tk().warm, 'stroke-width':'1.2'}, gDyn);
+      }
+      /* 固有时刻度：沿世界线 */
+      var dxt = WX*b, dyt = -WY, len = Math.sqrt(dxt*dxt+dyt*dyt);
+      var ux = dxt/len, uy = dyt/len;
+      var n = Math.floor(tau/0.1 + 1e-9);
+      for(k=1;k<=n;k++){
+        var s = k*0.1*g;   /* fraction of T */
+        var cx = px(b*s), cy = py(s);
+        el('line', {x1:cx-4*uy, y1:cy+4*ux, x2:cx+4*uy, y2:cy-4*ux, stroke:tk().red, 'stroke-width':'1.3'}, gDyn);
+      }
+      el('circle', {cx:ex, cy:ey, r:5, class:'dot2'}, gDyn);
+      el('text', {x:(ex>340?ex-8:ex+7), y:ey+4, 'text-anchor':(ex>340?'end':'start'), 'font-size':'9.5', fill:tk().red, text:'钟读数 '+num(tau,2)+' μs'}, gDyn);
+
+      el('rect', {x:BX, y:126, width:BW, height:14, fill:tk().warm, opacity:'0.55'}, gDyn);
+      el('rect', {x:BX, y:180, width:BW*tau, height:14, fill:tk().accent, opacity:'0.85'}, gDyn);
+      el('text', {x:BX+6, y:137, 'font-size':'9', fill:tk().ink, text:'1.00 μs'}, gDyn);
+      el('text', {x:BX+BW*tau+6, y:191, 'font-size':'9', fill:tk().accent, text:num(tau,2)+' μs'}, gDyn);
+    }
+  })();
+
+  /* ---------- 图 2-05 归一化双曲线 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-norm svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var OX = 300, OY = 280, S = 72;
+
+    el('line', {x1:80, y1:OY, x2:640, y2:OY, class:'axis'}, gBase);
+    el('line', {x1:OX, y1:OY+16, x2:OX, y2:44, class:'axis'}, gBase);
+    el('text', {x:612, y:OY+20, 'font-size':'10.5', fill:tk().muted, text:'u¹ = γβ'}, gBase);
+    el('text', {x:OX+10, y:56, 'font-size':'10.5', fill:tk().muted, text:'u⁰ = γ'}, gBase);
+    el('text', {x:84, y:56, 'font-size':'10', fill:tk().warm, text:'本图取 c = 1'}, gBase);
+
+    var d = '', i;
+    for(i=0;i<=80;i++){
+      var u1 = -2.3 + 4.6*i/80;
+      var u0 = Math.sqrt(1+u1*u1);
+      d += (i?'L':'M') + (OX+S*u1).toFixed(1) + ' ' + (OY-S*u0).toFixed(1);
+    }
+    el('path', {d:d, fill:'none', stroke:tk().accent, 'stroke-width':'2'}, gBase);
+    el('line', {x1:OX, y1:OY, x2:OX+S*2.3, y2:OY-S*2.3, stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'6 5'}, gBase);
+    el('line', {x1:OX, y1:OY, x2:OX-S*2.3, y2:OY-S*2.3, stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'6 5'}, gBase);
+    el('text', {x:330, y:78, 'font-size':'9.5', fill:tk().accent, text:'(u⁰)² − (u¹)² = 1'}, gBase);
+    el('text', {x:92, y:336, 'font-size':'9', fill:tk().warm, text:'赭金虚线：u⁰ = |u¹|（光速渐近线）'}, gBase);
+    el('circle', {cx:OX, cy:OY-S, r:4, fill:tk().warm}, gBase);
+    el('text', {x:OX+12, y:OY+22, 'font-size':'9', fill:tk().warm, text:'静止点 (1, 0)'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var b = 0.5;
+      var g = 1/Math.sqrt(1-b*b);
+      var u0 = g, u1 = g*b;
+      L.clear(gDyn);
+
+      var X = OX + S*u1, Y = OY - S*u0;
+      el('line', {x1:OX, y1:Y, x2:X, y2:Y, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('line', {x1:X, y1:OY, x2:X, y2:Y, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('line', {x1:OX, y1:OY, x2:X, y2:Y, stroke:tk().red, 'stroke-width':'2.4'}, gDyn);
+      el('polygon', {
+        points:X+','+Y+' '+(X-9*Math.cos(Math.atan2(Y-OY,X-OX)-0.38))+','+(Y-9*Math.sin(Math.atan2(Y-OY,X-OX)-0.38))+' '+
+          (X-9*Math.cos(Math.atan2(Y-OY,X-OX)+0.38))+','+(Y-9*Math.sin(Math.atan2(Y-OY,X-OX)+0.38)),
+        fill:tk().red
+      }, gDyn);
+      el('circle', {cx:X, cy:Y, r:5.5, class:'dot'}, gDyn);
+      el('text', {x:X+8, y:Y-8, 'font-size':'9.5', fill:tk().accent, text:'('+num(u0,2)+', '+num(u1,2)+')'}, gDyn);
+    }
+  })();
+
+  /* ---------- 图 2-06 双曲运动 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-hyp svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var OX = 70, OY = 320, WX = 330, WY = 270, R = 5;
+    function px(x){ return OX + WX*x/R; }
+    function py(t){ return OY - WY*t/R; }
+
+    el('line', {x1:OX, y1:OY, x2:430, y2:OY, class:'axis'}, gBase);
+    el('line', {x1:OX, y1:OY+12, x2:OX, y2:44, class:'axis'}, gBase);
+    el('text', {x:398, y:352, 'text-anchor':'middle', 'font-size':'10.5', fill:tk().muted, text:'x (ly)'}, gBase);
+    el('text', {x:OX-42, y:40, 'font-size':'10.5', fill:tk().muted, text:'t (yr)'}, gBase);
+
+    var i;
+    for(i=0;i<=5;i++){
+      var gx = i;
+      el('line', {x1:px(gx), y1:OY, x2:px(gx), y2:OY+5, stroke:tk().muted}, gBase);
+      el('text', {x:px(gx), y:OY+18, 'text-anchor':'middle', 'font-size':'9', fill:tk().muted, text:String(gx)}, gBase);
+      el('line', {x1:OX-5, y1:py(gx), x2:OX, y2:py(gx), stroke:tk().muted}, gBase);
+      el('text', {x:OX-12, y:py(gx)+3, 'text-anchor':'end', 'font-size':'9', fill:tk().muted, text:String(gx)}, gBase);
+    }
+    el('line', {x1:px(0), y1:py(0), x2:px(3), y2:py(3), stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gBase);
+    el('text', {x:px(2.4)+8, y:py(2.4)+14, 'font-size':'9', fill:tk().muted, text:'光锥'}, gBase);
+    el('text', {x:84, y:56, 'font-size':'10', fill:tk().warm, text:'本图取 c = 1：长度 ly，时间 yr'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var ag = 0.8;
+      var tau = 1;
+      L.clear(gDyn);
+
+      /* 世界线 */
+      var d = '', i, tt, xx;
+      for(i=0;i<=100;i++){
+        tt = 1.4*i/100;
+        xx = (Math.cosh(ag*tt)-1)/ag;
+        var yv = Math.sinh(ag*tt)/ag;
+        if(xx>R || yv>R) break;
+        d += (i?'L':'M') + px(xx).toFixed(1) + ' ' + py(yv).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+
+      /* 渐近线 */
+      var b0 = 1/ag;
+      el('line', {x1:px(0), y1:py(b0), x2:px(Math.min(R, R-b0)), y2:py(R), stroke:tk().warm, 'stroke-width':'1.2', 'stroke-dasharray':'6 5'}, gDyn);
+      el('text', {x:px(9), y:py(9+b0)-6, 'font-size':'9', fill:tk().warm, text:'渐近线 t = x + 1/α'}, gDyn);
+
+      var xc = (Math.cosh(ag*tau)-1)/ag;
+      var tc = Math.sinh(ag*tau)/ag;
+      var X = px(xc), Y = py(tc);
+      el('circle', {cx:X, cy:Y, r:5.5, class:'dot2'}, gDyn);
+      el('text', {x:X+8, y:Y+4, 'font-size':'9.5', fill:tk().red, text:'τ='+num(tau,2)+' yr'}, gDyn);
+
+      var beta = Math.tanh(ag*tau);
+    }
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

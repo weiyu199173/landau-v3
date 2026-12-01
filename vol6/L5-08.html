@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-08 麦克斯韦方程组的完整形式与自洽性 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 2 章 · L5-08</span></div>
+  <h1>麦克斯韦方程组的完整形式与自洽性</h1>
+  <p class="standfirst">1861 年，麦克斯韦在安培定律的右边添了一项。这一项没有对应的实验，只是为了让电荷守恒不被破坏。四年后他把四条方程并排写出，发现方程本身要求一个速度：\(2.998\times10^{10}\ \mathrm{cm/s}\)。库仑的扭秤、法拉第的线圈、安培的电流，加上他自己的修正，从此不再是四条各自为政的规律。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-04、L5-05、L5-06、L5-07</span>
+    <span>这一节解决：四条来源 · 约束与演化 · 守恒的推出 · 自由度计数</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>记账方式先说清。</b>本节全程高斯制，真空形式保留显式 \(c=2.998\times10^{10}\ \mathrm{cm/s}\)。场强用 \(\mathrm{statV/cm}\) 与 \(\mathrm G\)（数值上 \(1\ \mathrm G=1\ \mathrm{statV/cm}\)），电荷用 esu，电流用 statA，能量密度用 \(\mathrm{erg/cm^3}\)。能量密度是 \((E^2+B^2)/8\pi\)，能流是 \((c/4\pi)\mathbf E\times\mathbf B\)；第五卷 Heaviside 记账里的 \(\frac12(E^2+B^2)\) 与 \(\mathbf E\times\mathbf B\) 不能直接搬来，差的是 \(4\pi\) 与 \(c\)。</p>
+</div>
+
+<p class="lede">把四条方程并排写出来只要五分钟。难的是回答三个追问：它们各自对应哪一条实验？四条放在一起会不会推出 \(1=0\)？电荷守恒是第五条假设，还是前四条自己长出来的结论？这三个问题决定这套方程是“拼盘”还是“体系”。</p>
+
+<h2 id="s-L5-08-01">四条方程，四种来源</h2>
+
+<p>前四课各留下一条规律。库仑给了点电荷之间的力，法拉第给了磁通变化与电动势，安培给了电流与环路磁场，麦克斯韦在安培的式子右边添了一项。写成真空中的高斯制形式：</p>
+
+<div class="eq" id="eq-6-2-8-01">
+  \[
+  \begin{aligned}
+  &amp;\text{(i)}\ \nabla\cdot\mathbf E=4\pi\rho, &amp;&amp;\text{(ii)}\ \nabla\cdot\mathbf B=0,\\
+  &amp;\text{(iii)}\ \nabla\times\mathbf E=-\frac1c\frac{\partial\mathbf B}{\partial t}, &amp;&amp;\text{(iv)}\ \nabla\times\mathbf B=\frac{4\pi}{c}\mathbf J+\frac1c\frac{\partial\mathbf E}{\partial t}.
+  \end{aligned}
+  \]
+  <span class="no">(6.2.3)</span>
+</div>
+
+<p><b>(i) 高斯定律。</b>实验底子是库仑扭秤：点电荷的力按 \(1/r^2\) 掉。加上叠加原理，再对一个闭合面算通量，就得到 \(\nabla\cdot\mathbf E=4\pi\rho\)。它是约束：电荷是电场的源，每一时刻都这么长。</p>
+
+<p><b>(ii) 无磁单极。</b>至今没有任何实验找到磁荷。\(\nabla\cdot\mathbf B=0\) 是对这条“没找到”的局域表述。它同样是约束，说的是磁力线没有起点和终点。它的地位要看清：这是“目前所有实验的上限为零”，不是逻辑上的必然。</p>
+
+<p><b>(iii) 法拉第定律。</b>磁铁进出线圈，线圈里有电流；把电流的原因记成涡旋电场，就得到 \(\nabla\times\mathbf E=-\frac1c\partial_t\mathbf B\)。负号由能量守恒锁定：感应电流的方向总要阻碍磁通的变化。它是演化方程，变化的磁场生成电场，电场的新值由磁场的变化率给出。</p>
+
+<p><b>(iv) 安培–麦克斯韦定律。</b>安培的电流–磁场实验给出 \(\nabla\times\mathbf B=\frac{4\pi}{c}\mathbf J\)；麦克斯韦补上 \(\frac1c\partial_t\mathbf E\)，为的是不让电荷守恒被破坏。它也是演化方程。四条里只有这一条含理论修正：传导电流项是直接观测，位移电流项先由一致性逼出，后来才被赫兹 1887 年的火花隙实验间接证实。</p>
+
+<p>方程只讲场怎样被源生成、怎样互相生成，没讲场怎样推电荷。最后一块是洛伦兹力：</p>
+
+<div class="eq" id="eq-6-2-8-02">
+  \[ \mathbf F=q\mathbf E+\frac{q}{c}\mathbf v\times\mathbf B. \]
+</div>
+
+<p>四条方程加这一条力定律，构成经典电动力学的全部基础。介质中的写法在 L5-02 已经交代，这里只谈真空。</p>
+
+<p>四个方程其实只用两种几何操作：对一个闭合面算通量，或对一个闭合回路算环量。</p>
+
+<table>
+  <thead><tr><th>方程</th><th>几何操作</th><th>回答的问题</th><th>类型</th></tr></thead>
+  <tbody>
+    <tr><td>(i) 高斯定律</td><td>闭合面通量</td><td>面内有多少电荷</td><td>约束</td></tr>
+    <tr><td>(ii) 无磁单极</td><td>闭合面通量</td><td>面内有没有磁荷（答：没有）</td><td>约束</td></tr>
+    <tr><td>(iii) 法拉第</td><td>闭合回路环量</td><td>回路内磁通变化多快</td><td>演化</td></tr>
+    <tr><td>(iv) 安培–麦克斯韦</td><td>闭合回路环量</td><td>回路内电流与电通量变化多快</td><td>演化</td></tr>
+  </tbody>
+</table>
+
+<p>记忆骨架是四句话：电有源、磁无源；变的磁生电场、变的电与电流生磁场。前两句管闭合面，后两句管闭合回路。</p>
+
+<p>为什么恰好是这四样？一个矢量场由散度和旋度共同决定，这是亥姆霍兹定理。\(\mathbf E\) 的散度由 \(\rho\) 指定，旋度由 \(\partial_t\mathbf B\) 指定；\(\mathbf B\) 的散度为零，旋度由 \(\mathbf J\) 与 \(\partial_t\mathbf E\) 指定。两个矢量场的散度与旋度全部有了着落，一条不多，一条不少。</p>
+
+<figure class="lab" id="fig-four">
+  <div class="lab-head"><span class="fig-no">图 2-04</span><h3>四条方程，两种写法，一样的内容</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="四条麦克斯韦方程各自的几何图像，可在微分与积分形式之间切换"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl" style="flex:1 1 100%">
+      <div class="seg" id="eq-seg">
+        <button type="button" data-eq="0" aria-pressed="true">电通量</button>
+        <button type="button" data-eq="1" aria-pressed="false">磁通量</button>
+        <button type="button" data-eq="2" aria-pressed="false">法拉第</button>
+        <button type="button" data-eq="3" aria-pressed="false">安培</button>
+      </div>
+    </div>
+    <div class="ctrl"><button class="btn" type="button" id="form-btn" aria-pressed="false">切到积分形式</button></div>
+    <div class="readout" id="eq-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>点四个按钮：左边换成对应的几何图像，右边换成那条方程。点“切到积分形式”：同一个方程的闭合面或闭合回路写法。留意第 1、2 条与第 3、4 条的区别——前两条只画一个面，后两条画一个回路加穿过它的通量。</p></figcaption>
+</figure>
+
+<p>图 2-04 可以在两种写法之间来回切。微分形式说的是“这一点附近”，积分形式说的是“这个面或这个回路里有多少”。同一个方程，一个管局部，一个管整体；做界面问题时用积分形式更方便。</p>
+
+<h2 id="s-L5-08-02">取散度：电荷守恒自己掉出来</h2>
+
+<p>对第 (iv) 条两边取散度。左边是旋度的散度，恒为零；右边两项分别求散度：</p>
+
+<div class="eq" id="eq-6-2-8-03">
+  \[ 0=\frac{4\pi}{c}\nabla\cdot\mathbf J+\frac1c\frac{\partial}{\partial t}(\nabla\cdot\mathbf E). \]
+</div>
+
+<p>再用第 (i) 条把 \(\nabla\cdot\mathbf E\) 换成 \(4\pi\rho\)，两边乘 \(c/4\pi\)：</p>
+
+<div class="eq" id="eq-6-2-8-04">
+  \[ \frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf J=0. \]
+  <span class="no">(6.2.4)</span>
+</div>
+
+<p>这就是连续性方程。逻辑方向值得停一下。L5-06 的走法是：先相信电荷守恒，发现安培定律的散度对不上，于是逼麦克斯韦补位移电流。现在反过来：先接受四条方程，取一次散度，电荷守恒自动掉出来。两条路径给出同一个方程，说明位移电流的系数 \(1/c\) 被锁死——换成任何别的系数，这一步就回不到 \(\partial_t\rho+\nabla\cdot\mathbf J=0\)。</p>
+
+<p>把系数写成 \(\alpha\) 看得更清楚：\(\nabla\times\mathbf B=\frac{4\pi}{c}\mathbf J+\alpha\partial_t\mathbf E\)，取散度得 \(0=\frac{4\pi}{c}\nabla\cdot\mathbf J+4\pi\alpha\,\partial_t\rho\)。要与守恒律相容，必须 \(4\pi\alpha=4\pi/c\)，即 \(\alpha=1/c\)。系数不是拟合出来的，是被守恒律唯一确定的。图 2-05 把残差画成一条 V 形曲线。</p>
+
+<p>积分形式更直观。对体积 \(V\) 积分并用散度定理：</p>
+
+<div class="eq" id="eq-6-2-8-05">
+  \[ \frac{\mathrm dQ_V}{\mathrm dt}=-\oint_{\partial V}\mathbf J\cdot\mathrm d\mathbf A. \]
+</div>
+
+<p>盒内电荷减少多少，就从盒壁流出多少。每一时刻、每个盒子都平账，不需要“整体总算”。</p>
+
+<p>在麦克斯韦体系里，电荷守恒不是第五条独立公设，而是 (i) 与 (iv) 的联合推论。但作为物理事实，它仍是理论的实验基础之一：麦克斯韦当年正是先相信它，才补出了位移电流。推论与事实，在这里是同一件事的两面。</p>
+
+<figure class="lab" id="fig-alpha">
+  <div class="lab-head"><span class="fig-no">图 2-05</span><h3>位移电流的系数只能取 \(1/c\)</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="把位移电流系数放大或缩小后，连续性方程的残差随系数变化的曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-alpha">位移电流系数 α（以 1/c 为单位） <output id="o-alpha">1.00</output></label><input id="s-alpha" type="range" min="0" max="2" step="0.02" value="1" data-dp="2"></div>
+    <div class="readout" id="alpha-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖 α：左边是“盒内电荷减少、盒壁流出电流”的账本，右边是取散度后剩下的残差。曲线是 \(|αc-1|\)，在 α 等于 \(1/c\) 处触底。α 偏大偏小都让连续性方程对不上，偏多少，残差就是多少。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">把电荷守恒当成第五条公设</span>
+  <p>写“麦克斯韦方程 + 电荷守恒 + 洛伦兹力”，好像三样并列。守恒由 (i) 与 (iv) 推出，不须另加；把它当成公设，会看不清位移电流为什么非有不可。</p>
+</div>
+
+<h2 id="s-L5-08-03">无磁单极：只能保持，不能推出</h2>
+
+<p>对第 (iii) 条取散度，同样用“旋度的散度为零”：</p>
+
+<div class="eq" id="eq-6-2-8-06">
+  \[ 0=\nabla\cdot(\nabla\times\mathbf E)=-\frac1c\frac{\partial}{\partial t}(\nabla\cdot\mathbf B)\quad\Longrightarrow\quad\frac{\partial}{\partial t}(\nabla\cdot\mathbf B)=0. \]
+</div>
+
+<p>读法：如果某一时刻 \(\nabla\cdot\mathbf B=0\)，那么它在所有时刻都为零。所以第 (ii) 条扮演双重角色——它是初始条件（\(t=0\) 时没有磁单极），又被第 (iii) 条自动保持。</p>
+
+<p>如果初始有磁荷会怎样？\(\nabla\cdot\mathbf B\neq0\) 会随时间保持不变，永远不被抹掉。这说明“无磁单极”是一个必须在初始时刻设定的边界事实；它不能被其他三条方程推导出来，只能被它们保持。L5-05 强调它是实验事实，原因就在这里。</p>
+
+<p>对偶提醒。若真的存在磁荷 \(\rho_m\) 与磁流 \(\mathbf J_m\)，方程组会变得完全对称：</p>
+
+<div class="eq" id="eq-6-2-8-07">
+  \[ \nabla\cdot\mathbf B=4\pi\rho_m,\qquad \nabla\times\mathbf E=-\frac1c\partial_t\mathbf B-\frac{4\pi}{c}\mathbf J_m. \]
+</div>
+
+<p>实验给出的上限极小，本卷取零。</p>
+
+<div class="wrong">
+  <span class="tag">以为取旋度散度就证明了没有磁单极</span>
+  <p>说“取一次散度就证明 \(\nabla\cdot\mathbf B=0\)”。那只证明它被保持；初始值必须另行设定。若哪天测到非零值，要么存在磁荷，要么测量有系统误差，它不会自己衰减。</p>
+</div>
+
+<h2 id="s-L5-08-04">数一数：六个分量，八个方程</h2>
+
+<p>\(\mathbf E\) 与 \(\mathbf B\) 共有 6 个分量（每时刻、每地点）。四条方程按分量算是 \(1+1+3+3=8\) 个标量方程。8 个方程解 6 个未知数，看起来超定。</p>
+
+<p>不是。两个散度方程不含时间导数，它们只约束初值；真正推动演化的是两条旋度方程，共 6 个分量方程，正好给出 6 个分量的一阶时间导数。6 个演化方程定未来，2 个约束削初值，再加边界条件（例如无穷远处场为零），解唯一。</p>
+
+<p>约束削掉的两个自由度没有消失，它们变成了电磁波的两种偏振。给定传播方向，电场可以在垂直于方向的平面内取任意方向；那个平面是二维的，只有两个独立方向，其余都是二者的线性组合。L5-09 会把这两个方向画出来。无质量、自旋 1 的场在四维里恰好有两个物理偏振，这不是巧合。</p>
+
+<p>不要把“8 个方程解 6 个未知数”当成超定。多出的两个是约束，不是重复方程；它们与演化方程相容，前面的两次取散度已经证明。</p>
+
+<h2 id="s-L5-08-05">边界两侧怎么接</h2>
+
+<p>方程在均匀真空里成立；遇到两种介质的分界面，微分形式在面上失效，要换成跳变条件。做法只有两个：把方程装进一个扁盒子，或者装进一个窄回路。</p>
+
+<p>对高斯定律用扁盒：盒的上下底面平行于界面，面积 \(A\)，厚度趋于零。侧壁通量可忽略，剩下 \(E_{2n}A-E_{1n}A=4\pi\sigma A\)，即</p>
+
+<div class="eq" id="eq-6-2-8-08">
+  \[ E_{2n}-E_{1n}=4\pi\sigma. \]
+</div>
+
+<p>对 \(\nabla\cdot\mathbf B=0\) 同样做，右边没有磁荷，得</p>
+
+<div class="eq" id="eq-6-2-8-09">
+  \[ B_{2n}=B_{1n}. \]
+</div>
+
+<p>对法拉第定律用窄回路：回路两条长边分居界面两侧，短边趋于零。磁通量为零，环量为 \(E_{2t}l-E_{1t}l\)，故</p>
+
+<div class="eq" id="eq-6-2-8-10">
+  \[ E_{2t}=E_{1t}. \]
+</div>
+
+<p>对安培–麦克斯韦用同样的回路，环量由面电流与位移电流共同给出；厚度趋于零时位移电流项消失，剩下</p>
+
+<div class="eq" id="eq-6-2-8-11">
+  \[ B_{2t}-B_{1t}=\frac{4\pi}{c}K. \]
+</div>
+
+<p>这里 \(\sigma\) 是面电荷密度（\(\mathrm{statC/cm^2}\)），\(K\) 是面电流密度（\(\mathrm{statA/cm}\)），方向按 \(\mathbf K\times\hat{\mathbf n}\) 取；\(\hat{\mathbf n}\) 从介质 1 指向介质 2。切向 \(B\) 的跳变带 \(4\pi/c\)——电流是“单位时间流过单位长度的电荷”，高斯制里要多除一个 \(c\)。</p>
+
+<p>这四条不是新假设，是把微分方程在界面两侧积分的结果。它们也解释了为什么导体表面可以有面电荷、面电流：场在导体内部为零，跳变全部落在面上。</p>
+
+<figure class="lab" id="fig-boundary">
+  <div class="lab-head"><span class="fig-no">图 2-06</span><h3>界面上的四个跳变条件</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="两种介质界面上，法向电场与切向磁场随面电荷、面电流改变，而切向电场、法向磁场保持连续"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-sig">面电荷 σ（statC/cm²） <output id="o-sig">0.05</output></label><input id="s-sig" type="range" min="-0.3" max="0.3" step="0.01" value="0.05" data-dp="2"></div>
+    <div class="ctrl"><label for="s-k">面电流 K（10⁹ statA/cm） <output id="o-k">0.5</output></label><input id="s-k" type="range" min="0" max="2" step="0.05" value="0.5" data-dp="2"></div>
+    <div class="readout" id="boundary-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖 σ：只改法向电场，界面上下两根青色箭头的长度差等于 \(4πσ\)。拖 K：只改切向磁场，两根朱红箭头的长度差等于 \((4π/c)K\)。右侧金色的一对箭头分居界面两侧、长度始终相等，代表切向 E 与法向 B 的连续。把 σ 拖成负值，上方箭头会翻向。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-08-06">数值算例</h2>
+
+<p><b>算例 8.1 · 检验一组场能否在真空中存在。</b>设 \(\mathbf E=E_0\cos(kx-\omega t)\,\hat{\mathbf y}\)，\(\mathbf B=B_0\cos(kx-\omega t)\,\hat{\mathbf z}\)，真空（\(\rho=0\)，\(\mathbf J=0\)）。取 \(\omega=2\pi\times10^9\ \mathrm{s^{-1}}\)、\(E_0=1.0\ \mathrm{statV/cm}\)。用四条方程判断它是否合法，并定出 \(B_0\) 与 \(k\)。</p>
+
+<p><b>两条约束：</b>\(\nabla\cdot\mathbf E=\partial_yE_y=0\)，\(\nabla\cdot\mathbf B=\partial_zB_z=0\)，在 \(\rho=0\) 时都满足。</p>
+
+<p><b>法拉第定律：</b>\(\nabla\times\mathbf E=\partial_xE_y\,\hat{\mathbf z}=-kE_0\sin(kx-\omega t)\,\hat{\mathbf z}\)；右边 \(-\frac1c\partial_t\mathbf B=-\frac{\omega B_0}{c}\sin(kx-\omega t)\,\hat{\mathbf z}\)。比较系数得 \(kE_0=\omega B_0/c\)，即 \(B_0=ckE_0/\omega\)。</p>
+
+<p><b>安培–麦克斯韦：</b>\(\nabla\times\mathbf B=-\partial_xB_z\,\hat{\mathbf y}=kB_0\sin(kx-\omega t)\,\hat{\mathbf y}\)；右边 \(\frac1c\partial_t\mathbf E=-\frac{\omega E_0}{c}\sin(kx-\omega t)\,\hat{\mathbf y}\)。比较得 \(kB_0=\omega E_0/c\)，与上式一致，并要求 \(\omega=ck\)。</p>
+
+<p><b>数值：</b>\(k=\omega/c=\dfrac{2\pi\times10^9}{2.998\times10^{10}}=0.20957\ \mathrm{rad/cm}\)；\(B_0=\dfrac{ck}{\omega}E_0=1.0\ \mathrm G\)；波长 \(\lambda=2\pi/k=30.0\ \mathrm{cm}\)。</p>
+
+<p><b>量纲：</b>\(kE_0\) 为 \(\mathrm{cm^{-1}\cdot statV/cm=statV/cm^2}\)；\((\omega/c)B_0\) 为 \(\mathrm{s^{-1}/(cm/s)\cdot G=G/cm=statV/cm^2}\)（用 \(1\ \mathrm G=1\ \mathrm{statV/cm}\)）。<b>特例检查：</b>若 \(\omega\neq ck\)，两条旋度方程给出互相矛盾的 \(B_0\)，这组场不存在；\(E_0\) 加倍则 \(B_0\) 加倍。<b>适用条件：</b>真空、单色平面波、无限大空间。<b>要点：</b>四条方程不是“都能满足”——它们联合起来才筛出 \(\omega=ck\) 的解，这正是 L5-09 要解的波。</p>
+
+<p><b>算例 8.2 · 用方程核对电荷守恒。</b>半径 \(R=10\ \mathrm{cm}\) 的球内电荷密度均匀，且以 \(\dot\rho=-5.0\times10^3\ \mathrm{esu/(cm^3\cdot s)}\) 减少（电荷向外均匀流出）。求球面处的电流密度，并核对 \(\partial_t\rho+\nabla\cdot\mathbf J=0\)。</p>
+
+<p><b>由球对称，</b>\(\mathbf J=J(r)\hat{\mathbf r}\)。对半径 \(r\) 的球用连续性方程的积分形式：</p>
+
+<div class="eq" id="eq-6-2-8-12">
+  \[ 4\pi r^2J(r)=-\frac{\mathrm d}{\mathrm dt}\Big(\frac{4\pi r^3}{3}\rho\Big)=-\frac{4\pi r^3}{3}\dot\rho\quad\Longrightarrow\quad J(r)=-\frac{\dot\rho\,r}{3}. \]
+</div>
+
+<p><b>代入：</b>\(J(r)=\dfrac{5.0\times10^3}{3}r=1.667\times10^3\,r\ \mathrm{esu/(cm^2\cdot s)}\)；在 \(r=R=10\ \mathrm{cm}\) 处 \(J=1.667\times10^4\ \mathrm{esu/(cm^2\cdot s)}\)。</p>
+
+<p><b>核对微分形式：</b>\(\nabla\cdot\mathbf J=\dfrac1{r^2}\dfrac{\mathrm d}{\mathrm dr}\big(r^2J\big)=\dfrac1{r^2}\dfrac{\mathrm d}{\mathrm dr}\Big(\dfrac{5.0\times10^3}{3}r^3\Big)=5.0\times10^3\ \mathrm{esu/(cm^3\cdot s)}\)，恰等于 \(-\dot\rho\)。</p>
+
+<p><b>换 SI 看量级：</b>\(1\ \mathrm{esu/(cm^2\cdot s)}=3.336\times10^{-6}\ \mathrm{A/m^2}\)，故球面处 \(J=5.56\times10^{-2}\ \mathrm{A/m^2}\)；总电流 \(I=4\pi R^2J=2.09\times10^7\ \mathrm{statA}=6.98\times10^{-3}\ \mathrm A\)。</p>
+
+<p><b>量纲：</b>\(\dot\rho r/3\) 为 \(\mathrm{(esu/(cm^3\cdot s))(cm)=esu/(cm^2\cdot s)}\)；\(\nabla\cdot\mathbf J\) 为 \(\mathrm{esu/(cm^3\cdot s)}\)，与 \(\partial_t\rho\) 同量纲。<b>特例检查：</b>\(\dot\rho=0\) 时 \(J=0\)；\(R\) 改变不影响 \(J(r)\) 的表达式（只影响取哪个 \(r\)）。<b>适用条件：</b>球对称、均匀密度、准静态（忽略位移电流对 \(\mathbf J\) 的反作用；严格解需联立麦克斯韦方程）。<b>要点：</b>这就是取散度那条推导的具体化——方程要求流出量正好等于电荷减少率。</p>
+
+<h2 id="s-L5-08-07">常见错误清单</h2>
+
+<ul>
+  <li><b>把四条方程当成互不相关的四条定律。</b>分别背公式、从不联立。约束与演化互相咬合，取散度就得到守恒律。</li>
+  <li><b>把电荷守恒当成第五条公设。</b>写“方程 + 守恒 + 洛伦兹力”，好像三样并列。守恒由 (i)(iv) 推出，不须另加。</li>
+  <li><b>以为 \(\nabla\cdot\mathbf B=0\) 能由其他方程推出。</b>只能证明它被保持，初始值必须另行设定。</li>
+  <li><b>把两个散度方程当作多余的方程。</b>数“8 个方程解 6 个未知数，超定”。散度方程是约束，限制初值而非演化。</li>
+  <li><b>在高斯制里漏掉 \(4\pi\) 或 \(c\)。</b>写成 \(\nabla\times\mathbf B=\mathbf J+\partial_t\mathbf E\)。真空高斯制是 \(\frac{4\pi}{c}\mathbf J+\frac1c\partial_t\mathbf E\)。</li>
+  <li><b>把位移电流项当成可选的修饰。</b>去掉它，取散度就与电荷守恒冲突；它是方程的一部分。</li>
+</ul>
+
+<h2 id="s-L5-08-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>写出四条麦克斯韦方程的真空高斯制形式，并标明哪两条是约束、哪两条是演化。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\nabla\cdot\mathbf E=4\pi\rho\)、\(\nabla\cdot\mathbf B=0\) 为约束（无时间导数）；</p>
+    <p>\(\nabla\times\mathbf E=-\frac1c\partial_t\mathbf B\)、\(\nabla\times\mathbf B=\frac{4\pi}{c}\mathbf J+\frac1c\partial_t\mathbf E\) 为演化（可解出 \(\partial_t\mathbf B,\partial_t\mathbf E\)）。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>对安培–麦克斯韦方程取散度，证明它与连续性方程相容；再把位移电流系数换成 \(\alpha\)，求 \(\alpha\) 必须取什么值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(0=\frac{4\pi}{c}\nabla\cdot\mathbf J+\alpha\,\partial_t(4\pi\rho)\)，要等于 \(\frac{4\pi}{c}(\nabla\cdot\mathbf J+\partial_t\rho)\)，须 \(4\pi\alpha=\frac{4\pi}{c}\)，即 \(\alpha=1/c\)。</p>
+    <p><b>要点：</b>系数被守恒律唯一确定，不是拟合出来的。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>假设某时刻在某处测得 \(\nabla\cdot\mathbf B=10^{-3}\ \mathrm{G/cm}\)。若麦克斯韦方程成立，这个量以后会怎样变？这对“寻找磁单极”意味着什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>由 \(\nabla\cdot(\nabla\times\mathbf E)=0\) 得 \(\partial_t(\nabla\cdot\mathbf B)=0\)，故该值保持不变，不会自发衰减。</p>
+    <p><b>含义：</b>若真测到非零值，要么存在磁荷（方程要改），要么测量有系统误差；它不会因其他三条方程而被“抹平”。这正是无磁单极必须作为实验事实输入的原因。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-07.html"><span class="dir">上一课 · L5-07</span><span class="to">← 法拉第电磁感应：磁通变化率与涡旋电场</span></a><a class="next" href="L5-09.html"><span class="dir">下一课 · L5-09</span><span class="to">真空中的电磁波与光速 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var C = 2.99792458e10;
+
+  /* ---------- 图 2-04 四方程切换 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-four svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var EQ = [
+      {name:'高斯定律', kind:'约束', op:'闭合面通量',
+       d:['∇ · E = 4πρ'], i:['∮ E · dA = 4πQ内']},
+      {name:'无磁单极', kind:'约束', op:'闭合面通量',
+       d:['∇ · B = 0'], i:['∮ B · dA = 0']},
+      {name:'法拉第定律', kind:'演化', op:'闭合回路环量',
+       d:['∇ × E = −(1/c) ∂B/∂t'], i:['∮ E · dl = −(1/c) dΦB/dt']},
+      {name:'安培–麦克斯韦', kind:'演化', op:'闭合回路环量',
+       d:['∇ × B = (4π/c) J','+ (1/c) ∂E/∂t'], i:['∮ B · dl = (4π/c) I内','+ (1/c) dΦE/dt']}
+    ];
+    var cur = 0, integral = false;
+
+    el('line', {x1:40, y1:330, x2:690, y2:330, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('text', {x:40, y:40, 'font-size':'11', fill:'#7c7566', text:'几何：'}, gBase);
+    el('text', {x:390, y:40, 'font-size':'11', fill:'#7c7566', text:'方程：'}, gBase);
+
+    function head(x1, y1, x2, y2, color){
+      var a = Math.atan2(y2 - y1, x2 - x1);
+      var p1 = [x2 - 9*Math.cos(a - 0.42), y2 - 9*Math.sin(a - 0.42)];
+      var p2 = [x2 - 9*Math.cos(a + 0.42), y2 - 9*Math.sin(a + 0.42)];
+      el('polygon', {points:p1[0]+','+p1[1]+' '+p2[0]+','+p2[1]+' '+x2+','+y2, fill:color}, gDyn);
+    }
+    function arrow(x1, y1, x2, y2, color, w){
+      el('line', {x1:x1, y1:y1, x2:x2, y2:y2, stroke:color, 'stroke-width':w || 1.8}, gDyn);
+      head(x1, y1, x2, y2, color);
+    }
+    function crossAt(x, y, r, color){
+      el('line', {x1:x-r, y1:y-r, x2:x+r, y2:y+r, stroke:color, 'stroke-width':'1.3'}, gDyn);
+      el('line', {x1:x-r, y1:y+r, x2:x+r, y2:y-r, stroke:color, 'stroke-width':'1.3'}, gDyn);
+    }
+    function sphere(){
+      el('circle', {cx:180, cy:185, r:78, fill:'none', stroke:'#a9853f', 'stroke-width':'1.4'}, gDyn);
+    }
+    function loop(){
+      el('ellipse', {cx:180, cy:185, rx:82, ry:52, fill:'none', stroke:'#a9853f', 'stroke-width':'1.4'}, gDyn);
+    }
+    function draw(){
+      L.clear(gDyn);
+      var i, a, x, y;
+      if (cur === 0) {
+        sphere();
+        for (i=0;i<8;i++){
+          a = 2*Math.PI*i/8;
+          arrow(180+28*Math.cos(a), 185+28*Math.sin(a), 180+98*Math.cos(a), 185+98*Math.sin(a), '#1f5c5f', 1.6);
+        }
+        el('circle', {cx:180, cy:185, r:6, fill:'#a8442c'}, gDyn);
+        el('circle', {cx:200, cy:200, r:5, fill:'#a8442c'}, gDyn);
+        el('text', {x:148, y:300, 'font-size':'11', fill:'#7c7566', text:'面内有电荷，通量非零'}, gDyn);
+      } else if (cur === 1) {
+        sphere();
+        for (i=0;i<4;i++){
+          y = 122 + i*40;
+          arrow(85, y, 275, y, '#1f5c5f', 1.5);
+          head(275, y, 85, y, '#1f5c5f');
+        }
+        el('text', {x:130, y:300, 'font-size':'11', fill:'#7c7566', text:'线穿进又穿出，净通量为零'}, gDyn);
+      } else if (cur === 2) {
+        loop();
+        for (i=0;i<6;i++){
+          x = 135 + i*18;
+          crossAt(x, 170, 5, '#a8442c');
+          crossAt(x, 200, 5, '#a8442c');
+        }
+        arrow(150, 133, 196, 133, '#1f5c5f', 1.8);
+        arrow(246, 163, 246, 207, '#1f5c5f', 1.8);
+        arrow(212, 237, 164, 237, '#1f5c5f', 1.8);
+        arrow(114, 207, 114, 163, '#1f5c5f', 1.8);
+        el('text', {x:118, y:300, 'font-size':'11', fill:'#7c7566', text:'B 向纸内且随时间变 → E 环流'}, gDyn);
+      } else {
+        loop();
+        arrow(180, 105, 180, 265, '#a8442c', 2.2);
+        el('text', {x:190, y:115, 'font-size':'11', fill:'#a8442c', text:'I'}, gDyn);
+        arrow(140, 215, 140, 155, '#1f5c5f', 1.7);
+        arrow(220, 215, 220, 155, '#1f5c5f', 1.7);
+        arrow(150, 133, 196, 133, '#a9853f', 1.6);
+        arrow(246, 163, 246, 207, '#a9853f', 1.6);
+        el('text', {x:112, y:300, 'font-size':'11', fill:'#7c7566', text:'电流与变化的电通量共同生成 B'}, gDyn);
+      }
+      var lines = integral ? EQ[cur].i : EQ[cur].d;
+      el('rect', {x:370, y:80, width:330, height:170, fill:'none', stroke:'#d5ccb9'}, gDyn);
+      el('text', {x:388, y:112, 'font-size':'12', fill:'#1f5c5f', text:'第 '+(cur+1)+' 条 · '+EQ[cur].name}, gDyn);
+      for (i=0;i<lines.length;i++){
+        el('text', {x:388, y:148+i*28, 'font-size':'15', fill:'#1c1b18', text:lines[i]}, gDyn);
+      }
+      el('text', {x:388, y:228, 'font-size':'11.5', fill:'#7c7566', text:'类型：'+EQ[cur].kind+'　测法：'+EQ[cur].op}, gDyn);
+      document.getElementById('eq-read').innerHTML =
+        '第 '+(cur+1)+' 条 · '+EQ[cur].name+'　<b>'+EQ[cur].kind+'</b>　'+
+        (integral ? '积分形式：对有限面或回路记账' : '微分形式：只谈该点的源与场');
+    }
+    var seg = document.getElementById('eq-seg');
+    seg.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b || !b.dataset.eq) return;
+      cur = parseInt(b.dataset.eq, 10);
+      var all = seg.querySelectorAll('button');
+      for (var k=0;k<all.length;k++) all[k].setAttribute('aria-pressed', all[k] === b ? 'true' : 'false');
+      draw();
+    });
+    var fb = document.getElementById('form-btn');
+    fb.addEventListener('click', function(){
+      integral = !integral;
+      fb.setAttribute('aria-pressed', integral ? 'true' : 'false');
+      fb.textContent = integral ? '切回微分形式' : '切到积分形式';
+      draw();
+    });
+    draw();
+  })();
+
+  /* ---------- 图 2-05 边界条件 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-boundary svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var Y = 180;
+
+    el('rect', {x:44, y:40, width:642, height:140, fill:'#f3ead4', opacity:'0.35'}, gBase);
+    el('line', {x1:44, y1:Y, x2:686, y2:Y, stroke:'#1c1b18', 'stroke-width':'1.6'}, gBase);
+    el('text', {x:56, y:62, 'font-size':'11', fill:'#7c7566', text:'介质 2'}, gBase);
+    el('text', {x:56, y:330, 'font-size':'11', fill:'#7c7566', text:'介质 1'}, gBase);
+    el('text', {x:60, y:Y-6, 'font-size':'10.5', fill:'#7c7566', text:'分界面'}, gBase);
+    el('line', {x1:662, y1:212, x2:662, y2:150, stroke:'#7c7566', 'stroke-width':'1.3'}, gBase);
+    el('polygon', {points:'662,142 657,154 667,154', fill:'#7c7566'}, gBase);
+    el('text', {x:672, y:150, 'font-size':'11', fill:'#7c7566', text:'n'}, gBase);
+
+    function head(x1, y1, x2, y2, color){
+      var a = Math.atan2(y2 - y1, x2 - x1);
+      var p1 = [x2 - 9*Math.cos(a - 0.42), y2 - 9*Math.sin(a - 0.42)];
+      var p2 = [x2 - 9*Math.cos(a + 0.42), y2 - 9*Math.sin(a + 0.42)];
+      el('polygon', {points:p1[0]+','+p1[1]+' '+p2[0]+','+p2[1]+' '+x2+','+y2, fill:color}, gDyn);
+    }
+    function arrow(x1, y1, x2, y2, color, w){
+      el('line', {x1:x1, y1:y1, x2:x2, y2:y2, stroke:color, 'stroke-width':w || 2}, gDyn);
+      head(x1, y1, x2, y2, color);
+    }
+    function varrow(x, y0, val, scale, color){
+      var len = Math.max(6, Math.min(80, Math.abs(val)*scale));
+      arrow(x, y0, x, val >= 0 ? y0-len : y0+len, color, 2);
+    }
+    function harrow(x0, y, val, scale, color){
+      var len = Math.max(6, Math.min(80, Math.abs(val)*scale));
+      arrow(x0, y, val >= 0 ? x0+len : x0-len, y, color, 2);
+    }
+
+    function draw(){
+      L.clear(gDyn);
+      var sig = parseFloat(document.getElementById('s-sig').value);
+      var K = parseFloat(document.getElementById('s-k').value);
+      var E1 = 0.5, E2 = E1 + 4*Math.PI*sig;
+      var B1 = 0.2, B2 = B1 + 4*Math.PI*(K*1e9)/C;
+
+      varrow(130, 245, E1, 18, '#1f5c5f');
+      varrow(130, 115, E2, 18, '#1f5c5f');
+      harrow(290, 245, B1, 70, '#a8442c');
+      harrow(290, 115, B2, 70, '#a8442c');
+
+      arrow(440, 115, 510, 115, '#a9853f', 2);
+      arrow(440, 245, 510, 245, '#a9853f', 2);
+      arrow(565, 150, 565, 100, '#a9853f', 2);
+      arrow(565, 210, 565, 260, '#a9853f', 2);
+
+      el('text', {x:102, y:270, 'font-size':'10.5', fill:'#1f5c5f', text:'E₁ₙ'}, gDyn);
+      el('text', {x:102, y:100, 'font-size':'10.5', fill:'#1f5c5f', text:'E₂ₙ'}, gDyn);
+      el('text', {x:280, y:270, 'font-size':'10.5', fill:'#a8442c', text:'B₁ₜ'}, gDyn);
+      el('text', {x:280, y:100, 'font-size':'10.5', fill:'#a8442c', text:'B₂ₜ'}, gDyn);
+      el('text', {x:432, y:100, 'font-size':'10.5', fill:'#a9853f', text:'Eₜ 连续'}, gDyn);
+      el('text', {x:578, y:100, 'font-size':'10.5', fill:'#a9853f', text:'Bₙ 连续'}, gDyn);
+
+      var dE = 4*Math.PI*sig, dB = 4*Math.PI*(K*1e9)/C;
+      document.getElementById('boundary-read').innerHTML =
+        'σ = '+num(sig,2)+'&nbsp;statC/cm²　E₂ₙ − E₁ₙ = <b>'+num(dE,2)+'&nbsp;statV/cm</b>　（E₁ₙ = '+num(E1,2)+'，E₂ₙ = '+num(E2,2)+'）　'+
+        'K = '+num(K,2)+'×10⁹&nbsp;statA/cm　B₂ₜ − B₁ₜ = <b>'+num(dB,3)+'&nbsp;G</b>　（B₁ₜ = '+num(B1,2)+'，B₂ₜ = '+num(B2,2)+'）';
+    }
+    L.bind('s-sig', draw);
+    L.bind('s-k', draw);
+  })();
+
+  /* ---------- 图 2-06 位移电流系数 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-alpha svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+
+    el('rect', {x:78, y:118, width:128, height:92, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.5'}, gBase);
+    el('text', {x:142, y:168, 'text-anchor':'middle', 'font-size':'14', fill:'#1f5c5f', text:'ρ(t)'}, gBase);
+    el('text', {x:142, y:98, 'text-anchor':'middle', 'font-size':'11', fill:'#7c7566', text:'盒内电荷减少'}, gBase);
+    el('text', {x:142, y:240, 'text-anchor':'middle', 'font-size':'11', fill:'#7c7566', text:'等于从盒壁流出的 J'}, gBase);
+    el('line', {x1:206, y1:142, x2:244, y2:142, stroke:'#a8442c', 'stroke-width':'1.8'}, gBase);
+    el('polygon', {points:'252,142 240,137 240,147', fill:'#a8442c'}, gBase);
+    el('line', {x1:206, y1:164, x2:244, y2:164, stroke:'#a8442c', 'stroke-width':'1.8'}, gBase);
+    el('polygon', {points:'252,164 240,159 240,169', fill:'#a8442c'}, gBase);
+    el('line', {x1:206, y1:186, x2:244, y2:186, stroke:'#a8442c', 'stroke-width':'1.8'}, gBase);
+    el('polygon', {points:'252,186 240,181 240,191', fill:'#a8442c'}, gBase);
+    el('text', {x:232, y:128, 'font-size':'11', fill:'#a8442c', text:'J'}, gBase);
+    el('text', {x:266, y:158, 'font-size':'11', fill:'#7c7566', text:'取散度'}, gBase);
+
+    var X0 = 330, X1 = 670, Y0 = 270, Y1 = 72;
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-4, y:Y0+38, 'text-anchor':'end', 'font-size':'11', fill:'#7c7566', text:'α（单位 1/c）'}, gBase);
+    el('text', {x:X0-10, y:Y1+4, 'text-anchor':'end', 'font-size':'11', fill:'#7c7566', text:'残差'}, gBase);
+    var k;
+    for (k=0;k<=4;k++){
+      var xa = X0 + (X1-X0)*k/4;
+      el('line', {x1:xa, y1:Y0, x2:xa, y2:Y0+5, stroke:'#7c7566'}, gBase);
+      el('text', {x:xa, y:Y0+18, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:num(k*0.5,1)}, gBase);
+    }
+
+    function px(a){ return X0 + a/2*(X1-X0); }
+    function py(r){ return Y0 - r*(Y0-Y1); }
+    el('line', {x1:px(1), y1:Y1, x2:px(1), y2:Y0, stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, gBase);
+    el('text', {x:px(1)+6, y:Y1+14, 'font-size':'10.5', fill:'#a9853f', text:'α = 1/c'}, gBase);
+
+    var d = '', i, a, r;
+    for (i=0;i<=100;i++){
+      a = 2*i/100;
+      r = Math.abs(a - 1);
+      d += (i === 0 ? 'M' : 'L') + px(a).toFixed(1) + ' ' + py(r).toFixed(1);
+    }
+    el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2'}, gBase);
+    el('text', {x:px(0)+8, y:py(1)-8, 'font-size':'10.5', fill:'#1f5c5f', text:'|αc − 1|'}, gBase);
+
+    function draw(a){
+      L.clear(gDyn);
+      var rr = Math.abs(a - 1);
+      el('line', {x1:px(a), y1:Y0, x2:px(a), y2:py(rr), stroke:'#a8442c', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px(a), cy:py(rr), r:5, fill:'#a8442c'}, gDyn);
+      document.getElementById('alpha-read').innerHTML =
+        'α = '+num(a,2)+'/c　残差 |αc − 1| = <b>'+num(rr,3)+'</b>　'+
+        (Math.abs(a-1) < 0.011 ? '连续性方程精确成立' : '取散度后多出一项，电荷守恒被破坏');
+    }
+    L.bind('s-alpha', draw);
+  })();
+})();
+</script>
+</body>
+</html>

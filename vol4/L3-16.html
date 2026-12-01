@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-16 拉普拉斯方程与边值问题 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-13.html">13</a><a href="L3-14.html">14</a><a href="L3-15.html">15</a>
+    <a href="L3-16.html">16</a><a href="L3-17.html">17</a><a href="L3-18.html">18</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 3 章 · L3-16</span></div>
+  <h1>拉普拉斯方程与边值问题</h1>
+  <p class="standfirst">一块薄金属圆盘，左半边边缘泡在冰水里，右半边边缘贴着恒温加热片。等得足够久，盘内温度不再变化。此时把温度计插到盘中心，读数是多少？没有人给它初值，也没有时间可以推进，答案却已经被边缘那一圈温度锁死了。这正是椭圆型方程最反直觉的地方。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-06 共形映射、L3-15 分离变量</span>
+    <span>这一节解决：调和函数 · 直角与极坐标分离 · 泊松核 · 最大值原理</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该回哪一节补工具。</p>
+  <p>一、极坐标下的二维拉普拉斯算符怎么写？二、\(x^2+y^2\) 与 \(\ln\sqrt{x^2+y^2}\) 哪个满足 \(\nabla^2u=0\)？三、解析函数的实部满足什么方程？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、\(\nabla^2=\partial_r^2+\frac1r\partial_r+\frac1{r^2}\partial_\theta^2\)。中间那个 \(\frac1r\partial_r\) 来自面积元，丢掉它后面全错。</p>
+    <p>二、\(\ln r\) 满足，\(x^2+y^2=r^2\) 不满足（\(\nabla^2r^2=4\)）。前者正是二维点源的势。</p>
+    <p>三、满足 \(\nabla^2u=0\)，这叫调和。柯西–黎曼条件把它和虚部绑在一起；见 <a href="L3-02.html">L3-02</a>。</p>
+  </div></details>
+</div>
+
+<p class="lede">先把时间拿掉。热方程令 \(u_t=0\)，波动方程令 \(u_{tt}=0\)，静电场在无电荷区也落在同一个式子上：\(\nabla^2u=0\)。没有源，没有时间，剩下的事全由边界承担。内部每一点的值，是边界值按某种权重摊出来的平均。</p>
+
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="laplace" data-vol="4">∇²</button> 拉普拉斯算符、<button type="button" class="sym-hit" data-sym="Pl" data-vol="4">P<sub>l</sub></button> Legendre 多项式、<button type="button" class="sym-hit" data-sym="Jn" data-vol="4">J<sub>n</sub></button> Bessel 函数、<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> 本征值。点一下看卡片。</p>
+
+<h2 id="s-L3-16-01">没有时间以后，方程只剩空间</h2>
+
+<p>拉普拉斯方程写成</p>
+
+<div class="eq" id="eq-4-3-16-01"><span class="no">(4.3.13)</span>
+  \[ \nabla^2u=\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2}=0. \]
+</div>
+
+<p>把 \(x\) 当“时间”看，二阶项的系数是 \(A=1\)、\(B=0\)、\(C=1\)，判别式 \(B^2-AC=-1\lt0\)，属于椭圆型。没有实特征线，信息不沿某两族直线走，而是向所有方向同时铺开。边界上任何一点改动，内部处处都能感觉到；这不是超距作用，而是“局部平衡”在全域同时成立的结果。</p>
+
+<p>它和复变函数是同一件事的两面。若 \(f=u+\mathrm iv\) 解析，则 \(u,v\) 满足柯西–黎曼条件，并且各自调和；反过来，单连通区域上的调和函数总能写成某个解析函数的实部。于是“解 Dirichlet 问题”与“找一个解析函数的实部”可以互译，圆盘、半平面这类区域还能用共形映射搬到好算的形状上。</p>
+
+<div class="wrong">
+  <p><b>给拉普拉斯方程补初值。</b>写 \(u(x,0)\) 与 \(u_t(x,0)\)，再按波动方程的习惯去解 \(\nabla^2u=0\)。椭圆型方程没有时间方向，初值这个概念不适用；同时给定 \(u\) 与法向导数 \(\partial_nu\) 构成 Cauchy 问题，一般不适定——边界数据的微小高频误差会被放大。这里只给边界值，而且只给一套。</p>
+</div>
+
+<h2 id="s-L3-16-02">矩形：三边冷、一边热</h2>
+
+<p>在矩形 \(0\lt x\lt a\)、\(0\lt y\lt b\) 上设 \(u=X(x)Y(y)\)，代入 \(X''Y+XY''=0\)，两边除以 \(XY\)：</p>
+
+<div class="eq" id="eq-4-3-16-02">
+  \[ \frac{X''}{X}=-\frac{Y''}{Y}. \]
+</div>
+
+<p>左边只依赖 \(x\)，右边只依赖 \(y\)，两者对所有 \((x,y)\) 相等，只能都等于同一常数。写成 \(-\lambda\)：</p>
+
+<div class="eq" id="eq-4-3-16-03"><span class="no">(4.3.14)</span>
+  \[ X''+\lambda X=0,\qquad Y''-\lambda Y=0;\qquad X_n=\sin\frac{n\pi x}{a},\quad \lambda_n=\frac{n^2\pi^2}{a^2}. \]
+</div>
+
+<p>\(X\) 的边界是 \(X(0)=X(a)=0\)，与上一课的热方程完全同型，所以本征值仍然是 \(n^2\pi^2/a^2\)，本征函数仍然是正弦。\(Y\) 的方程符号相反，\(Y''=\lambda Y\gt0\)，解是指数或双曲函数。取 \(Y(0)=0\) 选 \(\sinh(n\pi y/a)\) 最省事：它在 \(y=0\) 处自动为零，不必再凑两个指数函数的组合。</p>
+
+<p>上边界 \(u(x,b)=u_0(x)\) 定系数。把 \(y=b\) 代进去，用正弦的正交性：</p>
+
+<div class="eq" id="eq-4-3-16-04">
+  \[ u(x,y)=\sum_{n=1}^{\infty}c_n\sinh\frac{n\pi y}{a}\sin\frac{n\pi x}{a},\qquad c_n\sinh\frac{n\pi b}{a}=\frac{2}{a}\int_0^au_0(x)\sin\frac{n\pi x}{a}\,\mathrm dx. \]
+</div>
+
+<p>\(c_n\) 不是初值系数，而是“边界傅里叶系数除以 \(\sinh(n\pi b/a)\)”。这个除法很关键：\(\sinh\) 在 \(y=b\) 处可能很大，同一组边界数据在 \(y\) 小的地方会被强烈压低。窄条的一侧几乎感受不到另一侧的温度细节，原因就在这里——边界影响随距离指数衰减。</p>
+
+<h2 id="s-L3-16-03">圆盘：为什么基底是 \(r^n\cos n\theta\)</h2>
+
+<p>极坐标下二维拉普拉斯算子是</p>
+
+<div class="eq" id="eq-4-3-16-05">
+  \[ \nabla^2=\partial_r^2+\frac1r\partial_r+\frac1{r^2}\partial_\theta^2. \]
+</div>
+
+<p>设 \(u=R(r)\Theta(\theta)\)，代入后乘 \(r^2/(R\Theta)\)：</p>
+
+<div class="eq" id="eq-4-3-16-06"><span class="no">(4.3.15)</span>
+  \[ \frac{r^2R''+rR'}{R}=-\frac{\Theta''}{\Theta}=n^2,\qquad \Theta''+n^2\Theta=0. \]
+</div>
+
+<p>常数写成 \(n^2\) 而不是 \(-\lambda\)，是因为角向函数必须满足周期性 \(\Theta(\theta+2\pi)=\Theta(\theta)\)。若常数取负，\(\Theta\) 会是指数函数，绕一圈回不到原值；写成非负的 \(n^2\) 后，只有整数 \(n\) 才能让 \(\Theta\) 周期，于是 \(n=0,1,2,\dots\)。边界条件在角向给出的是“整数”，不是任意参数。</p>
+
+<p>径向方程是欧拉方程：</p>
+
+<div class="eq" id="eq-4-3-16-07">
+  \[ r^2R''+rR'-n^2R=0. \]
+</div>
+
+<p>试 \(R=r^k\)，得 \(k(k-1)+k-n^2=0\)，即 \(k^2=n^2\)，\(k=\pm n\)。\(n=0\) 时两根重合，第二个解是 \(\ln r\)。所以</p>
+
+<div class="eq" id="eq-4-3-16-08">
+  \[ R_n(r)=A_nr^n+B_nr^{-n}\quad(n\ge1),\qquad R_0=A_0+B_0\ln r. \]
+</div>
+
+<p>实心圆盘只留 \(r^n\)。\(r^{-n}\) 与 \(\ln r\) 在 \(r=0\) 发散，而调和函数在圆盘内必须处处有限。环形域 \(R_1\lt r\lt R_2\) 则两个都留：内边界半径为正，不包含奇点，\(r^{-n}\) 在内边界完全正常，而且只有它才能同时凑出“内边界一个值、外边界另一个值”。区域是否包含奇点，是取舍的唯一判据。</p>
+
+<div class="wrong">
+  <p><b>实心圆盘里保留 \(r^{-n}\)。</b>把环形域的通解 \(A_nr^n+B_nr^{-n}\) 原样搬到实心圆盘，还觉得“多一个解更一般”。\(r^{-n}\) 在 \(r=0\) 发散，而调和函数在圆盘内必须有限；\(r=0\) 是内点，不是可以躲开的边界。实心圆盘只留 \(r^n\) 与常数，\(r^{-n}\)、\(\ln r\) 留给内半径为正的环形域。</p>
+</div>
+
+<p>圆盘 Dirichlet 问题的一般解就是这些基底按边界数据展开：</p>
+
+<div class="eq" id="eq-4-3-16-09">
+  \[ u(r,\theta)=\frac{A_0}{2}+\sum_{n\ge1}r^n\bigl(A_n\cos n\theta+B_n\sin n\theta\bigr). \]
+</div>
+
+<p>系数是边界 \(f(\theta)\) 的傅里叶系数。\(r=0\) 时只剩 \(A_0/2\)，正好是边界平均值，与平均值性质对得上。</p>
+
+<figure class="lab" id="fig-angular">
+  <div class="lab-head"><span class="fig-no">图 3-07</span><h3>\(r^n\cos n\theta\)：角向振荡，径向只负责压幅度</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="n 等于 2 时圆盘上有两条节点直径，半径 0.5 处角向剖面为边界曲线的四分之一">
+      <title>极坐标角向模态</title>
+      <desc>左图单位圆内有两条过原点的灰色节点直径，青点在 θ 等于零、半径 0.5 处。右图横轴为角 θ，金线是边界上的 cos 2θ，在零到 2π 间走两个周期；青线是半径 0.5 处的取值，形状相同、幅度缩小为 0.25。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>取 \(n=2\)。左盘上两条灰线是 \(\cos2\theta=0\) 的节点直径，共 \(n=2\) 条；青点在 \(\theta=0\)、\(r=0.5\) 处。右边金线是边界 \(r=1\) 的剖面 \(\cos2\theta\)，青线是 \(r=0.5\) 的剖面 \(r^2\cos2\theta\)：形状一模一样，峰值只有 \(0.25\)，因为 \(0.5^2=0.25\)。节点位置不动，径向只做等比压缩——这就是“角向管振荡、径向管幅度”的全部内容。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-16-04">泊松核：把边界值当权重</h2>
+
+<p>把傅里叶系数代回一般解，交换求和与积分，可以得到一个闭式核。设圆盘半径 \(R\)，边界值 \(f(\varphi)\)，对 \(r\lt R\)：</p>
+
+<div class="eq" id="eq-4-3-16-10"><span class="no">(4.3.16)</span>
+  \[ u(r,\theta)=\frac{1}{2\pi}\int_0^{2\pi}\frac{R^2-r^2}{R^2-2Rr\cos(\theta-\varphi)+r^2}\,f(\varphi)\,\mathrm d\varphi. \]
+</div>
+
+<p>分母那串东西可以读成两点间的距离平方：边界点 \(R\mathrm e^{\mathrm i\varphi}\) 与内点 \(r\mathrm e^{\mathrm i\theta}\) 的距离平方正是 \(R^2-2Rr\cos(\theta-\varphi)+r^2\)。核在离边界近的地方尖，在中心平。</p>
+
+<p>核有三条性质。第一，对 \(r\lt R\) 它是调和函数，可以逐项验证。第二，它非负，且</p>
+
+<div class="eq" id="eq-4-3-16-11">
+  \[ \frac{1}{2\pi}\int_0^{2\pi}K(\theta-\varphi)\,\mathrm d\varphi=1, \]
+</div>
+
+<p>所以它是一组概率权重，不是随便的系数。第三，\(r\to R\) 时核在 \(\varphi=\theta\) 处尖峰化，其余地方趋于零，于是 \(u\to f(\theta)\)，边界值被正确接上。三条合起来就是“内部值等于边界值的加权平均，越近越重”。</p>
+
+<p>它不是近似公式。几何级数给出</p>
+
+<div class="eq" id="eq-4-3-16-12">
+  \[ \frac{R^2-r^2}{R^2-2Rr\cos\psi+r^2}=\frac{R+z}{R-z}\ \text{的实部},\qquad z=r\mathrm e^{\mathrm i\psi}, \]
+</div>
+
+<p>展开后的实部正是 \(1+2\sum_{n\ge1}(r/R)^n\cos n\psi\)，逐项积分就回到上面的傅里叶级数。两个表达式是同一个东西的两种写法：一个是级数，一个是闭式核。</p>
+
+<p>令 \(r=0\)，核退化成常数 \(1\)，积分给 \(u(0)=\frac{1}{2\pi}\int f\)。平均值性质不是巧合，是泊松公式在圆心处的特例。</p>
+
+<figure class="lab" id="fig-poisson">
+  <div class="lab-head"><span class="fig-no">图 3-08</span><h3>泊松核：越靠近边界，权重越尖</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="半径 0.6 处泊松核在零角方向高 4、在反方向高 0.25，圆盘边界温度为 50 加 100 余弦">
+      <title>泊松核的权重形状</title>
+      <desc>左图单位圆内画出竖直的 50 摄氏度等温线与右侧 150 摄氏度的边界热点，青色点位于半径 0.6、角零处。右图横轴为边界角差 ψ，青线从 ψ 等于零处的 4 迅速降到 π 处的 0.25。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>圆盘边界温度是 \(50+100\cos\theta\)：右侧 \(150\ {}^\circ\mathrm C\)，左侧 \(-50\ {}^\circ\mathrm C\)，竖直直径正好是 \(50\ {}^\circ\mathrm C\) 等温线。右图是 \(r=0.6\) 处的泊松核 \(K=(1-r^2)/(1+r^2-2r\cos\psi)\)：正对自己的边界点权重 \(4\)，背对处只有 \(0.25\)，相差十六倍。往外挪到 \(r=0.8\)，峰值升到 \(9\)、谷值降到 \(0.111\)，权重更尖；到圆心，整条曲线摊成水平线 \(1\)。内部点就是这样被“最近的那段边界”拉过去的。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-16-05">极值为什么只能在边上</h2>
+
+<p>调和函数有一个很强的性质：任何一点的值，等于以它为圆心的圆周上的平均值。设 \(u\) 在内部点 \(P\) 取到最大值 \(M\)。以 \(P\) 为心作一个完全落在区域内的小圆，\(u(P)\) 等于圆周平均；圆周上每一点都不超过 \(M\)，要让平均值恰好等于 \(M\)，只能圆周上处处等于 \(M\)。沿任意方向把这个论证推下去，得到 \(u\equiv M\)。非常数的调和函数，最大值只能落在边界。</p>
+
+<div class="eq" id="eq-4-3-16-13"><span class="no">(4.3.17)</span>
+  \[ \max_{\bar\Omega}u=\max_{\partial\Omega}u,\qquad \min_{\bar\Omega}u=\min_{\partial\Omega}u. \]
+</div>
+
+<p>唯一性随之而来。若 \(u_1,u_2\) 解同一个 Dirichlet 问题，则 \(w=u_1-u_2\) 调和且边界为零。最大值与最小值都为零，故 \(w\equiv0\)。稳定性也顺带成立：边界数据差 \(\epsilon\)，内部差不超过 \(\epsilon\)。Dirichlet 问题对数据连续依赖，不像某些 Cauchy 问题那样微小的边界误差会放大成灾难。</p>
+
+<div class="wrong">
+  <p><b>把最大值原理搬到有源方程。</b>对 \(\nabla^2u=-1\) 断言“极值一定在边界”。正源允许内部出现极大：\(u=1-r^2\) 在单位圆盘中心取 \(1\)、边界取 \(0\)，而 \(\nabla^2u=-4\)。原理的前提是无源 \(f=0\)；有源时平均值会被源项顶高或压低，只剩单侧的弱形式。</p>
+</div>
+
+<h2 id="s-L3-16-06">Dirichlet 唯一，Neumann 差一个常数</h2>
+
+<p>Neumann 问题只给法向导数 \(\partial u/\partial n=g\)。对 \(\nabla^2u=0\) 用散度定理：</p>
+
+<div class="eq" id="eq-4-3-16-14">
+  \[ \oint_{\partial\Omega}g\,\mathrm ds=\int_\Omega\nabla^2u\,\mathrm dV=0. \]
+</div>
+
+<p>所以 \(g\) 必须满足相容性条件，否则无解。这不是技巧性的补丁，而是“边界流出的总量必须等于内部源的净产出”这条账：无源时净流出只能为零。满足相容性时解存在，但不唯一：两个解之差调和、法向导数为零，由最大值原理或能量法可知差必为常数。于是 Neumann 解只确定到相差一个常数，Dirichlet 解则被边界值完全钉死。</p>
+
+<p>这两种边值问题的自由度不同，是后面自伴边值理论的伏笔。Dirichlet 的谱全是正的、解唯一；Neumann 的谱多一个零本征值、解差常数。同一个方程，边界换一句，答案的结构就换一套。</p>
+
+<h2 id="s-L3-16-07">算例：方形域中心与圆盘一次谐波</h2>
+
+<p><b>算例 16.1。</b>单位正方形 \(0\lt x\lt1\)、\(0\lt y\lt1\)，三边 \(0\ {}^\circ\mathrm C\)，上边 \(u(x,1)=100\ {}^\circ\mathrm C\)。求中心 \((0.5,0.5)\) 的温度。</p>
+
+<p>\(a=b=1\)，\(u_0=100\) 为常数，正弦系数</p>
+
+<div class="eq" id="eq-4-3-16-15">
+  \[ \frac{2}{1}\int_0^{1}100\sin(n\pi x)\,\mathrm dx=\frac{200}{n\pi}(1-\cos n\pi), \]
+</div>
+
+<p>奇 \(n\) 给 \(400/(n\pi)\)，偶 \(n\) 为零。除以 \(\sinh(n\pi)\)：</p>
+
+<div class="eq" id="eq-4-3-16-16">
+  \[ u(x,y)=\sum_{n\ \mathrm{odd}}\frac{400}{n\pi\sinh(n\pi)}\sinh(n\pi y)\sin(n\pi x). \]
+</div>
+
+<p>中心处 \(\sin(n\pi/2)=\pm1\)，\(y=0.5\)。逐项算：\(n=1\) 给 \(\frac{400}{\pi\sinh\pi}\sinh\frac{\pi}{2}=\frac{127.32\times2.3013}{11.5487}=25.36\)；\(n=3\) 给 \(\frac{400}{3\pi\sinh3\pi}\sinh\frac{3\pi}{2}=\frac{42.44\times55.654}{6195.8}=0.381\)，带负号；\(n=5\) 给 \(\frac{400}{5\pi\sinh5\pi}\sinh\frac{5\pi}{2}=0.0099\)，带正号。</p>
+
+<p>合计 \(25.36-0.38+0.01=24.99\approx25.0\ {}^\circ\mathrm C\)。取三项误差已小于 \(0.01\ {}^\circ\mathrm C\)。四边只有一边热，中心却只有上边温度的 \(1/4\)——另外三边把热量拉走了。\(\sinh\) 的比值随 \(n\) 指数衰减，高次谐波几乎不出现在中心。</p>
+
+<p>量纲：\(\sinh(n\pi y/a)\) 中 \(y/a\) 无量纲，\(c_n\) 与 \(u\) 同为 K，每一项是“温度乘两个无量纲因子”。适用条件：边界数据分段连续；本题边界是分段常数，角点有跳变，级数在角点只能逐点收敛。</p>
+
+<p><b>算例 16.2。</b>单位圆盘，边界温度 \(f(\theta)=50+100\cos\theta\ {}^\circ\mathrm C\)。求内部解，并核对中心值与 \((r,\theta)=(0.8,0)\) 处的值。</p>
+
+<p>边界已经是 \(n=0\) 与 \(n=1\) 两项，直接读出内部解</p>
+
+<div class="eq" id="eq-4-3-16-17">
+  \[ u(r,\theta)=50+100\,r\cos\theta. \]
+</div>
+
+<p>核对：\(r\cos\theta=x\)，而 \(\nabla^2x=0\)；\(r=1\) 时回到 \(50+100\cos\theta\)。中心 \(u(0)=50\)，正好是边界平均 \(\frac{1}{2\pi}\int(50+100\cos\theta)\,\mathrm d\theta=50\)。</p>
+
+<p>泊松核核对。\(r=0.8\)、\(\theta=0\) 时</p>
+
+<div class="eq" id="eq-4-3-16-18">
+  \[ K=\frac{1-0.64}{1.64-1.6\cos\varphi}=\frac{0.36}{1.64-1.6\cos\varphi}, \]
+</div>
+
+<p>权重集中在 \(\varphi=0\)，那里 \(K=0.36/0.04=9\)。数值 \(u=50+100\times0.8\times1=130\ {}^\circ\mathrm C\)，而边界最近点是 \(f(0)=150\ {}^\circ\mathrm C\)：内部点被平均拉低了 \(20\ {}^\circ\mathrm C\)，符合核的权重图像。</p>
+
+<p>量纲：\(r^n\cos n\theta\) 无量纲，系数带 K，故 \(u\) 为 K。适用条件：圆盘内无源、边界数据连续。边界数据与中心值不能同时任意指定——若把边界改成 \(f=\cos\theta\) 却要求 \(u(0)=1\)，就与平均值性质矛盾。</p>
+
+<h2 id="s-L3-16-08">边界：边界值给全了，问题就完了吗</h2>
+
+<p>Dirichlet 问题在“边界连续”时解唯一且连续依赖，这条结论很硬。但边界数据不连续时，事情变细：矩形四角如果四条边给出不同值，级数在角点收敛到四个值的平均，而不是任何一边的值；温度场本身在角点没有极限。物理上角点附近的解仍可用，只是不能在那里测温度。数值程序若在角点取点，会算出随截断项数晃动的小数。</p>
+
+<p>区域也不能太坏。有尖点向内的“裂缝”区域，调和函数在裂缝尖端附近可以有奇异行为，边界数据稍有扰动，梯度就可能无界。实际工程里的薄板开孔、导体尖角都属这一类，电场在尖端发散不是方程错了，而是模型把曲率半径当成了零。</p>
+
+<p>三维的账另算。球坐标分离给出的角向基底是 \(P_l(\cos\theta)\) 与 \(e^{\mathrm im\varphi}\)，径向是 \(r^l\) 与 \(r^{-(l+1)}\)；实心球只留 \(r^l\)，理由和圆盘一样——奇点被球心排除。无界区域的边值问题还要加“无穷远处有界或趋于给定值”的条件，否则解不唯一。下一课把这些基底收进一个统一框架：它们都是同一个自伴算子的本征函数。</p>
+
+<h2 id="s-L3-16-09">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>解 \(\nabla^2u=0\) 于 \(0\lt x\lt1\)、\(0\lt y\lt1\)，三边为零、上边为 \(1\)。写出级数并估计 \((0.5,0.5)\) 的值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>级数：</b>由算例 16.1 取 \(u_0=1\)，系数整体除以 \(100\)：\(u=\sum_{n\ \mathrm{odd}}\frac{4}{n\pi\sinh(n\pi)}\sinh(n\pi y)\sin(n\pi x)\)。</p>
+    <p><b>中心：</b>\(u(0.5,0.5)=\frac{4}{\pi}\Bigl[\frac{\sinh(\pi/2)}{\sinh\pi}-\frac13\frac{\sinh(3\pi/2)}{\sinh3\pi}+\frac15\frac{\sinh(5\pi/2)}{\sinh5\pi}\Bigr]\)。</p>
+    <p><b>数值：</b>\(\frac{4}{\pi}=1.2732\)，括号 \(=0.1993-0.00299+0.000077=0.19639\)，故 \(u\approx0.2500\)。</p>
+    <p><b>要点：</b>只有一边为 \(1\)，中心约 \(1/4\)；若另外三边也设为 \(1\)，由叠加与线性，解处处为 \(1\)，这也验证了唯一性。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>环形域 \(R_1\lt r\lt R_2\)，内边界 \(0\)、外边界 \(V\)。求解并说明为什么必须保留 \(\ln r\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>对称性：</b>边界值与 \(\theta\) 无关，解只依赖 \(r\)；径向方程取 \(n=0\)，\(u=A+B\ln r\)。</p>
+    <p><b>定常数：</b>\(A+B\ln R_1=0\)、\(A+B\ln R_2=V\)，相减得 \(B\ln(R_2/R_1)=V\)，故 \(u(r)=V\frac{\ln(r/R_1)}{\ln(R_2/R_1)}\)。</p>
+    <p><b>为什么不能用 \(r^n\)：</b>\(n=0\) 的径向解是常数与 \(\ln r\)。常数只能满足一个边界值，两个边界必须靠 \(\ln r\) 制造跨度。\(\ln r\) 在 \(r=0\) 发散，但环形域不包含 \(0\)，物理上完全允许。</p>
+    <p><b>核对：</b>\(\nabla^2\ln r=(\ln r)''+\frac1r(\ln r)'=-\frac1{r^2}+\frac1{r^2}=0\)。</p>
+    <p><b>要点：</b>舍去奇点的判据是“区域是否包含奇点”，不是“函数长得难看”。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>用 \(u=1-r^2\) 说明最大值原理为什么不能推广到 \(\nabla^2u=-4\)；再写出一个有源问题的极值判据。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>反例：</b>\(u=1-r^2\) 在单位圆盘内 \(\nabla^2u=-4\ne0\)，\(u(0)=1\)、边界 \(u(1)=0\)。最大值在内部中心，最小值在边界，原理确实失效。</p>
+    <p><b>为什么：</b>平均值性质来自 \(\nabla^2u=0\)。有源时 \(u(P)\) 等于圆周平均加上一个与源成正比的项；\(\nabla^2u=-4\lt0\)（正源）把平均值顶高，内部就能冒出极大。</p>
+    <p><b>正确判据：</b>对 \(\nabla^2u=-f\)，若 \(f\ge0\)（无负源），则 \(u\) 不能在内部取严格极小；若 \(f\le0\)，则不能在内部取严格极大。\(u=1-r^2\) 对应 \(f=4\gt0\)，内部有极大但无极小，与判据一致。</p>
+    <p><b>要点：</b>最大值原理是无源的产物；有源时只剩单侧的弱形式。第 18 课格林函数会把源的影响写成积分核，判据会更清楚。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-15.html"><span class="dir">上一课 · L3-15</span><span class="to">← 热传导方程与分离变量</span></a><a class="next" href="L3-17.html"><span class="dir">下一课 · L3-17</span><span class="to">Sturm–Liouville 理论：本征函数的统一框架 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var el = window.Lab.el;
+
+  /* 图 3-07：极坐标角向模态，静态一帧，n=2，r=0.5 */
+  (function(){
+    var svg = document.querySelector('#fig-angular svg');
+    var n = 2, r = 0.5;
+    var CX = 175, CY = 185, R = 100;
+    var X0 = 380, X1 = 690, Y0 = 185, AMP = 58;
+
+    el('circle', {cx:CX, cy:CY, r:R, style:'fill:none;stroke:var(--muted);stroke-width:1.1'}, svg);
+    el('line', {x1:CX - R - 12, y1:CY, x2:CX + R + 16, y2:CY, class:'axis'}, svg);
+    el('line', {x1:CX, y1:CY - R - 12, x2:CX, y2:CY + R + 16, class:'axis'}, svg);
+    el('text', {x:CX + R + 6, y:CY - 8, style:'fill:var(--muted);font-size:10.5px', text:'θ=0'}, svg);
+
+    var k, a, x1, y1, x2, y2;
+    for(k = 0; k < n; k++){
+      a = Math.PI / 2 / n + k * Math.PI / n;
+      x1 = CX - R * Math.cos(a); y1 = CY - R * Math.sin(a);
+      x2 = CX + R * Math.cos(a); y2 = CY + R * Math.sin(a);
+      el('line', {x1:x1, y1:y1, x2:x2, y2:y2, style:'stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4'}, svg);
+    }
+    el('circle', {cx:CX + R * r, cy:CY, r:5, style:'fill:var(--accent)'}, svg);
+    el('text', {x:CX + R * r + 8, y:CY - 9, style:'fill:var(--accent);font-size:10.5px', text:'P, r = 0.5'}, svg);
+    el('text', {x:CX - R, y:CY - R - 22, style:'fill:var(--muted);font-size:10px', text:'n = 2：两条节点直径'}, svg);
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, svg);
+    el('line', {x1:X0, y1:Y0 - AMP - 18, x2:X0, y2:Y0 + AMP + 18, class:'axis'}, svg);
+    el('text', {x:X1, y:Y0 + 38, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'end', text:'θ'}, svg);
+    el('text', {x:X0 - 4, y:Y0 - AMP - 24, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'end', text:'+1'}, svg);
+    el('text', {x:X0 - 4, y:Y0 + AMP + 30, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'end', text:'−1'}, svg);
+
+    var d1 = '', d2 = '', i, th, pxp, pyp;
+    for(i = 0; i <= 240; i++){
+      th = 2 * Math.PI * i / 240;
+      pxp = X0 + (th / (2 * Math.PI)) * (X1 - X0);
+      pyp = Y0 - AMP * Math.cos(n * th);
+      d1 += (i ? 'L' : 'M') + pxp.toFixed(1) + ' ' + pyp.toFixed(1);
+      pyp = Y0 - AMP * Math.pow(r, n) * Math.cos(n * th);
+      d2 += (i ? 'L' : 'M') + pxp.toFixed(1) + ' ' + pyp.toFixed(1);
+    }
+    el('path', {d:d1, style:'fill:none;stroke:var(--warm);stroke-width:1.3;stroke-dasharray:6 4'}, svg);
+    el('path', {d:d2, style:'fill:none;stroke:var(--accent);stroke-width:2.2'}, svg);
+    el('text', {x:X1 - 6, y:Y0 - AMP - 6, style:'fill:var(--warm);font-size:10.5px', 'text-anchor':'end', text:'边界 cos 2θ'}, svg);
+    el('text', {x:X1 - 6, y:Y0 + AMP + 18, style:'fill:var(--accent);font-size:10.5px', 'text-anchor':'end', text:'r² 缩放后，峰 0.25'}, svg);
+  })();
+
+  /* 图 3-08：泊松核，静态一帧，r=0.6 */
+  (function(){
+    var svg = document.querySelector('#fig-poisson svg');
+    var r = 0.6, R = 1;
+    var CX = 175, CY = 195, RR = 110;
+    var X0 = 390, X1 = 690, Y0 = 300, SC = 40;
+
+    el('circle', {cx:CX, cy:CY, r:RR, style:'fill:none;stroke:var(--muted);stroke-width:1.1'}, svg);
+    el('line', {x1:CX, y1:CY - RR - 14, x2:CX, y2:CY + RR + 14, style:'stroke:var(--warm);stroke-width:1.2;stroke-dasharray:5 4'}, svg);
+    el('text', {x:CX + 7, y:CY - RR - 6, style:'fill:var(--warm);font-size:10px', text:'50 °C'}, svg);
+    el('circle', {cx:CX + RR, cy:CY, r:5, style:'fill:var(--red)'}, svg);
+    el('text', {x:CX + RR + 8, y:CY + 4, style:'fill:var(--red);font-size:10px', text:'150 °C'}, svg);
+    el('circle', {cx:CX + RR * r, cy:CY, r:5, style:'fill:var(--accent)'}, svg);
+    el('text', {x:CX + RR * r + 8, y:CY - 12, style:'fill:var(--accent);font-size:10.5px', text:'P, r = 0.6'}, svg);
+    el('line', {x1:CX, y1:CY + RR + 26, x2:CX + RR, y2:CY + RR + 26, style:'stroke:var(--muted);stroke-width:1'}, svg);
+    el('text', {x:CX + RR / 2, y:CY + RR + 40, style:'fill:var(--muted);font-size:10px', 'text-anchor':'middle', text:'R = 1'}, svg);
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, svg);
+    el('line', {x1:X0, y1:Y0 - 190, x2:X0, y2:Y0 + 12, class:'axis'}, svg);
+    el('text', {x:X1, y:Y0 + 38, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'end', text:'ψ'}, svg);
+    el('text', {x:X0 - 6, y:Y0 - 194, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'end', text:'K'}, svg);
+    var i;
+    for(i = 0; i <= 4; i++){
+      el('line', {x1:X0 + i * (X1 - X0) / 4, y1:Y0, x2:X0 + i * (X1 - X0) / 4, y2:Y0 + 5, class:'axis'}, svg);
+      el('text', {x:X0 + i * (X1 - X0) / 4, y:Y0 + 20, style:'fill:var(--muted);font-size:10px', 'text-anchor':'middle', text:(i * 90) + '°'}, svg);
+    }
+
+    function K(psi){ return (1 - r * r) / (1 + r * r - 2 * r * Math.cos(psi)); }
+    var d = '', k, psi, x, y;
+    for(k = 0; k <= 400; k++){
+      psi = 2 * Math.PI * k / 400;
+      x = X0 + k / 400 * (X1 - X0);
+      y = Y0 - K(psi) * SC;
+      d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    el('path', {d:d, style:'fill:none;stroke:var(--accent);stroke-width:2.3'}, svg);
+    el('line', {x1:X0, y1:Y0 - SC, x2:X1, y2:Y0 - SC, style:'stroke:var(--warm);stroke-width:1;stroke-dasharray:4 4'}, svg);
+    el('text', {x:X1 - 4, y:Y0 - SC - 6, style:'fill:var(--warm);font-size:10px', 'text-anchor':'end', text:'权重平均为 1'}, svg);
+    el('text', {x:X0 + 8, y:Y0 - 4 * SC - 8, style:'fill:var(--accent);font-size:10.5px', text:'K(0) = 4'}, svg);
+    el('text', {x:X1 - 10, y:Y0 - K(Math.PI) * SC + 14, style:'fill:var(--accent);font-size:10.5px', 'text-anchor':'end', text:'K(π) = 0.25'}, svg);
+  })();
+})();
+</script>
+</body>
+</html>

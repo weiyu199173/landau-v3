@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-19 用两个数描述整条曲线 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-12.html">12</a><a href="L0-13.html">13</a><a href="L0-14.html">14</a>
+    <a href="L0-15.html">15</a><a href="L0-16.html">16</a><a href="L0-17.html">17</a>
+    <a href="L0-18.html">18</a><a href="L0-19.html" aria-current="page">19</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 3 章 · L0-19</span></div>
+  <h1>用两个数描述整条曲线</h1>
+  <p class="standfirst">雷达不报“横坐标多少、纵坐标多少”，它报“多远、哪个方向”。同一颗卫星，换个坐标系描述，方程能从三行缩成一行。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-12 三角比、L0-17 坐标、L0-18 圆锥曲线</span>
+    <span>这一节要回答：抛出去的石子，轨迹怎么用两个数描述？</span>
+  </div>
+</header>
+
+<p class="lede">抛一颗石子。要知道它此刻在哪，最自然的问法不是“横坐标多少”，而是“出手后过了 0.8 秒”。时间一报，横坐标和纵坐标就同时定了。</p>
+
+<p>这句话里藏着一个很方便的习惯：让一个量同时管两个坐标。写成两行式子，左边一行给横坐标，右边一行给纵坐标，共同的量放在括号里当“旋钮”。这种写法叫参数方程。它和 \(y=f(x)\) 的差别不在于谁更高级，而在于保留了什么：\(y=f(x)\) 只记录轨迹经过哪些点，参数方程还记着“什么时候到哪个点”。</p>
+
+<p>另有一种问法来自雷达：离我多远、在哪个方位。两个数照样定位一个点，只是基准从“横竖方格”换成了“距离加角度”。这两套说法能互相翻译，翻译的钥匙是直角三角形。</p>
+
+
+<h2 id="s-L0-19-01">一个参数，两个坐标</h2>
+
+<p>圆是最省事的例子。半径 \(R\) 的圆上，从 \((R,0)\) 出发、逆时针转过 \(t\) 的那个点，横坐标是从斜边 \(R\) 上切下来的邻边，纵坐标是对边：</p>
+
+<div class="eq" id="eq-1-3-19-01">
+  \[ x=R\cos t,\qquad y=R\sin t. \]
+</div>
+
+<p>把它俩平方相加，用 \(\cos^2t+\sin^2t=1\)，得到 \(x^2+y^2=R^2\)。参数 \(t\) 被消掉了，只剩下轨迹的形状。这个消法之所以干净，是因为两式的系数相同，平方后能直接合并；换个系数就没这么幸运了，下面椭圆就是。</p>
+
+<p>两种写法留着不同的信息。\(x^2+y^2=R^2\) 说得清“点在哪儿”，说不了“点走到第几步”。\((R\cos t,R\sin t)\) 把相位留着，所以算速度、算加速度、算什么时候到最高点，都得用它。做圆周运动时，位置、速度、加速度全是 \(t\) 的函数，轨迹方程反而帮不上忙。</p>
+
+<p>椭圆同理：\(x=a\cos t\)、\(y=b\sin t\)，平方相加得 \(x^2/a^2+y^2/b^2=1\)。可是这里的 \(t\) 不再是极角。取 \(a=2\)、\(b=1\)，在 \(t=45^\circ\) 时，点是 \((2\times0.707,\ 1\times0.707)\approx(1.414,\ 0.707)\)，它相对原点的方向角满足 \(\tan\varphi=0.707/1.414=0.5\)，也就是 \(\varphi\approx26.6^\circ\)，不是 \(45^\circ\)。\(t\) 只是记账用的参数，几何上是“辅助大圆上对应点的角度”。把 \(t\) 当成极角去报方位，会差出将近 \(18^\circ\)。</p>
+
+<figure class="lab" id="fig-param-curve">
+  <div class="lab-head"><span class="fig-no">图 3-15</span><h3>一个旋钮，两个读数</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 330" role="img" aria-label="参数 t 同时给出横坐标与纵坐标：两条小曲线与单位圆上的点">
+      <title>参数 t 同时决定横坐标和纵坐标</title>
+      <desc>左侧上下两条小曲线分别是 x(t)=cos t 与 y(t)=sin t，竖线标出 t=45° 的位置；右侧单位圆上的点 P 在 45°，两条投影给出 x 与 y 都是 0.71。</desc>
+      <g id="fig-param-axis">
+        <line x1="60" y1="110" x2="386" y2="110" class="axis"/>
+        <line x1="60" y1="240" x2="386" y2="240" class="axis"/>
+        <text x="250" y="66" text-anchor="middle" class="mathlabel" fill="var(--accent)">x(t) = cos t</text>
+        <text x="250" y="196" text-anchor="middle" class="mathlabel" fill="var(--warm)">y(t) = sin t</text>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="60" y="300">0</text>
+          <text x="140" y="300">π/2</text>
+          <text x="220" y="300">π</text>
+          <text x="300" y="300">3π/2</text>
+          <text x="380" y="300">2π</text>
+        </g>
+        <text x="398" y="300" class="lbl">t</text>
+      </g>
+      <g id="fig-param-curves">
+        <path class="curve" d="M60 74 L80 76.7 L100 84.5 L120 96.2 L140 110 L160 123.8 L180 135.5 L200 143.3 L220 146 L240 143.3 L260 135.5 L280 123.8 L300 110 L320 96.2 L340 84.5 L360 76.7 L380 74"/>
+        <path class="curve2" d="M60 240 L80 226.2 L100 214.5 L120 206.2 L140 204 L160 206.2 L180 214.5 L200 226.2 L220 240 L240 253.8 L260 265.5 L280 273.8 L300 276 L320 273.8 L340 265.5 L360 253.8 L380 240"/>
+        <line x1="100" y1="70" x2="100" y2="292" class="ghost"/>
+        <circle cx="100" cy="84.5" r="4.5" class="dot"/>
+        <circle cx="100" cy="214.5" r="4.5" class="dot2"/>
+        <text x="110" y="70" class="mathlabel" fill="var(--accent)">t = 45°</text>
+      </g>
+      <g id="fig-param-circle">
+        <circle cx="555" cy="165" r="95" fill="none" stroke="var(--muted)" stroke-width="1.4"/>
+        <line x1="445" y1="165" x2="676" y2="165" class="axis"/>
+        <line x1="555" y1="60" x2="555" y2="282" class="axis"/>
+        <text x="682" y="170" class="mathlabel">x</text>
+        <text x="561" y="56" class="mathlabel">y</text>
+        <line x1="622.2" y1="97.8" x2="622.2" y2="165" class="ghost"/>
+        <line x1="622.2" y1="97.8" x2="555" y2="97.8" class="ghost"/>
+        <path d="M587 165 A32 32 0 0 0 577.6 142.4" fill="none" stroke="var(--warm)" stroke-width="1.2"/>
+        <text x="598" y="150" class="mathlabel" fill="var(--warm)">45°</text>
+        <line x1="555" y1="165" x2="622.2" y2="97.8" stroke="var(--accent)" stroke-width="1.6"/>
+        <circle cx="622.2" cy="97.8" r="5" class="dot2"/>
+        <text x="632" y="92" class="mathlabel">P</text>
+        <text x="630" y="186" class="mathlabel" fill="var(--red)">x = 0.71</text>
+        <text x="547" y="94" text-anchor="end" class="mathlabel" fill="var(--red)">y = 0.71</text>
+        <text x="555" y="308" text-anchor="middle" class="lbl">参数走完一圈，点也绕完一圈</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左边两条小曲线是 \(x(t)=\cos t\) 与 \(y(t)=\sin t\)，竖线是当前的 \(t\)。右边圆上那一点的横、纵坐标，正好是两条曲线在这一刻的高度：都等于 0.71。参数从 0 走到 \(2\pi\)，两个读数各走一个完整周期，点也绕回原处。</p></figcaption>
+</figure>
+
+<h2 id="s-L0-19-02">抛体：时间是最好的参数</h2>
+
+<p>初速 \(v_0\)、仰角 \(\alpha\)。出手之后，横向没有力，速度的横分量一直是 \(v_0\cos\alpha\)，匀速；纵向只有重力，匀减速再反向，是一个 \(-\frac12gt^2\) 的项。两笔账分开记：</p>
+
+<div class="eq" id="eq-1-3-19-02">
+  \[ x=v_0\cos\alpha\,t,\qquad y=v_0\sin\alpha\,t-\frac12gt^2. \]
+</div>
+
+<p>要求轨迹方程，就把 \(t\) 解出来代进去。从第一式得 \(t=x/(v_0\cos\alpha)\)，代入第二式：</p>
+
+<div class="eq" id="eq-1-3-19-03">
+  \[ y=x\tan\alpha-\frac{gx^2}{2v_0^2\cos^2\alpha}. \]
+</div>
+
+<p>一条开口朝下的抛物线，和上一节的 \(y^2=4px\) 是同一条曲线，只是坐标系转了、移了。物理里几乎总是先用参数形式算过程，最后才消参看轨迹——因为“几秒到哪儿”这类问题，参数式直接给；轨迹式还得反解 \(x\)。</p>
+
+<p>消参这一步有前提：\(\cos\alpha\ne0\)。竖直上抛时 \(\alpha=90^\circ\)，\(x\equiv0\)，第一式变成 \(0=0\)，根本解不出 \(t\)。硬除就得到无穷大。这种“除以零”的坑，在消参时特别常见——先看分母能不能为零，再动笔。竖着抛的轨迹是一条竖直线，本来就不是 \(y\) 关于 \(x\) 的函数。</p>
+
+<h2 id="s-L0-19-03">极坐标：多远，朝哪</h2>
+
+<p>直角坐标说“横走多少、竖走多少”，极坐标说“离原点多远、从正东逆时针转多少”。两个数照样定位一个点，只是换了一组基准。换算就是解一个直角三角形，斜边是 \(r\)，邻边是 \(x\)，对边是 \(y\)：</p>
+
+<div class="eq" id="eq-1-3-19-04">
+  \[ x=r\cos\theta,\qquad y=r\sin\theta. \]
+</div>
+
+<p>反过来，\(r=\sqrt{x^2+y^2}\)，而角度不能只用 \(\tan\theta=y/x\) 定。\(\tan\) 的周期是 \(\pi\)，\((1,1)\) 和 \((-1,-1)\) 的比值相同，可它们方向正好相反。稳妥的写法是同时用两个投影：</p>
+
+<div class="eq" id="eq-1-3-19-05">
+  \[ \cos\theta=\frac{x}{r},\qquad \sin\theta=\frac{y}{r}. \]
+</div>
+
+<p>两个符号一起看，象限就定死了。\((1,\sqrt3)\) 的 \(r=\sqrt{1+3}=2\)，\(\cos\theta=1/2\)、\(\sin\theta=\sqrt3/2\)，第一象限，\(\theta=\pi/3\)。只用 \(\tan\) 会得到同一个 \(\pi/3\)，可要是点在 \((-1,-\sqrt3)\)，\(\tan\) 仍旧给 \(\pi/3\)，实际却在第三象限，差着 \(180^\circ\)。</p>
+
+<p>极坐标下的曲线往往短得让人不习惯。\(r=R\) 是圆——到原点距离恒定，就这么一句。\(\theta=\theta_0\) 是一条从原点出发的射线，不是整条直线，因为 \(r\ge0\) 只管一个方向。</p>
+
+<p>还有一类：\(r=2\cos\theta\)。两边乘 \(r\)，右边成了 \(2r\cos\theta=2x\)，左边是 \(r^2=x^2+y^2\)，于是</p>
+
+<div class="eq" id="eq-1-3-19-06">
+  \[ x^2+y^2=2x\quad\Longrightarrow\quad (x-1)^2+y^2=1. \]
+</div>
+
+<p>圆心 \((1,0)\)、半径 1，过极点。极坐标一行，直角坐标两行，画出来是同一条线。这里乘 \(r\) 是合法的代数操作，没有除以零；代价是 \(r=0\) 那个点被重复算了一次，轨迹不变。取 \(\theta=45^\circ\)，\(r=2\cos45^\circ\approx1.414\)，直角坐标是 \((1.00,\ 1.00)\)，正是图 3-16 右图上那个点。</p>
+
+<figure class="lab" id="fig-polar-grid">
+  <div class="lab-head"><span class="fig-no">图 3-16</span><h3>同一个点，两套坐标</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="极坐标网格与直角坐标网格描述同一个圆和同一个点">
+      <title>极坐标与直角坐标描述同一个点和同一个圆</title>
+      <desc>左图是同心圆加射线的极坐标网格，画出 r=2cosθ 的圆，并在 45° 处标出一点；右图是方格，画出 (x−1)²+y²=1 的同一个圆与同一个点 (1.00, 1.00)。</desc>
+      <g id="fig-polar-left">
+        <text x="36" y="34" class="lbl">极坐标：多远，朝哪</text>
+        <circle cx="150" cy="205" r="52" fill="none" class="grid"/>
+        <circle cx="150" cy="205" r="104" fill="none" class="grid"/>
+        <g class="grid">
+          <line x1="150" y1="205" x2="254" y2="205"/>
+          <line x1="150" y1="205" x2="240.1" y2="153"/>
+          <line x1="150" y1="205" x2="202" y2="114.9"/>
+          <line x1="150" y1="205" x2="150" y2="101"/>
+          <line x1="150" y1="205" x2="98" y2="114.9"/>
+          <line x1="150" y1="205" x2="59.9" y2="153"/>
+          <line x1="150" y1="205" x2="46" y2="205"/>
+          <line x1="150" y1="205" x2="59.9" y2="257"/>
+          <line x1="150" y1="205" x2="98" y2="295.1"/>
+          <line x1="150" y1="205" x2="150" y2="309"/>
+          <line x1="150" y1="205" x2="202" y2="295.1"/>
+          <line x1="150" y1="205" x2="240.1" y2="257"/>
+        </g>
+        <line x1="150" y1="205" x2="280" y2="205" class="axis"/>
+        <text x="286" y="209" class="lbl">极轴</text>
+        <circle cx="202" cy="205" r="52" stroke="var(--accent)" fill="none" stroke-width="2"/>
+        <line x1="150" y1="205" x2="202" y2="153" stroke="var(--warm)" stroke-width="1.4"/>
+        <path d="M184 205 A34 34 0 0 0 174 181" fill="none" stroke="var(--warm)" stroke-width="1.2"/>
+        <text x="186" y="186" class="mathlabel" fill="var(--warm)">45°</text>
+        <circle cx="202" cy="153" r="5" class="dot2"/>
+        <text x="212" y="149" class="mathlabel">P</text>
+        <text x="252" y="130" text-anchor="middle" class="mathlabel" fill="var(--accent)">r = 2cos θ</text>
+        <text x="141" y="222" text-anchor="end" class="lbl">O</text>
+      </g>
+      <g id="fig-polar-right">
+        <text x="404" y="34" class="lbl">直角坐标：横走，竖走</text>
+        <g class="grid">
+          <line x1="414" y1="157" x2="414" y2="313"/>
+          <line x1="440" y1="157" x2="440" y2="313"/>
+          <line x1="466" y1="157" x2="466" y2="313"/>
+          <line x1="518" y1="157" x2="518" y2="313"/>
+          <line x1="544" y1="157" x2="544" y2="313"/>
+          <line x1="570" y1="157" x2="570" y2="313"/>
+          <line x1="414" y1="183" x2="570" y2="183"/>
+          <line x1="414" y1="209" x2="570" y2="209"/>
+          <line x1="414" y1="261" x2="570" y2="261"/>
+          <line x1="414" y1="287" x2="570" y2="287"/>
+        </g>
+        <line x1="408" y1="235" x2="580" y2="235" class="axis"/>
+        <line x1="440" y1="150" x2="440" y2="320" class="axis"/>
+        <text x="586" y="239" class="mathlabel">x</text>
+        <text x="446" y="148" class="mathlabel">y</text>
+        <circle cx="492" cy="235" r="52" stroke="var(--accent)" fill="none" stroke-width="2"/>
+        <line x1="492" y1="183" x2="492" y2="235" class="ghost"/>
+        <line x1="492" y1="183" x2="440" y2="183" class="ghost"/>
+        <circle cx="492" cy="183" r="5" class="dot2"/>
+        <text x="502" y="179" class="mathlabel">(1.00, 1.00)</text>
+        <text x="492" y="312" text-anchor="middle" class="mathlabel" fill="var(--accent)">(x − 1)² + y² = 1</text>
+        <text x="431" y="252" text-anchor="end" class="lbl">O</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左边是同心圆加射线的网格，右边是方格，同一个点、同一个圆。圆在左图写成 \(r=2\cos\theta\)，在右图写成 \((x-1)^2+y^2=1\)。把 \(\theta\) 转到 \(90^\circ\)，点缩回原点：那里 \(r=0\)，极角没有意义。</p></figcaption>
+</figure>
+
+<h2 id="s-L0-19-04">选坐标系，看对称性</h2>
+
+<p>坐标不是真理，是描述工具。判据只有一条：让问题的对称性和坐标的对称性对上。</p>
+
+<p>圆绕原点旋转不变，极坐标就只用一个常数 \(r=R\)。方格没有旋转对称，所以同样的圆要写成 \(x^2+y^2=R^2\)，多一项。反过来，直线、平移、矩形区域在直角坐标里最省事，在极坐标里会变成一堆三角函数。这不是哪套坐标更“正确”，而是哪套更省笔墨。</p>
+
+<p>椭圆是个有意思的例子。它的对称中心在原点时，直角坐标的 \(x^2/a^2+y^2/b^2=1\) 已经很整齐；可要是把极点挪到焦点上，它会变成</p>
+
+<div class="eq" id="eq-1-3-19-07">
+  \[ r=\frac{p}{1-e\cos\theta}, \]
+</div>
+
+<p>一个常数加一个离心率，形状全在里面。行星轨道、彗星轨道都用这个式子，因为引力中心就在焦点上。这一条本卷不推导，第四卷讲轨道时会回到它。这里先记住结论的形状：同一条椭圆，坐标原点放错地方，方程就从“两个平方项相加”变成了“分式”。</p>
+
+<div class="wrong">
+  <span class="tag">用 tan 定角，不分象限</span>
+  <p>把 \((-1,-1)\) 代进 \(\tan\theta=y/x=1\)，得 \(\theta=45^\circ\)，于是写成 \((\sqrt2,\ 45^\circ)\)。</p>
+  <p>代回去看：\(r\cos45^\circ=\sqrt2\cdot\frac{\sqrt2}{2}=1\)，是正的，可原来的横坐标是 \(-1\)。方向反了 \(180^\circ\)。正确答案是 \(\theta=225^\circ\)。只靠比值定角，永远分不清相差 \(\pi\) 的两个方向，必须回到 \(x,y\) 的符号。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 \(r=2\cos\theta\) 当余弦曲线画</span>
+  <p>看到 \(\cos\)，就按 \(y=2\cos\theta\) 的样子画一条波浪线。</p>
+  <p>这是把极坐标方程当成了直角坐标方程。\(r\) 是半径，不是高度。逐点算：\(\theta=0\) 时 \(r=2\)，点在 \((2,0)\)；\(\theta=60^\circ\) 时 \(r=1\)，点在 \((0.5,\ 0.87)\)；\(\theta=90^\circ\) 时 \(r=0\)，回到极点。连起来是一个过极点的圆，不是波。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">竖着抛也去消参</span>
+  <p>题目写“竖直上抛”，有人照样从 \(x=v_0\cos\alpha\,t\) 解 \(t=x/(v_0\cos\alpha)\)，代进 \(y\) 的式子。</p>
+  <p>\(\alpha=90^\circ\) 时 \(\cos\alpha=0\)，这个除法是在除以零。第一式本来就说 \(x\equiv0\)，任何 \(t\) 都满足，解不出 \(t\)。竖直上抛的轨迹是竖直线，写成 \(y\) 关于 \(x\) 的函数没有意义，只能保留参数形式 \(y=v_0t-\frac12gt^2\)。</p>
+</div>
+
+<h2 id="s-L0-19-05">边界：极点附近，极坐标说不出话</h2>
+
+<p>极坐标在原点失效。那里 \(r=0\)，朝哪个方向都行，\(\theta\) 没有唯一值；\((0,0)\) 换成极坐标，角度可以随便填。写程序时这一处要单独判断，否则会算出 \(\theta=\arctan(0/0)\) 这种无意义的结果。</p>
+
+<p>还有符号的约定。本书取 \(r\ge0\)，于是 \(\theta=\theta_0\) 只画一条射线。若允许 \(r\) 取负，\(r=2\cos\theta\) 在 \(\theta\in(\pi/2,3\pi/2)\) 时会给出负半径，点跑到反方向，同一个圆被画了两遍。两种约定都能自洽，混着用就会多数或漏数交点。做题时先看题目用哪一种。</p>
+
+<p>参数也不是唯一的。同一个圆可以写 \((R\cos t,R\sin t)\)，也可以写 \((R\cos2t,R\sin2t)\)，只是后者走得快一倍。参数不必是时间，可以是角度、弧长、任意单调的量；它只负责把点一个个编上号。</p>
+
+<p>坐标系换来换去，物理事实不变：石子还是那条抛物线，卫星还是那条轨道。变的只是读数和方程的繁简。下一节把“读数会变、箭头不变”这件事单独拎出来，做成一套算法。</p>
+
+<h2 id="s-L0-19-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">消参</span><span>把 \(x=3\cos t\)、\(y=3\sin t\) 化成直角坐标方程，并说明 \(t\) 的含义。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>平方相加：\(x^2+y^2=9(\cos^2t+\sin^2t)=9\)，半径 3 的圆。</p>
+    <p>\(t\) 是从 \((3,0)\) 逆时针转过的角。这里圆心就在极点，所以参数角恰好等于极角；换成椭圆就不成立了，\(a=2\)、\(b=1\) 时 \(t=45^\circ\) 对应的方向是 \(26.6^\circ\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">换算</span><span>把极坐标 \((4,3\pi/4)\) 换成直角坐标。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\cos\frac{3\pi}{4}=-\frac{\sqrt2}{2}\)、\(\sin\frac{3\pi}{4}=\frac{\sqrt2}{2}\)，所以 \(x=4\times(-\frac{\sqrt2}{2})=-2\sqrt2\approx-2.828\)，\(y=4\times\frac{\sqrt2}{2}=2\sqrt2\approx2.828\)。</p>
+    <p>回验：\(r=\sqrt{8+8}=4\)，点在第二象限，与 \(135^\circ\) 一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>\(r=1\) 与 \(\theta=\pi/4\) 在直角坐标下各是什么？有几个交点？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(r=1\) 是单位圆；\(\theta=\pi/4\) 是射线 \(y=x\)（\(x\ge0\)）。</p>
+    <p>交点只有一个 \((\frac{\sqrt2}{2},\frac{\sqrt2}{2})\)。若把 \(\theta=\pi/4\) 当成整条直线，会多算出第三象限那个点，但它的极角是 \(5\pi/4\)，不在这条射线上。极坐标里 \(\theta=\text{常数}\) 永远是射线。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">综合</span><span>以 \(v_0=20\ \mathrm{m/s}\)、仰角 \(30^\circ\) 斜抛，取 \(g=9.8\ \mathrm{m/s^2}\)。求 \(t=1.0\ \mathrm{s}\) 时的坐标，并写出轨迹方程。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>横坐标：\(x=20\cos30^\circ\times1.0=20\times0.866\times1.0=17.3\ \mathrm{m}\)。</p>
+    <p>纵坐标：\(y=20\sin30^\circ\times1.0-\frac12\times9.8\times1.0^2=10-4.9=5.1\ \mathrm{m}\)。</p>
+    <p>轨迹：\(\tan30^\circ=0.577\)，分母 \(2v_0^2\cos^2 30^\circ=2\times400\times0.75=600\)，所以 \(y=0.577x-\frac{9.8}{600}x^2=0.577x-0.0163x^2\)。</p>
+    <p>核对：代入 \(x=17.3\)，得 \(9.98-4.88\approx5.1\ \mathrm m\)，与上面的纵坐标一致。式子里 \(x\) 用米，\(y\) 也自动是米，不必另加单位换算。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L0-18.html"><span class="dir">上一课 · L0-18</span><span class="to">← 一个焦点，一条准线</span></a>
+  <a class="next" href="L0-20.html"><span class="dir">下一课 · L0-20</span><span class="to">有方向的量 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

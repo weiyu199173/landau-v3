@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-23 相对论性运动电荷的场与同步辐射 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 4 章 · L5-23</span></div>
+  <h1>相对论性运动电荷的场与同步辐射</h1>
+  <p class="standfirst">在一个几十米粗的环里，一束电子被磁铁强行拐弯，速度几乎等于光速。它们发出的光从红外一直铺到硬 X 射线，亮度高到能看清蛋白质的一个个原子。怪事有两件：一是这束光几乎全部挤在前方一个极窄的锥里，像探照灯；二是一个绕圈的电荷，凭什么发出这么宽的一片连续谱，而不是单一频率？</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-17 推迟势、L5-18 偶极辐射、L5-22 拉莫尔公式</span>
+    <span>这一节解决：李纳–维谢尔场 · 速度场与辐射场 · 聚束 \(1/\gamma\) · 同步辐射谱</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节恢复 \(c\) 显式。</b>高斯制 cm-g-s：\(e=4.803\times10^{-10}\ \mathrm{esu}\)，\(m_{e}=9.109\times10^{-28}\ \mathrm g\)，\(c=2.998\times10^{10}\ \mathrm{cm/s}\)，磁场用 \(\mathrm G\)（\(1\ \mathrm{T}=10^{4}\ \mathrm G\)），功率用 \(\mathrm{erg/s}\) 与 \(\mathrm W\) 双读数（\(1\ \mathrm{erg/s}=10^{-7}\ \mathrm W\)）。粒子的能量用实验口径 \(\mathrm{MeV}\)、\(\mathrm{GeV}\)，光子能量用 \(\mathrm{eV}\)、\(\mathrm{keV}\)，逐处标注。\(\omega_{B}=eB/(mc)\) 用的是高斯制，换成 SI 要写成 \(eB/m\)，差一个 \(c\)，不在同一行混用。</p>
+</div>
+
+<p class="lede">L5-17 只给了推迟势，没给场；L5-18 只算了慢速振荡偶极子，没算高速电荷。这一节把两件事接起来：对推迟势求导，得到任意运动点电荷的精确场；再从这堆场里挑出 \(1/R\) 的那一部分，它就是辐射。所谓“同步辐射”，不过是让电荷在磁场里做圆周运动之后，这套公式给出的一个特例——但这个特例支撑了全世界几十台大科学装置。</p>
+
+<h2 id="s-L5-23-01">光锥上只有一个时刻</h2>
+
+<p>L5-17 的推迟势是</p>
+
+<div class="eq" id="eq-6-4-23-01">
+  \[ \varphi(\mathbf r,t)=\left[\frac{e}{(1-\mathbf n\cdot\boldsymbol\beta)R}\right]_{\mathrm{ret}},\qquad
+   \mathbf A(\mathbf r,t)=\left[\frac{\boldsymbol\beta e}{(1-\mathbf n\cdot\boldsymbol\beta)R}\right]_{\mathrm{ret}}, \]
+</div>
+
+<p>其中 \(\mathbf R=\mathbf r-\mathbf r_{q}(t')\)、\(t'=t-R/c\)、\(\boldsymbol\beta=\mathbf v_{q}(t')/c\)，方括号表示所有量都取在推迟时刻 \(t'\)。要得到 \(\mathbf E\) 与 \(\mathbf B\)，就得对空间与时间求导：\(\mathbf E=-\nabla\varphi-\frac1c\partial_{t}\mathbf A\)、\(\mathbf B=\nabla\times\mathbf A\)。</p>
+
+<p>难点只有一个：\(t'\) 自己也依赖 \(\mathbf r\) 与 \(t\)。方括号里的每个量（位置、速度、距离）都在变，所以求导要“穿”进方括号，还得乘上 \(\partial t'/\partial t\) 与 \(\nabla t'\)。这两个因子是</p>
+
+<div class="eq" id="eq-6-4-23-02">
+  \[ \frac{\partial t'}{\partial t}=\frac{1}{1-\mathbf n\cdot\boldsymbol\beta},\qquad
+   \nabla t'=-\frac{\mathbf n}{c\,(1-\mathbf n\cdot\boldsymbol\beta)}. \]
+</div>
+
+<p>把它们代进去，一堆项会合并成两堆，按 \(R\) 的幂次自然分开。<b>这就是李纳–维谢尔场：</b></p>
+
+<div class="eq" id="eq-6-4-23-03">
+  \[ \mathbf E=e\left[\frac{(\mathbf n-\boldsymbol\beta)(1-\beta^{2})}{(1-\mathbf n\cdot\boldsymbol\beta)^{3}R^{2}}\right]_{\mathrm{ret}}
+   +\frac{e}{c}\left[\frac{\mathbf n\times\left((\mathbf n-\boldsymbol\beta)\times\dot{\boldsymbol\beta}\right)}{(1-\mathbf n\cdot\boldsymbol\beta)^{3}R}\right]_{\mathrm{ret}},\qquad
+   \mathbf B=\mathbf n\times\mathbf E. \]
+  <span class="no">(6.4.15)</span>
+</div>
+
+<p>读这个式子要看分母：第一堆分母有 \(R^{2}\)，是速度场；第二堆分母只有 \(R\)，而且含 \(\dot{\boldsymbol\beta}\)，是辐射场。两堆都拖着同一个因子 \((1-\mathbf n\cdot\boldsymbol\beta)^{3}\)——它看着别扭，却是后面全部“聚束”现象的来源。</p>
+
+<p>为什么 \(t'\) 是唯一的？麦克斯韦方程是双曲型的，信息沿光锥走。\(t\) 时刻在 \(\mathbf r\) 处能感受到的影响，只能来自光锥与电荷世界线的交点，那个交点就是唯一的 \(t'\)。这不是额外假设，是因果结构的直接结果。所以“场只由推迟时刻的位置与速度决定”这句话，实际上是“光锥只跟世界线交一次”的另一种说法。</p>
+
+<div class="wrong">
+  <span class="tag">把 \(\mathbf n\) 取成“现在位置”的方向</span>
+  <p>用当前 \(\mathbf r_{q}(t)\) 去构造 \(\mathbf R\) 与 \(\mathbf n\)，是本节最常见的错。\(\mathbf R\) 与 \(\mathbf n\) 必须取推迟位置 \(\mathbf r_{q}(t')\)。匀速运动时两者恰好共线，所以看不出差别；一加速，角分布与相位全错。有人因此说“李纳–维谢尔场指向电荷现在的位置”，这句话只对匀速运动成立。</p>
+</div>
+
+<h2 id="s-L5-23-02">两堆项：随身的与走掉的</h2>
+
+<p>要判断哪一堆是“真辐射”，把能流 \(\mathbf S=\frac{c}{4\pi}\mathbf E\times\mathbf B\) 对大球面积分，看 \(R\to\infty\) 时剩什么。</p>
+
+<p>速度场 \(\propto1/R^{2}\)，它自己的能流 \(\propto1/R^{4}\)，乘上球面 \(4\pi R^{2}\) 后 \(\propto1/R^{2}\to0\)。这部分能量始终跟着电荷，出去又回来，是近场的往返交换，不是净流出。</p>
+
+<p>辐射场 \(\propto1/R\)，它自己的能流 \(\propto1/R^{2}\)，乘球面后与 \(R\) 无关——有限的功率，能跑到无穷远。还有一类交叉项 \(E_{\mathrm{vel}}\times B_{\mathrm{rad}}\)，\(\propto1/R^{3}\)，积分后仍趋于零。所以真正对“净流出能量”有贡献的，只有加速度场那一项：</p>
+
+<div class="eq" id="eq-6-4-23-04">
+  \[ \mathbf E_{\mathrm{rad}}=\frac{e}{c}\left[\frac{\mathbf n\times\left((\mathbf n-\boldsymbol\beta)\times\dot{\boldsymbol\beta}\right)}{(1-\mathbf n\cdot\boldsymbol\beta)^{3}R}\right]_{\mathrm{ret}},\qquad
+   \mathbf B_{\mathrm{rad}}=\mathbf n\times\mathbf E_{\mathrm{rad}},\qquad \mathbf E_{\mathrm{rad}}\perp\mathbf n. \]
+  <span class="no">(6.4.16)</span>
+</div>
+
+<p>三个读法。第一，远场是横波：\(\mathbf E\perp\mathbf n\)、\(|\mathbf E|=|\mathbf B|\)，与 L5-09 的平面波一致。第二，辐射场由 \(\dot{\boldsymbol\beta}\) 驱动，匀速运动（\(\dot{\boldsymbol\beta}=0\)）一点辐射都没有。第三，\(\mathbf n\) 是“推迟位置指向观察者”的单位矢量——括号里的 \(\mathbf n-\boldsymbol\beta\) 也在提醒你，别拿现在的位置去代。</p>
+
+<p>一个容易忽略的细节：\(\mathbf B=\mathbf n\times\mathbf E\) 对两堆项都成立，所以“\(\mathbf B\) 与 \(\mathbf E\) 垂直”不能用来区分近场与远场。区分靠的是 \(R\) 的幂次，以及积分后的净功率。</p>
+
+<h2 id="s-L5-23-03">角分布：为什么挤成一个锥</h2>
+
+<p>单位立体角的功率由远场能流直接读出：</p>
+
+<div class="eq" id="eq-6-4-23-05">
+  \[ \frac{\mathrm dP}{\mathrm d\Omega}=\frac{e^{2}}{4\pi c^{3}}\,
+   \frac{\left|\mathbf n\times\left((\mathbf n-\boldsymbol\beta)\times\dot{\mathbf v}\right)\right|^{2}}{(1-\mathbf n\cdot\boldsymbol\beta)^{5}}. \]
+  <span class="no">(6.4.17)</span>
+</div>
+
+<p>令 \(\theta\) 为 \(\mathbf n\) 与 \(\mathbf v\) 的夹角。\(\beta\ll1\) 时分母趋近 1，回到 L5-18 的 \(\sin^{2}\theta\) 偶极图样——两个胖瓣，前后对称。\(\beta\to1\) 时，分母里的</p>
+
+<div class="eq" id="eq-6-4-23-06">
+  \[ 1-\beta\cos\theta\;\approx\;\frac{1}{2\gamma^{2}}+\frac{\theta^{2}}{2} \]
+</div>
+
+<p>在 \(\theta=0\) 取最小值 \(1/(2\gamma^{2})\)，在 \(\theta\sim1\) 取 \(\sim1\)。五次方在分母，意味着偏出 \(1/\gamma\) 之后就被猛烈压低。</p>
+
+<p>定量感：轴上因子是 \((2\gamma^{2})^{5}\)，\(\theta=1/\gamma\) 处是 \((\gamma^{2})^{5}\)，两者差 \(2^{5}=32\) 倍。半功率角由 \(1-\beta\cos\theta=2/(2\gamma^{2})\) 给出 \(\theta_{1/2}\approx\sqrt{2}/\gamma\)。</p>
+
+<p>机制不在频率变换里，而在时间压缩。观察者看到的是电荷在一段极短的推迟时间里发出的场，“挤”进一段极短的观测时间：\(\mathrm dt=(1-\beta\cos\theta)\,\mathrm dt'\)。\(\beta\to1\) 且 \(\theta\) 小时，压缩因子 \(\sim1/(2\gamma^{2})\)，功率被放大到 \((1-\beta\cos\theta)^{-5}\)，同时脉冲变短、谱变宽。多普勒频移是同一个因子的另一面，但“为什么都朝前”这个方向性问题，来自这个压缩因子，不是来自频移本身。</p>
+
+<figure class="lab" id="fig-beam">
+  <div class="lab-head"><span class="fig-no">图 4-13</span><h3>越接近光速，辐射越挤进前方一个 1/γ 的锥</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="不同洛伦兹因子下辐射角分布的极坐标图，以及轴上、1/γ、90 度三处强度的对比"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-gam">洛伦兹因子 γ 的指数 <output id="o-gam">3.00</output></label><input id="s-gam" type="range" min="0.03" max="3" step="0.01" value="1.29" data-dp="2"></div>
+    <div class="readout" id="beam-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>极坐标图是 \(\mathrm dP/\mathrm d\Omega\) 在轨道平面内的截面，径向取对数（六个数量级），电荷在圆心，朝右运动；三个灰色圆环依次是峰值的 \(10^{0}\)、\(10^{-2}\)、\(10^{-4}\)。拖滑块让 \(\gamma\) 变大：前瓣越来越尖，最后缩成贴着右轴的一根针；金色两条线标出 \(\pm1/\gamma\) 的锥边。右侧三根柱子给出轴上、\(\theta=1/\gamma\)、\(\theta=90^\circ\) 三处的强度，长度按对数算——轴上与侧向的差距可以到十几个数量级，线性坐标根本画不出来。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-23-04">总功率：相对论拉莫尔公式</h2>
+
+<p>把 \(\mathrm dP/\mathrm d\Omega\) 对立体角积分（用 \(\int\frac{(1-\beta^{2})\sin^{3}\theta\,\mathrm d\theta}{(1-\beta\cos\theta)^{5}}\) 这类标准积分），得</p>
+
+<div class="eq" id="eq-6-4-23-07">
+  \[ P=\frac{2e^{2}}{3c^{3}}\,\gamma^{6}\left[a^{2}-\frac{(\mathbf v\times\mathbf a)^{2}}{c^{2}}\right]
+   =\frac{2e^{2}}{3c^{3}}\,\gamma^{4}\left[a^{2}+\gamma^{2}\frac{(\mathbf v\cdot\mathbf a)^{2}}{c^{2}}\right]. \]
+  <span class="no">(6.4.18)</span>
+</div>
+
+<p>两个等式是同一件事的两种写法。把 \(\mathbf a\) 分解成平行、垂直速度的两部分，两个极端就出来了。</p>
+
+<p><b>（i）\(\mathbf a\parallel\mathbf v\)，直线加速。</b>叉乘为零，\(P=\frac{2e^{2}}{3c^{3}}\gamma^{6}a^{2}\)——\(\gamma^{6}\) 极陡。</p>
+
+<p><b>（ii）\(\mathbf a\perp\mathbf v\)，磁场中的回旋。</b>\((\mathbf v\times\mathbf a)^{2}=v^{2}a^{2}\)，\(P=\frac{2e^{2}}{3c^{3}}\gamma^{4}a^{2}\)——\(\gamma^{4}\)。</p>
+
+<p>为什么同样大小的加速度，直线加速辐射更猛？因为要让 \(\mathbf a\parallel\mathbf v\)，推力必须做功，速度大小变化快，聚束锥的“扫过”更剧烈；而垂直加速只是把速度的方向转一点点，锥只是慢慢摆。这也解释了两件工程事实：下一代直线对撞机最关心束流辐射损失，而环形机则被同步辐射卡住，能量一高就不得不把环造得极大。</p>
+
+<figure class="lab" id="fig-power">
+  <div class="lab-head"><span class="fig-no">图 4-14</span><h3>功率按 γ 的平方涨，跑道半径按 γ 涨</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 350" role="img" aria-label="同步辐射功率随洛伦兹因子变化的双对数曲线，以及参考工作点"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-B">磁感应强度 B (T) <output id="o-B">1.0</output></label><input id="s-B" type="range" min="0.1" max="10" step="0.1" value="1" data-dp="1"></div>
+    <div class="ctrl"><label for="s-gp">洛伦兹因子 γ 的指数 <output id="o-gp">3.29</output></label><input id="s-gp" type="range" min="1" max="5" step="0.01" value="3.29" data-dp="2"></div>
+    <div class="readout" id="power-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>固定磁场时 \(P=2e^{4}B^{2}\gamma^{2}/(3m^{2}c^{3})\)，双对数图上斜率 2。金色圆点是算例 23.1 的工作点（\(B=1\ \mathrm T\)、\(\gamma=1.96\times10^{3}\)、\(P=6.08\times10^{-1}\ \mathrm{erg/s}\)）。拖 B：整条线平移，\(P\propto B^{2}\)。拖 γ：红点沿曲线往右上跑，读数里的回旋半径 \(\rho=\gamma mc^{2}/(eB)\) 也一起变大——这就是高能环形机必须造得越来越大的原因。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-23-05">同步辐射：一台机器里的三个数</h2>
+
+<p>电子在均匀磁场中做螺旋运动。设 \(\mathbf B\perp\mathbf v\)，横向加速度由洛伦兹力提供：\(m\gamma a=eBv/c\approx eBc\)（\(\beta\approx1\)），故 \(a=eB/(\gamma m)\)。代进上面的（ii）：</p>
+
+<div class="eq" id="eq-6-4-23-08">
+  \[ P=\frac{2e^{4}B^{2}\gamma^{2}}{3m^{2}c^{3}}. \]
+  <span class="no">(6.4.19)</span>
+</div>
+
+<p>回旋半径由 \(\gamma mv^{2}/\rho=eBv/c\) 得</p>
+
+<div class="eq" id="eq-6-4-23-09">
+  \[ \rho=\frac{\gamma mc^{2}}{eB}. \]
+</div>
+
+<p>（这里的 \(\rho\) 是几何半径，不是电荷密度，见卷首符号表。同一个字母在不同节里意思不同，读公式先看定义式。）</p>
+
+<p>谱为什么宽：把单个电子的辐射看成一系列极短脉冲，间隔是回旋周期 \(T_{B}=2\pi/\omega_{B}\)，脉冲宽度被聚束压缩到 \(\sim T_{B}/\gamma^{3}\)。脉冲越窄、谱越宽。傅里叶变换给特征角频率</p>
+
+<div class="eq" id="eq-6-4-23-10">
+  \[ \omega_{c}=\frac{3}{2}\gamma^{2}\omega_{B},\qquad \omega_{B}=\frac{eB}{mc}. \]
+</div>
+
+<p>\(\omega_{c}\) 以上按 \(\exp(-\omega/\omega_{c})\) 衰减；\(\omega\ll\omega_{c}\) 处谱近似 \(\propto\omega^{1/3}\)；\(\omega\sim\omega_{c}\) 附近达到峰值。这就是“宽而连续”的来源——不是一条线，而是一片，从 \(\omega_{B}\) 一直铺到 \(\omega_{c}\) 以外。</p>
+
+<p>为什么它能当光源：把电子能量提高一倍，\(\omega_{c}\propto\gamma^{2}\propto E^{2}\)，临界能量涨四倍。配上插入件（波荡器）的周期磁场，就能把谱调到需要的波段。全世界同步辐射装置的设计，很大程度上就是在解这条标度律：要更硬的 X 射线，就得更高的能量，也得更大的环。</p>
+
+<figure class="lab" id="fig-spec">
+  <div class="lab-head"><span class="fig-no">图 4-15</span><h3>谱是一整片：低频按 ω 的三分之一次方，过了 ω<sub>c</sub> 指数掉</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="同步辐射连续谱随频率变化，临界频率随电子能量移动"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-eg">电子能量 (GeV) <output id="o-eg">1.00</output></label><input id="s-eg" type="range" min="0.1" max="10" step="0.05" value="1" data-dp="2"></div>
+    <div class="ctrl"><label for="s-wo">观察频率的指数（单位 1/s） <output id="o-wo">17.00</output></label><input id="s-wo" type="range" min="10" max="22" step="0.1" value="17" data-dp="2"></div>
+    <div class="readout" id="spec-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>横轴是角频率（对数），纵轴是相对谱强度（对数，峰值归一）。金色竖线是临界频率 \(\omega_{c}=\frac32\gamma^{2}\omega_{B}\)（取 \(B=1\ \mathrm T\)），拖能量它整条移动：能量翻倍，\(\omega_{c}\) 涨四倍。青色圆点是滑块选的观察频率，读数给出它落在 \(\omega^{1/3}\) 上升段还是指数衰减段，并把 \(\hbar\omega\) 换成 \(\mathrm{keV}\)、把波长换成 \(\mathrm{nm}\)。这就是“同一台机器能同时供红外与 X 射线线站”的意思。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-23-06">数值算例</h2>
+
+<p><b>算例 23.1 · 1 GeV 电子在 1 T 磁场中的同步辐射。</b>电子能量 \(E=1.0\ \mathrm{GeV}\)（此处 \(E\) 指粒子能量，不是电场），垂直进入 \(B=1.0\ \mathrm T=1.0\times10^{4}\ \mathrm G\) 的均匀磁场。求 \(\gamma\)、回旋半径 \(\rho\)、辐射功率 \(P\)、每圈损失能量 \(\Delta E\)、临界能量 \(\hbar\omega_{c}\)，以及辐射锥半张角。</p>
+
+<p><b>\(\gamma\)：</b>\(mc^{2}=0.511\ \mathrm{MeV}\)，故 \(\gamma=1.0\times10^{3}/0.511=1.96\times10^{3}\)。</p>
+
+<p><b>\(\rho\)：</b>\(\gamma mc^{2}=1.96\times10^{3}\times8.187\times10^{-7}=1.60\times10^{-3}\ \mathrm{erg}\)；\(eB=4.803\times10^{-10}\times10^{4}=4.803\times10^{-6}\ \mathrm{dyn}\)，</p>
+
+<div class="eq" id="eq-6-4-23-11">
+  \[ \rho=\frac{1.60\times10^{-3}}{4.803\times10^{-6}}=3.34\times10^{2}\ \mathrm{cm}=3.34\ \mathrm m. \]
+</div>
+
+<p><b>\(P\)：</b>\(e^{4}=(4.803\times10^{-10})^{4}=5.32\times10^{-38}\)，\(m^{2}c^{3}=8.30\times10^{-55}\times2.70\times10^{31}=2.24\times10^{-23}\)，</p>
+
+<div class="eq" id="eq-6-4-23-12">
+  \[ P=\frac{2\times5.32\times10^{-38}\times10^{8}\times(1.96\times10^{3})^{2}}{3\times2.24\times10^{-23}}
+   =\frac{4.09\times10^{-23}}{6.71\times10^{-23}}=6.08\times10^{-1}\ \mathrm{erg/s}=6.08\times10^{-8}\ \mathrm W. \]
+</div>
+
+<p><b>每圈损失：</b>\(T=2\pi\rho/c=2\pi\times3.34\times10^{2}/2.998\times10^{10}=7.00\times10^{-8}\ \mathrm s\)，</p>
+
+<div class="eq" id="eq-6-4-23-13">
+  \[ \Delta E=P\,T=6.08\times10^{-1}\times7.00\times10^{-8}=4.26\times10^{-8}\ \mathrm{erg}=2.66\times10^{4}\ \mathrm{eV}\approx26.6\ \mathrm{keV}. \]
+</div>
+
+<p><b>临界能量：</b>\(\omega_{B}=eB/(mc)=4.803\times10^{-6}/(9.109\times10^{-28}\times2.998\times10^{10})=1.76\times10^{11}\ \mathrm{s^{-1}}\)，</p>
+
+<div class="eq" id="eq-6-4-23-14">
+  \[ \omega_{c}=\tfrac32\gamma^{2}\omega_{B}=1.5\times3.84\times10^{6}\times1.76\times10^{11}=1.01\times10^{18}\ \mathrm{s^{-1}},\qquad
+   \hbar\omega_{c}=1.055\times10^{-27}\times1.01\times10^{18}=1.07\times10^{-9}\ \mathrm{erg}=0.67\ \mathrm{keV}. \]
+</div>
+
+<p><b>锥角：</b>\(1/\gamma=5.1\times10^{-4}\ \mathrm{rad}=0.029^{\circ}\)；半功率角 \(\sqrt2/\gamma=7.2\times10^{-4}\ \mathrm{rad}\)。</p>
+
+<p><b>量纲：</b>\(e^{4}B^{2}\gamma^{2}/(m^{2}c^{3})\) 为 \(\mathrm{(erg^{2}cm^{2})\cdot G^{2}/(g^{2}\cdot cm^{3}/s^{3})}\)，用 \(\mathrm{G^{2}=erg^{2}/cm^{4}}\) 化简得 \(\mathrm{erg/s}\)；\(\rho=\gamma mc^{2}/(eB)\) 为 \(\mathrm{erg/dyn=cm}\)。<b>特例检查：</b>\(B\to2B\)，\(\rho\) 减半、\(P\) 升四倍、\(\Delta E\propto P\rho\) 升两倍；能量加倍，\(\gamma^{2}\) 升四倍、\(P\) 升四倍、\(\rho\) 加倍、\(\Delta E\) 升八倍（\(\Delta E\propto\gamma^{3}\)，与工程经验一致）。<b>适用条件：</b>\(\beta\approx1\)、\(\mathbf B\perp\mathbf v\)、量子修正可忽略（\(\hbar\omega_{c}\ll E\)：\(0.67\ \mathrm{keV}\ll1\ \mathrm{GeV}\)）。<b>要点：</b>\(1\ \mathrm{GeV}\)、\(1\ \mathrm T\) 的机器每圈只丢约 \(27\ \mathrm{keV}\)（相对损失 \(2.7\times10^{-5}\)），这正是“低能环机”可行的原因；能量升到 \(10\ \mathrm{GeV}\)，同样磁场下损失升到约 \(27\ \mathrm{MeV}/\)圈，就必须造大半径环。</p>
+
+<p><b>算例 23.2 · 要发出 1 kW 同步辐射，需要多少电子。</b>接上例：若某束流要向外辐射 \(P_{\mathrm{tot}}=1.0\ \mathrm{kW}=10^{10}\ \mathrm{erg/s}\)，求环内电子数 \(N\) 与等效电流 \(I\)。</p>
+
+<p><b>电子数：</b>\(N=P_{\mathrm{tot}}/P=10^{10}/(6.08\times10^{-1})=1.64\times10^{10}\)。<b>电流：</b>电子每圈用时 \(T=7.00\times10^{-8}\ \mathrm s\)，</p>
+
+<div class="eq" id="eq-6-4-23-15">
+  \[ I=\frac{Ne}{T}=\frac{1.64\times10^{10}\times4.803\times10^{-10}}{7.00\times10^{-8}}
+   =1.13\times10^{8}\ \mathrm{statA}=\frac{1.13\times10^{8}}{2.998\times10^{9}}\ \mathrm A=3.8\times10^{-2}\ \mathrm A. \]
+</div>
+
+<p><b>角分布对比：</b>\(\theta=0\) 与 \(\theta=1/\gamma\) 的 \(\mathrm dP/\mathrm d\Omega\) 之比为 \((1-\beta\cos(1/\gamma))^{5}/(1-\beta)^{5}\approx2^{5}=32\)。</p>
+
+<p><b>量纲：</b>\(Ne/T\) 为 \(\mathrm{statC/s=statA}\)；\(1\ \mathrm A=2.998\times10^{9}\ \mathrm{statA}\)。<b>特例检查：</b>\(N\) 加倍，\(I\) 与总功率都加倍；若改为 \(100\ \mathrm{mA}\)，总辐射约 \(2.6\ \mathrm{kW}\)。<b>适用条件：</b>忽略束团内电子之间的相干增强。相干同步辐射要求束团长度小于波长，这里 \(\lambda_{c}=2\pi c/\omega_{c}\approx1.9\times10^{-7}\ \mathrm{cm}\)，普通束团远长于此，故各电子辐射不相干、功率可线性相加。<b>要点：</b>几十毫安的束流就能产生千瓦级同步辐射，这正是同步辐射光源“亮度极高”的来源；也说明存储环必须用射频腔不断补回 \(\Delta E\)，否则电子在毫秒内就损失掉全部能量。</p>
+
+<h2 id="s-L5-23-07">常见错误清单</h2>
+
+<ul>
+  <li><b>用非相对论拉莫尔公式算同步辐射。</b>表现：\(P=2e^{2}a^{2}/(3c^{3})\) 直接代入回旋加速度。纠正：垂直加速要用 \(P=2e^{2}\gamma^{4}a^{2}/(3c^{3})\)；\(\gamma=10^{3}\) 时低估 \(10^{12}\) 倍。</li>
+  <li><b>把 \(1/R^{2}\) 的速度场当作辐射。</b>表现：用近场能流乘球面积分算功率。纠正：只有 \(1/R\) 的加速度场给出非零净功率；速度场积分随 \(R\to\infty\) 消失。</li>
+  <li><b>把 \(\mathbf n\) 取成“现在位置”的方向。</b>表现：用当前 \(\mathbf r_{q}(t)\) 构造 \(\mathbf R\)。纠正：必须用推迟位置 \(\mathbf r_{q}(t')\)，否则角分布与相位都错。</li>
+  <li><b>把聚束解释成“多普勒效应改变了方向”。</b>表现：说“光被多普勒推到前方”。纠正：方向性来自推迟时间压缩因子 \((1-\beta\cos\theta)^{-5}\)；多普勒频移是同一因子的另一面（\(\omega_{\mathrm{obs}}\approx\omega'/(1-\beta\cos\theta)\)），两者不可混为一谈。</li>
+  <li><b>以为同步辐射是单色。</b>表现：只报一个 \(\omega_{B}\)。纠正：谱从 \(\omega_{B}\) 铺到 \(\omega_{c}=\frac32\gamma^{2}\omega_{B}\)，是连续谱；工程上以临界能量标定带宽。</li>
+  <li><b>忘记远场的横向性。</b>表现：写出径向的 \(\mathbf E_{\mathrm{rad}}\)。纠正：\(\mathbf E_{\mathrm{rad}}\perp\mathbf n\) 且 \(\mathbf B_{\mathrm{rad}}=\mathbf n\times\mathbf E_{\mathrm{rad}}\)，\(|\mathbf E|=|\mathbf B|\)。</li>
+</ul>
+
+<div class="wrong">
+  <span class="tag">“既然李纳–维谢尔场是精确解，就能算任意情形”</span>
+  <p>精确指的是“在经典电动力学里不依赖 \(v\ll c\) 的近似”，不是“什么都能算”。点电荷在 \(R\to0\) 处自能发散，需要重整化；\(v\to c\) 时聚束把辐射压进极窄锥，有限大小的探测器只截到极小立体角；\(\hbar\omega_{c}\) 与粒子能量可比时经典公式直接失效。数学精确与物理适用是两件事。</p>
+</div>
+
+<h2 id="s-L5-23-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(\mathrm dP/\mathrm d\Omega\) 的聚束因子出发，证明 \(\beta\to1\) 时辐射集中在 \(\theta\lesssim1/\gamma\) 的锥内，并估计锥外（大角度区）的衰减幂次。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>角分布 \(\propto(1-\beta\cos\theta)^{-5}\)。小角展开 \(\cos\theta\approx1-\theta^{2}/2\)，得 \(1-\beta\cos\theta\approx(1-\beta)+\beta\theta^{2}/2\approx\frac{1}{2\gamma^{2}}+\frac{\theta^{2}}{2}\)。</p>
+    <p><b>锥内：</b>\(\theta\ll1/\gamma\) 时该量与 \(\theta\) 无关，都是 \(\sim1/(2\gamma^{2})\)，角分布近似“平顶”。</p>
+    <p><b>锥外：</b>\(\theta\gg1/\gamma\) 时 \(1-\beta\cos\theta\approx\theta^{2}/2\)，角分布 \(\propto(2/\theta^{2})^{5}\propto\theta^{-10}\)。若同时把分子里的 \(\mathbf n-\boldsymbol\beta\) 近似成 \(\mathbf n\)，就进一步退化成经典的 \(\sin^{2}\theta\) 型；但锥外快速衰减的主因是这个 \(\theta^{-10}\) 的分母。</p>
+    <p><b>半功率角：</b>令 \(1-\beta\cos\theta=2(1-\beta)\)，得 \(\cos\theta=2-1/\beta\)，小角下 \(\theta_{1/2}\approx\sqrt2/\gamma\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>把算例 23.1 的磁场改为 \(B=0.10\ \mathrm T\)、能量改为 \(E=3.0\ \mathrm{GeV}\)，估算 \(\gamma\)、\(\rho\)、\(\Delta E\) 与 \(\hbar\omega_{c}\)，并判断这台机器更像“同步辐射光源”还是“对撞机”。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>\(\gamma\)：</b>\(3.0\times10^{3}/0.511=5.87\times10^{3}\)。</p>
+    <p><b>\(\rho\)：</b>\(\rho=\gamma mc^{2}/(eB)=5.87\times10^{3}\times8.187\times10^{-7}/(4.803\times10^{-10}\times10^{3})=4.805\times10^{-3}/4.803\times10^{-7}=1.00\times10^{4}\ \mathrm{cm}=100\ \mathrm m\)。</p>
+    <p><b>\(P\)：</b>\(P=2e^{4}B^{2}\gamma^{2}/(3m^{2}c^{3})\)，\(B^{2}=10^{6}\)、\(\gamma^{2}=3.45\times10^{7}\)：\(P=2\times5.32\times10^{-38}\times10^{6}\times3.45\times10^{7}/(6.71\times10^{-23})=5.47\times10^{-2}\ \mathrm{erg/s}\)（即 \(5.47\times10^{-9}\ \mathrm W\)）。</p>
+    <p><b>\(\Delta E\)：</b>\(T=2\pi\rho/c=6.28\times10^{4}/2.998\times10^{10}=2.10\times10^{-6}\ \mathrm s\)，\(\Delta E=5.47\times10^{-2}\times2.10\times10^{-6}=1.15\times10^{-7}\ \mathrm{erg}=7.17\times10^{4}\ \mathrm{eV}\approx71.7\ \mathrm{keV}\)（相对损失 \(2.4\times10^{-5}\)）。</p>
+    <p><b>\(\hbar\omega_{c}\)：</b>\(\omega_{B}=eB/(mc)=4.803\times10^{-7}/(2.731\times10^{-17})=1.76\times10^{10}\ \mathrm{s^{-1}}\)，\(\omega_{c}=1.5\times3.45\times10^{7}\times1.76\times10^{10}=9.11\times10^{17}\ \mathrm{s^{-1}}\)，\(\hbar\omega_{c}=9.6\times10^{-10}\ \mathrm{erg}=0.60\ \mathrm{keV}\)。</p>
+    <p><b>判断：</b>相对损失只有 \(0.0024\%\)，每圈 \(71.7\ \mathrm{keV}\) 对 \(3\ \mathrm{GeV}\) 束流属于可长期储存的量级；与 23.1 的 \(26.6\ \mathrm{keV}\) 相比只大约 \(2.7\) 倍，并不是“磁场降到 \(0.1\ \mathrm T\) 反而暴涨”。真正决定它是光源的是临界能量 \(0.60\ \mathrm{keV}\)（软 X 射线）与连续谱，而不是损失大小。若继续提高能量，\(\Delta E\propto\gamma^{3}\) 才会迅速变大。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>“既然李纳–维谢尔场是精确解，为什么不能拿它算任意加速电荷的辐射，包括 \(v\to c\) 的直线加速？”指出这句话哪里对、哪里错。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>对的部分：</b>李纳–维谢尔场确实是点电荷在经典电动力学中的精确解，对任意速度、任意加速度都成立，不依赖 \(v\ll c\) 的近似。</p>
+    <p><b>错的部分：</b>“精确”不等于“可以直接用”。① 点电荷假设在 \(R\to0\) 处自能发散，需要重整化，超出经典理论；② 直线加速到 \(v\to c\) 时，聚束把辐射全部压进 \(1/\gamma\) 的极窄锥，任何有限大小的探测器都只截到极小立体角，实际测量需要极精细的准直；③ 在 \(\hbar\omega_{c}\sim E\) 的强场或高能区，经典辐射公式失效，必须用量子电动力学（强场同步辐射、非线性康普顿散射）。</p>
+    <p><b>结论：</b>李纳–维谢尔场是“经典精确”，但在 \(v\to c\) 且 \(\hbar\omega\) 与粒子能量可比时，瓶颈是适用范围而不是公式本身。把“数学精确”当成“物理万能”，是这里最常见的混淆。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-22.html"><span class="dir">上一课 · L5-22</span><span class="to">← 拉莫尔公式与辐射阻尼</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var EE = 4.803e-10, ME = 9.109e-28, CC = 2.998e10;
+  var HBAR = 1.055e-27, EV = 1.602e-12;   /* erg per eV */
+
+  function lg(v){ return Math.log(v)/Math.LN10; }
+  function sup(n){
+    var m = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','.':'·'};
+    return String(n).split('').map(function(c){ return m[c] || c; }).join('');
+  }
+  function sci(v, d){
+    var e = Math.floor(lg(v));
+    var m = v/Math.pow(10,e);
+    if(m >= 9.995){ m /= 10; e += 1; }
+    return num(m, d === undefined ? 2 : d) + '×10' + sup(e);
+  }
+
+  /* ---------- 图 4-13 聚束角分布 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-beam svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CX = 226, CY = 212, RM = 156, DEC = 6;
+    var k;
+
+    el('text', {x:36, y:28, 'font-size':'10.5', fill:'#7c7566', text:'dP/dΩ 的轨道平面截面，径向取对数'}, gBase);
+    el('circle', {cx:CX, cy:CY, r:RM, fill:'none', stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('circle', {cx:CX, cy:CY, r:RM*(1-2/DEC), fill:'none', stroke:'#e9e1d0', 'stroke-width':'1', 'stroke-dasharray':'2 4'}, gBase);
+    el('circle', {cx:CX, cy:CY, r:RM*(1-4/DEC), fill:'none', stroke:'#e9e1d0', 'stroke-width':'1', 'stroke-dasharray':'2 4'}, gBase);
+    el('text', {x:CX+4, y:CY-RM-4, 'font-size':'9', fill:'#7c7566', text:'10⁰'}, gBase);
+    el('text', {x:CX+4, y:CY-RM*(1-2/DEC)-4, 'font-size':'9', fill:'#7c7566', text:'10⁻²'}, gBase);
+    for(k=0;k<12;k++){
+      var a0 = 2*Math.PI*k/12;
+      el('line', {x1:CX+(RM-4)*Math.cos(a0), y1:CY-(RM-4)*Math.sin(a0),
+        x2:CX+RM*Math.cos(a0), y2:CY-RM*Math.sin(a0), stroke:'#d5ccb9', 'stroke-width':'0.8'}, gBase);
+    }
+    el('text', {x:CX+RM+4, y:CY-16, 'font-size':'9.5', fill:'#7c7566', text:'θ=0'}, gBase);
+
+    function v(th, b){
+      var c = Math.cos(th);
+      var d = 1 - b*c;
+      return (c-b)*(c-b)/(d*d*d*d*d);
+    }
+    function rmap(val, vmax){
+      var q = 1 + lg(Math.max(val, 1e-12)/vmax)/DEC;
+      return RM*Math.max(0, Math.min(1.001, q));
+    }
+    function path(b, stroke, dash, op){
+      var vmax = v(0, b), d = '', i, th, rr;
+      for(i=0;i<=360;i++){
+        th = 2*Math.PI*i/360;
+        rr = rmap(v(th, b), vmax);
+        d += (i ? 'L' : 'M') + (CX+rr*Math.cos(th)).toFixed(1) + ' ' + (CY-rr*Math.sin(th)).toFixed(1);
+      }
+      return d + 'Z';
+    }
+
+    function draw(){
+      var ex = parseFloat(document.getElementById('s-gam').value);
+      var gam = Math.pow(10, ex);
+      var b = Math.sqrt(1 - 1/(gam*gam));
+      var vmax = v(0, b);
+      L.clear(gDyn);
+      el('path', {d:path(b, '#1f5c5f'), fill:'none', stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      var half = 1/gam;
+      el('line', {x1:CX, y1:CY, x2:CX+RM*1.06*Math.cos(half), y2:CY-RM*1.06*Math.sin(half),
+        stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'5 4'}, gDyn);
+      el('line', {x1:CX, y1:CY, x2:CX+RM*1.06*Math.cos(half), y2:CY+RM*1.06*Math.sin(half),
+        stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'5 4'}, gDyn);
+      el('circle', {cx:CX, cy:CY, r:4, fill:'#a8442c'}, gDyn);
+      el('text', {x:CX-14, y:CY+20, 'font-size':'9.5', fill:'#a8442c', text:'q'}, gDyn);
+
+      var v90 = v(Math.PI/2, b), vh = v(half, b);
+      var bars = [[vmax, '0', '#1f5c5f'], [vh, '1/γ', '#a9853f'], [v90, '90°', '#a8442c']];
+      el('text', {x:474, y:70, 'font-size':'10', fill:'#7c7566', text:'相对强度（对数）'}, gDyn);
+      var n;
+      for(n=0;n<3;n++){
+        var hgt = Math.max(2, 112*(1 + lg(Math.max(bars[n][0], 1e-12)/vmax)/8));
+        el('rect', {x:486+n*56, y:250-hgt, width:38, height:hgt, fill:bars[n][2], opacity:'0.24'}, gDyn);
+        el('rect', {x:486+n*56, y:250-hgt, width:38, height:hgt, fill:'none', stroke:bars[n][2], 'stroke-width':'1.2'}, gDyn);
+        el('text', {x:505+n*56, y:266, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:bars[n][1]}, gDyn);
+      }
+      el('line', {x1:474, y1:250, x2:676, y2:250, stroke:'#7c7566', 'stroke-width':'1'}, gDyn);
+      el('text', {x:474, y:292, 'font-size':'9', fill:'#7c7566', text:'撑满 = 1；空底 = 比轴上弱 8 个量级'}, gDyn);
+
+      document.getElementById('beam-read').innerHTML =
+        'γ = <b>' + num(gam,3) + '</b>　β = <b>' + num(b,6) + '</b>' +
+        '　1/γ = <b>' + sci(1/gam,2) + '</b> rad = ' + num((1/gam)*180/Math.PI,3) + '°' +
+        '　半功率角 √2/γ = ' + sci(Math.sqrt(2)/gam,2) + ' rad' +
+        '　轴上/侧向 = <b>' + sci(vmax/v90,2) + '</b>';
+    }
+    L.bind('s-gam', draw);
+  })();
+
+  /* ---------- 图 4-14 同步谱 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-spec svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0 = 96, X1 = 650, Y0 = 278, Y1 = 52;
+    var LW0 = 10, LW1 = 22, LY0 = -6, LY1 = 0.3;
+    var BB = 1e4;                        /* 1 T */
+    function px(w){ return X0 + (lg(w)-LW0)/(LW1-LW0)*(X1-X0); }
+    function py(s){ return Y0 - (Math.max(lg(s), LY0)-LY0)/(LY1-LY0)*(Y0-Y1); }
+    function peak(){ return Math.pow(1/3, 1/3)*Math.exp(-1/3); }
+    function shape(x){ return Math.pow(x, 1/3)*Math.exp(-x)/peak(); }
+    var k;
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-24, y:Y0+30, 'font-size':'10', fill:'#7c7566', text:'ω (1/s)'}, gBase);
+    el('text', {x:X0-58, y:Y1-14, 'font-size':'10', fill:'#7c7566', text:'相对强度'}, gBase);
+    el('text', {x:X1-6, y:Y1+28, 'text-anchor':'end', 'font-size':'9', fill:'#7c7566', text:'峰值归一；纵轴对数'}, gBase);
+    for(k=10;k<=22;k+=3){
+      el('line', {x1:px(Math.pow(10,k)), y1:Y1, x2:px(Math.pow(10,k)), y2:Y0, class:'grid'}, gBase);
+      el('text', {x:px(Math.pow(10,k)), y:Y0+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:'10'+sup(k)}, gBase);
+    }
+    for(k=-6;k<=0;k+=3){
+      el('line', {x1:X0, y1:py(Math.pow(10,k)), x2:X1, y2:py(Math.pow(10,k)), class:'grid'}, gBase);
+      el('text', {x:X0-10, y:py(Math.pow(10,k))+3, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:'10'+sup(k)}, gBase);
+    }
+
+    function draw(){
+      var Eg = parseFloat(document.getElementById('s-eg').value);
+      var exW = parseFloat(document.getElementById('s-wo').value);
+      var gam = Eg*1000/0.511;
+      var wB = EE*BB/(ME*CC);
+      var wc = 1.5*gam*gam*wB;
+      var wObs = Math.pow(10, exW);
+      L.clear(gDyn);
+
+      var i, w, d = '', started = false;
+      for(i=0;i<=240;i++){
+        w = Math.pow(10, LW0 + (LW1-LW0)*i/240);
+        var s = shape(w/wc);
+        if(s < 1e-7) { started = false; continue; }
+        d += (started ? 'L' : 'M') + px(w).toFixed(1) + ' ' + py(s).toFixed(1);
+        started = true;
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2'}, gDyn);
+      el('line', {x1:px(wc), y1:Y1, x2:px(wc), y2:Y0, stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'6 5'}, gDyn);
+      el('text', {x:px(wc)+5, y:Y1+12, 'font-size':'9', fill:'#a9853f', text:'ω_c'}, gDyn);
+      var so = shape(wObs/wc);
+      var cy = Math.max(Y1, Math.min(Y0-2, py(so)));
+      el('circle', {cx:px(wObs), cy:cy, r:5, fill:'#a8442c'}, gDyn);
+      el('line', {x1:px(wObs), y1:cy, x2:px(wObs), y2:Y0, stroke:'#a8442c', 'stroke-width':'0.9', 'stroke-dasharray':'3 4'}, gDyn);
+
+      var lam = 2*Math.PI*CC/wc*1e7;     /* cm -> nm */
+      var regime = wObs < wc*0.3 ? '低频段：∝ω^(1/3) 上升'
+                 : (wObs > wc*3 ? '高频段：按 exp(−ω/ω_c) 衰减' : '峰附近：接近极大');
+      document.getElementById('spec-read').innerHTML =
+        'E = <b>' + num(Eg,2) + '</b> GeV　γ = <b>' + sci(gam,3) + '</b>' +
+        '　ω_c = <b>' + sci(wc,2) + '</b> s⁻¹　ħω_c = <b>' + num(HBAR*wc/EV/1000,2) + '</b> keV　λ_c = ' + num(lam,2) + ' nm' +
+        '　观察 ω = <b>' + sci(wObs,2) + '</b> s⁻¹（' + regime + '）';
+    }
+    L.bind('s-eg', draw);
+    L.bind('s-wo', draw);
+  })();
+
+  /* ---------- 图 4-15 P 随 γ ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-power svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0 = 100, X1 = 648, Y0 = 282, Y1 = 48;
+    var LG0 = 1, LG1 = 5, LP0 = -10, LP1 = 6;
+    function px(g){ return X0 + (lg(g)-LG0)/(LG1-LG0)*(X1-X0); }
+    function py(p){ return Y0 - (lg(p)-LP0)/(LP1-LP0)*(Y0-Y1); }
+    var K = 2*Math.pow(EE,4)/(3*ME*ME*Math.pow(CC,3));
+    var k;
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-44, y:Y0+30, 'font-size':'10', fill:'#7c7566', text:'γ'}, gBase);
+    el('text', {x:X0-64, y:Y1-14, 'font-size':'10', fill:'#7c7566', text:'P (erg/s)'}, gBase);
+    for(k=LG0;k<=LG1;k++){
+      el('line', {x1:px(Math.pow(10,k)), y1:Y1, x2:px(Math.pow(10,k)), y2:Y0, class:'grid'}, gBase);
+      el('text', {x:px(Math.pow(10,k)), y:Y0+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:'10'+sup(k)}, gBase);
+    }
+    for(k=LP0;k<=LP1;k+=4){
+      el('line', {x1:X0, y1:py(Math.pow(10,k)), x2:X1, y2:py(Math.pow(10,k)), class:'grid'}, gBase);
+      el('text', {x:X0-10, y:py(Math.pow(10,k))+3, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:'10'+sup(k)}, gBase);
+    }
+    el('circle', {cx:px(1.96e3), cy:py(6.08e-1), r:5, fill:'none', stroke:'#a9853f', 'stroke-width':'1.8'}, gBase);
+
+    function draw(){
+      var BT = parseFloat(document.getElementById('s-B').value);
+      var gx = parseFloat(document.getElementById('s-gp').value);
+      var BG = BT*1e4;
+      var gam = Math.pow(10, gx);
+      var P = K*BG*BG*gam*gam;
+      var rho = gam*ME*CC*CC/(EE*BG);
+      var T = 2*Math.PI*rho/CC;
+      var dE = P*T;
+      var wB = EE*BG/(ME*CC);
+      var hw = HBAR*1.5*gam*gam*wB;
+      L.clear(gDyn);
+      var i, d = '';
+      for(i=0;i<=100;i++){
+        var g2 = Math.pow(10, LG0 + (LG1-LG0)*i/100);
+        d += (i ? 'L' : 'M') + px(g2).toFixed(1) + ' ' + py(K*BG*BG*g2*g2).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2'}, gDyn);
+      var cy = Math.max(Y1, Math.min(Y0-2, py(P)));
+      el('circle', {cx:px(gam), cy:cy, r:5, fill:'#a8442c'}, gDyn);
+      el('text', {x:px(gam)+8, y:cy+18, 'font-size':'9.5', fill:'#a8442c', text:sci(P,2)+' erg/s'}, gDyn);
+
+      document.getElementById('power-read').innerHTML =
+        'B = <b>' + num(BT,1) + '</b> T　γ = <b>' + sci(gam,3) + '</b>' +
+        '　P = <b>' + sci(P,2) + '</b> erg/s = ' + sci(P*1e-7,2) + ' W' +
+        '　ρ = <b>' + num(rho/100,2) + '</b> m' +
+        '　ΔE = <b>' + num(dE/EV/1000,2) + '</b> keV/圈　ħω_c = ' + num(hw/EV/1000,2) + ' keV';
+    }
+    L.bind('s-B', draw);
+    L.bind('s-gp', draw);
+  })();
+})();
+</script>
+</body>
+</html>

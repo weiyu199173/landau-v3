@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-05 把和拆成乘积 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-01.html">01</a><a href="L0-02.html">02</a><a href="L0-03.html">03</a>
+    <a href="L0-04.html">04</a><a href="L0-05.html">05</a><a href="L0-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 1 章 · L0-05</span></div>
+  <h1>把和拆成乘积</h1>
+  <p class="standfirst">\(\dfrac{x^{3}-1}{x-1}\) 在 \(x=1\) 处是 \(0/0\)，算不出数。可它的图像就是一条抛物线，只在一点上破了个洞——洞的位置，正好是分母为零的地方。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-02 配方、L0-04 指数</span>
+    <span>这一节要回答：x³−2x²−5x+6 怎么拆成几个因子的乘积？</span>
+  </div>
+</header>
+
+<p class="lede">先做一个除法。把 \(x=1.1\) 代进 \(\dfrac{x^{3}-1}{x-1}\)：分子是 \(1.1^{3}-1=1.331-1=0.331\)，分母是 \(1.1-1=0.1\)，商是 \(0.331/0.1=3.31\)。再把 \(x=1.01\) 代进去：分子约 \(1.030301-1=0.030301\)，分母 \(0.01\)，商约 \(3.0301\)。\(x\) 越靠近 1，商越靠近 3。</p>
+
+<p>可 \(x\) 真等于 1 时，分子分母同时为零，这个式子没有定义。图像上，那里是一个洞：左右都好好的，偏偏这一点缺失。谁把洞补上，谁就得到了一条完整的抛物线。</p>
+
+<p>要解释这个现象，最省事的办法不是求极限，而是把分子拆开：\(x^{3}-1=(x-1)(x^{2}+x+1)\)。只要 \(x\ne1\)，就能约掉 \(x-1\)，剩下 \(x^{2}+x+1\)。这条抛物线和原式在除 \(x=1\) 以外的地方完全一样。因式分解在这里不是“化简技巧”，是<em>把隐藏的结构找出来</em>：分子里本来就藏着一个 \(x-1\)，只是被写成了一个差。</p>
+
+
+<h2 id="s-L0-05-01">完全平方：中间那一项是两块矩形</h2>
+
+<p>\((a+b)^{2}=a^{2}+2ab+b^{2}\)，这个公式人人会背，可“为什么是 \(2ab\)”常被跳过。把边长 \(a+b\) 的正方形切开看：左下是一块 \(a\times a\)，右上是 \(b\times b\)，剩下两块都是 \(a\times b\)。两块，所以是 \(2ab\)。少算一块，面积就凭空少掉 \(ab\)。</p>
+
+<div class="eq" id="eq-1-1-5-01">
+  \[ (a+b)^{2}=a^{2}+2ab+b^{2},\qquad (a-b)^{2}=a^{2}-2ab+b^{2}. \]
+</div>
+
+<figure class="lab" id="fig-square-area">
+  <div class="lab-head"><span class="fig-no">图 1-12</span><h3>边长 a+b 的正方形，切成四块</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="以 a 等于 5、b 等于 2 为例，边长 7 的正方形切成 25、10、10、4 四块">
+      <title>完全平方的面积图</title>
+      <desc>大正方形边长 7，左下 5×5 为 25，右上 2×2 为 4，左上 5×2 与右下 2×5 各为 10，合计 49。四周标出 a、b 与 a+b。</desc>
+      <g id="fig-square-area-pieces">
+        <rect x="200" y="130" width="190" height="190" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="295" y="232" text-anchor="middle" class="mathlabel" fill="var(--accent)" font-size="16">a² = 25</text>
+        <rect x="390" y="54" width="76" height="76" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="428" y="98" text-anchor="middle" class="mathlabel" fill="var(--accent)" font-size="13">b² = 4</text>
+        <rect x="200" y="54" width="190" height="76" fill="var(--term)" stroke="var(--warm)"/>
+        <text x="295" y="98" text-anchor="middle" class="mathlabel" fill="var(--warm)" font-size="13">ab = 10</text>
+        <rect x="390" y="130" width="76" height="190" fill="var(--term)" stroke="var(--warm)"/>
+        <text x="428" y="232" text-anchor="middle" class="mathlabel" fill="var(--warm)" font-size="13">ab = 10</text>
+      </g>
+      <g id="fig-square-area-outline">
+        <rect x="200" y="54" width="266" height="266" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 5" opacity=".55"/>
+        <text x="333" y="42" text-anchor="middle" class="mathlabel" fill="var(--ink-2)">a + b = 7</text>
+        <text x="186" y="187" text-anchor="middle" class="mathlabel" fill="var(--ink-2)" transform="rotate(-90 186 187)">a + b = 7</text>
+        <line x1="200" y1="344" x2="466" y2="344" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="200" y1="338" x2="200" y2="350" class="axis"/>
+        <line x1="390" y1="338" x2="390" y2="350" class="axis"/>
+        <line x1="466" y1="338" x2="466" y2="350" class="axis"/>
+        <text x="295" y="366" text-anchor="middle" class="lbl">a = 5</text>
+        <text x="428" y="366" text-anchor="middle" class="lbl">b = 2</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>四块面积相加：\(25+10+10+4=49\)，等于 \(7^{2}\)。这两块 10 就是 \(2ab\)，它们不在对角线方向上，最容易漏。把 \(b\) 换成负数，只是右边那块从“加上”变成“扣掉”，公式中间就出现负号。</p></figcaption>
+</figure>
+
+<p>把 \(b\) 换成 \(-b\)，中间项变号：\((a-b)^{2}=a^{2}-2ab+b^{2}\)。把 \(a\) 换成 \(x\)、把 \(b\) 换成具体数字，就是配方：\(x^{2}+6x+9=(x+3)^{2}\)，因为 6 的一半是 3，而 \(3^{2}=9\)，正好对上常数项。反过来看，\(x^{2}+6x\) 离完全平方只差 \(9\)，补上才合拢——L0-02 里“补一个角”说的就是这件事，只是那里补的是图形，这里补的是式子。</p>
+
+<div class="wrong">
+  <span class="tag">漏掉交叉项</span>
+  <p>把 \((a+b)^{2}\) 写成 <span class="strike">\(a^{2}+b^{2}\)</span>。</p>
+  <p>取 \(a=3,b=4\)：左边 \(7^{2}=49\)，右边 \(9+16=25\)，少了 \(2ab=24\)。面积图上那两块矩形不能凭空消失；换成数字一代，错得清清楚楚。</p>
+</div>
+
+<h2 id="s-L0-05-02">平方差：剪掉一个角，剩下一条带</h2>
+
+<p>\(a^{2}-b^{2}=(a-b)(a+b)\)。这个式子最容易被当成“另一个要背的公式”，其实它有一个很直观的剪拼：边长 \(a\) 的正方形，从右上角剪掉边长 \(b\) 的小正方形，剩下的 L 形恰好能拼成一个 \((a-b)\times(a+b)\) 的矩形。</p>
+
+<div class="eq" id="eq-1-1-5-02">
+  \[ a^{2}-b^{2}=(a-b)(a+b). \]
+</div>
+
+<figure class="lab" id="fig-diff-squares">
+  <div class="lab-head"><span class="fig-no">图 1-13</span><h3>L 形转个身，拼成矩形</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="边长 5 的正方形剪掉 2×2 的角，剩下 15 加 6 共 21，拼成宽 3 高 7 的矩形">
+      <title>平方差的剪拼</title>
+      <desc>左边大正方形边长 5，右上角虚线小正方形 2×2 被剪掉，剩下 3×5 与 2×3 两块，面积 15 与 6。右边同比例的矩形宽 3、高 7，面积 21，与左边相等。</desc>
+      <g id="fig-diff-squares-left">
+        <rect x="90" y="60" width="126" height="210" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="153" y="152" text-anchor="middle" class="mathlabel" fill="var(--accent)" font-size="12">3 × 5</text>
+        <text x="153" y="172" text-anchor="middle" class="mathlabel" fill="var(--accent)" font-size="12">= 15</text>
+        <rect x="216" y="144" width="84" height="126" fill="var(--term)" stroke="var(--warm)"/>
+        <text x="258" y="198" text-anchor="middle" class="mathlabel" fill="var(--warm)" font-size="11">b(a−b)</text>
+        <text x="258" y="216" text-anchor="middle" class="mathlabel" fill="var(--warm)" font-size="11">= 6</text>
+        <rect x="216" y="60" width="84" height="84" fill="var(--red-soft)" stroke="var(--red)" stroke-dasharray="4 3"/>
+        <text x="258" y="106" text-anchor="middle" class="mathlabel" fill="var(--red)" font-size="12">b² = 4</text>
+        <text x="195" y="48" text-anchor="middle" class="lbl">a = 5</text>
+        <text x="78" y="165" text-anchor="middle" class="lbl" transform="rotate(-90 78 165)">a = 5</text>
+        <text x="258" y="290" text-anchor="middle" class="lbl">剪掉 b²</text>
+      </g>
+      <g id="fig-diff-squares-arrow">
+        <defs>
+          <marker id="ar-muted-sq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+          </marker>
+        </defs>
+        <line x1="316" y1="170" x2="432" y2="170" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#ar-muted-sq)"/>
+        <text x="374" y="158" text-anchor="middle" class="lbl">拼</text>
+      </g>
+      <g id="fig-diff-squares-right">
+        <rect x="450" y="50" width="126" height="294" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="513" y="204" text-anchor="middle" class="mathlabel" fill="var(--accent)" font-size="18">21</text>
+        <text x="513" y="40" text-anchor="middle" class="lbl">a − b = 3</text>
+        <text x="592" y="200" text-anchor="middle" class="lbl" transform="rotate(90 592 200)">a + b = 7</text>
+        <text x="450" y="366" class="lbl">宽 3，高 7，面积仍是 21</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左边：\(5^{2}-2^{2}=25-4=21\)，分成 \(3\times5=15\) 和 \(2\times3=6\) 两块。右边：把那条 \(2\times3\) 的带子转 90° 接到下方，正好凑成宽 \(a-b=3\)、高 \(a+b=7\) 的矩形。面积没变，只是形状换了。</p></figcaption>
+</figure>
+
+<p>代数验证只要展开右边：\((a-b)(a+b)=a^{2}+ab-ab-b^{2}=a^{2}-b^{2}\)。中间的 \(ab\) 一正一负，正好抵消——这也解释了为什么平方差只有两项，而完全平方有三项：一个是“交叉项抵消”，一个是“交叉项翻倍”。</p>
+
+<p>立方也有类似的式子：</p>
+
+<div class="eq" id="eq-1-1-5-03">
+  \[ a^{3}-b^{3}=(a-b)(a^{2}+ab+b^{2}),\qquad a^{3}+b^{3}=(a+b)(a^{2}-ab+b^{2}). \]
+</div>
+
+<p>符号规律：和对应“减号在中间”，差对应“加号在中间”，恰好跟直觉反着。别用口诀硬背，代 \(a=2,b=1\) 验一下最快：\(8-1=7\)，右边 \((1)(4+2+1)=7\)；\(8+1=9\)，右边 \((3)(4-2+1)=9\)。两组数验完，符号就不会记反。</p>
+
+<p>平方差还有一个实际好处：把“两个大数相减”改成“两个小数相乘”，省算力也少丢精度。算 \(1.01^{2}-1\)，直接平方再减要处理 1.0201 这样的四位小数；换成平方差，\((1.01-1)(1.01+1)=0.01\times2.01=0.0201\)，一步就出来。位数越多，这个差距越明显。</p>
+
+<div class="wrong">
+  <span class="tag">立方差当立方</span>
+  <p>把 \(a^{3}-b^{3}\) 写成 <span class="strike">\((a-b)^{3}\)</span>。</p>
+  <p>取 \(a=2,b=1\)：左边 \(8-1=7\)，右边 \(1^{3}=1\)，差得远。\((a-b)^{3}=a^{3}-3a^{2}b+3ab^{2}-b^{3}\)，中间还有两项。三次的展开比二次多，不能照二项的直觉写。</p>
+</div>
+
+<h2 id="s-L0-05-03">试根与降次：先猜一个，再把次数压下来</h2>
+
+<p>三次方程有求根公式（卡尔达诺公式），但形式复杂，本书不用。实际做法很朴素：先找一个整数根，再用综合除法把三次降成二次，剩下的事交给 L0-02 的求根公式或直接分解。</p>
+
+<p>找根靠“有理根定理”：如果整系数多项式有有理根 \(p/q\)（最简分数），那么 \(p\) 整除常数项，\(q\) 整除最高次项系数。对 \(p(x)=x^{3}-2x^{2}-5x+6\)，最高次项系数是 1，所以有理根只能是整数，而且必须整除 6：\(\pm1,\pm2,\pm3,\pm6\)。一共八个候选，挨个代，工作量不大。</p>
+
+<p>先试 \(r=1\)：\(p(1)=1-2-5+6=0\)。找到了。这一步其实可以更快：\(p(1)\) 就是所有系数相加，看到系数和为零，不用逐项乘方都能断定 1 是根。八个候选里先算 \(p(1)\) 和 \(p(-1)\)（交错和），常常一两步就中。</p>
+
+<p>找到了根，接下来要把 \(x-1\) 从多项式里“提”出来。综合除法的写法是把系数 \(1,-2,-5,6\) 排成一行，第一个数直接落下，之后“乘 \(r\)、加到下一列”：</p>
+
+<ul>
+  <li>落下 \(1\)；</li>
+  <li>\(1\times1=1\)，加到 \(-2\) 得 \(-1\)；</li>
+  <li>\(-1\times1=-1\)，加到 \(-5\) 得 \(-6\)；</li>
+  <li>\(-6\times1=-6\)，加到 \(6\) 得 \(0\)。</li>
+</ul>
+
+<p>最后一行是 \(1,-1,-6,0\)。前三个数是商 \(x^{2}-x-6\) 的系数，最后的 0 是余数。余数为零，说明 \(x-1\) 确实是因式；这一点不是巧合——多项式除以 \(x-r\) 的余数恰好等于 \(p(r)\)，所以 \(p(r)=0\) 与“\(x-r\) 整除 \(p(x)\)”是同一句话。于是</p>
+
+<div class="eq" id="eq-1-1-5-04">
+  \[ p(x)=(x-1)(x^{2}-x-6)=(x-1)(x-3)(x+2). \]
+</div>
+
+<p>三个根是 \(1,3,-2\)。代回检验：\(p(3)=27-18-15+6=0\)，\(p(-2)=-8-8+10+6=0\)，都对。顺手试一个不是根的数：\(p(2)=8-8-10+6=-4\ne0\)，所以 \(x-2\) 不是因式。这一步花五秒，能挡住“看见 2 就写上去”的错。</p>
+
+<p>降次的意义在于：三次难解，二次有公式。找到一根，问题就从“三次”退成“二次”，剩下的根用十字相乘、配方或求根公式都能拿下。四次以上同理，每找到一根，次数就降一档。</p>
+
+<h2 id="s-L0-05-04">约分之前，先看分母能不能为零</h2>
+
+<p>因式分解最常被误用的地方，是约分。\(\dfrac{x^{3}-1}{x-1}\) 约成 \(x^{2}+x+1\)，这个过程要求 \(x\ne1\)，因为约掉的正是 \(x-1\)，而它不能为零。约分后的式子定义域变大了，多出来的那一点，就是图上的洞。</p>
+
+<div class="eq" id="eq-1-1-5-05">
+  \[ x^{3}-1=(x-1)(x^{2}+x+1). \]
+</div>
+
+<div class="eq" id="eq-1-1-5-06">
+  \[ \frac{x^{3}-1}{x-1}=x^{2}+x+1\qquad(x\ne1). \]
+</div>
+
+<figure class="lab" id="fig-hole">
+  <div class="lab-head"><span class="fig-no">图 1-14</span><h3>两条曲线只差一个点</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="抛物线 x 平方加 x 加 1 在 x 等于 1 处有一个空心圆，表示原式在那里没有定义">
+      <title>约分后留下的洞</title>
+      <desc>横轴 0.4 到 1.6，纵轴 0 到 6。青色抛物线在 x=1 处画成空心圆，标注分子分母同时为零；另标出 x=1.1 时函数值 3.31。</desc>
+      <g id="fig-hole-axes">
+        <line x1="70" y1="290" x2="670" y2="290" class="axis"/>
+        <line x1="70" y1="290" x2="70" y2="70" class="axis"/>
+        <g class="grid">
+          <line x1="70" y1="253.3" x2="670" y2="253.3"/>
+          <line x1="70" y1="216.7" x2="670" y2="216.7"/>
+          <line x1="70" y1="180" x2="670" y2="180"/>
+          <line x1="70" y1="143.3" x2="670" y2="143.3"/>
+          <line x1="70" y1="106.7" x2="670" y2="106.7"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="end">
+          <text x="60" y="294">0</text><text x="60" y="257">1</text>
+          <text x="60" y="221">2</text><text x="60" y="184">3</text>
+          <text x="60" y="147">4</text><text x="60" y="111">5</text>
+        </g>
+        <g class="axis">
+          <line x1="70" y1="284" x2="70" y2="296"/><line x1="170" y1="284" x2="170" y2="296"/>
+          <line x1="270" y1="284" x2="270" y2="296"/><line x1="370" y1="284" x2="370" y2="296"/>
+          <line x1="470" y1="284" x2="470" y2="296"/><line x1="570" y1="284" x2="570" y2="296"/>
+          <line x1="670" y1="284" x2="670" y2="296"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="70" y="310">0.4</text><text x="170" y="310">0.6</text>
+          <text x="270" y="310">0.8</text><text x="370" y="310">1.0</text>
+          <text x="470" y="310">1.2</text><text x="570" y="310">1.4</text>
+          <text x="670" y="310">1.6</text>
+        </g>
+        <text x="670" y="330" text-anchor="end" class="lbl">x</text>
+      </g>
+      <g id="fig-hole-curve">
+        <path class="curve" d="M70 232.8 L120 225.8 L170 218.1 L220 209.7 L270 200.5 L320 190.6 L370 180 L420 168.6 L470 156.5 L520 143.7 L570 130.1 L620 115.8 L670 100.8"/>
+      </g>
+      <g id="fig-hole-marks">
+        <line x1="370" y1="290" x2="370" y2="196" class="ghost"/>
+        <circle cx="370" cy="180" r="5.5" fill="var(--page)" stroke="var(--red)" stroke-width="2"/>
+        <text x="382" y="212" class="lbl" fill="var(--red)">x = 1：分子分母都是 0</text>
+        <circle cx="420" cy="168.6" r="4.5" class="dot"/>
+        <text x="430" y="142" class="mathlabel" fill="var(--accent)">x = 1.1，得 3.31</text>
+        <text x="356" y="166" text-anchor="end" class="lbl">洞里本该是 3</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>整条青色曲线是 \(x^{2}+x+1\)，空心圆处对应原式那个 \(0/0\)。把 \(x\) 取 1.1，读数是 3.31，正落在曲线上；取 1 时原式没有值，曲线上的那个点也只能空着。</p></figcaption>
+</figure>
+
+<p>这类点叫“可去间断点”。名字很形象：补上那一个点，函数就连续了。但在原式里它确实没有定义，所以写答案时必须保留 \(x\ne1\) 的条件。约分本身没有问题，问题在于约掉的式子可能为零，而“除以零”这一步不合法。</p>
+
+<p>物理里也常见这种式子。匀加速的位移公式 \(v^{2}-v_0^{2}=2as\)，写成 \(\dfrac{v^{2}-v_0^{2}}{2a}=s\)，在 \(a=0\) 时是 \(0/0\)。可 \(a=0\) 时位移并不是“无意义”，而是由匀速公式 \(s=v_0t\) 给出——不是式子错了，是这一条公式不适用，要换另一条。</p>
+
+<div class="wrong">
+  <span class="tag">跨项约分</span>
+  <p>把 \(\dfrac{x+1}{x+2}\) 里的 \(x\) 约掉，得 <span class="strike">\(1/2\)</span>。</p>
+  <p>代 \(x=1\)：原式 \(2/3\)，错法给 \(1/2\)，对不上。分子分母都是“和”，和里没有整体的因子 \(x\)，约不动。只有当分子分母都分解成乘积后，才能找公共因式。</p>
+</div>
+
+<h2 id="s-L0-05-05">边界：分解停在哪里</h2>
+
+<p>约分的判据只有一条：约掉的那个式子会不会为零。会，就必须写条件，像上面的 \(x\ne1\)；不会，才可以无条件约。比如 \(\dfrac{(x^{2}+1)(x+1)}{(x^{2}+1)(x+2)}\)，分子分母确实有公因式 \(x^{2}+1\)，而它恒正、永远不为零，所以可以直接约成 \(\dfrac{x+1}{x+2}\)，不必附加条件。判断“会不会为零”本身，有时要用到判别式：\(x^{2}+x+1\) 的 \(\Delta=1-4=-3&lt;0\)，在实数范围内恒正，所以它永远不会让分母为零。</p>
+
+<p>分解也有停下来的地方。\(x^{2}+x+1\) 在实数范围内就分不动了，判别式为负，写不出两个实因式。这不是没做完，是做到头了——再往下只能引进复数，那是第三卷的事。同理，\(x^{3}+2\) 用有理根定理试遍 \(\pm1,\pm2\) 都不为零，它在有理数范围内没有一次因式。</p>
+
+<p>有理根定理只保证“如果有有理根，必定在候选表里”，不保证候选表里一定有根。\(x^{3}-2\) 的候选只有 \(\pm1,\pm2\)，代进去分别是 \(-1,-3,6,-10\)，全不为零，可它确实有一个实数根 \(\sqrt[3]{2}\)，只是那个根不是有理数。定理管的是有理根，管不了无理根。</p>
+
+<p>有些式子还得先“加一项再减一项”才看得出结构，比如 \(x^{4}+x^{2}+1\)，直接看没有公式，补成 \((x^{2}+1)^{2}-x^{2}\) 之后才露出平方差。这类技巧靠练，不靠背。第 6 节要回答的是：两张账单给出的两条直线，什么时候不相交？</p>
+
+<h2 id="s-L0-05-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>分解 \(x^{2}-9\)、\(x^{3}+8\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(x^{2}-9=x^{2}-3^{2}=(x-3)(x+3)\)，直接套平方差。</p>
+    <p>\(x^{3}+8=x^{3}+2^{3}=(x+2)(x^{2}-2x+4)\)。第二个因式的判别式是 \(4-16=-12&lt;0\)，在实数范围内不能再分解。</p>
+    <p>检验：代 \(x=1\)，左边 \(9\)，右边 \(3\times(1-2+4)=3\times3=9\)，一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>化简 \(\dfrac{x^{2}-1}{x^{2}-2x+1}\)，并写出定义域。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>分子 \((x-1)(x+1)\)，分母 \((x-1)^{2}\)。约掉一个 \(x-1\)，得 \(\dfrac{x+1}{x-1}\)。</p>
+    <p>原式要求分母不为零：\(x\ne1\)。约分后的式子也要求 \(x\ne1\)，没有新增限制；但写结果时仍要注明 \(x\ne1\)，因为原式在这一点本来就没有定义。</p>
+    <p>核对：取 \(x=2\)，原式 \(3/1=3\)，约分后 \(3/1=3\)，一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">技巧</span><span>分解 \(x^{4}+x^{2}+1\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>直接看不出公式，试“加一项再减一项”：</p>
+    <p>\(x^{4}+x^{2}+1=(x^{4}+2x^{2}+1)-x^{2}=(x^{2}+1)^{2}-x^{2}\)。</p>
+    <p>现在是平方差：\([(x^{2}+1)-x][(x^{2}+1)+x]=(x^{2}-x+1)(x^{2}+x+1)\)。</p>
+    <p>检验 \(x=1\)：左边 \(1+1+1=3\)，右边 \((1)(3)=3\)，一致。两个因式的判别式都是 \(1-4=-3&lt;0\)，在实数范围内到此为止。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">物理</span><span>匀加速公式 \(v^{2}-v_0^{2}=2as\)。把 \(\dfrac{v^{2}-v_0^{2}}{2a}\) 化简，并说明 \(a=0\) 时该用什么。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>由公式本身，\(a\ne0\) 时可以直接写成 \(s=\dfrac{v^{2}-v_0^{2}}{2a}\)。这不是因式分解，是直接用了物理关系；若硬要分解，\(v^{2}-v_0^{2}=(v-v_0)(v+v_0)\)，也消不掉分母的 \(a\)。</p>
+    <p>\(a=0\) 时不能除，位移由匀速运动 \(s=v_0t\) 给出。数学上的“分母为零”对应物理上的“这条公式不适用”，要换模型，不是换一个数硬算。</p>
+    <p>顺带看一眼单位：分子是 \((\mathrm{m/s})^{2}\)，分母是 \(\mathrm{m/s^{2}}\)，相除得 \(\mathrm m\)，量纲对。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L0-04.html"><span class="dir">上一课 · L0-04</span><span class="to">← 翻倍九次之后</span></a>
+  <a class="next" href="L0-06.html"><span class="dir">下一课 · L0-06</span><span class="to">两条直线什么时候不相交 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

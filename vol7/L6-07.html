@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L6-07 黎曼的张量结构：对称性、独立分量与 Bianchi · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 7 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L6-01.html">01</a><a href="L6-02.html">02</a><a href="L6-03.html">03</a>
+    <a href="L6-04.html">04</a><a href="L6-05.html">05</a><a href="L6-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 7 卷 · 第 2 章 · L6-07</span></div>
+  <h1>黎曼的张量结构：对称性、独立分量与 Bianchi</h1>
+  <p class="standfirst">二〇一五年九月十四日清晨，两台探测器的四公里干涉臂同时缩短又伸长，幅度是质子直径的千亿分之一。没有人推那面镜子。两地的距离自己在变，变的方式像一只手把空间沿一个方向拉长、沿另一个方向压扁。要把这只手的形状记下来，四维时空里需要二十个数。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L6-06 黎曼曲率张量、L6-04 协变导数</span>
+    <span>这一节解决：代数对称性 · 独立分量 · 比安基恒等式 · 测地偏离</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节的记账。</b>公式取 \(G=c=1\)，号差 \((+,-,-,-)\)，黎曼张量沿用 L6-06 的定义 \(R^{\rho}{}_{\sigma\mu\nu}=\partial_{\mu}\Gamma^{\rho}{}_{\nu\sigma}-\partial_{\nu}\Gamma^{\rho}{}_{\mu\sigma}+\Gamma^{\rho}{}_{\mu\lambda}\Gamma^{\lambda}{}_{\nu\sigma}-\Gamma^{\rho}{}_{\nu\lambda}\Gamma^{\lambda}{}_{\mu\sigma}\)，缩并取 \(R_{\mu\nu}=R^{\rho}{}_{\mu\rho\nu}\)，与 \(R_{00}=+\nabla^{2}\Phi/c^{2}\) 同号。算例回 SI：太阳质量 \(M_{\odot}=1.989\times10^{30}\ \mathrm{kg}\)、\(GM_{\odot}=1.327\times10^{20}\ \mathrm{m^{3}/s^{2}}\)，距离用 \(\mathrm{AU}\) 时写成 \(1.496\times10^{11}\ \mathrm m\)。</p>
+</div>
+
+<p class="lede">上一节把曲率写成了一个四阶张量，并且在一个坐标里算出了它。现在问一个更省事的问题：这二十个数到底从哪来？四个指标各有四个取值，本来该有二百五十六个分量；如果每个都独立，写场方程就成了登记电话号码。真实的情况是，指标之间有严格的对称关系，把二百五十六压到三十六，再压到二十一，最后被一条恒等式砍到二十。这一节把这几次“压”一次算清。</p>
+
+<h2 id="s-L6-07-01">从二百五十六开始</h2>
+
+<p>黎曼张量有四个指标，四维里每个指标取 \(0,1,2,3\) 四个值，写全了是 \(4^{4}=256\) 个数。这二百五十六个数并不是二百五十六个独立信息，因为定义本身就带着结构：它由联络的一阶导与联络的二次项组成，而联络由度规的一阶导组成。换句话说，黎曼张量最终只由度规的二阶导决定，中间那些“看起来不同”的分量，是同一批二阶导的重新排列。</p>
+
+<p>这种排列不是随意的，它必须满足若干恒等式。这些恒等式分两类：一类是纯代数的，只牵涉分量之间的线性关系，不管度规取什么形状都成立；另一类含导数，是微分恒等式。这一节先处理代数的那一类，它决定了“一个曲率张量最多能有多少个自由度”。</p>
+
+<h2 id="s-L6-07-02">三条代数对称性</h2>
+
+<p><b>第一条：前一对指标反对称。</b>\(R_{\rho\sigma\mu\nu}=-R_{\sigma\rho\mu\nu}\)。把定义展开成度规的二阶导，可以看得比较清楚。弱场下线性化的曲率是</p>
+
+<div class="eq wide" id="eq-7-2-7-01">
+  \[ R_{\rho\sigma\mu\nu}=\frac12\left(\partial_{\sigma}\partial_{\mu}g_{\rho\nu}-\partial_{\sigma}\partial_{\nu}g_{\rho\mu}
+     +\partial_{\rho}\partial_{\nu}g_{\sigma\mu}-\partial_{\rho}\partial_{\mu}g_{\sigma\nu}\right), \]
+</div>
+
+<p>把 \(\rho\) 与 \(\sigma\) 换一下，四项整体变号，反对称是显然的。非线性项是 \(\Gamma\Gamma\) 的反对易子形状，交换 \(\rho,\sigma\) 时两个乘积互换位置，同样变号。这条对称性说的是：曲率对“回路所沿的两个方向”的取向敏感，方向反过来，转角取负。</p>
+
+<p><b>第二条：后一对指标也反对称。</b>\(R_{\rho\sigma\mu\nu}=-R_{\rho\sigma\nu\mu}\)。理由一样，只是这次换的是 \(\mu,\nu\)。物理上它对应“绕回路的方向反过来，转角取负”。</p>
+
+<p><b>第三条：两对指标整体交换，值不变。</b>\(R_{\rho\sigma\mu\nu}=R_{\mu\nu\rho\sigma}\)。这一条不那么显然，它需要度规相容与无挠一起用。直观的说法是：曲率度量的是“某个二维面元上的和乐密度”，而面元只由它张成的两个方向决定，与先写哪一对无关。</p>
+
+<figure class="lab" id="fig-sym">
+  <div class="lab-head"><span class="fig-no">图 2-01</span><h3>三种交换，三种符号</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="球面上四个相关分量组成的二乘二方阵，交换指标对时数值取负或保持不变"><title>球面上四个相关分量组成的二乘二方阵，交换指标对时数值取负或保持不变</title><desc>球面上四个相关分量组成的二乘二方阵，交换指标对时数值取负或保持不变</desc><g><text x="36" y="96" font-size="11" fill="var(--muted)">前一对 (θφ)</text><text x="36" y="212" font-size="11" fill="var(--muted)">前一对 (φθ)</text><text x="206" y="64" font-size="11" fill="var(--muted)">后一对 (θφ)</text><text x="396" y="64" font-size="11" fill="var(--muted)">后一对 (φθ)</text></g><g><rect x="200" y="86" width="150" height="86" fill="rgba(31,92,95,.10)" stroke="var(--accent)" stroke-width="2"></rect><text x="210" y="110" font-size="11" fill="var(--muted)">θφ | θφ</text><text x="210" y="146" font-size="15" fill="var(--accent)">+0.5</text><rect x="390" y="86" width="150" height="86" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="400" y="110" font-size="11" fill="var(--muted)">θφ | φθ</text><text x="400" y="146" font-size="15" fill="var(--red)">−0.5</text><rect x="200" y="202" width="150" height="86" fill="rgba(31,92,95,.10)" stroke="var(--accent)" stroke-width="2"></rect><text x="210" y="226" font-size="11" fill="var(--muted)">φθ | θφ</text><text x="210" y="262" font-size="15" fill="var(--red)">−0.5</text><rect x="390" y="202" width="150" height="86" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="400" y="226" font-size="11" fill="var(--muted)">φθ | φθ</text><text x="400" y="262" font-size="15" fill="var(--accent)">+0.5</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>四格按“行是第一对、列是第二对”排开，图中取 \(a=1\)、\(\theta=45^\circ\)，故 \(\sin^{2}\theta=0.5\)，四格读数依次为 \(+0.5\)、\(-0.5\)、\(-0.5\)、\(+0.5\)。左侧两格加青色框，正是把前一对从 \(\theta\phi\) 换成 \(\phi\theta\) 前后的读数：\(+0.5\) 与 \(-0.5\)，只差一个符号；换后一对则整行变号，两对一起换时负负得正、回到 \(+0.5\)。把 \(\theta\) 取到 \(90^\circ\)（赤道），四格涨到 \(\pm1\)；把 \(\theta\) 取到 \(0^\circ\)（极点），\(\sin^{2}\theta=0\)，四格一起塌成 \(0\)，可“换一对就变号”的格局始终不变。</p></figcaption>
+</figure>
+
+<p>三条合起来，一个四阶对象里“有资格独立”的部分已经不多。再加上一条纯代数的循环恒等式（下一节的主角），就得到二十。这四条的证明都不难，难的是记住哪些指标在动。</p>
+
+<h2 id="s-L6-07-03">数分量：从三十六到二十</h2>
+
+<p>数的时候一层一层剥。第一层，两对指标各自反对称：每一对只能从 \(\binom{4}{2}=6\) 个组合里取值，即 \(01,02,03,12,13,23\)。两对独立挑，得到 \(6\times6=36\)。</p>
+
+<p>第二层，成对交换对称：把 \(6\times6\) 看成一个矩阵，第 \((ij)\) 行、第 \((kl)\) 列的元素等于第 \((kl)\) 行、第 \((ij)\) 列的元素。这个矩阵关于主对角线对称，所以独立的只有上三角加对角线：\(6\times7/2=21\)。六个对角元对应“两对指标相同”的情形，例如 \(R_{0101}\)；十五个非对角元对应“两对不同”的情形，例如 \(R_{0113}\)。这一步把三十六砍到二十一。</p>
+
+<p>第三层，第一比安基。它给出的独立关系只有一条，二十一减一，得到二十。这个“只减一”很关键：它不是每一组指标都砍一次，而是整体只提供一个约束。</p>
+
+<table>
+  <tr><th>约束</th><th>计数</th><th>说明</th></tr>
+  <tr><td>无约束的四阶对象</td><td>\(4^{4}=256\)</td><td>四个指标各取四个值</td></tr>
+  <tr><td>两对指标各自反对称</td><td>\(6\times6=36\)</td><td>每对只有 \(\binom{4}{2}=6\) 种</td></tr>
+  <tr><td>成对指标交换对称</td><td>\(36\to21\)</td><td>六个对角项留下，三十个两两合并成十五</td></tr>
+  <tr><td>第一比安基</td><td>\(21-1=20\)</td><td>只去掉一个独立关系</td></tr>
+  <tr><td>四维独立分量</td><td><b>20</b></td><td>引力场的“自由度账本”起点</td></tr>
+</table>
+
+<figure class="lab" id="fig-20">
+  <div class="lab-head"><span class="fig-no">图 2-02</span><h3>二十个格子：六乘六矩阵的上三角</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 400" role="img" aria-label="六乘六指标对矩阵，图中标出二十一个独立位置之一"><title>六乘六指标对矩阵，图中标出二十一个独立位置之一</title><desc>六乘六指标对矩阵，图中标出二十一个独立位置之一</desc><g><text x="202" y="56" font-size="11" fill="var(--muted)">01</text><text x="150" y="96" font-size="11" fill="var(--muted)">01</text><text x="258" y="56" font-size="11" fill="var(--muted)">02</text><text x="150" y="152" font-size="11" fill="var(--muted)">02</text><text x="314" y="56" font-size="11" fill="var(--muted)">03</text><text x="150" y="208" font-size="11" fill="var(--muted)">03</text><text x="370" y="56" font-size="11" fill="var(--muted)">12</text><text x="150" y="264" font-size="11" fill="var(--muted)">12</text><text x="426" y="56" font-size="11" fill="var(--muted)">13</text><text x="150" y="320" font-size="11" fill="var(--muted)">13</text><text x="482" y="56" font-size="11" fill="var(--muted)">23</text><text x="150" y="376" font-size="11" fill="var(--muted)">23</text><text x="344" y="36" font-size="11" fill="var(--muted)">行：第一对  列：第二对</text></g><g><rect x="176" y="66" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="202" y="96" font-size="11" fill="var(--ink-2)">0101</text><rect x="232" y="66" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="258" y="96" font-size="11" fill="var(--ink-2)">0102</text><rect x="288" y="66" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="314" y="96" font-size="11" fill="var(--ink-2)">0103</text><rect x="344" y="66" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="370" y="96" font-size="11" fill="var(--ink-2)">0112</text><rect x="400" y="66" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="426" y="96" font-size="11" fill="var(--ink-2)">0113</text><rect x="456" y="66" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="482" y="96" font-size="11" fill="var(--ink-2)">0123</text><rect x="176" y="122" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="202" y="152" font-size="11" fill="var(--ink-2)">0201</text><rect x="232" y="122" width="52" height="52" fill="rgba(168,68,44,.14)" stroke="var(--red)" stroke-width="2"></rect><text x="258" y="152" font-size="11" fill="var(--ink-2)">0202</text><rect x="288" y="122" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="314" y="152" font-size="11" fill="var(--ink-2)">0203</text><rect x="344" y="122" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="370" y="152" font-size="11" fill="var(--ink-2)">0212</text><rect x="400" y="122" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="426" y="152" font-size="11" fill="var(--ink-2)">0213</text><rect x="456" y="122" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="482" y="152" font-size="11" fill="var(--ink-2)">0223</text><rect x="176" y="178" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="202" y="208" font-size="11" fill="var(--ink-2)">0301</text><rect x="232" y="178" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="258" y="208" font-size="11" fill="var(--ink-2)">0302</text><rect x="288" y="178" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="314" y="208" font-size="11" fill="var(--ink-2)">0303</text><rect x="344" y="178" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="370" y="208" font-size="11" fill="var(--ink-2)">0312</text><rect x="400" y="178" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="426" y="208" font-size="11" fill="var(--ink-2)">0313</text><rect x="456" y="178" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="482" y="208" font-size="11" fill="var(--ink-2)">0323</text><rect x="176" y="234" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="202" y="264" font-size="11" fill="var(--ink-2)">1201</text><rect x="232" y="234" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="258" y="264" font-size="11" fill="var(--ink-2)">1202</text><rect x="288" y="234" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="314" y="264" font-size="11" fill="var(--ink-2)">1203</text><rect x="344" y="234" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="370" y="264" font-size="11" fill="var(--ink-2)">1212</text><rect x="400" y="234" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="426" y="264" font-size="11" fill="var(--ink-2)">1213</text><rect x="456" y="234" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="482" y="264" font-size="11" fill="var(--ink-2)">1223</text><rect x="176" y="290" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="202" y="320" font-size="11" fill="var(--ink-2)">1301</text><rect x="232" y="290" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="258" y="320" font-size="11" fill="var(--ink-2)">1302</text><rect x="288" y="290" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="314" y="320" font-size="11" fill="var(--ink-2)">1303</text><rect x="344" y="290" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="370" y="320" font-size="11" fill="var(--ink-2)">1312</text><rect x="400" y="290" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="426" y="320" font-size="11" fill="var(--ink-2)">1313</text><rect x="456" y="290" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="482" y="320" font-size="11" fill="var(--ink-2)">1323</text><rect x="176" y="346" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="202" y="376" font-size="11" fill="var(--ink-2)">2301</text><rect x="232" y="346" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="258" y="376" font-size="11" fill="var(--ink-2)">2302</text><rect x="288" y="346" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="314" y="376" font-size="11" fill="var(--ink-2)">2303</text><rect x="344" y="346" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="370" y="376" font-size="11" fill="var(--ink-2)">2312</text><rect x="400" y="346" width="52" height="52" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="426" y="376" font-size="11" fill="var(--ink-2)">2313</text><rect x="456" y="346" width="52" height="52" fill="rgba(31,92,95,.06)" stroke="var(--rule)" stroke-width="1"></rect><text x="482" y="376" font-size="11" fill="var(--ink-2)">2323</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>横、纵各六列指标对 \(01,02,03,12,13,23\)，格子 \((ij)\) 记的是 \(R_{P_{i}P_{j}}\)，行取第一对、列取第二对。底色标出的是上三角连同主对角线，共二十一格，正好是独立的二十一个分量；其中朱红框的 \(0202\) 是图上标定的默认格，即 \(R_{0202}\)，对角格两对指标相同，镜像格就是它自己，任换一对指标则得 \(-R_{0202}\)。把指标对压到只剩一种（二维只有 \(01\)），整张表缩成一格，独立分量从二十一降到一；第一比安基再把它降到二十，那一步不是删掉某个格子，而是一条把三格串起来的线性关系，图上不再另画。</p></figcaption>
+</figure>
+
+<p>维数变了，数也变。一般的 \(n\) 维里，第一对指标有 \(N=n(n-1)/2\) 种，成对对称后是 \(N(N+1)/2\)，再减去第一比安基给出的 \(\binom{n}{4}\) 条独立关系：</p>
+
+<div class="eq" id="eq-7-2-7-02">
+  \[ \#=\frac{N(N+1)}{2}-\binom{n}{4}=\frac{n^{2}(n^{2}-1)}{12}. \]
+</div>
+
+<p>代进去：二维 \(1\)，三维 \(6\)，四维 \(20\)，五维 \(50\)。二维的“1”与 L6-06 算出来的一致：球面上所有曲率信息都压在 \(R_{\theta\phi\theta\phi}\) 上。三维的 \(6\) 正好等于三维里里奇张量的独立分量数（对称 \(3\times3\) 矩阵有 \(6\) 个），所以在三维里黎曼由里奇完全决定，外尔张量恒为零——三维没有引力波，原因就在这里。四维开始，二十比十多出十个，那十个才是能脱离源自由传播的部分。</p>
+
+<h2 id="s-L6-07-04">第一比安基：最后那一刀</h2>
+
+<p>第一比安基是一条循环求和为零的恒等式：</p>
+
+<div class="eq" id="eq-7-2-7-03">
+  \[ R_{\rho\sigma\mu\nu}+R_{\rho\mu\nu\sigma}+R_{\rho\nu\sigma\mu}=0. \]
+  <span class="no">(7.2.1)</span>
+</div>
+
+<p>注意轮换的是后三个指标，\(\sigma\to\mu\to\nu\to\sigma\)，第一个指标 \(\rho\) 不动。写成这种形式最不容易出错；把前两个指标拿来轮换，得到的是恒等于零的式子，什么也没检验。</p>
+
+<p>二维里这条恒等式自动成立。二维只有一种独立分量，三项分别是 \(+v\)、\(0\)、\(-v\)：第二项因为后两个指标重复而为零，第一、三项由反对称性直接相消。所以拿二维球面去“验证第一比安基”，验的是同义反复；它不提供新约束，这也正是二维只有 \(1\) 个分量的原因。</p>
+
+<figure class="lab" id="fig-bianchi">
+  <div class="lab-head"><span class="fig-no">图 2-03</span><h3>三项轮一圈，和恒为零</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="第一比安基三个循环项在球面上的数值，三项相加为零"><title>第一比安基三个循环项在球面上的数值，三项相加为零</title><desc>第一比安基三个循环项在球面上的数值，三项相加为零</desc><g><text x="40" y="44" font-size="11" fill="var(--muted)">R(ρσμν) + R(ρμνσ) + R(ρνσμ) = 0</text></g><g><rect x="60" y="96" width="460" height="46" fill="rgba(31,92,95,.05)" stroke="var(--rule)" stroke-width="1"></rect><text x="76" y="125" font-size="11" fill="var(--ink-2)">R(θ φ | θ φ)</text><text x="470" y="125" font-size="14" fill="var(--accent)">+0.5</text><rect x="60" y="158" width="460" height="46" fill="none" stroke="var(--rule)" stroke-width="1"></rect><text x="76" y="187" font-size="11" fill="var(--ink-2)">R 轮换一次</text><text x="470" y="187" font-size="14" fill="var(--accent)">+0</text><rect x="60" y="220" width="460" height="46" fill="rgba(31,92,95,.05)" stroke="var(--rule)" stroke-width="1"></rect><text x="76" y="249" font-size="11" fill="var(--ink-2)">R 再轮换一次</text><text x="470" y="249" font-size="14" fill="var(--red)">−0.5</text><line x1="60" y1="290" x2="520" y2="290" stroke="var(--ink)" stroke-width="1"></line><text x="76" y="318" font-size="11.5" fill="var(--ink)">三项之和 = 0（与 θ 无关）</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>三行按 \(R_{\rho\sigma\mu\nu}+R_{\rho\mu\nu\sigma}+R_{\rho\nu\sigma\mu}\) 的顺序列出，取单位球面、\(\theta=45^\circ\)，于是 \(v=\sin^{2}\theta=0.5\)：第一行 \(R_{\theta\phi\theta\phi}=+0.5\)（青色底），第二行因后两个指标重复而恒为零，第三行 \(R_{\theta\phi\phi\theta}=-0.5\)。三行相加 \(0.5+0-0.5=0\)，与 \(\theta\) 无关，右侧已经注明“三项之和 = 0（与 θ 无关）”。把 \(\theta\) 取到 \(0^\circ\)，\(v\to0\)，三行同时归零；把 \(\theta\) 取到 \(90^\circ\)，\(v\to1\)，变成 \(+1,0,-1\)，和依然是零。真正非平凡的情形要四个指标互不相同，那至少需要四维。</p></figcaption>
+</figure>
+
+<p>这条恒等式不是动力学方程，它没有“演化”的意思。它来自黎曼张量的构造方式：曲率是联络的和乐，而和乐沿闭合回路必须满足一条群关系。把它写成张量方程，就是上面这个循环和。它的用处是砍掉一个自由度，让二十这个数定下来；到了 L6-09，它的“微分版”才会派上大用场。</p>
+
+<h2 id="s-L6-07-05">第二比安基与守恒</h2>
+
+<p>含导数的那条叫第二比安基恒等式：</p>
+
+<div class="eq wide" id="eq-7-2-7-04">
+  \[ \nabla_{\lambda}R_{\rho\sigma\mu\nu}+\nabla_{\rho}R_{\sigma\lambda\mu\nu}+\nabla_{\sigma}R_{\lambda\rho\mu\nu}=0. \]
+</div>
+
+<p>它比第一比安基多了一层协变导数，因此不是代数关系，而是微分关系。把它缩并两次（先乘 \(g^{\rho\mu}\)，再乘 \(g^{\sigma\nu}\)），会得到一个关于里奇张量与标量曲率的方程：</p>
+
+<div class="eq" id="eq-7-2-7-05">
+  \[ \nabla^{\mu}\left(R_{\mu\nu}-\frac12 g_{\mu\nu}R\right)=0. \]
+</div>
+
+<p>括号里那个组合，就是爱因斯坦张量 \(G_{\mu\nu}\)。它自动守恒，不需要额外假设。这件事的分量极重：场方程的左边必须是“自动守恒”的二阶张量，才能和右边的能量动量张量 \(\nabla^{\mu}T_{\mu\nu}=0\) 对上；而满足这个条件的组合，在二阶导的范围内只有 \(G_{\mu\nu}+\Lambda g_{\mu\nu}\) 这一族。下一节把这条线索走完。</p>
+
+<p>顺带说一句为什么四维特殊。缩并两次之后剩下的方程在 \(n\ge4\) 时才不恒为零；在低维里，第二比安基缩并出来的东西要么是恒等式，要么没有足够的方向让它发挥作用。二十、十、四这些数字，都是四维时空的“尺寸”决定的。</p>
+
+<h2 id="s-L6-07-06">测地偏离：二十个数的物理读数</h2>
+
+<p>张量结构听起来抽象，但它有一个非常具体的读数：两条相邻的自由落体轨迹会不会分开。间隔矢量 \(\xi^{\mu}\) 沿测地线搬运两次，得到的相对加速度由黎曼给出：</p>
+
+<div class="eq" id="eq-7-2-7-06">
+  \[ \frac{\mathrm D^{2}\xi^{\mu}}{\mathrm d\tau^{2}}=-R^{\mu}{}_{\nu\rho\sigma}u^{\nu}\xi^{\rho}u^{\sigma}. \]
+</div>
+
+<p>右边只有黎曼，没有别的。这条方程说明：曲率的全部物理内容，就是“相邻测地线之间的相对加速度”。在弱场里，取 \(u^{0}\approx1\)，径向分量给出</p>
+
+<div class="eq" id="eq-7-2-7-07">
+  \[ \frac{\mathrm d^{2}\xi^{r}}{\mathrm dt^{2}}=-c^{2}R^{r}{}_{0r0}\,\xi^{r},\qquad
+     R^{r}{}_{0r0}=\frac{1}{c^{2}}\partial_{r}\partial_{r}\Phi. \]
+</div>
+
+<p>于是相对加速度是 \(-\partial_{r}\partial_{r}\Phi\,\xi^{r}\)，与牛顿的潮汐加速度逐项对上。\(\Phi=-GM/r\) 时 \(\partial_{r}\partial_{r}\Phi=-2GM/r^{3}\)，两个沿径向排列的自由粒子被拉开，加速度差是 \(2GM\xi/r^{3}\)。符号也对：里奇 \(R_{00}=\partial_{i}\partial_{i}\Phi/c^{2}=\nabla^{2}\Phi/c^{2}\)，与本节约定的正号一致。</p>
+
+<figure class="lab" id="fig-tide2">
+  <div class="lab-head"><span class="fig-no">图 2-04</span><h3>潮汐加速度：太阳在一米上拉出多少差</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="太阳引力场中两个自由粒子沿径向排列，潮汐加速度把二者拉开"><title>太阳引力场中两个自由粒子沿径向排列，潮汐加速度把二者拉开</title><desc>太阳引力场中两个自由粒子沿径向排列，潮汐加速度把二者拉开</desc><g><text x="32" y="36" font-size="11" fill="var(--muted)">太阳</text><circle cx="70" cy="180" r="30" fill="none" stroke="var(--warm)" stroke-width="1.4"></circle><line x1="100" y1="180" x2="600" y2="180" stroke="var(--rule-soft)" stroke-width="1"></line><text x="520" y="206" font-size="11" fill="var(--muted)">径向</text></g><g><line x1="350" y1="180" x2="422.3914508083981" y2="180" stroke="var(--rule-soft)" stroke-width="1"></line><line x1="437.6085491916019" y1="180" x2="510" y2="180" stroke="var(--rule-soft)" stroke-width="1"></line><circle cx="422.3914508083981" cy="180" r="5" fill="var(--accent)"></circle><circle cx="437.6085491916019" cy="180" r="5" fill="var(--red)"></circle><line x1="416.3914508083981" y1="154" x2="399.3815863565497" y2="154" stroke="var(--accent)" stroke-width="2"></line><path d="M 399.3815863565497 154 l 9 -4 l 0 8 z" fill="var(--accent)"></path><line x1="443.6085491916019" y1="154" x2="460.6184136434503" y2="154" stroke="var(--red)" stroke-width="2"></line><path d="M 460.6184136434503 154 l -9 -4 l 0 8 z" fill="var(--red)"></path><text x="412" y="132" font-size="11" fill="var(--red)">拉开</text><text x="400" y="216" font-size="11" fill="var(--muted)">ξ = 1 m</text></g></svg>
+  </div>
+  <figcaption class="lab-foot"><p>潮汐加速度 \(a=2GM_{\odot}\xi/r^{3}\)，与 \(R^{r}{}_{0r0}=-2GM/(c^{2}r^{3})\) 只差一个 \(c^{2}\) 与符号。默认值（\(1\ \mathrm m\)、\(1\ \mathrm{AU}\)）给出 \(7.9\times10^{-14}\ \mathrm{m/s^{2}}\)，一秒后间距变 \(4.0\times10^{-14}\ \mathrm m\)——比原子核还小四个量级。把距离拉近到 \(0.1\ \mathrm{AU}\)，加速度涨一千倍；把间距拉到 \(1\ \mathrm{km}\)，再涨一千倍。潮汐按 \(1/r^{3}\) 衰减，比引力本身的 \(1/r^{2}\) 更陡，这就是为什么靠近致密天体时潮汐先撕碎东西。</p></figcaption>
+</figure>
+
+<p>这也解释了引力波探测器的设计。干涉臂两端各挂一面镜子，镜子都在自由下落。引力波经过时，黎曼张量在横向平面上周期性变化，两臂的固有长度一伸一缩，相位差被激光读出。探测器量的不是“力”，是 \(R^{\mu}{}_{\nu\rho\sigma}\) 在两个方向上的差；应变 \(h\) 就是 \(\xi\) 的相对变化量。</p>
+
+<h2 id="s-L6-07-07">里奇为零之后还剩什么</h2>
+
+<p>二十个分量可以拆成两块：里奇张量 \(R_{\mu\nu}\) 有十个独立分量（对称 \(4\times4\) 矩阵），剩下的十个装进外尔张量 \(C_{\mu\nu\rho\sigma}\)，它是黎曼的无迹部分，保有两对反对称与成对对称，但所有缩并为零。真空里 \(R_{\mu\nu}=0\)，外尔仍可非零——那十个分量就是引力波，以及黑洞外部的潮汐场。</p>
+
+<p>这个分解还有一层几何含义：里奇由当地的物质决定（通过场方程），外尔描述“别处的物质在这里留下的形变”。太阳系里外尔项主导行星之间的潮汐；黑洞附近外尔项极大，落到视界上的人会被拉成面条。二十这个数字，不是一个记账游戏，它划分了“被源钉住的部分”和“能自由传播的部分”。</p>
+
+<p>这套数法默认四维、无挠、度规相容。换个前提，数目就变：有挠时联络多出挠率张量，黎曼的对称性少一层；二维里黎曼只有一个独立分量，三维只有六个。比安基恒等式也不是可选项，它来自“黎曼是度规的二阶导”这个出身；任何把曲率当独立场来量子化的尝试，都得重新交代守恒从哪里来。</p>
+
+<h2 id="s-L6-07-08">数值算例</h2>
+
+<p><b>算例 7.1 · 数一数各维的独立分量。</b>用 \(\#=N(N+1)/2-\binom{n}{4}\)，其中 \(N=n(n-1)/2\)。</p>
+
+<p>\(n=2\)：\(N=1\)，\(\#=1\times2/2-\binom{2}{4}=1-0=1\)。<b>\(n=3\)：</b>\(N=3\)，\(\#=3\times4/2-\binom{3}{4}=6-0=6\)。<b>\(n=4\)：</b>\(N=6\)，\(\#=6\times7/2-\binom{4}{4}=21-1=20\)。<b>\(n=5\)：</b>\(N=10\)，\(\#=10\times11/2-\binom{5}{4}=55-5=50\)。<b>\(n=10\)：</b>\(N=45\)，\(\#=45\times46/2-\binom{10}{4}=1035-210=825\)。</p>
+
+<p>用闭式 \(n^{2}(n^{2}-1)/12\) 核对：\(n=4\) 给 \(16\times15/12=20\)；\(n=5\) 给 \(25\times24/12=50\)；\(n=10\) 给 \(100\times99/12=825\)。两套算法一致。<b>量纲：</b>这些都是纯数，与度规、坐标无关。<b>要点：</b>维数每加一，分量数按 \(n^{4}\) 涨，约束数按 \(n^{4}\) 的同一阶涨，净剩仍是 \(O(n^{4})\)——四维的二十不算多，十维的八百二十五就相当可观了。</p>
+
+<p><b>算例 7.2 · 太阳在地球轨道处的潮汐。</b>取 \(r=1\ \mathrm{AU}=1.496\times10^{11}\ \mathrm m\)，两粒子沿径向相距 \(\xi=1.0\ \mathrm m\)。求潮汐加速度与一秒后的间距变化。</p>
+
+<p><b>潮汐加速度：</b>\(a=2GM_{\odot}\xi/r^{3}=2\times1.327\times10^{20}\times1.0/(1.496\times10^{11})^{3}\)。分母 \((1.496\times10^{11})^{3}=3.348\times10^{33}\ \mathrm{m^{3}}\)，分子 \(2.654\times10^{20}\ \mathrm{m^{3}/s^{2}\cdot m}\)，得 \(a=7.93\times10^{-14}\ \mathrm{m/s^{2}}\)。</p>
+
+<p><b>一秒后：</b>\(\Delta\xi=\frac12 a t^{2}=\frac12\times7.93\times10^{-14}\times1.0^{2}=3.97\times10^{-14}\ \mathrm m\)。</p>
+
+<p><b>曲率分量：</b>\(R^{r}{}_{0r0}=-2GM_{\odot}/(c^{2}r^{3})=-7.93\times10^{-14}/(8.988\times10^{16})=-8.82\times10^{-31}\ \mathrm{m^{-2}}\)；乘 \(c^{2}\xi\) 正好还给 \(7.93\times10^{-14}\ \mathrm{m/s^{2}}\)，符号为“拉开”。</p>
+
+<p><b>量纲：</b>\([GM/r^{3}]=(\mathrm{m^{3}/s^{2}})/\mathrm{m^{3}}=\mathrm{s^{-2}}\)，乘 \(\mathrm m\) 得 \(\mathrm{m/s^{2}}\)；\(R\) 的量纲 \(\mathrm{m^{-2}}\)，乘 \(c^{2}\)（\(\mathrm{m^{2}/s^{2}}\)）与 \(\xi\)（\(\mathrm m\)）得 \(\mathrm{m/s^{2}}\)。<b>特例检查：</b>\(\xi\to0\) 时潮汐为零，局部惯性系里测不到；\(r\to\infty\) 时按 \(1/r^{3}\) 衰减，比 \(g\) 快一阶。<b>要点：</b>这个数比地球表面的潮汐（\(1.5\times10^{-6}\ \mathrm{m/s^{2}}\) 量级）小八个量级，可它决定了 LISA 这类空间干涉仪的灵敏度指标。</p>
+
+<div class="wrong">
+  <span class="tag">把第一比安基的指标轮换错</span>
+  <p>写成 \(R_{\rho\sigma\mu\nu}+R_{\rho\sigma\nu\mu}+\cdots\)，前两项直接抵消，看起来“验证通过”，其实什么也没验。轮换的是后三个指标：\(\sigma\to\mu\to\nu\to\sigma\)，第一个指标不动。另外一个常见错是把第二比安基当成代数恒等式——它带协变导数，不能当线性关系用。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为二十个分量都能“独立指定”</span>
+  <p>二十是“张量结构允许的自由度”，不是“随便填二十个数就有一个度规”。黎曼由度规的二阶导构成，还要满足第二比安基这条微分约束；扣除坐标自由度后，真正能传播的引力自由度只有两个。把 20 直接当成“引力有二十种偏振”，是把记账当成了物理。</p>
+</div>
+
+<h2 id="s-L6-07-09">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用 \(\#=N(N+1)/2-\binom{n}{4}\) 算出 \(n=2,3,4,10\) 的独立分量数，并用闭式 \(n^{2}(n^{2}-1)/12\) 核对；说明为什么三维里黎曼由里奇完全决定。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(n=2\)：\(N=1\)，\(\#=1-0=1\)；\(n=3\)：\(N=3\)，\(\#=6-0=6\)；\(n=4\)：\(N=6\)，\(\#=21-1=20\)；\(n=10\)：\(N=45\)，\(\#=1035-210=825\)。闭式核对：\(2^{2}\cdot3/12=1\)、\(9\cdot8/12=6\)、\(16\cdot15/12=20\)、\(100\cdot99/12=825\)。</p>
+    <p>三维里里奇是对称 \(3\times3\) 矩阵，有 \(6\) 个独立分量，与黎曼的 \(6\) 个相等。黎曼与里奇之间只差一个无迹的外尔部分，而三维里外尔恒为零，所以里奇反过来完全决定了黎曼。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>不查公式，从“两对指标各反对称、成对交换对称”出发，数出四维黎曼张量有二十一个独立分量；再说明第一比安基为什么只减去一个，而不是减去更多。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>第一对指标从 \(\binom{4}{2}=6\) 个组合里取值，第二对也一样，先得 \(36\)。成对交换对称意味着这 \(36\) 个数排成一个对称矩阵，独立数是 \(6\times7/2=21\)。</p>
+    <p>第一比安基对每一组四个互不相同的指标给出一条关系。四维里四个指标全不相同只有 \(\binom{4}{4}=1\) 种选法，所以只多出一条独立关系，\(21-1=20\)。指标有重复时，循环和因反对称性自动为零，不构成新约束。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>“既然真空里 \(R_{\mu\nu}=0\)，那时空就是平直的。”这句话错在哪里？用分量计数说明真空里还剩什么，并举一个能测到它的现象。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>里奇只是黎曼的一个缩并。四维里黎曼有二十个分量，里奇占十个，剩下十个装在外尔张量里；\(R_{\mu\nu}=0\) 只要求那十个为零，外尔可以任意非零。</p>
+    <p>史瓦西时空的真空区域就是例子：\(R_{\mu\nu}=0\)，但潮汐不为零，行星感受到的 \(2GM/r^{3}\) 全部来自外尔部分。引力波更直接：真空中传播的波纹满足 \(R_{\mu\nu}=0\)，可 \(R_{\mu\nu\rho\sigma}\neq0\)，干涉仪测到的正是它。</p>
+    <p>只有当黎曼张量整体为零时，时空才平直。这条判据是张量等式，与坐标无关；里奇为零只是一个更弱的条件。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L6-08.html"><span class="dir">下一课 · L6-08</span><span class="to">里奇张量与标量曲率：把曲率缩成一个“体积账” →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 7 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

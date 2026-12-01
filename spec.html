@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二版视觉与图文规范 · 从初中到朗道场论</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="sample/assets/katex.css">
+<link rel="stylesheet" href="sample/assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="sample/index.html"><b>从初中到朗道场论</b><span>第二版 · 规范</span></a>
+  <nav class="topnav" aria-label="导航">
+    <a href="sample/index.html">章首页</a>
+    <a href="sample/L0-01.html">01</a><a href="sample/L0-02.html">02</a><a href="sample/L0-03.html">03</a>
+    <a href="sample/L0-04.html">04</a><a href="sample/L0-05.html">05</a><a href="sample/L0-06.html">06</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="spec">
+
+<div class="kicker"><span>第二版 · 施工图</span></div>
+<h1>视觉与图文规范</h1>
+<p class="standfirst" style="max-width:40em">这份文件不解释“为什么好看”，只规定第二版长什么样、图怎么画、交互怎么响应、哪些写法一律不许出现。样章里每一个像素和每一句话，都应该能在这里找到依据。</p>
+
+<div class="read-note" style="margin-top:24px">
+  <p><b>三条硬约束。</b>一，网页是主体，不是 PDF 的电子化；能交互的地方不许退化成静态插图。二，去掉模板骨架，结构跟着内容走。三，所有数值继承第一版复算结果，新算例必须给算式和单位。</p>
+</div>
+
+<h2>配色：纸、墨、一种青</h2>
+
+<p>整体是暖纸色，不用纯白，也不用大面积深色背景。主色只有一个深青，负责“当前量、可操作、正确”；朱红只给“错误、超差、第二对象”；赭金给“目标、极值、辅助构造”。三种颜色都有语义，不当装饰用。</p>
+
+<div class="swatches">
+  <div class="sw"><div class="chip" style="background:#f4efe4"></div><div class="meta"><b>纸 paper</b>#f4efe4 · 页面底色</div></div>
+  <div class="sw"><div class="chip" style="background:#fffdf6"></div><div class="meta"><b>页 page</b>#fffdf6 · 图版、卡片</div></div>
+  <div class="sw"><div class="chip" style="background:#1c1b18"></div><div class="meta"><b>墨 ink</b>#1c1b18 · 正文</div></div>
+  <div class="sw"><div class="chip" style="background:#7c7566"></div><div class="meta"><b>灰 muted</b>#7c7566 · 注释、轴</div></div>
+  <div class="sw"><div class="chip" style="background:#1f5c5f"></div><div class="meta"><b>青 teal</b>#1f5c5f · 主量</div></div>
+  <div class="sw"><div class="chip" style="background:#a8442c"></div><div class="meta"><b>朱红 red</b>#a8442c · 错误</div></div>
+  <div class="sw"><div class="chip" style="background:#a9853f"></div><div class="meta"><b>赭金 gold</b>#a9853f · 目标</div></div>
+  <div class="sw"><div class="chip" style="background:#dbe8e6"></div><div class="meta"><b>青淡 teal-soft</b>#dbe8e6 · 阴影带</div></div>
+</div>
+
+<table>
+  <tr><th>颜色</th><th>只用于</th><th>不许用于</th></tr>
+  <tr><td>深青</td><td>当前参数、主曲线、合格区域、可点击控件</td><td>大段正文、装饰边框、标题底色</td></tr>
+  <tr><td>朱红</td><td>错误示范、超差、第二个对象、洞与断点</td><td>强调重点、普通链接、警告图标</td></tr>
+  <tr><td>赭金</td><td>目标高度、极值点、辅助线、待拼合块</td><td>正文高亮、按钮悬停</td></tr>
+  <tr><td>灰</td><td>坐标轴、网格、注释、不可达参考线</td><td>需要读者注意的数值</td></tr>
+</table>
+
+<p>面积占比大致是：纸与页 70%，墨 20%，青 7%，红与金合计 3%。任何一幅图里，饱和色不超过三种；超过三种，说明信息没有分层。</p>
+
+<h2>字体：正文用宋，控件用黑，数字用等宽</h2>
+
+<p>正文用宋体（macOS 上 Songti SC，其他平台回退 Noto Serif SC），字号 18px、行高 1.9。中文正文的舒适行宽是 36–40 个字，本版正文栏宽 720px，正好落在这个区间。标题用宋体加粗，小节标题用无衬线，控件标签和注释用无衬线小字，所有数值用等宽字体并开启 tabular-nums，保证滑动时数字不跳位。</p>
+
+<div class="specimen">
+  <div class="row"><span class="lab2">章标题 36–58 / 1.2</span><span style="font-family:var(--serif);font-size:36px;font-weight:700;line-height:1.2">负号管到哪儿</span></div>
+  <div class="row"><span class="lab2">节标题 30–42 / 1.32</span><span style="font-family:var(--serif);font-size:30px;font-weight:700">球什么时候到 15 米</span></div>
+  <div class="row"><span class="lab2">小节 22 / 1.5</span><span style="font-family:var(--sans);font-size:22px;font-weight:700">消元就是让一条直线绕交点转</span></div>
+  <div class="row"><span class="lab2">正文 18 / 1.9</span><span style="font-family:var(--serif);font-size:18px">把 \(a\) 拖到 0，抛物线退化成一条直线，判别式也跟着失去意义。</span></div>
+  <div class="row"><span class="lab2">图注 14.5 / 1.75</span><span style="font-family:var(--serif);font-size:14.5px;color:var(--ink-2)">青线是第一式，红虚线是第二式，金线是组合出来的新直线。</span></div>
+  <div class="row"><span class="lab2">控件 11.5 / 1.4</span><span style="font-family:var(--sans);font-size:11.5px;color:var(--muted)">倍增时间 T (min)　20</span></div>
+  <div class="row"><span class="lab2">数值 13 / 1.4</span><span style="font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--teal)">D = 10　交点 (8, 7)</span></div>
+</div>
+
+<table>
+  <tr><th>层级</th><th>字号 / 行高</th><th>字重</th><th>字体</th><th>用途</th></tr>
+  <tr><td>章标题</td><td>clamp(36px, 5.6vw, 58px) / 1.2</td><td>700</td><td>宋</td><td>封面、章首页</td></tr>
+  <tr><td>节标题</td><td>clamp(30px, 4.4vw, 42px) / 1.32</td><td>700</td><td>宋</td><td>每课 h1</td></tr>
+  <tr><td>小节</td><td>22px / 1.5</td><td>700</td><td>黑</td><td>h2，带两位编号</td></tr>
+  <tr><td>正文</td><td>18px / 1.9</td><td>400</td><td>宋</td><td>所有叙述</td></tr>
+  <tr><td>引导段</td><td>19px / 1.75</td><td>400</td><td>宋</td><td>课首 standfirst</td></tr>
+  <tr><td>图注</td><td>14.5px / 1.75</td><td>400</td><td>宋</td><td>图版底部说明</td></tr>
+  <tr><td>控件标签</td><td>11.5px / 1.4</td><td>400</td><td>黑</td><td>滑块、按钮</td></tr>
+  <tr><td>数值读数</td><td>13px / 1.4</td><td>500</td><td>等宽</td><td>实时结果、单位</td></tr>
+</table>
+
+<p>公式用 KaTeX，字号跟随正文（1.06em）。行内公式不换行、不溢出；长式子拆成独立成行的 display 公式，宁可多占一行，也不加横向滚动条。</p>
+
+<h2>版面：一栏读，图可以出血</h2>
+
+<p>正文栏 720px，页面容器 1180px，两侧留白给边注和图版。图版允许向左右各出血 70px，宽 860px，这是网页比纸强的地方：读到关键处，图可以比正文宽，不必缩成邮票。屏幕窄于 1000px 时取消出血，图与正文同宽。</p>
+
+<ul>
+  <li>间距阶梯：4、8、12、18、24、34、54、88px。只用这几档，不随手写 17px。</li>
+  <li>圆角：2px。图版和按钮都是直角或近直角，不用大圆角卡片。</li>
+  <li>边框：1px 暖灰；图版顶部 2px 墨色，像书页上的图版线。</li>
+  <li>阴影：几乎不用。层次靠留白、边框和底色区分，不靠投影。</li>
+  <li>边注：宽 196px，浮在右侧留白里；窄屏时变成带左竖线的块，不隐藏。</li>
+</ul>
+
+<p>每课顶部的阅读进度条只有 2px，用深青，不抢注意力。顶部课节导航用两位数字，当前课反白；它同时是六节之间的快速跳转。</p>
+
+<h2>图：先定语义，再定样式</h2>
+
+<p>第二版的图分两类。<b>解释图</b>负责把抽象关系变成可见的几何；<b>实验图</b>负责让读者改参数、看结果。两类图共用一套线条语言：</p>
+
+<div class="specimen" style="padding:14px">
+  <svg viewBox="0 0 640 210" style="width:100%;height:auto" role="img" aria-label="线条语言示例">
+    <line x1="46" y1="170" x2="610" y2="170" stroke="#7c7566" stroke-width="1"/>
+    <line x1="46" y1="30" x2="46" y2="170" stroke="#7c7566" stroke-width="1"/>
+    <g stroke="#e9e1d0" stroke-width="1">
+      <line x1="46" y1="135" x2="610" y2="135"/><line x1="46" y1="100" x2="610" y2="100"/>
+      <line x1="46" y1="65" x2="610" y2="65"/>
+      <line x1="165" y1="30" x2="165" y2="170"/><line x1="284" y1="30" x2="284" y2="170"/>
+      <line x1="403" y1="30" x2="403" y2="170"/><line x1="522" y1="30" x2="522" y2="170"/>
+    </g>
+    <path d="M60 160 Q280 10 585 82" fill="none" stroke="#1f5c5f" stroke-width="2.2"/>
+    <path d="M60 60 Q320 190 585 120" fill="none" stroke="#a8442c" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <line x1="46" y1="100" x2="610" y2="100" stroke="#a9853f" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <circle cx="284" cy="100" r="5" fill="#1f5c5f"/>
+    <text x="294" y="92" font-family="monospace" font-size="11" fill="#1f5c5f">当前量</text>
+    <text x="500" y="112" font-family="monospace" font-size="11" fill="#a8442c">第二对象</text>
+    <text x="500" y="88" font-family="monospace" font-size="11" fill="#a9853f">目标 / 参考</text>
+    <text x="46" y="192" font-family="monospace" font-size="10" fill="#7c7566">t (s)</text>
+  </svg>
+</div>
+
+<table>
+  <tr><th>元素</th><th>规格</th></tr>
+  <tr><td>主曲线</td><td>2.2px 深青，圆角连接；不加阴影、不加发光</td></tr>
+  <tr><td>第二对象</td><td>2.2px 朱红，5-4 虚线；与青色同时出现时必须配文字标签</td></tr>
+  <tr><td>目标 / 参考</td><td>1.2px 赭金，6-4 虚线；参考线不参与数据</td></tr>
+  <tr><td>坐标轴</td><td>1px 灰；刻度朝外，长 4px；只在奇数或偶数刻度标数，避免拥挤</td></tr>
+  <tr><td>网格</td><td>1px #e9e1d0，不画满，只画主刻度</td></tr>
+  <tr><td>点</td><td>实心 5px 表示可取到的值；空心 5.5px、2px 描边表示洞或不可达</td></tr>
+  <tr><td>文字</td><td>轴与刻度 10px 等宽；标签 11–12px；不与曲线重叠，必要时加纸色底</td></tr>
+</table>
+
+<p>图必须有编号和图注。编号格式“图 1-01”，按课连续；图注不重复图上已经写着的话，而是告诉读者“该看哪里”：例如“把 c 慢慢往上推，看两个交点怎样靠近、合并、消失”，而不是“这是抛物线”。</p>
+
+<p>颜色不能是唯一编码。红绿对比对色盲读者不可靠，所以第二对象同时用虚线和标签；合格与超差同时用文字“合格/超差”和区间读数。</p>
+
+<h2>交互：四种控件，一条底线</h2>
+
+<p>只允许四种控件：滑块、互斥按钮、播放/暂停、分步。控件多了，读者会迷路；参数超过三个时，必须提供预设（例如“唯一解 / 平行 / 重合”）。</p>
+
+<ul>
+  <li><b>滑块</b>：标签写清量和单位，右侧实时读数用等宽字体。拖动时立即更新，不做“计算中”状态；复杂重算放进 requestAnimationFrame。</li>
+  <li><b>互斥按钮</b>：用于“≤ / &lt; / ≥ / &gt;”这类离散选择，选中态反白，不用下拉菜单。</li>
+  <li><b>播放</b>：只用于时间过程，时长 200–700ms；默认不自动播放，播放中可暂停，结束后回到按钮态。</li>
+  <li><b>分步</b>：用于推导和算法，一次只前进一小步；“重来”必须随时可用。</li>
+</ul>
+
+<p>底线是：<b>每一个控件都必须改变数学结果，而不只是改变外观</b>。滑块拖到头，读者应该看到公式失效、曲线退化、判别式变号；如果拖来拖去只是图在动、数不变，这个交互就该删掉。</p>
+
+<p>读数统一规则：负数用 U+2212（−），不用连字符；小数位固定，滑动时不跳动；每个数带单位，单位与数之间空一格；除不尽时保留 2–3 位并说明是近似值。特殊点（分母为零、对数为负、判别式小于零）必须显示“未定义”或“无实根”，不能留空，也不能显示 NaN。</p>
+
+<h2>什么内容配什么图</h2>
+
+<table>
+  <tr><th>内容类型</th><th>首选图形</th><th>交互</th><th>样章示例</th></tr>
+  <tr><td>符号作用域、运算顺序</td><td>计算树、高亮框、数轴位移</td><td>括号开关、参数滑块</td><td>图 1-01、1-02</td></tr>
+  <tr><td>方程与根</td><td>抛物线与 x 轴、顶点、对称轴</td><td>a、b、c 三个滑块</td><td>图 1-06</td></tr>
+  <tr><td>不等式与范围</td><td>数轴区间、符号表、公差带</td><td>端点开闭、测试点</td><td>图 1-08、1-10、1-11</td></tr>
+  <tr><td>指数、对数、衰减</td><td>曲线 + 对数坐标、镜像图</td><td>时间滑块、坐标切换</td><td>图 1-13、1-14、1-15</td></tr>
+  <tr><td>代数恒等式</td><td>面积分割、剪拼</td><td>参数滑块、拼合动画</td><td>图 1-16、1-17</td></tr>
+  <tr><td>线性方程组</td><td>两直线、绕交点旋转、平行四边形面积</td><td>系数滑块、λ 滑块</td><td>图 1-20、1-21、1-22</td></tr>
+  <tr><td>矢量与三维（后续卷）</td><td>分解、投影、可旋转视角</td><td>拖动旋转、分量滑块</td><td>待做</td></tr>
+  <tr><td>纯定义、短推导</td><td>不配图</td><td>无</td><td>—</td></tr>
+</table>
+
+<p>最后一行是硬规定：不要为了“每节都有图”而配图。一段三行的定义配一张装饰图，只会稀释图的权威性。平均每节 2–4 幅，宁少勿滥。</p>
+
+<h2>文风：像一个懂行的人坐在旁边</h2>
+
+<p>第一版最大的问题是每节课都套同一副骨架，读者一眼看出是模板。第二版改三件事：<b>开头给具体场面</b>，不从“本节将介绍”起步；<b>结构随内容走</b>，该长则长，该短则短，不固定九块；<b>句子有起伏</b>，允许短句、反问、停顿，不追求每段都“总分总”。</p>
+
+<p>下面这段是第一版常见的写法：</p>
+
+<div class="wrong">
+  <span class="tag">模板腔 · 反例</span>
+  <p>先说结论：完全平方公式是 \((a+b)^2=a^2+2ab+b^2\)。这一步为什么合法？因为展开后交叉项相加。注意，中间项不能丢。记住，\(2ab\) 是两项。让我们来看一个例子。总而言之，掌握这个公式对后续学习很重要。</p>
+</div>
+
+<p>改成这样：</p>
+
+<div class="note" style="background:var(--page);border-left-color:var(--teal)">
+  <p>\((a+b)^2\) 展开为什么多出一项？把边长 \(a+b\) 的正方形切开，除了两块正方形，还有两块 \(a\times b\) 的矩形。它们各算一次，所以中间是 \(2ab\)。只写 \(a^2+b^2\)，等于把这两块扔了。</p>
+</div>
+
+<p>信息一样，但第二段有画面、有动作、有代价。读者记住的是“扔了两块矩形”，不是“中间项不能丢”。</p>
+
+<h3>禁用词与禁用句式</h3>
+
+<ul>
+  <li>“先说结论”“这一步为什么合法”“值得注意的是”“需要指出的是”。</li>
+  <li>“让我们”“我们来看”“接下来我们”。“你”可以，“我们”只在真的共同操作时用。</li>
+  <li>“总而言之”“综上所述”“由此可见”“不难发现”。</li>
+  <li>“本课速记卡”“一句话理解”“核心要点：”这类把总结当结构的标签。</li>
+  <li>每节固定九块：引入、定义、定理、证明、例题、数值算例、常见错误、练习、小结。任何固定顺序都不行。</li>
+</ul>
+
+<p>标题也不许写成“XX 的定义”“XX 的性质”。可以是问句（“球什么时候到 15 米”）、半句（“负号管到哪儿”）、或一个具体场景（“一根杆子的合格范围”）。</p>
+
+<h2>禁止事项</h2>
+
+<ul>
+  <li><b>禁止外部图片与素材库。</b>所有图为内联 SVG 或 canvas 手绘；不用照片、AI 生成图、图标库、emoji 当图示。</li>
+  <li><b>禁止装饰性视觉。</b>渐变、玻璃拟态、彩色光晕、漂浮卡片、无含义的动画，一律不用。</li>
+  <li><b>禁止假数据。</b>所有数值要么来自第一版复算结果，要么由文中公式现算并给出算式与单位；不许为了曲线好看改数。</li>
+  <li><b>禁止假交互。</b>滑块不改变数学结果的，删掉；按钮只切换颜色的，删掉。</li>
+  <li><b>禁止自动播放</b>音频、视频、循环动画。动画必须由读者触发，且可暂停。</li>
+  <li><b>禁止外网请求。</b>字体、公式、脚本全部本地化；断网打开必须完整可读。</li>
+  <li><b>禁止只用颜色编码。</b>每条彩色曲线都要有标签或线型区分。</li>
+  <li><b>禁止悬停才显示关键信息。</b>触屏读者看不到 hover。</li>
+  <li><b>禁止把公式截成图片。</b>公式必须是可选中、可搜索的 KaTeX 文本。</li>
+  <li><b>禁止改动第一版已复算的数字。</b>包括 40 m、15 m 的两个时刻 1 s 与 3 s、25 m 无实根、[499,501]、51200、66.4 min、根 1/3/−2、单价 8 与 7。</li>
+</ul>
+
+<h2>数值纪律</h2>
+
+<p>样章的锚点数字全部继承第一版，任何改写都不许动它们。新增算例必须当场给算式；物理量必须带单位；近似值必须标“约”。</p>
+
+<table>
+  <tr><th>锚点</th><th>数值</th><th>出现位置</th></tr>
+  <tr><td>制动距离（20 m/s，a=5）</td><td>40 m</td><td>L0-01 正文、图 1-04</td></tr>
+  <tr><td>速度加倍后的制动距离</td><td>160 m</td><td>L0-01 图 1-04</td></tr>
+  <tr><td>上抛经过 15 m 的时刻</td><td>1 s、3 s</td><td>L0-02 正文、图 1-07</td></tr>
+  <tr><td>上抛最高点</td><td>20 m，t=2 s</td><td>L0-02</td></tr>
+  <tr><td>25 m 处的实根数</td><td>0（Δ&lt;0）</td><td>L0-02</td></tr>
+  <tr><td>公差合格区间</td><td>[499, 501] mm</td><td>L0-03</td></tr>
+  <tr><td>3 小时细菌数</td><td>51200</td><td>L0-04 正文、图 1-13</td></tr>
+  <tr><td>到 1000 个所需时间</td><td>66.4 min</td><td>L0-04</td></tr>
+  <tr><td>三次多项式三个根</td><td>1、3、−2</td><td>L0-05 图 1-18</td></tr>
+  <tr><td>两种配料单价</td><td>8 元、7 元</td><td>L0-06 正文、图 1-20</td></tr>
+</table>
+
+<h2>技术实现</h2>
+
+<p>样章是一个可直接双击打开的目录，不依赖服务器。结构如下：</p>
+
+<pre style="background:var(--term);padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.7">landau-v2/
+├── spec.html                 ← 本规范
+└── sample/
+    ├── index.html            ← 章首页
+    ├── L0-01.html … L0-06.html
+    └── assets/
+        ├── base.css          ← 版式、图版、控件
+        ├── core.js           ← 滑块绑定、SVG 工具、阅读进度
+        ├── katex.css         ← 内嵌字体的 KaTeX 样式
+        ├── katex.min.js
+        └── auto-render.min.js</pre>
+
+<ul>
+  <li>KaTeX 的字体以 base64 内嵌在 CSS 里，公式在断网、无字体环境下也能按设计渲染。</li>
+  <li>HTML 只用相对路径；不使用 CDN、Google Fonts、外部图标。</li>
+  <li>图形默认 SVG（可缩放、可选中、可加 aria-label）；点超过两千的密集曲线才用 canvas。</li>
+  <li>性能预算：单课 HTML ≤ 120KB，共享 CSS ≤ 30KB，单课脚本 ≤ 15KB；本地首屏 &lt; 1s。</li>
+  <li>每幅交互图用原生 <code>input[type=range]</code> 与 <code>button</code>，键盘可操作，焦点环可见。</li>
+  <li>尊重 <code>prefers-reduced-motion</code>：关闭补间，直接跳到终态。</li>
+  <li>打印时隐藏控件与导航，图版保留静态终态，正文回到白底黑字。</li>
+</ul>
+
+<h2>验收清单</h2>
+
+<ul class="checklist">
+  <li>断网双击打开，六节课都能读，公式不出现源码。</li>
+  <li>每个滑块、按钮都有可见的数学反馈；拖到极端值不出现 NaN、空白或图形飞出画布。</li>
+  <li>所有图有编号、图注和“该看哪里”的说明。</li>
+  <li>所有数值与第一版一致；新增算例有算式和单位。</li>
+  <li>页面没有外部请求；控制台没有报错。</li>
+  <li>390px 宽度下不横向滚动；图与控件自动换行。</li>
+  <li>键盘可以操作全部控件；焦点环清晰。</li>
+  <li>颜色不是唯一编码；红绿对象另有线型或文字。</li>
+  <li>通读一遍，没有“先说结论”“让我们”“总而言之”等模板句。</li>
+  <li>每节课的结构不一样；没有为了凑格式而存在的段落。</li>
+</ul>
+
+<div class="read-note" style="margin-top:36px">
+  <p><b>下一步。</b>这一章确认视觉与文风后，按同样规范铺满第一卷，再逐卷推进。后续卷新增三维图、场线、相图时，在本规范里补“图的语言”一节，不另起一套风格。</p>
+</div>
+
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版视觉与图文规范 · 朱纯 著</footer>
+
+<script src="sample/assets/katex.min.js"></script>
+<script src="sample/assets/auto-render.min.js"></script>
+<script src="sample/assets/core.js"></script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-09 真空中的电磁波与光速 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 2 章 · L5-09</span></div>
+  <h1>真空中的电磁波与光速</h1>
+  <p class="standfirst">1887 年，赫兹在卡尔斯鲁厄的实验室里让两个小球之间跳过一簇火花；几米外，一个开口铜环的间隙里也跟着闪了一下。中间没有导线，没有连接，只有空气。麦克斯韦 1865 年写在纸上的波，第一次在房间里被看见。它的速度，方程早就写好了。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L5-08、第 5 卷狭义相对论、第 2 卷矢量微积分（L1-20、L1-21）</span>
+    <span>这一节解决：波动方程 · 波速 c · 横波与偏振 · 光速不变</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>记账方式与单位。</b>本节仍用高斯制，\(c=2.9979\times10^{10}\ \mathrm{cm/s}\) 显式写在方程里。电场用 \(\mathrm{statV/cm}\)，磁场用 \(\mathrm G\)，两者数值等价；频率用 \(\mathrm{Hz}\)，波长用 \(\mathrm{cm}\)。平面波在高斯制里 \(E=B\)、\(\mathbf E\perp\mathbf B\)，能流是 \((c/4\pi)\mathbf E\times\mathbf B\)，能量密度是 \((E^2+B^2)/8\pi\)。第五卷的 Heaviside 记账里波速常写成 \(1/\sqrt{\mu_0\varepsilon_0}\)、振幅差一个 \(c\)；这里的波速直接从方程系数读出，就是 \(c\)。</p>
+</div>
+
+<p class="lede">真空里没有电荷、没有电流。把 \(\rho=0\)、\(\mathbf J=0\) 代进麦克斯韦方程，是否只剩“场为零”这一个解？如果场可以非零，它怎样随时间演化？演化方程里那个 \(c\) 会以什么身份出现——一个参数，还是一条速度？如果波速由方程本身定死，那么“光源运动”能不能改变它？最后一问会把第 5 卷的相对论请回来。</p>
+
+<h2 id="s-L5-09-01">让源归零，方程还剩什么</h2>
+
+<p>真空里没有电荷、没有电流。令 \(\rho=0\)、\(\mathbf J=0\)，四条方程变成</p>
+
+<div class="eq" id="eq-6-2-9-01">
+  \[ \nabla\cdot\mathbf E=0,\quad \nabla\cdot\mathbf B=0,\quad \nabla\times\mathbf E=-\frac1c\frac{\partial\mathbf B}{\partial t},\quad \nabla\times\mathbf B=\frac1c\frac{\partial\mathbf E}{\partial t}. \]
+</div>
+
+<p>看起来还是四个方程、两个未知矢量场，没有“波”的影子。波是解出来的，不是写进去的。做法是对第三条取旋度：</p>
+
+<div class="eq" id="eq-6-2-9-02">
+  \[ \nabla\times(\nabla\times\mathbf E)=-\frac1c\frac{\partial}{\partial t}(\nabla\times\mathbf B). \]
+</div>
+
+<p>左边用矢量恒等式 \(\nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E\)。第一项因 \(\nabla\cdot\mathbf E=0\) 消失，只剩 \(-\nabla^2\mathbf E\)。右边把第四条代入：</p>
+
+<div class="eq" id="eq-6-2-9-03">
+  \[ -\nabla^2\mathbf E=-\frac1c\frac{\partial}{\partial t}\Big(\frac1c\frac{\partial\mathbf E}{\partial t}\Big). \]
+</div>
+
+<p>移项就是</p>
+
+<div class="eq" id="eq-6-2-9-04">
+  \[ \nabla^2\mathbf E-\frac1{c^2}\frac{\partial^2\mathbf E}{\partial t^2}=0. \]
+  <span class="no">(6.2.5)</span>
+</div>
+
+<p>对 \(\mathbf B\) 完全同理：对第四条取旋度、代入第三条，得 \(\nabla^2\mathbf B-\frac1{c^2}\partial_t^2\mathbf B=0\)。两个场各自满足同一个波动方程。</p>
+
+<p>关键观察：不是“先有光、再套波动方程”，而是方程自己要求以 \(c\) 传播。光速不是输入参数，是方程系数的读数。麦克斯韦当年看到的正是这一点：他量的是电与磁的单位换算，得到的却是光速。</p>
+
+<h2 id="s-L5-09-02">波速不是参数，是方程自带的</h2>
+
+<p>先看一维。设 \(f=f(x,t)\)，方程是 \(\partial_x^2f-\frac1{c^2}\partial_t^2f=0\)。它的通解为</p>
+
+<div class="eq" id="eq-6-2-9-05">
+  \[ f(x,t)=f_+(x-ct)+f_-(x+ct). \]
+</div>
+
+<p>验证只要两步：\(\partial_x^2f_\pm=f_\pm''\)，\(\partial_t^2f_\pm=c^2f_\pm''\)，代入正好抵消。前一项是沿 \(+x\) 以速度 \(c\) 平移的波形，后一项沿 \(-x\)。波形不变，位置按 \(ct\) 走；这就是“传播”的全部含义。</p>
+
+<p>一般地，</p>
+
+<div class="eq" id="eq-6-2-9-06">
+  \[ \nabla^2f-\frac1{v^2}\frac{\partial^2f}{\partial t^2}=0\quad\Longrightarrow\quad v=\frac1{\sqrt{\kappa}}, \]
+  <span class="no">(6.2.6)</span>
+</div>
+
+<p>式中 \(\kappa\) 是时间二阶导前的系数。对式 (6.2.5)，\(\kappa=1/c^2\)，故</p>
+
+<div class="eq" id="eq-6-2-9-07">
+  \[ v=c=2.9979\times10^{10}\ \mathrm{cm/s}=2.9979\times10^8\ \mathrm{m/s}. \]
+</div>
+
+<p>这个数从哪里来？它不是波动方程里“输入”的，而是从静电单位与静磁单位的换算关系里带出来的。用库仑实验定 esu、用安培实验定 statA，两边一换，就得到 \(2.998\times10^{10}\ \mathrm{cm/s}\)——与当时用光学方法测得的光速在测量精度内一致。麦克斯韦据此断言“光就是电磁波”；赫兹 1887 年用火花隙实验直接产生并接收电磁波，证实了这一断言。</p>
+
+<p>这个一致的份量：两条完全独立的测量路线（静电/静磁 vs 光学）给出同一个常数。这不是巧合，而是理论内部自洽的强证据。高斯制里 \(c\) 显式出现，正是为了让这个“换算常数”不被藏起来（L5-02 已说明）。</p>
+
+<figure class="lab" id="fig-wave">
+  <div class="lab-head"><span class="fig-no">图 2-07</span><h3>波形以 c 平移，E 与 B 都横着</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 390" role="img" aria-label="一列平面波的波形随时间向正x或负x平移，下方画出横向的电场与磁场矢量"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-t">经过的时间 t（ns） <output id="o-t">0.20</output></label><input id="s-t" type="range" min="0" max="2" step="0.02" value="0.2" data-dp="2"></div>
+    <div class="ctrl" style="flex:1 1 100%">
+      <div class="seg" id="dir-seg">
+        <button type="button" data-dir="1" aria-pressed="true">沿 +x 传播</button>
+        <button type="button" data-dir="-1" aria-pressed="false">沿 −x 传播</button>
+      </div>
+    </div>
+    <div class="readout" id="wave-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖时间：上面那条曲线整体平移，波峰按 \(ct\) 走，一纳秒走 30 cm。下方在同一根轴上画横向的 E（竖直箭头）与 B（\(\odot\) 出纸面、\(\otimes\) 入纸面），它们随相位一起涨落，却始终垂直于传播方向。点方向按钮：波形改用 \(f(x+ct)\)，整体向另一边走。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-09-03">平面波：横、正交、等幅</h2>
+
+<p>波动方程的通解很多，最常用的是单色平面波：</p>
+
+<div class="eq" id="eq-6-2-9-08">
+  \[ \mathbf E=\mathbf E_0\cos(\mathbf k\cdot\mathbf r-\omega t). \]
+</div>
+
+<p>\(\nabla\cdot\mathbf E=0\) 要求</p>
+
+<div class="eq" id="eq-6-2-9-09">
+  \[ \mathbf k\cdot\mathbf E_0=0\quad(\text{横波}), \]
+</div>
+
+<p>即电场振动方向垂直于传播方向。对 \(\mathbf B\) 同样有 \(\mathbf k\cdot\mathbf B_0=0\)。真空电磁波没有纵波分量，这一条是散度方程直接给的，不是额外假设。想让 \(\mathbf E_0\parallel\mathbf k\)，\(\nabla\cdot\mathbf E\) 立刻不为零，方程当场拒绝。</p>
+
+<p>把平面波代入法拉第定律，用 \(\nabla\times(\mathbf E_0e^{i\mathbf k\cdot\mathbf r})=i\mathbf k\times\mathbf E_0e^{i\mathbf k\cdot\mathbf r}\)、\(\partial_t\to-i\omega\)：</p>
+
+<div class="eq" id="eq-6-2-9-10">
+  \[ \mathbf B_0=\frac{c}{\omega}\,\mathbf k\times\mathbf E_0,\qquad \omega=ck. \]
+  <span class="no">(6.2.7)</span>
+</div>
+
+<p>三条结论一次读出：（i）\(\mathbf B_0\) 垂直于 \(\mathbf k\) 与 \(\mathbf E_0\)，故 \(\mathbf E\perp\mathbf B\perp\mathbf k\) 两两正交；（ii）因 \(|\mathbf k|=\omega/c\)，有 \(|\mathbf B_0|=\frac{c}{\omega}\cdot\frac{\omega}{c}|\mathbf E_0|=|\mathbf E_0|\)，电场与磁场振幅相等（高斯制下同量纲）；（iii）\(\mathbf E\times\mathbf B\) 指向 \(\mathbf k\)，能流方向与传播方向一致（L5-10 会用）。</p>
+
+<p>相位关系：\(\mathbf E\) 与 \(\mathbf B\) 同相——同时达到最大、同时过零。这与“变化的磁场生电场、变化的电场生磁场”的接力关系一致：一个最大时另一个变化率为零，正好轮流“供电”。</p>
+
+<p>严格的同相不是巧合。若人为给 \(B\) 加一个相位差 \(\phi\)，两条旋度方程在任意时刻就对不上；图 2-08 把最大相对偏差画成 \(2|\sin(\phi/2)|\)。只有在 \(\phi=0\) 时，法拉第定律与安培–麦克斯韦定律才能同时满足。</p>
+
+<figure class="lab" id="fig-phase">
+  <div class="lab-head"><span class="fig-no">图 2-08</span><h3>E 与 B 必须同相：错开多少，方程就差多少</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="电场与磁场随时间的两条正弦曲线，可用滑块改变二者的相位差，并显示旋度方程的偏差"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-phi">E 与 B 的相位差 φ（度） <output id="o-phi">0</output></label><input id="s-phi" type="range" min="-90" max="90" step="5" value="0" data-dp="0"></div>
+    <div class="readout" id="phase-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖相位差：青色 E 与朱红 B 两条曲线错开。φ 为零时两条曲线同时到顶、同时过零，右侧的横向夹角仍是 90°。φ 一离开零，读数里的“旋度方程最大偏差”就按 \(2|\sin(φ/2)|\) 往上涨——波还是横的，但不再是麦克斯韦方程的解。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-09-04">偏振：两个方向，不是三个</h2>
+
+<p>给定 \(\mathbf k\)，\(\mathbf E_0\) 可在垂直于 \(\mathbf k\) 的平面内取任意方向。那个平面是二维的，只有两个独立方向；其余方向都是二者的线性组合。这就是 L5-08 数出的“2 个自由度”。</p>
+
+<p>取 \(\mathbf k\) 沿 \(+x\)，横向平面是 \(y\)-\(z\) 平面。令 \(\mathbf E_0=E_0(\cos\theta\,\hat{\mathbf y}+\sin\theta\,\hat{\mathbf z})\)，\(\theta\) 从 \(0\) 转到 \(180^\circ\)，电场方向在整个横向平面里转；\(\mathbf B_0\) 始终与 \(\mathbf E_0\) 成 \(90^\circ\)，也跟着转。</p>
+
+<p>两个基矢对应两种线偏振。把两列频率相同、相位差 \(90^\circ\) 的线偏振叠加，得到圆偏振；相位差取其他值，得到椭圆偏振。它们都不是新的自由度，只是两个基矢的不同配比。</p>
+
+<p>偏振不是数学选项。偏振片、反射、散射都按它工作；天线朝哪个方向摆，决定发出的波是哪种线偏振。L5-10 会看到，能流只与 \(|\mathbf E|^2\) 有关，与偏振角无关——转偏振片会改接收强度，改的是投影，不是波本身的总能量。</p>
+
+<figure class="lab" id="fig-pol">
+  <div class="lab-head"><span class="fig-no">图 2-09</span><h3>沿传播方向看：E 转一圈，B 始终跟着转 90°</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="垂直于传播方向的平面内，电场矢量随偏振角旋转，磁场矢量始终与之垂直"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-theta">偏振角 θ（度） <output id="o-theta">30</output></label><input id="s-theta" type="range" min="0" max="180" step="5" value="30" data-dp="0"></div>
+    <div class="readout" id="pol-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖偏振角：青色 E 在横向平面里转，朱红 B 永远比它多转 90°。金色虚线是两个基矢，青色虚线是 E 在两个基矢上的投影。读数给出投影分量——任意偏振都只是这两个基矢的一种配比，转不出第三个方向。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-09-05">介质里慢下来：v=c/n</h2>
+
+<p>真空的波动方程系数是 \(1/c^2\)。介质中方程形式不变，系数换成 \(n^2/c^2\)：</p>
+
+<div class="eq" id="eq-6-2-9-11">
+  \[ \nabla^2\mathbf E-\frac{n^2}{c^2}\frac{\partial^2\mathbf E}{\partial t^2}=0. \]
+</div>
+
+<p>于是相速度</p>
+
+<div class="eq" id="eq-6-2-9-12">
+  \[ v=\frac{c}{n},\qquad \lambda=\frac{\lambda_0}{n},\qquad f\ \text{不变}. \]
+</div>
+
+<p>频率由源决定，进入介质不变；速度和波长一起缩小。\(n\gt1\) 时 \(v\lt c\)。这跟“真空光速不变”不矛盾：变的不是真空的 \(c\)，是介质中的等效速度。介质里还有色散——\(n\) 随频率变，所以不同颜色的光折射角不同，棱镜才能把白光分开。</p>
+
+<p>介质中的 \(v=c/n\) 是相速度，描述波峰怎么走。信息由波包传递，群速度可以小于 \(c\)；在反常色散区甚至出现大于 \(c\) 的相速度，但不传递信息或能量。因果传播的上限仍是 \(c\)，L5-17 的推迟势会用到这一点。</p>
+
+<figure class="lab" id="fig-medium">
+  <div class="lab-head"><span class="fig-no">图 2-10</span><h3>进入介质：频率不变，波长按 1/n 缩短</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="同一频率的波在真空与介质中的波形对比，介质中波长更短"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-n">折射率 n <output id="o-n">1.50</output></label><input id="s-n" type="range" min="1" max="3" step="0.05" value="1.5" data-dp="2"></div>
+    <div class="readout" id="medium-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>拖折射率：上面真空波的波长固定为 30 cm，下面介质波的波长缩成 30/n cm；同一段横轴里挤进更多个周期。频率读数始终不变——源给多少，介质就收多少。金色括号量的是一个波长，可以直观看到它被压短。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-09-06">波速与源无关：相对论的入口</h2>
+
+<p>式 (6.2.5) 里的 \(c\) 只由真空的“单位换算”决定，不含任何关于源的信息。源在哪里、怎么动、是静止还是加速，方程的形式都一模一样，波速都是 \(c\)。这与声波、水波截然不同：那些波的方程在随介质运动的参考系里会变形，波速相对于介质固定，相对于观察者要按伽利略速度叠加修正。</p>
+
+<p>如果电磁波也遵守伽利略叠加：以速度 \(v\) 追着光源跑，应测得 \(c-v\)；迎着光源跑，应测得 \(c+v\)。19 世纪末的以太理论正是这么预期的。迈克尔逊–莫雷实验（1887）用干涉仪比对两路垂直方向的往返时间，没找到任何 \(v/c\) 量级的差异。</p>
+
+<p>爱因斯坦 1905 的选择：不再假设“以太”，而把“真空光速对所有惯性系相同”提升为公设。代价是时空坐标必须改：同时性是相对的，长度会收缩、时间会膨胀，速度叠加公式换成</p>
+
+<div class="eq" id="eq-6-2-9-13">
+  \[ u'=\frac{u-v}{1-uv/c^2}. \]
+</div>
+
+<p>把 \(u=c\) 代入：\(u'=\dfrac{c-v}{1-v/c}=c\)。无论 \(v\) 取多少，结果都是 \(c\)。这正是“光速不变”在运动学上的实现。</p>
+
+<p>与第 5 卷的接口：第 5 卷从“光速不变 + 相对性原理”出发，推出洛伦兹变换、四维矢量与质能关系。本课给出的是这条公设的电动力学来源：麦克斯韦方程不允许一个“优先参考系”，波速是方程的内在常数。两卷在这里闭环——不是“相对论解释了电磁”，也不是“电磁解释了相对论”，而是同一件事的两种入口。</p>
+
+<p>边界说明：“光速不变”说的是真空光速。介质中波的相速度是 \(c/n\)，可以小于 \(c\)，也可以出现“视速度”大于 \(c\) 的几何效应（如波前倾角），但不传递信息或能量。信息传递的上限仍是 \(c\)。</p>
+
+<div class="wrong">
+  <span class="tag">把波动方程当成额外假设</span>
+  <p>说“麦克斯韦假设电磁波满足波动方程”。波动方程是由两条旋度方程取旋度、代入、移项推出来的，不是外加的。方程里没有“波”这个字，波是它的解。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">在高斯制里写 1/√(μ₀ε₀)</span>
+  <p>把 SI 的波速公式直接搬进高斯制。高斯制真空方程已经把 \(\mu_0,\varepsilon_0\) 吸收进单位，波速直接是 \(c\)；写 \(1/\sqrt{\mu_0\varepsilon_0}\) 会把两套记账混在同一行，量纲也对不上。</p>
+</div>
+
+<h2 id="s-L5-09-07">数量级与谱</h2>
+
+<p>把 \(c\) 与日常尺度对上，才能对“电磁波”有感觉。</p>
+
+<p><b>时间：</b>光走 30 cm 用 1 ns；绕地球赤道（\(4.0\times10^4\ \mathrm{km}\)）一圈用 0.134 s；从太阳到地球（\(1.496\times10^{13}\ \mathrm{cm}\)）用 499 s≈8.3 min。</p>
+
+<p><b>波长：</b>\(\lambda=c/f\)。50 Hz 市电对应 \(\lambda=6.0\times10^8\ \mathrm{cm}=6000\ \mathrm{km}\)（这种“波”在电路尺度上根本看不出波动性）；1 GHz 微波对应 \(\lambda=30\ \mathrm{cm}\)；可见光 \(f\approx5\times10^{14}\ \mathrm{Hz}\) 对应 \(\lambda\approx6\times10^{-5}\ \mathrm{cm}=600\ \mathrm{nm}\)。</p>
+
+<p><b>谱的连续性：</b>无线电、微波、红外、可见、紫外、X 射线、\(\gamma\) 射线，都是同一组方程在不同频率的解；区别只在波长，不在本质。这是麦克斯韦理论最有力的统一。</p>
+
+<p><b>为什么日常看不到“电磁波”：</b>因为 \(c\) 太大，低频场的空间变化在实验室尺度上几乎为零，准静态近似（L5-06 的位移电流算例）足够好。只有频率高到 \(\lambda\) 与装置尺度可比时，波动性才显形。</p>
+
+<h2 id="s-L5-09-08">数值算例</h2>
+
+<p><b>算例 9.1 · 一列微波的完整参数。</b>真空中的平面波，\(f=1.0\ \mathrm{GHz}=1.0\times10^9\ \mathrm{Hz}\)，电场振幅 \(E_0=1.0\ \mathrm{statV/cm}\)，沿 \(+x\) 传播，\(\mathbf E_0\) 沿 \(y\)。求 \(k\)、\(\lambda\)、\(T\)、\(B_0\)，并验证两个旋度方程。</p>
+
+<p><b>角频率与波数：</b>\(\omega=2\pi f=6.283\times10^9\ \mathrm{s^{-1}}\)；\(k=\omega/c=\dfrac{6.283\times10^9}{2.998\times10^{10}}=0.2096\ \mathrm{rad/cm}\)。</p>
+
+<p><b>波长与周期：</b>\(\lambda=\dfrac{2\pi}{k}=29.97\ \mathrm{cm}\approx30\ \mathrm{cm}\)；\(T=1/f=1.0\ \mathrm{ns}\)。</p>
+
+<p><b>磁场：</b>\(\mathbf B_0=\dfrac{c}{\omega}\mathbf k\times\mathbf E_0\)。这里 \(\hat{\mathbf x}\times\hat{\mathbf y}=\hat{\mathbf z}\)，且 \(\dfrac{ck}{\omega}=1\)，故 \(B_0=1.0\ \mathrm G\)，沿 \(z\)。</p>
+
+<p><b>验证法拉第：</b>\(\nabla\times\mathbf E=-kE_0\sin(\cdot)\hat{\mathbf z}\)；\(-\frac1c\partial_t\mathbf B=-\frac{\omega B_0}{c}\sin(\cdot)\hat{\mathbf z}\)。系数 \(kE_0=0.2096\)，\(\frac{\omega B_0}{c}=\frac{6.283\times10^9\times1}{2.998\times10^{10}}=0.2096\)，相等。</p>
+
+<p><b>验证安培：</b>\(\nabla\times\mathbf B=+kB_0\sin(\cdot)\hat{\mathbf y}\)；\(\frac1c\partial_t\mathbf E=-\frac{\omega E_0}{c}\sin(\cdot)\hat{\mathbf y}\)。系数同为 \(0.2096\)，相等。</p>
+
+<p><b>量纲：</b>\(\omega/c\) 为 \(\mathrm{s^{-1}/(cm/s)=cm^{-1}}\)；\(\lambda=c/f\) 为 cm；\(B_0=(ck/\omega)E_0\) 中比值无量纲，故 \(B_0\) 与 \(E_0\) 同单位（G 与 statV/cm 等价）。<b>特例检查：</b>\(f\) 加倍则 \(k,\omega\) 加倍、\(\lambda,T\) 减半；\(E_0\) 加倍则 \(B_0\) 加倍。<b>适用条件：</b>真空、单色、无限大平面波；实际波束有横向有限尺寸，边缘处不再严格平面。<b>要点：</b>\(|B_0|=|E_0|\) 是高斯制平面波的标志性关系，SI 中则差因子 \(c\)。</p>
+
+<p><b>算例 9.2 · 光速时延：从太阳到火星。</b>太阳到地球距离 \(1\ \mathrm{AU}=1.496\times10^{13}\ \mathrm{cm}\)；地球与火星最近时相距约 \(0.52\ \mathrm{AU}\)。求无线电信号单程与往返时延，并算 1 ns 对应的长度。</p>
+
+<p><b>太阳到地球：</b>\(t=\dfrac{1.496\times10^{13}}{2.998\times10^{10}}=499\ \mathrm s=8.32\ \mathrm{min}\)。</p>
+
+<p><b>地球–火星（0.52 AU）：</b>\(t=0.52\times499=259\ \mathrm s\approx4.3\ \mathrm{min}\)；往返 \(518\ \mathrm s\approx8.6\ \mathrm{min}\)。</p>
+
+<p><b>1 ns 的长度：</b>\(c\times10^{-9}=2.998\times10^{10}\times10^{-9}=29.98\ \mathrm{cm}\approx30\ \mathrm{cm}\)。</p>
+
+<p><b>量纲：</b>\(\mathrm{cm/(cm/s)=s}\)。<b>特例检查：</b>距离加倍则时间加倍（线性）；\(0.52\ \mathrm{AU}\) 的往返时延约 8.6 min，与“火星车遥控有明显延迟”的工程经验一致。<b>适用条件：</b>直线传播、忽略行星运动（\(v_{\text{火星}}/c\sim10^{-4}\)，修正只在毫秒量级）；忽略日冕与大气折射。<b>要点：</b>这些时延全部由 \(c\) 决定；若光速随源运动改变，深空测距会立刻暴露。</p>
+
+<h2 id="s-L5-09-09">常见错误清单</h2>
+
+<ul>
+  <li><b>把波动方程当成“额外假设”。</b>波动方程由两条旋度方程推出，不是外加的。</li>
+  <li><b>在高斯制里把波速写成 \(1/\sqrt{\mu_0\varepsilon_0}\)。</b>高斯制真空方程已把 \(\mu_0,\varepsilon_0\) 吸收进单位，波速直接是 \(c\)。</li>
+  <li><b>以为电磁波可以有纵波分量。</b>让 \(\mathbf E_0\parallel\mathbf k\)。\(\nabla\cdot\mathbf E=0\) 强制 \(\mathbf k\cdot\mathbf E_0=0\)，真空波严格横波。</li>
+  <li><b>把 \(\omega=ck\) 当作定义。</b>只有真空无色散才如此；介质中 \(\omega=(c/n)k\)，且 \(n\) 随频率变（色散）。</li>
+  <li><b>用伽利略叠加算光速。</b>写“追光测得 \(c-v\)”。真空光速不随源/观察者变；速度叠加要用相对论公式。</li>
+  <li><b>把“光速不变”推广到介质。</b>说“水里光速也不变，仍是 \(c\)”。介质中相速度 \(c/n\)；不变的是真空光速。</li>
+</ul>
+
+<h2 id="s-L5-09-10">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>由 \(\nabla\times\mathbf E=-\frac1c\partial_t\mathbf B\) 与 \(\nabla\times\mathbf B=\frac1c\partial_t\mathbf E\) 推出 \(\nabla^2\mathbf E-\frac1{c^2}\partial_t^2\mathbf E=0\)，写出用到的两个矢量恒等式。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取法拉第定律的旋度，代入安培–麦克斯韦定律：\(\nabla\times(\nabla\times\mathbf E)=-\frac1{c^2}\partial_t^2\mathbf E\)。</p>
+    <p>用 \(\nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E\)，并令 \(\nabla\cdot\mathbf E=0\)，得波动方程。第二个恒等式是“旋度的散度为零”，在推导 \(\mathbf B\) 的方程时用到。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>一列平面波沿 \(z\) 传播，\(\mathbf E_0\) 沿 \(x\)、振幅 \(2.0\ \mathrm{statV/cm}\)，频率 \(f=2.0\times10^{10}\ \mathrm{Hz}\)。求 \(\mathbf B_0\) 的方向与大小、\(k\) 与 \(\lambda\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\mathbf k=k\hat{\mathbf z}\)，\(\hat{\mathbf z}\times\hat{\mathbf x}=\hat{\mathbf y}\)，故 \(\mathbf B_0\) 沿 \(y\)，大小 \(B_0=\frac{ck}{\omega}E_0=E_0=2.0\ \mathrm G\)。</p>
+    <p>\(\omega=2\pi\times2.0\times10^{10}=1.257\times10^{11}\ \mathrm{s^{-1}}\)；\(k=\omega/c=4.19\ \mathrm{rad/cm}\)；\(\lambda=2\pi/k=1.50\ \mathrm{cm}\)。</p>
+    <p><b>核对：</b>\(f\) 是算例 9.1 的 20 倍，\(\lambda\) 应缩为 \(1/20\)：\(30/20=1.5\ \mathrm{cm}\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>假设真空光速服从伽利略叠加。地球以 \(v=30\ \mathrm{km/s}\) 绕日运动。估算沿运动方向与垂直方向的光速差，并与迈克尔逊–莫雷实验的灵敏度（约 \(10^{-3}\) 条纹，对应 \(\Delta c/c\sim10^{-3}\) 量级）比较。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>伽利略预期 \(\Delta c\approx2v=60\ \mathrm{km/s}\)，相对差 \(\Delta c/c=6.0\times10^{4}/3.0\times10^{8}=2.0\times10^{-4}\)。</p>
+    <p>迈克尔逊–莫雷的灵敏度足以看到 \(10^{-3}\) 量级的条纹移动，因此 \(2\times10^{-4}\) 的效应本该可见；实测为零。</p>
+    <p><b>结论：</b>“以太风”不存在；要么光速不随源运动改变，要么地球恰好永远静止在以太中（后者被一年四季的零结果排除）。爱因斯坦选了前者。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-08.html"><span class="dir">上一课 · L5-08</span><span class="to">← 麦克斯韦方程组的完整形式与自洽性</span></a><a class="next" href="L5-10.html"><span class="dir">下一课 · L5-10</span><span class="to">电磁波的能量与动量：坡印廷矢量 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var C = 2.99792458e10;
+
+  /* ---------- 图 2-07 波形与横场 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-wave svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0 = 70, X1 = 660, Y = 120, A = 55, LAM = 30, T = 1.0;
+    var dir = 1;
+
+    el('line', {x1:X0, y1:Y, x2:X1, y2:Y, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    var i, xp;
+    for (i=0;i<=3;i++){
+      xp = X0 + (X1-X0)*i/3;
+      el('line', {x1:xp, y1:Y-4, x2:xp, y2:Y+4, stroke:'#7c7566'}, gBase);
+      el('text', {x:xp, y:Y+20, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:num(i*20,0)}, gBase);
+    }
+    el('text', {x:X1+14, y:Y+20, 'font-size':'10', fill:'#7c7566', text:'cm'}, gBase);
+    el('text', {x:X0-8, y:Y-64, 'text-anchor':'end', 'font-size':'10.5', fill:'#1f5c5f', text:'E'}, gBase);
+
+    el('line', {x1:70, y1:370, x2:420, y2:370, stroke:'#a9853f', 'stroke-width':'1.4'}, gBase);
+    el('polygon', {points:'430,370 418,365 418,375', fill:'#a9853f'}, gBase);
+    el('text', {x:436, y:374, 'font-size':'10.5', fill:'#a9853f', text:'k'}, gBase);
+    el('text', {x:70, y:390, 'font-size':'10.5', fill:'#7c7566', text:'下方：同一根轴上，E 竖直、B 出入纸面'}, gBase);
+
+    function px(xcm){ return X0 + xcm/60*(X1-X0); }
+
+    function draw(){
+      L.clear(gDyn);
+      var t = parseFloat(document.getElementById('s-t').value);
+      var i, xcm, ph, val, d = '', x, y;
+      for (i=0;i<=300;i++){
+        xcm = 60*i/300;
+        ph = 2*Math.PI*(xcm/LAM) - dir*2*Math.PI*(t/T);
+        y = Y - A*Math.cos(ph);
+        d += (i === 0 ? 'M' : 'L') + px(xcm).toFixed(1) + ' ' + y.toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.1'}, gDyn);
+
+      var travel = C*t*1e-9;
+      var crest = dir === 1 ? ((travel % LAM) + LAM) % LAM : ((LAM - (travel % LAM)) % LAM);
+      x = px(crest);
+      el('line', {x1:x, y1:Y-A-12, x2:x, y2:Y+A+12, stroke:'#a8442c', 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('circle', {cx:x, cy:Y-A, r:4.5, fill:'#a8442c'}, gDyn);
+      el('text', {x:x, y:Y-A-20, 'text-anchor':'middle', 'font-size':'10', fill:'#a8442c', text:'波峰'}, gDyn);
+
+      for (i=0;i<9;i++){
+        xcm = 60*i/8;
+        ph = 2*Math.PI*(xcm/LAM) - dir*2*Math.PI*(t/T);
+        val = Math.cos(ph);
+        x = px(xcm);
+        var yy = 330-45*val;
+        if (Math.abs(val) > 0.015){
+          el('line', {x1:x, y1:330, x2:x, y2:yy, stroke:'#1f5c5f', 'stroke-width':'1.8'}, gDyn);
+          el('polygon', {points:x+','+yy+' '+(x-4)+','+(yy+7*Math.sign(val))+' '+(x+4)+','+(yy+7*Math.sign(val)), fill:'#1f5c5f'}, gDyn);
+        } else {
+          el('circle', {cx:x, cy:330, r:2, fill:'#1f5c5f'}, gDyn);
+        }
+        var r = 2.5 + 2.5*Math.abs(val);
+        el('circle', {cx:x, cy:352, r:r, fill:'none', stroke:'#a8442c', 'stroke-width':'1.3'}, gDyn);
+        if (dir*val >= 0){
+          el('circle', {cx:x, cy:352, r:1.2, fill:'#a8442c'}, gDyn);
+        } else {
+          el('line', {x1:x-r*0.72, y1:352-r*0.72, x2:x+r*0.72, y2:352+r*0.72, stroke:'#a8442c', 'stroke-width':'1.1'}, gDyn);
+          el('line', {x1:x-r*0.72, y1:352+r*0.72, x2:x+r*0.72, y2:352-r*0.72, stroke:'#a8442c', 'stroke-width':'1.1'}, gDyn);
+        }
+      }
+      el('text', {x:56, y:352, 'text-anchor':'end', 'font-size':'10.5', fill:'#a8442c', text:'B'}, gDyn);
+      el('text', {x:56, y:330, 'text-anchor':'end', 'font-size':'10.5', fill:'#1f5c5f', text:'E'}, gDyn);
+
+      document.getElementById('wave-read').innerHTML =
+        't = '+num(t,2)+' ns　波峰位置 x = <b>'+num(crest,1)+'</b> cm　'+
+        'λ = 30 cm　T = 1.0 ns　传播方向：'+(dir === 1 ? '沿 +x' : '沿 −x')+'　'+
+        '一刻钟走过的距离 ct = '+num(travel,1)+' cm';
+    }
+    L.bind('s-t', draw);
+    var seg = document.getElementById('dir-seg');
+    seg.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b || !b.dataset.dir) return;
+      dir = parseInt(b.dataset.dir, 10);
+      var all = seg.querySelectorAll('button');
+      for (var k=0;k<all.length;k++) all[k].setAttribute('aria-pressed', all[k] === b ? 'true' : 'false');
+      draw();
+    });
+  })();
+
+  /* ---------- 图 2-08 E/B 相位差 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-phase svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0 = 60, X1 = 420, Y = 180, A = 65;
+
+    el('line', {x1:X0, y1:Y, x2:X1, y2:Y, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:80, x2:X0, y2:280, class:'axis'}, gBase);
+    el('text', {x:X1, y:Y+38, 'text-anchor':'end', 'font-size':'10.5', fill:'#7c7566', text:'ωt'}, gBase);
+    el('text', {x:X0-8, y:92, 'text-anchor':'end', 'font-size':'10.5', fill:'#7c7566', text:'场强'}, gBase);
+    var i;
+    for (i=0;i<=4;i++){
+      var xx = X0 + (X1-X0)*i/4;
+      el('line', {x1:xx, y1:Y, x2:xx, y2:Y+5, stroke:'#7c7566'}, gBase);
+      el('text', {x:xx, y:Y+18, 'text-anchor':'middle', 'font-size':'10', fill:'#7c7566', text:(i === 0 ? '0' : (i === 1 ? 'π' : num(i,0)+'π'))}, gBase);
+    }
+    el('text', {x:X1-4, y:64, 'text-anchor':'end', 'font-size':'10.5', fill:'#1f5c5f', text:'E'}, gBase);
+    el('text', {x:X1-4, y:82, 'text-anchor':'end', 'font-size':'10.5', fill:'#a8442c', text:'B'}, gBase);
+
+    el('circle', {cx:565, cy:185, r:86, fill:'none', stroke:'#e9e1d0', 'stroke-width':'1.2'}, gBase);
+    el('line', {x1:565, y1:185, x2:565, y2:105, stroke:'#1f5c5f', 'stroke-width':'2'}, gBase);
+    el('polygon', {points:'565,96 560,110 570,110', fill:'#1f5c5f'}, gBase);
+    el('line', {x1:565, y1:185, x2:645, y2:185, stroke:'#a8442c', 'stroke-width':'2'}, gBase);
+    el('polygon', {points:'654,185 640,180 640,190', fill:'#a8442c'}, gBase);
+    el('text', {x:548, y:108, 'font-size':'11', fill:'#1f5c5f', text:'E'}, gBase);
+    el('text', {x:638, y:174, 'font-size':'11', fill:'#a8442c', text:'B'}, gBase);
+    el('text', {x:565, y:310, 'text-anchor':'middle', 'font-size':'11', fill:'#7c7566', text:'沿 k 看：空间夹角恒为 90°'}, gBase);
+
+    function draw(){
+      L.clear(gDyn);
+      var phi = parseFloat(document.getElementById('s-phi').value)*Math.PI/180;
+      var i, th, e, b, x, d1 = '', d2 = '';
+      for (i=0;i<=240;i++){
+        th = 4*Math.PI*i/240;
+        x = X0 + (X1-X0)*i/240;
+        e = A*Math.cos(th);
+        b = A*Math.cos(th - phi);
+        d1 += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + (Y-e).toFixed(1);
+        d2 += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + (Y-b).toFixed(1);
+      }
+      el('path', {d:d1, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.1'}, gDyn);
+      el('path', {d:d2, fill:'none', stroke:'#a8442c', 'stroke-width':'2.1', 'stroke-dasharray':'5 4'}, gDyn);
+      var dev = 2*Math.abs(Math.sin(phi/2));
+      document.getElementById('phase-read').innerHTML =
+        'φ = '+num(parseFloat(document.getElementById('s-phi').value),0)+'°　'+
+        '旋度方程最大偏差 = <b>'+num(dev,3)+'</b>（归一化）　'+
+        (Math.abs(dev) < 0.01 ? 'E 与 B 同相，两条旋度方程同时成立' : 'E 与 B 错相，方程对不上');
+    }
+    L.bind('s-phi', draw);
+  })();
+
+  /* ---------- 图 2-09 偏振角 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-pol svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CX = 270, CY = 185, R = 100;
+
+    el('circle', {cx:CX, cy:CY, r:R, fill:'none', stroke:'#e9e1d0', 'stroke-width':'1.2'}, gBase);
+    el('line', {x1:CX-R-20, y1:CY, x2:CX+R+20, y2:CY, stroke:'#d5ccb9', 'stroke-width':'1'}, gBase);
+    el('line', {x1:CX, y1:CY-R-20, x2:CX, y2:CY+R+20, stroke:'#d5ccb9', 'stroke-width':'1'}, gBase);
+    el('text', {x:CX+R+24, y:CY+4, 'font-size':'10.5', fill:'#7c7566', text:'e₁'}, gBase);
+    el('text', {x:CX-6, y:CY-R-26, 'font-size':'10.5', fill:'#7c7566', text:'e₂'}, gBase);
+    el('text', {x:470, y:120, 'font-size':'12', fill:'#1c1b18', text:'E = E₀ (cos θ e₁ + sin θ e₂)'}, gBase);
+    el('text', {x:470, y:146, 'font-size':'11', fill:'#7c7566', text:'只有 e₁ 与 e₂ 两个独立方向'}, gBase);
+    el('text', {x:470, y:172, 'font-size':'11', fill:'#7c7566', text:'B 永远比 E 多转 90°'}, gBase);
+
+    function head(x1, y1, x2, y2, color){
+      var a = Math.atan2(y2-y1, x2-x1);
+      var p1 = [x2-10*Math.cos(a-0.42), y2-10*Math.sin(a-0.42)];
+      var p2 = [x2-10*Math.cos(a+0.42), y2-10*Math.sin(a+0.42)];
+      el('polygon', {points:p1[0]+','+p1[1]+' '+p2[0]+','+p2[1]+' '+x2+','+y2, fill:color}, gDyn);
+    }
+    function arrow(x1, y1, x2, y2, color, w){
+      el('line', {x1:x1, y1:y1, x2:x2, y2:y2, stroke:color, 'stroke-width':w || 2.2}, gDyn);
+      head(x1, y1, x2, y2, color);
+    }
+
+    function draw(){
+      L.clear(gDyn);
+      var th = parseFloat(document.getElementById('s-theta').value)*Math.PI/180;
+      var x = CX + R*Math.cos(th), y = CY - R*Math.sin(th);
+      var xb = CX + R*Math.cos(th + Math.PI/2), yb = CY - R*Math.sin(th + Math.PI/2);
+
+      el('line', {x1:CX, y1:CY, x2:CX+R, y2:CY, stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'5 4'}, gDyn);
+      el('line', {x1:CX, y1:CY, x2:CX, y2:CY-R, stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'5 4'}, gDyn);
+      el('line', {x1:x, y1:y, x2:x, y2:CY, stroke:'#1f5c5f', 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gDyn);
+      el('line', {x1:x, y1:y, x2:CX, y2:y, stroke:'#1f5c5f', 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gDyn);
+      arrow(CX, CY, x, y, '#1f5c5f', 2.4);
+      arrow(CX, CY, xb, yb, '#a8442c', 2.4);
+      el('text', {x:x+8, y:y-6, 'font-size':'11', fill:'#1f5c5f', text:'E'}, gDyn);
+      el('text', {x:xb+8, y:yb-6, 'font-size':'11', fill:'#a8442c', text:'B'}, gDyn);
+      el('circle', {cx:CX, cy:CY, r:3, fill:'#1c1b18'}, gDyn);
+
+      document.getElementById('pol-read').innerHTML =
+        'θ = '+num(parseFloat(document.getElementById('s-theta').value),0)+'°　'+
+        'E₁ = E₀cosθ = <b>'+num(Math.cos(th),3)+'</b> statV/cm　'+
+        'E₂ = E₀sinθ = <b>'+num(Math.sin(th),3)+'</b> statV/cm　|E| = 1.00 statV/cm';
+    }
+    L.bind('s-theta', draw);
+  })();
+
+  /* ---------- 图 2-10 介质中的波长 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-medium svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0 = 70, X1 = 670, Y1 = 110, Y2 = 270, A = 38, LAM0 = 30;
+
+    el('line', {x1:X0, y1:Y1, x2:X1, y2:Y1, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('line', {x1:X0, y1:Y2, x2:X1, y2:Y2, stroke:'#e9e1d0', 'stroke-width':'1'}, gBase);
+    el('text', {x:X0-8, y:Y1-A-6, 'text-anchor':'end', 'font-size':'11', fill:'#7c7566', text:'真空'}, gBase);
+    el('text', {x:X0-8, y:Y2-A-6, 'text-anchor':'end', 'font-size':'11', fill:'#7c7566', text:'介质'}, gBase);
+    el('text', {x:X1, y:Y1-A-6, 'text-anchor':'end', 'font-size':'10.5', fill:'#1f5c5f', text:'λ₀ = 30 cm'}, gBase);
+
+    function px(xcm){ return X0 + xcm/60*(X1-X0); }
+
+    function draw(){
+      L.clear(gDyn);
+      var n = parseFloat(document.getElementById('s-n').value);
+      var lam = LAM0/n;
+      var i, xcm, y, d;
+
+      d = '';
+      for (i=0;i<=300;i++){
+        xcm = 60*i/300;
+        y = Y1 - A*Math.cos(2*Math.PI*xcm/LAM0);
+        d += (i === 0 ? 'M' : 'L') + px(xcm).toFixed(1) + ' ' + y.toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+
+      d = '';
+      for (i=0;i<=300;i++){
+        xcm = 60*i/300;
+        y = Y2 - A*Math.cos(2*Math.PI*xcm/lam);
+        d += (i === 0 ? 'M' : 'L') + px(xcm).toFixed(1) + ' ' + y.toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:'#a8442c', 'stroke-width':'2'}, gDyn);
+
+      var xa = px(0), xb = px(lam);
+      el('line', {x1:xa, y1:Y1+A+16, x2:xb, y2:Y1+A+16, stroke:'#a9853f', 'stroke-width':'1.3'}, gDyn);
+      el('line', {x1:xa, y1:Y1+A+11, x2:xa, y2:Y1+A+21, stroke:'#a9853f', 'stroke-width':'1.3'}, gDyn);
+      el('line', {x1:xb, y1:Y1+A+11, x2:xb, y2:Y1+A+21, stroke:'#a9853f', 'stroke-width':'1.3'}, gDyn);
+      el('text', {x:(xa+xb)/2, y:Y1+A+34, 'text-anchor':'middle', 'font-size':'10.5', fill:'#a9853f', text:'λ₀'}, gDyn);
+
+      var xc = px(lam);
+      el('line', {x1:xa, y1:Y2+A+16, x2:xc, y2:Y2+A+16, stroke:'#a9853f', 'stroke-width':'1.3'}, gDyn);
+      el('line', {x1:xa, y1:Y2+A+11, x2:xa, y2:Y2+A+21, stroke:'#a9853f', 'stroke-width':'1.3'}, gDyn);
+      el('line', {x1:xc, y1:Y2+A+11, x2:xc, y2:Y2+A+21, stroke:'#a9853f', 'stroke-width':'1.3'}, gDyn);
+      el('text', {x:(xa+xc)/2, y:Y2+A+34, 'text-anchor':'middle', 'font-size':'10.5', fill:'#a9853f', text:'λ = λ₀/n'}, gDyn);
+
+      document.getElementById('medium-read').innerHTML =
+        'n = '+num(n,2)+'　v = c/n = <b>'+num(C/n/1e9,2)+'×10⁹</b> cm/s　'+
+        'λ = 30/n = <b>'+num(lam,2)+'</b> cm　f = 1.0 GHz（不变）';
+    }
+    L.bind('s-n', draw);
+  })();
+})();
+</script>
+</body>
+</html>

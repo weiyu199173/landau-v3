@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第八卷 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<style>
+  .toc-ch{
+    display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+    margin:36px 0 2px; padding-bottom:7px; border-bottom:1px solid var(--ink);
+  }
+  .toc-ch .n{font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--teal)}
+  .toc-ch .t{font-family:var(--serif); font-size:19px; font-weight:700}
+  .toc-ch .d{font-family:var(--sans); font-size:12px; color:var(--muted)}
+  .toc-ch .c{margin-left:auto; font-family:var(--mono); font-size:11px; color:var(--muted)}
+  .cover-tag{display:inline-block; margin:0 6px 6px 0; padding:2px 8px; border:1px solid #d8cfbd;
+    border-radius:2px; font-family:var(--mono); font-size:10.5px; color:#7c7566; letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第八卷</span></a>
+  <nav class="topnav" aria-label="章导航">
+    <a href="#ch1">01–04</a><a href="#ch2">05–07</a><a href="#ch3">08–10</a>
+    <a href="../vol7/index.html">第七卷</a>
+    <a href="../index.html">总目录</a>
+    <a href="../spec.html">规范</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="cover">
+  <div class="cover-grid">
+    <div>
+      <div class="series">第 8 卷 · 3 章 · 10 节 · 60 学时</div>
+      <h1>从作用量<br>到场方程<small>朗道《场论》本体 · 第二版</small></h1>
+      <p class="intro">第八卷把“场”从一句口号变成一套可算的东西。质点力学给每个质点一个 \(q_i(t)\)，场论给每个时空点一个值；作用量从 \(\int L\,\mathrm dt\) 变成 \(\int\mathcal L\,\mathrm d^4x\)，多出来的不是记账，而是“相邻点的差异也算能量”。</p>
+      <p class="intro">10 节课、38 幅手绘图。第 1 章从弹簧链的连续极限写出拉格朗日密度，用标量场与电磁场练手；第 2 章把电磁场的能量、动量、应力装进一张 \(T^{\mu\nu}\)，再做多极展开与程函近似；第 3 章把度规当动力学变量，推爱因斯坦–希尔伯特作用量，讲透能量动量赝张量，最后接到史瓦西解、引力红移与 FRW 宇宙学。</p>
+      <div>
+        <span class="cover-tag">c = 1</span><span class="cover-tag">号差 (+,-,-,-)</span>
+        <span class="cover-tag">T 的符号只取一套</span><span class="cover-tag">P 的 √4π 方向</span>
+      </div>
+      <div class="sign">朱纯 著 · 2026 · 第八卷，共 10 节</div>
+    </div>
+
+    <div class="cover-art">
+      <svg viewBox="0 0 720 560" role="img" aria-label="第八卷六块主题：场、作用量密度、规范变换、能动张量、赝张量、宇宙学红移">
+        <rect x="0" y="0" width="720" height="560" fill="#fffdf6"/>
+        <g stroke="#e9e1d0" stroke-width="1">
+          <line x1="360" y1="0" x2="360" y2="560"/>
+          <line x1="0" y1="186" x2="720" y2="186"/>
+          <line x1="0" y1="372" x2="720" y2="372"/>
+        </g>
+
+        <!-- 01 场 -->
+        <g>
+          <text x="26" y="30" font-family="monospace" font-size="11" fill="#1f5c5f">01 / 场：每点一个值</text>
+          <g stroke="#e9e1d0" stroke-width="1">
+            <line x1="46" y1="70" x2="326" y2="70"/><line x1="46" y1="110" x2="326" y2="110"/>
+            <line x1="46" y1="150" x2="326" y2="150"/><line x1="86" y1="52" x2="86" y2="168"/>
+            <line x1="146" y1="52" x2="146" y2="168"/><line x1="206" y1="52" x2="206" y2="168"/>
+            <line x1="266" y1="52" x2="266" y2="168"/>
+          </g>
+          <g fill="#1f5c5f">
+            <circle cx="86" cy="70" r="3"/><circle cx="146" cy="70" r="4.5"/><circle cx="206" cy="70" r="3.5"/><circle cx="266" cy="70" r="5"/>
+            <circle cx="86" cy="110" r="5"/><circle cx="146" cy="110" r="3"/><circle cx="206" cy="110" r="4"/><circle cx="266" cy="110" r="3"/>
+            <circle cx="86" cy="150" r="3.5"/><circle cx="146" cy="150" r="5"/><circle cx="206" cy="150" r="3"/><circle cx="266" cy="150" r="4.5"/>
+          </g>
+          <text x="30" y="178" font-family="sans-serif" font-size="11.5" fill="#7c7566">\(\phi(x,t)\)：不是粒子云，是函数</text>
+        </g>
+
+        <!-- 02 作用量 -->
+        <g>
+          <text x="386" y="30" font-family="monospace" font-size="11" fill="#1f5c5f">02 / 作用量：密度乘体积</text>
+          <path d="M 406 70 L 406 160 L 690 160" fill="none" stroke="#7c7566" stroke-width="1"/>
+          <path d="M 406 150 Q 500 60 590 120 T 690 90" fill="none" stroke="#1f5c5f" stroke-width="2"/>
+          <g fill="#a9853f" opacity=".35">
+            <rect x="430" y="120" width="24" height="40"/><rect x="470" y="100" width="24" height="60"/>
+            <rect x="510" y="88" width="24" height="72"/><rect x="550" y="96" width="24" height="64"/>
+            <rect x="590" y="108" width="24" height="52"/><rect x="630" y="96" width="24" height="64"/>
+          </g>
+          <text x="430" y="180" font-family="sans-serif" font-size="11.5" fill="#7c7566">\(\sum \mathcal L\Delta V\Delta t\;\to\;\int\mathcal L\,\mathrm d^4x\)</text>
+        </g>
+
+        <!-- 03 规范 -->
+        <g>
+          <text x="26" y="216" font-family="monospace" font-size="11" fill="#1f5c5f">03 / 规范：同一条物理轨道</text>
+          <path d="M 50 330 Q 150 250 300 300" fill="none" stroke="#1f5c5f" stroke-width="2"/>
+          <path d="M 50 348 Q 150 268 300 318" fill="none" stroke="#a9853f" stroke-width="1.3" stroke-dasharray="5 4"/>
+          <path d="M 270 306 L 300 300 L 288 326" fill="none" stroke="#7c7566" stroke-width="1"/>
+          <text x="60" y="262" font-family="sans-serif" font-size="11" fill="#1f5c5f">\(A_\mu\)</text>
+          <text x="230" y="286" font-family="sans-serif" font-size="11" fill="#a9853f">\(A_\mu+\partial_\mu\chi\)</text>
+          <text x="30" y="366" font-family="sans-serif" font-size="11.5" fill="#7c7566">换势不改 \(F_{\mu\nu}\)，但会改作用量的边界项</text>
+        </g>
+
+        <!-- 04 能动张量 -->
+        <g>
+          <text x="386" y="216" font-family="monospace" font-size="11" fill="#1f5c5f">04 / 能动张量：一张 4×4 表</text>
+          <g stroke="#d8cfbd" stroke-width="1">
+            <rect x="430" y="240" width="220" height="100" fill="#fffdf6"/>
+            <line x1="485" y1="240" x2="485" y2="340"/><line x1="540" y1="240" x2="540" y2="340"/><line x1="595" y1="240" x2="595" y2="340"/>
+            <line x1="430" y1="265" x2="650" y2="265"/><line x1="430" y1="290" x2="650" y2="290"/><line x1="430" y1="315" x2="650" y2="315"/>
+          </g>
+          <rect x="430" y="240" width="55" height="25" fill="#a9853f" opacity=".55"/>
+          <rect x="485" y="240" width="55" height="25" fill="#1f5c5f" opacity=".35"/>
+          <rect x="430" y="265" width="55" height="25" fill="#1f5c5f" opacity=".35"/>
+          <text x="436" y="258" font-family="sans-serif" font-size="9.5" fill="#1c1b18">T⁰⁰</text>
+          <text x="436" y="366" font-family="sans-serif" font-size="11.5" fill="#7c7566">能量密度、能流、动量密度、应力各占一块</text>
+        </g>
+
+        <!-- 05 赝张量 -->
+        <g>
+          <text x="26" y="402" font-family="monospace" font-size="11" fill="#1f5c5f">05 / 赝张量：引力能量不是张量</text>
+          <g stroke="#e9e1d0" stroke-width="1">
+            <path d="M 50 470 Q 120 440 300 460" fill="none"/><path d="M 50 500 Q 120 470 300 490" fill="none"/>
+            <path d="M 80 440 L 80 520"/><path d="M 140 446 L 140 526"/><path d="M 200 452 L 200 532"/><path d="M 260 456 L 260 536"/>
+          </g>
+          <text x="88" y="478" font-family="serif" font-size="14" fill="#a8442c">\(t^{ik}\)</text>
+          <text x="188" y="500" font-family="sans-serif" font-size="11" fill="#7c7566">局部惯性系里为零，潮汐不为零</text>
+          <text x="30" y="548" font-family="sans-serif" font-size="11.5" fill="#7c7566">换坐标就变；守恒只对 \(T^{ik}+t^{ik}\) 成立</text>
+        </g>
+
+        <!-- 06 红移 -->
+        <g>
+          <text x="386" y="402" font-family="monospace" font-size="11" fill="#1f5c5f">06 / 红移：\(a(t)\) 把波长拉长</text>
+          <circle cx="540" cy="486" r="32" fill="none" stroke="#1f5c5f" stroke-width="1.5"/>
+          <circle cx="540" cy="486" r="50" fill="none" stroke="#1f5c5f" stroke-width="1" opacity=".55"/>
+          <circle cx="540" cy="486" r="68" fill="none" stroke="#a9853f" stroke-width="1.1" stroke-dasharray="4 4"/>
+          <path d="M 520 486 Q 530 474 540 486 T 560 486" fill="none" stroke="#a8442c" stroke-width="1.5"/>
+          <path d="M 510 486 Q 525 468 540 486 T 570 486" fill="none" stroke="#a8442c" stroke-width="1.5" opacity=".55"/>
+          <text x="604" y="480" font-family="sans-serif" font-size="11" fill="#7c7566">\(1+z=a_0/a\)</text>
+          <text x="386" y="548" font-family="sans-serif" font-size="11.5" fill="#7c7566">红移记录的是“光出发时宇宙有多大”</text>
+        </g>
+      </svg>
+      <div class="cap">图 0-08　第八卷的六块主题：场、作用量密度、规范变换、能动张量、赝张量、宇宙学红移。</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:40px"><span>本 卷 的 四 个 口 径</span><span>旧稿在这四处栽过</span></div>
+
+  <div class="read-note">
+    <p><b>单位与号差。</b>理论推导统一 \(c=1\)，号差 \((+,-,-,-)\)，\(x^0=ct\)。第 3 章保留 \(G\) 显式，方便与第七卷的 \(8\pi G\) 对照；只有纯几何估计才令 \(G=1\)，并在页内声明。算例恢复 \(c,\hbar,G\)，每个数带单位。</p>
+    <p><b>T 的符号只取一套。</b>本卷统一
+      \[ S_{\rm m}=-\int\mathcal L_{\rm m}\sqrt{-g}\,\mathrm d^{4}x,\qquad
+         T_{\mu\nu}=-\frac{2}{\sqrt{-g}}\frac{\delta S_{\rm m}}{\delta g^{\mu\nu}}. \]
+      于是 \(\delta S_{\rm m}=-\frac12\int T_{\mu\nu}\delta g^{\mu\nu}\sqrt{-g}\,\mathrm d^{4}x\)。若谁把作用量写成 \(S_{\rm m}=+\int\mathcal L_{\rm m}\sqrt{-g}\)，T 的整体符号就翻，必须整页一致；不要在同一页里混用两套。</p>
+    <p><b>电磁单位的 \(\sqrt{4\pi}\) 方向。</b>本卷第 1、2 章用 Lorentz–Heaviside，朗道原文用高斯。统一为
+      \[ E_{\rm HL}=\frac{E_{\rm G}}{\sqrt{4\pi}},\quad
+         B_{\rm HL}=\frac{B_{\rm G}}{\sqrt{4\pi}},\quad
+         D_{\rm HL}=\frac{D_{\rm G}}{\sqrt{4\pi}},\quad
+         P_{\rm HL}=\sqrt{4\pi}\,P_{\rm G}, \]
+      \[ \rho_{\rm HL}=\sqrt{4\pi}\rho_{\rm G},\quad
+         j_{\rm HL}=\sqrt{4\pi}j_{\rm G},\quad
+         A_{\rm HL}=\frac{A_{\rm G}}{\sqrt{4\pi}},\quad
+         \varphi_{\rm HL}=\frac{\varphi_{\rm G}}{\sqrt{4\pi}}. \]
+      关键自洽式是 \(D_{\rm G}=E_{\rm G}+4\pi P_{\rm G}\) 与 \(D_{\rm HL}=E_{\rm HL}+P_{\rm HL}\) 同时成立：E、B、D 除以 \(\sqrt{4\pi}\)，P、ρ、j 乘以 \(\sqrt{4\pi}\)。P 与 E 的方向相反，不能一起乘或一起除。</p>
+    <p><b>赝张量、坍缩、红移。</b>§97–§99 在 L7-08 讲透：为什么引力能量只能是赝张量、守恒恒等式、ADM 面积分、弱场负能。§100–§102 的坍缩动力学**本卷不覆盖**，L7-09 有醒目的边界面板说明理由。§103–§106 的红移在 L7-09（引力红移）与 L7-10（宇宙学红移）补齐，太阳 \(z=2.123\times10^{-6}\)、天狼星 B \(2.55\times10^{-4}\)、Pound–Rebka \(2.45\times10^{-15}\)、CMB \(z=1089.9\to T=2973\ \mathrm K\) 都要出现。</p>
+  </div>
+
+  <div class="section-title"><span>本 卷 目 录</span><span>3 章 · 10 节 · 38 幅图</span></div>
+
+  <div class="toc-ch" id="ch1">
+    <span class="n">第 1 章</span><span class="t">相对论性场论基础</span>
+    <span class="d">从弹簧链的连续极限写出密度，再把标量场与电磁场各变分一遍</span><span class="c">4 节 · 24 学时 · 15 幅</span>
+  </div>
+  <div class="toc">
+    <a class="toc-item" href="L7-01.html"><span class="no">01</span><span class="tt">从质点力学到场论：为什么需要拉格朗日密度<small>连续极限 · 场自由度 · 局域性 · 欧拉–拉格朗日</small></span><span class="time">6 学时</span></a>
+    <a class="toc-item" href="L7-02.html"><span class="no">02</span><span class="tt">场的相对论性不变性与四维记号<small>洛伦兹标量 · 上下标 · 号差 · HL↔高斯</small></span><span class="time">6 学时</span></a>
+    <a class="toc-item" href="L7-03.html"><span class="no">03</span><span class="tt">标量场：Klein–Gordon 方程与能动张量<small>KG · 正则 T · 改进 T · 能量密度</small></span><span class="time">6 学时</span></a>
+    <a class="toc-item" href="L7-04.html"><span class="no">04</span><span class="tt">电磁场的拉格朗日密度与规范不变<small>−¼F²−j·A · 变分 · 规范 · 守恒电流</small></span><span class="time">6 学时</span></a>
+  </div>
+
+  <div class="toc-ch" id="ch2">
+    <span class="n">第 2 章</span><span class="t">电磁场与能动张量</span>
+    <span class="d">把能量、动量、应力装进一张表，再用多极展开与程函近似读远处的场</span><span class="c">3 节 · 18 学时 · 11 幅</span>
+  </div>
+  <div class="toc">
+    <a class="toc-item" href="L7-05.html"><span class="no">05</span><span class="tt">电磁场的能动张量：坡印廷定理与应力<small>Tμν · 坡印廷 · 麦克斯韦应力 · Belinfante</small></span><span class="time">6 学时</span></a>
+    <a class="toc-item" href="L7-06.html"><span class="no">06</span><span class="tt">恒定场与多极展开<small>库仑 1/r · 单极/偶极/四极 · 球壳定理</small></span><span class="time">6 学时</span></a>
+    <a class="toc-item" href="L7-07.html"><span class="no">07</span><span class="tt">电磁波与光的传播：从平面波到程函<small>两偏振 · 程函 · 几何光学 · 视超光速</small></span><span class="time">6 学时</span></a>
+  </div>
+
+  <div class="toc-ch" id="ch3">
+    <span class="n">第 3 章</span><span class="t">引力场与场论的边界</span>
+    <span class="d">度规自己就是场；作用量、赝张量、史瓦西解与红移，最后收口到八卷地图</span><span class="c">3 节 · 18 学时 · 12 幅</span>
+  </div>
+  <div class="toc">
+    <a class="toc-item" href="L7-08.html"><span class="no">08</span><span class="tt">引力场作为场论：作用量与场方程<small>EH 作用量 · 边界项 · 赝张量 · ADM</small></span><span class="time">6 学时</span></a>
+    <a class="toc-item" href="L7-09.html"><span class="no">09</span><span class="tt">引力场方程与史瓦西解<small>弱场 · 史瓦西 · 三大检验 · 红移</small></span><span class="time">6 学时</span></a>
+    <a class="toc-item" href="L7-10.html"><span class="no">10</span><span class="tt">引力波、宇宙学与结课<small>TT · 四极 · FRW 红移 · 八卷收束</small></span><span class="time">6 学时</span></a>
+  </div>
+
+  <div class="section-title" style="margin-top:40px"><span>覆 盖 边 界</span><span>§97–§106</span></div>
+  <div class="read-note">
+    <p><b>§97–§99　精读。</b>L7-08 第七步讲透能量动量赝张量：为什么不是张量、\(t^{ik}\) 的定义与超势、\(\partial_k[(-g)(T^{ik}+t^{ik})]=0\) 的恒等式、ADM 面积分、弱场 \(t^{00}<0\) 与太阳的 \(-2.28\times10^{41}\ \mathrm J\)。这一块是前七卷“能量守恒”的兑现点，不许一句带过。</p>
+    <p><b>§100–§102　本卷不覆盖。</b>坍缩动力学、视界形成过程、旋转/非球坍缩、数值相对论与坍缩后的天体物理，本卷都不讲。原因：本卷定位是“作用量—场方程—解”的场论本体，不是数值相对论或天体物理；L7-10 只用超新星作数量级例子。L7-09 用醒目面板列出这条边界，不把“不覆盖”含混成“从略”。</p>
+    <p><b>§103–§106　精读。</b>L7-09 补齐引力红移：\(1+z=\sqrt{g_{00}(o)/g_{00}(e)}\approx1+\Phi_o-\Phi_e\)，太阳 \(2.123\times10^{-6}\)、天狼星 B \(2.55\times10^{-4}\)、Pound–Rebka \(2.45\times10^{-15}\)。L7-10 补齐宇宙学红移：\(1+z=a_0/a_e\)、\(T\propto1/a\)、CMB \(z=1089.9\to2973\ \mathrm K\)，并说明 \(z\ll1\) 才近似多普勒。</p>
+  </div>
+
+  <div class="read-note">
+    <p><b>怎么用这一卷。</b>10 节按顺序读，每节 6 学时。第 1 章先把“密度”与“变分”练熟；第 2 章把 \(T^{\mu\nu}\) 与多极展开当成一套工具；第 3 章再回到引力，才会明白为什么第七卷的 \(8\pi G\) 不是天上掉下来的。每节末尾三道练习，解答默认折叠。</p>
+    <p><b>图怎么用。</b>38 幅图里大半带滑块或按钮：拖格点数看连续极限怎么收敛，拖质量看 KG 色散怎么张开，拖 \(w\) 与 \(a\) 看红移怎么随尺度因子走，拖坐标尺度看赝张量怎么“一换坐标就变”。拖到极端值，看公式在哪一刻失效。</p>
+    <p><b>离线可读。</b>整个目录可以直接在本地打开，公式由 <code>assets/</code> 里的 KaTeX 渲染，没有一次网络请求。手机竖屏、桌面宽屏都验过：无横向溢出，无控制台报错。</p>
+  </div>
+
+  <div class="section-title" style="margin-top:44px"><span>设 计 与 制 作</span><span>第二版</span></div>
+  <p style="font-size:16.5px;color:var(--ink-2);max-width:44em">视觉规范、图示语言、交互约定与文风禁令，另见 <a href="../spec.html">《第二版视觉与图文规范》</a>。第七卷 22 节在 <a href="../vol7/index.html">第七卷目录</a>，第六卷 23 节在 <a href="../vol6/index.html">第六卷目录</a>，第五卷 23 节在 <a href="../vol5/index.html">第五卷目录</a>，第四卷 23 节在 <a href="../vol4/index.html">第四卷目录</a>，第三卷 19 节在 <a href="../vol3/index.html">第三卷目录</a>，第二卷 28 节在 <a href="../vol2/index.html">第二卷目录</a>，第一卷 30 节在 <a href="../sample/index.html">第一卷目录</a>。</p>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第八卷 · 朱纯 著 · 断网可读</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

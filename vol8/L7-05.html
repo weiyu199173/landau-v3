@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L7-05 电磁场的能动张量：坡印廷定理与应力 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 8 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L7-01.html">01</a><a href="L7-02.html">02</a><a href="L7-03.html">03</a>
+    <a href="L7-04.html">04</a><a href="L7-05.html">05</a><a href="L7-06.html">06</a>
+    <a href="L7-07.html">07</a><a href="L7-08.html">08</a><a href="L7-09.html">09</a>
+    <a href="L7-10.html">10</a><a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 8 卷 · 第 2 章 · L7-05</span></div>
+  <h1>电磁场的能动张量：坡印廷定理与应力</h1>
+  <p class="standfirst">一节干电池接一只电阻，导线里的电子每秒只挪零点几毫米，电阻却在合上开关后几乎立刻烫起来。能量没有跟着电子从电池爬到电阻；它从电池周围的场里横着穿出去，穿过导线外的空间，落进电阻的表面。要说清这条路，光有能量密度不够，还得记录能流、动量和应力——十六个格子，一张表。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 6 学时</span>
+    <span>前置：L7-04 电磁场作用量、第六卷麦克斯韦方程与坡印廷定理</span>
+    <span>这一节解决：\(T^{\mu\nu}\) 的构造 · 坡印廷矢量 · 麦克斯韦应力 · Belinfante 改进</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本页的单位只取一套。</b>取 \(c=1\)，号差 \((+,-,-,-)\)，\(g_{\mu\nu}=\mathrm{diag}(1,-1,-1,-1)\)，\(x^0=t\)。电磁场用 Lorentz–Heaviside 制：\(\mathcal L=-\frac14F_{\alpha\beta}F^{\alpha\beta}\)，\(F^{0i}=-E_i\)，\(F^{ij}=-\varepsilon_{ijk}B_k\)，\(F^2\equiv F_{\alpha\beta}F^{\alpha\beta}=-2E^2+2B^2\)。</p>
+  <p><b>物质的能动张量按本卷统一的一套写。</b>\(S_{\rm m}=-\int\mathcal L_{\rm m}\sqrt{-g}\,\mathrm d^4x\)，\(T_{\mu\nu}=-\frac{2}{\sqrt{-g}}\frac{\delta S_{\rm m}}{\delta g^{\mu\nu}}\)，于是 \(\delta S_{\rm m}=-\frac12\int T_{\mu\nu}\delta g^{\mu\nu}\sqrt{-g}\,\mathrm d^4x\)。电磁场按同一套定义算出的张量是 \(T^{\mu\nu}=-F^{\mu\alpha}F^\nu{}_\alpha+\frac14g^{\mu\nu}F^2\)，能量密度为正。别的书常把 \(F\) 或作用量的符号取反，写出的式子整体差一个负号；检查办法只有一条：\(T^{00}\) 必须等于 \(+\frac12(E^2+B^2)\)。</p>
+</div>
+
+<p class="lede">上一课把 \(-\frac14F^2-j\cdot A\) 变分到底，得到麦克斯韦方程。作用量管的事不止方程。它在时空平移下不变，按诺特第一定理，这份不变性会交出一张守恒流表；表的四个分量是能量与动量，表内每一格是它们怎么流动。麻烦在于诺特直接交出的那张表不能直接读：它不对称，还依赖 \(A_\mu\)。把它修成可读的形式，要补一块不影响总账的全散度，这一步叫 Belinfante 改进。修好之后，能量密度、坡印廷矢量、麦克斯韦应力各自落在固定的格子里，坡印廷定理就是表的第 0 行。</p>
+
+<h2 id="s-L7-05-01">灯泡亮起时，能量走的是导线外面的路</h2>
+
+<p>一节 \(1.5\ \mathrm V\) 的干电池接一只 \(1\ \Omega\) 的电阻，电流 \(1.5\ \mathrm A\)，电阻上每秒发热 \(2.25\ \mathrm W\)。铜导线里的电子漂移速度只有每秒零点几毫米；从电池到电阻不过几十厘米，电子要走十几分钟。可合上开关，电阻几乎是立刻烫起来。能量没有搭电子的便车。</p>
+
+<p>它走的是另一条路。电池内部的非静电力把正电荷从负极搬到正极，正极附近堆积正电荷、负极附近堆积负电荷，导线外的空间里因此有电场；电流在导线周围产生磁场。这两片场在导线外处处相交，\(\mathbf E\times\mathbf B\) 从电池指向电阻。能量沿着导线外的空间流过去，在电阻表面进入电阻，变成焦耳热。想通这一点，需要的不只是“能量密度”一个数：还得知道能量往哪个方向流、每秒钟穿过多少面积。</p>
+
+<p>再往深一层，场还携带动量。光压把彗尾吹偏，激光镊子把微粒推着走，靠的都是场的动量。动量是矢量，携带它的“流”还要指定穿过哪个面：沿 \(x\) 的动量可以穿过垂直于 \(x\) 的面，也可以穿过垂直于 \(y\) 的面，两者不是一回事。一个标量装不下能量密度，一个矢量装不下动量流；能同时装下“密度”和“沿每个方向的通量”的对象，只能是二阶张量。</p>
+
+<p>有人会问：既然能量密度是 \(\frac12(E^2+B^2)\)、能流是 \(\mathbf E\times\mathbf B\)，直接背下来不就行了？在真空平面波里，这两个式子确实够用；一旦场随时间变、或存在电荷，光有这两条就无法回答“能量从哪来、到哪去”。静电场里 \(\mathbf E\times\mathbf B=0\)，可电容器放电时能量明明在流动——流动发生在放电的暂态，磁场冒出来，\(\mathbf E\times\mathbf B\) 才不为零。把 \(u\) 与 \(\mathbf S\) 当成两条独立公式，遇到这种过程只能一条条补；装进张量，补的方式由协变性和守恒律唯一确定。</p>
+
+<p>先把账写成积分形式。取一块体积 \(V\)，里面的电磁能量记 \(U=\int_Vu\,\mathrm d^3x\)。能量只能从边界流走：</p>
+
+<div class="eq" id="eq-8-2-5-01">
+  \[ \frac{\mathrm dU}{\mathrm dt}=-\oint_{\partial V}\mathbf S\cdot\mathrm d\mathbf A. \]
+</div>
+
+<p>\(\mathbf S\) 是单位时间穿过单位面积的能量，方向就是能流方向。用散度定理把面积分换成体积分，\(V\) 任意，得到局域式。四维写法把这层“密度—通量”关系一次装完：</p>
+
+<div class="eq" id="eq-8-2-5-02">
+  \[ \partial_\mu T^{\mu\nu}=0,\qquad
+     \nu=0:\ \ \partial_t u+\nabla\cdot\mathbf S=0. \]
+</div>
+
+<p>\(\nu=0\) 那一列是能量：\(T^{00}\) 是能量密度，\(T^{0i}\) 是能流。\(\nu=i\) 那三列是动量：\(T^{i0}\) 是动量密度，\(T^{ij}\) 是 \(i\) 方向动量沿 \(j\) 方向流出的通量。指标 \(\mu\) 记“流往哪个方向”，\(\nu\) 记“流的是哪一份荷”。四个 \(\nu\) 值、四个 \(\mu\) 值，十六个格子。左上角一格、第一行第一列六格、右下九格，三块各自回答一个问题。</p>
+
+<p>第三条理由是源。场不是孤立的：电荷在场上受力，场也从电荷那里拿走能量与动量。若场独自的账在有源处不平，差额必须正好等于电荷拿走的那份。这条要求把表的散度与洛伦兹力密度绑在一起，\(\partial_\mu T^{\mu\nu}_{\rm em}=-f^\nu\)，其中 \(f^0=\mathbf E\cdot\mathbf j\)、\(f^i=\rho E_i+(\mathbf j\times\mathbf B)_i\)。局域守恒与“场和物质交换”是同一句话的两半。</p>
+
+<p>真正把“必须是一张表”推到台面上的，是洛伦兹协变。换参考系时能量与动量互相混合：在静止系里只有能量的东西，在运动系里同时有动量和能流。两个独立公式 \(u\) 与 \(\mathbf S\) 各自变换，混完之后不再是同一个物理量的两块；只有把它们放进同一个二阶张量，变换才整齐。第 2 课的 \(F_{\mu\nu}\) 把 \(\mathbf E\) 与 \(\mathbf B\) 装在一起，理由完全相同。</p>
+
+<figure class="lab" id="fig-tmunu">
+  <div class="lab-head"><span class="fig-no">图 2-01</span><h3>一张表四个区：能量、能流、动量与应力各占一块</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="四乘四能动张量热图，左上角能量密度为零点五零，第一行第四格能流为零点二八，右下三乘三应力块含负值与剪应力">
+      <title>电磁场能动张量的四乘四热图</title>
+      <desc>四乘四方格，行列编号零到三。左上角赭金格是能量密度零点五零；第一行与第一列的青色格是能流与动量密度，其中 T03 与 T30 为零点二八，其余为零；右下朱红三乘三块是应力，T11 为负零点三九、T22 为零点三九、T12 与 T21 为负零点一五、T33 为零点五零。色块深浅按绝对值。</desc>
+      <path d="M118 56 h88 v56 h-88 Z" style="fill:var(--warm);fill-opacity:.78"/>
+      <path d="M206 56 h88 v56 h-88 Z" style="fill:none;stroke:var(--rule-soft);stroke-width:1"/>
+      <path d="M294 56 h88 v56 h-88 Z" style="fill:none;stroke:var(--rule-soft);stroke-width:1"/>
+      <path d="M382 56 h88 v56 h-88 Z" style="fill:var(--accent);fill-opacity:.47"/>
+      <path d="M118 112 h88 v56 h-88 Z" style="fill:none;stroke:var(--rule-soft);stroke-width:1"/>
+      <path d="M206 112 h88 v56 h-88 Z" style="fill:var(--red);fill-opacity:.62"/>
+      <path d="M294 112 h88 v56 h-88 Z" style="fill:var(--red);fill-opacity:.27"/>
+      <path d="M382 112 h88 v56 h-88 Z" style="fill:none;stroke:var(--rule-soft);stroke-width:1"/>
+      <path d="M118 168 h88 v56 h-88 Z" style="fill:none;stroke:var(--rule-soft);stroke-width:1"/>
+      <path d="M206 168 h88 v56 h-88 Z" style="fill:var(--red);fill-opacity:.27"/>
+      <path d="M294 168 h88 v56 h-88 Z" style="fill:var(--red);fill-opacity:.62"/>
+      <path d="M382 168 h88 v56 h-88 Z" style="fill:none;stroke:var(--rule-soft);stroke-width:1"/>
+      <path d="M118 224 h88 v56 h-88 Z" style="fill:var(--accent);fill-opacity:.47"/>
+      <path d="M206 224 h88 v56 h-88 Z" style="fill:none;stroke:var(--rule-soft);stroke-width:1"/>
+      <path d="M294 224 h88 v56 h-88 Z" style="fill:none;stroke:var(--rule-soft);stroke-width:1"/>
+      <path d="M382 224 h88 v56 h-88 Z" style="fill:var(--red);fill-opacity:.78"/>
+      <path class="grid" d="M118 56 V280 M206 56 V280 M294 56 V280 M382 56 V280 M470 56 V280 M118 56 H470 M118 112 H470 M118 168 H470 M118 224 H470 M118 280 H470"/>
+      <text class="lbl" x="118" y="34">ν →</text>
+      <text class="lbl" x="86" y="52">μ ↓</text>
+      <text class="lbl" x="162" y="46" text-anchor="middle">0</text>
+      <text class="lbl" x="250" y="46" text-anchor="middle">1</text>
+      <text class="lbl" x="338" y="46" text-anchor="middle">2</text>
+      <text class="lbl" x="426" y="46" text-anchor="middle">3</text>
+      <text class="lbl" x="106" y="92" text-anchor="end">0</text>
+      <text class="lbl" x="106" y="148" text-anchor="end">1</text>
+      <text class="lbl" x="106" y="204" text-anchor="end">2</text>
+      <text class="lbl" x="106" y="260" text-anchor="end">3</text>
+      <text class="lbl" x="162" y="92" text-anchor="middle" style="fill:var(--ink)">0.50</text>
+      <text class="lbl" x="250" y="92" text-anchor="middle">0</text>
+      <text class="lbl" x="338" y="92" text-anchor="middle">0</text>
+      <text class="lbl" x="426" y="92" text-anchor="middle" style="fill:var(--ink)">0.28</text>
+      <text class="lbl" x="162" y="148" text-anchor="middle">0</text>
+      <text class="lbl" x="250" y="148" text-anchor="middle" style="fill:var(--ink)">−0.39</text>
+      <text class="lbl" x="338" y="148" text-anchor="middle" style="fill:var(--ink)">−0.15</text>
+      <text class="lbl" x="426" y="148" text-anchor="middle">0</text>
+      <text class="lbl" x="162" y="204" text-anchor="middle">0</text>
+      <text class="lbl" x="250" y="204" text-anchor="middle" style="fill:var(--ink)">−0.15</text>
+      <text class="lbl" x="338" y="204" text-anchor="middle" style="fill:var(--ink)">0.39</text>
+      <text class="lbl" x="426" y="204" text-anchor="middle">0</text>
+      <text class="lbl" x="162" y="260" text-anchor="middle" style="fill:var(--ink)">0.28</text>
+      <text class="lbl" x="250" y="260" text-anchor="middle">0</text>
+      <text class="lbl" x="338" y="260" text-anchor="middle">0</text>
+      <text class="lbl" x="426" y="260" text-anchor="middle" style="fill:var(--ink)">0.50</text>
+      <text class="lbl" x="486" y="92" style="fill:var(--warm)">T⁰⁰ 能量密度</text>
+      <text class="lbl" x="486" y="122" style="fill:var(--accent)">T⁰ⁱ = Tⁱ⁰</text>
+      <text class="lbl" x="486" y="140" style="fill:var(--accent)">能流 = 动量密度</text>
+      <text class="lbl" x="486" y="196" style="fill:var(--red)">Tⁱʲ 应力 3×3</text>
+      <text class="lbl" x="486" y="214" style="fill:var(--red)">沿场线拉 / 垂直场线压</text>
+      <text class="lbl" x="118" y="304">固定：E 沿 +x，B 与 +x 轴成 38°（第一象限）；E² = 0.70，B² = 0.30</text>
+      <text class="lbl" x="118" y="326">空格为零，色深 ∝ |T|；迹：T⁰⁰ − (T¹¹+T²²+T³³) = 0.50 − 0.50 = 0</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>格子深浅是 \(|T^{\mu\nu}|\)，数值标在格内。固定 \(E^2=0.70\)、\(B^2=0.30\)，\(\mathbf E\) 沿 \(+x\)、\(\mathbf B\) 在 \(xy\) 面内与 \(+x\) 轴成 \(38^\circ\)（指向第一象限）；这样 \(\mathbf E\times\mathbf B\) 沿 \(+z\)，\(T^{03}\) 取正号。取 \(38^\circ\) 而不是 \(0^\circ\)：这个角度下 \(T^{03}\)（能流）与 \(T^{12}\)（剪应力）同时不为零，四个区都能看见；取 \(0^\circ\) 时两格一起归零，表看上去像静电场，读不出“流动”这一面。磁能占比固定 0.30 而不是 0.50，是为了让 \(T^{11}\) 与 \(T^{22}\) 一负一正，应力各向异性看得清。表里 \(T^{00}=0.50\)，\(T^{03}=T^{30}=0.28\)，\(T^{11}=-0.39\)，\(T^{22}=0.39\)，\(T^{33}=0.50\)，\(T^{12}=T^{21}=-0.15\)；迹为零。</p></figcaption>
+</figure>
+
+<p>这张表的每一格都只含 \(\mathbf E\)、\(\mathbf B\)，确实规范不变；可它是怎么来的？作用量里没有“能量密度”这一项，也没有“应力”这一项。表和麦克斯韦方程一样，是从同一个 \(-\frac14F^2\) 里挤出来的。挤它的机器是平移不变性；挤出来的第一版表并不能直接读，得先修一次。</p>
+
+<h2 id="s-L7-05-02">平移不变性交出的表，带着两个毛病</h2>
+
+<p>把整个实验平移一厘米，物理不变。这句话在质点力学里给出动量守恒，在场论里给出能动张量。区别在于参数：质点情形平移量是四个常数 \(a^\mu\)；场论允许每个点平移不同的量 \(a^\mu(x)\)，只要在边界上为零。参数从四个数变成四个函数，诺特第一定理升级成局域版本，交出的不再只是四个守恒荷，而是四个守恒流，装成一张张量。</p>
+
+<p>让 \(x^\mu\to x^\mu+a^\mu(x)\)，场被拖着走：\(A_\rho(x)\to A_\rho(x)-a^\nu\partial_\nu A_\rho\)。作用量的变化有两块。被积函数沿平移变，产生 \(-a^\nu\partial_\nu\mathcal L\)；测度按 \(\mathrm d^4x\to(1+\partial_\mu a^\mu)\mathrm d^4x\) 变，产生 \(\mathcal L\,\partial_\mu a^\mu\)。两块合并、分部积分、用运动方程把含 \(a^\nu\) 不带导数的项消掉，剩下的全是 \(\partial_\mu a^\nu\) 的系数：</p>
+
+<div class="eq" id="eq-8-2-5-03">
+  \[ \delta S=-\int\partial_\mu a^\nu\,\Theta^{\mu}{}_{\nu}\,\mathrm d^4x,\qquad
+     \Theta^{\mu}{}_{\nu}=\frac{\partial\mathcal L}{\partial(\partial_\mu A_\rho)}\,\partial_\nu A_\rho-\delta^\mu{}_\nu\mathcal L. \]
+</div>
+
+<p>\(a^\nu(x)\) 任意，且在边界为零，要让 \(\delta S=0\) 对每个 \(a^\nu\) 都成立，只能让系数散度为零：\(\partial_\mu\Theta^\mu{}_{\nu}=0\)。一条式子装了四条守恒流。\(\nu\) 是“沿哪个方向平移”，也就是“守恒的是哪一份动量”；\(\mu\) 是“流往哪个方向”。</p>
+
+<p>测度项不能丢。只变被积函数、不变测度，相当于把“场在每一点平移”漏掉了体积元的伸缩；算出的 \(\Theta\) 会差一个 \(g^{\mu\nu}\mathcal L\)，迹与守恒都跟着错。局域平移的参数是函数，测度确实随点变，这一项不是形式上的装饰。</p>
+
+<p>把 L7-04 算过的 \(\partial\mathcal L/\partial(\partial_\mu A_\rho)=-F^{\mu\rho}\) 代进去：</p>
+
+<div class="eq" id="eq-8-2-5-04">
+  \[ \Theta^{\mu\nu}=-F^{\mu\rho}\,\partial^{\nu}A_\rho+\frac14g^{\mu\nu}F^2. \]
+</div>
+
+<p>这张表能用，但不能读。第一个毛病是不对称。\(\Theta^{0i}\) 与 \(\Theta^{i0}\) 本来该是同一个数——能流与动量密度在 \(c=1\) 下是一回事——可算出来一个含电场乘矢势的空间梯度，\(E_j\partial^iA_j\) 这一类；另一个含磁场乘矢势的时间导数，\(\varepsilon_{ijk}B_k\partial_tA_j\) 这一类。两类完全不同的东西，交换指标不相等。应力那一块更直接：\(\Theta^{ij}\) 不对称，读不出“沿哪个面、往哪个方向推”。</p>
+
+<p>第二个毛病更致命：它依赖 \(A_\mu\) 本身，不只依赖 \(F_{\mu\nu}\)。做规范变换 \(A_\rho\to A_\rho+\partial_\rho\chi\)，\(\Theta^{0i}\) 会多出 \(E_j\partial^i\partial_j\chi\) 这样的项。能量密度随规范变，而规范是人为选定的记账方式；一个随记账方式变的数，不可能对应任何可测量的能量分布。换一个规范，同一个物理态的能量密度就换一张脸，这说不通。</p>
+
+<p>两个毛病同源：诺特定理只保证“有一个守恒流”，不保证这个流是物理上该读的那一个。它给出的 \(\Theta^{\mu\nu}\) 总荷是对的——积分出来的总能量、总动量与实验相符——但分布可以差一个全散度。全散度不影响守恒，也不影响总荷，却能改变每一格的数值。第 3 课对标量场已经见过同一件事：正则能动张量加一项 \(\partial_\rho(\cdots)\)，守恒律不动，分布变了。电磁场这里多一层：\(\Theta\) 还带着 \(A_\mu\)，连规范不变都保不住。</p>
+
+<p>修的方向由此确定：要找一块全散度，加进 \(\Theta\)，把 \(A_\mu\) 的裸导数换成 \(F\)。不能随便加——加错了会破坏守恒，或者换一个规范又冒出新项。正确的加法定在下一步。</p>
+
+<h2 id="s-L7-05-03">Belinfante 改进：补一块全散度，把 \(A\) 从表里赶出去</h2>
+
+<p>手里有一条恒等式，能把“矢势的导数”换成“场强加另一项”：由 \(F_{\rho\nu}=\partial_\rho A_\nu-\partial_\nu A_\rho\) 解出</p>
+
+<div class="eq" id="eq-8-2-5-05">
+  \[ \partial^{\nu}A_\rho=\partial_\rho A^{\nu}-F_\rho{}^\nu. \]
+</div>
+
+<p>把它代进 \(\Theta^{\mu\nu}=-F^{\mu\rho}\partial^\nu A_\rho+\frac14g^{\mu\nu}F^2\)。第一项变成两块：一块含 \(F^{\mu\rho}F_\rho{}^\nu\)，另一块含 \(F^{\mu\rho}\partial_\rho A^\nu\)。后一块再分部积分，拆成一个全散度与一个带 \(\partial_\rho F^{\mu\rho}\) 的项：\(-F^{\mu\rho}\partial_\rho A^\nu=-\partial_\rho(F^{\mu\rho}A^\nu)+(\partial_\rho F^{\mu\rho})A^\nu\)。全散度那一块移进张量的定义，剩下的就是改进后的表：</p>
+
+<div class="eq" id="eq-8-2-5-06">
+  \[ T^{\mu\nu}\equiv\Theta^{\mu\nu}+\partial_\rho\bigl(F^{\mu\rho}A^\nu\bigr)
+     =F^{\mu\rho}F_\rho{}^\nu+\frac14g^{\mu\nu}F^2+\bigl(\partial_\rho F^{\mu\rho}\bigr)A^\nu
+     =-F^{\mu\alpha}F^\nu{}_\alpha+\frac14g^{\mu\nu}F^2+\bigl(\partial_\rho F^{\mu\rho}\bigr)A^\nu. \]
+</div>
+
+<p>这个操作叫 Belinfante 改进。名字听着像新原理，其实只用了两件事：场强与势的关系，以及分部积分。加进去的 \(\partial_\rho(F^{\mu\rho}A^\nu)\) 有三个性质，逐条验。</p>
+
+<p>第一，它自动保住守恒。\(\Psi^{\mu\rho\nu}=F^{\mu\rho}A^\nu\) 对前两个指标 \(\mu,\rho\) 反对称；再取一次散度 \(\partial_\mu\partial_\rho\Psi^{\mu\rho\nu}\)，对称的偏导碰上反对称的系数，恒为零。所以 \(\partial_\mu T^{\mu\nu}=\partial_\mu\Theta^{\mu\nu}\)，守恒律一个字没改。</p>
+
+<p>第二，真空里最后一项消失。无源时 \(\partial_\rho F^{\mu\rho}=0\)，\((\partial_\rho F^{\mu\rho})A^\nu\) 整块为零，表只剩两个 \(F\) 的乘积与度量项。</p>
+
+<p>第三，总荷不变。四维动量的改动是 \(\int\partial_\rho\Psi^{0\rho\nu}\,\mathrm d^3x=\int\partial_i\Psi^{0i\nu}\,\mathrm d^3x\)，一个空间全散度；场在无穷远衰减，按高斯定理积分为零。分布改了，总账没改。</p>
+
+<p>为什么偏偏选 \(\Psi^{\mu\rho\nu}=F^{\mu\rho}A^\nu\)，而不是别的反对称组合？手头能用的只有 \(F\) 与 \(A\)，指标要凑成三阶、前两个反对称、量纲与 \(T\) 相同；\(F^{\mu\rho}A^\nu\) 是最低阶的一个。更高阶的项如 \(\partial F\,A\) 会引入新导数，改进后的表不再只含 \(F\)，规范不变又丢了。Belinfante 构造的自由度没有想象中大：要求“消掉 \(A\) 的裸导数、只留 \(F\)、保持守恒”，这一项基本被定死。</p>
+
+<p>无源区于是只剩</p>
+
+<div class="eq" id="eq-8-2-5-07">
+  \[ T^{\mu\nu}=-F^{\mu\alpha}F^\nu{}_\alpha+\frac14g^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}. \]
+</div>
+
+<p>这一版可以直接读。它只由 \(F\) 张成，规范变换下逐格不变；它对称，写成 \(-F^{\mu\alpha}F^\nu{}_\alpha\) 后，用 \(F^\nu{}_\alpha=g_{\alpha\beta}F^{\nu\beta}\) 一看就明白：交换 \(\mu,\nu\) 只是交换两个因子，度量张量对称，乘积不动；它的迹为零，第 7 节验。三条合起来说明：能量、动量、应力的分布不是人为添上去的，而是 \(-\frac14F^2\) 这个唯一允许的洛伦兹标量密度的必然产物。</p>
+
+<p>有源时，eq-06 的末项不消失，Belinfante 改进的表达式与 eq-07 不再逐字相同；读数用的仍是 eq-07——它对称、只含 \(F\)，规范不变，散度由场方程决定。把“改进”理解成“换一张等价但可读的表”，就不会把 eq-07 当成只在真空里成立的式子：真空里它恰好是改进的结果，有源时它是那张对称、规范不变的物理表。</p>
+
+<div class="note">
+  <p><b>符号只取一套。</b>本卷统一取 \(S_{\rm m}=-\int\mathcal L_{\rm m}\sqrt{-g}\,\mathrm d^4x\)、\(T_{\mu\nu}=-\frac{2}{\sqrt{-g}}\frac{\delta S_{\rm m}}{\delta g^{\mu\nu}}\)。把 \(\mathcal L_{\rm em}=-\frac14F^2\) 代进去，得到 \(T^{\mu\nu}=-F^{\mu\alpha}F^\nu{}_\alpha+\frac14g^{\mu\nu}F^2\)。第一项带负号不是笔误：本卷取 \(F^{0i}=-E_i\)，作用量又带负号，两条合起来才给出正的能量密度 \(T^{00}=+\frac12(E^2+B^2)\)。别的书常写 \(F^{\mu\alpha}F^\nu{}_\alpha-\frac14g^{\mu\nu}F^2\)，那是另一套 \(F\) 符号或另一套作用量符号；直接抄过来会得到 \(T^{00}=-\frac12(E^2+B^2)\)。全书只用这一套，检查办法是算完看 \(T^{00}\) 是否为正。</p>
+</div>
+
+<p>改进前后差的是分布，不是物理。总能量相同，局部能量密度不同；而局部能量密度本身并不是可观测量——能测量的是总能量、以及能量在什么地方交给了电荷。后者由 \(\partial_\mu T^{\mu\nu}\) 与源的耦合决定，改进项的全散度在积分后消失，所以交换率不变。两张表给出同一套实验预言，只有“能量此刻堆在哪一点”这种没有操作定义的说法会不同。</p>
+
+<h2 id="s-L7-05-04">逐格读数：能量、能流、动量、应力</h2>
+
+<p>读数靠三条约定：\(F^{0i}=-E_i\)、\(F^{i0}=E_i\)、\(F^{ij}=-\varepsilon_{ijk}B_k\)、\(F_{ij}=-\varepsilon_{ijk}B_k\)，以及 \(F^2=-2E^2+2B^2\)。先看 \((0,0)\)。只有空间指标 \(\alpha=i\) 能活：</p>
+
+<div class="eq" id="eq-8-2-5-08">
+  \[ -F^{0i}F^0{}_i=+E^2,\qquad
+     \frac14g^{00}F^2=-\frac12E^2+\frac12B^2
+     \quad\Longrightarrow\quad
+     T^{00}=\frac12(E^2+B^2). \]
+</div>
+
+<p>第一项是 \(-F^{0i}F^0{}_i\)：\(F^{0i}=-E_i\)，\(F^0{}_i=g^{00}F_{0i}=E_i\)，乘积取负得 \(+E^2\)。第二项是度量项，\(\frac14g^{00}F^2=-\frac12E^2+\frac12B^2\)。两式相加，\(T^{00}=\frac12(E^2+B^2)\)。静电场里 \(B=0\)，\(T^{00}=\frac12E^2>0\)：真空里没有电荷的地方也存着能量，电容器放电时取出来的正是这一份。</p>
+
+<p>再看 \((0,i)\)。\(\frac14g^{0i}F^2\) 不贡献，因为 \(g^{0i}=0\)；剩下的缩并给</p>
+
+<div class="eq" id="eq-8-2-5-09">
+  \[ T^{0i}=-F^{0j}F^i{}_j=E_j\varepsilon_{ijk}B_k=(\mathbf E\times\mathbf B)_i. \]
+</div>
+
+<p>这正是坡印廷矢量 \(S_i\)，也是能流密度。它不是另外定义出来的量，而是表的第一行。\((i,0)\) 给出同一个数，\(T^{0i}=T^{i0}\)：能流密度与动量密度在 \(c=1\) 下是同一个东西。恢复 \(c\) 时要写 \(T^{0i}=S_i/c=c\,p_i\)，因为 \(S\) 是“能量每平方米每秒”，而 \(p_i\) 是“动量每立方米”，两者差一个 \(c^2\)；乘上 \(c\) 之后，两边都成了能流。别把 \(c\) 补在错误的一侧，否则光压会差好几个数量级。</p>
+
+<p>能流与动量密度相等还有一个可检验的后果：一束圆偏振光携带角动量。角动量密度是 \(\mathbf r\times\mathbf p\)，而 \(\mathbf p=\mathbf S/c^2\)；把光束的能流与动量对上，才能算出它给吸收体施加的力矩。若把 \(T^{0i}\) 写成 \(S_i\) 却忘了 \(c\)，力矩会差 \(c^2\)，实验上立刻对不上。</p>
+
+<p>九个空间格子最长，也最容易出符号错。两块贡献加上度量项：</p>
+
+<div class="eq" id="eq-8-2-5-10">
+  \[ -F^{i0}F^j{}_0=-E_iE_j,\qquad
+     -F^{ik}F^j{}_k=-B_iB_j+\delta^{ij}B^2,\qquad
+     \frac14g^{ij}F^2=\frac12\delta^{ij}(E^2-B^2). \]
+</div>
+
+<p>合成后 \(B^2\) 的两个系数 \(+1-\frac12=\frac12\)，于是</p>
+
+<div class="eq" id="eq-8-2-5-11">
+  \[ T^{ij}=-\bigl(E^iE^j+B^iB^j\bigr)+\frac12\delta^{ij}(E^2+B^2)\equiv-\sigma^{ij},\qquad
+     \sigma^{ij}=E^iE^j+B^iB^j-\frac12\delta^{ij}(E^2+B^2). \]
+</div>
+
+<p>负号不是笔误，是记账方向。\(T^{ij}\) 记的是“\(i\) 方向动量沿法向 \(j\) 的面流出去的通量”。无源区动量守恒写成 \(\partial_tT^{0i}+\partial_jT^{ji}=0\)，即 \(\partial_tT^{0i}=+\partial_j\sigma^{ji}\)；有源时 \(f_i=-\partial_tT^{0i}-\partial_jT^{ji}\)，静态下退化为 \(f_i=\partial_j\sigma^{ji}\)。\(\sigma\) 的散度就是静态场给物质的力密度。\(T\) 记的是动量流出去多少，\(\sigma\) 记的是物质被推向哪边，两者差一个负号。忘记这个负号，会得到“应力把场推向压力大的一侧”的反向结论。</p>
+
+<p>四块拼起来的物理分工很干脆：\(T^{00}\) 说“这里有多少能量”，\(T^{0i}\) 说“能量往哪里流、动量堆在哪里”，\(T^{ij}\) 说“动量沿哪个方向被搬走、相邻两块场怎么互相推”。同一张表，三个问题。</p>
+
+<figure class="lab" id="fig-poynting">
+  <div class="lab-head"><span class="fig-no">图 2-02</span><h3>坡印廷能流：夹角定住 60°，叉积给入纸面的方向</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 330" role="img" aria-label="左图电场与磁场夹角六十度，右图坡印廷矢量指向纸内，大小为零点八七">
+      <title>坡印廷矢量：电场与磁场的叉积</title>
+      <desc>左图青色箭头 E 与 x 轴成六十度，赭金箭头 B 沿 x 轴，两者长度相同；虚线弧标出夹角六十度。右图红色箭头沿竖直轴向下，长度零点八七，圆圈叉号表示 S 指向纸内。</desc>
+      <line class="axis" x1="230" y1="260" x2="430" y2="260"/>
+      <line class="axis" x1="230" y1="260" x2="230" y2="80"/>
+      <text class="lbl" x="436" y="264">x</text>
+      <text class="lbl" x="216" y="72">y</text>
+      <path class="curve" d="M230 260 L300.7 137.5" style="stroke:var(--accent)"/>
+      <path d="M305 130.1 L295.7 136.3 L304.3 141.3 Z" style="fill:var(--accent)"/>
+      <path class="curve" d="M230 260 L371.5 260" style="stroke:var(--warm)"/>
+      <path d="M380 260 L370 255 L370 265 Z" style="fill:var(--warm)"/>
+      <path class="ghost" d="M285 260 A55 55 0 0 0 257.5 212.4"/>
+      <text class="lbl" x="294" y="238">60°</text>
+      <text class="lbl" x="310" y="122" style="fill:var(--accent)">E</text>
+      <text class="lbl" x="386" y="278" style="fill:var(--warm)">B</text>
+      <line class="axis" x1="560" y1="300" x2="560" y2="80"/>
+      <text class="lbl" x="570" y="78">+z（出纸面）</text>
+      <path d="M560 200 L560 269" style="stroke:var(--red);stroke-width:2.2"/>
+      <path d="M560 278 L555 268 L565 268 Z" style="fill:var(--red)"/>
+      <circle cx="560" cy="200" r="8" style="fill:none;stroke:var(--red);stroke-width:1"/>
+      <path d="M555 195 L565 205 M565 195 L555 205" style="stroke:var(--red);stroke-width:1"/>
+      <text class="lbl" x="572" y="238" style="fill:var(--red)">S（入纸面）</text>
+      <text class="lbl" x="572" y="256" style="fill:var(--red)">0.87</text>
+      <text class="lbl" x="60" y="306">固定 α = 60°、E = B = 1.00：|S| = E² sin α = 0.87，方向入纸面（−z）</text>
+      <text class="lbl" x="60" y="324">静电场里 S = 0，T⁰⁰ = ½E² ≠ 0：没有能流不等于没有能量</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>青色箭头是 \(\mathbf E\)，赭金箭头是 \(\mathbf B\)，红色箭头是 \(\mathbf S=\mathbf E\times\mathbf B\)。按右手定则，\(\mathbf E\) 在 \(x\) 轴上方、\(\mathbf B\) 沿 \(+x\)，\(\mathbf E\times\mathbf B\) 指向纸内（\(-z\)），所以红色箭头向下；轴顶的 \(+z\) 标出纸外方向。固定夹角 \(\alpha=60^\circ\)、\(E=B=1.00\)：\(\sin60^\circ=0.87\) 已经接近最大值，同时 \(\mathbf E\cdot\mathbf B=0.50\ne0\)，图上能同时看出“能流靠叉积”和“场并不互相垂直”两件事。取 \(90^\circ\) 时 \(\mathbf E\cdot\mathbf B=0\)、\(|\mathbf S|\) 最大，但“夹角改变能流”这条信息反而消失；取 \(0^\circ\) 或 \(180^\circ\) 时 \(\mathbf S=0\)，箭头缩成一个点。\(\alpha\) 从 \(0^\circ\) 到 \(180^\circ\)，\(|\mathbf S|\) 按 \(\sin\alpha\) 先增后减，方向始终沿 \(-z\)；要让 \(\mathbf S\) 反向，得把 \(\mathbf E\) 翻到 \(x\) 轴另一侧，或把 \(\mathbf B\) 反向。</p></figcaption>
+</figure>
+
+<p>静电场里 \(\mathbf S=0\) 而 \(T^{00}\ne0\)。这说明“能流为零”不等于“没有能量”：能量可以待着不动，只是没有穿过某个面。反过来，能流不为零也不等于能量密度大——平面波里两者由同一个 \(u\) 定住，但一般场里没有这种简单关系。</p>
+
+<h2 id="s-L7-05-05">坡印廷定理：场在电阻里交出了什么</h2>
+
+<p>把 \((0,\nu)\) 那一行的守恒律单独抄出来，就是坡印廷定理。把 eq-07 写成等价的 \(F^{\mu\rho}F_\rho{}^\nu+\frac14g^{\mu\nu}F^2\)，取散度，用运动方程 \(\partial_\mu F^{\mu\rho}=j^\rho\)，再用比安基恒等式配平剩下两项：</p>
+
+<div class="eq" id="eq-8-2-5-12">
+  \[ \partial_\mu T^{\mu\nu}
+     =\bigl(\partial_\mu F^{\mu\rho}\bigr)F_\rho{}^\nu
+      +F^{\mu\rho}\partial_\mu F_\rho{}^\nu
+      +\frac14\partial^\nu F^2
+     =j^\rho F_\rho{}^\nu-\frac14\partial^\nu F^2+\frac14\partial^\nu F^2
+     =j^\rho F_\rho{}^\nu=-F^\nu{}_\mu j^\mu. \]
+</div>
+
+<p>中间两步要停一下，因为这是全页唯一用到场方程的地方。第一项换成 \(j^\rho F_\rho{}^\nu\)。第二项与度量项靠 \(\partial_\mu F_{\rho\sigma}+\partial_\rho F_{\sigma\mu}+\partial_\sigma F_{\mu\rho}=0\) 相消：把恒等式乘 \(F^{\mu\rho}\) 并对指标求和，换名两次得 \(F^{\mu\rho}\partial_\mu F_\rho{}^\nu=-\frac14\partial^\nu F^2\)，抬指标后与 \(+\frac14\partial^\nu F^2\) 逐项抵消。于是有源时</p>
+
+<div class="eq" id="eq-8-2-5-13">
+  \[ \partial_\mu T^{\mu\nu}_{\rm em}=-F^\nu{}_\mu j^\mu,\qquad
+     \nu=0:\ \ \partial_t\tfrac12(E^2+B^2)+\nabla\cdot(\mathbf E\times\mathbf B)=-\mathbf E\cdot\mathbf j. \]
+</div>
+
+<p>这里的 \(\partial_\mu F^{\mu\rho}=j^\rho\) 与比安基恒等式，合起来就是第六卷麦克斯韦方程的四维写法；坡印廷定理不是新定律，而是它的一个推论。</p>
+
+<p>\(\nu=0\) 那一行就是坡印廷定理：\(\partial_t\frac12(E^2+B^2)+\nabla\cdot(\mathbf E\times\mathbf B)=-\mathbf E\cdot\mathbf j\)。右端是焦耳热。电阻里电场推着电荷走，场每单位体积每单位时间交出 \(\mathbf E\cdot\mathbf j\)，所以场的账上记负号。这解释了开头那盏灯：能量从电池周围的场出发，沿导线外的空间流到电阻，再从电阻表面进入，变成热。导线里的电子只负责把电荷搬运成电流，不负责把能量从电池扛到电阻。</p>
+
+<p>位移电流在这里也有一份。给电容器充电时，导线里没有电荷穿过极板间隙，可能量照样从电池流到电容器：间隙里有变化的 \(\mathbf E\)，也有 \(\mathbf B\)，\(\mathbf E\times\mathbf B\) 指向电容器内部。麦克斯韦加上 \(\partial_t\mathbf E\) 那一项，不只是为了让方程自洽，也是为了让能量在这段间隙里有路可走。没有位移电流，坡印廷流会在极板处断掉，账对不上。</p>
+
+<p>\(\nu=i\) 给动量版本，右端是洛伦兹力密度 \(-\rho E_i-(\mathbf j\times\mathbf B)_i\)。这里最容易翻符号：\(j_\sigma\) 的空间分量是 \(j_i=-j^i\)，直接用 \(j^i\) 会让磁场力整体差一个负号，得到“磁场把电荷往反方向推”的荒唐结果。检查办法是取一个只有磁场的例子：运动电荷应受 \(q\mathbf v\times\mathbf B\)，符号一错立刻能看出来。</p>
+
+<p>总账要两份表才平。物质那份记 \(T^{\mu\nu}_{\rm mat}\)，它满足 \(\partial_\mu T^{\mu\nu}_{\rm mat}=+F^\nu{}_\mu j^\mu\)，即“场丢的等于物质得的”。对一束点粒子取 \(T^{\mu\nu}_{\rm mat}=\rho_mu^\mu u^\nu\)，用质量守恒 \(\partial_\mu(\rho_mu^\mu)=0\) 与洛伦兹力 \(m\,\mathrm du^\nu/\mathrm d\tau=qF^{\nu\sigma}u_\sigma\)，可逐项验出这条等式。两份相加，\(\partial_\mu(T^{\mu\nu}_{\rm em}+T^{\mu\nu}_{\rm mat})=0\)，这才是完整的守恒律。只写场那一份，遇到电阻就漏账。</p>
+
+<div class="wrong">
+  <p><b>在有电流的地方写 \(\partial_tu+\nabla\cdot\mathbf S=0\)。</b>少了 \(-\mathbf E\cdot\mathbf j\)。真空里它为零，所以无源区看不出问题；一进电阻或导线就错，因为场正把能量交给电荷。判断依据不是“看上去有没有源”，而是 \(\partial_\mu F^{\mu\rho}\) 是否为零。</p>
+</div>
+
+<p>静态情形还有一个常用推论。电阻通恒定电流时 \(\partial_tu=0\)，坡印廷定理变成 \(\nabla\cdot\mathbf S=-\mathbf E\cdot\mathbf j=-j^2/\sigma_c\)。能流的散度为负，说明能量在体积内被消耗；把两边积分，\(\oint\mathbf S\cdot\mathrm d\mathbf A=-P\)，净流入的功率正好等于焦耳热。电池的能量经由导线外的场进入电阻，这条路径在图上看得见：坡印廷矢量在导线外指向电阻，在导线内指向轴心。</p>
+
+<h2 id="s-L7-05-06">应力：沿场线拉，垂直场线压</h2>
+
+<p>取纯静电场 \(\mathbf E=(E,0,0)\)、\(\mathbf B=0\)，代入 eq-11 的 \(\sigma\)：\(\sigma_{xx}=E^2-\frac12E^2=+\frac12E^2\)，\(\sigma_{yy}=\sigma_{zz}=0-\frac12E^2=-\frac12E^2\)，非对角全为零。沿场线方向是正的（张力），垂直方向是负的（压力）。场线像一根被拉紧的橡皮筋：它想缩短，同时排斥旁边的场线。</p>
+
+<div class="eq" id="eq-8-2-5-14">
+  \[ \sigma_{xx}=+\frac12E^2,\qquad
+     \sigma_{yy}=\sigma_{zz}=-\frac12E^2,\qquad
+     \sigma_{ij}=0\ \ (i\ne j). \]
+</div>
+
+<p>两块同号电荷之间的斥力，就是这片真空里的张力传过去的。把闭合面取在两个电荷中间，\(\oint\sigma_{ij}\mathrm dA_j\) 不为零；这不是“超距作用”，而是“面内的场在推面外的场”。对全空间积分 \(\int\partial_jT^{ji}\mathrm d^3x=0\)（无穷远无通量），场自己不会凭空产生净动量；净力只能来自局部项 \(-F^\nu{}_\mu j^\mu\)。局部记账与整体积分两种说法必须同时成立，缺一条就会得出“场自己推自己”的悖论。</p>
+
+<div class="eq" id="eq-8-2-5-15">
+  \[ F_i=\oint_{\partial V}\sigma_{ij}\,\mathrm dA_j. \]
+</div>
+
+<p>纯磁场的结论一样，只是把 \(E\) 换成 \(B\)：沿磁力线是张力 \(\frac12B^2\)，垂直方向是压力 \(-\frac12B^2\)。这也是为什么两根平行同向电流会相互吸引——它们之间的磁场被挤在中间，横向压力把两根导线推向彼此。太阳风推彗尾、磁约束聚变装置里的等离子体被“箍”住，用的都是这一格应力，而不是别的什么力。</p>
+
+<p>把同样的账用到螺线管：管内 \(\mathbf B\) 均匀，\(\sigma\) 沿轴向是张力、径向是压力；管壁受到的磁压 \(p=B^2/2\) 向外推，靠线圈的张力拉住。磁约束装置里说得更直白：等离子体被磁场“箍”住，靠的是横向磁压，而不是某种神秘的吸引力。</p>
+
+<figure class="lab" id="fig-stress">
+  <div class="lab-head"><span class="fig-no">图 2-03</span><h3>麦克斯韦应力主轴：跟着场方向转的一对拉与压</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="中心方块代表一小块场，红色箭头沿场线方向向外表示张力，金色箭头垂直场线指向中心表示压力">
+      <title>麦克斯韦应力的主轴：沿场线拉，垂直场线压</title>
+      <desc>虚线是场线方向，与 x 轴成二十五度。两个朱红箭头沿场线向外，标正二分之一 E 平方；两个赭金箭头垂直场线指向中心，标负二分之一 E 平方；中心方块代表一小块场。</desc>
+      <text class="lbl" x="60" y="40">σ 的主轴跟着场方向转，本征值只由 |E| 定</text>
+      <line class="ghost" x1="151.5" y1="267.2" x2="568.5" y2="72.8"/>
+      <path d="M407.1 148 L488.2 110.2" style="stroke:var(--red);stroke-width:2.6"/>
+      <path d="M495.9 106.6 L484.7 106.3 L488.9 115.4 Z" style="fill:var(--red)"/>
+      <path d="M312.9 192 L231.8 229.8" style="stroke:var(--red);stroke-width:2.6"/>
+      <path d="M224.1 233.4 L235.3 233.7 L231.1 224.6 Z" style="fill:var(--red)"/>
+      <path d="M410.7 278.8 L385.6 224.8" style="stroke:var(--warm);stroke-width:2.6"/>
+      <path d="M382 217.1 L381.7 228.3 L390.8 224.1 Z" style="fill:var(--warm)"/>
+      <path d="M309.3 61.2 L334.4 115.2" style="stroke:var(--warm);stroke-width:2.6"/>
+      <path d="M338 122.9 L338.3 111.7 L329.2 115.9 Z" style="fill:var(--warm)"/>
+      <path d="M326 136 h68 v68 h-68 Z" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>
+      <text class="lbl" x="500" y="92" style="fill:var(--red)">+½E²</text>
+      <text class="lbl" x="418" y="302" style="fill:var(--warm)">−½E²</text>
+      <line class="axis" x1="60" y1="300" x2="110" y2="300"/>
+      <line class="axis" x1="60" y1="300" x2="60" y2="250"/>
+      <text class="lbl" x="116" y="304">x</text>
+      <text class="lbl" x="48" y="246">y</text>
+      <text class="lbl" x="60" y="328">固定 φ = 25°、纯电场、E = 1.00：σ∥ = +0.50，σ⊥ = −0.50</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>中心方块代表一小块场。朱红箭头沿场方向、大小 \(\frac12E^2\)，是张力；赭金箭头垂直于场方向、大小相同，是压力。固定场方向 \(\phi=25^\circ\)、纯电场、\(E=1.00\)：取 \(25^\circ\) 而不是 \(0^\circ\)，是因为沿 \(0^\circ\) 时张力箭头压在坐标轴上，横向压力与纵轴重合，四个箭头挤成两条线；斜一点，主轴与坐标轴才分得开。只画纯电场，是因为纯磁场那张图与它逐字相同，只需把标签 \(E\) 换成 \(B\)——应力块里 \(E\) 与 \(B\) 以 \(E_iE_j+B_iB_j\) 的形式对称出现，静图没法用开关切，画一张并注明即可。\(\mathbf E\) 与 \(\mathbf B\) 不平行时形状不再是单轴拉压，那属于两个场叠加，本图不画。</p></figcaption>
+</figure>
+
+<p>应力不是“场线之间真的连着橡皮筋”。它是说：把任意一块体积内的场与外界隔开，外界对这块场的总作用可以用边界上的 \(\sigma_{ij}\) 积分算出来。若把电荷包在面内，这个积分就是电荷受到的力；若把电荷放在面外，积分给出的是场通过边界传进来的动量流。两种用法都只用到边界上的场值，不需要知道远处电荷的位置。</p>
+
+<div class="wrong">
+  <p><b>把 \(T^{ij}\) 直接当应力用。</b>\(T^{ij}=-\sigma^{ij}\)，差一个负号。用 \(T\) 算力会得到“同号电荷相吸”的反向结论。判断办法：取纯电场 \(\mathbf E=(E,0,0)\)，沿场线的应力必须是正的（拉），而 \(T^{xx}=-\frac12E^2\) 是负的；正的那一个是 \(\sigma\)。</p>
+</div>
+
+<div class="note">
+  <p><b>算例 5.1　带电球壳的静电压力，三条路复算。</b>薄球壳 \(R=1.0\ \mathrm{cm}\)、\(Q=1.0\ \mu\mathrm C\)。表面场强 \(E=Q/(4\pi\varepsilon_0R^2)=1.0\times10^{-6}/(1.113\times10^{-10}\times1.0\times10^{-4})=8.99\times10^{7}\ \mathrm{V/m}\)。压力 \(p=\frac12\varepsilon_0E^2=0.5\times8.854\times10^{-12}\times(8.99\times10^{7})^2=3.58\times10^{4}\ \mathrm{Pa}\)。半球斥力 \(F=p\pi R^2=3.58\times10^{4}\times3.14\times10^{-4}=11.2\ \mathrm N\)。</p>
+  <p>能量路：\(U=Q^2/(8\pi\varepsilon_0R)=(1.0\times10^{-6})^2/(8\pi\times8.854\times10^{-12}\times0.010)=0.449\ \mathrm J\)，而 \(p=-\frac{1}{4\pi R^2}\frac{\mathrm dU}{\mathrm dR}=\frac{Q^2}{32\pi^2\varepsilon_0R^4}=3.58\times10^{4}\ \mathrm{Pa}\)，与应力路一致。第 6 卷算例 21.1 的 \(Q=1.0\ \mathrm{nC}\)、\(R=5.0\ \mathrm{cm}\) 给 \(5.72\times10^{-5}\ \mathrm{Pa}\)，按 \(p\propto Q^2/R^4\) 放大 \((10^3)^2\times5^4=6.25\times10^{8}\) 倍得 \(3.58\times10^{4}\ \mathrm{Pa}\)。三条路必须给同一个数；差一个 \(4\pi\) 或把 \(T^{ij}\) 的负号写反，都会在这里暴露。</p>
+  <p><b>算例 5.2　1 W 激光聚焦到 10 μm。</b>光斑 \(A=\pi(5\times10^{-6})^2=7.85\times10^{-11}\ \mathrm{m^2}\)，强度 \(I=P/A=1.27\times10^{10}\ \mathrm{W/m^2}\)，平均能量密度 \(\langle u\rangle=I/c=42.5\ \mathrm{J/m^3}\)。吸收时辐射压 \(p=I/c=42.5\ \mathrm{Pa}\)，全反射时 \(85.0\ \mathrm{Pa}\)；总推力 \(F=P/c=3.34\times10^{-9}\ \mathrm N\)，与光斑大小无关。这一条对账的意义：\(T^{00}=\langle u\rangle\)、\(T^{0i}=S_i\)、\(T^{ij}=u\hat k_i\hat k_j\) 三格在平面波里由同一个 \(\langle u\rangle\) 定住。</p>
+</div>
+
+<h2 id="s-L7-05-07">无迹、标度不变，以及两本账的分工</h2>
+
+<p>把指标缩并，看迹是不是零。这里要分清两种缩并：\(F^{\mu\lambda}F_{\mu\lambda}\) 是同一个 \(F\) 的两对指标同向缩并，它就是 \(F^2\) 的定义；迹里出现的是 \(F^{\mu\lambda}F_{\lambda\mu}\)，第二个因子的指标换位，由反对称 \(F_{\lambda\mu}=-F_{\mu\lambda}\) 得 \(F^{\mu\lambda}F_{\lambda\mu}=-F^2\)。于是</p>
+
+<div class="eq" id="eq-8-2-5-16">
+  \[ T^\mu{}_\mu=-F^{\mu\lambda}F_{\lambda\mu}+\frac14\cdot4\,F^2=-F^2+F^2=0. \]
+</div>
+
+<p>分量路也走一遍，防止符号错藏在缩并里。由 eq-11，\(T^{ii}\) 求和 \(=-(E^2+B^2)+\frac32(E^2+B^2)=\frac12(E^2+B^2)=T^{00}\)，故 \(T^\mu{}_\mu=T^{00}-\sum_iT^{ii}=0\)。两条路给出同一个零，才敢说“无迹”。</p>
+
+<p>无迹不是数学巧合。做标度变换 \(x\to\lambda x\)、\(A_\mu(x)\to\lambda^{-1}A_\mu(x/\lambda)\)，则 \(F\to\lambda^{-2}F\)、\(\mathcal L\to\lambda^{-4}\mathcal L\)、\(\mathrm d^4x\to\lambda^{4}\mathrm d^4x\)，作用量不变：电磁场在四维里没有天然的长度标尺。这条对称性的诺特流是 \(J^\mu_D=x_\nu T^{\mu\nu}\)，散度 \(\partial_\mu J^\mu_D=T^\mu{}_\mu\)。所以“\(T\) 无迹”与“标度不变”是同一条等式的两种说法。</p>
+
+<p>无迹还有一个直接的读法。对极端相对论气体，压强 \(p=u/3\)，能动张量的迹 \(u-3p=0\)。电磁场在真空里传播时，能量密度与三个主应力满足同样的关系；一旦有质量，迹就不为零。这个类比在 L7-10 的早期宇宙里会再用一次：辐射主导时期的 \(u\) 与 \(p\) 正是这个比例。</p>
+
+<div class="eq" id="eq-8-2-5-17">
+  \[ x\to\lambda x,\qquad A_\mu(x)\to\lambda^{-1}A_\mu(x/\lambda),\qquad
+     J^\mu_D=x_\nu T^{\mu\nu},\qquad \partial_\mu J^\mu_D=T^\mu{}_\mu. \]
+</div>
+
+<p>给场加一个质量项 \(\frac12m^2A^2\)（Proca 形式），能动张量多出 \(-m^2(A^\mu A^\nu-\frac12g^{\mu\nu}A^2)\)，迹变成 \(-m^2A^2+\frac12\cdot4m^2A^2=m^2A^2\ne0\)。三件事同时发生：规范变换改变作用量，纵向极化不再退耦（自由度由 2 变 3），标度不变被破坏。这不是三个独立事实，而是“\(m\ne0\)”的三张面孔。第四张面孔在 L7-07：平面波的 \(T^{\mu\nu}=u\hat k^\mu\hat k^\nu\)，无迹等价于 \(\hat k^2=0\)，即 \(k^2=0\)。</p>
+
+<div class="eq" id="eq-8-2-5-18">
+  \[ T^\mu{}_\mu=m^2A^2\ne0. \]
+</div>
+
+<div class="wrong">
+  <p><b>把无迹读成“所有分量都为零”。</b>无迹只是 \(g_{\mu\nu}T^{\mu\nu}=T^{00}-T^{ii}=0\)，即能量密度等于三个主应力之和；\(T^{00}=\frac12(E^2+B^2)>0\) 一点不减。无迹说的是“有能量、但压不出体积变化”的极端相对论状态，不是“没有能量”。</p>
+  <p><b>把 \(F^{\mu\lambda}F_\lambda{}^\nu\) 的第二个因子写成 \(F_{\lambda\nu}\)。</b>两个指标都降，空间块会整体差号，算出 \(T^{0i}=-(\mathbf E\times\mathbf B)_i\)：能流与动量密度反号，坡印廷定理立刻不平。正确的读法是 \(F_\lambda{}^\nu=g^{\nu\sigma}F_{\lambda\sigma}\)，空间分量抬指标各带一个负号，两个负号正回来。</p>
+</div>
+
+<p>回到第 2 节那个岔口。诺特定理直接给出的 \(\Theta^{\mu\nu}\) 也守恒，也能积分出正确的总能量与总动量——它不是“错的”。它缺的是两件事：不对称，因而无法直接读“应力”；依赖 \(A_\mu\)，因而换规范就换数。物理上真正要紧的是：能量密度在空间里怎么分布，并不是可观测量；可观测的是总荷、以及局部能量与动量交换的守恒律。</p>
+
+<p>Belinfante 改进补的正是那块全散度 \(\partial_\rho(F^{\mu\rho}A^\nu)\)。它有两个性质：\(\Psi^{\mu\rho\nu}=F^{\mu\rho}A^\nu\) 对 \(\mu,\rho\) 反对称，所以再取一次散度恒为零，守恒律自动保住；它在空间无穷远衰减，所以空间全散度积分为零，四维动量一个都不变。改的是分布，不是总账。这与 L7-03 对标量场见过的“超势自由”是同一件事：加一个全散度，守恒流不变，密度分布可变。所以“正则 T 与对称 T 谁对”这个问题问错了；正确的问法是“用哪一张表读哪一个量”。</p>
+
+<p>举个一维例子：一束光从左向右传播，对称表把能量密度写成 \(u(x)\)，正则表可能在 \(u(x)\) 上叠一条全散度，让某段变成负的。负的能量密度不是“反能量”，而是提醒你这张表只是记账的中间产物；真正的能量密度必须非负，这正是选用对称表的理由。</p>
+
+<p>总荷为什么不动，可以算得干干净净。四维动量的改动是 \(\int\partial_\rho\Psi^{0\rho\nu}\mathrm d^3x=\int\partial_i\Psi^{0i\nu}\mathrm d^3x\)，是空间全散度；场在无穷远衰减，积分归零。这句话有一个前提：场在无穷远处足够快衰减。平面波不衰减，所以平面波的四维动量是“每单位体积”的密度，不能对整个无限空间积分；实际波包衰减，结论才成立。</p>
+
+<figure class="lab" id="fig-bel">
+  <div class="lab-head"><span class="fig-no">图 2-04</span><h3>Belinfante 改进：补一块全散度，分布变了总账没变</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="一条青色实线与一条金色虚线，两条曲线形状不同但面积相等，金色虚线局部为负">
+      <title>Belinfante 改进前后的能量密度分布</title>
+      <desc>横轴为位置，纵轴为能量密度。青色实线是对称表的 T00，取值在零点三零到零点八零之间；金色虚线是正则表的 Θ00，随规范参数起伏，局部可为负。两条曲线下面积相等。</desc>
+      <line class="axis" x1="70" y1="290" x2="660" y2="290"/>
+      <line class="axis" x1="70" y1="330" x2="70" y2="100"/>
+      <text class="lbl" x="666" y="294">x</text>
+      <text class="lbl" x="40" y="94">T⁰⁰</text>
+      <text class="lbl" x="54" y="294">0</text>
+      <path class="curve" d="M 70.0 196.5 L 74.2 194.6 L 78.4 192.7 L 82.6 190.8 L 86.9 188.9 L 91.1 187.0 L 95.3 185.2 L 99.5 183.4 L 103.7 181.6 L 107.9 179.8 L 112.1 178.1 L 116.4 176.4 L 120.6 174.7 L 124.8 173.1 L 129.0 171.5 L 133.2 170.0 L 137.4 168.5 L 141.6 167.1 L 145.9 165.8 L 150.1 164.5 L 154.3 163.3 L 158.5 162.1 L 162.7 161.0 L 166.9 160.0 L 171.1 159.1 L 175.4 158.2 L 179.6 157.4 L 183.8 156.7 L 188.0 156.1 L 192.2 155.5 L 196.4 155.1 L 200.6 154.7 L 204.9 154.4 L 209.1 154.2 L 213.3 154.0 L 217.5 154.0 L 221.7 154.0 L 225.9 154.2 L 230.1 154.4 L 234.4 154.7 L 238.6 155.1 L 242.8 155.5 L 247.0 156.1 L 251.2 156.7 L 255.4 157.4 L 259.6 158.2 L 263.9 159.1 L 268.1 160.0 L 272.3 161.0 L 276.5 162.1 L 280.7 163.3 L 284.9 164.5 L 289.1 165.8 L 293.4 167.1 L 297.6 168.5 L 301.8 170.0 L 306.0 171.5 L 310.2 173.1 L 314.4 174.7 L 318.6 176.4 L 322.9 178.1 L 327.1 179.8 L 331.3 181.6 L 335.5 183.4 L 339.7 185.2 L 343.9 187.0 L 348.1 188.9 L 352.4 190.8 L 356.6 192.7 L 360.8 194.6 L 365.0 196.5 L 369.2 198.4 L 373.4 200.3 L 377.6 202.2 L 381.9 204.1 L 386.1 206.0 L 390.3 207.8 L 394.5 209.6 L 398.7 211.4 L 402.9 213.2 L 407.1 214.9 L 411.4 216.6 L 415.6 218.3 L 419.8 219.9 L 424.0 221.5 L 428.2 223.0 L 432.4 224.5 L 436.6 225.9 L 440.9 227.2 L 445.1 228.5 L 449.3 229.7 L 453.5 230.9 L 457.7 232.0 L 461.9 233.0 L 466.1 233.9 L 470.4 234.8 L 474.6 235.6 L 478.8 236.3 L 483.0 236.9 L 487.2 237.5 L 491.4 237.9 L 495.6 238.3 L 499.9 238.6 L 504.1 238.8 L 508.3 239.0 L 512.5 239.0 L 516.7 239.0 L 520.9 238.8 L 525.1 238.6 L 529.4 238.3 L 533.6 237.9 L 537.8 237.5 L 542.0 236.9 L 546.2 236.3 L 550.4 235.6 L 554.6 234.8 L 558.9 233.9 L 563.1 233.0 L 567.3 232.0 L 571.5 230.9 L 575.7 229.7 L 579.9 228.5 L 584.1 227.2 L 588.4 225.9 L 592.6 224.5 L 596.8 223.0 L 601.0 221.5 L 605.2 219.9 L 609.4 218.3 L 613.6 216.6 L 617.9 214.9 L 622.1 213.2 L 626.3 211.4 L 630.5 209.6 L 634.7 207.8 L 638.9 206.0 L 643.1 204.1 L 647.4 202.2 L 651.6 200.3 L 655.8 198.4 L 660.0 196.5"/>
+      <path class="ghost" d="M 70.0 119.6 L 74.2 118.0 L 78.4 117.0 L 82.6 116.7 L 86.9 116.9 L 91.1 117.8 L 95.3 119.2 L 99.5 121.1 L 103.7 123.7 L 107.9 126.6 L 112.1 130.1 L 116.4 134.0 L 120.6 138.3 L 124.8 142.9 L 129.0 147.8 L 133.2 152.9 L 137.4 158.2 L 141.6 163.7 L 145.9 169.2 L 150.1 174.8 L 154.3 180.4 L 158.5 185.9 L 162.7 191.3 L 166.9 196.5 L 171.1 201.4 L 175.4 206.2 L 179.6 210.6 L 183.8 214.6 L 188.0 218.3 L 192.2 221.6 L 196.4 224.4 L 200.6 226.7 L 204.9 228.5 L 209.1 229.8 L 213.3 230.6 L 217.5 230.9 L 221.7 230.6 L 225.9 229.8 L 230.1 228.5 L 234.4 226.7 L 238.6 224.4 L 242.8 221.6 L 247.0 218.3 L 251.2 214.6 L 255.4 210.6 L 259.6 206.2 L 263.9 201.4 L 268.1 196.5 L 272.3 191.3 L 276.5 185.9 L 280.7 180.4 L 284.9 174.8 L 289.1 169.2 L 293.4 163.7 L 297.6 158.2 L 301.8 152.9 L 306.0 147.8 L 310.2 142.9 L 314.4 138.3 L 318.6 134.0 L 322.9 130.1 L 327.1 126.6 L 331.3 123.7 L 335.5 121.1 L 339.7 119.2 L 343.9 117.8 L 348.1 116.9 L 352.4 116.7 L 356.6 117.0 L 360.8 118.0 L 365.0 119.6 L 369.2 121.8 L 373.4 124.6 L 377.6 128.1 L 381.9 132.1 L 386.1 136.7 L 390.3 141.8 L 394.5 147.4 L 398.7 153.5 L 402.9 160.1 L 407.1 167.0 L 411.4 174.3 L 415.6 181.9 L 419.8 189.7 L 424.0 197.7 L 428.2 205.9 L 432.4 214.1 L 436.6 222.4 L 440.9 230.7 L 445.1 238.8 L 449.3 246.8 L 453.5 254.6 L 457.7 262.2 L 461.9 269.4 L 466.1 276.3 L 470.4 282.7 L 474.6 288.7 L 478.8 294.2 L 483.0 299.1 L 487.2 303.5 L 491.4 307.2 L 495.6 310.3 L 499.9 312.8 L 504.1 314.5 L 508.3 315.6 L 512.5 315.9 L 516.7 315.6 L 520.9 314.5 L 525.1 312.8 L 529.4 310.3 L 533.6 307.2 L 537.8 303.5 L 542.0 299.1 L 546.2 294.2 L 550.4 288.7 L 554.6 282.7 L 558.9 276.3 L 563.1 269.4 L 567.3 262.2 L 571.5 254.6 L 575.7 246.8 L 579.9 238.8 L 584.1 230.7 L 588.4 222.4 L 592.6 214.1 L 596.8 205.9 L 601.0 197.7 L 605.2 189.7 L 609.4 181.9 L 613.6 174.3 L 617.9 167.0 L 622.1 160.1 L 626.3 153.5 L 630.5 147.4 L 634.7 141.8 L 638.9 136.7 L 643.1 132.1 L 647.4 128.1 L 651.6 124.6 L 655.8 121.8 L 660.0 119.6" style="stroke:var(--warm)"/>
+      <text class="lbl" x="80" y="66" style="fill:var(--accent)">青：对称 T⁰⁰</text>
+      <text class="lbl" x="80" y="84" style="fill:var(--warm)">金虚线：正则 Θ⁰⁰，χ = 0.60</text>
+      <text class="lbl" x="80" y="326">两条曲线下面积相等：改的是分布，不是总账</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>横轴是位置，曲线是沿一条线的一段能量密度。青色是对称表 \(T^{00}\)，金色虚线是正则表 \(\Theta^{00}\)。固定规范参数 \(\chi=0.60\)：\(\chi=0\) 时两条曲线完全重合，图上什么也看不出；取 0.60 时起伏足够大，能量被“搬”到别处、局部甚至变负，而曲线仍在画框内。两条曲线下的面积刻意画成相等——这就是“总荷不变”。面积相等不是巧合：差值是一条全散度的积分，边界上场为零，积分归零。\(\Theta^{00}\) 局部为负，本身就是它不能当能量密度读的证据。</p></figcaption>
+</figure>
+
+<p>两卷写的是同一个张量，但场的单位不同。本卷 \(E_{\rm HL}=E_{\rm G}/\sqrt{4\pi}\)、\(j_{\rm HL}=\sqrt{4\pi}j_{\rm G}\)、\(\mathcal L_{\rm HL}=\mathcal L_{\rm G}\)；因为 \(F_{\rm HL}=F_{\rm G}/\sqrt{4\pi}\)，\(F_{\rm HL}^2\) 比 \(F_{\rm G}^2\) 小 \(4\pi\)，恰好抵消 L5-21 公式前的 \(1/4\pi\)。于是两卷的 \(T^{\mu\nu}\) 数值相同，写法差一个 \(4\pi\)。</p>
+
+<table>
+  <thead><tr><th>对象</th><th>第 6 卷 L5-21（高斯制，\(c\) 显式）</th><th>本卷（Heaviside，\(c=1\)）</th></tr></thead>
+  <tbody>
+    <tr><td>能量密度</td><td>\(u=(E^2+B^2)/8\pi\)</td><td>\(u=\frac12(E^2+B^2)\)</td></tr>
+    <tr><td>能流</td><td>\(\mathbf S=(c/4\pi)\mathbf E\times\mathbf B\)</td><td>\(\mathbf S=\mathbf E\times\mathbf B\)</td></tr>
+    <tr><td>能流那一格</td><td>\(T^{0i}=S_i/c\)</td><td>\(T^{0i}=S_i\)</td></tr>
+    <tr><td>应力</td><td>\(\sigma_{ij}=\frac{1}{4\pi}[E_iE_j+B_iB_j-\frac12\delta_{ij}(E^2+B^2)]\)</td><td>\(\sigma_{ij}=E_iE_j+B_iB_j-\frac12\delta_{ij}(E^2+B^2)\)</td></tr>
+    <tr><td>守恒</td><td>\(\partial_\mu T^{\mu\nu}=-f^\nu\)</td><td>\(\partial_\mu T^{\mu\nu}_{\rm em}=-F^{\nu}{}_{\mu}j^{\mu}\)</td></tr>
+  </tbody>
+</table>
+
+<p>符号差别只有两处，都要盯住。一是 \(T^{0i}=S_i/c\) 里的 \(c\)：\(S\) 是“能量每平方米每秒”，\(T^{0i}\) 是“能量每平方米”，差一个速度；本卷 \(c=1\) 就看不出来，一旦恢复 \(c\) 必须补回。二是高斯制的 \(f^\nu\) 与本节 \(F^\nu{}_\mu j^\mu\) 是同一个洛伦兹力密度，但两边的 \(j\) 单位差 \(4\pi\)，不能把系数直接抄过来。</p>
+
+<p>守恒律成立有条件。\(\partial_\mu T^{\mu\nu}=0\) 用的是两条：场方程 \(\partial_\mu F^{\mu\rho}=j^\rho\)，以及比安基恒等式——后者是 \(F=\mathrm dA\) 的几何后果，不依赖运动方程。无源区 \(j=0\)，场的表独自守恒；有源区，场表的散度等于负的洛伦兹力密度，只有把物质那份加进来，总账才平。场不满足麦克斯韦方程（离开壳）时，\(\partial_\mu F^{\mu\rho}=j^\rho\) 不成立，守恒律随之破坏；比安基恒等式仍然成立，因为它是 \(F=\mathrm dA\) 的几何后果。\(T^{\mu\nu}\) 仍然可以定义，但不再守恒。这是“能动张量是作用量的产物”与“守恒律是运动方程的结果”之间的分界。</p>
+
+<p>再往前一步是引力。把普通导数换成协变导数，\(\nabla_\mu T^{\mu\nu}=0\) 仍然成立，但它不再给出一个守恒的能量积分——引力场自己也携带能量，而引力的能量不能局域化成一个张量，只能写成赝张量或边界项。这是 L7-08 的主题。眼下能说的是：电磁场的 \(T^{\mu\nu}\) 是一个定义良好的局域张量，引力的“能量密度”不是；两者不可混为一谈。</p>
+
+<p>与下一课怎么接。L7-06 把时间冻结：\(\partial_t=0\)，于是 \(T^{0i}=0\)，能量密度与应力都只由静态场决定。库仑场的 \(T^{00}=\frac12E^2\) 对全空间积分给出点电荷的自能，结果是发散的；应力积分给出两块电荷之间的力，结果有限。同一个张量，一个积分发散、一个积分收敛，这个对比正是下一课研究多极展开与有限尺寸的起点。发散不是算错了，而是“点电荷”这个理想化在经典电动力学里的边界；把电荷看成有限半径的球壳，能量就有限，算例 5.1 给的就是这个数。</p>
+
+<h2 id="s-L7-05-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(\Theta^{\mu\nu}=-F^{\mu\rho}\partial^\nu A_\rho+\frac14g^{\mu\nu}F^2\) 出发做 Belinfante 改进，说明所得张量对称，并算出 \(T^{00}\) 与 \(T^{0i}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>用 \(\partial^\nu A_\rho=\partial_\rho A^\nu-F_\rho{}^\nu\) 代入得 \(\Theta^{\mu\nu}=-F^{\mu\rho}\partial_\rho A^\nu+F^{\mu\rho}F_\rho{}^\nu+\frac14g^{\mu\nu}F^2\)。再把 \(-F^{\mu\rho}\partial_\rho A^\nu=-\partial_\rho(F^{\mu\rho}A^\nu)+(\partial_\rho F^{\mu\rho})A^\nu\) 的第一块移进定义，得 \(T^{\mu\nu}=F^{\mu\rho}F_\rho{}^\nu+\frac14g^{\mu\nu}F^2+(\partial_\rho F^{\mu\rho})A^\nu\)，真空时末项为零。</p>
+    <p>对称：\(T^{0i}=F^{0j}F_j{}^i=(-E_j)(\varepsilon_{jik}B_k)=(\mathbf E\times\mathbf B)_i\)，\(T^{i0}=F^{ij}F_j{}^0=(-\varepsilon_{ijk}B_k)(-E_j)=(\mathbf E\times\mathbf B)_i\)，两者相等；空间块 \(-E_iE_j-B_iB_j+\frac12\delta_{ij}(E^2+B^2)\) 每项都是并积或 \(\delta_{ij}\)，交换 \(i,j\) 不变。</p>
+    <p>读数：\(T^{00}=F^{0i}F_i{}^0+\frac14g^{00}F^2=E^2+\frac14(-2E^2+2B^2)=\frac12(E^2+B^2)\)；\(T^{0i}=(\mathbf E\times\mathbf B)_i\)。这一支给的是正的能量密度，与本页的符号记账一致；若整页换成正号作用量，两个读数同时翻号。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用缩并与分量两条路证明 \(T^\mu{}_\mu=0\)；再加 Proca 质量项 \(\frac12m^2A^2\)，证明迹变成 \(m^2A^2\)，并说明这与规范不变、极化自由度的关系。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>缩并路：\(T^\mu{}_\mu=-F^{\mu\lambda}F_{\lambda\mu}+\frac14\cdot4F^2\)，而 \(F^{\mu\lambda}F_{\lambda\mu}=-F^2\)，故迹为零。分量路：\(T^{ii}\) 求和 \(=-(E^2+B^2)+\frac32(E^2+B^2)=\frac12(E^2+B^2)=T^{00}\)，故 \(T^{00}-\sum_iT^{ii}=0\)。</p>
+    <p>Proca：张量多出 \(-m^2(A^\mu A^\nu-\frac12g^{\mu\nu}A^2)\)，迹为 \(-m^2A^2+\frac12\cdot4m^2A^2=m^2A^2\ne0\)。于是标度不变被破坏；同时 \(m^2A^2\) 在 \(A_\mu\to A_\mu+\partial_\mu\chi\) 下变，规范不变也破。规范不变要求光子只有两个横向极化，纵向模之所以退耦，靠的正是 \(k^2=0\)。所以“无迹 / 规范不变 / 两个极化 / \(m=0\)”是同一事实的四个投影。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>一块 \(1.0\ \mathrm{cm^3}\) 的电阻，电导率 \(\sigma_c=1.0\times10^{-2}\ \mathrm{S/m}\)，内部电流密度 \(j=1.0\ \mathrm{A/m^2}\)。求 \(\mathbf E\)、焦耳热功率密度，并用能量记账式说明能量是从场流入电阻的。再讨论 \(\sigma_c\to0\) 与 \(\sigma_c\to\infty\) 两个极限。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>欧姆定律 \(j=\sigma_cE\) 给 \(E=j/\sigma_c=1.0/1.0\times10^{-2}=100\ \mathrm{V/m}\)。焦耳热功率密度 \(P_V=\mathbf E\cdot\mathbf j=100\times1.0=100\ \mathrm{W/m^3}\)，整块 \(1.0\times10^{-6}\ \mathrm{m^3}\) 上是 \(1.0\times10^{-4}\ \mathrm W\)。</p>
+    <p>记账：\(\partial_tu+\nabla\cdot\mathbf S=-\mathbf E\cdot\mathbf j=-100\ \mathrm{W/m^3}\)。恒定场里 \(u\) 不随时间变，故 \(\nabla\cdot\mathbf S=-100\ \mathrm{W/m^3}\)，即体积内能流被“消耗”，等价于 \(\oint\mathbf S\cdot\mathrm d\mathbf A=-100V\)：净流入 \(1.0\times10^{-4}\ \mathrm W\)。电池的能量是经导线外的坡印廷流进入电阻的，不是“沿导线里的电子带进去的”。</p>
+    <p>极限：\(\sigma_c\to0\)（绝缘）时维持同样 \(j\) 需要 \(E\to\infty\)，物理上改为 \(j\to0\)；\(\sigma_c\to\infty\)（理想导体）时 \(E\to0\)、\(P_V\to0\)，能量不再耗散为热，而是被磁场存储。两个极限都让 \(-\mathbf E\cdot\mathbf j\to0\)，但原因相反：一个是没电流，一个是没电场。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L7-04.html"><span class="dir">上一课 · L7-04</span><span class="to">← 电磁场的拉格朗日密度与规范不变</span></a><a class="next" href="L7-06.html"><span class="dir">下一课 · L7-06</span><span class="to">恒定场与多极展开 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 8 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

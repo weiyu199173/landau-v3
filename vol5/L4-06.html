@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-06 速度合成与光行差 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 1 章 · L4-06</span></div>
+  <h1>速度合成与光行差</h1>
+  <p class="standfirst">两艘飞船同向飞，各相对地球 \(0.8c\) 与 \(0.6c\)。把两个数加起来是 \(1.4c\)，比光还快。可地面站测到的合成速度是 \(0.946c\)，稳稳压在光速以下。差的那一截不是仪器误差，是分母里多出的 \(1+uv/c^2\)。同一条修正项，换个方向看，还解释了为什么跑得越快，满天星星越往前方挤。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L4-05 洛伦兹变换</span>
+    <span>这一节解决：速度合成 · 光速上限 · 横向分量 · 光行差</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节的记账方式。</b>仍然保留显式 \(c\)：所有速度写成 \(u\)、\(v\) 或 \(0.8c\) 这样的形式，修正因子 \(1-uv/c^2\) 里 \(c\) 也写出来。算例需要米每秒时，取 \(c=3\times10^8\ \mathrm{m/s}\)（原文口径），结果带单位。本节不出现 \(c=1\)，也不提前使用四维速度。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="beta" data-vol="5">β</button> 贝塔（v/c）、<button type="button" class="sym-hit" data-sym="gamma" data-vol="5">γ</button> 伽马因子、<button type="button" class="sym-hit" data-sym="c" data-vol="5">c</button> 光速。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">L4-05 给出一张坐标换算表，表里没有任何关于“速度”的字眼。速度是坐标的导数，所以把表微分一次，速度的换算规则就自己浮出来。浮出来的结果不像加法：分母上多一个 \(1-uv/c^2\)，方向不同时还要给横向分量单独除一个 \(\gamma\)。这两个“多余”的因子，一个负责把速度压在光速以下，一个负责把星光挤向运动前方。</p>
+
+<h2 id="s-L4-06-01">把洛伦兹变换微分一次</h2>
+
+<p>物体在 \(S\) 中的速度是 \(\mathbf u=\mathrm d\mathbf x/\mathrm dt\)。对 \(x'=\gamma(x-vt)\)、\(t'=\gamma(t-vx/c^2)\) 取微分：</p>
+
+<div class="eq" id="eq-5-1-6-01">
+  \[ \mathrm dx'=\gamma(\mathrm dx-v\,\mathrm dt),\qquad \mathrm dt'=\gamma\left(\mathrm dt-\frac{v\,\mathrm dx}{c^2}\right). \]
+</div>
+
+<p>两式相除，\(\mathrm dt\) 约掉：</p>
+
+<div class="eq" id="eq-5-1-6-02">
+  \[ u'_x=\frac{\mathrm dx'}{\mathrm dt'}=\frac{u_x-v}{1-\dfrac{u_xv}{c^2}}. \]
+</div>
+
+<p>垂直方向没有 \(v\) 的项，\(\mathrm dy'=\mathrm dy\)，但分母还是同一个 \(\mathrm dt'\)，所以</p>
+
+<div class="eq" id="eq-5-1-6-03">
+  \[ u'_y=\frac{u_y}{\gamma\left(1-\dfrac{u_xv}{c^2}\right)},\qquad u'_z=\frac{u_z}{\gamma\left(1-\dfrac{u_xv}{c^2}\right)}. \]
+</div>
+
+<p>同向运动时 \(u_y=u_z=0\)，只剩一个式子：</p>
+
+<div class="eq" id="eq-5-1-6-04">
+  \[ u'=\frac{u-v}{1-\dfrac{uv}{c^2}}. \]
+</div>
+
+<p>逆变换把 \(v\to-v\)：\(u=(u'+v)/(1+u'v/c^2)\)。这两个式子互为反函数，代进去可以互相还原；若不还原，说明符号错了。</p>
+
+<p>先看低速。\(uv/c^2\) 极小，分母接近 1，公式退回 \(u'=u-v\)。再看光：\(u=c\) 时分子分母都是 \(c-v\)，约掉得 \(u'=c\)。这一条不用额外假设，它是公式自带的。相对论没有“额外规定光速不变”，它把光速不变做进了变换，速度合成只是把这条性质翻出来。</p>
+
+<h2 id="s-L4-06-02">分母为什么能把速度压住</h2>
+
+<p>设 \(u\lt c\)、\(v\lt c\)，要证 \(|u'|\lt c\)。算 \(c-u'\)：</p>
+
+<div class="eq" id="eq-5-1-6-05">
+  \[ c-u'=c-\frac{u-v}{1-uv/c^2}=\frac{c(1-uv/c^2)-u+v}{1-uv/c^2}=\frac{(c-u)(c+v)/c}{1-uv/c^2}. \]
+</div>
+
+<p>分子中 \(c-u\gt0\)、\(c+v\gt0\)；分母 \(1-uv/c^2\gt0\)（因为 \(uv\lt c^2\)）。所以 \(c-u'\gt0\)。同理可算 \(c+u'\gt0\)，于是 \(-c\lt u'\lt c\)。若 \(u=c\)，分子为零，\(u'=c\)；若 \(u=-c\)，\(u'=-c\)。两条极端都落在边界上，不会越出去。</p>
+
+<p>这个证明只用了一次分母为正，而分母为正又只用了一次“两个速度都小于 \(c\)”。换句话说，光速上限不是额外加的限制，它是变换的分母自带的。若有人算出 \(u'\gt c\)，不必谈哲学，直接检查分母是不是被算成了负数。</p>
+
+<p>几何上更好看：速度是快度的双曲正切。\(u/c=\tanh\phi_u\)、\(v/c=\tanh\phi_v\)，合成就是 \(\tanh(\phi_u-\phi_v)\)。快度可以无限加，双曲正切却永远落在 \((-1,1)\)。速度有天花板，是因为它只是一个被压缩过的角度读数。</p>
+
+<p>换成时空图的语言，速度是粒子世界线的斜率。换系不是把斜率做减法，而是把整条世界线绕原点转一个双曲角；转角相加，斜率就按双曲正切合成。图 1-17 里青线在上边界处变得竖直，对应的正是斜率趋近 \(1\)、快度趋于无穷。把“速度相加”改口成“角度相加”，公式就不必背，画一条双曲线也能读出来。</p>
+
+<figure class="lab" id="fig-add">
+  <div class="lab-head"><span class="fig-no">图 1-17</span><h3>合成速度：曲线把伽利略直线压回光速以内</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="相对论速度合成曲线与伽利略直线对比"></svg></div>
+  <figcaption class="lab-foot"><p>横轴是物体在 \(S\) 中的速度 \(u/c\)，纵轴是它在 \(S'\) 中的速度 \(u'/c\)。青实线是相对论公式，金虚线是伽利略的 \(u-v\)。图中取 \(\beta=0.60\)、\(u=0.80c\)：青点落在 \(u'=0.3846c\)，伽利略直给 \(0.200c\)。两条线在低速端重合，越接近光速分得越开，伽利略线冲出上下边界，青线始终夹在 \(-1\) 与 \(1\) 之间，走到 \(u=c\) 时钉在 \(1\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-06-03">横向分量与那束“斜着走”的光</h2>
+
+<p>设物体在 \(S\) 中只沿 \(y\) 运动：\(u_x=0\)、\(u_y=w\)。代进公式，\(u'_x=-v\)、\(u'_y=w/\gamma\)。在 \(S'\) 里，这个物体一边以 \(w/\gamma\) 横着走，一边以 \(-v\) 向后跑，速度大小是</p>
+
+<div class="eq" id="eq-5-1-6-06">
+  \[ u'=\sqrt{v^2+\left(\frac{w}{\gamma}\right)^2}. \]
+</div>
+
+<p>横向速度被压低了，理由很朴素：速度是长度除以时间。垂直方向的长度没变，时间却慢了 \(\gamma\) 倍，商自然小了。长度收缩管的是“同时量两端”，横向长度不受影响；但速度里的时间不是同时性，是同一只钟的走时，这一项必须变。</p>
+
+<p>拿光来试。若 \(w=c\)：</p>
+
+<div class="eq" id="eq-5-1-6-07">
+  \[ u'=\sqrt{v^2+\frac{c^2}{\gamma^2}}=\sqrt{v^2+c^2\left(1-\frac{v^2}{c^2}\right)}=c. \]
+</div>
+
+<p>横向飞来的光，换系后速度大小仍是 \(c\)，只是方向不再是纯粹的横向。横向分量被 \(\gamma\) 压低，纵向冒出一个 \(-v\)，两件事合起来刚好让合速度回到 \(c\)。方向偏了多少？这就是光行差。</p>
+
+<h2 id="s-L4-06-04">光行差：星星为什么往前方挤</h2>
+
+<p>设光在 \(S\) 中的传播方向与 \(x\) 轴夹角为 \(\theta\)，则 \(u_x=c\cos\theta\)、\(u_y=c\sin\theta\)。把它代进 \(u'_x\) 的公式，左边写成 \(c\cos\theta'\)：</p>
+
+<div class="eq" id="eq-5-1-6-08">
+  \[ c\cos\theta'=\frac{c\cos\theta-v}{1-\cos\theta\,v/c}\quad\Rightarrow\quad \cos\theta'=\frac{\cos\theta-\beta}{1-\beta\cos\theta}. \]
+</div>
+
+<p>横向星光 \(\theta=90^\circ\) 时，\(\cos\theta'=-\beta\)，即 \(\theta'=90^\circ+\alpha\)，\(\sin\alpha=\beta\)。小角下 \(\alpha\approx\beta\)。注意 \(\theta\) 量的是<b>传播方向</b>；我们看到的星在传播方向的反侧，所以传播方向往后偏 \(\alpha\)，星看起来就往前偏 \(\alpha\)。把视位置角记作 \(\varphi=\theta+180^\circ\)，同一件事写成 \(\cos\varphi'=(\cos\varphi+\beta)/(1+\beta\cos\varphi)\)。图 1-18 用的是视位置角，星点往运动前方挪。</p>
+
+<p>地球公转速度 \(v=29.8\ \mathrm{km/s}\)，\(\beta=9.93\times10^{-5}\)，\(\alpha\approx9.93\times10^{-5}\ \mathrm{rad}=20.5''\)。这正是布拉德利 1728 年发现的恒星周年光行差：一年里，每颗星在天空画一个半径约 \(20.5''\) 的小椭圆。这个效应在相对论之前就测到了，但只有相对论给出正确解释——它不是光被拖拽，而是观察者换系后“前方”这个方向本身转了。</p>
+
+<figure class="lab" id="fig-ab">
+  <div class="lab-head"><span class="fig-no">图 1-18</span><h3>换系把整片星空推向运动前方</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="天球截面上的恒星视位置随观察者速度向运动前方偏移"></svg></div>
+  <figcaption class="lab-foot"><p>圆是天球的一个截面，右侧箭头指向运动前方。灰圈是一颗星在静止系中的位置，青点是同一个观察者高速运动时看到它的位置，连线是偏移量。图中取 \(\beta=0.50\)、方位角 \(90^\circ\)：这颗星挪到 \(60.00^\circ\)，向前偏 \(30.00^\circ\)。所有星一齐向右前方挤，\(\beta\to1\) 时几乎全贴到箭头附近；速度很小时偏角约等于 \(\beta\)，\(\beta=0.5\) 时那颗 \(90^\circ\) 的星偏 \(30^\circ\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-06-05">介质里的相速：可以超光速的那一个</h2>
+
+<p>折射率 \(n\) 的介质中，相速 \(v_{\mathrm p}=c/n\lt c\)。但波导、等离子体、反常色散介质里，\(v_{\mathrm p}\) 可以大于 \(c\)。这并不推翻相对论，因为相速描述的是等相位面的移动，不搬运信息。信息由群速或波前搬运，群速在正常色散中 \(\lt c\)；反常色散里群速可能 \(\gt c\) 甚至为负，但那时“群速”已失去波包速度的含义，信号速度仍不超过 \(c\)。</p>
+
+<p>本卷遇到 \(v\gt c\) 的读数，先问一句：它搬运能量或信息吗？不搬运的（相速、影子边缘、剪刀交点、扫描光斑）可以超光速；搬运的不行。这条判断口径比背结论有用，因为花样会不断翻新。</p>
+
+<h2 id="s-L4-06-06">叠得越多，越贴着天花板</h2>
+
+<p>把 \(0.9c\) 与 \(0.9c\) 加起来：\((0.9+0.9)/(1+0.81)=1.8/1.81=0.9945\)，约 \(0.994c\)。第一层已经用掉了 \(0.9\)，第二层只添了 \(0.0945\)。再叠一层，分子到 \(1.8945\)，分母到 \(1.895\)，结果是 \(0.99971c\)。每加一层，增量越来越小。</p>
+
+<p>用快度看更清楚：\(0.9c\) 对应 \(\phi=\operatorname{artanh}0.9=1.4722\)，叠 \(n\) 层就是 \(\beta=\tanh(1.4722n)\)。双曲正切在自变量变大时以 \(1-2\mathrm e^{-2\phi}\) 的速度趋近 1，所以第 \(n\) 层的增量按指数衰减。要精确到“差 \(10^{-6}\)”，需要 \(n\approx5\)；再往上堆，读数在小数点后越来越多的位置上才动。</p>
+
+<p>加速器里发生的就是这件事。电子注入的能量翻倍，速度只在第七位小数上变，多出来的能量几乎全变成了 \(\gamma\)，也就是质量项。工程上不再问“速度加到多少”，而问“\(\gamma\) 加到多少”，原因就在这里。</p>
+
+<p>这条“越叠越贴天花板”的账，前提是每一层都同向、都在惯性系里叠。方向一换，就得回到矢量公式，横向分量还要再除一个 \(\gamma\)，增量曲线不再是这一条。</p>
+
+<figure class="lab" id="fig-stack">
+  <div class="lab-head"><span class="fig-no">图 1-19</span><h3>0.9c 叠 0.9c：0.994c，而不是 1.8c</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="反复叠加0.9c时相对论速度柱状图与伽利略直线"></svg></div>
+  <figcaption class="lab-foot"><p>每根青柱是一层 \(0.9c\) 叠上去之后的合成速度，柱顶写着 \(\beta\)；金色虚线是光速 \(1\)，朱红斜线是伽利略的 \(n\times0.9c\)，它早就冲出了图外。图中取叠加次数 \(n=2\)，即叠 2 层：柱高读到 \(0.9945\)，柱子一根根逼近金线，却始终不碰它。到 \(n=4\) 已是 \(0.99998\)，再往上柱高的变化肉眼几乎看不出，\(\gamma\) 仍在猛涨。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-06-07">数值算例</h2>
+
+<p><b>算例 6.1 · 两艘飞船。</b>飞船 \(A\) 相对地球以 \(0.8c\) 沿 \(+x\) 飞；飞船 \(B\) 相对 \(A\) 以 \(0.6c\) 同向飞。求 \(B\) 相对地球的速度，并用伽利略规则对照。</p>
+
+<p>相对论：\(u=(0.8c+0.6c)/(1+0.8\times0.6)=(1.4c)/1.48=0.9459c=2.838\times10^8\ \mathrm{m/s}\)。</p>
+
+<p>伽利略：\(1.4c=4.2\times10^8\ \mathrm{m/s}\)，超过光速。差别不在小数末尾，而在物理上不允许。</p>
+
+<p>反向情形：若 \(B\) 相对 \(A\) 以 \(0.6c\) 沿 \(-x\) 飞，则 \(u=(0.8-0.6)/(1-0.48)\,c=(0.2/0.52)\,c=0.3846c=1.154\times10^8\ \mathrm{m/s}\)。</p>
+
+<p>量纲：分子分母都是速度的一次式，比值无量纲，乘 \(c\) 得速度。适用条件：同一直线、\(v\lt c\)；两速度不同向时必须用矢量公式，横向分量还要除 \(\gamma\)。</p>
+
+<p><b>算例 6.2 · 地球公转的光行差。</b>地球公转速度 \(v=29.8\ \mathrm{km/s}=2.98\times10^4\ \mathrm{m/s}\)。一颗位于黄极方向的恒星，星光在地球静止系中沿 \(y\) 方向（\(\theta=90^\circ\)）。求地球运动导致的光行差角。</p>
+
+<p>参数：\(\beta=2.98\times10^4/(3\times10^8)=9.93\times10^{-5}\)。</p>
+
+<p>公式给 \(\cos\theta'=-\beta\)，故 \(\theta'=90^\circ+\alpha\)，\(\sin\alpha=\beta\)。数值：\(\alpha\approx\beta=9.93\times10^{-5}\ \mathrm{rad}\)，乘 \(206265''/\mathrm{rad}\) 得 \(20.5''\)。</p>
+
+<p>周年变化：地球绕日，速度方向一年转 \(360^\circ\)，星象在天空画出半径 \(20.5''\) 的小椭圆。量纲：\(\beta\) 与弧度都无量纲。适用条件：\(v\ll c\) 时 \(\alpha\approx\beta\)，严格式是 \(\sin\alpha=\beta\)；若 \(v\) 接近 \(c\)，偏角趋于 \(90^\circ\)，星光几乎全聚到前方。</p>
+
+<div class="wrong">
+  <span class="tag">速度直接相加</span>
+  <p>写 \(0.8c+0.6c=1.4c\)。必须用 \((u+v)/(1+uv/c^2)\)。低速时 \(uv/c^2\) 极小，公式才退化成相加；把退化情形当成普遍规则，就会造出超光速。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">修正项放到分子上</span>
+  <p>写成 \((u+v)(1+uv/c^2)\)。修正因子在分母，而且分母大于 1，才能把结果压到 \(c\) 以下。放到分子上，速度会越修越大，方向正好反了。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为横向速度不变</span>
+  <p>写 \(u'_y=u_y\)，理由是“垂直方向长度不变”。长度确实不变，但速度是长度除以时间；\(\mathrm dt'=\gamma\,\mathrm dt\)，时间变了，横向速度就要除以 \(\gamma\)。图 1-18 的星光偏移，正是这个 \(1/\gamma\) 与纵向 \(-v\) 合起来的结果。</p>
+</div>
+
+<h2 id="s-L4-06-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>两束光相向传播，地面系测得各为 \(c\)。一束光看另一束的速度是多少？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>计算：</b>取 \(u=c\)、\(v=-c\)，代同向公式：\(u'=\dfrac{c-(-c)}{1-c(-c)/c^2}=\dfrac{2c}{2}=c\)。</p>
+    <p><b>也可直接答：</b>光速不变，任何惯性系测得的光速都是 \(c\)，不必算。</p>
+    <p><b>要点：</b>“相对速度”在相对论中不是 \(2c\)。两束光在地面系中的接近速率是 \(2c\)，那是两个坐标差的变化率，不是谁看谁的速度。区分“坐标差的变化率”与“换系后的速度”。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>物体在 \(S\) 中沿 \(y\) 以 \(0.6c\) 运动；\(S'\) 相对 \(S\) 以 \(0.8c\) 沿 \(x\) 运动。求 \(S'\) 中速度的大小。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>参数：</b>\(\gamma=1/\sqrt{1-0.64}=1.667\)。</p>
+    <p><b>分量：</b>\(u'_x=-0.8c\)，\(u'_y=0.6c/1.667=0.36c\)。</p>
+    <p><b>大小：</b>\(u'=\sqrt{0.64+0.1296}\,c=\sqrt{0.7696}\,c=0.8773c=2.632\times10^8\ \mathrm{m/s}\)。</p>
+    <p><b>要点：</b>横向分量被压低，纵向多出 \(-v\)，合成后仍小于 \(c\)。若忘了除 \(\gamma\)，会得到 \(\sqrt{0.64+0.36}\,c=c\)，恰好越界。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>若观察者速度趋近 \(c\)，他看到的星光方向会怎样？这与“星光全聚到前方”的观测相符吗？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>极限：</b>\(\beta\to1\) 时，对 \(\theta\ne0\) 有 \(\cos\theta'=(\cos\theta-1)/(1-\cos\theta)=-1\)，故 \(\theta'\to180^\circ\)：几乎所有星光都来自运动正前方。</p>
+    <p><b>物理：</b>与“相对论性飞行时前方星光蓝移、后方星光红移并几乎消失”一致。\(\beta=1\) 不可达，这只是极限。</p>
+    <p><b>要点：</b>光行差与多普勒效应是两件事：前者改方向，后者改频率；二者由同一个 boost 给出，不能互相替代。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-05.html"><span class="dir">上一课 · L4-05</span><span class="to">← 洛伦兹变换的推导</span></a><a class="next" href="L4-07.html"><span class="dir">下一课 · L4-07</span><span class="to">时空间隔与因果结构 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+
+  /* ---------- 图 1-17 速度合成 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-add svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 90, X1 = 680, Y0 = 280, Y1 = 60;
+    var i, x, y, d;
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-6, y:Y0+36, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'u/c'}, gBase);
+    el('text', {x:X0-40, y:Y1-14, 'font-size':'10.5', fill:tk().muted, text:'u′/c'}, gBase);
+    for(i=0;i<=4;i++){
+      x = X0+(X1-X0)*i/4;
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0+19, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:num(-1+i*0.5,1)}, gBase);
+      y = Y0-(Y0-Y1)*i/4;
+      el('line', {x1:X0-4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0-24, y:y+3, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:num(-1+i*0.5,1)}, gBase);
+    }
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var b = 0.6;
+      var u = 0.8;
+      L.clear(gDyn);
+      d = '';
+      var pen = false;
+      for(i=0;i<=300;i++){
+        var uu2 = -0.995+1.99*i/300;
+        var up2 = (uu2-b)/(1-uu2*b);
+        x = X0+(X1-X0)*(uu2+1)/2;
+        y = Y0-(Y0-Y1)*(up2+1)/2;
+        if(!isFinite(up2) || y < Y1-2 || y > Y0+2){ pen = false; continue; }
+        d += (pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+        pen = true;
+      }
+      el('path', {d:d, class:'curve'}, gDyn);
+      /* 伽利略直线 */
+      d = ''; pen = false;
+      for(i=0;i<=200;i++){
+        var ug = -0.995+1.99*i/200;
+        var yg = ug-b;
+        x = X0+(X1-X0)*(ug+1)/2;
+        y = Y0-(Y0-Y1)*(yg+1)/2;
+        if(y < Y1-2 || y > Y0+2){ pen = false; continue; }
+        d += (pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+        pen = true;
+      }
+      el('path', {d:d, fill:'none', stroke:tk().warm, 'stroke-width':'1.6', 'stroke-dasharray':'6 4'}, gDyn);
+      el('text', {x:X0+270, y:132, 'font-size':'10', fill:tk().warm, text:'伽利略 u−v'}, gDyn);
+
+      var up3 = (u-b)/(1-u*b);
+      var px = X0+(X1-X0)*(u+1)/2;
+      var py = Y0-(Y0-Y1)*(up3+1)/2;
+      el('circle', {cx:px, cy:Math.min(Math.max(py,Y1),Y0), r:6, fill:tk().accent}, gDyn);
+      el('text', {x:px+8, y:Math.min(Math.max(py,Y1),Y0)-9, 'font-size':'10.5', fill:tk().accent, text:'u′='+num(up3,3)+'c'}, gDyn);
+    }
+  })();
+
+  /* ---------- 图 1-18 光行差 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-ab svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var cx = 240, cy = 188, R = 132;
+    var angles = [15, 35, 55, 75, 90, 110, 130, 150, 165];
+    var i;
+
+    el('line', {x1:cx-R-40, y1:cy, x2:cx+R+46, y2:cy, class:'axis'}, gBase);
+    el('line', {x1:cx, y1:cy-R-30, x2:cx, y2:cy+R+26, class:'axis'}, gBase);
+    el('circle', {cx:cx, cy:cy, r:R, fill:'none', stroke:tk().muted, 'stroke-width':'1'}, gBase);
+    el('line', {x1:cx+R+4, y1:cy, x2:cx+R+44, y2:cy, stroke:tk().red, 'stroke-width':'2'}, gBase);
+    el('polygon', {points:(cx+R+52)+','+cy+' '+(cx+R+40)+','+(cy-5)+' '+(cx+R+40)+','+(cy+5), fill:tk().red}, gBase);
+    el('text', {x:cx+R+14, y:cy-10, 'font-size':'10.5', fill:tk().red, text:'运动前方'}, gBase);
+    el('text', {x:cx-R-36, y:cy-10, 'font-size':'10.5', fill:tk().muted, text:'后方'}, gBase);
+    /* 星与方向刻度 */
+    for(i=0;i<angles.length;i++){
+      var a = angles[i]*Math.PI/180;
+      el('circle', {cx:cx+R*Math.cos(a), cy:cy-R*Math.sin(a), r:4, fill:'none', stroke:tk().muted, 'stroke-width':'1.2'}, gBase);
+    }
+    el('text', {x:cx+6, y:cy-R-14, 'text-anchor':'middle', 'font-size':'10', fill:tk().muted, text:'天球截面'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var b = 0.5;
+      var t = 90;
+      L.clear(gDyn);
+      var cs = t*Math.PI/180;
+      var cp = (Math.cos(cs)+b)/(1+b*Math.cos(cs));
+      cp = Math.max(-1, Math.min(1, cp));
+      var tp = Math.acos(cp);
+
+      for(i=0;i<angles.length;i++){
+        var a = angles[i]*Math.PI/180;
+        var c2 = (Math.cos(a)+b)/(1+b*Math.cos(a));
+        c2 = Math.max(-1, Math.min(1, c2));
+        var a2 = Math.acos(c2);
+        var x1 = cx+R*Math.cos(a), y1 = cy-R*Math.sin(a);
+        var x2 = cx+R*Math.cos(a2), y2 = cy-R*Math.sin(a2);
+        el('line', {x1:x1, y1:y1, x2:x2, y2:y2, stroke:tk().accent, 'stroke-width':'0.8', opacity:'0.55'}, gDyn);
+        el('circle', {cx:x2, cy:y2, r:3.6, fill:tk().accent}, gDyn);
+      }
+      var hx1 = cx+R*Math.cos(cs), hy1 = cy-R*Math.sin(cs);
+      var hx2 = cx+R*Math.cos(tp), hy2 = cy-R*Math.sin(tp);
+      el('line', {x1:hx1, y1:hy1, x2:hx2, y2:hy2, stroke:tk().red, 'stroke-width':'1.6'}, gDyn);
+      el('circle', {cx:hx2, cy:hy2, r:6, fill:tk().red}, gDyn);
+      el('text', {x:hx2+10, y:hy2-8, 'font-size':'10.5', fill:tk().red, text:'偏 '+num(t-tp*180/Math.PI,2)+'°'}, gDyn);
+
+      var shift = t-tp*180/Math.PI;
+      var tail = (Math.abs(shift) < 1) ? '　（'+num(Math.abs(shift)*3600,0)+'″）' : '';
+    }
+  })();
+
+  /* ---------- 图 1-19 反复叠加 0.9c ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-stack svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 100, X1 = 690, Y0 = 300, Y1 = 70;
+    var phi1 = Math.atanh(0.9);
+    var i, x, y;
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-6, y:Y0+36, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'叠加次数'}, gBase);
+    el('text', {x:X0-52, y:Y1-14, 'font-size':'10.5', fill:tk().muted, text:'β'}, gBase);
+    for(i=1;i<=8;i++){
+      x = X0+(X1-X0)*i/8;
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0+19, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(i)}, gBase);
+    }
+    for(i=0;i<=3;i++){
+      y = Y0-(Y0-Y1)*i/3;
+      el('line', {x1:X0-4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0-24, y:y+3, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:String(i*0.5)}, gBase);
+    }
+    var yone = Y0-(Y0-Y1)*(1/1.5);
+    el('line', {x1:X0, y1:yone, x2:X1, y2:yone, stroke:tk().warm, 'stroke-width':'1.4', 'stroke-dasharray':'6 4'}, gBase);
+    /* 伽利略折线 */
+    var d = '', pen = false;
+    for(i=0;i<=160;i++){
+      var n = 8*i/160;
+      var gv = 0.9*n;
+      x = X0+(X1-X0)*n/8;
+      y = Y0-(Y0-Y1)*gv/1.5;
+      if(y < Y1-2){ pen = false; continue; }
+      d += (pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+      pen = true;
+    }
+    el('path', {d:d, fill:'none', stroke:tk().red, 'stroke-width':'1.6', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:X0+300, y:Y1+20, 'font-size':'10.5', fill:tk().red, text:'伽利略：n × 0.9c（冲出图外）'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var n = 2;
+      L.clear(gDyn);
+      for(var j=1;j<=8;j++){
+        var bn = Math.tanh(j*phi1);
+        var bx = X0+(X1-X0)*j/8;
+        var by = Y0-(Y0-Y1)*bn/1.5;
+        var w = 26;
+        el('rect', {x:bx-w/2, y:by, width:w, height:Y0-by, fill:(j===n?tk().accent:tk().accentSoft), stroke:tk().accent, 'stroke-width':'1'}, gDyn);
+        el('text', {x:bx, y:by-10, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().accent, text:(bn>0.9995?'≈1':num(bn,4))}, gDyn);
+      }
+      var bs = Math.tanh(n*phi1);
+      var gs = 1/Math.sqrt(1-bs*bs);
+    }
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

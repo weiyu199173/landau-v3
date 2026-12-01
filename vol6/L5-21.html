@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5-21 电磁场的能动张量 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 6 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L5-01.html">01</a><a href="L5-02.html">02</a><a href="L5-03.html">03</a>
+    <a href="L5-04.html">04</a><a href="L5-05.html">05</a><a href="L5-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 6 卷 · 第 4 章 · L5-21</span></div>
+  <h1>电磁场的能动张量</h1>
+  <p class="standfirst">两个同号小球互相推开，中间是真空。真空里没有弹簧、没有绳子，力却照样过去。另一头，太阳光照在帆上，没有质量、没有碰撞，帆也照样被推走。这两件事看着不相干，其实共用一张 \(4\times4\) 的表：谁在哪儿、往哪儿流、流多少。把表填对，两个问题一起有答案。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L5-19 张量、L5-20 作用量、L5-10 坡印廷矢量</span>
+    <span>这一节解决：\(T^{\mu\nu}\) · 能量密度 · 能流 · 应力 · 局域守恒</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>两套记账，分行使用。</b>本节写张量定义、读张量分量时令 \(c=1\)（度规 \((+,-,-,-)\)，整体符号取使 \(T^{00}\gt0\)）；凡是要代数字的算例与读数，一律恢复 \(c\) 显式，用高斯制 cm-g-s：\(u\) 记 \(\mathrm{erg/cm^3}\)，\(S\) 记 \(\mathrm{erg/(cm^2\cdot s)}\)，应力与压强记 \(\mathrm{dyn/cm^2}\)。同一行里不混两套：先决定这一行是 \(c=1\) 还是显式 \(c\)，再动笔。换成 SI 时先把 erg 换 J、dyn 换 N，最后再谈数值。</p>
+</div>
+
+<p class="lede">L5-10 把能量与动量分头写成了两个式子：一个能量密度 \(u\)，一个能流 \(\mathbf S\)。分开写有个麻烦——能量守恒是一条方程，动量守恒是另外三条，四条方程各自为政，看不出它们本是同一件事的四个侧面。第五卷把粒子能量与动量并成四维矢量 \(p^{\mu}\)；场比粒子多一层结构：能量会流，动量也会流，光有“密度”不够，还要有“流”。装下这两层的容器，是二阶张量。</p>
+
+<h2 id="s-L5-21-01">四维矢量装不下场的账</h2>
+
+<p>粒子的账简单：\(p^{0}=E/c\)，\(p^{i}\) 是动量分量，换参考系就按洛伦兹变换转一下。场的账有两层。第一层是密度：单位体积里存了多少能量、多少动量。第二层是流：这些能量与动量，单位时间穿过单位面积流出多少。能量流是三个分量，像一个矢量；动量流是“矢量套矢量”——\(i\) 方向的动量沿 \(j\) 方向流，需要两个指标。所以场的账本必须是二阶的：一个指标管“是什么”，一个指标管“往哪儿流”。</p>
+
+<p>这就是 \(T^{\mu\nu}\) 的下标读法：第一个指标是四维动量的分量（\(\mu=0\) 配能量，\(\mu=i\) 配第 \(i\) 个动量分量），第二个指标是面的法向。名字叫能动张量（energy–momentum tensor）。它有两个硬性质：对称、无源时守恒。对称保证“能量流”与“动量密度”是同一件事的两面；守恒保证每一地点每一时刻都平账，而不是只在整体上对得上。</p>
+
+<h2 id="s-L5-21-02">由 \(F\) 拼出唯一的一张表</h2>
+
+<p>手里只有场强张量 \(F^{\mu\nu}\) 这一个反对称二阶张量。要用它拼一个二阶张量，只能取二次型：\(F^{\mu\alpha}F^{\nu}{}_{\alpha}\) 与 \(g^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}\)。两项的系数由三个要求钉死：对称（第一项本身对称）、无迹（电磁理论没有内禀长度）、以及 \(T^{00}\gt0\) 的符号约定。形式唯一：</p>
+
+<div class="eq" id="eq-6-4-21-01">
+  \[ T^{\mu\nu}=\frac{1}{4\pi}\left[-F^{\mu\alpha}F^{\nu\beta}g_{\alpha\beta}+\frac14 g^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}\right]. \]
+  <span class="no">(6.4.9)</span>
+</div>
+
+<p>为什么要求无迹？能动张量若有迹，迹就是一个带量纲的标量，等于给理论塞进一个内禀质量尺度。纯电磁场没有这样的尺度，光子无质量，所以真空电磁场必须无迹。反过来，只要有质量进来，迹就不为零。这条检查很硬：算完任何一组分量，先看 \(T^{00}\) 是否等于 \(T^{11}+T^{22}+T^{33}\)，不等就是符号或度规用错了。</p>
+
+<p>无迹核对：把 (6.4.9) 缩并，</p>
+
+<div class="eq" id="eq-6-4-21-02">
+  \[ T^{\mu}{}_{\mu}=\frac{1}{4\pi}\left[-F^{\mu\alpha}F_{\mu\alpha}+\frac14\cdot4\,F_{\alpha\beta}F^{\alpha\beta}\right]=\frac{1}{4\pi}\left[-F^{2}+F^{2}\right]=0. \]
+</div>
+
+<p>这里 \(F^{2}\equiv F_{\alpha\beta}F^{\alpha\beta}=2(B^{2}-E^{2})\)。注意第一步：\(-F^{\mu\alpha}F_{\mu\alpha}=+F^{2}\)，两个负号叠在一起。缩并这一步最容易翻船，先把符号写下再代公式。</p>
+
+<p>它是不是守恒量？无电荷区 \(\partial_{\mu}T^{\mu\nu}=0\)，这正是“能量动量守恒”的局域写法，下面第五节再展开。现在先把格子读出来。</p>
+
+<h2 id="s-L5-21-03">读格子：00、0i、ij</h2>
+
+<p>代分量 \(F^{0i}=-E_{i}\)、\(F^{ij}=-\varepsilon_{ijk}B_{k}\)，逐个算：</p>
+
+<div class="eq" id="eq-6-4-21-03">
+  \[ T^{00}=\frac{E^{2}+B^{2}}{8\pi}=u,\qquad T^{0i}=T^{i0}=\frac{(\mathbf E\times\mathbf B)_{i}}{4\pi}=S_{i}\quad(c=1). \]
+  <span class="no">(6.4.10)</span>
+</div>
+
+<p>\(T^{00}\) 就是 L5-10 的 \(u\)，一字不差。\(T^{0i}\) 是能流：令 \(c=1\) 时等于坡印廷矢量；恢复 \(c\) 之后写成 \(T^{0i}=S_{i}/c\)。差这个 \(c\) 不是笔误，是量纲：\(u\) 是“能量/体积”，\(S\) 是“能量/(面积·时间)”，四维记账把时间与空间折成同一个单位，中间必须除一个 \(c\)。本课最容易翻车的地方就在这里：把 \(c=1\) 的公式直接代 cm-g-s 数字，答案会差十个数量级。</p>
+
+<p>对称性 \(T^{0i}=T^{i0}\) 的物理内容是：能流与动量密度是同一个量的两面。\(g_{i}=S_{i}/c^{2}\)，\(c=1\) 时 \(g_{i}=S_{i}=T^{0i}\)。所以“能量往右流”和“动量堆在这儿”不是两件事，而是看同一个数的两种眼光。</p>
+
+<figure class="lab" id="fig-tmunu">
+  <div class="lab-head"><span class="fig-no">图 4-07</span><h3>同一个静电场的表，换一个参考系就变样</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="能动张量的四乘四分量表随参考系速度变化，右侧比较能量密度与能流"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-beta">沿 x 的 β = v/c <output id="o-beta">0.60</output></label><input id="s-beta" type="range" min="0" max="0.95" step="0.01" value="0.6" data-dp="2"></div>
+    <div class="readout" id="tmunu-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>静止系里只有一个沿 \(y\) 的静电场，\(\mathbf B=0\)，所以能流为零：表里只有 \(T^{00}\) 与三个空间格子。拖 β 让参考系沿 \(x\) 跑起来：朱红的 \(T^{0x}\) 从零长出来，青色 \(T^{00}\) 跟着涨，右边的柱子把它与静止系 \(u_{0}\) 并排。盯住对角线——迹始终等于零，这是无迹性的现场检查；再看 \(T^{yy}\) 那一格，它一直等于 \(-u_{0}\)，不随 β 变。</p></figcaption>
+</figure>
+
+<p>量纲自检：\(u\) 为 \(\mathrm{erg/cm^3}\)，\(S\) 为 \(\mathrm{erg/(cm^2\cdot s)}\)，两者之比是 \(\mathrm{cm/s}\)——正是 \(c\)。所以 \(T^{0i}=S_{i}/c\) 的单位与 \(T^{00}\) 相同。一张表里所有分量的单位必须一致，这就是“同一个对象”的字面含义。</p>
+
+<h2 id="s-L5-21-04">空间块：场线像绷紧的弦</h2>
+
+<p>空间分量给出</p>
+
+<div class="eq" id="eq-6-4-21-04">
+  \[ T^{ij}=-\sigma_{ij},\qquad \sigma_{ij}=\frac{1}{4\pi}\left[E_{i}E_{j}+B_{i}B_{j}-\frac12\delta_{ij}(E^{2}+B^{2})\right]. \]
+  <span class="no">(6.4.11)</span>
+</div>
+
+<p>读法：\(T^{ij}\) 是“\(i\) 方向动量，单位时间穿过法向 \(j\) 的单位面积”的密度；\(\sigma_{ij}\) 是场通过那个面施加的力（单位面积）。两者差一个负号——“动量流出”等于“对面物体受力”的反号。所以算力时用 \(\sigma\)，不要直接用 \(T\)。这是错误清单的第一条。</p>
+
+<p>取场沿 \(x\)：\(\sigma_{xx}=+E^{2}/8\pi\)，是沿场线方向的张力；\(\sigma_{yy}=\sigma_{zz}=-E^{2}/8\pi\)，是垂直方向的压力。合起来就是法拉第的橡皮筋：顺着线拉，横着线压。L5-01 里这只是个比方，到这里有了公式，还可以积分算力。</p>
+
+<p>两块同号电荷为什么互相排斥：取一个包住其中一块的闭合面，把 \(\sigma_{ij}n_{j}\) 在这面上积分，净结果指向外。中间区域的场最强、张力最大，所以“推”是从中间传过来的，不是从另一块电荷隔空递过来的。真空里没有别的东西能承担这份力，只能由场承担。</p>
+
+<p>平面波的主应力：\(E=B\)、沿 \(z\) 传播时 \(\sigma_{zz}=-u\)，\(\sigma_{xx}=\sigma_{yy}=0\)，于是 \(T^{zz}=+u\)。动量通量恰好等于能量密度，这是辐射场的标志。恢复 \(c\) 后 \(T^{ij}\) 不变，所以压强公式 \(p=u\) 里不需要 \(c\)——空间块本来就不带 \(c\)。</p>
+
+<figure class="lab" id="fig-shell">
+  <div class="lab-head"><span class="fig-no">图 4-08</span><h3>球壳上的静电胀力：能量密度就是压强</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="均匀带电球壳外的场线与向外的静电压力，右侧比较能量密度与压强数值"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-R">球壳半径 R (cm) <output id="o-R">5.0</output></label><input id="s-R" type="range" min="1" max="10" step="0.5" value="5" data-dp="1"></div>
+    <div class="ctrl"><label for="s-Q">球壳电量 Q (nC) <output id="o-Q">1.0</output></label><input id="s-Q" type="range" min="0.5" max="5" step="0.1" value="1" data-dp="1"></div>
+    <div class="readout" id="shell-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青色短线是壳外的场线，朱红短箭头是壳面受到的向外压力 \(p=E^{2}/8\pi\)，金色一对长箭头是两个半球之间沿切面法向的合力 \(F\)。拖 Q：场线变密、压力按 \(Q^{2}\) 涨；拖 R：场强按 \(1/R^{2}\) 掉、压力按 \(1/R^{4}\) 掉，但受力面积按 \(R^{2}\) 涨，所以合力只按 \(1/R^{2}\) 掉。右侧两根柱子永远同高——\(u\) 用 \(\mathrm{erg/cm^3}\)、\(p\) 用 \(\mathrm{dyn/cm^2}\)，数值相等，这是高斯制的一个便宜；柱高取对数，否则四个量级的差别在一张图里看不出来。</p></figcaption>
+</figure>
+
+<h2 id="s-L5-21-05">守恒：场丢的动量交给了谁</h2>
+
+<p>对 \(T\) 取散度，用麦克斯韦方程，得到</p>
+
+<div class="eq" id="eq-6-4-21-05">
+  \[ \partial_{\mu}T^{\mu\nu}=-f^{\nu},\qquad f^{0}=\rho\,\mathbf E\cdot\mathbf v,\quad \mathbf f=\rho\mathbf E+\mathbf J\times\mathbf B\quad(c=1). \]
+  <span class="no">(6.4.12)</span>
+</div>
+
+<p>无源区 \(f^{\nu}=0\)，于是 \(\partial_{\mu}T^{\mu\nu}=0\)。拆开就是两条熟方程：\(\nu=0\) 给 \(\partial_{t}u+\nabla\cdot\mathbf S=0\)，正是 L5-10 的连续性方程；\(\nu=i\) 给 \(\partial_{t}g_{i}+\partial_{j}T^{ij}=0\)，动量守恒的局域形式。前者说能量少掉的部分从边界流走了，后者说动量少掉的部分从边界流走了，两条写法一模一样。</p>
+
+<p>有源区右边不为零，含义是“场的能量动量被转交给电荷”。把 \(-f^{\nu}\) 移到左边，\(\partial_{\mu}(T^{\mu\nu}+T^{\mu\nu}_{\text{物质}})=0\)，总账才平。这一条比“能量守恒”更强：它同时说出了力的来源。电荷受到的洛伦兹力不是外加的规定，而是场动量流入电荷的速率。</p>
+
+<p>回到开头那个问题：牛顿第三定律对两个电荷单独不成立时（L5-01 说过，加速时两力不再等大反向），差额由谁补？由场的动量补。补账的工具就是这张表。所谓“场传递力”，在公式里的意思就是 \(f^{\nu}=-\partial_{\mu}T^{\mu\nu}\)：场在这一点少掉的动量，正好是电荷在这一点得到的动量。</p>
+
+<figure class="lab" id="fig-balance">
+  <div class="lab-head"><span class="fig-no">图 4-09</span><h3>场把动量交出去：吸收与反射的动量账</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 350" role="img" aria-label="光束照在圆盘上，入射与反射动量流与圆盘所受的力"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-S">光强 S (kW/m²) <output id="o-S">1.36</output></label><input id="s-S" type="range" min="0.2" max="10" step="0.02" value="1.36" data-dp="2"></div>
+    <div class="ctrl"><label for="s-A">受光面积 A (m²) <output id="o-A">1.0</output></label><input id="s-A" type="range" min="0.1" max="10" step="0.1" value="1" data-dp="1"></div>
+    <div class="ctrl"><label for="s-refl">反射率（0 全吸收，1 全反射） <output id="o-refl">1.0</output></label><input id="s-refl" type="range" min="0" max="1" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="balance-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青色箭头是入射光，粗细随光强变；朱红箭头是被反射回去的那部分，长度与深浅随反射率变；金色竖条是圆盘，金色箭头标出它受到的水平推力。动量流在图上就是“每秒有多少动量过这条线”：入射是 \(S/c\)，反射是 \(RS/c\)，两者相减（\(S/c\) 进、\(RS/c\) 反出）才是净交给圆盘的 \((1+R)S/c\)。拖反射率到 0，朱红箭头消失，净动量流等于入射；拖到 1，动量原路弹回，圆盘拿到双份——这就是全反射压强是吸收压强两倍的全部理由。</p></figcaption>
+</figure>
+
+<p>三条边界要说清。<b>符号</b>：本节取 \(T^{00}\gt0\)；若换度规 \((-,+,+,+)\)，负号要搬家，唯一可靠的检查是 \(T^{00}=u\gt0\)。<b>恢复 \(c\)</b>：\(T^{0i}=S_{i}/c\)、\(T^{ij}\) 不变，守恒律形式不变，但力密度四矢量换成 \(f^{0}=\mathbf J\cdot\mathbf E/c\)、\(f^{i}=\rho E_{i}+(\mathbf J\times\mathbf B)_{i}/c\)，因为 \(\partial_{0}=\partial_{t}/c\) 已经吸收了一个 \(1/c\)，不要再额外乘一次。<b>介质</b>：要区分场的与物质的能动张量，还有 Minkowski 与 Abraham 之争；本卷只做真空。</p>
+
+<p>无迹性与质量的关系值得单独说一句。\(T^{\mu}{}_{\mu}=0\) 意味着纯电磁场没有静止质量尺度；一旦有质量，迹就不为零。这是“光子为什么无质量”的场论版本。把电磁场放进弯曲时空时，它按无迹的方式耦合，而爱因斯坦方程右边是物质的能动张量——两边的结构要配得上，这套记账才有意义。</p>
+
+<h2 id="s-L5-21-06">数值算例</h2>
+
+<p><b>算例 21.1 · 带电球壳的静电斥力，用应力算。</b>半径 \(R=5.0\ \mathrm{cm}\) 的薄球壳均匀带电 \(Q=1.0\ \mathrm{nC}\)。求表面电场、静电压力，以及两个半球之间的斥力。</p>
+
+<p><b>换高斯制：</b>\(1\ \mathrm{C}=2.998\times10^{9}\ \mathrm{esu}\)，故 \(Q=1.0\ \mathrm{nC}=10^{-9}\times2.998\times10^{9}=2.998\ \mathrm{esu}\)。</p>
+
+<p><b>表面场：</b>\(E=Q/R^{2}=2.998/25=1.20\times10^{-1}\ \mathrm{statV/cm}\)，换成 SI 是 \(1.20\times10^{-1}\times2.998\times10^{4}=3.59\times10^{3}\ \mathrm{V/m}\)。</p>
+
+<p><b>静电压力：</b>\(p=u=E^{2}/8\pi\)，</p>
+
+<div class="eq" id="eq-6-4-21-06">
+  \[ p=\frac{(1.20\times10^{-1})^{2}}{8\pi}=\frac{1.438\times10^{-2}}{25.13}=5.72\times10^{-4}\ \mathrm{dyn/cm^{2}}=5.72\times10^{-5}\ \mathrm{Pa}. \]
+</div>
+
+<p><b>半球斥力：</b>压力沿法向，合力的有效投影面积是 \(\pi R^{2}\)，</p>
+
+<div class="eq" id="eq-6-4-21-07">
+  \[ F=p\,\pi R^{2}=5.72\times10^{-4}\times78.54=4.49\times10^{-2}\ \mathrm{dyn}=4.49\times10^{-7}\ \mathrm N. \]
+</div>
+
+<p><b>用应力核对：</b>\(F=Q^{2}/(8R^{2})=(2.998)^{2}/(8\times25)=8.988/200=4.49\times10^{-2}\ \mathrm{dyn}\)，对上。<b>量纲：</b>\(E^{2}/8\pi\) 为 \(\mathrm{(statV/cm)^2=dyn/cm^2}\)，压强；乘面积得 dyn。<b>特例检查：</b>\(Q\) 加倍，\(E\) 加倍、\(p\) 四倍、\(F\) 四倍；\(R\) 加倍，\(E\) 减四倍、\(p\) 减十六倍、面积增四倍，\(F\) 减四倍。两条标度都对。<b>适用条件：</b>薄壳、均匀带电、真空、忽略量子效应。<b>要点：</b>\(5.7\times10^{-5}\ \mathrm{Pa}\) 数值上微不足道，但它是纯由场承担的“静电胀力”；把电量加三个量级到 \(1\ \mathrm{\mu C}\)，压力升到 \(57\ \mathrm{Pa}\)，与上面的标度一致。力的来源很干净：球壳内部无场、外部有场，应力差就是净力。</p>
+
+<p><b>算例 21.2 · 太阳光压与太阳帆。</b>地球轨道处太阳辐射强度 \(S=1.36\times10^{3}\ \mathrm{W/m^{2}}\)。求完全吸收面与完全反射面上的辐射压；若帆面积 \(A=1.0\times10^{3}\ \mathrm{m^{2}}\)、完全反射，求推力。</p>
+
+<p><b>换单位：</b>\(1\ \mathrm{W/m^{2}}=10^{3}\ \mathrm{erg/(cm^{2}\cdot s)}\)，故 \(S=1.36\times10^{6}\ \mathrm{erg/(cm^{2}\cdot s)}\)。</p>
+
+<p><b>吸收面：</b>\(p=S/c=1.36\times10^{6}/2.998\times10^{10}=4.54\times10^{-5}\ \mathrm{dyn/cm^{2}}=4.54\times10^{-6}\ \mathrm{Pa}\)。<b>反射面：</b>\(p=2S/c=9.08\times10^{-5}\ \mathrm{dyn/cm^{2}}=9.08\times10^{-6}\ \mathrm{Pa}\)。</p>
+
+<p><b>推力：</b>\(A=10^{3}\ \mathrm{m^{2}}=10^{7}\ \mathrm{cm^{2}}\)，</p>
+
+<div class="eq" id="eq-6-4-21-08">
+  \[ F=pA=9.08\times10^{-5}\times10^{7}=9.08\times10^{2}\ \mathrm{dyn}=9.08\times10^{-3}\ \mathrm N. \]
+</div>
+
+<p><b>量纲：</b>\(S/c\) 为 \(\mathrm{erg/(cm^{2}\cdot s)/(cm/s)=erg/cm^{3}=dyn/cm^{2}}\)，压强与能量密度同数，正是 \(T^{00}\) 的读数。<b>特例检查：</b>反射恰为吸收的两倍（动量反转，\(\Delta p=2p\)）；\(S\) 减半，推力减半。<b>适用条件：</b>垂直入射、完全吸收或反射、忽略衍射与热效应。<b>要点：</b>\(9\ \mathrm{mN}\) 约等于一粒米的重力，单看很小；真空中持续作用一年，可给 \(1\ \mathrm{t}\) 载荷约 \(280\ \mathrm{m/s}\) 的速度增量。太阳帆的可行性建立在这个“小压强 × 大面积 × 长时间”的乘积上。</p>
+
+<h2 id="s-L5-21-07">常见错误清单</h2>
+
+<ul>
+  <li><b>把 \(T^{ij}\) 直接当应力（漏负号）。</b>表现：用 \(T^{ij}\) 算力。纠正：\(T^{ij}=-\sigma_{ij}\)，力要用 \(\sigma_{ij}\) 的积分。</li>
+  <li><b>把 \(T^{0i}\) 当能流（漏 \(c\)）。</b>表现：\(c=1\) 的公式直接代数字。纠正：\(T^{0i}=S_{i}/c\)，恢复 \(c\) 后差十个数量级。</li>
+  <li><b>以为静电场没有应力。</b>表现：说“\(\mathbf S=0\) 所以张量为零”。纠正：静场 \(T^{0i}=0\) 但 \(T^{ij}\neq0\)，应力正是静电斥力的来源。</li>
+  <li><b>把辐射压记成 \(S/c^{2}\)。</b>表现：\(c\) 的幂次错。纠正：\(p=S/c\)（吸收）；\(S/c^{2}\) 是动量密度 \(g\)。</li>
+  <li><b>忽略无迹性。</b>表现：算出 \(T^{00}\neq\sum T^{ii}\) 还认为对。纠正：真空电磁场 \(T^{\mu}{}_{\mu}=0\)；不等说明符号或度规用错。</li>
+  <li><b>在有源区仍写 \(\partial_{\mu}T^{\mu\nu}=0\)。</b>表现：忽略洛伦兹力项。纠正：有源区右边是 \(-f^{\nu}\)；只有把物质张量一起加上，总和才守恒。</li>
+</ul>
+
+<div class="wrong">
+  <span class="tag">\(\mathbf S=0\) 就说“这张表只剩能量密度”</span>
+  <p>静电场里 \(\mathbf S=0\)，\(T^{0i}\) 确实为零。但空间块不为零：\(\sigma_{xx}=+E^{2}/8\pi\)、\(\sigma_{yy}=\sigma_{zz}=-E^{2}/8\pi\)。两块同号电荷的斥力全部来自这些格子，和能流一点关系都没有。把“没有能流”当成“没有应力”，等于把算例 21.1 整道题删掉。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 \(T^{00}\) 与 \(S\) 直接相加</span>
+  <p>\(T^{00}\) 的单位是 \(\mathrm{erg/cm^3}\)，\(\mathbf S\) 的单位是 \(\mathrm{erg/(cm^2\cdot s)}\)，差一个 \(\mathrm{cm/s}\)。要放进同一张表，先除 \(c\)。有人看见 \(T^{0i}=S_{i}\)（\(c=1\)）就以为两套单位可以混着用，结果数量级差 \(3\times10^{10}\)。</p>
+</div>
+
+<h2 id="s-L5-21-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>由能动张量定义算出 \(T^{00}\)，并验证 \(T^{\mu}{}_{\mu}=0\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(T^{00}=\frac{1}{4\pi}\left[-F^{0\alpha}F^{0\beta}g_{\alpha\beta}+\frac14g^{00}F^{2}\right]\)。</p>
+    <p>只有 \(\alpha=\beta=i\) 的项存活：\(F^{0i}F^{0j}g_{ij}=(-E_{i})(-E_{j})(-\delta_{ij})=-E^{2}\)，故第一项为 \(+E^{2}/4\pi\)。第二项 \(\frac14\cdot2(B^{2}-E^{2})/4\pi=(B^{2}-E^{2})/8\pi\)。</p>
+    <p>相加：\(E^{2}/4\pi+(B^{2}-E^{2})/8\pi=(E^{2}+B^{2})/8\pi\)。</p>
+    <p><b>无迹：</b>\(T^{\mu}{}_{\mu}=\frac{1}{4\pi}\left[-F^{\mu\alpha}F_{\mu\alpha}+\frac14\cdot4F^{2}\right]=\frac{1}{4\pi}\left[-F^{2}+F^{2}\right]=0\)。</p>
+    <p><b>要点：</b>两个负号相乘给出 \(+E^{2}\)，这一步错了，整张表的符号都会反过来。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>平面波 \(E_{0}=B_{0}=100\ \mathrm{statV/cm}\) 沿 \(z\) 传播，\(\mathbf E\parallel\hat{\mathbf x}\)。求 \(\sigma_{zz}\)、\(T^{zz}\) 与辐射压。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>因 \(E=B\)，\(u=E^{2}/4\pi=10^{4}/12.57=7.96\times10^{2}\ \mathrm{erg/cm^{3}}\)。</p>
+    <p>\(\sigma_{zz}=\frac{1}{4\pi}\left[E_{z}^{2}+B_{z}^{2}-\frac12(E^{2}+B^{2})\right]=\frac{1}{4\pi}\left[0+0-\frac12(2E^{2})\right]=-E^{2}/4\pi=-u=-7.96\times10^{2}\ \mathrm{dyn/cm^{2}}\)。</p>
+    <p>\(T^{zz}=-\sigma_{zz}=+u\)。</p>
+    <p><b>辐射压：</b>\(p=u=7.96\times10^{2}\ \mathrm{dyn/cm^{2}}\)；核对 \(S/c=u\)（平面波 \(S=cu\)），一致。</p>
+    <p><b>要点：</b>传播方向的“压力”与能量密度同数，所以 \(T^{zz}=T^{00}\)；这是辐射场与静场的分界。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>“同号电荷互相排斥，是因为它们之间什么都没有，所以力一定是超距的。”用应力张量反驳，并说明这个论证在相对论里更站不住。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>并非“什么都没有”：两块电荷之间有电场，场里有能量密度 \(u=E^{2}/8\pi\) 与应力 \(\sigma_{ij}\)。对一个包围其中一块电荷的闭合面做 \(\oint\sigma_{ij}\,\mathrm dA_{j}\)，净结果就是向外的斥力。</p>
+    <p><b>物理图像：</b>场线沿连线方向被拉紧（张力 \(+E^{2}/8\pi\)），垂直方向被压紧（压力 \(-E^{2}/8\pi\)），张力的净效果把电荷往两边拉。</p>
+    <p><b>相对论理由：</b>超距作用要求瞬时传信，与洛伦兹协变矛盾；而应力张量加推迟场（L5-17）给出的是局域的、以 \(c\) 传播的动量流。所以“力由场传递”不是哲学偏好，是相对论的硬要求。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L5-20.html"><span class="dir">上一课 · L5-20</span><span class="to">← 电磁场的拉格朗日量与作用量</span></a><a class="next" href="L5-22.html"><span class="dir">下一课 · L5-22</span><span class="to">拉莫尔公式与辐射阻尼 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 6 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var CC = 2.99792458e10;            /* cm/s */
+  function sup(n){
+    var m = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+    return String(n).split('').map(function(c){ return m[c] || c; }).join('');
+  }
+  function sci(v, d){
+    if(v === 0) return '0';
+    var e = Math.floor(Math.log(Math.abs(v))/Math.LN10);
+    var m = v/Math.pow(10, e);
+    if(Math.abs(m) >= 9.995){ m /= 10; e += 1; }
+    if(e >= -2 && e <= 2) return num(v, 3);
+    return num(m, d === undefined ? 2 : d) + '×10' + sup(e);
+  }
+
+  /* ---------- 图 4-07 能动张量随 β ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-tmunu svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0 = 112, Y0 = 96, CW = 54;
+    var LAB = ['0', 'x', 'y', 'z'];
+    var i, j;
+
+    el('text', {x:36, y:34, 'font-size':'11', fill:'#7c7566', text:'T μν ，c = 1，单位 erg/cm³'}, gBase);
+    el('text', {x:36, y:52, 'font-size':'10.5', fill:'#7c7566', text:'背景场：E₀ = 1 statV/cm 沿 y，B = 0；参考系沿 x 以 β 运动'}, gBase);
+    el('text', {x:X0-52, y:Y0-10, 'font-size':'9.5', fill:'#7c7566', text:'行 μ'}, gBase);
+    for(i=0;i<4;i++){
+      el('text', {x:X0+CW*i+CW/2, y:Y0-10, 'text-anchor':'middle', 'font-size':'10.5', fill:'#7c7566', text:LAB[i]}, gBase);
+      el('text', {x:X0-16, y:Y0+CW*i+CW/2+4, 'text-anchor':'middle', 'font-size':'10.5', fill:'#7c7566', text:LAB[i]}, gBase);
+    }
+    el('text', {x:X0-52, y:Y0+10, 'font-size':'9.5', fill:'#7c7566', text:'列 ν'}, gBase);
+
+    function bar(y, val, maxv, color, label){
+      var w = Math.max(1, Math.abs(val)/maxv*196);
+      el('text', {x:452, y:y+4, 'text-anchor':'end', 'font-size':'10', fill:'#7c7566', text:label}, gDyn);
+      el('rect', {x:460, y:y-7, width:w, height:14, fill:color, opacity:'0.24'}, gDyn);
+      el('rect', {x:460, y:y-7, width:w, height:14, fill:'none', stroke:color, 'stroke-width':'1.1'}, gDyn);
+    }
+
+    function draw(){
+      var b = parseFloat(document.getElementById('s-beta').value);
+      var gg = 1/Math.sqrt(1-b*b);
+      var U = 1/(8*Math.PI);            /* E0=1 时静止系 u0 */
+      var t00 = gg*gg*(1+b*b)*U;
+      var t0x = -2*gg*gg*b*U;
+      var txx = t00, tyy = -U, tzz = U;
+      var M = [[t00,t0x,0,0],[t0x,txx,0,0],[0,0,tyy,0],[0,0,0,tzz]];
+      var mx = Math.max(t00, U);
+      L.clear(gDyn);
+      for(i=0;i<4;i++){
+        for(j=0;j<4;j++){
+          var v = M[i][j];
+          var col = v >= 0 ? '#1f5c5f' : '#a8442c';
+          el('rect', {x:X0+CW*j, y:Y0+CW*i, width:CW-3, height:CW-3,
+            fill:col, opacity: v === 0 ? 0.04 : (0.08 + 0.30*Math.abs(v)/mx)}, gDyn);
+          el('rect', {x:X0+CW*j, y:Y0+CW*i, width:CW-3, height:CW-3,
+            fill:'none', stroke:'#d5ccb9', 'stroke-width':'0.8'}, gDyn);
+          el('text', {x:X0+CW*j+(CW-3)/2, y:Y0+CW*i+CW/2+3, 'text-anchor':'middle',
+            'font-size':'10.5', fill: v === 0 ? '#7c7566' : col,
+            text: v === 0 ? '0' : num(v, 2)}, gDyn);
+        }
+      }
+      el('text', {x:452, y:64, 'font-size':'10', fill:'#7c7566', text:'u 与 |S_x|/c（单位相同）'}, gDyn);
+      bar(96, U, mx, '#a9853f', 'u₀');
+      bar(126, t00, mx, '#1f5c5f', 'u′');
+      bar(156, Math.abs(t0x), mx, '#a8442c', '|S′_x|/c');
+      el('line', {x1:460, y1:186, x2:660, y2:186, stroke:'#d5ccb9', 'stroke-width':'1'}, gDyn);
+      el('text', {x:452, y:206, 'font-size':'9.5', fill:'#7c7566', text:'拖 β：u′ 与 |S′_x|/c 一起长'}, gDyn);
+      el('text', {x:452, y:224, 'font-size':'9.5', fill:'#7c7566', text:'T ʸʸ 恒为 −u₀，T ᶻᶻ 恒为 +u₀'}, gDyn);
+
+      var tr = t00 - txx - tyy - tzz;
+      document.getElementById('tmunu-read').innerHTML =
+        'β = <b>' + num(b,2) + '</b>　γ = <b>' + num(gg,2) + '</b>' +
+        '　u′ = T⁰⁰ = <b>' + num(t00,3) + '</b> erg/cm³（静止系 u₀ = ' + num(U,4) + '）' +
+        '　S′<sub>x</sub> = cT<sup>0x</sup> = <b>' + sci(t0x*CC,3) + '</b> erg/(cm²·s)' +
+        '　迹 = <b>' + num(tr,3) + '</b> ✓';
+    }
+    L.bind('s-beta', draw);
+  })();
+
+  /* ---------- 图 4-08 球壳静电胀力 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-shell svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CX = 210, CY = 172;
+    var k;
+
+    el('text', {x:36, y:30, 'font-size':'10.5', fill:'#7c7566', text:'均匀带电薄球壳；水平虚线是切面，上下两个半球互相排斥'}, gBase);
+    el('text', {x:452, y:60, 'font-size':'10', fill:'#7c7566', text:'u 与 p 的相对高度（对数）'}, gBase);
+    el('line', {x1:452, y1:280, x2:676, y2:280, stroke:'#7c7566', 'stroke-width':'1'}, gBase);
+    el('text', {x:452, y:326, 'font-size':'9.5', fill:'#7c7566', text:'两柱同高：数值相等'}, gBase);
+
+    function draw(){
+      var R = parseFloat(document.getElementById('s-R').value);
+      var Qn = parseFloat(document.getElementById('s-Q').value);
+      var Q = Qn*2.998;                 /* esu */
+      var E = Q/(R*R);
+      var p = E*E/(8*Math.PI);
+      var F = p*Math.PI*R*R;
+      var rp = 24 + R*7;
+      L.clear(gDyn);
+      for(k=0;k<16;k++){
+        var a = 2*Math.PI*k/16;
+        var c0 = Math.cos(a), s0 = Math.sin(a);
+        el('line', {x1:CX+(rp+3)*c0, y1:CY-(rp+3)*s0, x2:CX+(rp+20)*c0, y2:CY-(rp+20)*s0,
+          stroke:'#1f5c5f', 'stroke-width':'1.1'}, gDyn);
+      }
+      el('circle', {cx:CX, cy:CY, r:rp, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.4'}, gDyn);
+      el('line', {x1:CX-rp, y1:CY, x2:CX+rp, y2:CY, stroke:'#a9853f', 'stroke-width':'1', 'stroke-dasharray':'5 4'}, gDyn);
+      for(k=0;k<12;k++){
+        var a2 = 2*Math.PI*k/12 + Math.PI/12;
+        var cx = Math.cos(a2), sy = Math.sin(a2);
+        el('line', {x1:CX+(rp-2)*cx, y1:CY-(rp-2)*sy, x2:CX+(rp+11)*cx, y2:CY-(rp+11)*sy,
+          stroke:'#a8442c', 'stroke-width':'1.6'}, gDyn);
+      }
+      /* 两半球沿竖直方向分离：合力箭头画在球的正上、正下 */
+      var frac = Math.log(F/8.9e-6)/Math.log(28/8.9e-6);
+      var fl = 18 + 34*Math.max(0, Math.min(1, frac));
+      el('line', {x1:CX, y1:CY-rp-6, x2:CX, y2:CY-rp-6-fl, stroke:'#a9853f', 'stroke-width':'2'}, gDyn);
+      el('path', {d:'M'+CX+' '+(CY-rp-8-fl)+' l-5 9 l10 0 z', fill:'#a9853f'}, gDyn);
+      el('line', {x1:CX, y1:CY+rp+6, x2:CX, y2:CY+rp+6+fl, stroke:'#a9853f', 'stroke-width':'2'}, gDyn);
+      el('path', {d:'M'+CX+' '+(CY+rp+8+fl)+' l-5 -9 l10 0 z', fill:'#a9853f'}, gDyn);
+      el('text', {x:CX+8, y:CY-rp-10-fl, 'font-size':'9.5', fill:'#a9853f', text:'F'}, gDyn);
+      el('text', {x:36, y:48, 'font-size':'9.5', fill:'#7c7566', text:'R = '+num(R,1)+' cm'}, gDyn);
+      el('text', {x:CX, y:344, 'text-anchor':'middle', 'font-size':'9.5', fill:'#a8442c', text:'赤红短箭头：壳面压力 p；金色长箭头：两个半球的合力 F'}, gDyn);
+
+      var hbar = Math.max(6, Math.min(190, 190*(1 + Math.log(p/10)/Math.LN10/10)));
+      el('rect', {x:500, y:280-hbar, width:56, height:hbar, fill:'#1f5c5f', opacity:'0.22'}, gDyn);
+      el('rect', {x:500, y:280-hbar, width:56, height:hbar, fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.3'}, gDyn);
+      el('rect', {x:596, y:280-hbar, width:56, height:hbar, fill:'#a8442c', opacity:'0.22'}, gDyn);
+      el('rect', {x:596, y:280-hbar, width:56, height:hbar, fill:'none', stroke:'#a8442c', 'stroke-width':'1.3'}, gDyn);
+      el('text', {x:528, y:274-hbar, 'text-anchor':'middle', 'font-size':'9.5', fill:'#1f5c5f', text:sci(p,2)}, gDyn);
+      el('text', {x:624, y:274-hbar, 'text-anchor':'middle', 'font-size':'9.5', fill:'#a8442c', text:sci(p,2)}, gDyn);
+      el('text', {x:528, y:296, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:'u'}, gDyn);
+      el('text', {x:624, y:296, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:'p'}, gDyn);
+
+      document.getElementById('shell-read').innerHTML =
+        'Q = <b>' + num(Qn,1) + '</b> nC = ' + num(Q,3) + ' esu（statC）' +
+        '　E = <b>' + sci(E,2) + '</b> statV/cm = ' + sci(E*2.998e4,2) + ' V/m' +
+        '　p = <b>' + sci(p,2) + '</b> dyn/cm² = ' + sci(p*0.1,2) + ' Pa' +
+        '　F = pπR² = <b>' + sci(F,2) + '</b> dyn = ' + sci(F*1e-5,2) + ' N';
+    }
+    L.bind('s-R', draw);
+    L.bind('s-Q', draw);
+  })();
+
+  /* ---------- 图 4-09 动量账 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-balance svg');
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var DISK = 430, YT = 86, YB = 196;
+
+    el('line', {x1:60, y1:292, x2:660, y2:292, stroke:'#7c7566', 'stroke-width':'1'}, gBase);
+    el('text', {x:60, y:312, 'font-size':'9.5', fill:'#1f5c5f', text:'入射动量流 S/c'}, gBase);
+    el('text', {x:236, y:312, 'font-size':'9.5', fill:'#a8442c', text:'反射 RS/c'}, gBase);
+    el('text', {x:420, y:312, 'font-size':'9.5', fill:'#a9853f', text:'净给圆盘 (1+R)S/c'}, gBase);
+
+    function draw(){
+      var Sk = parseFloat(document.getElementById('s-S').value);
+      var A = parseFloat(document.getElementById('s-A').value);
+      var Rf = parseFloat(document.getElementById('s-refl').value);
+      var Sm = Sk*1e3;                 /* W/m² */
+      var pIn = Sm/2.998e8;            /* Pa */
+      var F = (1+Rf)*pIn*A;
+      L.clear(gDyn);
+
+      var wgt = 1 + 4*Sk/10;
+      var n, y;
+      for(n=0;n<5;n++){
+        y = YT + n*20;
+        el('line', {x1:70, y1:y, x2:DISK-14, y2:y, stroke:'#1f5c5f', 'stroke-width':String(wgt*0.7)}, gDyn);
+        el('path', {d:'M'+(DISK-16)+' '+y+' l-9 -4 l0 8 z', fill:'#1f5c5f'}, gDyn);
+      }
+      for(n=0;n<5;n++){
+        y = YB + n*14;
+        el('line', {x1:DISK-16, y1:y, x2:70, y2:y, stroke:'#a8442c',
+          'stroke-width':String(Math.max(0.4, wgt*0.7*Rf)), opacity:String(0.15+0.85*Rf)}, gDyn);
+        el('path', {d:'M68 '+y+' l9 -4 l0 8 z', fill:'#a8442c', opacity:String(0.15+0.85*Rf)}, gDyn);
+      }
+      el('rect', {x:DISK-3, y:YT-16, width:9, height:170, fill:'#a9853f', opacity:'0.45'}, gDyn);
+      el('rect', {x:DISK-3, y:YT-16, width:9, height:170, fill:'none', stroke:'#a9853f', 'stroke-width':'1.2'}, gDyn);
+      el('text', {x:DISK+16, y:YT+4, 'font-size':'10', fill:'#a9853f', text:'圆盘'}, gDyn);
+      el('text', {x:DISK+16, y:YT+20, 'font-size':'9.5', fill:'#7c7566', text:'受力 F 向右'}, gDyn);
+      el('path', {d:'M'+(DISK+104)+' '+(YT+40)+' l26 0 l-7 -4 m7 4 l-7 4', stroke:'#a9853f', 'stroke-width':'1.6', fill:'none'}, gDyn);
+      el('text', {x:DISK+104, y:YT+28, 'font-size':'9.5', fill:'#a9853f', text:'F'}, gDyn);
+      el('text', {x:70, y:YT-20, 'font-size':'9.5', fill:'#7c7566', text:'光强 S 决定箭头的粗细，反射率 R 决定朱红箭头的长度与深浅'}, gDyn);
+
+      document.getElementById('balance-read').innerHTML =
+        'S = <b>' + num(Sm,0) + '</b> W/m²　p = S/c = <b>' + num(pIn*1e6,2) + '</b> μPa' +
+        '　A = <b>' + num(A,1) + '</b> m²　反射率 R = <b>' + num(Rf,2) + '</b>' +
+        '　F = (1+R)SA/c = <b>' + sci(F,2) + '</b> N = ' + sci(F*1e5,2) + ' dyn';
+    }
+    L.bind('s-S', draw);
+    L.bind('s-A', draw);
+    L.bind('s-refl', draw);
+  })();
+})();
+</script>
+</body>
+</html>

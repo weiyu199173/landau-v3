@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-19 球面与圆膜：边界形状怎样挑出基底 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-19.html">19</a><a href="L3-20.html">20</a><a href="L3-21.html">21</a>
+    <a href="L3-22.html">22</a><a href="L3-23.html">23</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 4 章 · L3-19</span></div>
+  <h1>球面与圆膜：边界形状怎样挑出基底</h1>
+  <p class="standfirst">同一张膜，绷成正方形时前几个泛音是 \(1:2:3\) 的整数比；绷成圆形，量出来的前三个音是 \(59.3\ \mathrm{Hz}\)、\(94.5\ \mathrm{Hz}\)、\(136.2\ \mathrm{Hz}\)，比值 \(1:1.59:2.30\)。方程一个字没改，改的只是边界：直边换成圆周，正弦就换成了 \(J_n\)。球面上更直接：解同一个 \(\nabla^2u=0\)，坐标一换，Legendre 多项式自己冒出来。几何挑基底，方程只负责给出规则。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-17 Sturm–Liouville、L3-16 极坐标分离</span>
+    <span>这一节解决：球谐与 l 的整数性 · Legendre 正交 · Bessel 零点 · 多极展开</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
+  <p>一、极坐标下 \(\nabla^2u=0\) 分离变量后，径向解为什么是 \(r^{n}\) 与 \(r^{-n}\)？二、Sturm–Liouville 方程写成 \(-(py')'+qy=\lambda wy\) 后，正交性的权函数从哪里读？三、球面上一个函数在南北极“有界”，与在 \(r=0\) “有界”，要求的是同一件事吗？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、径向方程是欧拉方程，试 \(R=r^k\) 得 \(k^2=n^2\)；\(n\) 由角向周期性定为整数。见 <a href="../vol4/L3-16.html">L3-16</a>。</p>
+    <p>二、从 \(p\) 与 \(w\) 两个系数读；权是 \(w\)，不是 1。见 <a href="../vol4/L3-17.html">L3-17</a>。</p>
+    <p>三、不是。\(r=0\) 是坐标奇点，要求场有限；两极只是球坐标的坐标奇点，同样要求场有限。两处都排除对数支，但方程不同。见 <a href="../vol4/L3-16.html">L3-16</a>。</p>
+  </div></details>
+</div>
+
+<p class="lede">先把一笔账算清楚。圆膜半径 \(R=0.20\ \mathrm m\)、波速 \(c=31\ \mathrm{m/s}\)，基频不是弦的 \(c/(2R)=77.5\ \mathrm{Hz}\)，而是 \(c\,j_{0,1}/(2\pi R)=59.3\ \mathrm{Hz}\)。那个 \(2.4048\) 不是人为挑的常数，是 \(J_0\) 的第一个零点。要解释它，得先回答一个更基本的问题：为什么球坐标和柱坐标会把偏微分方程拆成一串可以逐个击破的常微分方程。</p>
+
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="Pl" data-vol="4">P<sub>l</sub></button> Legendre 多项式、<button type="button" class="sym-hit" data-sym="Jn" data-vol="4">J<sub>n</sub></button> Bessel 函数、<button type="button" class="sym-hit" data-sym="kvec" data-vol="4">k</button> 波数、<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> 第 n 个本征值。点一下看卡片。</p>
+
+<h2 id="s-L3-19-01">两极点不能有奇点，怎么就把 \(l\) 逼成整数</h2>
+
+<p>球坐标 \((r,\theta,\varphi)\) 下，拉普拉斯算子是</p>
+
+<div class="eq" id="eq-4-4-19-01">
+  \[ \nabla^2=\frac1{r^2}\partial_r\bigl(r^2\partial_r\bigr)+\frac1{r^2\sin\theta}\partial_\theta\bigl(\sin\theta\,\partial_\theta\bigr)+\frac1{r^2\sin^2\theta}\partial_\varphi^2. \]
+</div>
+
+<p>设 \(u=R(r)Y(\theta,\varphi)\)，代入后乘 \(r^2/(RY)\)。径向那部分只依赖 \(r\)，角向那部分只依赖角，两者相加为零，只能各自等于常数。把这个常数记作 \(l(l+1)\)：写成这个形状，是为了让后面的指标方程直接给出两个相差 \(2l+1\) 的根。</p>
+
+<div class="eq" id="eq-4-4-19-02"><span class="no">(4.4.1)</span>
+  \[ \frac{(r^2R')'}{R}=l(l+1),\qquad \frac1{\sin\theta}\frac{\partial}{\partial\theta}\Bigl(\sin\theta\frac{\partial Y}{\partial\theta}\Bigr)+\frac1{\sin^2\theta}\frac{\partial^2Y}{\partial\varphi^2}=-l(l+1)Y. \]
+</div>
+
+<p>角向还能再分一次。令 \(Y=\Theta(\theta)\mathrm e^{\mathrm im\varphi}\)，经度方向绕一圈必须回到原值，\(Y(\varphi+2\pi)=Y(\varphi)\)，所以 \(\mathrm e^{\mathrm im2\pi}=1\)，\(m\) 只能是整数。这一步没有近似：周期性直接把连续参数砍成离散整数。</p>
+
+<p>纬度方程在 \(x=\cos\theta\) 下变成</p>
+
+<div class="eq" id="eq-4-4-19-03"><span class="no">(4.4.2)</span>
+  \[ (1-x^2)\Theta''-2x\Theta'+\Bigl[l(l+1)-\frac{m^2}{1-x^2}\Bigr]\Theta=0. \]
+</div>
+
+<p>这是第一个“定解条件决定量子化”的实例。方程在 \(x=\pm1\)（南北极）有正则奇点。把 \(x=1-t\) 代进去做指标分析，指标方程有重根，第二支解必带对数。\(l=0\)、\(m=0\) 时，那支解就是</p>
+
+<div class="eq" id="eq-4-4-19-04">
+  \[ Q_0(x)=\frac12\ln\frac{1+x}{1-x}, \]
+</div>
+
+<p>它在 \(x\to1^-\) 时趋向 \(+\infty\)，在 \(x\to-1^+\) 时趋向 \(-\infty\)。球面上没有点源，场必须处处有限，所以这一支必须扔掉。剩下那一支要在两端都有界，唯一的办法是幂级数在某一项终止，终止条件恰好是 \(l=0,1,2,\dots\)。此时解是多项式，就是 \(P_l\)。非整数 \(l\) 的级数不会终止，解在端点带分支奇性。</p>
+
+<p>换一种做法会错在哪：只盯着 \(r=0\)，不检查两极。径向解 \(r^l\) 在原点确实有限，于是容易顺手让 \(l\) 取任意实数，觉得“反正球心没问题”。代价是纬度解在 \(\theta=0\) 或 \(\pi\) 处出现对数发散，等于在球面上凭空放了一个无源奇点。物理上没有这样的源，解就该被排除。判据不是“某一点有限”，而是“整个定义域内无奇点”。</p>
+
+<p>径向是欧拉方程 \((r^2R')'=l(l+1)R\)。试 \(R=r^k\)，得 \(k(k-1)+k=l(l+1)\)，即 \(k^2=l(l+1)\)，两根 \(k=l\) 与 \(k=-(l+1)\)。所以</p>
+
+<div class="eq" id="eq-4-4-19-05">
+  \[ R_l(r)=A\,r^l+B\,r^{-(l+1)}. \]
+</div>
+
+<p>实心球包含 \(r=0\)，\(r^{-(l+1)}\) 在那里发散，只能留 \(r^l\)。球外无源区要让场在无穷远衰减，只留 \(r^{-(l+1)}\)。球壳（内半径为正）两支都要。判据始终是“区域是否包含奇点”，与第 16 课极坐标里 \(r^{\pm n}\) 的取舍同一条。</p>
+
+<div class="wrong">
+  <span class="tag">让 \(l\) 取任意实数</span>
+  <p>解出一个 \(l=2.5\)，还把它当成物理上允许的角量子数。纬度两端有界的要求把 \(l\) 逼成非负整数；非整数时其中一支解在极点发散，另一支也不是多项式。球面上“处处有限”不是审美偏好，而是“球面内部没有点源、场必须光滑”的物理事实。把 \(l=2.5\) 代进图 4-01 的零点计数，会得到 2 个零点，看起来正常，但在 \(\theta=0\) 附近函数已经发散，整套展开作废。</p>
+</div>
+
+<h2 id="s-L3-19-02">从一次求导读出整族多项式</h2>
+
+<p>\(m=0\) 时方程就是 Legendre 方程。多项式解有一个紧凑的封闭表达式，叫 Rodrigues 公式：</p>
+
+<div class="eq" id="eq-4-4-19-06"><span class="no">(4.4.3)</span>
+  \[ P_l(x)=\frac1{2^ll!}\frac{\mathrm d^l}{\mathrm dx^l}\bigl(x^2-1\bigr)^l. \]
+</div>
+
+<p>括号里是 \(2l\) 次多项式，求 \(l\) 次导后剩 \(l\) 次，正好是一个 \(l\) 阶多项式。前几个直接算：</p>
+
+<div class="eq" id="eq-4-4-19-07">
+  \[ P_0=1,\qquad P_1=x,\qquad P_2=\frac{3x^2-1}{2},\qquad P_3=\frac{5x^3-3x}{2}. \]
+</div>
+
+<p>三条性质随手可查。第一，\(P_l(1)=1\) 对所有的 \(l\) 成立；把 \(x=1\) 代进 Rodrigues 公式，等价于对 \((x-1)^l(x+1)^l\) 求 \(l\) 次导后取 \(x=1\)，只有 \((x-1)^l\) 那一支贡献 \(l!\)，配上系数正好为 1。第二，奇偶性与 \(l\) 一致：\(P_l(-x)=(-1)^lP_l(x)\)。第三，在 \([-1,1]\) 上带权 1 正交，这是第 17 课 SL 定理的直接推论（\(p=1-x^2\)、\(w=1\)、\(\lambda=l(l+1)\)）：</p>
+
+<div class="eq" id="eq-4-4-19-08"><span class="no">(4.4.4)</span>
+  \[ \int_{-1}^{1}P_l(x)P_m(x)\,\mathrm dx=\frac{2}{2l+1}\,\delta_{lm}. \]
+</div>
+
+<p>展开 \(f(x)=\sum a_lP_l(x)\) 时，系数是</p>
+
+<div class="eq" id="eq-4-4-19-09">
+  \[ a_l=\frac{2l+1}{2}\int_{-1}^1f(x)P_l(x)\,\mathrm dx. \]
+</div>
+
+<p>第 17 课算例里 \(x^2\) 的系数 \(1/3\)、\(2/3\)，就是这条公式在 \(l=0,2\) 上的值。这里有一个容易忽略的代价：正交性用的是权 1，因为方程写成 SL 标准形时 \(p=1-x^2\)、\(w=1\)。若把区间换成 \([0,1]\) 再照抄这条公式，权就不再是 1，系数会整体算错。</p>
+
+<figure class="lab" id="fig-leg">
+  <div class="lab-head"><span class="fig-no">图 4-01</span><h3>Legendre 多项式：阶数越高，区间内的零点越多</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="区间负一到一上的 Legendre 多项式曲线与零点">
+      <title>Legendre 多项式的零点计数</title>
+      <desc>灰虚线是 P0 到 P6 的整族曲线，青线是当前阶的多项式；金点标出区间内的零点。拖动阶数滑块，曲线形状与零点数一起变化，所有曲线在右端都经过纵坐标 1。</desc>
+    </svg>
+  </div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-leg-l">阶数 l <output id="o-leg-l">2</output></label><input id="s-leg-l" type="range" min="0" max="6" step="1" value="2" data-dp="0"></div>
+    <div class="readout" id="leg-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>灰虚线是 \(P_0\) 到 \(P_6\) 整族，青线是当前阶。所有曲线在右端 \(x=1\) 都汇到同一点，读数为 1；奇偶性看左端：偶阶到 1，奇阶到 \(-1\)。金点是区间内的零点，\(l\) 阶正好 \(l\) 个，全部落在 \((-1,1)\) 内。拖 \(l\) 到 6：零点变密，曲线在两端却始终不飞出 \([-1,1]\)。端点说明：滑块只提供 \(l=0,\dots,6\) 的整数；非整数 \(l\) 的多项式解不存在，图外的读数不予显示。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">把 \(P_l(\cos\theta)\) 当成 \(\cos l\theta\)</span>
+  <p>用余弦的零点去讨论球面上的节线。\(P_l\) 是 \(\cos\theta\) 的多项式，零点与 \(l\theta\) 没有对应关系；\(P_1=\cos\theta\) 只是最低阶的巧合。\(P_2=(3\cos^2\theta-1)/2\) 的零点是 \(\cos\theta=\pm1/\sqrt3\)，即 \(\theta=54.7^\circ\) 与 \(125.3^\circ\)，而不是 \(45^\circ\) 与 \(135^\circ\)。节线的位置必须解多项式方程，不能照搬三角函数。</p>
+</div>
+
+<h2 id="s-L3-19-03">经度绕一圈，角量子数只剩整数</h2>
+
+<p>\(m\ne0\) 时解是连带 Legendre 函数。定义是“先求 \(m\) 次导，再乘 \((1-x^2)^{m/2}\)”：</p>
+
+<div class="eq" id="eq-4-4-19-10">
+  \[ P_l^m(x)=(1-x^2)^{m/2}\frac{\mathrm d^m}{\mathrm dx^m}P_l(x),\qquad |m|\le l. \]
+</div>
+
+<p>\(m\gt l\) 时求导次数超过多项式阶数，结果恒为零，所以 \(|m|\le l\)。乘上经度因子并归一化，得到球谐函数</p>
+
+<div class="eq" id="eq-4-4-19-11">
+  \[ Y_{lm}(\theta,\varphi)=\sqrt{\frac{(2l+1)(l-m)!}{4\pi(l+m)!}}\,P_l^m(\cos\theta)\,\mathrm e^{\mathrm im\varphi},\qquad m\ge0, \]
+</div>
+
+<p>负 \(m\) 用 \(Y_{l,-m}=(-1)^m\overline{Y_{lm}}\)。本卷采用不含 \((-1)^m\) 的 \(P_l^m\) 约定；Condon–Shortley 约定会给整个函数多一个 \((-1)^m\) 相位，物理结果不变，但表里的符号会整体翻。球谐在球面上正交归一：</p>
+
+<div class="eq" id="eq-4-4-19-12">
+  \[ \int Y_{lm}\overline{Y_{l'm'}}\,\mathrm d\Omega=\delta_{ll'}\delta_{mm'},\qquad \mathrm d\Omega=\sin\theta\,\mathrm d\theta\,\mathrm d\varphi. \]
+</div>
+
+<p>任意平方可积的球面函数都能按 \(Y_{lm}\) 展开，这就是“球面版的傅里叶级数”。系数用球面积分算，权是 \(\sin\theta\)，因为面积元里自带这个因子。把 \(\sin\theta\) 漏掉，正交性立刻失效——与 Bessel 漏掉 \(r\) 是同一类错误。</p>
+
+<p>最低阶的两个例子可以先记住。\(Y_{00}=1/\sqrt{4\pi}\) 是常数，对应球面上完全均匀的分布；\(l=1\) 的三个函数正比于 \(x,y,z\) 除以 \(r\)，正好是三个方向的均匀场。它们既是球谐，也是直角坐标的一次调和多项式。这个对应不是巧合：球内解 \(r^lY_{lm}\) 在 \(l=1\) 时就退化成 \(x,y,z\) 的线性组合。球谐并不是一套陌生的新函数，它只是把多项式按球面重新分组。</p>
+
+<h2 id="s-L3-19-04">圆膜：正弦换成 Bessel，零点决定音高</h2>
+
+<p>柱坐标 \((r,\varphi,z)\) 下分离 \(u=R(r)\mathrm e^{\mathrm in\varphi}\mathrm e^{\pm kz}\)（或 \(\mathrm e^{\mathrm iz}\)），角向周期性同样逼 \(n\) 为整数，径向方程是</p>
+
+<div class="eq" id="eq-4-4-19-13"><span class="no">(4.4.5)</span>
+  \[ x^2R''+xR'+(x^2-n^2)R=0\qquad\Longleftrightarrow\qquad R=AJ_n(x)+BY_n(x). \]
+</div>
+
+<p>\(J_n\) 有幂级数</p>
+
+<div class="eq" id="eq-4-4-19-14">
+  \[ J_n(x)=\sum_{k\ge0}\frac{(-1)^k}{k!\,(n+k)!}\Bigl(\frac x2\Bigr)^{n+2k}, \]
+</div>
+
+<p>它在 \(x=0\) 有限，小 \(x\) 行为是 \(x^n/(2^nn!)\)。第二支 \(Y_n\) 在原点对数发散。实心圆柱、圆膜只留 \(J_n\)；环形域（内半径 \(a\gt0\)）两支都要；外向散射问题还要用复值的 Hankel 函数 \(H_n^{(1)}=J_n+\mathrm iY_n\)，因为无穷远要求“只出不进”。</p>
+
+<p>边界 \(R(R_0)=0\) 让 \(k\) 只能取离散值 \(j_{n,k}/R_0\)，其中 \(j_{n,k}\) 是 \(J_n\) 的第 \(k\) 个正零点。正交性带权 \(r\)：</p>
+
+<div class="eq" id="eq-4-4-19-15"><span class="no">(4.4.6)</span>
+  \[ \int_0^{R_0}r\,J_n\Bigl(\frac{j_{n,k}r}{R_0}\Bigr)J_n\Bigl(\frac{j_{n,m}r}{R_0}\Bigr)\mathrm dr=\frac{R_0^2}{2}J_{n+1}(j_{n,k})^2\,\delta_{km}. \]
+</div>
+
+<p>权为什么是 \(r\)？把 Bessel 方程写成 SL 标准形：\(-(xy')'+n^2y/x=\lambda xy\)，读出 \(p=x\)、\(w=x\)。极坐标面积元 \(r\,\mathrm dr\,\mathrm d\varphi\) 里的那个 \(r\) 正是它。权不是挑出来的，是几何给的。</p>
+
+<div class="wrong">
+  <span class="tag">Bessel 正交积分漏掉权 \(r\)</span>
+  <p>写 \(\int_0^{R_0}J_n(k_nr)J_n(k_mr)\,\mathrm dr=0\)，然后拿它去算系数。正确的内积是 \(\int_0^{R_0}rJ_nJ_n\,\mathrm dr\)。漏掉 \(r\) 后不同零点对应的积分一般不为零，展开系数全错，归一化也错。判断该带什么权，只看方程的 SL 标准形，不看函数的形状。</p>
+</div>
+
+<figure class="lab" id="fig-bessel">
+  <div class="lab-head"><span class="fig-no">图 4-02</span><h3>Bessel 函数：像衰减的正弦，零点间距趋于圆周率</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="Bessel 函数曲线、包络与零点">
+      <title>零阶 Bessel 函数与前四个零点</title>
+      <desc>青线是 J0，灰虚线是相邻阶，金虚线是包络正负根号二除以圆周率乘 x；金点标出 J0 的前四个零点 2.4048、5.5201、8.6537、11.7915。零点间距逐段接近但略小于圆周率。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>青线是 \(J_0\)，灰虚线是相邻阶，金虚线是包络 \(\pm\sqrt{2/(\pi x)}\)。四个金点依次是 \(2.4048\)、\(5.5201\)、\(8.6537\)、\(11.7915\)。零点间距逐渐接近 \(\pi\)，却始终略小于 \(\pi\)，所以它只是“像”正弦：振幅按 \(x^{-1/2}\) 掉，周期不是常数。图只画 \(J_0\)；阶数 \(n\) 增大时整条曲线在原点附近被压得更低（\(J_n\sim x^n\)），首个零点右移，这一读法在正文里给出。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-19-05">边界形状怎么挑解，鼓膜为什么不成整数比</h2>
+
+<p>四条判据，全部来自“解在哪里必须有限”：</p>
+
+<ol>
+  <li><b>球内：</b>留 \(r^l\)，舍 \(r^{-(l+1)}\)。</li>
+  <li><b>球外无源：</b>留 \(r^{-(l+1)}\)，舍 \(r^l\)，否则场在无穷远发散。</li>
+  <li><b>柱内：</b>留 \(J_n\)，舍 \(Y_n\)。</li>
+  <li><b>外向波：</b>用 \(H_n^{(1)}\)，让无穷远只有出射波，这是 Sommerfeld 辐射条件。</li>
+</ol>
+
+<p>圆膜的频率由此定死。半径 \(R\)、波速 \(c\)，模态取 \(u=J_n(kr)\cos n\varphi\cos\omega t\)，边界 \(J_n(kR)=0\) 给 \(kR=j_{n,k}\)，于是</p>
+
+<div class="eq" id="eq-4-4-19-16">
+  \[ \omega_{n,k}=\frac{c\,j_{n,k}}{R},\qquad f_{n,k}=\frac{c\,j_{n,k}}{2\pi R}. \]
+</div>
+
+<p>基频由 \(j_{0,1}=2.4048\) 决定，不是弦的 \(\pi\)。弦的泛音是 \(1:2:3:\dots\)，膜的比值是 \(2.405:3.832:5.136:\dots\)，把 \(j_{0,k}\) 与 \(j_{1,1}\) 按大小混排。它们不成整数比，所以鼓声“闷”、弦声“清”。这是几何决定频谱的最干净的实例。</p>
+
+<p>节线也能直接读出来：\(n\) 决定几条直径节径，\(k-1\) 决定几个同心节圆。\(n=1,k=1\) 比基模多一条直径，频率升到 \(j_{1,1}/j_{0,1}=3.8317/2.4048=1.59\) 倍；\(n=0,k=2\) 多一圈节圆，升到 \(j_{0,2}/j_{0,1}=5.5201/2.4048=2.30\) 倍。两个比值都不是整数，听感上的“不和谐”就来自这里。原先那张画节圆节径的图可以省掉：只要记住“边缘永远固定，内部节线数由 \(n\) 与 \(k\) 分开计”，形状就定死了。</p>
+
+<h2 id="s-L3-19-06">把 \(1/|\mathbf r-\mathbf r'|\) 摊成角度的级数</h2>
+
+<p>Legendre 多项式最有用的一条公式，是把 \(1/|\mathbf r-\mathbf r'|\) 按角度拆成级数。设两向量夹角为 \(\gamma\)，记 \(r_-=\min(r,r')\)、\(r_+=\max(r,r')\)，则</p>
+
+<div class="eq" id="eq-4-4-19-17">
+  \[ \frac1{|\mathbf r-\mathbf r'|}=\sum_{l=0}^{\infty}\frac{r_-^{l}}{r_+^{l+1}}P_l(\cos\gamma). \]
+</div>
+
+<p>近处用 \(r^l\)、远处用 \(r^{-(l+1)}\)，正是第一步那两支径向解按区域拼接。物理读法：\(l=0\) 是单极（总电荷），\(l=1\) 是偶极，\(l=2\) 是四极；高阶项按 \((r_-/r_+)^l\) 快速衰减，所以远处的场只看前几个多极矩。</p>
+
+<p>最快的一致性检查是让 \(\mathbf r\parallel\mathbf r'\)。此时 \(\gamma=0\)，\(P_l(1)=1\)，级数变成</p>
+
+<div class="eq" id="eq-4-4-19-18">
+  \[ \sum_{l=0}^{\infty}\frac{r_-^{l}}{r_+^{l+1}}=\frac1{r_+}\cdot\frac1{1-r_-/r_+}=\frac1{r_+-r_-}=\frac1{|\mathbf r-\mathbf r'|}. \]
+</div>
+
+<p>几何级数求和，与左边的精确值对上。系数写错时，这个一维核对最先露馅。级数收敛的前提是 \(r_-\lt r_+\)：观测点必须严格在源球外或源球内。若两点到原点等距，\(r_-/r_+\to1\)，每项不衰减，级数发散，尽管精确值完全有限——这时必须换表示。源越靠近观测球面，\((r_-/r_+)\) 越接近 1，需要的项数越多；\(\gamma\) 接近 \(180^\circ\) 时各项符号交替，收敛还会更慢。这两条合起来，就是“为什么近场不能只留前几项”。</p>
+
+<h2 id="s-L3-19-07">算例：鼓膜的三个音与多极截断</h2>
+
+<p><b>算例 19.1。</b>圆膜半径 \(R=0.20\ \mathrm m\)，波速 \(c=31\ \mathrm{m/s}\)（张力约 \(10\ \mathrm{N/m}\)、面密度约 \(0.01\ \mathrm{kg/m^2}\)）。求基频与最低三个模态的频率。</p>
+
+<p>基频：\(j_{0,1}=2.4048\)，</p>
+
+<div class="eq" id="eq-4-4-19-19">
+  \[ f_{0,1}=\frac{31\times2.4048}{2\pi\times0.20}=\frac{74.55}{1.2566}=59.3\ \mathrm{Hz}. \]
+</div>
+
+<p>第二、三模态：\(j_{1,1}=3.8317\)，\(j_{0,2}=5.5201\)，</p>
+
+<div class="eq" id="eq-4-4-19-20">
+  \[ f_{1,1}=\frac{31\times3.8317}{1.2566}=94.5\ \mathrm{Hz},\qquad f_{0,2}=\frac{31\times5.5201}{1.2566}=136.2\ \mathrm{Hz}. \]
+</div>
+
+<p>比例 \(59.3:94.5:136.2=1:1.59:2.30\)，不是 \(1:2:3\)。零点的物理意义也清楚：\(j_{0,1}\) 是“中心一个鼓包、边缘一圈固定”，\(j_{1,1}\) 是“一条直径节线”，所以频率比基频高，却低于 \(j_{0,2}\) 的“一圈节圆”。</p>
+
+<p>量纲：\(j_{n,k}\) 无量纲，\(c/R\) 的单位是 \(\mathrm{s^{-1}}\)，乘 \(1/2\pi\) 得 Hz。适用条件：膜张力均匀、边界固定、\(c\) 与频率无关。</p>
+
+<p><b>算例 19.2。</b>取 \(\mathbf r'=(0,0,a)\)、\(\mathbf r=(0,0,r)\)，\(a=1\)、\(r=3\)，用 \(\gamma=0\) 的特例核对级数。</p>
+
+<p>精确值 \(1/|\mathbf r-\mathbf r'|=1/(3-1)=0.500\)。级数：</p>
+
+<div class="eq" id="eq-4-4-19-21">
+  \[ \sum_{l=0}^{\infty}\frac{a^l}{r^{l+1}}=\frac13\Bigl[1+\frac13+\frac19+\cdots\Bigr]=\frac13\cdot\frac1{1-1/3}=\frac13\cdot\frac32=0.500. \]
+</div>
+
+<p>截断误差：取到 \(l=N\)，余项约 \(\frac1r\frac{(a/r)^{N+1}}{1-a/r}\)。本题 \(a/r=1/3\)，\(N=3\) 时余项 \(=\frac13\cdot\frac{(1/3)^4}{2/3}=0.0062\)，相对误差约 \(1.2\%\)。</p>
+
+<p>等距时失效：若取 \(\mathbf r=(1,0,0)\)、\(\mathbf r'=(0,0,1)\)，则 \(|\mathbf r|=|\mathbf r'|=1\)，精确值 \(1/\sqrt2=0.7071\)。但此时 \(r_-/r_+=1\)，每项不衰减（\(P_{2k}(0)\) 只按 \(k^{-1/2}\) 缓降），级数不收敛。精确值有限而级数发散，说明多极展开只适用于 \(r_-\lt r_+\)，在 \(r=r'\) 的球面上必须换表示。</p>
+
+<p>量纲：\((r_-/r_+)^l\) 无量纲，前面 \(1/r_+\) 是 1/长度，结果与 \(1/|\mathbf r-\mathbf r'|\) 同量纲。适用条件：观测点严格在源球外或源球内；收敛速度只由 \(r_-/r_+\) 决定，与角度无关。</p>
+
+<h2 id="s-L3-19-08">边界：球、柱之外，这套基底什么时候失灵</h2>
+
+<p>这套办法的合法性全押在“可分离”三个字上。球、柱、直角坐标能拆成三个独立的一元方程，是因为边界面恰好是坐标面。椭球、锥体、带凹槽的腔体不具备这个性质：方程拆不开，级数解不存在，只能上数值方法。球坐标也不是万能的，它是 11 种可分离坐标系之一；换一种几何，Legendre 与 Bessel 会一起退场。</p>
+
+<p>第二条边界更隐蔽：\(l\) 必须是整数，前提是球面是完整的。半球、球冠在赤道上有边，边界条件换成“赤道处有限或给定”，允许的解就对 \(l\) 的半整数取值开放。反过来，若把极点挖掉做成锥面，指标方程的重根会变，对数支不一定被排除。结论随定义域走，不随函数名走。</p>
+
+<p>第三条是尺度。\(l\) 很大时 \(P_l\) 的零点数太多，逐项求和既慢又不稳，需要第 21 课的驻相与最速下降；\(J_n\) 在大 \(x\) 处也只是“像正弦”，用初等函数替代会丢相位。小 \(x\) 与小 \(n\) 才是幂级数的舒适区。知道什么时候该换工具，比背下前十项更重要。下一课把同样的“边界逼截断”机制搬到谐振子与氢原子：那里逼出来的不是 \(l\)，而是能级。</p>
+
+<h2 id="s-L3-19-09">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用 Rodrigues 公式算 \(P_3(x)\)，验证 \(P_3(1)=1\)，并说明 \(P_3\) 与 \(P_1\) 正交。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>求导：</b>\((x^2-1)^3=x^6-3x^4+3x^2-1\)，三次导给 \(120x^3-72x\)，除以 \(2^3\cdot3!=48\)，得 \(P_3=(5x^3-3x)/2\)。</p>
+    <p><b>端点：</b>\(P_3(1)=(5-3)/2=1\)，与所有 \(P_l(1)=1\) 一致。</p>
+    <p><b>正交：</b>\(\int_{-1}^1x\cdot\frac{5x^3-3x}{2}\mathrm dx=\frac12[5\cdot\frac25-3\cdot\frac23]=\frac12[2-2]=0\)。</p>
+    <p><b>要点：</b>真正保证为零的是 SL 正交定理。奇偶性只能帮忙判断：\(P_1\)、\(P_3\) 都奇，乘积偶，对称区间上“奇乘奇”一般不为零，这里恰好因系数相消；别把巧合当规则。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>球内解 \(\nabla^2u=0\)，边界 \(u(R,\theta)=\cos\theta\)。求 \(u(r,\theta)\)，并说明它与直角坐标 \(z\) 的关系。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>展开：</b>\(\cos\theta=P_1(\cos\theta)\)，只含 \(l=1\)，球内解取 \(u=A\,rP_1(\cos\theta)\)。</p>
+    <p><b>定常数：</b>边界给 \(AR=1\)，故 \(A=1/R\)。</p>
+    <p><b>结果：</b>\(u(r,\theta)=\frac rR\cos\theta=\frac zR\)，其中 \(z=r\cos\theta\)。</p>
+    <p><b>核对：</b>\(\nabla^2z=0\)；边界 \(z=R\cos\theta\)，除以 \(R\) 恰为 \(\cos\theta\)。\(l=1\) 的球内解就是均匀场，说明“球内留 \(r^l\)”对应直角坐标里的 \(l\) 次调和多项式。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>取 \(l=0\) 的第二个解 \(Q_0=\frac12\ln\frac{1+x}{1-x}\)，验证它满足方程，并说明为什么“极点有界”会把 \(l\) 逼成整数。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>验证：</b>\(Q_0'=\frac1{1-x^2}\)，\(Q_0''=\frac{2x}{(1-x^2)^2}\)。代入 \((1-x^2)Q_0''-2xQ_0'=\frac{2x}{1-x^2}-\frac{2x}{1-x^2}=0\)，\(l=0\) 时方程确实满足。</p>
+    <p><b>发散：</b>\(x\to1^-\) 时 \(Q_0\to+\infty\)，\(x\to-1^+\) 时 \(Q_0\to-\infty\)。两端都不有界，物理上必须舍去。</p>
+    <p><b>指标：</b>在 \(x=1\) 附近令 \(t=1-x\)，方程首项化为 \(2ty''+2y'=0\)，指标方程 \(r^2=0\) 有重根，第二支必含 \(\ln t\)，\(Q_0\) 正是这一支。</p>
+    <p><b>为什么逼出整数：</b>幂级数在 \(x=0\) 附近的收敛半径为 1，一般不自动截断。只有当 \(l=0,1,2,\dots\) 时，级数在第 \(l\) 项终止成多项式，才在 \(x=\pm1\) 解析；否则解在端点带分支奇性。“极点无奇点”不是审美要求，是球面上没有点源、场必须光滑的物理事实。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L3-18.html"><span class="dir">上一课 · L3-18</span><span class="to">← 格林函数：点源响应与解的积分表示</span></a>
+  <a class="next" href="L3-20.html"><span class="dir">下一课 · L3-20</span><span class="to">谐振子与氢原子：无穷远怎样把能级逼成离散 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  function legendre(l, x){
+    if(l===0) return 1;
+    var p0=1, p1=x, k, p2;
+    for(k=1;k<l;k++){
+      p2=((2*k+1)*x*p1-k*p0)/(k+1);
+      p0=p1; p1=p2;
+    }
+    return p1;
+  }
+
+  function fact(n){ var f=1, i; for(i=2;i<=n;i++) f*=i; return f; }
+
+  function besselJ(n, x){
+    if(x===0) return n===0 ? 1 : 0;
+    var term=Math.pow(x/2,n)/fact(n), s=term, k;
+    for(k=1;k<80;k++){
+      term *= -(x*x/4)/(k*(n+k));
+      s += term;
+      if(Math.abs(term) < 1e-15) break;
+    }
+    return s;
+  }
+
+  function besselZero(n, idx){
+    var x0=0.001, f0=besselJ(n,x0), x, f, lo, hi, mid, m, prev=x0;
+    var count=0;
+    for(x=0.02;x<=30;x+=0.02){
+      f=besselJ(n,x);
+      if(f0*f<0){
+        count++;
+        if(count===idx){
+          lo=prev; hi=x;
+          for(m=0;m<60;m++){
+            mid=0.5*(lo+hi);
+            if(besselJ(n,lo)*besselJ(n,mid)<=0) hi=mid; else lo=mid;
+          }
+          return 0.5*(lo+hi);
+        }
+      }
+      f0=f; prev=x;
+    }
+    return NaN;
+  }
+
+  /* ---------- 图 4-01 Legendre（交互） ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-leg svg');
+    var T = L.tokens();
+    var X0=90, X1=690, PY=190, SY=118;
+    function px(x){ return X0+(X1-X0)*(x+1)/2; }
+    function py(y){ return PY-SY*y; }
+    var gBase = el('g', {}, svg);
+    var i;
+    for(i=0;i<=4;i++){
+      var gx=X0+(X1-X0)*i/4;
+      el('line', {x1:gx, y1:PY-SY-10, x2:gx, y2:PY+SY+10, class:'grid'}, gBase);
+      el('text', {x:gx, y:PY+SY+26, 'font-size':'10', style:'fill:var(--muted)', 'text-anchor':'middle', text:num(-1+i/2,1)}, gBase);
+    }
+    el('line', {x1:X0-10, y1:PY, x2:X1+10, y2:PY, class:'axis'}, gBase);
+    el('line', {x1:px(0), y1:PY-SY-16, x2:px(0), y2:PY+SY+16, class:'axis'}, gBase);
+    el('text', {x:X1-6, y:PY-8, 'font-size':'10', style:'fill:var(--muted)', text:'x'}, gBase);
+    el('text', {x:px(0)+8, y:PY-SY-20, 'font-size':'10', style:'fill:var(--muted)', text:'P'}, gBase);
+    el('text', {x:X1-4, y:py(1)-6, 'font-size':'10', style:'fill:var(--warm)', 'text-anchor':'end', text:'P(1)=1'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function poly(l, color, w, dash){
+      var j, d='', N=360;
+      for(j=0;j<=N;j++){
+        var x=-1+2*j/N;
+        d += (j?'L':'M')+px(x).toFixed(1)+' '+py(legendre(l,x)).toFixed(1);
+      }
+      var a={d:d, fill:'none', stroke:color, 'stroke-width':w};
+      if(dash) a['stroke-dasharray']=dash;
+      return el('path', a, gDyn);
+    }
+
+    function draw(){
+      var tk = L.tokens();
+      var l = parseInt(document.getElementById('s-leg-l').value, 10);
+      L.clear(gDyn);
+      var k;
+      for(k=0;k<=6;k++){
+        if(k===l) continue;
+        poly(k, tk.muted, 1, '3 5').setAttribute('stroke-opacity','0.45');
+      }
+      poly(l, tk.accent, 2.4, null);
+      var N=500, prev=legendre(l,-1), x, y, zs=[], j;
+      for(j=1;j<=N;j++){
+        x=-1+2*j/N; y=legendre(l,x);
+        if(prev*y<0 || (y===0 && prev!==0)){
+          var lo=x-2/N, hi=x, mid, m;
+          for(m=0;m<50;m++){
+            mid=0.5*(lo+hi);
+            if(legendre(l,lo)*legendre(l,mid)<=0) hi=mid; else lo=mid;
+          }
+          zs.push(0.5*(lo+hi));
+        }
+        prev=y;
+      }
+      for(k=0;k<zs.length;k++){
+        el('circle', {cx:px(zs[k]), cy:PY, r:3.6, fill:tk.warm}, gDyn);
+      }
+      el('text', {x:px(1)-6, y:py(1)-10, 'font-size':'11', fill:tk.accent, 'text-anchor':'end', text:'l = '+l}, gDyn);
+      document.getElementById('leg-read').innerHTML =
+        'l = '+l+'　零点 '+zs.length+' 个　P<sub>l</sub>(1) = 1　P<sub>l</sub>(0) = '+num(legendre(l,0),3)+
+        '　∫P<sub>l</sub>² = 2/(2l+1) = '+num(2/(2*l+1),4);
+    }
+    L.bind('s-leg-l', draw);
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 4-02 Bessel（静态） ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-bessel svg');
+    var T = L.tokens();
+    var X0=80, X1=690, PY=190, SY=150, XMAX=16, N=0, XC=5;
+    function px(x){ return X0+(X1-X0)*x/XMAX; }
+    function py(y){ return PY-SY*y; }
+    var gBase = el('g', {}, svg);
+    var i;
+    for(i=0;i<=4;i++){
+      var gx=X0+(X1-X0)*i/4;
+      el('line', {x1:gx, y1:PY-SY-8, x2:gx, y2:PY+SY+8, class:'grid'}, gBase);
+      el('text', {x:gx, y:PY+SY+24, 'font-size':'10', style:'fill:var(--muted)', 'text-anchor':'middle', text:num(i*XMAX/4,0)}, gBase);
+    }
+    el('line', {x1:X0-8, y1:PY, x2:X1+10, y2:PY, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:PY-SY-14, x2:X0, y2:PY+SY+14, class:'axis'}, gBase);
+    el('text', {x:X1-6, y:PY-8, 'font-size':'10', style:'fill:var(--muted)', text:'x'}, gBase);
+    el('text', {x:X0-8, y:PY-SY-18, 'font-size':'10', style:'fill:var(--muted)', 'text-anchor':'end', text:'J'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function curve(n, color, width, dash){
+      var j, d='', M=460;
+      for(j=0;j<=M;j++){
+        var x=XMAX*j/M;
+        d += (j?'L':'M')+px(x).toFixed(1)+' '+py(besselJ(n,x)).toFixed(1);
+      }
+      var a={d:d, fill:'none', stroke:color, 'stroke-width':width};
+      if(dash) a['stroke-dasharray']=dash;
+      return el('path', a, gDyn);
+    }
+
+    function env(color){
+      var j, d1='', d2='', M=460;
+      for(j=1;j<=M;j++){
+        var x=XMAX*j/M;
+        var e=Math.sqrt(2/(Math.PI*x));
+        d1 += (j>1?'L':'M')+px(x).toFixed(1)+' '+py(e).toFixed(1);
+        d2 += (j>1?'L':'M')+px(x).toFixed(1)+' '+py(-e).toFixed(1);
+      }
+      el('path', {d:d1, fill:'none', stroke:color, 'stroke-width':'1', 'stroke-dasharray':'5 5'}, gDyn);
+      el('path', {d:d2, fill:'none', stroke:color, 'stroke-width':'1', 'stroke-dasharray':'5 5'}, gDyn);
+    }
+
+    env(T.warm);
+    var k;
+    for(k=1;k<=3;k++){
+      curve(k, T.muted, 1, '3 5').setAttribute('stroke-opacity','0.4');
+    }
+    curve(N, T.accent, 2.3, null);
+    var zs=[], idx;
+    for(idx=1;idx<=4;idx++){
+      var z=besselZero(N,idx);
+      if(isFinite(z)) zs.push(z);
+    }
+    for(k=0;k<zs.length;k++){
+      if(zs[k]<=XMAX) el('circle', {cx:px(zs[k]), cy:PY, r:3.6, style:'fill:var(--warm)'}, gDyn);
+    }
+    el('line', {x1:px(XC), y1:PY-SY, x2:px(XC), y2:PY+SY, style:'stroke:var(--muted)', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+    el('circle', {cx:px(XC), cy:py(besselJ(N,XC)), r:5, style:'fill:var(--accent)'}, gDyn);
+  })();
+})();
+</script>
+</body>
+</html>

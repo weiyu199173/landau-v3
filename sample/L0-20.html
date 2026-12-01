@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-20 有方向的量 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-20.html" aria-current="page">20</a><a href="L0-21.html">21</a>
+    <a href="L0-22.html">22</a><a href="L0-23.html">23</a><a href="L0-24.html">24</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 4 章 · L0-20</span></div>
+  <h1>有方向的量</h1>
+  <p class="standfirst">同样 100 牛的力，水平拉，箱子整份受力；斜着 60° 拉，只有 50 牛在推它前进，另外 86.6 牛在往上提。数没变，效果变了，差别全在方向上。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-12 三角比、L0-17 坐标、L0-19 参数与极坐标</span>
+    <span>这一节要回答：斜面上，重力到底往哪边分？</span>
+  </div>
+</header>
+
+<p class="lede">站台上一只箱子，你用绳斜向上 \(60^\circ\) 拉，绳上的力是 100 牛。箱子往前走的趋势有多强？不是 100 牛。</p>
+
+<p>把力画成箭头，量一下就知道：沿水平方向的那一份是 \(100\cos60^\circ=50\) 牛，竖直往上提的那一份是 \(100\sin60^\circ\approx86.6\) 牛。两个数一平方相加再开方，恰好回到 100。力没有变少，只是被拆成了两份，各管一个方向。</p>
+
+<p>大小和方向捆在一起，当做一个对象来处理，这个对象就是矢量。速度、加速度、力、位移都是矢量；质量、时间、温度不是，它们只需要一个数。把矢量拆成两份，叫分解；把两支箭头接成一支，叫合成。两件事用的是同一套规则。</p>
+
+
+<h2 id="s-L0-20-01">一个箭头，两个数</h2>
+
+<p>画成箭头最省事：箭头的长表示大小，箭头的指向表示方向。箭头平移之后还是原来那个矢量——只有长度或方向变了，才算变。所以“从哪儿画起”不重要，重要的是它有多长、朝哪儿。</p>
+
+<p>把箭头放进坐标系，它就变成两个数：横着走多少、竖着走多少。设 \(\mathbf A\) 与 \(x\) 轴正方向的夹角是 \(\theta\)，那么横分量是斜边乘 \(\cos\)，纵分量是斜边乘 \(\sin\)：</p>
+
+<div class="eq" id="eq-1-4-20-01">
+  \[ A_x=A\cos\theta,\qquad A_y=A\sin\theta. \]
+</div>
+
+<p>这两个数叫分量，是带符号的。\(A_x\) 为负，说明箭头朝左；大小为 \(\sqrt{A_x^2+A_y^2}\)，永远非负。分量和大小是两回事，别混：\((3,4)\) 和 \((-3,-4)\) 大小都是 5，方向却相反。</p>
+
+<p>注意角度的基准。\(\theta\) 一定要从 \(x\) 轴正方向量起，\(\cos\) 才对应横分量。如果题目给的是“与竖直方向成 \(30^\circ\)”，那横分量就是 \(F\sin30^\circ\)，纵分量才是 \(F\cos30^\circ\)。与其背“水平用 cos”，不如每次问一句：这个角和横轴是什么关系。基准错了，两个分量会整体互换，数字看上去还挺合理，最难查。</p>
+
+<figure class="lab" id="fig-force-components">
+  <div class="lab-head"><span class="fig-no">图 4-01</span><h3>斜着拉，两个方向各分到多少</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 300" role="img" aria-label="100 牛的斜向拉力分解为水平 50 牛与竖直 86.6 牛">
+      <title>斜向拉力的两个分量</title>
+      <desc>地面上的箱子被一根与水平成 60 度的绳拉住，绳上力 100 牛。虚线画出水平分量 50 牛和竖直分量 86.6 牛，两者首尾相接回到力的箭头。</desc>
+      <defs>
+        <marker id="ar-20-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <g id="fig-force-ground">
+        <line x1="40" y1="262" x2="692" y2="262" class="axis"/>
+        <g class="grid">
+          <line x1="52" y1="263" x2="44" y2="274"/>
+          <line x1="96" y1="263" x2="88" y2="274"/>
+          <line x1="140" y1="263" x2="132" y2="274"/>
+          <line x1="184" y1="263" x2="176" y2="274"/>
+          <line x1="228" y1="263" x2="220" y2="274"/>
+          <line x1="272" y1="263" x2="264" y2="274"/>
+          <line x1="316" y1="263" x2="308" y2="274"/>
+          <line x1="360" y1="263" x2="352" y2="274"/>
+          <line x1="404" y1="263" x2="396" y2="274"/>
+          <line x1="448" y1="263" x2="440" y2="274"/>
+          <line x1="492" y1="263" x2="484" y2="274"/>
+          <line x1="536" y1="263" x2="528" y2="274"/>
+          <line x1="580" y1="263" x2="572" y2="274"/>
+          <line x1="624" y1="263" x2="616" y2="274"/>
+          <line x1="668" y1="263" x2="660" y2="274"/>
+        </g>
+        <rect x="120" y="218" width="60" height="44" fill="var(--term)" stroke="var(--ink)" stroke-width="1.6"/>
+        <text x="150" y="246" text-anchor="middle" class="lbl">箱子</text>
+      </g>
+      <g id="fig-force-vector">
+        <line x1="150" y1="218" x2="150" y2="196" stroke="var(--accent)" stroke-width="2.8"/>
+        <line x1="150" y1="194" x2="235" y2="194" stroke="var(--warm)" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <line x1="235" y1="194" x2="235" y2="47" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <line x1="150" y1="194" x2="235" y2="47" stroke="var(--accent)" stroke-width="2.8" marker-end="url(#ar-20-force)"/>
+        <path d="M200 194 A50 50 0 0 0 175 150.7" fill="none" stroke="var(--muted)" stroke-width="1.2"/>
+        <text x="207" y="166" class="mathlabel" fill="var(--muted)">60°</text>
+        <text x="168" y="114" text-anchor="end" class="mathlabel" fill="var(--accent)">F = 100 N</text>
+        <text x="192" y="212" text-anchor="middle" class="mathlabel" fill="var(--warm)">水平 50 N</text>
+        <text x="242" y="124" class="mathlabel" fill="var(--red)">竖直 86.6 N</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>力的大小一直是 100 牛，箭头长度始终不变，变的只是倾角。\(60^\circ\) 时水平分量 50 牛，竖直分量 86.6 牛；把角度改成 \(30^\circ\)，两个分量互换。往上提的那一份减少地面支持力，也就减少了摩擦。不过省不省力要看角度和摩擦因数：\(\mu=0.3\) 时，只有 \(33^\circ\) 以内斜拉才比平拉省力，\(60^\circ\) 时反而更费力。</p></figcaption>
+</figure>
+
+<h2 id="s-L0-20-02">加法：把两段路接起来</h2>
+
+<p>从 \(O\) 走到 \(A\)，再从 \(A\) 走到 \(B\)。总效果就是从 \(O\) 到 \(B\)，所以位移满足</p>
+
+<div class="eq" id="eq-1-4-20-02">
+  \[ \overrightarrow{OB}=\overrightarrow{OA}+\overrightarrow{AB}. \]
+</div>
+
+<p>这就是三角形法则：首尾相接，从起点到终点画第三边。它之所以成立，是因为位移只认起点和终点，中间怎么绕不影响结果。</p>
+
+<p>先走哪一段都行，终点一样，所以加法可以交换顺序。把两个箭头从同一点出发，补成一个平行四边形，对角线就是和——平行四边形法则。两种画法给出同一个箭头，只是画的位置不同。</p>
+
+<p>用分量算更快。两个坐标轴互相垂直，沿横的位移和沿竖的位移各记各的账，互不干扰：</p>
+
+<div class="eq" id="eq-1-4-20-03">
+  \[ \mathbf A+\mathbf B=(A_x+B_x,\ A_y+B_y). \]
+</div>
+
+<p>几何加法就降级成了两个数相加。减法也照办，逐分量相减；\(\mathbf A-\mathbf B\) 就是从 \(B\) 的箭头尖指向 \(A\) 的箭头尖，因为 \(\mathbf A=\mathbf B+(\mathbf A-\mathbf B)\)。</p>
+
+<p>分量相加之所以合法，前提是两条轴垂直。垂直时，横向的账和纵向的账互不影响；轴一歪，横的分量会在纵方向上留下“投影”，两笔账就串了。这也是后面一律先取正交轴的原因。</p>
+
+<p>合成长度不是两个长度相加。设夹角为 \(\theta\)，用余弦定理：</p>
+
+<div class="eq" id="eq-1-4-20-04">
+  \[ |\mathbf A+\mathbf B|^2=|\mathbf A|^2+|\mathbf B|^2+2|\mathbf A||\mathbf B|\cos\theta. \]
+</div>
+
+<p>\(\theta=90^\circ\) 时余弦项消失，只剩平方和；\(\theta=0\) 时开出 \(|\mathbf A|+|\mathbf B|\)；\(\theta=180^\circ\) 时开出 \(\big||\mathbf A|-|\mathbf B|\big|\)。三个极端把“合成长度在什么范围”框死了。</p>
+
+<figure class="lab" id="fig-vector-sum">
+  <div class="lab-head"><span class="fig-no">图 4-02</span><h3>3 加 4，答案在一和七之间</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="长 3 与长 4 的两个矢量垂直合成，合成长度为 5">
+      <title>两个矢量的平行四边形合成</title>
+      <desc>矢量 A 长 3 沿横轴，矢量 B 长 4 竖直向上，两者补成矩形，对角线 A+B 长 5。图注说明同向时合成长 7，反向时长 1。</desc>
+      <defs>
+        <marker id="ar-20-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+        </marker>
+        <marker id="ar-20-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--warm)"/>
+        </marker>
+        <marker id="ar-20-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--red)"/>
+        </marker>
+      </defs>
+      <g id="fig-vector-axes">
+        <line x1="54" y1="220" x2="692" y2="220" class="grid"/>
+        <line x1="330" y1="20" x2="330" y2="326" class="grid"/>
+        <text x="696" y="224" class="mathlabel">x</text>
+        <text x="336" y="26" class="mathlabel">y</text>
+        <text x="322" y="238" text-anchor="end" class="lbl">O</text>
+      </g>
+      <g id="fig-vector-body">
+        <line x1="456" y1="220" x2="456" y2="52" class="ghost"/>
+        <line x1="330" y1="52" x2="456" y2="52" class="ghost"/>
+        <line x1="330" y1="220" x2="456" y2="220" stroke="var(--accent)" stroke-width="2.6" marker-end="url(#ar-20-a)"/>
+        <line x1="330" y1="220" x2="330" y2="52" stroke="var(--warm)" stroke-width="2.6" marker-end="url(#ar-20-b)"/>
+        <line x1="330" y1="220" x2="456" y2="52" stroke="var(--red)" stroke-width="3" marker-end="url(#ar-20-s)"/>
+        <text x="393" y="240" text-anchor="middle" class="mathlabel" fill="var(--accent)">A = 3</text>
+        <text x="320" y="136" text-anchor="end" class="mathlabel" fill="var(--warm)">B = 4</text>
+        <text x="464" y="44" class="mathlabel" fill="var(--red)">A + B = 5</text>
+      </g>
+      <g id="fig-vector-note">
+        <text x="360" y="306" text-anchor="middle" class="lbl">同向 7　·　垂直 5　·　反向 1</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>\(\mathbf A\) 长 3、\(\mathbf B\) 长 4，两者垂直时补成矩形，对角线长 \(\sqrt{9+16}=5\)。让 \(\mathbf B\) 绕原点转：同向时合成长 7，反向时长 1，中间连续变化。只看长度相加，等于默认了两支箭头永远同向。</p></figcaption>
+</figure>
+
+<p>三个整数 3、4、5 值得记住：它们正好对应直角。两段位移垂直时，合位移的平方等于 \(9+16\)，长度 5；夹角一改，就得用上面的余弦项。物理题里常把 3、4、5 藏在“向东 3 米、向北 4 米”这种叙述里，认出来能省一半计算。</p>
+
+<h2 id="s-L0-20-03">斜面：重力往哪边分</h2>
+
+<p>物体放在倾角 \(\theta\) 的斜面上，重力竖直向下。取沿斜面为一条轴、垂直斜面为另一条轴。重力和斜面法线的夹角也是 \(\theta\)：斜面与水平面夹 \(\theta\)，法线与竖直方向就夹同样的角，因为两组边的夹角相等。</p>
+
+<div class="eq" id="eq-1-4-20-05">
+  \[ mg_{\parallel}=mg\sin\theta,\qquad mg_{\perp}=mg\cos\theta. \]
+</div>
+
+<p>沿斜面那份往下拉，垂直那份压紧斜面。支持力顶着垂直分量，摩擦力由它决定，所以 \(\mu mg\cos\theta\) 这个组合会反复出现：倾角越大，压得越轻，摩擦力越小，下滑越容易。这两件事同时发生，斜面问题才有意思。</p>
+
+<p>用极端情形验一下：\(\theta=0\)，斜面变水平，\(\sin0=0\) 没有下滑趋势，\(\cos0=1\) 全部压在地面，对。\(\theta=90^\circ\)，斜面变竖直，\(\sin90=1\) 全部自由下落，\(\cos90=0\) 不压墙，也对。两个极端正好把 \(\sin\) 和 \(\cos\) 换了个位置，公式记反了一验就露。</p>
+
+<figure class="lab" id="fig-incline-decomp">
+  <div class="lab-head"><span class="fig-no">图 4-03</span><h3>倾角变了，两份的配比也变</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="30 度斜面上重力的分解：沿斜面 50 牛，垂直斜面 86.6 牛">
+      <title>斜面上重力的两个分量</title>
+      <desc>倾角 30 度的斜面，物体重 100 牛。重力竖直向下，分解为沿斜面向下的 50 牛和垂直压入斜面的 86.6 牛，虚线补成平行四边形。</desc>
+      <defs>
+        <marker id="ar-20-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/>
+        </marker>
+        <marker id="ar-20-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--red)"/>
+        </marker>
+        <marker id="ar-20-q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--warm)"/>
+        </marker>
+      </defs>
+      <g id="fig-incline-shape">
+        <path d="M110 300 L456.4 100 L456.4 300 Z" fill="var(--term)" stroke="var(--ink)" stroke-width="1.6"/>
+        <line x1="90" y1="300" x2="520" y2="300" class="axis"/>
+        <path d="M180 300 A70 70 0 0 0 170.6 265" fill="none" stroke="var(--muted)" stroke-width="1.2"/>
+        <text x="196" y="284" class="mathlabel" fill="var(--muted)">30°</text>
+        <text x="506" y="322" text-anchor="end" class="lbl">mg = 100 N</text>
+      </g>
+      <g id="fig-incline-vectors">
+        <line x1="272.8" y1="206" x2="324.8" y2="296" class="ghost"/>
+        <line x1="376.8" y1="266" x2="324.8" y2="296" class="ghost"/>
+        <rect x="309.8" y="161" width="30" height="30" transform="rotate(-30 324.8 176)" fill="var(--page)" stroke="var(--ink)" stroke-width="1.4"/>
+        <line x1="324.8" y1="176" x2="324.8" y2="296" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#ar-20-g)"/>
+        <line x1="324.8" y1="176" x2="272.8" y2="206" stroke="var(--red)" stroke-width="2.2" marker-end="url(#ar-20-p)"/>
+        <line x1="324.8" y1="176" x2="376.8" y2="266" stroke="var(--warm)" stroke-width="2.2" marker-end="url(#ar-20-q)"/>
+        <text x="262" y="202" text-anchor="end" class="mathlabel" fill="var(--red)">mg sinθ = 50 N</text>
+        <text x="388" y="262" class="mathlabel" fill="var(--warm)">mg cosθ = 86.6 N</text>
+        <text x="312" y="294" text-anchor="end" class="mathlabel">mg</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>取 \(mg=100\) 牛作标尺。倾角越大，沿斜面那份越长、垂直那份越短；倾角 \(30^\circ\) 时两份是 50 和 86.6，到 \(90^\circ\) 时几乎全在下滑。虚线矩形的两条边，就是重力在这两个方向上的“影子”。</p></figcaption>
+</figure>
+
+<h2 id="s-L0-20-04">相等的含义</h2>
+
+<p>两个矢量相等，要求分量逐个相等，也就是长度和方向都一样。只写 \(|\mathbf A|=|\mathbf B|\)，说的是“一样长”，方向可以差很远。</p>
+
+<div class="eq" id="eq-1-4-20-06">
+  \[ |\mathbf A|=\sqrt{A_x^2+A_y^2}. \]
+</div>
+
+<div class="eq" id="eq-1-4-20-07">
+  \[ \mathbf A=\mathbf B\ \Longleftrightarrow\ A_x=B_x\ \text{且}\ A_y=B_y. \]
+</div>
+
+<p>物理里这句话的份量很足。“速率相同”和“速度相同”是两句不同的话：汽车沿圆轨道匀速行驶，速率不变，速度一直在变，因为方向一直在转。这一点在第 23 课会直接决定加速度的方向——速度变化量不为零，加速度就不为零。</p>
+
+<p>反过来也要小心：分量相等是在同一组坐标轴下说的。换一组轴，两个矢量的分量都会变，但“相等”这个事实不变。分量的数值是相对的，矢量本身是绝对的。</p>
+
+<div class="wrong">
+  <span class="tag">3 牛加 4 牛写成 7 牛</span>
+  <p>两个力分别是 3 N 和 4 N，合力直接写 7 N。</p>
+  <p>这答案只在同向时成立。垂直时是 5 N，反向时是 1 N，中间任何角度都落在 1 到 7 之间。把图 4-02 里的 \(\mathbf B\) 转到 \(180^\circ\)：合成箭头只剩 1 个单位长。力的合成不是算术加法，是几何加法。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">斜面下滑分量写成 \(\cos\)</span>
+  <p>倾角 \(30^\circ\)，物体重 100 N，有人说沿斜面分量是 \(100\cos30^\circ=86.6\) N。</p>
+  <p>把斜面压平到 \(0^\circ\) 检验：物体放在水平地面上，根本没有下滑趋势，分量应当是 0。而 \(\cos0=1\) 给出 100 N，明显不对。正确写法是 \(mg\sin\theta\)，\(\theta=0\) 时给 0，\(\theta=90^\circ\) 时给 \(mg\)，两个极端都对。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">角从竖直线量起，却还用 cos 配横轴</span>
+  <p>题目说“绳与竖直方向成 \(30^\circ\)，力 100 N”，求水平分量。有人照背“水平用 cos”，写 \(100\cos30^\circ=86.6\) N。</p>
+  <p>画个图就露馅：绳几乎竖直，水平分量应该小。这里与横轴的夹角是 \(60^\circ\)，水平分量是 \(100\cos60^\circ=50\) N，或者直接用 \(100\sin30^\circ=50\) N。先确认角挨着哪条轴，再决定用 sin 还是 cos。</p>
+</div>
+
+<h2 id="s-L0-20-05">边界：分量是选出来的，不是长出来的</h2>
+
+<p>一个力可以拆成无穷多对分量：沿斜面和垂直斜面、沿水平和竖直、沿绳和垂直绳，甚至两条都不垂直的轴。每一组都“对”，因为都满足首尾相接回到原箭头。物理上选哪一组，只看哪一组让方程简单。</p>
+
+<p>这就是为什么“重力有两个分量”这种说法容易误导。重力只有一个，分量是你在某两条轴上算出来的投影。换一组轴，投影就变。受力分析时写 \(mg\sin\theta\)，前提是已经把轴取成沿斜面；轴没取好，那个式子没有意义。</p>
+
+<p>还有一条：平方和开方只在两条轴垂直时等于原长度。轴夹角 \(60^\circ\) 时，\(|{\mathbf v}|^{2}=a^{2}+b^{2}+2ab\cos60^\circ\)，两个分量的平方和比原长度的平方少一个交叉项，所以 \(\sqrt{a^{2}+b^{2}}\) 比原矢量短。下一节会用 \(\sqrt2\) 与 \(\sqrt3\) 再验一次。</p>
+
+<h2 id="s-L0-20-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">加减</span><span>\(\mathbf A=(3,4)\)、\(\mathbf B=(1,-2)\)，求 \(\mathbf A+\mathbf B\)、\(\mathbf A-\mathbf B\) 及各自大小。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\mathbf A+\mathbf B=(3+1,\ 4-2)=(4,2)\)，大小 \(\sqrt{16+4}=\sqrt{20}=2\sqrt5\approx4.472\)。</p>
+    <p>\(\mathbf A-\mathbf B=(3-1,\ 4-(-2))=(2,6)\)，大小 \(\sqrt{4+36}=\sqrt{40}=2\sqrt{10}\approx6.325\)。</p>
+    <p>三角不等式检验：\(|\mathbf A|=5\)、\(|\mathbf B|=\sqrt{1+4}=\sqrt5\approx2.236\)，和的大小应落在 \(5-2.236=2.764\) 与 \(5+2.236=7.236\) 之间，4.472 符合。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">符号</span><span>\(F=50\) N，与水平成 \(120^\circ\)，求水平与竖直分量（向上为正）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>直接代：\(F_x=50\cos120^\circ=50\times(-\frac12)=-25\) N，负号表示向左；\(F_y=50\sin120^\circ=50\times\frac{\sqrt3}{2}=25\sqrt3\approx43.3\) N，向上。</p>
+    <p>回验 \(25^2+43.3^2=625+1875=2500\)，开方得 50 N。方向在第二象限，与 \(120^\circ\) 一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>斜面倾角取 \(0^\circ\) 与 \(90^\circ\) 时，\(mg\sin\theta\) 与 \(mg\cos\theta\) 各是多少？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\theta=0\)：沿斜面 0，垂直方向 \(mg\)。水平面上没有下滑趋势，重量全压在地面上。</p>
+    <p>\(\theta=90^\circ\)：沿斜面 \(mg\)，垂直方向 0。贴着竖直墙自由下落，墙不受压力。两个极端互相交换，说明式子自洽。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">综合</span><span>质量 2.0 kg 的物块放在倾角 \(37^\circ\) 的斜面上，取 \(g=9.8\ \mathrm{m/s^2}\)。求重力沿斜面和垂直斜面的分量。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>先算重力：\(mg=2.0\times9.8=19.6\ \mathrm{N}\)。</p>
+    <p>沿斜面：\(mg\sin37^\circ=19.6\times0.602\approx11.8\ \mathrm{N}\)，方向沿斜面向下。</p>
+    <p>垂直斜面：\(mg\cos37^\circ=19.6\times0.799\approx15.7\ \mathrm{N}\)，方向压入斜面。</p>
+    <p>核对：\(11.8^2+15.7^2=139.2+246.5=385.7\)，开方得 \(19.6\ \mathrm{N}\)，回到原重力。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L0-19.html"><span class="dir">上一课 · L0-19</span><span class="to">← 用两个数描述整条曲线</span></a>
+  <a class="next" href="L0-21.html"><span class="dir">下一课 · L0-21</span><span class="to">换个方向看同一个箭头 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

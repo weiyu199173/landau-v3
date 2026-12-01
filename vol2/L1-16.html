@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-16 反常积分与 Γ 函数 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-13.html">13</a><a href="L1-14.html">14</a><a href="L1-15.html">15</a>
+    <a href="L1-16.html">16</a><a href="L1-17.html">17</a><a href="L1-18.html">18</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 2 章 · L1-16</span></div>
+  <h1>反常积分与 Γ 函数</h1>
+  <p class="standfirst">前四课的积分都默认两件事：区间有限，被积函数有界。这一节把两条都松开。松法只有一种——先截到有限处，算完再取极限。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-12 基本定理、L1-14 分部积分、L1-09 级数判据</span>
+    <span>这一节解决：无穷区间 · 瑕点 · p 判据 · Γ 函数与 √π</span>
+  </div>
+</header>
+
+<p class="lede">\(\int_1^\infty x^{-2}\,\mathrm dx=1\)：一条无限长的尾巴，面积是 1。\(\int_0^1 x^{-1/2}\,\mathrm dx=2\)：函数在 0 处顶到无穷，面积是 2。这两块面积都不是“算出来的”，是“极限存在”。</p>
+
+<h2 id="s-L1-16-01">无穷的尾巴怎么量</h2>
+
+<p>先把上限换成有限的 \(R\)，这时是普通定积分，基本定理能用：</p>
+
+<div class="eq" id="eq-2-2-16-01">
+  \[ \int_1^R\frac{\mathrm dx}{x^2}=\left[-\frac1x\right]_1^R=1-\frac1R. \]
+</div>
+
+<p>再让 \(R\to\infty\)：\(1-1/R\to1\)。于是把这个极限定义为反常积分的值，记 \(\int_1^\infty x^{-2}\mathrm dx=1\)。整个动作只有两步：截断，取极限。</p>
+
+<p>不能写成 \(\left[-\frac1x\right]_1^\infty\)。\(\infty\) 不是数，\(F(\infty)\) 没有定义；那行字能算出正确的 1，只是因为它恰好等价于取极限，并不是因为“代进去”合法。换一个例子就会露馅：\(\int_{-1}^{1}\frac{\mathrm dx}{x^2}\) 若照抄“代端点”，得 \([-1/x]_{-1}^{1}=-1-1=-2\)，面积成了负数。</p>
+
+<p>一般的幂函数要先算截断值。对 \(p\ne1\)：</p>
+
+<div class="eq" id="eq-2-2-16-02">
+  \[ \int_1^R\frac{\mathrm dx}{x^p}=\frac{R^{1-p}-1}{1-p}. \]
+</div>
+
+<p>\(R\to\infty\) 时 \(R^{1-p}\) 要么趋于 0（\(p&gt;1\)），要么趋于无穷（\(p&lt;1\)），要么停在 1（\(p=1\)，此时公式退化，得 \(\ln R\)）。所以无穷端的判据是：</p>
+
+<div class="eq" id="eq-2-2-16-03">
+  \[ \int_1^\infty\frac{\mathrm dx}{x^p}\ \text{收敛}\iff p&gt;1. \]
+</div>
+
+<p>\(p=1\) 要单独说：\(\int_1^R\mathrm dx/x=\ln R\to\infty\)，发散。它正好卡在收敛与发散的分界线上，两边都不属于。</p>
+
+<figure class="lab" id="fig-tail">
+  <div class="lab-head"><span class="fig-no">图 2-22</span><h3>指数大一点，尾巴就收住</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="幂函数在无穷区间上的截断面积"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-pp">指数 \(p\) <output id="o-pp">1.50</output></label><input id="s-pp" type="range" min="0.4" max="3" step="0.05" value="1.5" data-dp="2"></div>
+    <div class="readout" id="tail-read">p = 1.50　到 R = 6 的面积 1.1835　极限 2.0000</div>
+  </div>
+  <figcaption class="lab-foot"><p>曲线 \(y=x^{-p}\)，阴影是从 1 积到 6 的面积 \((1-6^{1-p})/(p-1)\)。\(p=1.5\) 时截断面积 1.18，极限 \(1/(p-1)=2\)，尾巴只剩 0.82 的余量。把 \(p\) 往下拖：\(p\to1^{+}\) 时极限 \(1/(p-1)\) 一路涨到无穷，截断面积却仍停在 1.8 附近——截断值看不出发散，只有极限才看得出。\(p\le1\) 时曲线变红，极限不存在。\(p=1\) 时截断面积是 \(\ln6=1.7918\)，随 \(R\) 无界增长。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-16-02">尖峰也有面积</h2>
+
+<p>另一类越界发生在有限区间内。\(\int_0^1 x^{-1/2}\mathrm dx\) 的被积函数在 0 处趋于无穷，0 叫瑕点。同样的办法，把下限挪到 \(\varepsilon&gt;0\)：</p>
+
+<div class="eq" id="eq-2-2-16-04">
+  \[ \int_\varepsilon^1x^{-1/2}\,\mathrm dx=2\left(1-\sqrt\varepsilon\right)\ \longrightarrow\ 2. \]
+</div>
+
+<p>尖峰越来越窄，面积却稳定在 2。</p>
+
+<p>把 0 端的截断公式也写出来：\(\int_\varepsilon^1x^{-p}\mathrm dx=\dfrac{1-\varepsilon^{1-p}}{1-p}\)。\(\varepsilon\to0^+\) 时 \(\varepsilon^{1-p}\to0\) 当且仅当 \(p&lt;1\)。于是 0 端的判据与无穷端正好相反：</p>
+
+<div class="eq" id="eq-2-2-16-05">
+  \[ \int_0^1\frac{\mathrm dx}{x^p}\ \text{收敛}\iff p&lt;1. \]
+</div>
+
+<p>同一个 \(p\)，\(x\to\infty\) 时要 \(p&gt;1\)，\(x\to0\) 时要 \(p&lt;1\)。理由很直接：\(x^{-p}\) 在无穷远处靠 \(p\) 大来压平，在 0 附近却靠 \(p\) 大来爆炸。两个端点的“好方向”必然相反。\(p=1\) 在两端都发散，是唯一被两边都排除的指数。</p>
+
+<p>具体一点：\(\int_0^1\frac{\mathrm dx}{x}\) 在 0 处无界，写成 \(\ln1-\ln0\) 就卡住了，只能写 \(\lim_{\varepsilon\to0^+}(-\ln\varepsilon)=+\infty\)。</p>
+
+<h2 id="s-L1-16-03">比较：拿已知的幂去卡未知的</h2>
+
+<p>大多数被积函数不是纯幂，\(p\) 判据不能直接用。这时靠比较。若 \(0\le f\le g\)：</p>
+
+<div class="eq" id="eq-2-2-16-06">
+  \[ \int g\ \text{收敛}\Rightarrow\int f\ \text{收敛},\qquad \int f\ \text{发散}\Rightarrow\int g\ \text{发散}. \]
+</div>
+
+<p>方向只有这一种。面积单调加上“单调有界必收敛”（L1-01），就得到第一句；第二句是它的逆否命题。反过来用不成立：小函数的积分收敛，管不住大函数。</p>
+
+<p>逐点比较常常不好找界，于是用极限比较：若 \(f,g\ge0\) 且 \(\lim_{x\to\infty}f/g=c\)（\(0&lt;c&lt;\infty\)），则两者同敛散。它只看主部的幂次，等价于“两块面积只差一个有界倍数”。</p>
+
+<p>不能忘了“非负”这条。\(\int_1^\infty\frac{\sin x}{x}\mathrm dx\) 收敛——正负相消，值等于 \(\frac{\pi}{2}\) 减去一个有限项；但 \(\int_1^\infty\frac{|\sin x|}{x}\mathrm dx\) 发散，因为 \(|\sin x|\) 平均下来与 \(1/x\) 同阶。这就是“条件收敛”，与 L1-09 的 \(\sum(-1)^{n+1}/n\) 是同一类现象：收敛不等于绝对收敛，拆项、换序都不能随手做。</p>
+
+<p>还有一个容易漏的反例：\(\int_2^\infty\frac{\mathrm dx}{x\ln x}\)。它比 \(1/x\) 还小，看着该收敛。换元 \(u=\ln x\) 得 \(\int_{\ln2}^\infty\frac{\mathrm du}{u}\)，对数发散。多一个 \(\ln x\) 就换了答案，幂判据管不到它。</p>
+
+<h2 id="s-L1-16-04">Γ 函数：把阶乘接着排下去</h2>
+
+<p>阶乘只对非负整数有定义：\(0!=1,1!=1,2!=2,3!=6\)。要在 \(1!\) 与 \(2!\) 之间插值，得找一个函数，既满足 \(f(n+1)=n!\)，又对实数处处有定义。欧拉给的答案是</p>
+
+<div class="eq" id="eq-2-2-16-07">
+  \[ \Gamma(s)=\int_0^\infty t^{s-1}e^{-t}\,\mathrm dt,\qquad s&gt;0. \]
+</div>
+
+<p>先看它为什么只在 \(s&gt;0\) 有定义。\(t\to\infty\) 端由指数衰减兜底，任何幂都追不上 \(e^{-t}\)，这一端永远收敛。\(t\to0\) 端是瑕点，\(t^{s-1}\) 的幂次是 \(p=1-s\)，按 0 端判据要 \(p&lt;1\)，即 \(s&gt;0\)。所以定义域的下界不是随便挑的，正是刚学的那条判据。</p>
+
+<p>递推关系靠分部积分（L1-14）。取 \(u=t^s\)、\(\mathrm dv=e^{-t}\mathrm dt\)：</p>
+
+<div class="eq" id="eq-2-2-16-08">
+  \[ \Gamma(s+1)=\int_0^\infty t^se^{-t}\mathrm dt=\bigl[-t^se^{-t}\bigr]_0^\infty+s\int_0^\infty t^{s-1}e^{-t}\mathrm dt=s\,\Gamma(s). \]
+</div>
+
+<p>边界项两端都是 0，但理由不同：\(t=0\) 端因为 \(s&gt;0\)，\(t^s\to0\)；\(t\to\infty\) 端因为指数压倒幂。这不是“显然”，两端都得点名。再由 \(\Gamma(1)=\int_0^\infty e^{-t}\mathrm dt=1\)，反复用递推就得到 \(\Gamma(n+1)=n!\)。</p>
+
+<figure class="lab" id="fig-gamma">
+  <div class="lab-head"><span class="fig-no">图 2-23</span><h3>曲线下的面积就是阶乘</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="Γ 函数的被积函数与 Γ 曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-gm">参数 \(s\) <output id="o-gm">1.50</output></label><input id="s-gm" type="range" min="1" max="4.5" step="0.05" value="1.5" data-dp="2"></div>
+    <div class="readout" id="gamma-read">s = 1.50　Γ(s) = 0.8862　Γ(s+1) = 1.3293</div>
+  </div>
+  <figcaption class="lab-foot"><p>左图是 \(t^{s-1}e^{-t}\)，阴影面积就是 \(\Gamma(s)\)；右图是 \(\Gamma(s)\) 本身。把 \(s\) 拖到整数：\(\Gamma(2)=1=1!\)、\(\Gamma(3)=2=2!\)、\(\Gamma(4)=6=3!\)——右图的点正好落在阶乘上。非整数处也有值：\(s=1.5\) 时 \(\Gamma=0.8862=\sqrt\pi/2\)，\(s=2.5\) 时 \(1.3293=3\sqrt\pi/4\)。两个面板共用同一个 \(s\)，左图的面积与右图点的高度永远相等，这就是定义。</p></figcaption>
+</figure>
+
+<p>常见误解是把 \(\Gamma(s+1)=s!\) 用在非整数上，写 \(\Gamma(1.5)=0.5!\)。阶乘只对非负整数有定义，\(0.5!\) 不是数。对实数只有递推 \(\Gamma(s+1)=s\Gamma(s)\)，所以 \(\Gamma(1.5)=0.5\Gamma(0.5)=0.5\sqrt\pi\approx0.8862\)。</p>
+
+<h2 id="s-L1-16-05">√π 从哪里来</h2>
+
+<p>\(\Gamma(1/2)\) 是最有名的非整数值。令 \(t=u^2\)（\(u&gt;0\)，单调，满足 L1-13 的换元条件）：\(\mathrm dt=2u\,\mathrm du\)，\(t^{-1/2}=1/u\)，两个因子正好约掉一个：</p>
+
+<div class="eq" id="eq-2-2-16-09">
+  \[ \Gamma\!\left(\tfrac12\right)=\int_0^\infty t^{-1/2}e^{-t}\,\mathrm dt=2\int_0^\infty e^{-u^2}\,\mathrm du. \]
+</div>
+
+<p>右边是高斯积分，值 \(\sqrt\pi/2\approx0.886227\)，于是 \(\Gamma(1/2)=\sqrt\pi\approx1.772454\)。这个积分的严格证明要把平方化成二重积分再换极坐标，工具在 L1-19，这一课先做数值核对。</p>
+
+<p>核对能核到什么程度：把 \([0,6]\) 上的 \(e^{-u^2}\) 用复合辛普森法求和。\(u&gt;6\) 时 \(e^{-36}\approx2.3\times10^{-16}\)，截掉的尾巴可以忽略。加密网格得到 \(0.886227\)，与 \(\sqrt\pi/2\) 前六位相同；一次用粗网格手算只得 \(0.886207\)，差 \(2\times10^{-5}\)。这个差不是算错，是离散误差——网格越密，它按 \(h^2\) 或 \(h^4\) 缩小，但不会自动变成零。</p>
+
+<figure class="lab" id="fig-gauss">
+  <div class="lab-head"><span class="fig-no">图 2-24</span><h3>一步一脚印，走到 √π</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="高斯积分与累计值趋近根号 π"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-gs">上限 \(R\) <output id="o-gs">3.00</output></label><input id="s-gs" type="range" min="0.5" max="4.5" step="0.05" value="3" data-dp="2"></div>
+    <div class="readout" id="gauss-read">R = 3.00　2∫₀^R = 1.772415　与 √π 差 3.9×10<sup>−5</sup></div>
+  </div>
+  <figcaption class="lab-foot"><p>左图是 \(e^{-u^2}\)，阴影是 \(\int_0^R e^{-u^2}\mathrm du\)。右图把它乘 2 累积起来：\(R=3\) 时已经到 \(1.772415\)，离金色虚线 \(\sqrt\pi=1.772454\) 只差 \(3.9\times10^{-5}\)；再往右拖，差按指数速度塌下去。曲线永远碰不到虚线，但极限就是那个数——这也解释了为什么 \(\Gamma(1/2)\) 里有 \(\pi\)：换元把 \(t\) 的指数换成了 \(u\) 的平方，而圆的面积里正好有 \(\pi\)。</p></figcaption>
+</figure>
+
+<p>有了 \(\Gamma(1/2)\)，其余半整数靠递推一路推出来：</p>
+
+<div class="eq" id="eq-2-2-16-10">
+  \[ \Gamma\!\left(\tfrac32\right)=\tfrac12\sqrt\pi=0.886227,\qquad \Gamma\!\left(\tfrac52\right)=\tfrac32\cdot\tfrac12\sqrt\pi=\tfrac34\sqrt\pi=1.329340. \]
+</div>
+
+<p>顺带看出定义域为什么不能延伸到 0：\(s\to0^+\) 时 \(\Gamma(s)\to+\infty\)，图 2-23 右图的曲线在 \(s=1\) 左边会掉下悬崖。\(s\) 取负整数时递推分母出现零，函数有极点，这些都不在本课范围。</p>
+
+<h2 id="s-L1-16-06">算例 2.16　收敛得有多慢</h2>
+
+<p>验证 \(\int_1^\infty x^{-3/2}\mathrm dx\) 收敛并求值，再估计截断到 \(R=100\) 时的误差。</p>
+
+<div class="eq" id="eq-2-2-16-11">
+  \[ \int_1^R x^{-3/2}\,\mathrm dx=\left[\frac{x^{-1/2}}{-1/2}\right]_1^R=2\left(1-R^{-1/2}\right)\ \longrightarrow\ 2. \]
+</div>
+
+<p>代数字：\(R=100\) 时 \(2(1-0.1)=1.8\)，误差 \(0.2=2R^{-1/2}\)；\(R=10^4\) 时 \(2(1-0.01)=1.98\)，误差 \(0.02\)。注意误差是上界而不是近似值：对任意 \(R&gt;1\) 都有 \(0&lt;2-\int_1^Rx^{-3/2}\mathrm dx=2R^{-1/2}\)，这个界随 \(R\to\infty\) 趋于 0，收敛由此得证。</p>
+
+<p>对照一个发散的例子：\(\int_1^\infty x^{-1}\mathrm dx\) 的截断值是 \(\ln R\)，\(R=100\) 时 4.605，还在稳步往上爬，没有停下来的意思。同样是“拖着长尾巴”，\(p=3/2\) 的尾巴面积有限，\(p=1\) 的没有。</p>
+
+<p>量纲检查：若 \(x\) 以 m 计，\(x^{-3/2}\mathrm dx\) 的单位是 \(\mathrm m^{-3/2}\cdot\mathrm m=\mathrm m^{-1/2}\)，结果 \(2\ \mathrm m^{-1/2}\)；\(x\) 无量纲时结果就是 2。适用条件写清：必须 \(p=3/2&gt;1\) 且从 1 起积。若从 0 起积，\(\int_0^1x^{-3/2}\mathrm dx\) 在 0 端 \(p&gt;1\) 发散，不能套同一个数。</p>
+
+<div class="wrong">
+  <span class="tag">把 ∞ 当成端点代入</span>
+  <p>写 \(\int_1^\infty\frac{\mathrm dx}{x^2}=\left[-\frac1x\right]_1^\infty=0-(-1)=1\)。</p>
+  <p>结果对，步骤不合法：\(F(\infty)\) 没有定义。正确写法是 \(\lim_{R\to\infty}(1-1/R)=1\)。同一个“代端点”的手法用在 \(\int_{-1}^{1}x^{-2}\mathrm dx\) 上会给出 \(-2\)，面积成负数，错误立刻现形。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">p 判据两端记反</span>
+  <p>说 \(\int_0^1x^{-2}\mathrm dx\) 收敛，理由是 \(p=2&gt;1\)。</p>
+  <p>\(p&gt;1\) 是无穷端的收敛条件。0 端要 \(p&lt;1\)：\(\int_\varepsilon^1x^{-2}\mathrm dx=\frac1\varepsilon-1\to\infty\)，发散。记法：远处要降得快（\(p\) 大），近处要爆得慢（\(p\) 小）。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">比较判据反着用</span>
+  <p>由 \(\frac{1}{x^2}\le\frac1x\)（\(x\ge1\)）且 \(\int_1^\infty x^{-2}\mathrm dx\) 收敛，推出 \(\int_1^\infty\frac{\mathrm dx}{x}\) 也收敛。</p>
+  <p>方向错了。小函数收敛不能限制大函数；事实是 \(\int_1^\infty\mathrm dx/x=\lim\ln R=\infty\)。能用的只有“大收敛推小收敛、小发散推大发散”。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 Γ(s+1)=s! 用在实数上</span>
+  <p>写 \(\Gamma(1.5)=0.5!\)，再查阶乘表。</p>
+  <p>阶乘只对非负整数有定义。对实数只能递推：\(\Gamma(1.5)=0.5\Gamma(0.5)=0.5\sqrt\pi\approx0.8862\)。顺带一提，图 2-23 里 \(s=1.5\) 的读数正是这个数。</p>
+</div>
+
+<h2 id="s-L1-16-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>判断 \(\int_1^\infty\frac{\mathrm dx}{x^3}\) 是否收敛，若收敛求值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(p=3&gt;1\)，无穷端收敛。</p>
+    <p>\(\int_1^\infty x^{-3}\mathrm dx=\left[\frac{x^{-2}}{-2}\right]_1^\infty=0-\left(-\frac12\right)=\frac12\)。</p>
+    <p>核对：截到 \(R\) 得 \(\frac12(1-R^{-2})\)，\(R=10\) 时为 0.495，误差 0.005；随 \(R\) 增大趋于 0.5。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>判断 \(\int_0^1\frac{\mathrm dx}{\sqrt x}\) 是否收敛，若收敛求值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>0 端是瑕点，\(p=1/2&lt;1\)，收敛。</p>
+    <p>\(\int_\varepsilon^1x^{-1/2}\mathrm dx=2(1-\sqrt\varepsilon)\to2\)，故积分值为 2。</p>
+    <p>核对：\(\varepsilon=10^{-4}\) 时截断值 \(2(1-0.01)=1.98\)，误差 0.02，符合 \(2\sqrt\varepsilon\) 的量级。对照 \(\int_0^1x^{-1}\mathrm dx\) 发散，可见 \(p=1\) 是分界。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>\(\int_2^\infty\frac{\mathrm dx}{x\ln x}\) 收敛吗？它比 \(\int_2^\infty\frac{\mathrm dx}{x}\) 小，能否用比较判据直接得收敛？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>不能。比较判据可用的是“大收敛推小收敛”，而 \(\int_2^\infty\mathrm dx/x\) 本身发散，不能当“大函数收敛”的依据。事实上小函数也发散。</p>
+    <p>换元 \(u=\ln x\)，\(\mathrm du=\mathrm dx/x\)，下限 \(\ln2\)，得 \(\int_{\ln2}^\infty\frac{\mathrm du}{u}\)，对数发散，故原积分发散。</p>
+    <p>这个反例说明三点：比 \(1/x\) 小不保证收敛；\(p\) 判据只管纯幂，多一个 \(\ln x\) 就得单独判断；比较判据的方向不能反用。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-15.html"><span class="dir">上一课 · L1-15</span><span class="to">← 定积分的应用：面积、功、平均值</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  function sup(n){
+    var m = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+    return String(n).split('').map(function(c){ return m[c] || c; }).join('');
+  }
+  function sci(v){
+    if(v === 0) return '0';
+    var e = Math.floor(Math.log(Math.abs(v))/Math.LN10);
+    var d = v/Math.pow(10,e);
+    return d.toFixed(1)+'×10'+sup(e);
+  }
+
+  /* ---------- 图 2-22 无穷端的截断面积 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-tail svg');
+    var g = el('g', {}, svg);
+    var L0=80, R=650, T=32, B=258;
+    var x0=0.9, x1=6.4, ymax=1.25;
+    function X(v){ return L0 + (v-x0)/(x1-x0)*(R-L0); }
+    function Y(v){ return B - v/ymax*(B-T); }
+    for(var i=1;i<=6;i++){
+      el('line', {x1:X(i), y1:T, x2:X(i), y2:B, class:'grid'}, g);
+      el('text', {x:X(i), y:B+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:String(i)}, g);
+    }
+    [0,0.5,1].forEach(function(j){
+      el('line', {x1:L0, y1:Y(j), x2:R, y2:Y(j), class:'grid'}, g);
+      el('text', {x:L0-9, y:Y(j)+4, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:num(j,1)}, g);
+    });
+    el('line', {x1:L0, y1:B, x2:R, y2:B, class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    el('text', {x:R, y:B+32, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('text', {x:X(4.4), y:Y(0.72), 'text-anchor':'middle', 'font-size':10.5, fill:'#7c7566', text:'y = 1/xᵖ'}, g);
+    el('line', {x1:X(6), y1:T, x2:X(6), y2:B, stroke:'#cfc7b6', 'stroke-width':'1', 'stroke-dasharray':'4 4'}, g);
+    var gDyn=el('g', {}, svg);
+    function area6(p){
+      if(Math.abs(p-1) < 1e-9) return Math.log(6);
+      return (1 - Math.pow(6, 1-p))/(p-1);
+    }
+    L.bind('s-pp', function(p){
+      L.clear(gDyn);
+      var col = p > 1 ? '#1f5c5f' : '#a8442c';
+      var d='M'+X(1).toFixed(2)+' '+Y(0).toFixed(2);
+      for(var k=1;k<=90;k++){ var x=1+k*5/90; d += 'L'+X(x).toFixed(2)+' '+Y(Math.pow(x,-p)).toFixed(2); }
+      d += 'L'+X(6).toFixed(2)+' '+Y(0).toFixed(2)+'Z';
+      el('path', {d:d, fill:col, opacity:'0.16', stroke:'none'}, gDyn);
+      el('path', {d:L.plot(function(px){ var x=x0+(px-L0)/(R-L0)*(x1-x0); return Y(Math.pow(x,-p)); }, L0, R, T, B, 240), stroke:col, 'stroke-width':'2.2', fill:'none'}, gDyn);
+      var a6 = area6(p);
+      var lim = p > 1 ? (1/(p-1)).toFixed(4) : '发散';
+      document.getElementById('tail-read').textContent =
+        'p = '+p.toFixed(2)+'　到 R = 6 的面积 '+a6.toFixed(4)+'　极限 '+lim;
+    });
+  })();
+
+  /* ---------- 图 2-23 Γ 函数 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-gamma svg');
+    var g = el('g', {}, svg);
+    var T=34, B=258;
+    /* Lanczos，用来给出准确的 Γ 值 */
+    var C=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+    function gamma(s){
+      if(s < 0.5) return Math.PI/(Math.sin(Math.PI*s)*gamma(1-s));
+      s -= 1;
+      var x = C[0];
+      for(var i=1;i<9;i++) x += C[i]/(s+i);
+      var t = s+7.5;
+      return Math.sqrt(2*Math.PI)*Math.pow(t,s+0.5)*Math.exp(-t)*x;
+    }
+    /* 左：被积函数 0..8，0..3 */
+    var a1=96, b1=350;
+    function X1(t){ return a1 + t/8*(b1-a1); }
+    function Y1(v){ return B - v/3*(B-T); }
+    [0,2,4,6,8].forEach(function(t){
+      el('line', {x1:X1(t), y1:T, x2:X1(t), y2:B, class:'grid'}, g);
+      el('text', {x:X1(t), y:B+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:String(t)}, g);
+    });
+    [0,1,2,3].forEach(function(v){
+      el('line', {x1:a1, y1:Y1(v), x2:b1, y2:Y1(v), class:'grid'}, g);
+      el('text', {x:a1-8, y:Y1(v)+4, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:String(v)}, g);
+    });
+    el('line', {x1:a1, y1:B, x2:b1, y2:B, class:'axis'}, g);
+    el('line', {x1:a1, y1:T, x2:a1, y2:B, class:'axis'}, g);
+    el('text', {x:b1, y:B+32, 'text-anchor':'end', class:'lbl', text:'t'}, g);
+    el('text', {x:a1, y:T-10, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:'面积 = Γ(s)'}, g);
+    /* 右：Γ(s) 1..4.6，0..14 */
+    var a2=440, b2=672;
+    function X2(s){ return a2 + (s-0.9)/3.7*(b2-a2); }
+    function Y2(v){ return B - v/14*(B-T); }
+    [1,2,3,4].forEach(function(s){
+      el('line', {x1:X2(s), y1:T, x2:X2(s), y2:B, class:'grid'}, g);
+      el('text', {x:X2(s), y:B+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:String(s)}, g);
+    });
+    [0,4,8,12].forEach(function(v){
+      el('line', {x1:a2, y1:Y2(v), x2:b2, y2:Y2(v), class:'grid'}, g);
+      el('text', {x:a2-8, y:Y2(v)+4, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:String(v)}, g);
+    });
+    el('line', {x1:a2, y1:B, x2:b2, y2:B, class:'axis'}, g);
+    el('line', {x1:a2, y1:T, x2:a2, y2:B, class:'axis'}, g);
+    el('text', {x:b2, y:B+32, 'text-anchor':'end', class:'lbl', text:'s'}, g);
+    el('text', {x:a2, y:T-10, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:'Γ(s)'}, g);
+    var gCurve = el('g', {}, svg);
+    el('path', {d:L.plot(function(px){ var s=0.9+(px-a2)/(b2-a2)*3.7; return Y2(gamma(Math.max(s,1.02))); }, a2, b2, T, B, 140), stroke:'#1f5c5f', 'stroke-width':'2', fill:'none', opacity:'0.75'}, gCurve);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-gm', function(s){
+      L.clear(gDyn);
+      var d='M'+X1(0).toFixed(2)+' '+Y1(0).toFixed(2);
+      for(var k=1;k<=100;k++){ var t=k*8/100; d += 'L'+X1(t).toFixed(2)+' '+Y1(Math.pow(t,s-1)*Math.exp(-t)).toFixed(2); }
+      d += 'L'+X1(8).toFixed(2)+' '+Y1(0).toFixed(2)+'Z';
+      el('path', {d:d, fill:'#1f5c5f', opacity:'0.17', stroke:'none'}, gDyn);
+      el('path', {d:L.plot(function(px){ var t=(px-a1)/(b1-a1)*8; return Y1(Math.pow(Math.max(t,1e-9),s-1)*Math.exp(-t)); }, a1, b1, T, B, 160), stroke:'#1f5c5f', 'stroke-width':'2.2', fill:'none'}, gDyn);
+      var gv = gamma(s);
+      el('circle', {cx:X2(s), cy:Y2(gv), r:4.4, fill:'#a8442c'}, gDyn);
+      el('text', {x:X2(s)+7, y:Y2(gv)-8, 'font-size':9.5, fill:'#a8442c', text:gv.toFixed(3), 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, gDyn);
+      document.getElementById('gamma-read').textContent =
+        's = '+s.toFixed(2)+'　Γ(s) = '+gv.toFixed(4)+'　Γ(s+1) = '+(s*gv).toFixed(4);
+    });
+  })();
+
+  /* ---------- 图 2-24 高斯积分 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-gauss svg');
+    var g = el('g', {}, svg);
+    var T=34, B=258;
+    var a1=96, b1=350;
+    function X1(u){ return a1 + u/4.5*(b1-a1); }
+    function Y1(v){ return B - v/1.05*(B-T); }
+    [0,1.5,3,4.5].forEach(function(u){
+      el('line', {x1:X1(u), y1:T, x2:X1(u), y2:B, class:'grid'}, g);
+      el('text', {x:X1(u), y:B+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:num(u,1)}, g);
+    });
+    [0,0.5,1].forEach(function(v){
+      el('line', {x1:a1, y1:Y1(v), x2:b1, y2:Y1(v), class:'grid'}, g);
+      el('text', {x:a1-8, y:Y1(v)+4, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:num(v,1)}, g);
+    });
+    el('line', {x1:a1, y1:B, x2:b1, y2:B, class:'axis'}, g);
+    el('line', {x1:a1, y1:T, x2:a1, y2:B, class:'axis'}, g);
+    el('text', {x:b1, y:B+32, 'text-anchor':'end', class:'lbl', text:'u'}, g);
+    el('text', {x:X1(1.9), y:Y1(0.42), 'text-anchor':'middle', 'font-size':10, fill:'#7c7566', text:'e^(−u²)'}, g);
+    /* 右：累计 2∫ 0..4.5，0..2 */
+    var a2=440, b2=672;
+    function X2(r){ return a2 + r/4.5*(b2-a2); }
+    function Y2(v){ return B - v/2*(B-T); }
+    [0,1.5,3,4.5].forEach(function(r){
+      el('line', {x1:X2(r), y1:T, x2:X2(r), y2:B, class:'grid'}, g);
+      el('text', {x:X2(r), y:B+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:num(r,1)}, g);
+    });
+    [0,0.5,1,1.5,2].forEach(function(v){
+      el('line', {x1:a2, y1:Y2(v), x2:b2, y2:Y2(v), class:'grid'}, g);
+      el('text', {x:a2-8, y:Y2(v)+4, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:num(v,1)}, g);
+    });
+    el('line', {x1:a2, y1:B, x2:b2, y2:B, class:'axis'}, g);
+    el('line', {x1:a2, y1:T, x2:a2, y2:B, class:'axis'}, g);
+    el('text', {x:b2, y:B+32, 'text-anchor':'end', class:'lbl', text:'R'}, g);
+    /* 累积值（辛普森） */
+    function cum(R){
+      var n=200, h=R/n, s=Math.exp(0)+Math.exp(-R*R);
+      for(var i=1;i<n;i++){ var u=i*h; s += (i%2?4:2)*Math.exp(-u*u); }
+      return 2*s*h/3;
+    }
+    el('text', {x:a2, y:T-10, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:'累积值'}, g);
+    var gBase = el('g', {}, svg);
+    el('path', {d:L.plot(function(px){ var r=(px-a2)/(b2-a2)*4.5; return Y2(cum(r)); }, a2, b2, T, B, 120), stroke:'#1f5c5f', 'stroke-width':'2', fill:'none'}, gBase);
+    el('line', {x1:a2, y1:Y2(Math.sqrt(Math.PI)), x2:b2, y2:Y2(Math.sqrt(Math.PI)), stroke:'#a9853f', 'stroke-width':'1.4', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:a2+6, y:Y2(Math.sqrt(Math.PI))-7, 'font-size':9.5, fill:'#a9853f', text:'√π = 1.7725'}, gBase);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-gs', function(R){
+      L.clear(gDyn);
+      var d='M'+X1(0).toFixed(2)+' '+Y1(0).toFixed(2);
+      for(var k=1;k<=70;k++){ var u=R*k/70; d += 'L'+X1(u).toFixed(2)+' '+Y1(Math.exp(-u*u)).toFixed(2); }
+      d += 'L'+X1(R).toFixed(2)+' '+Y1(0).toFixed(2)+'Z';
+      el('path', {d:d, fill:'#1f5c5f', opacity:'0.17', stroke:'none'}, gDyn);
+      var v = cum(R);
+      el('line', {x1:X2(R), y1:Y2(0), x2:X2(R), y2:Y2(v), stroke:'#cfc7b6', 'stroke-width':'1', 'stroke-dasharray':'3 4'}, gDyn);
+      el('circle', {cx:X2(R), cy:Y2(v), r:4.2, fill:'#a8442c'}, gDyn);
+      var right = X2(R) > 520;
+      el('text', {x:X2(R)+(right?-7:7), y:Y2(v)-7, 'text-anchor':right?'end':'start', 'font-size':9.5, fill:'#a8442c', text:v.toFixed(4), 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, gDyn);
+      var diff = Math.sqrt(Math.PI)-v;
+      document.getElementById('gauss-read').textContent =
+        'R = '+R.toFixed(2)+'　2∫₀^R = '+v.toFixed(6)+'　与 √π 差 '+sci(diff);
+    });
+  })();
+})();
+</script>
+</body>
+</html>

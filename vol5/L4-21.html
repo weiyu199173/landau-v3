@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-21 加速电荷为什么辐射 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 3 章 · L4-21</span></div>
+  <h1>加速电荷为什么辐射</h1>
+  <p class="standfirst">在一个电子直线加速器里，电子每前进一米拿到约 \(10\ \mathrm{MeV}\) 的能量，辐射损失小到可以当零处理。换一台同步加速器，同样一个电子、同样的能量，每圈却要补上几十 \(\mathrm{keV}\)，设计者得先把这笔账算进射频腔的功率里。同一句“加速电荷辐射”，在两台机器里差出十几个量级。差别不在电荷，在加速度与速度的方向关系。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L4-13 相对论加速、L4-18 麦克斯韦方程</span>
+    <span>这一节解决：拉莫尔公式 · γ 的幂次 · 1/γ 角锥 · 辐射反作用</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节用 SI，保留显式 \(c\)。</b>原文的拉莫尔公式写成 \(P=q^2a^2/(6\pi\varepsilon_0c^3)\)，功率用 \(\mathrm W\)，电荷用 \(\mathrm C\)，加速度用 \(\mathrm{m/s^2}\)，\(\varepsilon_0=8.854\times10^{-12}\ \mathrm{F/m}\)。这一节不把 \(c\) 取成 1：公式里的 \(c^3\) 就是量纲的骨架，去掉它，功率的单位对不上。算例的数字一律带单位；下一节 L4-22 换成 \(c=1\) 与自然单位 \(\mathrm{fm}\)，两节之间只在复盘时做一次换算，不在同一行式子里混用。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="gamma" data-vol="5">γ</button> 伽马因子、<button type="button" class="sym-hit" data-sym="beta" data-vol="5">β</button> 贝塔（v/c）、<button type="button" class="sym-hit" data-sym="c" data-vol="5">c</button> 光速。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">匀速运动的电荷不辐射，这件事在经典电动力学里有干净的解释：它的电场只是一个被洛伦兹收缩过的库仑场，跟着电荷平移，能量不往外流。一旦电荷加速，场来不及跟上，多出来的一块以 \(1/R\) 衰减，能流乘上 \(R^2\) 之后不随距离减小——这才是真正离开电荷的辐射。要算的不是“有没有”，而是“有多少、往哪个方向去、会不会反作用于电荷自己”。</p>
+
+<h2 id="s-L4-21-01">拉莫尔公式：为什么是加速度的平方</h2>
+
+<p>非相对论点电荷的辐射功率写成</p>
+
+<div class="eq" id="eq-5-3-21-01">
+  \[ P=\frac{q^2a^2}{6\pi\varepsilon_0c^3}. \]
+  <span class="no">5.3.17</span>
+</div>
+
+<p>先核对量纲，这一步不能省。\(q^2/\varepsilon_0\) 的单位是 \(\mathrm{C^2/(C^2\,N^{-1}m^{-2})=N\,m^2}\)；再乘 \(a^2/c^3\)，即 \(\mathrm{m^2s^{-4}/(m^3s^{-3})=m^{-1}s}\)，合起来 \(\mathrm{N\,m\,s^{-1}=W}\)。对得上。公式里没有质量：同样大的加速度，质子的辐射功率与电子完全相同。质量只通过“同样大的外力能推出多大加速度”间接进入。</p>
+
+<p>为什么偏偏是 \(a^2\)？辐射场正比于推迟加速度，而能流（坡印廷矢量）正比于场的平方，两步相乘就给出平方。匀速时 \(a=0\)，加速度场整块为零，只剩随电荷一起平移的速度场；那个场不携带向外流动的能量，所以不辐射。这条逻辑对任何速度都成立，只是高速时“加速度”要用四维语言重新组织。</p>
+
+<h2 id="s-L4-21-02">相对论推广：γ 的六次方从哪来</h2>
+
+<p>把三维加速度换进四维加速度的模，功率写成</p>
+
+<div class="eq" id="eq-5-3-21-02">
+  \[ P=\frac{q^2\gamma^6}{6\pi\varepsilon_0c^3}\left[a^2-\frac{(\mathbf v\times\mathbf a)^2}{c^2}\right]. \]
+  <span class="no">5.3.18</span>
+</div>
+
+<p>括号里的两项是同一个几何事实的两种投影。若加速度与速度平行（直线加速），叉积为零，括号就是 \(a^2\)，功率 \(\propto\gamma^6a^2\)。若加速度与速度垂直（圆周运动），\(|\mathbf v\times\mathbf a|=va\)，括号变成 \(a^2-(va)^2/c^2=a^2(1-v^2/c^2)=a^2/\gamma^2\)；外面的 \(\gamma^6\) 抵掉两次，剩 \(\gamma^4a^2\)。同步辐射走的是后一条路，所以它的功率按 \(\gamma^4\) 涨，比直线加速“温和”两次幂。</p>
+
+<p>这里最容易出错的是 \(a\) 的身份。式中的 \(a=\mathrm dv/\mathrm dt\) 是实验室系的三维加速度，不是固有时加速度 \(\mathrm d^2x/\mathrm d\tau^2\)。两者差着 \(\gamma\) 的幂：四维加速度的模与三维加速度之间隔着 \(\gamma^4\) 一类的因子。若图省事把固有时加速度代进 5.3.18，结果会偏出好几个量级，而且偏得“看起来很像”。用四维量就把整套量都换成四维的，不要一半一半。</p>
+
+<figure class="lab" id="fig-larmor">
+  <div class="lab-head"><span class="fig-no">图 3-23</span><h3>同一加速度，直线加速与回旋加速的功率差两次 γ</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 350" role="img" aria-label="拉莫尔功率随速度比变化，直线加速按伽马六次方、圆周运动按伽马四次方增长"></svg></div>
+  <figcaption class="lab-foot"><p>横轴是 β，纵轴是以非相对论功率 \(P_0=q^2a^2/(6\pi\varepsilon_0c^3)\) 为单位的比值，对数刻度。青色是直线加速的 \(\gamma^6\)，朱红虚线是圆周运动的 \(\gamma^4\)。拖 β 到 0.9 以上：两条线一起抬头，但青色高出一大截，\(\gamma=2.29\) 时差 \(\gamma^2\approx5.3\) 倍；β 到 0.99 时差到 50 倍。再拖加速度滑块，两条线的绝对值一起变，比值不变——幂次只由速度决定。</p></figcaption>
+</figure>
+
+<p>图里那个“比值不变”值得停一下。加速度放大三倍，两种运动的功率都乘九，因为它们都正比于 \(a^2\)；直线与回旋的差别只写在 \(\gamma\) 的幂上。这也是为什么提高加速器能量时，同步辐射会先变成主要矛盾：能量翻倍，\(\gamma\) 翻倍，同样加速度下回旋功率乘十六、直线功率乘六十四；若磁场固定，半径随能量长大，回旋功率只乘四、每圈损失乘八。具体机器要连同 \(r(E)\) 一起算，不能只背幂次。</p>
+
+<h2 id="s-L4-21-03">角分布：辐射为什么挤进一个锥</h2>
+
+<p>辐射不是各向同性的。非相对论极限下，单位立体角的功率是</p>
+
+<div class="eq" id="eq-5-3-21-03">
+  \[ \frac{\mathrm dP}{\mathrm d\Omega}=\frac{q^2}{16\pi^2\varepsilon_0c^3}\,|\hat{\mathbf n}\times(\hat{\mathbf n}\times\mathbf a)|^2=\frac{q^2a^2}{16\pi^2\varepsilon_0c^3}\sin^2\Theta, \]
+</div>
+
+<p>其中 \(\Theta\) 是加速度方向与观测方向之间的夹角。沿加速度方向看，\(\sin\Theta=0\)，没有辐射；垂直于加速度的方向最强。把整个球面积分回来，\(\int\sin^2\Theta\,\mathrm d\Omega=8\pi/3\)，正好还原 5.3.17 的分母 \(6\pi\)。</p>
+
+<p>高速时这张“哑铃形”图样被整个压进前进方向。原因是换系：在电荷的瞬时静止系里，辐射大致按 \(\sin^2\Theta'\) 分布；换回实验室系，光行差把前半球的光全部挤到一个小角里，张角量级是 \(1/\gamma\)。\(\gamma=2000\) 的电子，锥角约 \(0.5\ \mathrm{mrad}\)，比一根头发丝在几米外张开的角还小。同步辐射光源的亮度就来自这里：同样的总功率被塞进极小的立体角，单位立体角的功率按 \(\gamma\) 的高次幂放大。</p>
+
+<figure class="lab" id="fig-cone">
+  <div class="lab-head"><span class="fig-no">图 3-24</span><h3>速度越大，辐射角锥越窄</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="不同速度下辐射角分布的极坐标图，高速时集中在前向窄锥"></svg></div>
+  <figcaption class="lab-foot"><p>极坐标：电荷在原点，向右运动，角度从正前方量起。青色是按前向峰值归一的相对论角分布，赭金虚线标出半高角两侧的边界。拖 β：青色图样整体向前收，张角随 \(1/\gamma\) 变窄。β=0.8 时半高角约 \(26^\circ\)，β=0.99 时收到 \(5^\circ\) 上下，β=0.995 只剩 \(3.7^\circ\)——大约都是 \(0.7/\gamma\)。读数给出半高角与锥内能量份额，β 越大，能量越集中在那条细缝里。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-21-04">从推迟势看：为什么非辐射不可</h2>
+
+<p>李纳–维谢尔势把运动电荷在 \(\mathbf x\) 处的势，用“信号发出那一刻”的位置与速度算：</p>
+
+<div class="eq" id="eq-5-3-21-04">
+  \[ A^\mu(x)=\frac{q\,u^\mu}{4\pi\,(u\cdot R)}\Big|_{\text{推迟}},\qquad R^\mu=x^\mu-r^\mu(\tau), \]
+</div>
+
+<p>推迟时刻由 \((x-r)^2=0\)、\(x^0>r^0\) 定出。它不是简单地把时间减去 \(r/c\)：对高速源，这个方程是隐式的，解出来的时刻还依赖源在那时的速度，势的分母里于是出现 \(1-\mathbf v\cdot\hat{\mathbf n}/c\) 一类的因子。</p>
+
+<p>对这个势求场，结果干净地分成两块。一块是“速度场”，正比于 \(1/R^2\)，形状是随电荷一起平移的压缩库仑场；另一块是“加速度场”，正比于 \(1/R\)，只在电荷加速时出现。能流是场的平方：速度场给 \(1/R^4\)，乘球面积 \(R^2\) 后按 \(1/R^2\) 衰减，积分到无穷远为零；加速度场给 \(1/R^2\)，乘 \(R^2\) 后与距离无关，才是真正辐射出去的能量。匀速时加速度场恒为零，所以“匀速电荷不辐射”不是假设，是这套势的直接推论。</p>
+
+<p>这也解释了为什么远场只记得加速度。你在很远的地方架一台天线，测到的场只与电荷在推迟时刻的加速度有关；它当时的速度只通过多普勒式的角度因子影响频率与方向。射电天文学家测脉冲星、加速器物理学家测束流损失，用的都是这一条。</p>
+
+<h2 id="s-L4-21-05">辐射反作用：那点“拖拽”什么时候能忽略</h2>
+
+<p>辐射带走能量与动量，电荷自己必然受到反作用。亚伯拉罕–洛伦兹力写成</p>
+
+<div class="eq" id="eq-5-3-21-05">
+  \[ \mathbf F_{\mathrm{rad}}=\frac{q^2}{6\pi\varepsilon_0c^3}\dot{\mathbf a}=\tau\dot{\mathbf a},\qquad \tau=\frac{q^2}{6\pi\varepsilon_0mc^3}. \]
+</div>
+
+<p>它正比于加速度的变化率（急动度），不是速度，也不是加速度。静止电荷即使处在强场里也没有这项反作用，因为它不辐射。对电子，\(\tau\approx6.3\times10^{-24}\ \mathrm s\)——光走过一个经典电子半径所需的时间量级。</p>
+
+<p>麻烦在于把这项塞进运动方程：</p>
+
+<div class="eq" id="eq-5-3-21-06">
+  \[ m\mathbf a=\mathbf F_{\mathrm{ext}}+\tau\dot{\mathbf a}. \]
+</div>
+
+<p>方程从二阶升到三阶，多出一个初始条件，也多出一个解：\(\mathbf a\propto\mathrm e^{t/\tau}\)。没有外力，加速度也指数增长，能量凭空冒出来。这个“狂奔解”在物理上不能接受。正确的处理是把 \(\dot{\mathbf a}\approx\dot{\mathbf F}_{\mathrm{ext}}/m\) 代回右边，把三阶降回二阶，得到朗道–栗弗席兹方程。代价是丢掉尺度为 \(\tau\) 的快速瞬变，但对宏观运动无关紧要。</p>
+
+<p>适用判据只有一句：一个周期内辐射掉的能量远小于粒子的动能，\(PT\ll E\)。直线加速器里 \(P/c\) 与每米增益差二十个量级，反作用完全不必管；强激光打电子，单个周期内就能辐射掉可观份额，这时微扰式的反作用力失效，要换整套处理方法。</p>
+
+<p>三种辐射——回旋辐射（非相对论，\(\gamma\approx1\)）、同步辐射（\(\gamma\gg1\)，连续谱）、轫致辐射（电荷在库仑场里被偏折）——在经典层面都长在 5.3.18 上，区别只在加速度的来源与几何。不要把它们当成三条独立定律去背；先问“\(a\) 与 \(\mathbf v\) 什么关系、\(\gamma\) 多大”，再代公式。</p>
+
+<figure class="lab" id="fig-sync">
+  <div class="lab-head"><span class="fig-no">图 3-25</span><h3>同步辐射：能量翻倍，每圈损失翻八倍</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="同步辐射功率与每圈损失随电子能量变化"></svg></div>
+  <figcaption class="lab-foot"><p>横轴电子能量，纵轴是每个回旋周期损失的能量 \(\Delta E\)，单位 \(\mathrm{keV}\)，双对数坐标。青色曲线按 \(\Delta E\propto E^3B\) 走（因为 \(r\propto E/B\)、\(\gamma\propto E\)，而 \(\Delta E\propto\gamma^4/r\)），朱红点是当前读数。拖能量从 1 到 2 GeV：损失从约 \(26\ \mathrm{keV}\) 跳到约 \(210\ \mathrm{keV}\)，八倍；这正是高能电子环要在能量与补能之间做取舍的原因。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-21-06">数值算例</h2>
+
+<p><b>算例 21.1 · 直线加速器里的电子。</b>电子 \(a=1.0\times10^{15}\ \mathrm{m/s^2}\)、\(v\ll1\)。求辐射功率，并与每米获得的能量比较。</p>
+
+<p>代入 \(q=1.60\times10^{-19}\ \mathrm C\)：\(q^2a^2=(2.56\times10^{-38})(10^{30})=2.56\times10^{-8}\)；分母 \(6\pi\varepsilon_0c^3=18.85\times(8.85\times10^{-12})\times(2.70\times10^{25})=4.50\times10^{15}\)；于是</p>
+
+<div class="eq" id="eq-5-3-21-07">
+  \[ P=\frac{2.56\times10^{-8}}{4.50\times10^{15}}=5.7\times10^{-24}\ \mathrm W. \]
+</div>
+
+<p>对照加速器的增益：每米辐射掉的能量是 \(P/c=5.7\times10^{-24}/(3.0\times10^8)=1.9\times10^{-32}\ \mathrm{J/m}\)；加速器每米给电子的能量约 \(10^7\ \mathrm{eV/m}=1.6\times10^{-12}\ \mathrm{J/m}\)。两者相差 \(10^{20}\) 倍，辐射损失可以当零。量纲：\(P\) 为 \(\mathrm W\)，\(P/c\) 为 \(\mathrm{J/m}\)。适用条件：非相对论、直线加速。要点是“加速就辐射”与“辐射显著”之间隔着 \(q^2a^2/c^3\) 这个极小的系数。</p>
+
+<p><b>算例 21.2 · 同步辐射：1 GeV 电子在 1 T 磁场中。</b>取 \(E=1.0\ \mathrm{GeV}\)、\(B=1.0\ \mathrm T\)。求回旋半径、加速度、辐射功率与每圈损失。</p>
+
+<p>半径由 \(r=p/(qB)\approx E/(cqB)\) 给出，用工程化的写法 \(r[\mathrm m]=p[\mathrm{GeV}/c]/(0.2998\,B[\mathrm T])\)，得 \(r=1.0/0.2998=3.34\ \mathrm m\)。加速度 \(a\approx c^2/r=9.0\times10^{16}/3.34=2.7\times10^{16}\ \mathrm{m/s^2}\)。能量比 \(\gamma=E/m_ec^2=1.0\times10^9/0.511\times10^6=1957\)，\(\gamma^4=1.47\times10^{13}\)。圆轨道用 \(\gamma^4\) 的那一版：</p>
+
+<div class="eq" id="eq-5-3-21-08">
+  \[ P=\frac{q^2\gamma^4a^2}{6\pi\varepsilon_0c^3}=\frac{(2.56\times10^{-38})(1.47\times10^{13})(7.3\times10^{32})}{4.50\times10^{15}}=6.0\times10^{-8}\ \mathrm W. \]
+</div>
+
+<p>每圈时间 \(T=2\pi r/c=2\pi(3.34)/(3.0\times10^8)=7.0\times10^{-8}\ \mathrm s\)，每圈损失 \(\Delta E=PT=(6.0\times10^{-8})(7.0\times10^{-8})=4.2\times10^{-15}\ \mathrm J=26\ \mathrm{keV}\)。量纲：\(\gamma^4\) 无量纲，\(a^2\) 的 \(\mathrm{m^2/s^4}\) 与 \(c^3\) 约成 \(\mathrm W\)。适用条件：电子、圆轨道、\(v\approx1\)。能量再高，\(\gamma^4\) 让损失按四次方涨；这就是高能电子环必须算“补能”的原因，也是为什么下一代环形对撞机更愿意用质子。</p>
+
+<div class="wrong">
+  <span class="tag">对高速电荷直接用拉莫尔公式</span>
+  <p>看到 \(P\propto a^2\) 就代数字，忽略了 \(\gamma^6\) 与 \((\mathbf v\times\mathbf a)^2/c^2\)。\(\beta=0.99\) 时 \(\gamma^6\approx10^6\)，直接用非相对论式子会少算六个量级。先看 \(v\)，再决定用哪一版。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为匀速圆周运动不辐射</span>
+  <p>“速度大小没变，所以没有加速度”是把速率与速度混了。方向改变就是加速度，\(a=v^2/r\neq0\)，就辐射。同步辐射正是圆周运动；环形加速器的损失主要来自它，而不是“加速”那一步。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把辐射反作用当成摩擦力</span>
+  <p>写成 \(-\mu\mathbf v\)，以为电荷一运动就被拖。亚伯拉罕–洛伦兹力正比于 \(\dot{\mathbf a}\)：匀速运动的电荷没有反作用，静止电荷也没有。它只在加速度变化时出现，量级是 \(\tau\dot{\mathbf a}\)，且必须配阶数约化使用。</p>
+</div>
+
+<h2 id="s-L4-21-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>质子 \(q=1.60\times10^{-19}\ \mathrm C\)、\(a=1.0\times10^{14}\ \mathrm{m/s^2}\)、\(v\ll1\)。求辐射功率。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>代入：</b>\(P=q^2a^2/(6\pi\varepsilon_0c^3)=(2.56\times10^{-38})(10^{28})/(4.50\times10^{15})=5.7\times10^{-26}\ \mathrm W\)。</p>
+    <p><b>量纲：</b>与算例 21.1 同一套，结果为 \(\mathrm W\)。</p>
+    <p><b>要点：</b>与电子取同样的 \(a\) 时，功率完全相同——公式里没有质量。质量只通过“同样的外力能推出多大 \(a\)”间接影响；质子比电子重 1836 倍，同样电场下加速度小得多，所以实际辐射弱得多。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>证明圆轨道的相对论功率可写成 \(P=q^2\gamma^4a^2/(6\pi\varepsilon_0c^3)\)，并说明 \(\gamma\) 的幂次为什么比直线加速低两次。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>代数：</b>\(\mathbf a\perp\mathbf v\)，故 \(|\mathbf v\times\mathbf a|=va\)，括号为 \(a^2-(va)^2/c^2=a^2(1-v^2/c^2)=a^2/\gamma^2\)。乘以外面的 \(\gamma^6\)，得 \(\gamma^4a^2\)。</p>
+    <p><b>为什么低两次：</b>圆轨道的三维加速度 \(a=v^2/r\)。同样半径下 \(v\to1\) 使 \(a\) 有界，但动量增大使半径也随能量增大，于是几何因子 \(1/\gamma^2\) 抵掉两次幂。具体机器要连同 \(r(E)\) 一起算，不能只背幂次。</p>
+    <p><b>要点：</b>“直线 \(\gamma^6\)、回旋 \(\gamma^4\)”是同一公式的两种投影，不是两条独立定律。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>有人说：“电子在原子核的库仑场里做匀速圆周运动，所以不辐射，原子应该稳定。”错在哪？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>错在“匀速”不等于“无加速度”。</b>圆周运动的速度方向一直在变，\(a=v^2/r\neq0\)，经典电动力学预言持续辐射。按拉莫尔公式估算，电子应在约 \(10^{-11}\ \mathrm s\) 内螺旋落入核——经典原子根本活不过一瞬。</p>
+    <p><b>为什么原子稳定：</b>这是经典电动力学的失效点，不是相对论能补的漏洞。需要量子力学：定态不辐射，跃迁才辐射。本卷只负责把经典结论算对，并标明它在哪里停住。</p>
+    <p><b>要点：</b>“加速电荷辐射”在经典层面无条件成立；原子稳定性是量子前提，不能用经典模型解释，也不能反过来否定经典公式在其适用域内的正确性。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-20.html"><span class="dir">上一课 · L4-20</span><span class="to">← 能量、动量与能动张量</span></a><a class="next" href="L4-22.html"><span class="dir">下一课 · L4-22</span><span class="to">相对论性流体：从粒子到连续介质 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+  var Q = 1.602176634e-19, EPS = 8.8541878128e-12, CC = 2.99792458e8;
+  var DEN = 6 * Math.PI * EPS * CC * CC * CC;
+  var SUP = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  function sci(v, d){
+    if (!isFinite(v) || v === 0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(v)));
+    var m = v / Math.pow(10, e);
+    if (Math.abs(m) >= 9.995) { m /= 10; e += 1; }
+    return num(m, d) + '×10' + String(e).split('').map(function(c){ return SUP[c] || c; }).join('');
+  }
+
+  /* ---------- 图 3-23 直线 vs 回旋 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-larmor svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 90, X1 = 680, Y0 = 280, Y1 = 56;
+    function X(b){ return X0 + (X1 - X0) * b / 0.99; }
+    function Y(r){ return Y0 - (Y0 - Y1) * Math.log(Math.max(1, r)) / Math.log(1e6); }
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1 - 8, y:Y0 + 38, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'β'}, gBase);
+    el('text', {x:X0 - 56, y:Y1 - 12, 'font-size':'10.5', fill:tk().muted, text:'P / P₀'}, gBase);
+    var i, y, x;
+    var labs = ['1', '10²', '10⁴', '10⁶'];
+    for(i = 0; i <= 3; i++){
+      y = Y(Math.pow(10, 2 * i));
+      el('line', {x1:X0, y1:y, x2:X1, y2:y, class:'grid'}, gBase);
+      el('line', {x1:X0 - 4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0 - 34, y:y + 3, 'font-size':'9.5', fill:tk().muted, text:labs[i]}, gBase);
+    }
+    for(i = 0; i <= 3; i++){
+      x = X(i * 0.33);
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0 + 5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0 + 20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:num(i * 0.33, 2)}, gBase);
+    }
+    var d1 = '', d2 = '', pen = false;
+    for(i = 0; i <= 300; i++){
+      var b = 0.99 * i / 300, g = 1 / Math.sqrt(1 - b * b);
+      x = X(b);
+      d1 += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + Y(Math.pow(g, 6)).toFixed(1);
+      d2 += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + Y(Math.pow(g, 4)).toFixed(1);
+      pen = true;
+    }
+    el('path', {d:d1, fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gBase);
+    el('path', {d:d2, fill:'none', stroke:tk().red, 'stroke-width':'1.8', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:X1 - 132, y:Y1 + 10, 'font-size':'10', fill:tk().accent, text:'直线 γ⁶'}, gBase);
+    el('text', {x:X1 - 132, y:Y1 + 26, 'font-size':'10', fill:tk().red, text:'回旋 γ⁴'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var b = 0.9;
+      var a = 1;
+      L.clear(gDyn);
+      var g = 1 / Math.sqrt(1 - b * b);
+      var px = X(b);
+      var pl = Math.pow(g, 6), pc = Math.pow(g, 4);
+      el('line', {x1:px, y1:Y0, x2:px, y2:Y1, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:Y(pl), r:5.5, fill:tk().accent}, gDyn);
+      el('circle', {cx:px, cy:Y(pc), r:5.5, fill:tk().red}, gDyn);
+      el('text', {x:px + 8, y:Y(pl) - 6, 'font-size':'10', fill:tk().accent, text:'γ⁶=' + num(pl, 1)}, gDyn);
+      el('text', {x:px + 8, y:Y(pc) + 14, 'font-size':'10', fill:tk().red, text:'γ⁴=' + num(pc, 1)}, gDyn);
+      var aSI = a * 1e15;
+      var p0 = Q * Q * aSI * aSI / DEN;
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-24 辐射角锥 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-cone svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var CX = 330, CY = 186, R = 126;
+    el('circle', {cx:CX, cy:CY, r:R, fill:'none', stroke:tk().rule, 'stroke-width':'1'}, gBase);
+    el('circle', {cx:CX, cy:CY, r:R * 0.5, fill:'none', stroke:tk().rule, 'stroke-width':'1'}, gBase);
+    el('line', {x1:CX - R - 14, y1:CY, x2:CX + R + 22, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:CX, y1:CY - R - 12, x2:CX, y2:CY + R + 12, class:'axis'}, gBase);
+    el('polygon', {points:(CX + R + 24) + ',' + CY + ' ' + (CX + R + 12) + ',' + (CY - 5) + ' ' + (CX + R + 12) + ',' + (CY + 5), fill:tk().ink2}, gBase);
+    el('text', {x:CX + R + 20, y:CY - 12, 'font-size':'10.5', fill:tk().muted, text:'v'}, gBase);
+    el('text', {x:CX + 6, y:CY + R + 26, 'font-size':'10.5', fill:tk().muted, text:'电荷'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function shape(b){
+      var k = 1 - b;
+      return function(th){
+        var c = Math.cos(th);
+        return Math.pow(k / (1 - b * c), 2);
+      };
+    }
+
+    function draw(){
+      var b = 0.8;
+      L.clear(gDyn);
+      var f = shape(b), i, th, r, x, y, d = '';
+      for(i = 0; i <= 360; i++){
+        th = Math.PI * i / 180;
+        r = Math.min(1, f(th));
+        x = CX + R * r * Math.cos(th);
+        y = CY - R * r * Math.sin(th);
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      el('path', {d:d + 'Z', fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+      /* 半高角 */
+      var h = 0.0005, th2 = 0;
+      for(i = 1; i <= 4000; i++){
+        th2 = Math.PI * i / 4000;
+        if(f(th2) < 0.5) break;
+      }
+      var deg = th2 * 180 / Math.PI;
+      el('line', {x1:CX, y1:CY, x2:CX + R * Math.cos(th2), y2:CY - R * Math.sin(th2), stroke:tk().warm, 'stroke-width':'1.4', 'stroke-dasharray':'6 4'}, gDyn);
+      el('line', {x1:CX, y1:CY, x2:CX + R * Math.cos(th2), y2:CY + R * Math.sin(th2), stroke:tk().warm, 'stroke-width':'1.4', 'stroke-dasharray':'6 4'}, gDyn);
+      el('text', {x:CX + R * 0.72, y:CY - R * 0.36, 'font-size':'10', fill:tk().warm, text:'半高角 ' + num(deg, 1) + '°'}, gDyn);
+      /* 锥内能量份额 */
+      var tot = 0, inn = 0;
+      for(i = 0; i <= 2000; i++){
+        var t = Math.PI * i / 2000;
+        var w = f(t) * Math.sin(t) * (Math.PI / 2000);
+        tot += w;
+        if(t <= th2) inn += w;
+      }
+      var g = 1 / Math.sqrt(1 - b * b);
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-25 同步辐射每圈损失 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-sync svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 96, X1 = 672, Y0 = 280, Y1 = 56;
+    var E0 = 0.2, E1 = 5, D0 = 0.1, D1 = 10000;
+    function X(e){ return X0 + (X1 - X0) * Math.log(e / E0) / Math.log(E1 / E0); }
+    function Y(d){ return Y0 - (Y0 - Y1) * Math.log(d / D0) / Math.log(D1 / D0); }
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1 - 74, y:Y0 + 22, 'font-size':'10.5', fill:tk().muted, text:'E (GeV)'}, gBase);
+    el('text', {x:X0 - 62, y:Y1 - 14, 'font-size':'10.5', fill:tk().muted, text:'ΔE (keV)'}, gBase);
+    var ticks = [0.2, 0.5, 1, 2, 5], i, x, y, t;
+    for(i = 0; i < ticks.length; i++){
+      x = X(ticks[i]);
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0 + 5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0 + 20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(ticks[i])}, gBase);
+    }
+    var dts = [0.1, 1, 10, 100, 1000, 10000];
+    for(i = 0; i < dts.length; i++){
+      y = Y(dts[i]);
+      el('line', {x1:X0, y1:y, x2:X1, y2:y, class:'grid'}, gBase);
+      el('line', {x1:X0 - 4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0 - 34, y:y + 3, 'font-size':'9.5', fill:tk().muted, text:String(dts[i])}, gBase);
+    }
+    var gCurve = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+
+    function loss(E, B){ return 88.5 * Math.pow(E, 4) / (3.336 * E / B); }
+
+    function draw(){
+      var E = 1;
+      var B = 1;
+      L.clear(gCurve); L.clear(gDyn);
+      var d = '', j, ee, v;
+      for(j = 0; j <= 200; j++){
+        ee = E0 * Math.pow(E1 / E0, j / 200);
+        v = Math.min(D1 * 1.2, Math.max(D0, loss(ee, B)));
+        d += (j ? 'L' : 'M') + X(ee).toFixed(1) + ' ' + Y(v).toFixed(1);
+      }
+      el('path', {d:d, fill:'none', stroke:tk().accent, 'stroke-width':'2'}, gCurve);
+      var px = X(E), py = Y(Math.min(D1 * 1.2, loss(E, B)));
+      el('line', {x1:px, y1:Y0, x2:px, y2:py, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:6, fill:tk().red}, gDyn);
+      el('text', {x:px + 8, y:py - 8, 'font-size':'10.5', fill:tk().red, text:num(loss(E, B), 0) + ' keV'}, gDyn);
+      var r = 3.336 * E / B;
+      var gam = E * 1000 / 0.511;
+    }
+    draw();
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

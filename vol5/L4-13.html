@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-13 相对论力、加速与均匀加速 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 2 章 · L4-13</span></div>
+  <h1>相对论力、加速与均匀加速</h1>
+  <p class="standfirst">飞船上的加速度计从头到尾指着 \(1g\)。地球上的人却看到：第一年速度涨到 \(0.718c\)，第二年只多涨到 \(0.9c\)，再往后越涨越慢，永远差那一口气。同一趟飞行，加速度计给出一个恒定的数，地面给出一个趋近于零的数——它们量的根本不是同一个东西。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L4-09 固有时与四维速度、L4-10 四维动量</span>
+    <span>这一节解决：四维力 · 纵横惯性 · 双曲运动 · 伦德勒视界</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节用哪套记账。</b>公式保留显式 \(c\)，因为 \(\alpha t/c\)、\(c^2/\alpha\) 这些组合就是本节的骨架。算例全用 SI：米、秒、年、\(\mathrm{m/s^2}\)，\(c=3.00\times10^8\ \mathrm{m/s}\) 显式代入，能量只在需要时用 J。这里不掺 MeV 记账，避免两套单位在同一行打架。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="u4" data-vol="5">u<sup>μ</sup></button> 四维速度、<button type="button" class="sym-hit" data-sym="fourp" data-vol="5">p<sup>μ</sup></button> 四维动量、<button type="button" class="sym-hit" data-sym="beta" data-vol="5">β</button> 贝塔（v/c）。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">牛顿第二定律 \(\mathbf F=m\mathbf a\) 在相对论里必须改。这话说起来轻，改起来要回答一串问题：改成什么？为什么“同样大的力”在不同方向产生的加速度不同？如果飞船一直以 \(1g\) 加速，会不会终于超过光速？三个问题的答案串在一起，最后落在一个漂亮的几何对象上——双曲线。星际旅行估算里那些“飞船上只老 20 岁”的数字，全部从这条双曲线来。</p>
+
+<h2 id="s-L4-13-01">四维力：把第二定律升一维</h2>
+
+<p>最省事的改法，是把力定义成四维动量对固有时的变化率：</p>
+
+<div class="eq" id="eq-5-2-13-01">
+  \[ K^\mu=\frac{\mathrm dp^\mu}{\mathrm d\tau}. \]
+</div>
+
+<p>三维力还是 \(\mathbf F=\mathrm d\mathbf p/\mathrm dt\)。两者差一个 \(\mathrm d\tau=\mathrm dt/\gamma\)，所以 \(K^\mu=\gamma\,\mathrm dp^\mu/\mathrm dt\)。逐分量写开：第 0 分量 \(K^0=\gamma\,\mathrm d(E/c)/\mathrm dt=\gamma(\mathbf F\cdot\mathbf u)/c\)，空间分量 \(K^i=\gamma F_i\)。合起来</p>
+
+<div class="eq" id="eq-5-2-13-02">
+  \[ K^\mu=\gamma\left(\frac{\mathbf F\cdot\mathbf u}{c},\mathbf F\right). \]
+</div>
+
+<p>第 0 分量是功率除以 \(c\)。这不是巧合：能量是四维动量的时间分量，功率是能量的变化率，两者只差一个 \(c\)。所谓“做功改变能量”，在四维语言里就是“四维力的第 0 分量改变四维动量的第 0 分量”，与空间分量改变空间动量完全平行。</p>
+
+<p>还有一个必须成立的性质：\(K^\mu u_\mu=0\)。理由是 \(p^\mu p_\mu=m^2c^2\) 是常数，对 \(\tau\) 求导得 \(2p^\mu\,\mathrm dp_\mu/\mathrm d\tau=0\)，即 \(p^\mu K_\mu=0\)，除以 \(m\) 就是 \(u^\mu K_\mu=0\)。展开验算：\(\gamma(\mathbf F\cdot\mathbf u/c)(\gamma c)-\gamma\mathbf F\cdot(\gamma\mathbf u)=0\)，两项正好抵消。</p>
+
+<p>正交的几何含义：四维力永远垂直于四维速度，所以它只改四维速度的方向，不改它的长度。四维速度的长度被质量壳钉死在 \(c\)，力再怎么推也推不动这个长度。这一点和牛顿力学很不一样——牛顿的力可以直接把速度大小改掉；相对论里，“改大小”这件事在四维时空里表现为“改方向”，因为速度大小的上限已经被几何锁住了。</p>
+
+<h2 id="s-L4-13-02">恒定固有加速度：加速度计指着 1g</h2>
+
+<div class="def">
+  <span class="tag">恒定固有加速度</span>
+  <p>粒子在每一瞬间的瞬时静止系里测到的加速度大小 \(\alpha\) 保持不变。加速度计读的就是这个数。它在惯性系里的表现是：世界线为一条双曲线，速度渐近于 \(c\)。</p>
+  <p class="formal">常见误解：以为“恒定加速度”就是地面看 \(a\) 恒定。若真如此，速度会线性增长并越过 \(c\)。实际地面看到的 \(a=\alpha/\gamma^3\) 一路递减。</p>
+</div>
+
+<p>先把“固有加速度”翻译成坐标量。四维加速度 \(a^\mu=\mathrm du^\mu/\mathrm d\tau\)，它在瞬时静止系里的空间分量就是加速度计读数，其大小 \(\alpha\) 是不变量：\(a^\mu a_\mu=-\alpha^2\)（度规 \((+,-,-,-)\)）。沿 \(x\) 方向运动时，\(u^\mu=(\gamma c,\gamma u)\)，对 \(\tau=\int\mathrm dt/\gamma\) 求导相当于乘一个 \(\gamma\) 再对 \(t\) 求导：</p>
+
+<div class="eq" id="eq-5-2-13-03">
+  \[ a^0=\gamma\frac{\mathrm d(\gamma c)}{\mathrm dt}=\gamma^4\frac{ua}{c},\qquad a^1=\gamma\frac{\mathrm d(\gamma u)}{\mathrm dt}=\gamma^4a. \]
+</div>
+
+<p>第二个等号用了 \(\mathrm d(\gamma u)/\mathrm dt=\gamma^3a\)，这个恒等式在 L4-09 已经算过。两分量一组合：</p>
+
+<div class="eq" id="eq-5-2-13-04">
+  \[ a^\mu a_\mu=\gamma^8\frac{u^2a^2}{c^2}-\gamma^8a^2=-\gamma^8a^2\left(1-\frac{u^2}{c^2}\right)=-\gamma^6a^2. \]
+</div>
+
+<p>所以 \(\alpha=\gamma^3a\)，反过来 \(a=\alpha/\gamma^3=\alpha(1-u^2/c^2)^{3/2}\)。这句话本身就回答了本节开头的一半疑问：地面测到的加速度不是常数，它随速度衰减，且衰减得很快——\(\gamma^3\) 在 \(0.9c\) 时已经是 \(12.1\)。</p>
+
+<p>接下来解运动方程。把 \(a=\mathrm du/\mathrm dt\) 代进去，分离变量：</p>
+
+<div class="eq" id="eq-5-2-13-05">
+  \[ \frac{\mathrm du}{(1-u^2/c^2)^{3/2}}=\alpha\,\mathrm dt. \]
+</div>
+
+<p>左边的原函数是 \(u/\sqrt{1-u^2/c^2}=\gamma u\)，可以直接求导验证。从静止开始积分：</p>
+
+<div class="eq" id="eq-5-2-13-06">
+  \[ \gamma u=\alpha t\quad\Longrightarrow\quad u(t)=\frac{\alpha t}{\sqrt{1+(\alpha t/c)^2}},\qquad \gamma(t)=\sqrt{1+\left(\frac{\alpha t}{c}\right)^2}. \]
+</div>
+
+<p>再积一次得到位置（从 \(x=0\) 出发）：</p>
+
+<div class="eq" id="eq-5-2-13-07">
+  \[ x(t)=\frac{c^2}{\alpha}\left(\sqrt{1+\left(\frac{\alpha t}{c}\right)^2}-1\right). \]
+</div>
+
+<p>这三个式子合起来就是“均匀加速”的全部内容。它们有两个立刻能读出的性质。速度 \(u\to c\) 当 \(t\to\infty\)，但取不到等号，因为分母里那个 \(\alpha t/c\) 与分子同阶，比值永远小于一。能量 \(E=\gamma mc^2\) 则没有上限，随 \(t\) 线性增长。速度有天花板，能量没有——两者不矛盾，多出来的能量全变成了 \(\gamma\)。</p>
+
+<figure class="lab" id="fig-acc">
+  <div class="lab-head"><span class="fig-no">图 2-17</span><h3>恒定固有加速度：速度贴着光速爬，永远不越过</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="恒定固有加速度下速度随坐标时间变化的曲线，与牛顿预言对比"></svg></div>
+  <figcaption class="lab-foot"><p>横轴是 \(\alpha t/c\)，纵轴是 \(u/c\)。青色是精确解 \(x/\sqrt{1+x^2}\)，金色虚线是牛顿式的 \(u=\alpha t\)，朱红横线是光速。拖滑块：第 1 年 \(u=0.718c\)，第 2 年 \(0.900c\)，第 3 年 \(0.952c\)，第 3.5 年 \(0.964c\)。牛顿线早在 \(t=0.97\) 年就穿过光速线——那条线画出来就是为了被否定的。</p></figcaption>
+</figure>
+
+<p>图里那条金色虚线值得停一秒。按牛顿，\(u=\alpha t\)，\(1g\) 加速一年就到 \(1.03c\)，一年零一个月就超光速。相对论的曲线在前面一段几乎与它重合，因为低速时 \(\gamma\approx1\)；分岔发生在 \(\alpha t/c\sim1\) 附近，也就是大约一年。这正是“\(c/\alpha\)”这个时间的物理意义：它是这套运动的特征时间尺度。</p>
+
+<h2 id="s-L4-13-03">同样大的力，为什么纵向推不动</h2>
+
+<p>把 \(\mathbf F=\mathrm d(\gamma m\mathbf u)/\mathrm dt\) 老老实实展开：</p>
+
+<div class="eq" id="eq-5-2-13-08">
+  \[ \mathbf F=m\gamma\frac{\mathrm d\mathbf u}{\mathrm dt}+m\mathbf u\frac{\mathrm d\gamma}{\mathrm dt}. \]
+</div>
+
+<p>第二项里的 \(\mathrm d\gamma/\mathrm dt=\gamma^3(\mathbf u\cdot\mathbf a)/c^2\)，代进去：</p>
+
+<div class="eq" id="eq-5-2-13-09">
+  \[ \mathbf F=m\gamma\mathbf a+m\gamma^3\mathbf u\,\frac{\mathbf u\cdot\mathbf a}{c^2}. \]
+</div>
+
+<p>把加速度拆成平行于速度的 \(\mathbf a_\parallel\) 与垂直于速度的 \(\mathbf a_\perp\)。注意 \(\mathbf u\cdot\mathbf a=\mathbf u\cdot\mathbf a_\parallel=ua_\parallel\)，于是 \(\mathbf u(\mathbf u\cdot\mathbf a)=u^2\mathbf a_\parallel\)。整理：</p>
+
+<div class="eq" id="eq-5-2-13-10">
+  \[ \mathbf F=m\gamma\mathbf a_\perp+m\gamma\left(1+\gamma^2\frac{u^2}{c^2}\right)\mathbf a_\parallel=m\gamma^3\mathbf a_\parallel+m\gamma\mathbf a_\perp. \]
+</div>
+
+<p>同一个力 \(F\)，纵向加速度 \(a_\parallel=F/(m\gamma^3)\)，横向 \(a_\perp=F/(m\gamma)\)。\(\gamma\gt1\) 时纵向永远更小，速度越高差距越大：\(\gamma=2.294\)（\(0.9c\)）时，纵向只有横向的 \(19\%\)。</p>
+
+<p>物理上怎么理解？横向加速只改速度的方向，不改大小，\(\gamma\) 不变，惯性就是 \(m\gamma\)。纵向加速改的是速度大小，\(\gamma\) 跟着涨，为了让它再涨一点，你还得额外付出“改变 \(\gamma\)”的那份代价，于是分母多出 \(\gamma^2\)。换句话说，纵向推的时候，你不仅在推粒子，还在推它越来越沉的那部分惯性。</p>
+
+<figure class="lab" id="fig-inertia">
+  <div class="lab-head"><span class="fig-no">图 2-18</span><h3>纵向与横向：同样的力，加速度差一个 γ²</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="纵向与横向加速度随速度比变化的曲线"></svg></div>
+  <figcaption class="lab-foot"><p>纵轴是“单位力产生的加速度”除以 \(F/m\)。青色是横向 \(1/\gamma\)，朱红是纵向 \(1/\gamma^3\)，两者之比恒为 \(1/\gamma^2\)。滑块停在 \(0.9\) 时横向 \(0.436\)、纵向 \(0.083\)，比值 \(0.19\)；拖到 \(0.99\)，横向 \(0.141\)、纵向 \(0.0028\)，比值只剩 \(0.02\)。</p></figcaption>
+</figure>
+
+<p>这里要拦一句常见的错话：“相对论质量随速度增加，所以 \(F=ma\) 仍然成立，只是 \(m\) 换成 \(\gamma m\)。”若真如此，纵向与横向应该用同一个质量，比值该是 1。可实际比值是 \(1/\gamma^2\)，一个标量质量救不了两个方向。本卷不用“相对论质量”这个说法，只说“有效惯性”，而且分开说纵向与横向。</p>
+
+<h2 id="s-L4-13-04">双曲运动与伦德勒视界</h2>
+
+<p>前面那条世界线有个更漂亮的写法。令 \(a_0=c^2/\alpha\)（本节后面就把它记作 \(a_0\)，别和加速度混），用固有时 \(\tau\) 参数化：</p>
+
+<div class="eq" id="eq-5-2-13-11">
+  \[ x+a_0=a_0\cosh\frac{\alpha\tau}{c},\qquad ct=a_0\sinh\frac{\alpha\tau}{c}. \]
+</div>
+
+<p>两式平方相减，用 \(\cosh^2-\sinh^2=1\)：</p>
+
+<div class="eq" id="eq-5-2-13-12">
+  \[ (x+a_0)^2-(ct)^2=a_0^2. \]
+</div>
+
+<p>这是 \(x\)-\(ct\) 平面上一条双曲线，中心在 \(x=-a_0\)，两支分别朝左右开口，飞船走的是右支。它与 L4-09 的双曲运动是同一件事：恒定固有加速度的世界线，就是一条等轴双曲线。</p>
+
+<p>双曲线有渐近线。当 \(\tau\to\infty\) 时，\(x+a_0\to ct\)，即 \(x\to ct-a_0\)。这是一条斜率为 1 的直线——光速线。飞船的世界线越来越贴近它，却永远在它左边（下方），所以速度渐近 \(c\) 而不到 \(c\)。几何上的“渐近”与物理上的“追不上光”，在这里是同一句话。</p>
+
+<p>更有意思的是这条渐近线的另一重身份。它过点 \((-a_0,0)\)，是一条向右传播的光线。任何在 \(x\lt-a_0\) 处、在 \(t=0\) 发出的光，沿 \(x=ct+x_0\) 跑，因为 \(x_0\lt-a_0\)，这条光线永远落在飞船世界线的左边，追不上。也就是说，飞船加速到一定程度后，就与身后那一片区域永久失联了。这道因果边界叫伦德勒视界。</p>
+
+<figure class="lab" id="fig-rind">
+  <div class="lab-head"><span class="fig-no">图 2-19</span><h3>双曲世界线与伦德勒视界：身后那道光永远追不上</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="恒定固有加速度的双曲世界线、光速渐近线与伦德勒视界"></svg></div>
+  <figcaption class="lab-foot"><p>横轴 \(x\)、纵轴 \(ct\)，单位都是光年，取 \(\alpha=g\)，特征长度 \(a_0=c^2/\alpha=0.97\ \mathrm{ly}\)。青色是飞船世界线，朱红虚线是视界（光速渐近线），灰色点线是从 \(x=-2a_0\) 发出的光——它一直平行地落在飞船后面。拖滑块看飞船爬升：\(\tau=1\) 年时 \(x\approx0.56\ \mathrm{ly}\)、\(ct\approx1.19\ \mathrm{ly}\)、\(\gamma=1.58\)。</p></figcaption>
+</figure>
+
+<p>视界的“位置”要看在哪个系里说。在惯性系里，它是一条光速直线，不是一堵静止的墙；在飞船的瞬时静止系里，它稳定地待在正后方，距离恒为 \(a_0=c^2/\alpha\)。这两个描述不冲突：同一条零曲面，换一套坐标就有两种面孔。距离恒定这件事，正是双曲线几何的直接推论——从世界线上任一点到中心 \((-a_0,0)\) 的时空间隔恒等于 \(a_0\)，而这条“到中心的连线”在飞船看来就是正后方。</p>
+
+<p>“视界”这个词容易让人想到黑洞。这里确实有相似之处：加速观察者也有因果边界，也会看到一片“热”的真空（Unruh 效应），这是第七卷黑洞热效应的预演。但两者的物理来源不同——一个是平直时空中的坐标效应，一个是时空弯曲。别把伦德勒视界当成引力视界。</p>
+
+<h2 id="s-L4-13-05">1g 能走多远</h2>
+
+<p>取 \(\alpha=g=9.8\ \mathrm{m/s^2}\)，特征长度</p>
+
+<div class="eq" id="eq-5-2-13-13">
+  \[ \frac{c^2}{\alpha}=\frac{(3.00\times10^8)^2}{9.8}=9.18\times10^{15}\ \mathrm{m}=0.97\ \mathrm{ly}. \]
+</div>
+
+<p>这是“\(1g\) 加速”的天然标尺：飞过 \(0.97\) 光年，\(\gamma\) 就涨到 \(\sqrt2\) 量级。到比邻星 \(4.24\ \mathrm{ly}\)，若一半加速一半减速，最大速度约 \(0.95c\)，飞船固有时约 \(3.6\ \mathrm{yr}\)，地球系约 \(5.9\ \mathrm{yr}\)。化学火箭走同一趟要数万年。到银河系中心 \(2.6\times10^4\ \mathrm{ly}\)，固有时约 \(20\ \mathrm{yr}\)，地球系约 \(2.6\times10^4\ \mathrm{yr}\)——飞船上的人只老 20 岁，地球上已经过了两万多年。</p>
+
+<p>这些数字的前提要写清楚：理想恒定固有加速度、忽略燃料质量变化、忽略引力、平直时空。真实火箭一边加速一边喷燃料，质量在减，方程要换成变质量形式；强引力场里时空弯曲，得换广义相对论。量级不受影响，细节全要重算。</p>
+
+<h2 id="s-L4-13-06">数值算例</h2>
+
+<p><b>算例 13.1 · 1g 加速一年后的速度。</b>飞船从静止以 \(\alpha=g=9.8\ \mathrm{m/s^2}\) 的恒定固有加速度飞行。（a）地球系过 \(1\ \mathrm{yr}\)，速度多少？（b）飞船固有时 \(1\ \mathrm{yr}\)，地球系过了多久？</p>
+
+<p>（a）先算无量纲量：\(\alpha t/c=9.8\times3.156\times10^7/(3.00\times10^8)=1.031\)。于是 \(u/c=1.031/\sqrt{1+1.063}=1.031/1.436=0.718\)，即 \(0.718c=2.15\times10^8\ \mathrm{m/s}\)。</p>
+
+<p>（b）用 \(t=(c/\alpha)\sinh(\alpha\tau/c)\)：\(c/\alpha=3.00\times10^8/9.8=3.06\times10^7\ \mathrm{s}\)，\(\sinh(1.031)=1.234\)，得 \(t=3.78\times10^7\ \mathrm{s}=1.20\ \mathrm{yr}\)。位置 \(x=(c^2/\alpha)(\cosh(1.031)-1)=9.18\times10^{15}\times(1.586-1)=5.38\times10^{15}\ \mathrm{m}=0.57\ \mathrm{ly}\)。</p>
+
+<p>量纲：\(\alpha t/c\) 无量纲，\(c^2/\alpha\) 为 m。适用条件：忽略燃料质量变化与引力。\(1g\) 是“舒适”的加速度，可维持它需要的功率是另一本账——见下面第四步的 \(mc\alpha\)。</p>
+
+<p><b>算例 13.2 · 纵向与横向加速度的比较。</b>同一粒子（\(u=0.9c\)，\(\gamma=2.294\)）受同样大小的力 \(F\)。求纵向与横向加速度之比。</p>
+
+<p>用 \(a_\parallel=F/(m\gamma^3)\)、\(a_\perp=F/(m\gamma)\)，比值 \(a_\parallel/a_\perp=1/\gamma^2=1/5.26=0.190\)。同样大的力，纵向只产生横向 \(19\%\) 的加速度；速度越高，差距越大。量纲：比值无量纲。适用条件：力的方向与速度平行或垂直；斜向时按分量分解。注意 \(F\) 是实验室系中的三维力，不是加速度计读数。</p>
+
+<div class="wrong">
+  <span class="tag">把“恒定固有加速度”当成“恒定 a”</span>
+  <p>用 \(u=\alpha t\) 算，一年就到 \(1.03c\)，两年 \(2c\)。这违反光速上限，说明起点就错了。地面看 \(a=\alpha/\gamma^3\) 递减，正确公式是 \(u=\alpha t/\sqrt{1+(\alpha t/c)^2}\)。两者的差别在 \(\alpha t/c\sim1\) 之后迅速拉开。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">写 \(\mathbf F=m\mathbf a\)，或搬出“相对论质量”救场</span>
+  <p>高速时用 \(F=ma\) 会算出超光速。改成 \(F=\gamma ma\) 也不行：纵向该用 \(\gamma^3\)，横向该用 \(\gamma\)，一个标量因子无法同时对上两个方向。正确的做法是回到 \(\mathbf F=\mathrm d(\gamma m\mathbf u)/\mathrm dt\)，或者干脆用四维力 \(K^\mu=\mathrm dp^\mu/\mathrm d\tau\)。</p>
+</div>
+
+<h2 id="s-L4-13-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>粒子以 \(0.6c\) 运动，受纵向力 \(F\)。求 \(a_\parallel\) 与 \(F/m\) 的比值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>参数：</b>\(\gamma=1/\sqrt{1-0.36}=1.25\)，\(\gamma^3=1.953\)。</p>
+    <p><b>计算：</b>\(a_\parallel=F/(1.953m)\)，比值 \(0.512\)。</p>
+    <p><b>要点：</b>纵向加速度约为“牛顿预言”的一半；\(\gamma\) 越大，比值越小，\(0.9c\) 时只剩 \(0.083\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>证明恒定固有加速度的世界线满足 \((x+a_0)^2-(ct)^2=\text{const}\)（适当选取原点）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>用固有时形式：</b>\(x+a_0=a_0\cosh\dfrac{\alpha\tau}{c}\)、\(ct=a_0\sinh\dfrac{\alpha\tau}{c}\)，其中 \(a_0=c^2/\alpha\)。</p>
+    <p><b>相减：</b>\((x+a_0)^2-(ct)^2=a_0^2(\cosh^2-\sinh^2)=a_0^2\)，为常数。</p>
+    <p><b>要点：</b>这是以 \(x=-a_0\) 为中心的双曲线；渐近线 \(x+a_0=\pm ct\) 就是光速线，其中右支的渐近线正是伦德勒视界。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>若 \(\alpha\to\infty\)，恒定固有加速度的轨迹会怎样？这对应什么物理极限？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>极限：</b>\(a_0=c^2/\alpha\to0\)，双曲线退化为 \(x=0\) 与 \(x=ct\) 两条线：粒子“瞬间”达到光速。</p>
+    <p><b>物理：</b>需要无限大的力与能量，不可能实现；它对应“无质量粒子”或“瞬时加速”的理想极限。真实粒子 \(\alpha\) 有限，速度只能渐近 \(c\)。</p>
+    <p><b>要点：</b>极限情形用来检查公式的渐近行为。\(\alpha\to\infty\) 不是合法物理，却能说明“光速是渐近线”这句话的几何来源。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-12.html"><span class="dir">上一课 · L4-12</span><span class="to">← 相对论碰撞、衰变与阈值</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+  var C = 3.0e8, G = 9.8, YR = 3.156e7;
+
+  /* ---------- 图 2-17 恒定固有加速度的速度曲线 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-acc svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 85, X1 = 680, Y0 = 290, Y1 = 55;
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1, y:Y0+38, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'αt/c'}, gBase);
+    el('text', {x:X0-34, y:Y1-16, 'font-size':'10.5', fill:tk().muted, text:'u/c'}, gBase);
+    var i, x, y, xv, d;
+    for(i=0;i<=4;i++){
+      y = Y0-(Y0-Y1)*i*0.3/1.2;
+      el('line', {x1:X0-4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0-26, y:y+3.5, 'font-size':'9.5', fill:tk().muted, text:num(i*0.3,1)}, gBase);
+    }
+    for(i=0;i<=4;i++){
+      x = X0+(X1-X0)*i/4;
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0+20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(i)}, gBase);
+    }
+    var yLight = Y0-(Y0-Y1)*1/1.2;
+    el('line', {x1:X0, y1:yLight, x2:X1, y2:yLight, stroke:tk().red, 'stroke-width':'1.4', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:X1-40, y:yLight-7, 'font-size':'10', fill:tk().red, text:'光速'}, gBase);
+    d = '';
+    for(i=0;i<=240;i++){
+      xv = 4*i/240;
+      x = X0+(X1-X0)*xv/4;
+      y = Y0-(Y0-Y1)*(xv/Math.sqrt(1+xv*xv))/1.2;
+      d += (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    el('path', {d:d, class:'curve'}, gBase);
+    d = '';
+    for(i=0;i<=72;i++){
+      xv = 1.2*i/72;
+      x = X0+(X1-X0)*xv/4;
+      y = Y0-(Y0-Y1)*xv/1.2;
+      d += (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    el('path', {d:d, fill:'none', stroke:tk().warm, 'stroke-width':'1.6', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:X0+404, y:Y0-64, 'font-size':'10.5', fill:tk().accent, text:'精确 u = αt/√(1+(αt/c)²)'}, gBase);
+    el('text', {x:X0+404, y:Y0-46, 'font-size':'10.5', fill:tk().warm, text:'牛顿 u = αt'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var t = 1;
+      L.clear(gDyn);
+      var xv = G*t*YR/C;
+      var b = xv/Math.sqrt(1+xv*xv);
+      var gg = Math.sqrt(1+xv*xv);
+      var px = X0+(X1-X0)*Math.min(4,xv)/4;
+      var py = Y0-(Y0-Y1)*b/1.2;
+      el('line', {x1:px, y1:Y0, x2:px, y2:py, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:6, fill:tk().accent}, gDyn);
+      el('text', {x:px+8, y:py-8, 'font-size':'10.5', fill:tk().accent, text:num(b,3)+'c'}, gDyn);
+    }
+    draw();
+  })();
+
+  /* ---------- 图 2-18 纵向与横向 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-inertia svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 90, X1 = 680, Y0 = 290, Y1 = 55;
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1, y:Y0+38, 'text-anchor':'end', 'font-size':'10.5', fill:tk().muted, text:'β'}, gBase);
+    el('text', {x:X0-46, y:Y1-16, 'font-size':'10.5', fill:tk().muted, text:'a/(F/m)'}, gBase);
+    var i, x, y, b, g, d;
+    for(i=0;i<=4;i++){
+      y = Y0-(Y0-Y1)*i/4;
+      el('line', {x1:X0-4, y1:y, x2:X0, y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:X0-26, y:y+3.5, 'font-size':'9.5', fill:tk().muted, text:num(i*0.25,2)}, gBase);
+    }
+    for(i=0;i<=3;i++){
+      b = 0.33*i;
+      x = X0+(X1-X0)*b/0.99;
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0+20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:num(b,2)}, gBase);
+    }
+    d = '';
+    for(i=0;i<=300;i++){
+      b = 0.99*i/300;
+      g = 1/Math.sqrt(1-b*b);
+      x = X0+(X1-X0)*b/0.99;
+      y = Y0-(Y0-Y1)*(1/g);
+      d += (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    el('path', {d:d, class:'curve'}, gBase);
+    d = '';
+    for(i=0;i<=300;i++){
+      b = 0.99*i/300;
+      g = 1/Math.sqrt(1-b*b);
+      x = X0+(X1-X0)*b/0.99;
+      y = Y0-(Y0-Y1)*(1/(g*g*g));
+      d += (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    el('path', {d:d, fill:'none', stroke:tk().red, 'stroke-width':'1.8', 'stroke-dasharray':'5 4'}, gBase);
+    el('text', {x:X0+16, y:Y1+20, 'font-size':'10.5', fill:tk().accent, text:'横向 1/γ'}, gBase);
+    el('text', {x:X0+16, y:Y1+37, 'font-size':'10.5', fill:tk().red, text:'纵向 1/γ³'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var bb = 0.9;
+      L.clear(gDyn);
+      var gg = 1/Math.sqrt(1-bb*bb);
+      var pp = 1/gg, qq = 1/(gg*gg*gg);
+      var px = X0+(X1-X0)*bb/0.99;
+      el('line', {x1:px, y1:Y0, x2:px, y2:Y0-10, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:Y0-(Y0-Y1)*pp, r:6, fill:tk().accent}, gDyn);
+      el('circle', {cx:px, cy:Y0-(Y0-Y1)*qq, r:6, fill:tk().red}, gDyn);
+      el('text', {x:px-46, y:Y0-(Y0-Y1)*pp-8, 'font-size':'10.5', fill:tk().accent, text:num(pp,3)}, gDyn);
+      el('text', {x:px-46, y:Y0-(Y0-Y1)*qq+18, 'font-size':'10.5', fill:tk().red, text:num(qq,3)}, gDyn);
+    }
+    draw();
+  })();
+
+  /* ---------- 图 2-19 双曲世界线与伦德勒视界 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-rind svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var X0 = 70, X1 = 690, Y0 = 300, Y1 = 40;
+    var a0 = 0.97;
+    function px(x){ return X0+(X1-X0)*(x+2.2)/6.4; }
+    function py(ct){ return Y0-(Y0-Y1)*ct/4.5; }
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:px(0), y1:Y0, x2:px(0), y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-26, y:Y0+20, 'font-size':'10.5', fill:tk().muted, text:'x (ly)'}, gBase);
+    el('text', {x:px(0)+8, y:Y1-4, 'font-size':'10.5', fill:tk().muted, text:'ct (ly)'}, gBase);
+    var i, x, y, d, ct, xs;
+    for(i=0;i<=4;i++){
+      x = px(i-2);
+      el('line', {x1:x, y1:Y0, x2:x, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:x, y:Y0+19, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(i-2)}, gBase);
+    }
+    for(i=0;i<=4;i++){
+      y = py(i);
+      el('line', {x1:px(0)-4, y1:y, x2:px(0), y2:y, stroke:tk().muted}, gBase);
+      el('text', {x:px(0)-20, y:y+3.5, 'font-size':'9.5', fill:tk().muted, text:String(i)}, gBase);
+    }
+    /* 视界：x = ct - a0 */
+    el('line', {x1:px(-a0), y1:py(0), x2:px(4.5-a0), y2:py(4.5), stroke:tk().red, 'stroke-width':'1.5', 'stroke-dasharray':'6 4'}, gBase);
+    el('text', {x:px(2.15), y:py(4.15), 'font-size':'10', fill:tk().red, text:'视界 x = ct − a₀'}, gBase);
+    /* 更远处发出的光：x = ct - 2a0 */
+    el('line', {x1:px(-2*a0), y1:py(0), x2:px(4.5-2*a0), y2:py(4.5), class:'ghost'}, gBase);
+    el('text', {x:px(-2.1), y:py(3.55), 'font-size':'10', fill:tk().muted, text:'x=−2a₀ 处发出的光'}, gBase);
+    el('text', {x:px(-2.1), y:py(3.55)+15, 'font-size':'10', fill:tk().muted, text:'永远追不上'}, gBase);
+    /* 中心与 −a0 标记 */
+    el('circle', {cx:px(-a0), cy:py(0), r:4, fill:tk().red}, gBase);
+    el('text', {x:px(-a0)-8, y:py(0)-9, 'text-anchor':'end', 'font-size':'10', fill:tk().red, text:'−c²/α'}, gBase);
+    d = '';
+    for(i=0;i<=200;i++){
+      var tau = 2.15*i/200;
+      ct = a0*Math.sinh(tau/a0);
+      xs = a0*Math.cosh(tau/a0)-a0;
+      d += (i?'L':'M')+px(xs).toFixed(1)+' '+py(ct).toFixed(1);
+    }
+    el('path', {d:d, class:'curve'}, gBase);
+    var gDyn = el('g', {}, svg);
+
+    function draw(){
+      var tau = 1;
+      L.clear(gDyn);
+      var gg = Math.cosh(tau/a0);
+      var ct0 = a0*Math.sinh(tau/a0);
+      var x0 = a0*gg-a0;
+      var b = Math.tanh(tau/a0);
+      el('circle', {cx:px(x0), cy:py(ct0), r:6, fill:tk().accent}, gDyn);
+      el('text', {x:px(x0)+9, y:py(ct0)-8, 'font-size':'10.5', fill:tk().accent, text:'τ='+num(tau,2)+' 年'}, gDyn);
+    }
+    draw();
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

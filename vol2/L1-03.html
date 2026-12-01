@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-03 切线从哪儿来 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-01.html">01</a><a href="L1-02.html">02</a><a href="L1-03.html">03</a>
+    <a href="L1-04.html">04</a><a href="L1-05.html">05</a><a href="L1-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 1 章 · L1-03</span></div>
+  <h1>切线从哪儿来</h1>
+  <p class="standfirst">自由落体下落 \(1\) 秒时速度是多少？取 \(1\) 到 \(1+\Delta t\) 这一段，平均速度算出来是 \(2+\Delta t\)。\(\Delta t\) 一取 0，分母没了；取 0.001，得到的 \(2.001\) 又只是近似。导数要在这条缝里站住：既不除以零，又精确落到 \(2\)。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-01 极限、L0-08 斜率</span>
+    <span>这一节解决：差商 · 导数定义 · 可导与连续 · 切线方程</span>
+  </div>
+</header>
+
+<p class="sym-line">先认两个符号：<button type="button" class="sym-hit" data-sym="deriv" data-vol="2">f′(x)</button> 导数，<button type="button" class="sym-hit" data-sym="dx" data-vol="2">dx</button> 微分。点一下看卡片。</p>
+
+<p class="lede">割线是把两点连起来。让第二点沿着曲线滑向第一点，割线就绕着第一点转；转到极限位置，它成了切线。导数就是这条极限直线的斜率。听着像几何游戏，可它解决的是一个很实在的麻烦：两点之间的平均变化率好算，一点处的瞬时变化率却没有现成的除法可用。</p>
+
+<h2 id="s-L1-03-01">平均速度卡在 2 的门口</h2>
+
+<p>把开头那笔账摊开。位移 \(s(t)=t^{2}\ \mathrm{m}\)，从 \(1\ \mathrm s\) 到 \(1+\Delta t\ \mathrm s\)：</p>
+
+<div class="eq" id="eq-2-1-3-01">
+  \[ \bar v=\frac{(1+\Delta t)^{2}-1}{\Delta t}=\frac{2\Delta t+\Delta t^{2}}{\Delta t}=2+\Delta t\ \mathrm{m/s}. \]
+</div>
+
+<p>\(\Delta t=1\) 得 \(3\)，\(0.1\) 得 \(2.1\)，\(0.001\) 得 \(2.001\)。每个数都是合法的除法，因为 \(\Delta t\ne0\)。问题出在“瞬时”二字：它要求区间缩到一点，而缩到一点就意味着 \(\Delta t=0\)，除法失效。</p>
+
+<p>把第一点记作 \(a\)，第二点记作 \(a+h\)，\(h\) 可正可负但不能是零。两点连线的斜率是</p>
+
+<div class="eq" id="eq-2-1-3-02">
+  \[ \frac{\Delta y}{\Delta x}=\frac{f(a+h)-f(a)}{h}. \]
+</div>
+
+<p>这个比叫差商，是区间上的平均变化率。对每个 \(h\ne0\) 它都是一个普通的除法，算得出来。然后把 \(h\) 当成变量，令它趋于零：</p>
+
+<div class="eq" id="eq-2-1-3-03">
+  \[ f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}. \]
+</div>
+
+<p>顺序不能反。先固定 \(h\)、把差商算成一个关于 \(h\) 的表达式，再让 \(h\) 走。一上来就写 \(h=0\)，得到 \(0/0\)，什么也不算不出来；只取一个很小的 \(h\)，得到的是近似值，不是导数。导数不是“很小的差商”，是差商的极限。</p>
+
+<h2 id="s-L1-03-02">先把 h 约掉，再让它走</h2>
+
+<p>拿 \(f(x)=x^{2}\) 开刀：</p>
+
+<div class="eq" id="eq-2-1-3-04">
+  \[ \frac{(x+h)^{2}-x^{2}}{h}=\frac{2xh+h^{2}}{h}=2x+h\quad(h\ne0). \]
+</div>
+
+<p>约分这一步的依据是 \(h\ne0\)，而极限恰恰只考察 \(h\ne0\)。这不是巧合，是定义与代数变形的接口：差商里凡是能约掉的 \(h\)，都先约掉，再令它趋于零。取极限得 \(f'(x)=2x\)。</p>
+
+<p>代数字：\(x=2\) 时 \(f'(2)=4\)。用 \(h=0.01\) 的差商算，是 \(4.01\)；\(h=0.001\) 是 \(4.001\)，误差恰好就是 \(h\) 本身。回到自由落体 \(s(t)=t^{2}\)，\(s'(1)=2\ \mathrm{m/s}\)，正是开头盯了很久的那个 2。</p>
+
+<div class="wrong">
+  <span class="tag">把 h = 0 塞进差商</span>
+  <p>算 \(x^{2}\) 的导数，写 \(\dfrac{(x+0)^{2}-x^{2}}{0}=\dfrac00\)，然后“约掉”得 \(2x\)。</p>
+  <p>\(0/0\) 不能约。约分用的是 \(h\ne0\)，而 \(h=0\) 恰好在约分的前提之外。正确次序是：对 \(h\ne0\) 化到 \(2x+h\)，再令 \(h\to0\)，极限是 \(2x\)。\(h=0\) 从头到尾没有被代入过，只是被逼近了。把这两件事混成一步，代数上不成立，答案对也是碰巧。</p>
+</div>
+
+<h2 id="s-L1-03-03">割线转到切线的那一步</h2>
+
+<p>拿 \(f(x)=1/x\) 在 \(x=2\) 处练一次，顺便看清“割线转成切线”的过程。差商是</p>
+
+<div class="eq" id="eq-2-1-3-05">
+  \[ \frac{\dfrac{1}{2+h}-\dfrac12}{h}=\frac{\dfrac{2-(2+h)}{2(2+h)}}{h}=\frac{-1}{2(2+h)}. \]
+</div>
+
+<p>令 \(h\to0\)，得 \(f'(2)=-\dfrac14\)。若 \(x\) 以米计，\(f\) 的单位是 \(\mathrm{m^{-1}}\)，导数单位是 \(\mathrm{m^{-2}}\)，所以写 \(-\dfrac14\ \mathrm{m^{-2}}\)，数与单位分开。切线方程是</p>
+
+<div class="eq" id="eq-2-1-3-06">
+  \[ y=f(2)+f'(2)(x-2)=\frac12-\frac14(x-2)=1-\frac x4. \]
+</div>
+
+<p>在 \(x=2.01\) 处，切线给出 \(0.4975\)，函数值是 \(1/2.01\approx0.497512\)，差约 \(1.2\times10^{-5}\)。贴合得很好，但仍是贴合，不是相等——差多少、按什么阶缩小，下一节的线性近似会给定量说法。</p>
+
+<figure class="lab" id="fig-secant-slide">
+  <div class="lab-head"><span class="fig-no">图 1-06</span><h3>h 缩一寸，割线就贴一寸</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="双曲线 y 等于 1 除以 x 在点 (2,0.5) 处的三条割线与切线">
+    <title>割线随 h 缩小而贴近切线</title>
+    <desc>坐标范围 x 从 0.6 到 4.2，y 从 0 到 1.5。青线是 y 等于 1 除以 x，全部直线都过点 (2,0.5)。金色虚线是切线，斜率负 0.25。三条朱红割线对应 h 等于 1、0.1、0.01，斜率依次为负 0.1667、负 0.2381、负 0.2488，h 越小越贴近切线，但都不重合。</desc>
+    <g class="scene"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>曲线是 \(y=1/x\)，定点 \((2,0.5)\)，朱红割线的另一端依次在 \(x=3,\ 2.1,\ 2.01\)。金色虚线是切线 \(y=1-x/4\)，斜率固定为 \(-0.25\)。三条割线的斜率是 \(-0.1667\)、\(-0.2381\)、\(-0.2488\)，每缩小一次 \(h\)，就往前挪一截，可没有一条与 \(-0.25\) 相等。贴得再近也只是近，要拿到 \(-0.25\)，只能取极限，不能靠把 \(h\) 调得更小。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-03-04">可导为什么先要连续</h2>
+
+<p>先证一件顺理成章的事：可导一定连续。要把 \(f(a+h)\to f(a)\) 说清楚，把差值拆成“差商乘增量”：</p>
+
+<div class="eq" id="eq-2-1-3-07">
+  \[ f(a+h)-f(a)=\frac{f(a+h)-f(a)}{h}\cdot h. \]
+</div>
+
+<p>\(h\to0\) 时，第一个因子趋向有限的 \(f'(a)\)，第二个因子趋向 0，乘积趋向 0，所以 \(f\) 在 \(a\) 连续。</p>
+
+<p>这个证明有一个不容易看见的支点：乘积法则要求两个因子都有有限极限。可导恰好保证了这一点。如果差商趋向无穷，第一步就断了——这正好对应竖直切线的情形。</p>
+
+<p>反过来不成立。\(|x|\) 在 \(0\) 处连续，左差商是 \(-1\)，右差商是 \(+1\)，两边不肯走到同一个数，导数不存在。\(x^{1/3}\) 在 \(0\) 处也连续，左右差商都趋向 \(+\infty\)，方向一致，可惜不是有限数，按定义仍不可导，只能说它有竖直切线。</p>
+
+<p>把三种坏情形摆在一起看：尖点给出两个不同的有限斜率；竖直切线给出无穷；断点连函数值都对不上。定义里“有限极限”四个字，把三类一起挡在门外。</p>
+
+<figure class="lab" id="fig-left-right">
+  <div class="lab-head"><span class="fig-no">图 1-07</span><h3>左右各算一次，才知道有没有</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="三个并排小图，分别是绝对值、立方根、平方在原点附近的左右割线">
+    <title>三种函数的左右差商对比</title>
+    <desc>左格 y 等于绝对值 x，左割线斜率负 1，右割线斜率正 1；中格 y 等于 x 的三分之一次方，h 取 0.7 时左右差商都是正 1.27，h 取 0.2 时升到正 2.92，继续变小会趋向正无穷；右格 y 等于 x 平方，左右差商分别是负 0.7 与正 0.7，随 h 缩小一起趋向 0。</desc>
+    <g class="scene"></g>
+  </svg></div>
+  <figcaption class="lab-foot"><p>每格里的两条短线是从原点出发、分别奔向左右两点的割线，标注的是它们的斜率。\(|x|\) 的左右斜率恒为 \(-1\) 与 \(+1\)，怎么缩都不肯相等；\(x^{1/3}\) 的左右斜率同号，但随 \(h\) 变小一起奔向 \(+\infty\)，中格两条不同陡的割线就是同一个函数在两个 \(h\) 上的样子；只有 \(x^{2}\) 的左右斜率一起趋于 0，才是真正可导。判断可导，先看左右是否走到同一个有限数。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">连续就画得出切线</span>
+  <p>看到 \(|x|\) 的图像是连着的，就在原点画一条水平切线，写 \(f'(0)=0\)。</p>
+  <p>从左边过来坡度是 \(-1\)，从右边过来是 \(+1\)，两条割线不指向同一条直线。连续只保证笔尖不离纸，不保证笔尖不拐弯。把左右差商各算一次，是判断可导最省事的办法。</p>
+</div>
+
+<h2 id="s-L1-03-05">写法不同，动作相同</h2>
+
+<p>同一个导数，书上会写成 \(f'(x)\)、\(\dfrac{\mathrm dy}{\mathrm dx}\)，对时间求导时写成 \(\dot y\)。三套记号指的都是差商的极限。\(\dfrac{\mathrm dy}{\mathrm dx}\) 长得像分数，但它不是分数；许多运算里可以当分数用，原因要等链式法则才说得清。</p>
+
+<p>切线方程是</p>
+
+<div class="eq" id="eq-2-1-3-08">
+  \[ y=f(a)+f'(a)(x-a). \]
+</div>
+
+<p>别把切线理解成“与曲线只交于一点”。那只对圆一类特殊曲线成立。\(y=x^{3}\) 在原点的切线是 \(y=0\)，它穿过曲线，仍然叫切线——因为它是割线的极限，不是“交点个数最少”的那条线。</p>
+
+<p>物理上，\(s(t)\) 对 \(t\) 求导得速度 \(v=\mathrm ds/\mathrm dt\)，再求导得加速度 \(a=\mathrm d^{2}s/\mathrm dt^{2}\)。若 \(s=t^{2}\ \mathrm m\)，则 \(v=2t\ \mathrm{m/s}\)、\(a=2\ \mathrm{m/s^{2}}\)。单位逐次相除：米除以秒得米每秒，再除以秒得米每二次方秒。</p>
+
+<div class="wrong">
+  <span class="tag">切线与曲线只能交一次</span>
+  <p>有人看到 \(y=x^{3}\) 在原点的切线与曲线还有别的交点，就判“这不是切线”。</p>
+  <p>切线的定义是割线的极限，不是交点计数。拿 \(y=x^{3}\) 在 \(x=1\) 处算：切线 \(y=3x-2\)，它与曲线在 \(x=1\) 相切，另外还在 \(x=-2\) 处相交。照样是切线。交点个数是圆的性质，不是切线的定义。</p>
+</div>
+
+<h2 id="s-L1-03-06">边界：导数只在一点附近说话</h2>
+
+<p>导数是局部概念。\(f'(a)\) 只用到 \(a\) 附近任意小的 \(h\)，与曲线远处的走向无关。把切线延长到很远的地方，它未必还贴着曲线：\(1/x\) 在 \(x=2\) 处的切线延伸到 \(x=3\)，给出的 \(0.25\) 已经和真值 \(1/3\) 差出一截。</p>
+
+<p>可导蕴含连续，连续反推不出可导。这条单向的箭头，正是下一课所有法则的前提：和、积、商、复合的公式，全都假设参与运算的函数在该点可导。碰到尖点、竖直切线、断点，公式要么不适用，要么得拆成左右两段分别处理。</p>
+
+<p>还有一层容易忽略：\(f'(a)\) 是一个数，\(f'(x)\) 才是一个函数。先在一个点上把极限算出来，只是拿到了那个数；要谈“导函数”，得对定义域里每个点都走一遍同样的流程，而且每个点都要过“有限极限”这一关。</p>
+
+<p>最后，切线是割线的极限，不是曲线本身。\(y=f(a)+f'(a)(x-a)\) 在 \(a\) 点与曲线同高同斜，离开 \(a\) 就分开。分开的速率有多快，留给线性近似与泰勒展开。</p>
+
+<h2 id="s-L1-03-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用定义求 \(f(x)=3x+1\) 的导数。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\dfrac{[3(x+h)+1]-(3x+1)}{h}=\dfrac{3h}{h}=3\)。</p>
+    <p>对任意 \(h\ne0\) 差商恒为 3，极限为 3。几何上是一条直线，处处斜率 3，割线就是它自己。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用定义求 \(f(x)=\sqrt x\) 在 \(x=4\) 的导数，并核对 \(h=0.01\) 的差商。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>有理化：\(\dfrac{\sqrt{4+h}-2}{h}=\dfrac{(4+h)-4}{h(\sqrt{4+h}+2)}=\dfrac{1}{\sqrt{4+h}+2}\)。</p>
+    <p>令 \(h\to0\)，得 \(f'(4)=\dfrac14\)。</p>
+    <p>核对：\(h=0.01\) 时 \(\sqrt{4.01}=2.0024984\)，差商 \(=1/(2.0024984+2)\approx0.249844\)，与 \(0.25\) 差 \(1.6\times10^{-4}\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>证明 \(f(x)=|x|\) 在 0 不可导；再说明 \(x^{1/3}\) 在 0 的情形与它有何不同。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(|h|/h\)：\(h&gt;0\) 时为 1，\(h&lt;0\) 时为 \(-1\)。左右极限不等，差商极限不存在，\(f'(0)\) 不存在；但 \(|x|\) 在 0 连续，因为 \(\lim_{x\to0}|x|=0=f(0)\)。</p>
+    <p>\(x^{1/3}\) 的差商是 \(h^{-2/3}\to+\infty\)，左右都趋向 \(+\infty\)，不是两个不同的有限数。它在 0 有竖直切线，但斜率不是有限数，仍属不可导。两者都连续、都不可导，失败方式不同：一个是左右斜率不等，一个是斜率无穷。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-02.html"><span class="dir">上一课 · L1-02</span><span class="to">← 在哪儿断，就在哪儿补</span></a><a class="next" href="L1-04.html"><span class="dir">下一课 · L1-04</span><span class="to">四则运算的导数账本 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 1-06 三条割线贴着切线：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-secant-slide svg');
+    var scene = svg.querySelector('g.scene');
+    var L0=70, R=690, T=30, B=300;
+    var xmin=0.6, xmax=4.2, ymin=0, ymax=1.5;
+    function X(v){ return L0 + (v-xmin)/(xmax-xmin)*(R-L0); }
+    function Y(v){ return B - (v-ymin)/(ymax-ymin)*(B-T); }
+    function draw(){
+      var tk = L.tokens();
+      L.clear(scene);
+      var i, j;
+      for(i=1;i<=4;i++){
+        el('line', {x1:X(i), y1:T, x2:X(i), y2:B, class:'grid'}, scene);
+        el('text', {x:X(i), y:B+16, 'text-anchor':'middle', class:'lbl', text:i}, scene);
+      }
+      for(j=0;j<=1.4;j+=0.35){
+        el('line', {x1:L0, y1:Y(j), x2:R, y2:Y(j), class:'grid'}, scene);
+        el('text', {x:L0-9, y:Y(j)+4, 'text-anchor':'end', class:'lbl', text:num(j,2)}, scene);
+      }
+      el('line', {x1:L0, y1:B, x2:R, y2:B, class:'axis'}, scene);
+      el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, scene);
+      el('text', {x:R, y:B+30, 'text-anchor':'end', class:'lbl', text:'x'}, scene);
+      el('text', {x:L0-6, y:T-4, class:'lbl', text:'y'}, scene);
+
+      el('path', {d:L.plot(function(px){
+        var v = xmin + (px-L0)/(R-L0)*(xmax-xmin);
+        return Y(1/v);
+      }, L0, R, T, B, 360), class:'curve'}, scene);
+      el('text', {x:X(3.05), y:Y(0.44), class:'lbl', text:'y = 1/x', style:'fill:'+tk.accent}, scene);
+
+      /* 切线 y = 1 - x/4 */
+      el('line', {x1:X(0.9), y1:Y(1-0.9/4), x2:X(3.9), y2:Y(1-3.9/4),
+        style:'stroke:'+tk.warm+';stroke-width:1.3;stroke-dasharray:6 4'}, scene);
+      el('text', {x:X(3.35), y:Y(1-3.35/4)-10, class:'lbl', text:'切线 k = −0.25', style:'fill:'+tk.warm}, scene);
+
+      var cuts = [
+        {h:1,    k:-1/6,       dash:'',    w:2.2, label:'h = 1：k = −0.1667'},
+        {h:0.1,  k:-1/(2*2.1), dash:'6 4', w:1.8, label:'h = 0.1：k = −0.2381'},
+        {h:0.01, k:-1/(2*2.01),dash:'2 3', w:1.5, label:'h = 0.01：k = −0.2488'}
+      ];
+      cuts.forEach(function(c){
+        el('line', {x1:X(1.0), y1:Y(0.5 + c.k*(1.0-2)), x2:X(3.7), y2:Y(0.5 + c.k*(3.7-2)),
+          style:'stroke:'+tk.red+';stroke-width:'+c.w+';stroke-dasharray:'+c.dash}, scene);
+      });
+      cuts.forEach(function(c){
+        el('circle', {cx:X(2+c.h), cy:Y(1/(2+c.h)), r:3.6, class:'dot2'}, scene);
+      });
+      el('circle', {cx:X(2), cy:Y(0.5), r:5, class:'dot'}, scene);
+      el('text', {x:X(2)-9, y:Y(0.5)+20, 'text-anchor':'end', class:'lbl', text:'(2, 0.5)'}, scene);
+
+      var lx = X(0.78), ly = Y(1.34);
+      cuts.forEach(function(c, idx){
+        el('line', {x1:lx, y1:ly+idx*20, x2:lx+26, y2:ly+idx*20,
+          style:'stroke:'+tk.red+';stroke-width:'+c.w+';stroke-dasharray:'+c.dash}, scene);
+        el('text', {x:lx+34, y:ly+idx*20+4, class:'lbl', text:c.label}, scene);
+      });
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 1-07 三个函数的左右差商：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-left-right svg');
+    var scene = svg.querySelector('g.scene');
+    var T=52, B=250;
+    var panels = [
+      {l:40,  r:250, title:'|x|',   f:function(v){ return Math.abs(v); }, h:0.7},
+      {l:270, r:480, title:'x^⅓',  f:function(v){ return Math.cbrt(v); }, h:0.7},
+      {l:500, r:690, title:'x²',    f:function(v){ return v*v; }, h:0.7}
+    ];
+    function draw(){
+      var tk = L.tokens();
+      L.clear(scene);
+      panels.forEach(function(p){
+        function X(v){ return p.l + (v+1.5)/3*(p.r-p.l); }
+        function Y(v){ return B - (v+1.6)/3.2*(B-T); }
+        el('line', {x1:X(-1.5), y1:Y(0), x2:X(1.5), y2:Y(0), class:'axis'}, scene);
+        el('line', {x1:X(0), y1:T, x2:X(0), y2:B, class:'axis'}, scene);
+        el('text', {x:(p.l+p.r)/2, y:34, 'text-anchor':'middle', class:'lbl', text:p.title}, scene);
+        el('path', {d:L.plot(function(px){
+          var v = -1.5 + (px-X(-1.5))/(X(1.5)-X(-1.5))*3;
+          return Y(p.f(v));
+        }, X(-1.5), X(1.5), T, B, 260), class:'curve'}, scene);
+
+        var h = p.h;
+        el('line', {x1:X(-h), y1:Y(p.f(-h)), x2:X(0), y2:Y(0),
+          style:'stroke:'+tk.red+';stroke-width:2;stroke-dasharray:5 4'}, scene);
+        el('line', {x1:X(0), y1:Y(0), x2:X(h), y2:Y(p.f(h)),
+          style:'stroke:'+tk.accent+';stroke-width:2'}, scene);
+        el('circle', {cx:X(-h), cy:Y(p.f(-h)), r:3.6, class:'dot2'}, scene);
+        el('circle', {cx:X(h), cy:Y(p.f(h)), r:3.6, class:'dot'}, scene);
+        el('circle', {cx:X(0), cy:Y(0), r:4.2, style:'fill:'+tk.ink}, scene);
+
+        var kl = (p.f(-h)-p.f(0))/(-h), kr = (p.f(h)-p.f(0))/h;
+        el('text', {x:p.l+4, y:B+18, class:'lbl', text:'左 '+num(kl,2), style:'fill:'+tk.red}, scene);
+        el('text', {x:p.r-4, y:B+18, 'text-anchor':'end', class:'lbl', text:'右 '+num(kr,2), style:'fill:'+tk.accent}, scene);
+
+        if(p.title==='x^⅓'){
+          var h2=0.2, k2=Math.cbrt(h2)/h2;
+          el('line', {x1:X(0), y1:Y(0), x2:X(h2), y2:Y(Math.cbrt(h2)),
+            style:'stroke:'+tk.accent+';stroke-width:1.2;stroke-dasharray:3 3;opacity:.75'}, scene);
+          el('text', {x:X(h2)+6, y:Y(Math.cbrt(h2))-6, class:'lbl', text:'h=0.2 时 '+num(k2,2)}, scene);
+        }
+      });
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

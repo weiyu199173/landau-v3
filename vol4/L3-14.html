@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-14 波动方程与达朗贝尔解 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-13.html">13</a><a href="L3-14.html">14</a><a href="L3-15.html">15</a>
+    <a href="L3-16.html">16</a><a href="L3-17.html">17</a><a href="L3-18.html">18</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 3 章 · L3-14</span></div>
+  <h1>波动方程与达朗贝尔解</h1>
+  <p class="standfirst">把一根琴弦在中点提成一个尖，松手。尖角没有原地上下抖动，而是当场分成两个矮一半的尖角，一左一右跑开，棱角始终是棱角。两列波在半路相遇，直接穿过去，谁都不变形。要解释这一幕，不必追踪弦上每一小块物质，只要写下一个方程，再学会把初值对半劈开。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L3-13 偏微分方程的分类、L1-25 二阶线性方程</span>
+    <span>这一节解决：弦方程 · 左右行波 · 初值分解 · 反射与能量</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该回哪一节补工具。</p>
+  <p>一、\((a^2-b^2)\) 怎么分解成两个一次因子？二、一个函数写成 \(f(x-ct)\)，时间增加时图形往哪边移动？三、定积分对上限求导，\(\dfrac{\mathrm d}{\mathrm dx}\int_{a}^{x}g\,\mathrm dy\) 等于什么？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、\((a-b)(a+b)\)。这一节把 \(\partial_t^2-c^2\partial_x^2\) 按同样方式拆成两个一阶算子，合法性与数字母完全一样，因为偏导数可交换。</p>
+    <p>二、\(f(x-ct)\) 是向右移动 \(c\) 每秒：要让自变量不变，\(t\) 增加时 \(x\) 必须跟着增加 \(ct\)。见 <a href="../vol2/L1-25.html">L1-25</a> 里对行波的讨论。</p>
+    <p>三、等于 \(g(x)\)（被积函数连续时）。这一节用它把初速度积分一次，变成位移。</p>
+  </div></details>
+</div>
+
+<p class="lede">先从一小段弦下手。它为什么会被拉回平衡位置？因为两端邻居对它的拉力不共线：左边拉向左上，右边拉向右上，竖直分量差一点，这一点差值就是回复力。把这一点差值写清楚，方程自然浮出来，波速也就有了物理含义。</p>
+
+<p class="sym-line">先认三个符号：<button type="button" class="sym-hit" data-sym="dalem" data-vol="4">□</button> 达朗贝尔算符、<button type="button" class="sym-hit" data-sym="phi" data-vol="4">φ</button> 初位移、<button type="button" class="sym-hit" data-sym="deltafn" data-vol="4">δ(x)</button> 点源。点一下看卡片。</p>
+
+<h2 id="s-L3-14-01">一小段弦的竖直账本</h2>
+
+<p>取弦上从 \(x\) 到 \(x+\Delta x\) 的一小段。三个假设先摆明：振幅小，斜率 \(u_x\ll1\)；张力 \(T\) 沿弦切向、大小近似不变；线密度 \(\rho\) 均匀。这三条同时成立时，弦的每一点只做竖直运动，水平方向没有净力。</p>
+
+<p>左端对这段弦的拉力沿切线向左，右端沿切线向右。切线与水平方向的夹角正切就是斜率 \(u_x\)，小角度下正弦也近似等于斜率。于是竖直分力分别为 \(-T u_x(x)\) 与 \(T u_x(x+\Delta x)\)，合力</p>
+
+<div class="eq" id="eq-4-3-14-01">
+  \[ T\bigl[u_x(x+\Delta x)-u_x(x)\bigr]\approx T\,u_{xx}\,\Delta x. \]
+</div>
+
+<p>这段弦的质量是 \(\rho\Delta x\)，竖直加速度是 \(u_{tt}\)。牛顿第二定律给出 \(\rho\Delta x\,u_{tt}=T u_{xx}\Delta x\)，两边消去 \(\Delta x\)：</p>
+
+<div class="eq" id="eq-4-3-14-02"><span class="no">(4.3.4)</span>
+  \[ u_{tt}=c^2u_{xx},\qquad c=\sqrt{\frac{T}{\rho}}. \]
+</div>
+
+<p>量纲核对一遍。张力 \(T\) 的单位是 N \(=\mathrm{kg\cdot m/s^2}\)，线密度 \(\rho\) 是 \(\mathrm{kg/m}\)，两者相除得 \(\mathrm{m^2/s^2}\)，开方正是速度。弦绷得越紧，\(c\) 越大，波跑得越快；弦越粗越重，\(c\) 越小。吉他调音拧的就是张力，同一根弦上不同品位的音高则由有效长度改变，这两件事在公式里分得很清楚。</p>
+
+<p>被丢掉的东西也要说清楚。振幅一大，张力会随形变改变，斜率近似失效；真实的钢丝有弯曲刚度，细杆里这项不能忽略；空气阻力和弦内摩擦可以用 \(2\gamma u_t\) 补进方程，解会多一个指数衰减因子。这一节只处理理想弦：无阻尼、无刚度、小振幅。</p>
+
+<div class="note">
+  <p><b>跑的是相位，不是弦上的物质。</b>波峰向右移动，不等于弦的某一小段向右移动。每个质点只在平衡位置附近上下振动，它把相位和能量递给邻居，自己并不搬家。看到“波传过来”时，横坐标上的物质始终待在原处。</p>
+</div>
+
+<h2 id="s-L3-14-02">两个一阶因子，两列行波</h2>
+
+<p>二阶算子可以因式分解：</p>
+
+<div class="eq" id="eq-4-3-14-03">
+  \[ \left(\frac{\partial^2}{\partial t^2}-c^2\frac{\partial^2}{\partial x^2}\right)u=\left(\frac{\partial}{\partial t}-c\frac{\partial}{\partial x}\right)\left(\frac{\partial}{\partial t}+c\frac{\partial}{\partial x}\right)u=0. \]
+</div>
+
+<p>两个一阶算子可以交换顺序，所以先解哪一个都行。令 \(v=(\partial_t+c\partial_x)u\)，方程变成 \((\partial_t-c\partial_x)v=0\)。沿直线 \(x+ct=\) 常数走，\(x\) 增加时 \(t\) 减少，方向正是 \((1,-c)\)，复合导数恰好是 \(\partial_t-c\partial_x\)。所以 \(v\) 在这族直线上不变，\(v=G(x+ct)\)。</p>
+
+<p>再解 \((\partial_t+c\partial_x)u=G(x+ct)\)。沿另一族直线 \(x-ct=\) 常数积分，右端只含 \(x+ct\)，积出来的贡献仍是一个只含 \(x+ct\) 的函数，记作 \(g(x+ct)\)；齐次部分给出 \(f(x-ct)\)。合起来得到</p>
+
+<div class="eq" id="eq-4-3-14-04"><span class="no">(4.3.5)</span>
+  \[ u(x,t)=f(x-ct)+g(x+ct). \]
+</div>
+
+<p>读法只有一句：\(f(x-ct)\) 是把图形 \(f\) 以速度 \(c\) 向右平移，\(g(x+ct)\) 是以速度 \(c\) 向左平移。检验方向的方法很朴素：要让 \(f\) 的自变量保持不变，时间增加 \(t\) 时位置必须增加 \(ct\)，所以它向右跑；\(g\) 的自变量要不变，位置必须减少 \(ct\)，所以向左跑。这两族直线 \(x\mp ct=\) 常数，正是 L3-13 里判别式为正时给出的两族实特征线。</p>
+
+<p>通解里没有“整根弦一起振动”的项。驻波不是另一种基本解，而是两列等幅反向行波的叠加：</p>
+
+<div class="eq" id="eq-4-3-14-05">
+  \[ \sin(kx)\cos(\omega t)=\tfrac12\bigl[\sin(kx-\omega t)+\sin(kx+\omega t)\bigr],\qquad \omega=ck. \]
+</div>
+
+<p>无限长的弦上只有行波；有限长的弦上，端点把行波反射回来，等幅反向的两列叠在一起，看上去才像驻波。两件事不矛盾，只是同一通解的两种组织方式。</p>
+
+<figure class="lab" id="fig-wave">
+  <div class="lab-head"><span class="fig-no">图 3-03</span><h3>三角形初值一分为二，两个半高尖角对称跑开</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="半宽一米、高为一米的三角形初值在 t 等于 0.5 秒时分成两个半高尖角，中心高度仍有 0.5 米">
+      <title>三角形初值分裂为两列行波</title>
+      <desc>横轴 x 从负四到四米。金色虚线是初始三角形，峰在原点、高 1 米。青色实线是右行分量，峰在 x 等于 0.5 米、高 0.5 米；朱红虚线是左行分量，峰在 x 等于负 0.5 米。墨色粗线是两者之和，在原点为 0.5 米。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>金虚线是 \(t=0\) 的三角形，青实线与朱红虚线是 \(t=0.5\ \mathrm{s}\) 时两列各带一半高度的行波，墨色粗线是它们的和。两个尖角沿 \(x=\pm ct\) 跑开，中心高度在这一刻还有 \(0.5\ \mathrm{m}\)；到 \(t=1\ \mathrm{s}\) 两个三角形完全分开，中心回到 \(0\)。尖角自己始终是尖的：青线在峰两侧仍是直线，没有变圆。这是双曲型最硬的特征——形状不被抹平，只被搬走。若把初值改成光滑的高斯包，同一套公式也会把两个高斯包原样送出，不会扩散。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-14-03">初值被劈成左右两半</h2>
+
+<p>给定初位移与初速度：\(u(x,0)=\phi(x)\)、\(u_t(x,0)=\psi(x)\)。把通解代进去，得到两个关于 \(f,g\) 的方程：</p>
+
+<div class="eq" id="eq-4-3-14-06">
+  \[ f(x)+g(x)=\phi(x),\qquad -c f'(x)+c g'(x)=\psi(x). \]
+</div>
+
+<p>第二式对 \(x\) 积分一次。取一个任意参考点 \(x_0\)：</p>
+
+<div class="eq" id="eq-4-3-14-07">
+  \[ -f(x)+g(x)=\frac1c\int_{x_0}^{x}\psi(y)\,\mathrm dy+C. \]
+</div>
+
+<p>与第一式相加、相减，分别解出 \(g\) 与 \(f\)，常数 \(C\) 在相加时抵消。再代回 \(u=f(x-ct)+g(x+ct)\)，中间那段从 \(x_0\) 到 \(x-ct\) 与到 \(x+ct\) 的积分相减，拼成一段区间：</p>
+
+<div class="eq" id="eq-4-3-14-08"><span class="no">(4.3.6)</span>
+  \[ u(x,t)=\frac{\phi(x-ct)+\phi(x+ct)}{2}+\frac{1}{2c}\int_{x-ct}^{x+ct}\psi(y)\,\mathrm dy. \]
+</div>
+
+<p>核对 \(t=0\)。第一项给 \(\phi(x)\)；第二项上下限重合，积分是零，故 \(u(x,0)=\phi(x)\)。对 \(t\) 求导再令 \(t=0\)：第一项给 \(\tfrac12[-c\phi'(x)+c\phi'(x)]=0\)，第二项按变上限求导给 \(\frac{1}{2c}[c\psi(x)+c\psi(x)]=\psi(x)\)。两个初始条件都被满足。</p>
+
+<p>公式把初值分成两种角色。初位移对半劈开，一半左行、一半右行，所以前面的系数是 \(1/2\)。初速度不直接给形状，它先被积一次，变成一个“累积位移”，再以 \(1/(2c)\) 的权重叠加。系数 \(1/(2c)\) 不是装饰：若取 \(\phi=0\)、\(\psi=1\)，很小的时间 \(t\) 内积分区间长约 \(2ct\)，公式给 \(u\approx t\)，这正是速度乘时间；写成 \(\int\psi\) 会多出一个因子 \(2c\)。</p>
+
+<figure class="lab" id="fig-dal">
+  <div class="lab-head"><span class="fig-no">图 3-04</span><h3>初位移给形状，初速度给一块越铺越宽的平台</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="达朗贝尔公式两项在 t 等于 1 秒时的分解，初速度项在原点高 0.5 米，位移项已分裂为两个半高尖角">
+      <title>初位移项与初速度项</title>
+      <desc>横轴 x 从负四到四米。青色实线是位移项，两个峰在正负一米处、各高 0.5 米；朱红虚线是速度项，在负零点五到零点五米之间是一块高 0.5 米的平台；墨色粗线是两项之和，在原点高度 0.5 米。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>初位移是半宽 \(1\ \mathrm{m}\) 的三角形，初速度是宽 \(1\ \mathrm{m}\)（\(|x|\lt0.5\)）、高 \(1\ \mathrm{m/s}\) 的矩形。取 \(t=1\ \mathrm{s}\)、\(c=1\ \mathrm{m/s}\)：位移项已经分裂成两个半高尖角，速度项长成一块宽 \(2ct=2\ \mathrm{m}\)、高 \(\psi a/(2c)=0.5\ \mathrm{m}\) 的平台，总和在原点读到 \(0.5\ \mathrm{m}\)。平台宽度只由时间决定，高度只由初速度和初速度区的半宽决定，两件事互不干扰——这正是公式两项各管一件事的图形版。</p></figcaption>
+</figure>
+
+<p>光滑性也有门槛。经典解要求 \(\phi\in C^2\)、\(\psi\in C^1\)，否则二阶导数在特征线上可能不存在。拨弦给出的三角形初值只有 \(C^0\)，它的“解”在两条特征线上不可导，属于弱解；但弱解仍然按公式走，尖角沿特征线传播，不扩散也不抹平。</p>
+
+<div class="wrong">
+  <p><b>初值公式漏掉 \(1/(2c)\)。</b>把第二项写成 \(\int_{x-ct}^{x+ct}\psi\,\mathrm dy\)。用 \(\phi=0\)、\(\psi=1\) 自检：小 \(t\) 时 \(u\) 应约等于 \(t\)（速度乘时间），而积分给 \(2ct\)，多出因子 \(2c\)。正确系数是 \(1/(2c)\)，因为区间长是 \(2ct\)，要把“区间上的积分”换成“平均高度乘时间”，就必须先除以区间长再乘 \(t\)。量纲也帮忙：\(\int\psi\,\mathrm dy\) 的单位是 \(\mathrm{m^2/s}\)，除以 \(c\) 才是 m。</p>
+</div>
+
+<h2 id="s-L3-14-04">哪一段初值来得及管这一点</h2>
+
+<p>公式里只出现 \(\phi\) 与 \(\psi\) 在区间 \([x-ct,\,x+ct]\) 上的值。这个区间叫 \((x,t)\) 的依赖区域：区间之外无论发生什么，都来不及在 \(t\) 时刻赶到 \(x\)。反过来，初始点 \(x_0\) 的扰动在 \(t\) 时刻只能走到 \(|x-x_0|\le ct\)，这个锥叫影响区域。</p>
+
+<p><b>“谁影响我”与“我影响谁”方向相反，不能混用。</b>依赖区域是往回看，影响区域是往前推；两者都是光锥，但顶点一个朝上、一个朝下。把 \((x,t)\) 的依赖区间说成“它影响的初始区间”，符号全反了，因果方向也反了。做数值题时这个错误很贵：用错方向，就会把初值取到未来的一段，算出看似合理却没有物理意义的数。</p>
+
+<p>这条性质就是“信号速度不超过 \(c\)”的数学表述。\(c\) 取光速，得到狭义相对论的光锥；取声速，得到声学的因果性。热方程没有这条性质：它的解在任意小的 \(t\gt0\) 就布满全轴，传播速度形式上无限。双曲与抛物最关键的分野，在这里第一次变得可摸。</p>
+
+<p>间断也按特征线走。若 \(\phi\) 有跳变，公式中两个跳变点分别沿 \(x-ct=\) 常数与 \(x+ct=\) 常数移动，跳变两侧的值始终不同，不会因为叠加而变平滑。无黏性极限下的激波能长时间保持锐利，靠的就是这条。</p>
+
+<h2 id="s-L3-14-05">端点把行波折回来</h2>
+
+<p>半无限弦 \(x\gt0\)、固定端 \(u(0,t)=0\)。把初值做奇延拓：\(\tilde\phi(-x)=-\tilde\phi(x)\)、\(\tilde\psi(-x)=-\tilde\psi(x)\)，然后在全实轴上用达朗贝尔公式。延拓后 \(\tilde\phi(-ct)=-\tilde\phi(ct)\)，在 \(x=0\) 处两项相加为零，边界条件自动满足。</p>
+
+<p>物理图像：入射波到达端点时，端点被钉死不能动，弦只能用一个反相的波把它抵消。固定端反射波与入射波相位差 \(\pi\)，端点永远是节点。自由端 \(u_x(0,t)=0\) 则做偶延拓，反射波同相，端点斜率相互抵消，端点成为波腹，振幅临时加倍。两种边界只差延拓的奇偶，结论却完全相反：一个把峰变谷，一个把峰加倍。</p>
+
+<p>有限弦 \(0\lt x\lt L\) 的两端都会反射，来回多次，等价于把初值按周期 \(2L\) 做奇延拓，再用全轴公式；也可以写成驻波级数</p>
+
+<div class="eq" id="eq-4-3-14-09">
+  \[ u(x,t)=\sum_{n=1}^{\infty}\sin\frac{n\pi x}{L}\left[A_n\cos\frac{n\pi ct}{L}+B_n\sin\frac{n\pi ct}{L}\right]. \]
+</div>
+
+<p>两种写法完全等价：行波被边界折来折去，叠出的正是离散的驻波；驻波拆开，又回到两列反向行波。下一课分离变量给出的就是这组级数。</p>
+
+<div class="wrong">
+  <p><b>固定端反射写成同相。</b>画一条入射峰，再在墙后画一个同向的镜像峰，说“反射波和入射波一样”。固定端要求 \(u(0,t)=0\)，入射与反射在端点必须等大反相；同相叠加会让端点变成波腹，那是自由端。判断符号只需看端点：钉死的地方振幅为零，松开的地方斜率零、振幅最大。</p>
+</div>
+
+<h2 id="s-L3-14-06">能量分成两份，各自带走</h2>
+
+<p>弦的动能来自竖直速度，势能来自拉伸。小振幅下，势能密度是 \(\tfrac12T u_x^2\)，总能量</p>
+
+<div class="eq" id="eq-4-3-14-10"><span class="no">(4.3.7)</span>
+  \[ E(t)=\frac12\int\left(\rho u_t^2+T u_x^2\right)\mathrm dx. \]
+</div>
+
+<p>对时间求导，用方程把 \(\rho u_{tt}\) 换成 \(T u_{xx}\)：</p>
+
+<div class="eq" id="eq-4-3-14-11">
+  \[ \frac{\mathrm dE}{\mathrm dt}=\int\left(\rho u_tu_{tt}+Tu_xu_{xt}\right)\mathrm dx =T\int\partial_x\left(u_tu_x\right)\mathrm dx=T\Bigl[u_tu_x\Bigr]_{\text{边界}}. \]
+</div>
+
+<p>固定端 \(u_t=0\)，自由端 \(u_x=0\)，两种边界都让方括号为零。于是 \(\mathrm dE/\mathrm dt=0\)：能量守恒。这条守恒是波动方程“可逆、无耗散”的数学表述；热方程的能量单调递减，方向只有一个。</p>
+
+<p>对纯初位移、零初速的情形，能量还对半分开。每一列行波都同时携带动能与势能，且两者相等：以右行波 \(f(x-ct)\) 为例，\(u_t=-cf'\)、\(u_x=f'\)，代入得动能与势能各为 \(\tfrac12\int T f'^2\mathrm dx\)，合计 \(\int Tf'^2\mathrm dx\)。两列波支撑不相交时，总能量正好是两份之和，各占一半。初速为零时全部能量在 \(t=0\) 是势能，劈开之后每一份里动能与势能瞬时相等、各占一半——能量柱此消彼长，总和一动不动。</p>
+
+<h2 id="s-L3-14-07">算例：三角形分裂与速度平台</h2>
+
+<p><b>算例 14.1。</b>无限弦，\(c=1\ \mathrm{m/s}\)。初位移是三角形 \(\phi(x)=1-|x|\)（\(|x|\lt1\)），其余为零；初速度 \(\psi=0\)。公式退化为 \(u=\tfrac12[\phi(x-t)+\phi(x+t)]\)，初始三角形被对半劈开，两半各以 \(1\ \mathrm{m/s}\) 向两侧跑。</p>
+
+<p>\(t=0.5\ \mathrm{s}\) 时，两个三角形的中心在 \(x=\pm0.5\)，各自半高 \(0.5\)。在 \(x=0\)，\(\phi(-0.5)=\phi(0.5)=0.5\)，故 \(u=0.5\ \mathrm{m}\)。\(t=1\ \mathrm{s}\) 时，两个三角形正好分开到 \([-2,0]\) 与 \([0,2]\)，在 \(x=0\) 处 \(\phi(-1)=\phi(1)=0\)，故 \(u=0\)，原点回到平衡。初始尖角分成两个尖角，沿特征线 \(x=\pm t\) 传播，始终尖锐。</p>
+
+<p>量纲：\(c=1\ \mathrm{m/s}\)，\(x\) 用 m、\(t\) 用 s，\(\phi\) 是 m，故 \(u\) 是 m。适用条件是无限弦；有限弦要另加边界反射。</p>
+
+<p><b>算例 14.2。</b>无限弦，\(\phi=0\)，\(\psi(x)=1\)（\(|x|\lt a\)），其余为零，\(c=1\ \mathrm{m/s}\)。此时</p>
+
+<div class="eq" id="eq-4-3-14-12">
+  \[ u(x,t)=\frac12\int_{x-t}^{x+t}\psi(y)\,\mathrm dy, \]
+</div>
+
+<p>即区间 \([x-t,x+t]\) 与 \([-a,a]\) 交集长度的一半。\(t=0.5a\) 时，区间长 \(a\)，只要完全落在 \([-a,a]\) 内（\(|x|\le0.5a\)），\(u=a/2\)。\(t=2a\) 时，区间长 \(4a\)，与 \([-a,a]\) 的交是 \(2a\)（当 \(|x|\le a\)），\(u=a\)；在 \(|x|\gt3a\) 处交集为零，\(u=0\)。</p>
+
+<p>形状是一个梯形波包，前后沿以 \(1\ \mathrm{m/s}\) 向外扩张，平台高度趋于</p>
+
+<div class="eq" id="eq-4-3-14-13">
+  \[ \frac{1}{2c}\int_{-a}^{a}1\,\mathrm dy=\frac{2a}{2}=a. \]
+</div>
+
+<p>这个平台是永久位移：初始速度给了弦一个整体抬升，无限弦上没有恢复力把这段整体位移拉回去，之后它不再回到零。量纲：\(\psi\) 是 m/s，积分乘 \(1/c\) 后给 m，与 \(u\) 一致。</p>
+
+<h2 id="s-L3-14-08">边界：理想弦之外，这套解还剩下什么</h2>
+
+<p>达朗贝尔解是对 \(u_{tt}=c^2u_{xx}\) 的恒等变形，没有近似。真正近似的是那个方程本身。振幅变大，张力随形变变化，线性项之外还要补 \(u_x^2\) 的修正；弦换成杆，弯曲刚度给出四阶项 \(u_{xxxx}\)，色散让不同波长的波跑不同速度，波形边跑边变形；有阻尼时 \(u\) 的振幅按 \(\mathrm e^{-\gamma t}\) 衰减，而尖角会被抹圆——那已经是抛物型在局部接管。</p>
+
+<p>边界与维度也会改账。三维的 \(u_{tt}=c^2\nabla^2u\) 有球面波解，但不再是“任意两个任意函数之和”这么省事：三维要靠推迟势，二维要靠更麻烦的积分。一维之所以简单，是因为特征线只有两族、每条都是一维直线。这就是为什么“弦”能推出公式，“鼓膜”不能照抄。</p>
+
+<p>最后一件事：这个解只作预言，不作解释。它告诉你 \(t\) 时刻哪里是零、哪里是尖，不告诉你为什么弦愿意这样走。下一节换一个方程，把时间导数降到一阶，同样的初值会被抹成光滑曲线——两相对照，才能看清“双曲”这两个字到底买了什么。</p>
+
+<h2 id="s-L3-14-09">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>验证 \(u(x,t)=x^2+c^2t^2\) 满足 \(u_{tt}=c^2u_{xx}\)，并指出它对应的初值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>求导：</b>\(u_{tt}=2c^2\)，\(u_{xx}=2\)，故 \(u_{tt}=c^2u_{xx}\)。</p>
+    <p><b>初值：</b>\(u(x,0)=x^2\)，\(u_t(x,0)=0\)。代达朗贝尔公式：\(\frac{(x-ct)^2+(x+ct)^2}{2}=x^2+c^2t^2\)，与给定解一致。</p>
+    <p><b>要点：</b>初值是偶函数、初速为零，左右两半对称，叠加后交叉项抵消，只剩平方和。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>半无限弦 \(x\gt0\)，固定端 \(u(0,t)=0\)，初值 \(\phi(x)=\mathrm e^{-x^2}\)、\(\psi=0\)。求 \(t\gt0\) 时 \(x=0\) 附近的解，并说明反射波。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>奇延拓：</b>定义 \(\tilde\phi(x)=\phi(x)\)（\(x\gt0\)）、\(-\phi(-x)\)（\(x\lt0\)）。在全实轴上用公式：\(u=\frac{\tilde\phi(x-ct)+\tilde\phi(x+ct)}{2}\)。</p>
+    <p><b>在 \(x=0\)：</b>\(\tilde\phi(-ct)=-\tilde\phi(ct)\)，两项相加为零，边界条件满足。</p>
+    <p><b>反射：</b>\(t\) 时刻，右行波 \(\phi(x+ct)/2\) 是入射，左行波 \(-\phi(ct-x)/2\)（\(x\lt ct\)）是反射。两者在端点反相，叠加为零。取 \(c=1\)、\(t=1\)、\(x=0.5\)：\(u=\frac12[\mathrm e^{-1.5^2}-\mathrm e^{-0.5^2}]\approx\frac12[0.1054-0.7788]=-0.337\)。</p>
+    <p><b>要点：</b>反射波不是“新产生的波”，而是奇延拓后左行分量进入 \(x\gt0\) 的那一半。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>若初始形状是阶跃（\(\phi=0\) 对 \(x\lt0\)，\(\phi=1\) 对 \(x\gt0\)），解在 \(x=\pm ct\) 处怎样？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>公式：</b>\(u=\frac12[\phi(x-ct)+\phi(x+ct)]\)。阶跃的跳变点 \(x=0\) 分成两个，沿 \(x=ct\)（右行）与 \(x=-ct\)（左行）传播。</p>
+    <p><b>三个区域：</b>\(x\lt-ct\) 时两个自变量都为负，\(u=0\)；\(-ct\lt x\lt ct\) 时 \(x-ct\lt0\lt x+ct\)，\(u=1/2\)；\(x\gt ct\) 时两者都正，\(u=1\)。解是 \(0,\ 1/2,\ 1\) 三个台阶。</p>
+    <p><b>结论：</b>跳变保持锐利，沿特征线移动。这不是经典解（在特征线上不可导，且 \(\phi\notin C^2\)），但它是弱解，物理上对应激波或波前。热方程遇到同一初值会立刻抹成光滑曲线。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L3-13.html"><span class="dir">上一课 · L3-13</span><span class="to">← 二阶线性偏微分方程的分类</span></a><a class="next" href="L3-15.html"><span class="dir">下一课 · L3-15</span><span class="to">热传导方程与分离变量 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var el = window.Lab.el;
+
+  /* 图 3-03：三角形初值分裂，静态一帧，t=1，c=1，半宽 1 */
+  (function(){
+    var svg = document.querySelector('#fig-wave svg');
+    var X0 = 60, X1 = 690, Y0 = 250, SC = 120, XMIN = -4, XMAX = 4;
+    var t = 0.5, c = 1, w = 1;
+    function px(x){ return X0 + (x - XMIN) / (XMAX - XMIN) * (X1 - X0); }
+    function py(u){ return Y0 - u * SC; }
+    function phi(s){ var a = Math.abs(s); return a < w ? 1 - a / w : 0; }
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, svg);
+    el('line', {x1:px(0), y1:Y0 - 150, x2:px(0), y2:Y0 + 18, class:'axis'}, svg);
+    el('text', {x:X1, y:Y0 + 40, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'end', text:'x / m'}, svg);
+    el('text', {x:px(0) + 8, y:Y0 - 158, style:'fill:var(--muted);font-size:10.5px', text:'u / m'}, svg);
+    var i;
+    for(i = -4; i <= 4; i++){
+      el('line', {x1:px(i), y1:Y0, x2:px(i), y2:Y0 + 5, class:'axis'}, svg);
+      el('text', {x:px(i), y:Y0 + 20, style:'fill:var(--muted);font-size:10px', 'text-anchor':'middle', text:String(i)}, svg);
+    }
+
+    function linePath(fn, styleText){
+      var d = '', k, x;
+      for(k = 0; k <= 800; k++){
+        x = XMIN + (XMAX - XMIN) * k / 800;
+        d += (k ? 'L' : 'M') + px(x).toFixed(1) + ' ' + py(fn(x)).toFixed(1);
+      }
+      el('path', {d:d, style:'fill:none;stroke-linejoin:round;' + styleText}, svg);
+    }
+    linePath(function(x){ return phi(x); }, 'stroke:var(--warm);stroke-width:1.4;stroke-dasharray:6 4');
+    linePath(function(x){ return phi(x - c * t) / 2; }, 'stroke:var(--accent);stroke-width:2.4');
+    linePath(function(x){ return phi(x + c * t) / 2; }, 'stroke:var(--red);stroke-width:2.2;stroke-dasharray:6 4');
+    linePath(function(x){ return (phi(x - c * t) + phi(x + c * t)) / 2; }, 'stroke:var(--ink);stroke-width:2.4');
+
+    el('circle', {cx:px(0), cy:py(0), r:4.5, style:'fill:var(--ink)'}, svg);
+    el('text', {x:px(0) + 10, y:py(0) - 10, style:'fill:var(--ink);font-size:10.5px', text:'u(0,1) = 0'}, svg);
+    el('text', {x:px(1) + 6, y:py(0.5) - 8, style:'fill:var(--accent);font-size:10.5px', text:'右行 φ(x−t)/2'}, svg);
+    el('text', {x:px(-1) - 6, y:py(0.5) - 8, style:'fill:var(--red);font-size:10.5px', 'text-anchor':'end', text:'左行 φ(x+t)/2'}, svg);
+    el('text', {x:px(-3.9), y:py(1.05), style:'fill:var(--warm);font-size:10.5px', text:'金虚线：初值 φ(x)，峰高 1'}, svg);
+  })();
+
+  /* 图 3-04：位移项与速度项，静态一帧，t=1，B=1 */
+  (function(){
+    var svg = document.querySelector('#fig-dal svg');
+    var X0 = 55, X1 = 690, Y0 = 255, SC = 85, XMIN = -4, XMAX = 4, A = 1, HW = 0.5;
+    var t = 1, c = 1, B = 1;
+    function px(x){ return X0 + (x - XMIN) / (XMAX - XMIN) * (X1 - X0); }
+    function py(u){ return Y0 - u * SC; }
+    function phi(s){ var a = Math.abs(s); return a < 1 ? A * (1 - a) : 0; }
+    function psiPart(x){
+      var lo = Math.max(x - c * t, -HW), hi = Math.min(x + c * t, HW);
+      return hi > lo ? B * 0.5 * (hi - lo) : 0;
+    }
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, svg);
+    el('line', {x1:px(0), y1:Y0 - 145, x2:px(0), y2:Y0 + 18, class:'axis'}, svg);
+    el('text', {x:X1, y:Y0 + 40, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'end', text:'x / m'}, svg);
+    el('text', {x:px(0) + 8, y:Y0 - 153, style:'fill:var(--muted);font-size:10.5px', text:'u / m'}, svg);
+    var i;
+    for(i = -4; i <= 4; i++){
+      el('line', {x1:px(i), y1:Y0, x2:px(i), y2:Y0 + 5, class:'axis'}, svg);
+      el('text', {x:px(i), y:Y0 + 20, style:'fill:var(--muted);font-size:10px', 'text-anchor':'middle', text:String(i)}, svg);
+    }
+
+    function linePath(fn, styleText){
+      var d = '', k, x;
+      for(k = 0; k <= 800; k++){
+        x = XMIN + (XMAX - XMIN) * k / 800;
+        d += (k ? 'L' : 'M') + px(x).toFixed(1) + ' ' + py(fn(x)).toFixed(1);
+      }
+      el('path', {d:d, style:'fill:none;stroke-linejoin:round;' + styleText}, svg);
+    }
+    linePath(function(x){ return (phi(x - c * t) + phi(x + c * t)) / 2; }, 'stroke:var(--accent);stroke-width:2.2');
+    linePath(function(x){ return psiPart(x); }, 'stroke:var(--red);stroke-width:2.2;stroke-dasharray:6 4');
+    linePath(function(x){ return (phi(x - c * t) + phi(x + c * t)) / 2 + psiPart(x); }, 'stroke:var(--ink);stroke-width:2.4');
+
+    el('circle', {cx:px(0), cy:py(0.5), r:4.5, style:'fill:var(--ink)'}, svg);
+    el('text', {x:px(0) + 10, y:py(0.5) - 10, style:'fill:var(--ink);font-size:10.5px', text:'u(0,1) = 0.5 m'}, svg);
+    el('text', {x:px(0), y:py(0.62), style:'fill:var(--red);font-size:10.5px', 'text-anchor':'middle', text:'速度项平台 0.5'}, svg);
+    el('text', {x:px(1) + 8, y:py(0.5) - 8, style:'fill:var(--accent);font-size:10.5px', text:'位移项 0.5'}, svg);
+  })();
+})();
+</script>
+</body>
+</html>

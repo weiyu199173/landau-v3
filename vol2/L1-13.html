@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-13 换元积分法 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-13.html">13</a><a href="L1-14.html">14</a><a href="L1-15.html">15</a>
+    <a href="L1-16.html">16</a><a href="L1-17.html">17</a><a href="L1-18.html">18</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 2 章 · L1-13</span></div>
+  <h1>换元积分法</h1>
+  <p class="standfirst">\(\int 2x\cos(x^2)\,\mathrm dx\) 在积分表里查不到——表里只有 \(\cos u\)，没有 \(\cos(x^2)\)。可这个积分不难，因为 \(2x\) 恰好是 \(x^2\) 的导数：有人已经替你把内层导数乘好了。这一节做的是把这两个因子重新认出来，并说清两处最容易翻车的地方：定积分换元要换限，开方要管符号。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-04 链式法则、L1-11 不定积分</span>
+    <span>这一节解决：反向链式 · 凑微分 · 换限 · 三角换元 · 换元的边界</span>
+  </div>
+</header>
+
+<p class="lede">表里没有 \(\cos(x^2)\)。可要是被积式写成 \(2x\cos(x^2)\)，它就有办法了——多出来的 \(2x\) 不是累赘，是钥匙。</p>
+
+<h2 id="s-L1-13-01">链式法则倒着走</h2>
+
+<p>设 \(F'(u)=f(u)\)，而 \(u=g(x)\)。对 \(F(g(x))\) 用链式法则：</p>
+
+<div class="eq" id="eq-2-2-13-01">
+  \[ \frac{\mathrm d}{\mathrm dx}F(g(x))=F'(g(x))\,g'(x)=f(g(x))\,g'(x). \]
+</div>
+
+<p>右边正是“外层函数乘内层导数”这个形状。它说明 \(F(g(x))\) 就是 \(f(g(x))g'(x)\) 的一个原函数，于是</p>
+
+<div class="eq" id="eq-2-2-13-02">
+  \[ \int f(g(x))\,g'(x)\,\mathrm dx=F(g(x))+C=\int f(u)\,\mathrm du,\qquad u=g(x). \]
+</div>
+
+<p>形式上这就是把 \(u=g(x)\) 代进去、把 \(\mathrm du=g'(x)\mathrm dx\) 代进去。依据不是“可以这样写”，而是上面那行求导：等式右边对 \(x\) 求导，确实回到左边的被积函数。每个换元都该用这一步自查。</p>
+
+<p>几何上，复合像两级传动。内层 \(g\) 把 \(x\) 轴上的位置搬到 \(u\) 轴，\(g'(x)\) 是这一点的传动比：\(x\) 走一小步 \(\mathrm dx\)，\(u\) 就走 \(g'(x)\mathrm dx\)。外层 \(f\) 只认 \(u\) 轴上的高度。积分不变，是因为“高度 × 宽度”在两边逐条相同——宽度的变化被 \(g'\) 精确记账。</p>
+
+<figure class="lab" id="fig-gear">
+  <div class="lab-head"><span class="fig-no">图 2-13</span><h3>内层把宽度按 \(g'\) 拉长</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="x 轴经平方映射到 u 轴，宽度被拉长">
+    <title>x 轴到 u 轴的传动比</title>
+    <desc>下面一条是 x 轴，从 0 到 2；上面一条是 u 轴，从 0 到 4。灰线把每个 x 映到 u 等于 x 平方，等距的 x 刻度在 u 轴上越往右拉得越开。x 等于 0.8 处取一小段 dx 等于 0.10，映到 u 轴上是 du 约 0.170。金色短杠标出这两段。</desc>
+  </svg></div>
+  <figcaption class="lab-foot"><p>上面是 \(u\) 轴，下面是 \(x\) 轴，灰线把 \(x\) 映到 \(u=x^2\)。等距的 \(x\) 刻度在 \(u\) 轴上被越拉越开：靠近 2 的地方，同样的 \(\Delta x\) 换来的 \(\Delta u\) 大得多。金色短杠是 \(x=0.8\) 处的一小段：\(\mathrm dx=0.10\) 映成 \(\mathrm du\approx0.170\)，比值就是传动比 \(2x=1.60\)。换元换的正是这个宽度账本。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-13-02">认出内层导数</h2>
+
+<p>实际操作不必先写出 \(g\)，只要从被积式里认出“某个式子的导数”。两个标准例。</p>
+
+<p>\(\displaystyle\int 2x\cos(x^2)\,\mathrm dx\)：见到 \(x^2\) 就想它的导数 \(2x\)，正好在。取 \(u=x^2\)，\(\mathrm du=2x\,\mathrm dx\)，积分变成 \(\int\cos u\,\mathrm du=\sin u+C=\sin(x^2)+C\)。求导核对：\(\cos(x^2)\cdot2x\)，通过。</p>
+
+<p>\(\displaystyle\int\frac{\mathrm dx}{x\ln x}\)：见到 \(\ln x\) 就想 \(1/x\)，也正好在。取 \(u=\ln x\)，\(\mathrm du=\mathrm dx/x\)，积分变成 \(\int\frac{\mathrm du}{u}=\ln|u|+C=\ln|\ln x|+C\)。求导核对：\(\frac{1}{\ln x}\cdot\frac1x\)，通过。</p>
+
+<p>反过来，\(\int\cos(x^2)\,\mathrm dx\) 就凑不出来：缺了 \(2x\) 这个因子，硬把 \(u=x^2\) 代进去会多出一个 \(1/(2x)\)，而 \(x\) 还在，换元没换干净。这个积分确实没有初等原函数，不是技巧不够。</p>
+
+<div class="wrong">
+  <span class="tag">漏掉内层导数</span>
+  <p>把 \(\int\cos(x^2)\,\mathrm dx\) 写成 \(\sin(x^2)+C\)。</p>
+  <p>求导一验：\(\sin(x^2)\) 的导数是 \(2x\cos(x^2)\)，多出 \(2x\)。被积式里没有这个因子，所以它不是原函数。这个积分没有初等表达式，只能写成特殊函数或数值算。</p>
+</div>
+
+<h2 id="s-L1-13-03">换限：端点跟着变量走</h2>
+
+<p>把换元等式两边从 \(a\) 积到 \(b\)。左边用原函数 \(F(g(x))\) 代值，得 \(F(g(b))-F(g(a))\)；右边按 \(u\) 积，端点就是 \(g(a)\) 与 \(g(b)\)：</p>
+
+<div class="eq" id="eq-2-2-13-03">
+  \[ \int_a^b f(g(x))\,g'(x)\,\mathrm dx=\int_{g(a)}^{g(b)}f(u)\,\mathrm du. \]
+</div>
+
+<p>两个要点。第一，换限之后<b>不必回代</b>：右边算完就是答案，因为端点已经跟着变量换过了。若不换限而回代，也可以，但两条路不能混着走一半。</p>
+
+<p>第二，新下限永远是 \(g(a)\)，新上限永远是 \(g(b)\)，<b>不按数值大小重排</b>。若 \(g\) 递减，\(g(a)&gt;g(b)\)，上限比下限小，看着别扭，但 \(\mathrm du\) 会自带一个负号，两边的负号正好抵消。手动再补一个负号，就错了两次。</p>
+
+<p>还有一种情形：若 \(g(a)=g(b)\)（内层先升后降），右边上下限相同、积分是 0，左边也确实为 0，正负面积相抵。公式照样成立，不必特殊处理。</p>
+
+<figure class="lab" id="fig-area2">
+  <div class="lab-head"><span class="fig-no">图 2-14</span><h3>换完变量，面积一分不少</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="换元前后两块面积相等">
+    <title>换元前后面积相等</title>
+    <desc>左图横轴 x 从 0 到 2，曲线是 x 乘 e 的 x 平方次方，阴影取到 b 等于 1.5；右图横轴 u 从 0 到 4，曲线是二分之一 e 的 u 次方，阴影取到 u 等于 2.25。两块阴影形状完全不同，数值都是 4.2439。</desc>
+  </svg></div>
+  <figcaption class="lab-foot"><p>左图是 \(xe^{x^2}\) 在 \([0,b]\) 下的面积，右图是换元后 \(\frac12e^u\) 在 \([0,b^2]\) 下的面积，取 \(b=1.5\)。横轴、纵轴、形状全变了，两块面积都是 \(4.2439\)，一个数都不差。这就是换限的含义：端点跟着变量走（\(0\to0\)、\(b\to b^2\)），宽度账由 \(\mathrm du\) 补齐。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">换限后按大小排序</span>
+  <p>\(u=1-x\) 把 \([0,1]\) 映成 \([1,0]\) 倒过来，于是把新上下限写成 \(0\) 到 \(1\)。</p>
+  <p>新下限是 \(g(0)=1\)，新上限是 \(g(1)=0\)，应写 \(\int_1^0\)。上下限表示方向，不表示大小；写成 \(\int_0^1\) 会差一个负号。\(\mathrm du=-\mathrm dx\) 已经把这个负号记在账上了。</p>
+</div>
+
+<h2 id="s-L1-13-04">开方先问范围</h2>
+
+<p>遇到 \(\sqrt{a^2-x^2}\) 这类“平方差开根”，用 \(x=a\sin\theta\) 把根号消掉，靠的是 \(1-\sin^2\theta=\cos^2\theta\)。代价是必须写明 \(\theta\) 的范围。取 \(\theta\in[-\pi/2,\pi/2]\)，在这个区间上 \(\cos\theta\ge0\)，所以</p>
+
+<div class="eq" id="eq-2-2-13-04">
+  \[ \sqrt{a^2-x^2}=a\sqrt{1-\sin^2\theta}=a|\cos\theta|=a\cos\theta. \]
+</div>
+
+<p>那个绝对值不能丢。若把 \(\theta\) 取在 \([\pi/2,3\pi/2]\)，\(\cos\theta\le0\)，开方后就必须写 \(-a\cos\theta\)。两种取法都对，只要范围与符号配套；错的是不写范围就写 \(\cos\theta\)。</p>
+
+<p>算 \(\int_0^a\sqrt{a^2-x^2}\,\mathrm dx\)：端点 \(x=0\to\theta=0\)，\(x=a\to\theta=\pi/2\)，\(\mathrm dx=a\cos\theta\,\mathrm d\theta\)，于是</p>
+
+<div class="eq" id="eq-2-2-13-05">
+  \[ \int_0^a\sqrt{a^2-x^2}\,\mathrm dx=a^2\int_0^{\pi/2}\cos^2\theta\,\mathrm d\theta=a^2\cdot\frac\pi4=\frac{\pi a^2}{4}. \]
+</div>
+
+<p>结果一眼可验：\(y=\sqrt{a^2-x^2}\) 是圆的上半支，\(x\) 从 0 扫到 \(a\) 正好是四分之一圆，面积 \(\pi a^2/4\)。\(a=1\) 时是 \(0.7854\)；用中点法切四条粗算得 \(0.7960\)，差 \(1.3\%\)，合理。</p>
+
+<figure class="lab" id="fig-circ">
+  <div class="lab-head"><span class="fig-no">图 2-15</span><h3>四分之一圆：换元之后一眼可验</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="四分之一圆与三角换元">
+    <title>四分之一圆的面积</title>
+    <desc>横轴 x 从 0 到 2，纵轴 0 到 2。青线是半径为 1.2 的四分之一圆弧，阴影是 x 从 0 到 1.2 的弧下面积。读数面积为三分之派 a 平方，等于 1.1310。</desc>
+  </svg></div>
+  <figcaption class="lab-foot"><p>阴影是 \(\int_0^a\sqrt{a^2-x^2}\,\mathrm dx\)，也就是四分之一圆。图中取 \(a=1.2\)，面积 \(\pi a^2/4=1.1310\)，与几何面积完全一致。三角换元 \(x=a\sin\theta\) 把这段圆弧重新参数化成 \(\theta\) 从 0 到 \(\pi/2\)，被积函数随之变成 \(a^2\cos^2\theta\)——根号没了，剩下的是三角函数。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">三角换元不写范围</span>
+  <p>写 \(\sqrt{a^2-x^2}=a\sin\theta\)，或者写 \(=a\cos\theta\) 而不说明 \(\theta\) 在哪儿。</p>
+  <p>\(x=a\sin\theta\) 才有 \(a^2-x^2=a^2\cos^2\theta\)，不是 \(a^2\sin^2\theta\)。而且 \(\sqrt{\cos^2\theta}=|\cos\theta|\)，正负由范围决定。不写 \(\theta\in[-\pi/2,\pi/2]\)，符号就没有依据。</p>
+</div>
+
+<h2 id="s-L1-13-05">一个算例，两种复核</h2>
+
+<p>求 \(\displaystyle\int_0^2xe^{x^2}\,\mathrm dx\)。取 \(u=x^2\)，\(\mathrm du=2x\,\mathrm dx\)，即 \(x\,\mathrm dx=\mathrm du/2\)。端点跟着换：\(x=0\to u=0\)，\(x=2\to u=4\)。</p>
+
+<div class="eq" id="eq-2-2-13-06">
+  \[ \int_0^2xe^{x^2}\,\mathrm dx=\frac12\int_0^4e^u\,\mathrm du=\frac12(e^4-1)=\frac{54.59815-1}{2}=26.7991. \]
+</div>
+
+<p>回代复核：原函数是 \(e^{x^2}/2\)，代 2 与 0 得 \((e^4-1)/2\)，一致。合理性：被积函数从 0 单调增到 \(2e^4\approx109.196\)，平均值 \(26.7991/2=13.3996\)，落在两端之间且偏下，符合“凸增、面积多来自右端”的直觉。</p>
+
+<p>若忘了换限、把 \(u\) 的上限仍写成 2，会得 \((e^2-1)/2\approx3.1945\)，只有正确值的 \(11.9\%\)。这个数看着不算离谱，所以错得特别隐蔽——必须靠换限这一步拦住。</p>
+
+<div class="wrong">
+  <span class="tag">定积分换元不换限</span>
+  <p>\(\int_0^2xe^{x^2}\mathrm dx\) 换成 \(u=x^2\) 后，仍代 \(u=0\) 和 \(u=2\)。</p>
+  <p>端点必须映成 \(0^2=0\)、\(2^2=4\)。不换限得 \(3.1945\)，真值 \(26.7991\)，差八倍多。换元时把“旧端点、新端点”写在草稿上，比记口诀可靠。</p>
+</div>
+
+<h2 id="s-L1-13-06">公式压不上去的三种情形</h2>
+
+<p>这条公式要求被积式整体是 \(f(g(x))g'(x)\)。三种情形不满足，硬套就出错。</p>
+
+<p><b>缺内层导数。</b>\(\int\cos(x^2)\,\mathrm dx\) 没有 \(2x\)，换元换不干净，原函数也不是初等函数。此时正确的回答是“积不出来”，而不是造一个 \(\sin(x^2)\)。</p>
+
+<p><b>内层不单调。</b>用 \(u=x^2\) 处理 \(\int_{-1}^{1}x^2\,\mathrm dx\)，同一个 \(u\) 对应 \(x=\pm\sqrt u\) 两支，不能混。要么拆成 \([-1,0]\) 与 \([0,1]\) 分别换元，要么直接用基本定理。</p>
+
+<p><b>换完还残留旧变量。</b>换元之后式子里若还有 \(x\)，说明 \(\mathrm dx\) 没换干净，或者 \(g'\) 没配平。这时候回头检查，不要继续往下算。</p>
+
+<p>这三条不是技巧不足，而是公式的前提。前提不满足时该做的是拆区间、配方、或者改用数值方法，而不是把公式硬压上去。换元不是换字母，是换一个可逆的参数化；参数化丢了单射，账本就对不上。</p>
+
+<h2 id="s-L1-13-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(\displaystyle\int(2x+1)^5\,\mathrm dx\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取 \(u=2x+1\)，\(\mathrm du=2\,\mathrm dx\)：\(\int u^5\frac{\mathrm du}{2}=\frac{u^6}{12}+C=\frac{(2x+1)^6}{12}+C\)。</p>
+    <p>核对：求导得 \(\frac{6(2x+1)^5\cdot2}{12}=(2x+1)^5\)，通过。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(\displaystyle\int_e^{e^2}\frac{\mathrm dx}{x\ln x}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取 \(u=\ln x\)，\(\mathrm du=\mathrm dx/x\)；端点 \(x=e\to u=1\)，\(x=e^2\to u=2\)。</p>
+    <p>\(\int_1^2\frac{\mathrm du}{u}=\ln2-\ln1=\ln2\approx0.6931\)。</p>
+    <p>核对：原函数 \(\ln|\ln x|\) 在 \(e^2\) 处为 \(\ln2\)，在 \(e\) 处为 0，差 \(\ln2\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>用 \(u=x^2\) 直接算 \(\int_{-1}^{1}x^2\,\mathrm dx\) 会得到什么？错在哪里？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>若写 \(\frac12\int_1^1\sqrt u\,\mathrm du=0\)，错两处：被积式缺 \(2x\) 因子，不是“外层 × 内层导数”；且 \(u=x^2\) 在 \([-1,1]\) 上不单调，\(x=\pm\sqrt u\) 两支被混在一起，端点还都变成 1。</p>
+    <p>正确做法是拆成 \([-1,0]\) 与 \([0,1]\) 分别换元，或直接用基本定理得 \(\frac{x^3}{3}\Big|_{-1}^{1}=\frac23\approx0.6667\)。</p>
+    <p>换元不是换字母，是换一个可逆的参数化。区间上不单调，就必须分段。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-12.html"><span class="dir">上一课 · L1-12</span><span class="to">← 定积分与微积分基本定理</span></a><a class="next" href="L1-14.html"><span class="dir">下一课 · L1-14</span><span class="to">分部积分法 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 2-13 传动比：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-gear svg');
+    var XL = 90, XR = 650, UX = 90, UR = 650;
+    var YX = 244, YU = 92;
+    function PX(x){ return XL + x / 2 * (XR - XL); }
+    function PU(u){ return UX + u / 4 * (UR - UX); }
+    function draw(){
+      L.clear(svg);
+      var x, u;
+      el('line', {x1: XL, y1: YX, x2: XR, y2: YX, class: 'axis'}, svg);
+      el('line', {x1: UX, y1: YU, x2: UR, y2: YU, class: 'axis'}, svg);
+      el('text', {x: XR, y: YX + 40, 'text-anchor': 'end', class: 'lbl', text: 'x'}, svg);
+      el('text', {x: UR, y: YU - 34, 'text-anchor': 'end', class: 'lbl', text: 'u = x²'}, svg);
+
+      for(x = 0; x <= 2.001; x += 0.2){
+        el('line', {x1: PX(x), y1: YX - 5, x2: PX(x), y2: YX + 5, class: 'axis'}, svg);
+      }
+      [0, 0.4, 0.8, 1.2, 1.6, 2].forEach(function(t){
+        el('text', {x: PX(t), y: YX + 20, 'text-anchor': 'middle', class: 'lbl', text: num(t, 1)}, svg);
+      });
+      for(u = 0; u <= 4.001; u += 0.5){
+        el('line', {x1: PU(u), y1: YU - 5, x2: PU(u), y2: YU + 5, class: 'axis'}, svg);
+      }
+      [0, 1, 2, 3, 4].forEach(function(t){
+        el('text', {x: PU(t), y: YU - 12, 'text-anchor': 'middle', class: 'lbl', text: String(t)}, svg);
+      });
+      for(x = 0; x <= 2.001; x += 0.2){
+        el('line', {x1: PX(x), y1: YX - 4, x2: PU(x * x), y2: YU + 4, class: 'ghost'}, svg);
+      }
+
+      var x0 = 0.8, x1 = 0.9, u0 = x0 * x0, u1 = x1 * x1;
+      el('line', {x1: PX(x0), y1: YX, x2: PX(x1), y2: YX,
+        style: 'stroke:var(--warm);stroke-width:7;stroke-linecap:round'}, svg);
+      el('line', {x1: PU(u0), y1: YU, x2: PU(u1), y2: YU,
+        style: 'stroke:var(--warm);stroke-width:7;stroke-linecap:round'}, svg);
+      el('line', {x1: PX(x0), y1: YU + 4, x2: PX(x0), y2: YX,
+        style: 'stroke:var(--red);stroke-width:1;stroke-dasharray:3 3'}, svg);
+      el('line', {x1: PU(u0), y1: YU + 4, x2: PU(u0), y2: YX,
+        style: 'stroke:var(--red);stroke-width:1;stroke-dasharray:3 3'}, svg);
+      el('circle', {cx: PX(x0), cy: YX, r: 3.5, class: 'dot2'}, svg);
+      el('circle', {cx: PU(u0), cy: YU, r: 3.5, class: 'dot2'}, svg);
+
+      el('text', {x: PU(u0) + 8, y: YU - 26, class: 'lbl', style: 'fill:var(--red)', text: 'du = 0.170'}, svg);
+      el('text', {x: PX(x0) - 8, y: YX + 44, 'text-anchor': 'end', class: 'lbl', style: 'fill:var(--warm)', text: 'dx = 0.10'}, svg);
+      el('text', {x: PX(0.08), y: YU - 40, class: 'lbl', text: 'u 轴'}, svg);
+      el('text', {x: PX(0.08), y: YX + 44, class: 'lbl', text: 'x 轴'}, svg);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 2-14 换元前后面积：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-area2 svg');
+    var T = 36, B = 262;
+    var a1 = 82, b1 = 342, a2 = 420, b2 = 668;
+    function X1(t){ return a1 + t / 2 * (b1 - a1); }
+    function Y1(v){ return B - v / 16 * (B - T); }
+    function X2(u){ return a2 + u / 4 * (b2 - a2); }
+    function Y2(v){ return B - v / 5.2 * (B - T); }
+    var bv = 1.5, ub = bv * bv;
+    function draw(){
+      L.clear(svg);
+      var t, v;
+      for(t = 0; t <= 2.001; t += 0.5){
+        el('line', {x1: X1(t), y1: T, x2: X1(t), y2: B, class: 'grid'}, svg);
+        el('text', {x: X1(t), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: num(t, 1)}, svg);
+      }
+      for(v = 0; v <= 15; v += 5){
+        el('line', {x1: a1, y1: Y1(v), x2: b1, y2: Y1(v), class: 'grid'}, svg);
+        el('text', {x: a1 - 9, y: Y1(v) + 4, 'text-anchor': 'end', class: 'lbl', text: String(v)}, svg);
+      }
+      for(t = 0; t <= 4.001; t += 1){
+        el('line', {x1: X2(t), y1: T, x2: X2(t), y2: B, class: 'grid'}, svg);
+        el('text', {x: X2(t), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: String(t)}, svg);
+      }
+      for(v = 0; v <= 4.5; v += 1.5){
+        el('line', {x1: a2, y1: Y2(v), x2: b2, y2: Y2(v), class: 'grid'}, svg);
+        el('text', {x: a2 - 9, y: Y2(v) + 4, 'text-anchor': 'end', class: 'lbl', text: num(v, 1)}, svg);
+      }
+      el('line', {x1: a1, y1: B, x2: b1, y2: B, class: 'axis'}, svg);
+      el('line', {x1: a1, y1: T, x2: a1, y2: B, class: 'axis'}, svg);
+      el('line', {x1: a2, y1: B, x2: b2, y2: B, class: 'axis'}, svg);
+      el('line', {x1: a2, y1: T, x2: a2, y2: B, class: 'axis'}, svg);
+      el('text', {x: b1, y: B + 34, 'text-anchor': 'end', class: 'lbl', text: 'x'}, svg);
+      el('text', {x: b2, y: B + 34, 'text-anchor': 'end', class: 'lbl', text: 'u'}, svg);
+      el('text', {x: a1, y: T - 10, class: 'lbl', style: 'fill:var(--accent)', text: 'x e^(x²)'}, svg);
+      el('text', {x: a2, y: T - 10, class: 'lbl', style: 'fill:var(--red)', text: '(1/2) e^u'}, svg);
+
+      var d1 = 'M' + X1(0).toFixed(2) + ' ' + Y1(0).toFixed(2);
+      for(var k = 1; k <= 40; k++){
+        var tt = bv * k / 40;
+        d1 += 'L' + X1(tt).toFixed(2) + ' ' + Y1(tt * Math.exp(tt * tt)).toFixed(2);
+      }
+      d1 += 'L' + X1(bv).toFixed(2) + ' ' + Y1(0).toFixed(2) + 'Z';
+      el('path', {d: d1, style: 'fill:var(--accent);fill-opacity:0.16;stroke:none'}, svg);
+
+      var d2 = 'M' + X2(0).toFixed(2) + ' ' + Y2(0).toFixed(2);
+      for(var m = 1; m <= 40; m++){
+        var uu = ub * m / 40;
+        d2 += 'L' + X2(uu).toFixed(2) + ' ' + Y2(0.5 * Math.exp(uu)).toFixed(2);
+      }
+      d2 += 'L' + X2(ub).toFixed(2) + ' ' + Y2(0).toFixed(2) + 'Z';
+      el('path', {d: d2, style: 'fill:var(--red);fill-opacity:0.15;stroke:none'}, svg);
+
+      el('path', {d: L.plot(function(px){
+        var x = (px - a1) / (b1 - a1) * 2;
+        return Y1(x * Math.exp(x * x));
+      }, a1, b1, T, B, 200), class: 'curve'}, svg);
+      el('path', {d: L.plot(function(px){
+        var u = (px - a2) / (b2 - a2) * 4;
+        return Y2(0.5 * Math.exp(u));
+      }, a2, b2, T, B, 200), style: 'fill:none;stroke:var(--red);stroke-width:2.2'}, svg);
+
+      el('line', {x1: X1(bv), y1: B, x2: X1(bv), y2: Y1(bv * Math.exp(bv * bv)), class: 'ghost'}, svg);
+      el('line', {x1: X2(ub), y1: B, x2: X2(ub), y2: Y2(0.5 * Math.exp(ub)), class: 'ghost'}, svg);
+      el('text', {x: X1(bv) + 8, y: Y1(4.2), class: 'lbl', text: 'b = 1.5'}, svg);
+      el('text', {x: X2(ub) + 8, y: Y2(2.2), class: 'lbl', text: 'u = 2.25'}, svg);
+      el('text', {x: X1(0.62), y: Y1(5.2), class: 'lbl', style: 'fill:var(--accent)', text: '4.2439'}, svg);
+      el('text', {x: X2(0.72), y: Y2(2.4), 'text-anchor': 'middle', class: 'lbl',
+        style: 'fill:var(--red)', text: '4.2439'}, svg);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 2-15 四分之一圆：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-circ svg');
+    var L0 = 90, R = 668, T = 34, B = 270;
+    function X(v){ return L0 + v / 2 * (R - L0); }
+    function Y(v){ return B - v / 2 * (B - T); }
+    function draw(){
+      L.clear(svg);
+      var i, j, a = 1.2;
+      for(i = 0; i <= 2.001; i += 0.5){
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, svg);
+        el('text', {x: X(i), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: num(i, 1)}, svg);
+      }
+      for(j = 0; j <= 2.001; j += 0.5){
+        el('line', {x1: L0, y1: Y(j), x2: R, y2: Y(j), class: 'grid'}, svg);
+        el('text', {x: L0 - 10, y: Y(j) + 4, 'text-anchor': 'end', class: 'lbl', text: num(j, 1)}, svg);
+      }
+      el('line', {x1: L0, y1: B, x2: R, y2: B, class: 'axis'}, svg);
+      el('line', {x1: L0, y1: T, x2: L0, y2: B, class: 'axis'}, svg);
+      el('text', {x: R, y: B + 34, 'text-anchor': 'end', class: 'lbl', text: 'x'}, svg);
+
+      var d = 'M' + X(0).toFixed(2) + ' ' + Y(0).toFixed(2);
+      for(var k = 1; k <= 90; k++){
+        var th = Math.PI / 2 * k / 90;
+        d += 'L' + X(a * Math.sin(th)).toFixed(2) + ' ' + Y(a * Math.cos(th)).toFixed(2);
+      }
+      d += 'L' + X(0).toFixed(2) + ' ' + Y(0).toFixed(2) + 'Z';
+      el('path', {d: d, style: 'fill:var(--accent);fill-opacity:0.15;stroke:none'}, svg);
+
+      el('path', {d: L.plot(function(px){
+        var x = (px - L0) / (R - L0) * 2;
+        var q = a * a - x * x;
+        return Y(q > 0 ? Math.sqrt(q) : 0);
+      }, L0, X(a), T, B, 200), class: 'curve'}, svg);
+
+      el('line', {x1: X(0), y1: Y(0), x2: X(a * Math.cos(Math.PI / 4)), y2: Y(a * Math.sin(Math.PI / 4)),
+        style: 'stroke:var(--warm);stroke-width:1.6'}, svg);
+      el('text', {x: X(0.14), y: Y(0.66), class: 'lbl', style: 'fill:var(--warm)', text: 'a = 1.2'}, svg);
+      el('text', {x: X(0.84), y: Y(0.92), class: 'lbl', text: 'π a² / 4 = 1.1310'}, svg);
+      el('text', {x: X(0.46), y: Y(0.24), class: 'lbl', style: 'fill:var(--accent)', text: 'θ'}, svg);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

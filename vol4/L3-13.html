@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-13 二阶线性偏微分方程的分类 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-13.html">13</a><a href="L3-14.html">14</a><a href="L3-15.html">15</a>
+    <a href="L3-16.html">16</a><a href="L3-17.html">17</a><a href="L3-18.html">18</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 3 章 · L3-13</span></div>
+  <h1>二阶线性偏微分方程的分类</h1>
+  <p class="standfirst">把同样一个尖脉冲交给三个方程。交给 \(u_{tt}-c^2u_{xx}=0\)，它分成两半，原样向左右跑开，棱角一点都不钝；交给 \(u_t-au_{xx}=0\)，它当场化开，任意小的时间之后整条线上处处非零；交给 \(u_{xx}+u_{yy}=0\)：你连“初始时刻”都拿不出来，只给一条边界，内部就被钉死。三件事差得这么远，写成方程却只差几个系数。真正决定命运的，是二阶项的系数凑出的一个数。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-18 链式法则、L1-20 曲线积分</span>
+    <span>这一节解决：判别式 · 特征线 · 三种标准型 · 定解条件为何不同</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该回哪一节补工具。</p>
+  <p>一、沿一条曲线 \(y=y(x)\) 走，函数 \(u\) 的一阶导数怎么用 \(u_x,u_y\) 展开？二、二阶常系数线性方程 \(y''+py'+qy=0\) 的通解，由特征方程的根怎么定？三、随手写一个二次型 \(Ax^2+2Bxy+Cy^2\)，你怎么一眼看出它对应椭圆、抛物线还是双曲线？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、\(\dfrac{\mathrm du}{\mathrm dx}=u_x+u_y\dfrac{\mathrm dy}{\mathrm dx}\)；再求一次导就出现 \(u_{xx},u_{xy},u_{yy}\) 与斜率平方；见 <a href="../vol2/L1-18.html">L1-18</a>。</p>
+    <p>二、看判别式：两相异实根给两个指数，重根给 \(e^{rx}(C_1+C_2x)\)，共轭复根给振荡；见 <a href="../vol2/L1-25.html">L1-25</a>。这一节的“三类”就是同一件事换到偏导数上。</p>
+    <p>三、算 \(B^2-AC\)：正、零、负分别对应双曲、抛物、椭圆。名字是从二次型的等高线借来的，跟方程的解长什么样无关。</p>
+  </div></details>
+</div>
+
+<p class="lede">两个自变量的二阶线性方程，最高阶那一层只有三个系数 \(A,2B,C\)。低阶项再多、再大，也只能改变解在细节上怎么走，改不了“信息往哪里传”。分类的全部工作，就是把这个结论说清楚：先把二阶部分写成对称矩阵，再看它的行列式。</p>
+
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="laplace" data-vol="4">∇²</button> 拉普拉斯算符、<button type="button" class="sym-hit" data-sym="dalem" data-vol="4">□</button> 达朗贝尔算符、<button type="button" class="sym-hit" data-sym="phi" data-vol="4">φ</button> 场的取值、<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> 本征值。点一下看卡片。</p>
+
+<h2 id="s-L3-13-01">判别式：一个符号，三种命运</h2>
+
+<p>先把方程摆到桌上：</p>
+
+<div class="eq" id="eq-4-3-13-01">
+  \[ A\,u_{xx}+2B\,u_{xy}+C\,u_{yy}+D\,u_x+E\,u_y+Fu=G. \]
+</div>
+
+<p>交叉项前面写 \(2B\) 不是笔误。这样二阶部分的系数矩阵正好是对称的 \(\begin{pmatrix}A&B\\B&C\end{pmatrix}\)，行列式是 \(AC-B^2\)，对角化时不用再补因子。分类只看这个行列式的符号：</p>
+
+<div class="eq" id="eq-4-3-13-02">
+  \[ B^2-AC\gt0:\ \text{双曲};\qquad B^2-AC=0:\ \text{抛物};\qquad B^2-AC\lt0:\ \text{椭圆}. \]
+</div>
+
+<p>为什么恰好三类？二阶实对称矩阵在可逆线性换元下只有三种惯性指数：两个同号且都不为零、有一个为零、两个异号。换元不改变“有没有实方向能让二阶部分退化”，所以这三类穷尽了所有可能。</p>
+
+<p>这里最容易犯的错，是只盯 \(AC\) 的符号。取 \(A=1\)、\(B=2\)、\(C=1\)：\(AC=1\gt0\)，看着像椭圆；可 \(B^2-AC=3\gt0\)，它是双曲型，方程 \(u_{xx}+4u_{xy}+u_{yy}=0\) 有两条实特征线。漏掉 \(2B\) 这一项，等于把弯曲的坐标系当成正交的坐标系，分类直接翻面。</p>
+
+<figure class="lab" id="fig-disc">
+  <div class="lab-head"><span class="fig-no">图 3-01</span><h3>系数平面上的一条分界，与它挑出的特征方向</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 400" role="img" aria-label="左图在系数平面上标出双曲、抛物、椭圆三块区域与一个双曲点，右图画出该点的两条实特征方向">
+      <title>判别式决定类型与特征方向</title>
+      <desc>左图横轴为 A、纵轴为 C，两条坐标轴线是 B 等于零时的抛物分界；第二、四象限标双曲，第一、三象限标椭圆，点 (1, −1) 落在双曲区。右图画该点给出的两条实特征方向，斜率分别为正一与负一。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左边把 \(B=0\) 时的分界画在 \((A,C)\) 平面上：两条坐标轴本身就是分界，轴上为抛物型，第二、四象限双曲，第一、三象限椭圆。青点是 \((A,C)=(1,-1)\)，判别式 \(B^2-AC=1\gt0\)。右边是这一点给出的两条实特征方向，斜率 \(+1\) 与 \(-1\)：它们是直线，因为二阶部分在那里退化，信息可以沿它们携带。把青点挪到第一象限，两条直线会一起消失，只剩一个叉号表示“没有实特征方向”。</p></figcaption>
+</figure>
+
+<p>算例 13.1 走一遍抛物型的全程。判断 \(u_{xx}+2u_{xy}+u_{yy}=0\)：\(A=1\)，\(2B=2\) 故 \(B=1\)，\(C=1\)，判别式 \(1-1=0\)，抛物型。特征方程是</p>
+
+<div class="eq" id="eq-4-3-13-03">
+  \[ \left(\frac{\mathrm dy}{\mathrm dx}\right)^2-2\left(\frac{\mathrm dy}{\mathrm dx}\right)+1=0, \]
+</div>
+
+<p>即 \((\mathrm dy/\mathrm dx-1)^2=0\)，重根，特征线是一族平行直线 \(y=x+\)常数。取 \(\xi=y-x\) 沿特征线，\(\eta=x\) 补一个独立方向，二阶部分只剩一个方向：</p>
+
+<div class="eq" id="eq-4-3-13-04">
+  \[ u_{\eta\eta}=0\qquad\Longrightarrow\qquad u=\eta F(\xi)+G(\xi)=xF(y-x)+G(y-x). \]
+</div>
+
+<p>核对：把 \(u=xF(y-x)+G(y-x)\) 代回去，每一项除 \(x\) 的线性因子外只依赖 \(y-x\)，算子 \((\partial_x+\partial_y)^2\) 作用为零，与标准型一致。量纲上 \(x,y\) 同单位（比如 m），\(\xi=y-x\) 也是 m；\(F,G\) 的自变量要无量纲时，另设一个长度尺度。</p>
+
+<p>这套判断只在系数为常数时全局有效。系数随位置变化时，\(B^2-AC\) 逐点算，类型可以在不同区域改变。Tricomi 方程 \(u_{xx}+xu_{yy}=0\) 就是例子：\(x\lt0\) 双曲、\(x=0\) 抛物、\(x\gt0\) 椭圆，一条“声速线”把两种区域分开。跨声速流动的数学困难，根子就在这里。</p>
+
+<h2 id="s-L3-13-02">特征线：方程管不住的那条曲线</h2>
+
+<p>要找的曲线，定义很朴素：沿着它走，方程不再能唯一确定 \(u\) 的二阶导数。若二阶导数在某个方向上可以自由取值，信息就能沿这个方向携带；若处处被钉死，就带不了。</p>
+
+<p>设曲线 \(y=y(x)\)。在曲线上给定 \(u\)、\(u_x\)、\(u_y\)，三个二阶导数 \(u_{xx}\)、\(u_{xy}\)、\(u_{yy}\) 要满足两个关系：一个是方程本身，另一个来自沿曲线求导。后者写成</p>
+
+<div class="eq" id="eq-4-3-13-05">
+  \[ \mathrm du_x=u_{xx}\,\mathrm dx+u_{xy}\,\mathrm dy,\qquad \mathrm du_y=u_{xy}\,\mathrm dx+u_{yy}\,\mathrm dy. \]
+</div>
+
+<p>三个未知量、三个方程，一般有唯一解。解不唯一（甚至无解）的临界情形，是三阶行列式为零：</p>
+
+<div class="eq" id="eq-4-3-13-06">
+  \[ \begin{vmatrix} A & 2B & C\\ \mathrm dx & \mathrm dy & 0\\ 0 & \mathrm dx & \mathrm dy \end{vmatrix}=0. \]
+</div>
+
+<p>展开这个行列式，得到特征方程</p>
+
+<div class="eq" id="eq-4-3-13-07">
+  \[ A\left(\frac{\mathrm dy}{\mathrm dx}\right)^2-2B\left(\frac{\mathrm dy}{\mathrm dx}\right)+C=0. \]
+</div>
+
+<p>解出来是</p>
+
+<div class="eq" id="eq-4-3-13-08">
+  \[ \frac{\mathrm dy}{\mathrm dx}=\frac{B\pm\sqrt{B^2-AC}}{A}. \]
+</div>
+
+<p>根的性质立刻把方程分成三类：判别式为正，两个实根，两族实特征线；为零，一个重根，一族；为负，一对共轭复根，实平面上没有特征线。“三类”不是分类学，是一个二次方程根的性质。</p>
+
+<p>和圆锥曲线是同一套代数。\(Ax^2+2Bxy+Cy^2=1\) 的判别式同样把曲线分成双曲线、抛物线、椭圆。区别只在把 \(x,y\) 换成了 \(\partial_x,\partial_y\)，把“图形”换成了“方向”。名字也由此而来：双曲型、抛物型、椭圆型，说的是那个二次型的等高线长什么样，与解的形状无关。</p>
+
+<div class="wrong">
+  <p><b>特征方程中间项的符号写反。</b>写成 \(A\,\mathrm dy^2+2B\,\mathrm dx\,\mathrm dy+C\,\mathrm dx^2=0\)，多一个加号。自检很快：取 \(u_{xx}-u_{yy}=0\)，\(A=1\)、\(B=0\)、\(C=-1\)，正确特征方程给 \(\mathrm dy^2-\mathrm dx^2=0\)，特征线 \(y=\pm x+\)常数；写成加号会得到 \(\mathrm dy^2-\mathrm dx^2\) 的相反符号，解出虚根，把双曲型误判成椭圆型。符号错了，后面每一句都跟着错，所以先用 \(B=0\) 的最简情形对一遍。</p>
+</div>
+
+<h2 id="s-L3-13-03">三种性格，全写在二阶项里</h2>
+
+<p><b>双曲型，代表是波动方程。</b>两族实特征线。初值的跳变沿特征线原样传播，不被抹平；影响区域是锥内，锥外为零。信息守恒、速度有限。</p>
+
+<p><b>抛物型，代表是热方程。</b>只有一族重特征线，可以理解为“时间方向”。方程缺一个二阶方向，横向被一阶时间导数接管。\(t\gt0\) 之后解立即无穷次可导，任何一点的温度依赖整个初始分布——数学上传播速度没有上限。</p>
+
+<p><b>椭圆型，代表是拉普拉斯方程。</b>没有实特征线。没有哪个方向能“逃开”方程的约束，任何一点的扰动都会影响整个区域。解在内部不能取极值（最大值原理），整块区域由边界唯一决定。它没有时间方向，所以叫“边值问题”。</p>
+
+<figure class="lab" id="fig-cone">
+  <div class="lab-head"><span class="fig-no">图 3-02</span><h3>两族特征线，围出一个点的依赖区域</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 400" role="img" aria-label="波动方程的两族特征线在时空中围成光锥，锥内两条特征线在 t 等于 2 秒处相隔 4 米">
+      <title>光锥与依赖区间</title>
+      <desc>横轴为 x 米，纵轴为 t 秒。青色实线与朱红虚线是从原点出发的两条特征线 x 等于正负 ct，c 取 1 米每秒，围成金色光锥。锥内另画若干平行虚线表示同族特征线。t 等于 2 秒处一条水平赭线连接两条边，标注底宽 4 米。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>青线是 \(x-ct=\) 常数，朱红虚线是 \(x+ct=\) 常数，两条边围出的金色区域就是原点事件的光锥。取 \(c=1\ \mathrm{m/s}\)，\(t=2\ \mathrm{s}\) 处底宽 \(2ct=4\ \mathrm{m}\)，这正好是达朗贝尔公式里积分区间的长度。锥外的点与原点没有因果关系：信号最快也只能贴着边跑。若这是热方程，图上不会有这两条边，任何一条水平线都与整条初始线相连——那是下一课要算的账。</p></figcaption>
+</figure>
+
+<p>三副性格的差别，全部由判别式符号决定，与系数的大小无关。把 \(c\) 从 \(1\) 改成 \(340\)，波动方程还是保跳变；把热扩散率 \(a\) 改成 \(10^{-9}\)，热方程还是抹跳变。数值只改变快慢，不改变类型。</p>
+
+<p>这里有个常被说反的因果：不是“因为它是波动方程所以有特征线”，而是“有两族实特征线，才叫双曲型”。特征线是代数事实，波动方程只是恰好住在这类里。</p>
+
+<h2 id="s-L3-13-04">定解条件的数目，由时间导数的阶数发话</h2>
+
+<p>条件的数目由方程里时间导数的阶数决定，不由习惯决定。</p>
+
+<p>双曲型：时间方向二阶，需要两个初值 \(u(x,0)\) 与 \(u_t(x,0)\)，再加边界条件。这是 Cauchy 问题。给多了会矛盾，给少了不唯一。抛物型：时间方向一阶，只需一个初值 \(u(x,0)\)，再加边界条件，叫初值–边值问题。椭圆型：没有时间方向，只给边界条件，Dirichlet、Neumann 或混合。</p>
+
+<p>椭圆型若硬给初值，通常不适定。Hadamard 的反例很干脆。在 \(y\gt0\) 解 \(u_{xx}+u_{yy}=0\)，给</p>
+
+<div class="eq" id="eq-4-3-13-09">
+  \[ u(x,0)=0,\qquad u_y(x,0)=\frac1n\sin(nx). \]
+</div>
+
+<p>直接验证 \(u=\dfrac{1}{n^2}\sin(nx)\sinh(ny)\)：对 \(x\) 求两次导给 \(-n^2\) 倍的 \(\sin\)，对 \(y\) 求两次导给 \(+n^2\) 倍的 \(\sinh\)，相加为零；\(y=0\) 时 \(\sinh0=0\)，\(u=0\)；\(u_y=\frac1n\sin(nx)\cosh(ny)\)，在 \(y=0\) 处正是 \(\frac1n\sin(nx)\)。解是对的。</p>
+
+<p>问题在稳定性。初值振幅 \(1/n\) 随 \(n\) 增大趋于零，两个初值可以任意接近零；但解里含 \(\sinh(ny)\sim\mathrm e^{ny}/2\)，在固定高度 \(y=1\) 处被放大到 \(\mathrm e^n/n^2\)，随 \(n\) 爆炸。初值的微小差别导致解的任意大差别，这就是不适定的定义。椭圆型只能给边界值。</p>
+
+<div class="note">
+  <p><b>数条件的顺序，别背口诀。</b>先数时间导数的阶数：二阶给两个初值，一阶给一个，没有时间方向就一个也不给、只给边界。再数空间边界：一段边界给一个条件，边界有几段就配几个。两件事分开数，比背“双曲两个、抛物一个、椭圆零个”可靠——三维椭圆问题在封闭曲面上只要一个 Dirichlet 条件，二维矩形却要四条边各一个。</p>
+</div>
+
+<h2 id="s-L3-13-05">化标准型：把算子拆成两个一阶因子</h2>
+
+<p>分类之后要做的事，是找一个坐标变换，把二阶部分化成三种最简形式之一。最省事的例子是 \(u_{xx}-u_{yy}=0\)。这里 \(A=1\)、\(B=0\)、\(C=-1\)，判别式 \(1\gt0\)，双曲型。特征方程 \((\mathrm dy/\mathrm dx)^2-1=0\) 给 \(y=\pm x+\)常数，两族直线分别是 \(x+y=\) 常数与 \(x-y=\) 常数。</p>
+
+<p>取新坐标 \(\xi=x+y\)、\(\eta=x-y\)。链式法则：\(\partial_x=\partial_\xi+\partial_\eta\)，\(\partial_y=\partial_\xi-\partial_\eta\)。两个算子相乘，交叉项相消：</p>
+
+<div class="eq" id="eq-4-3-13-10">
+  \[ \partial_x^2-\partial_y^2=(\partial_\xi+\partial_\eta)^2-(\partial_\xi-\partial_\eta)^2=4\,\partial_\xi\partial_\eta. \]
+</div>
+
+<p>方程变成 \(4u_{\xi\eta}=0\)，即 \(u_{\xi\eta}=0\)。它对 \(\eta\) 积分一次得 \(u_\xi=f(\xi)\)，再对 \(\xi\) 积分得</p>
+
+<div class="eq" id="eq-4-3-13-11">
+  \[ u=f(\xi)+g(\eta)=f(x+y)+g(x-y). \]
+</div>
+
+<p>这就是 d'Alembert 解，下一课会从行波的角度再讲一遍。标准型 \(u_{\xi\eta}=0\) 的含义很直白：两个特征方向彼此独立，方程对每个方向只要求“不随另一个方向变化”，于是各方向上的任意函数都能存活。左行一列、右行一列，叠加成通解。</p>
+
+<p>另两类照同样的思路办。抛物型取 \(\xi\) 沿唯一的重特征线，\(\eta\) 任取一个与它独立的方向（常取 \(\eta=x\)），二阶部分只剩 \(u_{\eta\eta}\)。椭圆型的两条特征线是复的，取 \(\xi=\operatorname{Re}\)、\(\eta=\operatorname{Im}\)，得到 \(u_{\xi\xi}+u_{\eta\eta}\)。三种标准型对应三个最简二阶算子：\(\partial_\xi\partial_\eta\)、\(\partial_\eta^2\)、\(\partial_\xi^2+\partial_\eta^2\)。</p>
+
+<p>把两条特征线的斜率调成相等，就是抛物型的现场。两族线各自是 \(y-\lambda_1x=\) 常数与 \(y-\lambda_2x=\) 常数；\(\lambda_1\to\lambda_2\) 时它们重合，图上只剩一族线，方程从 \((\partial_x+\lambda_1\partial_y)(\partial_x+\lambda_2\partial_y)u=0\) 退化成重因子，标准型从 \(u_{\xi\eta}\) 变成 \(u_{\eta\eta}\)，通解也从两个任意函数塌成一个。这条“重根 → 因子合并 → 通解少一个自由度”的链条，比记三个标准型有用。</p>
+
+<p>算例 13.2 用因式分解读同一件事。解 \(u_{xx}-4u_{xy}+3u_{yy}=0\)。\(A=1\)、\(B=-2\)、\(C=3\)，判别式 \(4-3=1\gt0\)，双曲型。把算子拆成两个一阶因子：</p>
+
+<div class="eq" id="eq-4-3-13-12">
+  \[ (\partial_x-\partial_y)(\partial_x-3\partial_y)u=0. \]
+</div>
+
+<p>展开验证：\(\partial_x^2-3\partial_x\partial_y-\partial_y\partial_x+3\partial_y^2=\partial_x^2-4\partial_x\partial_y+3\partial_y^2\)，正是原算子。令 \(v=(\partial_x-3\partial_y)u\)，方程变成 \((\partial_x-\partial_y)v=0\)，即 \(v\) 在 \(y+x=\) 常数的方向上不变，故 \(v=g(y+x)\)。再解 \((\partial_x-3\partial_y)u=g(y+x)\)，得</p>
+
+<div class="eq" id="eq-4-3-13-13">
+  \[ u=f(y+3x)+G(y+x), \]
+</div>
+
+<p>其中 \(G\) 是 \(g\) 的一个特解积分。特征线核对：特征方程 \(\lambda^2+4\lambda+3=0\)（把 \(\mathrm dy/\mathrm dx\) 记作 \(\lambda\)）的根是 \(-1\) 与 \(-3\)，即 \(\mathrm dy/\mathrm dx=-1,-3\)，对应 \(y+x=\) 常数、\(y+3x=\) 常数，与解里的两个任意函数一一对应。</p>
+
+<p>这条经验值得记住：常系数双曲型方程总能拆成两个一阶算子，解就是“沿两族特征线的任意函数之和”。d'Alembert 解不是特例，是这套代数的标准产物。</p>
+
+<div class="wrong">
+  <p><b>把低阶项算进类型。</b>看到 \(u_x\) 前面的系数很大，就说“方程偏双曲”。类型只由最高阶系数决定。\(u_{xx}+u_{yy}+1000u_x=0\) 仍然是椭圆型，那个 \(1000\) 只改变解随 \(x\) 增长的快慢，不改变它由边界唯一决定这件事。反过来，把二阶系数改小也不会让方程换类型，只会让特征方向变陡或变缓。</p>
+</div>
+
+<h2 id="s-L3-13-06">边界：这套分类在哪里开始不管用</h2>
+
+<p>分类定理的前提有三条：二阶、线性、系数足够光滑。三条缺一条，判决就要重写。三阶方程没有“一个判别式定三类”这回事；拟线性方程 \(a(u)u_{xx}+\cdots=0\) 的系数依赖解本身，类型会随着解走，激波两侧甚至可以是同一条方程的不同类型。空气动力学里的跨声速问题就卡在这里：解的未知性决定了方程的性质，不能先分类再求解。</p>
+
+<p>变系数方程另有一条纪律：类型是逐点的。Tricomi 方程 \(u_{xx}+xu_{yy}=0\) 在原点算出判别式为零，若据此宣布“抛物型”，就把整条 \(x\ne0\) 的区域错判了。这类方程必须分区讨论，不同区域的定解条件还要在交界线上匹配。边界条件也不能全局统一：椭圆区给边界值，双曲区给初值，交界处两者都要。</p>
+
+<p>还有一层：分类只保证“局部二阶部分长什么样”，不保证解存在、唯一、稳定。Hadamard 的例子已经说明，椭圆型配上 Cauchy 数据会不适定；双曲型若初值不光滑，经典解在特征线上不存在，只能谈弱解。分类是地图，不是通行证。下一节把双曲型那张地图走一遍，看看 \(f(x-ct)\) 与 \(g(x+ct)\) 各自负责哪一半初值。</p>
+
+<h2 id="s-L3-13-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>判断 \(u_{xx}+u_{yy}=0\) 与 \(u_t-u_{xx}=0\) 的类型。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>拉普拉斯：</b>\(A=1\)、\(B=0\)、\(C=1\)，\(B^2-AC=-1\lt0\)，椭圆型。没有实特征线，标准型已经是 \(u_{\xi\xi}+u_{\eta\eta}=0\)。</p>
+    <p><b>热方程：</b>把 \(t\) 当作第二个变量，\(A=1\)、\(B=0\)、\(C=0\)（没有 \(u_{tt}\) 项），\(B^2-AC=0\)，抛物型。特征方程给 \(\mathrm dt/\mathrm dx=0\)，特征线是 \(t=\) 常数。</p>
+    <p><b>要点：</b>抛物型的标志是“少一个二阶方向”。热方程只有一个时间导数，正对应一条重特征线。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>化 \(u_{xx}+2u_{xy}+u_{yy}+u_x=0\) 为标准型，并写出通解结构。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>类型：</b>\(B=1\)、\(A=C=1\)，\(B^2-AC=0\)，抛物型；特征线 \(y-x=\) 常数。</p>
+    <p><b>坐标与算子：</b>取 \(\xi=y-x\)、\(\eta=x\)。\(\partial_x+\partial_y=\partial_\eta\)，故二阶部分化为 \(u_{\eta\eta}\)；低阶项 \(u_x=u_\eta-u_\xi\)。方程变为</p>
+    <div class="eq" id="eq-4-3-13-14">\[ u_{\eta\eta}+u_\eta-u_\xi=0. \]</div>
+    <p><b>结构：</b>这是一阶 \(\xi\) 导数配二阶 \(\eta\) 导数的标准型，只有一族特征线，不能写成两个任意函数的和。令 \(v=u_\eta+u\)，则 \(v_\eta=u_{\eta\eta}+u_\eta=u_\xi\)；注意 \(v_\xi=u_{\xi\eta}+u_\xi\)，所以不能简单写成 \(v_\eta=v_\xi\)，只能留作一阶系统。</p>
+    <p><b>特解检验：</b>取 \(u=\mathrm e^{a\eta+(a^2+a)\xi}\)，则 \(u_{\eta\eta}+u_\eta-u_\xi=\left[a^2+a-(a^2+a)\right]u=0\)，对任意 \(a\) 成立。低阶项不改变类型，但改变解随 \(\xi\) 增长的速率。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>Tricomi 方程 \(u_{xx}+xu_{yy}=0\) 在哪些区域是什么类型？这说明什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>判别式：</b>\(A=1\)、\(B=0\)、\(C=x\)，故 \(B^2-AC=-x\)。\(x\lt0\) 时为正，双曲型；\(x=0\) 时为零，抛物型；\(x\gt0\) 时为负，椭圆型。</p>
+    <p><b>意义：</b>类型可以随位置改变。Tricomi 方程是跨声速流动的模型，亚声速区（椭圆）与超声速区（双曲）被一条抛物型“声速线”分开。</p>
+    <p><b>后果：</b>边界条件不能全局统一给。椭圆区给边界值，双曲区给初值，交界处还要匹配。激波与声速线的数学来源，就在这条分区线上。</p>
+    <p><b>要点：</b>“三类”是逐点的局部性质，变系数方程可以同时包含多类区域。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L3-14.html"><span class="dir">下一课 · L3-14</span><span class="to">波动方程与达朗贝尔解 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var el = window.Lab.el;
+
+  /* 图 3-01：判别式平面与特征方向，静态一帧，A=1，B=0，C=-1 */
+  (function(){
+    var svg = document.querySelector('#fig-disc svg');
+    var A = 1, B = 0, C = -1;
+    var x0 = 62, x1 = 336, y0 = 344, y1 = 62;
+    function ax(a){ return x0 + (a + 2) / 4 * (x1 - x0); }
+    function cy(c){ return y0 - (c + 2) / 4 * (y0 - y1); }
+
+    el('line', {x1:x0, y1:cy(0), x2:x1 + 10, y2:cy(0), class:'axis'}, svg);
+    el('line', {x1:ax(0), y1:y1 - 10, x2:ax(0), y2:y0 + 8, class:'axis'}, svg);
+    el('text', {x:x0 + 10, y:cy(0) - 8, style:'fill:var(--warm);font-size:10px', text:'抛物'}, svg);
+    el('text', {x:ax(0) + 7, y:y1 + 12, style:'fill:var(--warm);font-size:10px', text:'抛物'}, svg);
+
+    el('text', {x:ax(1), y:cy(1) + 4, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'middle', text:'椭圆'}, svg);
+    el('text', {x:ax(-1), y:cy(-1) + 4, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'middle', text:'椭圆'}, svg);
+    el('text', {x:ax(-1), y:cy(1) + 4, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'middle', text:'双曲'}, svg);
+    el('text', {x:ax(1), y:cy(-1) + 4, style:'fill:var(--muted);font-size:10.5px', 'text-anchor':'middle', text:'双曲'}, svg);
+    el('text', {x:x0 + 2, y:y0 + 22, style:'fill:var(--muted);font-size:10px', text:'轴线：B = 0 时的抛物分界'}, svg);
+    el('text', {x:x1 + 8, y:cy(0) + 18, style:'fill:var(--muted);font-size:10px', 'text-anchor':'end', text:'A'}, svg);
+    el('text', {x:ax(0) + 7, y:y1 - 8, style:'fill:var(--muted);font-size:10px', text:'C'}, svg);
+
+    el('circle', {cx:ax(A), cy:cy(C), r:6, style:'fill:var(--accent)'}, svg);
+    el('text', {x:ax(A) + 10, y:cy(C) - 9, style:'fill:var(--accent);font-size:10.5px', text:'(1, −1)'}, svg);
+
+    var cx = 528, cy = 200, R = 132;
+    el('line', {x1:cx - 150, y1:cy, x2:cx + 150, y2:cy, class:'axis'}, svg);
+    el('line', {x1:cx, y1:cy - 150, x2:cx, y2:cy + 150, class:'axis'}, svg);
+    el('text', {x:cx + 6, y:cy - 138, style:'fill:var(--muted);font-size:10px', text:'t'}, svg);
+    el('text', {x:cx + 138, y:cy + 18, style:'fill:var(--muted);font-size:10px', text:'x'}, svg);
+
+    var D = B * B - A * C, sq = Math.sqrt(D);
+    var s1 = (B + sq) / A, s2 = (B - sq) / A;
+    el('line', {x1:cx - R, y1:cy + s1 * R, x2:cx + R, y2:cy - s1 * R, style:'stroke:var(--accent);stroke-width:2.2'}, svg);
+    el('line', {x1:cx - R, y1:cy + s2 * R, x2:cx + R, y2:cy - s2 * R, style:'stroke:var(--red);stroke-width:2.2;stroke-dasharray:6 4'}, svg);
+    el('text', {x:cx + R - 30, y:cy - s1 * R + 16, style:'fill:var(--accent);font-size:10.5px', text:'斜率 +1'}, svg);
+    el('text', {x:cx + R - 34, y:cy - s2 * R - 8, style:'fill:var(--red);font-size:10.5px', text:'斜率 −1'}, svg);
+    el('text', {x:cx - 148, y:cy - 158, style:'fill:var(--muted);font-size:10px', text:'B²−AC = 1，两条实方向'}, svg);
+    el('text', {x:cx - 148, y:cy + 166, style:'fill:var(--muted);font-size:10px', text:'A=1，B=0，C=−1'}, svg);
+  })();
+
+  /* 图 3-02：光锥，静态一帧，c=1 m/s，事件在原点 */
+  (function(){
+    var svg = document.querySelector('#fig-cone svg');
+    var c = 1;
+    var X0 = 64, X1 = 676, T0 = 330, T1 = 58;
+    function px(x){ return X0 + (x + 3.2) / 6.4 * (X1 - X0); }
+    function pt(t){ return T0 - t / 3 * (T0 - T1); }
+
+    el('line', {x1:X0, y1:T0, x2:X1, y2:T0, class:'axis'}, svg);
+    el('line', {x1:px(0), y1:T0, x2:px(0), y2:T1 - 6, class:'axis'}, svg);
+    el('text', {x:X1 - 4, y:T0 + 19, style:'fill:var(--muted);font-size:10px', 'text-anchor':'end', text:'x / m'}, svg);
+    el('text', {x:px(0) + 8, y:T1 - 9, style:'fill:var(--muted);font-size:10px', text:'t / s'}, svg);
+    el('text', {x:X0, y:44, style:'fill:var(--muted);font-size:10px', text:'事件 (0, 0) 的光锥，c = 1 m/s'}, svg);
+
+    el('polygon', {points:px(0)+','+pt(0)+' '+px(-c*3)+','+pt(3)+' '+px(c*3)+','+pt(3), style:'fill:var(--warm);opacity:0.1'}, svg);
+    var b;
+    for(b = -3; b <= 3; b += 0.6){
+      el('line', {x1:px(b), y1:pt(0), x2:px(b + c * 3), y2:pt(3), style:'stroke:var(--accent);stroke-width:0.8;stroke-dasharray:3 4;opacity:0.45'}, svg);
+      el('line', {x1:px(b), y1:pt(0), x2:px(b - c * 3), y2:pt(3), style:'stroke:var(--red);stroke-width:0.8;stroke-dasharray:3 4;opacity:0.45'}, svg);
+    }
+    el('line', {x1:px(0), y1:pt(0), x2:px(c * 3), y2:pt(3), style:'stroke:var(--accent);stroke-width:2.2'}, svg);
+    el('line', {x1:px(0), y1:pt(0), x2:px(-c * 3), y2:pt(3), style:'stroke:var(--red);stroke-width:2.2;stroke-dasharray:6 4'}, svg);
+    el('circle', {cx:px(0), cy:pt(0), r:5.5, style:'fill:var(--ink)'}, svg);
+    el('circle', {cx:px(c * 2), cy:pt(2), r:5, style:'fill:var(--accent)'}, svg);
+    el('circle', {cx:px(-c * 2), cy:pt(2), r:5, style:'fill:var(--red)'}, svg);
+    el('line', {x1:px(-c * 2), y1:pt(2), x2:px(c * 2), y2:pt(2), style:'stroke:var(--warm);stroke-width:1.2;stroke-dasharray:5 4'}, svg);
+    el('text', {x:px(c * 2) + 8, y:pt(2) - 8, style:'fill:var(--accent);font-size:10.5px', text:'x = +2 m'}, svg);
+    el('text', {x:px(-c * 2) - 8, y:pt(2) - 8, style:'fill:var(--red);font-size:10.5px', 'text-anchor':'end', text:'x = −2 m'}, svg);
+    el('text', {x:px(0) + 8, y:pt(2) + 4, style:'fill:var(--warm);font-size:10.5px', text:'底宽 2ct = 4 m'}, svg);
+    el('text', {x:px(1.1), y:pt(0.55), style:'fill:var(--accent);font-size:10.5px', text:'x − ct = 0'}, svg);
+    el('text', {x:px(-1.2), y:pt(0.55), style:'fill:var(--red);font-size:10.5px', 'text-anchor':'end', text:'x + ct = 0'}, svg);
+  })();
+})();
+</script>
+</body>
+</html>

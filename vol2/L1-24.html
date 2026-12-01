@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-24 一阶线性方程与积分因子 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-19.html">19</a><a href="L1-20.html">20</a><a href="L1-21.html">21</a>
+    <a href="L1-22.html">22</a><a href="L1-23.html">23</a><a href="L1-24.html">24</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 4 章 · L1-24</span></div>
+  <h1>一阶线性方程与积分因子</h1>
+  <p class="standfirst">\(y'+y=x\) 拆不开：左边管 \(y\)，右边管 \(x\)，混在一处。但它的左边只差一个权重就能缝成 \((\mu y)'\)。找这个权重只用一次分离变量，而权重找对之后，方程就只剩一次积分。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-23 分离变量、L1-14 分部积分</span>
+    <span>这一节解决：标准形 · 积分因子 · 通解结构 · 存在区间</span>
+  </div>
+</header>
+
+<p class="lede">乘积求导展开是两项：\((\mu y)'=\mu y'+\mu'y\)。方程左边也是两项：\(\mu y'+\mu Py\)。两者只差一个条件 \(\mu'=\mu P\)——把“两项相加”变成“一项的导数”，这是整个方法的全部内容。</p>
+
+<h2 id="s-L1-24-01">先化标准形</h2>
+
+<p>一阶线性方程的标准形是</p>
+
+<div class="eq" id="eq-2-4-24-01">
+  \[ y'+P(x)y=Q(x). \]
+</div>
+
+<p>“线性”指 \(y\) 与 \(y'\) 都只以一次方出现，且系数只依赖 \(x\)。\(y'+y^2=x\) 不是线性的，\(yy'=x\) 也不是，\(\sin y\) 更不是。判断类型是第一步：类型错了，后面的公式全都不适用。</p>
+
+<p>若 \(y'\) 前有系数，先除。\(2y'+4y=6\) 要先化成 \(y'+2y=3\)，此时 \(P=2\)、\(Q=3\)。直接拿 \(P=4\) 去算，积分因子就成了 \(e^{4x}\)，代回去不成立。积分因子公式只对标准形成立，这一步没有捷径。</p>
+
+<p>线性方程有个结构上的好处：斜率 \(f(x,y)=Q(x)-P(x)y\) 对 \(y\) 是一次函数，所以“等斜率线”是直线，整族积分曲线彼此不相交、也不相切，形状被 \(P,Q\) 完全控制。</p>
+
+<h2 id="s-L1-24-02">把两项缝成一项</h2>
+
+<p>要找一个正的 \(\mu(x)\)，使 \(\mu y'+\mu Py=(\mu y)'\)。右边展开是 \(\mu y'+\mu'y\)，逐项对照，只需</p>
+
+<div class="eq" id="eq-2-4-24-02">
+  \[ \mu'=\mu P\quad\Longrightarrow\quad\frac{\mu'}{\mu}=P(x)\quad\Longrightarrow\quad\ln\mu=\int P(x)\,\mathrm dx\quad\Longrightarrow\quad\mu=e^{\int P(x)\mathrm dx}. \]
+</div>
+
+<p>这一步是分离变量（L1-23）。然后</p>
+
+<div class="eq" id="eq-2-4-24-03">
+  \[ (\mu y)'=\mu Q\quad\Longrightarrow\quad\mu y=\int\mu Q\,\mathrm dx+C\quad\Longrightarrow\quad y=e^{-\int P}\left[\int e^{\int P}Q\,\mathrm dx+C\right]. \]
+</div>
+
+<p>指数上那个常数不用写。\(\int P\,\mathrm dx\) 本应带一个 \(C_0\)，但它只让 \(\mu\) 多一个因子 \(e^{C_0}\)；乘在方程两边后整体约掉。这是可以省常数的唯一理由，得说出来，不能默认。</p>
+
+<p>右边也要乘 \(\mu\)。写成 \((\mu y)'=Q\) 是漏乘，量纲立刻不对：\(\mu y\) 与 \(Q\) 的单位不同。</p>
+
+<figure class="lab" id="fig-if">
+  <div class="lab-head"><span class="fig-no">图 4-04</span><h3>所有解都挤向同一条直线</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="一阶线性方程的解族与特解"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-iy">初值 \(y(0)\) <output id="o-iy">1.00</output></label><input id="s-iy" type="range" min="-2" max="3" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="if-read">y(0) = 1.00　C = 2.00　y(2) = 1.271</div>
+  </div>
+  <figcaption class="lab-foot"><p>\(y'+y=x\) 的解是 \(y=x-1+Ce^{-x}\)。金色虚线 \(y=x-1\) 是一个特解，朱红曲线是滑块选中的那条，淡青是一族。所有曲线在右边都贴着金线走：\(Ce^{-x}\) 按 \(e^{-1}=0.3679\) 每单位 \(x\) 衰减，\(x=2\) 时只剩 \(2e^{-2}=0.2707\)，\(x=6\) 时 0.005。左边反过来散开，因为 \(e^{-x}\) 在 \(x&lt;0\) 时放大。初值只决定 \(C=y(0)+1\)，不改变“最终挤向同一条线”这件事。</p></figcaption>
+</figure>
+
+<p>齐次特例：\(Q=0\) 时 \(\int\mu Q=0\)，通解退化成 \(y=Ce^{-\int P}\)，与 L1-23 分离变量的结果一致。非齐次时多出来的那一项 \(e^{-\int P}\int\mu Q\,\mathrm dx\) 是“被 \(Q\) 逼出来”的特解。</p>
+
+<h2 id="s-L1-24-03">两个标准例</h2>
+
+<p>例 1：\(y'+y=x\)。\(P=1\)，\(\mu=e^x\)，\((e^xy)'=xe^x\)。分部积分得 \(e^xy=e^x(x-1)+C\)，故 \(y=x-1+Ce^{-x}\)。核对：\(y'=1-Ce^{-x}\)，\(y'+y=1-Ce^{-x}+x-1+Ce^{-x}=x\)。</p>
+
+<p>例 2：\(y'-y=e^{2x}\)。\(P=-1\)，\(\mu=e^{-x}\)，\((e^{-x}y)'=e^{x}\)，积分得 \(e^{-x}y=e^x+C\)，故 \(y=e^{2x}+Ce^{x}\)。核对：\(y'=2e^{2x}+Ce^x\)，减去 \(y\) 正好剩 \(e^{2x}\)。</p>
+
+<p>例 2 的符号最容易错：\(P=-1\)，所以 \(\mu=e^{\int(-1)\mathrm dx}=e^{-x}\)，不是 \(e^{x}\)。若写成 \(e^x\)，乘完左边是 \(e^xy'-e^xy\)，而 \((e^xy)'=e^xy'+e^xy\)，差一个符号，缝不上。</p>
+
+<h2 id="s-L1-24-04">解只在区间上成立</h2>
+
+<p>公式要求 \(P,Q\) 在某个区间上连续，\(\mu\) 在其上为正。若 \(P\) 在某点断开，解的存在区间就被切断，不能跨过去。</p>
+
+<p>\(y'+\dfrac{y}{x}=1\)（\(x\ne0\)）：\(\mu=x\)，\((xy)'=x\)，\(xy=x^2/2+C\)，\(y=x/2+C/x\)。这个表达式在 \(x=0\) 处无定义。初值若在 \(x&gt;0\)，解只能留在 \((0,\infty)\)；若在 \(x&lt;0\)，解在 \((-\infty,0)\)，两支的常数还可以不同。同一个公式在两段上是两个不同的解，不是“一个解的两个部分”。</p>
+
+<figure class="lab" id="fig-branch">
+  <div class="lab-head"><span class="fig-no">图 4-05</span><h3>一条公式，两支互不相干</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="解在间断点两侧分成两支"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-br">常数 \(C\) <output id="o-br">1.00</output></label><input id="s-br" type="range" min="-2" max="2" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="br-read">C = 1.00　y(1) = 1.500　y(−1) = −1.500</div>
+  </div>
+  <figcaption class="lab-foot"><p>\(y=x/2+C/x\) 的图像。右支青色、左支朱红，竖直灰线是 \(x=0\) 这道墙。\(C=1\) 时 \(y(1)=0.5+1=1.5\)，\(y(-1)=-0.5-1=-1.5\)：同一公式、两个值，因为它们是两个解。把 \(C\) 拖到 0，两支并成直线 \(y=x/2\)，这是唯一能连到原点的情形。初值在哪一侧，解就活在哪一侧，跨不过间断点。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-24-05">算例 2.24　牛顿冷却</h2>
+
+<p>一杯水初始 \(100\ \mathrm{^\circ C}\)，室温 \(20\ \mathrm{^\circ C}\)，冷却速率与温差成正比：\(\dfrac{\mathrm dT}{\mathrm dt}=-k(T-20)\)，\(k=0.1\ \mathrm{min^{-1}}\)。求 \(T(t)\) 与 \(t=10\ \mathrm{min}\) 时的温度。</p>
+
+<p>化标准形：\(T'+kT=20k\)，\(P=k\)、\(Q=20k\)，\(\mu=e^{kt}\)。于是</p>
+
+<div class="eq" id="eq-2-4-24-04">
+  \[ T=e^{-kt}\left[\int20k\,e^{kt}\,\mathrm dt+C\right]=20+Ce^{-kt},\qquad T(0)=100\Rightarrow C=80. \]
+</div>
+
+<p>\(T(t)=20+80e^{-0.1t}\)。代 \(t=10\)：\(e^{-1}=0.367879\)，\(80\times0.367879=29.4303\)，加 20 得 \(49.43\ \mathrm{^\circ C}\)。</p>
+
+<p>合理性：时间常数 \(1/k=10\ \mathrm{min}\)，走完一个时间常数，剩余温差是初始的 \(e^{-1}=36.8\%\)，即 \(80\times0.368=29.4\)。特例检查：\(t\to\infty\) 时 \(T\to20\)（室温），\(t=0\) 时 100。</p>
+
+<p>量纲：\(k\) 的 \(\mathrm{min^{-1}}\) 乘 \(t\) 的 \(\mathrm{min}\) 无量纲，指数合法；\(Q=20k\) 的单位是 \(\mathrm{^\circ C/min}\)，与 \(T'\) 一致。适用条件：室温恒定、\(k\) 为常数（忽略辐射、蒸发等非线性效应）。</p>
+
+<figure class="lab" id="fig-cool">
+  <div class="lab-head"><span class="fig-no">图 4-06</span><h3>时间常数决定多快落到室温</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="牛顿冷却曲线与时间常数"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-k">速率 \(k\) <output id="o-k">0.10</output></label><input id="s-k" type="range" min="0.04" max="0.4" step="0.005" value="0.1" data-dp="3"></div>
+    <div class="readout" id="cool-read">k = 0.100　时间常数 10.0 min　T(10) = 49.43</div>
+  </div>
+  <figcaption class="lab-foot"><p>\(T(t)=20+80e^{-kt}\)，金色虚线是室温 20。把 \(k\) 拖大，曲线更快地落到室温：时间常数 \(1/k\) 就是“剩余温差缩到 \(1/e\)”所需的时间。\(k=0.1\) 时 \(1/k=10\ \mathrm{min}\)，\(T(10)=49.43\)；\(k=0.2\) 时 \(1/k=5\ \mathrm{min}\)，\(T(10)=30.83\)。曲线左端始终从 100 出发，右端始终趋于 20——变的是中间的快慢，不是两端。</p></figcaption>
+</figure>
+
+<div class="wrong">
+  <span class="tag">忘记化标准形</span>
+  <p>\(2y'+4y=6\)，直接取 \(P=4\)、\(Q=6\)。</p>
+  <p>先除以 2：\(y'+2y=3\)，\(P=2\)、\(Q=3\)。拿 \(P=4\) 算出的 \(\mu=e^{4x}\) 乘回去，左边是 \(2e^{4x}y'+4e^{4x}y\)，而 \((e^{4x}y)'=e^{4x}y'+4e^{4x}y\)，差了因子 2，缝不上。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">积分因子符号写反</span>
+  <p>\(P=1\) 时取 \(\mu=e^{-x}\)。</p>
+  <p>\(\mu=e^{\int P}=e^{x}\)。检验办法只有一条：乘完看左边是不是 \((\mu y)'\)。取 \(e^{-x}\) 得 \(e^{-x}y'-e^{-x}y\)，那是 \((e^{-x}y)'\) 加上错误的符号，后面全乱。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">通解漏乘 e 的负积分</span>
+  <p>写 \(y=\int\mu Q\,\mathrm dx+C\)。</p>
+  <p>由 \(\mu y=\int\mu Q\,\mathrm dx+C\)，还要整体乘 \(e^{-\int P}\)。漏掉它，\(y\) 的量纲和导数都不对，代回方程也不成立。记住结构：特解 \(e^{-\int P}\int\mu Q\) 加齐次解 \(Ce^{-\int P}\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">忽略存在区间</span>
+  <p>把 \(y=x/2+C/x\) 说成“\(\mathbb R\) 上的解”。</p>
+  <p>\(x=0\) 是 \(P=1/x\) 的间断点，解只在 \((0,\infty)\) 或 \((-\infty,0)\) 上。两支的常数还可以不同。写“通解”时必须带上区间。</p>
+</div>
+
+<h2 id="s-L1-24-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>解 \(y'+2y=4\)、\(y(0)=1\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(P=2\)，\(\mu=e^{2x}\)，\((e^{2x}y)'=4e^{2x}\)。</p>
+    <p>积分：\(e^{2x}y=2e^{2x}+C\)，\(y=2+Ce^{-2x}\)；由 \(y(0)=1\) 得 \(C=-1\)，\(y=2-e^{-2x}\)。</p>
+    <p>核对：\(y'=2e^{-2x}\)，\(y'+2y=2e^{-2x}+4-2e^{-2x}=4\)，\(y(0)=1\)。\(x\to\infty\) 时 \(y\to2\)，趋于平衡解。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>解 \(y'+\dfrac{y}{x}=x^2\)（\(x&gt;0\)）。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\int\frac{\mathrm dx}{x}=\ln x\)，\(\mu=x\)，\((xy)'=x^3\)。</p>
+    <p>积分：\(xy=\frac{x^4}{4}+C\)，\(y=\frac{x^3}{4}+\frac{C}{x}\)。</p>
+    <p>核对：\(y'=\frac{3x^2}{4}-\frac{C}{x^2}\)，\(y'+\frac{y}{x}=\frac{3x^2}{4}-\frac{C}{x^2}+\frac{x^2}{4}+\frac{C}{x^2}=x^2\)。区间 \(x&gt;0\)；初值若在负半轴，解支改为 \(x&lt;0\)，常数可以不同。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>\(y'=y^2\) 是线性方程吗？能用积分因子吗？强行把 \(P\) 当成 \(-y\) 会得到什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>不是线性：标准形要求 \(y\) 的系数只依赖 \(x\)，而 \(-y^2\) 含未知函数的二次项。</p>
+    <p>不能用。推导依赖 \((\mu y)'=\mu y'+\mu'y\) 正好配成 \(\mu y'+\mu Py\)；\(y^2\) 无法被 \(\mu'y\) 吸收。</p>
+    <p>硬写 \(P=-y\)，则 \(\mu=e^{\int(-y)\mathrm dx}\) 里含未知函数 \(y\)，积分因子本身就不是已知函数，整条推导失去意义。正确解法是分离变量：\(y=-1/(x+C)\)。</p>
+    <p>先判类型再选方法：线性用积分因子，可分离用分离变量。类型判错，后面全错。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-23.html"><span class="dir">上一课 · L1-23</span><span class="to">← 分离变量与三类解</span></a><a class="next" href="L1-25.html"><span class="dir">下一课 · L1-25</span><span class="to">二阶常系数线性方程 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 4-04 解族与特解 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-if svg');
+    var g = el('g', {}, svg);
+    var L0=80, R=684, T=22, B=276;
+    var x0=-0.6, x1=3.2, y0=-4.2, y1=6.4;
+    function X(v){ return L0 + (v-x0)/(x1-x0)*(R-L0); }
+    function Y(v){ return B - (v-y0)/(y1-y0)*(B-T); }
+    el('line', {x1:L0, y1:Y(0), x2:R, y2:Y(0), class:'axis'}, g);
+    el('line', {x1:X(0), y1:T, x2:X(0), y2:B, class:'axis'}, g);
+    [1,2,3].forEach(function(v){
+      el('text', {x:X(v), y:Y(0)+15, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    [-4,-2,2,4,6].forEach(function(v){
+      el('text', {x:X(0)-8, y:Y(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    el('text', {x:R-4, y:Y(0)-8, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('text', {x:X(0)+6, y:T+10, class:'lbl', text:'y'}, g);
+    /* 斜率场 */
+    for(var i=0;i<=13;i++){
+      for(var j=0;j<=11;j++){
+        var px=x0+(x1-x0)*i/13, py=y0+(y1-y0)*j/11;
+        var m=px-py, kx=1/Math.sqrt(1+m*m), ky=m*kx;
+        var sx=X(px), sy=Y(py), hw=9;
+        el('line', {x1:sx-hw*kx, y1:sy+hw*ky, x2:sx+hw*kx, y2:sy-hw*ky, stroke:'#cfc7b6', 'stroke-width':'1'}, g);
+      }
+    }
+    /* 特解 y = x-1 */
+    el('line', {x1:L0, y1:Y(x0-1), x2:R, y2:Y(x1-1), stroke:'#a9853f', 'stroke-width':'1.6', 'stroke-dasharray':'6 4'}, g);
+    el('text', {x:X(2.55), y:Y(2.55-1)-8, 'text-anchor':'end', 'font-size':9.5, fill:'#a9853f', text:'y = x − 1（特解）'}, g);
+    /* 族 */
+    [-1,0.2,1.4,2.6,3.8].forEach(function(c){
+      el('path', {d:L.plot(function(px){ var xx=(px-L0)/(R-L0)*(x1-x0)+x0; return Y(xx-1+c*Math.exp(-xx)); }, L0, R, T, B, 180),
+        fill:'none', stroke:'#b6d0cf', 'stroke-width':'1.3'}, g);
+    });
+    var gDyn=el('g', {}, svg);
+    L.bind('s-iy', function(y){
+      L.clear(gDyn);
+      var c=y+1;
+      el('path', {d:L.plot(function(px){ var xx=(px-L0)/(R-L0)*(x1-x0)+x0; return Y(xx-1+c*Math.exp(-xx)); }, L0, R, T, B, 260),
+        fill:'none', stroke:'#a8442c', 'stroke-width':'2.2'}, gDyn);
+      el('circle', {cx:X(0), cy:Y(y), r:4, fill:'#a8442c'}, gDyn);
+      el('text', {x:X(0)+8, y:Y(y)-8, 'font-size':9.5, fill:'#a8442c', text:'y(0) = '+y.toFixed(2), 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gDyn);
+      var y2=2-1+c*Math.exp(-2);
+      document.getElementById('if-read').textContent =
+        'y(0) = '+y.toFixed(2)+'　C = '+c.toFixed(2)+'　y(2) = '+y2.toFixed(3);
+    });
+  })();
+
+  /* ---------- 图 4-05 两支 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-branch svg');
+    var g = el('g', {}, svg);
+    var L0=56, R=688, T=24, B=270;
+    var x0=-3.2, x1=3.2, y0=-4.4, y1=4.4;
+    /* 面板横跨 x 双向，中心在 (L0+R)/2 */
+    var CX=(L0+R)/2, HW=(R-L0)/2;
+    function X(v){ return CX + v/x1*HW; }
+    function Y(v){ return B - (v-y0)/(y1-y0)*(B-T); }
+    var Lx=CX-3.2/3.2*HW;
+    el('line', {x1:Lx, y1:Y(0), x2:R, y2:Y(0), class:'axis'}, g);
+    el('line', {x1:CX, y1:T, x2:CX, y2:B, stroke:'#7c7566', 'stroke-width':'1.2', 'stroke-dasharray':'5 4'}, g);
+    el('text', {x:CX-7, y:T+32, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'x = 0（间断）'}, g);
+    [-2,-1,1,2].forEach(function(v){
+      el('text', {x:X(v), y:Y(0)+15, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    [-4,-2,2,4].forEach(function(v){
+      el('text', {x:CX-8, y:Y(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    el('text', {x:R-4, y:Y(0)-8, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-br', function(c){
+      L.clear(gDyn);
+      el('path', {d:L.plot(function(px){ var xx=(px-CX)/HW*x1; return Y(xx/2+c/xx); }, CX+1.0, R, T, B, 200),
+        fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2'}, gDyn);
+      el('path', {d:L.plot(function(px){ var xx=(px-CX)/HW*x1; return Y(xx/2+c/xx); }, Lx, CX-1.0, T, B, 200),
+        fill:'none', stroke:'#a8442c', 'stroke-width':'2.2'}, gDyn);
+      el('text', {x:CX+26, y:T+40, 'font-size':9.5, fill:'#1f5c5f', text:'x > 0 一支'}, gDyn);
+      el('text', {x:CX-26, y:T+40, 'text-anchor':'end', 'font-size':9.5, fill:'#a8442c', text:'x < 0 一支'}, gDyn);
+      var yp=(c===0?0.5:0.5+c), yn=(c===0?-0.5:-0.5-c);
+      document.getElementById('br-read').textContent =
+        'C = '+c.toFixed(2)+'　y(1) = '+yp.toFixed(3)+'　y(−1) = '+yn.toFixed(3);
+    });
+  })();
+
+  /* ---------- 图 4-06 牛顿冷却 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-cool svg');
+    var g = el('g', {}, svg);
+    var L0=88, R=676, T=24, B=272;
+    var t0=0, t1=60, T0=0, T1=110;
+    function X(v){ return L0 + (v-t0)/(t1-t0)*(R-L0); }
+    function Y(v){ return B - (v-T0)/(T1-T0)*(B-T); }
+    el('line', {x1:L0, y1:B, x2:R, y2:B, class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    [0,15,30,45,60].forEach(function(v){
+      el('text', {x:X(v), y:B+16, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    [20,40,60,80,100].forEach(function(v){
+      el('text', {x:L0-8, y:Y(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    el('text', {x:R, y:B+32, 'text-anchor':'end', class:'lbl', text:'t / min'}, g);
+    el('text', {x:L0-8, y:T+6, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'°C'}, g);
+    el('line', {x1:L0, y1:Y(20), x2:R, y2:Y(20), stroke:'#a9853f', 'stroke-width':'1.4', 'stroke-dasharray':'6 4'}, g);
+    el('text', {x:R-6, y:Y(20)-7, 'text-anchor':'end', 'font-size':9.5, fill:'#a9853f', text:'室温 20 °C', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-k', function(k){
+      L.clear(gDyn);
+      el('path', {d:L.plot(function(px){ var tt=(px-L0)/(R-L0)*(t1-t0); return Y(20+80*Math.exp(-k*tt)); }, L0, R, T, B, 220),
+        fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.4'}, gDyn);
+      var y10=20+80*Math.exp(-k*10);
+      el('line', {x1:X(10), y1:Y(y10), x2:X(10), y2:B, stroke:'#a8442c', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('line', {x1:L0, y1:Y(y10), x2:X(10), y2:Y(y10), stroke:'#a8442c', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:X(10), cy:Y(y10), r:4, fill:'#a8442c'}, gDyn);
+      el('text', {x:X(10)+8, y:Y(y10)-8, 'font-size':9.5, fill:'#a8442c', text:y10.toFixed(2)+' °C', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gDyn);
+      document.getElementById('cool-read').textContent =
+        'k = '+k.toFixed(3)+'　时间常数 '+(1/k).toFixed(1)+' min　T(10) = '+y10.toFixed(2);
+    });
+  })();
+})();
+</script>
+</body>
+</html>

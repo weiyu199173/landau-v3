@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-02 同时性的相对性 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 1 章 · L4-02</span></div>
+  <h1>同时性的相对性</h1>
+  <p class="standfirst">一列 300 米长的车厢以 \(0.6c\) 驶过站台。两道闪电同时击中车头与车尾——这是站在站台上的人说的。车厢正中的乘客收完两端传来的光，却说车头先挨、车尾后挨。两个人都没说错，只是他们说的“同时”不是同一件事。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L4-01 相对性原理与光速不变</span>
+    <span>这一节解决：事件与光行时 · 车厢闪光 · 等时线 · 先后何时可翻转</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节的记账。</b>这一节全是运动学，公式保留显式的 \(c\)：\(\beta=v/c\)、\(\gamma=1/\sqrt{1-v^2/c^2}\) 里的 \(c\) 不能省，省掉就写不出“\(v\) 相对 \(c\) 有多小”这句话。算例给 SI 数字，取 \(c=2.998\times10^8\ \mathrm{m/s}\)，每个结果带单位。全节不把 \(c\) 取成 1。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="beta" data-vol="5">β</button> 贝塔（v/c）、<button type="button" class="sym-hit" data-sym="gamma" data-vol="5">γ</button> 伽马因子、<button type="button" class="sym-hit" data-sym="c" data-vol="5">c</button> 光速。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">上一课把“同时”从一条绝对关系，降成每个惯性系内部用光校准出来的约定。约定落到钟上就要算数：在 \(S\) 里同时发生的两个事件，在相对运动的 \(S'\) 里差多少，差在哪一头。回答这两个问题不需要新原理，只要把光速不变再用一遍，再承认一件容易被忽略的事——校准钟的办法本身依赖参考系。</p>
+
+<h2 id="s-L4-02-01">两道闪电，四种说法</h2>
+
+<p>把铁轨铺直，车厢沿 \(x\) 轴行进。某个时刻，两道闪电分别击中车头与车尾。站台上的测量员说：同一时刻，两头各挨一下。车厢正中的乘客把两端传来的光都收完，说：车头先挨，车尾后挨。两人都做了正确的测量，结论却不一致。</p>
+
+<p>先把“事件”这个词钉死。事件是时空里的一个点，用 \((t,x,y,z)\) 标出来。闪电击中车头是一个事件，击中车尾是另一个事件；事件本身客观存在，谁看都在那里。随参考系改变的只是它们的坐标。这一点必须先立住，否则“同一组事件换系比较”就无从谈起。</p>
+
+<p>取地面系 \(S\) 的原点在车厢中点，铁轨沿 \(x\) 轴。车厢在 \(S\) 中以 \(v\) 运动，此刻两端位于 \(x=\pm L/2\)（\(L\) 是 \(S\) 中量到的车厢长度，L4-04 会给 \(L=L_0/\gamma\)）。两道闪电在 \(S\) 中同时，于是</p>
+
+<div class="eq" id="eq-5-1-2-01">
+  \[ A:\ (t=0,\ x=-L/2),\qquad B:\ (t=0,\ x=+L/2), \]
+</div>
+
+<p>\(\Delta t=t_B-t_A=0\)，\(\Delta x=x_B-x_A=L\ne0\)。同时，但不同地。</p>
+
+<p>“在车厢系 \(S'\) 里还同时吗”这个问题，有四种可能的答案：同时、车头先、车尾先、问题本身不成立。第四种最值得停一下。在没说清 \(S'\) 的钟怎么校准之前，“谁先”这句话没有确定含义：同一组事件，换一套同步约定，先后就可以换。所以判断之前，得先交代约定。</p>
+
+<h2 id="s-L4-02-02">先分清“看见”与“发生”</h2>
+
+<p>光从一处走到另一处要花时间，这段叫光行时：\(\Delta t=|\Delta x|/c\)。你看到远处发生的事，看到的永远是它的过去。两颗星同时闪进你的眼睛，只能说明两束光同时到达，不能说明它们同时发光——它们离你的距离可能差很多光年。</p>
+
+<p>车厢正中的观察者最容易犯这个错。他在 \(S'\) 中静止，两端被击中的瞬间各发出一束光向中点传播。他比较的是两个“光到达中点”的接收事件。这两个接收事件当然不等于“被击中”这两个事件，中间差着光行时。</p>
+
+<p>在 \(S\) 中看这件事：中点在 \(t=0\) 时位于 \(x=0\)，并以 \(v\) 向车头方向移动。车头的光从 \(x=+L/2\) 出发向左追中点，车尾的光从 \(x=-L/2\) 出发向右迎中点。设光到达中点的时刻为 \(t\)，两条追及方程是</p>
+
+<div class="eq" id="eq-5-1-2-02">
+  \[ ct=\frac{L}{2}-vt,\qquad ct=\frac{L}{2}+vt. \]
+</div>
+
+<p>解得 \(t_{\text{头}}=L/[2(c+v)]\)、\(t_{\text{尾}}=L/[2(c-v)]\)。分母一大一小，所以 \(t_{\text{头}}\lt t_{\text{尾}}\)：中点先收到车头的光。代 \(L=240\ \mathrm{m}\)、\(v=0.6c\)，得 \(t_{\text{头}}=0.25\ \mathrm{\mu s}\)、\(t_{\text{尾}}=1.0\ \mathrm{\mu s}\)，相差 \(0.75\ \mathrm{\mu s}\)。</p>
+
+<p>这两个接收事件落在同一位观察者的世界线上，间隔是类时的，先后在任何惯性系里都不会翻转。所以“中点先收到车头的光”这句话本身没有歧义。</p>
+
+<p>再看 \(S'\) 里的几何。车厢在 \(S'\) 中静止，两端到中点都是 \(L_0/2=150\ \mathrm{m}\)，光行时相同，都是 \(0.5\ \mathrm{\mu s}\)。光行时相等，“光到达的顺序”就直接等于“被击中的顺序”。先收到车头的光，说明车头先被击中。</p>
+
+<p>结论：\(S\) 中同时，\(S'\) 中车头先、车尾后，差 \(0.75\ \mathrm{\mu s}\)。这一步的陷阱只有一个——把“光什么时候到中点”当成“什么时候被击中”。本例里 \(S'\) 中两段光行时恰好相等，才允许由到达顺序读出击中顺序；换个场景就不一定了。</p>
+
+<figure class="lab" id="fig-flash">
+  <div class="lab-head"><span class="fig-no">图 1-04</span><h3>车厢系里两道闪电的时刻：车头在前，车尾在后</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="车厢两端被闪电击中的事件在车厢系与地面系中的时刻对照"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-fb">速度比 β <output id="o-fb">0.60</output></label><input id="s-fb" type="range" min="0" max="0.9" step="0.01" value="0.6" data-dp="2"></div>
+    <div class="ctrl"><label for="s-fx">间距 Δx <output id="o-fx">240</output> m</label><input id="s-fx" type="range" min="100" max="600" step="10" value="240" data-dp="0"></div>
+    <div class="readout" id="flash-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>上面是车厢系 \(S'\) 里的车厢，它静止，两端到中点等距，所以光行时相同，谁先被击中谁的光先到。下面两条时间轴把同一组事件画出来：\(S'\) 轴上两个点分开 \(\Delta t'\)，\(S\) 轴上两个点完全重合。默认取 β=0.6、Δx=240 m：\(S'\) 轴上两点分开 \(0.60\ \mathrm{\mu s}\)。拖 β 或 Δx，看这点距离怎样拉开，读数里的微秒数怎样跟着变；β 归零时两点重合，回到牛顿的“同时”。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-02-03">同步是一条约定</h2>
+
+<p>爱因斯坦同步的做法很短：在 \(A\) 点于 \(t_1\) 发一个光信号，\(B\) 点收到后立刻反射，信号于 \(t_2\) 回到 \(A\)；规定 \(B\) 处那次反射发生在</p>
+
+<div class="eq" id="eq-5-1-2-03">
+  \[ t_B=\frac{t_1+t_2}{2}. \]
+</div>
+
+<p>这条规定的意思是：光去和回花的时间一样。换句话说，“单向光速各向同性”被写进了同步的定义里。想绕开它，就得先知道两只异地钟什么时候指到同一个数；而要判断这件事，只能用信号；用信号就回到这条规定上。</p>
+
+<p>于是产生一个必须接受的图景：一排沿 \(x\) 轴排开、在 \(S'\) 里校准得好好的钟，在 \(S\) 里看并不同步。用上一节的公式反过来读：在 \(S'\) 里同时（\(\Delta t'=0\)）而相距 \(\Delta x'\) 的两个事件，在 \(S\) 中相差 \(\Delta t=\gamma v\Delta x'/c^2\)。沿运动方向，前方那只钟的读数偏小，低速时偏小 \(vL/c^2\)，\(v=0.6c\)、\(L_0=300\ \mathrm{m}\) 时是 \(0.6\ \mathrm{\mu s}\)。</p>
+
+<p>这不是“钟走坏了”，也不是“光信号在路上被拖慢”。两套钟都经过各自系内同样严格的校准，差别出在校准的路径上：\(S'\) 的校准用 \(S'\) 认为等长的两段光程，而这两段在 \(S\) 中并不等长。</p>
+
+<p>所以“两事件同时”这句话，完整的说法是“在 \(S\) 系中同时”。换个系要重算，不能沿用。反过来，同一地点发生的两个事件（\(\Delta x=0\)）在任何系都同时，这一条才与参考系无关。</p>
+
+<h2 id="s-L4-02-04">把结论写成一行</h2>
+
+<p>洛伦兹变换在 L4-05 才推导，这里先借用它的时间部分。设 \(S'\) 相对 \(S\) 以 \(v\) 沿 \(+x\) 运动，两系的坐标轴平行、原点在 \(t=t'=0\) 重合，则</p>
+
+<div class="eq" id="eq-5-1-2-04">
+  \[ \Delta t'=\gamma\left(\Delta t-\frac{v\Delta x}{c^2}\right),\qquad \gamma=\frac{1}{\sqrt{1-v^2/c^2}}. \]
+</div>
+
+<p>两事件在 \(S\) 中同时，\(\Delta t=0\)，于是</p>
+
+<div class="eq" id="eq-5-1-2-05">
+  \[ \Delta t'=-\gamma\frac{v\Delta x}{c^2}. \]
+</div>
+
+<p>读法很直接。只要 \(\Delta x\ne0\)，\(\Delta t'\ne0\)：在 \(S'\) 中不同时。\(\Delta x\) 越大、\(v\) 越大，偏差越大。\(\Delta x=0\)（同地）或 \(v=0\)（同系）时偏差为零，这正是牛顿力学里“同时”绝对的那种情形，也是相对论在低速下退回旧理论的方式。</p>
+
+<p>符号要小心。约定 \(\Delta=B-A\)，即“后者减前者”，先写清 \(A\)、\(B\) 谁在 \(x\) 大的一侧。\(\Delta t'\lt0\) 表示 \(B\) 在 \(S'\) 中比 \(A\) 早。上一节的车厢例子里，取 \(A\) 为车尾（\(x=-120\ \mathrm{m}\)）、\(B\) 为车头（\(x=+120\ \mathrm{m}\)），\(\Delta x=240\ \mathrm{m}\)，\(\Delta t'=-0.60\ \mathrm{\mu s}\)：车头早。这套符号与“车头先”的判断一致。换一种做法，不先交代 A、B 谁在 \(x\) 大的一侧，只凭 \(\Delta t'\) 的正负说“谁先”，同一个例子能读出相反结论。</p>
+
+<p>低速时 \(\gamma\approx1\)，公式退化成 \(\Delta t'\approx-v\Delta x/c^2\)。这个近似够日常用，但它是一阶截断；\(\gamma\) 什么时候不能省，看 \(v^2/c^2\) 与你要的精度比。</p>
+
+<h2 id="s-L4-02-05">等时线为什么斜</h2>
+
+<p>把 \(x\) 画在横轴、\(ct\) 画在纵轴，光的世界线就是斜率为 \(\pm1\) 的直线，也就是图上 \(45^\circ\) 的两条线。一个惯性系里“同一时刻”的所有点，连起来是一条直线，叫等时线。\(S\) 的等时线是水平的：\(t=\text{常数}\)。</p>
+
+<p>\(S'\) 的等时线不是水平的。由 \(t'=\gamma(t-vx/c^2)\)，固定 \(t'\) 得 \(ct=vx/c^2\cdot c=\beta x\)，斜率 \(\beta\)。\(v\) 越大越斜，\(v\to c\) 时趋近 \(45^\circ\)——正好与光的世界线重合，而这是达不到的极限。</p>
+
+<p>图上看得更清楚：一条水平线穿过两个事件，它们在 \(S\) 中同时；同样两个事件，对一条斜的等时线来说一高一低，在 \(S'\) 中就不同时。光的两条 \(45^\circ\) 线在任何系里都不动，这是光速不变的图形版本；能转的只有坐标轴与等时线。</p>
+
+<figure class="lab" id="fig-line">
+  <div class="lab-head"><span class="fig-no">图 1-05</span><h3>同一个“现在”，在两个系里是两条不同的直线</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 400" role="img" aria-label="时空图上地面系与车厢系的等时线，随速度倾斜"></svg></div>
+  <figcaption class="lab-foot"><p>横轴是 \(x\)，纵轴是 \(ct\)，两条浅灰斜线是光。青色水平线是 \(S\) 的同时线，穿过 A、B 两个事件；赭金虚线是 \(S'\) 的同时线，过 A 点。图中取 \(\beta=0.60\)、事件半间距 \(120\ \mathrm{m}\)：B 点落在虚线下方，红色竖段就是 \(S'\) 里“不同时”的度量。半间距越大，这段竖线越长；β 归零时两条线重合。</p></figcaption>
+</figure>
+
+<p>这里有一句容易说错的话要避开：等时线倾斜不等于时间轴倾斜。\(S'\) 的 \(ct'\) 轴也斜，斜的方向与等时线相反，两者的夹角被 \(45^\circ\) 的光线夹住。整套斜坐标的构造留到 L4-05，此处只取一条结论：同时面随速度转，光的世界线不转。</p>
+
+<h2 id="s-L4-02-06">差多少：三个数字</h2>
+
+<p>偏差的量级由 \(|\Delta t'|=\gamma v|\Delta x|/c^2\) 决定。分母是 \(c^2\approx9.0\times10^{16}\ \mathrm{m^2/s^2}\)，这个数把日常情形压得极小。</p>
+
+<p>地面上的两个地点，相距 \(1\ \mathrm{km}\)，一列 \(100\ \mathrm{km/h}=27.8\ \mathrm{m/s}\) 的车经过：\(|\Delta t'|\approx27.8\times10^3/(9.0\times10^{16})=3.1\times10^{-13}\ \mathrm{s}\)。比最好的钟还小几个量级，所以“两地同时”在工程上是极好的近似。</p>
+
+<p>相对论速度下就不同了。车厢长 300 m、\(v=0.6c\)、\(\gamma=1.25\)：\(|\Delta t'|=1.25\times0.6\times300/(3.0\times10^8)=7.5\times10^{-7}\ \mathrm{s}=0.75\ \mathrm{\mu s}\)。这个数可以直接测，μ 子、原子钟、粒子束的实验都在这个量级上做过。</p>
+
+<p>中间还有一档：北京到上海约 \(1200\ \mathrm{km}\)，飞机 \(900\ \mathrm{km/h}=250\ \mathrm{m/s}\)，\(|\Delta t'|\approx250\times1.2\times10^6/(9.0\times10^{16})=3.3\times10^{-9}\ \mathrm{s}\)。光走这段路要 \(4.0\ \mathrm{ms}\)，比同时性偏差大六个量级。京沪高铁 1318 km、350 km/h 那一档算下来约 \(1.4\times10^{-9}\ \mathrm{s}\)，同样被日常对时精度盖住。</p>
+
+<figure class="lab" id="fig-scale">
+  <div class="lab-head"><span class="fig-no">图 1-06</span><h3>时间差随速度与间距一起长</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="两事件在运动系中的时间差随速度比与间距变化"></svg></div>
+  <figcaption class="lab-foot"><p>横轴 β，纵轴 \(|\Delta t'|\)，单位微秒。几条赭金细线是不同间距的曲线，青色是当前间距。曲线先近似线性（低速时 \(\gamma\approx1\)），到 \(\beta\gt0.6\) 开始上翘，因为 \(\gamma\) 也在一起涨。图中取 \(\Delta x=240\ \mathrm{m}\)：\(\beta=0.60\) 给 \(0.60\ \mathrm{\mu s}\)，\(\beta=0.9\) 给 \(1.65\ \mathrm{\mu s}\)。同样间距，速度越高，两只钟对“同时”的分歧越大。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-02-07">哪一类先后能翻转</h2>
+
+<p>“同时是相对的”常被引申成“先后也是相对的”，这一步跨得太大。两事件的间隔由 \(c^2\Delta t^2-\Delta x^2\) 的符号分成三类，先后能不能翻转完全由它决定。</p>
+
+<p>类空：\(|\Delta x|\gt c|\Delta t|\)。这时可以找到一个速度 \(v=c^2\Delta t/\Delta x\lt c\) 的系，使两事件在该系中同时；\(v\) 再大一点，先后就反过来。同时性的相对性就活在这一类事件里。</p>
+
+<p>类时：\(|\Delta x|\lt c|\Delta t|\)。设两事件由一条速度 \(u\lt c\) 的信号相连，即 \(\Delta x=u\Delta t\)，则</p>
+
+<div class="eq" id="eq-5-1-2-06">
+  \[ \Delta t'=\gamma\Delta t\left(1-\frac{vu}{c^2}\right)\gt0. \]
+</div>
+
+<p>因为 \(vu\lt c^2\)，括号恒正，符号不会变。类光是 \(u=c\) 的极限，同样恒正（\(v\lt c\)）。所以“先开炮、后中弹”在任何惯性系里都是先开炮——因果由间隔保护，不由同时性保护。</p>
+
+<div class="wrong">
+  <span class="tag">把“同时看到”当成“同时发生”</span>
+  <p>看到两颗星同时闪，就断定它们同时爆炸。看到的是光到达的时刻，不是事件发生的时刻；两者差一个 \(|x|/c\)。先减去光行时再谈同时，这是所有天文观测的第一道手续。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">由“同时相对”推出“因果能颠倒”</span>
+  <p>“既然同时可以变，先后也可以变，那结果可以先于原因”。先后可变的只有类空事件，而类空事件之间根本没有信号能连，谈不上因果。凡是能互为因果的两件事，间隔必然类时或类光，先后在所有系一致。</p>
+</div>
+
+<h2 id="s-L4-02-08">这条结论往后推三步</h2>
+
+<p>时间膨胀。同一只钟从事件 \(A\) 走到事件 \(B\)，两个系给它配的坐标时间不同。差的正是“同一只钟经过的两个事件在不同系里怎么同时”；下一节用光钟把这条算成 \(\Delta t=\gamma\Delta\tau\)。</p>
+
+<p>长度收缩。量一根运动杆的长度，必须同时测两端。不同系对“同时”的约定不同，量出的长度就不同；L4-04 收口成 \(L=L_0/\gamma\)。</p>
+
+<p>磁场。导线里正负电荷的密度，在不同系中因长度收缩而不同。一条在某个系里只有电场的导线，换到另一个系就多出磁场分量。L4-14 会把这条讲成场变换。</p>
+
+<p>三件事看起来互不相干，追到底都是同一句话：同时面随速度转。</p>
+
+<p>这套换算的边界也就摆在那里：\(v\lt c\) 的惯性系之间。掉头、加减速的一段，同时面会在转折处错开，不能拿一条 \(\gamma\) 从头乘到尾——L4-03 的双生子要把两段分开积，就是为这个。</p>
+
+<h2 id="s-L4-02-09">数值算例</h2>
+
+<p><b>算例 2.1 · 车厢两端的闪电。</b>车厢固有长度 \(L_0=300\ \mathrm{m}\)，以 \(v=0.6c\) 行驶。地面系中两道闪电同时击中两端。求车厢系中两事件的时间差与先后。</p>
+
+<p>先算 \(\beta=0.6\)，\(\gamma=1/\sqrt{1-0.36}=1/0.8=1.25\)。运动车厢在地面系中的长度 \(L=L_0/\gamma=300/1.25=240\ \mathrm{m}\)，取车尾 \(x=-120\ \mathrm{m}\)、车头 \(x=+120\ \mathrm{m}\)，\(\Delta x=240\ \mathrm{m}\)。</p>
+
+<div class="eq" id="eq-5-1-2-07">
+  \[ |\Delta t'|=\gamma\frac{v|\Delta x|}{c^2}=1.25\times\frac{0.6\times240}{3.0\times10^8}=6.0\times10^{-7}\ \mathrm{s}=0.60\ \mathrm{\mu s}. \]
+</div>
+
+<p>定符号：令 \(A\) 为车头（\(x=+120\ \mathrm{m}\)）、\(B\) 为车尾（\(x=-120\ \mathrm{m}\)），则 \(\Delta x=x_B-x_A=-240\ \mathrm{m}\)，\(\Delta t'=-\gamma v\Delta x/c^2=+0.60\ \mathrm{\mu s}\)，即 \(t'_B\gt t'_A\)：车头先、车尾后，差 \(0.60\ \mathrm{\mu s}\)。</p>
+
+<p>用“接收事件”复核。在 \(S\) 中解 \(ct=L/2-vt\) 与 \(ct=L/2+vt\)，得 \(t_{\text{头}}=L/[2(c+v)]\lt t_{\text{尾}}=L/[2(c-v)]\)，中点先收到车头的光。两个接收事件在同一条世界线上，类时分离，先后绝对；\(S'\) 中车厢静止、两端到中点等距，光行时相同，到达顺序就是击中顺序。核对通过。</p>
+
+<p>量纲：\((v/c)\cdot\Delta x/c\) 给 \((\mathrm{m/s})(\mathrm m)/(\mathrm{m/s})^2=\mathrm s\)。适用条件：\(v\lt c\)，两事件在 \(S\) 中同时，\(\Delta x\) 沿运动方向。若闪电改为同时击中中点与车头，\(\Delta x=L_0/2=150\ \mathrm{m}\)，时间差按比例减半到 \(0.375\ \mathrm{\mu s}\)。</p>
+
+<p><b>算例 2.2 · 两地“同时”的日常量级。</b>北京与上海相距约 \(1200\ \mathrm{km}\)，飞机以 \(900\ \mathrm{km/h}\) 飞行。在飞机系中，两地“同时”的偏差是多少？</p>
+
+<p>换算：\(v=900/3.6=250\ \mathrm{m/s}\)，\(\Delta x=1.2\times10^6\ \mathrm{m}\)，\(\gamma-1\approx3.5\times10^{-13}\)，取 \(\gamma\approx1\)。</p>
+
+<div class="eq" id="eq-5-1-2-08">
+  \[ |\Delta t'|\approx\frac{v\Delta x}{c^2}=\frac{250\times1.2\times10^6}{9.0\times10^{16}}=3.3\times10^{-9}\ \mathrm{s}. \]
+</div>
+
+<p>对照：光走 \(1200\ \mathrm{km}\) 需 \(1.2\times10^6/(3.0\times10^8)=4.0\times10^{-3}\ \mathrm{s}=4.0\ \mathrm{ms}\)。同时性偏差比对时误差小六个量级，所以“北京时间”在全境内是极好的近似。</p>
+
+<p>量纲：结果 \(\mathrm{s}\)。适用条件：\(v\ll c\) 时可取 \(\gamma\approx1\)；接近光速必须保留 \(\gamma\)。这个算例也说明相对论效应不是“只在实验室里有”，而是被日常精度掩盖了。</p>
+
+<h2 id="s-L4-02-10">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>在 \(S\) 中两事件同时发生，相距 \(1\ \mathrm{m}\)。\(S'\) 以 \(0.8c\) 沿 \(x\) 运动，求 \(S'\) 中的时间差。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>参数：</b>\(\beta=0.8\)，\(\gamma=1/\sqrt{1-0.64}=1/0.6=1.667\)。</p>
+    <p><b>计算：</b>\(|\Delta t'|=\gamma v\Delta x/c^2=1.667\times0.8\times1/(3.0\times10^8)=4.44\times10^{-9}\ \mathrm{s}\)。</p>
+    <p><b>要点：</b>1 米的空间差在 \(0.8c\) 下换来 4.4 纳秒的时间差；\(v\) 越大、距离越远，偏差越大。若两事件同地（\(\Delta x=0\)），结果恒为零。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>若两事件在 \(S\) 中不同时，时间差 \(\Delta t=1\ \mathrm{\mu s}\)，相距 \(\Delta x=300\ \mathrm{m}\)。\(v=0.6c\) 时，在 \(S'\) 中时间差是多少？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>计算：</b>\(\Delta t'=\gamma(\Delta t-v\Delta x/c^2)=1.25\times(1.0\times10^{-6}-0.6\times300/3.0\times10^8)\)。</p>
+    <p>括号里第二项等于 \(6.0\times10^{-7}\ \mathrm{s}\)，故 \(\Delta t'=1.25\times4.0\times10^{-7}=5.0\times10^{-7}\ \mathrm{s}=0.50\ \mathrm{\mu s}\)。</p>
+    <p><b>要点：</b>两项可以相消。若选 \(\Delta t=v\Delta x/c^2=0.60\ \mathrm{\mu s}\)，则 \(\Delta t'=0\)——在 \(S'\) 中反而同时。这说明“同时”完全由参考系决定，不是事件自身的属性。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>有人说：“车厢系里车头先被击中、车尾后被击中，那车头挨打时车尾还没挨，车厢岂不是断成两截？”指出这个推理错在哪里。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>错在：</b>把“不同时”当成了“存在一个绝对的时间顺序，因此中间有一个‘一半被击中’的状态”。两个击中事件在车厢系中相隔 \(0.60\ \mathrm{\mu s}\)，而在这段时间里光只能走 \(0.18\ \mathrm{km}\)，走不完两端之间的 \(300\ \mathrm{m}\)——所以没有任何信号能从一端传到另一端，也就没有一个“两端同时被作用”的瞬间可言。</p>
+    <p><b>物理上：</b>两道闪电是两次独立的外部作用，不构成“一个物体被分成两半”的因果过程。真要“车厢被切断”，切断必须由某个信号从一端传到另一端，那是类时过程，先后在所有系一致。</p>
+    <p><b>要点：</b>判断“会不会断”，看的是因果链，不是谁的时间坐标小。类空事件之间连“同时”都可以造出来，更不必说一个中间状态。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-01.html"><span class="dir">上一课 · L4-01</span><span class="to">← 相对性原理与光速不变</span></a><a class="next" href="L4-03.html"><span class="dir">下一课 · L4-03</span><span class="to">时间膨胀与双生子佯谬 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+  var C = 2.99792458e8;
+
+  /* ---------- 图 1-04 车厢系中两道闪电的时刻 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-flash svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var TX0 = 100, TX1 = 660, TMAX = 5;
+
+    /* 车厢 */
+    el('rect', {x:250, y:60, width:300, height:66, rx:4, fill:'none', stroke:tk().ink2, 'stroke-width':'2'}, gBase);
+    el('circle', {cx:300, cy:134, r:7, fill:'none', stroke:tk().ink2, 'stroke-width':'1.6'}, gBase);
+    el('circle', {cx:500, cy:134, r:7, fill:'none', stroke:tk().ink2, 'stroke-width':'1.6'}, gBase);
+    el('circle', {cx:400, cy:96, r:4, fill:tk().ink2}, gBase);
+    el('text', {x:400, y:88, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:'中点观察者'}, gBase);
+    el('text', {x:262, y:118, 'font-size':'9.5', fill:tk().muted, text:'车尾'}, gBase);
+    el('text', {x:538, y:118, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:'车头'}, gBase);
+    el('polygon', {points:'244,36 252,36 248,46 254,46 244,60 247,48 241,48', fill:tk().warm}, gBase);
+    el('polygon', {points:'544,36 552,36 548,46 554,46 544,60 547,48 541,48', fill:tk().warm}, gBase);
+    /* 等距光路 */
+    el('line', {x1:250, y1:104, x2:392, y2:104, stroke:tk().accent, 'stroke-width':'1.4', 'stroke-dasharray':'4 3'}, gBase);
+    el('line', {x1:550, y1:104, x2:408, y2:104, stroke:tk().accent, 'stroke-width':'1.4', 'stroke-dasharray':'4 3'}, gBase);
+    el('text', {x:400, y:152, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().accent, text:'光行时相同 → 到达顺序即击中顺序'}, gBase);
+
+    /* 两条时间轴 */
+    el('text', {x:TX0, y:180, 'font-size':'10', fill:tk().muted, text:'车厢系 S′ 中两个被击中事件的时刻（μs）'}, gBase);
+    el('line', {x1:TX0, y1:206, x2:TX1, y2:206, class:'axis'}, gBase);
+    var i, tx;
+    for(i=0;i<=5;i++){
+      tx = TX0 + (TX1-TX0)*i/5;
+      el('line', {x1:tx, y1:206, x2:tx, y2:211, stroke:tk().muted}, gBase);
+      el('text', {x:tx, y:224, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(i)}, gBase);
+    }
+    el('text', {x:TX0, y:288, 'font-size':'10', fill:tk().muted, text:'地面系 S 中同一组事件的时刻：Δt = 0'}, gBase);
+    el('line', {x1:TX0, y1:314, x2:TX1, y2:314, class:'axis'}, gBase);
+
+    function draw(){
+      var b = parseFloat(document.getElementById('s-fb').value);
+      var dx = parseFloat(document.getElementById('s-fx').value);
+      var g = 1/Math.sqrt(1-b*b);
+      var mus = g*b*dx/C*1e6;
+      L.clear(gDyn);
+
+      var w = (TX1-TX0)*mus/TMAX;
+      el('circle', {cx:TX0, cy:206, r:5.5, fill:tk().accent}, gDyn);
+      el('circle', {cx:TX0+w, cy:206, r:5.5, fill:tk().red}, gDyn);
+      el('text', {x:TX0-4, y:198, 'text-anchor':'end', 'font-size':'10', fill:tk().accent, text:'车头 0'}, gDyn);
+      el('text', {x:TX0+w+8, y:198, 'font-size':'10', fill:tk().red, text:'车尾 '+num(mus,2)+' μs'}, gDyn);
+      el('line', {x1:TX0, y1:244, x2:TX0+w, y2:244, stroke:tk().warm, 'stroke-width':'1.4'}, gDyn);
+      el('line', {x1:TX0, y1:238, x2:TX0, y2:250, stroke:tk().warm, 'stroke-width':'1.4'}, gDyn);
+      el('line', {x1:TX0+w, y1:238, x2:TX0+w, y2:250, stroke:tk().warm, 'stroke-width':'1.4'}, gDyn);
+      el('text', {x:TX0+w/2, y:262, 'text-anchor':'middle', 'font-size':'10', fill:tk().warm, text:'Δt′'}, gDyn);
+      el('circle', {cx:TX0, cy:314, r:5.5, fill:tk().ink2}, gDyn);
+      el('text', {x:TX0+10, y:308, 'font-size':'9.5', fill:tk().ink2, text:'两个事件重合（在 S 中同时）'}, gDyn);
+
+      document.getElementById('flash-read').innerHTML =
+        'β = '+num(b,2)+'　γ = '+num(g,3)+'　Δx = '+num(dx,0)+' m　'+
+        'Δt′ = '+num(mus,2)+' μs　（车头先，车尾后）';
+    }
+    L.bind('s-fb', draw);
+    L.bind('s-fx', draw);
+  })();
+
+  /* ---------- 图 1-05 S 与 S′ 的等时线 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-line svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var CX = 330, CY = 340, SC = 0.65;
+
+    el('line', {x1:CX-262, y1:CY, x2:CX+262, y2:CY, class:'axis'}, gBase);
+    el('line', {x1:CX, y1:CY, x2:CX, y2:26, class:'axis'}, gBase);
+    el('text', {x:CX+256, y:CY+18, 'font-size':'10.5', fill:tk().muted, text:'x'}, gBase);
+    el('text', {x:CX+8, y:24, 'font-size':'10.5', fill:tk().muted, text:'ct'}, gBase);
+    el('line', {x1:CX, y1:CY, x2:CX+200, y2:CY-200, class:'ghost'}, gBase);
+    el('line', {x1:CX, y1:CY, x2:CX-200, y2:CY-200, class:'ghost'}, gBase);
+    el('text', {x:CX-206, y:CY-206, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:'光 45°'}, gBase);
+
+    function draw(){
+      var b = 0.6;
+      var h = 120;
+      var g = 1/Math.sqrt(1-b*b);
+      L.clear(gDyn);
+
+      el('line', {x1:CX, y1:CY, x2:CX+230, y2:CY-230*b, stroke:tk().warm, 'stroke-width':'1.5'}, gDyn);
+      el('line', {x1:CX, y1:CY, x2:CX+230*b, y2:CY-230, stroke:tk().warm, 'stroke-width':'1.5'}, gDyn);
+      el('text', {x:CX+236, y:CY-230*b+4, 'font-size':'10', fill:tk().warm, text:'x′'}, gDyn);
+      el('text', {x:CX+230*b+6, y:CY-236, 'font-size':'10', fill:tk().warm, text:'ct′'}, gDyn);
+
+      var ay = CY - 130*SC;
+      var ax = CX - h*SC, bx = CX + h*SC;
+      el('line', {x1:CX-250, y1:ay, x2:CX+250, y2:ay, stroke:tk().accent, 'stroke-width':'1.8'}, gDyn);
+      el('text', {x:CX-250, y:ay-8, 'font-size':'10', fill:tk().accent, text:'S 的同时线（Δt = 0）'}, gDyn);
+
+      /* S′ 的同时线：过 A，画到 B 右侧一点为止 */
+      var px1 = ax-150, px2 = bx+70;
+      el('line', {x1:px1, y1:ay-b*(px1-ax), x2:px2, y2:ay-b*(px2-ax),
+        stroke:tk().warm, 'stroke-width':'1.4', 'stroke-dasharray':'6 4'}, gDyn);
+      el('text', {x:px2+6, y:ay-b*(px2-ax)-6, 'font-size':'9.5', fill:tk().warm, text:'S′ 的同时线'}, gDyn);
+
+      /* 两条同时线在竖直方向的间隔 */
+      var mx = bx+30;
+      var ytop = ay - b*(mx-ax);
+      el('line', {x1:mx, y1:ay, x2:mx, y2:ytop, stroke:tk().red, 'stroke-width':'1.5'}, gDyn);
+      el('line', {x1:mx-5, y1:ytop, x2:mx+5, y2:ytop, stroke:tk().red, 'stroke-width':'1.5'}, gDyn);
+      el('line', {x1:mx-5, y1:ay, x2:mx+5, y2:ay, stroke:tk().red, 'stroke-width':'1.5'}, gDyn);
+      el('text', {x:mx-6, y:(ay+ytop)/2, 'text-anchor':'end', 'font-size':'9.5', fill:tk().red, text:'∝ cΔt′'}, gDyn);
+
+      el('circle', {cx:ax, cy:ay, r:5, fill:tk().red}, gDyn);
+      el('circle', {cx:bx, cy:ay, r:5, fill:tk().accent}, gDyn);
+      el('text', {x:ax-8, y:ay+18, 'text-anchor':'end', 'font-size':'10', fill:tk().red, text:'A 车尾'}, gDyn);
+      el('text', {x:bx+8, y:ay+18, 'font-size':'10', fill:tk().accent, text:'B 车头'}, gDyn);
+
+      var dt = g*b*(2*h)/C*1e9;
+    }
+    draw();
+  })();
+
+  /* ---------- 图 1-06 时间差随 β 与 Δx ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-scale svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0=90, X1=680, Y0=300, Y1=60, BMAX=0.95, YMAX=5;
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-40, y:Y0+22, 'font-size':'10.5', fill:tk().muted, text:'β'}, gBase);
+    el('text', {x:X0, y:Y1-16, 'font-size':'10.5', fill:tk().muted, text:'纵轴：|Δt′| (μs)'}, gBase);
+    var i, px, py;
+    for(i=0;i<=4;i++){
+      px = X0+(X1-X0)*i*0.2/BMAX;
+      el('line', {x1:px, y1:Y0, x2:px, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:px, y:Y0+20, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:num(i*0.2,1)}, gBase);
+    }
+    for(i=0;i<=5;i++){
+      py = Y0-(Y0-Y1)*i/5;
+      el('line', {x1:X0-4, y1:py, x2:X0, y2:py, stroke:tk().muted}, gBase);
+      el('text', {x:X0-8, y:py+3, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:String(i)}, gBase);
+    }
+
+    var fam = [100,200,300,450,600];
+    fam.forEach(function(d){
+      var s='', k, bb, gg, yv, pen=false;
+      for(k=0;k<=200;k++){
+        bb = BMAX*k/200;
+        gg = 1/Math.sqrt(1-bb*bb);
+        yv = gg*bb*d/C*1e6;
+        if(yv > YMAX){ pen = false; continue; }
+        px = X0+(X1-X0)*bb/BMAX;
+        py = Y0-(Y0-Y1)*yv/YMAX;
+        s += (pen?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);
+        pen = true;
+      }
+      el('path', {d:s, fill:'none', stroke:tk().warm, 'stroke-width':'1', 'stroke-opacity':'0.4'}, gBase);
+    });
+    el('text', {x:X0+10, y:Y1+14, 'font-size':'9.5', fill:tk().warm, text:'赭金细线：Δx = 100 / 200 / 300 / 450 / 600 m'}, gBase);
+
+    function draw(){
+      var b = 0.6;
+      var dx = 240;
+      var g = 1/Math.sqrt(1-b*b);
+      L.clear(gDyn);
+      var s='', k, bb, gg, yv, pen=false;
+      for(k=0;k<=240;k++){
+        bb = BMAX*k/240;
+        gg = 1/Math.sqrt(1-bb*bb);
+        yv = gg*bb*dx/C*1e6;
+        if(yv > YMAX){ pen = false; continue; }
+        px = X0+(X1-X0)*bb/BMAX;
+        py = Y0-(Y0-Y1)*yv/YMAX;
+        s += (pen?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);
+        pen = true;
+      }
+      el('path', {d:s, fill:'none', stroke:tk().accent, 'stroke-width':'2.2'}, gDyn);
+
+      var val = g*b*dx/C*1e6;
+      px = X0+(X1-X0)*b/BMAX;
+      py = Y0-(Y0-Y1)*Math.min(val,YMAX)/YMAX;
+      el('line', {x1:px, y1:Y0, x2:px, y2:py, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:6, fill:tk().red}, gDyn);
+      el('text', {x:px+8, y:py-8, 'font-size':'10.5', fill:tk().red, text:num(val,2)+' μs'}, gDyn);
+    }
+    draw();
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

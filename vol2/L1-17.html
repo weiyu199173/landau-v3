@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-17 多元函数、偏导数与梯度 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-13.html">13</a><a href="L1-14.html">14</a><a href="L1-15.html">15</a>
+    <a href="L1-16.html">16</a><a href="L1-17.html">17</a><a href="L1-18.html">18</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 3 章 · L1-17</span></div>
+  <h1>多元函数、偏导数与梯度</h1>
+  <p class="standfirst">第 2 章整条线只有一个自变量。可温度 \(T(x,y,z)\)、地形高度 \(h(x,y)\) 都依赖好几个。多一个自变量，“导数”就不再是一个数，而要先问一句：沿哪个方向变？</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-03 导数定义、L1-15 平均值</span>
+    <span>这一节解决：偏导数 · 混合偏导 · 反例 · 方向导数与梯度</span>
+  </div>
+</header>
+
+<p class="lede">先把问题缩小：只让一个变量动，其余按住不动。这样得到的是偏导数，还是 L1-03 那个极限，只是旁边多了几个不出声的字母。等两个偏导都算出来，再把它们排成一个向量，方向导数就水到渠成。</p>
+
+<h2 id="s-L1-17-01">曲面与等高线</h2>
+
+<p>二元函数 \(z=f(x,y)\) 的定义域是 \(xy\) 平面上的一块区域，图像是空间里的一张曲面。画不出来的时候，用水平面 \(z=c\) 去截曲面，把截线投影回 \(xy\) 平面，得到一条曲线 \(f(x,y)=c\)，叫等高线。地形图就是这么来的：线密的地方坡陡，线稀的地方坡缓。</p>
+
+<p>等高线把三维问题压回二维，代价是丢掉了高度本身，只留下“同高”这条信息。要找回坡度，得再切一刀——这就是偏导数。</p>
+
+<h2 id="s-L1-17-02">切一刀，看斜率</h2>
+
+<p>固定 \(y=y_0\)，只让 \(x\) 动。曲面被平面 \(y=y_0\) 截出一条曲线 \(z=f(x,y_0)\)，这是一元函数，L1-03 的导数定义可以原样搬过来：</p>
+
+<div class="eq" id="eq-2-3-17-01">
+  \[ \frac{\partial f}{\partial x}(x_0,y_0)=\lim_{h\to0}\frac{f(x_0+h,y_0)-f(x_0,y_0)}{h}. \]
+</div>
+
+<p>记号从 \(\mathrm d\) 换成 \(\partial\)，只是为了提醒：旁边还有变量被按住了。对 \(y\) 的偏导同理，把 \(x\) 按住、让 \(y\) 动。</p>
+
+<p>算的时候不必每次写极限。规则只有一条：对谁求偏导，就把其余的字母当常数。比如 \(f(x,y)=x^2y+\sin(xy)\)：</p>
+
+<div class="eq" id="eq-2-3-17-02">
+  \[ f_x=2xy+y\cos(xy),\qquad f_y=x^2+x\cos(xy). \]
+</div>
+
+<p>对 \(f_x\) 再对 \(y\) 求一次，得 \(f_{xy}=2x+\cos(xy)-xy\sin(xy)\)；换个顺序先对 \(y\) 再对 \(x\)，得 \(f_{yx}=2x+\cos(xy)-xy\sin(xy)\)。两者相同。这不是巧合，但也不是无条件：需要两个二阶偏导连续（Clairaut 定理）。初等函数在定义域内都满足；分段定义或奇异点附近，必须逐点检查。</p>
+
+<figure class="lab" id="fig-slice">
+  <div class="lab-head"><span class="fig-no">图 3-01</span><h3>按住 y，只剩一条曲线</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="固定 y 后的一元切片与切线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-y0">固定值 \(y_0\) <output id="o-y0">1.0</output></label><input id="s-y0" type="range" min="0.2" max="2" step="0.1" value="1" data-dp="1"></div>
+    <div class="readout" id="slice-read">y₀ = 1.0　f(1, y₀) = 1.00　∂f/∂x(1, y₀) = 2y₀ = 2.00</div>
+  </div>
+  <figcaption class="lab-foot"><p>曲面是 \(f(x,y)=x^2y\)。固定 \(y_0\)，截出的曲线是 \(z=x^2y_0\)：\(y_0\) 只是把抛物线拉高或压扁，形状不变。金色直线是 \(x=1\) 处的切线，斜率 \(2xy_0\) 就是 \(\partial f/\partial x\)。灰虚线是 \(y_0=0.4\) 与 \(y_0=1.6\) 两条参考切片——同一族曲线，参数一换，高度与斜率一起换。所谓“偏”，只是“只让一个变量动”。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-17-03">两条轴不够</h2>
+
+<p>一元函数里，可导必连续。多元函数里这条断了。看一个标准反例：</p>
+
+<div class="eq" id="eq-2-3-17-03">
+  \[ f(x,y)=\frac{xy}{x^2+y^2}\quad\bigl((x,y)\ne(0,0)\bigr),\qquad f(0,0)=0. \]
+</div>
+
+<p>先算原点的两个偏导。沿 \(x\) 轴 \(f(h,0)=0\)，沿 \(y\) 轴 \(f(0,h)=0\)，于是</p>
+
+<div class="eq" id="eq-2-3-17-04">
+  \[ f_x(0,0)=\lim_{h\to0}\frac{0-0}{h}=0,\qquad f_y(0,0)=0. \]
+</div>
+
+<p>两个偏导都存在，还都等于 0。但沿直线 \(y=x\) 逼近原点时，\(f(x,x)=\frac{x^2}{2x^2}=\frac12\)，而 \(f(0,0)=0\)。极限值跟着逼近方向走，所以函数在原点根本不连续。</p>
+
+<p>原因不难看清：偏导只沿两条特殊路径取样，连续性却要求所有路径都指向同一个值。两个方向的信息管不住整个邻域。这也说明“偏导存在”比“可微”弱得多——可微要求所有方向被同一个线性近似控制，那是 L1-18 的事。</p>
+
+<figure class="lab" id="fig-ray">
+  <div class="lab-head"><span class="fig-no">图 3-02</span><h3>换一条射线，极限换一个值</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="沿不同射线逼近原点时的极限值"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-rk">射线斜率 \(k\) <output id="o-rk">1.00</output></label><input id="s-rk" type="range" min="0.2" max="3" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="ray-read">k = 1.00　沿 y = kx 的极限 0.5000　f(0,0) = 0</div>
+  </div>
+  <figcaption class="lab-foot"><p>把 \(y=kx\) 代进 \(xy/(x^2+y^2)\)，\(x^2\) 整个约掉，只剩常数 \(k/(1+k^2)\)。所以沿任何一条过原点的直线，函数值都是常数；可这个常数随 \(k\) 变：\(k=1\) 时 \(1/2\)，\(k=2\) 时 \(2/5\)，\(k\to0\) 时趋于 0。空心圈是沿射线的极限，实心点是 \(f(0,0)=0\)；两者对不上，函数在原点不连续。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-17-04">方向导数与梯度</h2>
+
+<p>偏导只回答了两个坐标轴方向的变化率。任意方向呢？取单位向量 \(\mathbf u=(\cos\theta,\sin\theta)\)，定义方向导数：</p>
+
+<div class="eq" id="eq-2-3-17-05">
+  \[ D_{\mathbf u}f=\lim_{t\to0}\frac{f(x+t\cos\theta,\ y+t\sin\theta)-f(x,y)}{t}=\nabla f\cdot\mathbf u. \]
+</div>
+
+<p>最右边那个等号用的是全微分 \(\Delta f=f_x\Delta x+f_y\Delta y+o(\rho)\)：沿 \(\mathbf u\) 走 \(t\)，\(\Delta x=t\cos\theta\)、\(\Delta y=t\sin\theta\)，除以 \(t\) 再取极限，正好是 \(f_x\cos\theta+f_y\sin\theta\)。全微分的证明放在 L1-18，这里先用结果。</p>
+
+<p>把偏导排成向量 \(\nabla f=(f_x,f_y)\)，就叫梯度。于是 \(D_{\mathbf u}f=\nabla f\cdot\mathbf u\)。由柯西–施瓦茨不等式，</p>
+
+<div class="eq" id="eq-2-3-17-06">
+  \[ D_{\mathbf u}f\le|\nabla f|\,|\mathbf u|=|\nabla f|, \]
+</div>
+
+<p>等号当且仅当 \(\mathbf u\) 与 \(\nabla f\) 同向。所以梯度方向是上升最快的方向，梯度模长就是那个最快的速率。这条结论没有额外假设，纯粹是点积的性质。</p>
+
+<p>还有一条：梯度垂直于等高线。在等值线 \(\mathbf r(t)\) 上 \(f(\mathbf r(t))=c\) 恒成立，对 \(t\) 求导得 \(\nabla f\cdot\mathbf r'(t)=0\)，而 \(\mathbf r'(t)\) 是等值线的切向量。点积为零就是垂直。这一步用到链式法则，L1-18 补证。</p>
+
+<figure class="lab" id="fig-grad">
+  <div class="lab-head"><span class="fig-no">图 3-03</span><h3>转到最陡的那一格</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="等高线与方向导数"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-th">方向角 \(\theta\) <output id="o-th">30°</output></label><input id="s-th" type="range" min="0" max="360" step="1" value="30" data-dp="0"></div>
+    <div class="readout" id="grad-read">θ = 30°　D = 3.732　|<span class="mathlabel">∇</span>T| = 4.472</div>
+  </div>
+  <figcaption class="lab-foot"><p>等高线是 \(x^2+2y^2=c\) 一族椭圆，点在 \((1,1)\)，那里 \(\nabla T=(2,4)\)。金色箭头是梯度，青箭头是当前方向：两者同向时读数取到最大值 \(|\nabla T|=\sqrt{20}=4.472\)（\(\theta\approx63.4^\circ\)）；方向转到与等高线相切（约 \(333^\circ\)，即 \(-26.6^\circ\)）时读数穿过 0；再转过去变成负值，表示在降温。方向导数就是青箭头在金色箭头上的投影。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-17-05">算例 2.17　温度场的梯度</h2>
+
+<p>温度场 \(T(x,y)=x^2+2y^2\)，\(x,y\) 以 m 计，\(T\) 以 °C 计。求 \((1,1)\) 处的梯度、最大升温方向与最大变化率；再求沿 \((1,1)/\sqrt2\) 方向的变化率。</p>
+
+<div class="eq" id="eq-2-3-17-07">
+  \[ \nabla T=(2x,4y)\Big|_{(1,1)}=(2,4)\ \mathrm{^\circ C/m},\qquad |\nabla T|=\sqrt{2^2+4^2}=\sqrt{20}=4.472\ \mathrm{^\circ C/m}. \]
+</div>
+
+<p>方向导数：沿 \(\mathbf u=(1,1)/\sqrt2\)，</p>
+
+<div class="eq" id="eq-2-3-17-08">
+  \[ D_{\mathbf u}T=\frac{2\cdot1+4\cdot1}{\sqrt2}=\frac{6}{\sqrt2}=4.243\ \mathrm{^\circ C/m}. \]
+</div>
+
+<p>它小于 \(4.472\)，符合“梯度方向取最大”。再取与梯度垂直的 \(\mathbf u=(2,-1)/\sqrt5\)：\((2\cdot2+4\cdot(-1))/\sqrt5=0\)，沿等值线走温度不变。随便取个斜方向 \(\mathbf u=(1,-1)/\sqrt2\)，点积是 \(2-4=-2\)，得 \(D=-1.414\ \mathrm{^\circ C/m}\)——垂直于等值线不等于随便什么方向都垂直，只有与 \((2,-1)\) 平行时才为 0。</p>
+
+<p>量纲：\(\partial T/\partial x\) 的单位是 \(\mathrm{^\circ C/m}\)，梯度的两个分量同单位，方向导数也是 \(\mathrm{^\circ C/m}\)（\(\mathbf u\) 无量纲）。前提是 \(T\) 在该点可微；多项式处处可微，不必额外检查。</p>
+
+<div class="wrong">
+  <span class="tag">对 x 求偏导时 y 也动了</span>
+  <p>\(f=x^2y\) 求 \(f_x\)，得 \(2xy+x^2\)。</p>
+  <p>第二项是 \(y\) 的导数，不该出现。\(y\) 被按住，\(f_x=2xy\)。检验法：把 \(y=1\) 代进去，\(f=x^2\)，导数 \(2x\)，与 \(2xy\) 在 \(y=1\) 处一致。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把偏导当全导数</span>
+  <p>\(z=f(x,y(x))\) 时直接写 \(\mathrm dz/\mathrm dx=f_x\)。</p>
+  <p>\(y\) 也在随 \(x\) 变，必须加 \(f_y\,y'\)，即 \(\mathrm dz/\mathrm dx=f_x+f_y y'\)。这就是 L1-18 的链式法则。偏导的前提是“其余变量不动”，前提没了就不能套。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">偏导存在就当连续</span>
+  <p>对 \(xy/(x^2+y^2)\) 说：原点两个偏导都是 0，所以连续。</p>
+  <p>沿 \(y=x\) 极限是 \(1/2\)，沿 \(x\) 轴是 0，两个方向给出不同答案，不连续。偏导只取了两条轴上的信息，管不住整个邻域。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">梯度当成数，或忘了单位化</span>
+  <p>把 \(\nabla f\) 说成“沿某方向的变化率”，或沿 \((2,4)\) 直接算 \(\nabla f\cdot(2,4)\)。</p>
+  <p>梯度是向量，方向导数才是标量，等于它与单位方向向量的点积。\((2,4)\) 的模是 \(\sqrt{20}\)，不单位化会让结果放大 4.472 倍。</p>
+</div>
+
+<h2 id="s-L1-17-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>设 \(f(x,y)=x^3y^2\)，求 \(f_x\)、\(f_y\)、\(f_{xy}\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(f_x=3x^2y^2\)，\(f_y=2x^3y\)。</p>
+    <p>\(f_{xy}=\partial_y(3x^2y^2)=6x^2y\)；换个顺序先对 \(y\) 再对 \(x\)：\(\partial_x(2x^3y)=6x^2y\)，一致。</p>
+    <p>核对：多项式二阶偏导连续，混合偏导相等符合 Clairaut 定理。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>设 \(f(x,y)=e^{xy}\)，求 \((1,0)\) 处沿 \((3,4)\) 方向的方向导数。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>梯度：\(f_x=ye^{xy}\)、\(f_y=xe^{xy}\)，在 \((1,0)\) 处 \(\nabla f=(0,1)\)。</p>
+    <p>单位化：\(|(3,4)|=5\)，\(\mathbf u=(0.6,0.8)\)。</p>
+    <p>\(D_{\mathbf u}f=0\cdot0.6+1\cdot0.8=0.8\)。核对：\(|\nabla f|=1\)，\(0.8&lt;1\)，没有超过梯度模长。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>设 \(f(x,y)=\dfrac{x^2y}{x^2+y^2}\)（原点外），\(f(0,0)=0\)。证明原点两个偏导都存在、函数在原点连续，但不可微。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>偏导：\(f(h,0)=0\)，故 \(f_x(0,0)=0\)；\(f(0,h)=0\)，故 \(f_y(0,0)=0\)。</p>
+    <p>连续：\(|f(x,y)|\le|y|\cdot\frac{x^2}{x^2+y^2}\le|y|\to0\)，所以连续。</p>
+    <p>可微要求 \(\Delta f=f_x\Delta x+f_y\Delta y+o(\rho)=o(\rho)\)。取 \(\Delta x=\Delta y=h\)，则 \(\Delta f=\frac{h^3}{2h^2}=\frac h2\)，而 \(\rho=\sqrt2|h|\)，比值 \(\frac{\Delta f}{\rho}=\frac{1}{2\sqrt2}\approx0.354\)，不趋于 0，故不可微。</p>
+    <p>这个例子把“偏导存在”“连续”“可微”三者的距离钉死：前两条都满足，可微仍然不成立。判定可微必须验证 \(\Delta f-\nabla f\cdot\Delta\mathbf r=o(\rho)\)。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a class="next" href="L1-18.html"><span class="dir">下一课 · L1-18</span><span class="to">全微分与链式法则 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 3-01 固定 y 的切片 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-slice svg');
+    var g = el('g', {}, svg);
+    var L0=80, R=650, T=32, B=258;
+    var x0=-2, x1=2, ymax=9.4;
+    function X(v){ return L0 + (v-x0)/(x1-x0)*(R-L0); }
+    function Y(v){ return B - v/ymax*(B-T); }
+    for(var i=-2;i<=2;i++){
+      el('line', {x1:X(i), y1:T, x2:X(i), y2:B, class:'grid'}, g);
+      el('text', {x:X(i), y:B+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:String(i)}, g);
+    }
+    [0,2,4,6,8].forEach(function(j){
+      el('line', {x1:L0, y1:Y(j), x2:R, y2:Y(j), class:'grid'}, g);
+      el('text', {x:L0-9, y:Y(j)+4, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:String(j)}, g);
+    });
+    el('line', {x1:L0, y1:B, x2:R, y2:B, class:'axis'}, g);
+    el('line', {x1:X(0), y1:T, x2:X(0), y2:B, class:'axis'}, g);
+    el('text', {x:R, y:B+32, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('text', {x:X(0)-8, y:T-8, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'z'}, g);
+    /* 两条参考切片 */
+    [0.4,1.6].forEach(function(y0){
+      var d='';
+      for(var k=0;k<=60;k++){ var x=-2+4*k/60; d += (k?'L':'M')+X(x).toFixed(2)+' '+Y(x*x*y0).toFixed(2); }
+      el('path', {d:d, stroke:'#cfc7b6', 'stroke-width':'1.2', fill:'none', 'stroke-dasharray':'5 4'}, g);
+    });
+    el('text', {x:X(-1.95), y:Y(8.55), 'font-size':9.5, fill:'#7c7566', text:'灰虚线：y₀ = 0.4 与 1.6'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-y0', function(y0){
+      L.clear(gDyn);
+      var d='';
+      for(var k=0;k<=80;k++){ var x=-2+4*k/80; d += (k?'L':'M')+X(x).toFixed(2)+' '+Y(x*x*y0).toFixed(2); }
+      el('path', {d:d, stroke:'#1f5c5f', 'stroke-width':'2.2', fill:'none'}, gDyn);
+      var m=2*y0, b=y0-m*1, xa=Math.max(0.15, y0-0.5);
+      el('line', {x1:X(xa), y1:Y(m*xa+b), x2:X(1.85), y2:Y(m*1.85+b), stroke:'#a9853f', 'stroke-width':'1.6', 'stroke-dasharray':'6 4'}, gDyn);
+      el('circle', {cx:X(1), cy:Y(y0), r:4.2, fill:'#a8442c'}, gDyn);
+      el('text', {x:X(1)+8, y:Y(y0)-8, 'font-size':9.5, fill:'#a8442c', text:'斜率 '+m.toFixed(2), 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, gDyn);
+      document.getElementById('slice-read').textContent =
+        'y₀ = '+y0.toFixed(1)+'　f(1, y₀) = '+y0.toFixed(2)+'　∂f/∂x(1, y₀) = 2y₀ = '+m.toFixed(2);
+    });
+  })();
+
+  /* ---------- 图 3-02 反例的射线 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-ray svg');
+    var g = el('g', {}, svg);
+    var L0=86, R=650, T=32, B=258;
+    var tmax=2, ymax=0.62;
+    function X(v){ return L0 + v/tmax*(R-L0); }
+    function Y(v){ return B - (v+ymax)/(2*ymax)*(B-T); }
+    for(var i=0;i<=2;i++){
+      el('line', {x1:X(i), y1:T, x2:X(i), y2:B, class:'grid'}, g);
+      el('text', {x:X(i), y:B+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:String(i)}, g);
+    }
+    [-0.5,0,0.5].forEach(function(j){
+      el('line', {x1:L0, y1:Y(j), x2:R, y2:Y(j), class:'grid'}, g);
+      el('text', {x:L0-9, y:Y(j)+4, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:num(j,1)}, g);
+    });
+    el('line', {x1:L0, y1:Y(0), x2:R, y2:Y(0), class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    el('text', {x:R, y:B+32, 'text-anchor':'end', class:'lbl', text:'t'}, g);
+    el('text', {x:L0-8, y:T-8, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'f(t, kt)'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-rk', function(k){
+      L.clear(gDyn);
+      var v=k/(1+k*k);
+      el('line', {x1:X(0), y1:Y(v), x2:X(2), y2:Y(v), stroke:'#1f5c5f', 'stroke-width':'2.2'}, gDyn);
+      el('circle', {cx:X(0), cy:Y(v), r:4, fill:'#fffdf6', stroke:'#1f5c5f', 'stroke-width':'2'}, gDyn);
+      el('circle', {cx:X(0), cy:Y(0), r:4.2, fill:'#a8442c'}, gDyn);
+      el('text', {x:X(1.35), y:Y(v)-8, 'font-size':10, fill:'#1f5c5f', text:'k/(1+k²) = '+v.toFixed(4), 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, gDyn);
+      document.getElementById('ray-read').textContent =
+        'k = '+k.toFixed(2)+'　沿 y = kx 的极限 '+v.toFixed(4)+'　f(0,0) = 0';
+    });
+  })();
+
+  /* ---------- 图 3-03 等高线与方向导数 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-grad svg');
+    var g = el('g', {}, svg);
+    var L0=90, R=650, T=32, B=262;
+    var x0=-3.3, x1=3.3, y0=-2.4, y1=2.6;
+    function X(v){ return L0 + (v-x0)/(x1-x0)*(R-L0); }
+    function Y(v){ return B - (v-y0)/(y1-y0)*(B-T); }
+    for(var i=-3;i<=3;i++){
+      el('line', {x1:X(i), y1:T, x2:X(i), y2:B, class:'grid'}, g);
+      el('text', {x:X(i), y:B+16, 'text-anchor':'middle', 'font-size':'9.5', fill:'#7c7566', text:String(i)}, g);
+    }
+    for(var j=-2;j<=2;j++){
+      el('line', {x1:L0, y1:Y(j), x2:R, y2:Y(j), class:'grid'}, g);
+      el('text', {x:L0-9, y:Y(j)+4, 'text-anchor':'end', 'font-size':'9.5', fill:'#7c7566', text:String(j)}, g);
+    }
+    el('line', {x1:L0, y1:Y(0), x2:R, y2:Y(0), class:'axis'}, g);
+    el('line', {x1:X(0), y1:T, x2:X(0), y2:B, class:'axis'}, g);
+    el('text', {x:R, y:B+32, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('text', {x:X(0)-8, y:T-8, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'y'}, g);
+    /* 等高线 x²+2y²=c */
+    [3,6,9].forEach(function(c,idx){
+      var d='';
+      for(var k=0;k<=120;k++){
+        var a=2*Math.PI*k/120;
+        var px=Math.sqrt(c)*Math.cos(a), py=Math.sqrt(c/2)*Math.sin(a);
+        d += (k?'L':'M')+X(px).toFixed(2)+' '+Y(py).toFixed(2);
+      }
+      d += 'Z';
+      el('path', {d:d, stroke:'#a9853f', 'stroke-width':'1.2', fill:'none', opacity:(idx===0?'0.95':'0.5')}, g);
+    });
+    el('text', {x:X(1.33), y:Y(-0.79), 'font-size':9.5, fill:'#a9853f', text:'T = 3', 'text-anchor':'middle', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, g);
+    el('text', {x:X(1.88), y:Y(-1.11), 'font-size':9.5, fill:'#a9853f', text:'T = 6', 'text-anchor':'middle', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, g);
+    el('text', {x:X(2.72), y:Y(0.90), 'font-size':9.5, fill:'#a9853f', text:'T = 9', 'text-anchor':'middle', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, g);
+    function arrow(xa, ya, xb, yb, col, parent){
+      el('line', {x1:X(xa), y1:Y(ya), x2:X(xb), y2:Y(yb), stroke:col, 'stroke-width':'2.2'}, parent);
+      var sx=X(xb)-X(xa), sy=Y(yb)-Y(ya), len=Math.sqrt(sx*sx+sy*sy)||1;
+      var ux=sx/len, uy=sy/len, bx=X(xb)-8*ux, by=Y(yb)-8*uy, px=-uy*4, py=ux*4;
+      el('path', {d:'M'+X(xb).toFixed(1)+' '+Y(yb).toFixed(1)+'L'+(bx+px).toFixed(1)+' '+(by+py).toFixed(1)+'L'+(bx-px).toFixed(1)+' '+(by-py).toFixed(1)+'Z', fill:col}, parent);
+    }
+    /* 梯度箭头（固定） */
+    var len=0.34;
+    arrow(1, 1, 1+2*len, 1+4*len, '#a9853f', g);
+    el('text', {x:X(1+2*len)+4, y:Y(1+4*len)-4, 'font-size':10, fill:'#a9853f', text:'∇T', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, g);
+    el('circle', {cx:X(1), cy:Y(1), r:3.6, fill:'#a8442c'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-th', function(deg){
+      L.clear(gDyn);
+      var a=deg*Math.PI/180, ux=Math.cos(a), uy=Math.sin(a);
+      var len2=1.05;
+      arrow(1, 1, 1+ux*len2, 1+uy*len2, '#1f5c5f', gDyn);
+      var D=2*ux+4*uy;
+      el('text', {x:X(1+ux*len2)+6, y:Y(1+uy*len2)-6, 'font-size':9.5, fill:'#1f5c5f', text:D.toFixed(3), 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'4'}, gDyn);
+      document.getElementById('grad-read').textContent =
+        'θ = '+deg+'°　D = '+D.toFixed(3)+'　|<span class="mathlabel">∇</span>T| = 4.472';
+    });
+  })();
+})();
+</script>
+</body>
+</html>

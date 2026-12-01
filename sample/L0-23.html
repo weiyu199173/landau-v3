@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-23 里程表与指针 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-20.html">20</a><a href="L0-21.html">21</a>
+    <a href="L0-22.html">22</a><a href="L0-23.html" aria-current="page">23</a>
+    <a href="L0-24.html">24</a><a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 4 章 · L0-23</span></div>
+  <h1>里程表与指针</h1>
+  <p class="standfirst">两辆车跑同一段路，里程表读数一模一样，可一辆匀速，一辆中途刹过车。里程表只累加总数，指针才告诉你此刻多快。把“此刻”说清楚，是这一节的活。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-20 矢量、L0-22 点积与功</span>
+    <span>这一节要回答：里程表和速度表，差在哪？</span>
+  </div>
+</header>
+
+<p class="lede">两辆车从同一地点出发，沿同一条路开到同一终点，里程表都多出 12 公里。一辆全程匀速，一辆在中间停了两分钟。里程表的数一样，可“每一刻多快”完全是两回事。</p>
+
+<p>里程表记的是累加，是总数；速度表指针记的是此刻的变化率。这两件事在生活里分得清，写到纸上却常被混成一个词。平均速度、瞬时速度、平均速率、路程，四个词各管一件事，混用一个，后面所有运动学题目都会跟着错。</p>
+
+
+<h2 id="s-L0-23-01">三个词，别混</h2>
+
+<p>位置是矢量 \(\mathbf r\)，从原点指向物体。位移是从起点指向终点的那个箭头，\(\Delta\mathbf r=\mathbf r_2-\mathbf r_1\)。它只认两个端点。绕操场跑一圈回到原地，位移是零；路程 \(s\) 却结结实实是 400 m。路程是轨迹的长度，标量，只在算摩擦生热、算油耗这类“总共走了多少”的场合才用得上。</p>
+
+<p>位移除以时间，是平均速度：</p>
+
+<div class="eq" id="eq-1-4-23-01">
+  \[ \bar{\mathbf v}=\frac{\Delta\mathbf r}{\Delta t}=\frac{\mathbf r_2-\mathbf r_1}{t_2-t_1}. \]
+</div>
+
+<p>它的方向就是位移的方向：从起点直指终点，不管中间绕了几个弯。路程除以时间，得到的是平均速率，一个没有方向的数。两个量都在回答“平均多快”，问的却不是同一件事：一个问“到哪儿了”，一个问“跑了多少”。</p>
+
+<h2 id="s-L0-23-02">整段路摊平，会摊掉什么</h2>
+
+<p>平均速度回答的是一个假设问题：如果全程匀速，得多快才能在同一时间到达？它把整段行程压成一个数，代价是丢掉了过程。中途停过车、绕过路，平均速度里都看不出来。</p>
+
+<p>丢得有多狠，看一个数。去程 60 km/h，回程 40 km/h，往返同一条路。有人直接把两个速度平均，得 50 km/h。错了。设单程 \(L\)，去程用时 \(L/60\)，回程用时 \(L/40\)，总时间</p>
+
+<div class="eq" id="eq-1-4-23-02">
+  \[ \frac{L}{60}+\frac{L}{40}=\frac{2L+3L}{120}=\frac{L}{24}. \]
+</div>
+
+<p>平均速率是 \(2L\div\frac{L}{24}=48\ \mathrm{km/h}\)，比 50 小。至于平均速度——位移为零，除以时间还是零。同一段路，平均速率 48、平均速度 0，两个数都是对的，问的是两件事。</p>
+
+<p>为什么不是 50？因为走得慢的那一半占了更多时间，平均是按时间摊的，不是按路程摊的。只有当各段用时相同时，“速度的算术平均”才碰巧等于平均速度。去程和回程路程一样、速度不同，用时就不一样，算术平均必然偏高。</p>
+
+<h2 id="s-L0-23-03">把间隔压小</h2>
+
+<p>指针读的是此刻。可“此刻”没法直接测——任何一次测量都要占用一段时间。于是做法反过来：把这段时间压得越来越短，看平均速度往哪个数上靠。</p>
+
+<p>拿一辆起步后匀加速的车当例子，位置 \(x(t)=5t+2t^2\)（米、秒）。在 \(t=3\ \mathrm{s}\) 这一刻附近取间隔 \(\Delta t\)，先算两个位置：\(x(3)=5\times3+2\times9=33\ \mathrm m\)；\(x(3+\Delta t)=5(3+\Delta t)+2(3+\Delta t)^2=15+5\Delta t+18+12\Delta t+2\Delta t^2=33+17\Delta t+2\Delta t^2\)。平均速度就是</p>
+
+<div class="eq" id="eq-1-4-23-03">
+  \[ \bar v=\frac{x(3+\Delta t)-x(3)}{\Delta t}=\frac{17\Delta t+2\Delta t^2}{\Delta t}=17+2\Delta t. \]
+</div>
+
+<p>\(\Delta t=1.5\) 时是 \(17+3=20\)，\(\Delta t=0.2\) 时是 \(17+0.4=17.4\)，\(\Delta t\) 越小越靠近 17。那个 17 就是 \(t=3\) 时的瞬时速度，也正是两条式子对 \(t\) 求导后的值：\(v=5+4t\)，代入 \(t=3\) 得 17。</p>
+
+<figure class="lab" id="fig-secant-tangent">
+  <div class="lab-head"><span class="fig-no">图 4-09</span><h3>割线越短，越贴着切线</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 300" role="img" aria-label="位置时间曲线上，t 等于 3 与 t 等于 4.5 的割线斜率为 20，切线斜率为 17">
+      <title>位置时间曲线上割线趋向切线</title>
+      <desc>曲线是 x(t)=5t+2t²。青色割线连接 t=3 与 t=4.5 两点，斜率为 20；金色虚线是 t=3 处的切线，斜率为 17。割线越短，越贴近切线。</desc>
+      <g id="fig-secant-axes">
+        <line x1="80" y1="250" x2="570" y2="250" class="axis"/>
+        <line x1="80" y1="250" x2="80" y2="34" class="axis"/>
+        <g class="grid">
+          <line x1="80" y1="154.5" x2="560" y2="154.5"/>
+          <line x1="80" y1="59.1" x2="560" y2="59.1"/>
+          <line x1="240" y1="250" x2="240" y2="40"/>
+          <line x1="400" y1="250" x2="400" y2="40"/>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="80" y="268">0</text><text x="240" y="268">2</text>
+          <text x="400" y="268">4</text><text x="560" y="268">6</text>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="end">
+          <text x="72" y="254">0</text><text x="72" y="158">50</text><text x="72" y="63">100</text>
+        </g>
+        <text x="574" y="270" class="lbl">t/s</text>
+        <text x="74" y="30" class="lbl">x/m</text>
+      </g>
+      <g id="fig-secant-curve">
+        <path class="curve" d="M80 250 L120 244.3 L160 236.6 L200 227.1 L240 215.6 L280 202.3 L320 187 L360 169.8 L400 150.7 L440 129.7 L480 106.8 L520 82 L560 55.3"/>
+        <line x1="264" y1="209.7" x2="376" y2="164.3" stroke="var(--warm)" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <line x1="320" y1="187" x2="440" y2="129.7" stroke="var(--accent)" stroke-width="2.4"/>
+        <line x1="320" y1="187" x2="440" y2="187" class="ghost"/>
+        <line x1="440" y1="187" x2="440" y2="129.7" class="ghost"/>
+        <circle cx="320" cy="187" r="4.5" class="dot"/>
+        <circle cx="440" cy="129.7" r="4.5" class="dot"/>
+        <text x="312" y="206" text-anchor="end" class="mathlabel">t = 3 s</text>
+        <text x="452" y="112" class="mathlabel" fill="var(--accent)">割线 20.0</text>
+        <text x="360" y="198" class="mathlabel" fill="var(--warm)">切线 17</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>曲线是 \(x(t)=5t+2t^2\)。青线连接 \(t=3\) 与 \(t=3+\Delta t\) 两点，斜率是这一段的平均速度；金色虚线是 \(t=3\) 处的切线，斜率 17。把 \(\Delta t\) 从 2 压到 0.2，青线一段段贴上去，读数从 21 掉到 17.4。误差恰好是 \(2\Delta t\)——因为这条曲线是二次的，割线斜率对 \(\Delta t\) 是线性的。</p></figcaption>
+</figure>
+
+<p>实际操作里 \(\Delta t\) 不能真的取零：间隔越小，位置测量的相对误差越大。若 \(\Delta t\) 内速度变化约 \(a\Delta t\)，用平均速度代替瞬时速度的偏差量级是 \(\frac12a\Delta t\)。要求偏差小于 \(\epsilon\)，就把 \(\Delta t\) 取到 \(2\epsilon/a\) 以下。这是“越小越好”的定量版本，不是玄谈。</p>
+
+<h2 id="s-L0-23-04">再取一次变化率</h2>
+
+<p>速度自己也在变，于是对速度再取一次变化率，得到加速度：</p>
+
+<div class="eq" id="eq-1-4-23-04">
+  \[ \mathbf a=\frac{\mathrm d\mathbf v}{\mathrm d t},\qquad \bar{\mathbf a}=\frac{\Delta\mathbf v}{\Delta t}. \]
+</div>
+
+<p>注意它是矢量的变化率。速度大小不变、方向在转，\(\Delta\mathbf v\) 也不是零，加速度就不是零——匀速转弯的车、绕地球飞的卫星都在这类里。反过来，速度为零时加速度可以很大：竖直上抛到最高点，速度恰好为零，加速度还是向下的 \(g\)，一秒后它就带着物体往回走了。</p>
+
+<p>加速度与速度同向，速率变大；反向，速率变小；垂直，只改方向不改大小。这三句能覆盖大部分判断题，比背定义快。判断时先看两者的夹角，再看夹角有没有在变——匀速圆周运动里夹角一直是 \(90^\circ\)，速度大小不变，方向却一直在改。</p>
+
+<h2 id="s-L0-23-05">加速度恒定时，三条式子够用</h2>
+
+<p>一维、加速度 \(a\) 为常数。速度每秒加同一个量，所以</p>
+
+<div class="eq" id="eq-1-4-23-05">
+  \[ v=v_0+at. \]
+</div>
+
+<p>位移是速度曲线下的面积。速度从 \(v_0\) 线性长到 \(v\)，平均起来就是两端的中点值 \((v_0+v)/2\)，乘时间：</p>
+
+<div class="eq" id="eq-1-4-23-06">
+  \[ x=x_0+\frac{v_0+v}{2}t=x_0+v_0t+\tfrac12at^2. \]
+</div>
+
+<p>把 \(t=(v-v_0)/a\) 代进去，消掉时间，得到第三条：</p>
+
+<div class="eq" id="eq-1-4-23-07">
+  \[ v^2-v_0^2=2a\,(x-x_0). \]
+</div>
+
+<p>三条式子共同的前提是 \(a\) 恒定。题目里“匀加速”“匀减速”就是这个信号；一旦 \(a\) 在变，三条全废，得另想办法。第二条里的“中点值”也依赖线性：速度若按平方增长，面积就不是梯形，那个平均值得重算。</p>
+
+<p>用法上有个省事的习惯：题目不提时间、也不问时间，直接用第三条。刹车距离就属于这种——知道初速和减速度，问停下来的距离，中间那个刹车时间根本不需要出现。选哪条式子，先看题目给了什么、问什么，缺的那个量就是该消掉的。</p>
+
+<h2 id="s-L0-23-06">抛体：横竖各算各的，边界也各算各的</h2>
+
+<p>斜抛看着复杂，其实只是两条一维运动的拼装。忽略空气阻力，唯一的力是重力，竖直向下，所以 \(a_x=0\)、\(a_y=-g\)。水平方向没有力，速度不变；竖直方向匀变速。两个方向互不干扰：</p>
+
+<div class="eq" id="eq-1-4-23-08">
+  \[ x=v_0\cos\theta\,t,\qquad y=v_0\sin\theta\,t-\tfrac12gt^2. \]
+</div>
+
+<p>消掉 \(t\) 得轨迹 \(y=x\tan\theta-\dfrac{gx^2}{2v_0^2\cos^2\theta}\)，是抛物线——和第 9 课那个二次函数同一个形状。这不是巧合：竖直位移随时间二次增长，而时间与水平位移成正比，代换之后自然长出 \(x^2\) 项。</p>
+
+<figure class="lab" id="fig-projectile-fall">
+  <div class="lab-head"><span class="fig-no">图 4-10</span><h3>同一时刻，一样高</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 290" role="img" aria-label="平抛小球与自由落体小球在 t 等于 1.6 秒时处于同一高度">
+      <title>平抛小球与自由落体小球同一时刻高度相同</title>
+      <desc>从 36 米高处，左边小球自由下落，右边小球以 20 米每秒水平抛出。图中标出 t=1.6 秒时两球都在下落 12.5 米的位置，由一条虚线连在同一水平线上。</desc>
+      <defs>
+        <marker id="ar-23-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+        </marker>
+        <marker id="ar-23-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--red)"/>
+        </marker>
+      </defs>
+      <g id="fig-fall-frame">
+        <line x1="70" y1="266" x2="680" y2="266" class="axis"/>
+        <text x="684" y="270" class="lbl">地面</text>
+        <line x1="170" y1="42" x2="170" y2="266" class="ghost"/>
+        <text x="160" y="46" text-anchor="end" class="lbl">抛出点</text>
+        <text x="160" y="162" text-anchor="end" class="lbl">36 m</text>
+        <text x="160" y="70" text-anchor="end" class="lbl">自由落体</text>
+      </g>
+      <g id="fig-fall-path">
+        <path class="ghost" d="M170 50 L230 57.4 L290 79.4 L350 116.2 L410 167.6 L470 233.8 L495 266"/>
+        <line x1="170" y1="125.3" x2="362" y2="125.3" class="ghost"/>
+        <circle cx="170" cy="125.3" r="5.5" class="dot"/>
+        <circle cx="362" cy="125.3" r="5.5" fill="var(--ink)"/>
+        <line x1="362" y1="125.3" x2="402" y2="125.3" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar-23-v)"/>
+        <line x1="362" y1="125.3" x2="362" y2="172.3" stroke="var(--red)" stroke-width="2" marker-end="url(#ar-23-g)"/>
+        <text x="408" y="132" class="mathlabel" fill="var(--muted)">v<tspan dy="4" font-size="9">0</tspan></text>
+        <text x="370" y="162" class="mathlabel" fill="var(--red)">gt</text>
+        <text x="266" y="118" text-anchor="middle" class="lbl">同一高度</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>左边那颗球松开手就往下掉，右边那颗水平射出。两颗球在任何时刻都停在同一水平线上——竖直方向的运动完全一样，水平速度不影响下落。图中是 \(t=1.6\ \mathrm s\)：两球都下落 \(12.5\ \mathrm m\)，竖直速度都是 \(15.7\ \mathrm{m/s}\)。初速只改变落点远近，不改变落地时间：从 36 m 高处落下，落地时间恒为 \(\sqrt{2\times36/9.8}\approx2.71\ \mathrm s\)。</p></figcaption>
+</figure>
+
+<p>这张图值得盯一会儿：假设水平初速度从 10 提到 25，抛物线会张得更开，可两颗球始终并排。竖直方向和水平方向是两笔独立的账，各自的力只管各自的方向——这正是第 20 课把力分解成两个分量的用处。</p>
+
+<p>边界也要说清。抛体公式假设地面是平的、\(g\) 处处相同、没有空气。真实情况下，空气阻力随速度增长，竖直和水平两笔账会通过阻力串在一起，再也不能分开算；高度大到几百米，\(g\) 也会变；速度接近光速，这套运动学整体作废，得换相对论。三条式子还要求 \(a\) 恒定，一旦中途开伞、点火，\(a\) 变了，分段算。</p>
+
+<div class="wrong">
+  <span class="tag">用路程算平均速度</span>
+  <p>绕 400 m 跑道跑一圈，用 80 s，于是平均速度算成 \(400\div80=5\ \mathrm{m/s}\)。</p>
+  <p>回到起点，位移是零，平均速度是零。那个 5 m/s 是平均速率。两个词只差一个字，物理含义差着一个矢量。判据很简单：问的是“到哪儿了”就用位移，问的是“跑了多少”才用路程。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">72 km/h 直接代进公式</span>
+  <p>刹车题：\(v_0=72\)，\(a=4\)，套 \(v^2=2ax\) 得 \(x=72^2/8=648\ \mathrm m\)。</p>
+  <p>648 m 长得离谱，正好该警觉。单位没统一：\(72\ \mathrm{km/h}=72/3.6=20\ \mathrm{m/s}\)，重算得 \(x=400/8=50\ \mathrm m\)。差 13 倍，恰好是 \(3.6^2\) 的量级。凡是题目里同时出现 km/h 和 \(\mathrm{m/s^2}\)，第一步就把单位换掉，别留到中途。</p>
+</div>
+
+<h2 id="s-L0-23-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">代公式</span><span>物体从静止匀加速，\(a=3.0\ \mathrm{m/s^2}\)，求 \(t=4.0\ \mathrm{s}\) 时的速度与这 4 s 内的位移。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>初速为零：\(v=0+3.0\times4.0=12\ \mathrm{m/s}\)。</p>
+    <p>\(x=\frac12\times3.0\times4.0^2=\frac12\times3.0\times16=24\ \mathrm m\)。</p>
+    <p>检验：平均速度 \((0+12)/2=6\ \mathrm{m/s}\)，乘 4 s 得 24 m，一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">竖直上抛</span><span>以 \(v_0=10\ \mathrm{m/s}\) 竖直上抛，\(g=9.8\ \mathrm{m/s^2}\)，求最高点高度与回到出发点的时间。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>取向上为正，\(a=-g\)，最高点 \(v=0\)。由 \(v^2-v_0^2=-2gh\) 得 \(h=\frac{100}{2\times9.8}=\frac{100}{19.6}\approx5.10\ \mathrm m\)。</p>
+    <p>上升时间 \(t_\uparrow=\frac{v_0}{g}=\frac{10}{9.8}\approx1.02\ \mathrm s\)。上升与下降经过同一高度时速率相同（\(v^2=v_0^2-2g\Delta y\) 只依赖高度），时间也一样，所以总时间 \(\approx2.04\ \mathrm s\)，回到原点时速度为 \(-10\ \mathrm{m/s}\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>抛体公式在 \(\theta=90^\circ\) 与 \(g=0\) 时还成立吗？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\theta=90^\circ\)：\(x=v_0\cos90^\circ\times t=0\)，\(y=v_0t-\frac12gt^2\)，正是竖直上抛。</p>
+    <p>\(g=0\)：\(y=v_0\sin\theta\,t\)、\(x=v_0\cos\theta\,t\)，消去 \(t\) 得 \(y=x\tan\theta\)，一条直线，匀速直线运动。</p>
+    <p>两个极端都退化成已知结果，说明公式没有偷偷假设“必须有重力”或“必须斜着抛”。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">综合</span><span>从 19.6 m 高处水平抛出一球，初速 \(15\ \mathrm{m/s}\)，取 \(g=9.8\ \mathrm{m/s^2}\)。求落地时间、水平射程与落地速度大小。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>竖直方向自由落体：\(19.6=\frac12\times9.8\times t^2=4.9t^2\)，得 \(t^2=4.0\)，\(t=2.0\ \mathrm s\)。</p>
+    <p>水平方向匀速：\(x=15\times2.0=30\ \mathrm m\)。</p>
+    <p>落地时竖直速度 \(v_y=9.8\times2.0=19.6\ \mathrm{m/s}\)，水平速度仍是 15 m/s，所以 \(v=\sqrt{15^2+19.6^2}=\sqrt{225+384.2}=\sqrt{609.2}\approx24.7\ \mathrm{m/s}\)。</p>
+    <p>两个方向分开算，最后再合成——这正是抛体问题的标准做法。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L0-22.html"><span class="dir">上一课 · L0-22</span><span class="to">← 顺着多少，绕着多少</span></a>
+  <a class="next" href="L0-24.html"><span class="dir">下一课 · L0-24</span><span class="to">九成的错在漏画一个力 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3-23 一条弦的六种语言，和它们失效的地方 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 4 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L3-19.html">19</a><a href="L3-20.html">20</a><a href="L3-21.html">21</a>
+    <a href="L3-22.html">22</a><a href="L3-23.html">23</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 4 卷 · 第 4 章 · L3-23</span></div>
+  <h1>一条弦的六种语言，和它们失效的地方</h1>
+  <p class="standfirst">取 \(L=1\ \mathrm m\)、\(c=1\ \mathrm{m/s}\)，在中点把弦拨高 \(1\ \mathrm m\)，松手。用前四个奇模叠加，\(t=0\) 时中点的高度是 \(0.9496\ \mathrm m\)，真值 \(1\ \mathrm m\)，差 \(5.0\%\)；到 \(t=0.25\ \mathrm s\) 中点落到 \(0.4983\ \mathrm m\)；到 \(t=0.5\ \mathrm s\) 精确回到零。同一根弦，可以用行波、本征模、格林函数、特殊函数、渐近式、作用量六种语言描述，算出的位移是同一个。换到一整片场，方程几乎不变，变的只是几何与维数。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L3-14 波动方程、L3-17 Sturm–Liouville、L3-22 变分法</span>
+    <span>这一节解决：谱展开 · 场方程 · 能量 · 色散 · 通往第五卷</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
+  <p>一、一维波动方程的通解由哪两列波组成？二、本征展开逐项求导，需要什么条件？三、作用量对场变分，Euler–Lagrange 方程长什么样？</p>
+  <details class="sol"><summary>对一下答案</summary><div class="a">
+    <p>一、\(u=f(x-ct)+g(x+ct)\)，右行与左行两列，各自保持形状。见 <a href="../vol4/L3-14.html">L3-14</a>。</p>
+    <p>二、本征系完备、系数绝对可和、导数级数一致收敛；对光滑初值通常成立，有折角时要分段处理。见 <a href="../vol4/L3-17.html">L3-17</a>。</p>
+    <p>三、对场 \(\phi(t,x)\)，\(\mathcal L_\phi-\partial_t\mathcal L_{\phi_t}-\partial_x\mathcal L_{\phi_x}=0\)。见 <a href="../vol4/L3-22.html">L3-22</a>。</p>
+  </div></details>
+</div>
+
+<p class="lede">先把三张面孔并排摆出来。行波法最直观，但边界一复杂，反射与透射会把两列波搅在一起；分离变量把偏微分方程拆成两个常微分方程，代价是必须先知道边界形状；本征展开把解写成一排标准音，适合整体问题，却在源附近收敛很慢。它们不是三个答案，是同一个解的三副眼镜。选错眼镜不会算错，但会算不动。</p>
+
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="phi" data-vol="4">φ</button> 场的取值、<button type="button" class="sym-hit" data-sym="omegaK" data-vol="4">ω(k)</button> 色散关系、<button type="button" class="sym-hit" data-sym="dalem" data-vol="4">□</button> 达朗贝尔算符、<button type="button" class="sym-hit" data-sym="Sact" data-vol="4">S</button> 作用量。点一下看卡片。</p>
+
+<h2 id="s-L3-23-01">一条弦，六张面孔</h2>
+
+<p>第一个面孔是行波。\(u=f(x-ct)+g(x+ct)\)，右行与左行两列波各自保持形状。它最直观，但只对一维、常系数、无界或边界简单的情形好使。边界一复杂，反射与透射会把 \(f\) 和 \(g\) 搅在一起。</p>
+
+<p>第二个面孔是分离变量。设 \(u=X(x)T(t)\)，代入方程得 \(X''/X=T''/(c^2T)=-\lambda\)，一个偏微分方程被拆成两个常微分方程。\(\lambda\) 是分离常数，由边界条件挑出允许的值。</p>
+
+<p>第三个面孔是本征展开。两端固定的边界把 \(\lambda\) 量子化成 \(\lambda_n=(n\pi/L)^2\)，解写成</p>
+
+<div class="eq" id="eq-4-4-23-01">
+  \[ u(x,t)=\sum_{n\ge1}\Bigl(a_n\cos\omega_nt+b_n\sin\omega_nt\Bigr)\sin\frac{n\pi x}{L},\qquad \omega_n=\frac{n\pi c}{L}. \]
+</div>
+
+<p>每个 \(n\) 是一个“标准音”，频率成整数比 \(1:2:3:\cdots\)，这就是谐音的来源。系数 \(a_n,b_n\) 由初位移与初速度投影得到，投影用的正是正弦系的正交性。</p>
+
+<p>第四个面孔是格林函数。不展开，改问：“在 \((x_0,t_0)\) 敲一下，\((x,t)\) 处怎么响应？”脉冲响应自动满足因果与边界，适合有源的问题。谱展开是“整体分解”，格林函数是“局部响应”，两者由本征系求和互相翻译。</p>
+
+<p>第五个面孔是特殊函数。边界一旦变成圆、球、柱，本征函数就从正弦换成 Bessel、Legendre、Hermite。方程没变，几何变了；基底跟着几何走。第六个面孔是渐近。高阶模、远场、大参数时，精确级数收敛太慢，驻相与最速下降直接给主导项。</p>
+
+<p>六种语言不是六个答案，而是同一个解的六张面孔。要整体形状，用谱；要局部响应，用格林；要远场趋势，用渐近。选错语言不会算错，但会算不动。</p>
+
+<figure class="lab" id="fig-string">
+  <div class="lab-head"><span class="fig-no">图 4-09</span><h3>三角初形：加进多少模才像一根弦</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="三角初始位移的本征模叠加，以及随时间演化的弦形">
+      <title>三角初形的本征模叠加与演化</title>
+      <desc>灰色虚线是理想的三角形初位移，青线是前八个正弦模在时间零点的叠加，朱红虚线是零点二五秒时的弦形。尖角附近始终有一道过冲，中点高度从 0.9496 降到 0.4983。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>取 \(L=1\ \mathrm m\)、\(c=1\ \mathrm{m/s}\)，初位移是在 \(x=0.5\) 处拨高 \(1\ \mathrm m\) 的三角形，初速为零。灰色虚线是理想三角形，青色实线是前 \(8\) 项（四个奇模）在 \(t=0\) 的叠加，朱红虚线是 \(t=0.25\ \mathrm s\) 的弦形。\(t=0\) 中点读数 \(0.9496\ \mathrm m\)，误差 \(5.0\%\)；\(t=0.25\ \mathrm s\) 中点 \(0.4983\ \mathrm m\)。尖角附近始终有一道过冲，这是 \(1/n^2\) 收敛与 Gibbs 现象的现场。图固定 \(N=8\) 与 \(t=0.25\)；增大 \(N\) 只会把过冲压窄，不会把它消掉。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-23-02">场方程就是作用量驻值</h2>
+
+<p>把弦的位移 \(u(x,t)\) 改名成 \(\phi(t,x)\)，允许它依赖三个空间坐标，就得到标量场。动力学不再从“牛顿定律加在每一小段上”推，而是写一个作用量，让场自己去取驻值：</p>
+
+<div class="eq" id="eq-4-4-23-02">
+  \[ S[\phi]=\int \mathrm d t\,\mathrm d x\ \Bigl[\tfrac12\phi_t^2-\tfrac12c^2\phi_x^2-\tfrac12m^2\phi^2\Bigr]. \]
+</div>
+
+<p>被积的 \(\mathcal L\) 叫拉格朗日密度。它和 L3-22 的 \(J=\int F(x,y,y')\,\mathrm d x\) 是同一件事：泛函的自变量从一条曲线换成了一整个场，积分从一维换成时空。叫“密度”，是因为必须对时空积分才得到能量量纲；只写 \(\mathcal L\) 本身，量纲是能量每单位长度（或每单位体积）。</p>
+
+<p>令 \(\delta S=0\)，场的边界上固定。对 \(\phi_t\) 与 \(\phi_x\) 的项分部积分，把导数搬到 \(\mathcal L\) 上：</p>
+
+<div class="eq" id="eq-4-4-23-03">
+  \[ \frac{\delta S}{\delta\phi}=\mathcal L_\phi-\partial_t\mathcal L_{\phi_t}-\partial_x\mathcal L_{\phi_x}=0. \]
+</div>
+
+<p>逐项代入：\(\mathcal L_\phi=-m^2\phi\)，\(\mathcal L_{\phi_t}=\phi_t\)，\(\mathcal L_{\phi_x}=-c^2\phi_x\)。于是</p>
+
+<div class="eq" id="eq-4-4-23-04">
+  \[ -m^2\phi-\partial_t\phi_t+c^2\partial_x\phi_x=0\ \Longrightarrow\ \phi_{tt}-c^2\phi_{xx}+m^2\phi=0. \]
+</div>
+
+<p>这是 Klein–Gordon 方程。三件事值得停下来看。第一，\(\mathcal L\) 里梯度项的负号不是随便写的：\(\phi_t^2\) 是动能密度，\(\phi_x^2\) 是弹性能密度，两者在作用量里必须反号，这正是“\(T-V\)”在连续介质里的样子。第二，\(m^2\phi^2\) 项相当于给场加了一个恢复力，使波有了“质量”，色散从此出现。第三，整个推导没有用任何具体的力学模型，只用了一条原则：作用量驻定。这是第 3 卷拉格朗日力学在连续介质里的完整回声。</p>
+
+<p>把平面波 \(\phi=A\cos(kx-\omega t)\) 代进去，得到色散关系</p>
+
+<div class="eq" id="eq-4-4-23-05">
+  \[ \omega^2=c^2k^2+m^2. \]
+</div>
+
+<p>没有质量项时 \(\omega=ck\)，所有波长的速度都一样；有了 \(m\)，不同 \(k\) 的波跑不同的速度，波形会散开。相速与群速分别是</p>
+
+<div class="eq" id="eq-4-4-23-06">
+  \[ v_p=\frac{\omega}{k}=\sqrt{c^2+\frac{m^2}{k^2}},\qquad v_g=\frac{\mathrm d\omega}{\mathrm d k}=\frac{c^2k}{\omega}. \]
+</div>
+
+<p>两条硬结论。其一，\(v_pv_g=c^2\)，与 \(k\) 无关——这是 Lorentz 不变性的印记，第 5 卷会证明它是必然的。其二，\(k\to0\) 时 \(v_p\to\infty\)，而 \(v_g\to0\)：低频波整体上下摆，不搬运信息。相速超光速并不违反因果，因为信息跟着群速走。</p>
+
+<figure class="lab" id="fig-spacetime">
+  <div class="lab-head"><span class="fig-no">图 4-10</span><h3>时空里的等相线：质量怎样改变波速</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="平面波在时空图中的等相位直线，随质量参数改变斜率">
+      <title>时空等相线与质量的关系</title>
+      <desc>横轴是位置，纵轴是时间，青色斜线是波峰的时空轨迹，取波数 3、光速 1、质量 1。线的斜率等于波数除以频率，即相速的倒数 0.9487；同一组参数下群速也是 0.9487。</desc>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>横轴是位置 \(x\)，纵轴是时间 \(t\)，每条青色斜线是波峰 \(kx-\omega t=2\pi j\) 在时空中的轨迹，取 \(k=3\)、\(c=1\)、\(m=1\)。频率 \(\omega=\sqrt{9+1}=3.1623\)。线的斜率是 \(k/\omega=1/v_p=0.9487\)，所以 \(v_p=1.0541\)；群速 \(v_g=c^2k/\omega=0.9487\)。质量越大，线越平，相速越大而群速越小，但 \(v_pv_g=1\) 始终不动。图固定 \(m=1\)；\(m=0\) 时所有线平行且 \(v_p=v_g=1\)，这一对照写在正文里。</p></figcaption>
+</figure>
+
+<h2 id="s-L3-23-03">场的哈密顿量与能量</h2>
+
+<p>对场做 Legendre 变换。正则动量密度 \(\pi=\partial\mathcal L/\partial\phi_t=\phi_t\)，哈密顿密度</p>
+
+<div class="eq" id="eq-4-4-23-07">
+  \[ \mathcal H=\pi\phi_t-\mathcal L=\tfrac12\phi_t^2+\tfrac12c^2\phi_x^2+\tfrac12m^2\phi^2. \]
+</div>
+
+<p>三项都正：动能密度、梯度能密度、质量能密度。于是 \(H=\int\mathcal H\,\mathrm d x\ge0\)，场是稳定的。若某一项系数为负，就会出现指数增长的不稳定性；这也是“\(T-V\) 的符号不能随便改”的连续版本，L3-22 练习 3 的极大驻值是它在离散端的影子。</p>
+
+<p>能量守恒来自时间平移不变性。\(\mathcal L\) 不显含 \(t\)，由诺特定理得</p>
+
+<div class="eq" id="eq-4-4-23-08">
+  \[ \partial_t\mathcal H+\partial_x\bigl(\phi_t\mathcal L_{\phi_x}\bigr)=0, \]
+</div>
+
+<p>其中能流 \(\mathbf S=\phi_t\mathcal L_{\phi_x}=-c^2\phi_t\phi_x\)。这是坡印廷定理的雏形：能量密度的变化率等于能流的负散度。把 \(x\) 离散成 \(N\) 个质点，\(H\) 退化成 \(\sum\bigl(\tfrac12m\dot u_i^2+\tfrac12k(u_{i+1}-u_i)^2\bigr)\)——一条链的哈密顿量。连续极限把求和变积分、差分变导数；弹簧链与场论之间没有本质鸿沟，只有一格一格的差别。</p>
+
+<p>取 \(c=1\)、\(m=1\)、\(k=3\)、振幅 \(A=0.5\) 的单色波，对时间平均后三项分别是：动能 \(0.625\)、梯度能 \(0.5625\)、质量能 \(0.0625\)，总能量密度 \(1.25\)。质量项只占 \(5\%\)，所以 \(v_p=1.0541\) 只比 \(c\) 高一点；把 \(m\) 调大，质量项才会长到与梯度能相当。原先那张堆叠条形图想说的就是这三个数与它们的占比。</p>
+
+<h2 id="s-L3-23-04">色散、因果与三种尺度</h2>
+
+<p>色散关系 \(\omega^2=c^2k^2+m^2\) 把波分成三类尺度。波数很大（波长短）时，\(m^2/k^2\) 可忽略，\(v_p\approx v_g\approx c\)，波近似“无质量”，几何光学成立。波数很小（波长长）时，\(v_p\approx m/k\to\infty\)，\(v_g\approx c^2k/m\to0\)，整片场几乎同步地上下摆，没有能量向前传。中间那一段，相速与群速分道扬镳，波形在传播中变形。</p>
+
+<p>相速超过 \(c\) 不违反相对论，因为波峰不是信号。信号由波包的包络搬运，包络的速度是群速。真空中群速不超过 \(c\)；在波导、等离子体里，相速常常大于 \(c\)，群速仍小于 \(c\)。把这两者混为一谈，就会得出“波导里可以超光速通信”的错误结论。</p>
+
+<div class="wrong">
+  <span class="tag">把相速当成信号速度</span>
+  <p>看到 \(v_p=\omega/k>c\) 就说“违反相对论”。相速描述的是等相面的移动，单色波无限长，根本不携带信息；能传递信息的波包按 \(v_g=\mathrm d\omega/\mathrm d k\) 走。Klein–Gordon 场里 \(v_pv_g=c^2\)，所以 \(v_p\) 越大，\(v_g\) 越小，因果仍然守得住。</p>
+</div>
+
+<p>三种尺度对应三套工具，选哪套取决于你要看什么。源附近、边界附近是近场，格林函数与镜像法最清楚；腔体、波导内部是整体问题，本征展开与离散谱决定一切；\(k\) 或 \(x\) 很大是远场，级数收敛慢，驻相与最速下降给主导项。同一个方程，近处看是“格林”，全处看是“谱”，远处看是“渐近”。</p>
+
+<div class="wrong">
+  <span class="tag">把谱展开当成唯一解法</span>
+  <p>碰到任何边界都硬套正弦级数。正弦系只对“规则区间加 Dirichlet 边界”最强；圆、球要用 Bessel 与 Legendre，无限域要用 Fourier 或 Laplace 变换，有源问题用格林函数更省事。基底是几何的函数，不是方程的函数。选错基底，展开系数可能算不出来，或者收敛慢到没有实用价值。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">漏掉拉格朗日密度梯度项的负号</span>
+  <p>写 \(\mathcal L=\tfrac12\phi_t^2+\tfrac12c^2\phi_x^2-\tfrac12m^2\phi^2\)。梯度项必须为负，否则 EL 给出 \(\phi_{tt}+c^2\phi_{xx}+m^2\phi=0\)，主部变成椭圆型，没有波动解，初值问题也不适定。符号不是约定：正号意味着梯度越大能量越高还是越低，直接决定场是稳定振荡还是指数爆炸。</p>
+</div>
+
+<h2 id="s-L3-23-05">通往第 5 卷的接口</h2>
+
+<p>本卷所有推导都默认了一个绝对时间与绝对空间：\(t\) 与 \(x\) 各自独立，\(c=\sqrt{T_0/\rho}\) 只是材料参数，换个介质就换个数。可 Maxwell 方程组给出的真空波速</p>
+
+<div class="eq" id="eq-4-4-23-09">
+  \[ c=\frac{1}{\sqrt{\mu_0\epsilon_0}} \]
+</div>
+
+<p>不含任何参考系。它由两个真空常数决定，不随观察者的速度改变。这是第 5 卷的起点：要么承认存在“以太”，要么承认时空本身的度量要改。实验站在后一边。</p>
+
+<p>数学上的预兆已经写在本卷的波动算子里。把 \(x\) 与 \(ct\) 同等看待，</p>
+
+<div class="eq" id="eq-4-4-23-10">
+  \[ \Box=\frac{1}{c^2}\frac{\partial^2}{\partial t^2}-\nabla^2, \]
+</div>
+
+<p>在变换 \(x'=\gamma(x-vt)\)、\(t'=\gamma(t-vx/c^2)\) 下形式不变，前提是 \(\gamma=1/\sqrt{1-v^2/c^2}\)。第 5 卷会证明：不是波动方程“恰好”不变，而是时空的度量必须让它不变。Lorentz 变换不是凑出来的坐标代换，是 \(\Box\) 的对称性反过来规定的几何。</p>
+
+<p>本卷留下三个伏笔：其一，\(v_pv_g=c^2\)，它是 Lorentz 不变性在色散关系里的脚印；其二，\(\Box\) 的 Lorentz 不变性，它把“波速与参考系无关”翻译成“时空间隔不变”；其三，作用量 \(S=\int\mathcal L\,\mathrm d^4x\) 必须是标量，否则不同观察者会写出不同的运动方程。三者将在第 5、6、8 卷逐一兑现。</p>
+
+<h2 id="s-L3-23-06">两个带数的算例</h2>
+
+<p><b>算例 23.1 · 拨弦：三角初形的模态叠加。</b>取 \(L=1\ \mathrm m\)、\(c=1\ \mathrm{m/s}\)，初位移为在 \(x=0.5\) 处拨高 \(1\ \mathrm m\) 的三角形，初速为零。对三角初形，\(b_n=\dfrac{8\sin(n\pi/2)}{n^2\pi^2}\)，且 \(a_n=0\)。前四个奇模：\(b_1=0.8106\)、\(b_3=-0.09007\)、\(b_5=0.03242\)、\(b_7=-0.01654\)。</p>
+
+<p>\(t=0\) 时，\(x=0.5\) 处 \(\sin(n\pi/2)\) 依次为 \(1,-1,1,-1\)，故 \(u=\sum b_n\sin(n\pi/2)=0.8106+0.09007+0.03242+0.01654=0.9496\ \mathrm m\)。真值是 \(1\ \mathrm m\)，四项误差 \(5.0\%\)，\(1/n^2\) 收敛确实慢。\(t=0.25\ \mathrm s\) 时，乘上 \(\cos(n\pi/4)=(0.7071,-0.7071,-0.7071,0.7071)\)，得 \(u=0.5732-0.0637-0.0229+0.0117=0.4983\ \mathrm m\)。\(t=0.5\ \mathrm s\) 时，所有奇数模的 \(\cos(n\pi/2)=0\)，偶数模系数本就为零，故 \(u=0\) 精确为零。物理上，波从两端反射各走半条弦，正好在 \(t=L/c=0.5\ \mathrm s\) 回到静止。</p>
+
+<p>量纲：\(b_n\) 与位移同量纲（m）；\(\omega_n=n\pi c/L\) 的单位是 \(\mathrm s^{-1}\)。适用条件：小振幅、理想柔性弦、两端固定；四项截断只用于演示收敛速度，工程计算要取到 \(n\sim20\)。</p>
+
+<p><b>算例 23.2 · 平面波的能量与相速群速。</b>取 \(c=1\)、\(m=1\)、\(k=3\)、振幅 \(A=0.5\)（自然单位）。频率 \(\omega=\sqrt{c^2k^2+m^2}=\sqrt{9+1}=\sqrt{10}=3.1623\)。速度 \(v_p=\omega/k=1.0541\)、\(v_g=c^2k/\omega=3/3.1623=0.9487\)，乘积 \(v_pv_g=1.0000=c^2\)。</p>
+
+<p>对 \(\phi=A\cos(kx-\omega t)\) 取时间平均，\(\langle\phi_t^2\rangle=\tfrac12A^2\omega^2\)、\(\langle\phi_x^2\rangle=\tfrac12A^2k^2\)、\(\langle\phi^2\rangle=\tfrac12A^2\)，故</p>
+
+<div class="eq" id="eq-4-4-23-11">
+  \[ \langle\mathcal H\rangle=\tfrac14A^2\bigl(\omega^2+c^2k^2+m^2\bigr)=\tfrac14A^2\cdot2\omega^2=\tfrac12A^2\omega^2. \]
+</div>
+
+<p>代入得 \(\langle\mathcal H\rangle=\tfrac12\times0.25\times10=1.25\)。量纲：自然单位下 \(\omega\)、\(k\)、\(m\) 同为能量单位，\(v_p,v_g\) 无量纲；\(\langle\mathcal H\rangle\) 是能量密度（每单位长度）。适用条件：线性、单色、无限介质；有限波包要叠加，并注意群速色散。\(v_p=1.0541>c\) 是允许的，它不搬信息；\(v_g=0.9487\lt c\) 才是信号速度，且 \(k\to\infty\) 时 \(v_g\to c\)，质量可忽略。</p>
+
+<h2 id="s-L3-23-07">边界：这套工具箱在什么尺度失效</h2>
+
+<p>先把“失效”分清楚。不是公式写错，而是前提不再成立。以下五条，任何一条被破坏，本卷的工具就要换。</p>
+
+<ul>
+  <li><b>线性与小振幅。</b>本卷所有叠加都假设方程线性。振幅一大，弦的张力随形变改变，方程出现 \(\phi_x^2\phi_{xx}\) 一类非线性项，正弦模不再独立，激波与孤子登场。判据是“振幅相对波长是否足够小”，不是“看起来振得轻”。</li>
+  <li><b>连续介质。</b>波长接近晶格间距时，连续极限失效，色散关系不再是 \(\omega=ck\)，必须回到离散链的 \(\omega=2\sqrt{k/m}\,|\sin(ka/2)|\)。本卷的场论是长波极限。</li>
+  <li><b>绝对时间。</b>\(v\) 接近 \(c\) 时，\(t'=\gamma(t-vx/c^2)\) 里的 \(vx/c^2\) 不能丢，Galilean 变换失效。第 5 卷把 \(x\) 与 \(ct\) 放进同一个四维矢量，\(\Box\) 才成为几何对象。</li>
+  <li><b>经典作用量。</b>作用量与 \(\hbar\) 同量级时，路径不必驻定，量子涨落接管，本卷的“最小作用量”退化为半经典近似。谐振子的零点能已经是这条边界的提示。</li>
+  <li><b>固定背景与弱引力。</b>把时空当固定舞台，在强引力或普朗克尺度（\(\sqrt{\hbar G/c^3}\approx1.6\times10^{-35}\ \mathrm m\)）不再成立，需要弯曲时空与量子引力。第 8 卷才会碰到这条线。</li>
+</ul>
+
+<p>尺度的另一头也要交代。波长极短时，渐近展开的领头项足够，但次领头项可能比物理效应还大；波长极长时，群速趋零，能量几乎不传，数值上容易出现“看起来静止”的假象。判据始终是：先估 \(kL\)、\(v/c\)、\(S/\hbar\) 这三个无量纲数，再决定用哪套语言。</p>
+
+<p>第 5 卷从 \(c=1/\sqrt{\mu_0\epsilon_0}\) 这个不含参考系的数开始，把“波速与观察者无关”提升为“时空间隔不变”。本卷的弦、膜、球、柱，会在那里变成同一个四维场在不同坐标下的截面。工具箱不换，换的是舞台的几何。</p>
+
+<h2 id="s-L3-23-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>对固定两端的弦，写出前三个本征频率，并说明为什么偶数模在“中点拨弦”问题里系数为零。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>频率：</b>\(\omega_n=n\pi c/L\)，故 \(\omega_1=\pi c/L\)、\(\omega_2=2\pi c/L\)、\(\omega_3=3\pi c/L\)，依次成整数比 \(1:2:3\)，这是“谐音”的数学来源。</p>
+    <p><b>偶数模为零：</b>中点拨弦的初形关于 \(x=L/2\) 对称，而 \(\sin(2m\pi x/L)\) 关于中点反对称。对称函数在反对称基上的投影为零：\(b_{2m}\propto\int_0^L u_0\sin(2m\pi x/L)\,\mathrm d x=0\)。</p>
+    <p><b>要点：</b>“对称性杀项”比硬算积分快得多；这也是群论选择定则的雏形。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>从 \(\mathcal L=\tfrac12\phi_t^2-\tfrac12c^2\phi_x^2-\tfrac12m^2\phi^2\) 推出场的能量守恒 \(\partial_t\mathcal H+\partial_x(\phi_t\mathcal L_{\phi_x})=0\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>第一步：</b>因为 \(\mathcal L\) 不显含 \(t\)，\(\partial_t\mathcal L=\mathcal L_\phi\phi_t+\mathcal L_{\phi_t}\phi_{tt}+\mathcal L_{\phi_x}\phi_{xt}\)。</p>
+    <p><b>第二步：</b>用场方程 \(\mathcal L_\phi=\partial_t\mathcal L_{\phi_t}+\partial_x\mathcal L_{\phi_x}\) 替换 \(\mathcal L_\phi\)，整理得</p>
+    <div class="eq" id="eq-4-4-23-12">
+      \[ \partial_t\bigl(\phi_t\mathcal L_{\phi_t}-\mathcal L\bigr)+\partial_x\bigl(\phi_t\mathcal L_{\phi_x}\bigr)=0. \]
+    </div>
+    <p><b>第三步：</b>括号内第一项正是 \(\mathcal H=\pi\phi_t-\mathcal L\)；第二项是能流 \(\mathbf S=\phi_t\mathcal L_{\phi_x}=-c^2\phi_t\phi_x\)。</p>
+    <p><b>要点：</b>这是 Noether 定理的直接演算版：\(t\to t+\epsilon\) 不变导致能量守恒。它与 L3-22 的 Beltrami 恒等式 \(F-y'F_{y'}=\mathrm{const}\) 完全同构，一个是离散曲线的能量，一个是场的能量密度。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>若把梯度项系数改成正（\(\mathcal L=\tfrac12\phi_t^2+\tfrac12c^2\phi_x^2-\tfrac12m^2\phi^2\)），方程变成什么类型？对初值问题意味着什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>方程：</b>EL 给 \(\phi_{tt}+c^2\phi_{xx}+m^2\phi=0\)，即 \(\phi_{tt}=-c^2\phi_{xx}-m^2\phi\)。</p>
+    <p><b>类型：</b>主部符号为 \(\omega^2+c^2k^2=m^2\) 型，特征方程无实根——这是椭圆型方程，不是波动方程。解形如 \(\phi\sim\mathrm e^{\mathrm ikx\pm\sqrt{c^2k^2-m^2}\,t}\)：当 \(c^2k^2>m^2\) 时一支随时间指数增长，当 \(c^2k^2\lt m^2\) 时两支振荡，但 \(k\to\infty\) 时增长率 \(\sim ck\) 无界，仍不适定。</p>
+    <p><b>后果：</b>初值问题不适定（Hadamard）：任意小的扰动会被任意放大，物理上无法预测。这解释了为什么“\(T-V\)”的符号不是约定——符号错了，世界就不稳定。</p>
+    <p><b>要点：</b>变分原理只挑“驻值”，稳定性要另看二阶变分；对场论，就是要求 \(\mathcal H\) 正定。这与 L3-22 练习 3 的“极大驻值”是同一个病的连续版。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L3-22.html"><span class="dir">上一课 · L3-22</span><span class="to">← 变分法：让整条曲线自己找驻值</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 4 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var T = L.tokens();
+
+  /* ---------- 图 4-09 三角初形的模态叠加（静态，N=8,t=0.25） ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-string svg');
+    var X0=80, X1=660, Y0=330, Y1=65, NN=8, TT=0.25;
+    var gBase = el('g', {}, svg);
+
+    function X(x){ return X0 + x*(X1-X0); }
+    function Y(y){ return Y0 - (y+0.2)/1.3*(Y0-Y1); }
+
+    el('line', {x1:X0, y1:Y(0), x2:X1, y2:Y(0), class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1+8, y:Y(0)+18, 'font-size':'10.5', style:'fill:var(--muted)', text:'x'}, gBase);
+    el('text', {x:X0-24, y:Y1+2, 'font-size':'10.5', style:'fill:var(--muted)', text:'u'}, gBase);
+    el('text', {x:X(0)-3, y:Y(0)+18, 'font-size':'10', style:'fill:var(--muted)', text:'0'}, gBase);
+    el('text', {x:X(0.5)-3, y:Y(0)+18, 'font-size':'10', style:'fill:var(--muted)', text:'0.5'}, gBase);
+    el('text', {x:X(1)-6, y:Y(0)+18, 'font-size':'10', style:'fill:var(--muted)', text:'1'}, gBase);
+
+    var d0 = 'M'+X(0)+' '+Y(0)+' L'+X(0.5)+' '+Y(1)+' L'+X(1)+' '+Y(0);
+    el('path', {d:d0, fill:'none', style:'stroke:var(--muted)', 'stroke-width':'1.4', 'stroke-dasharray':'6 5'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    function bn(n){ return 8*Math.sin(n*Math.PI/2)/(n*n*Math.PI*Math.PI); }
+    function sum(x, t, N){
+      var s=0, n;
+      for(n=1;n<=N;n++) s += bn(n)*Math.cos(n*Math.PI*t)*Math.sin(n*Math.PI*x);
+      return s;
+    }
+    function curve(t, N, color, dash, w){
+      var d='', k, x;
+      for(k=0;k<=400;k++){
+        x = k/400;
+        d += (k?'L':'M') + X(x).toFixed(1) + ' ' + Y(sum(x,t,N)).toFixed(1);
+      }
+      var a={d:d, fill:'none', stroke:color, 'stroke-width':w};
+      if(dash) a['stroke-dasharray']='5 4';
+      el('path', a, gDyn);
+    }
+
+    curve(0, NN, T.accent, false, 2.2);
+    curve(TT, NN, T.red, true, 1.8);
+    el('circle', {cx:X(0.5), cy:Y(sum(0.5,0,NN)), r:4.5, style:'fill:var(--accent)'}, gDyn);
+    el('text', {x:X(0.5)+8, y:Y(sum(0.5,0,NN))-8, 'font-size':'10', style:'fill:var(--accent)', text:'0.9496'}, gDyn);
+  })();
+
+  /* ---------- 图 4-10 时空等相线（静态，m=1） ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-spacetime svg');
+    var X0=90, X1=430, Y0=325, Y1=60;
+    var CK=3, MM=1;
+    var gBase = el('g', {}, svg);
+
+    function X(x){ return X0 + x/4*(X1-X0); }
+    function Y(t){ return Y0 - t/3*(Y0-Y1); }
+
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1+8, y:Y0+18, 'font-size':'10.5', style:'fill:var(--muted)', text:'x'}, gBase);
+    el('text', {x:X0-30, y:Y1-2, 'font-size':'10.5', style:'fill:var(--muted)', text:'t'}, gBase);
+    el('text', {x:X(0)-3, y:Y0+18, 'font-size':'10', style:'fill:var(--muted)', text:'0'}, gBase);
+    el('text', {x:X(2)-3, y:Y0+18, 'font-size':'10', style:'fill:var(--muted)', text:'2'}, gBase);
+    el('text', {x:X(4)-6, y:Y0+18, 'font-size':'10', style:'fill:var(--muted)', text:'4'}, gBase);
+    el('text', {x:X0-18, y:Y(1)+4, 'font-size':'10', style:'fill:var(--muted)', text:'1'}, gBase);
+    el('text', {x:X0-18, y:Y(2)+4, 'font-size':'10', style:'fill:var(--muted)', text:'2'}, gBase);
+    el('text', {x:X0-18, y:Y(3)+4, 'font-size':'10', style:'fill:var(--muted)', text:'3'}, gBase);
+
+    var gDyn = el('g', {}, svg);
+
+    var om = Math.sqrt(CK*CK + MM*MM);
+    var j, twopi=2*Math.PI;
+    for(j=-10;j<=10;j++){
+      var x0 = twopi*j/CK;
+      var x3 = (twopi*j + 3*om)/CK;
+      if(x3 < 0 || x0 > 4) continue;
+      var xa = Math.max(0, x0);
+      var xb = Math.min(4, x3);
+      var ta = (CK*xa - twopi*j)/om;
+      var tb = (CK*xb - twopi*j)/om;
+      el('line', {x1:X(xa), y1:Y(ta), x2:X(xb), y2:Y(tb), style:'stroke:var(--accent)', 'stroke-width':'1.6', 'stroke-opacity':'0.8'}, gDyn);
+    }
+    el('text', {x:X(0.35), y:Y(0.16), 'font-size':'10.5', style:'fill:var(--accent)', text:'波峰轨迹'}, gDyn);
+    el('text', {x:X(2.35), y:Y(2.55), 'font-size':'10', style:'fill:var(--warm)', text:'斜率 = 1/v_p = 0.9487'}, gDyn);
+  })();
+})();
+</script>
+</body>
+</html>

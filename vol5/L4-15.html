@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4-15 四维电流与电荷守恒 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 5 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L4-01.html">01</a><a href="L4-02.html">02</a><a href="L4-03.html">03</a>
+    <a href="L4-04.html">04</a><a href="L4-05.html">05</a><a href="L4-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 5 卷 · 第 3 章 · L4-15</span></div>
+  <h1>四维电流与电荷守恒</h1>
+  <p class="standfirst">电荷是最硬的守恒量：一个电子的电荷量，在任何参考系里量都是 \(-e\)。可电荷密度不硬。导线里的电子一跑起来，同一条导线在实验室系和电子系里"单位长度的电荷数"就不一样。密度会变、电荷不变，这两件事必须同时成立。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L4-14 场变换</span>
+    <span>这一节解决：ρ=γρ₀ · 四维电流 · 连续性方程 · 电荷为何是标量</span>
+  </div>
+</header>
+
+<div class="note">
+  <p><b>本节保留显式 \(c\)，按 SI 记账。</b>电荷密度 \(\rho\) 用 \(\mathrm{C/m^3}\)，电流密度 \(\mathbf j\) 用 \(\mathrm{A/m^2}\)，四维电流写成 \(j^\mu=(\rho c,\mathbf j)\)。零分量乘 \(c\) 是为了与空间分量同量纲，不是为了好看：\(\mathrm{(C/m^3)(m/s)=A/m^2}\)。本节不出现 \(\varepsilon_0,\mu_0\)，也不把 \(c\) 取成 1；连续性方程里 \(\partial_0=\frac1c\partial_t\) 与 \(j^0=\rho c\) 的两个 \(c\) 会精确抵消，这个抵消要写出来给人看见。</p>
+</div>
+
+
+<p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="j" data-vol="5">j<sup>μ</sup></button> 四维电流、<button type="button" class="sym-hit" data-sym="rho" data-vol="5">ρ</button> 电荷密度、<button type="button" class="sym-hit" data-sym="c" data-vol="5">c</button> 光速。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
+
+<p class="lede">先从一笔最简单的账开始。一团电荷，在跟着它一起走的系 \(S_0\) 里占据体积 \(V_0\)，密度 \(\rho_0\)，总电荷 \(Q=\rho_0V_0\)。换到实验室系 \(S\)，这团电荷以 \(u\) 运动。长度收缩只作用在运动方向上，横向尺寸不动，所以体积变成 \(V=V_0/\gamma\)。总电荷没理由变——你只是换了个角度看同一批电荷。于是</p>
+
+<div class="eq" id="eq-5-3-15-01">
+  \[ \rho=\frac{Q}{V}=\frac{\rho_0V_0}{V_0/\gamma}=\gamma\rho_0. \]
+</div>
+
+<p>这就是密度变化的全部来源。没有任何"电荷变多"的物理过程，只是同一批电荷被挤进了更小的体积。反过来，若先把 \(\rho=\gamma\rho_0\) 当作已知，就能推出 \(Q=\rho V=\gamma\rho_0\cdot V_0/\gamma=\rho_0V_0\)。两个说法是同一件事的两面，谁也不能单独成立。</p>
+
+<p>与上一节的连线很清楚。那里算导线，得到 \(\lambda'_+=\gamma\lambda_+\)、\(\lambda'_-=\lambda_-/\gamma\)，正是这条规则的两次应用：跟着电荷走的密度是固有的，实验室系看到的密度多一个 \(\gamma\)。正离子在 \(S\) 中静止、在 \(S'\) 中运动，所以变密；电子在 \(S\) 中运动、在 \(S'\) 中静止，所以变疏。同一根导线，两个系看到两种净电荷，佯谬就是这样解开的。</p>
+
+<h2 id="s-L4-15-01">密度变，体积变，电荷不变</h2>
+
+<p>有人会追问：既然体积确实变小了，凭什么说总电荷不变？这不是"因为电荷守恒所以不变"的循环论证。实验上，中性分子与离子的电荷相等，精度已经到 \(10^{-21}\)；如果电荷随运动状态变，那么加热、加压、让电子跑快一点，都会让物体带电，这种效应早该被测量到。理论上的理由则更深一层：电荷是电磁相互作用的"源强度"，它是一个洛伦兹标量，和静质量一样，属于粒子本身，不属于它当下的运动状态。</p>
+
+<p>容易混的是"密度"这个词的几种用法。体电荷密度一定带一个 \(\gamma\)：不管朝哪个方向运动，体积总有一个维度在收缩。线密度与面密度则要看方向。导线顺着运动方向，长度收缩，\(\lambda=\gamma\lambda_0\)；导线横着运动，长度不变，横向截面反而缩了，两个效应抵消，\(\lambda\) 不变。面电荷密度同理：面垂直于运动方向时面积不变，\(\sigma\) 不变；面包含运动方向时，面积被压小，\(\sigma=\gamma\sigma_0\)。方向决定结论，不能笼统说"运动的电荷密度变大"。</p>
+
+<figure class="lab" id="fig-rho">
+  <div class="lab-head"><span class="fig-no">图 3-05</span><h3>同一批电荷，装进更短的盒子</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="带电盒子在运动方向上的长度收缩与密度增大"></svg></div>
+  <figcaption class="lab-foot"><p>上排是静止系里的盒子，长度 \(L_0\)、内部电荷均匀分布；下排是实验室系里的同一批电荷，盒子在运动方向上被压到 \(L_0/\gamma\)，点数一个不少。拖 β：盒子越跑越短，点越挤，读数里的 \(\rho/\rho_0\) 与 \(\gamma\) 同步上升。右侧曲线是 \(\rho/\rho_0\) 随 β 的变化，朱红点标出当前值。把 β 拖回 0，两排完全重合——固有密度就是静止时量到的那个数。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-15-02">把密度与电流排成一个四维矢量</h2>
+
+<p>关键的一行是 \(\mathbf j=\rho\mathbf u=\gamma\rho_0\mathbf u\)。把它与 \(\rho c=\gamma\rho_0c\) 并排：</p>
+
+<div class="eq" id="eq-5-3-15-02">
+  \[ j^\mu=(\rho c,\mathbf j)=\gamma\rho_0(c,\mathbf u)=\rho_0u^\mu. \]
+  <span class="no">5.3.2</span>
+</div>
+
+<p>为什么这一行就证明了它是矢量？因为右边是两个已经知道变换性质的东西相乘：\(\rho_0\) 是标量（在静止系里量出的数，换系不改），\(u^\mu=\gamma(c,\mathbf u)\) 是四维速度（L4-09 已证）。标量乘四维矢量，结果必然是四维矢量。于是 \(j^\mu\) 的变换规则自动就是洛伦兹变换，不需要另做实验去"验证"：</p>
+
+<div class="eq" id="eq-5-3-15-03">
+  \[ j'^0=\gamma(j^0-\beta j^1),\qquad j'^1=\gamma(j^1-\beta j^0),\qquad j'^2=j^2,\quad j'^3=j^3. \]
+</div>
+
+<p>读出来的物理比公式更有意思。在电荷静止系里 \(\mathbf j'=0\)，但 \(j'^0=\rho_0c\ne0\)：那里只有密度，没有电流。换到实验室系，这个"纯时间分量"被旋转出一部分空间分量——电流就是这么来的。<b>电流不是另一种东西，它是电荷密度在换系时的"倾斜"。</b>这与上一节"磁场是电场在换系时的倾斜"完全同构，因为 \(j^\mu\) 与 \(A^\mu\) 本来就是同一套几何里的两个矢量。</p>
+
+<p>数值感也要有。铜导线里电子漂移速度约 \(2\times10^{-5}\ \mathrm{m/s}\)，\(\beta\approx7\times10^{-14}\)，\(\gamma-1\approx\frac12\beta^2\approx2\times10^{-27}\)。日常电流的"相对论密度修正"小到无法测量；只有 \(\gamma\) 明显偏离 1 的束流才需要认真对待。但"测不出"不等于"不存在"：导线在电子系里确实带净正电，只是这个净电荷小得无法用宏观仪器分辨。</p>
+
+<figure class="lab" id="fig-jvec">
+  <div class="lab-head"><span class="fig-no">图 3-06</span><h3>四维电流在换系时沿双曲线滑向"纯密度"</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 340" role="img" aria-label="四维电流的零分量与空间分量在换系时的变化"></svg></div>
+  <figcaption class="lab-foot"><p>横轴是 \(j^1/(\rho_0c)\)，纵轴是 \(j^0/(\rho_0c)\)，青线是双曲线 \(j^0{}^2-j^1{}^2=\rho_0^2c^2\)。赭金空心圈是束流在实验室系里的四维电流，朱红实心点是它在"观察系"里的样子。拖两个滑块：朱红点始终沿曲线滑动，读数给出该系的密度与电流。把观察系拖到与束流同速，朱红点落到纵轴上，空间分量归零——那就是电荷静止系。束流速度越接近光速，点越贴近对角线，四维电流越像类光矢量。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-15-03">连续性方程：守恒律最短的写法</h2>
+
+<p>三维的写法你见过：\(\partial_t\rho+\nabla\cdot\mathbf j=0\)。它的意思是，一个小盒子里电荷变多，一定是外面有电流流进来，流进来的量正好等于变多的量。把 \(\rho=j^0/c\)、\(\mathbf j=(j^1,j^2,j^3)\) 代进去，两边乘 \(c\)：</p>
+
+<div class="eq" id="eq-5-3-15-04">
+  \[ \partial_0(cj^0)+\partial_1j^1+\partial_2j^2+\partial_3j^3=0\quad\Longleftrightarrow\quad \partial_\mu j^\mu=0, \]
+</div>
+
+<p>其中 \(\partial_\mu=(\partial_0,\nabla)\)、\(\partial_0=\frac1c\partial_t\)。注意 \(\partial_\mu\) 是协变分量（下标），\(j^\mu\) 是逆变分量（上标）。度规取 \((+,-,-,-)\)，缩并写成 \(\partial_\mu j^\mu=\partial^0j^0-\nabla\cdot\mathbf j\)：空间部分的负号让它与三维式子的符号一致。两个 \(c\) 一约，回到 \(\partial_t\rho+\nabla\cdot\mathbf j=0\)。这里没有任何近似，\(c\) 只是记账时临时借来的单位换算。</p>
+
+<p>为什么这个方程"自动"在所有系成立？因为左边是一个标量：一个协变矢量与一个逆变矢量的缩并。标量在各系数值相同，所以在 \(S\) 中为零，就在 \(S'\) 中也为零。这就是相对论性守恒律的标准形态：<b>守恒律不需要逐系重新验证，只要写成标量方程。</b>你写下的不是一个"在某系里碰巧成立"的等式，而是一个几何事实。</p>
+
+<p>要把它翻译成"盒子里的账"，用高斯定理：</p>
+
+<div class="eq" id="eq-5-3-15-05">
+  \[ \partial_\mu j^\mu=0\quad\Longrightarrow\quad \frac{\mathrm dQ}{\mathrm dt}=-\oint_{\partial V}\mathbf j\cdot\mathrm d\mathbf S. \]
+</div>
+
+<p>右边是流出闭合面的通量，负号说明"流出让里面的电荷减少"。这一步与相对论无关，是矢量分析；但它把局部方程与全局守恒接上了。局部成立推出全局成立，靠的是高斯定理；反过来不成立，全局守恒管不住局部——一个盒子里的电荷总量不变，完全可以一边进一边出。物理上要求的是局部守恒，因为信息不能超光速传递，"这边少了、那边同时多了"是不允许的。</p>
+
+<figure class="lab" id="fig-cont">
+  <div class="lab-head"><span class="fig-no">图 3-07</span><h3>盒子里的账：进多少、出多少、里面变多少</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="一维盒子两侧电流密度不同时内部电荷密度的变化率"></svg></div>
+  <figcaption class="lab-foot"><p>盒子长 \(L=1\ \mathrm{m}\)、截面 \(1\ \mathrm{m^2}\)，青色箭头是左面的电流，朱红箭头是右面的电流，箭头长度与数值成正比，负值就翻向左边。拖两个滑块：读数给出 \(\mathrm d\rho/\mathrm dt=-(j_{\text{右}}-j_{\text{左}})/L\)，单位 \(\mathrm{C/(m^3\cdot s)}\)。让两边相等，箭头一样长，读数归零，盒内密度不变；让右边大于左边，净流出，密度下降。极端情形把右边拖到最大、左边拖到最小，变化率最大。</p></figcaption>
+</figure>
+
+<h2 id="s-L4-15-04">由守恒律反推"电荷是标量"</h2>
+
+<p>这一步是逻辑闭环。取一个跟着电荷一起动的体积 \(V(t)\)，边界随电荷速度运动，没有电荷穿出。对它积分：</p>
+
+<div class="eq" id="eq-5-3-15-06">
+  \[ \frac{\mathrm d}{\mathrm dt}\int_{V(t)}\rho\,\mathrm dV=\int_{V(t)}\left(\partial_t\rho+\nabla\cdot(\rho\mathbf u)\right)\mathrm dV=0. \]
+</div>
+
+<p>所以这个随动体积内的总电荷不随时间变。再取该体积在瞬时静止系中的形状，此时它就是固有体积 \(V_0\)，于是 \(Q=\rho_0V_0\)。右边两个因子都是标量（固有密度是静止系里量的，固有体积是静止系里量的），乘积自然是标量。这就把"电荷不变"从一条独立公设降格为四维几何的推论。</p>
+
+<p>要点在于："电荷不变"与"连续性方程"不是两条各自独立的假设，而是同一套四维几何的两面。你可以从电荷是标量推出 \(j^\mu\) 是矢量、守恒律是标量方程；也可以反过来，从守恒律加随动体积推出电荷是标量。两条路都通，说明这套记账是自洽的。</p>
+
+<h2 id="s-L4-15-05">类光极限与等离子体直觉</h2>
+
+<p>算一下四维电流的模：</p>
+
+<div class="eq" id="eq-5-3-15-07">
+  \[ j^\mu j_\mu=\rho^2c^2-\mathbf j^2=\rho_0^2c^2. \]
+</div>
+
+<p>这个等式把 \(\rho\) 与 \(\mathbf j\) 锁在一起。对以近光速运动的电荷束，\(|\mathbf j|\approx\rho c\)，于是 \(j^\mu j_\mu\) 相对 \(j^0{}^2\) 很小，四维电流近似"类光"。这与四维动量对无质量粒子趋于类光是同一种几何：两个矢量的模都趋近零，不是因为它们"变成零"，而是因为时间分量与空间分量几乎相等、几乎抵消。</p>
+
+<p>物理含义：在束流的静止系里，电流为零，只剩密度；在实验室系里，密度与电流几乎相等。这不是矛盾，而是同一个矢量在不同坐标系下的两个影子。就像一根斜放的杆子，在正面投影里很长、在侧面投影里很短，杆子本身没有变。</p>
+
+<p>常有人问："电流在电荷静止系里为零，那磁场也应为零，导线怎么还能吸引电荷？"这正是上一节的答案：在电荷系里磁场确实为零，但导线带了净电荷，电场接手。场的"消失"从来是"转成另一种场"，不是"凭空没了"。这一节补上了源的那一半：源的"消失"同样是转成另一种源，电流转成了密度。</p>
+
+<div class="note">
+  <p><b>两个 c 要当面约掉。</b>写连续性方程时容易在三个地方各丢一个 \(c\)：把 \(j^0\) 写成 \(\rho\)，把 \(\partial_0\) 写成 \(\partial_t\)，或者把 \(\partial_\mu j^\mu\) 展开成 \(\partial_t\rho+\nabla\cdot\mathbf j\) 却忘了前面乘过 \(c\)。自检办法只有一个：从 \(x^0=ct\) 出发逐项写，让 \(c\) 在纸上出现，再约掉。约不掉的 \(c\) 意味着量纲错了。</p>
+</div>
+
+<h2 id="s-L4-15-06">数值算例</h2>
+
+<p><b>算例 15.1 · 铜导线里的漂移速度与相对论修正。</b>铜导线半径 \(r=1.0\ \mathrm{mm}\)，电流 \(I=1.0\ \mathrm{A}\)，传导电子数密度 \(n=8.5\times10^{28}\ \mathrm{m^{-3}}\)。求电流密度、漂移速度，并估计 \(\gamma-1\)。</p>
+
+<p>电流密度 \(j=I/(\pi r^2)=1.0/(\pi\times10^{-6})=3.18\times10^5\ \mathrm{A/m^2}\)。漂移速度 \(u=j/(ne)=3.18\times10^5/(8.5\times10^{28}\times1.6\times10^{-19})=3.18\times10^5/(1.36\times10^{10})\approx2.3\times10^{-5}\ \mathrm{m/s}\)，约 \(23\ \mu\mathrm{m/s}\)，比蜗牛还慢。</p>
+
+<p>相对论修正：\(\beta=2.3\times10^{-5}/(3.0\times10^8)=7.8\times10^{-14}\)，\(\gamma-1\approx\frac12\beta^2\approx3\times10^{-27}\)。量纲：\(j\) 为 \(\mathrm{A/m^2}\)；\(ne\) 为 \(\mathrm{C/m^3}\)，\(j/(ne)\) 为 \(\mathrm{(C/s)/m^2/(C/m^3)=m/s}\)。适用条件：欧姆导体、单一载流子；温度与杂质只改 \(n\) 的少量，不改结论。日常电流的密度修正在 \(10^{-27}\) 量级，绝对可忽略；但"可忽略"不等于"为零"，导线在电荷静止系里确实带净电荷，只是小得测不出。</p>
+
+<p><b>算例 15.2 · 相对论电子束的四维电流。</b>实验室系中一束电子半径 \(r=1.0\ \mathrm{mm}\)，数密度 \(n=1.0\times10^{13}\ \mathrm{m^{-3}}\)，能量因子 \(\gamma=100\)。求 \(j^\mu\) 的分量、束流强度与固有密度。</p>
+
+<p>电荷密度 \(\rho=-ne=-1.0\times10^{13}\times1.6\times10^{-19}=-1.6\times10^{-6}\ \mathrm{C/m^3}\)，负号表示电子。时间分量 \(j^0=\rho c=-1.6\times10^{-6}\times3.0\times10^8=-4.8\times10^5\ \mathrm{A/m^2}\)。空间分量：\(\beta=\sqrt{1-1/\gamma^2}=\sqrt{1-10^{-4}}\approx0.99995\)，\(j^3=\rho u=\rho\beta c\approx-4.8\times10^5\ \mathrm{A/m^2}\)。</p>
+
+<p>束流 \(I=|j|\pi r^2=4.8\times10^5\times3.14\times10^{-6}\approx1.5\ \mathrm{A}\)。固有密度 \(\rho_0=\rho/\gamma=-1.6\times10^{-8}\ \mathrm{C/m^3}\)，即静止系里数密度 \(n_0=1.0\times10^{11}\ \mathrm{m^{-3}}\)。量纲：\(j^0=\rho c\) 为 \(\mathrm{(C/m^3)(m/s)=A/m^2}\)，与 \(j\) 同量纲，这正是"时间分量与空间分量同量纲"的要求。适用条件：稳态束、忽略束自身场的聚焦；\(\gamma=100\) 时 \(j^0\approx j^3\)，四维电流近类光，\(j^\mu j_\mu=\rho_0^2c^2\) 相对 \(j^0{}^2\) 只有 \(10^{-4}\) 量级。</p>
+
+<div class="wrong">
+  <span class="tag">把 ρ 当标量，写出 ρ′=ρ</span>
+  <p>密度当然会变：\(\rho=\gamma\rho_0\)，变的是密度不是电荷。检验：在电子静止系里量一段导线的电子密度，与实验室系里量同一段，数出来的电子数一样、长度不一样，密度就不一样。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 j 的零分量写成 ρ</span>
+  <p>写成 \(j^\mu=(\rho,\mathbf j)\)，量纲立刻不一致：零分量是 \(\mathrm{C/m^3}\)，空间分量是 \(\mathrm{A/m^2}\)，差一个速度。零分量必须是 \(\rho c\)。同理，逆变与协变的区别也不能混：\(j_\mu=(\rho c,-\mathbf j)\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">以为静止系里没有电流就没有电磁场</span>
+  <p>在电子系里断言"磁场为零，所以没有相互作用"。那里有净电荷密度，电场接手；场只是换了身份，不是消失了。这和"纯磁场换系后长出电场"是同一条几何的两面。</p>
+</div>
+
+<h2 id="s-L4-15-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>铝导线半径 \(0.50\ \mathrm{mm}\)，电流 \(2.0\ \mathrm{A}\)，自由电子密度 \(n=6.0\times10^{28}\ \mathrm{m^{-3}}\)。求 \(j\) 与漂移速度。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>电流密度：</b>\(j=2.0/(\pi\times(0.5\times10^{-3})^2)=2.0/(7.85\times10^{-7})\approx2.5\times10^6\ \mathrm{A/m^2}\)。</p>
+    <p><b>漂移速度：</b>\(u=j/(ne)=2.5\times10^6/(6.0\times10^{28}\times1.6\times10^{-19})=2.5\times10^6/(9.6\times10^9)\approx2.6\times10^{-4}\ \mathrm{m/s}\)，约 \(0.26\ \mathrm{mm/s}\)。</p>
+    <p><b>核对：</b>\(\beta\approx8.7\times10^{-13}\)，\(\gamma-1\approx4\times10^{-25}\)。要点：电流大小由 \(n\)（材料）与 \(u\)（驱动）共同决定，单看 \(u\) 无法判断电流。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>证明 \(\partial_\mu j^\mu\) 是洛伦兹标量，从而连续性方程在所有惯性系成立。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>变换规则：</b>\(\partial'_\mu=\Lambda^\nu{}_\mu\partial_\nu\)（协变分量按 \(\Lambda\) 变换），\(j'^\mu=\Lambda^\mu{}_\nu j^\nu\)（逆变分量同样按 \(\Lambda\) 变换）。</p>
+    <p><b>缩并：</b>\(\partial'_\mu j'^\mu=\Lambda^\nu{}_\mu\Lambda^\mu{}_\rho\partial_\nu j^\rho\)。而 \(\Lambda^\nu{}_\mu\Lambda^\mu{}_\rho=\delta^\nu{}_\rho\)（洛伦兹矩阵的逆就是它的"指标翻转"），故 \(\partial'_\mu j'^\mu=\delta^\nu{}_\rho\partial_\nu j^\rho=\partial_\nu j^\nu\)。</p>
+    <p><b>结论：</b>数值在换系下不变。若 \(S\) 中为零，则 \(S'\) 中也必为零。这就是"把守恒律写成标量方程"的全部好处：不必逐系验算。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>一根有限长的均匀带电棒沿自身方向以 \(u\) 匀速运动。实验室系里棒内 \(\rho\) 不随时间变、\(\nabla\cdot\mathbf j=0\)，但棒的两端在移动。电荷守恒在哪里体现？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><b>棒内部：</b>\(\rho=\gamma\rho_0\) 恒定、\(\mathbf j=\rho u\) 恒定，故 \(\partial_t\rho+\nabla\cdot\mathbf j=0\) 逐点成立。</p>
+    <p><b>两端：</b>棒的边界在移动，\(\rho\) 在边界处从 \(\gamma\rho_0\) 跳到 0。这个跳变使 \(\partial_t\rho\) 在边界出现 \(\delta\) 型贡献，恰好被 \(\nabla\cdot\mathbf j\) 的同量 \(\delta\) 项抵消。用积分形式看最清楚：\(\mathrm dQ_V/\mathrm dt=-\oint\mathbf j\cdot\mathrm d\mathbf S\)，流出量正好等于固定体积内减少的量。</p>
+    <p><b>要点：</b>局部守恒在边界上不是"没有"，而是"用分布意义成立"。若把棒当刚体、忽略端点，就会误以为 \(\nabla\cdot\mathbf j\ne0\) 又没地方去——那只是把边界项丢了。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L4-14.html"><span class="dir">上一课 · L4-14</span><span class="to">← 电磁场的相对性：场变换</span></a><a class="next" href="L4-16.html"><span class="dir">下一课 · L4-16</span><span class="to">四维势、规范与波动方程 →</span></a></nav>
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 5 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+function bootVol5(){
+  var L = window.Lab, el = L.el, num = L.num;
+  var tk = function(){ return L.tokens(); };
+
+  /* ---------- 图 3-05 密度与长度收缩 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-rho svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0 = 70, W0 = 180, N = 10;
+    el('text', {x:26, y:38, 'font-size':'11', fill:tk().ink2, text:'静止系：长度 L₀，密度 ρ₀'}, gBase);
+    el('rect', {x:X0, y:64, width:W0, height:56, fill:'none', stroke:tk().accent, 'stroke-width':'1.6'}, gBase);
+    el('text', {x:26, y:166, 'font-size':'11', fill:tk().ink2, text:'实验室系：长度 L₀/γ，密度 γρ₀'}, gBase);
+    el('rect', {x:X0, y:192, width:W0, height:56, fill:'none', stroke:tk().red, 'stroke-width':'1.6', 'stroke-dasharray':'4 4'}, gBase);
+    el('text', {x:26, y:292, 'font-size':'10.5', fill:tk().muted, text:'盒子里的电荷总数不变，变化的只是体积'}, gBase);
+    el('text', {x:258, y:236, 'font-size':'10', fill:tk().muted, text:'虚线＝原长 L₀'}, gBase);
+
+    var X1=400, X2=690, Y0=300, Y1=60;
+    el('line', {x1:X1, y1:Y0, x2:X2, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:X1, y1:Y0, x2:X1, y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X2-24, y:Y0+20, 'font-size':'10.5', fill:tk().muted, text:'β'}, gBase);
+    el('text', {x:X1-36, y:Y1-4, 'font-size':'10.5', fill:tk().muted, text:'ρ/ρ₀'}, gBase);
+    var i, xx, yy, val;
+    for(i=0;i<=4;i++){
+      xx=X1+(X2-X1)*i/4;
+      el('line', {x1:xx, y1:Y0, x2:xx, y2:Y0+5, stroke:tk().muted}, gBase);
+      el('text', {x:xx, y:Y0+19, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:String(i*0.25)}, gBase);
+    }
+    for(i=0;i<=4;i++){
+      yy=Y0-(Y0-Y1)*i/4;
+      el('line', {x1:X1-4, y1:yy, x2:X1, y2:yy, stroke:tk().muted}, gBase);
+      el('text', {x:X1-24, y:yy+3, 'font-size':'9.5', fill:tk().muted, text:String(1+i)}, gBase);
+    }
+    var d='';
+    for(i=0;i<=200;i++){
+      var bb=0.95*i/200;
+      var gg=1/Math.sqrt(1-bb*bb);
+      xx=X1+(X2-X1)*bb/0.95;
+      yy=Y0-(Y0-Y1)*Math.min(5,gg-1)/4;
+      d+=(i?'L':'M')+xx.toFixed(1)+' '+yy.toFixed(1);
+    }
+    el('path', {d:d, fill:'none', stroke:tk().accent, 'stroke-width':'2'}, gBase);
+    el('line', {x1:X1, y1:Y0-(Y0-Y1), x2:X2, y2:Y0-(Y0-Y1), stroke:tk().warm, 'stroke-width':'1', 'stroke-dasharray':'5 4'}, gBase);
+    el('text', {x:X1+8, y:Y0-(Y0-Y1)-6, 'font-size':'9.5', fill:tk().warm, text:'γ = 2'}, gBase);
+
+    function draw(){
+      var b = 0.6;
+      var g = 1/Math.sqrt(1-b*b);
+      L.clear(gDyn);
+      var w = W0/g, k, x;
+      el('rect', {x:X0, y:192, width:w, height:56, fill:'none', stroke:tk().red, 'stroke-width':'2'}, gDyn);
+      var s0 = W0/N, s = w/N;
+      for(k=0;k<N;k++){
+        x = X0 + s0*(k+0.5);
+        el('circle', {cx:x, cy:78, r:3.2, fill:tk().accent}, gDyn);
+        el('circle', {cx:x, cy:106, r:3.2, fill:tk().accent}, gDyn);
+        x = X0 + s*(k+0.5);
+        el('circle', {cx:x, cy:206, r:3.2, fill:tk().red}, gDyn);
+        el('circle', {cx:x, cy:234, r:3.2, fill:tk().red}, gDyn);
+      }
+      var px = X1+(X2-X1)*b/0.95;
+      var py = Y0-(Y0-Y1)*Math.min(5,g-1)/4;
+      el('line', {x1:px, y1:Y0, x2:px, y2:py, stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px, cy:py, r:6, fill:tk().red}, gDyn);
+      el('text', {x:px+8, y:py-8, 'font-size':'10.5', fill:tk().red, text:'γ='+num(g,3)}, gDyn);
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-06 四维电流的变换 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-jvec svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    var X0=120, X1=680, Y0=300, Y1=52;
+    var BMAX=3.0, EMAX=4.2;
+    function px(v){ return X0 + (X1-X0)*(v+BMAX)/(2*BMAX); }
+    function py(v){ return Y0 - (Y0-Y1)*v/EMAX; }
+    var i;
+    for(i=-3;i<=3;i++){
+      el('line', {x1:px(i), y1:Y0, x2:px(i), y2:Y1, class:'grid'}, gBase);
+      if(i!==0) el('text', {x:px(i), y:Y0+18, 'text-anchor':'middle', 'font-size':'9.5', fill:tk().muted, text:(i<0?'−':'')+Math.abs(i)}, gBase);
+    }
+    el('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, class:'axis'}, gBase);
+    el('line', {x1:px(0), y1:Y0, x2:px(0), y2:Y1, class:'axis'}, gBase);
+    el('text', {x:X1-118, y:Y0+40, 'font-size':'10', fill:tk().muted, text:'j¹/ρ₀c'}, gBase);
+    el('text', {x:px(0)+10, y:Y1+2, 'font-size':'10', fill:tk().muted, text:'j⁰/ρ₀c'}, gBase);
+    for(i=0;i<=4;i++){
+      el('line', {x1:px(0)-4, y1:py(i), x2:px(0), y2:py(i), stroke:tk().muted}, gBase);
+      el('text', {x:px(0)-8, y:py(i)+3, 'text-anchor':'end', 'font-size':'9.5', fill:tk().muted, text:String(i)}, gBase);
+    }
+    el('line', {x1:px(-2.2), y1:py(2.2), x2:px(2.2), y2:py(2.2), stroke:tk().rule, 'stroke-dasharray':'4 5'}, gBase);
+    var d='';
+    for(i=0;i<=240;i++){
+      var t=-2.6+5.2*i/240;
+      var e=Math.sqrt(1+t*t);
+      if(e>EMAX) continue;
+      d+=(d?'L':'M')+px(t).toFixed(1)+' '+py(e).toFixed(1);
+    }
+    el('path', {d:d, fill:'none', stroke:tk().accent, 'stroke-width':'2'}, gBase);
+
+    function draw(){
+      var b = 0;
+      var bb = 0.6;
+      var g = 1/Math.sqrt(1-b*b), gb = 1/Math.sqrt(1-bb*bb);
+      var A0 = gb, A1 = gb*bb;
+      var B0 = g*(A0-b*A1), B1 = g*(A1-b*A0);
+      L.clear(gDyn);
+      el('circle', {cx:px(A1), cy:py(A0), r:9, fill:'none', stroke:tk().warm, 'stroke-width':'2'}, gDyn);
+      el('text', {x:px(A1), y:py(A0)-18, 'text-anchor':'middle', 'font-size':'10', fill:tk().warm, text:'实验室'}, gDyn);
+      el('line', {x1:px(B1), y1:py(0), x2:px(B1), y2:py(B0), stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('line', {x1:px(0), y1:py(B0), x2:px(B1), y2:py(B0), stroke:tk().muted, 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:px(B1), cy:py(B0), r:7, fill:tk().red, stroke:tk().page, 'stroke-width':'2'}, gDyn);
+      el('text', {x:px(B1)+10, y:py(B0)+16, 'font-size':'10.5', fill:tk().red, text:'(' + num(B1,2) + ' , ' + num(B0,2) + ')'}, gDyn);
+      var rest = Math.abs(b-bb)<0.006;
+    }
+    draw();
+  })();
+
+  /* ---------- 图 3-07 连续性方程 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-cont svg');
+    L.clear(svg);
+    var gBase = el('g', {}, svg);
+    var gDyn = el('g', {}, svg);
+    el('rect', {x:250, y:96, width:220, height:112, fill:tk().page, stroke:tk().ink2, 'stroke-width':'1.6'}, gBase);
+    el('text', {x:360, y:84, 'text-anchor':'middle', 'font-size':'11', fill:tk().ink2, text:'盒子：L = 1 m，截面 1 m²'}, gBase);
+    el('text', {x:360, y:160, 'text-anchor':'middle', 'font-size':'12', fill:tk().muted, text:'ρ(t)'}, gBase);
+
+    function arrow(g, x, dir, len, color, label, lx, anchor){
+      var y = 152;
+      if(len < 2){
+        el('text', {x:lx, y:y-9, 'text-anchor':anchor, 'font-size':'10', fill:color, text:label}, g);
+        return;
+      }
+      el('line', {x1:x, y1:y, x2:x+dir*len, y2:y, stroke:color, 'stroke-width':'2.2'}, g);
+      el('polygon', {points:(x+dir*len)+','+y+' '+(x+dir*(len-10))+','+(y-5)+' '+(x+dir*(len-10))+','+(y+5), fill:color}, g);
+      el('text', {x:lx, y:y-9, 'text-anchor':anchor, 'font-size':'10', fill:color, text:label}, g);
+    }
+
+    function draw(){
+      var jl = 2;
+      var jr = 1;
+      L.clear(gDyn);
+      var ll = Math.min(100, Math.abs(jl)*20), lr = Math.min(100, Math.abs(jr)*20);
+      arrow(gDyn, 250, jl>=0?1:-1, ll, tk().accent, 'j左='+num(jl,1), 258, 'start');
+      arrow(gDyn, 470, jr>=0?1:-1, lr, tk().red, 'j右='+num(jr,1), 462, 'end');
+      var drdt = -(jr - jl);
+      var msg = drdt>0.05 ? '盒内密度上升' : (drdt<-0.05 ? '盒内密度下降' : '盒内密度不变');
+      el('text', {x:360, y:276, 'text-anchor':'middle', 'font-size':'11', fill:tk().ink2, text:msg}, gDyn);
+    }
+    draw();
+  })();
+}
+bootVol5();
+window.Lab.onTheme(bootVol5);
+</script>
+</body>
+</html>

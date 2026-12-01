@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-21 曲面积分、通量与散度 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-19.html">19</a><a href="L1-20.html">20</a><a href="L1-21.html">21</a>
+    <a href="L1-22.html">22</a><a href="L1-23.html">23</a><a href="L1-24.html">24</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 3 章 · L1-21</span></div>
+  <h1>曲面积分、通量与散度</h1>
+  <p class="standfirst">L1-20 的环流是沿一条线累积的。这一节把累积的舞台换成一张曲面：先弄清曲面上一小片有多大，再问穿过它的“流量”，最后把边界上的流量换成内部每个点的冒出量。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-19 三重积分、L1-20 Green 公式</span>
+    <span>这一节解决：面积元 · 通量 · 散度 · 高斯定理</span>
+  </div>
+</header>
+
+<p class="lede">一张曲面的“大小”不是它投影到平面上的面积。球面投影成圆盘，半径 \(R\) 的球面面积 \(4\pi R^2\)，而它投到赤道面上的圆盘只有 \(\pi R^2\)——差了四倍。这四倍来自法向与竖直方向的夹角，也来自曲面被压扁的方式。算面积元，就是算这个“压扁率”。</p>
+
+<h2 id="s-L1-21-01">参数方格被拉成什么样</h2>
+
+<p>曲面 \(\Sigma\) 由 \(\mathbf r(u,v)=\bigl(x(u,v),y(u,v),z(u,v)\bigr)\)、\((u,v)\in D\) 给出。在参数平面上取一个小矩形，边长 \(\Delta u\)、\(\Delta v\)。它被映到曲面上，成为一片小曲面；一阶近似下，这片小曲面是平行四边形，两条边是 \(\mathbf r_u\Delta u\) 与 \(\mathbf r_v\Delta v\)。</p>
+
+<p>平行四边形面积 = 两边叉积的模。于是面积元</p>
+
+<div class="eq" id="eq-2-3-21-01">
+  \[ \mathrm dS=|\mathbf r_u\times\mathbf r_v|\,\mathrm du\,\mathrm dv,\qquad \iint_\Sigma f\,\mathrm dS=\iint_D f\bigl(\mathbf r(u,v)\bigr)\,|\mathbf r_u\times\mathbf r_v|\,\mathrm du\,\mathrm dv. \]
+</div>
+
+<p>把这个因子叫伸缩率。它和 L1-13 换元时的 \(|g'(u)|\) 是同一件事：参数空间里的一小块，搬到曲面上被放大了 \(|\mathbf r_u\times\mathbf r_v|\) 倍。换成球面、柱面，这个因子各有各的样子，但没有一次可以不写。</p>
+
+<p>球面是最值得先算的。取半径 \(R\)，用极角 \(\theta\)（从北极量起）与方位角 \(\varphi\)：</p>
+
+<div class="eq" id="eq-2-3-21-02">
+  \[ \mathbf r(\theta,\varphi)=R(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta),\qquad |\mathbf r_\theta\times\mathbf r_\varphi|=R^2\sin\theta. \]
+</div>
+
+<p>\(\sin\theta\) 这个因子有直接的几何读法。纬度 \(\theta\) 处的纬线圈半径是 \(R\sin\theta\)，周长 \(2\pi R\sin\theta\)；沿子午线走 \(\mathrm d\theta\) 的弧长是 \(R\,\mathrm d\theta\)。一圈周长乘以环带宽度，正是</p>
+
+<div class="eq" id="eq-2-3-21-03">
+  \[ \mathrm dS=2\pi R\sin\theta\cdot R\,\mathrm d\theta=2\pi R^2\sin\theta\,\mathrm d\theta. \]
+</div>
+
+<p>北极附近 \(\sin\theta\approx0\)，环带被挤成一点；赤道处 \(\sin\theta=1\)，环带最宽。把 \(\theta\) 从 0 积到 \(\pi\)，得 \(2\pi R^2\cdot2=4\pi R^2\)，球面积。这个积分里没有任何 \(\varphi\)，因为整圈转下来正好是一个周长。</p>
+
+<figure class="lab" id="fig-band">
+  <div class="lab-head"><span class="fig-no">图 3-13</span><h3>环带的宽度不是弧长，是弧长乘 sin θ</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="球面上的环带与它的面积"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-th2">极角 \(\theta\) <output id="o-th2">1.00</output></label><input id="s-th2" type="range" min="0.3" max="3" step="0.01" value="1" data-dp="2"></div>
+    <div class="readout" id="band-read">θ = 1.00　环带面积 1.3183　累计 3.5740　整球 12.5664</div>
+  </div>
+  <figcaption class="lab-foot"><p>球半径取 1，青色环带的角宽固定 \(\Delta\theta=0.25\)。环带面积 \(2\pi(\cos(\theta-\Delta\theta/2)-\cos(\theta+\Delta\theta/2))\)，等于 \(4\pi\sin\theta\sin(\Delta\theta/2)\)：\(\theta=1\) 时 1.3183，拖到赤道 \(\theta=\pi/2\) 最大 1.5667，再往南极滑又缩回去。整球的 12.5664 就是 \(4\pi\)。宽度那一段是弧长 \(R\Delta\theta\)，不是环带竖向的高度；差的就是 \(\sin\theta\)——靠近两极，同样的 \(\Delta\theta\) 只圈出很窄的一圈。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-21-02">通量：只算法向分量</h2>
+
+<p>给曲面选一个连续变化的单位法向量 \(\mathbf n\)，这叫定向。双侧曲面有两种定向，球面有外法向与内法向；换向，下面所有结果变号。莫比乌斯带只有一侧，谈不上连续定向，本卷不碰。</p>
+
+<p>向量场 \(\mathbf F\) 穿过面积元 \(\mathrm dS\) 的量是 \(\mathbf F\cdot\mathbf n\,\mathrm dS\)。点积只留下法向分量：沿着曲面擦过去的部分一滴也穿不过去。把整张曲面加起来，就是通量</p>
+
+<div class="eq" id="eq-2-3-21-04">
+  \[ \Phi=\iint_\Sigma\mathbf F\cdot\mathbf n\,\mathrm dS=\iint_D\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,\mathrm du\,\mathrm dv. \]
+</div>
+
+<p>最后那个等号值得看一眼：\(\mathbf n\,\mathrm dS=(\mathbf r_u\times\mathbf r_v)\mathrm du\,\mathrm dv\)。叉积的模补上了面积元的伸缩，方向就是法向。所以算通量时不必先去归一化再乘回去，用叉积整体算更快——但要知道叉积的朝向由参数顺序决定，\((u,v)\) 换成 \((v,u)\) 就整体变号。</p>
+
+<p>流体的读法最直白：\(\mathbf F\) 是速度（m/s），\(\mathrm dS\) 是面积（\(\mathrm{m^2}\)），乘积是体积流量（\(\mathrm{m^3/s}\)）。垂直穿过时 \(\mathbf F\cdot\mathbf n=|\mathbf F|\)，通量最大；平行于曲面时为零。</p>
+
+<figure class="lab" id="fig-flux">
+  <div class="lab-head"><span class="fig-no">图 3-14</span><h3>球一大，冒出量按体积涨</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="径向场穿过球面的通量"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-flux">半径 \(R\) <output id="o-flux">1.00</output></label><input id="s-flux" type="range" min="0.5" max="2.5" step="0.05" value="1" data-dp="2"></div>
+    <div class="readout" id="flux-read">R = 1.00　面积 12.566　法向分量 1.00　通量 12.566</div>
+  </div>
+  <figcaption class="lab-foot"><p>场 \(\mathbf F=(x,y,z)\) 从原点向四面八方吹，箭头长度按它在球面上的法向分量 \(R\) 画。球面上处处 \(\mathbf F\cdot\mathbf n=R\)，面积 \(4\pi R^2\)，通量 \(4\pi R^3\)——注意是三次方，不是面积乘常数。\(R=1\) 时 12.566，\(R=2\) 时 100.531，半径翻倍通量翻八倍。这八倍不是巧合：球内体积也翻了八倍，而散度 \(\nabla\cdot\mathbf F=3\) 是常数。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-21-03">散度：单位体积冒出多少</h2>
+
+<p>把通量摊到体积上，得到每一点的“源强度”。定义</p>
+
+<div class="eq" id="eq-2-3-21-05">
+  \[ \nabla\cdot\mathbf F=P_x+Q_y+R_z. \]
+</div>
+
+<p>名字叫散度，是个标量。它衡量场在一点往外冒的强弱：大于零像水龙头，小于零像排水口，等于零表示进出刚好相抵。\(\mathbf F=(x,y,z)\) 的散度是 \(1+1+1=3\)——三个方向各自均匀地往外撑，每个方向贡献 1。</p>
+
+<p>高斯定理把这件局部的事和整体连起来。设 \(\Omega\) 是闭区域，\(\partial\Omega\) 取外法向：</p>
+
+<div class="eq" id="eq-2-3-21-06">
+  \[ \oiint_{\partial\Omega}\mathbf F\cdot\mathbf n\,\mathrm dS=\iiint_\Omega\nabla\cdot\mathbf F\,\mathrm dV. \]
+</div>
+
+<p>证明的路子和 Green 公式一模一样，只是升了一维。把 \(\Omega\) 切成小立方体：相邻两块的公共面上，外法向正好相反，通量大小相等、符号相反，成对抵消；切完只剩最外层。单个小立方体上，六个面的通量差可以用基本定理逐面算——右面减左面给 \(P_x\) 的体积分，上下给 \(Q_y\)，前后给 \(R_z\)。加起来求和取极限，就是上式。</p>
+
+<p>所以 Green 公式不是另一条定理。取三维场 \((-y,x,0)\)、让一切与 \(z\) 无关，高斯定理就退化成 \(\oint_L=\iint_D(Q_x-P_y)\mathrm dA\)。两条公式的共同骨架是：边界的累积 = 内部导数的累积。一维是两个端点，二维是一圈线，三维是一张闭曲面。</p>
+
+<h2 id="s-L1-21-04">散度不认坐标轴</h2>
+
+<p>\(P_x+Q_y+R_z\) 这个写法看起来绑死在 \(x,y,z\) 上。换一组轴，\(P,Q,R\) 都变，凭什么说散度还是同一个数？换一种定义就清楚了：</p>
+
+<div class="eq" id="eq-2-3-21-07">
+  \[ \nabla\cdot\mathbf F=\lim_{V\to0}\frac{1}{V}\oiint_{\partial V}\mathbf F\cdot\mathbf n\,\mathrm dS. \]
+</div>
+
+<p>右边只用“一块小体积”“它的外法向”“穿出去的流量”，一个坐标都没提。它与 \(P_x+Q_y+R_z\) 相等，由高斯定理直接得到：对小球 \(\oiint=\iiint\nabla\cdot\mathbf F\,\mathrm dV\approx(\nabla\cdot\mathbf F)V\)，两边除以 \(V\) 取极限，缩到一点。</p>
+
+<p>这个定义不是装饰。物理里的守恒律必须与坐标架无关，而散度作为“源强度”出现在守恒律里，靠的正是这条定义。写 \(\nabla\cdot\mathbf F\) 时用的是最方便的那组坐标，算出来的数与坐标无关——两件事要分清。</p>
+
+<figure class="lab" id="fig-div">
+  <div class="lab-head"><span class="fig-no">图 3-15</span><h3>净流出除以体积，才收敛到散度</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="二维方框的净流出与散度"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-box">方框边长 \(h\) <output id="o-box">0.20</output></label><input id="s-box" type="range" min="0.06" max="0.9" step="0.02" value="0.2" data-dp="2"></div>
+    <div class="readout" id="div-read">h = 0.20　净流出 0.0880　净/面积 2.200　散度 2.000</div>
+  </div>
+  <figcaption class="lab-foot"><p>二维截面上的同一件事，看起来更清楚：场 \(\mathbf F=(x^2,0)\)，方框左边界 \(x_1=1\)、右边界 \(x_2=1+h\)。左侧流入 \(x_1^2h\)，右侧流出 \(x_2^2h\)，净流出 \(h(x_2^2-x_1^2)=h^2(2+h)\)，除以面积 \(h^2\) 得 \(2+h\)。\(h=0.2\) 时比值为 2.200，\(h=0.06\) 时 2.060——只有 \(h\to0\) 才落到散度 \(2x_1=2\)。净流出本身随 \(h\) 变小，比值却稳住，这是“先除体积再取极限”的意义所在。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-21-05">算例 2.21　球面的通量</h2>
+
+<p>速度场 \(\mathbf F=(x,y,z)\)，单位 m/s。求穿过半径 \(R=2\ \mathrm m\) 的球面、取外法向的通量，并换成体积流量。</p>
+
+<div class="eq" id="eq-2-3-21-08">
+  \[ \Phi=\oiint_{\partial B_R}\mathbf F\cdot\mathbf n\,\mathrm dS=R\cdot4\pi R^2=4\pi R^3=4\pi\cdot8=32\pi=100.531\ \mathrm{m^3/s}. \]
+</div>
+
+<p>代数字核对：\(32\pi=100.53096\)。合理性：球面 \(4\pi R^2=16\pi=50.265\ \mathrm{m^2}\)，法向速度处处是 \(R=2\ \mathrm{m/s}\)，\(2\times50.265=100.531\)。高斯复核：\(\nabla\cdot\mathbf F=3\ \mathrm{s^{-1}}\)，球体积 \(\frac43\pi R^3=\frac{32}{3}\pi=33.510\ \mathrm{m^3}\)，乘 3 得 \(32\pi\)。</p>
+
+<p>量纲：\(\mathbf F\) 是 m/s，\(\mathrm dS\) 是 \(\mathrm{m^2}\)，通量 \(\mathrm{m^3/s}\)；散度 \(P_x+Q_y+R_z\) 单位 \(\mathrm{s^{-1}}\)，体元 \(\mathrm{m^3}\)，乘积相同。适用条件：曲面闭合、取外法向；\(R=1\) 时 \(\Phi=4\pi\)，\(R\to0\) 时通量趋于 0，公式在两端都自洽。</p>
+
+<h2 id="s-L1-21-06">开口曲面：先补面，再减掉</h2>
+
+<p>高斯定理只对闭曲面成立。遇到半球、圆盘、柱侧面这类开口的曲面，标准动作是补一块面凑成闭合，用定理算总量，再减去补上去那块的通量。补的面通常挑得好算的：平面圆盘、坐标平面上的方块，或者场与法向垂直的面。</p>
+
+<p>上半球面 \(x^2+y^2+z^2=R^2\)、\(z\ge0\)、取外法向（朝上），场仍是 \((x,y,z)\)。补上底面圆盘 \(z=0\)、\(x^2+y^2\le R^2\)，法向朝下（\(-z\)），闭曲面就成形了。闭曲面的总通量是散度乘上半球体积：</p>
+
+<div class="eq" id="eq-2-3-21-09">
+  \[ 3\cdot\frac23\pi R^3=2\pi R^3. \]
+</div>
+
+<p>底面上的通量是 \((x,y,0)\cdot(0,0,-1)=0\)，一分不差。所以上半球面自己的通量就是 \(2\pi R^3\)。直接核对：球面上 \(\mathbf F\cdot\mathbf n=R\)，上半球面积 \(2\pi R^2\)，乘积也是 \(2\pi R^3\)。</p>
+
+<p>不补面直接套高斯定理，会得到 \(4\pi R^3\)——那是整个球的通量，多了一倍。所以每写一次 \(\iiint\nabla\cdot\mathbf F\,\mathrm dV\)，先问一句：\(\partial\Omega\) 闭合吗？</p>
+
+<div class="wrong">
+  <span class="tag">面积元漏掉叉积的模</span>
+  <p>写 \(\mathrm dS=\mathrm du\,\mathrm dv\)，直接对参数平面求面积。</p>
+  <p>参数平面上的小矩形被映到曲面上会被拉伸。球面 \(\theta,\varphi\) 的伸缩率是 \(R^2\sin\theta\)，漏了它，赤道处的环带会被算成 \(\mathrm d\theta\,\mathrm d\varphi\)，整球面积积出 \(2\pi^2R^2\)，不是 \(4\pi R^2\)。验算办法：取一个已知的曲面（球、柱、斜平面）代进去，看积出来对不对。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">通量里用没归一化的叉积又乘了单位法向</span>
+  <p>写 \(\Phi=\iint\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,|\mathbf r_u\times\mathbf r_v|\,\mathrm du\,\mathrm dv\)。</p>
+  <p>要么用 \(\mathbf F\cdot\mathbf n\,\mathrm dS\)，\(\mathbf n\) 是单位向量；要么用 \(\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\mathrm du\mathrm dv\)，叉积不归一化。两套写法各自完整，混着用就把同一个伸缩因子乘了两遍。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">对开口曲面直接上高斯</span>
+  <p>半球面求通量，直接写 \(\iiint3\,\mathrm dV=4\pi R^3\)。</p>
+  <p>那是整个球的通量。半球开口，定理用不上；补上底面之后总量才是 \(4\pi R^3\)，而底面通量为 0，上半球面只有 \(2\pi R^3\)。差一倍，正好是“漏了半个球”。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把散度当向量或当通量</span>
+  <p>写“散度 \(=4\pi R^3\)”，或者说“散度指向外”。</p>
+  <p>散度是标量，单位是 \(\mathrm{s^{-1}}\)，量的是单位体积的净流出；通量是散度乘体积（或面积乘法向分量），单位 \(\mathrm{m^3/s}\)。\(4\pi R^3\) 是通量，不是散度，那边的散度是常数 3。</p>
+</div>
+
+<h2 id="s-L1-21-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(\mathbf F=(0,0,1)\) 穿过 \(z=0\) 平面上单位正方形、法向取 \(+z\) 的通量。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>参数化 \(\mathbf r(x,y)=(x,y,0)\)，\(0\le x,y\le1\)，\(\mathbf r_x\times\mathbf r_y=(0,0,1)\)，模为 1。</p>
+    <p>\(\Phi=\int_0^1\!\!\int_0^1 1\,\mathrm dx\,\mathrm dy=1\)。</p>
+    <p>核对：面积 \(1\ \mathrm{m^2}\)，法向速度 1，流量 1；取 \(-z\) 方向则结果为 \(-1\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(\mathbf F=(x,y,z)\) 穿过半径 \(R\) 的球面（外法向）的通量，并用高斯定理核对。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>直接算：球面上 \(\mathbf n=(x,y,z)/R\)，\(\mathbf F\cdot\mathbf n=(x^2+y^2+z^2)/R=R\)，面积 \(4\pi R^2\)，通量 \(4\pi R^3\)。</p>
+    <p>高斯：\(\nabla\cdot\mathbf F=3\)，体积 \(\frac43\pi R^3\)，乘积 \(4\pi R^3\)，一致。</p>
+    <p>特例：\(R=1\) 得 \(4\pi=12.566\)，\(R=2\) 得 \(32\pi=100.531\)，与算例 2.21 相同。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>上半球面 \(z\ge0\)、外法向朝上，场 \(\mathbf F=(x,y,z)\)。能否直接用高斯定理？正确做法与结果是什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>不能。曲面开口，高斯定理要求闭曲面。补底面圆盘 \(z=0\)、\(x^2+y^2\le R^2\)，法向取 \(-z\)，凑成闭合。</p>
+    <p>总通量 \(=3\cdot\frac23\pi R^3=2\pi R^3\)；底面 \(\mathbf F\cdot\mathbf n=(x,y,0)\cdot(0,0,-1)=0\)，贡献为零。所以上半球面通量 \(=2\pi R^3\)。</p>
+    <p>直接核对：\(\mathbf F\cdot\mathbf n=R\)，上半球面积 \(2\pi R^2\)，乘积 \(2\pi R^3\)。若漏掉补面这一步、直接用整球结果 \(4\pi R^3\)，就多算了一倍。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-20.html"><span class="dir">上一课 · L1-20</span><span class="to">← 曲线积分、路径无关与 Green 公式</span></a><a class="next" href="L1-22.html"><span class="dir">下一课 · L1-22</span><span class="to">积分号下求导与含参积分 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 3-13 球面环带 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-band svg');
+    var g = el('g', {}, svg);
+    var cx=360, cy=170, Rp=126, D=0.25;
+    el('line', {x1:cx-Rp, y1:cy, x2:cx+Rp, y2:cy, class:'grid'}, g);
+    el('line', {x1:cx, y1:cy-Rp, x2:cx, y2:cy+Rp, class:'grid'}, g);
+    el('circle', {cx:cx, cy:cy, r:Rp, fill:'none', stroke:'#cfc7b6', 'stroke-width':'1.5'}, g);
+    el('text', {x:cx, y:cy-Rp-10, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:'北极'}, g);
+    el('text', {x:cx, y:cy+Rp+18, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:'南极'}, g);
+    el('text', {x:cx+Rp+10, y:cy+4, 'font-size':9.5, fill:'#7c7566', text:'R = 1'}, g);
+    var defs = el('defs', {}, svg);
+    var cp = el('clipPath', {id:'bandclip'}, defs);
+    el('circle', {cx:cx, cy:cy, r:Rp}, cp);
+    var gDyn = el('g', {}, svg);
+    L.bind('s-th2', function(th){
+      L.clear(gDyn);
+      var z1=Math.cos(th-D/2), z2=Math.cos(th+D/2);
+      var y1=cy-Rp*z1, y2=cy-Rp*z2;
+      el('rect', {x:cx-Rp-2, y:Math.min(y1,y2), width:2*Rp+4, height:Math.abs(y2-y1),
+        fill:'#1f5c5f', opacity:'0.22', 'clip-path':'url(#bandclip)'}, gDyn);
+      var w1=Rp*Math.sqrt(Math.max(0,1-z1*z1)), w2=Rp*Math.sqrt(Math.max(0,1-z2*z2));
+      el('line', {x1:cx-w1, y1:y1, x2:cx+w1, y2:y1, stroke:'#1f5c5f', 'stroke-width':'1.3'}, gDyn);
+      el('line', {x1:cx-w2, y1:y2, x2:cx+w2, y2:y2, stroke:'#1f5c5f', 'stroke-width':'1.3'}, gDyn);
+      /* 半径与 θ 弧 */
+      var ex=cx+Rp*Math.sin(th), ey=cy-Rp*Math.cos(th);
+      el('line', {x1:cx, y1:cy, x2:ex, y2:ey, stroke:'#a9853f', 'stroke-width':'1.3'}, gDyn);
+      var d='';
+      for(var k=0;k<=40;k++){
+        var ph=th*k/40;
+        d += (k?'L':'M')+(cx+Rp*Math.sin(ph)).toFixed(2)+' '+(cy-Rp*Math.cos(ph)).toFixed(2);
+      }
+      el('path', {d:d, fill:'none', stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'3 2'}, gDyn);
+      el('text', {x:cx+Rp*Math.sin(th/2)*0.70, y:cy-Rp*Math.cos(th/2)*0.70+4, 'text-anchor':'middle', 'font-size':10, fill:'#a9853f', text:'θ', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gDyn);
+      el('text', {x:cx-w1+7, y:(y1+y2)/2+4, 'font-size':9.5, fill:'#1f5c5f', text:'环带', 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gDyn);
+      var band=2*Math.PI*(z1-z2), acc=2*Math.PI*(1-z2);
+      document.getElementById('band-read').textContent =
+        'θ = '+th.toFixed(2)+'　环带面积 '+band.toFixed(4)+'　累计 '+acc.toFixed(4)+'　整球 12.5664';
+    });
+  })();
+
+  /* ---------- 图 3-14 球面通量 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-flux svg');
+    var g = el('g', {}, svg);
+    var cx=360, cy=160, k=40;
+    el('text', {x:70, y:40, 'font-size':11, fill:'#7c7566', text:'F = (x, y, z)'}, g);
+    el('text', {x:660, y:40, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'箭头长度 = 法向分量'}, g);
+    var gDyn = el('g', {}, svg);
+    L.bind('s-flux', function(R){
+      L.clear(gDyn);
+      var rp=R*k;
+      el('circle', {cx:cx, cy:cy, r:rp, fill:'#1f5c5f', opacity:'0.09', stroke:'#1f5c5f', 'stroke-width':'1.8'}, gDyn);
+      var len=17*R;
+      for(var m=0;m<12;m++){
+        var th=m*Math.PI/6, ux=Math.cos(th), uy=Math.sin(th);
+        var ax=cx+rp*ux, ay=cy+rp*uy, bx=ax+len*ux, by=ay+len*uy;
+        el('line', {x1:ax, y1:ay, x2:bx, y2:by, stroke:'#a8442c', 'stroke-width':'1.5'}, gDyn);
+        el('path', {d:'M'+bx+' '+by+'L'+(bx-7*ux+3*uy)+' '+(by-7*uy-3*ux)+'L'+(bx-7*ux-3*uy)+' '+(by-7*uy+3*ux)+'Z', fill:'#a8442c'}, gDyn);
+      }
+      el('line', {x1:cx-6, y1:cy, x2:cx+6, y2:cy, stroke:'#7c7566', 'stroke-width':'1.2'}, gDyn);
+      el('line', {x1:cx, y1:cy-6, x2:cx, y2:cy+6, stroke:'#7c7566', 'stroke-width':'1.2'}, gDyn);
+      el('text', {x:70, y:64, 'font-size':9.5, fill:'#1f5c5f', text:'R = '+R.toFixed(2)}, gDyn);
+      document.getElementById('flux-read').textContent =
+        'R = '+R.toFixed(2)+'　面积 '+(4*Math.PI*R*R).toFixed(3)+'　法向分量 '+R.toFixed(2)+'　通量 '+(4*Math.PI*R*R*R).toFixed(3);
+    });
+  })();
+
+  /* ---------- 图 3-15 净流出与散度 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-div svg');
+    var g = el('g', {}, svg);
+    /* 左：方框示意（尺寸固定，靠箭头长短表示通量） */
+    var bL=150, bR=252, bT=118, bB=222;
+    el('rect', {x:bL, y:bT, width:bR-bL, height:bB-bT, fill:'#1f5c5f', opacity:'0.07', stroke:'#1f5c5f', 'stroke-width':'1.6'}, g);
+    el('text', {x:bL, y:bT-10, 'font-size':9.5, fill:'#1f5c5f', text:'x₁ = 1'}, g);
+    el('text', {x:bR, y:bB+18, 'text-anchor':'end', 'font-size':9.5, fill:'#1f5c5f', text:'x₂ = 1 + h'}, g);
+    el('text', {x:(bL+bR)/2, y:bB+44, 'text-anchor':'middle', 'font-size':10, fill:'#7c7566', text:'F = (x², 0)'}, g);
+    /* 右：比值曲线 */
+    var PL=400, PR=680, PT=66, PB=248;
+    function PX(h){ return PL + h/0.95*(PR-PL); }
+    function PY(r){ return PB - (r-1.95)/(1.05)*(PB-PT); }
+    el('line', {x1:PL, y1:PB, x2:PR, y2:PB, class:'axis'}, g);
+    el('line', {x1:PL, y1:PT, x2:PL, y2:PB, class:'axis'}, g);
+    [0,0.45,0.9].forEach(function(h){
+      el('text', {x:PX(h), y:PB+16, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:num(h,2)}, g);
+    });
+    [2,2.5,3].forEach(function(r){
+      el('text', {x:PL-8, y:PY(r)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:num(r,1)}, g);
+    });
+    el('text', {x:PR, y:PB+34, 'text-anchor':'end', class:'lbl', text:'h'}, g);
+    el('text', {x:PL-6, y:PT-10, 'text-anchor':'end', class:'lbl', text:'净/面积'}, g);
+    el('line', {x1:PL, y1:PY(2), x2:PR, y2:PY(2), stroke:'#a9853f', 'stroke-width':'1.3', 'stroke-dasharray':'5 4'}, g);
+    el('text', {x:PL+10, y:PT+14, 'font-size':9.5, fill:'#a9853f', text:'金虚线：散度 = 2'}, g);
+    var d='';
+    for(var k=0;k<=60;k++){
+      var hh=k*(0.95/60);
+      d += (k?'L':'M')+PX(hh).toFixed(1)+' '+PY(2+hh).toFixed(1);
+    }
+    el('path', {d:d, fill:'none', stroke:'#1f5c5f', 'stroke-width':'2'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-box', function(h){
+      L.clear(gDyn);
+      var xa=1, xb=1+h;
+      var my=(bT+bB)/2;
+      el('text', {x:(bL+bR)/2, y:my-6, 'text-anchor':'middle', 'font-size':9.5, fill:'#1f5c5f', text:'净流出'}, gDyn);
+      el('text', {x:(bL+bR)/2, y:my+10, 'text-anchor':'middle', 'font-size':9.5, fill:'#1f5c5f', text:'= 流出 − 流入'}, gDyn);
+      /* 左右两面的通量箭头：右面固定长，左面按 1/(1+h)² 缩 */
+      var rL=44/(xb*xb), rR=44;
+      el('line', {x1:bL-rL, y1:my+26, x2:bL, y2:my+26, stroke:'#a8442c', 'stroke-width':'2'}, gDyn);
+      el('path', {d:'M'+bL+' '+(my+26)+'L'+(bL-9)+' '+(my+22)+'L'+(bL-9)+' '+(my+30)+'Z', fill:'#a8442c'}, gDyn);
+      el('line', {x1:bR, y1:my+26, x2:bR+rR, y2:my+26, stroke:'#a8442c', 'stroke-width':'2'}, gDyn);
+      el('path', {d:'M'+(bR+rR)+' '+(my+26)+'L'+(bR+rR-9)+' '+(my+22)+'L'+(bR+rR-9)+' '+(my+30)+'Z', fill:'#a8442c'}, gDyn);
+      el('text', {x:bL-rL-4, y:my+18, 'text-anchor':'end', 'font-size':9.5, fill:'#a8442c', text:'流入'}, gDyn);
+      el('text', {x:bR+rR+4, y:my+18, 'font-size':9.5, fill:'#a8442c', text:'流出'}, gDyn);
+      /* 右侧曲线上的当前点 */
+      el('line', {x1:PX(h), y1:PY(2+h), x2:PX(h), y2:PB, stroke:'#a8442c', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:PX(h), cy:PY(2+h), r:4, fill:'#a8442c'}, gDyn);
+      el('text', {x:PX(h)+8, y:PY(2+h)-8, 'font-size':9.5, fill:'#a8442c', text:num(2+h,2), 'paint-order':'stroke', stroke:'#fffdf6', 'stroke-width':'3'}, gDyn);
+      var net=xb*xb*h-xa*xa*h, ratio=net/(h*h);
+      document.getElementById('div-read').textContent =
+        'h = '+h.toFixed(2)+'　净流出 '+net.toFixed(4)+'　净/面积 '+ratio.toFixed(3)+'　散度 2.000';
+    });
+  })();
+})();
+</script>
+</body>
+</html>

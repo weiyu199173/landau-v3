@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-02 球什么时候到 15 米 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-01.html">01</a><a href="L0-02.html">02</a><a href="L0-03.html">03</a>
+    <a href="L0-04.html">04</a><a href="L0-05.html">05</a><a href="L0-06.html">06</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 1 章 · L0-02</span></div>
+  <h1>球什么时候到 15 米</h1>
+  <p class="standfirst">竖直上抛的小球会两次经过 15 米，却永远到不了 25 米。方程在解之前，就已经把答案的个数说出来了。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-01 运算与符号</span>
+    <span>这一节要回答：球什么时候经过 15 米，又为什么到不了 25 米？</span>
+  </div>
+</header>
+
+<p class="lede">把球以 \(20\,\mathrm{m/s}\) 竖直上抛，取 \(g=10\,\mathrm{m/s^2}\)，高度随时间的变化是</p>
+
+<div class="eq" id="eq-1-1-2-01">
+  \[ h=20t-5t^2\quad(\mathrm m). \]
+</div>
+
+<p>球什么时候经过 15 米？代进去，\(15=20t-5t^2\)，整理得 \(5t^2-20t+15=0\)。两个解，\(t=1\,\mathrm s\) 和 \(t=3\,\mathrm s\)：上升时经过一次，下落时再经过一次。这很合理。</p>
+
+<p>换成 25 米呢？方程变成 \(5t^2-20t+25=0\)。它没有实根。球最高只到 20 米，当然到不了 25 米。可如果只看方程，你怎么在动笔之前就知道“没有”？再换成 20 米，为什么恰好只有一个时刻？</p>
+
+<p>这三个问题指向同一件事：<em>方程的根有多少个，由系数的一个组合决定</em>。把这个组合找出来，三个问题就一起答了。</p>
+
+
+<h2 id="s-L0-02-01">配方：把一个和压成一个平方</h2>
+
+<p>先看一个具体的式子：\(x^2+2x\)。它离完全平方只差一个常数。因为 \((x+1)^2=x^2+2x+1\)，所以</p>
+
+<div class="eq" id="eq-1-1-2-02">
+  \[ x^2+2x=(x+1)^2-1. \]
+</div>
+
+<p>几何上这件事很直白。\(x^2\) 是边长 \(x\) 的正方形，\(2x\) 是两个 \(1\times x\) 的细条。把两个细条分别贴到正方形的右边和下边，再在角落补一个 \(1\times1\) 的小方块，整体就成了边长 \(x+1\) 的大正方形。补上的那块是 \(1^2\)，所以要在外面减掉。</p>
+
+<figure class="lab" id="fig-complete-square">
+  <div class="lab-head"><span class="fig-no">图 1-04</span><h3>补一个角，正方形才合上</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="把 x 平方、两条二分之一 bx 的细条和角落的小方块拼成边长 x 加 b/2 的大正方形">
+      <title>配方的面积示意</title>
+      <desc>以 x=4、b=4 为例：边长 4 的正方形面积 16，两条 2×4 的细条各 8，角落 2×2 的小方块 4，四块拼成边长 6 的大正方形，面积 36。</desc>
+      <g id="fig-complete-square-parts">
+        <rect x="190" y="52" width="176" height="176" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="278" y="146" text-anchor="middle" class="mathlabel" fill="var(--accent)" font-size="18">x² = 16</text>
+        <rect x="366" y="52" width="88" height="176" fill="var(--term)" stroke="var(--warm)"/>
+        <text x="410" y="146" text-anchor="middle" class="mathlabel" fill="var(--warm)" font-size="13" transform="rotate(-90 410 146)">2x = 8</text>
+        <rect x="190" y="228" width="176" height="88" fill="var(--term)" stroke="var(--warm)"/>
+        <text x="278" y="278" text-anchor="middle" class="mathlabel" fill="var(--warm)" font-size="13">2x = 8</text>
+        <rect x="366" y="228" width="88" height="88" fill="var(--red-soft)" stroke="var(--red)"/>
+        <text x="410" y="278" text-anchor="middle" class="mathlabel" fill="var(--red)" font-size="13">2² = 4</text>
+      </g>
+      <g id="fig-complete-square-outline">
+        <rect x="190" y="52" width="264" height="264" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 5" opacity=".55"/>
+        <text x="322" y="38" text-anchor="middle" class="mathlabel" fill="var(--ink-2)">x + b/2 = 6</text>
+        <line x1="190" y1="330" x2="454" y2="330" stroke="var(--muted)" stroke-width="1"/>
+        <line x1="190" y1="324" x2="190" y2="336" class="axis"/>
+        <line x1="454" y1="324" x2="454" y2="336" class="axis"/>
+        <text x="322" y="326" text-anchor="middle" class="lbl">16 + 8 + 8 + 4 = 36</text>
+      </g>
+      <g id="fig-complete-square-note">
+        <text x="500" y="120" class="lbl">两块细条各是</text>
+        <text x="500" y="140" class="mathlabel" fill="var(--warm)">(b/2)·x</text>
+        <text x="500" y="176" class="lbl">角落那块是</text>
+        <text x="500" y="196" class="mathlabel" fill="var(--red)">(b/2)²</text>
+        <text x="500" y="238" class="lbl">补了多少，</text>
+        <text x="500" y="258" class="lbl">外面就减多少。</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>青色是 \(x^{2}\)，两条浅色细条各是 \(\frac b2x\)，角落那一小块是 \((\frac b2)^{2}\)。四块拼成边长 \(x+\frac b2\) 的大正方形，于是 \(x^{2}+bx=(x+\frac b2)^{2}-\frac{b^{2}}4\)。</p></figcaption>
+</figure>
+
+<p>把 \(x\) 换成一般情形。要配成完全平方，一次项系数的一半是关键：</p>
+
+<div class="eq" id="eq-1-1-2-03">
+  \[ x^2+bx=\left(x+\frac b2\right)^2-\frac{b^2}{4}. \]
+</div>
+
+<p>展开右边验证：\((x+\frac b2)^2=x^2+bx+\frac{b^2}{4}\)，减去 \(\frac{b^2}{4}\) 正好回到左边。没有魔法，只是“加了多少就减多少”。</p>
+
+<p>对一般的二次式 \(ax^2+bx+c\)，先除以 \(a\)（\(a\ne0\) 才能除），把二次项系数化成 1，再配方：</p>
+
+<div class="eq" id="eq-1-1-2-04">
+  \[ ax^2+bx+c=a\left[\left(x+\frac{b}{2a}\right)^2-\frac{b^2-4ac}{4a^2}\right]. \]
+</div>
+
+<p>方括号里是一个平方减去一个数。平方永远非负，所以整个式子的行为，全看后面那个数 \(b^2-4ac\) 的符号。这就是判别式的来历，不是凭空规定的。</p>
+
+<h2 id="s-L0-02-02">求根公式是配方的直接结果</h2>
+
+<p>令 \(ax^2+bx+c=0\)。把上式两边除以 \(a\)，再把常数移到右边：</p>
+
+<div class="eq" id="eq-1-1-2-05">
+  \[ \left(x+\frac{b}{2a}\right)^2=\frac{b^2-4ac}{4a^2}. \]
+</div>
+
+<p>右边分母 \(4a^2>0\)，符号由分子决定。若 \(b^2-4ac\ge0\)，开方得</p>
+
+<div class="eq" id="eq-1-1-2-06">
+  \[ x+\frac{b}{2a}=\pm\frac{\sqrt{b^2-4ac}}{\sqrt{4a^{2}}}. \]
+</div>
+
+<p>这里要停一下：\(\sqrt{4a^{2}}=2|a|\)，不是 \(2a\)。\(a\) 为负时，分母外面会多出一个负号；而公式左边的 \(\pm\) 正好把这个负号吸收掉，两种取法只是把两个根对调。所以最后落笔时，分母统一写成 \(2a\)。</p>
+
+<p>移项就得到求根公式：</p>
+
+<div class="eq" id="eq-1-1-2-07">
+  \[ x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}. \]
+</div>
+
+<p>几个细节值得盯住。第一，\(\pm\) 不是两个公式，而是开方时正负两种可能，漏一个就丢一根。第二，分母是 \(2a\) 而不是 \(a\)：配方时出现 \(b/(2a)\)，开方时又要除以 \(\sqrt{4a^{2}}=2|a|\)，两处各留一个 2，不能约掉。第三，公式只在 \(a\ne0\) 且根号内非负时给出实根；条件不满足时硬套，得到的不是答案。</p>
+
+<p>把 \(a=5,b=-20,c=15\) 代进去：\(\Delta=(-20)^2-4\cdot5\cdot15=400-300=100\)，\(t=(20\pm10)/10\)，得 \(1\) 和 \(3\)。和前面的结果一致。</p>
+
+<h2 id="s-L0-02-03">判别式在图上就是“碰不碰 x 轴”</h2>
+
+<p>把 \(y=ax^2+bx+c\) 画出来是一条抛物线。配方告诉我们顶点在 \(x=-\frac{b}{2a}\)，代入得顶点纵坐标 \(-\frac{\Delta}{4a}\)。于是判别式的三种情形，在图上就是三种位置关系。</p>
+
+<ul>
+  <li>\(\Delta>0\)：顶点在 \(x\) 轴一侧，抛物线穿过去两次，两个不同实根。</li>
+  <li>\(\Delta=0\)：顶点正好落在 \(x\) 轴上，抛物线只擦到一点，一个二重根。球到 20 米时就是这种情形，\(t=2\,\mathrm s\)，只此一次。</li>
+  <li>\(\Delta\lt 0\)：整条抛物线悬在 \(x\) 轴上方或下方，不相交，没有实根。注意措辞：是“无实根”，不是“无解”；在复数范围内它仍有两个根，只是这一卷不讨论。</li>
+</ul>
+
+<figure class="lab" id="fig-toss-heights">
+  <div class="lab-head"><span class="fig-no">图 1-05</span><h3>目标线往上抬，两个交点靠近、合并、消失</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 340" role="img" aria-label="上抛高度曲线与一条可上下移动的目标高度线，目标线穿过曲线两次、一次或不相交">
+      <title>目标高度与上抛曲线的交点</title>
+      <desc>横轴时间 0 到 4 秒，纵轴高度 0 到 25 米。曲线为 h=20t−5t²，顶点在 2 秒、20 米。拖动目标高度 H，水平线与曲线的交点从两个变为一个，再消失。</desc>
+      <g id="fig-toss-heights-axes">
+        <line x1="70" y1="280" x2="660" y2="280" class="axis"/>
+        <line x1="70" y1="280" x2="70" y2="40" class="axis"/>
+        <g class="grid">
+          <line x1="70" y1="232" x2="660" y2="232"/>
+          <line x1="70" y1="184" x2="660" y2="184"/>
+          <line x1="70" y1="136" x2="660" y2="136"/>
+          <line x1="70" y1="88" x2="660" y2="88"/>
+          <line x1="70" y1="40" x2="660" y2="40"/>
+        </g>
+        <g font-size="10" fill="var(--muted)">
+          <text x="58" y="284" text-anchor="end">0</text>
+          <text x="58" y="236" text-anchor="end">5</text>
+          <text x="58" y="188" text-anchor="end">10</text>
+          <text x="58" y="140" text-anchor="end">15</text>
+          <text x="58" y="92" text-anchor="end">20</text>
+          <text x="58" y="44" text-anchor="end">25</text>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="70" y="298">0</text><text x="204" y="298">1</text>
+          <text x="338" y="298">2</text><text x="472" y="298">3</text>
+          <text x="606" y="298">4</text>
+        </g>
+        <text x="660" y="318" text-anchor="end" class="lbl">t（s）</text>
+        <text x="660" y="30" text-anchor="end" class="lbl">h（m）</text>
+      </g>
+      <g id="fig-toss-heights-curve-main">
+        <path class="curve" d="M70 280 Q338 -104 606 280"/>
+        <line x1="338" y1="280" x2="338" y2="88" class="ghost"/>
+        <circle cx="338" cy="88" r="4.5" class="dot"/>
+        <text x="346" y="82" class="lbl">顶点：2 s，20 m</text>
+      </g>
+      <g id="fig-toss-heights-dynamic"></g>
+    </svg>
+  </div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-h">目标高度 \(H\) (m) <output id="o-h">15</output></label><input id="s-h" type="range" min="0" max="25" step="0.5" value="15" data-dp="1"></div>
+    <div class="readout" id="toss-read">Δ = 100 · 两个时刻 t = 1 s、3 s</div>
+  </div>
+  <figcaption class="lab-foot"><p>金色横线是目标高度。\(H=15\) 时穿曲线两次；\(H=20\) 时只擦到顶点；\(H=25\) 时整条线已经悬空，没有交点。把 \(H\) 从 0 慢慢推到 25，注意读数里的 \(\Delta\) 怎样从正变零再变负。</p></figcaption>
+</figure>
+
+<div class="note"><p>“重根按一个算”这句话常让人误会。\(\Delta=0\) 时方程确实只有一个不同的根，但从因式分解看，它是 \((x-r)^2=0\)，同一个根出现了两次。后面讲振动、讲临界阻尼时会用到这个“两次”。</p></div>
+
+<h2 id="s-L0-02-04">不需求根，也能知道两根的和与积</h2>
+
+<p>若 \(x_1,x_2\) 是 \(ax^2+bx+c=0\) 的两根，多项式可以写成</p>
+
+<div class="eq" id="eq-1-1-2-08">
+  \[ ax^2+bx+c=a(x-x_1)(x-x_2)=ax^2-a(x_1+x_2)x+ax_1x_2. \]
+</div>
+
+<p>两个多项式逐项相等，比较一次项和常数项：</p>
+
+<div class="eq" id="eq-1-1-2-09">
+  \[ x_1+x_2=-\frac ba,\qquad x_1x_2=\frac ca. \]
+</div>
+
+<p>符号容易记反。用 \(x^2-5x+6=0\) 自检：根是 2 和 3，和是 5。公式给出 \(-(-5)/1=5\)，对；要是记成 \(b/a\)，就会得到 \(-5\)，立刻露馅。积是 6，公式给 \(6/1=6\)，也对。</p>
+
+<p>韦达定理的用处不是“再算一遍根”，而是<em>不解方程就能做判断</em>。比如已知一根是 2，求另一根：由和或积一步就能出。再比如判断两根同号还是异号：积为正同号，为负异号。这些在后面的电路、振动里很常用。</p>
+
+<h2 id="s-L0-02-05">边界：公式在哪儿停</h2>
+
+<p>求根公式挂着三个条件。\(a\ne0\) 是第一道：二次项系数为零时它根本不是二次方程，该按一次方程解。根号内非负是第二道：\(\Delta\lt 0\) 时公式不给出实数，硬开方会得到没有物理意义的东西。第三道最隐蔽：如果方程是 \(x^2=3x\)，两边同除以 \(x\) 得 \(x=3\)，可 \(x=0\) 也是根——除的 \(x\) 可能为零，这一除就丢了一个根。</p>
+
+<p>回到球。\(h=20t-5t^2\) 只在球离手到落地这一段算数，\(t\) 取 \(0\) 到 \(4\,\mathrm s\)；它假设 \(g\) 恒定、忽略空气阻力。真实的小球受空气阻力，最高点会低一点，两个 \(15\) 米的时刻也不再关于 \(2\,\mathrm s\) 严格对称。公式没错，是模型有边界。</p>
+
+<div class="note"><p>顺带看一个量纲问题：\(H/5\) 里 \(H\) 的单位是米，5 来自 \(\frac12g\)，单位是 \(\mathrm{m/s^2}\)，所以 \(H/5\) 的单位是 \(\mathrm{s^2}\)，和 \(t^2\) 一致。方程里三项必须同量纲，否则相加没有意义。</p></div>
+
+<h2 id="s-L0-02-06">三种错，都只差一行</h2>
+
+<div class="wrong">
+  <span class="tag">除以未知数</span>
+  <p>解 \(x^2=3x\)，两边同除以 \(x\)，得 <span class="strike">\(x=3\)</span>。</p>
+  <p>丢了一个根。\(x=0\) 时两边都是 0，凭什么不能除？因为除的 \(x\) 可能为零。正确做法是移项分解：\(x^2-3x=x(x-3)=0\)，两根 \(0\) 和 \(3\)。凡是“两边除以含未知数的式子”，先问它会不会是零。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">忘了 a≠0</span>
+  <p>对 \(0\cdot x^2+2x-1=0\) 套求根公式，分母 \(2a=0\)，<span class="strike">直接除爆</span>。</p>
+  <p>二次项系数为零，它根本不是二次方程，按一次方程解：\(2x-1=0\)，\(x=1/2\)。套公式前先看 \(a\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">判别式符号</span>
+  <p>把 \(b^2-4ac\) 写成 <span class="strike">\(b^2+4ac\)</span>，或者 \(b=-4\) 时把 \(b^2\) 算成 \(-16\)。</p>
+  <p>先单独算 \(b^2\)，再算 \(4ac\)，最后相减。\((-4)^2=16\)，不是 \(-16\)。这一步慢一点，后面全省事。</p>
+</div>
+
+<h2 id="s-L0-02-07">把 15 米那两个时刻算完整</h2>
+
+<p>方程 \(5t^2-20t+15=0\)，先除以 5 化简为 \(t^2-4t+3=0\)。这里 \(a=1,b=-4,c=3\)。</p>
+
+<p>\(\Delta=(-4)^2-4\cdot1\cdot3=16-12=4>0\)，所以有两个不同实根：</p>
+
+<div class="eq" id="eq-1-1-2-10">
+  \[ t=\frac{4\pm\sqrt4}{2}=\frac{4\pm2}{2}, \]
+</div>
+
+<p>即 \(t_1=1\,\mathrm s\)，\(t_2=3\,\mathrm s\)。</p>
+
+<p>代回原式检验：\(h(1)=20-5=15\,\mathrm m\)，\(h(3)=60-45=15\,\mathrm m\)，都对。韦达检验：\(t_1+t_2=4=-(-4)/1\)，\(t_1t_2=3=3/1\)，也对。</p>
+
+<p>合理性检查：顶点时刻 \(t=2\,\mathrm s\)，最高 \(h=20\,\mathrm m\)。15 米在顶点下方 5 米，上升、下落各经过一次，所以两个解关于 \(t=2\) 对称。时间间隔 \(3-1=2\,\mathrm s\)，也确实对称。</p>
+
+<h2 id="s-L0-02-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>解 \(x^2-6x+8=0\)，并用韦达定理检验。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>能分解就分解：\(x^2-6x+8=(x-2)(x-4)\)，所以 \(x=2\) 或 \(x=4\)。</p>
+    <p>检验：和 \(6=-(-6)/1\)，积 \(8=8/1\)，一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>解 \(3x^2+2x-1=0\)，并判断 \(x=1/3\) 是否为根。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>系数不整齐，直接套公式：\(\Delta=2^2-4\cdot3\cdot(-1)=4+12=16\)，\(\sqrt\Delta=4\)。</p>
+    <p>\(x=\dfrac{-2\pm4}{6}\)，得 \(x=1/3\) 或 \(x=-1\)。</p>
+    <p>代入 \(x=1/3\)：\(3(1/9)+2(1/3)-1=1/3+2/3-1=0\)，是根。韦达：和 \(1/3-1=-2/3=-b/a\)，积 \(-1/3=c/a\)，一致。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(k\) 取何值时，\(x^2+kx+9=0\) 恰有一个实根？\(k=0\) 时呢？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>“恰有一个实根”对二次方程等价于 \(\Delta=0\)：\(k^2-36=0\)，所以 \(k=\pm6\)。</p>
+    <p>此时根为 \(x=-k/2\)：\(k=6\) 时 \(x=-3\)，\(k=-6\) 时 \(x=3\)。</p>
+    <p>\(k=0\) 时 \(\Delta=-36\lt 0\)，无实根，不是“一个”。这个对照说明“恰好一个”既可能来自重根，也可能根本不发生，必须看判别式。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">4</span><span class="tag">物理</span><span>上抛 \(h=20t-5t^2\)。球在空中的总时间是多少？最高点多高？若目标高度换成 \(H=18\,\mathrm m\)，有几个时刻？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>落地 \(h=0\)：\(20t-5t^2=5t(4-t)=0\)，\(t=0\)（出手）或 \(t=4\,\mathrm s\)。</p>
+    <p>最高点在 \(t=-b/(2a)=20/10=2\,\mathrm s\)，高度 \(h(2)=40-20=20\,\mathrm m\)。</p>
+    <p>\(H=18\)：\(t^2-4t+3.6=0\)，\(\Delta=16-14.4=1.6>0\)，两根 \(t=2\pm\sqrt{1.6}/2\approx2\pm0.632\)，即约 \(1.37\,\mathrm s\) 与 \(2.63\,\mathrm s\)。还是在顶点两侧各一次。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L0-01.html"><span class="dir">上一课 · L0-01</span><span class="to">← 负号管到哪儿</span></a>
+  <a class="next" href="L0-03.html"><span class="dir">下一课 · L0-03</span><span class="to">一根杆子的合格范围 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab;
+  var svg = document.querySelector('#fig-toss-heights svg');
+  var layer = document.getElementById('fig-toss-heights-dynamic');
+  var x0 = 70, x1 = 660, y0 = 280, y1 = 40, TMAX = 4.4, HMAX = 25;
+  function X(t){ return x0 + t / TMAX * (x1 - x0); }
+  function Y(h){ return y0 - h / HMAX * (y0 - y1); }
+
+  function draw(H){
+    L.clear(layer);
+    var y = Y(H);
+    L.el('line', {x1:x0, y1:y, x2:x1, y2:y, stroke:'var(--warm)', 'stroke-width':1.4, 'stroke-dasharray':'7 5'}, layer);
+    L.el('text', {x:x0+6, y:y-8, class:'mathlabel', fill:'var(--warm)', text:'H = ' + L.num(H, 1) + ' m'}, layer);
+
+    var disc = 400 - 20 * H;
+    var read = document.getElementById('toss-read');
+    if (disc > 1e-9) {
+      var r = Math.sqrt(disc);
+      var t1 = (20 - r) / 10, t2 = (20 + r) / 10;
+      L.el('circle', {cx:X(t1), cy:y, r:5, class:'dot2'}, layer);
+      L.el('circle', {cx:X(t2), cy:y, r:5, class:'dot2'}, layer);
+      L.el('text', {x:X(t1), y:y+20, 'text-anchor':'middle', class:'mathlabel', fill:'var(--red)', text:'t = ' + L.num(t1, 2) + ' s'}, layer);
+      L.el('text', {x:X(t2), y:y-12, 'text-anchor':'middle', class:'mathlabel', fill:'var(--red)', text:'t = ' + L.num(t2, 2) + ' s'}, layer);
+      read.innerHTML = 'Δ = <b>' + L.num(disc, 0) + '</b> · ' + (H < 1e-9 ? 't = 0 出手、t = 4 s 落地' : '两个时刻 t = ' + L.num(t1, 2) + ' s、' + L.num(t2, 2) + ' s');
+    } else if (Math.abs(disc) <= 1e-9) {
+      L.el('circle', {cx:X(2), cy:y, r:5, class:'dot2'}, layer);
+      L.el('text', {x:X(2), y:y-12, 'text-anchor':'middle', class:'mathlabel', fill:'var(--red)', text:'t = 2 s（顶点）'}, layer);
+      read.innerHTML = 'Δ = <b>0</b> · 只有一个时刻 t = 2 s';
+    } else {
+      L.el('text', {x:(x0+x1)/2, y:y-10, 'text-anchor':'middle', class:'lbl', fill:'var(--red)', text:'目标线悬空，无交点'}, layer);
+      read.innerHTML = 'Δ = <b>' + L.num(disc, 0) + '</b> · 无实根：球最高 20 m';
+    }
+  }
+
+  L.bind('s-h', draw);
+})();
+</script>
+</body>
+</html>

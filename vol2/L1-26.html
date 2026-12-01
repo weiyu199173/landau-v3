@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-26 阻尼振动、受迫振动与共振 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-25.html">25</a><a href="L1-26.html">26</a><a href="L1-27.html">27</a>
+    <a href="L1-28.html">28</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 4 章 · L1-26</span></div>
+  <h1>阻尼振动、受迫振动与共振</h1>
+  <p class="standfirst">L1-25 的三类根还只是纸上的判别式。把摩擦和一只手加进振子，它们立刻变成三种真实命运：越摆越矮、恰好回零、慢慢爬回零；而那只手按固定节奏推，会把振幅推到某个频率上的最高点。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-25 二阶常系数、L1-06 极值</span>
+    <span>这一节解决：阻尼三档 · 稳态解 · 幅频与相频 · 共振峰</span>
+  </div>
+</header>
+
+<p class="lede">自由振动的结局都一样：停下。差别只在怎么停——来回摆着停、刚好不摆地停、慢慢挪回去。外力一进来，结局就变了：系统不再按自己的频率 \(\omega_0\) 走，而是被驱动频率 \(\omega\) 牵着，振幅由两者的差距决定。</p>
+
+<h2 id="s-L1-26-01">摩擦怎么写进方程</h2>
+
+<p>质量 \(m\) 的振子受三个力：弹簧的 \(-kx\)、与速度反向的摩擦 \(-cx'\)、外力 \(F_0\cos\omega t\)。牛顿第二定律写全：</p>
+
+<div class="eq" id="eq-2-4-26-01">
+  \[ mx''=-kx-cx'+F_0\cos\omega t. \]
+</div>
+
+<p>两边除以 \(m\)，整理成标准形式：</p>
+
+<div class="eq" id="eq-2-4-26-02">
+  \[ x''+2\gamma x'+\omega_0^2x=f_0\cos\omega t,\qquad \gamma=\frac{c}{2m},\quad \omega_0=\sqrt{\frac{k}{m}},\quad f_0=\frac{F_0}{m}. \]
+</div>
+
+<p>\(2\gamma\) 里的那个 2 是故意留的：只有写成 \(2\gamma\)，后面特征方程的两根才是 \(-\gamma\pm\sqrt{\gamma^2-\omega_0^2}\)，实部干净地等于 \(-\gamma\)。若把阻尼项写成 \(\gamma x'\)，公式里就会到处冒出 \(\gamma/2\)。</p>
+
+<p>量纲核对：\(c\) 的单位是 \(\mathrm{N\cdot s/m}=\mathrm{kg/s}\)，故 \(\gamma=c/(2m)\) 的单位是 \(\mathrm{s^{-1}}\)；\(\omega_0^2=k/m\) 的单位是 \(\mathrm{s^{-2}}\)；\(f_0=F_0/m\) 是 \(\mathrm{m/s^2}\)。四项同量纲，都是加速度。符号提醒：这里的 \(\gamma\) 是阻尼系数，与 L1-08 里同字母的洛伦兹因子无关。</p>
+
+<h2 id="s-L1-26-02">没有外力时的三种结局</h2>
+
+<p>令 \(f_0=0\)，特征方程 \(\lambda^2+2\gamma\lambda+\omega_0^2=0\)，判别式 \(\Delta=4(\gamma^2-\omega_0^2)\)。拿 \(\gamma\) 与 \(\omega_0\) 比大小，三档分开写：</p>
+
+<div class="eq" id="eq-2-4-26-03">
+  \[
+  \begin{cases}
+  \gamma<\omega_0:\ x=e^{-\gamma t}\left(C_1\cos\omega_d t+C_2\sin\omega_d t\right),\quad \omega_d=\sqrt{\omega_0^2-\gamma^2};\\[2pt]
+  \gamma=\omega_0:\ x=(C_1+C_2t)e^{-\gamma t};\\[2pt]
+  \gamma>\omega_0:\ x=C_1e^{\lambda_1t}+C_2e^{\lambda_2t},\quad \lambda_{1,2}=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}.
+  \end{cases}
+  \]
+</div>
+
+<p>对照 L1-25：这里 \(p=2\gamma\)、\(q=\omega_0^2\)，所以 \(\Delta=4(\gamma^2-\omega_0^2)\)。对应方向是反的：L1-25 的 \(\Delta&gt;0\)（两实根）在振动里叫过阻尼，\(\Delta&lt;0\)（复根）才叫欠阻尼。判断时别背“\(\Delta\) 大就是振荡”，直接看 \(\gamma\) 与 \(\omega_0\) 谁大。</p>
+
+<p>欠阻尼的周期也会变长：\(\omega_d=\sqrt{\omega_0^2-\gamma^2}<\omega_0\)，所以 \(T_d=2\pi/\omega_d&gt;2\pi/\omega_0\)。摩擦不仅削振幅，还拖慢节奏。相邻两个同向峰的高度比是 \(e^{-\gamma T_d}\)，整个包络按 \(e^{-\gamma t}\) 收缩。</p>
+
+<p>临界阻尼的式子 \((C_1+C_2t)e^{-\gamma t}\) 正是 L1-25 重根那一档，只是换了字母。过阻尼是两个负指数相加，\(t\to\infty\) 时也归零，但绝不穿过零点。三档的差别不在“是否回到零”——都回——而在“回的路上有没有越过、来回几次”。</p>
+
+<figure class="lab" id="fig-damp">
+  <div class="lab-head"><span class="fig-no">图 4-10</span><h3>同一个初值，三种停法</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="欠阻尼、临界阻尼、过阻尼三条自由振动曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-gam">阻尼系数 \(\gamma\)（\(\omega_0=1\)） <output id="o-gam">0.30</output></label><input id="s-gam" type="range" min="0" max="2.5" step="0.05" value="0.3" data-dp="2"></div>
+    <div class="readout" id="damp-read">欠阻尼　ω_d = 0.954　T_d = 6.586　x(5) = −0.057</div>
+  </div>
+  <figcaption class="lab-foot"><p>固定 \(\omega_0=1\)、\(x(0)=1\)、\(x'(0)=0\)，只让 \(\gamma\) 走。\(\gamma&lt;1\) 时曲线在金色包络 \(\pm e^{-\gamma t}\) 里来回穿零，\(\gamma\) 越大摆得越稀；\(\gamma=1\) 时恰好不穿零，\((1+t)e^{-t}\) 在 \(t=0\) 处切线水平；\(\gamma&gt;1\) 时连一次都不穿，慢慢蹭回零。注意临界点只有一条曲线，滑块停在 1.00 才看得到。</p></figcaption>
+</figure>
+
+<p>“临界阻尼回零最快”这句话要加限定。它说的是“不越过零的前提下最快”，不是所有曲线里最快——过阻尼的某个参数也能在短时间内压得更低。真要比较，得先约定比的是什么：首次进入某个误差带的时间，还是全程上界。</p>
+
+<h2 id="s-L1-26-03">外力把频率夺走</h2>
+
+<p>现在让 \(f_0\ne0\)。齐次通解还是那三档，但都带 \(e^{-\gamma t}\)，叫瞬态；再加上一个与外力同频的特解，叫稳态。\(\gamma&gt;0\) 时瞬态迟早衰减干净，长期只剩稳态。这就是“求长期行为只留特解”的全部依据。</p>
+
+<p>试 \(x_p=a\cos\omega t+b\sin\omega t\)，求导两次代进去，按 \(\cos\omega t\)、\(\sin\omega t\) 收集：</p>
+
+<div class="eq" id="eq-2-4-26-04">
+  \[ a(\omega_0^2-\omega^2)+2\gamma\omega b=f_0,\qquad b(\omega_0^2-\omega^2)-2\gamma\omega a=0. \]
+</div>
+
+<p>解得 \(a=f_0(\omega_0^2-\omega^2)/D\)、\(b=2f_0\gamma\omega/D\)，其中 \(D=(\omega_0^2-\omega^2)^2+4\gamma^2\omega^2\)。合成一个正弦：</p>
+
+<div class="eq" id="eq-2-4-26-05">
+  \[ x_p=A\cos(\omega t-\theta),\qquad A=\frac{f_0}{\sqrt{(\omega_0^2-\omega^2)^2+4\gamma^2\omega^2}},\qquad \tan\theta=\frac{2\gamma\omega}{\omega_0^2-\omega^2}. \]
+</div>
+
+<p>分母 \(D\) 是“总阻抗”：弹簧项和惯性项在低频、高频各占一头，阻尼项在中间顶着。三者不会同时为零，所以 \(\gamma&gt;0\) 时分母永远为正，振幅永远有限。</p>
+
+<p>相位不能只由 \(\tan\theta\) 定。正切只能给出相差 \(\pi\) 的两个候选，象限要靠 \(a\)、\(b\) 的符号：\(\omega&lt;\omega_0\) 时分母为正，\(\theta\in(0,\pi/2)\)，位移落后于力但不到直角；\(\omega=\omega_0\) 时 \(\theta=\pi/2\)，恰好落后四分之一周期；\(\omega&gt;\omega_0\) 时分母为负，\(\theta\in(\pi/2,\pi)\)，位移几乎与力反相。惯性太大，跟不上。</p>
+
+<figure class="lab" id="fig-response">
+  <div class="lab-head"><span class="fig-no">图 4-11</span><h3>幅频与相频：同一根 \(\omega\) 轴上的两张脸</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="稳态振幅与相位随驱动频率的变化"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-om">驱动频率 \(\omega\)（\(\omega_0=1\)，\(\gamma=0.2\)） <output id="o-om">0.80</output></label><input id="s-om" type="range" min="0" max="3" step="0.02" value="0.8" data-dp="2"></div>
+    <div class="readout" id="resp-read">ω = 0.80　A = 2.076　θ = 41.6°　区间：ω &lt; ω₀</div>
+  </div>
+  <figcaption class="lab-foot"><p>左图是振幅 \(A(\omega)\)，右图是滞后角 \(\theta(\omega)\)，两边共用一根 \(\omega\) 轴。\(A\) 在 \(\omega_r=0.959\) 处鼓出一个包（金色点），\(\theta\) 在 \(\omega=\omega_0=1\) 处正好穿过 \(90^\circ\)。两个位置不重合：振幅峰在 \(\omega_0\) 左边一点，相位穿 \(90^\circ\) 恰在 \(\omega_0\)。拖滑块过 \(\omega_0\)，左点先越过峰再落下，右点越过 \(90^\circ\) 且不再回头。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-26-04">共振峰在哪里</h2>
+
+<p>固定 \(\omega_0,\gamma,f_0\)，把 \(A^2=f_0^2/D\) 看成 \(u=\omega^2\) 的函数。分母是开口向上的抛物线：</p>
+
+<div class="eq" id="eq-2-4-26-06">
+  \[ D(u)=u^2+(4\gamma^2-2\omega_0^2)u+\omega_0^4,\qquad u_*=\omega_0^2-2\gamma^2. \]
+</div>
+
+<p>顶点给出</p>
+
+<div class="eq" id="eq-2-4-26-07">
+  \[ \omega_r=\sqrt{\omega_0^2-2\gamma^2},\qquad A_{\max}=\frac{f_0}{2\gamma\sqrt{\omega_0^2-\gamma^2}}. \]
+</div>
+
+<p>但顶点不一定落在物理区间里。只有 \(u_*&gt;0\)，即 \(\gamma&lt;\omega_0/\sqrt2\)，峰才真的出现在 \(\omega&gt;0\) 的内部；否则 \(A\) 在 \([0,\infty)\) 上单调下降，最大值缩到端点 \(\omega=0\)，值为 \(f_0/\omega_0^2\)。所以“共振频率”这个说法前面必须补一句：得先有峰。</p>
+
+<p>即便有峰，它也不在 \(\omega_0\)，而在略小处。阻尼越大，峰越往左、越矮、越平；到 \(\gamma=\omega_0/\sqrt2\) 时峰正好贴到 \(\omega=0\)；再大就没了。这就是为什么轻阻尼系统的共振“几乎”在固有频率上——\(\omega_r=\omega_0\sqrt{1-2(\gamma/\omega_0)^2}\)，一阶看只差 \((\gamma/\omega_0)^2\) 量级。</p>
+
+<figure class="lab" id="fig-peak">
+  <div class="lab-head"><span class="fig-no">图 4-12</span><h3>峰不是永远在：\(\gamma\) 一大就没了</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="不同阻尼下振幅峰的移动与消失"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-g2">阻尼系数 \(\gamma\)（\(\omega_0=1\)） <output id="o-g2">0.20</output></label><input id="s-g2" type="range" min="0.15" max="1.05" step="0.01" value="0.2" data-dp="2"></div>
+    <div class="readout" id="peak-read">γ = 0.20　ω_r = 0.959　A_max = 2.552　A(0) = 1.000　比值 2.55</div>
+  </div>
+  <figcaption class="lab-foot"><p>曲线是 \(A(\omega)\)，金色点是内部峰。\(\gamma\) 从 0.15 往上拖，峰向左移、向下塌；\(\gamma=1/\sqrt2=0.707\) 时峰贴到 \(\omega=0\)，比值降到 1；再往上曲线全程单调下降，金点只能落在端点上——此时“共振”已不存在。判别式 \(\gamma&lt;\omega_0/\sqrt2\) 不是形式条件，是真有一条边界。</p></figcaption>
+</figure>
+
+<p>还有一件常被合并的事：速度振幅 \(V=\omega A\) 的峰恒在 \(\omega=\omega_0\)，与 \(\gamma\) 无关。算一下 \(V^2=f_0^2u/D(u)\)，求导后分子是 \(\omega_0^4-u^2\)，零点就在 \(u=\omega_0^2\)。所以“共振频率”有两位候选：位移共振 \(\omega_r=\sqrt{\omega_0^2-2\gamma^2}\)，速度共振 \(\omega_0\)。题目问的是哪一个，必须说明。</p>
+
+<h2 id="s-L1-26-05">无阻尼共振的真相</h2>
+
+<p>令 \(\gamma=0\)、\(\omega=\omega_0\)，分母 \(D=0\)，形如 \(A\cos(\omega_0t-\theta)\) 的特解不存在——不是振幅无穷，而是这个试解压根不是解。正确解多一个 \(t\)：</p>
+
+<div class="eq" id="eq-2-4-26-08">
+  \[ x=\frac{f_0}{2\omega_0}\,t\sin\omega_0 t. \]
+</div>
+
+<p>代回验算：\(x'=C(\sin\omega_0t+\omega_0t\cos\omega_0t)\)、\(x''=C(2\omega_0\cos\omega_0t-\omega_0^2t\sin\omega_0t)\)，于是 \(x''+\omega_0^2x=2C\omega_0\cos\omega_0t\)，取 \(C=f_0/(2\omega_0)\) 即等于 \(f_0\cos\omega_0t\)。</p>
+
+<p>所以“共振时振幅无限大”是句错话。无阻尼时振幅按 \(t\) 的一次方线性长，不是瞬间爆掉；有阻尼时它连无限长都做不到，上界就是 \(A_{\max}\)。真实系统里先撑不住的通常是弹簧的线性假设，而不是数学。</p>
+
+<p>有阻尼时，瞬态和稳态的关系也值得看一眼。瞬态按 \(e^{-\gamma t}\) 缩，特征时间 \(1/\gamma\)；大约 \(3/\gamma\) 之后肉眼就分不出两条曲线了。\(\gamma\) 越小，这段“还在按自己频率走”的过渡越长，也越容易看到拍。</p>
+
+<figure class="lab" id="fig-trans">
+  <div class="lab-head"><span class="fig-no">图 4-13</span><h3>从自己的节奏过渡到外力的节奏</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="受迫振动从瞬态过渡到稳态"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-g3">阻尼系数 \(\gamma\)（\(\omega_0=1\)，\(\omega=1.2\)） <output id="o-g3">0.12</output></label><input id="s-g3" type="range" min="0.05" max="0.6" step="0.01" value="0.12" data-dp="2"></div>
+    <div class="readout" id="trans-read">γ = 0.12　A = 1.902　θ = 146.8°　3/γ = 25.0　e^(−40γ) = 0.008</div>
+  </div>
+  <figcaption class="lab-foot"><p>初值 \(x(0)=x'(0)=0\)，青色是数值解，金色虚线是稳态 \(A\cos(\omega t-\theta)\)。开头那段不规则的部分是齐次解，按 \(e^{-\gamma t}\) 退场；之后两条线重合，系统彻底改按 \(\omega=1.2\) 走。拖大 \(\gamma\)，重合来得早；拖到 0.05，40 秒还没退干净（\(e^{-2}=0.135\)）。这就是“长期只看稳态”的前提。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-26-06">算例 2.26　有阻尼受迫振子</h2>
+
+<p>取 \(m=0.5\ \mathrm{kg}\)、\(k=8\ \mathrm{N/m}\)、\(c=2\ \mathrm{N\cdot s/m}\)、外力 \(F=1.0\cos(2.0t)\ \mathrm{N}\)。求稳态振幅与相位，并判断驱动频率落在哪个区间。</p>
+
+<p>先把参数算齐：\(\omega_0^2=k/m=16\ \mathrm{s^{-2}}\)，\(\omega_0=4\ \mathrm{rad/s}\)；\(\gamma=c/(2m)=2/1.0=2\ \mathrm{s^{-1}}\)；\(f_0=F_0/m=1.0/0.5=2\ \mathrm{m/s^2}\)；\(\omega=2\ \mathrm{rad/s}\)。</p>
+
+<div class="eq" id="eq-2-4-26-09">
+  \[ A=\frac{2}{\sqrt{(16-4)^2+4\cdot4\cdot4}}=\frac{2}{\sqrt{144+64}}=\frac{2}{\sqrt{208}}=0.1387\ \mathrm{m},\qquad \theta=\arctan\frac{8}{12}=0.5880\ \mathrm{rad}=33.7^\circ. \]
+</div>
+
+<p>代数字核对：\(a=A\cos\theta=0.1387\times0.8321=0.1154\)、\(b=A\sin\theta=0.1387\times0.5547=0.0769\)。在 \(t=0\) 处 \(x=0.1154\)、\(x'=b\omega=0.1538\)、\(x''=-a\omega^2=-0.4615\)，代入左边：</p>
+
+<div class="eq" id="eq-2-4-26-10">
+  \[ -0.4615+4(0.1538)+16(0.1154)=-0.4615+0.6154+1.8462=2.0000, \]
+</div>
+
+<p>正好等于 \(f_0=2\)。量纲：\(f_0\) 是 \(\mathrm{m/s^2}\)，除以 \(\mathrm{s^{-2}}\) 得 \(\mathrm{m}\)；\(2\gamma\omega\) 与 \(\omega_0^2-\omega^2\) 同为 \(\mathrm{s^{-2}}\)，正切无量纲。</p>
+
+<p>共振对照：\(\gamma=2&lt;\omega_0/\sqrt2=2.828\)，峰存在。\(\omega_r=\sqrt{16-8}=2.828\ \mathrm{rad/s}\)，\(A_{\max}=2/(4\sqrt{12})=0.1443\ \mathrm{m}\)；端点 \(A(0)=2/16=0.1250\ \mathrm{m}\)。确实 \(A_{\max}&gt;A(0)\)。本例的 \(\omega=2\) 小于 \(\omega_r\)，所以 \(A=0.1387\) 略低于峰值。</p>
+
+<p>把驱动频率抬到 \(8\ \mathrm{rad/s}\) 再看：\(A=2/\sqrt{(-48)^2+4\cdot4\cdot64}=2/\sqrt{2304+1024}=0.0347\ \mathrm{m}\)。相位 \(\tan\theta=32/(-48)\)，分母为负、分子为正，落在第二象限，\(\theta=\pi-0.5880=2.5536\ \mathrm{rad}=146.3^\circ&gt;90^\circ\)。这正是“高频趋于反相”的数值版。</p>
+
+<p>适用条件：稳态（\(t\gg1/\gamma\)）、线性弹簧、阻尼与速度成正比。本算例 \(1/\gamma=0.5\ \mathrm{s}\)，几秒之后就只剩稳态。</p>
+
+<div class="wrong">
+  <span class="tag">把 c 当 γ</span>
+  <p>看到 \(c=2\ \mathrm{N\cdot s/m}\)，就在方程里写 \(2x'\)。</p>
+  <p>标准形里的系数是 \(2\gamma=c/m=4\ \mathrm{s^{-1}}\)，即 \(\gamma=2\ \mathrm{s^{-1}}\)。\(c\) 的单位是 \(\mathrm{kg/s}\)，\(\gamma\) 的单位是 \(\mathrm{s^{-1}}\)，两者差一个质量。漏掉 \(m\) 会让 \(\omega_0\) 与 \(\gamma\) 的比较全错，三档判型随之错。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把 ω₀ 当共振频率</span>
+  <p>写“共振发生在 \(\omega=\omega_0\)”。</p>
+  <p>位移共振在 \(\omega_r=\sqrt{\omega_0^2-2\gamma^2}\)，比 \(\omega_0\) 小；且只在 \(\gamma&lt;\omega_0/\sqrt2\) 时存在。\(\omega_0\) 处发生的是相位共振（\(\theta=90^\circ\)）和速度共振，不是振幅峰。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">说通解就是稳态</span>
+  <p>解受迫方程时直接写 \(x=A\cos(\omega t-\theta)\)，把两个任意常数丢了。</p>
+  <p>那是特解。通解还要加齐次解，两个常数由初始条件定。只有 \(\gamma&gt;0\) 且只看 \(t\gg1/\gamma\) 时，才可以“只留稳态”，而且这一步要说明。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">相位只由 tan 定</span>
+  <p>\(\omega&gt;\omega_0\) 时算出 \(\tan\theta\) 为负，就写 \(\theta=\arctan(\cdot)&lt;0\)。</p>
+  <p>滞后角必须在 \([0,\pi]\)。\(\tan\theta=2\gamma\omega/(\omega_0^2-\omega^2)\) 只定比值，象限由 \(a,b\) 的符号定；\(\omega&gt;\omega_0\) 时分母为负，取第二象限，\(\theta&gt;90^\circ\)。算例里 \(\omega=8\) 给出 \(146.3^\circ\) 就是这个修正。</p>
+</div>
+
+<h2 id="s-L1-26-07">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>取 \(\omega_0=5\ \mathrm{rad/s}\)、\(\gamma=3\ \mathrm{s^{-1}}\)，求 \(\omega_d\)、阻尼周期 \(T_d\)，以及 \(t=1\ \mathrm{s}\) 时包络相对 \(t=0\) 的比例。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>判型：\(\gamma=3&lt;\omega_0=5\)，欠阻尼。\(\omega_d=\sqrt{25-9}=4\ \mathrm{rad/s}\)。</p>
+    <p>周期：\(T_d=2\pi/\omega_d=2\pi/4=1.571\ \mathrm{s}\)。它比无阻尼周期 \(2\pi/5=1.257\ \mathrm{s}\) 长，摩擦拖慢了节奏。</p>
+    <p>包络：\(e^{-\gamma t}=e^{-3}=0.0498\)，剩约 \(4.98\%\)。核对：\(x=e^{-3t}(C_1\cos4t+C_2\sin4t)\)，\(t=1\) 时包络因子确为 \(e^{-3}\)；\(\gamma t\) 无量纲，指数合法。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>取 \(m=0.2\ \mathrm{kg}\)、\(k=5\ \mathrm{N/m}\)、\(c=0.4\ \mathrm{N\cdot s/m}\)、\(F_0=0.5\ \mathrm{N}\)。求 \(\omega_0\)、\(\gamma\)、\(\omega_r\)、\(A_{\max}\)，并与 \(A(0)\) 比较。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>参数：\(\omega_0=\sqrt{k/m}=\sqrt{25}=5\ \mathrm{rad/s}\)；\(\gamma=c/(2m)=0.4/0.4=1\ \mathrm{s^{-1}}\)；\(f_0=0.5/0.2=2.5\ \mathrm{m/s^2}\)。</p>
+    <p>存在条件：\(\omega_0/\sqrt2=3.536&gt;1=\gamma\)，峰存在。\(\omega_r=\sqrt{25-2}=4.796\ \mathrm{rad/s}\)。</p>
+    <p>峰值：\(A_{\max}=2.5/(2\cdot1\cdot\sqrt{24})=2.5/9.798=0.2552\ \mathrm{m}\)；\(A(0)=2.5/25=0.1000\ \mathrm{m}\)。比值 2.55，内部峰确实高于端点。</p>
+    <p>量纲：\([A]=(\mathrm{m/s^2})/(\mathrm{s^{-2}})=\mathrm{m}\)。特例核对：\(\gamma\to0\) 时 \(A_{\max}\to\infty\)，与无阻尼共振的线性增长接上。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>临界阻尼 \(\gamma=\omega_0\)，初值 \(x(0)=x_0&gt;0\)、\(x'(0)=0\)。证明 \(x=x_0(1+\gamma t)e^{-\gamma t}\) 不穿过零，并指出 \(|x|\) 的最大值在哪里取到。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>验证是解：\(x(0)=x_0\)；\(x'=x_0[\gamma e^{-\gamma t}-\gamma(1+\gamma t)e^{-\gamma t}]=-x_0\gamma^2t\,e^{-\gamma t}\)，故 \(x'(0)=0\)，两个初值都满足。</p>
+    <p>不穿零：对 \(t\ge0\)，\(x'=-x_0\gamma^2t e^{-\gamma t}\le0\)，所以 \(x\) 单调不增；又 \(1+\gamma t&gt;0\)、\(e^{-\gamma t}&gt;0\)，故 \(x&gt;0\) 恒成立，只有 \(t\to\infty\) 的极限为 0。</p>
+    <p>最大值：单调不增意味着最大值在左端点 \(t=0\)，值为 \(x_0\)。对比：欠阻尼反复穿零；过阻尼也不穿零，但两支负指数中慢的那支拖得久。本题只证“不穿零 + 端点最大”，不宣称三档之间谁衰减最快——那要先约定比较标准。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-25.html"><span class="dir">上一课 · L1-25</span><span class="to">← 二阶常系数线性方程</span></a><a class="next" href="L1-27.html"><span class="dir">下一课 · L1-27</span><span class="to">复数与欧拉公式 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 4-10 三种阻尼 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-damp svg');
+    var g = el('g', {}, svg);
+    var L0=64, R=676, T=28, B=264;
+    var t0=0, t1=10, y0=-1.1, y1=1.25;
+    function X(v){ return L0 + (v-t0)/(t1-t0)*(R-L0); }
+    function Y(v){ return B - (v-y0)/(y1-y0)*(B-T); }
+    el('line', {x1:L0, y1:Y(0), x2:R, y2:Y(0), class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    [-1,-0.5,0.5,1].forEach(function(v){
+      el('text', {x:L0-8, y:Y(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:(v<0?'−':'')+Math.abs(v)}, g);
+    });
+    el('text', {x:R-4, y:Y(0)-8, 'text-anchor':'end', class:'lbl', text:'t'}, g);
+    el('text', {x:L0-8, y:T+4, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('text', {x:X(6.3), y:T+16, 'font-size':9.5, fill:'#7c7566', text:'金色虚线：包络 ±e^(−γt)'}, g);
+
+    var gDyn = el('g', {}, svg);
+    var gTop = el('g', {}, svg);
+    [2,4,6,8,10].forEach(function(v){
+      el('text', {x:X(v), y:Y(0)+15, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566',
+        stroke:'#fffdf6', 'stroke-width':'3', 'paint-order':'stroke', text:String(v)}, gTop);
+    });
+    L.bind('s-gam', function(gam){
+      L.clear(gDyn);
+      function f(t){
+        if (gam < 1 - 1e-9) {
+          var wd = Math.sqrt(1 - gam*gam);
+          return Math.exp(-gam*t)*(Math.cos(wd*t) + gam/wd*Math.sin(wd*t));
+        }
+        if (Math.abs(gam - 1) < 1e-9) return (1 + gam*t)*Math.exp(-gam*t);
+        var s = Math.sqrt(gam*gam - 1);
+        var l1 = -gam + s, l2 = -gam - s;
+        var c1 = l2/(l2-l1), c2 = 1 - c1;
+        return c1*Math.exp(l1*t) + c2*Math.exp(l2*t);
+      }
+      el('path', {d:L.plot(function(px){ return Y(Math.exp(-gam*((px-L0)/(R-L0)*(t1-t0)))); }, L0, R, T, B, 200),
+        fill:'none', stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'5 3'}, gDyn);
+      el('path', {d:L.plot(function(px){ return Y(-Math.exp(-gam*((px-L0)/(R-L0)*(t1-t0)))); }, L0, R, T, B, 200),
+        fill:'none', stroke:'#a9853f', 'stroke-width':'1.1', 'stroke-dasharray':'5 3'}, gDyn);
+      el('path', {d:L.plot(function(px){ return Y(f((px-L0)/(R-L0)*(t1-t0))); }, L0, R, T, B, 700),
+        fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.8'}, gDyn);
+      el('circle', {cx:L0, cy:Y(1), r:4, fill:'#a8442c'}, gDyn);
+
+      var kind, extra;
+      if (gam < 0.995) {
+        var wd = Math.sqrt(1 - gam*gam), Td = 2*Math.PI/wd;
+        kind = '欠阻尼';
+        extra = 'ω_d = '+wd.toFixed(3)+'　T_d = '+Td.toFixed(3);
+      } else if (gam <= 1.005) {
+        kind = '临界阻尼';
+        extra = 'ω_d = —　T_d = —';
+      } else {
+        var s = Math.sqrt(gam*gam - 1);
+        kind = '过阻尼';
+        extra = 'λ = '+( -gam+s ).toFixed(3)+'、'+(-gam-s).toFixed(3);
+      }
+      document.getElementById('damp-read').textContent =
+        kind+'　'+extra+'　x(5) = '+num(f(5), 3);
+    });
+  })();
+
+  /* ---------- 图 4-11 幅频与相频 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-response svg');
+    var g = el('g', {}, svg);
+    var gL=64, gR=338, gT=52, gB=250;
+    var hL=396, hR=668;
+    var gam=0.2, w0=1, f0=1;
+    function XL(w){ return gL + w/3*(gR-gL); }
+    function YL(a){ return gB - a/2.9*(gB-gT); }
+    function XR(w){ return hL + w/3*(hR-hL); }
+    function YR(th){ return gB - th/Math.PI*(gB-gT); }
+
+    el('line', {x1:gL, y1:gB, x2:gR, y2:gB, class:'axis'}, g);
+    el('line', {x1:gL, y1:gT, x2:gL, y2:gB, class:'axis'}, g);
+    el('line', {x1:hL, y1:gB, x2:hR, y2:gB, class:'axis'}, g);
+    el('line', {x1:hL, y1:gT, x2:hL, y2:gB, class:'axis'}, g);
+    [1,2].forEach(function(v){
+      el('text', {x:gL-8, y:YL(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    el('text', {x:gL-8, y:gT+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'A'}, g);
+    el('text', {x:gR-4, y:gB+16, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'ω'}, g);
+    el('text', {x:gL+6, y:gT+14, 'font-size':9.5, fill:'#7c7566', text:'A(ω)'}, g);
+    el('text', {x:hL+6, y:gT+14, 'font-size':9.5, fill:'#7c7566', text:'θ(ω)'}, g);
+    [1,2].forEach(function(v){
+      el('text', {x:XR(v), y:gB+15, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    var half=Math.PI/2;
+    el('text', {x:hL-8, y:YR(half)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'π/2'}, g);
+    el('text', {x:hL-8, y:YR(Math.PI)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'π'}, g);
+    el('text', {x:hR-4, y:gB+16, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'ω'}, g);
+    el('line', {x1:XR(1), y1:gB, x2:XR(1), y2:YR(half), stroke:'#a9853f', 'stroke-width':'1', 'stroke-dasharray':'4 3'}, g);
+    el('text', {x:XR(1)+6, y:gT+14, 'font-size':9.5, fill:'#a9853f', text:'ω₀：θ = 90°'}, g);
+
+    function Aof(w){ return f0/Math.sqrt(Math.pow(w0*w0-w*w,2)+4*gam*gam*w*w); }
+    function thOf(w){
+      var t = Math.atan2(2*gam*w, w0*w0-w*w);
+      return t < 0 ? t + Math.PI : t;
+    }
+
+    var gDyn = el('g', {}, svg);
+    el('path', {d:L.plot(function(px){ var w=(px-gL)/(gR-gL)*3; return YL(Aof(w)); }, gL+1, gR, gT, gB, 700),
+      fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.8'}, gDyn);
+    el('path', {d:L.plot(function(px){ var w=(px-hL)/(hR-hL)*3; return YR(thOf(w)); }, hL+1, hR, gT, gB, 700),
+      fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.8'}, gDyn);
+    var wr = Math.sqrt(w0*w0-2*gam*gam);
+    el('line', {x1:XL(wr), y1:YL(Aof(wr)), x2:XL(wr), y2:gB, stroke:'#cfc7b6', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+    el('circle', {cx:XL(wr), cy:YL(Aof(wr)), r:4, fill:'#a9853f'}, gDyn);
+    var gPt = el('g', {}, svg);
+    L.bind('s-om', function(w){
+      L.clear(gPt);
+      var a=Aof(w), th=thOf(w);
+      el('line', {x1:XL(w), y1:gB, x2:XL(w), y2:YL(a), stroke:'#b6ad9b', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gPt);
+      el('circle', {cx:XL(w), cy:YL(a), r:5, fill:'#a8442c'}, gPt);
+      el('line', {x1:XR(w), y1:gB, x2:XR(w), y2:YR(th), stroke:'#b6ad9b', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gPt);
+      el('circle', {cx:XR(w), cy:YR(th), r:5, fill:'#a8442c'}, gPt);
+      var zone = w < w0-0.02 ? 'ω < ω₀' : (w > w0+0.02 ? 'ω > ω₀' : 'ω = ω₀');
+      document.getElementById('resp-read').textContent =
+        'ω = '+w.toFixed(2)+'　A = '+a.toFixed(3)+'　θ = '+(th*180/Math.PI).toFixed(1)+'°　区间：'+zone;
+    });
+  })();
+
+  /* ---------- 图 4-12 共振峰的存在 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-peak svg');
+    var g = el('g', {}, svg);
+    var L0=72, R=676, T=40, B=258;
+    var w1=2.6, a1=3.7;
+    function X(w){ return L0 + w/w1*(R-L0); }
+    function Y(a){ return B - a/a1*(B-T); }
+    el('line', {x1:L0, y1:B, x2:R, y2:B, class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    [0.5,1,1.5,2].forEach(function(v){
+      el('text', {x:X(v), y:B+16, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    [1,2,3].forEach(function(v){
+      el('text', {x:L0-8, y:Y(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    el('text', {x:L0-8, y:T+4, 'text-anchor':'end', class:'lbl', text:'A'}, g);
+    el('text', {x:R-4, y:B+16, 'text-anchor':'end', class:'lbl', text:'ω'}, g);
+    el('text', {x:L0+8, y:T+16, 'font-size':9.5, fill:'#7c7566', text:'A(ω)：同一驱动力，阻尼不同'}, g);
+
+    var gDyn = el('g', {}, svg);
+    L.bind('s-g2', function(gam){
+      L.clear(gDyn);
+      function Aof(w){ return 1/Math.sqrt(Math.pow(1-w*w,2)+4*gam*gam*w*w); }
+      el('path', {d:L.plot(function(px){ var w=(px-L0)/(R-L0)*w1; return Y(Aof(w)); }, L0+1, R, T, B, 700),
+        fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.8'}, gDyn);
+      var has = gam < 1/Math.SQRT2;
+      var wr = has ? Math.sqrt(1-2*gam*gam) : 0;
+      var am = Aof(wr), a0 = 1;
+      el('line', {x1:X(wr), y1:Y(am), x2:X(wr), y2:B, stroke:'#cfc7b6', 'stroke-width':'1', 'stroke-dasharray':'3 3'}, gDyn);
+      el('circle', {cx:X(wr), cy:Y(am), r:5, fill:'#a9853f'}, gDyn);
+      el('text', {x:X(0.1), y:T+40, 'font-size':9.5, fill:'#a9853f',
+        text:(has?'内部峰（金点）':'γ ≥ 1/√2：峰贴到端点，无内部极大')}, gDyn);
+      document.getElementById('peak-read').textContent =
+        'γ = '+gam.toFixed(2)+'　'+(has?'ω_r = '+wr.toFixed(3):'无内部峰')+
+        '　A_max = '+am.toFixed(3)+'　A(0) = '+a0.toFixed(3)+'　比值 '+ (am/a0).toFixed(2);
+    });
+  })();
+
+  /* ---------- 图 4-13 瞬态到稳态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-trans svg');
+    var g = el('g', {}, svg);
+    var L0=64, R=676, T=36, B=262;
+    var t1=40, y0=-4.6, y1=4.6;
+    var w=1.2, f0=1;
+    function X(t){ return L0 + t/t1*(R-L0); }
+    function Y(v){ return B - (v-y0)/(y1-y0)*(B-T); }
+    el('line', {x1:L0, y1:Y(0), x2:R, y2:Y(0), class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    [-4,-2,2,4].forEach(function(v){
+      el('text', {x:L0-8, y:Y(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:(v<0?'−':'')+Math.abs(v)}, g);
+    });
+    el('text', {x:R-4, y:Y(0)-8, 'text-anchor':'end', class:'lbl', text:'t'}, g);
+    el('text', {x:L0-8, y:T+4, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('text', {x:X(23.5), y:T+14, 'font-size':9.5, fill:'#7c7566', text:'灰虚线：瞬态退场的特征时间'}, g);
+
+    var gDyn = el('g', {}, svg);
+    var gTop = el('g', {}, svg);
+    [10,20,30,40].forEach(function(v){
+      el('text', {x:X(v), y:Y(0)+15, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566',
+        stroke:'#fffdf6', 'stroke-width':'3', 'paint-order':'stroke', text:String(v)}, gTop);
+    });
+    L.bind('s-g3', function(gam){
+      L.clear(gDyn);
+      var D = Math.pow(1-w*w,2) + 4*gam*gam*w*w;
+      var A = f0/Math.sqrt(D);
+      var th = Math.atan2(2*gam*w, 1-w*w);
+      if (th < 0) th += Math.PI;
+
+      var dt=0.02, n=Math.round(t1/dt), xv=0, vv=0;
+      var pts=[];
+      function acc(tt, xx, vx){ return f0*Math.cos(w*tt) - 2*gam*vx - xx; }
+      for (var i=0;i<=n;i++){
+        var tt=i*dt;
+        if (i%2===0) pts.push([tt,xv]);
+        var k1v=acc(tt,xv,vv), k1x=vv;
+        var k2v=acc(tt+dt/2, xv+dt/2*k1x, vv+dt/2*k1v), k2x=vv+dt/2*k1v;
+        var k3v=acc(tt+dt/2, xv+dt/2*k2x, vv+dt/2*k2v), k3x=vv+dt/2*k2v;
+        var k4v=acc(tt+dt, xv+dt*k3x, vv+dt*k3v), k4x=vv+dt*k3v;
+        xv += dt/6*(k1x+2*k2x+2*k3x+k4x);
+        vv += dt/6*(k1v+2*k2v+2*k3v+k4v);
+      }
+      function cut(v){ return Math.abs(v)>4.45 ? NaN : v; }
+      el('path', {d:L.plot(function(px){ var t=(px-L0)/(R-L0)*t1; return Y(cut(A*Math.cos(w*t-th))); }, L0, R, T, B, 700),
+        fill:'none', stroke:'#a9853f', 'stroke-width':'1.3', 'stroke-dasharray':'5 3'}, gDyn);
+      el('path', {d:pts.map(function(p){ var v=cut(p[1]); return v===v?X(p[0]).toFixed(2)+' '+Y(v).toFixed(2):null; })
+          .filter(function(s){return s;}).map(function(s,i){return (i?'L':'M')+s;}).join(''),
+        fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.6'}, gDyn);
+      el('line', {x1:X(3/gam), y1:T, x2:X(3/gam), y2:B, stroke:'#b6ad9b', 'stroke-width':'1', 'stroke-dasharray':'4 4'}, gDyn);
+      el('text', {x:X(3/gam)+5, y:T+30, 'font-size':9.5, fill:'#7c7566', text:'3/γ'}, gDyn);
+
+      document.getElementById('trans-read').textContent =
+        'γ = '+gam.toFixed(2)+'　A = '+A.toFixed(3)+'　θ = '+(th*180/Math.PI).toFixed(1)+'°　3/γ = '+(3/gam).toFixed(1)+'　e^(−40γ) = '+Math.exp(-40*gam).toFixed(3);
+    });
+  })();
+})();
+</script>
+</body>
+</html>

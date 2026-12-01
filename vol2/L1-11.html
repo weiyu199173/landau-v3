@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-11 原函数与不定积分 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-07.html">07</a><a href="L1-08.html">08</a><a href="L1-09.html">09</a>
+    <a href="L1-10.html">10</a><a href="L1-11.html">11</a><a href="L1-12.html">12</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 2 章 · L1-11</span></div>
+  <h1>原函数与不定积分</h1>
+  <p class="standfirst">求导是已知位置求速度。把这句话倒过来，问“谁的速度是它”，答案立刻多出一个尾巴：常数求导就没了，所以原函数从来不是单独一个，而是一整族。这一节先把这一族说清楚，再把导数表反过来读成积分表，最后用初值从那族里挑出唯一的一条。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L1-05 导数表与求导法则</span>
+    <span>这一节解决：原函数族 · 基本积分表 · 线性性质 · 初值定常数</span>
+  </div>
+</header>
+
+<p class="sym-line">先认一个符号：<button type="button" class="sym-hit" data-sym="int" data-vol="2">∫</button> 积分号。它是一根拉长的 S，上下限写在两端；点一下看卡片。</p>
+
+<p class="lede">什么函数求导之后是 \(x^2\)？</p>
+
+<div class="eq" id="eq-2-2-11-01">
+  \[ F'(x)=x^2\;\Longrightarrow\;F(x)=\frac{x^3}{3}+C. \]
+</div>
+
+<p>\(\frac{x^3}{3}\) 可以，\(\frac{x^3}{3}+1\) 也可以，\(+100\) 也行——常数的导数是零，加多少都不影响。条件筛出来的不是一个函数，而是一整族，它们只差一个竖直平移。不定积分写的就是这一族：\(\int x^2\,\mathrm dx=\frac{x^3}{3}+C\)。</p>
+
+<h2 id="s-L1-11-01">一个条件筛出一整族</h2>
+
+<p>这不是“通常差一个常数”，而是“必然差一个常数”。设 \(F'=G'=f\)，看它们的差 \(H=F-G\)：\(H'=F'-G'=0\)。导数处处为零的函数只能是常数——L1-06 的中值定理给了这句话。对任意 \(x_1&lt;x_2\)，</p>
+
+<div class="eq" id="eq-2-2-11-02">
+  \[ H(x_2)-H(x_1)=H'(\xi)(x_2-x_1)=0, \]
+</div>
+
+<p>所以 \(H(x_1)=H(x_2)\)，整个区间上取值相同。于是</p>
+
+<div class="eq" id="eq-2-2-11-03">
+  \[ F'=G'\;\Longrightarrow\;F-G=\text{常数}. \]
+</div>
+
+<p>这条结论有两个用处。一是说明 \(+C\) 不是装饰：丢掉它，等于宣称自己恰好找到了那个“正确”的原函数，而根本没有标准说哪个正确。二是说明积分的答案除常数外是确定的——不必担心还有别的形状的原函数没找到。</p>
+
+<p>物理里这个常数不是随便写的，它有名字：初始条件。速度的原函数是位置，差的那个常数就是初位置；加速度的原函数是速度，差的是初速度。公式给出一族，条件挑出一个。</p>
+
+<figure class="lab" id="fig-family">
+  <div class="lab-head"><span class="fig-no">图 2-07</span><h3>一族曲线，同一个斜率</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="原函数族与共同的切线斜率">
+    <title>原函数族与同一条切线方向</title>
+    <desc>五条灰色曲线是 x 平方加不同常数，形状相同，只在竖直方向错开。加粗的青线取常数 1，在 x 等于 1 处画出金色切线，斜率 2，切点高度 2.00。其余曲线在同一点的切线都与之平行。</desc>
+  </svg></div>
+  <figcaption class="lab-foot"><p>灰线是 \(x^2+C\) 在几个不同 \(C\) 处的样子，青线是选中的 \(C=1\) 那一条。所有曲线在 \(x=1\) 处的切线都平行，斜率都是 2——这就是“导数相同”的几何说法。\(C\) 改变的是高度，不改变形状；切点也从 \(F(1)=2.00\) 跟着上下搬，可切线方向纹丝不动。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-11-02">把导数表反着读</h2>
+
+<p>导数表每一条都能反读成积分公式。反读时唯一要小心的是符号和系数，因为求导会添因子，也会翻符号。</p>
+
+<div class="eq" id="eq-2-2-11-04">
+  \[ \int x^n\,\mathrm dx=\frac{x^{n+1}}{n+1}+C\ (n\ne-1),\qquad \int\frac{\mathrm dx}{x}=\ln|x|+C, \]
+</div>
+<div class="eq" id="eq-2-2-11-05">
+  \[ \int e^x\,\mathrm dx=e^x+C,\qquad \int\cos x\,\mathrm dx=\sin x+C,\qquad \int\sin x\,\mathrm dx=-\cos x+C. \]
+</div>
+
+<p>核对的办法只有一个：把结果求导，看是否回到被积函数。\(\left(\frac{x^{n+1}}{n+1}\right)'=x^n\)；\((\ln|x|)'=\frac1x\)（\(x&lt;0\) 时也要验，链式法则会补一个负号，正好抵掉）；\((\sin x)'=\cos x\)；\((-\cos x)'=\sin x\)。四条都验过，表就不是背的，而是推的。</p>
+
+<p>\(n=-1\) 是唯一的例外。按公式会得到 \(x^0/0\)，没有意义；真正填这个空位的是对数。这是整张表里唯一需要单独记的一格，也是后面很多结果里冒出 \(\ln\) 的根源。</p>
+
+<div class="wrong">
+  <span class="tag">∫x² dx = x³</span>
+  <p>套公式时把分母的 \(n+1\) 忘了，得 \(x^3\)。</p>
+  <p>求导一验就露馅：\((x^3)'=3x^2\)，多了一个 3。正确的是 \(\frac{x^3}{3}+C\)。所有幂函数积分都该做这一步核对，代价只有几秒。</p>
+</div>
+
+<h2 id="s-L1-11-03">只能拆和差与常数倍</h2>
+
+<p>求导是线性的，积分作为它的逆运算也线性：</p>
+
+<div class="eq" id="eq-2-2-11-06">
+  \[ \int\big[\alpha f(x)+\beta g(x)\big]\mathrm dx=\alpha\int f\,\mathrm dx+\beta\int g\,\mathrm dx. \]
+</div>
+
+<p>比如 \(\int(3x^2-2x+1)\,\mathrm dx=x^3-x^2+x+C\)，求导核对立刻通过。注意这里只有一个 \(C\)：三个常数合并成一个，因为它们的和仍是常数。</p>
+
+<p>线性能拆的只有“和差”和“常数倍”。乘积不能拆成两个积分的乘积，复合也不能靠线性处理。这两种情况分别要等换元（L1-13）和分部积分（L1-14）。</p>
+
+<div class="wrong">
+  <span class="tag">把线性用在乘积上</span>
+  <p>算 \(\int x\sin x\,\mathrm dx\)，写成 \(\int x\,\mathrm dx\cdot\int\sin x\,\mathrm dx\)。</p>
+  <p>右边的量纲已经是 \(x^2\) 乘无名数，和左边的被积函数对不上。积分对乘积没有分配律，\(\int fg\) 要用分部积分。判断能否拆，只看式子是“和差”还是“乘积”。</p>
+</div>
+
+<h2 id="s-L1-11-04">积分几次，就添几个常数</h2>
+
+<p>看一段具体的运动。电梯以 \(a=1.5\ \mathrm{m/s^2}\) 匀加速上升，初速度为零，初位置为零。加速度积分一次得速度，再积一次得位置：</p>
+
+<div class="eq" id="eq-2-2-11-07">
+  \[ v(t)=1.5t+C_1,\qquad s(t)=0.75t^2+C_2t+C_3. \]
+</div>
+
+<p>这里出现三个常数，因为做了两次积分、每次都添一个。代入条件：\(v(0)=0\) 给出 \(C_1=0\)；\(s(0)=0\) 给出 \(C_3=0\)；而 \(s'(0)=v(0)=0\) 给出 \(C_2=0\)。于是 \(v=1.5t\)，\(s=0.75t^2\)。\(t=3\ \mathrm s\) 时 \(v=4.5\ \mathrm{m/s}\)，\(s=6.75\ \mathrm m\)，与匀加速公式 \(\frac12at^2=0.75\times9\) 一致。</p>
+
+<p>数一数就很清楚：积分几次，就添几个常数；要定下来，就得给几个条件。这条规律在 L1-25 讲微分方程时会正式展开——一阶方程一个初值，二阶方程两个。</p>
+
+<figure class="lab" id="fig-init">
+  <div class="lab-head"><span class="fig-no">图 2-08</span><h3>初值一改，两条曲线一起动</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="初速度对速度曲线与位移曲线的影响">
+    <title>初速度同时改变速度与位移</title>
+    <desc>左右两个图，横轴都是时间 0 到 6 秒。左图纵轴是速度，画了 v 等于 1.5t 与 v 等于 1.5t 加 1 两条线；右图纵轴是位移，画了 s 等于 0.75t 平方与 s 等于 0.75t 平方加 t 两条曲线。t 等于 3 秒处标出读数：初速零时 4.5 米每秒、6.75 米；初速 1 时 5.5 米每秒、9.75 米。</desc>
+  </svg></div>
+  <figcaption class="lab-foot"><p>左图是速度 \(v=1.5t+v_0\)，右图是位移 \(s=0.75t^2+v_0t\)。深线取 \(v_0=0\)，红虚线取 \(v_0=1\)。竖虚线是 \(t=3\ \mathrm s\)：初速零时 \(v=4.5\)、\(s=6.75\)；初速 1 时 \(v=5.50\)、\(s=9.75\)。速度线只是整体抬高，位移曲线却多出一项 \(v_0t\)，越往后分得越开——同一个加速度，不同的出发速度，走出的路完全不同。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-11-05">尖角也能有原函数</h2>
+
+<p>原函数不要求长得漂亮，只要求求导回去对得上。\(|x|\) 在原点有个尖角，它照样有原函数：</p>
+
+<div class="eq" id="eq-2-2-11-08">
+  \[ F(x)=\frac{x|x|}{2}+C,\qquad F'(x)=|x|. \]
+</div>
+
+<p>正半轴它是 \(x^2/2\)，负半轴是 \(-x^2/2\)，两段在原点接上，接缝处的差商是 \(|h|/2\to0\)，所以 \(F\) 在 0 处也可导。\(F=\frac{x^2}{2}+C\) 不行：它在负半轴的导数是 \(x\)，不是 \(|x|\)。被积函数有尖角时，原函数要分段拼，拼完还得验连接点。</p>
+
+<figure class="lab" id="fig-abs">
+  <div class="lab-head"><span class="fig-no">图 2-09</span><h3>拐了个弯的原函数</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="绝对值函数与其原函数">
+    <title>绝对值函数与原函数</title>
+    <desc>横轴 x 从负 2 到 2。青线是绝对值 x，在原点有尖角；红线是它的原函数 x 乘绝对值 x 再除以 2，在原点光滑，形状像两个开口相反的抛物线拼接。x 等于负 1.2 处标出切线与读数：F 等于负 0.720，斜率为 1.20。</desc>
+  </svg></div>
+  <figcaption class="lab-foot"><p>青线是 \(|x|\)，在原点有一个尖角；红线是它的原函数 \(F=x|x|/2\)，在原点反而光滑。\(x=-1.20\) 处读数：\(F=-0.720\)，斜率 \(F'=|x|=1.20\)。正负两边都验过，导数都等于 \(|x|\)。这条曲线不能写成 \(\frac{x^2}{2}+C\)——那样在负半轴的导数是 \(x\)，不是 \(|x|\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-11-06">写不出闭式，不等于算不出值</h2>
+
+<p>积分表能覆盖的多半是幂函数、指数、三角和它们的和差。一旦遇到乘积、复合，就要靠技巧；而有些函数的原函数根本没有初等表达式。\(e^{-x^2}\) 是最著名的一个：整个实轴上连续、光滑，原函数却写不成有限次加减乘除与初等函数的组合。\(\frac{\sin x}{x}\) 也是同一种情况。</p>
+
+<p>这不影响它有用。正态分布的密度就是这个形状，工程上直接造一张表、起一个名字（误差函数），或者用幂级数逐项积分算数值。L1-10 的逐项积分在这里派上用场：写不出闭式，不等于算不出值。</p>
+
+<h2 id="s-L1-11-07">哪一种写法一定错</h2>
+
+<p>不定积分给出的是一族函数，不是一个数。只要写出来的东西里漏了 \(+C\)，它就更像“随便挑了一个代表”，而不像答案。极少数场合可以省，比如两边都带积分号做恒等变形，常数会被吸收；一旦要报最终结果，就必须写。</p>
+
+<p>原函数只在区间上讲。跨过一个断点谈“这个原函数”，等于把两段不同的拼接当成一条曲线。\(1/x\) 在 \(x=0\) 两侧各有各的常数，写成同一个 \(C\) 是把两段强行粘死。被积函数有跳跃或尖角时，先分段，再验接缝。</p>
+
+<p>“积不出来”有三种不同的意思：表里查不到（可以换元或分部）、初等原函数不存在（只能换表示或数值）、函数本身在区间上不可积（连面积都没有）。把第三种当成第一种，会白算很久；把第二种当成第三种，会错过一个有用的特殊函数。</p>
+
+<p>下一节给积分加 endpoints。上下限一加，一族函数被两次代值压成一个数，面积与累积就从这里开始。</p>
+
+<h2 id="s-L1-11-08">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(\displaystyle\int(3x^2-2x+1)\,\mathrm dx\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>逐项用幂函数公式：\(x^3-x^2+x+C\)。</p>
+    <p>求导核对：\(3x^2-2x+1\)，正确。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>已知 \(f'(x)=\sin x\)、\(f(0)=2\)，求 \(f(x)\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>先积出全体原函数：\(f(x)=-\cos x+C\)。</p>
+    <p>代初值：\(f(0)=-1+C=2\)，得 \(C=3\)，所以 \(f(x)=3-\cos x\)。</p>
+    <p>核对：\(f'(x)=\sin x\)，\(f(0)=3-1=2\)，两条都满足。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>求 \(\displaystyle\int|x|\,\mathrm dx\)，并说明为什么不能只写一个简单的幂函数。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>分两段：\(x\ge0\) 时 \(\int x\,\mathrm dx=\frac{x^2}{2}+C_1\)；\(x&lt;0\) 时 \(\int(-x)\,\mathrm dx=-\frac{x^2}{2}+C_2\)。</p>
+    <p>要让拼接处在 0 连续，取 \(C_1=C_2=0\)，得 \(F(x)=\frac{x|x|}{2}+C\)。它在 0 处也可导：\(\dfrac{F(h)-F(0)}{h}=\dfrac{|h|}{2}\to0=|0|\)。</p>
+    <p>\(\frac{x^2}{2}\) 不行，因为它在负半轴的导数是 \(x\)，不是 \(|x|\)。被积函数有尖角时，原函数要分段拼，拼完还得验连接点。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-10.html"><span class="dir">上一课 · L1-10</span><span class="to">← 幂级数：半径之内才算数</span></a><a class="next" href="L1-12.html"><span class="dir">下一课 · L1-12</span><span class="to">定积分与微积分基本定理 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 2-07 原函数族：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-family svg');
+    var L0 = 82, R = 668, T = 34, B = 266;
+    var xmin = -2, xmax = 2, ymin = -3.4, ymax = 7.2;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+    function draw(){
+      L.clear(svg);
+      var i, j;
+      for(i = -2; i <= 2; i++){
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, svg);
+        el('text', {x: X(i), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: num(i, 0)}, svg);
+      }
+      for(j = -2; j <= 6; j += 2){
+        el('line', {x1: L0, y1: Y(j), x2: R, y2: Y(j), class: 'grid'}, svg);
+        el('text', {x: L0 - 10, y: Y(j) + 4, 'text-anchor': 'end', class: 'lbl', text: String(j)}, svg);
+      }
+      el('line', {x1: L0, y1: Y(0), x2: R, y2: Y(0), class: 'axis'}, svg);
+      el('line', {x1: X(0), y1: T, x2: X(0), y2: B, class: 'axis'}, svg);
+      el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 'x'}, svg);
+
+      [-3, -1.5, 0, 1.5, 3].forEach(function(c){
+        el('path', {d: L.plot(function(px){
+          var x = xmin + (px - L0) / (R - L0) * (xmax - xmin);
+          return Y(x * x + c);
+        }, L0, R, T, B, 220), class: 'ghost'}, svg);
+      });
+
+      el('path', {d: L.plot(function(px){
+        var x = xmin + (px - L0) / (R - L0) * (xmax - xmin);
+        return Y(x * x + 1);
+      }, L0, R, T, B, 220), class: 'curve'}, svg);
+
+      var xm = 1, ym = 2, k = 2, dx = 0.42;
+      el('line', {x1: X(xm - dx), y1: Y(ym - k * dx), x2: X(xm + dx), y2: Y(ym + k * dx),
+        style: 'stroke:var(--warm);stroke-width:2'}, svg);
+      el('circle', {cx: X(xm), cy: Y(ym), r: 4.5, class: 'dot'}, svg);
+      el('text', {x: X(0.55), y: Y(5.4), 'text-anchor': 'middle', class: 'lbl',
+        style: 'fill:var(--accent)', text: 'F(1) = 2.00，斜率 2'}, svg);
+      el('text', {x: X(-1.7), y: Y(5.6), class: 'lbl', style: 'fill:var(--accent)', text: 'C = 1'}, svg);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 2-08 初值：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-init svg');
+    var T = 34, B = 262, DT = 34, DB = 262;
+    var a1 = 92, b1 = 350, a2 = 430, b2 = 668;
+    function X1(t){ return a1 + t / 6 * (b1 - a1); }
+    function Y1(v){ return DB - v / 14 * (DB - DT); }
+    function X2(t){ return a2 + t / 6 * (b2 - a2); }
+    function Y2(s){ return DB - s / 60 * (DB - DT); }
+    function draw(){
+      L.clear(svg);
+      var t, v, s;
+      for(t = 0; t <= 6; t += 2){
+        el('line', {x1: X1(t), y1: T, x2: X1(t), y2: B, class: 'grid'}, svg);
+        el('text', {x: X1(t), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: String(t)}, svg);
+        el('line', {x1: X2(t), y1: T, x2: X2(t), y2: B, class: 'grid'}, svg);
+        el('text', {x: X2(t), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: String(t)}, svg);
+      }
+      for(v = 0; v <= 12; v += 4){
+        el('line', {x1: a1, y1: Y1(v), x2: b1, y2: Y1(v), class: 'grid'}, svg);
+        el('text', {x: a1 - 9, y: Y1(v) + 4, 'text-anchor': 'end', class: 'lbl', text: String(v)}, svg);
+      }
+      for(s = 0; s <= 60; s += 15){
+        el('line', {x1: a2, y1: Y2(s), x2: b2, y2: Y2(s), class: 'grid'}, svg);
+        el('text', {x: a2 - 9, y: Y2(s) + 4, 'text-anchor': 'end', class: 'lbl', text: String(s)}, svg);
+      }
+      el('line', {x1: a1, y1: B, x2: b1, y2: B, class: 'axis'}, svg);
+      el('line', {x1: a1, y1: T, x2: a1, y2: B, class: 'axis'}, svg);
+      el('line', {x1: a2, y1: B, x2: b2, y2: B, class: 'axis'}, svg);
+      el('line', {x1: a2, y1: T, x2: a2, y2: B, class: 'axis'}, svg);
+      el('text', {x: b1, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 't (s)'}, svg);
+      el('text', {x: b2, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 't (s)'}, svg);
+      el('text', {x: a1, y: T - 8, class: 'lbl', style: 'fill:var(--accent)', text: 'v (m/s)'}, svg);
+      el('text', {x: a2, y: T - 8, class: 'lbl', style: 'fill:var(--red)', text: 's (m)'}, svg);
+
+      el('line', {x1: X1(3), y1: T, x2: X1(3), y2: B, class: 'ghost'}, svg);
+      el('line', {x1: X2(3), y1: T, x2: X2(3), y2: B, class: 'ghost'}, svg);
+
+      el('path', {d: L.plot(function(px){ var t2 = (px - a1) / (b1 - a1) * 6; return Y1(1.5 * t2); },
+        a1, b1, T, B, 80), class: 'curve'}, svg);
+      el('path', {d: L.plot(function(px){ var t2 = (px - a1) / (b1 - a1) * 6; return Y1(1.5 * t2 + 1); },
+        a1, b1, T, B, 80), class: 'curve2'}, svg);
+      el('path', {d: L.plot(function(px){ var t2 = (px - a2) / (b2 - a2) * 6; return Y2(0.75 * t2 * t2); },
+        a2, b2, T, B, 200), class: 'curve'}, svg);
+      el('path', {d: L.plot(function(px){ var t2 = (px - a2) / (b2 - a2) * 6; return Y2(0.75 * t2 * t2 + t2); },
+        a2, b2, T, B, 200), class: 'curve2'}, svg);
+
+      el('circle', {cx: X1(3), cy: Y1(4.5), r: 4, class: 'dot'}, svg);
+      el('circle', {cx: X1(3), cy: Y1(5.5), r: 4, class: 'dot2'}, svg);
+      el('circle', {cx: X2(3), cy: Y2(6.75), r: 4, class: 'dot'}, svg);
+      el('circle', {cx: X2(3), cy: Y2(9.75), r: 4, class: 'dot2'}, svg);
+
+      el('text', {x: X1(3) - 8, y: Y1(4.5) + 20, 'text-anchor': 'end', class: 'lbl', text: '4.5'}, svg);
+      el('text', {x: X1(3) - 8, y: Y1(5.5) - 10, 'text-anchor': 'end', class: 'lbl', text: '5.5'}, svg);
+      el('text', {x: X2(3) - 8, y: Y2(6.75) + 20, 'text-anchor': 'end', class: 'lbl', text: '6.75'}, svg);
+      el('text', {x: X2(3) - 8, y: Y2(9.75) - 10, 'text-anchor': 'end', class: 'lbl', text: '9.75'}, svg);
+      el('text', {x: X2(4.8), y: Y2(46), class: 'lbl', style: 'fill:var(--red)', text: 'v₀ = 1'}, svg);
+      el('text', {x: X2(4.2), y: Y2(20), class: 'lbl', style: 'fill:var(--accent)', text: 'v₀ = 0'}, svg);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+
+  /* ---------- 图 2-09 |x| 的原函数：静态 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-abs svg');
+    var L0 = 82, R = 668, T = 36, B = 262;
+    var xmin = -2.1, xmax = 2.1, ymin = -2.4, ymax = 2.4;
+    function X(v){ return L0 + (v - xmin) / (xmax - xmin) * (R - L0); }
+    function Y(v){ return B - (v - ymin) / (ymax - ymin) * (B - T); }
+    function draw(){
+      L.clear(svg);
+      var i, j;
+      for(i = -2; i <= 2; i++){
+        el('line', {x1: X(i), y1: T, x2: X(i), y2: B, class: 'grid'}, svg);
+        el('text', {x: X(i), y: B + 18, 'text-anchor': 'middle', class: 'lbl', text: String(i)}, svg);
+      }
+      for(j = -2; j <= 2; j++){
+        el('line', {x1: L0, y1: Y(j), x2: R, y2: Y(j), class: 'grid'}, svg);
+        el('text', {x: L0 - 10, y: Y(j) + 4, 'text-anchor': 'end', class: 'lbl', text: String(j)}, svg);
+      }
+      el('line', {x1: L0, y1: Y(0), x2: R, y2: Y(0), class: 'axis'}, svg);
+      el('line', {x1: X(0), y1: T, x2: X(0), y2: B, class: 'axis'}, svg);
+      el('text', {x: R, y: B + 32, 'text-anchor': 'end', class: 'lbl', text: 'x'}, svg);
+
+      el('path', {d: L.plot(function(px){
+        var x = xmin + (px - L0) / (R - L0) * (xmax - xmin);
+        return Y(Math.abs(x));
+      }, L0, R, T, B, 300), class: 'curve'}, svg);
+      el('path', {d: L.plot(function(px){
+        var x = xmin + (px - L0) / (R - L0) * (xmax - xmin);
+        return Y(x * Math.abs(x) / 2);
+      }, L0, R, T, B, 300), style: 'fill:none;stroke:var(--red);stroke-width:2.2'}, svg);
+
+      el('text', {x: X(1.72), y: Y(2.02), 'text-anchor': 'middle', class: 'lbl',
+        style: 'fill:var(--accent)', text: '|x|'}, svg);
+      el('text', {x: X(-1.42), y: Y(-1.94), 'text-anchor': 'middle', class: 'lbl',
+        style: 'fill:var(--red)', text: 'F = x|x|/2'}, svg);
+
+      var x = -1.2, F = x * Math.abs(x) / 2, k = Math.abs(x), dx = 0.38;
+      el('line', {x1: X(x - dx), y1: Y(F - k * dx), x2: X(x + dx), y2: Y(F + k * dx),
+        style: 'stroke:var(--warm);stroke-width:2'}, svg);
+      el('circle', {cx: X(x), cy: Y(F), r: 4.5, class: 'dot2'}, svg);
+      el('text', {x: X(-1.02), y: Y(-1.5), class: 'lbl',
+        text: 'x = −1.20：F = −0.720，F′ = 1.20'}, svg);
+    }
+    draw();
+    L.onTheme(draw);
+  })();
+})();
+</script>
+</body>
+</html>

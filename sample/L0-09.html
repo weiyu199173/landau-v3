@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L0-09 最高点在对称轴上 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/symbols.css">
+<script src="../assets/paper.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 1 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L0-07.html">07</a><a href="L0-08.html">08</a><a href="L0-09.html">09</a>
+    <a href="L0-10.html">10</a><a href="L0-11.html">11</a><a href="index.html">目录</a>
+    <a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 1 卷 · 第 2 章 · L0-09</span></div>
+  <h1>最高点在对称轴上</h1>
+  <p class="standfirst">球升到 20 米就往下掉，两秒钟到顶。顶点只有一个公式，可真正容易翻车的地方不在公式里，在“你手里只有前一秒的数据”的时候。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 2 学时</span>
+    <span>前置：L0-02 配方、L0-07 平移</span>
+    <span>这一节要回答：手里只有 0 到 1 秒的数据，最高点在哪？</span>
+  </div>
+</header>
+
+<p class="lede">还是那个球，初速 \(20\,\mathrm{m/s}\)，高度 \(h=20t-5t^{2}\)。它什么时候最高？最高多少？</p>
+
+<p>不套公式也能看出来。上升时速度是正的，下落时是负的，重力每秒从速度里扣掉 \(10\,\mathrm{m/s}\)，所以 \(20\) 减到 \(0\) 花了 2 秒。那 2 秒就是到顶的时刻，高度 \(h(2)=40-20=20\,\mathrm{m}\)。整个过程从 \(t=0\) 到 \(t=4\)，顶点正好落在正中间。</p>
+
+<p>抛物线关于一条竖直线左右对称，两个零点 \(0\) 和 \(4\) 的中点必然是 \(2\)，而对称轴穿过顶点。顶点的横坐标，一半的功夫在这一句里。</p>
+
+
+<h2 id="s-L0-09-01">配方只做一件事</h2>
+
+<p>对一般的 \(y=ax^{2}+bx+c\)，先提出 \(a\)，再把括号里凑成完全平方：</p>
+
+<div class="eq" id="eq-1-2-9-01">
+  \[ y=a\Bigl(x^{2}+\frac{b}{a}x\Bigr)+c=a\Bigl(x+\frac{b}{2a}\Bigr)^{2}+c-\frac{b^{2}}{4a}. \]
+</div>
+
+<p>最后一项通分，用 \(\Delta=b^{2}-4ac\) 记一下：\(c-\dfrac{b^{2}}{4a}=\dfrac{4ac-b^{2}}{4a}=-\dfrac{\Delta}{4a}\)。这一步只是换记号，不改数值。</p>
+
+<div class="eq" id="eq-1-2-9-02">
+  \[ y=a\Bigl(x+\frac{b}{2a}\Bigr)^{2}-\frac{\Delta}{4a}. \]
+</div>
+
+<p>结构一眼可见：一个平方，配一个常数。平方永远不小于零，于是分两种情形。\(a&gt;0\) 时整式大于等于 \(-\frac{\Delta}{4a}\)，平方为零那一刻取到最小值，顶点是最低点；\(a&lt;0\) 时平方项乘了负数，整式小于等于同一条线，顶点变成最高点。两种情形的顶点是同一个：</p>
+
+<div class="eq" id="eq-1-2-9-03">
+  \[ \Bigl(-\frac{b}{2a},\ -\frac{\Delta}{4a}\Bigr). \]
+</div>
+
+<p>不需要另记一套“最大值公式”和“最小值公式”。那是同一个式子换了说法，记两套只会让符号更容易错。</p>
+
+<h2 id="s-L0-09-02">那个负号是从加号里长出来的</h2>
+
+<p>配方得到的是 \(\bigl(x+\frac{b}{2a}\bigr)^{2}\)。要让这个平方等于零，就得 \(x=-\frac{b}{2a}\)。负号不是硬定的规矩，它是把“加”移到等号另一边时翻出来的。</p>
+
+<p>拿 \(y=x^{2}-4x\) 试。这里 \(b=-4\)，\(a=1\)，所以 \(-\frac{b}{2a}=-\frac{-4}{2}=2\)。代回去 \(y=4-8=-4\)。要是漏掉负号写成 \(-2\)，代回去得 \(4+8=12\)，比谷底高出 16——而且 \(x=-2\) 与 \(x=6\) 本来就都等于 12（\(36-24=12\)），亮出这两个数，抛物线在那个高度上左右各站一个点，真正的谷底还在下面。</p>
+
+<figure class="lab" id="fig-vertex">
+  <div class="lab-head"><span class="fig-no">图 2-05</span><h3>漏一个负号，落点差了多少</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="抛物线 y 等于 x 平方减 4x，顶点在 (2,-4)，与 x 轴交于 0 和 4；x 等于 -2 时函数值也是 12">
+      <title>漏负号的落点与真正的顶点</title>
+      <desc>抛物线开口向上，过原点与 x=4，顶点在 (2,−4)。虚线标出对称轴 x=2。水平虚线连出 x=−2 与 x=6 两个同为 12 的点，说明漏掉负号算出的位置比谷底高 16。</desc>
+      <g id="fig-vertex-grid">
+        <g class="grid">
+          <line x1="128.4" y1="30" x2="128.4" y2="330"/><line x1="253.2" y1="30" x2="253.2" y2="330"/>
+          <line x1="378" y1="30" x2="378" y2="330"/><line x1="502.8" y1="30" x2="502.8" y2="330"/>
+          <line x1="627.6" y1="30" x2="627.6" y2="330"/>
+          <line x1="66" y1="322.7" x2="690" y2="322.7"/><line x1="66" y1="264.1" x2="690" y2="264.1"/>
+          <line x1="66" y1="205.6" x2="690" y2="205.6"/><line x1="66" y1="147.1" x2="690" y2="147.1"/>
+          <line x1="66" y1="88.5" x2="690" y2="88.5"/>
+        </g>
+        <line x1="66" y1="234.9" x2="690" y2="234.9" class="axis"/>
+        <line x1="253.2" y1="30" x2="253.2" y2="330" class="axis"/>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="128.4" y="252">−2</text><text x="378" y="252">2</text>
+          <text x="502.8" y="252">4</text><text x="627.6" y="252">6</text>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="end">
+          <text x="245" y="238.9">0</text><text x="245" y="208.6">2</text>
+          <text x="245" y="150.1">6</text><text x="245" y="91.5">10</text>
+          <text x="245" y="266.1">−2</text><text x="245" y="324.7">−6</text>
+        </g>
+        <text x="684" y="252" text-anchor="end" class="lbl">x</text>
+        <text x="261" y="44" class="lbl">y</text>
+      </g>
+      <g id="fig-vertex-curve">
+        <path d="M 115.9 35.3 L 132.3 66.5 L 148.7 95.8 L 165.1 123.0 L 181.4 148.2 L 197.8 171.4 L 214.2 192.6 L 230.6 211.7 L 247.0 228.9 L 263.3 244.0 L 279.7 257.1 L 296.1 268.2 L 312.5 277.3 L 328.9 284.3 L 345.2 289.4 L 361.6 292.4 L 378.0 293.4 L 394.4 292.4 L 410.8 289.4 L 427.1 284.3 L 443.5 277.3 L 459.9 268.2 L 476.3 257.1 L 492.7 244.0 L 509.0 228.9 L 525.4 211.7 L 541.8 192.6 L 558.2 171.4 L 574.6 148.2 L 590.9 123.0 L 607.3 95.8 L 623.7 66.5 L 640.1 35.3" class="curve"/>
+        <line x1="378" y1="60" x2="378" y2="330" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <line x1="128.4" y1="59.3" x2="627.6" y2="59.3" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 4"/>
+        <circle cx="128.4" cy="59.3" r="4.5" fill="var(--red)"/>
+        <circle cx="627.6" cy="59.3" r="4" fill="var(--page)" stroke="var(--muted)" stroke-width="1.6"/>
+        <circle cx="378" cy="293.4" r="5.5" class="dot2"/>
+        <text x="150" y="48" font-size="11" fill="var(--red)">x = −2 时是 12</text>
+        <text x="620" y="48" text-anchor="end" font-size="11" fill="var(--muted)">x = 6 时也是 12</text>
+        <text x="390" y="82" font-size="10.5" fill="var(--gold)">对称轴 x = 2</text>
+        <text x="390" y="316" font-size="11" fill="var(--red)">顶点 (2, −4)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>红点与空心圆都在 \(y=12\) 的高度上，左右对称，可它们都不是谷底。真正的谷底是下面那个实心点，比 12 低 16。漏一个负号之所以危险，就在于它算出来的数看着还挺合理。</p></figcaption>
+</figure>
+
+<p>这个例子顺带说明一件事：<b>对称轴是两个零点的中点</b>。抛物线与 \(x\) 轴交于 \(x_{1},x_{2}\)，则</p>
+
+<div class="eq" id="eq-1-2-9-04">
+  \[ \frac{x_{1}+x_{2}}{2}=-\frac{b}{2a}\quad\Longleftrightarrow\quad x_{1}+x_{2}=-\frac{b}{a}. \]
+</div>
+
+<p>右边正是韦达定理。第 2 课背过的“两根之和等于 \(-b/a\)”，在这里露出了它的几何身份：它是两个零点连线的中点坐标。代数式不是凭空掉下来的，它说的是对称轴站在哪儿。</p>
+
+<h2 id="s-L0-09-03">手里只有一秒的数据</h2>
+
+<p>到这儿都还顺。真正会翻车的是下一句：<b>如果只观察前一秒呢？</b></p>
+
+<p>顶点在 \(t=2\)，可你的窗口只有 \([0,1]\)。这一秒里球一直往上走，还没到顶，所以窗口内的最大值在右端点取到：\(h(1)=20-5=15\,\mathrm{m}\)。</p>
+
+<p>反过来，只看最后那一秒 \([3,4]\)，球已经在往下掉，最大值落到左端点 \(t=3\)，\(h(3)=60-45=15\,\mathrm{m}\)。两个 15 米，一个是因为还没到顶，一个是因为已经过顶，数值碰巧一样，理由完全不同。</p>
+
+<figure class="lab" id="fig-window">
+  <div class="lab-head"><span class="fig-no">图 2-06</span><h3>窗口一换，最高点就搬家</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="球的高度曲线，两个金色带子分别标出前 1 秒和最后 1 秒，两段的最大值都出现在端点，都是 15 米">
+      <title>观察窗口决定最大值出现在哪里</title>
+      <desc>曲线 h=20t−5t² 在 t=2 处到达 20 米。金色带子标出 [0,1] 与 [3,4] 两段。前一段最高在右端 h(1)=15 米，后一段最高在左端 h(3)=15 米，都没有顶点高。</desc>
+      <g id="fig-window-bands">
+        <rect x="121.7" y="26" width="129.1" height="264" fill="var(--gold)" fill-opacity="0.13"/>
+        <rect x="509.2" y="26" width="129.1" height="264" fill="var(--gold)" fill-opacity="0.13"/>
+        <line x1="121.7" y1="26" x2="121.7" y2="290" stroke="var(--gold)" stroke-width="1.4"/>
+        <line x1="250.8" y1="26" x2="250.8" y2="290" stroke="var(--gold)" stroke-width="1.4"/>
+        <line x1="509.2" y1="26" x2="509.2" y2="290" stroke="var(--gold)" stroke-width="1.4"/>
+        <line x1="638.3" y1="26" x2="638.3" y2="290" stroke="var(--gold)" stroke-width="1.4"/>
+      </g>
+      <g id="fig-window-grid">
+        <g class="grid">
+          <line x1="250.8" y1="26" x2="250.8" y2="290"/><line x1="380" y1="26" x2="380" y2="290"/>
+          <line x1="509.2" y1="26" x2="509.2" y2="290"/>
+          <line x1="70" y1="246" x2="690" y2="246"/><line x1="70" y1="202" x2="690" y2="202"/>
+          <line x1="70" y1="158" x2="690" y2="158"/><line x1="70" y1="114" x2="690" y2="114"/>
+          <line x1="70" y1="70" x2="690" y2="70"/>
+        </g>
+        <line x1="70" y1="290" x2="690" y2="290" class="axis"/>
+        <line x1="121.7" y1="26" x2="121.7" y2="290" class="axis"/>
+        <g font-size="10" fill="var(--muted)" text-anchor="middle">
+          <text x="121.7" y="308">0</text><text x="250.8" y="308">1</text>
+          <text x="380" y="308">2</text><text x="509.2" y="308">3</text>
+          <text x="638.3" y="308">4</text>
+        </g>
+        <g font-size="10" fill="var(--muted)" text-anchor="end">
+          <text x="113" y="294">0</text><text x="113" y="250">4</text>
+          <text x="113" y="206">8</text><text x="113" y="162">12</text>
+          <text x="113" y="118">16</text><text x="113" y="74">20</text>
+        </g>
+        <text x="684" y="330" text-anchor="end" class="lbl">t / s</text>
+        <text x="78" y="40" class="lbl">h / m</text>
+      </g>
+      <g id="fig-window-curve">
+        <path d="M 121.7 290.0 L 134.6 268.6 L 147.5 248.2 L 160.4 228.9 L 173.3 210.8 L 186.2 193.8 L 199.2 177.8 L 212.1 162.9 L 225.0 149.2 L 237.9 136.6 L 250.8 125.0 L 263.8 114.6 L 276.7 105.2 L 289.6 97.0 L 302.5 89.8 L 315.4 83.7 L 328.3 78.8 L 341.2 74.9 L 354.2 72.2 L 367.1 70.6 L 380.0 70.0 L 392.9 70.6 L 405.8 72.2 L 418.7 74.9 L 431.7 78.8 L 444.6 83.7 L 457.5 89.8 L 470.4 97.0 L 483.3 105.2 L 496.2 114.5 L 509.2 125.0 L 522.1 136.6 L 535.0 149.2 L 547.9 162.9 L 560.8 177.8 L 573.8 193.8 L 586.7 210.8 L 599.6 229.0 L 612.5 248.2 L 625.4 268.5 L 638.3 290.0" class="curve"/>
+        <circle cx="380" cy="70" r="5.5" class="dot2"/>
+        <circle cx="250.8" cy="125" r="5" class="dot"/>
+        <circle cx="509.2" cy="125" r="5" class="dot"/>
+        <text x="392" y="62" font-size="11" fill="var(--red)">顶点 20 m</text>
+        <text x="242" y="112" text-anchor="end" font-size="11" fill="var(--accent)">h(1) = 15 m</text>
+        <text x="518" y="112" font-size="11" fill="var(--accent)">h(3) = 15 m</text>
+        <text x="186" y="276" text-anchor="middle" font-size="10.5" fill="var(--gold)">窗口 [0, 1]</text>
+        <text x="574" y="276" text-anchor="middle" font-size="10.5" fill="var(--gold)">窗口 [3, 4]</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>两段金色带子都不含顶点。左边的最大值挤在右端，右边的最大值挤在左端，各自 15 米，都比 20 米低。顶点在不在你手里的窗口内，决定了该看顶点还是该看端点——这是求最值时的第一道判断题。</p></figcaption>
+</figure>
+
+<p>判断顺序只有一条：<b>先算顶点，再看顶点在不在窗口里。</b>在，就取顶点值；不在，就比两个端点。跳过第一步直接代端点，会漏掉真正的峰；只算顶点不看窗口，会报告一个窗口外的答案。两种错都很常见，而且都算得出一串漂亮的数字。</p>
+
+<h2 id="s-L0-09-04">篱笆问题：同一件衣服换个尺码</h2>
+
+<p>20 米篱笆围一个矩形，四面都用。设一边是 \(x\)，半周长是 10，另一边就是 \(10-x\)，面积</p>
+
+<div class="eq" id="eq-1-2-9-05">
+  \[ S(x)=x(10-x)=-x^{2}+10x\quad(\mathrm{m^{2}},\ 0&lt;x&lt;10). \]
+</div>
+
+<p>顶点 \(x=-\dfrac{10}{2\times(-1)}=5\)，面积 \(S(5)=5\times5=25\ \mathrm{m^2}\)。验一个附近的点：\(x=4\) 时 \(S=4\times6=24\)，确实小一点。两个端点趋近 0 和 10 时面积趋近 0，所以 25 不只是局部最大，它是全场最大。</p>
+
+<p>改成靠墙围、只用三面篱笆，答案就变了。设垂直墙的两边各为 \(x\)，平行墙的那一边是 \(20-2x\)，面积</p>
+
+<div class="eq" id="eq-1-2-9-06">
+  \[ S(x)=x(20-2x)=-2x^{2}+20x\quad(\mathrm{m^{2}},\ 0&lt;x&lt;10). \]
+</div>
+
+<p>顶点 \(x=-\dfrac{20}{2\times(-2)}=5\)，另一边 \(20-10=10\)，面积 \(S(5)=5\times10=50\ \mathrm{m^2}\)。同样 20 米篱笆，靠墙围出来的面积是四面的两倍——墙替你出了那一条边。</p>
+
+<p>两个问题的式子不同，骨架一样：面积是“一边乘另一边”，另一边由周长减出来，于是必然出现一个 \(x\) 乘一个“常数减 \(x\)”，展开就是开口向下的抛物线。认出这个骨架，比记题型有用。</p>
+
+<h2 id="s-L0-09-05">边界：顶点不一定在你的世界里</h2>
+
+<p>顶点公式有一个前提：\(a\ne0\)。\(a=0\) 时式子退化成直线 \(y=bx+c\)，没有顶点可言，代进去分母直接为零，这是公式在提醒你它不适用。</p>
+
+<p>第二个前提更隐蔽：顶点公式求的是<b>整条抛物线</b>上的极值。可物理问题里，输入往往被限制在一段里——球只在 \(0\le t\le4\) 内飞，篱笆的边长必须小于 10。条件一加，最值就可能跑到端点上去，顶点反而不管事。公式没错，是问题换了。</p>
+
+<div class="wrong">
+  <span class="tag">顶点公式漏负号</span>
+  <p>把 \(-\dfrac{b}{2a}\) 写成 \(\dfrac{b}{2a}\)。</p>
+  <p>拿 \(y=x^{2}-4x\) 验：正确顶点横坐标是 2，漏负号算出 \(-2\)，代回去得 12，比谷底高 16。检验一次比背十遍可靠。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">判别式当成“有没有极值”</span>
+  <p>说“\(\Delta&lt;0\)，所以这条抛物线没有最大值”。</p>
+  <p>判别式只管抛物线与 \(x\) 轴碰不碰，与极值无关。\(y=x^{2}+1\) 与 \(x\) 轴不相交，最小值照样是 1，就在 \(x=0\)。整条曲线悬在轴上方，顶点依然在那儿。</p>
+</div>
+
+<h2 id="s-L0-09-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(y=x^{2}-4x+7\) 的顶点、对称轴和最小值。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>配方：\(y=(x^{2}-4x+4)+3=(x-2)^{2}+3\)。</p>
+    <p>平方项为零时取最小值，所以顶点 \((2,3)\)，对称轴 \(x=2\)，开口向上，最小值 3。</p>
+    <p>用对称性验：\(x=1\) 得 \(1-4+7=4\)，\(x=3\) 得 \(9-12+7=4\)，两点关于 \(x=2\) 对称，对。\(x=2\) 处 \(4-8+7=3\)，比 4 低，确是谷底。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">应用</span><span>\(h(t)=20t-5t^{2}\)，只允许 \(t\in[0,1]\) 时最高多少？只允许 \(t\in[3,4]\) 时呢？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>顶点在 \(t=2\)，两个窗口都不含它。</p>
+    <p>\([0,1]\) 上顶点在窗口右侧，函数一路递增，最大在右端：\(h(1)=20-5=15\,\mathrm{m}\)。</p>
+    <p>\([3,4]\) 上顶点在窗口左侧，函数一路递减，最大在左端：\(h(3)=60-45=15\,\mathrm{m}\)。</p>
+    <p>两个 15 米，来源不同：一个是还没爬到顶，一个是已经过了顶。不要把数值相同当成原因相同。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">构造</span><span>写一个二次函数，使它在 \([0,2]\) 上的最大值在 \(x=2\) 取到；再写一个，最大值在 \(x=0\) 取到。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>第一个：开口向上、顶点放在窗口左边。取 \(y=(x+1)^{2}\)，顶点 \((-1,0)\)，在 \([0,2]\) 上单调增，最大在 \(x=2\)，值 \(3^{2}=9\)。</p>
+    <p>第二个：开口向上、顶点放在窗口右边。取 \(y=(x-3)^{2}\)，顶点 \((3,0)\)，在 \([0,2]\) 上单调减，最大在 \(x=0\)，值 \((-3)^{2}=9\)。</p>
+    <p>两题的共同点是把顶点挪到窗口外，开口方向决定端点选哪一个。想让最大值出现在内部，才需要把顶点放进窗口，并且开口向下。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav">
+  <a href="L0-08.html"><span class="dir">上一课 · L0-08</span><span class="to">← 8 公里该收多少钱</span></a>
+  <a class="next" href="L0-10.html"><span class="dir">下一课 · L0-10</span><span class="to">距离加倍，效应四分之一 →</span></a>
+</nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 1 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script src="../assets/symbols-data.js"></script>
+<script src="../assets/symbols.js"></script>
+</body>
+</html>

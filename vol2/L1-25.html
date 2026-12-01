@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-25 二阶常系数线性方程 · 从初中到朗道场论 第二版</title>
+<meta name="author" content="朱纯">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></a>
+  <nav class="topnav" aria-label="课节导航">
+    <a href="L1-23.html">23</a><a href="L1-24.html">24</a><a href="L1-25.html">25</a>
+    <a href="L1-26.html">26</a><a href="L1-27.html">27</a><a href="L1-28.html">28</a>
+    <a href="index.html">目录</a><a href="../index.html">总目录</a>
+  </nav>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 2 卷 · 第 4 章 · L1-25</span></div>
+  <h1>二阶常系数线性方程</h1>
+  <p class="standfirst">\(mx''=-kx\) 决定的是加速度，不是速度。要钉死一条轨迹，得同时知道“现在在哪”和“现在多快”——这解释了为什么二阶方程要两个初始条件、通解里要两个常数。剩下的事，全交给一个二次方程。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 4 学时</span>
+    <span>前置：L1-24 一阶线性、L1-18 链式法则</span>
+    <span>这一节解决：解的结构 · 特征方程 · 三类根 · 两个初始条件</span>
+  </div>
+</header>
+
+<p class="lede">把 \(y=e^{\lambda x}\) 代进 \(y''+py'+qy=0\)，每一项都带同一个 \(e^{\lambda x}\)，约掉之后剩下 \(\lambda^2+p\lambda+q=0\)。微分方程就此变成一个二次方程——这是常系数情形最大的便宜，也是“特征方程”这个名字的来处。</p>
+
+<h2 id="s-L1-25-01">为什么是两个常数</h2>
+
+<p>二阶方程相当于积分两次，每积一次冒出一个任意常数。所以齐次通解含两个常数。这不是约定，是阶数决定的：一阶一个，二阶两个，\(n\) 阶 \(n\) 个。</p>
+
+<p>更要紧的是这两个解必须线性无关。若 \(y_2=ky_1\)，那么 \(C_1y_1+C_2y_2=(C_1+kC_2)y_1\)，两个常数并成一个，覆盖不了全部初值。判据不能只看“比值不是常数”——\(y_2/y_1\) 在 \(y_1\) 有零点时根本没定义。稳的判据是朗斯基行列式</p>
+
+<div class="eq" id="eq-2-4-25-01">
+  \[ W(y_1,y_2)=y_1y_2'-y_1'y_2. \]
+</div>
+
+<p>在区间上 \(W\ne0\) 就线性无关。对 \(y''+py'+qy=0\)，还有一条柳维尔公式：\(W=W_0e^{-\int p\,\mathrm dx}\)。指数恒正，所以 \(W\) 只要在一点非零，就处处非零——查一个点就够。</p>
+
+<p>结构上，非齐次方程的通解是“齐次通解 + 一个特解”：</p>
+
+<div class="eq" id="eq-2-4-25-02">
+  \[ y=C_1y_1+C_2y_2+y_p. \]
+</div>
+
+<p>任意常数只属于齐次部分。把 \(C\) 乘到 \(y_p\) 上（写成 \(Cy_p\)）是错的：特解就是某一个具体函数，它没有自由度。</p>
+
+<h2 id="s-L1-25-02">两个初始条件的来历</h2>
+
+<p>把二阶方程拆成一阶方程组：令 \(u_1=y\)、\(u_2=y'\)，则</p>
+
+<div class="eq" id="eq-2-4-25-03">
+  \[ u_1'=u_2,\qquad u_2'=f(x)-p(x)u_2-q(x)u_1. \]
+</div>
+
+<p>未知量是一个二维向量 \(\mathbf u=(y,y')\)。存在唯一性定理要求给定整个向量的初值，也就是 \(y(x_0)\) 与 \(y'(x_0)\) 两个数。所以“两个初始条件”不是人为规定，是状态空间的维数：位置与速度一起才构成完整状态。</p>
+
+<p>弹簧振子最能说明问题。只告诉“现在在 \(x=1\)”，它可能正往上走、正往下走或静止，三条未来完全不同；再补一句“现在速度为 0”，轨迹才唯一。这就是从静止释放的那条。</p>
+
+<h2 id="s-L1-25-03">特征方程与三类根</h2>
+
+<p>对 \(y''+py'+qy=0\)，试 \(y=e^{\lambda x}\)，代入后约去 \(e^{\lambda x}\)：</p>
+
+<div class="eq" id="eq-2-4-25-04">
+  \[ \lambda^2+p\lambda+q=0,\qquad \Delta=p^2-4q. \]
+</div>
+
+<p>符号最容易抄错，尤其一次项。稳妥的办法是老老实实代一遍，别凭记忆写。</p>
+
+<p>三类根必须分开写，不能合并：</p>
+
+<p>（a）\(\Delta&gt;0\)，两相异实根 \(\lambda_1\ne\lambda_2\)：\(y=C_1e^{\lambda_1x}+C_2e^{\lambda_2x}\)。</p>
+
+<p>（b）\(\Delta=0\)，重根 \(\lambda=-p/2\)：\(y=(C_1+C_2x)e^{\lambda x}\)。补上 \(xe^{\lambda x}\) 是为了凑第二个无关解，直接验算：\(y=xe^{\lambda x}\) 时 \(y'=(1+\lambda x)e^{\lambda x}\)、\(y''=(2\lambda+\lambda^2x)e^{\lambda x}\)，而重根给 \(p=-2\lambda\)、\(q=\lambda^2\)，代入 \(y''-2\lambda y'+\lambda^2y\) 恰好为零。</p>
+
+<p>（c）\(\Delta&lt;0\)，一对共轭复根 \(\lambda=\alpha\pm i\beta\)：\(y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)\)，其中 \(\alpha=-p/2\)、\(\beta=\sqrt{4q-p^2}/2\)。这一步用的是欧拉公式，L1-27 才补证；本课先用结论，并在此标明“尚未证明”。</p>
+
+<figure class="lab" id="fig-roots">
+  <div class="lab-head"><span class="fig-no">图 4-07</span><h3>一个判别式，三种形状</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="二阶常系数方程三类根对应的解曲线"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-p">系数 \(p\)（\(q=1\)） <output id="o-p">3.00</output></label><input id="s-p" type="range" min="-1" max="4" step="0.05" value="3" data-dp="2"></div>
+    <div class="readout" id="roots-read">p = 3.00　Δ = 5.00　两相异实根 −0.382、−2.618　y(4) = 0.254</div>
+  </div>
+  <figcaption class="lab-foot"><p>固定 \(q=1\)、初值 \(y(0)=1\)、\(y'(0)=0\)，只让 \(p\) 走。\(p&gt;2\) 时两条实指数叠加，单调衰减，最多穿过横轴一次；\(p=2\) 是临界点，解形如 \((1+x)e^{-x}\)，衰减最快且仍不振荡；\(2&gt;p&gt;0\) 时变成衰减振荡，零点等距、幅度按 \(e^{-px/2}\) 缩小；\(p=0\) 等幅振荡（周期 \(2\pi\)）；\(p&lt;0\) 幅度反而长大。整张图只有一个参数在动，形状却换了四次身份。</p></figcaption>
+</figure>
+
+<p>重根情形值得单独看。这不是“答案长得丑”，而是一个解不够用。一个解只能提供一个自由度，遇到两个初始条件就会被迫令 \(C_1=0\)，然后 \(y'(0)\) 对不上。补上的 \(xe^{\lambda x}\) 恰好填了这个缺口。</p>
+
+<figure class="lab" id="fig-double">
+  <div class="lab-head"><span class="fig-no">图 4-08</span><h3>第二个解从哪里补进来</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="重根情形下第二个解的补充"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-c2">系数 \(C_2\) <output id="o-c2">0.00</output></label><input id="s-c2" type="range" min="-1.5" max="1.5" step="0.05" value="0" data-dp="2"></div>
+    <div class="readout" id="double-read">C₂ = 0.00　C₁ = 1.00　y′(0) = −1.00　y(2) = 0.135</div>
+  </div>
+  <figcaption class="lab-foot"><p>重根 \(\lambda=-1\)：\(y=(1+C_2x)e^{-x}\)。淡青两条是两个基解 \(e^{-x}\) 与 \(xe^{-x}\)，朱红是它们的组合。\(C_2=0\) 时只剩第一个解，初速度被锁死在 \(-1\)；把 \(C_2\) 拖到 1，\(y'(0)\) 变成 0——从静止出发的解。两条基解在 \(x=0\) 处的值分别是 1 和 0、斜率分别是 \(-1\) 和 1，朗斯基在原点等于 1，线性无关正是这样看出来的。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-25-04">实部管振幅，虚部管频率</h2>
+
+<p>复根情形把“振荡”和“增长/衰减”分给了两个参数。\(\beta\) 决定零点间距（\(\pi/\beta\)），\(\alpha\) 决定振幅的指数包络 \(e^{\alpha x}\)。\(\alpha&lt;0\) 包络收缩，\(\alpha=0\) 等幅，\(\alpha&gt;0\) 包络张开。</p>
+
+<p>这一条在下一课的阻尼振动里会反复用到：阻尼大小写在 \(p\) 里，进的是 \(\alpha=-p/2\)；固有频率写在 \(q\) 里，进的是 \(\beta=\sqrt{4q-p^2}/2\)。两者不混。</p>
+
+<figure class="lab" id="fig-env">
+  <div class="lab-head"><span class="fig-no">图 4-09</span><h3>包络是 e 的 αx，振荡在包里跑</h3></div>
+  <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="复根解的振荡与指数包络"></svg></div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-al">实部 \(\alpha\) <output id="o-al">-0.20</output></label><input id="s-al" type="range" min="-0.35" max="0.35" step="0.01" value="-0.2" data-dp="2"></div>
+    <div class="readout" id="env-read">α = −0.20　包络 e^(αx) 在 x = 6 处 0.301　周期 3.1416</div>
+  </div>
+  <figcaption class="lab-foot"><p>\(\beta=2\) 固定，画 \(y=e^{\alpha x}\cos(2x)\) 与两条金色包络 \(\pm e^{\alpha x}\)。零点不动（\(x=\pi/4+k\pi/2\)），切线也不动，动的只是振幅。\(\alpha=-0.2\) 时 \(x=6\) 处包络已缩到 \(e^{-1.2}=0.301\)；拖到 0 得到等幅振荡；再往右，包络张开，振荡发散。真实方程里 \(\alpha\) 与 \(\beta\) 不独立：\(\alpha=-p/2\)、\(\beta=\sqrt{4q-p^2}/2\)，\(p\) 一动两个都动。</p></figcaption>
+</figure>
+
+<h2 id="s-L1-25-05">算例 2.25　两相异实根</h2>
+
+<p>解 \(y''-3y'+2y=0\)，\(y(0)=0\)、\(y'(0)=1\)。</p>
+
+<p>特征方程 \(\lambda^2-3\lambda+2=0\)，即 \((\lambda-1)(\lambda-2)=0\)，\(\lambda_1=1\)、\(\lambda_2=2\)。于是 \(y=C_1e^x+C_2e^{2x}\)，代入初值：</p>
+
+<div class="eq" id="eq-2-4-25-05">
+  \[ C_1+C_2=0,\qquad C_1+2C_2=1\ \Longrightarrow\ C_2=1,\ C_1=-1. \]
+</div>
+
+<p>结果 \(y=e^{2x}-e^{x}\)。核对：\(y(0)=0\)；\(y'=2e^{2x}-e^x\)，\(y'(0)=1\)；\(y''=4e^{2x}-e^x\)，代回 \((4e^{2x}-e^x)-3(2e^{2x}-e^x)+2(e^{2x}-e^x)=0\)。</p>
+
+<p>代数字：\(x=0.5\) 时 \(y=e-e^{0.5}=2.71828-1.64872=1.0696\)，为正且递增，符合两个正根。\(x\to-\infty\) 时两项都趋于 0，\(e^x\) 衰减慢、主导；\(x\to+\infty\) 时 \(e^{2x}\) 主导，\(y\sim e^{2x}\)。</p>
+
+<p>量纲：本算例 \(x\) 无量纲。若 \(x\) 是秒，则 \(\lambda\) 的单位是 \(\mathrm{s^{-1}}\)，方程得写成 \(y''-3\,\mathrm{s^{-1}}\,y'+2\,\mathrm{s^{-2}}\,y=0\)，系数带量纲，不能裸写数字。适用条件：常系数、\(\Delta&gt;0\)；本算例满足。</p>
+
+<div class="wrong">
+  <span class="tag">只给一个初始条件</span>
+  <p>\(y''-3y'+2y=0\) 只给 \(y(0)=0\)，就写“特解 \(y=C_1(e^{2x}-e^x)\)”。</p>
+  <p>两个常数要两个条件。只给一个，解里还剩一个自由度，那不是特解。必须同时给 \(y(0)\) 与 \(y'(0)\)。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">重根只写一个解</span>
+  <p>\(y''-2y'+y=0\)，写 \(y=C_1e^x\)。</p>
+  <p>应写 \(y=(C_1+C_2x)e^x\)。用一个解时 \(y(0)=0,y'(0)=1\) 会逼出 \(C_1=0\)，于是 \(y\equiv0\)，\(y'(0)=0\ne1\)，矛盾。这就证明一个解不够。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">复根丢掉指数因子</span>
+  <p>\(y''+2y'+5y=0\) 写成 \(C_1\cos2x+C_2\sin2x\)。</p>
+  <p>\(\alpha=-1\)、\(\beta=2\)，正确解是 \(e^{-x}(C_1\cos2x+C_2\sin2x)\)。丢掉的 \(e^{-x}\) 决定振幅衰减，是这类解最要紧的部分。\(\alpha=0\) 的特例（如 \(y''+4y=0\)）看不出来，正因如此才容易漏。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">特征方程系数抄错</span>
+  <p>\(y''-3y'+2y=0\) 写成 \(\lambda^2+3\lambda+2=0\)。</p>
+  <p>一次项符号跟着 \(p\) 走：\(p=-3\) 就是 \(\lambda^2-3\lambda+2=0\)，根为 1 与 2。抄成 \(+3\) 会得 \(-1,-2\)，代回方程立刻不成立。逐项对照或直接代 \(e^{\lambda x}\) 算一遍最稳。</p>
+</div>
+
+<h2 id="s-L1-25-06">练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>解 \(y''-y=0\)，\(y(0)=1\)、\(y'(0)=0\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\lambda^2-1=0\)，\(\lambda=\pm1\)，\(y=C_1e^x+C_2e^{-x}\)。</p>
+    <p>\(C_1+C_2=1\)，\(C_1-C_2=0\)，得 \(C_1=C_2=1/2\)，\(y=\cosh x\)。</p>
+    <p>核对：\(y(0)=1\)，\(y'=\sinh x\) 使 \(y'(0)=0\)，\(y''=\cosh x=y\)。若初值改为 \(y(0)=0,y'(0)=1\)，则得 \(\sinh x\)。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>解 \(y''+4y=0\)，\(y(0)=1\)、\(y'(0)=0\)；若改成 \(y''+2y'+5y=0\)、同样初值，解是什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>第一式：\(\lambda=\pm2i\)，\(y=C_1\cos2x+C_2\sin2x\)；\(C_1=1\)、\(2C_2=0\)，\(y=\cos2x\)，周期 \(\pi\)、振幅 1。</p>
+    <p>第二式：\(\lambda=-1\pm2i\)，\(y=e^{-x}(C_1\cos2x+C_2\sin2x)\)；\(C_1=1\)，\(y'=e^{-x}[-C_1\cos2x-2C_1\sin2x-2C_2\sin2x+2C_2\cos2x]\)，\(y'(0)=-1+2C_2=0\) 得 \(C_2=0.5\)。</p>
+    <p>故 \(y=e^{-x}(\cos2x+0.5\sin2x)\)。核对：\(y(0)=1\)，\(y'(0)=-1+1=0\)，\(y''+2y'+5y=0\) 由构建保证。两式差别只在 \(e^{-x}\) 与那个 0.5。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">极端</span><span>\(y''-2y'+y=0\)，只用 \(y=C_1e^x\) 能满足 \(y(0)=0\)、\(y'(0)=1\) 吗？正确解是什么？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>不能。\(y(0)=C_1=0\) 逼出 \(C_1=0\)，于是 \(y\equiv0\)，\(y'(0)=0\ne1\)，矛盾。</p>
+    <p>通解 \(y=(C_1+C_2x)e^x\)。由 \(y(0)=0\) 得 \(C_1=0\)；\(y'=C_2e^x+(C_1+C_2x)e^x\)，\(y'(0)=C_2=1\)，故 \(y=xe^x\)。</p>
+    <p>核对：\(y'=(1+x)e^x\)，\(y''=(2+x)e^x\)，\(y''-2y'+y=(2+x-2-2x+x)e^x=0\)。重根时两个条件仍能唯一确定解，前提是通解里真有第二个独立解。</p>
+  </div></details>
+</div>
+
+<nav class="lesson-nav"><a href="L1-24.html"><span class="dir">上一课 · L1-24</span><span class="to">← 一阶线性方程与积分因子</span></a><a class="next" href="L1-26.html"><span class="dir">下一课 · L1-26</span><span class="to">阻尼振动、受迫振动与共振 →</span></a></nav>
+
+</article>
+</main>
+
+<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 第 2 卷 · 朱纯 著 · 本页断网可读，公式由本地 KaTeX 渲染</footer>
+
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function(){
+  var L = window.Lab, el = L.el, num = L.num;
+
+  /* ---------- 图 4-07 三类根 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-roots svg');
+    var g = el('g', {}, svg);
+    var L0=84, R=676, T=26, B=272;
+    var x0=0, x1=8, y0=-2, y1=2;
+    function X(v){ return L0 + (v-x0)/(x1-x0)*(R-L0); }
+    function Y(v){ return B - (v-y0)/(y1-y0)*(B-T); }
+    el('line', {x1:L0, y1:Y(0), x2:R, y2:Y(0), class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    [2,4,6,8].forEach(function(v){
+      el('text', {x:X(v), y:Y(0)+15, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    [1,2].forEach(function(v){
+      el('text', {x:L0-8, y:Y(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+      el('text', {x:L0-8, y:Y(-v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'−'+v}, g);
+    });
+    el('text', {x:R-4, y:Y(0)-8, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('text', {x:L0-8, y:T+2, 'text-anchor':'end', class:'lbl', text:'y'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-p', function(p){
+      L.clear(gDyn);
+      var feed='';
+      if(Math.abs(p-2)<0.03){
+        var lam=-p/2;
+        feed='重根 '+lam.toFixed(3);
+      } else if(p>2){
+        var s=Math.sqrt(p*p-4), l1=(-p+s)/2, l2=(-p-s)/2;
+        feed='两相异实根 '+l1.toFixed(3)+'、'+l2.toFixed(3);
+      } else {
+        var al=-p/2, be=Math.sqrt(4-p*p)/2;
+        feed='共轭复根 '+al.toFixed(2)+' ± '+be.toFixed(3)+'i';
+      }
+      el('path', {d:L.plot(function(px){
+        var xx=(px-L0)/(R-L0)*(x1-x0);
+        var v;
+        if(Math.abs(p-2)<0.03){ var lam=-p/2; v=(1-lam*xx)*Math.exp(lam*xx); }
+        else if(p>2){
+          var s=Math.sqrt(p*p-4), l1=(-p+s)/2, l2=(-p-s)/2;
+          var c1=l2/(l2-l1), c2=-l1/(l2-l1);
+          v=c1*Math.exp(l1*xx)+c2*Math.exp(l2*xx);
+        } else {
+          var al=-p/2, be=Math.sqrt(4-p*p)/2;
+          v=Math.exp(al*xx)*(Math.cos(be*xx)-(al/be)*Math.sin(be*xx));
+        }
+        return Y(v);
+      }, L0, R, T, B, 420), fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2'}, gDyn);
+      /* 包络（复根） */
+      if(p<2){
+        var al2=-p/2, be2=Math.sqrt(4-p*p)/2;
+        el('path', {d:L.plot(function(px){ var xx=(px-L0)/(R-L0)*(x1-x0); return Y(Math.exp(al2*xx)); }, L0, R, T, B, 140),
+          fill:'none', stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'4 3'}, gDyn);
+        el('path', {d:L.plot(function(px){ var xx=(px-L0)/(R-L0)*(x1-x0); return Y(-Math.exp(al2*xx)); }, L0, R, T, B, 140),
+          fill:'none', stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'4 3'}, gDyn);
+      }
+      el('circle', {cx:L0, cy:Y(1), r:4, fill:'#a8442c'}, gDyn);
+      var y4;
+      if(Math.abs(p-2)<0.03){ var ll=-p/2; y4=(1-4*ll)*Math.exp(4*ll); }
+      else if(p>2){
+        var ss=Math.sqrt(p*p-4), a1=(-p+ss)/2, a2=(-p-ss)/2;
+        var k1=a2/(a2-a1), k2=-a1/(a2-a1);
+        y4=k1*Math.exp(a1*4)+k2*Math.exp(a2*4);
+      } else {
+        var aa=-p/2, bb=Math.sqrt(4-p*p)/2;
+        y4=Math.exp(aa*4)*(Math.cos(bb*4)-(aa/bb)*Math.sin(bb*4));
+      }
+      document.getElementById('roots-read').textContent =
+        'p = '+p.toFixed(2)+'　Δ = '+(p*p-4).toFixed(2)+'　'+feed+'　y(4) = '+y4.toFixed(3);
+    });
+  })();
+
+  /* ---------- 图 4-08 重根补解 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-double svg');
+    var g = el('g', {}, svg);
+    var L0=84, R=676, T=24, B=270;
+    var x0=0, x1=6, y0=-1.1, y1=2.4;
+    function X(v){ return L0 + (v-x0)/(x1-x0)*(R-L0); }
+    function Y(v){ return B - (v-y0)/(y1-y0)*(B-T); }
+    el('line', {x1:L0, y1:Y(0), x2:R, y2:Y(0), class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    [1,2,3,4,5,6].forEach(function(v){
+      el('text', {x:X(v), y:Y(0)+15, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    [1,2].forEach(function(v){
+      el('text', {x:L0-8, y:Y(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+    });
+    el('text', {x:L0-8, y:Y(-1)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'−1'}, g);
+    el('text', {x:R-4, y:Y(0)-8, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    /* 两条基解 */
+    el('path', {d:L.plot(function(px){ var xx=(px-L0)/(R-L0)*(x1-x0); return Y(Math.exp(-xx)); }, L0, R, T, B, 160),
+      fill:'none', stroke:'#b6d0cf', 'stroke-width':'1.4'}, g);
+    el('path', {d:L.plot(function(px){ var xx=(px-L0)/(R-L0)*(x1-x0); return Y(xx*Math.exp(-xx)); }, L0, R, T, B, 160),
+      fill:'none', stroke:'#b6d0cf', 'stroke-width':'1.4'}, g);
+    el('text', {x:X(2.0), y:Y(0.62), 'font-size':9.5, fill:'#8fb3b2', text:'x·e^(−x)'}, g);
+    el('text', {x:X(0.4), y:Y(1.12), 'font-size':9.5, fill:'#8fb3b2', text:'e^(−x)'}, g);
+    var gDyn=el('g', {}, svg);
+    L.bind('s-c2', function(c2){
+      L.clear(gDyn);
+      el('path', {d:L.plot(function(px){ var xx=(px-L0)/(R-L0)*(x1-x0); return Y((1+c2*xx)*Math.exp(-xx)); }, L0, R, T, B, 220),
+        fill:'none', stroke:'#a8442c', 'stroke-width':'2.4'}, gDyn);
+      el('circle', {cx:L0, cy:Y(1), r:4, fill:'#a8442c'}, gDyn);
+      document.getElementById('double-read').textContent =
+        'C₂ = '+c2.toFixed(2)+'　C₁ = 1.00　y′(0) = '+(c2-1).toFixed(2)+'　y(2) = '+((1+2*c2)*Math.exp(-2)).toFixed(3);
+    });
+  })();
+
+  /* ---------- 图 4-09 包络 ---------- */
+  (function(){
+    var svg = document.querySelector('#fig-env svg');
+    var g = el('g', {}, svg);
+    var L0=84, R=676, T=24, B=270;
+    var x0=0, x1=12, y0=-2.4, y1=2.4;
+    function X(v){ return L0 + (v-x0)/(x1-x0)*(R-L0); }
+    function Y(v){ return B - (v-y0)/(y1-y0)*(B-T); }
+    el('line', {x1:L0, y1:Y(0), x2:R, y2:Y(0), class:'axis'}, g);
+    el('line', {x1:L0, y1:T, x2:L0, y2:B, class:'axis'}, g);
+    [1,2].forEach(function(v){
+      el('text', {x:L0-8, y:Y(v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:String(v)}, g);
+      el('text', {x:L0-8, y:Y(-v)+4, 'text-anchor':'end', 'font-size':9.5, fill:'#7c7566', text:'−'+v}, g);
+    });
+    el('text', {x:R-4, y:Y(0)-8, 'text-anchor':'end', class:'lbl', text:'x'}, g);
+    el('text', {x:X(3.2), y:T+14, 'font-size':9.5, fill:'#7c7566', text:'y = e^(αx)·cos(2x)'}, g);
+    var gDyn=el('g', {}, svg);
+    var gTop=el('g', {}, svg);
+    [2,4,6,8,10,12].forEach(function(v){
+      el('text', {x:X(v), y:Y(0)+15, 'text-anchor':'middle', 'font-size':9.5, fill:'#7c7566',
+        stroke:'#fffdf6', 'stroke-width':'3', 'paint-order':'stroke', text:String(v)}, gTop);
+    });
+    L.bind('s-al', function(al){
+      L.clear(gDyn);
+      function cut(v){ return Math.abs(v) > 2.6 ? NaN : v; }
+      el('path', {d:L.plot(function(px){ var xx=(px-L0)/(R-L0)*(x1-x0); return Y(cut(Math.exp(al*xx))); }, L0, R, T, B, 120),
+        fill:'none', stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'5 3'}, gDyn);
+      el('path', {d:L.plot(function(px){ var xx=(px-L0)/(R-L0)*(x1-x0); return Y(cut(-Math.exp(al*xx))); }, L0, R, T, B, 120),
+        fill:'none', stroke:'#a9853f', 'stroke-width':'1.2', 'stroke-dasharray':'5 3'}, gDyn);
+      el('path', {d:L.plot(function(px){ var xx=(px-L0)/(R-L0)*(x1-x0); return Y(cut(Math.exp(al*xx)*Math.cos(2*xx))); }, L0, R, T, B, 700),
+        fill:'none', stroke:'#1f5c5f', 'stroke-width':'1.8'}, gDyn);
+      el('circle', {cx:L0, cy:Y(1), r:4, fill:'#a8442c'}, gDyn);
+      document.getElementById('env-read').textContent =
+        'α = '+al.toFixed(2)+'　包络 e^(αx) 在 x = 6 处 '+Math.exp(6*al).toFixed(3)+'　周期 3.1416';
+    });
+  })();
+})();
+</script>
+</body>
+</html>
