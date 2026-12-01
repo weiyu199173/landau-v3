@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../assets/paper.css">
 <link rel="stylesheet" href="../assets/symbols.css">
 <script src="../assets/paper.js"></script>
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -29,7 +30,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 4 卷 · 第 3 章 · L3-17</span></div>
   <h1>Sturm–Liouville 理论：本征函数的统一框架</h1>
-  <p class="standfirst">桌上摊着四张纸。第一张画一根弦的振动模态，函数是 \(\sin(n\pi x/L)\)；第二张画圆盘的角向温度，是 \(\cos n\theta\)；第三张画球面上的纬度驻波，是 \(P_l(\cos\theta)\)；第四张画鼓膜的径向波形，是 \(J_n(kr)\)。方程不同，区间不同，边界也不同。可是把四张纸的本征值各排成一列，都是实数、彼此正交、越来越大、趋向无穷——像同一个抽屉里拿出来的四把钥匙。</p>
+  <p class="standfirst">桌上摊着四张纸。第一张画一根弦的振动<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="1" data-start="18" data-end="19" tabindex="0">模</span>态，函数是 \(\sin(n\pi x/L)\)；第二张画圆盘的角向温度，是 \(\cos n\theta\)；第三张画球面上的纬度<span class="term" data-cat="C" data-term="t-vol04-0211" data-block="1" data-start="85" data-end="87" tabindex="0">驻波</span>，是 \(P_l(\cos\theta)\)；第四张画鼓膜的径向波形，是 \(J_n(kr)\)。方程不同，区间不同，边界也不同。可是把四张纸的<span class="term" data-cat="C" data-term="t-vol04-0180" data-block="1" data-start="159" data-end="162" tabindex="0">本征值</span>各排成一列，都是实数、彼此正交、越来越大、趋向无穷——像同一个抽屉里拿出来的四把钥匙。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -42,19 +43,19 @@
   <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该回哪一节补工具。</p>
   <p>一、\(\int_0^L\sin(n\pi x/L)\sin(m\pi x/L)\,\mathrm dx\) 在 \(n\ne m\) 时等于什么？二、分部积分 \(\int u v''\) 会吐出什么边界项？三、一个实对称矩阵的特征值有什么性质？</p>
   <details class="sol"><summary>对一下答案</summary><div class="a">
-    <p>一、等于零；\(n=m\) 时等于 \(L/2\)。这条正交性后面要被搬成带权版本；见 <a href="L3-07.html">L3-07</a>。</p>
+    <p>一、等于零；\(n=m\) 时等于 \(L/2\)。这条<span class="term" data-cat="C" data-term="t-vol04-0034" data-block="4" data-start="28" data-end="31" tabindex="0">正交性</span>后面要被搬成带权版本；见 <a href="L3-07.html">L3-07</a>。</p>
     <p>二、\(\int u v''=[uv']-\int u'v'\)，边界项 \([uv']\) 是两个端点上的值之差。整堂课的核心问题就是：这个边界项什么时候为零。</p>
-    <p>三、实特征值，不同特征值的特征向量正交。Sturm–Liouville 就是把这套线性代数搬到函数空间，算子换成微分算子，内积带一个权。</p>
+    <p>三、实特征值，不同特征值的特征向量正交。<span class="term" data-cat="T" data-term="t-vol04-0105" data-block="6" data-start="20" data-end="35" tabindex="0">Sturm–Liouville</span> 就是把这套线性代数搬到函数空间，算子换成微分算子，内积带一个权。</p>
   </div></details>
 </div>
 
 <p class="lede">先看一件小事：把方程乘一个因子，能不能让二阶导数那两项合成一个整体的导数？如果能，后面的所有结论——实谱、正交、完备——都不再依赖具体的函数长相，只依赖这个“整体导数”在边界上的行为。整节课就是把这件事做完。</p>
 
-<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> 本征值、<button type="button" class="sym-hit" data-sym="Pl" data-vol="4">P<sub>l</sub></button> Legendre 多项式、<button type="button" class="sym-hit" data-sym="Jn" data-vol="4">J<sub>n</sub></button> Bessel 函数、<button type="button" class="sym-hit" data-sym="phi" data-vol="4">φ</button> 场的取值。点一下看卡片。</p>
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> 本征值、<button type="button" class="sym-hit" data-sym="Pl" data-vol="4">P<sub>l</sub></button> <span class="term" data-cat="C" data-term="t-vol04-0230" data-block="8" data-start="17" data-end="29" tabindex="0">Legendre 多项式</span>、<button type="button" class="sym-hit" data-sym="Jn" data-vol="4">J<sub>n</sub></button> Bessel 函数、<button type="button" class="sym-hit" data-sym="phi" data-vol="4">φ</button> 场的取值。点一下看卡片。</p>
 
 <h2 id="s-L3-17-01">方程本来长得不一样，壳子只有一个</h2>
 
-<p>分离变量每做一次，都会掉出一个一维问题：一个二阶常微分方程，加一组齐次边界。热方程给出 \(-y''=\lambda y\)，圆盘给出欧拉方程，球面给出 Legendre 方程，柱面给出 Bessel 方程。四个方程的一阶项系数、零阶项系数、自变量区间全不相同。若每道题都单独证一遍“本征值实、本征函数正交”，这一章会变成四份重复劳动。</p>
+<p><span class="term" data-cat="C" data-term="t-vol04-0176" data-block="10" data-start="0" data-end="4" tabindex="0">分离变量</span>每做一次，都会掉出一个一维问题：一个二阶常微分方程，加一组齐次边界。<span class="term" data-cat="C" data-term="t-vol04-0169" data-block="10" data-start="38" data-end="41" tabindex="0">热方程</span>给出 \(-y''=\lambda y\)，圆盘给出<span class="term" data-cat="C" data-term="t-vol04-0232" data-block="10" data-start="67" data-end="71" tabindex="0">欧拉方程</span>，球面给出 Legendre 方程，柱面给出 Bessel 方程。四个方程的一阶项系数、零阶项系数、自变量区间全不相同。若每道题都单独证一遍“<span class="term" data-cat="C" data-term="t-vol04-0180" data-block="10" data-start="142" data-end="145" tabindex="0">本征值</span>实、<span class="term" data-cat="C" data-term="t-vol04-0103" data-block="10" data-start="147" data-end="151" tabindex="0">本征函数</span>正交”，这一章会变成四份重复劳动。</p>
 
 <p>把一般形式写出来。二阶线性方程总有</p>
 
@@ -68,13 +69,13 @@
   \[ p\,y''+\frac{p\,a_1}{a_2}\,y'+\frac{p\,a_0}{a_2}\,y=\lambda\frac{p}{a_2}\,y. \]
 </div>
 
-<p>要让前两项合成 \((py')'=py''+p'y'\)，只需 \(p'/p=a_1/a_2\)。这是一个可分离的一阶方程，解是</p>
+<p>要让前两项合成 \((py')'=py''+p'y'\)，只需 \(p'/p=a_1/a_2\)。这是一个<span class="term" data-cat="C" data-term="t-vol04-0240" data-block="13" data-start="53" data-end="56" tabindex="0">可分离</span>的一阶方程，解是</p>
 
 <div class="eq" id="eq-4-3-17-03">
   \[ p(x)=\exp\int\frac{a_1(x)}{a_2(x)}\,\mathrm dx\gt0. \]
 </div>
 
-<p>这一步在常微分方程里叫积分因子。用上它，方程变成 \((py')'+p(a_0/a_2)y=\lambda(p/a_2)y\)。两边乘 \(-1\)，并把 \(\lambda\) 整体换号（仍记作 \(\lambda\)），定义</p>
+<p>这一步在常微分方程里叫<span class="term" data-cat="C" data-term="t-vol04-0241" data-block="14" data-start="11" data-end="15" tabindex="0">积分因子</span>。用上它，方程变成 \((py')'+p(a_0/a_2)y=\lambda(p/a_2)y\)。两边乘 \(-1\)，并把 \(\lambda\) 整体换号（仍记作 \(\lambda\)），定义</p>
 
 <div class="eq" id="eq-4-3-17-04"><span class="no">(4.3.18)</span>
   \[ -\bigl(py'\bigr)'+qy=\lambda wy,\qquad q=-\frac{p\,a_0}{a_2},\quad w=\frac{p}{a_2}\gt0. \]
@@ -98,7 +99,7 @@
 <p>读表的方法只有一句：本征函数正交，不是因为它们“长得像正弦”，而是因为它们的算子都能写成同一个散度形式。函数长相是壳子的产物，不是原因。</p>
 
 <figure class="lab" id="fig-sl-family">
-  <div class="lab-head"><span class="fig-no">图 3-09</span><h3>同一族本征函数：阶数越高，零点越多，本征值越大</h3></div>
+  <div class="lab-head"><span class="fig-no">图 3-09</span><h3>同一族本征函数：阶数越高，<span class="term" data-cat="C" data-term="t-vol04-0070" data-block="18" data-start="13" data-end="15" tabindex="0">零点</span>越多，本征值越大</h3></div>
   <div class="lab-stage">
     <svg viewBox="0 0 720 360" role="img" aria-label="区间零到一上的正弦本征函数族，n 等于 2 被高亮，内部有一个零点，本征值约为 39.48">
       <title>正弦本征函数族</title>
@@ -110,7 +111,7 @@
 
 <h2 id="s-L3-17-02">自伴：把边界项算出来，看它是不是零</h2>
 
-<p>壳子的好处在于有一个恒等式，把“两个函数各作用一次算子”的差写成一个全导数。设</p>
+<p>壳子的好处在于有一个恒等式，把“两个函数各作用一次算子”的差写成一个<span class="term" data-cat="C" data-term="t-vol04-0191" data-block="21" data-start="34" data-end="37" tabindex="0">全导数</span>。设</p>
 
 <div class="eq" id="eq-4-3-17-05">
   \[ L=\frac1w\left[-\frac{\mathrm d}{\mathrm dx}\,p\,\frac{\mathrm d}{\mathrm dx}+q\right]. \]
@@ -128,7 +129,7 @@
   \[ \bigl[p(uv'-vu')\bigr]'=p'uv'+puv''-p'vu'-pvu''. \]
 </div>
 
-<p>逐项对照，正是上面四项整体取负。于是得到 Lagrange 恒等式</p>
+<p>逐项对照，正是上面四项整体取负。于是得到 <span class="term" data-cat="T" data-term="t-vol04-0242" data-block="24" data-start="21" data-end="33" tabindex="0">Lagrange 恒等式</span></p>
 
 <div class="eq" id="eq-4-3-17-08"><span class="no">(4.3.19)</span>
   \[ u\,(Lv)-v\,(Lu)=-\frac1w\frac{\mathrm d}{\mathrm dx}\Bigl[p\,(uv'-vu')\Bigr]. \]
@@ -152,12 +153,12 @@
 <p>四类边界都让边界项消失，于是 \(\int w\,uLv=\int w\,vLu\)。这就是自伴。注意它不是一个微分表达式的性质，而是“算子加边界”的整体性质：同一个 \(-y''\)，配 Dirichlet 是自伴的，把边界改成 \(y(0)=1\) 这种非齐次条件、或两端条件无法配成同一组 \(\alpha\)，边界项就消不掉，后面的正交定理也随之失效。</p>
 
 <div class="wrong">
-  <p><b>换了边界还在套正交定理。</b>在 \([0,1]\) 上解 \(-y''=\lambda y\)，一端取 \(y(0)=0\)、另一端取 \(y'(1)=1\)。这不是本征问题：非齐次边界让解的叠加失效，边界项也不再为零。正交性、实谱都失去前提。判断能不能用这套机器，先算 \([p(uv'-vu')]_a^b\)，不要看方程长得熟就动手。</p>
+  <p><b>换了边界还在套正交定理。</b>在 \([0,1]\) 上解 \(-y''=\lambda y\)，一端取 \(y(0)=0\)、另一端取 \(y'(1)=1\)。这不是本征问题：非齐次边界让解的叠加失效，边界项也不再为零。<span class="term" data-cat="C" data-term="t-vol04-0034" data-block="32" data-start="108" data-end="111" tabindex="0">正交性</span>、实谱都失去前提。判断能不能用这套机器，先算 \([p(uv'-vu')]_a^b\)，不要看方程长得熟就动手。</p>
 </div>
 
 <h2 id="s-L3-17-03">三条定理，一条一条拆</h2>
 
-<p><b>本征值实数。</b>设 \(Ly=\lambda y\)，边界是实系数的齐次条件。取 \(u=y\)、\(v=\bar y\)。共轭函数满足同一组实边界，因为条件里的系数都是实数。代入 Lagrange 恒等式并积分：</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0180" data-block="34" data-start="0" data-end="3" tabindex="0">本征值</span>实数。</b>设 \(Ly=\lambda y\)，边界是实系数的齐次条件。取 \(u=y\)、\(v=\bar y\)。<span class="term" data-cat="C" data-term="t-vol04-0043" data-block="34" data-start="60" data-end="64" tabindex="0">共轭函数</span>满足同一组实边界，因为条件里的系数都是实数。代入 <span class="term" data-cat="T" data-term="t-vol04-0242" data-block="34" data-start="89" data-end="101" tabindex="0">Lagrange 恒等式</span>并积分：</p>
 
 <div class="eq" id="eq-4-3-17-10">
   \[ (\bar\lambda-\lambda)\int_a^b w\,|y|^2\,\mathrm dx=-\Bigl[p\,(y\bar y'-\bar y y')\Bigr]_a^b=0. \]
@@ -169,24 +170,24 @@
   \[ \lambda\int_a^b w\,|y|^2\,\mathrm dx=\int_a^b\Bigl(p\,|y'|^2+q\,|y|^2\Bigr)\,\mathrm dx. \]
 </div>
 
-<p>这条叫 Rayleigh 恒等式，它给的是“本征值等于一个能量比”，不是实谱。两者常被混为一谈：实谱靠 \(u=y,v=\bar y\) 的反对称组合，非负性靠 \(u=v=y\) 的对称组合。拆开看，各自证的东西清清楚楚。</p>
+<p>这条叫 <span class="term" data-cat="T" data-term="t-vol04-0243" data-block="36" data-start="4" data-end="16" tabindex="0">Rayleigh 恒等式</span>，它给的是“本征值等于一个能量比”，不是实谱。两者常被混为一谈：实谱靠 \(u=y,v=\bar y\) 的反对称组合，非负性靠 \(u=v=y\) 的对称组合。拆开看，各自证的东西清清楚楚。</p>
 
 <p>从 (4.3.20) 还能读出一件事：若 \(q\ge0\)，右边是两个非负积分之和，故 \(\lambda\ge0\)。但 \(q\) 完全可以取负。取 \(q=-k^2\)，方程是 \(-y''-k^2y=\lambda y\)，即 \(y''+(\lambda+k^2)y=0\)，Dirichlet 给 \(\lambda_n=(n\pi/L)^2-k^2\)。只要 \(kL\gt\pi\)，最小的本征值就是负的。定理保证的是“实、正交、离散”，从不保证“非负”。</p>
 
-<p><b>本征函数带权正交。</b>设 \(\lambda_n\ne\lambda_m\)，取 \(u=y_n\)、\(v=y_m\)，同样代入并积分，边界项为零：</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0103" data-block="38" data-start="0" data-end="4" tabindex="0">本征函数</span><span class="term" data-cat="C" data-term="t-vol04-0244" data-block="38" data-start="4" data-end="8" tabindex="0">带权正交</span>。</b>设 \(\lambda_n\ne\lambda_m\)，取 \(u=y_n\)、\(v=y_m\)，同样代入并积分，边界项为零：</p>
 
 <div class="eq" id="eq-4-3-17-12"><span class="no">(4.3.21)</span>
   \[ (\lambda_n-\lambda_m)\int_a^b w\,y_n y_m\,\mathrm dx=0\ \Longrightarrow\ \int_a^b w\,y_n y_m\,\mathrm dx=0. \]
 </div>
 
-<p>证明只有两行，力量却很大：它不关心 \(y_n\) 是正弦、多项式还是 Bessel 函数，只关心它们是不是同一个自伴算子的本征函数。权 \(w\) 必须在积分里，因为算子作用一次会吐出 \(w\)。</p>
+<p>证明只有两行，力量却很大：它不关心 \(y_n\) 是正弦、多项式还是 Bessel 函数，只关心它们是不是同一个<span class="term" data-cat="C" data-term="t-vol04-0104" data-block="39" data-start="57" data-end="61" tabindex="0">自伴算子</span>的本征函数。权 \(w\) 必须在积分里，因为算子作用一次会吐出 \(w\)。</p>
 
 <div class="wrong">
-  <p><b>正交积分漏掉权函数。</b>在极坐标里写 \(\int_0^R J_n(k_nr)J_n(k_mr)\,\mathrm dr=0\)。Bessel 的权是 \(w=r\)，正确写法是 \(\int_0^R rJ_n(k_nr)J_n(k_mr)\,\mathrm dr=0\)。漏掉 \(r\) 后积分一般不为零；权不是可以随手取 1 的约定，它由方程与面积元共同决定。</p>
+  <p><b>正交积分漏掉<span class="term" data-cat="C" data-term="t-vol04-0052" data-block="40" data-start="6" data-end="9" tabindex="0">权函数</span>。</b>在<span class="term" data-cat="C" data-term="t-vol04-0016" data-block="40" data-start="11" data-end="14" tabindex="0">极坐标</span>里写 \(\int_0^R J_n(k_nr)J_n(k_mr)\,\mathrm dr=0\)。Bessel 的权是 \(w=r\)，正确写法是 \(\int_0^R rJ_n(k_nr)J_n(k_mr)\,\mathrm dr=0\)。漏掉 \(r\) 后积分一般不为零；权不是可以随手取 1 的约定，它由方程与面积元共同决定。</p>
 </div>
 
 <figure class="lab" id="fig-sl-orth">
-  <div class="lab-head"><span class="fig-no">图 3-10</span><h3>正交内积：两个不同模态的乘积，正负面积正好抵消</h3></div>
+  <div class="lab-head"><span class="fig-no">图 3-10</span><h3>正交内积：两个不同<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="41" data-start="9" data-end="10" tabindex="0">模</span>态的乘积，正负面积正好抵消</h3></div>
   <div class="lab-stage">
     <svg viewBox="0 0 720 380" role="img" aria-label="二阶与三阶正弦的乘积曲线正负面积抵消，累计积分在 x 等于一时回到零">
       <title>两个模态乘积的累计积分</title>
@@ -196,58 +197,58 @@
   <figcaption class="lab-foot"><p>左图是 \(y_2y_3=\sin2\pi x\sin3\pi x\) 在 \([0,1]\) 上的曲线，青色填正面积、朱红填负面积；右图是从 \(0\) 积到 \(x\) 的累计值 \(0.5[\sin\pi x/\pi-\sin5\pi x/(5\pi)]\)。累计曲线先升后降，最后回到 \(0.0000\)：正负面积精确抵消，这就是正交。把 \(m\) 换成 \(2\)，被积函数变成 \(\sin^22\pi x\)，恒非负，累计一路单调升到 \(0.5\)——同一模态给的是范数，不是零。</p></figcaption>
 </figure>
 
-<p><b>谱离散、无界。</b>把方程改写成积分方程（乘上下一课的格林函数），自伴正算子的谱是离散的，唯一的聚点在 \(+\infty\)。直观理由可以从 Rayleigh 商读出来：</p>
+<p><b>谱离散、无界。</b>把方程改写成积分方程（乘上下一课的<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="43" data-start="24" data-end="28" tabindex="0">格林函数</span>），自伴正算子的谱是离散的，唯一的聚点在 \(+\infty\)。直观理由可以从 <span class="term" data-cat="C" data-term="t-vol04-0245" data-block="43" data-start="69" data-end="79" tabindex="0">Rayleigh 商</span>读出来：</p>
 
 <div class="eq" id="eq-4-3-17-13">
   \[ \lambda=\frac{\int_a^b\bigl(p\,y'^2+q\,y^2\bigr)\mathrm dx}{\int_a^b w\,y^2\,\mathrm dx}. \]
 </div>
 
-<p>阶数越高，波形在同样区间里来回振荡越多次，\(y'\) 越大，分子被 \(|y'|^2\) 抬得越高，分母只按振幅缩放。所以本征值只能一级一级往上爬，没有上限。可以排序 \(\lambda_1\lt\lambda_2\lt\cdots\to\infty\)，一维正则问题每个本征值单重。</p>
+<p>阶数越高，波形在同样区间里来回振荡越多次，\(y'\) 越大，分子被 \(|y'|^2\) 抬得越高，分母只按振幅缩放。所以本征值只能一级一级往上爬，没有上限。可以排序 \(\lambda_1\lt\lambda_2\lt\cdots\to\infty\)，一维<span class="term" data-cat="C" data-term="t-vol04-0246" data-block="44" data-start="131" data-end="135" tabindex="0">正则问题</span>每个本征值单重。</p>
 
-<p>“正则”两个字有具体含义：\(p\) 在闭区间上必须为正。Legendre 的 \(p=1-x^2\) 在 \(x=\pm1\) 为零，Bessel 的 \(p=x\) 在 \(x=0\) 为零，Hermite 与 Laguerre 的区间本身无界。这类叫奇异 Sturm–Liouville 问题。端点不能硬加 Dirichlet，正确的条件是“解在端点有界”或“平方可积”，也叫自然边界条件。离散谱的结论仍然成立，但证明要单独处理端点。</p>
+<p>“正则”两个字有具体含义：\(p\) 在闭区间上必须为正。Legendre 的 \(p=1-x^2\) 在 \(x=\pm1\) 为零，Bessel 的 \(p=x\) 在 \(x=0\) 为零，Hermite 与 Laguerre 的区间本身无界。这类叫奇异 <span class="term" data-cat="T" data-term="t-vol04-0105" data-block="45" data-start="131" data-end="146" tabindex="0">Sturm–Liouville</span> 问题。端点不能硬加 Dirichlet，正确的条件是“解在端点有界”或“<span class="term" data-cat="C" data-term="t-vol04-0132" data-block="45" data-start="183" data-end="187" tabindex="0">平方可积</span>”，也叫<span class="term" data-cat="C" data-term="t-vol04-0247" data-block="45" data-start="191" data-end="197" tabindex="0">自然边界条件</span>。<span class="term" data-cat="C" data-term="t-vol04-0137" data-block="45" data-start="198" data-end="201" tabindex="0">离散谱</span>的结论仍然成立，但证明要单独处理端点。</p>
 
-<h2 id="s-L3-17-04">展开与 Parseval：把任意形状拆成模态</h2>
+<h2 id="s-L3-17-04">展开与 Parseval：把任意形状拆成<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="46" data-start="20" data-end="21" tabindex="0">模</span>态</h2>
 
-<p>完备性说，\(\{y_n\}\) 张成整个加权平方可积空间。于是源项、初值、边界数据都能展开：</p>
+<p><span class="term" data-cat="C" data-term="t-vol04-0248" data-block="47" data-start="0" data-end="3" tabindex="0">完备性</span>说，\(\{y_n\}\) 张成整个加权<span class="term" data-cat="C" data-term="t-vol04-0132" data-block="47" data-start="23" data-end="27" tabindex="0">平方可积</span>空间。于是源项、初值、<span class="term" data-cat="C" data-term="t-vol04-0231" data-block="47" data-start="38" data-end="42" tabindex="0">边界数据</span>都能展开：</p>
 
 <div class="eq" id="eq-4-3-17-14"><span class="no">(4.3.22)</span>
   \[ f(x)=\sum_{n=1}^{\infty}c_n y_n(x),\qquad c_n=\frac{\int_a^b w(x)f(x)y_n(x)\,\mathrm dx}{\int_a^b w(x)y_n^2(x)\,\mathrm dx}. \]
 </div>
 
-<p>系数的来历就是正交性：两边乘 \(wy_m\) 再积分，右边只有 \(n=m\) 那一项活着，立刻解出 \(c_m\)。分母是模长的平方，绝不能省。傅里叶系数的 \(2/L\)、Legendre 系数的 \((2l+1)/2\)、Bessel 系数的 \(2/(R^2J_{n+1}^2)\)，全是同一个公式在不同 \(w\) 下的具体值。</p>
+<p>系数的来历就是<span class="term" data-cat="C" data-term="t-vol04-0034" data-block="48" data-start="7" data-end="10" tabindex="0">正交性</span>：两边乘 \(wy_m\) 再积分，右边只有 \(n=m\) 那一项活着，立刻解出 \(c_m\)。分母是<span class="term" data-cat="C" data-term="t-vol04-0125" data-block="48" data-start="63" data-end="65" tabindex="0">模长</span>的平方，绝不能省。傅里叶系数的 \(2/L\)、Legendre 系数的 \((2l+1)/2\)、Bessel 系数的 \(2/(R^2J_{n+1}^2)\)，全是同一个公式在不同 \(w\) 下的具体值。</p>
 
-<p>把展开式平方再积分，交叉项因正交全部消失，得到 Parseval 等式：</p>
+<p>把展开式平方再积分，交叉项因正交全部消失，得到 <span class="term" data-cat="T" data-term="t-vol04-0116" data-block="49" data-start="24" data-end="35" tabindex="0">Parseval 等式</span>：</p>
 
 <div class="eq" id="eq-4-3-17-15">
   \[ \int_a^b w\,f^2\,\mathrm dx=\sum_{n=1}^{\infty}c_n^2\int_a^b w\,y_n^2\,\mathrm dx. \]
 </div>
 
-<p>物理读法是能量账：总能量等于各模态能量之和，没有交叉项偷走能量。第 8 课傅里叶的 Parseval、第 12 课采样定理的能量关系，都是它的特例。</p>
+<p>物理读法是能量账：总能量等于各模态能量之和，没有交叉项偷走能量。第 8 课傅里叶的 Parseval、第 12 课<span class="term" data-cat="T" data-term="t-vol04-0189" data-block="50" data-start="57" data-end="61" tabindex="0">采样定理</span>的能量关系，都是它的特例。</p>
 
-<p>收敛分三层，别混。\(L^2_w\) 收敛只保证 \(\int w(f-S_N)^2\to0\)，允许个别点甚至一整段上偏离；逐点收敛要求 \(f\) 分段光滑且满足边界；一致收敛还要 \(f\) 连续、端点匹配。三层层层加码，不能互相推出。\(f(x)=x\) 在 \([0,1]\) 上用正弦展开就是现成的例子：它满足 \(f(0)=0\) 却不满足 \(f(1)=0\)，能量误差一路归零，端点附近却始终翘着一块，\(N\to\infty\) 时最大偏离约 \(1.18\)，不随 \(N\) 缩小。</p>
+<p>收敛分三层，别混。\(L^2_w\) 收敛只保证 \(\int w(f-S_N)^2\to0\)，允许个别点甚至一整段上偏离；<span class="term" data-cat="C" data-term="t-vol04-0111" data-block="51" data-start="63" data-end="67" tabindex="0">逐点收敛</span>要求 \(f\) 分段光滑且满足边界；<span class="term" data-cat="C" data-term="t-vol04-0064" data-block="51" data-start="86" data-end="90" tabindex="0">一致收敛</span>还要 \(f\) 连续、端点匹配。三层层层加码，不能互相推出。\(f(x)=x\) 在 \([0,1]\) 上用正弦展开就是现成的例子：它满足 \(f(0)=0\) 却不满足 \(f(1)=0\)，能量误差一路归零，端点附近却始终翘着一块，\(N\to\infty\) 时最大偏离约 \(1.18\)，不随 \(N\) 缩小。</p>
 
 <h2 id="s-L3-17-05">装进偏微分方程的四个步骤</h2>
 
-<p>这套框架的用途不在证明，而在“不必每次重证”。拿到一个可分离的线性偏微分方程，按四步走：</p>
+<p>这套框架的用途不在证明，而在“不必每次重证”。拿到一个<span class="term" data-cat="C" data-term="t-vol04-0240" data-block="53" data-start="27" data-end="30" tabindex="0">可分离</span>的线性偏微分方程，按四步走：</p>
 
 <ol>
   <li><b>化成标准形。</b>把空间本征问题写成 \(-(py')'+qy=\lambda wy\)，读出 \(p,q,w\) 与区间，并检查 \(p\) 在端点是否为零。</li>
-  <li><b>解本征问题。</b>得到 \(\lambda_n\) 与 \(y_n\)，记下模长 \(\int wy_n^2\)。奇异问题用有界性代替端点条件。</li>
+  <li><b>解本征问题。</b>得到 \(\lambda_n\) 与 \(y_n\)，记下<span class="term" data-cat="C" data-term="t-vol04-0125" data-block="55" data-start="35" data-end="37" tabindex="0">模长</span> \(\int wy_n^2\)。奇异问题用有界性代替端点条件。</li>
   <li><b>展开源或初值。</b>用 (4.3.22) 算系数，权不能漏。</li>
-  <li><b>代时间因子。</b>热方程乘 \(\mathrm e^{-\alpha\lambda_nt}\)；波动方程乘 \(\cos(c\sqrt{\lambda_n}\,t)\) 与 \(\sin(c\sqrt{\lambda_n}\,t)\)；稳态问题除以 \(\lambda_n\)。</li>
+  <li><b>代时间因子。</b><span class="term" data-cat="C" data-term="t-vol04-0169" data-block="57" data-start="6" data-end="9" tabindex="0">热方程</span>乘 \(\mathrm e^{-\alpha\lambda_nt}\)；<span class="term" data-cat="C" data-term="t-vol04-0171" data-block="57" data-start="45" data-end="49" tabindex="0">波动方程</span>乘 \(\cos(c\sqrt{\lambda_n}\,t)\) 与 \(\sin(c\sqrt{\lambda_n}\,t)\)；<span class="term" data-cat="C" data-term="t-vol04-0179" data-block="57" data-start="115" data-end="117" tabindex="0">稳态</span>问题除以 \(\lambda_n\)。</li>
 </ol>
 
-<p>两个常见几何可以直接对照。矩形膜 \(0\lt x\lt a\)、\(0\lt y\lt b\)，本征函数是 \(\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}\)，本征值</p>
+<p>两个常见几何可以直接对照。矩形膜 \(0\lt x\lt a\)、\(0\lt y\lt b\)，<span class="term" data-cat="C" data-term="t-vol04-0103" data-block="58" data-start="49" data-end="53" tabindex="0">本征函数</span>是 \(\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}\)，<span class="term" data-cat="C" data-term="t-vol04-0180" data-block="58" data-start="100" data-end="103" tabindex="0">本征值</span></p>
 
 <div class="eq" id="eq-4-3-17-16">
   \[ \lambda_{mn}=\pi^2\left(\frac{m^2}{a^2}+\frac{n^2}{b^2}\right). \]
 </div>
 
-<p>二维问题被拆成两个一维 SL 问题的乘积，二维本征值就是两个一维本征值之和。这不是新定理，是“乘积分离 + 同一套壳子”的直接结果。圆形膜则是 \(J_n(k_{nm}r)\cos n\theta\)，径向是奇异 SL，本征值由 \(J_n(kR)=0\) 的零点给出，第 19 课细讲。</p>
+<p>二维问题被拆成两个一维 <span class="term" data-cat="T" data-term="t-vol04-0105" data-block="59" data-start="12" data-end="17" tabindex="0">SL 问题</span>的乘积，二维本征值就是两个一维本征值之和。这不是新定理，是“乘积分离 + 同一套壳子”的直接结果。圆形膜则是 \(J_n(k_{nm}r)\cos n\theta\)，径向是奇异 SL，本征值由 \(J_n(kR)=0\) 的<span class="term" data-cat="C" data-term="t-vol04-0070" data-block="59" data-start="130" data-end="132" tabindex="0">零点</span>给出，第 19 课细讲。</p>
 
 <h2 id="s-L3-17-06">算例：从正弦族到 Legendre 展开</h2>
 
-<p><b>算例 17.1。</b>取 \(p=w=1\)、\(q=0\)、区间 \([0,1]\)、Dirichlet 边界。验证 \(y_1=\sin\pi x\) 与 \(y_2=\sin2\pi x\) 正交，并算本征值与范数。</p>
+<p><b>算例 17.1。</b>取 \(p=w=1\)、\(q=0\)、区间 \([0,1]\)、Dirichlet 边界。验证 \(y_1=\sin\pi x\) 与 \(y_2=\sin2\pi x\) 正交，并算<span class="term" data-cat="C" data-term="t-vol04-0180" data-block="61" data-start="101" data-end="104" tabindex="0">本征值</span>与范数。</p>
 
 <p>正交积分用积化和差：</p>
 
@@ -261,15 +262,15 @@
   \[ \int_0^1\sin^2(n\pi x)\,\mathrm dx=\frac12, \]
 </div>
 
-<p>与 \(n\) 无关。第 15 课里那个 \(2/L\) 因子，就是这条在 \(L=1\) 时的样子。Rayleigh 商：\(y_1'=\pi\cos\pi x\)，\(\int_0^1y_1'^2=\pi^2/2\)，分母 \(1/2\)，故 \(\lambda_1=\pi^2=9.8696\)；同理 \(\lambda_2=(2\pi)^2=39.478\)。</p>
+<p>与 \(n\) 无关。第 15 课里那个 \(2/L\) 因子，就是这条在 \(L=1\) 时的样子。<span class="term" data-cat="C" data-term="t-vol04-0245" data-block="64" data-start="51" data-end="61" tabindex="0">Rayleigh 商</span>：\(y_1'=\pi\cos\pi x\)，\(\int_0^1y_1'^2=\pi^2/2\)，分母 \(1/2\)，故 \(\lambda_1=\pi^2=9.8696\)；同理 \(\lambda_2=(2\pi)^2=39.478\)。</p>
 
 <p>数值核对：用梯形法（\(\Delta x=0.01\)）算正交积分，得 \(-3\times10^{-4}\)。非零但接近零，误差全部来自离散化；精确值为 \(0\)。这条小账提醒一件事：数值上“接近零”与“恒等于零”要分开看，定理给的是后者。</p>
 
-<p>量纲：\(\lambda\) 的量纲是 \([p]/([w]\ell^2)\)。本题 \(p=w=1\) 无量纲、\(x\) 以“单位长度”计，故 \(\lambda\) 无量纲；若 \(x\) 以 m 计，则 \(\lambda\) 的单位是 \(\mathrm{m^{-2}}\)。适用条件：\(p=1\gt0\) 在整个闭区间，属于正则问题。</p>
+<p>量纲：\(\lambda\) 的量纲是 \([p]/([w]\ell^2)\)。本题 \(p=w=1\) 无量纲、\(x\) 以“单位长度”计，故 \(\lambda\) 无量纲；若 \(x\) 以 m 计，则 \(\lambda\) 的单位是 \(\mathrm{m^{-2}}\)。适用条件：\(p=1\gt0\) 在整个闭区间，属于<span class="term" data-cat="C" data-term="t-vol04-0246" data-block="66" data-start="169" data-end="173" tabindex="0">正则问题</span>。</p>
 
-<p><b>算例 17.2。</b>在 \([-1,1]\) 上把 \(f(x)=x^2\) 按 Legendre 多项式展开。已知 \(P_0=1\)、\(P_1=x\)、\(P_2=(3x^2-1)/2\)。</p>
+<p><b>算例 17.2。</b>在 \([-1,1]\) 上把 \(f(x)=x^2\) 按 <span class="term" data-cat="C" data-term="t-vol04-0230" data-block="67" data-start="39" data-end="51" tabindex="0">Legendre 多项式</span>展开。已知 \(P_0=1\)、\(P_1=x\)、\(P_2=(3x^2-1)/2\)。</p>
 
-<p>先用对称性剪枝。\(x^2\) 是偶函数，\(P_1\) 是奇函数，带权 \(w=1\) 的正交性直接给 \(c_1=0\)。系数 \(c_0\)：分母 \(\int_{-1}^1P_0^2=2\)，分子 \(\int_{-1}^1x^2\,\mathrm dx=2/3\)，故 \(c_0=1/3\)。</p>
+<p>先用对称性剪枝。\(x^2\) 是<span class="term" data-cat="C" data-term="t-vol04-0108" data-block="68" data-start="17" data-end="20" tabindex="0">偶函数</span>，\(P_1\) 是<span class="term" data-cat="C" data-term="t-vol04-0080" data-block="68" data-start="30" data-end="33" tabindex="0">奇函数</span>，带权 \(w=1\) 的<span class="term" data-cat="C" data-term="t-vol04-0034" data-block="68" data-start="46" data-end="49" tabindex="0">正交性</span>直接给 \(c_1=0\)。系数 \(c_0\)：分母 \(\int_{-1}^1P_0^2=2\)，分子 \(\int_{-1}^1x^2\,\mathrm dx=2/3\)，故 \(c_0=1/3\)。</p>
 
 <p>系数 \(c_2\)：分母 \(\int_{-1}^1P_2^2=2/5\)。分子</p>
 
@@ -294,26 +295,26 @@
 <p>能量账分毫不差。量纲：\(x\) 是无量纲的归一化坐标，系数与 \(f\) 同量纲，Legendre 多项式本身无量纲。适用条件：\(p=1-x^2\) 在 \(\pm1\) 为零，属奇异 SL，端点只要求有界。</p>
 
 <div class="note">
-  <p><b>奇异端点不是漏洞。</b>Legendre 方程在 \(x=\pm1\) 有正则奇点，强加 \(y(\pm1)=0\) 会把合法的多项式解删掉。正确做法是只要求解有界，让方程自己在端点挑选。第 19 课会看到，这个“有界”要求恰好把 \(l\) 逼成非负整数。</p>
+  <p><b>奇异端点不是漏洞。</b>Legendre 方程在 \(x=\pm1\) 有<span class="term" data-cat="C" data-term="t-vol04-0249" data-block="74" data-start="34" data-end="38" tabindex="0">正则奇点</span>，强加 \(y(\pm1)=0\) 会把合法的多项式解删掉。正确做法是只要求解有界，让方程自己在端点挑选。第 19 课会看到，这个“有界”要求恰好把 \(l\) 逼成非负整数。</p>
 </div>
 
 <h2 id="s-L3-17-07">边界：自伴的账，什么时候不平</h2>
 
 <p>这套框架的前提是一条一条列得出来的：\(p\gt0\)、\(w\gt0\)、区间有限、边界齐次且能把边界项消掉。任何一条不成立，结论就要重证。区间无界时，端点项不再由“边界值”控制，而由解在无穷远的衰减速度控制；衰减不够快，积分发散，自伴和正交都无从谈起。Hermite 与 Laguerre 的多项式要靠权 \(e^{-x^2}\)、\(e^{-x}\) 把积分压住，这不是装饰，是让内积有限的必要条件。</p>
 
-<p>系数的光滑性也要看。\(p\) 在某点为零时，方程在那里是奇点，两个线性无关解里通常有一个发散；我们丢掉发散的支，等于替方程选了一个边界条件。这一步合法，但必须点名：它叫“自然边界条件”，不是“忽略奇点”。</p>
+<p>系数的光滑性也要看。\(p\) 在某点为零时，方程在那里是<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="77" data-start="29" data-end="31" tabindex="0">奇点</span>，两个线性无关解里通常有一个发散；我们丢掉发散的支，等于替方程选了一个边界条件。这一步合法，但必须点名：它叫“<span class="term" data-cat="C" data-term="t-vol04-0247" data-block="77" data-start="86" data-end="92" tabindex="0">自然边界条件</span>”，不是“忽略奇点”。</p>
 
-<p>最后，自伴保证谱实、正交、离散，却不保证本征函数有初等表达式。绝大多数变系数问题只有数值谱；理论的价值在于先把“能问什么”框住——系数怎么算、能量怎么算、误差按什么收敛，都从同一个恒等式出来。下一课把 \(1/\lambda_n\) 装进一个积分核，点源的响应就有了闭式表达。</p>
+<p>最后，自伴保证谱实、正交、离散，却不保证<span class="term" data-cat="C" data-term="t-vol04-0103" data-block="78" data-start="20" data-end="24" tabindex="0">本征函数</span>有初等表达式。绝大多数变系数问题只有数值谱；理论的价值在于先把“能问什么”框住——系数怎么算、能量怎么算、误差按什么收敛，都从同一个恒等式出来。下一课把 \(1/\lambda_n\) 装进一个积分核，点源的响应就有了闭式表达。</p>
 
 <h2 id="s-L3-17-08">练习</h2>
 
 <div class="ex">
-  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>证明 \(\{\sin(n\pi x/L)\}\) 在 \([0,L]\) 上带权 \(1\) 正交，范数为 \(L/2\)，并用 Rayleigh 商求 \(\lambda_n\)。</span></p>
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>证明 \(\{\sin(n\pi x/L)\}\) 在 \([0,L]\) 上带权 \(1\) 正交，范数为 \(L/2\)，并用 <span class="term" data-cat="C" data-term="t-vol04-0245" data-block="80" data-start="69" data-end="79" tabindex="0">Rayleigh 商</span>求 \(\lambda_n\)。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>正交：</b>对 \(n\ne m\)，积化和差给 \(\frac12\int_0^L\bigl[\cos\frac{(n-m)\pi x}{L}-\cos\frac{(n+m)\pi x}{L}\bigr]\mathrm dx\)。两项在 \([0,L]\) 上都积了整数个完整周期，各自的积分为零，故整体为零。</p>
     <p><b>范数：</b>\(n=m\) 时第一项变成 \(\cos0=1\)，积分给 \(L/2\)；第二项仍积一个整周期，为零。所以 \(\int_0^L\sin^2=L/2\)。</p>
     <p><b>Rayleigh：</b>\(y_n'=(n\pi/L)\cos(n\pi x/L)\)，\(\int y_n'^2=(n\pi/L)^2L/2\)，除以 \(\int y_n^2=L/2\)，得 \(\lambda_n=n^2\pi^2/L^2\)，与直接解 \(-y''=\lambda y\) 一致。</p>
-    <p><b>要点：</b>Rayleigh 商对本征函数取精确值，对试探函数给上界，这是第 22 课变分原理的入口。</p>
+    <p><b>要点：</b>Rayleigh 商对<span class="term" data-cat="C" data-term="t-vol04-0103" data-block="84" data-start="14" data-end="18" tabindex="0">本征函数</span>取精确值，对试探函数给上界，这是第 22 课<span class="term" data-cat="C" data-term="t-vol04-0250" data-block="84" data-start="40" data-end="42" tabindex="0">变分</span>原理的入口。</p>
   </div></details>
 </div>
 
@@ -322,22 +323,666 @@
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>系数：</b>\(b_n=2\int_0^1x\sin(n\pi x)\,\mathrm dx=2\bigl[-\frac{x\cos n\pi x}{n\pi}+\frac{\sin n\pi x}{n^2\pi^2}\bigr]_0^1=\frac{2(-1)^{n+1}}{n\pi}\)。</p>
     <p><b>展开：</b>\(x=\sum_{n\ge1}\frac{2(-1)^{n+1}}{n\pi}\sin(n\pi x)\)，\(0\lt x\lt1\)。</p>
-    <p><b>端点：</b>\(x=1\) 时右边所有 \(\sin n\pi=0\)，和为 \(0\)，而 \(f(1)=1\)。这是端点不匹配的典型：级数在端点收敛到跳跃两侧的平均值 \(0\)，与函数值差一整截。靠近端点处最大的过冲约 \(1.18\)，随项数增加只往里挤、不降低。</p>
+    <p><b>端点：</b>\(x=1\) 时右边所有 \(\sin n\pi=0\)，和为 \(0\)，而 \(f(1)=1\)。这是端点不匹配的典型：级数在端点收敛到跳跃两侧的平均值 \(0\)，与函数值差一整截。靠近端点处最大的<span class="term" data-cat="C" data-term="t-vol04-0106" data-block="88" data-start="106" data-end="108" tabindex="0">过冲</span>约 \(1.18\)，随项数增加只往里挤、不降低。</p>
     <p><b>Parseval：</b>左边 \(\int_0^1x^2=\frac13\)；右边 \(\sum b_n^2\cdot\frac12=\sum\frac{2}{n^2\pi^2}=\frac{2}{\pi^2}\cdot\frac{\pi^2}{6}=\frac13\)，对上。</p>
     <p><b>要点：</b>能量账永远成立，逐点行为却要看边界匹配。两条结论可以同时为真。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>取 \(p=w=1\)、\(q=-k^2\lt0\)、区间 \([0,L]\)、Dirichlet 边界。本征值可以为负吗？举例说明。</span></p>
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>取 \(p=w=1\)、\(q=-k^2\lt0\)、区间 \([0,L]\)、Dirichlet 边界。<span class="term" data-cat="C" data-term="t-vol04-0180" data-block="91" data-start="59" data-end="62" tabindex="0">本征值</span>可以为负吗？举例说明。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>方程：</b>\(-y''-k^2y=\lambda y\)，即 \(y''+(\lambda+k^2)y=0\)。Dirichlet 给 \(\lambda+k^2=(n\pi/L)^2\)，故 \(\lambda_n=(n\pi/L)^2-k^2\)。</p>
     <p><b>负值条件：</b>当 \(kL\gt\pi\)，最小的 \(\lambda_1\) 已经小于零。取 \(L=1\)、\(k=4\)：\(\lambda_1=\pi^2-16=9.8696-16=-6.130\)。</p>
-    <p><b>时间行为：</b>若这是热方程的空间部分，时间因子是 \(\mathrm e^{-\alpha\lambda_1t}=\mathrm e^{+6.13\alpha t}\)，解指数增长。物理上是内部强反应项或负扩散导致的不稳定；数学上完全合法，因为 \(q\lt0\) 推翻了非负性的前提。</p>
+    <p><b>时间行为：</b>若这是<span class="term" data-cat="C" data-term="t-vol04-0169" data-block="94" data-start="8" data-end="11" tabindex="0">热方程</span>的空间部分，时间因子是 \(\mathrm e^{-\alpha\lambda_1t}=\mathrm e^{+6.13\alpha t}\)，解指数增长。物理上是内部强反应项或负扩散导致的不稳定；数学上完全合法，因为 \(q\lt0\) 推翻了非负性的前提。</p>
     <p><b>要点：</b>SL 定理保证“实、正交、离散”，不保证非负。把前提写清楚，比记住结论更重要。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L3-17">
+<h2 id="glossary-title-L3-17">本节词条 <small>70 处 · 42 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol04-0007" data-cat="C" data-name="模" data-status="pending">
+<summary><span class="gloss-entry-name">模</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">箭头有多长。复数 z=x+iy 的模是 √(x²+y²)，永远不会是负数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算复数的长度、判断收敛、估计积分大小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="18" data-end="19" data-snippet="模"><button type="button" class="gloss-jump" data-block="1" data-start="18" data-end="19" data-snippet="模">本节开头 · 模</button></li>
+<li class="gloss-occ" data-block="41" data-start="9" data-end="10" data-snippet="模"><button type="button" class="gloss-jump" data-block="41" data-start="9" data-end="10" data-snippet="模">三条定理，一条一条拆 · 模</button></li>
+<li class="gloss-occ" data-block="42" data-start="238" data-end="239" data-snippet="模"><button type="button" class="gloss-jump" data-block="42" data-start="238" data-end="239" data-snippet="模">三条定理，一条一条拆 · 模</button></li>
+<li class="gloss-occ" data-block="46" data-start="20" data-end="21" data-snippet="模"><button type="button" class="gloss-jump" data-block="46" data-start="20" data-end="21" data-snippet="模">展开与 Parseval：把任意形状拆成模态 · 模</button></li>
+<li class="gloss-occ" data-block="50" data-start="15" data-end="16" data-snippet="模"><button type="button" class="gloss-jump" data-block="50" data-start="15" data-end="16" data-snippet="模">展开与 Parseval：把任意形状拆成模态 · 模</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0211" data-cat="C" data-name="驻波" data-status="pending">
+<summary><span class="gloss-entry-name">驻波</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">看上去原地上下、不往前跑的振动图案。其实是两列等大反向的行波叠在一起。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释琴弦和管乐器的音高；算两端固定弦的振动。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="85" data-end="87" data-snippet="驻波"><button type="button" class="gloss-jump" data-block="1" data-start="85" data-end="87" data-snippet="驻波">本节开头 · 驻波</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0180" data-cat="C" data-name="本征值" data-status="pending">
+<summary><span class="gloss-entry-name">本征值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个特殊倍数：某个形状经过这套操作后，只是被拉长或缩短，方向不变，那个倍数就叫本征值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">定驻波的频率；定热传导衰减的快慢。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="159" data-end="162" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="1" data-start="159" data-end="162" data-snippet="本征值">本节开头 · 本征值</button></li>
+<li class="gloss-occ" data-block="8" data-start="10" data-end="13" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="8" data-start="10" data-end="13" data-snippet="本征值">本节开头 · 本征值</button></li>
+<li class="gloss-occ" data-block="10" data-start="142" data-end="145" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="10" data-start="142" data-end="145" data-snippet="本征值">方程本来长得不一样，壳子只有一个 · 本征值</button></li>
+<li class="gloss-occ" data-block="16" data-start="50" data-end="53" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="16" data-start="50" data-end="53" data-snippet="本征值">方程本来长得不一样，壳子只有一个 · 本征值</button></li>
+<li class="gloss-occ" data-block="18" data-start="18" data-end="21" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="18" data-start="18" data-end="21" data-snippet="本征值">方程本来长得不一样，壳子只有一个 · 本征值</button></li>
+<li class="gloss-occ" data-block="19" data-start="142" data-end="145" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="19" data-start="142" data-end="145" data-snippet="本征值">方程本来长得不一样，壳子只有一个 · 本征值</button></li>
+<li class="gloss-occ" data-block="34" data-start="0" data-end="3" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="34" data-start="0" data-end="3" data-snippet="本征值">三条定理，一条一条拆 · 本征值</button></li>
+<li class="gloss-occ" data-block="36" data-start="22" data-end="25" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="36" data-start="22" data-end="25" data-snippet="本征值">三条定理，一条一条拆 · 本征值</button></li>
+<li class="gloss-occ" data-block="37" data-start="204" data-end="207" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="37" data-start="204" data-end="207" data-snippet="本征值">三条定理，一条一条拆 · 本征值</button></li>
+<li class="gloss-occ" data-block="44" data-start="62" data-end="65" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="44" data-start="62" data-end="65" data-snippet="本征值">三条定理，一条一条拆 · 本征值</button></li>
+<li class="gloss-occ" data-block="44" data-start="137" data-end="140" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="44" data-start="137" data-end="140" data-snippet="本征值">三条定理，一条一条拆 · 本征值</button></li>
+<li class="gloss-occ" data-block="58" data-start="100" data-end="103" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="58" data-start="100" data-end="103" data-snippet="本征值">装进偏微分方程的四个步骤 · 本征值</button></li>
+<li class="gloss-occ" data-block="59" data-start="23" data-end="26" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="59" data-start="23" data-end="26" data-snippet="本征值">装进偏微分方程的四个步骤 · 本征值</button></li>
+<li class="gloss-occ" data-block="59" data-start="32" data-end="35" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="59" data-start="32" data-end="35" data-snippet="本征值">装进偏微分方程的四个步骤 · 本征值</button></li>
+<li class="gloss-occ" data-block="59" data-start="110" data-end="113" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="59" data-start="110" data-end="113" data-snippet="本征值">装进偏微分方程的四个步骤 · 本征值</button></li>
+<li class="gloss-occ" data-block="61" data-start="101" data-end="104" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="61" data-start="101" data-end="104" data-snippet="本征值">算例：从正弦族到 Legendre 展开 · 本征值</button></li>
+<li class="gloss-occ" data-block="91" data-start="59" data-end="62" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="91" data-start="59" data-end="62" data-snippet="本征值">练习 · 本征值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0034" data-cat="C" data-name="正交性" data-status="pending">
+<summary><span class="gloss-entry-name">正交性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个函数相乘后在一个周期上积分为零。不同频率的正弦、余弦彼此都正交。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求傅里叶系数；把函数看成无穷维向量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="28" data-end="31" data-snippet="正交性"><button type="button" class="gloss-jump" data-block="4" data-start="28" data-end="31" data-snippet="正交性">本节开头 · 正交性</button></li>
+<li class="gloss-occ" data-block="32" data-start="108" data-end="111" data-snippet="正交性"><button type="button" class="gloss-jump" data-block="32" data-start="108" data-end="111" data-snippet="正交性">自伴：把边界项算出来，看它是不是零 · 正交性</button></li>
+<li class="gloss-occ" data-block="48" data-start="7" data-end="10" data-snippet="正交性"><button type="button" class="gloss-jump" data-block="48" data-start="7" data-end="10" data-snippet="正交性">展开与 Parseval：把任意形状拆成模态 · 正交性</button></li>
+<li class="gloss-occ" data-block="68" data-start="46" data-end="49" data-snippet="正交性"><button type="button" class="gloss-jump" data-block="68" data-start="46" data-end="49" data-snippet="正交性">算例：从正弦族到 Legendre 展开 · 正交性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0105" data-cat="T" data-name="Sturm–Liouville" data-status="pending">
+<summary><span class="gloss-entry-name">Sturm–Liouville</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一套统一说法：把各种二阶方程都写成“先求导再乘权”的样子，于是那些特殊数全是实数，对应的波形两两正好相抵，可以一次证完。</dd>
+<dt>谁提出</dt><dd class="gloss-who">施图姆（Sturm）与刘维尔（Liouville）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">统一处理正弦、Legendre、Bessel 的展开；判断边界条件能不能用。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="20" data-end="35" data-snippet="Sturm–Liouville"><button type="button" class="gloss-jump" data-block="6" data-start="20" data-end="35" data-snippet="Sturm–Liouville">本节开头 · Sturm–Liouville</button></li>
+<li class="gloss-occ" data-block="45" data-start="131" data-end="146" data-snippet="Sturm–Liouville"><button type="button" class="gloss-jump" data-block="45" data-start="131" data-end="146" data-snippet="Sturm–Liouville">三条定理，一条一条拆 · Sturm–Liouville</button></li>
+<li class="gloss-occ" data-block="59" data-start="12" data-end="17" data-snippet="SL 问题"><button type="button" class="gloss-jump" data-block="59" data-start="12" data-end="17" data-snippet="SL 问题">装进偏微分方程的四个步骤 · SL 问题</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0230" data-cat="C" data-name="Legendre 多项式" data-status="pending">
+<summary><span class="gloss-entry-name">Legendre 多项式</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一串只含 x 的整式：1、x、(3x²−1)/2……球面上随纬度变化的花纹，都是它们拼出来的。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算球外的多极场；在球坐标下解方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="17" data-end="29" data-snippet="Legendre 多项式"><button type="button" class="gloss-jump" data-block="8" data-start="17" data-end="29" data-snippet="Legendre 多项式">本节开头 · Legendre 多项式</button></li>
+<li class="gloss-occ" data-block="67" data-start="39" data-end="51" data-snippet="Legendre 多项式"><button type="button" class="gloss-jump" data-block="67" data-start="39" data-end="51" data-snippet="Legendre 多项式">算例：从正弦族到 Legendre 展开 · Legendre 多项式</button></li>
+<li class="gloss-occ" data-block="73" data-start="42" data-end="54" data-snippet="Legendre 多项式"><button type="button" class="gloss-jump" data-block="73" data-start="42" data-end="54" data-snippet="Legendre 多项式">算例：从正弦族到 Legendre 展开 · Legendre 多项式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0176" data-cat="C" data-name="分离变量" data-status="pending">
+<summary><span class="gloss-entry-name">分离变量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">假设解能拆成一个只管时间、一个只管空间的因子相乘，把一个大方程拆成两个小方程。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解有限长杆的热传导；解鼓面、管子的振动。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="0" data-end="4" data-snippet="分离变量"><button type="button" class="gloss-jump" data-block="10" data-start="0" data-end="4" data-snippet="分离变量">方程本来长得不一样，壳子只有一个 · 分离变量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0169" data-cat="C" data-name="热方程" data-status="pending">
+<summary><span class="gloss-entry-name">热方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">描写温度怎样从热的地方慢慢流到冷的地方的方程：某点的温度变化快慢，正比于周围有多不均匀。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算金属杆、房间、芯片的温度分布；算扩散。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="38" data-end="41" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="10" data-start="38" data-end="41" data-snippet="热方程">方程本来长得不一样，壳子只有一个 · 热方程</button></li>
+<li class="gloss-occ" data-block="57" data-start="6" data-end="9" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="57" data-start="6" data-end="9" data-snippet="热方程">装进偏微分方程的四个步骤 · 热方程</button></li>
+<li class="gloss-occ" data-block="94" data-start="8" data-end="11" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="94" data-start="8" data-end="11" data-snippet="热方程">练习 · 热方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0232" data-cat="C" data-name="欧拉方程" data-status="pending">
+<summary><span class="gloss-entry-name">欧拉方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种系数里带自变量的方程，猜答案是 x 的某个幂次，就能解出来。</dd>
+<dt>谁提出</dt><dd class="gloss-who">欧拉（Euler）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解圆盘、圆柱的径向方程；求幂函数形状的解。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="67" data-end="71" data-snippet="欧拉方程"><button type="button" class="gloss-jump" data-block="10" data-start="67" data-end="71" data-snippet="欧拉方程">方程本来长得不一样，壳子只有一个 · 欧拉方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0103" data-cat="C" data-name="本征函数" data-status="pending">
+<summary><span class="gloss-entry-name">本征函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">被某个算子作用后，只乘一个常数、形状不变的那个函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解弦振动、热传导；展开任意函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="147" data-end="151" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="10" data-start="147" data-end="151" data-snippet="本征函数">方程本来长得不一样，壳子只有一个 · 本征函数</button></li>
+<li class="gloss-occ" data-block="17" data-start="10" data-end="14" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="17" data-start="10" data-end="14" data-snippet="本征函数">方程本来长得不一样，壳子只有一个 · 本征函数</button></li>
+<li class="gloss-occ" data-block="18" data-start="3" data-end="7" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="18" data-start="3" data-end="7" data-snippet="本征函数">方程本来长得不一样，壳子只有一个 · 本征函数</button></li>
+<li class="gloss-occ" data-block="38" data-start="0" data-end="4" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="38" data-start="0" data-end="4" data-snippet="本征函数">三条定理，一条一条拆 · 本征函数</button></li>
+<li class="gloss-occ" data-block="39" data-start="62" data-end="66" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="39" data-start="62" data-end="66" data-snippet="本征函数">三条定理，一条一条拆 · 本征函数</button></li>
+<li class="gloss-occ" data-block="58" data-start="49" data-end="53" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="58" data-start="49" data-end="53" data-snippet="本征函数">装进偏微分方程的四个步骤 · 本征函数</button></li>
+<li class="gloss-occ" data-block="78" data-start="20" data-end="24" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="78" data-start="20" data-end="24" data-snippet="本征函数">边界：自伴的账，什么时候不平 · 本征函数</button></li>
+<li class="gloss-occ" data-block="84" data-start="14" data-end="18" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="84" data-start="14" data-end="18" data-snippet="本征函数">练习 · 本征函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0240" data-cat="C" data-name="可分离" data-status="pending">
+<summary><span class="gloss-entry-name">可分离</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个多变量方程能拆成几个单变量方程的本领。只有边界面正好对上坐标系时才做得到。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断该用球坐标、柱坐标，还是只能上数值方法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="53" data-end="56" data-snippet="可分离"><button type="button" class="gloss-jump" data-block="13" data-start="53" data-end="56" data-snippet="可分离">方程本来长得不一样，壳子只有一个 · 可分离</button></li>
+<li class="gloss-occ" data-block="53" data-start="27" data-end="30" data-snippet="可分离"><button type="button" class="gloss-jump" data-block="53" data-start="27" data-end="30" data-snippet="可分离">装进偏微分方程的四个步骤 · 可分离</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0241" data-cat="C" data-name="积分因子" data-status="pending">
+<summary><span class="gloss-entry-name">积分因子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">乘到方程上，让前两项刚好合成一个整体导数的那个函数。像给错位的拼图补上一块。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把一般二阶方程化成统一形式；解一阶线性方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="11" data-end="15" data-snippet="积分因子"><button type="button" class="gloss-jump" data-block="14" data-start="11" data-end="15" data-snippet="积分因子">方程本来长得不一样，壳子只有一个 · 积分因子</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0070" data-cat="C" data-name="零点" data-status="pending">
+<summary><span class="gloss-entry-name">零点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数取值为零的点。若函数在这一点附近像 (z−z0)^m 那样消失，就叫 m 阶零点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用零点与极点的对偶判断极点阶数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="13" data-end="15" data-snippet="零点"><button type="button" class="gloss-jump" data-block="18" data-start="13" data-end="15" data-snippet="零点">方程本来长得不一样，壳子只有一个 · 零点</button></li>
+<li class="gloss-occ" data-block="19" data-start="112" data-end="114" data-snippet="零点"><button type="button" class="gloss-jump" data-block="19" data-start="112" data-end="114" data-snippet="零点">方程本来长得不一样，壳子只有一个 · 零点</button></li>
+<li class="gloss-occ" data-block="59" data-start="130" data-end="132" data-snippet="零点"><button type="button" class="gloss-jump" data-block="59" data-start="130" data-end="132" data-snippet="零点">装进偏微分方程的四个步骤 · 零点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0191" data-cat="C" data-name="全导数" data-status="pending">
+<summary><span class="gloss-entry-name">全导数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">可以整个打包成“某一项求导”的样子，算总量时只看两头的值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把恒等式化成边界上的差；算能量的变化。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="21" data-start="34" data-end="37" data-snippet="全导数"><button type="button" class="gloss-jump" data-block="21" data-start="34" data-end="37" data-snippet="全导数">自伴：把边界项算出来，看它是不是零 · 全导数</button></li>
+<li class="gloss-occ" data-block="25" data-start="30" data-end="33" data-snippet="全导数"><button type="button" class="gloss-jump" data-block="25" data-start="30" data-end="33" data-snippet="全导数">自伴：把边界项算出来，看它是不是零 · 全导数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0242" data-cat="T" data-name="Lagrange 恒等式" data-status="pending">
+<summary><span class="gloss-entry-name">Lagrange 恒等式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把“两个函数各被同一套求导规则作用一次再相减”写成一个整体导数的恒等式。</dd>
+<dt>谁提出</dt><dd class="gloss-who">拉格朗日（Lagrange）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">证明波形两两相抵；判断边界项是不是零。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="24" data-start="21" data-end="33" data-snippet="Lagrange 恒等式"><button type="button" class="gloss-jump" data-block="24" data-start="21" data-end="33" data-snippet="Lagrange 恒等式">自伴：把边界项算出来，看它是不是零 · Lagrange 恒等式</button></li>
+<li class="gloss-occ" data-block="34" data-start="89" data-end="101" data-snippet="Lagrange 恒等式"><button type="button" class="gloss-jump" data-block="34" data-start="89" data-end="101" data-snippet="Lagrange 恒等式">三条定理，一条一条拆 · Lagrange 恒等式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0043" data-cat="C" data-name="共轭调和函数" data-status="pending">
+<summary><span class="gloss-entry-name">共轭调和函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">和给定的调和函数配成一对、使 u+iv 解析的那个 v。它一般只能定到差一个常数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">由实部求虚部，拼出解析函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="60" data-end="64" data-snippet="共轭函数"><button type="button" class="gloss-jump" data-block="34" data-start="60" data-end="64" data-snippet="共轭函数">三条定理，一条一条拆 · 共轭函数</button></li>
+<li class="gloss-occ" data-block="35" data-start="93" data-end="97" data-snippet="共轭函数"><button type="button" class="gloss-jump" data-block="35" data-start="93" data-end="97" data-snippet="共轭函数">三条定理，一条一条拆 · 共轭函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0243" data-cat="T" data-name="Rayleigh 恒等式" data-status="pending">
+<summary><span class="gloss-entry-name">Rayleigh 恒等式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把那些特殊数写成一个能量比的等式。它只说大小，不说明它们一定是实数。</dd>
+<dt>谁提出</dt><dd class="gloss-who">瑞利（Rayleigh）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">证明特殊数不会为负；估能量怎么分配。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="36" data-start="4" data-end="16" data-snippet="Rayleigh 恒等式"><button type="button" class="gloss-jump" data-block="36" data-start="4" data-end="16" data-snippet="Rayleigh 恒等式">三条定理，一条一条拆 · Rayleigh 恒等式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0244" data-cat="C" data-name="带权正交" data-status="pending">
+<summary><span class="gloss-entry-name">带权正交</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个不同的波形相乘、再按位置上秤称过以后加起来，结果正好相互抵消为零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求展开的系数；把一整串无穷和压成一项。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="38" data-start="4" data-end="8" data-snippet="带权正交"><button type="button" class="gloss-jump" data-block="38" data-start="4" data-end="8" data-snippet="带权正交">三条定理，一条一条拆 · 带权正交</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0104" data-cat="C" data-name="自伴算子" data-status="pending">
+<summary><span class="gloss-entry-name">自伴算子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">跟自己“配对”后积分相等的算子。它的本征函数自动互相正交。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释傅里叶基为什么正交；量子力学里的可观测量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="39" data-start="57" data-end="61" data-snippet="自伴算子"><button type="button" class="gloss-jump" data-block="39" data-start="57" data-end="61" data-snippet="自伴算子">三条定理，一条一条拆 · 自伴算子</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0052" data-cat="C" data-name="权函数" data-status="pending">
+<summary><span class="gloss-entry-name">权函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">积分时乘在里面的一个正因子，让不同位置的贡献按它加权。像按人数而不是按座位数投票。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写正交积分；算展开系数时分母要用它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="40" data-start="6" data-end="9" data-snippet="权函数"><button type="button" class="gloss-jump" data-block="40" data-start="6" data-end="9" data-snippet="权函数">三条定理，一条一条拆 · 权函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0016" data-cat="C" data-name="极坐标形式" data-status="pending">
+<summary><span class="gloss-entry-name">极坐标形式</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把复数写成 r(cosθ+i sinθ) 或 r e^{iθ}，用长度和角度代替横纵坐标。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">做乘除、乘方、开方时比直角坐标省事。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="40" data-start="11" data-end="14" data-snippet="极坐标"><button type="button" class="gloss-jump" data-block="40" data-start="11" data-end="14" data-snippet="极坐标">三条定理，一条一条拆 · 极坐标</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0075" data-cat="C" data-name="格林函数" data-status="pending">
+<summary><span class="gloss-entry-name">格林函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">系统对一个“单位点源”的回应。知道它，任何源造成的效果都能用一次积分拼出来。</dd>
+<dt>谁提出</dt><dd class="gloss-who">格林（Green）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算点热源造成的温度；解静电场、弹性变形。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="43" data-start="24" data-end="28" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="43" data-start="24" data-end="28" data-snippet="格林函数">三条定理，一条一条拆 · 格林函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0245" data-cat="C" data-name="Rayleigh 商" data-status="pending">
+<summary><span class="gloss-entry-name">Rayleigh 商</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个分数：分子是斜率平方的总和，分母是函数本身平方的总和。用它估特殊数的值。</dd>
+<dt>谁提出</dt><dd class="gloss-who">瑞利（Rayleigh）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">估算最低的振动频率；用试探函数给答案一个上界。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="43" data-start="69" data-end="79" data-snippet="Rayleigh 商"><button type="button" class="gloss-jump" data-block="43" data-start="69" data-end="79" data-snippet="Rayleigh 商">三条定理，一条一条拆 · Rayleigh 商</button></li>
+<li class="gloss-occ" data-block="64" data-start="51" data-end="61" data-snippet="Rayleigh 商"><button type="button" class="gloss-jump" data-block="64" data-start="51" data-end="61" data-snippet="Rayleigh 商">算例：从正弦族到 Legendre 展开 · Rayleigh 商</button></li>
+<li class="gloss-occ" data-block="80" data-start="69" data-end="79" data-snippet="Rayleigh 商"><button type="button" class="gloss-jump" data-block="80" data-start="69" data-end="79" data-snippet="Rayleigh 商">练习 · Rayleigh 商</button></li>
+<li class="gloss-occ" data-block="84" data-start="3" data-end="13" data-snippet="Rayleigh 商"><button type="button" class="gloss-jump" data-block="84" data-start="3" data-end="13" data-snippet="Rayleigh 商">练习 · Rayleigh 商</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0246" data-cat="C" data-name="正则问题" data-status="pending">
+<summary><span class="gloss-entry-name">正则问题</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">系数在整个区间上都为正、区间又有限的那种标准情形，端点不会出岔子。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断定理能不能直接套；区分要不要特殊照顾端点。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="44" data-start="131" data-end="135" data-snippet="正则问题"><button type="button" class="gloss-jump" data-block="44" data-start="131" data-end="135" data-snippet="正则问题">三条定理，一条一条拆 · 正则问题</button></li>
+<li class="gloss-occ" data-block="66" data-start="169" data-end="173" data-snippet="正则问题"><button type="button" class="gloss-jump" data-block="66" data-start="169" data-end="173" data-snippet="正则问题">算例：从正弦族到 Legendre 展开 · 正则问题</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0132" data-cat="C" data-name="平方可积" data-status="pending">
+<summary><span class="gloss-entry-name">平方可积</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数平方以后在整个区间上积分得到有限数。物理上就是“总概率能算成一个正常数”。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断波函数能不能用；筛掉会爆掉的解。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="45" data-start="183" data-end="187" data-snippet="平方可积"><button type="button" class="gloss-jump" data-block="45" data-start="183" data-end="187" data-snippet="平方可积">三条定理，一条一条拆 · 平方可积</button></li>
+<li class="gloss-occ" data-block="47" data-start="23" data-end="27" data-snippet="平方可积"><button type="button" class="gloss-jump" data-block="47" data-start="23" data-end="27" data-snippet="平方可积">展开与 Parseval：把任意形状拆成模态 · 平方可积</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0247" data-cat="C" data-name="自然边界条件" data-status="pending">
+<summary><span class="gloss-entry-name">自然边界条件</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在端点只要求解有界、不发散，不硬加具体数值，让方程自己挑答案。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">处理端点上的奇性；避免把合法的多项式解删掉。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="45" data-start="191" data-end="197" data-snippet="自然边界条件"><button type="button" class="gloss-jump" data-block="45" data-start="191" data-end="197" data-snippet="自然边界条件">三条定理，一条一条拆 · 自然边界条件</button></li>
+<li class="gloss-occ" data-block="77" data-start="86" data-end="92" data-snippet="自然边界条件"><button type="button" class="gloss-jump" data-block="77" data-start="86" data-end="92" data-snippet="自然边界条件">边界：自伴的账，什么时候不平 · 自然边界条件</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0137" data-cat="C" data-name="离散谱" data-status="pending">
+<summary><span class="gloss-entry-name">离散谱</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">那些特殊数一个隔一个、可以排队数出来，像琴键而不是滑音。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释音高为什么是一档一档的；把特殊数排好序。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="45" data-start="198" data-end="201" data-snippet="离散谱"><button type="button" class="gloss-jump" data-block="45" data-start="198" data-end="201" data-snippet="离散谱">三条定理，一条一条拆 · 离散谱</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0248" data-cat="C" data-name="完备性" data-status="pending">
+<summary><span class="gloss-entry-name">完备性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">这套波形足够多，任何合格函数都能用它们叠加出来，误差要多么小就多么小。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">放心把初值展开成级数；解释级数为什么能还原原函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="47" data-start="0" data-end="3" data-snippet="完备性"><button type="button" class="gloss-jump" data-block="47" data-start="0" data-end="3" data-snippet="完备性">展开与 Parseval：把任意形状拆成模态 · 完备性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0231" data-cat="C" data-name="边界数据" data-status="pending">
+<summary><span class="gloss-entry-name">边界数据</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在区域边上给定的那些值，比如四周的温度。内部的答案全靠它决定。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用实测的表面温度推算内部；发现数据不连续带来的麻烦。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="47" data-start="38" data-end="42" data-snippet="边界数据"><button type="button" class="gloss-jump" data-block="47" data-start="38" data-end="42" data-snippet="边界数据">展开与 Parseval：把任意形状拆成模态 · 边界数据</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0125" data-cat="C" data-name="模长" data-status="pending">
+<summary><span class="gloss-entry-name">模长</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个波形“有多大”的度量：把它的平方按位置加起来再开方。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算展开系数的分母；把波形归一到单位大小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="48" data-start="63" data-end="65" data-snippet="模长"><button type="button" class="gloss-jump" data-block="48" data-start="63" data-end="65" data-snippet="模长">展开与 Parseval：把任意形状拆成模态 · 模长</button></li>
+<li class="gloss-occ" data-block="55" data-start="35" data-end="37" data-snippet="模长"><button type="button" class="gloss-jump" data-block="55" data-start="35" data-end="37" data-snippet="模长">装进偏微分方程的四个步骤 · 模长</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0116" data-cat="T" data-name="Parseval 等式" data-status="pending">
+<summary><span class="gloss-entry-name">Parseval 等式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在时域的总能量，等于各频率分量能量之和。换个算法，账必须一样。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算无穷级数和；检查频谱有没有漏项。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="24" data-end="35" data-snippet="Parseval 等式"><button type="button" class="gloss-jump" data-block="49" data-start="24" data-end="35" data-snippet="Parseval 等式">展开与 Parseval：把任意形状拆成模态 · Parseval 等式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0189" data-cat="T" data-name="采样定理" data-status="pending">
+<summary><span class="gloss-entry-name">采样定理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">只要每秒取的样比信号最高频率的两倍还多，就能用这些样把原来的连续信号完整还原。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">定 CD、电话的采样率；设计数据采集卡。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="50" data-start="57" data-end="61" data-snippet="采样定理"><button type="button" class="gloss-jump" data-block="50" data-start="57" data-end="61" data-snippet="采样定理">展开与 Parseval：把任意形状拆成模态 · 采样定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0111" data-cat="C" data-name="逐点收敛" data-status="pending">
+<summary><span class="gloss-entry-name">逐点收敛</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">固定一个点看，函数值越来越靠近目标。不同点靠近的快慢可以差很多。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断级数在某一点的值；和一致收敛对比。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="51" data-start="63" data-end="67" data-snippet="逐点收敛"><button type="button" class="gloss-jump" data-block="51" data-start="63" data-end="67" data-snippet="逐点收敛">展开与 Parseval：把任意形状拆成模态 · 逐点收敛</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0064" data-cat="C" data-name="一致收敛" data-status="pending">
+<summary><span class="gloss-entry-name">一致收敛</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">所有点同时靠近目标，最大偏差趋于零。只是每点各自收敛还不够。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">区分傅里叶级数在断点附近的坏行为。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="51" data-start="86" data-end="90" data-snippet="一致收敛"><button type="button" class="gloss-jump" data-block="51" data-start="86" data-end="90" data-snippet="一致收敛">展开与 Parseval：把任意形状拆成模态 · 一致收敛</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0171" data-cat="C" data-name="波动方程" data-status="pending">
+<summary><span class="gloss-entry-name">波动方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">描写抖动怎样以固定速度传开的方程，弦、空气、水面都用它。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算琴弦和鼓的声音；算电磁波、地震波。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="57" data-start="45" data-end="49" data-snippet="波动方程"><button type="button" class="gloss-jump" data-block="57" data-start="45" data-end="49" data-snippet="波动方程">装进偏微分方程的四个步骤 · 波动方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0179" data-cat="C" data-name="稳态" data-status="pending">
+<summary><span class="gloss-entry-name">稳态</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">时间过去很久后不再变化的状态。各点温度固定，流进多少就流出多少。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算长时间后棒的温度分布；设计散热片。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="57" data-start="115" data-end="117" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="57" data-start="115" data-end="117" data-snippet="稳态">装进偏微分方程的四个步骤 · 稳态</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0108" data-cat="C" data-name="偶函数" data-status="pending">
+<summary><span class="gloss-entry-name">偶函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把 x 换成 −x，函数值不变。它的傅里叶级数只有余弦项。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">展开 |x|、x² 这类函数时先砍掉正弦项。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="68" data-start="17" data-end="20" data-snippet="偶函数"><button type="button" class="gloss-jump" data-block="68" data-start="17" data-end="20" data-snippet="偶函数">算例：从正弦族到 Legendre 展开 · 偶函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0080" data-cat="C" data-name="奇函数" data-status="pending">
+<summary><span class="gloss-entry-name">奇函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把 x 换成 −x，函数值正好变号。它的傅里叶级数只有正弦项。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">展开前先看奇偶，能省一半积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="68" data-start="30" data-end="33" data-snippet="奇函数"><button type="button" class="gloss-jump" data-block="68" data-start="30" data-end="33" data-snippet="奇函数">算例：从正弦族到 Legendre 展开 · 奇函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0249" data-cat="C" data-name="正则奇点" data-status="pending">
+<summary><span class="gloss-entry-name">正则奇点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">方程在这一点的系数虽然出问题，但坏得不算太野，旁边的解仍能写成幂级数加对数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">检查南北极、原点；分清哪种坏点还能用级数法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="74" data-start="34" data-end="38" data-snippet="正则奇点"><button type="button" class="gloss-jump" data-block="74" data-start="34" data-end="38" data-snippet="正则奇点">算例：从正弦族到 Legendre 展开 · 正则奇点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0050" data-cat="C" data-name="奇点" data-status="pending">
+<summary><span class="gloss-entry-name">奇点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在那里不解析、会出问题的点。比如分母为零的地方。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断柯西定理能不能用；数留数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="77" data-start="29" data-end="31" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="77" data-start="29" data-end="31" data-snippet="奇点">边界：自伴的账，什么时候不平 · 奇点</button></li>
+<li class="gloss-occ" data-block="77" data-start="99" data-end="101" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="77" data-start="99" data-end="101" data-snippet="奇点">边界：自伴的账，什么时候不平 · 奇点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0250" data-cat="C" data-name="变分" data-status="pending">
+<summary><span class="gloss-entry-name">变分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把整条曲线轻轻挪一点点，看那个数怎么变。它是对“整条曲线”求导的替身。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求最短路径；推 Euler–Lagrange 方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="84" data-start="40" data-end="42" data-snippet="变分"><button type="button" class="gloss-jump" data-block="84" data-start="40" data-end="42" data-snippet="变分">练习 · 变分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0106" data-cat="C" data-name="过冲" data-status="pending">
+<summary><span class="gloss-entry-name">过冲</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">逼近曲线冲过目标值的那一截。跳变越陡，过冲越明显。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看方波边缘的尖峰；判断逼近质量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="88" data-start="106" data-end="108" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="88" data-start="106" data-end="108" data-snippet="过冲">练习 · 过冲</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L3-16.html"><span class="dir">上一课 · L3-16</span><span class="to">← 拉普拉斯方程与边值问题</span></a><a class="next" href="L3-18.html"><span class="dir">下一课 · L3-18</span><span class="to">格林函数：点源响应与解的积分表示 →</span></a></nav>
 
 </article>
@@ -453,5 +1098,6 @@
   })();
 })();
 </script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

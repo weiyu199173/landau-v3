@@ -7,6 +7,7 @@
 <meta name="author" content="朱纯">
 <link rel="stylesheet" href="assets/katex.css">
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -26,7 +27,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 4 卷 · 第 2 章 · L3-07</span></div>
   <h1>傅里叶级数与正交函数系</h1>
-  <p class="standfirst">示波器上那个方波只有两个电平，边沿是竖直的一刀。用一串光滑的正弦去拼它，直觉上不可能：正弦处处可导，而方波连连续都做不到。可真实电路里的方波发生器，频谱仪上确实读得到 \(1\)、\(1/3\)、\(1/5\) 这些奇次谐波，幅度严格按 \(4/(n\pi)\) 排。无穷多条光滑曲线叠起来，真的能叠出一条竖直的边。</p>
+  <p class="standfirst">示波器上那个方波只有两个电平，边沿是竖直的一刀。用一串光滑的正弦去拼它，直觉上不可能：正弦处处<span class="term" data-cat="C" data-term="t-vol04-0023" data-block="1" data-start="47" data-end="49" tabindex="0">可导</span>，而方波连连续都做不到。可真实电路里的方波发生器，<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="1" data-start="74" data-end="76" tabindex="0">频谱</span>仪上确实读得到 \(1\)、\(1/3\)、\(1/5\) 这些奇次<span class="term" data-cat="C" data-term="t-vol04-0101" data-block="1" data-start="110" data-end="112" tabindex="0">谐波</span>，幅度严格按 \(4/(n\pi)\) 排。无穷多条光滑曲线叠起来，真的能叠出一条竖直的边。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -35,9 +36,9 @@
   </div>
 </header>
 
-<p class="lede">先把问题具体化。取 \(f(x)=1\)（\(0\lt x\lt\pi\)）、\(f(x)=-1\)（\(-\pi\lt x\lt0\)），以 \(2\pi\) 为周期延拓。要求一个形如 \(\sum b_n\sin nx\) 的级数去逼近它。这里已经有两条线索：\(f\) 是奇函数，所以只需正弦；\(f\) 在 \(0\) 处跳变，所以逼近一定在某处出问题。接下来的全部工作，是把“系数 \(b_n\) 怎么定”和“哪里出问题、出多大问题”算清楚。</p>
+<p class="lede">先把问题具体化。取 \(f(x)=1\)（\(0\lt x\lt\pi\)）、\(f(x)=-1\)（\(-\pi\lt x\lt0\)），以 \(2\pi\) 为<span class="term" data-cat="C" data-term="t-vol04-0102" data-block="2" data-start="82" data-end="86" tabindex="0">周期延拓</span>。要求一个形如 \(\sum b_n\sin nx\) 的级数去逼近它。这里已经有两条线索：\(f\) 是<span class="term" data-cat="C" data-term="t-vol04-0080" data-block="2" data-start="139" data-end="142" tabindex="0">奇函数</span>，所以只需正弦；\(f\) 在 \(0\) 处跳变，所以逼近一定在某处出问题。接下来的全部工作，是把“系数 \(b_n\) 怎么定”和“哪里出问题、出多大问题”算清楚。</p>
 
-<h2 id="s-L3-07-01">正交性：为什么系数是“乘一条正弦再积分”</h2>
+<h2 id="s-L3-07-01"><span class="term" data-cat="C" data-term="t-vol04-0034" data-block="3" data-start="0" data-end="3" tabindex="0">正交性</span>：为什么系数是“乘一条正弦再积分”</h2>
 
 <p>三角函数的正交关系是整套理论的基石。对正整数 \(m,n\)：</p>
 
@@ -45,11 +46,11 @@
   \[ \int_{-\pi}^{\pi}\cos mx\cos nx\,\mathrm dx=\pi\delta_{mn},\qquad \int_{-\pi}^{\pi}\sin mx\sin nx\,\mathrm dx=\pi\delta_{mn},\qquad \int_{-\pi}^{\pi}\sin mx\cos nx\,\mathrm dx=0. \]<span class="no">4.2.1</span>
 </div>
 
-<p>证明只靠积化和差。以余弦为例：\(\cos mx\cos nx=\frac12[\cos(m-n)x+\cos(m+n)x]\)。\(m\ne n\) 时两项都是整周期的余弦，在一个整周期上积分为零；\(m=n\) 时第一项退化成常数 \(\frac12(1+\cos2nx)\)，积分给出 \(\pi\)。正弦平方同理，交叉项因为一个周期内的正负抵消而为零。</p>
+<p>证明只靠积化和差。以余弦为例：\(\cos mx\cos nx=\frac12[\cos(m-n)x+\cos(m+n)x]\)。\(m\ne n\) 时两项都是整周期的余弦，在一个整周期上积分为零；\(m=n\) 时第一项<span class="term" data-cat="C" data-term="t-vol04-0053" data-block="5" data-start="112" data-end="114" tabindex="0">退化</span>成常数 \(\frac12(1+\cos2nx)\)，积分给出 \(\pi\)。正弦平方同理，交叉项因为一个周期内的正负抵消而为零。</p>
 
-<p>把这三条读成几何语言：把函数看成无穷维空间里的向量，\(\cos nx\) 与 \(\sin nx\) 是一组互相垂直的坐标轴。求一个向量在某根轴上的分量，做法是乘该轴的方向再取内积——和三维空间里 \(v\cdot\hat e\) 一模一样。系数公式不是谁猜出来的，就是投影公式在大无穷维里的版本。</p>
+<p>把这三条读成几何语言：把函数看成无穷维空间里的向量，\(\cos nx\) 与 \(\sin nx\) 是一组互相垂直的坐标轴。求一个向量在某根轴上的分量，做法是乘该轴的方向再取内积——和三维空间里 \(v\cdot\hat e\) 一<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="6" data-start="118" data-end="119" tabindex="0">模</span>一样。系数公式不是谁猜出来的，就是投影公式在大无穷维里的版本。</p>
 
-<p>为什么偏偏选这组轴？因为它们是二阶导算子 \(-\mathrm d^2/\mathrm dx^2\) 的本征函数：\((\cos nx)''=-n^2\cos nx\)。本征函数系自动正交，这背后是自伴算子的谱定理，L3-17 的 Sturm–Liouville 理论会把它证一遍。眼下只需要知道：这组基不是随手挑的，它和“弦振动”“热传导”这些物理问题的算子是同一家。</p>
+<p>为什么偏偏选这组轴？因为它们是二阶导算子 \(-\mathrm d^2/\mathrm dx^2\) 的<span class="term" data-cat="C" data-term="t-vol04-0103" data-block="7" data-start="52" data-end="56" tabindex="0">本征函数</span>：\((\cos nx)''=-n^2\cos nx\)。本征函数系自动正交，这背后是<span class="term" data-cat="C" data-term="t-vol04-0104" data-block="7" data-start="99" data-end="103" tabindex="0">自伴算子</span>的谱定理，L3-17 的 <span class="term" data-cat="T" data-term="t-vol04-0105" data-block="7" data-start="116" data-end="131" tabindex="0">Sturm–Liouville</span> 理论会把它证一遍。眼下只需要知道：这组基不是随手挑的，它和“弦振动”“热传导”这些物理问题的算子是同一家。</p>
 
 <div class="wrong">
   <span class="tag">把“正交”理解成“函数值乘积为零”</span>
@@ -57,7 +58,7 @@
 </div>
 
 <figure class="lab" id="fig-gibbs">
-  <div class="lab-head"><span class="fig-no">图 2-01</span><h3>方波的部分和：过冲不随项数消失</h3></div>
+  <div class="lab-head"><span class="fig-no">图 2-01</span><h3>方波的部分和：<span class="term" data-cat="C" data-term="t-vol04-0106" data-block="9" data-start="7" data-end="9" tabindex="0">过冲</span>不随项数消失</h3></div>
   <div class="lab-stage"><svg viewBox="0 0 720 400" role="img" aria-label="方波与其傅里叶部分和，右侧放大断点附近的过冲"></svg></div>
   <div class="lab-controls">
     <div class="ctrl"><label for="s-N">谐波项数 N（取到第 N 项）<output id="o-N">5</output></label><input id="s-N" type="range" min="1" max="99" step="2" value="5" data-dp="0"></div>
@@ -67,7 +68,7 @@
 </figure>
 <h2 id="s-L3-07-02">系数是投影，不是猜</h2>
 
-<p>设 \(f\) 以 \(2\pi\) 为周期、满足狄利克雷条件。写成</p>
+<p>设 \(f\) 以 \(2\pi\) 为周期、满足<span class="term" data-cat="T" data-term="t-vol04-0094" data-block="12" data-start="25" data-end="31" tabindex="0">狄利克雷条件</span>。写成</p>
 
 <div class="eq" id="eq-4-2-7-02">
   \[ f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(a_n\cos nx+b_n\sin nx\right), \]<span class="no">4.2.2</span>
@@ -79,9 +80,9 @@
   \[ a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,\mathrm dx,\qquad b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,\mathrm dx. \]
 </div>
 
-<p>推导只有一句话：两边乘 \(\cos mx\)，在整周期上积分。逐项积分之后，正交性把除 \(a_m\) 之外的所有项统统杀掉，只剩 \(\int f\cos mx=a_m\pi\)。除以 \(\pi\) 就得到公式。这里唯一的隐患是“逐项积分”本身——它在一致收敛时合法，而一般情形要靠狄利克雷条件加更多技术。本课按教材的做法先用，收敛问题留到后面那段专门处理。</p>
+<p>推导只有一句话：两边乘 \(\cos mx\)，在整周期上积分。逐项积分之后，<span class="term" data-cat="C" data-term="t-vol04-0034" data-block="14" data-start="39" data-end="42" tabindex="0">正交性</span>把除 \(a_m\) 之外的所有项统统杀掉，只剩 \(\int f\cos mx=a_m\pi\)。除以 \(\pi\) 就得到公式。这里唯一的隐患是“逐项积分”本身——它在<span class="term" data-cat="C" data-term="t-vol04-0064" data-block="14" data-start="129" data-end="133" tabindex="0">一致收敛</span>时合法，而一般情形要靠狄利克雷条件加更多技术。本课按教材的做法先用，收敛问题留到后面那段专门处理。</p>
 
-<p>常数项的 \(\frac12\) 是个反复出事的地方。若按上式取 \(a_0=\frac1\pi\int f\)，那么级数的常数项必须写成 \(a_0/2\)；若图省事把常数项直接写成 \(a_0\)，那 \(a_0\) 就该定义成 \(\frac1{2\pi}\int f\)。两套记法各自自洽，混用则处处差一个 2。方波是奇函数，\(a_0=0\)，看不出问题；换成 \(f\equiv1\) 立刻现形：按前一套，\(a_0=\frac1\pi\int1=2\)，常数项是 \(a_0/2=1\)，对；要是写成 \(a_0\)，级数就变成 2。</p>
+<p>常数项的 \(\frac12\) 是个反复出事的地方。若按上式取 \(a_0=\frac1\pi\int f\)，那么级数的常数项必须写成 \(a_0/2\)；若图省事把常数项直接写成 \(a_0\)，那 \(a_0\) 就该定义成 \(\frac1{2\pi}\int f\)。两套记法各自自洽，混用则处处差一个 2。方波是<span class="term" data-cat="C" data-term="t-vol04-0080" data-block="15" data-start="163" data-end="166" tabindex="0">奇函数</span>，\(a_0=0\)，看不出问题；换成 \(f\equiv1\) 立刻现形：按前一套，\(a_0=\frac1\pi\int1=2\)，常数项是 \(a_0/2=1\)，对；要是写成 \(a_0\)，级数就变成 2。</p>
 
 <p><b>周期不是 \(2\pi\) 时。</b>设周期 \(T=2L\)，令 \(x=\pi t/L\) 把 \(t\) 的 \([-L,L]\) 拉回 \([-\pi,\pi]\)，频率随之变成 \(n\pi/L\)：</p>
 
@@ -89,9 +90,9 @@
   \[ f(x)\sim\frac{a_0}{2}+\sum_{n\ge1}\left(a_n\cos\frac{n\pi x}{L}+b_n\sin\frac{n\pi x}{L}\right),\qquad a_n=\frac1L\int_{-L}^{L}f(x)\cos\frac{n\pi x}{L}\mathrm dx. \]<span class="no">4.2.3</span>
 </div>
 
-<p>记住一点就够：频率是 \(2\pi n/T=n\pi/L\)，积分区间取一个完整周期，系数前的因子是 \(2/T=1/L\)。物理上这三件事是同一件事的三种说法：周期变长，基频变低，波长变长。</p>
+<p>记住一点就够：频率是 \(2\pi n/T=n\pi/L\)，积分区间取一个完整周期，系数前的因子是 \(2/T=1/L\)。物理上这三件事是同一件事的三种说法：周期变长，<span class="term" data-cat="C" data-term="t-vol04-0107" data-block="17" data-start="86" data-end="88" tabindex="0">基频</span>变低，波长变长。</p>
 
-<p><b>奇偶性砍掉一半工作。</b>\(f\) 为偶函数时 \(f\cdot\sin nx\) 是奇函数，整周期积分为零，\(b_n=0\)，只剩余弦；\(f\) 为奇函数时 \(a_n=0\)（包括 \(a_0\)），只剩正弦。方波是奇函数，所以它的展开里只有 \(\sin\)，这也是它看起来“简单”的原因。有经验的人拿到一个函数，先看奇偶，能省一半积分。</p>
+<p><b>奇偶性砍掉一半工作。</b>\(f\) 为<span class="term" data-cat="C" data-term="t-vol04-0108" data-block="18" data-start="17" data-end="20" tabindex="0">偶函数</span>时 \(f\cdot\sin nx\) 是奇函数，整周期积分为零，\(b_n=0\)，只剩余弦；\(f\) 为奇函数时 \(a_n=0\)（包括 \(a_0\)），只剩正弦。方波是奇函数，所以它的展开里只有 \(\sin\)，这也是它看起来“简单”的原因。有经验的人拿到一个函数，先看奇偶，能省一半积分。</p>
 
 <figure class="lab" id="fig-proj">
   <div class="lab-head"><span class="fig-no">图 2-02</span><h3>系数就是投影：把 \(f\) 乘上一条基函数再积分</h3></div>
@@ -110,7 +111,7 @@
 
 <h2 id="s-L3-07-03">收敛到哪儿：断点取平均，跳变处留 9% 的疤</h2>
 
-<p>狄利克雷条件给的是三条很温和的要求：在一个周期内有界；只有有限个极大极小；只有有限个第一类间断点（左右极限都存在）。满足这三条，傅里叶级数在连续点收敛到 \(f(x)\)，在跳跃点 \(x_0\) 收敛到</p>
+<p><span class="term" data-cat="T" data-term="t-vol04-0094" data-block="22" data-start="0" data-end="6" tabindex="0">狄利克雷条件</span>给的是三条很温和的要求：在一个周期内有界；只有有限个极大极小；只有有限个第一类间断点（左右极限都存在）。满足这三条，<span class="term" data-cat="C" data-term="t-vol04-0109" data-block="22" data-start="64" data-end="69" tabindex="0">傅里叶级数</span>在连续点收敛到 \(f(x)\)，在跳跃点 \(x_0\) 收敛到</p>
 
 <div class="eq" id="eq-4-2-7-05">
   \[ \frac12\left[f(x_0^+)+f(x_0^-)\right], \]
@@ -118,22 +119,22 @@
 
 <p>即左右极限的平均值。方波在 \(x=0\) 处左右极限是 \(-1\) 与 \(1\)，级数收到 0；在 \(x=\pm\pi\) 同理。这不是补丁，是级数真实的行为：任何有限项的部分和在断点附近都对称地摆，摆的中心就是那个平均值。</p>
 
-<p>真正让人不安的是断点旁边的过冲。用有限条正弦去逼近一条竖直的边，正弦不肯乖乖停在 \(\pm1\)，它会冲过去一点再回来。冲过头的绝对量是</p>
+<p>真正让人不安的是断点旁边的<span class="term" data-cat="C" data-term="t-vol04-0106" data-block="24" data-start="13" data-end="15" tabindex="0">过冲</span>。用有限条正弦去逼近一条竖直的边，正弦不肯乖乖停在 \(\pm1\)，它会冲过去一点再回来。冲过头的绝对量是</p>
 
 <div class="eq" id="eq-4-2-7-06">
   \[ \frac{2}{\pi}\int_0^{\pi}\frac{\sin t}{t}\,\mathrm dt-1\approx0.179, \]
 </div>
 
-<p>相对方波在 \(\pm1\) 之间那个幅度为 \(2\) 的跳变，这个过冲是 \(0.0895\) 倍，也就是约 \(9\%\)。这个比例不随项数减小：\(N=5\) 时约 \(9.4\%\)，\(N=101\) 时约 \(8.95\%\)，只是位置从 \(x\approx0.6\) 挤到 \(x\approx0.03\)，宽度按 \(1/N\) 收窄。这就是<b>Gibbs 现象</b>，它把“逐点收敛”和“一致收敛”硬生生分开：逐点看，每个固定点的值都趋于 \(f\)；一致看，最大偏差永远不小于跳变幅度的 \(9\%\)，怎么加项都下不去。</p>
+<p>相对方波在 \(\pm1\) 之间那个幅度为 \(2\) 的跳变，这个过冲是 \(0.0895\) 倍，也就是约 \(9\%\)。这个比例不随项数减小：\(N=5\) 时约 \(9.4\%\)，\(N=101\) 时约 \(8.95\%\)，只是位置从 \(x\approx0.6\) 挤到 \(x\approx0.03\)，宽度按 \(1/N\) 收窄。这就是<b><span class="term" data-cat="C" data-term="t-vol04-0110" data-block="25" data-start="181" data-end="189" tabindex="0">Gibbs 现象</span></b>，它把“<span class="term" data-cat="C" data-term="t-vol04-0111" data-block="25" data-start="193" data-end="197" tabindex="0">逐点收敛</span>”和“<span class="term" data-cat="C" data-term="t-vol04-0064" data-block="25" data-start="200" data-end="204" tabindex="0">一致收敛</span>”硬生生分开：逐点看，每个固定点的值都趋于 \(f\)；一致看，最大偏差永远不小于跳变幅度的 \(9\%\)，怎么加项都下不去。</p>
 
-<p>过冲从哪儿来，可以这样想：截断频谱相当于给理想方波乘了一个矩形窗，窗在时域是 sinc，频域是卷积。矩形窗的旁瓣就是振铃，和光学里圆孔衍射的条纹同源。做滤波器的人对这个现象有另一个名字：吉布斯振铃。抑制它的办法不是加项，而是换窗（汉宁、汉明、凯泽），用牺牲过渡带宽度换掉过冲。</p>
+<p>过冲从哪儿来，可以这样想：截断<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="26" data-start="15" data-end="17" tabindex="0">频谱</span>相当于给理想方波乘了一个<span class="term" data-cat="C" data-term="t-vol04-0112" data-block="26" data-start="29" data-end="32" tabindex="0">矩形窗</span>，窗在时域是 <span class="term" data-cat="C" data-term="t-vol04-0113" data-block="26" data-start="39" data-end="43" tabindex="0">sinc</span>，频域是<span class="term" data-cat="C" data-term="t-vol04-0114" data-block="26" data-start="47" data-end="49" tabindex="0">卷积</span>。矩形窗的<span class="term" data-cat="C" data-term="t-vol04-0115" data-block="26" data-start="54" data-end="56" tabindex="0">旁瓣</span>就是振铃，和光学里圆孔衍射的条纹同源。做滤波器的人对这个现象有另一个名字：吉布斯振铃。抑制它的办法不是加项，而是换窗（汉宁、汉明、凯泽），用牺牲过渡带宽度换掉过冲。</p>
 
 <div class="wrong">
   <span class="tag">以为项数够多就能消掉过冲</span>
-  <p>“再加一百项就平了”——不会。过冲高度由跳变幅度和窗的形状决定，与 \(N\) 无关；\(N\) 只决定它有多窄。想让最大偏差真的趋于零，得让 \(f\) 连续、且周期延拓后端点也接上；方波两条都不满足。工程上判断一个逼近是否一致收敛，看的是最大偏差，不是任取一点的误差。</p>
+  <p>“再加一百项就平了”——不会。过冲高度由跳变幅度和窗的形状决定，与 \(N\) 无关；\(N\) 只决定它有多窄。想让最大偏差真的趋于零，得让 \(f\) 连续、且<span class="term" data-cat="C" data-term="t-vol04-0102" data-block="27" data-start="82" data-end="86" tabindex="0">周期延拓</span>后端点也接上；方波两条都不满足。工程上判断一个逼近是否一致收敛，看的是最大偏差，不是任取一点的误差。</p>
 </div>
 
-<p><b>逐项求导的陷阱。</b>方波的级数 \(\frac4\pi\sum_{\text{奇}n}\frac{\sin nx}{n}\) 逐项求导，得到 \(\frac4\pi\sum_{\text{奇}n}\cos nx\)。这个级数的通项不趋于零，处处发散。原因是方波在跳变处的导数是一个 \(\delta\) 型奇性，不是普通函数；用连续正弦去逼近它，导数只能越来越大。经验规则：<b>逐项积分安全</b>（系数除以 \(n\)，越除越收敛），<b>逐项求导危险</b>（系数乘 \(n\)，越乘越发散），除非原函数足够光滑并满足周期边界条件。</p>
+<p><b>逐项求导的陷阱。</b>方波的级数 \(\frac4\pi\sum_{\text{奇}n}\frac{\sin nx}{n}\) 逐项求导，得到 \(\frac4\pi\sum_{\text{奇}n}\cos nx\)。这个级数的通项不趋于零，处处发散。原因是方波在跳变处的导数是一个 \(\delta\) 型奇性，不是普通函数；用连续正弦去逼近它，导数只能越来越大。经验规则：<b>逐项积分安全</b>（系数除以 \(n\)，越除越收敛），<b>逐项求导危险</b>（系数乘 \(n\)，越乘越发散），除非<span class="term" data-cat="C" data-term="t-vol04-0044" data-block="28" data-start="236" data-end="239" tabindex="0">原函数</span>足够光滑并满足周期边界条件。</p>
 
 <div class="wrong">
   <span class="tag">在断点直接写 \(f(x_0)\)</span>
@@ -141,15 +142,15 @@
 </div>
 <h2 id="s-L3-07-04">复形式：一条和式，一支谱</h2>
 
-<p>用欧拉公式把 \(\cos nx\)、\(\sin nx\) 换成 \(\mathrm e^{\mathrm inx}\) 和 \(\mathrm e^{-\mathrm inx}\)，两族函数并成一族，级数变成一条干净的和：</p>
+<p>用<span class="term" data-cat="T" data-term="t-vol04-0004" data-block="31" data-start="1" data-end="5" tabindex="0">欧拉公式</span>把 \(\cos nx\)、\(\sin nx\) 换成 \(\mathrm e^{\mathrm inx}\) 和 \(\mathrm e^{-\mathrm inx}\)，两族函数并成一族，级数变成一条干净的和：</p>
 
 <div class="eq" id="eq-4-2-7-07">
   \[ f(x)=\sum_{n=-\infty}^{\infty}c_n\mathrm e^{\mathrm inx},\qquad c_n=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(x)\mathrm e^{-\mathrm inx}\,\mathrm dx. \]<span class="no">4.2.4</span>
 </div>
 
-<p>与实系数的换算是逐项对出来的：\(c_0=a_0/2\)；\(n\gt0\) 时 \(c_n=\frac12(a_n-\mathrm ib_n)\)，\(c_{-n}=\frac12(a_n+\mathrm ib_n)\)。实函数满足 \(c_{-n}=\overline{c_n}\)，负频率的系数只是正频率的复共轭，信息没有翻倍。这就是“实信号频谱共轭对称”的数学版本：频谱图上右半边和左半边互为镜像，画一半就够。</p>
+<p>与实系数的换算是逐项对出来的：\(c_0=a_0/2\)；\(n\gt0\) 时 \(c_n=\frac12(a_n-\mathrm ib_n)\)，\(c_{-n}=\frac12(a_n+\mathrm ib_n)\)。实函数满足 \(c_{-n}=\overline{c_n}\)，负频率的系数只是正频率的复<span class="term" data-cat="C" data-term="t-vol04-0005" data-block="32" data-start="157" data-end="159" tabindex="0">共轭</span>，信息没有翻倍。这就是“实信号<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="32" data-start="174" data-end="176" tabindex="0">频谱</span>共轭对称”的数学版本：频谱图上右半边和左半边互为镜像，画一半就够。</p>
 
-<p>\(|c_n|\) 是第 \(n\) 个频率的振幅，\(\arg c_n\) 是相位。把 \(|c_n|\) 对 \(n\) 画出来就是频谱图。方波的 \(|c_n|=2/(n\pi)\)（只奇次），按 \(1/n\) 衰减，所以高频衰减慢、拐角尖锐；\(|x|\) 的系数按 \(1/n^2\) 衰减；\(x^2\) 按 \(1/n^2\)，它积分一次（\(x^3\) 型）则按 \(1/n^3\)。</p>
+<p>\(|c_n|\) 是第 \(n\) 个频率的振幅，\(\arg c_n\) 是<span class="term" data-cat="C" data-term="t-vol04-0072" data-block="33" data-start="40" data-end="42" tabindex="0">相位</span>。把 \(|c_n|\) 对 \(n\) 画出来就是频谱图。方波的 \(|c_n|=2/(n\pi)\)（只奇次），按 \(1/n\) 衰减，所以高频衰减慢、拐角尖锐；\(|x|\) 的系数按 \(1/n^2\) 衰减；\(x^2\) 按 \(1/n^2\)，它积分一次（\(x^3\) 型）则按 \(1/n^3\)。</p>
 
 <p>把这条规律记成一句话：<b>系数衰减速度等于函数的光滑程度</b>。函数连续但导数跳，衰减 \(1/n^2\)；函数本身跳，衰减 \(1/n\)；函数光滑到 \(k\) 阶导数连续、第 \(k+1\) 阶跳，衰减 \(1/n^{k+1}\)。反过来用也成立：频谱掉得慢，说明时域有硬拐角。这是排查信号问题最快的一条经验。</p>
 
@@ -160,26 +161,26 @@
     <div class="ctrl"><label for="s-Ne">部分和取到第 N 项 <output id="o-Ne">5</output></label><input id="s-Ne" type="range" min="1" max="99" step="2" value="5" data-dp="0"></div>
     <div class="readout" id="energy-read"></div>
   </div>
-  <figcaption class="lab-foot"><p>青线是前 \(N\) 个奇次谐波捕获的能量占比 \(\frac{8}{\pi^2}\sum_{n\le N,\ n\ \text{奇}}\frac1{n^2}\)（方波总能量归一到 1）。赭金虚线标出当前 \(N\)，朱红虚线是此刻的能量缺口。缺口按 \(1/N\) 縮，不像点误差那样卡在 \(9\%\) 不肯动——能量范数下部分和确实收敛，这正是 Parseval 等式的含义。读数给出缺口大小，可以对着 \(0.4/N\) 核对量级。</p></figcaption>
+  <figcaption class="lab-foot"><p>青线是前 \(N\) 个奇次<span class="term" data-cat="C" data-term="t-vol04-0101" data-block="36" data-start="14" data-end="16" tabindex="0">谐波</span>捕获的能量占比 \(\frac{8}{\pi^2}\sum_{n\le N,\ n\ \text{奇}}\frac1{n^2}\)（方波总能量归一到 1）。赭金虚线标出当前 \(N\)，朱红虚线是此刻的能量缺口。缺口按 \(1/N\) 縮，不像点误差那样卡在 \(9\%\) 不肯动——能量范数下部分和确实收敛，这正是 <span class="term" data-cat="T" data-term="t-vol04-0116" data-block="36" data-start="176" data-end="187" tabindex="0">Parseval 等式</span>的含义。读数给出缺口大小，可以对着 \(0.4/N\) 核对量级。</p></figcaption>
 </figure>
 
 <h2 id="s-L3-07-05">能量守恒：时域算一遍，频域算一遍</h2>
 
-<p>在规范正交基里，向量长度的平方等于各分量平方之和，这是勾股定理的无穷维版本。搬到傅里叶级数上：</p>
+<p>在规范正交基里，向量长度的平方等于各分量平方之和，这是勾股定理的无穷维版本。搬到<span class="term" data-cat="C" data-term="t-vol04-0109" data-block="38" data-start="40" data-end="45" tabindex="0">傅里叶级数</span>上：</p>
 
 <div class="eq" id="eq-4-2-7-08">
   \[ \frac1\pi\int_{-\pi}^{\pi}|f(x)|^2\,\mathrm dx=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}\left(a_n^2+b_n^2\right). \]<span class="no">4.2.5</span>
 </div>
 
-<p>证明是把级数代进左边、展开平方、逐项积分。交叉项 \(a_ma_n\cos mx\cos nx\)（\(m\ne n\)）由正交性全部为零，只剩平方项：\(\frac1\pi\left[\frac{a_0^2}{2}\cdot2\pi+\sum(a_n^2+b_n^2)\pi\right]\)，正好是右边。</p>
+<p>证明是把级数代进左边、展开平方、逐项积分。交叉项 \(a_ma_n\cos mx\cos nx\)（\(m\ne n\)）由<span class="term" data-cat="C" data-term="t-vol04-0034" data-block="39" data-start="62" data-end="65" tabindex="0">正交性</span>全部为零，只剩平方项：\(\frac1\pi\left[\frac{a_0^2}{2}\cdot2\pi+\sum(a_n^2+b_n^2)\pi\right]\)，正好是右边。</p>
 
-<p>物理意义直白：若 \(f\) 是振动的位移，左边正比于平均能量，右边是各次谐波能量之和。能量守恒在两种记账方式下必须一致——时域算一遍、频域算一遍，少一分都不行。复形式写起来更对称：</p>
+<p>物理意义直白：若 \(f\) 是振动的位移，左边正比于平均能量，右边是各次<span class="term" data-cat="C" data-term="t-vol04-0101" data-block="40" data-start="37" data-end="39" tabindex="0">谐波</span>能量之和。能量守恒在两种记账方式下必须一致——时域算一遍、频域算一遍，少一分都不行。复形式写起来更对称：</p>
 
 <div class="eq" id="eq-4-2-7-09">
   \[ \frac{1}{2\pi}\int_{-\pi}^{\pi}|f|^2\,\mathrm dx=\sum_{n=-\infty}^{\infty}|c_n|^2. \]
 </div>
 
-<p>这条在 L3-08 会变成傅里叶变换的“能量谱密度”积分等式，也是量子力学里概率守恒的原型：波函数的模方积分等于各本征态系数模方之和，一个字都不差。</p>
+<p>这条在 L3-08 会变成<span class="term" data-cat="C" data-term="t-vol04-0117" data-block="41" data-start="13" data-end="18" tabindex="0">傅里叶变换</span>的“能量谱密度”积分等式，也是量子力学里概率守恒的原型：波函数的<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="41" data-start="50" data-end="51" tabindex="0">模</span>方积分等于各本征态系数模方之和，一个字都不差。</p>
 
 <p>Parseval 还是算无穷级数的利器。对方波用它，顺手就能得到 \(\sum_{\text{奇}}1/n^2=\pi^2/8\)；再补上偶数项（偶数和是奇数和除以 4），得 \(\sum_{n\ge1}1/n^2=\pi^2/6\)。用 \(|x|\) 的展开配 Parseval，能得到 \(\sum 1/n^4=\pi^4/90\)——这条会在练习里走一遍。</p>
 
@@ -191,7 +192,7 @@
 
 <p><b>算例 7.1.</b>设 \(f(x)=1\)（\(0\lt x\lt\pi\)）、\(f(x)=-1\)（\(-\pi\lt x\lt0\)），以 \(2\pi\) 为周期。求 \(a_n,b_n\)。</p>
 
-<p>奇偶性先砍一刀：\(f\) 是奇函数，\(a_n=0\)，包括 \(a_0\)（一个周期内正负抵消）。正弦系数按分段积分：</p>
+<p>奇偶性先砍一刀：\(f\) 是<span class="term" data-cat="C" data-term="t-vol04-0080" data-block="46" data-start="15" data-end="18" tabindex="0">奇函数</span>，\(a_n=0\)，包括 \(a_0\)（一个周期内正负抵消）。正弦系数按分段积分：</p>
 
 <div class="eq" id="eq-4-2-7-10">
   \[ b_n=\frac1\pi\left[\int_{-\pi}^{0}(-1)\sin nx\,\mathrm dx+\int_0^{\pi}(1)\sin nx\,\mathrm dx\right]. \]
@@ -203,11 +204,11 @@
   \[ b_n=\frac{2}{n\pi}\big(1-(-1)^n\big)=\begin{cases}\dfrac{4}{n\pi}, & n=1,3,5,\dots,\\[4pt] 0, & n=2,4,6,\dots.\end{cases} \]
 </div>
 
-<p>前几项：\(b_1=4/\pi\approx1.2732\)，\(b_3=4/(3\pi)\approx0.4244\)，\(b_5\approx0.2546\)，\(b_7\approx0.1819\)。取三项在 \(x=\pi/2\)（那里 \(\sin nx\) 依次为 \(1,-1,1\)）算值：\(1.2732-0.4244+0.2546\approx1.103\)，比真值 1 高了差不多 10%。这就是过冲的雏形。加到 \(N=101\) 项，峰顶约 \(1.179\)，与真值 \(1\) 的差是 \(0.179\)，占跳变幅度 \(2\) 的 \(8.95\%\)。</p>
+<p>前几项：\(b_1=4/\pi\approx1.2732\)，\(b_3=4/(3\pi)\approx0.4244\)，\(b_5\approx0.2546\)，\(b_7\approx0.1819\)。取三项在 \(x=\pi/2\)（那里 \(\sin nx\) 依次为 \(1,-1,1\)）算值：\(1.2732-0.4244+0.2546\approx1.103\)，比真值 1 高了差不多 10%。这就是<span class="term" data-cat="C" data-term="t-vol04-0106" data-block="48" data-start="209" data-end="211" tabindex="0">过冲</span>的雏形。加到 \(N=101\) 项，峰顶约 \(1.179\)，与真值 \(1\) 的差是 \(0.179\)，占跳变幅度 \(2\) 的 \(8.95\%\)。</p>
 
 <p>Parseval 的副产品：左边 \(\frac1\pi\int_{-\pi}^{\pi}1\,\mathrm dx=2\)；右边 \(\sum_{\text{奇}n}(4/n\pi)^2=\frac{16}{\pi^2}\sum_{\text{奇}}1/n^2\)。令两边相等，得 \(\sum_{\text{奇}}1/n^2=\pi^2/8\)，补上偶数项（\(1/4\) 倍）即 \(\sum_{n\ge1}1/n^2=\pi^2/6\)。</p>
 
-<p>量纲：若 \(x\) 是时间（秒）、\(f\) 是电压（伏），则 \(a_n,b_n\) 单位仍是伏；\(\cos nx\) 里的 \(n\) 单位是秒\(^{-1}\)（角频率），指数 \(nx\) 无量纲。适用条件：方波满足狄利克雷条件，断点 \(0,\pm\pi\) 处收敛到 0。</p>
+<p>量纲：若 \(x\) 是时间（秒）、\(f\) 是电压（伏），则 \(a_n,b_n\) 单位仍是伏；\(\cos nx\) 里的 \(n\) 单位是秒\(^{-1}\)（角频率），指数 \(nx\) 无量纲。适用条件：方波满足<span class="term" data-cat="T" data-term="t-vol04-0094" data-block="50" data-start="114" data-end="120" tabindex="0">狄利克雷条件</span>，断点 \(0,\pm\pi\) 处收敛到 0。</p>
 
 <p><b>算例 7.2.</b>设 \(f(x)=x\) 在 \((-\pi,\pi)\) 上，以 \(2\pi\) 为周期。求展开并比较衰减。</p>
 
@@ -223,18 +224,18 @@
   \[ x\sim2\left(\sin x-\frac{\sin2x}{2}+\frac{\sin3x}{3}-\cdots\right). \]
 </div>
 
-<p>系数按 \(1/n\) 衰减，和方波同阶。原因不在区间内部（那里 \(x\) 光滑），而在周期延拓：把 \((-\pi,\pi)\) 上的直线一段段接起来，端点处从 \(\pi\) 跳回 \(-\pi\)，跳幅 \(2\pi\)。有跳变，就是 \(1/n\)，跑不掉。</p>
+<p>系数按 \(1/n\) 衰减，和方波同阶。原因不在区间内部（那里 \(x\) 光滑），而在<span class="term" data-cat="C" data-term="t-vol04-0102" data-block="54" data-start="45" data-end="49" tabindex="0">周期延拓</span>：把 \((-\pi,\pi)\) 上的直线一段段接起来，端点处从 \(\pi\) 跳回 \(-\pi\)，跳幅 \(2\pi\)。有跳变，就是 \(1/n\)，跑不掉。</p>
 
-<p>对比三种情形：\(f(x)=x^2\) 是偶函数、连续，周期延拓后仍连续（两端都是 \(\pi^2\)），系数按 \(1/n^2\)；把它积分一次得到的函数导数正是 \(x\) 型，更光滑一层，系数按 \(1/n^3\)。<b>周期延拓后端点匹配不匹配，直接决定衰减阶数</b>——这是判断“该用多少项才够”的第一依据。</p>
+<p>对比三种情形：\(f(x)=x^2\) 是<span class="term" data-cat="C" data-term="t-vol04-0108" data-block="55" data-start="21" data-end="24" tabindex="0">偶函数</span>、连续，周期延拓后仍连续（两端都是 \(\pi^2\)），系数按 \(1/n^2\)；把它积分一次得到的函数导数正是 \(x\) 型，更光滑一层，系数按 \(1/n^3\)。<b>周期延拓后端点匹配不匹配，直接决定衰减阶数</b>——这是判断“该用多少项才够”的第一依据。</p>
 
 <p>量纲：\(b_n\) 与 \(x\) 同单位（如米），\(1/n\) 无量纲。注意锯齿波在 \(x=\pm\pi\) 处左右极限是 \(\pi\) 与 \(-\pi\)，级数在该点收到 0，而不是 \(\pi\)。</p>
 
 <h2 id="s-L3-07-07">练习</h2>
 
 <div class="ex">
-  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(f(x)=|x|\) 在 \((-\pi,\pi)\) 上的傅里叶级数（周期 \(2\pi\)）。</span></p>
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(f(x)=|x|\) 在 \((-\pi,\pi)\) 上的<span class="term" data-cat="C" data-term="t-vol04-0109" data-block="58" data-start="37" data-end="42" tabindex="0">傅里叶级数</span>（周期 \(2\pi\)）。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p><b>偶函数：</b>\(b_n=0\)。常数项：\(a_0=\frac1\pi\int_{-\pi}^{\pi}|x|\mathrm dx=\frac1\pi\cdot\pi^2=\pi\)，故级数的常数项是 \(a_0/2=\pi/2\)。</p>
+    <p><b><span class="term" data-cat="C" data-term="t-vol04-0108" data-block="59" data-start="0" data-end="3" tabindex="0">偶函数</span>：</b>\(b_n=0\)。常数项：\(a_0=\frac1\pi\int_{-\pi}^{\pi}|x|\mathrm dx=\frac1\pi\cdot\pi^2=\pi\)，故级数的常数项是 \(a_0/2=\pi/2\)。</p>
     <p><b>余弦系数：</b>\(a_n=\frac2\pi\int_0^{\pi}x\cos nx\,\mathrm dx\)。分部积分 \(\int x\cos nx\,\mathrm dx=\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}\)，代入得</p>
     <p>\[ a_n=\frac{2}{\pi}\left[\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}\right]_0^{\pi}=\frac{2}{\pi}\cdot\frac{(-1)^n-1}{n^2}. \]</p>
     <p>即 \(a_n=-\frac{4}{\pi n^2}\)（\(n\) 奇），偶数 \(n\) 给 0。</p>
@@ -258,17 +259,494 @@
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>形式求导：</b>\(\frac{4}{\pi}\sum_{\text{奇}n}\frac{\sin nx}{n}\) 逐项求导得 \(\frac{4}{\pi}\sum_{\text{奇}n}\cos nx\)。通项 \(\cos nx\) 不趋于零，级数处处发散，一个数都算不出来。</p>
     <p><b>数值感受：</b>取 \(x=0\)，部分和是 \(\frac4\pi\cdot\frac{N+1}{2}\)（奇次项每个都贡献 1），\(N=99\) 时约 63.7；\(N=999\) 时约 637。加项越多，和越大，没有极限。</p>
-    <p><b>原因：</b>方波在 \(x=0\) 有跳变，其导数含 \(2\delta(x)\) 型奇性；用连续正弦逼近跳变，导数越来越大是必然的。逐项求导定理要求原级数一致收敛、导数级数也一致收敛，方波两条都不满足。</p>
-    <p><b>正确做法：</b>要么把方波当分布处理（用 L3-09 的 \(\delta\) 语言，在分布意义下求导），要么先积分一次得到三角波（连续），再逐项求导——三角波的系数按 \(1/n^2\) 衰减，求导后按 \(1/n\)，收敛性刚好够用，而它的导数正是方波。</p>
+    <p><b>原因：</b>方波在 \(x=0\) 有跳变，其导数含 \(2\delta(x)\) 型奇性；用连续正弦逼近跳变，导数越来越大是必然的。逐项求导定理要求原级数<span class="term" data-cat="C" data-term="t-vol04-0064" data-block="73" data-start="75" data-end="79" tabindex="0">一致收敛</span>、导数级数也一致收敛，方波两条都不满足。</p>
+    <p><b>正确做法：</b>要么把方波当<span class="term" data-cat="C" data-term="t-vol04-0118" data-block="74" data-start="11" data-end="13" tabindex="0">分布</span>处理（用 L3-09 的 \(\delta\) 语言，在分布意义下求导），要么先积分一次得到三角波（连续），再逐项求导——三角波的系数按 \(1/n^2\) 衰减，求导后按 \(1/n\)，收敛性刚好够用，而它的导数正是方波。</p>
   </div></details>
 </div>
 
 <div class="takeaway">
   <span class="tag">带走这四行</span>
-  <p>系数是投影：\(a_n=\frac1\pi\int f\cos nx\)、\(b_n=\frac1\pi\int f\sin nx\)，常数项写 \(a_0/2\)；复形式 \(c_n=\frac1{2\pi}\int f\mathrm e^{-\mathrm inx}\)，实函数有 \(c_{-n}=\overline{c_n}\)。收敛靠狄利克雷条件，断点取左右平均，Gibbs 过冲约 \(9\%\) 且不随项数减小。能量账：\(\frac1\pi\int|f|^2=\frac{a_0^2}{2}+\sum(a_n^2+b_n^2)\)。系数掉得多快，函数就有多光滑；逐项积分安全，逐项求导危险。</p>
+  <p>系数是投影：\(a_n=\frac1\pi\int f\cos nx\)、\(b_n=\frac1\pi\int f\sin nx\)，常数项写 \(a_0/2\)；复形式 \(c_n=\frac1{2\pi}\int f\mathrm e^{-\mathrm inx}\)，实函数有 \(c_{-n}=\overline{c_n}\)。收敛靠<span class="term" data-cat="T" data-term="t-vol04-0094" data-block="75" data-start="172" data-end="178" tabindex="0">狄利克雷条件</span>，断点取左右平均，Gibbs <span class="term" data-cat="C" data-term="t-vol04-0106" data-block="75" data-start="193" data-end="195" tabindex="0">过冲</span>约 \(9\%\) 且不随项数减小。能量账：\(\frac1\pi\int|f|^2=\frac{a_0^2}{2}+\sum(a_n^2+b_n^2)\)。系数掉得多快，函数就有多光滑；逐项积分安全，逐项求导危险。</p>
 </div>
 
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L3-07">
+<h2 id="glossary-title-L3-07">本节词条 <small>53 处 · 30 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol04-0023" data-cat="C" data-name="可微" data-status="pending">
+<summary><span class="gloss-entry-name">可微</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在一点附近能用一条直线（复情形是一个复数乘法）近似，误差比距离更快趋于零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">区分“某点可导”和“整片区域解析”。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="47" data-end="49" data-snippet="可导"><button type="button" class="gloss-jump" data-block="1" data-start="47" data-end="49" data-snippet="可导">本节开头 · 可导</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0100" data-cat="C" data-name="频谱" data-status="pending">
+<summary><span class="gloss-entry-name">频谱</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把每个频率的成分有多大画成图。横轴是频率，竖轴是振幅。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看方波只有奇次谐波；分析声音和信号。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="74" data-end="76" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="1" data-start="74" data-end="76" data-snippet="频谱">本节开头 · 频谱</button></li>
+<li class="gloss-occ" data-block="26" data-start="15" data-end="17" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="26" data-start="15" data-end="17" data-snippet="频谱">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 频谱</button></li>
+<li class="gloss-occ" data-block="32" data-start="174" data-end="176" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="32" data-start="174" data-end="176" data-snippet="频谱">复形式：一条和式，一支谱 · 频谱</button></li>
+<li class="gloss-occ" data-block="32" data-start="187" data-end="190" data-snippet="频谱图"><button type="button" class="gloss-jump" data-block="32" data-start="187" data-end="190" data-snippet="频谱图">复形式：一条和式，一支谱 · 频谱图</button></li>
+<li class="gloss-occ" data-block="33" data-start="68" data-end="71" data-snippet="频谱图"><button type="button" class="gloss-jump" data-block="33" data-start="68" data-end="71" data-snippet="频谱图">复形式：一条和式，一支谱 · 频谱图</button></li>
+<li class="gloss-occ" data-block="34" data-start="122" data-end="124" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="34" data-start="122" data-end="124" data-snippet="频谱">复形式：一条和式，一支谱 · 频谱</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0101" data-cat="C" data-name="谐波" data-status="pending">
+<summary><span class="gloss-entry-name">谐波</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">频率是基频整数倍的分量。二倍叫二次谐波，三倍叫三次谐波。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">描述乐器的音色；分析方波的奇次谐波。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="110" data-end="112" data-snippet="谐波"><button type="button" class="gloss-jump" data-block="1" data-start="110" data-end="112" data-snippet="谐波">本节开头 · 谐波</button></li>
+<li class="gloss-occ" data-block="36" data-start="14" data-end="16" data-snippet="谐波"><button type="button" class="gloss-jump" data-block="36" data-start="14" data-end="16" data-snippet="谐波">复形式：一条和式，一支谱 · 谐波</button></li>
+<li class="gloss-occ" data-block="40" data-start="37" data-end="39" data-snippet="谐波"><button type="button" class="gloss-jump" data-block="40" data-start="37" data-end="39" data-snippet="谐波">能量守恒：时域算一遍，频域算一遍 · 谐波</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0102" data-cat="C" data-name="周期延拓" data-status="pending">
+<summary><span class="gloss-entry-name">周期延拓</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把只画了一小段的曲线复制、平移，像铺地砖一样接成无限长的重复花纹。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把一段信号假装成周期的好套级数；分析有限长记录。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="82" data-end="86" data-snippet="周期延拓"><button type="button" class="gloss-jump" data-block="2" data-start="82" data-end="86" data-snippet="周期延拓">本节开头 · 周期延拓</button></li>
+<li class="gloss-occ" data-block="27" data-start="82" data-end="86" data-snippet="周期延拓"><button type="button" class="gloss-jump" data-block="27" data-start="82" data-end="86" data-snippet="周期延拓">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 周期延拓</button></li>
+<li class="gloss-occ" data-block="54" data-start="45" data-end="49" data-snippet="周期延拓"><button type="button" class="gloss-jump" data-block="54" data-start="45" data-end="49" data-snippet="周期延拓">两个算例，一路算到底 · 周期延拓</button></li>
+<li class="gloss-occ" data-block="55" data-start="28" data-end="32" data-snippet="周期延拓"><button type="button" class="gloss-jump" data-block="55" data-start="28" data-end="32" data-snippet="周期延拓">两个算例，一路算到底 · 周期延拓</button></li>
+<li class="gloss-occ" data-block="55" data-start="111" data-end="115" data-snippet="周期延拓"><button type="button" class="gloss-jump" data-block="55" data-start="111" data-end="115" data-snippet="周期延拓">两个算例，一路算到底 · 周期延拓</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0080" data-cat="C" data-name="奇函数" data-status="pending">
+<summary><span class="gloss-entry-name">奇函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把 x 换成 −x，函数值正好变号。它的傅里叶级数只有正弦项。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">展开前先看奇偶，能省一半积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="139" data-end="142" data-snippet="奇函数"><button type="button" class="gloss-jump" data-block="2" data-start="139" data-end="142" data-snippet="奇函数">本节开头 · 奇函数</button></li>
+<li class="gloss-occ" data-block="15" data-start="163" data-end="166" data-snippet="奇函数"><button type="button" class="gloss-jump" data-block="15" data-start="163" data-end="166" data-snippet="奇函数">系数是投影，不是猜 · 奇函数</button></li>
+<li class="gloss-occ" data-block="18" data-start="41" data-end="44" data-snippet="奇函数"><button type="button" class="gloss-jump" data-block="18" data-start="41" data-end="44" data-snippet="奇函数">系数是投影，不是猜 · 奇函数</button></li>
+<li class="gloss-occ" data-block="18" data-start="75" data-end="78" data-snippet="奇函数"><button type="button" class="gloss-jump" data-block="18" data-start="75" data-end="78" data-snippet="奇函数">系数是投影，不是猜 · 奇函数</button></li>
+<li class="gloss-occ" data-block="18" data-start="110" data-end="113" data-snippet="奇函数"><button type="button" class="gloss-jump" data-block="18" data-start="110" data-end="113" data-snippet="奇函数">系数是投影，不是猜 · 奇函数</button></li>
+<li class="gloss-occ" data-block="46" data-start="15" data-end="18" data-snippet="奇函数"><button type="button" class="gloss-jump" data-block="46" data-start="15" data-end="18" data-snippet="奇函数">两个算例，一路算到底 · 奇函数</button></li>
+<li class="gloss-occ" data-block="52" data-start="0" data-end="3" data-snippet="奇函数"><button type="button" class="gloss-jump" data-block="52" data-start="0" data-end="3" data-snippet="奇函数">两个算例，一路算到底 · 奇函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0034" data-cat="C" data-name="正交性" data-status="pending">
+<summary><span class="gloss-entry-name">正交性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个函数相乘后在一个周期上积分为零。不同频率的正弦、余弦彼此都正交。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求傅里叶系数；把函数看成无穷维向量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="0" data-end="3" data-snippet="正交性"><button type="button" class="gloss-jump" data-block="3" data-start="0" data-end="3" data-snippet="正交性">正交性：为什么系数是“乘一条正弦再积分” · 正交性</button></li>
+<li class="gloss-occ" data-block="4" data-start="5" data-end="9" data-snippet="正交关系"><button type="button" class="gloss-jump" data-block="4" data-start="5" data-end="9" data-snippet="正交关系">正交性：为什么系数是“乘一条正弦再积分” · 正交关系</button></li>
+<li class="gloss-occ" data-block="14" data-start="39" data-end="42" data-snippet="正交性"><button type="button" class="gloss-jump" data-block="14" data-start="39" data-end="42" data-snippet="正交性">系数是投影，不是猜 · 正交性</button></li>
+<li class="gloss-occ" data-block="39" data-start="62" data-end="65" data-snippet="正交性"><button type="button" class="gloss-jump" data-block="39" data-start="62" data-end="65" data-snippet="正交性">能量守恒：时域算一遍，频域算一遍 · 正交性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0053" data-cat="C" data-name="简并" data-status="pending">
+<summary><span class="gloss-entry-name">简并</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">好几个不同的状态碰巧有完全相同的能量。像几个不同的房间挂着同一个门牌号。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释氢原子同一 n 下不同 l 的态；数一个能级能装几个态。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="112" data-end="114" data-snippet="退化"><button type="button" class="gloss-jump" data-block="5" data-start="112" data-end="114" data-snippet="退化">正交性：为什么系数是“乘一条正弦再积分” · 退化</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0007" data-cat="C" data-name="模" data-status="pending">
+<summary><span class="gloss-entry-name">模</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">箭头有多长。复数 z=x+iy 的模是 √(x²+y²)，永远不会是负数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算复数的长度、判断收敛、估计积分大小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="118" data-end="119" data-snippet="模"><button type="button" class="gloss-jump" data-block="6" data-start="118" data-end="119" data-snippet="模">正交性：为什么系数是“乘一条正弦再积分” · 模</button></li>
+<li class="gloss-occ" data-block="41" data-start="50" data-end="51" data-snippet="模"><button type="button" class="gloss-jump" data-block="41" data-start="50" data-end="51" data-snippet="模">能量守恒：时域算一遍，频域算一遍 · 模</button></li>
+<li class="gloss-occ" data-block="41" data-start="62" data-end="63" data-snippet="模"><button type="button" class="gloss-jump" data-block="41" data-start="62" data-end="63" data-snippet="模">能量守恒：时域算一遍，频域算一遍 · 模</button></li>
+<li class="gloss-occ" data-block="43" data-start="84" data-end="85" data-snippet="模"><button type="button" class="gloss-jump" data-block="43" data-start="84" data-end="85" data-snippet="模">能量守恒：时域算一遍，频域算一遍 · 模</button></li>
+<li class="gloss-occ" data-block="43" data-start="100" data-end="101" data-snippet="模"><button type="button" class="gloss-jump" data-block="43" data-start="100" data-end="101" data-snippet="模">能量守恒：时域算一遍，频域算一遍 · 模</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0103" data-cat="C" data-name="本征函数" data-status="pending">
+<summary><span class="gloss-entry-name">本征函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">被某个算子作用后，只乘一个常数、形状不变的那个函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解弦振动、热传导；展开任意函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="52" data-end="56" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="7" data-start="52" data-end="56" data-snippet="本征函数">正交性：为什么系数是“乘一条正弦再积分” · 本征函数</button></li>
+<li class="gloss-occ" data-block="7" data-start="85" data-end="90" data-snippet="本征函数系"><button type="button" class="gloss-jump" data-block="7" data-start="85" data-end="90" data-snippet="本征函数系">正交性：为什么系数是“乘一条正弦再积分” · 本征函数系</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0104" data-cat="C" data-name="自伴算子" data-status="pending">
+<summary><span class="gloss-entry-name">自伴算子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">跟自己“配对”后积分相等的算子。它的本征函数自动互相正交。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释傅里叶基为什么正交；量子力学里的可观测量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="99" data-end="103" data-snippet="自伴算子"><button type="button" class="gloss-jump" data-block="7" data-start="99" data-end="103" data-snippet="自伴算子">正交性：为什么系数是“乘一条正弦再积分” · 自伴算子</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0105" data-cat="T" data-name="Sturm–Liouville" data-status="pending">
+<summary><span class="gloss-entry-name">Sturm–Liouville</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一套统一说法：把各种二阶方程都写成“先求导再乘权”的样子，于是那些特殊数全是实数，对应的波形两两正好相抵，可以一次证完。</dd>
+<dt>谁提出</dt><dd class="gloss-who">施图姆（Sturm）与刘维尔（Liouville）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">统一处理正弦、Legendre、Bessel 的展开；判断边界条件能不能用。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="116" data-end="131" data-snippet="Sturm–Liouville"><button type="button" class="gloss-jump" data-block="7" data-start="116" data-end="131" data-snippet="Sturm–Liouville">正交性：为什么系数是“乘一条正弦再积分” · Sturm–Liouville</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0106" data-cat="C" data-name="过冲" data-status="pending">
+<summary><span class="gloss-entry-name">过冲</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">逼近曲线冲过目标值的那一截。跳变越陡，过冲越明显。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看方波边缘的尖峰；判断逼近质量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="9" data-start="7" data-end="9" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="9" data-start="7" data-end="9" data-snippet="过冲">正交性：为什么系数是“乘一条正弦再积分” · 过冲</button></li>
+<li class="gloss-occ" data-block="10" data-start="162" data-end="164" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="10" data-start="162" data-end="164" data-snippet="过冲">正交性：为什么系数是“乘一条正弦再积分” · 过冲</button></li>
+<li class="gloss-occ" data-block="24" data-start="13" data-end="15" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="24" data-start="13" data-end="15" data-snippet="过冲">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 过冲</button></li>
+<li class="gloss-occ" data-block="25" data-start="35" data-end="37" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="25" data-start="35" data-end="37" data-snippet="过冲">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 过冲</button></li>
+<li class="gloss-occ" data-block="26" data-start="0" data-end="2" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="26" data-start="0" data-end="2" data-snippet="过冲">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 过冲</button></li>
+<li class="gloss-occ" data-block="26" data-start="135" data-end="137" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="26" data-start="135" data-end="137" data-snippet="过冲">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 过冲</button></li>
+<li class="gloss-occ" data-block="27" data-start="15" data-end="17" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="27" data-start="15" data-end="17" data-snippet="过冲">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 过冲</button></li>
+<li class="gloss-occ" data-block="48" data-start="209" data-end="211" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="48" data-start="209" data-end="211" data-snippet="过冲">两个算例，一路算到底 · 过冲</button></li>
+<li class="gloss-occ" data-block="75" data-start="193" data-end="195" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="75" data-start="193" data-end="195" data-snippet="过冲">练习 · 过冲</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0094" data-cat="T" data-name="狄利克雷条件" data-status="pending">
+<summary><span class="gloss-entry-name">狄利克雷条件</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数有界、只有有限个峰谷、只有有限个跳跃点。满足它，傅里叶级数才保证收敛。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断一个函数的傅里叶级数收不收敛。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="12" data-start="25" data-end="31" data-snippet="狄利克雷条件"><button type="button" class="gloss-jump" data-block="12" data-start="25" data-end="31" data-snippet="狄利克雷条件">系数是投影，不是猜 · 狄利克雷条件</button></li>
+<li class="gloss-occ" data-block="14" data-start="144" data-end="150" data-snippet="狄利克雷条件"><button type="button" class="gloss-jump" data-block="14" data-start="144" data-end="150" data-snippet="狄利克雷条件">系数是投影，不是猜 · 狄利克雷条件</button></li>
+<li class="gloss-occ" data-block="22" data-start="0" data-end="6" data-snippet="狄利克雷条件"><button type="button" class="gloss-jump" data-block="22" data-start="0" data-end="6" data-snippet="狄利克雷条件">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 狄利克雷条件</button></li>
+<li class="gloss-occ" data-block="50" data-start="114" data-end="120" data-snippet="狄利克雷条件"><button type="button" class="gloss-jump" data-block="50" data-start="114" data-end="120" data-snippet="狄利克雷条件">两个算例，一路算到底 · 狄利克雷条件</button></li>
+<li class="gloss-occ" data-block="75" data-start="172" data-end="178" data-snippet="狄利克雷条件"><button type="button" class="gloss-jump" data-block="75" data-start="172" data-end="178" data-snippet="狄利克雷条件">练习 · 狄利克雷条件</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0064" data-cat="C" data-name="一致收敛" data-status="pending">
+<summary><span class="gloss-entry-name">一致收敛</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">所有点同时靠近目标，最大偏差趋于零。只是每点各自收敛还不够。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">区分傅里叶级数在断点附近的坏行为。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="129" data-end="133" data-snippet="一致收敛"><button type="button" class="gloss-jump" data-block="14" data-start="129" data-end="133" data-snippet="一致收敛">系数是投影，不是猜 · 一致收敛</button></li>
+<li class="gloss-occ" data-block="25" data-start="200" data-end="204" data-snippet="一致收敛"><button type="button" class="gloss-jump" data-block="25" data-start="200" data-end="204" data-snippet="一致收敛">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 一致收敛</button></li>
+<li class="gloss-occ" data-block="27" data-start="113" data-end="117" data-snippet="一致收敛"><button type="button" class="gloss-jump" data-block="27" data-start="113" data-end="117" data-snippet="一致收敛">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 一致收敛</button></li>
+<li class="gloss-occ" data-block="73" data-start="75" data-end="79" data-snippet="一致收敛"><button type="button" class="gloss-jump" data-block="73" data-start="75" data-end="79" data-snippet="一致收敛">练习 · 一致收敛</button></li>
+<li class="gloss-occ" data-block="73" data-start="85" data-end="89" data-snippet="一致收敛"><button type="button" class="gloss-jump" data-block="73" data-start="85" data-end="89" data-snippet="一致收敛">练习 · 一致收敛</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0107" data-cat="C" data-name="基频" data-status="pending">
+<summary><span class="gloss-entry-name">基频</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">周期信号里最低的那个频率。其他频率都是它的整数倍。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">定音高；写傅里叶级数的第一项。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="86" data-end="88" data-snippet="基频"><button type="button" class="gloss-jump" data-block="17" data-start="86" data-end="88" data-snippet="基频">系数是投影，不是猜 · 基频</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0108" data-cat="C" data-name="偶函数" data-status="pending">
+<summary><span class="gloss-entry-name">偶函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把 x 换成 −x，函数值不变。它的傅里叶级数只有余弦项。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">展开 |x|、x² 这类函数时先砍掉正弦项。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="17" data-end="20" data-snippet="偶函数"><button type="button" class="gloss-jump" data-block="18" data-start="17" data-end="20" data-snippet="偶函数">系数是投影，不是猜 · 偶函数</button></li>
+<li class="gloss-occ" data-block="20" data-start="172" data-end="175" data-snippet="偶函数"><button type="button" class="gloss-jump" data-block="20" data-start="172" data-end="175" data-snippet="偶函数">系数是投影，不是猜 · 偶函数</button></li>
+<li class="gloss-occ" data-block="55" data-start="21" data-end="24" data-snippet="偶函数"><button type="button" class="gloss-jump" data-block="55" data-start="21" data-end="24" data-snippet="偶函数">两个算例，一路算到底 · 偶函数</button></li>
+<li class="gloss-occ" data-block="59" data-start="0" data-end="3" data-snippet="偶函数"><button type="button" class="gloss-jump" data-block="59" data-start="0" data-end="3" data-snippet="偶函数">练习 · 偶函数</button></li>
+<li class="gloss-occ" data-block="66" data-start="3" data-end="6" data-snippet="偶函数"><button type="button" class="gloss-jump" data-block="66" data-start="3" data-end="6" data-snippet="偶函数">练习 · 偶函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0109" data-cat="C" data-name="傅里叶级数" data-status="pending">
+<summary><span class="gloss-entry-name">傅里叶级数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把周期函数拆成一串正弦、余弦的和。每一项的频率是基频的整数倍。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">分析方波、声音、交流电的频谱。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="22" data-start="64" data-end="69" data-snippet="傅里叶级数"><button type="button" class="gloss-jump" data-block="22" data-start="64" data-end="69" data-snippet="傅里叶级数">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 傅里叶级数</button></li>
+<li class="gloss-occ" data-block="38" data-start="40" data-end="45" data-snippet="傅里叶级数"><button type="button" class="gloss-jump" data-block="38" data-start="40" data-end="45" data-snippet="傅里叶级数">能量守恒：时域算一遍，频域算一遍 · 傅里叶级数</button></li>
+<li class="gloss-occ" data-block="58" data-start="37" data-end="42" data-snippet="傅里叶级数"><button type="button" class="gloss-jump" data-block="58" data-start="37" data-end="42" data-snippet="傅里叶级数">练习 · 傅里叶级数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0110" data-cat="C" data-name="Gibbs 现象" data-status="pending">
+<summary><span class="gloss-entry-name">Gibbs 现象</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">用傅里叶级数逼近有跳变的函数时，跳变旁边会冲过头约 9%，加多少项都不消失。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释方波边缘的振铃；设计滤波器时换窗抑制。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="181" data-end="189" data-snippet="Gibbs 现象"><button type="button" class="gloss-jump" data-block="25" data-start="181" data-end="189" data-snippet="Gibbs 现象">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · Gibbs 现象</button></li>
+<li class="gloss-occ" data-block="26" data-start="93" data-end="98" data-snippet="吉布斯振铃"><button type="button" class="gloss-jump" data-block="26" data-start="93" data-end="98" data-snippet="吉布斯振铃">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 吉布斯振铃</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0111" data-cat="C" data-name="逐点收敛" data-status="pending">
+<summary><span class="gloss-entry-name">逐点收敛</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">固定一个点看，函数值越来越靠近目标。不同点靠近的快慢可以差很多。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断级数在某一点的值；和一致收敛对比。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="193" data-end="197" data-snippet="逐点收敛"><button type="button" class="gloss-jump" data-block="25" data-start="193" data-end="197" data-snippet="逐点收敛">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 逐点收敛</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0112" data-cat="C" data-name="矩形窗" data-status="pending">
+<summary><span class="gloss-entry-name">矩形窗</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">只在一段记录里等于 1、外面全是 0 的截取方式，等于硬生生剪下一段。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">截取有限长记录；分析短促信号。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="29" data-end="32" data-snippet="矩形窗"><button type="button" class="gloss-jump" data-block="26" data-start="29" data-end="32" data-snippet="矩形窗">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 矩形窗</button></li>
+<li class="gloss-occ" data-block="26" data-start="50" data-end="53" data-snippet="矩形窗"><button type="button" class="gloss-jump" data-block="26" data-start="50" data-end="53" data-snippet="矩形窗">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 矩形窗</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0113" data-cat="C" data-name="sinc" data-status="pending">
+<summary><span class="gloss-entry-name">sinc</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">形状是 sin(x) 除以 x 的那种波：中间一个高峰，两边一浪一浪慢慢矮下去。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">矩形脉冲的频谱；理想低通滤波器的重建公式。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="39" data-end="43" data-snippet="sinc"><button type="button" class="gloss-jump" data-block="26" data-start="39" data-end="43" data-snippet="sinc">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · sinc</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0114" data-cat="C" data-name="卷积" data-status="pending">
+<summary><span class="gloss-entry-name">卷积</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把一条曲线翻个面，沿另一条滑动，每到一处把重叠部分相乘再加起来；像用一个模子把图案抹开。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算系统对输入的反应；图像模糊；两个概率分布相加。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="47" data-end="49" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="26" data-start="47" data-end="49" data-snippet="卷积">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 卷积</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0115" data-cat="C" data-name="旁瓣" data-status="pending">
+<summary><span class="gloss-entry-name">旁瓣</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">主峰两侧一串越来越矮的小峰，像主峰旁边的回声。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">评价滤波器好坏；解释截断带来的干扰。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="54" data-end="56" data-snippet="旁瓣"><button type="button" class="gloss-jump" data-block="26" data-start="54" data-end="56" data-snippet="旁瓣">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 旁瓣</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0044" data-cat="C" data-name="原函数" data-status="pending">
+<summary><span class="gloss-entry-name">原函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">求导以后能得到给定函数的那个函数。有原函数时，积分只跟起点终点有关。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断闭路积分是否为零；算路径无关的积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="28" data-start="236" data-end="239" data-snippet="原函数"><button type="button" class="gloss-jump" data-block="28" data-start="236" data-end="239" data-snippet="原函数">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 原函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0004" data-cat="T" data-name="欧拉公式" data-status="pending">
+<summary><span class="gloss-entry-name">欧拉公式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把 e^{iθ} 写成 cosθ+i sinθ 的公式。它把指数、三角函数和单位圆连成一句话。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把复数乘法变成角度相加；解交流电路、振动方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="1" data-end="5" data-snippet="欧拉公式"><button type="button" class="gloss-jump" data-block="31" data-start="1" data-end="5" data-snippet="欧拉公式">复形式：一条和式，一支谱 · 欧拉公式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0005" data-cat="C" data-name="共轭复数" data-status="pending">
+<summary><span class="gloss-entry-name">共轭复数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把虚部的正负号翻过来的那个数，写作 z̄。z 乘它的共轭正好等于模的平方。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">除法时把分母变成实数；求模、验证解析性。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="157" data-end="159" data-snippet="共轭"><button type="button" class="gloss-jump" data-block="32" data-start="157" data-end="159" data-snippet="共轭">复形式：一条和式，一支谱 · 共轭</button></li>
+<li class="gloss-occ" data-block="32" data-start="176" data-end="178" data-snippet="共轭"><button type="button" class="gloss-jump" data-block="32" data-start="176" data-end="178" data-snippet="共轭">复形式：一条和式，一支谱 · 共轭</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0072" data-cat="C" data-name="相位" data-status="pending">
+<summary><span class="gloss-entry-name">相位</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">波走到了一个循环里的哪一格。像钟表指针指到几点，决定此刻是峰还是谷。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">比较入射波与反射波是否同步；判断两波叠加是加强还是抵消。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="33" data-start="40" data-end="42" data-snippet="相位"><button type="button" class="gloss-jump" data-block="33" data-start="40" data-end="42" data-snippet="相位">复形式：一条和式，一支谱 · 相位</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0116" data-cat="T" data-name="Parseval 等式" data-status="pending">
+<summary><span class="gloss-entry-name">Parseval 等式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在时域的总能量，等于各频率分量能量之和。换个算法，账必须一样。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算无穷级数和；检查频谱有没有漏项。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="36" data-start="176" data-end="187" data-snippet="Parseval 等式"><button type="button" class="gloss-jump" data-block="36" data-start="176" data-end="187" data-snippet="Parseval 等式">复形式：一条和式，一支谱 · Parseval 等式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0117" data-cat="C" data-name="傅里叶变换" data-status="pending">
+<summary><span class="gloss-entry-name">傅里叶变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把一个随时间变化的信号，算成它在每个频率上各有多强的办法。像把一段和弦听成几个单音，并量出每个音多响。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">分析声音和振动；给图像去模糊；把微分方程变成乘法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="41" data-start="13" data-end="18" data-snippet="傅里叶变换"><button type="button" class="gloss-jump" data-block="41" data-start="13" data-end="18" data-snippet="傅里叶变换">能量守恒：时域算一遍，频域算一遍 · 傅里叶变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0118" data-cat="C" data-name="分布" data-status="pending">
+<summary><span class="gloss-entry-name">分布</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种只在“乘上别的函数再积分”时才说话的数学对象；单独看它，没有逐点的值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">描写点电荷、质点、瞬时冲击这些没有体积的东西。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="74" data-start="11" data-end="13" data-snippet="分布"><button type="button" class="gloss-jump" data-block="74" data-start="11" data-end="13" data-snippet="分布">练习 · 分布</button></li>
+<li class="gloss-occ" data-block="74" data-start="41" data-end="43" data-snippet="分布"><button type="button" class="gloss-jump" data-block="74" data-start="41" data-end="43" data-snippet="分布">练习 · 分布</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a class="next" href="L3-08.html"><span class="dir">下一课 · L3-08</span><span class="to">傅里叶变换 →</span></a></nav>
 
 </article>
@@ -494,5 +972,6 @@
 
 })();
 </script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

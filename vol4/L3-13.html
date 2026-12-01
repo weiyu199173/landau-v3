@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../assets/paper.css">
 <link rel="stylesheet" href="../assets/symbols.css">
 <script src="../assets/paper.js"></script>
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -43,16 +44,16 @@
   <p>一、沿一条曲线 \(y=y(x)\) 走，函数 \(u\) 的一阶导数怎么用 \(u_x,u_y\) 展开？二、二阶常系数线性方程 \(y''+py'+qy=0\) 的通解，由特征方程的根怎么定？三、随手写一个二次型 \(Ax^2+2Bxy+Cy^2\)，你怎么一眼看出它对应椭圆、抛物线还是双曲线？</p>
   <details class="sol"><summary>对一下答案</summary><div class="a">
     <p>一、\(\dfrac{\mathrm du}{\mathrm dx}=u_x+u_y\dfrac{\mathrm dy}{\mathrm dx}\)；再求一次导就出现 \(u_{xx},u_{xy},u_{yy}\) 与斜率平方；见 <a href="../vol2/L1-18.html">L1-18</a>。</p>
-    <p>二、看判别式：两相异实根给两个指数，重根给 \(e^{rx}(C_1+C_2x)\)，共轭复根给振荡；见 <a href="../vol2/L1-25.html">L1-25</a>。这一节的“三类”就是同一件事换到偏导数上。</p>
-    <p>三、算 \(B^2-AC\)：正、零、负分别对应双曲、抛物、椭圆。名字是从二次型的等高线借来的，跟方程的解长什么样无关。</p>
+    <p>二、看<span class="term" data-cat="C" data-term="t-vol04-0175" data-block="5" data-start="3" data-end="6" tabindex="0">判别式</span>：两相异实根给两个指数，重根给 \(e^{rx}(C_1+C_2x)\)，<span class="term" data-cat="C" data-term="t-vol04-0005" data-block="5" data-start="43" data-end="45" tabindex="0">共轭</span>复根给振荡；见 <a href="../vol2/L1-25.html">L1-25</a>。这一节的“三类”就是同一件事换到<span class="term" data-cat="C" data-term="t-vol04-0027" data-block="5" data-start="75" data-end="78" tabindex="0">偏导数</span>上。</p>
+    <p>三、算 \(B^2-AC\)：正、零、负分别对应双曲、抛物、椭圆。名字是从二次型的<span class="term" data-cat="C" data-term="t-vol04-0031" data-block="6" data-start="41" data-end="44" tabindex="0">等高线</span>借来的，跟方程的解长什么样无关。</p>
   </div></details>
 </div>
 
 <p class="lede">两个自变量的二阶线性方程，最高阶那一层只有三个系数 \(A,2B,C\)。低阶项再多、再大，也只能改变解在细节上怎么走，改不了“信息往哪里传”。分类的全部工作，就是把这个结论说清楚：先把二阶部分写成对称矩阵，再看它的行列式。</p>
 
-<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="laplace" data-vol="4">∇²</button> 拉普拉斯算符、<button type="button" class="sym-hit" data-sym="dalem" data-vol="4">□</button> 达朗贝尔算符、<button type="button" class="sym-hit" data-sym="phi" data-vol="4">φ</button> 场的取值、<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> 本征值。点一下看卡片。</p>
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="laplace" data-vol="4"><span class="term" data-cat="C" data-term="t-vol04-0029" data-block="8" data-start="7" data-end="9" tabindex="0">∇²</span></button> 拉普拉斯算符、<button type="button" class="sym-hit" data-sym="dalem" data-vol="4">□</button> 达朗贝尔算符、<button type="button" class="sym-hit" data-sym="phi" data-vol="4">φ</button> 场的取值、<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> <span class="term" data-cat="C" data-term="t-vol04-0180" data-block="8" data-start="36" data-end="39" tabindex="0">本征值</span>。点一下看卡片。</p>
 
-<h2 id="s-L3-13-01">判别式：一个符号，三种命运</h2>
+<h2 id="s-L3-13-01"><span class="term" data-cat="C" data-term="t-vol04-0175" data-block="9" data-start="0" data-end="3" tabindex="0">判别式</span>：一个符号，三种命运</h2>
 
 <p>先把方程摆到桌上：</p>
 
@@ -66,19 +67,19 @@
   \[ B^2-AC\gt0:\ \text{双曲};\qquad B^2-AC=0:\ \text{抛物};\qquad B^2-AC\lt0:\ \text{椭圆}. \]
 </div>
 
-<p>为什么恰好三类？二阶实对称矩阵在可逆线性换元下只有三种惯性指数：两个同号且都不为零、有一个为零、两个异号。换元不改变“有没有实方向能让二阶部分退化”，所以这三类穷尽了所有可能。</p>
+<p>为什么恰好三类？二阶实对称矩阵在可逆线性换元下只有三种惯性指数：两个同号且都不为零、有一个为零、两个异号。换元不改变“有没有实方向能让二阶部分<span class="term" data-cat="C" data-term="t-vol04-0053" data-block="12" data-start="71" data-end="73" tabindex="0">退化</span>”，所以这三类穷尽了所有可能。</p>
 
-<p>这里最容易犯的错，是只盯 \(AC\) 的符号。取 \(A=1\)、\(B=2\)、\(C=1\)：\(AC=1\gt0\)，看着像椭圆；可 \(B^2-AC=3\gt0\)，它是双曲型，方程 \(u_{xx}+4u_{xy}+u_{yy}=0\) 有两条实特征线。漏掉 \(2B\) 这一项，等于把弯曲的坐标系当成正交的坐标系，分类直接翻面。</p>
+<p>这里最容易犯的错，是只盯 \(AC\) 的符号。取 \(A=1\)、\(B=2\)、\(C=1\)：\(AC=1\gt0\)，看着像椭圆；可 \(B^2-AC=3\gt0\)，它是<span class="term" data-cat="C" data-term="t-vol04-0197" data-block="13" data-start="90" data-end="93" tabindex="0">双曲型</span>，方程 \(u_{xx}+4u_{xy}+u_{yy}=0\) 有两条实<span class="term" data-cat="C" data-term="t-vol04-0174" data-block="13" data-start="129" data-end="132" tabindex="0">特征线</span>。漏掉 \(2B\) 这一项，等于把弯曲的坐标系当成正交的坐标系，分类直接翻面。</p>
 
 <figure class="lab" id="fig-disc">
-  <div class="lab-head"><span class="fig-no">图 3-01</span><h3>系数平面上的一条分界，与它挑出的特征方向</h3></div>
+  <div class="lab-head"><span class="fig-no">图 3-01</span><h3>系数平面上的一条分界，与它挑出的<span class="term" data-cat="C" data-term="t-vol04-0198" data-block="14" data-start="16" data-end="20" tabindex="0">特征方向</span></h3></div>
   <div class="lab-stage">
     <svg viewBox="0 0 720 400" role="img" aria-label="左图在系数平面上标出双曲、抛物、椭圆三块区域与一个双曲点，右图画出该点的两条实特征方向">
       <title>判别式决定类型与特征方向</title>
       <desc>左图横轴为 A、纵轴为 C，两条坐标轴线是 B 等于零时的抛物分界；第二、四象限标双曲，第一、三象限标椭圆，点 (1, −1) 落在双曲区。右图画该点给出的两条实特征方向，斜率分别为正一与负一。</desc>
     </svg>
   </div>
-  <figcaption class="lab-foot"><p>左边把 \(B=0\) 时的分界画在 \((A,C)\) 平面上：两条坐标轴本身就是分界，轴上为抛物型，第二、四象限双曲，第一、三象限椭圆。青点是 \((A,C)=(1,-1)\)，判别式 \(B^2-AC=1\gt0\)。右边是这一点给出的两条实特征方向，斜率 \(+1\) 与 \(-1\)：它们是直线，因为二阶部分在那里退化，信息可以沿它们携带。把青点挪到第一象限，两条直线会一起消失，只剩一个叉号表示“没有实特征方向”。</p></figcaption>
+  <figcaption class="lab-foot"><p>左边把 \(B=0\) 时的分界画在 \((A,C)\) 平面上：两条坐标轴本身就是分界，轴上为<span class="term" data-cat="C" data-term="t-vol04-0199" data-block="15" data-start="48" data-end="51" tabindex="0">抛物型</span>，第二、四象限双曲，第一、三象限椭圆。青点是 \((A,C)=(1,-1)\)，判别式 \(B^2-AC=1\gt0\)。右边是这一点给出的两条实特征方向，斜率 \(+1\) 与 \(-1\)：它们是直线，因为二阶部分在那里退化，信息可以沿它们携带。把青点挪到第一象限，两条直线会一起消失，只剩一个叉号表示“没有实特征方向”。</p></figcaption>
 </figure>
 
 <p>算例 13.1 走一遍抛物型的全程。判断 \(u_{xx}+2u_{xy}+u_{yy}=0\)：\(A=1\)，\(2B=2\) 故 \(B=1\)，\(C=1\)，判别式 \(1-1=0\)，抛物型。特征方程是</p>
@@ -93,11 +94,11 @@
   \[ u_{\eta\eta}=0\qquad\Longrightarrow\qquad u=\eta F(\xi)+G(\xi)=xF(y-x)+G(y-x). \]
 </div>
 
-<p>核对：把 \(u=xF(y-x)+G(y-x)\) 代回去，每一项除 \(x\) 的线性因子外只依赖 \(y-x\)，算子 \((\partial_x+\partial_y)^2\) 作用为零，与标准型一致。量纲上 \(x,y\) 同单位（比如 m），\(\xi=y-x\) 也是 m；\(F,G\) 的自变量要无量纲时，另设一个长度尺度。</p>
+<p>核对：把 \(u=xF(y-x)+G(y-x)\) 代回去，每一项除 \(x\) 的线性因子外只依赖 \(y-x\)，算子 \((\partial_x+\partial_y)^2\) 作用为零，与<span class="term" data-cat="C" data-term="t-vol04-0200" data-block="18" data-start="98" data-end="101" tabindex="0">标准型</span>一致。量纲上 \(x,y\) 同单位（比如 m），\(\xi=y-x\) 也是 m；\(F,G\) 的自变量要无量纲时，另设一个长度尺度。</p>
 
-<p>这套判断只在系数为常数时全局有效。系数随位置变化时，\(B^2-AC\) 逐点算，类型可以在不同区域改变。Tricomi 方程 \(u_{xx}+xu_{yy}=0\) 就是例子：\(x\lt0\) 双曲、\(x=0\) 抛物、\(x\gt0\) 椭圆，一条“声速线”把两种区域分开。跨声速流动的数学困难，根子就在这里。</p>
+<p>这套判断只在系数为常数时全局有效。系数随位置变化时，\(B^2-AC\) 逐点算，类型可以在不同区域改变。<span class="term" data-cat="C" data-term="t-vol04-0201" data-block="19" data-start="53" data-end="63" tabindex="0">Tricomi 方程</span> \(u_{xx}+xu_{yy}=0\) 就是例子：\(x\lt0\) 双曲、\(x=0\) 抛物、\(x\gt0\) 椭圆，一条“声速线”把两种区域分开。跨声速流动的数学困难，根子就在这里。</p>
 
-<h2 id="s-L3-13-02">特征线：方程管不住的那条曲线</h2>
+<h2 id="s-L3-13-02"><span class="term" data-cat="C" data-term="t-vol04-0174" data-block="20" data-start="0" data-end="3" tabindex="0">特征线</span>：方程管不住的那条曲线</h2>
 
 <p>要找的曲线，定义很朴素：沿着它走，方程不再能唯一确定 \(u\) 的二阶导数。若二阶导数在某个方向上可以自由取值，信息就能沿这个方向携带；若处处被钉死，就带不了。</p>
 
@@ -125,9 +126,9 @@
   \[ \frac{\mathrm dy}{\mathrm dx}=\frac{B\pm\sqrt{B^2-AC}}{A}. \]
 </div>
 
-<p>根的性质立刻把方程分成三类：判别式为正，两个实根，两族实特征线；为零，一个重根，一族；为负，一对共轭复根，实平面上没有特征线。“三类”不是分类学，是一个二次方程根的性质。</p>
+<p>根的性质立刻把方程分成三类：<span class="term" data-cat="C" data-term="t-vol04-0175" data-block="26" data-start="14" data-end="17" tabindex="0">判别式</span>为正，两个实根，两族实特征线；为零，一个重根，一族；为负，一对<span class="term" data-cat="C" data-term="t-vol04-0005" data-block="26" data-start="48" data-end="50" tabindex="0">共轭</span>复根，实平面上没有特征线。“三类”不是分类学，是一个二次方程根的性质。</p>
 
-<p>和圆锥曲线是同一套代数。\(Ax^2+2Bxy+Cy^2=1\) 的判别式同样把曲线分成双曲线、抛物线、椭圆。区别只在把 \(x,y\) 换成了 \(\partial_x,\partial_y\)，把“图形”换成了“方向”。名字也由此而来：双曲型、抛物型、椭圆型，说的是那个二次型的等高线长什么样，与解的形状无关。</p>
+<p>和圆锥曲线是同一套代数。\(Ax^2+2Bxy+Cy^2=1\) 的判别式同样把曲线分成双曲线、抛物线、椭圆。区别只在把 \(x,y\) 换成了 \(\partial_x,\partial_y\)，把“图形”换成了“方向”。名字也由此而来：<span class="term" data-cat="C" data-term="t-vol04-0197" data-block="27" data-start="120" data-end="123" tabindex="0">双曲型</span>、<span class="term" data-cat="C" data-term="t-vol04-0199" data-block="27" data-start="124" data-end="127" tabindex="0">抛物型</span>、<span class="term" data-cat="C" data-term="t-vol04-0202" data-block="27" data-start="128" data-end="131" tabindex="0">椭圆型</span>，说的是那个二次型的<span class="term" data-cat="C" data-term="t-vol04-0031" data-block="27" data-start="141" data-end="144" tabindex="0">等高线</span>长什么样，与解的形状无关。</p>
 
 <div class="wrong">
   <p><b>特征方程中间项的符号写反。</b>写成 \(A\,\mathrm dy^2+2B\,\mathrm dx\,\mathrm dy+C\,\mathrm dx^2=0\)，多一个加号。自检很快：取 \(u_{xx}-u_{yy}=0\)，\(A=1\)、\(B=0\)、\(C=-1\)，正确特征方程给 \(\mathrm dy^2-\mathrm dx^2=0\)，特征线 \(y=\pm x+\)常数；写成加号会得到 \(\mathrm dy^2-\mathrm dx^2\) 的相反符号，解出虚根，把双曲型误判成椭圆型。符号错了，后面每一句都跟着错，所以先用 \(B=0\) 的最简情形对一遍。</p>
@@ -135,24 +136,24 @@
 
 <h2 id="s-L3-13-03">三种性格，全写在二阶项里</h2>
 
-<p><b>双曲型，代表是波动方程。</b>两族实特征线。初值的跳变沿特征线原样传播，不被抹平；影响区域是锥内，锥外为零。信息守恒、速度有限。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0197" data-block="30" data-start="0" data-end="3" tabindex="0">双曲型</span>，代表是<span class="term" data-cat="C" data-term="t-vol04-0171" data-block="30" data-start="7" data-end="11" tabindex="0">波动方程</span>。</b>两族实<span class="term" data-cat="C" data-term="t-vol04-0174" data-block="30" data-start="15" data-end="18" tabindex="0">特征线</span>。初值的跳变沿特征线原样传播，不被抹平；<span class="term" data-cat="C" data-term="t-vol04-0203" data-block="30" data-start="38" data-end="42" tabindex="0">影响区域</span>是锥内，锥外为零。信息守恒、速度有限。</p>
 
-<p><b>抛物型，代表是热方程。</b>只有一族重特征线，可以理解为“时间方向”。方程缺一个二阶方向，横向被一阶时间导数接管。\(t\gt0\) 之后解立即无穷次可导，任何一点的温度依赖整个初始分布——数学上传播速度没有上限。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0199" data-block="31" data-start="0" data-end="3" tabindex="0">抛物型</span>，代表是<span class="term" data-cat="C" data-term="t-vol04-0169" data-block="31" data-start="7" data-end="10" tabindex="0">热方程</span>。</b>只有一族重特征线，可以理解为“时间方向”。方程缺一个二阶方向，横向被一阶时间导数接管。\(t\gt0\) 之后解立即无穷次<span class="term" data-cat="C" data-term="t-vol04-0023" data-block="31" data-start="72" data-end="74" tabindex="0">可导</span>，任何一点的温度依赖整个初始<span class="term" data-cat="C" data-term="t-vol04-0118" data-block="31" data-start="88" data-end="90" tabindex="0">分布</span>——数学上传播速度没有上限。</p>
 
-<p><b>椭圆型，代表是拉普拉斯方程。</b>没有实特征线。没有哪个方向能“逃开”方程的约束，任何一点的扰动都会影响整个区域。解在内部不能取极值（最大值原理），整块区域由边界唯一决定。它没有时间方向，所以叫“边值问题”。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0202" data-block="32" data-start="0" data-end="3" tabindex="0">椭圆型</span>，代表是<span class="term" data-cat="T" data-term="t-vol04-0032" data-block="32" data-start="7" data-end="13" tabindex="0">拉普拉斯方程</span>。</b>没有实特征线。没有哪个方向能“逃开”方程的约束，任何一点的扰动都会影响整个区域。解在内部不能取<span class="term" data-cat="C" data-term="t-vol04-0162" data-block="32" data-start="61" data-end="63" tabindex="0">极值</span>（<span class="term" data-cat="T" data-term="t-vol04-0059" data-block="32" data-start="64" data-end="69" tabindex="0">最大值原理</span>），整块区域由边界唯一决定。它没有时间方向，所以叫“<span class="term" data-cat="C" data-term="t-vol04-0039" data-block="32" data-start="95" data-end="99" tabindex="0">边值问题</span>”。</p>
 
 <figure class="lab" id="fig-cone">
-  <div class="lab-head"><span class="fig-no">图 3-02</span><h3>两族特征线，围出一个点的依赖区域</h3></div>
+  <div class="lab-head"><span class="fig-no">图 3-02</span><h3>两族特征线，围出一个点的<span class="term" data-cat="C" data-term="t-vol04-0204" data-block="33" data-start="12" data-end="16" tabindex="0">依赖区域</span></h3></div>
   <div class="lab-stage">
     <svg viewBox="0 0 720 400" role="img" aria-label="波动方程的两族特征线在时空中围成光锥，锥内两条特征线在 t 等于 2 秒处相隔 4 米">
       <title>光锥与依赖区间</title>
       <desc>横轴为 x 米，纵轴为 t 秒。青色实线与朱红虚线是从原点出发的两条特征线 x 等于正负 ct，c 取 1 米每秒，围成金色光锥。锥内另画若干平行虚线表示同族特征线。t 等于 2 秒处一条水平赭线连接两条边，标注底宽 4 米。</desc>
     </svg>
   </div>
-  <figcaption class="lab-foot"><p>青线是 \(x-ct=\) 常数，朱红虚线是 \(x+ct=\) 常数，两条边围出的金色区域就是原点事件的光锥。取 \(c=1\ \mathrm{m/s}\)，\(t=2\ \mathrm{s}\) 处底宽 \(2ct=4\ \mathrm{m}\)，这正好是达朗贝尔公式里积分区间的长度。锥外的点与原点没有因果关系：信号最快也只能贴着边跑。若这是热方程，图上不会有这两条边，任何一条水平线都与整条初始线相连——那是下一课要算的账。</p></figcaption>
+  <figcaption class="lab-foot"><p>青线是 \(x-ct=\) 常数，朱红虚线是 \(x+ct=\) 常数，两条边围出的金色区域就是原点事件的<span class="term" data-cat="C" data-term="t-vol04-0173" data-block="34" data-start="53" data-end="55" tabindex="0">光锥</span>。取 \(c=1\ \mathrm{m/s}\)，\(t=2\ \mathrm{s}\) 处底宽 \(2ct=4\ \mathrm{m}\)，这正好是<span class="term" data-cat="T" data-term="t-vol04-0205" data-block="34" data-start="130" data-end="136" tabindex="0">达朗贝尔公式</span>里积分区间的长度。锥外的点与原点没有因果关系：信号最快也只能贴着边跑。若这是热方程，图上不会有这两条边，任何一条水平线都与整条初始线相连——那是下一课要算的账。</p></figcaption>
 </figure>
 
-<p>三副性格的差别，全部由判别式符号决定，与系数的大小无关。把 \(c\) 从 \(1\) 改成 \(340\)，波动方程还是保跳变；把热扩散率 \(a\) 改成 \(10^{-9}\)，热方程还是抹跳变。数值只改变快慢，不改变类型。</p>
+<p>三副性格的差别，全部由<span class="term" data-cat="C" data-term="t-vol04-0175" data-block="35" data-start="11" data-end="14" tabindex="0">判别式</span>符号决定，与系数的大小无关。把 \(c\) 从 \(1\) 改成 \(340\)，波动方程还是保跳变；把热扩散率 \(a\) 改成 \(10^{-9}\)，热方程还是抹跳变。数值只改变快慢，不改变类型。</p>
 
 <p>这里有个常被说反的因果：不是“因为它是波动方程所以有特征线”，而是“有两族实特征线，才叫双曲型”。特征线是代数事实，波动方程只是恰好住在这类里。</p>
 
@@ -160,9 +161,9 @@
 
 <p>条件的数目由方程里时间导数的阶数决定，不由习惯决定。</p>
 
-<p>双曲型：时间方向二阶，需要两个初值 \(u(x,0)\) 与 \(u_t(x,0)\)，再加边界条件。这是 Cauchy 问题。给多了会矛盾，给少了不唯一。抛物型：时间方向一阶，只需一个初值 \(u(x,0)\)，再加边界条件，叫初值–边值问题。椭圆型：没有时间方向，只给边界条件，Dirichlet、Neumann 或混合。</p>
+<p><span class="term" data-cat="C" data-term="t-vol04-0197" data-block="39" data-start="0" data-end="3" tabindex="0">双曲型</span>：时间方向二阶，需要两个初值 \(u(x,0)\) 与 \(u_t(x,0)\)，再加边界条件。这是 <span class="term" data-cat="C" data-term="t-vol04-0206" data-block="39" data-start="54" data-end="63" tabindex="0">Cauchy 问题</span>。给多了会矛盾，给少了不唯一。<span class="term" data-cat="C" data-term="t-vol04-0199" data-block="39" data-start="78" data-end="81" tabindex="0">抛物型</span>：时间方向一阶，只需一个初值 \(u(x,0)\)，再加边界条件，叫初值–<span class="term" data-cat="C" data-term="t-vol04-0039" data-block="39" data-start="118" data-end="122" tabindex="0">边值问题</span>。<span class="term" data-cat="C" data-term="t-vol04-0202" data-block="39" data-start="123" data-end="126" tabindex="0">椭圆型</span>：没有时间方向，只给边界条件，Dirichlet、Neumann 或混合。</p>
 
-<p>椭圆型若硬给初值，通常不适定。Hadamard 的反例很干脆。在 \(y\gt0\) 解 \(u_{xx}+u_{yy}=0\)，给</p>
+<p>椭圆型若硬给初值，通常<span class="term" data-cat="C" data-term="t-vol04-0207" data-block="40" data-start="11" data-end="14" tabindex="0">不适定</span>。Hadamard 的反例很干脆。在 \(y\gt0\) 解 \(u_{xx}+u_{yy}=0\)，给</p>
 
 <div class="eq" id="eq-4-3-13-09">
   \[ u(x,0)=0,\qquad u_y(x,0)=\frac1n\sin(nx). \]
@@ -170,15 +171,15 @@
 
 <p>直接验证 \(u=\dfrac{1}{n^2}\sin(nx)\sinh(ny)\)：对 \(x\) 求两次导给 \(-n^2\) 倍的 \(\sin\)，对 \(y\) 求两次导给 \(+n^2\) 倍的 \(\sinh\)，相加为零；\(y=0\) 时 \(\sinh0=0\)，\(u=0\)；\(u_y=\frac1n\sin(nx)\cosh(ny)\)，在 \(y=0\) 处正是 \(\frac1n\sin(nx)\)。解是对的。</p>
 
-<p>问题在稳定性。初值振幅 \(1/n\) 随 \(n\) 增大趋于零，两个初值可以任意接近零；但解里含 \(\sinh(ny)\sim\mathrm e^{ny}/2\)，在固定高度 \(y=1\) 处被放大到 \(\mathrm e^n/n^2\)，随 \(n\) 爆炸。初值的微小差别导致解的任意大差别，这就是不适定的定义。椭圆型只能给边界值。</p>
+<p>问题在<span class="term" data-cat="C" data-term="t-vol04-0136" data-block="42" data-start="3" data-end="6" tabindex="0">稳定性</span>。初值振幅 \(1/n\) 随 \(n\) 增大趋于零，两个初值可以任意接近零；但解里含 \(\sinh(ny)\sim\mathrm e^{ny}/2\)，在固定高度 \(y=1\) 处被放大到 \(\mathrm e^n/n^2\)，随 \(n\) 爆炸。初值的微小差别导致解的任意大差别，这就是不适定的定义。椭圆型只能给边界值。</p>
 
 <div class="note">
-  <p><b>数条件的顺序，别背口诀。</b>先数时间导数的阶数：二阶给两个初值，一阶给一个，没有时间方向就一个也不给、只给边界。再数空间边界：一段边界给一个条件，边界有几段就配几个。两件事分开数，比背“双曲两个、抛物一个、椭圆零个”可靠——三维椭圆问题在封闭曲面上只要一个 Dirichlet 条件，二维矩形却要四条边各一个。</p>
+  <p><b>数条件的顺序，别背口诀。</b>先数时间导数的阶数：二阶给两个初值，一阶给一个，没有时间方向就一个也不给、只给边界。再数空间边界：一段边界给一个条件，边界有几段就配几个。两件事分开数，比背“双曲两个、抛物一个、椭圆零个”可靠——三维椭圆问题在封闭曲面上只要一个 <span class="term" data-cat="T" data-term="t-vol04-0094" data-block="43" data-start="127" data-end="139" tabindex="0">Dirichlet 条件</span>，二维矩形却要四条边各一个。</p>
 </div>
 
-<h2 id="s-L3-13-05">化标准型：把算子拆成两个一阶因子</h2>
+<h2 id="s-L3-13-05">化<span class="term" data-cat="C" data-term="t-vol04-0200" data-block="44" data-start="1" data-end="4" tabindex="0">标准型</span>：把算子拆成两个一阶因子</h2>
 
-<p>分类之后要做的事，是找一个坐标变换，把二阶部分化成三种最简形式之一。最省事的例子是 \(u_{xx}-u_{yy}=0\)。这里 \(A=1\)、\(B=0\)、\(C=-1\)，判别式 \(1\gt0\)，双曲型。特征方程 \((\mathrm dy/\mathrm dx)^2-1=0\) 给 \(y=\pm x+\)常数，两族直线分别是 \(x+y=\) 常数与 \(x-y=\) 常数。</p>
+<p>分类之后要做的事，是找一个坐标变换，把二阶部分化成三种最简形式之一。最省事的例子是 \(u_{xx}-u_{yy}=0\)。这里 \(A=1\)、\(B=0\)、\(C=-1\)，<span class="term" data-cat="C" data-term="t-vol04-0175" data-block="45" data-start="90" data-end="93" tabindex="0">判别式</span> \(1\gt0\)，<span class="term" data-cat="C" data-term="t-vol04-0197" data-block="45" data-start="104" data-end="107" tabindex="0">双曲型</span>。特征方程 \((\mathrm dy/\mathrm dx)^2-1=0\) 给 \(y=\pm x+\)常数，两族直线分别是 \(x+y=\) 常数与 \(x-y=\) 常数。</p>
 
 <p>取新坐标 \(\xi=x+y\)、\(\eta=x-y\)。链式法则：\(\partial_x=\partial_\xi+\partial_\eta\)，\(\partial_y=\partial_\xi-\partial_\eta\)。两个算子相乘，交叉项相消：</p>
 
@@ -192,11 +193,11 @@
   \[ u=f(\xi)+g(\eta)=f(x+y)+g(x-y). \]
 </div>
 
-<p>这就是 d'Alembert 解，下一课会从行波的角度再讲一遍。标准型 \(u_{\xi\eta}=0\) 的含义很直白：两个特征方向彼此独立，方程对每个方向只要求“不随另一个方向变化”，于是各方向上的任意函数都能存活。左行一列、右行一列，叠加成通解。</p>
+<p>这就是 d'Alembert 解，下一课会从<span class="term" data-cat="C" data-term="t-vol04-0172" data-block="48" data-start="22" data-end="24" tabindex="0">行波</span>的角度再讲一遍。标准型 \(u_{\xi\eta}=0\) 的含义很直白：两个<span class="term" data-cat="C" data-term="t-vol04-0198" data-block="48" data-start="63" data-end="67" tabindex="0">特征方向</span>彼此独立，方程对每个方向只要求“不随另一个方向变化”，于是各方向上的任意函数都能存活。左行一列、右行一列，叠加成通解。</p>
 
-<p>另两类照同样的思路办。抛物型取 \(\xi\) 沿唯一的重特征线，\(\eta\) 任取一个与它独立的方向（常取 \(\eta=x\)），二阶部分只剩 \(u_{\eta\eta}\)。椭圆型的两条特征线是复的，取 \(\xi=\operatorname{Re}\)、\(\eta=\operatorname{Im}\)，得到 \(u_{\xi\xi}+u_{\eta\eta}\)。三种标准型对应三个最简二阶算子：\(\partial_\xi\partial_\eta\)、\(\partial_\eta^2\)、\(\partial_\xi^2+\partial_\eta^2\)。</p>
+<p>另两类照同样的思路办。<span class="term" data-cat="C" data-term="t-vol04-0199" data-block="49" data-start="11" data-end="14" tabindex="0">抛物型</span>取 \(\xi\) 沿唯一的重<span class="term" data-cat="C" data-term="t-vol04-0174" data-block="49" data-start="29" data-end="32" tabindex="0">特征线</span>，\(\eta\) 任取一个与它独立的方向（常取 \(\eta=x\)），二阶部分只剩 \(u_{\eta\eta}\)。<span class="term" data-cat="C" data-term="t-vol04-0202" data-block="49" data-start="93" data-end="96" tabindex="0">椭圆型</span>的两条特征线是复的，取 \(\xi=\operatorname{<span class="term" data-cat="C" data-term="t-vol04-0008" data-block="49" data-start="128" data-end="130" tabindex="0">Re</span>}\)、\(\eta=\operatorname{<span class="term" data-cat="C" data-term="t-vol04-0009" data-block="49" data-start="155" data-end="157" tabindex="0">Im</span>}\)，得到 \(u_{\xi\xi}+u_{\eta\eta}\)。三种标准型对应三个最简二阶算子：\(\partial_\xi\partial_\eta\)、\(\partial_\eta^2\)、\(\partial_\xi^2+\partial_\eta^2\)。</p>
 
-<p>把两条特征线的斜率调成相等，就是抛物型的现场。两族线各自是 \(y-\lambda_1x=\) 常数与 \(y-\lambda_2x=\) 常数；\(\lambda_1\to\lambda_2\) 时它们重合，图上只剩一族线，方程从 \((\partial_x+\lambda_1\partial_y)(\partial_x+\lambda_2\partial_y)u=0\) 退化成重因子，标准型从 \(u_{\xi\eta}\) 变成 \(u_{\eta\eta}\)，通解也从两个任意函数塌成一个。这条“重根 → 因子合并 → 通解少一个自由度”的链条，比记三个标准型有用。</p>
+<p>把两条特征线的斜率调成相等，就是抛物型的现场。两族线各自是 \(y-\lambda_1x=\) 常数与 \(y-\lambda_2x=\) 常数；\(\lambda_1\to\lambda_2\) 时它们重合，图上只剩一族线，方程从 \((\partial_x+\lambda_1\partial_y)(\partial_x+\lambda_2\partial_y)u=0\) <span class="term" data-cat="C" data-term="t-vol04-0053" data-block="50" data-start="189" data-end="191" tabindex="0">退化</span>成重因子，标准型从 \(u_{\xi\eta}\) 变成 \(u_{\eta\eta}\)，通解也从两个任意函数塌成一个。这条“重根 → 因子合并 → 通解少一个自由度”的链条，比记三个标准型有用。</p>
 
 <p>算例 13.2 用因式分解读同一件事。解 \(u_{xx}-4u_{xy}+3u_{yy}=0\)。\(A=1\)、\(B=-2\)、\(C=3\)，判别式 \(4-3=1\gt0\)，双曲型。把算子拆成两个一阶因子：</p>
 
@@ -220,19 +221,19 @@
 
 <h2 id="s-L3-13-06">边界：这套分类在哪里开始不管用</h2>
 
-<p>分类定理的前提有三条：二阶、线性、系数足够光滑。三条缺一条，判决就要重写。三阶方程没有“一个判别式定三类”这回事；拟线性方程 \(a(u)u_{xx}+\cdots=0\) 的系数依赖解本身，类型会随着解走，激波两侧甚至可以是同一条方程的不同类型。空气动力学里的跨声速问题就卡在这里：解的未知性决定了方程的性质，不能先分类再求解。</p>
+<p>分类定理的前提有三条：二阶、线性、系数足够光滑。三条缺一条，判决就要重写。三阶方程没有“一个<span class="term" data-cat="C" data-term="t-vol04-0175" data-block="57" data-start="46" data-end="49" tabindex="0">判别式</span>定三类”这回事；<span class="term" data-cat="C" data-term="t-vol04-0208" data-block="57" data-start="57" data-end="60" tabindex="0">拟线性</span>方程 \(a(u)u_{xx}+\cdots=0\) 的系数依赖解本身，类型会随着解走，<span class="term" data-cat="C" data-term="t-vol04-0209" data-block="57" data-start="104" data-end="106" tabindex="0">激波</span>两侧甚至可以是同一条方程的不同类型。空气动力学里的跨声速问题就卡在这里：解的未知性决定了方程的性质，不能先分类再求解。</p>
 
-<p>变系数方程另有一条纪律：类型是逐点的。Tricomi 方程 \(u_{xx}+xu_{yy}=0\) 在原点算出判别式为零，若据此宣布“抛物型”，就把整条 \(x\ne0\) 的区域错判了。这类方程必须分区讨论，不同区域的定解条件还要在交界线上匹配。边界条件也不能全局统一：椭圆区给边界值，双曲区给初值，交界处两者都要。</p>
+<p>变系数方程另有一条纪律：类型是逐点的。<span class="term" data-cat="C" data-term="t-vol04-0201" data-block="58" data-start="19" data-end="29" tabindex="0">Tricomi 方程</span> \(u_{xx}+xu_{yy}=0\) 在原点算出判别式为零，若据此宣布“<span class="term" data-cat="C" data-term="t-vol04-0199" data-block="58" data-start="68" data-end="71" tabindex="0">抛物型</span>”，就把整条 \(x\ne0\) 的区域错判了。这类方程必须分区讨论，不同区域的定解条件还要在交界线上匹配。边界条件也不能全局统一：椭圆区给边界值，双曲区给初值，交界处两者都要。</p>
 
-<p>还有一层：分类只保证“局部二阶部分长什么样”，不保证解存在、唯一、稳定。Hadamard 的例子已经说明，椭圆型配上 Cauchy 数据会不适定；双曲型若初值不光滑，经典解在特征线上不存在，只能谈弱解。分类是地图，不是通行证。下一节把双曲型那张地图走一遍，看看 \(f(x-ct)\) 与 \(g(x+ct)\) 各自负责哪一半初值。</p>
+<p>还有一层：分类只保证“局部二阶部分长什么样”，不保证解存在、唯一、稳定。Hadamard 的例子已经说明，<span class="term" data-cat="C" data-term="t-vol04-0202" data-block="59" data-start="53" data-end="56" tabindex="0">椭圆型</span>配上 Cauchy 数据会<span class="term" data-cat="C" data-term="t-vol04-0207" data-block="59" data-start="69" data-end="72" tabindex="0">不适定</span>；<span class="term" data-cat="C" data-term="t-vol04-0197" data-block="59" data-start="73" data-end="76" tabindex="0">双曲型</span>若初值不光滑，经典解在<span class="term" data-cat="C" data-term="t-vol04-0174" data-block="59" data-start="87" data-end="90" tabindex="0">特征线</span>上不存在，只能谈<span class="term" data-cat="C" data-term="t-vol04-0210" data-block="59" data-start="98" data-end="100" tabindex="0">弱解</span>。分类是地图，不是通行证。下一节把双曲型那张地图走一遍，看看 \(f(x-ct)\) 与 \(g(x+ct)\) 各自负责哪一半初值。</p>
 
 <h2 id="s-L3-13-07">练习</h2>
 
 <div class="ex">
   <p class="q"><span class="n">1</span><span class="tag">基础</span><span>判断 \(u_{xx}+u_{yy}=0\) 与 \(u_t-u_{xx}=0\) 的类型。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p><b>拉普拉斯：</b>\(A=1\)、\(B=0\)、\(C=1\)，\(B^2-AC=-1\lt0\)，椭圆型。没有实特征线，标准型已经是 \(u_{\xi\xi}+u_{\eta\eta}=0\)。</p>
-    <p><b>热方程：</b>把 \(t\) 当作第二个变量，\(A=1\)、\(B=0\)、\(C=0\)（没有 \(u_{tt}\) 项），\(B^2-AC=0\)，抛物型。特征方程给 \(\mathrm dt/\mathrm dx=0\)，特征线是 \(t=\) 常数。</p>
+    <p><b>拉普拉斯：</b>\(A=1\)、\(B=0\)、\(C=1\)，\(B^2-AC=-1\lt0\)，<span class="term" data-cat="C" data-term="t-vol04-0202" data-block="62" data-start="47" data-end="50" tabindex="0">椭圆型</span>。没有实<span class="term" data-cat="C" data-term="t-vol04-0174" data-block="62" data-start="54" data-end="57" tabindex="0">特征线</span>，<span class="term" data-cat="C" data-term="t-vol04-0200" data-block="62" data-start="58" data-end="61" tabindex="0">标准型</span>已经是 \(u_{\xi\xi}+u_{\eta\eta}=0\)。</p>
+    <p><b><span class="term" data-cat="C" data-term="t-vol04-0169" data-block="63" data-start="0" data-end="3" tabindex="0">热方程</span>：</b>把 \(t\) 当作第二个变量，\(A=1\)、\(B=0\)、\(C=0\)（没有 \(u_{tt}\) 项），\(B^2-AC=0\)，<span class="term" data-cat="C" data-term="t-vol04-0199" data-block="63" data-start="74" data-end="77" tabindex="0">抛物型</span>。特征方程给 \(\mathrm dt/\mathrm dx=0\)，特征线是 \(t=\) 常数。</p>
     <p><b>要点：</b>抛物型的标志是“少一个二阶方向”。热方程只有一个时间导数，正对应一条重特征线。</p>
   </div></details>
 </div>
@@ -249,15 +250,639 @@
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>Tricomi 方程 \(u_{xx}+xu_{yy}=0\) 在哪些区域是什么类型？这说明什么？</span></p>
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span><span class="term" data-cat="C" data-term="t-vol04-0201" data-block="70" data-start="3" data-end="13" tabindex="0">Tricomi 方程</span> \(u_{xx}+xu_{yy}=0\) 在哪些区域是什么类型？这说明什么？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p><b>判别式：</b>\(A=1\)、\(B=0\)、\(C=x\)，故 \(B^2-AC=-x\)。\(x\lt0\) 时为正，双曲型；\(x=0\) 时为零，抛物型；\(x\gt0\) 时为负，椭圆型。</p>
-    <p><b>意义：</b>类型可以随位置改变。Tricomi 方程是跨声速流动的模型，亚声速区（椭圆）与超声速区（双曲）被一条抛物型“声速线”分开。</p>
-    <p><b>后果：</b>边界条件不能全局统一给。椭圆区给边界值，双曲区给初值，交界处还要匹配。激波与声速线的数学来源，就在这条分区线上。</p>
+    <p><b><span class="term" data-cat="C" data-term="t-vol04-0175" data-block="71" data-start="0" data-end="3" tabindex="0">判别式</span>：</b>\(A=1\)、\(B=0\)、\(C=x\)，故 \(B^2-AC=-x\)。\(x\lt0\) 时为正，<span class="term" data-cat="C" data-term="t-vol04-0197" data-block="71" data-start="58" data-end="61" tabindex="0">双曲型</span>；\(x=0\) 时为零，抛物型；\(x\gt0\) 时为负，椭圆型。</p>
+    <p><b>意义：</b>类型可以随位置改变。Tricomi 方程是跨声速流动的<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="72" data-start="30" data-end="31" tabindex="0">模</span>型，亚声速区（椭圆）与超声速区（双曲）被一条抛物型“声速线”分开。</p>
+    <p><b>后果：</b>边界条件不能全局统一给。椭圆区给边界值，双曲区给初值，交界处还要匹配。<span class="term" data-cat="C" data-term="t-vol04-0209" data-block="73" data-start="38" data-end="40" tabindex="0">激波</span>与声速线的数学来源，就在这条分区线上。</p>
     <p><b>要点：</b>“三类”是逐点的局部性质，变系数方程可以同时包含多类区域。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L3-13">
+<h2 id="glossary-title-L3-13">本节词条 <small>77 处 · 37 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol04-0175" data-cat="C" data-name="判别式" data-status="pending">
+<summary><span class="gloss-entry-name">判别式</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">由方程的几项系数算出的一个数。它是正、是零还是负，直接决定方程属于哪一类。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">一眼分出波动型、热型和平衡型；挑出信息能往哪个方向传。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="3" data-end="6" data-snippet="判别式"><button type="button" class="gloss-jump" data-block="5" data-start="3" data-end="6" data-snippet="判别式">本节开头 · 判别式</button></li>
+<li class="gloss-occ" data-block="9" data-start="0" data-end="3" data-snippet="判别式"><button type="button" class="gloss-jump" data-block="9" data-start="0" data-end="3" data-snippet="判别式">判别式：一个符号，三种命运 · 判别式</button></li>
+<li class="gloss-occ" data-block="15" data-start="91" data-end="94" data-snippet="判别式"><button type="button" class="gloss-jump" data-block="15" data-start="91" data-end="94" data-snippet="判别式">判别式：一个符号，三种命运 · 判别式</button></li>
+<li class="gloss-occ" data-block="16" data-start="84" data-end="87" data-snippet="判别式"><button type="button" class="gloss-jump" data-block="16" data-start="84" data-end="87" data-snippet="判别式">判别式：一个符号，三种命运 · 判别式</button></li>
+<li class="gloss-occ" data-block="26" data-start="14" data-end="17" data-snippet="判别式"><button type="button" class="gloss-jump" data-block="26" data-start="14" data-end="17" data-snippet="判别式">特征线：方程管不住的那条曲线 · 判别式</button></li>
+<li class="gloss-occ" data-block="27" data-start="34" data-end="37" data-snippet="判别式"><button type="button" class="gloss-jump" data-block="27" data-start="34" data-end="37" data-snippet="判别式">特征线：方程管不住的那条曲线 · 判别式</button></li>
+<li class="gloss-occ" data-block="35" data-start="11" data-end="14" data-snippet="判别式"><button type="button" class="gloss-jump" data-block="35" data-start="11" data-end="14" data-snippet="判别式">三种性格，全写在二阶项里 · 判别式</button></li>
+<li class="gloss-occ" data-block="45" data-start="90" data-end="93" data-snippet="判别式"><button type="button" class="gloss-jump" data-block="45" data-start="90" data-end="93" data-snippet="判别式">化标准型：把算子拆成两个一阶因子 · 判别式</button></li>
+<li class="gloss-occ" data-block="51" data-start="75" data-end="78" data-snippet="判别式"><button type="button" class="gloss-jump" data-block="51" data-start="75" data-end="78" data-snippet="判别式">化标准型：把算子拆成两个一阶因子 · 判别式</button></li>
+<li class="gloss-occ" data-block="57" data-start="46" data-end="49" data-snippet="判别式"><button type="button" class="gloss-jump" data-block="57" data-start="46" data-end="49" data-snippet="判别式">边界：这套分类在哪里开始不管用 · 判别式</button></li>
+<li class="gloss-occ" data-block="58" data-start="56" data-end="59" data-snippet="判别式"><button type="button" class="gloss-jump" data-block="58" data-start="56" data-end="59" data-snippet="判别式">边界：这套分类在哪里开始不管用 · 判别式</button></li>
+<li class="gloss-occ" data-block="71" data-start="0" data-end="3" data-snippet="判别式"><button type="button" class="gloss-jump" data-block="71" data-start="0" data-end="3" data-snippet="判别式">练习 · 判别式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0005" data-cat="C" data-name="共轭复数" data-status="pending">
+<summary><span class="gloss-entry-name">共轭复数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把虚部的正负号翻过来的那个数，写作 z̄。z 乘它的共轭正好等于模的平方。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">除法时把分母变成实数；求模、验证解析性。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="43" data-end="45" data-snippet="共轭"><button type="button" class="gloss-jump" data-block="5" data-start="43" data-end="45" data-snippet="共轭">本节开头 · 共轭</button></li>
+<li class="gloss-occ" data-block="26" data-start="48" data-end="50" data-snippet="共轭"><button type="button" class="gloss-jump" data-block="26" data-start="48" data-end="50" data-snippet="共轭">特征线：方程管不住的那条曲线 · 共轭</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0027" data-cat="C" data-name="偏导数" data-status="pending">
+<summary><span class="gloss-entry-name">偏导数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">固定其他变量，只让一个变量变化时算出的变化率。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写柯西–黎曼条件；判断可微、连续性。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="75" data-end="78" data-snippet="偏导数"><button type="button" class="gloss-jump" data-block="5" data-start="75" data-end="78" data-snippet="偏导数">本节开头 · 偏导数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0031" data-cat="C" data-name="等值线" data-status="pending">
+<summary><span class="gloss-entry-name">等值线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数值相同的点连成的线。地形图上的等高线就是高度函数的等值线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看解析函数实部虚部的等值线为什么十字相交。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="41" data-end="44" data-snippet="等高线"><button type="button" class="gloss-jump" data-block="6" data-start="41" data-end="44" data-snippet="等高线">本节开头 · 等高线</button></li>
+<li class="gloss-occ" data-block="27" data-start="141" data-end="144" data-snippet="等高线"><button type="button" class="gloss-jump" data-block="27" data-start="141" data-end="144" data-snippet="等高线">特征线：方程管不住的那条曲线 · 等高线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0029" data-cat="C" data-name="拉普拉斯算子" data-status="pending">
+<summary><span class="gloss-entry-name">拉普拉斯算子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个“看这里比周围平均高还是低”的测量器。它等于零，说明这一点的值正好是邻居的平均值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写静电势方程；检查一个函数是不是调和函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="7" data-end="9" data-snippet="∇²"><button type="button" class="gloss-jump" data-block="8" data-start="7" data-end="9" data-snippet="∇²">本节开头 · ∇²</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0180" data-cat="C" data-name="本征值" data-status="pending">
+<summary><span class="gloss-entry-name">本征值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个特殊倍数：某个形状经过这套操作后，只是被拉长或缩短，方向不变，那个倍数就叫本征值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">定驻波的频率；定热传导衰减的快慢。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="36" data-end="39" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="8" data-start="36" data-end="39" data-snippet="本征值">本节开头 · 本征值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0053" data-cat="C" data-name="简并" data-status="pending">
+<summary><span class="gloss-entry-name">简并</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">好几个不同的状态碰巧有完全相同的能量。像几个不同的房间挂着同一个门牌号。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释氢原子同一 n 下不同 l 的态；数一个能级能装几个态。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="12" data-start="71" data-end="73" data-snippet="退化"><button type="button" class="gloss-jump" data-block="12" data-start="71" data-end="73" data-snippet="退化">判别式：一个符号，三种命运 · 退化</button></li>
+<li class="gloss-occ" data-block="15" data-start="163" data-end="165" data-snippet="退化"><button type="button" class="gloss-jump" data-block="15" data-start="163" data-end="165" data-snippet="退化">判别式：一个符号，三种命运 · 退化</button></li>
+<li class="gloss-occ" data-block="50" data-start="189" data-end="191" data-snippet="退化"><button type="button" class="gloss-jump" data-block="50" data-start="189" data-end="191" data-snippet="退化">化标准型：把算子拆成两个一阶因子 · 退化</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0197" data-cat="C" data-name="双曲型" data-status="pending">
+<summary><span class="gloss-entry-name">双曲型</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">方程的一类脾气：有两条真实的特殊线，扰动只在锥形区域里传递，锥外完全不知道。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断弦振动、声波该给两个初始条件。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="90" data-end="93" data-snippet="双曲型"><button type="button" class="gloss-jump" data-block="13" data-start="90" data-end="93" data-snippet="双曲型">判别式：一个符号，三种命运 · 双曲型</button></li>
+<li class="gloss-occ" data-block="27" data-start="120" data-end="123" data-snippet="双曲型"><button type="button" class="gloss-jump" data-block="27" data-start="120" data-end="123" data-snippet="双曲型">特征线：方程管不住的那条曲线 · 双曲型</button></li>
+<li class="gloss-occ" data-block="28" data-start="248" data-end="251" data-snippet="双曲型"><button type="button" class="gloss-jump" data-block="28" data-start="248" data-end="251" data-snippet="双曲型">特征线：方程管不住的那条曲线 · 双曲型</button></li>
+<li class="gloss-occ" data-block="30" data-start="0" data-end="3" data-snippet="双曲型"><button type="button" class="gloss-jump" data-block="30" data-start="0" data-end="3" data-snippet="双曲型">三种性格，全写在二阶项里 · 双曲型</button></li>
+<li class="gloss-occ" data-block="36" data-start="44" data-end="47" data-snippet="双曲型"><button type="button" class="gloss-jump" data-block="36" data-start="44" data-end="47" data-snippet="双曲型">三种性格，全写在二阶项里 · 双曲型</button></li>
+<li class="gloss-occ" data-block="39" data-start="0" data-end="3" data-snippet="双曲型"><button type="button" class="gloss-jump" data-block="39" data-start="0" data-end="3" data-snippet="双曲型">定解条件的数目，由时间导数的阶数发话 · 双曲型</button></li>
+<li class="gloss-occ" data-block="45" data-start="104" data-end="107" data-snippet="双曲型"><button type="button" class="gloss-jump" data-block="45" data-start="104" data-end="107" data-snippet="双曲型">化标准型：把算子拆成两个一阶因子 · 双曲型</button></li>
+<li class="gloss-occ" data-block="51" data-start="93" data-end="96" data-snippet="双曲型"><button type="button" class="gloss-jump" data-block="51" data-start="93" data-end="96" data-snippet="双曲型">化标准型：把算子拆成两个一阶因子 · 双曲型</button></li>
+<li class="gloss-occ" data-block="54" data-start="12" data-end="15" data-snippet="双曲型"><button type="button" class="gloss-jump" data-block="54" data-start="12" data-end="15" data-snippet="双曲型">化标准型：把算子拆成两个一阶因子 · 双曲型</button></li>
+<li class="gloss-occ" data-block="59" data-start="73" data-end="76" data-snippet="双曲型"><button type="button" class="gloss-jump" data-block="59" data-start="73" data-end="76" data-snippet="双曲型">边界：这套分类在哪里开始不管用 · 双曲型</button></li>
+<li class="gloss-occ" data-block="59" data-start="117" data-end="120" data-snippet="双曲型"><button type="button" class="gloss-jump" data-block="59" data-start="117" data-end="120" data-snippet="双曲型">边界：这套分类在哪里开始不管用 · 双曲型</button></li>
+<li class="gloss-occ" data-block="71" data-start="58" data-end="61" data-snippet="双曲型"><button type="button" class="gloss-jump" data-block="71" data-start="58" data-end="61" data-snippet="双曲型">练习 · 双曲型</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0174" data-cat="C" data-name="特征线" data-status="pending">
+<summary><span class="gloss-entry-name">特征线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">信息沿之原样传下去的那条斜线；跳变沿着它跑，不会被抹平。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">追跳变和激波；画时空图。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="129" data-end="132" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="13" data-start="129" data-end="132" data-snippet="特征线">判别式：一个符号，三种命运 · 特征线</button></li>
+<li class="gloss-occ" data-block="17" data-start="39" data-end="42" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="17" data-start="39" data-end="42" data-snippet="特征线">判别式：一个符号，三种命运 · 特征线</button></li>
+<li class="gloss-occ" data-block="17" data-start="76" data-end="79" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="17" data-start="76" data-end="79" data-snippet="特征线">判别式：一个符号，三种命运 · 特征线</button></li>
+<li class="gloss-occ" data-block="20" data-start="0" data-end="3" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="20" data-start="0" data-end="3" data-snippet="特征线">特征线：方程管不住的那条曲线 · 特征线</button></li>
+<li class="gloss-occ" data-block="26" data-start="28" data-end="31" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="26" data-start="28" data-end="31" data-snippet="特征线">特征线：方程管不住的那条曲线 · 特征线</button></li>
+<li class="gloss-occ" data-block="26" data-start="59" data-end="62" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="26" data-start="59" data-end="62" data-snippet="特征线">特征线：方程管不住的那条曲线 · 特征线</button></li>
+<li class="gloss-occ" data-block="28" data-start="179" data-end="182" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="28" data-start="179" data-end="182" data-snippet="特征线">特征线：方程管不住的那条曲线 · 特征线</button></li>
+<li class="gloss-occ" data-block="30" data-start="15" data-end="18" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="30" data-start="15" data-end="18" data-snippet="特征线">三种性格，全写在二阶项里 · 特征线</button></li>
+<li class="gloss-occ" data-block="30" data-start="25" data-end="28" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="30" data-start="25" data-end="28" data-snippet="特征线">三种性格，全写在二阶项里 · 特征线</button></li>
+<li class="gloss-occ" data-block="31" data-start="16" data-end="19" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="31" data-start="16" data-end="19" data-snippet="特征线">三种性格，全写在二阶项里 · 特征线</button></li>
+<li class="gloss-occ" data-block="32" data-start="17" data-end="20" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="32" data-start="17" data-end="20" data-snippet="特征线">三种性格，全写在二阶项里 · 特征线</button></li>
+<li class="gloss-occ" data-block="33" data-start="2" data-end="5" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="33" data-start="2" data-end="5" data-snippet="特征线">三种性格，全写在二阶项里 · 特征线</button></li>
+<li class="gloss-occ" data-block="36" data-start="26" data-end="29" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="36" data-start="26" data-end="29" data-snippet="特征线">三种性格，全写在二阶项里 · 特征线</button></li>
+<li class="gloss-occ" data-block="36" data-start="38" data-end="41" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="36" data-start="38" data-end="41" data-snippet="特征线">三种性格，全写在二阶项里 · 特征线</button></li>
+<li class="gloss-occ" data-block="36" data-start="49" data-end="52" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="36" data-start="49" data-end="52" data-snippet="特征线">三种性格，全写在二阶项里 · 特征线</button></li>
+<li class="gloss-occ" data-block="49" data-start="29" data-end="32" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="49" data-start="29" data-end="32" data-snippet="特征线">化标准型：把算子拆成两个一阶因子 · 特征线</button></li>
+<li class="gloss-occ" data-block="49" data-start="99" data-end="102" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="49" data-start="99" data-end="102" data-snippet="特征线">化标准型：把算子拆成两个一阶因子 · 特征线</button></li>
+<li class="gloss-occ" data-block="50" data-start="3" data-end="6" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="50" data-start="3" data-end="6" data-snippet="特征线">化标准型：把算子拆成两个一阶因子 · 特征线</button></li>
+<li class="gloss-occ" data-block="53" data-start="25" data-end="28" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="53" data-start="25" data-end="28" data-snippet="特征线">化标准型：把算子拆成两个一阶因子 · 特征线</button></li>
+<li class="gloss-occ" data-block="54" data-start="35" data-end="38" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="54" data-start="35" data-end="38" data-snippet="特征线">化标准型：把算子拆成两个一阶因子 · 特征线</button></li>
+<li class="gloss-occ" data-block="59" data-start="87" data-end="90" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="59" data-start="87" data-end="90" data-snippet="特征线">边界：这套分类在哪里开始不管用 · 特征线</button></li>
+<li class="gloss-occ" data-block="62" data-start="54" data-end="57" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="62" data-start="54" data-end="57" data-snippet="特征线">练习 · 特征线</button></li>
+<li class="gloss-occ" data-block="63" data-start="112" data-end="115" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="63" data-start="112" data-end="115" data-snippet="特征线">练习 · 特征线</button></li>
+<li class="gloss-occ" data-block="64" data-start="38" data-end="41" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="64" data-start="38" data-end="41" data-snippet="特征线">练习 · 特征线</button></li>
+<li class="gloss-occ" data-block="66" data-start="38" data-end="41" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="66" data-start="38" data-end="41" data-snippet="特征线">练习 · 特征线</button></li>
+<li class="gloss-occ" data-block="68" data-start="42" data-end="45" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="68" data-start="42" data-end="45" data-snippet="特征线">练习 · 特征线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0198" data-cat="C" data-name="特征方向" data-status="pending">
+<summary><span class="gloss-entry-name">特征方向</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在一点上，让方程的最高阶部分失效的那个方向。沿着它，消息可以自由通过。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">画出影响区域的边界；判断扰动能不能到达某点。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="16" data-end="20" data-snippet="特征方向"><button type="button" class="gloss-jump" data-block="14" data-start="16" data-end="20" data-snippet="特征方向">判别式：一个符号，三种命运 · 特征方向</button></li>
+<li class="gloss-occ" data-block="15" data-start="124" data-end="128" data-snippet="特征方向"><button type="button" class="gloss-jump" data-block="15" data-start="124" data-end="128" data-snippet="特征方向">判别式：一个符号，三种命运 · 特征方向</button></li>
+<li class="gloss-occ" data-block="15" data-start="208" data-end="212" data-snippet="特征方向"><button type="button" class="gloss-jump" data-block="15" data-start="208" data-end="212" data-snippet="特征方向">判别式：一个符号，三种命运 · 特征方向</button></li>
+<li class="gloss-occ" data-block="48" data-start="63" data-end="67" data-snippet="特征方向"><button type="button" class="gloss-jump" data-block="48" data-start="63" data-end="67" data-snippet="特征方向">化标准型：把算子拆成两个一阶因子 · 特征方向</button></li>
+<li class="gloss-occ" data-block="55" data-start="154" data-end="158" data-snippet="特征方向"><button type="button" class="gloss-jump" data-block="55" data-start="154" data-end="158" data-snippet="特征方向">化标准型：把算子拆成两个一阶因子 · 特征方向</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0199" data-cat="C" data-name="抛物型" data-status="pending">
+<summary><span class="gloss-entry-name">抛物型</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">方程的一类脾气：只有一个特殊方向，通常就是时间。扰动能立刻铺满整条线，没有清楚的前沿。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">识别热传导和扩散；知道只需一个初始温度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="48" data-end="51" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="15" data-start="48" data-end="51" data-snippet="抛物型">判别式：一个符号，三种命运 · 抛物型</button></li>
+<li class="gloss-occ" data-block="16" data-start="11" data-end="14" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="16" data-start="11" data-end="14" data-snippet="抛物型">判别式：一个符号，三种命运 · 抛物型</button></li>
+<li class="gloss-occ" data-block="16" data-start="98" data-end="101" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="16" data-start="98" data-end="101" data-snippet="抛物型">判别式：一个符号，三种命运 · 抛物型</button></li>
+<li class="gloss-occ" data-block="27" data-start="124" data-end="127" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="27" data-start="124" data-end="127" data-snippet="抛物型">特征线：方程管不住的那条曲线 · 抛物型</button></li>
+<li class="gloss-occ" data-block="31" data-start="0" data-end="3" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="31" data-start="0" data-end="3" data-snippet="抛物型">三种性格，全写在二阶项里 · 抛物型</button></li>
+<li class="gloss-occ" data-block="39" data-start="78" data-end="81" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="39" data-start="78" data-end="81" data-snippet="抛物型">定解条件的数目，由时间导数的阶数发话 · 抛物型</button></li>
+<li class="gloss-occ" data-block="49" data-start="11" data-end="14" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="49" data-start="11" data-end="14" data-snippet="抛物型">化标准型：把算子拆成两个一阶因子 · 抛物型</button></li>
+<li class="gloss-occ" data-block="50" data-start="16" data-end="19" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="50" data-start="16" data-end="19" data-snippet="抛物型">化标准型：把算子拆成两个一阶因子 · 抛物型</button></li>
+<li class="gloss-occ" data-block="58" data-start="68" data-end="71" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="58" data-start="68" data-end="71" data-snippet="抛物型">边界：这套分类在哪里开始不管用 · 抛物型</button></li>
+<li class="gloss-occ" data-block="63" data-start="74" data-end="77" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="63" data-start="74" data-end="77" data-snippet="抛物型">练习 · 抛物型</button></li>
+<li class="gloss-occ" data-block="64" data-start="3" data-end="6" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="64" data-start="3" data-end="6" data-snippet="抛物型">练习 · 抛物型</button></li>
+<li class="gloss-occ" data-block="66" data-start="34" data-end="37" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="66" data-start="34" data-end="37" data-snippet="抛物型">练习 · 抛物型</button></li>
+<li class="gloss-occ" data-block="71" data-start="74" data-end="77" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="71" data-start="74" data-end="77" data-snippet="抛物型">练习 · 抛物型</button></li>
+<li class="gloss-occ" data-block="72" data-start="53" data-end="56" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="72" data-start="53" data-end="56" data-snippet="抛物型">练习 · 抛物型</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0200" data-cat="C" data-name="标准型" data-status="pending">
+<summary><span class="gloss-entry-name">标准型</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">通过换坐标，把方程改写成最简单的一种样子，只留最关键的两项。像把歪斜的桌子摆正。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把波动方程化成只剩交叉项的样子，直接写出通解。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="98" data-end="101" data-snippet="标准型"><button type="button" class="gloss-jump" data-block="18" data-start="98" data-end="101" data-snippet="标准型">判别式：一个符号，三种命运 · 标准型</button></li>
+<li class="gloss-occ" data-block="44" data-start="1" data-end="4" data-snippet="标准型"><button type="button" class="gloss-jump" data-block="44" data-start="1" data-end="4" data-snippet="标准型">化标准型：把算子拆成两个一阶因子 · 标准型</button></li>
+<li class="gloss-occ" data-block="48" data-start="32" data-end="35" data-snippet="标准型"><button type="button" class="gloss-jump" data-block="48" data-start="32" data-end="35" data-snippet="标准型">化标准型：把算子拆成两个一阶因子 · 标准型</button></li>
+<li class="gloss-occ" data-block="49" data-start="194" data-end="197" data-snippet="标准型"><button type="button" class="gloss-jump" data-block="49" data-start="194" data-end="197" data-snippet="标准型">化标准型：把算子拆成两个一阶因子 · 标准型</button></li>
+<li class="gloss-occ" data-block="50" data-start="196" data-end="199" data-snippet="标准型"><button type="button" class="gloss-jump" data-block="50" data-start="196" data-end="199" data-snippet="标准型">化标准型：把算子拆成两个一阶因子 · 标准型</button></li>
+<li class="gloss-occ" data-block="50" data-start="284" data-end="287" data-snippet="标准型"><button type="button" class="gloss-jump" data-block="50" data-start="284" data-end="287" data-snippet="标准型">化标准型：把算子拆成两个一阶因子 · 标准型</button></li>
+<li class="gloss-occ" data-block="62" data-start="58" data-end="61" data-snippet="标准型"><button type="button" class="gloss-jump" data-block="62" data-start="58" data-end="61" data-snippet="标准型">练习 · 标准型</button></li>
+<li class="gloss-occ" data-block="65" data-start="38" data-end="41" data-snippet="标准型"><button type="button" class="gloss-jump" data-block="65" data-start="38" data-end="41" data-snippet="标准型">练习 · 标准型</button></li>
+<li class="gloss-occ" data-block="68" data-start="34" data-end="37" data-snippet="标准型"><button type="button" class="gloss-jump" data-block="68" data-start="34" data-end="37" data-snippet="标准型">练习 · 标准型</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0201" data-cat="C" data-name="Tricomi 方程" data-status="pending">
+<summary><span class="gloss-entry-name">Tricomi 方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个系数里带位置的方程：左半边像波动，右半边像平衡，中间隔着一条分界线。</dd>
+<dt>谁提出</dt><dd class="gloss-who">特里科米（Tricomi）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">当跨声速流动的模型；演示类型能随位置改变。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="19" data-start="53" data-end="63" data-snippet="Tricomi 方程"><button type="button" class="gloss-jump" data-block="19" data-start="53" data-end="63" data-snippet="Tricomi 方程">判别式：一个符号，三种命运 · Tricomi 方程</button></li>
+<li class="gloss-occ" data-block="58" data-start="19" data-end="29" data-snippet="Tricomi 方程"><button type="button" class="gloss-jump" data-block="58" data-start="19" data-end="29" data-snippet="Tricomi 方程">边界：这套分类在哪里开始不管用 · Tricomi 方程</button></li>
+<li class="gloss-occ" data-block="70" data-start="3" data-end="13" data-snippet="Tricomi 方程"><button type="button" class="gloss-jump" data-block="70" data-start="3" data-end="13" data-snippet="Tricomi 方程">练习 · Tricomi 方程</button></li>
+<li class="gloss-occ" data-block="72" data-start="13" data-end="23" data-snippet="Tricomi 方程"><button type="button" class="gloss-jump" data-block="72" data-start="13" data-end="23" data-snippet="Tricomi 方程">练习 · Tricomi 方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0202" data-cat="C" data-name="椭圆型" data-status="pending">
+<summary><span class="gloss-entry-name">椭圆型</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">方程的一类脾气：一条真实的特殊线也没有。内部一点的值被四周边界牢牢锁住，像绷紧的鼓面。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断静电场、稳定温度场只给边界值。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="27" data-start="128" data-end="131" data-snippet="椭圆型"><button type="button" class="gloss-jump" data-block="27" data-start="128" data-end="131" data-snippet="椭圆型">特征线：方程管不住的那条曲线 · 椭圆型</button></li>
+<li class="gloss-occ" data-block="28" data-start="254" data-end="257" data-snippet="椭圆型"><button type="button" class="gloss-jump" data-block="28" data-start="254" data-end="257" data-snippet="椭圆型">特征线：方程管不住的那条曲线 · 椭圆型</button></li>
+<li class="gloss-occ" data-block="32" data-start="0" data-end="3" data-snippet="椭圆型"><button type="button" class="gloss-jump" data-block="32" data-start="0" data-end="3" data-snippet="椭圆型">三种性格，全写在二阶项里 · 椭圆型</button></li>
+<li class="gloss-occ" data-block="39" data-start="123" data-end="126" data-snippet="椭圆型"><button type="button" class="gloss-jump" data-block="39" data-start="123" data-end="126" data-snippet="椭圆型">定解条件的数目，由时间导数的阶数发话 · 椭圆型</button></li>
+<li class="gloss-occ" data-block="40" data-start="0" data-end="3" data-snippet="椭圆型"><button type="button" class="gloss-jump" data-block="40" data-start="0" data-end="3" data-snippet="椭圆型">定解条件的数目，由时间导数的阶数发话 · 椭圆型</button></li>
+<li class="gloss-occ" data-block="42" data-start="163" data-end="166" data-snippet="椭圆型"><button type="button" class="gloss-jump" data-block="42" data-start="163" data-end="166" data-snippet="椭圆型">定解条件的数目，由时间导数的阶数发话 · 椭圆型</button></li>
+<li class="gloss-occ" data-block="49" data-start="93" data-end="96" data-snippet="椭圆型"><button type="button" class="gloss-jump" data-block="49" data-start="93" data-end="96" data-snippet="椭圆型">化标准型：把算子拆成两个一阶因子 · 椭圆型</button></li>
+<li class="gloss-occ" data-block="55" data-start="81" data-end="84" data-snippet="椭圆型"><button type="button" class="gloss-jump" data-block="55" data-start="81" data-end="84" data-snippet="椭圆型">化标准型：把算子拆成两个一阶因子 · 椭圆型</button></li>
+<li class="gloss-occ" data-block="59" data-start="53" data-end="56" data-snippet="椭圆型"><button type="button" class="gloss-jump" data-block="59" data-start="53" data-end="56" data-snippet="椭圆型">边界：这套分类在哪里开始不管用 · 椭圆型</button></li>
+<li class="gloss-occ" data-block="62" data-start="47" data-end="50" data-snippet="椭圆型"><button type="button" class="gloss-jump" data-block="62" data-start="47" data-end="50" data-snippet="椭圆型">练习 · 椭圆型</button></li>
+<li class="gloss-occ" data-block="71" data-start="92" data-end="95" data-snippet="椭圆型"><button type="button" class="gloss-jump" data-block="71" data-start="92" data-end="95" data-snippet="椭圆型">练习 · 椭圆型</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0171" data-cat="C" data-name="波动方程" data-status="pending">
+<summary><span class="gloss-entry-name">波动方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">描写抖动怎样以固定速度传开的方程，弦、空气、水面都用它。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算琴弦和鼓的声音；算电磁波、地震波。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="7" data-end="11" data-snippet="波动方程"><button type="button" class="gloss-jump" data-block="30" data-start="7" data-end="11" data-snippet="波动方程">三种性格，全写在二阶项里 · 波动方程</button></li>
+<li class="gloss-occ" data-block="35" data-start="55" data-end="59" data-snippet="波动方程"><button type="button" class="gloss-jump" data-block="35" data-start="55" data-end="59" data-snippet="波动方程">三种性格，全写在二阶项里 · 波动方程</button></li>
+<li class="gloss-occ" data-block="36" data-start="19" data-end="23" data-snippet="波动方程"><button type="button" class="gloss-jump" data-block="36" data-start="19" data-end="23" data-snippet="波动方程">三种性格，全写在二阶项里 · 波动方程</button></li>
+<li class="gloss-occ" data-block="36" data-start="58" data-end="62" data-snippet="波动方程"><button type="button" class="gloss-jump" data-block="36" data-start="58" data-end="62" data-snippet="波动方程">三种性格，全写在二阶项里 · 波动方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0203" data-cat="C" data-name="影响区域" data-status="pending">
+<summary><span class="gloss-entry-name">影响区域</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个初始扰动将来能波及的范围。它和依赖区域方向相反：一个往前推，一个往回看。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断扰动能不能传到某处；检查数值程序的因果方向有没有写反。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="38" data-end="42" data-snippet="影响区域"><button type="button" class="gloss-jump" data-block="30" data-start="38" data-end="42" data-snippet="影响区域">三种性格，全写在二阶项里 · 影响区域</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0169" data-cat="C" data-name="热方程" data-status="pending">
+<summary><span class="gloss-entry-name">热方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">描写温度怎样从热的地方慢慢流到冷的地方的方程：某点的温度变化快慢，正比于周围有多不均匀。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算金属杆、房间、芯片的温度分布；算扩散。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="7" data-end="10" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="31" data-start="7" data-end="10" data-snippet="热方程">三种性格，全写在二阶项里 · 热方程</button></li>
+<li class="gloss-occ" data-block="34" data-start="174" data-end="177" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="34" data-start="174" data-end="177" data-snippet="热方程">三种性格，全写在二阶项里 · 热方程</button></li>
+<li class="gloss-occ" data-block="35" data-start="92" data-end="95" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="35" data-start="92" data-end="95" data-snippet="热方程">三种性格，全写在二阶项里 · 热方程</button></li>
+<li class="gloss-occ" data-block="63" data-start="0" data-end="3" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="63" data-start="0" data-end="3" data-snippet="热方程">练习 · 热方程</button></li>
+<li class="gloss-occ" data-block="64" data-start="20" data-end="23" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="64" data-start="20" data-end="23" data-snippet="热方程">练习 · 热方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0023" data-cat="C" data-name="可微" data-status="pending">
+<summary><span class="gloss-entry-name">可微</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在一点附近能用一条直线（复情形是一个复数乘法）近似，误差比距离更快趋于零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">区分“某点可导”和“整片区域解析”。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="72" data-end="74" data-snippet="可导"><button type="button" class="gloss-jump" data-block="31" data-start="72" data-end="74" data-snippet="可导">三种性格，全写在二阶项里 · 可导</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0118" data-cat="C" data-name="分布" data-status="pending">
+<summary><span class="gloss-entry-name">分布</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种只在“乘上别的函数再积分”时才说话的数学对象；单独看它，没有逐点的值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">描写点电荷、质点、瞬时冲击这些没有体积的东西。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="88" data-end="90" data-snippet="分布"><button type="button" class="gloss-jump" data-block="31" data-start="88" data-end="90" data-snippet="分布">三种性格，全写在二阶项里 · 分布</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0032" data-cat="T" data-name="拉普拉斯方程" data-status="pending">
+<summary><span class="gloss-entry-name">拉普拉斯方程</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">二阶偏导相加等于零的方程：u_xx+u_yy=0。它描述没有源的稳定场。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">静电场、稳定温度分布、解析函数的实部虚部。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="7" data-end="13" data-snippet="拉普拉斯方程"><button type="button" class="gloss-jump" data-block="32" data-start="7" data-end="13" data-snippet="拉普拉斯方程">三种性格，全写在二阶项里 · 拉普拉斯方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0162" data-cat="C" data-name="极值" data-status="pending">
+<summary><span class="gloss-entry-name">极值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在某点比附近都大（或都小）的那种值。没有源时，它只能出现在边界上。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断最热的地方在不在表面；给误差估计划一条界线。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="61" data-end="63" data-snippet="极值"><button type="button" class="gloss-jump" data-block="32" data-start="61" data-end="63" data-snippet="极值">三种性格，全写在二阶项里 · 极值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0059" data-cat="T" data-name="最大值原理" data-status="pending">
+<summary><span class="gloss-entry-name">最大值原理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不是常数的解析函数，在区域内部取不到最大模，最大只能出现在边界上。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">证明唯一性；判断方程解的最大值位置。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="64" data-end="69" data-snippet="最大值原理"><button type="button" class="gloss-jump" data-block="32" data-start="64" data-end="69" data-snippet="最大值原理">三种性格，全写在二阶项里 · 最大值原理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0039" data-cat="C" data-name="边值问题" data-status="pending">
+<summary><span class="gloss-entry-name">边值问题</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">只在区域边上给条件，再求内部每一点的值。像知道四壁的温度，求屋里各处的温度。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算稳定的温度分布、静电场；判断答案是否唯一。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="95" data-end="99" data-snippet="边值问题"><button type="button" class="gloss-jump" data-block="32" data-start="95" data-end="99" data-snippet="边值问题">三种性格，全写在二阶项里 · 边值问题</button></li>
+<li class="gloss-occ" data-block="39" data-start="118" data-end="122" data-snippet="边值问题"><button type="button" class="gloss-jump" data-block="39" data-start="118" data-end="122" data-snippet="边值问题">定解条件的数目，由时间导数的阶数发话 · 边值问题</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0204" data-cat="C" data-name="依赖区域" data-status="pending">
+<summary><span class="gloss-entry-name">依赖区域</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">决定某点某时刻状态的那一段初始范围。范围外的消息再快也赶不过来。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算某时刻某点的值只需查一段初值；画因果锥。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="33" data-start="12" data-end="16" data-snippet="依赖区域"><button type="button" class="gloss-jump" data-block="33" data-start="12" data-end="16" data-snippet="依赖区域">三种性格，全写在二阶项里 · 依赖区域</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0173" data-cat="C" data-name="光锥" data-status="pending">
+<summary><span class="gloss-entry-name">光锥</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">从某点出发、以最快速度能到达的那片时空范围；外面的事来不及影响这里。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断信号能不能传到；定波动方程的影响范围。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="53" data-end="55" data-snippet="光锥"><button type="button" class="gloss-jump" data-block="34" data-start="53" data-end="55" data-snippet="光锥">三种性格，全写在二阶项里 · 光锥</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0205" data-cat="T" data-name="达朗贝尔公式" data-status="pending">
+<summary><span class="gloss-entry-name">达朗贝尔公式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把初始形状和初始速度直接拼成弦的位移的公式：初值被劈成两半，各自向左右跑开。</dd>
+<dt>谁提出</dt><dd class="gloss-who">达朗贝尔（d&#x27;Alembert）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算拨弦后任意时刻的形状；查某点受哪一段初值影响。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="130" data-end="136" data-snippet="达朗贝尔公式"><button type="button" class="gloss-jump" data-block="34" data-start="130" data-end="136" data-snippet="达朗贝尔公式">三种性格，全写在二阶项里 · 达朗贝尔公式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0206" data-cat="C" data-name="Cauchy 问题" data-status="pending">
+<summary><span class="gloss-entry-name">Cauchy 问题</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在一条线上同时交代函数值和它的变化率，再往外推算。像知道出发的位置和速度，预测之后走到哪。</dd>
+<dt>谁提出</dt><dd class="gloss-who">柯西（Cauchy）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解波动方程的初值问题；检查答案稳不稳定。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="39" data-start="54" data-end="63" data-snippet="Cauchy 问题"><button type="button" class="gloss-jump" data-block="39" data-start="54" data-end="63" data-snippet="Cauchy 问题">定解条件的数目，由时间导数的阶数发话 · Cauchy 问题</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0207" data-cat="C" data-name="不适定" data-status="pending">
+<summary><span class="gloss-entry-name">不适定</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种毛病：输入只差一丁点，答案却差得没边。像秤稍微不准，算出的重量却完全离谱。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">说明椭圆方程不能硬给初值；提醒数值计算要防误差放大。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="40" data-start="11" data-end="14" data-snippet="不适定"><button type="button" class="gloss-jump" data-block="40" data-start="11" data-end="14" data-snippet="不适定">定解条件的数目，由时间导数的阶数发话 · 不适定</button></li>
+<li class="gloss-occ" data-block="42" data-start="156" data-end="159" data-snippet="不适定"><button type="button" class="gloss-jump" data-block="42" data-start="156" data-end="159" data-snippet="不适定">定解条件的数目，由时间导数的阶数发话 · 不适定</button></li>
+<li class="gloss-occ" data-block="59" data-start="69" data-end="72" data-snippet="不适定"><button type="button" class="gloss-jump" data-block="59" data-start="69" data-end="72" data-snippet="不适定">边界：这套分类在哪里开始不管用 · 不适定</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0136" data-cat="C" data-name="稳定性" data-status="pending">
+<summary><span class="gloss-entry-name">稳定性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">系统受了扰动之后会自己回到原样，不会越晃越大。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断控制系统会不会失控；选电路参数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="42" data-start="3" data-end="6" data-snippet="稳定性"><button type="button" class="gloss-jump" data-block="42" data-start="3" data-end="6" data-snippet="稳定性">定解条件的数目，由时间导数的阶数发话 · 稳定性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0094" data-cat="T" data-name="狄利克雷条件" data-status="pending">
+<summary><span class="gloss-entry-name">狄利克雷条件</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数有界、只有有限个峰谷、只有有限个跳跃点。满足它，傅里叶级数才保证收敛。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断一个函数的傅里叶级数收不收敛。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="43" data-start="127" data-end="139" data-snippet="Dirichlet 条件"><button type="button" class="gloss-jump" data-block="43" data-start="127" data-end="139" data-snippet="Dirichlet 条件">定解条件的数目，由时间导数的阶数发话 · Dirichlet 条件</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0172" data-cat="C" data-name="行波" data-status="pending">
+<summary><span class="gloss-entry-name">行波</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">整个波形保持形状、以固定速度往前跑的波，像队伍整体往前走。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释回声和声速；分析弦上传播的脉冲。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="48" data-start="22" data-end="24" data-snippet="行波"><button type="button" class="gloss-jump" data-block="48" data-start="22" data-end="24" data-snippet="行波">化标准型：把算子拆成两个一阶因子 · 行波</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0008" data-cat="C" data-name="实部" data-status="pending">
+<summary><span class="gloss-entry-name">实部</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复数 x+iy 里的 x，也就是箭头在横轴上的投影。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把复函数拆成 u+iv，逐条检查柯西–黎曼条件。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="128" data-end="130" data-snippet="Re"><button type="button" class="gloss-jump" data-block="49" data-start="128" data-end="130" data-snippet="Re">化标准型：把算子拆成两个一阶因子 · Re</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0009" data-cat="C" data-name="虚部" data-status="pending">
+<summary><span class="gloss-entry-name">虚部</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复数 x+iy 里的 y，也就是箭头在纵轴上的分量，本身是实数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把复函数拆成 u+iv；算共轭、模。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="155" data-end="157" data-snippet="Im"><button type="button" class="gloss-jump" data-block="49" data-start="155" data-end="157" data-snippet="Im">化标准型：把算子拆成两个一阶因子 · Im</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0208" data-cat="C" data-name="拟线性" data-status="pending">
+<summary><span class="gloss-entry-name">拟线性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">方程里最高阶导数的系数也含未知函数，所以方程的性格会跟着解一起变。像规则随比赛进程改写。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">研究跨声速气流；解释激波两侧为什么类型不同。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="57" data-start="57" data-end="60" data-snippet="拟线性"><button type="button" class="gloss-jump" data-block="57" data-start="57" data-end="60" data-snippet="拟线性">边界：这套分类在哪里开始不管用 · 拟线性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0209" data-cat="C" data-name="激波" data-status="pending">
+<summary><span class="gloss-entry-name">激波</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一层极薄、物理量突然跳变的面前锋。空气被猛烈压缩，声音追不上它。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释音爆和爆炸波；检验数值格式能不能抓住陡峭的跳变。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="57" data-start="104" data-end="106" data-snippet="激波"><button type="button" class="gloss-jump" data-block="57" data-start="104" data-end="106" data-snippet="激波">边界：这套分类在哪里开始不管用 · 激波</button></li>
+<li class="gloss-occ" data-block="73" data-start="38" data-end="40" data-snippet="激波"><button type="button" class="gloss-jump" data-block="73" data-start="38" data-end="40" data-snippet="激波">练习 · 激波</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0210" data-cat="C" data-name="弱解" data-status="pending">
+<summary><span class="gloss-entry-name">弱解</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">放宽要求的解：不要求到处光滑，允许在个别线上拐折，只要整体按平均意义满足方程。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">描述激波和波前这种带尖角的解；给数值方法定验收标准。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="59" data-start="98" data-end="100" data-snippet="弱解"><button type="button" class="gloss-jump" data-block="59" data-start="98" data-end="100" data-snippet="弱解">边界：这套分类在哪里开始不管用 · 弱解</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0007" data-cat="C" data-name="模" data-status="pending">
+<summary><span class="gloss-entry-name">模</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">箭头有多长。复数 z=x+iy 的模是 √(x²+y²)，永远不会是负数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算复数的长度、判断收敛、估计积分大小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="72" data-start="30" data-end="31" data-snippet="模"><button type="button" class="gloss-jump" data-block="72" data-start="30" data-end="31" data-snippet="模">练习 · 模</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a class="next" href="L3-14.html"><span class="dir">下一课 · L3-14</span><span class="to">波动方程与达朗贝尔解 →</span></a></nav>
 
 </article>
@@ -349,5 +974,6 @@
   })();
 })();
 </script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

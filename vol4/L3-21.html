@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../assets/paper.css">
 <link rel="stylesheet" href="../assets/symbols.css">
 <script src="../assets/paper.js"></script>
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -29,7 +30,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 4 卷 · 第 4 章 · L3-21</span></div>
   <h1>渐近积分：大参数下只留峰与驻点</h1>
-  <p class="standfirst">\(J_0(1000)\) 的积分表示里，相位从 \(1000\) 转到 \(-1000\)，在积分区间上绕了几百圈。用梯形公式硬算，步长必须小于千分之一，否则每一圈都采不到；可答案的振幅、周期、相移，几乎只由两处相位停住的地方决定。问题不是“要不要近似”，而是“凭什么只留两个点，误差还说得清”。</p>
+  <p class="standfirst">\(J_0(1000)\) 的积分表示里，<span class="term" data-cat="C" data-term="t-vol04-0072" data-block="1" data-start="21" data-end="23" tabindex="0">相位</span>从 \(1000\) 转到 \(-1000\)，在积分区间上绕了几百圈。用梯形公式硬算，步长必须小于千分之一，否则每一圈都采不到；可答案的振幅、周期、相移，几乎只由两处相位停住的地方决定。问题不是“要不要近似”，而是“凭什么只留两个点，误差还说得清”。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -40,15 +41,15 @@
 
 <div class="note">
   <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
-  <p>一、高斯积分 \(\int_{-\infty}^{\infty}\mathrm e^{-xt^2}\,\mathrm d t\) 等于多少？二、把积分路径在复平面上挪动而值不变，依据是哪条定理？三、\(J_0(x)=\frac1\pi\int_0^\pi\mathrm e^{\mathrm ix\cos\theta}\,\mathrm d\theta\) 的相位在哪些角度停住？</p>
+  <p>一、<span class="term" data-cat="C" data-term="t-vol04-0123" data-block="3" data-start="2" data-end="6" tabindex="0">高斯积分</span> \(\int_{-\infty}^{\infty}\mathrm e^{-xt^2}\,\mathrm d t\) 等于多少？二、把积分路径在<span class="term" data-cat="C" data-term="t-vol04-0018" data-block="3" data-start="78" data-end="81" tabindex="0">复平面</span>上挪动而值不变，依据是哪条定理？三、\(J_0(x)=\frac1\pi\int_0^\pi\mathrm e^{\mathrm ix\cos\theta}\,\mathrm d\theta\) 的相位在哪些角度停住？</p>
   <details class="sol"><summary>对一下答案</summary><div class="a">
-    <p>一、\(\sqrt{\pi/x}\)（\(x\gt0\)）。这个结果在 L3-08 讲高斯傅里叶变换时用过，也是 Laplace 法最后一步的来源。</p>
-    <p>二、Cauchy 定理：端点不动、路径变形不跨过奇点，积分值不变。见 <a href="../vol4/L3-03.html">L3-03</a>。</p>
-    <p>三、\(f=\cos\theta\)，\(f'=-\sin\theta\)，驻点是 \(\theta=0\) 与 \(\theta=\pi\)。见 <a href="../vol4/L3-19.html">L3-19</a> 的 Bessel 积分表示。</p>
+    <p>一、\(\sqrt{\pi/x}\)（\(x\gt0\)）。这个结果在 L3-08 讲高斯<span class="term" data-cat="C" data-term="t-vol04-0117" data-block="4" data-start="45" data-end="50" tabindex="0">傅里叶变换</span>时用过，也是 Laplace 法最后一步的来源。</p>
+    <p>二、Cauchy 定理：端点不动、路径变形不跨过<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="5" data-start="24" data-end="26" tabindex="0">奇点</span>，积分值不变。见 <a href="../vol4/L3-03.html">L3-03</a>。</p>
+    <p>三、\(f=\cos\theta\)，\(f'=-\sin\theta\)，<span class="term" data-cat="C" data-term="t-vol04-0286" data-block="6" data-start="38" data-end="40" tabindex="0">驻点</span>是 \(\theta=0\) 与 \(\theta=\pi\)。见 <a href="../vol4/L3-19.html">L3-19</a> 的 Bessel 积分表示。</p>
   </div></details>
 </div>
 
-<p class="lede">先把“渐近”与“收敛”分开。收敛级数问的是 \(N\to\infty\) 时余项是否趋于零；渐近级数问的是固定 \(N\)、让参数变大时，余项是否比保留的最后一项更小。两个量词的顺序不同，结论就完全不同：渐近级数可以整体发散，却在最优截断处给出极高精度。下面先把这个“越算越差”的机制拆开。</p>
+<p class="lede">先把“渐近”与“收敛”分开。<span class="term" data-cat="C" data-term="t-vol04-0287" data-block="7" data-start="14" data-end="18" tabindex="0">收敛级数</span>问的是 \(N\to\infty\) 时<span class="term" data-cat="C" data-term="t-vol04-0259" data-block="7" data-start="38" data-end="40" tabindex="0">余项</span>是否趋于零；<span class="term" data-cat="C" data-term="t-vol04-0282" data-block="7" data-start="46" data-end="50" tabindex="0">渐近级数</span>问的是固定 \(N\)、让参数变大时，余项是否比保留的最后一项更小。两个量词的顺序不同，结论就完全不同：渐近级数可以整体发散，却在<span class="term" data-cat="C" data-term="t-vol04-0288" data-block="7" data-start="115" data-end="119" tabindex="0">最优截断</span>处给出极高精度。下面先把这个“越算越差”的机制拆开。</p>
 
 <p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="asymp" data-vol="4">∼</button> 渐近等于、<button type="button" class="sym-hit" data-sym="Gamma" data-vol="4">Γ</button> 围道、<button type="button" class="sym-hit" data-sym="kvec" data-vol="4">k</button> 波数、<button type="button" class="sym-hit" data-sym="omega4" data-vol="4">ω</button> 角频率。点一下看卡片。</p>
 
@@ -60,7 +61,7 @@
   \[ f(x)-\sum_{n=0}^{N}a_nx^{-n}=O\bigl(x^{-(N+1)}\bigr),\qquad x\to+\infty. \]
 </div>
 
-<p>量词的顺序是关键。先固定截断项数 \(N\)，再让 \(x\) 变大；级数本身完全不必收敛。它要求的是“每一项都比下一项大得多”，于是把尾巴一刀切掉之后，剩下的误差由第一个被丢掉的项控制。收敛级数要求 \(N\to\infty\) 时余项趋于零，渐近级数只要求固定 \(N\) 时余项按幂次缩小。两个条件互不包含。</p>
+<p>量词的顺序是关键。先固定截断项数 \(N\)，再让 \(x\) 变大；级数本身完全不必收敛。它要求的是“每一项都比下一项大得多”，于是把尾巴一刀切掉之后，剩下的误差由第一个被丢掉的项控制。<span class="term" data-cat="C" data-term="t-vol04-0287" data-block="11" data-start="94" data-end="98" tabindex="0">收敛级数</span>要求 \(N\to\infty\) 时<span class="term" data-cat="C" data-term="t-vol04-0259" data-block="11" data-start="117" data-end="119" tabindex="0">余项</span>趋于零，<span class="term" data-cat="C" data-term="t-vol04-0282" data-block="11" data-start="123" data-end="127" tabindex="0">渐近级数</span>只要求固定 \(N\) 时余项按幂次缩小。两个条件互不包含。</p>
 
 <p>标准例子是 \(I(x)=\int_x^\infty \mathrm e^{-t}t^{-1}\,\mathrm d t\)。分部积分一次，</p>
 
@@ -74,21 +75,21 @@
   \[ I(x)=\mathrm e^{-x}\Bigl[\frac1x-\frac{1}{x^2}+\frac{2!}{x^3}-\cdots+\frac{(-1)^n n!}{x^{n+1}}\Bigr]+(-1)^{n+1}(n+1)!\int_x^\infty\frac{\mathrm e^{-t}}{t^{n+2}}\,\mathrm d t. \]
 </div>
 
-<p>余项的量级是 \(n!/x^{n+1}\)。注意它随 \(n\) 的变化：分母的幂次让前几项迅速变小，可分子的阶乘最终会赢。两项之比约为 \(n/x\)，所以 \(n\lt x\) 时越算越准，\(n\approx x\) 附近达到最好，再往后误差反弹，级数整体发散。最优截断在 \(n\approx x\)，最小误差约为 \(\mathrm e^{-x}\)。这就是“多算几项更准，再多算反而更差”的全部来历——它不是数值巧合，是阶乘与幂函数赛跑的结果。</p>
+<p>余项的量级是 \(n!/x^{n+1}\)。注意它随 \(n\) 的变化：分母的幂次让前几项迅速变小，可分子的<span class="term" data-cat="C" data-term="t-vol04-0283" data-block="14" data-start="55" data-end="57" tabindex="0">阶乘</span>最终会赢。两项之比约为 \(n/x\)，所以 \(n\lt x\) 时越算越准，\(n\approx x\) 附近达到最好，再往后误差反弹，级数整体发散。<span class="term" data-cat="C" data-term="t-vol04-0288" data-block="14" data-start="134" data-end="138" tabindex="0">最优截断</span>在 \(n\approx x\)，最小误差约为 \(\mathrm e^{-x}\)。这就是“多算几项更准，再多算反而更差”的全部来历——它不是数值巧合，是阶乘与幂函数赛跑的结果。</p>
 
 <div class="note">
-  <p><b>什么时候停手。</b>把相邻两项的绝对值比一比：当 \(|a_{n+1}x^{-(n+1)}|/|a_nx^{-n}|\) 第一次超过 \(1\)，下一项就不再提供新信息，应停在前一项。对上面的 \(I(x)\)，这个位置正是 \(n\approx x\)。把“最小项”当成截断点，比背“渐近级数不收敛”这句话管用得多。</p>
+  <p><b>什么时候停手。</b>把相邻两项的<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="15" data-start="13" data-end="16" tabindex="0">绝对值</span>比一比：当 \(|a_{n+1}x^{-(n+1)}|/|a_nx^{-n}|\) 第一次超过 \(1\)，下一项就不再提供新信息，应停在前一项。对上面的 \(I(x)\)，这个位置正是 \(n\approx x\)。把“最小项”当成截断点，比背“渐近级数不收敛”这句话管用得多。</p>
 </div>
 
 <h2 id="s-L3-21-02">Laplace：只算峰尖附近的高斯</h2>
 
-<p>换一类积分：\(\int g(t)\mathrm e^{xf(t)}\,\mathrm d t\)，\(x\) 很大，\(f\) 是实函数。若 \(f\) 在区间内部某点 \(t_0\) 取唯一极大，且 \(f''(t_0)<0\)、\(g(t_0)\ne0\)，那么被积函数的模在 \(t_0\) 处最高，向两侧按指数掉下去。把 \(f\) 在 \(t_0\) 展开到二阶，\(g\) 只取零阶：</p>
+<p>换一类积分：\(\int g(t)\mathrm e^{xf(t)}\,\mathrm d t\)，\(x\) 很大，\(f\) 是实函数。若 \(f\) 在区间内部某点 \(t_0\) 取唯一极大，且 \(f''(t_0)<0\)、\(g(t_0)\ne0\)，那么被积函数的<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="17" data-start="139" data-end="140" tabindex="0">模</span>在 \(t_0\) 处最高，向两侧按指数掉下去。把 \(f\) 在 \(t_0\) 展开到二阶，\(g\) 只取零阶：</p>
 
 <div class="eq" id="eq-4-4-21-04">
   \[ f(t)=f(t_0)+\tfrac12 f''(t_0)(t-t_0)^2+\cdots,\qquad g(t)\approx g(t_0). \]
 </div>
 
-<p>指数因子拆成 \(\mathrm e^{xf(t_0)}\) 乘 \(\exp\bigl[\tfrac x2 f''(t_0)(t-t_0)^2\bigr]\)。第二个因子在 \(|t-t_0|\gtrsim 1/\sqrt{x|f''(t_0)|}\) 之外已经小到可以忽略，所以积分限可以推到 \(\pm\infty\)，多出来的部分指数小。剩下的高斯积分给出</p>
+<p>指数因子拆成 \(\mathrm e^{xf(t_0)}\) 乘 \(\exp\bigl[\tfrac x2 f''(t_0)(t-t_0)^2\bigr]\)。第二个因子在 \(|t-t_0|\gtrsim 1/\sqrt{x|f''(t_0)|}\) 之外已经小到可以忽略，所以积分限可以推到 \(\pm\infty\)，多出来的部分指数小。剩下的<span class="term" data-cat="C" data-term="t-vol04-0123" data-block="18" data-start="176" data-end="180" tabindex="0">高斯积分</span>给出</p>
 
 <div class="eq" id="eq-4-4-21-05">
   \[ \int g(t)\mathrm e^{xf(t)}\,\mathrm d t\sim g(t_0)\sqrt{\frac{2\pi}{x|f''(t_0)|}}\;\mathrm e^{xf(t_0)}. \]
@@ -98,7 +99,7 @@
 
 <p>极大点不在内部时，结论换一副样子。设 \(f\) 在 \([0,\infty)\) 上单调下降，最大值在端点 \(t=0\)。把 \(f\) 展开成 \(f(0)+f'(0)t\)，积分近似为 \(g(0)\int_0^\infty \mathrm e^{xf'(0)t}\,\mathrm d t=g(0)/(x|f'(0)|)\)。幂次从 \(x^{-1/2}\) 变成 \(1/x\)，弱了一档。原因很直观：内点峰两侧都能展开，宽度贡献一个平方根；端点只有一侧，被“切掉一半”之后剩下的是一维的指数衰减。判断峰在内点还是端点，是每次动手前的第一件事。</p>
 
-<p>换一种做法会错在哪：见到 \(\int g\mathrm e^{xf}\) 就套 \(\sqrt{2\pi/(x|f''|)}\)，不先找极大点。若极大在端点，正确的幂次是 \(1/x\)；套内点公式会得出一个不存在的 \(x^{-1/2}\) 主导，数值上还会因为 \(f''\) 在端点没有定义而算出 NaN 或乱数。练习 1 的 \(f=t+t^2\) 就是这种陷阱：驻点在 \(t=-1/2\)，落在区间外，只剩端点贡献。</p>
+<p>换一种做法会错在哪：见到 \(\int g\mathrm e^{xf}\) 就套 \(\sqrt{2\pi/(x|f''|)}\)，不先找极大点。若极大在端点，正确的幂次是 \(1/x\)；套内点公式会得出一个不存在的 \(x^{-1/2}\) 主导，数值上还会因为 \(f''\) 在端点没有定义而算出 NaN 或乱数。练习 1 的 \(f=t+t^2\) 就是这种陷阱：<span class="term" data-cat="C" data-term="t-vol04-0286" data-block="21" data-start="187" data-end="189" tabindex="0">驻点</span>在 \(t=-1/2\)，落在区间外，只剩端点贡献。</p>
 
 <figure class="lab" id="fig-laplace">
   <div class="lab-head"><span class="fig-no">图 4-05</span><h3>峰越尖，积分越只认峰顶</h3></div>
@@ -111,9 +112,9 @@
   <figcaption class="lab-foot"><p>左图是归一化的被积函数 \(\mathrm e^{x f(t)}\)，取 \(x=20\)、\(f(t)=-\tfrac12t^2+0.06t^3\)，峰在 \(t=0\)。朱红两条竖线标出高斯宽度 \(1/\sqrt{x}=0.224\)，横线是 \(\mathrm e^{-1/2}\) 的高度。右图是 \(\sqrt{2\pi/x}\) 随 \(x\) 的下降，青点固定在 \(x=20\)。此点 Laplace 首项 \(0.5605\)，直接数值积分 \(0.5613\)，差 \(0.14\%\)。峰再窄，曲线下面也只剩峰顶那一小块；宽度按 \(x^{-1/2}\) 缩，这是读图能看出的唯一标度。</p></figcaption>
 </figure>
 
-<h2 id="s-L3-21-03">驻相：让相位停住</h2>
+<h2 id="s-L3-21-03">驻相：让<span class="term" data-cat="C" data-term="t-vol04-0072" data-block="24" data-start="4" data-end="6" tabindex="0">相位</span>停住</h2>
 
-<p>复指数积分 \(\int g(t)\mathrm e^{\mathrm i xf(t)}\,\mathrm d t\) 的模不靠峰。在 \(f'\ne0\) 的地方，被积函数在复平面上转得飞快，相邻小段的矢量方向差很多，积分时互相抵消。只有 \(f'(t_j)=0\) 的驻点附近，相位一阶不动，二阶主导，转得最慢，才留下净贡献。把 \(f\) 在每个驻点展开到二阶，积分化为 Fresnel 型：</p>
+<p>复指数积分 \(\int g(t)\mathrm e^{\mathrm i xf(t)}\,\mathrm d t\) 的<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="25" data-start="61" data-end="62" tabindex="0">模</span>不靠峰。在 \(f'\ne0\) 的地方，被积函数在<span class="term" data-cat="C" data-term="t-vol04-0018" data-block="25" data-start="88" data-end="91" tabindex="0">复平面</span>上转得飞快，相邻小段的矢量方向差很多，积分时互相抵消。只有 \(f'(t_j)=0\) 的<span class="term" data-cat="C" data-term="t-vol04-0286" data-block="25" data-start="136" data-end="138" tabindex="0">驻点</span>附近，相位一阶不动，二阶主导，转得最慢，才留下净贡献。把 \(f\) 在每个驻点展开到二阶，积分化为 Fresnel 型：</p>
 
 <div class="eq" id="eq-4-4-21-06">
   \[ \int \mathrm e^{\mathrm i\lambda u^2/2}\,\mathrm d u=\sqrt{\frac{2\pi}{|\lambda|}}\;\mathrm e^{\mathrm i\,\mathrm{sgn}(\lambda)\pi/4}. \]
@@ -125,7 +126,7 @@
   \[ \int g(t)\mathrm e^{\mathrm ixf(t)}\,\mathrm d t\sim\sum_j g(t_j)\sqrt{\frac{2\pi}{x|f''(t_j)|}}\;\mathrm e^{\mathrm ixf(t_j)+\mathrm i\sigma_j\pi/4},\qquad \sigma_j=\mathrm{sgn}\,f''(t_j). \]
 </div>
 
-<p>相位因子 \(\mathrm e^{\mathrm i\sigma_j\pi/4}\) 不是装饰。它记录的是 Fresnel 积分在复平面上的转向：\(f''>0\) 给 \(+\pi/4\)，\(f''<0\) 给 \(-\pi/4\)。两个驻点挨在一起时，这两个相位决定它们的贡献是相加还是相消，也就是干涉条纹的亮暗。</p>
+<p>相位因子 \(\mathrm e^{\mathrm i\sigma_j\pi/4}\) 不是装饰。它记录的是 <span class="term" data-cat="C" data-term="t-vol04-0289" data-block="27" data-start="55" data-end="65" tabindex="0">Fresnel 积分</span>在复平面上的转向：\(f''>0\) 给 \(+\pi/4\)，\(f''<0\) 给 \(-\pi/4\)。两个驻点挨在一起时，这两个相位决定它们的贡献是相加还是相消，也就是干涉条纹的亮暗。</p>
 
 <p>以 \(J_0\) 为例。从积分表示 \(J_0(x)=\frac1\pi\int_0^\pi \mathrm e^{\mathrm i x\cos\theta}\,\mathrm d\theta\) 出发，\(f=\cos\theta\)，\(f'=-\sin\theta\)，驻点在 \(\theta=0\) 与 \(\theta=\pi\)。\(f''=-\cos\theta\)，在两端分别是 \(-1\) 与 \(+1\)。两端各给 \(\sqrt{2\pi/x}\) 的振幅，相位分别是 \(\mathrm e^{\mathrm i x-\mathrm i\pi/4}\) 与 \(\mathrm e^{-\mathrm i x+\mathrm i\pi/4}\)。相加得</p>
 
@@ -153,71 +154,71 @@
   <figcaption class="lab-foot"><p>左图是 \(\cos(xt^2)\) 在 \([-1.6,1.6]\) 上的样子，取 \(x=8\)；右图是从 \(0\) 开始累加的积分 \(\int_0^T\cos(xt^2)\,\mathrm d t\)。振荡加密后，累计曲线很快贴到金色虚线 \((1/2)\sqrt{\pi/x}=0.313\) 上，不再变化：后面几圈的贡献两两抵消。对全区间积分，数值 \(|I|=0.663\)，渐近 \(\sqrt{\pi/8}=0.627\)，相位 \(46.8^\circ\)，都朝 Fresnel 值靠拢。差值主要来自区间只取到 \(\pm1.6\)，不是公式错了。</p></figcaption>
 </figure>
 
-<h2 id="s-L3-21-04">最速下降：把路径搬到复平面</h2>
+<h2 id="s-L3-21-04"><span class="term" data-cat="C" data-term="t-vol04-0271" data-block="34" data-start="0" data-end="4" tabindex="0">最速下降</span>：把路径搬到<span class="term" data-cat="C" data-term="t-vol04-0018" data-block="34" data-start="10" data-end="13" tabindex="0">复平面</span></h2>
 
-<p>有些积分沿实轴既没有峰，也谈不上“相位停住”，被积函数一路振荡。办法是把积分路径当作复平面上的曲线，整体挪一个位置。设 \(f(z)\) 解析，\(\mathrm e^{xf(z)}\) 的模是 \(\mathrm e^{x\mathrm{Re}f}\)。沿 \(\mathrm{Re}f\) 下降的方向走，模迅速变小，积分收敛；沿上升方向走，模指数爆炸。鞍点 \(z_0\) 由 \(f'(z_0)=0\) 给出，它是“山口”：有些方向上升，有些方向下降。选一条 \(\mathrm{Im}f=\mathrm{const}\) 的下降线，沿着它 \(\mathrm e^{xf}\) 就退化成实轴上的高斯，Laplace 方法可以原样搬过来：</p>
+<p>有些积分沿实轴既没有峰，也谈不上“<span class="term" data-cat="C" data-term="t-vol04-0072" data-block="35" data-start="17" data-end="19" tabindex="0">相位</span>停住”，被积函数一路振荡。办法是把积分路径当作复平面上的曲线，整体挪一个位置。设 \(f(z)\) <span class="term" data-cat="C" data-term="t-vol04-0025" data-block="35" data-start="69" data-end="71" tabindex="0">解析</span>，\(\mathrm e^{xf(z)}\) 的<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="35" data-start="95" data-end="96" tabindex="0">模</span>是 \(\mathrm e^{x\mathrm{<span class="term" data-cat="C" data-term="t-vol04-0008" data-block="35" data-start="120" data-end="122" tabindex="0">Re</span>}f}\)。沿 \(\mathrm{Re}f\) 下降的方向走，模迅速变小，积分收敛；沿上升方向走，模指数爆炸。<span class="term" data-cat="C" data-term="t-vol04-0290" data-block="35" data-start="178" data-end="180" tabindex="0">鞍点</span> \(z_0\) 由 \(f'(z_0)=0\) 给出，它是“山口”：有些方向上升，有些方向下降。选一条 \(\mathrm{<span class="term" data-cat="C" data-term="t-vol04-0009" data-block="35" data-start="243" data-end="245" tabindex="0">Im</span>}f=\mathrm{const}\) 的下降线，沿着它 \(\mathrm e^{xf}\) 就<span class="term" data-cat="C" data-term="t-vol04-0053" data-block="35" data-start="294" data-end="296" tabindex="0">退化</span>成实轴上的高斯，<span class="term" data-cat="C" data-term="t-vol04-0291" data-block="35" data-start="304" data-end="314" tabindex="0">Laplace 方法</span>可以原样搬过来：</p>
 
 <div class="eq" id="eq-4-4-21-09">
   \[ \int_C g(z)\mathrm e^{xf(z)}\,\mathrm d z\sim g(z_0)\sqrt{\frac{2\pi}{x|f''(z_0)|}}\;\mathrm e^{xf(z_0)}. \]
 </div>
 
-<p>路径可以随便挪，前提是积分值不变。Cauchy 定理管的正是这件事：端点不动、路径变形过程中不跨过奇点，积分值就不变。若变形时绕过了极点或割线，必须补上留数或跨割线的跳变。“最速下降”不是换一条好看的路线，而是在保持积分值的前提下，把路线换到最陡的下坡上。</p>
+<p>路径可以随便挪，前提是积分值不变。Cauchy 定理管的正是这件事：端点不动、路径变形过程中不跨过<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="36" data-start="49" data-end="51" tabindex="0">奇点</span>，积分值就不变。若变形时绕过了<span class="term" data-cat="C" data-term="t-vol04-0066" data-block="36" data-start="66" data-end="68" tabindex="0">极点</span>或<span class="term" data-cat="C" data-term="t-vol04-0026" data-block="36" data-start="69" data-end="71" tabindex="0">割线</span>，必须补上留数或跨割线的跳变。“最速下降”不是换一条好看的路线，而是在保持积分值的前提下，把路线换到最陡的下坡上。</p>
 
-<p>鞍点附近的方向判断可以算得很具体。取 \(f(z)=z^2\)，沿方向 \(z=r(\cos\theta+\mathrm i\sin\theta)\)，有 \(\mathrm{Re}f=r^2\cos2\theta\)，故 \(\partial_r\mathrm{Re}f=2r\cos2\theta\)。\(\theta=\pm90^\circ\) 时导数为 \(-2r\)，沿虚轴下降；\(\theta=0\) 时导数为 \(+2r\)，沿实轴上升；\(\theta=\pm45^\circ\) 时导数为零，是等值线方向，不能当积分路径。原先那张等值线与方向箭头的图，结论就是这三行。</p>
+<p>鞍点附近的方向判断可以算得很具体。取 \(f(z)=z^2\)，沿方向 \(z=r(\cos\theta+\mathrm i\sin\theta)\)，有 \(\mathrm{Re}f=r^2\cos2\theta\)，故 \(\partial_r\mathrm{Re}f=2r\cos2\theta\)。\(\theta=\pm90^\circ\) 时导数为 \(-2r\)，沿<span class="term" data-cat="C" data-term="t-vol04-0028" data-block="37" data-start="190" data-end="192" tabindex="0">虚轴</span>下降；\(\theta=0\) 时导数为 \(+2r\)，沿实轴上升；\(\theta=\pm45^\circ\) 时导数为零，是<span class="term" data-cat="C" data-term="t-vol04-0031" data-block="37" data-start="257" data-end="260" tabindex="0">等值线</span>方向，不能当积分路径。原先那张等值线与方向箭头的图，结论就是这三行。</p>
 
-<p>Stirling 公式是这套办法最干净的产物。从 Gamma 积分出发，</p>
+<p><span class="term" data-cat="C" data-term="t-vol04-0292" data-block="38" data-start="0" data-end="11" tabindex="0">Stirling 公式</span>是这套办法最干净的产物。从 <span class="term" data-cat="C" data-term="t-vol04-0293" data-block="38" data-start="25" data-end="33" tabindex="0">Gamma 积分</span>出发，</p>
 
 <div class="eq" id="eq-4-4-21-10">
   \[ n!=\int_0^\infty t^n\mathrm e^{-t}\,\mathrm d t=\int_0^\infty \mathrm e^{\,n\ln t-t}\,\mathrm d t=\int_0^\infty \mathrm e^{\,n(\ln t-t/n)}\,\mathrm d t. \]
 </div>
 
-<p>把大参数认成 \(n\)，\(f(t)=\ln t-t/n\)。\(f'=1/t-1/n\)，零点 \(t_0=n\)；\(f''=-1/t^2\)，在 \(t_0\) 处等于 \(-1/n^2\)。代入最速下降公式：</p>
+<p>把大参数认成 \(n\)，\(f(t)=\ln t-t/n\)。\(f'=1/t-1/n\)，<span class="term" data-cat="C" data-term="t-vol04-0070" data-block="39" data-start="47" data-end="49" tabindex="0">零点</span> \(t_0=n\)；\(f''=-1/t^2\)，在 \(t_0\) 处等于 \(-1/n^2\)。代入最速下降公式：</p>
 
 <div class="eq" id="eq-4-4-21-11">
   \[ n!\sim\sqrt{\frac{2\pi}{n\cdot(1/n^2)}}\;\mathrm e^{\,n\ln n-n}=\sqrt{2\pi n}\Bigl(\frac{n}{\mathrm e}\Bigr)^n. \]
 </div>
 
-<p>三个因子各有来源：\(\sqrt{2\pi n}\) 是宽度 \(\sqrt n\) 与高度 \((n/\mathrm e)^n\) 的乘积，\((n/\mathrm e)^n\) 是峰顶的指数高度，\(\sqrt n\) 是峰的宽度。它们不是背出来的常数，而是鞍点位置、二阶导数、高斯积分三样东西的直接读数。下一项修正 \(1+1/(12n)\) 来自三阶与四阶导数，算例里会看到它把误差从千分之八压到十万分之六。</p>
+<p>三个因子各有来源：\(\sqrt{2\pi n}\) 是宽度 \(\sqrt n\) 与高度 \((n/\mathrm e)^n\) 的乘积，\((n/\mathrm e)^n\) 是峰顶的指数高度，\(\sqrt n\) 是峰的宽度。它们不是背出来的常数，而是鞍点位置、二阶导数、<span class="term" data-cat="C" data-term="t-vol04-0123" data-block="40" data-start="141" data-end="145" tabindex="0">高斯积分</span>三样东西的直接读数。下一项修正 \(1+1/(12n)\) 来自三阶与四阶导数，算例里会看到它把误差从千分之八压到十万分之六。</p>
 
 <h2 id="s-L3-21-05">公式会在哪里失效</h2>
 
 <p>四种情况在实战里最常见，见到就先停下来检查。</p>
 
-<p><b>驻点退化。</b>\(f''=0\) 时标准驻相公式的分母为零，幂次不再是 \(x^{-1/2}\)。例如 \(\int \mathrm e^{\mathrm ixt^3}\,\mathrm d t\)，驻点在 \(t=0\)，\(f''=6t=0\)。令 \(t=x^{-1/3}s\) 可把积分化成 \(x^{-1/3}\int \mathrm e^{\mathrm is^3}\mathrm d s\)，宽度按 \(x^{-1/3}\) 缩，结果与 Airy 函数相连。一般规则是：第一个不为零的导数阶数为 \(k\)，宽度按 \(x^{-1/k}\)。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0286" data-block="43" data-start="0" data-end="2" tabindex="0">驻点</span><span class="term" data-cat="C" data-term="t-vol04-0053" data-block="43" data-start="2" data-end="4" tabindex="0">退化</span>。</b>\(f''=0\) 时标准驻相公式的分母为零，幂次不再是 \(x^{-1/2}\)。例如 \(\int \mathrm e^{\mathrm ixt^3}\,\mathrm d t\)，驻点在 \(t=0\)，\(f''=6t=0\)。令 \(t=x^{-1/3}s\) 可把积分化成 \(x^{-1/3}\int \mathrm e^{\mathrm is^3}\mathrm d s\)，宽度按 \(x^{-1/3}\) 缩，结果与 <span class="term" data-cat="C" data-term="t-vol04-0294" data-block="43" data-start="224" data-end="231" tabindex="0">Airy 函数</span>相连。一般规则是：第一个不为零的导数阶数为 \(k\)，宽度按 \(x^{-1/k}\)。</p>
 
-<p><b>两个驻点靠得太近。</b>间距小到 \(\lesssim x^{-1/2}\) 时，两个高斯重叠，不能各算各的再相加，要用一致渐近展开。Airy 函数正是为“两个驻点即将合并”准备的。</p>
+<p><b>两个驻点靠得太近。</b>间距小到 \(\lesssim x^{-1/2}\) 时，两个高斯重叠，不能各算各的再相加，要用<span class="term" data-cat="C" data-term="t-vol04-0295" data-block="44" data-start="57" data-end="63" tabindex="0">一致渐近展开</span>。Airy 函数正是为“两个驻点即将合并”准备的。</p>
 
 <p><b>端点落在驻点上。</b>半高斯只积一半，系数差 \(1/2\)，还要另加端点项。把驻点放在区间端点上直接套内点公式，答案会大整整一倍。</p>
 
-<p><b>变形路径跨过奇点。</b>绕过极点要加留数，跨过割线要记跳变。最速下降的合法性来自 Cauchy 定理，不是来自“换个路径看起来更顺”。</p>
+<p><b>变形路径跨过<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="46" data-start="6" data-end="8" tabindex="0">奇点</span>。</b>绕过<span class="term" data-cat="C" data-term="t-vol04-0066" data-block="46" data-start="11" data-end="13" tabindex="0">极点</span>要加留数，跨过<span class="term" data-cat="C" data-term="t-vol04-0026" data-block="46" data-start="20" data-end="22" tabindex="0">割线</span>要记跳变。<span class="term" data-cat="C" data-term="t-vol04-0271" data-block="46" data-start="27" data-end="31" tabindex="0">最速下降</span>的合法性来自 Cauchy 定理，不是来自“换个路径看起来更顺”。</p>
 
 <div class="wrong">
   <span class="tag">退化驻点仍写 \(x^{-1/2}\)</span>
-  <p>对 \(\int \mathrm e^{\mathrm ixt^3}\,\mathrm d t\) 照抄 \(\sqrt{2\pi/(x|f''|)}\)，分母里 \(f''(0)=0\)，于是除零，或者随手把 \(f''\) 换成 \(f'''\) 却保留平方根。正确做法是先做标度变换看幂次：三次相位给 \(x^{-1/3}\)，不是 \(x^{-1/2}\)。幂次由“相位变化多快达到 1”决定，不由公式的外形决定。</p>
+  <p>对 \(\int \mathrm e^{\mathrm ixt^3}\,\mathrm d t\) 照抄 \(\sqrt{2\pi/(x|f''|)}\)，分母里 \(f''(0)=0\)，于是除零，或者随手把 \(f''\) 换成 \(f'''\) 却保留平方根。正确做法是先做标度变换看幂次：三次<span class="term" data-cat="C" data-term="t-vol04-0072" data-block="47" data-start="150" data-end="152" tabindex="0">相位</span>给 \(x^{-1/3}\)，不是 \(x^{-1/2}\)。幂次由“相位变化多快达到 1”决定，不由公式的外形决定。</p>
 </div>
 
 <h2 id="s-L3-21-06">两个带数的算例</h2>
 
-<p><b>算例 21.1 · 用 Stirling 公式算 \(10!\)。</b>精确值 \(10!=3628800\)。首项：\(\sqrt{20\pi}=7.9266\)，\((10/\mathrm e)^{10}=(3.67879)^{10}\)。取对数，\(\ln3.67879=1.30260\)，乘 10 得 \(13.0260\)，\(\mathrm e^{13.0260}=4.5399\times10^5\)；再乘 \(7.9266\)，得 \(3.5986\times10^6\)。与精确值相比，误差 \((3.6288-3.5986)/3.6288=0.0083\)，即 \(0.83\%\)，正好等于理论值 \(1/(12n)=1/120=0.83\%\)。</p>
+<p><b>算例 21.1 · 用 <span class="term" data-cat="C" data-term="t-vol04-0292" data-block="49" data-start="12" data-end="23" tabindex="0">Stirling 公式</span>算 \(10!\)。</b>精确值 \(10!=3628800\)。首项：\(\sqrt{20\pi}=7.9266\)，\((10/\mathrm e)^{10}=(3.67879)^{10}\)。取对数，\(\ln3.67879=1.30260\)，乘 10 得 \(13.0260\)，\(\mathrm e^{13.0260}=4.5399\times10^5\)；再乘 \(7.9266\)，得 \(3.5986\times10^6\)。与精确值相比，误差 \((3.6288-3.5986)/3.6288=0.0083\)，即 \(0.83\%\)，正好等于理论值 \(1/(12n)=1/120=0.83\%\)。</p>
 
 <p>加上修正项：\(3.5986\times(1+1/120)=3.5986\times1.00833=3.6286\times10^6\)，误差降到 \(0.006\%\)。修正项几乎精确到四位。量纲：纯数，无量纲。适用条件：\(n\gg1\)；\(n=1\) 时首项给 \(0.922\)，误差 \(8\%\)，不能直接用于小 \(n\)。</p>
 
-<p><b>算例 21.2 · \(J_0(10)\) 的渐近值。</b>用 \(J_0(x)\approx\sqrt{2/(\pi x)}\cos(x-\pi/4)\)。代入 \(x=10\)：振幅 \(\sqrt{2/(31.416)}=\sqrt{0.06366}=0.25234\)；相位 \(10-\pi/4=10-0.78540=9.21460\)。把相位折回主区间：\(9.2146-2\pi=2.9314\)，而 \(2.9314=\pi-0.2102\)，故 \(\cos(9.2146)=-\cos(0.2102)=-0.9780\)。于是 \(J_0(10)\approx0.25234\times(-0.9780)=-0.2468\)。精确值 \(-0.24594\)，相对误差 \(0.35\%\)，这个量级正好对应首项之后的 \(1/(8x)\) 修正。量纲：无量纲。适用条件：\(x\gg1\)；\(x\lesssim1\) 时要用幂级数 \(J_0\approx1-x^2/4+\cdots\)。</p>
+<p><b>算例 21.2 · \(J_0(10)\) 的渐近值。</b>用 \(J_0(x)\approx\sqrt{2/(\pi x)}\cos(x-\pi/4)\)。代入 \(x=10\)：振幅 \(\sqrt{2/(31.416)}=\sqrt{0.06366}=0.25234\)；<span class="term" data-cat="C" data-term="t-vol04-0072" data-block="51" data-start="136" data-end="138" tabindex="0">相位</span> \(10-\pi/4=10-0.78540=9.21460\)。把相位折回主区间：\(9.2146-2\pi=2.9314\)，而 \(2.9314=\pi-0.2102\)，故 \(\cos(9.2146)=-\cos(0.2102)=-0.9780\)。于是 \(J_0(10)\approx0.25234\times(-0.9780)=-0.2468\)。精确值 \(-0.24594\)，相对误差 \(0.35\%\)，这个量级正好对应首项之后的 \(1/(8x)\) 修正。量纲：无量纲。适用条件：\(x\gg1\)；\(x\lesssim1\) 时要用幂级数 \(J_0\approx1-x^2/4+\cdots\)。</p>
 
-<p>读法：两个驻点各给 \(\sqrt{2\pi/x}\,\mathrm e^{\pm\mathrm i(x\mp\pi/4)}\)，相加成余弦。振幅里的 \(\sqrt{2/\pi}\) 是两个驻点叠加的产物，不是单个高斯的高度。把 \(x\) 换成 100、1000，同样的结构继续成立，误差按 \(1/x\) 缩小。</p>
+<p>读法：两个<span class="term" data-cat="C" data-term="t-vol04-0286" data-block="52" data-start="5" data-end="7" tabindex="0">驻点</span>各给 \(\sqrt{2\pi/x}\,\mathrm e^{\pm\mathrm i(x\mp\pi/4)}\)，相加成余弦。振幅里的 \(\sqrt{2/\pi}\) 是两个驻点叠加的产物，不是单个高斯的高度。把 \(x\) 换成 100、1000，同样的结构继续成立，误差按 \(1/x\) 缩小。</p>
 
 <h2 id="s-L3-21-07">边界：大参数到底要多大</h2>
 
 <p>“渐近”两个字没有给出数值门槛，门槛得自己估。Laplace 法的相对误差量级是 \(1/(x|f''|)\) 与 \(g''/(x|f''|g)\) 的较大者；\(x=20\) 时图 4-05 的误差是 \(0.14\%\)，\(x=2\) 时同一个积分已经差 \(1.5\%\)。Stirling 首项在 \(n=10\) 差 \(0.83\%\)，\(n=1\) 差 \(8\%\)；\(J_0\) 的驻相式在 \(x=10\) 差 \(0.35\%\)，\(x=1\) 时不能用，必须回到幂级数。</p>
 
-<p>尺度再往下走，失效方式不止一种。参数不够大，误差项不再小；驻点退化，幂次换阶；两个驻点合并，单点展开失效；区间端点参与，半高斯系数要改；路径跨奇点，还要补留数。把这五条记成一张检查表，比记五个公式稳。真正危险的不是近似本身，而是不知道近似从哪一刻开始不可信。</p>
+<p>尺度再往下走，失效方式不止一种。参数不够大，误差项不再小；<span class="term" data-cat="C" data-term="t-vol04-0286" data-block="55" data-start="29" data-end="31" tabindex="0">驻点</span><span class="term" data-cat="C" data-term="t-vol04-0053" data-block="55" data-start="31" data-end="33" tabindex="0">退化</span>，幂次换阶；两个驻点合并，单点展开失效；区间端点参与，半高斯系数要改；路径跨<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="55" data-start="71" data-end="73" tabindex="0">奇点</span>，还要补留数。把这五条记成一张检查表，比记五个公式稳。真正危险的不是近似本身，而是不知道近似从哪一刻开始不可信。</p>
 
-<p>还有一条常被忽略：渐近展开的系数通常依赖问题的局部数据（\(f''\)、\(g\) 在驻点的值），对全局形状不敏感。两个完全不同的积分，只要峰的位置、高度、曲率一样，首项就一样。这既是它的威力，也是它的盲区：需要分辨更细的结构时，必须往下一阶走，而下一阶的系数往往更难算。下一课换一条路：不近似积分，直接对整条曲线求驻值。</p>
+<p>还有一条常被忽略：<span class="term" data-cat="C" data-term="t-vol04-0282" data-block="56" data-start="9" data-end="13" tabindex="0">渐近展开</span>的系数通常依赖问题的局部数据（\(f''\)、\(g\) 在驻点的值），对全局形状不敏感。两个完全不同的积分，只要峰的位置、高度、曲率一样，首项就一样。这既是它的威力，也是它的盲区：需要分辨更细的结构时，必须往下一阶走，而下一阶的系数往往更难算。下一课换一条路：不近似积分，直接对整条曲线求<span class="term" data-cat="C" data-term="t-vol04-0296" data-block="56" data-start="158" data-end="160" tabindex="0">驻值</span>。</p>
 
 <h2 id="s-L3-21-08">练习</h2>
 
 <div class="ex">
-  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用 Laplace 方法求 \(I(x)=\int_0^\infty \mathrm e^{-x(t+t^2)}\,\mathrm d t\) 的首项（\(x\to\infty\)）。</span></p>
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用 <span class="term" data-cat="C" data-term="t-vol04-0291" data-block="58" data-start="5" data-end="15" tabindex="0">Laplace 方法</span>求 \(I(x)=\int_0^\infty \mathrm e^{-x(t+t^2)}\,\mathrm d t\) 的首项（\(x\to\infty\)）。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>找极大：</b>\(f=t+t^2\)，\(f'=1+2t=0\) 给 \(t_0=-1/2\)，不在 \([0,\infty)\)。所以没有内点极大，贡献只能来自端点 \(t=0\)。</p>
     <p><b>端点展开：</b>在 \(t=0\) 附近 \(f\approx t\)，\(\int_0^\infty \mathrm e^{-xt}\,\mathrm d t=1/x\)，故首项 \(I\sim1/x\)。</p>
@@ -227,12 +228,12 @@
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用驻相法求 \(\int_{-\infty}^{\infty}\mathrm e^{\mathrm ixt^2}\,\mathrm d t\)，并与 Fresnel 积分核对。</span></p>
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用<span class="term" data-cat="C" data-term="t-vol04-0297" data-block="63" data-start="4" data-end="7" tabindex="0">驻相法</span>求 \(\int_{-\infty}^{\infty}\mathrm e^{\mathrm ixt^2}\,\mathrm d t\)，并与 <span class="term" data-cat="C" data-term="t-vol04-0289" data-block="63" data-start="78" data-end="88" tabindex="0">Fresnel 积分</span>核对。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p><b>驻点：</b>\(f=t^2\)，\(f'=2t=0\) 给 \(t=0\)；\(f''=2>0\)，故 \(\sigma=+1\)。</p>
+    <p><b><span class="term" data-cat="C" data-term="t-vol04-0286" data-block="64" data-start="0" data-end="2" tabindex="0">驻点</span>：</b>\(f=t^2\)，\(f'=2t=0\) 给 \(t=0\)；\(f''=2>0\)，故 \(\sigma=+1\)。</p>
     <p><b>公式：</b>\(\sqrt{2\pi/(2x)}\,\mathrm e^{\mathrm i\pi/4}=\sqrt{\pi/x}\,\mathrm e^{\mathrm i\pi/4}\)。</p>
-    <p><b>Fresnel 核对：</b>\(\int_{-\infty}^\infty \mathrm e^{\mathrm ixt^2}\,\mathrm d t=\sqrt{\pi/x}\,\mathrm e^{\mathrm i\pi/4}\) 是精确公式（\(x>0\)）。驻相给的首项对本积分恰好精确，因为被积函数只有二次相位，二阶展开没有余项。若在相位里加一个 \(t^4\) 小项，公式才退化为近似。</p>
-    <p><b>要点：</b>纯二次相位是“驻相公式的精确实现”。这也解释了相位因子为什么是 \(\pi/4\)：它来自高斯积分在复平面上的转向，不是人为约定。</p>
+    <p><b>Fresnel 核对：</b>\(\int_{-\infty}^\infty \mathrm e^{\mathrm ixt^2}\,\mathrm d t=\sqrt{\pi/x}\,\mathrm e^{\mathrm i\pi/4}\) 是精确公式（\(x>0\)）。驻相给的首项对本积分恰好精确，因为被积函数只有二次<span class="term" data-cat="C" data-term="t-vol04-0072" data-block="66" data-start="157" data-end="159" tabindex="0">相位</span>，二阶展开没有<span class="term" data-cat="C" data-term="t-vol04-0259" data-block="66" data-start="166" data-end="168" tabindex="0">余项</span>。若在相位里加一个 \(t^4\) 小项，公式才<span class="term" data-cat="C" data-term="t-vol04-0053" data-block="66" data-start="192" data-end="194" tabindex="0">退化</span>为近似。</p>
+    <p><b>要点：</b>纯二次相位是“驻相公式的精确实现”。这也解释了相位因子为什么是 \(\pi/4\)：它来自<span class="term" data-cat="C" data-term="t-vol04-0123" data-block="67" data-start="48" data-end="52" tabindex="0">高斯积分</span>在<span class="term" data-cat="C" data-term="t-vol04-0018" data-block="67" data-start="53" data-end="56" tabindex="0">复平面</span>上的转向，不是人为约定。</p>
   </div></details>
 </div>
 
@@ -241,11 +242,550 @@
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>标度：</b>令 \(t=x^{-1/3}s\)，\(\mathrm d t=x^{-1/3}\mathrm d s\)，积分变成 \(x^{-1/3}\int_{-\infty}^\infty \mathrm e^{\mathrm is^3}\,\mathrm d s\)，故量级 \(x^{-1/3}\)。</p>
     <p><b>为何失效：</b>驻点 \(t=0\) 处 \(f''=6t=0\)，标准公式要求 \(f''\ne0\)，分母为零。真正的展宽不是 \(x^{-1/2}\) 而是 \(x^{-1/3}\)——它由“相位变化 \(xt^3\sim1\)”定出，而不是“\(xt^2\sim1\)”。</p>
-    <p><b>结果：</b>\(\int \mathrm e^{\mathrm is^3}\,\mathrm d s\) 可化为 Airy 函数，说明三次相位对应转折点问题，需要 Airy 一致展开。这正是量子力学 WKB 在转折点失效、必须用 Airy 函数衔接的原因。</p>
+    <p><b>结果：</b>\(\int \mathrm e^{\mathrm is^3}\,\mathrm d s\) 可化为 <span class="term" data-cat="C" data-term="t-vol04-0294" data-block="71" data-start="54" data-end="61" tabindex="0">Airy 函数</span>，说明三次相位对应转折点问题，需要 Airy 一致展开。这正是量子力学 WKB 在转折点失效、必须用 Airy 函数衔接的原因。</p>
     <p><b>要点：</b>驻点阶数决定幂次：\(f''\ne0\) 给 \(x^{-1/2}\)；\(f''=0,\ f'''\ne0\) 给 \(x^{-1/3}\)。这个阶数判据比记公式本身更有用。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L3-21">
+<h2 id="glossary-title-L3-21">本节词条 <small>70 处 · 31 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol04-0072" data-cat="C" data-name="相位" data-status="pending">
+<summary><span class="gloss-entry-name">相位</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">波走到了一个循环里的哪一格。像钟表指针指到几点，决定此刻是峰还是谷。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">比较入射波与反射波是否同步；判断两波叠加是加强还是抵消。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="21" data-end="23" data-snippet="相位"><button type="button" class="gloss-jump" data-block="1" data-start="21" data-end="23" data-snippet="相位">本节开头 · 相位</button></li>
+<li class="gloss-occ" data-block="1" data-start="107" data-end="109" data-snippet="相位"><button type="button" class="gloss-jump" data-block="1" data-start="107" data-end="109" data-snippet="相位">本节开头 · 相位</button></li>
+<li class="gloss-occ" data-block="3" data-start="180" data-end="182" data-snippet="相位"><button type="button" class="gloss-jump" data-block="3" data-start="180" data-end="182" data-snippet="相位">本节开头 · 相位</button></li>
+<li class="gloss-occ" data-block="24" data-start="4" data-end="6" data-snippet="相位"><button type="button" class="gloss-jump" data-block="24" data-start="4" data-end="6" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
+<li class="gloss-occ" data-block="25" data-start="141" data-end="143" data-snippet="相位"><button type="button" class="gloss-jump" data-block="25" data-start="141" data-end="143" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
+<li class="gloss-occ" data-block="27" data-start="0" data-end="2" data-snippet="相位"><button type="button" class="gloss-jump" data-block="27" data-start="0" data-end="2" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
+<li class="gloss-occ" data-block="27" data-start="133" data-end="135" data-snippet="相位"><button type="button" class="gloss-jump" data-block="27" data-start="133" data-end="135" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
+<li class="gloss-occ" data-block="28" data-start="244" data-end="246" data-snippet="相位"><button type="button" class="gloss-jump" data-block="28" data-start="244" data-end="246" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
+<li class="gloss-occ" data-block="31" data-start="61" data-end="63" data-snippet="相位"><button type="button" class="gloss-jump" data-block="31" data-start="61" data-end="63" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
+<li class="gloss-occ" data-block="31" data-start="72" data-end="74" data-snippet="相位"><button type="button" class="gloss-jump" data-block="31" data-start="72" data-end="74" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
+<li class="gloss-occ" data-block="33" data-start="222" data-end="224" data-snippet="相位"><button type="button" class="gloss-jump" data-block="33" data-start="222" data-end="224" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
+<li class="gloss-occ" data-block="35" data-start="17" data-end="19" data-snippet="相位"><button type="button" class="gloss-jump" data-block="35" data-start="17" data-end="19" data-snippet="相位">最速下降：把路径搬到复平面 · 相位</button></li>
+<li class="gloss-occ" data-block="47" data-start="150" data-end="152" data-snippet="相位"><button type="button" class="gloss-jump" data-block="47" data-start="150" data-end="152" data-snippet="相位">公式会在哪里失效 · 相位</button></li>
+<li class="gloss-occ" data-block="47" data-start="187" data-end="189" data-snippet="相位"><button type="button" class="gloss-jump" data-block="47" data-start="187" data-end="189" data-snippet="相位">公式会在哪里失效 · 相位</button></li>
+<li class="gloss-occ" data-block="51" data-start="136" data-end="138" data-snippet="相位"><button type="button" class="gloss-jump" data-block="51" data-start="136" data-end="138" data-snippet="相位">两个带数的算例 · 相位</button></li>
+<li class="gloss-occ" data-block="51" data-start="172" data-end="174" data-snippet="相位"><button type="button" class="gloss-jump" data-block="51" data-start="172" data-end="174" data-snippet="相位">两个带数的算例 · 相位</button></li>
+<li class="gloss-occ" data-block="66" data-start="157" data-end="159" data-snippet="相位"><button type="button" class="gloss-jump" data-block="66" data-start="157" data-end="159" data-snippet="相位">练习 · 相位</button></li>
+<li class="gloss-occ" data-block="66" data-start="171" data-end="173" data-snippet="相位"><button type="button" class="gloss-jump" data-block="66" data-start="171" data-end="173" data-snippet="相位">练习 · 相位</button></li>
+<li class="gloss-occ" data-block="67" data-start="6" data-end="8" data-snippet="相位"><button type="button" class="gloss-jump" data-block="67" data-start="6" data-end="8" data-snippet="相位">练习 · 相位</button></li>
+<li class="gloss-occ" data-block="67" data-start="26" data-end="28" data-snippet="相位"><button type="button" class="gloss-jump" data-block="67" data-start="26" data-end="28" data-snippet="相位">练习 · 相位</button></li>
+<li class="gloss-occ" data-block="70" data-start="96" data-end="98" data-snippet="相位"><button type="button" class="gloss-jump" data-block="70" data-start="96" data-end="98" data-snippet="相位">练习 · 相位</button></li>
+<li class="gloss-occ" data-block="71" data-start="66" data-end="68" data-snippet="相位"><button type="button" class="gloss-jump" data-block="71" data-start="66" data-end="68" data-snippet="相位">练习 · 相位</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0123" data-cat="C" data-name="高斯积分" data-status="pending">
+<summary><span class="gloss-entry-name">高斯积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">钟形曲线 e 的负 x 平方次方下面的面积，答案正好是根号 π，干净得出奇。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算高斯脉冲的频谱；算热传导和概率里的面积。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="2" data-end="6" data-snippet="高斯积分"><button type="button" class="gloss-jump" data-block="3" data-start="2" data-end="6" data-snippet="高斯积分">本节开头 · 高斯积分</button></li>
+<li class="gloss-occ" data-block="18" data-start="176" data-end="180" data-snippet="高斯积分"><button type="button" class="gloss-jump" data-block="18" data-start="176" data-end="180" data-snippet="高斯积分">Laplace：只算峰尖附近的高斯 · 高斯积分</button></li>
+<li class="gloss-occ" data-block="40" data-start="141" data-end="145" data-snippet="高斯积分"><button type="button" class="gloss-jump" data-block="40" data-start="141" data-end="145" data-snippet="高斯积分">最速下降：把路径搬到复平面 · 高斯积分</button></li>
+<li class="gloss-occ" data-block="67" data-start="48" data-end="52" data-snippet="高斯积分"><button type="button" class="gloss-jump" data-block="67" data-start="48" data-end="52" data-snippet="高斯积分">练习 · 高斯积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0018" data-cat="C" data-name="复平面" data-status="pending">
+<summary><span class="gloss-entry-name">复平面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把每个复数画成从原点出发的箭头：横轴放实部，纵轴放虚部。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看复数乘法是旋转加伸缩；画等值线、围道。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="78" data-end="81" data-snippet="复平面"><button type="button" class="gloss-jump" data-block="3" data-start="78" data-end="81" data-snippet="复平面">本节开头 · 复平面</button></li>
+<li class="gloss-occ" data-block="25" data-start="88" data-end="91" data-snippet="复平面"><button type="button" class="gloss-jump" data-block="25" data-start="88" data-end="91" data-snippet="复平面">驻相：让相位停住 · 复平面</button></li>
+<li class="gloss-occ" data-block="27" data-start="66" data-end="69" data-snippet="复平面"><button type="button" class="gloss-jump" data-block="27" data-start="66" data-end="69" data-snippet="复平面">驻相：让相位停住 · 复平面</button></li>
+<li class="gloss-occ" data-block="34" data-start="10" data-end="13" data-snippet="复平面"><button type="button" class="gloss-jump" data-block="34" data-start="10" data-end="13" data-snippet="复平面">最速下降：把路径搬到复平面 · 复平面</button></li>
+<li class="gloss-occ" data-block="35" data-start="42" data-end="45" data-snippet="复平面"><button type="button" class="gloss-jump" data-block="35" data-start="42" data-end="45" data-snippet="复平面">最速下降：把路径搬到复平面 · 复平面</button></li>
+<li class="gloss-occ" data-block="67" data-start="53" data-end="56" data-snippet="复平面"><button type="button" class="gloss-jump" data-block="67" data-start="53" data-end="56" data-snippet="复平面">练习 · 复平面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0117" data-cat="C" data-name="傅里叶变换" data-status="pending">
+<summary><span class="gloss-entry-name">傅里叶变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把一个随时间变化的信号，算成它在每个频率上各有多强的办法。像把一段和弦听成几个单音，并量出每个音多响。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">分析声音和振动；给图像去模糊；把微分方程变成乘法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="45" data-end="50" data-snippet="傅里叶变换"><button type="button" class="gloss-jump" data-block="4" data-start="45" data-end="50" data-snippet="傅里叶变换">本节开头 · 傅里叶变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0050" data-cat="C" data-name="奇点" data-status="pending">
+<summary><span class="gloss-entry-name">奇点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在那里不解析、会出问题的点。比如分母为零的地方。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断柯西定理能不能用；数留数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="24" data-end="26" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="5" data-start="24" data-end="26" data-snippet="奇点">本节开头 · 奇点</button></li>
+<li class="gloss-occ" data-block="36" data-start="49" data-end="51" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="36" data-start="49" data-end="51" data-snippet="奇点">最速下降：把路径搬到复平面 · 奇点</button></li>
+<li class="gloss-occ" data-block="46" data-start="6" data-end="8" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="46" data-start="6" data-end="8" data-snippet="奇点">公式会在哪里失效 · 奇点</button></li>
+<li class="gloss-occ" data-block="55" data-start="71" data-end="73" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="55" data-start="71" data-end="73" data-snippet="奇点">边界：大参数到底要多大 · 奇点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0286" data-cat="C" data-name="驻点" data-status="pending">
+<summary><span class="gloss-entry-name">驻点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">相位对参数求导等于零的点。那里相位暂时不动，附近的贡献才会叠起来。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">找积分的主要来源；分析焦散和干涉条纹。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="38" data-end="40" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="6" data-start="38" data-end="40" data-snippet="驻点">本节开头 · 驻点</button></li>
+<li class="gloss-occ" data-block="21" data-start="187" data-end="189" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="21" data-start="187" data-end="189" data-snippet="驻点">Laplace：只算峰尖附近的高斯 · 驻点</button></li>
+<li class="gloss-occ" data-block="25" data-start="136" data-end="138" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="25" data-start="136" data-end="138" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="25" data-start="176" data-end="178" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="25" data-start="176" data-end="178" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="26" data-start="4" data-end="6" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="26" data-start="4" data-end="6" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="27" data-start="122" data-end="124" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="27" data-start="122" data-end="124" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="28" data-start="140" data-end="142" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="28" data-start="140" data-end="142" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="29" data-start="85" data-end="87" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="29" data-start="85" data-end="87" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="29" data-start="93" data-end="95" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="29" data-start="93" data-end="95" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="29" data-start="143" data-end="145" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="29" data-start="143" data-end="145" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="30" data-start="43" data-end="45" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="30" data-start="43" data-end="45" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="30" data-start="70" data-end="72" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="30" data-start="70" data-end="72" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="30" data-start="107" data-end="109" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="30" data-start="107" data-end="109" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="31" data-start="35" data-end="37" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="31" data-start="35" data-end="37" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="31" data-start="152" data-end="154" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="31" data-start="152" data-end="154" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="32" data-start="11" data-end="13" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="32" data-start="11" data-end="13" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="43" data-start="0" data-end="2" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="43" data-start="0" data-end="2" data-snippet="驻点">公式会在哪里失效 · 驻点</button></li>
+<li class="gloss-occ" data-block="43" data-start="98" data-end="100" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="43" data-start="98" data-end="100" data-snippet="驻点">公式会在哪里失效 · 驻点</button></li>
+<li class="gloss-occ" data-block="44" data-start="2" data-end="4" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="44" data-start="2" data-end="4" data-snippet="驻点">公式会在哪里失效 · 驻点</button></li>
+<li class="gloss-occ" data-block="44" data-start="77" data-end="79" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="44" data-start="77" data-end="79" data-snippet="驻点">公式会在哪里失效 · 驻点</button></li>
+<li class="gloss-occ" data-block="45" data-start="4" data-end="6" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="45" data-start="4" data-end="6" data-snippet="驻点">公式会在哪里失效 · 驻点</button></li>
+<li class="gloss-occ" data-block="45" data-start="37" data-end="39" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="45" data-start="37" data-end="39" data-snippet="驻点">公式会在哪里失效 · 驻点</button></li>
+<li class="gloss-occ" data-block="52" data-start="5" data-end="7" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="52" data-start="5" data-end="7" data-snippet="驻点">两个带数的算例 · 驻点</button></li>
+<li class="gloss-occ" data-block="52" data-start="96" data-end="98" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="52" data-start="96" data-end="98" data-snippet="驻点">两个带数的算例 · 驻点</button></li>
+<li class="gloss-occ" data-block="55" data-start="29" data-end="31" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="55" data-start="29" data-end="31" data-snippet="驻点">边界：大参数到底要多大 · 驻点</button></li>
+<li class="gloss-occ" data-block="55" data-start="41" data-end="43" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="55" data-start="41" data-end="43" data-snippet="驻点">边界：大参数到底要多大 · 驻点</button></li>
+<li class="gloss-occ" data-block="56" data-start="43" data-end="45" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="56" data-start="43" data-end="45" data-snippet="驻点">边界：大参数到底要多大 · 驻点</button></li>
+<li class="gloss-occ" data-block="64" data-start="0" data-end="2" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="64" data-start="0" data-end="2" data-snippet="驻点">练习 · 驻点</button></li>
+<li class="gloss-occ" data-block="70" data-start="5" data-end="7" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="70" data-start="5" data-end="7" data-snippet="驻点">练习 · 驻点</button></li>
+<li class="gloss-occ" data-block="72" data-start="3" data-end="5" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="72" data-start="3" data-end="5" data-snippet="驻点">练习 · 驻点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0287" data-cat="C" data-name="收敛级数" data-status="pending">
+<summary><span class="gloss-entry-name">收敛级数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">项数取得越多，结果越贴近真值，剩下的误差最终趋于零的那种级数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断泰勒展开能不能用；估计截断误差。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="14" data-end="18" data-snippet="收敛级数"><button type="button" class="gloss-jump" data-block="7" data-start="14" data-end="18" data-snippet="收敛级数">本节开头 · 收敛级数</button></li>
+<li class="gloss-occ" data-block="11" data-start="94" data-end="98" data-snippet="收敛级数"><button type="button" class="gloss-jump" data-block="11" data-start="94" data-end="98" data-snippet="收敛级数">一个处处发散的级数，怎样给出准确答案 · 收敛级数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0259" data-cat="C" data-name="余项" data-status="pending">
+<summary><span class="gloss-entry-name">余项</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把无穷级数砍掉尾巴后，被丢掉的那部分总和。它衡量“还差多少”。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">估误差有多大；决定要不要再多算一项。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="38" data-end="40" data-snippet="余项"><button type="button" class="gloss-jump" data-block="7" data-start="38" data-end="40" data-snippet="余项">本节开头 · 余项</button></li>
+<li class="gloss-occ" data-block="7" data-start="69" data-end="71" data-snippet="余项"><button type="button" class="gloss-jump" data-block="7" data-start="69" data-end="71" data-snippet="余项">本节开头 · 余项</button></li>
+<li class="gloss-occ" data-block="11" data-start="117" data-end="119" data-snippet="余项"><button type="button" class="gloss-jump" data-block="11" data-start="117" data-end="119" data-snippet="余项">一个处处发散的级数，怎样给出准确答案 · 余项</button></li>
+<li class="gloss-occ" data-block="11" data-start="140" data-end="142" data-snippet="余项"><button type="button" class="gloss-jump" data-block="11" data-start="140" data-end="142" data-snippet="余项">一个处处发散的级数，怎样给出准确答案 · 余项</button></li>
+<li class="gloss-occ" data-block="14" data-start="0" data-end="2" data-snippet="余项"><button type="button" class="gloss-jump" data-block="14" data-start="0" data-end="2" data-snippet="余项">一个处处发散的级数，怎样给出准确答案 · 余项</button></li>
+<li class="gloss-occ" data-block="66" data-start="166" data-end="168" data-snippet="余项"><button type="button" class="gloss-jump" data-block="66" data-start="166" data-end="168" data-snippet="余项">练习 · 余项</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0282" data-cat="C" data-name="渐近级数" data-status="pending">
+<summary><span class="gloss-entry-name">渐近级数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种越算越准、算太多反而变差的展开。它整体并不收敛，但在合适项数停手能给出很高精度。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算大参数下的积分；近似特殊函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="46" data-end="50" data-snippet="渐近级数"><button type="button" class="gloss-jump" data-block="7" data-start="46" data-end="50" data-snippet="渐近级数">本节开头 · 渐近级数</button></li>
+<li class="gloss-occ" data-block="7" data-start="102" data-end="106" data-snippet="渐近级数"><button type="button" class="gloss-jump" data-block="7" data-start="102" data-end="106" data-snippet="渐近级数">本节开头 · 渐近级数</button></li>
+<li class="gloss-occ" data-block="11" data-start="123" data-end="127" data-snippet="渐近级数"><button type="button" class="gloss-jump" data-block="11" data-start="123" data-end="127" data-snippet="渐近级数">一个处处发散的级数，怎样给出准确答案 · 渐近级数</button></li>
+<li class="gloss-occ" data-block="15" data-start="140" data-end="144" data-snippet="渐近级数"><button type="button" class="gloss-jump" data-block="15" data-start="140" data-end="144" data-snippet="渐近级数">一个处处发散的级数，怎样给出准确答案 · 渐近级数</button></li>
+<li class="gloss-occ" data-block="56" data-start="9" data-end="13" data-snippet="渐近展开"><button type="button" class="gloss-jump" data-block="56" data-start="9" data-end="13" data-snippet="渐近展开">边界：大参数到底要多大 · 渐近展开</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0288" data-cat="C" data-name="最优截断" data-status="pending">
+<summary><span class="gloss-entry-name">最优截断</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">渐近级数里最该停手的那一项位置，通常在前一项和后一项差不多大的地方。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算 Stirling 公式留几项；控制数值精度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="115" data-end="119" data-snippet="最优截断"><button type="button" class="gloss-jump" data-block="7" data-start="115" data-end="119" data-snippet="最优截断">本节开头 · 最优截断</button></li>
+<li class="gloss-occ" data-block="14" data-start="134" data-end="138" data-snippet="最优截断"><button type="button" class="gloss-jump" data-block="14" data-start="134" data-end="138" data-snippet="最优截断">一个处处发散的级数，怎样给出准确答案 · 最优截断</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0283" data-cat="C" data-name="阶乘" data-status="pending">
+<summary><span class="gloss-entry-name">阶乘</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">从 1 一直乘到这个数，写作 n!。比如 5! 是 1×2×3×4×5，等于 120。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">数排队的方法有几种；出现在泰勒系数和 Stirling 公式里。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="55" data-end="57" data-snippet="阶乘"><button type="button" class="gloss-jump" data-block="14" data-start="55" data-end="57" data-snippet="阶乘">一个处处发散的级数，怎样给出准确答案 · 阶乘</button></li>
+<li class="gloss-occ" data-block="14" data-start="216" data-end="218" data-snippet="阶乘"><button type="button" class="gloss-jump" data-block="14" data-start="216" data-end="218" data-snippet="阶乘">一个处处发散的级数，怎样给出准确答案 · 阶乘</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0007" data-cat="C" data-name="模" data-status="pending">
+<summary><span class="gloss-entry-name">模</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">箭头有多长。复数 z=x+iy 的模是 √(x²+y²)，永远不会是负数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算复数的长度、判断收敛、估计积分大小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="13" data-end="16" data-snippet="绝对值"><button type="button" class="gloss-jump" data-block="15" data-start="13" data-end="16" data-snippet="绝对值">一个处处发散的级数，怎样给出准确答案 · 绝对值</button></li>
+<li class="gloss-occ" data-block="17" data-start="139" data-end="140" data-snippet="模"><button type="button" class="gloss-jump" data-block="17" data-start="139" data-end="140" data-snippet="模">Laplace：只算峰尖附近的高斯 · 模</button></li>
+<li class="gloss-occ" data-block="25" data-start="61" data-end="62" data-snippet="模"><button type="button" class="gloss-jump" data-block="25" data-start="61" data-end="62" data-snippet="模">驻相：让相位停住 · 模</button></li>
+<li class="gloss-occ" data-block="35" data-start="95" data-end="96" data-snippet="模"><button type="button" class="gloss-jump" data-block="35" data-start="95" data-end="96" data-snippet="模">最速下降：把路径搬到复平面 · 模</button></li>
+<li class="gloss-occ" data-block="35" data-start="154" data-end="155" data-snippet="模"><button type="button" class="gloss-jump" data-block="35" data-start="154" data-end="155" data-snippet="模">最速下降：把路径搬到复平面 · 模</button></li>
+<li class="gloss-occ" data-block="35" data-start="172" data-end="173" data-snippet="模"><button type="button" class="gloss-jump" data-block="35" data-start="172" data-end="173" data-snippet="模">最速下降：把路径搬到复平面 · 模</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0289" data-cat="C" data-name="Fresnel 积分" data-status="pending">
+<summary><span class="gloss-entry-name">Fresnel 积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">形如 ∫e^{ixt²}dt 的积分，结果是 √(π/x) 乘一个 45° 的相位。它是驻相法的标准零件。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算二次相位的积分；解释驻相公式为什么带 π/4。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="27" data-start="55" data-end="65" data-snippet="Fresnel 积分"><button type="button" class="gloss-jump" data-block="27" data-start="55" data-end="65" data-snippet="Fresnel 积分">驻相：让相位停住 · Fresnel 积分</button></li>
+<li class="gloss-occ" data-block="63" data-start="78" data-end="88" data-snippet="Fresnel 积分"><button type="button" class="gloss-jump" data-block="63" data-start="78" data-end="88" data-snippet="Fresnel 积分">练习 · Fresnel 积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0271" data-cat="C" data-name="最速下降" data-status="pending">
+<summary><span class="gloss-entry-name">最速下降</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把积分路线在复平面上挪到最陡的下坡上，让被积函数迅速变小，再用算峰的办法求值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">推 Stirling 公式；求特殊函数的大参数近似。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="0" data-end="4" data-snippet="最速下降"><button type="button" class="gloss-jump" data-block="34" data-start="0" data-end="4" data-snippet="最速下降">最速下降：把路径搬到复平面 · 最速下降</button></li>
+<li class="gloss-occ" data-block="36" data-start="87" data-end="91" data-snippet="最速下降"><button type="button" class="gloss-jump" data-block="36" data-start="87" data-end="91" data-snippet="最速下降">最速下降：把路径搬到复平面 · 最速下降</button></li>
+<li class="gloss-occ" data-block="39" data-start="102" data-end="106" data-snippet="最速下降"><button type="button" class="gloss-jump" data-block="39" data-start="102" data-end="106" data-snippet="最速下降">最速下降：把路径搬到复平面 · 最速下降</button></li>
+<li class="gloss-occ" data-block="46" data-start="27" data-end="31" data-snippet="最速下降"><button type="button" class="gloss-jump" data-block="46" data-start="27" data-end="31" data-snippet="最速下降">公式会在哪里失效 · 最速下降</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0025" data-cat="C" data-name="解析函数" data-status="pending">
+<summary><span class="gloss-entry-name">解析函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在一个小区域里处处可导的复函数。它比“某点可导”强得多，会自动无穷次可导。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算围道积分、展开级数、解边值问题。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="35" data-start="69" data-end="71" data-snippet="解析"><button type="button" class="gloss-jump" data-block="35" data-start="69" data-end="71" data-snippet="解析">最速下降：把路径搬到复平面 · 解析</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0008" data-cat="C" data-name="实部" data-status="pending">
+<summary><span class="gloss-entry-name">实部</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复数 x+iy 里的 x，也就是箭头在横轴上的投影。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把复函数拆成 u+iv，逐条检查柯西–黎曼条件。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="35" data-start="120" data-end="122" data-snippet="Re"><button type="button" class="gloss-jump" data-block="35" data-start="120" data-end="122" data-snippet="Re">最速下降：把路径搬到复平面 · Re</button></li>
+<li class="gloss-occ" data-block="35" data-start="140" data-end="142" data-snippet="Re"><button type="button" class="gloss-jump" data-block="35" data-start="140" data-end="142" data-snippet="Re">最速下降：把路径搬到复平面 · Re</button></li>
+<li class="gloss-occ" data-block="37" data-start="88" data-end="90" data-snippet="Re"><button type="button" class="gloss-jump" data-block="37" data-start="88" data-end="90" data-snippet="Re">最速下降：把路径搬到复平面 · Re</button></li>
+<li class="gloss-occ" data-block="37" data-start="132" data-end="134" data-snippet="Re"><button type="button" class="gloss-jump" data-block="37" data-start="132" data-end="134" data-snippet="Re">最速下降：把路径搬到复平面 · Re</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0290" data-cat="C" data-name="鞍点" data-status="pending">
+<summary><span class="gloss-entry-name">鞍点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复平面上的一个“山口”：有的方向往上走，有的方向往下走。最陡的下坡路就从这里穿过去。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">最速下降法选路径；估 Gamma 函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="35" data-start="178" data-end="180" data-snippet="鞍点"><button type="button" class="gloss-jump" data-block="35" data-start="178" data-end="180" data-snippet="鞍点">最速下降：把路径搬到复平面 · 鞍点</button></li>
+<li class="gloss-occ" data-block="37" data-start="0" data-end="2" data-snippet="鞍点"><button type="button" class="gloss-jump" data-block="37" data-start="0" data-end="2" data-snippet="鞍点">最速下降：把路径搬到复平面 · 鞍点</button></li>
+<li class="gloss-occ" data-block="40" data-start="131" data-end="133" data-snippet="鞍点"><button type="button" class="gloss-jump" data-block="40" data-start="131" data-end="133" data-snippet="鞍点">最速下降：把路径搬到复平面 · 鞍点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0009" data-cat="C" data-name="虚部" data-status="pending">
+<summary><span class="gloss-entry-name">虚部</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复数 x+iy 里的 y，也就是箭头在纵轴上的分量，本身是实数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把复函数拆成 u+iv；算共轭、模。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="35" data-start="243" data-end="245" data-snippet="Im"><button type="button" class="gloss-jump" data-block="35" data-start="243" data-end="245" data-snippet="Im">最速下降：把路径搬到复平面 · Im</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0053" data-cat="C" data-name="简并" data-status="pending">
+<summary><span class="gloss-entry-name">简并</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">好几个不同的状态碰巧有完全相同的能量。像几个不同的房间挂着同一个门牌号。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释氢原子同一 n 下不同 l 的态；数一个能级能装几个态。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="35" data-start="294" data-end="296" data-snippet="退化"><button type="button" class="gloss-jump" data-block="35" data-start="294" data-end="296" data-snippet="退化">最速下降：把路径搬到复平面 · 退化</button></li>
+<li class="gloss-occ" data-block="43" data-start="2" data-end="4" data-snippet="退化"><button type="button" class="gloss-jump" data-block="43" data-start="2" data-end="4" data-snippet="退化">公式会在哪里失效 · 退化</button></li>
+<li class="gloss-occ" data-block="55" data-start="31" data-end="33" data-snippet="退化"><button type="button" class="gloss-jump" data-block="55" data-start="31" data-end="33" data-snippet="退化">边界：大参数到底要多大 · 退化</button></li>
+<li class="gloss-occ" data-block="66" data-start="192" data-end="194" data-snippet="退化"><button type="button" class="gloss-jump" data-block="66" data-start="192" data-end="194" data-snippet="退化">练习 · 退化</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0291" data-cat="C" data-name="Laplace 方法" data-status="pending">
+<summary><span class="gloss-entry-name">Laplace 方法</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">积分里有个随参数变大而变得极尖的峰，只算峰顶附近那一小块，就能得到很准的答案。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算统计力学的配分函数；估大参数积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="35" data-start="304" data-end="314" data-snippet="Laplace 方法"><button type="button" class="gloss-jump" data-block="35" data-start="304" data-end="314" data-snippet="Laplace 方法">最速下降：把路径搬到复平面 · Laplace 方法</button></li>
+<li class="gloss-occ" data-block="58" data-start="5" data-end="15" data-snippet="Laplace 方法"><button type="button" class="gloss-jump" data-block="58" data-start="5" data-end="15" data-snippet="Laplace 方法">练习 · Laplace 方法</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0066" data-cat="C" data-name="极点" data-status="pending">
+<summary><span class="gloss-entry-name">极点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数值会爆向无穷的奇点，洛朗展开的负幂只有有限项。1/z 在 0 是一阶极点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用留数公式算积分；判断系统稳定性。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="36" data-start="66" data-end="68" data-snippet="极点"><button type="button" class="gloss-jump" data-block="36" data-start="66" data-end="68" data-snippet="极点">最速下降：把路径搬到复平面 · 极点</button></li>
+<li class="gloss-occ" data-block="46" data-start="11" data-end="13" data-snippet="极点"><button type="button" class="gloss-jump" data-block="46" data-start="11" data-end="13" data-snippet="极点">公式会在哪里失效 · 极点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0026" data-cat="C" data-name="割线" data-status="pending">
+<summary><span class="gloss-entry-name">割线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">从支点剪开的一条线，规定函数不许穿过它，好让多值函数变成单值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">处理开方、对数；设计 keyhole 围道。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="36" data-start="69" data-end="71" data-snippet="割线"><button type="button" class="gloss-jump" data-block="36" data-start="69" data-end="71" data-snippet="割线">最速下降：把路径搬到复平面 · 割线</button></li>
+<li class="gloss-occ" data-block="36" data-start="80" data-end="82" data-snippet="割线"><button type="button" class="gloss-jump" data-block="36" data-start="80" data-end="82" data-snippet="割线">最速下降：把路径搬到复平面 · 割线</button></li>
+<li class="gloss-occ" data-block="46" data-start="20" data-end="22" data-snippet="割线"><button type="button" class="gloss-jump" data-block="46" data-start="20" data-end="22" data-snippet="割线">公式会在哪里失效 · 割线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0028" data-cat="C" data-name="虚轴" data-status="pending">
+<summary><span class="gloss-entry-name">虚轴</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复平面上竖着的那根轴，上面全是纯虚数，实部为零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">找等幅振荡的极点；分清稳定与不稳定的边界。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="37" data-start="190" data-end="192" data-snippet="虚轴"><button type="button" class="gloss-jump" data-block="37" data-start="190" data-end="192" data-snippet="虚轴">最速下降：把路径搬到复平面 · 虚轴</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0031" data-cat="C" data-name="等值线" data-status="pending">
+<summary><span class="gloss-entry-name">等值线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数值相同的点连成的线。地形图上的等高线就是高度函数的等值线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看解析函数实部虚部的等值线为什么十字相交。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="37" data-start="257" data-end="260" data-snippet="等值线"><button type="button" class="gloss-jump" data-block="37" data-start="257" data-end="260" data-snippet="等值线">最速下降：把路径搬到复平面 · 等值线</button></li>
+<li class="gloss-occ" data-block="37" data-start="275" data-end="278" data-snippet="等值线"><button type="button" class="gloss-jump" data-block="37" data-start="275" data-end="278" data-snippet="等值线">最速下降：把路径搬到复平面 · 等值线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0292" data-cat="C" data-name="Stirling 公式" data-status="pending">
+<summary><span class="gloss-entry-name">Stirling 公式</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">算大数阶乘的近似公式：n! 约等于 √(2πn) 乘 (n/e) 的 n 次方，n 越大越准。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">估 10! 这样的大阶乘；统计力学里算熵。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="38" data-start="0" data-end="11" data-snippet="Stirling 公式"><button type="button" class="gloss-jump" data-block="38" data-start="0" data-end="11" data-snippet="Stirling 公式">最速下降：把路径搬到复平面 · Stirling 公式</button></li>
+<li class="gloss-occ" data-block="49" data-start="12" data-end="23" data-snippet="Stirling 公式"><button type="button" class="gloss-jump" data-block="49" data-start="12" data-end="23" data-snippet="Stirling 公式">两个带数的算例 · Stirling 公式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0293" data-cat="C" data-name="Gamma 积分" data-status="pending">
+<summary><span class="gloss-entry-name">Gamma 积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把阶乘推广到任意数的积分 ∫t^{z−1}e^{−t}dt；在整数处算出来正好是阶乘。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">推 Stirling 公式；算概率分布。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="38" data-start="25" data-end="33" data-snippet="Gamma 积分"><button type="button" class="gloss-jump" data-block="38" data-start="25" data-end="33" data-snippet="Gamma 积分">最速下降：把路径搬到复平面 · Gamma 积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0070" data-cat="C" data-name="零点" data-status="pending">
+<summary><span class="gloss-entry-name">零点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数取值为零的点。若函数在这一点附近像 (z−z0)^m 那样消失，就叫 m 阶零点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用零点与极点的对偶判断极点阶数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="39" data-start="47" data-end="49" data-snippet="零点"><button type="button" class="gloss-jump" data-block="39" data-start="47" data-end="49" data-snippet="零点">最速下降：把路径搬到复平面 · 零点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0294" data-cat="C" data-name="Airy 函数" data-status="pending">
+<summary><span class="gloss-entry-name">Airy 函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">专门描述“两个驻点快要合并”的特殊函数。它一头振荡，另一头迅速衰减下去。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算彩虹边缘的光强；处理量子力学的转折点。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="43" data-start="224" data-end="231" data-snippet="Airy 函数"><button type="button" class="gloss-jump" data-block="43" data-start="224" data-end="231" data-snippet="Airy 函数">公式会在哪里失效 · Airy 函数</button></li>
+<li class="gloss-occ" data-block="44" data-start="64" data-end="71" data-snippet="Airy 函数"><button type="button" class="gloss-jump" data-block="44" data-start="64" data-end="71" data-snippet="Airy 函数">公式会在哪里失效 · Airy 函数</button></li>
+<li class="gloss-occ" data-block="71" data-start="54" data-end="61" data-snippet="Airy 函数"><button type="button" class="gloss-jump" data-block="71" data-start="54" data-end="61" data-snippet="Airy 函数">练习 · Airy 函数</button></li>
+<li class="gloss-occ" data-block="71" data-start="112" data-end="119" data-snippet="Airy 函数"><button type="button" class="gloss-jump" data-block="71" data-start="112" data-end="119" data-snippet="Airy 函数">练习 · Airy 函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0295" data-cat="C" data-name="一致渐近展开" data-status="pending">
+<summary><span class="gloss-entry-name">一致渐近展开</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个驻点靠得很近、普通公式失灵时，换一种在整个区间都管用的展开。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">处理两个驻点合并；衔接 WKB 的转折点。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="44" data-start="57" data-end="63" data-snippet="一致渐近展开"><button type="button" class="gloss-jump" data-block="44" data-start="57" data-end="63" data-snippet="一致渐近展开">公式会在哪里失效 · 一致渐近展开</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0296" data-cat="C" data-name="驻值" data-status="pending">
+<summary><span class="gloss-entry-name">驻值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">曲线稍微一挪，那个数几乎不变的位置。它可能最小、可能最大，也可能只是平坦的马鞍。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">找作用量的候选解；用 Rayleigh 商估本征值。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="56" data-start="158" data-end="160" data-snippet="驻值"><button type="button" class="gloss-jump" data-block="56" data-start="158" data-end="160" data-snippet="驻值">边界：大参数到底要多大 · 驻值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0297" data-cat="C" data-name="驻相法" data-status="pending">
+<summary><span class="gloss-entry-name">驻相法</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复指数积分转得飞快、大部分互相抵消，只有相位停住的那几个点留下净贡献。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求 J₀ 这类特殊函数的远场；算波的干涉。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="63" data-start="4" data-end="7" data-snippet="驻相法"><button type="button" class="gloss-jump" data-block="63" data-start="4" data-end="7" data-snippet="驻相法">练习 · 驻相法</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav">
   <a href="L3-20.html"><span class="dir">上一课 · L3-20</span><span class="to">← 谐振子与氢原子：无穷远怎样把能级逼成离散</span></a>
   <a class="next" href="L3-22.html"><span class="dir">下一课 · L3-22</span><span class="to">变分法：让整条曲线自己找驻值 →</span></a>
@@ -376,5 +916,6 @@
   })();
 })();
 </script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

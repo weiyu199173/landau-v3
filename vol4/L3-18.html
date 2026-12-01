@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../assets/paper.css">
 <link rel="stylesheet" href="../assets/symbols.css">
 <script src="../assets/paper.js"></script>
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -42,15 +43,15 @@
   <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该回哪一节补工具。</p>
   <p>一、\(\int f(x')\delta(x-x')\,\mathrm dx'\) 等于什么？二、\(\nabla^2(1/r)\) 在 \(r\ne0\) 处等于多少？三、一个二阶方程 \(G''=0\) 在两点之间只有直线解，凭什么能在源点处“折一下”？</p>
   <details class="sol"><summary>对一下答案</summary><div class="a">
-    <p>一、等于 \(f(x)\)，前提是 \(x\) 落在积分区间内。这条筛选性质是把源“拆成点源”全部合法性的来源；见 <a href="L3-09.html">L3-09</a>。</p>
-    <p>二、等于零。奇点之外它是调和的；奇点本身给出 \(-4\pi\delta(\mathbf r)\)，这是三维高斯定理的直接结果。</p>
+    <p>一、等于 \(f(x)\)，前提是 \(x\) 落在积分区间内。这条<span class="term" data-cat="C" data-term="t-vol04-0130" data-block="4" data-start="34" data-end="38" tabindex="0">筛选性质</span>是把源“拆成点源”全部合法性的来源；见 <a href="L3-09.html">L3-09</a>。</p>
+    <p>二、等于零。<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="5" data-start="6" data-end="8" tabindex="0">奇点</span>之外它是调和的；奇点本身给出 \(-4\pi\delta(\mathbf r)\)，这是三维<span class="term" data-cat="C" data-term="t-vol04-0235" data-block="5" data-start="54" data-end="58" tabindex="0">高斯定理</span>的直接结果。</p>
     <p>三、源点两侧各是直线，斜率不同；差值由 \(-G''=\delta\) 在源点积分给出，一阶导数跳一格。下一段就把这个条件算出来。</p>
   </div></details>
 </div>
 
-<p class="lede">线性系统有一个便宜办法：不去解任意源，只解一个单位脉冲，再看它怎么回应。这个回应叫格林函数。知道了它，任意源分布的解就是一次积分——不是近似，是恒等式。原因只有一条：源可以拆成点源的和，而算子线性，回应也能同样拆开。</p>
+<p class="lede">线性系统有一个便宜办法：不去解任意源，只解一个<span class="term" data-cat="C" data-term="t-vol04-0251" data-block="7" data-start="23" data-end="27" tabindex="0">单位脉冲</span>，再看它怎么回应。这个回应叫<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="7" data-start="41" data-end="45" tabindex="0">格林函数</span>。知道了它，任意源<span class="term" data-cat="C" data-term="t-vol04-0118" data-block="7" data-start="54" data-end="56" tabindex="0">分布</span>的解就是一次积分——不是近似，是恒等式。原因只有一条：源可以拆成点源的和，而算子线性，回应也能同样拆开。</p>
 
-<p class="sym-line">先认三个符号：<button type="button" class="sym-hit" data-sym="Ggreen" data-vol="4">G(x,x′)</button> 格林函数、<button type="button" class="sym-hit" data-sym="deltafn" data-vol="4">δ(x)</button> 点源、<button type="button" class="sym-hit" data-sym="laplace" data-vol="4">∇²</button> 拉普拉斯算符。点一下看卡片。</p>
+<p class="sym-line">先认三个符号：<button type="button" class="sym-hit" data-sym="Ggreen" data-vol="4">G(x,x′)</button> 格林函数、<button type="button" class="sym-hit" data-sym="deltafn" data-vol="4">δ(x)</button> 点源、<button type="button" class="sym-hit" data-sym="laplace" data-vol="4"><span class="term" data-cat="C" data-term="t-vol04-0029" data-block="8" data-start="28" data-end="30" tabindex="0">∇²</span></button> 拉普拉斯算符。点一下看卡片。</p>
 
 <h2 id="s-L3-18-01">把“解方程”降成“做一次积分”</h2>
 
@@ -62,7 +63,7 @@
 
 <p>下标的 \(x\) 表示算子作用在观测点，源点 \(x'\) 只是一个参数。边界条件是齐次的：Dirichlet 取零，Neumann 取零法向导数，等等。齐次两个字很关键，后面会看到，它决定了叠加出来的解是否满足原边界。</p>
 
-<p>若 \(Lu=f\)，把 \(f\) 看成连续分布的点源。δ 函数的筛选性质给出</p>
+<p>若 \(Lu=f\)，把 \(f\) 看成连续<span class="term" data-cat="C" data-term="t-vol04-0118" data-block="12" data-start="23" data-end="25" tabindex="0">分布</span>的点源。δ 函数的<span class="term" data-cat="C" data-term="t-vol04-0130" data-block="12" data-start="34" data-end="38" tabindex="0">筛选性质</span>给出</p>
 
 <div class="eq" id="eq-4-3-18-02">
   \[ f(x)=\int_\Omega f(x')\,\delta(x-x')\,\mathrm dx'. \]
@@ -94,13 +95,13 @@
   \[ -\bigl[G'(x'^+)-G'(x'^-)\bigr]=1\ \Longrightarrow\ G'(x'^+)-G'(x'^-)=-1. \]
 </div>
 
-<p>二阶方程遇到 δ，只有一阶导数跳；\(G\) 本身必须连续。把两段斜率代进去：左斜率 \(a\)，右斜率 \(-c\)，跳跃条件给 \(-c-a=-1\)。与连续条件联立，解得 \(a=(L-x')/L\)、\(c=x'/L\)。于是</p>
+<p>二阶方程遇到 δ，只有一阶导数跳；\(G\) 本身必须连续。把两段斜率代进去：左斜率 \(a\)，右斜率 \(-c\)，<span class="term" data-cat="C" data-term="t-vol04-0252" data-block="20" data-start="60" data-end="64" tabindex="0">跳跃条件</span>给 \(-c-a=-1\)。与连续条件联立，解得 \(a=(L-x')/L\)、\(c=x'/L\)。于是</p>
 
 <div class="eq" id="eq-4-3-18-06"><span class="no">(4.3.24)</span>
   \[ G(x,x')=\begin{cases}\dfrac{x(L-x')}{L}, & x\le x',\\ \dfrac{x'(L-x)}{L}, & x\ge x'.\end{cases} \]
 </div>
 
-<p>四个条件（两个边界、连续、跳跃）定死四个常数，一维格林函数的构造就是一道四元一次方程组。把它压成一行：</p>
+<p>四个条件（两个边界、连续、跳跃）定死四个常数，一维<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="21" data-start="25" data-end="29" tabindex="0">格林函数</span>的构造就是一道四元一次方程组。把它压成一行：</p>
 
 <div class="eq" id="eq-4-3-18-07">
   \[ G(x,x')=\frac{\min(x,x')\bigl(L-\max(x,x')\bigr)}{L}. \]
@@ -118,12 +119,12 @@
       <desc>横轴 x 从零到一。青色折线从原点升到 x 等于 0.3 处的 0.21，再降到 x 等于 1 处的 0；斜率左侧 0.7、右侧负 0.3。金色虚线是抛物线 x 乘 1 减 x 再除以 2，墨点在 x 等于 0.5 处标出解 0.125。</desc>
     </svg>
   </div>
-  <figcaption class="lab-foot"><p>源固定在 \(x'=0.3\)。青线是 \(G(x,0.3)\)：峰高 \(x'(1-x')=0.21\)，峰位跟着源走，左斜率 \(0.7\)、右斜率 \(-0.3\)，差值恒为 \(-1\)。金虚线是 \(f=1\) 时卷积出来的解 \(u=x(1-x)/2\)，在 \(x=0.5\) 处只有 \(0.125\)，而该点的 \(G\) 是 \(0.15\)。两个数不相等是对的：\(G\) 是“源只在这一点”时的响应，卷积把整条源都叠了上去，所以平滑的抛物线处处低于帐篷的峰。源挪到中点，帐篷变成对称的尖顶，峰高升到 \(0.25\)。</p></figcaption>
+  <figcaption class="lab-foot"><p>源固定在 \(x'=0.3\)。青线是 \(G(x,0.3)\)：峰高 \(x'(1-x')=0.21\)，峰位跟着源走，左斜率 \(0.7\)、右斜率 \(-0.3\)，差值恒为 \(-1\)。金虚线是 \(f=1\) 时<span class="term" data-cat="C" data-term="t-vol04-0114" data-block="25" data-start="112" data-end="114" tabindex="0">卷积</span>出来的解 \(u=x(1-x)/2\)，在 \(x=0.5\) 处只有 \(0.125\)，而该点的 \(G\) 是 \(0.15\)。两个数不相等是对的：\(G\) 是“源只在这一点”时的响应，卷积把整条源都叠了上去，所以平滑的抛物线处处低于帐篷的峰。源挪到中点，帐篷变成对称的尖顶，峰高升到 \(0.25\)。</p></figcaption>
 </figure>
 
 <h2 id="s-L3-18-03">互易：源与探测器可以互换</h2>
 
-<p>设 \(G(x,x_1)\) 与 \(G(x,x_2)\) 是同一个问题的格林函数，分别对应源在 \(x_1\)、\(x_2\)。把第 17 课的 Lagrange 恒等式拿来，取 \(u=G(\cdot,x_1)\)、\(v=G(\cdot,x_2)\)，从 \(a\) 积到 \(b\)。边界项因为两端 \(G=0\) 而消失：</p>
+<p>设 \(G(x,x_1)\) 与 \(G(x,x_2)\) 是同一个问题的<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="27" data-start="37" data-end="41" tabindex="0">格林函数</span>，分别对应源在 \(x_1\)、\(x_2\)。把第 17 课的 <span class="term" data-cat="T" data-term="t-vol04-0242" data-block="27" data-start="74" data-end="86" tabindex="0">Lagrange 恒等式</span>拿来，取 \(u=G(\cdot,x_1)\)、\(v=G(\cdot,x_2)\)，从 \(a\) 积到 \(b\)。边界项因为两端 \(G=0\) 而消失：</p>
 
 <div class="eq" id="eq-4-3-18-08">
   \[ \int_a^b\bigl[uLv-vLu\bigr]\mathrm dx=0. \]
@@ -135,21 +136,21 @@
   \[ \int_a^b\Bigl[G(x,x_1)\delta(x-x_2)-G(x,x_2)\delta(x-x_1)\Bigr]\mathrm dx=0. \]
 </div>
 
-<p>用 δ 的筛选性质，第一项取 \(x=x_2\) 得 \(G(x_2,x_1)\)，第二项取 \(x=x_1\) 得 \(G(x_1,x_2)\)。两者相减为零，故 \(G(x_2,x_1)=G(x_1,x_2)\)。把记号换成 \((x,x')\)，就是互易性。</p>
+<p>用 δ 的<span class="term" data-cat="C" data-term="t-vol04-0130" data-block="29" data-start="5" data-end="9" tabindex="0">筛选性质</span>，第一项取 \(x=x_2\) 得 \(G(x_2,x_1)\)，第二项取 \(x=x_1\) 得 \(G(x_1,x_2)\)。两者相减为零，故 \(G(x_2,x_1)=G(x_1,x_2)\)。把记号换成 \((x,x')\)，就是<span class="term" data-cat="C" data-term="t-vol04-0253" data-block="29" data-start="128" data-end="131" tabindex="0">互易性</span>。</p>
 
-<p>物理读法：在 A 放热、在 B 测温，与在 B 放热、在 A 测温，读数一样。这不是巧合，而是算子的对称性投影到积分核上。反过来，对称性一旦破坏，互易就失效。方程里加一阶对流项 \(b\,u_x\)，算子不再自伴，风把热量吹偏，交换源与探测器结果不同；这时要用“伴随格林函数”，不能直接套对称式。</p>
+<p>物理读法：在 A 放热、在 B 测温，与在 B 放热、在 A 测温，读数一样。这不是巧合，而是算子的对称性投影到积分核上。反过来，对称性一旦破坏，互易就失效。方程里加一阶对流项 \(b\,u_x\)，算子不再自伴，风把热量吹偏，交换源与探测器结果不同；这时要用“<span class="term" data-cat="C" data-term="t-vol04-0254" data-block="30" data-start="131" data-end="137" tabindex="0">伴随格林函数</span>”，不能直接套对称式。</p>
 
-<p>互易还有一个实用后果：格林函数的矩阵（连续版）是对称矩阵，存储与计算都能省一半。数值解边值问题时，这一条常被用来检查程序有没有把边界或源项写反。</p>
+<p>互易还有一个实用后果：格林函数的矩阵（连续版）是对称矩阵，存储与计算都能省一半。数值解<span class="term" data-cat="C" data-term="t-vol04-0039" data-block="31" data-start="43" data-end="47" tabindex="0">边值问题</span>时，这一条常被用来检查程序有没有把边界或源项写反。</p>
 
-<h2 id="s-L3-18-04">本征展开：与 Sturm–Liouville 接轨</h2>
+<h2 id="s-L3-18-04"><span class="term" data-cat="C" data-term="t-vol04-0255" data-block="32" data-start="0" data-end="4" tabindex="0">本征展开</span>：与 <span class="term" data-cat="T" data-term="t-vol04-0105" data-block="32" data-start="7" data-end="22" tabindex="0">Sturm–Liouville</span> 接轨</h2>
 
-<p>同一组本征函数，既能展开源，也能展开格林函数。设 \(y_n\) 是算子 \(L\) 在同样齐次边界下的本征函数，\(Ly_n=\lambda_nwy_n\)。把 \(G\) 按 \(y_n\) 展开：</p>
+<p>同一组<span class="term" data-cat="C" data-term="t-vol04-0103" data-block="33" data-start="3" data-end="7" tabindex="0">本征函数</span>，既能展开源，也能展开<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="33" data-start="18" data-end="22" tabindex="0">格林函数</span>。设 \(y_n\) 是算子 \(L\) 在同样齐次边界下的本征函数，\(Ly_n=\lambda_nwy_n\)。把 \(G\) 按 \(y_n\) 展开：</p>
 
 <div class="eq" id="eq-4-3-18-10">
   \[ G(x,x')=\sum_n a_n(x')\,y_n(x). \]
 </div>
 
-<p>系数里允许依赖 \(x'\)，因为源点固定时它只是一个参数。代入 \(LG=\delta(x-x')\)，左边逐项变成 \(\sum a_n\lambda_nwy_n\)，右边按完备性展开为 \(\sum y_n(x)y_n(x')/\int wy_n^2\)。比较同一组基下的系数：</p>
+<p>系数里允许依赖 \(x'\)，因为源点固定时它只是一个参数。代入 \(LG=\delta(x-x')\)，左边逐项变成 \(\sum a_n\lambda_nwy_n\)，右边按<span class="term" data-cat="C" data-term="t-vol04-0248" data-block="34" data-start="89" data-end="92" tabindex="0">完备性</span>展开为 \(\sum y_n(x)y_n(x')/\int wy_n^2\)。比较同一组基下的系数：</p>
 
 <div class="eq" id="eq-4-3-18-11">
   \[ a_n(x')\lambda_n=\frac{y_n(x')}{\int_a^bw\,y_n^2\,\mathrm dx}, \]
@@ -161,15 +162,15 @@
   \[ G(x,x')=\sum_{n}\frac{y_n(x)\,y_n(x')}{\lambda_n\int_a^bw\,y_n^2\,\mathrm dx}. \]
 </div>
 
-<p>换一条推导路线，只用正交性：两边乘 \(y_m\) 积分。左边 \(\int y_mLG=\int y_m\delta=y_m(x')\)；右边 \(a_m\lambda_m\int wy_m^2\)。解出 \(a_m\) 就是上式。注意这里乘的是 \(y_m\) 而不是 \(wy_m\)——权重已经藏在 \(Ly_n=\lambda_nwy_n\) 与正交积分里，再乘一次就重复了。</p>
+<p>换一条推导路线，只用<span class="term" data-cat="C" data-term="t-vol04-0034" data-block="36" data-start="10" data-end="13" tabindex="0">正交性</span>：两边乘 \(y_m\) 积分。左边 \(\int y_mLG=\int y_m\delta=y_m(x')\)；右边 \(a_m\lambda_m\int wy_m^2\)。解出 \(a_m\) 就是上式。注意这里乘的是 \(y_m\) 而不是 \(wy_m\)——权重已经藏在 \(Ly_n=\lambda_nwy_n\) 与正交积分里，再乘一次就重复了。</p>
 
-<p>公式里 \(1/\lambda_n\) 很说明问题：本征值越大，该模态对点源的响应越弱。高频模“硬”，不容易被一个点激发。这也解释了为什么点源附近的场很尖：要凑出尖峰，必须动用大量高频模，而它们的系数被 \(1/\lambda_n\) 压小，只能靠项数多来补。项数少时，帐篷到处是长波鼓包；项数多了才贴住，但源点两侧的折角永远磨圆，误差按 \(1/N\) 掉——因为系数只按 \(1/n^2\) 衰减。</p>
+<p>公式里 \(1/\lambda_n\) 很说明问题：<span class="term" data-cat="C" data-term="t-vol04-0180" data-block="37" data-start="26" data-end="29" tabindex="0">本征值</span>越大，该<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="37" data-start="33" data-end="34" tabindex="0">模</span>态对点源的响应越弱。高频模“硬”，不容易被一个点激发。这也解释了为什么点源附近的场很尖：要凑出尖峰，必须动用大量高频模，而它们的系数被 \(1/\lambda_n\) 压小，只能靠项数多来补。项数少时，帐篷到处是长波鼓包；项数多了才贴住，但源点两侧的折角永远磨圆，误差按 \(1/N\) 掉——因为系数只按 \(1/n^2\) 衰减。</p>
 
-<p>三种表示是同一件事：分段构造用局部匹配，本征展开用整体谱，镜像法用对称性。解析上完全等价，数值上各有优劣。第 17 课的 Parseval 在这里变成“\(\int G(x,x)\mathrm dx=\sum1/\lambda_n\)”型的求和。</p>
+<p>三种表示是同一件事：分段构造用局部匹配，本征展开用整体谱，<span class="term" data-cat="C" data-term="t-vol04-0256" data-block="38" data-start="29" data-end="32" tabindex="0">镜像法</span>用对称性。<span class="term" data-cat="C" data-term="t-vol04-0025" data-block="38" data-start="37" data-end="39" tabindex="0">解析</span>上完全等价，数值上各有优劣。第 17 课的 Parseval 在这里变成“\(\int G(x,x)\mathrm dx=\sum1/\lambda_n\)”型的求和。</p>
 
-<h2 id="s-L3-18-05">高维、镜像与泊松核</h2>
+<h2 id="s-L3-18-05">高维、镜像与<span class="term" data-cat="C" data-term="t-vol04-0234" data-block="39" data-start="6" data-end="9" tabindex="0">泊松核</span></h2>
 
-<p>三维自由空间的格林函数满足 \(-\nabla^2G=\delta(\mathbf x-\mathbf x')\)。球对称解只依赖距离 \(r=|\mathbf x-\mathbf x'|\)，而</p>
+<p>三维自由空间的<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="40" data-start="7" data-end="11" tabindex="0">格林函数</span>满足 \(-\nabla^2G=\delta(\mathbf x-\mathbf x')\)。球对称解只依赖距离 \(r=|\mathbf x-\mathbf x'|\)，而</p>
 
 <div class="eq" id="eq-4-3-18-13">
   \[ \nabla^2\frac1r=-4\pi\delta(\mathbf r), \]
@@ -184,16 +185,16 @@
 <p>系数 \(4\pi\) 不是装饰，是三维 δ 的归一化带来的。二维对应的是 \(G_0=\frac1{2\pi}\ln\frac1{|\mathbf x-\mathbf x'|}\)，对数而不是 \(1/r\)。差别来自通量守恒的几何：三维里球面积随 \(r^2\) 长，二维里圆周长只随 \(r\) 长。</p>
 
 <div class="wrong">
-  <p><b>高维里把系数写错。</b>三维写成 \(1/(2\pi r)\)，或干脆漏掉 \(4\pi\)，再拿它去做积分。检验只有一条：代回 \(-\nabla^2G=\delta\)。\(\nabla^2(1/r)=-4\pi\delta\)，所以系数必须是 \(1/(4\pi)\)；二维才是 \((1/2\pi)\ln(1/r)\)。系数错了，卷积出来的解会整体差一个常数倍，边界条件却仍然满足，错误很隐蔽。</p>
+  <p><b>高维里把系数写错。</b>三维写成 \(1/(2\pi r)\)，或干脆漏掉 \(4\pi\)，再拿它去做积分。检验只有一条：代回 \(-\nabla^2G=\delta\)。\(\nabla^2(1/r)=-4\pi\delta\)，所以系数必须是 \(1/(4\pi)\)；二维才是 \((1/2\pi)\ln(1/r)\)。系数错了，<span class="term" data-cat="C" data-term="t-vol04-0114" data-block="43" data-start="166" data-end="168" tabindex="0">卷积</span>出来的解会整体差一个常数倍，边界条件却仍然满足，错误很隐蔽。</p>
 </div>
 
-<p>半空间 \(z\gt0\) 的 Dirichlet 问题可以用镜像法。源在 \(\mathbf x'=(x',y',z')\)，关于平面 \(z=0\) 的镜像点是 \(\mathbf x'^*=(x',y',-z')\)。取</p>
+<p><span class="term" data-cat="C" data-term="t-vol04-0257" data-block="44" data-start="0" data-end="3" tabindex="0">半空间</span> \(z\gt0\) 的 <span class="term" data-cat="T" data-term="t-vol04-0091" data-block="44" data-start="16" data-end="28" tabindex="0">Dirichlet 问题</span>可以用<span class="term" data-cat="C" data-term="t-vol04-0256" data-block="44" data-start="31" data-end="34" tabindex="0">镜像法</span>。源在 \(\mathbf x'=(x',y',z')\)，关于平面 \(z=0\) 的镜像点是 \(\mathbf x'^*=(x',y',-z')\)。取</p>
 
 <div class="eq" id="eq-4-3-18-15">
   \[ G(\mathbf x,\mathbf x')=\frac1{4\pi}\left[\frac1{|\mathbf x-\mathbf x'|}-\frac1{|\mathbf x-\mathbf x'^*|}\right]. \]
 </div>
 
-<p>两项都满足 \(-\nabla^2G=0\)（\(\mathbf x\ne\mathbf x'\)），镜像项在 \(z\gt0\) 内没有奇点，所以不改变源项。在 \(z=0\) 上，观测点到源与到镜像的距离相等，两项相消，\(G=0\)，边界条件自动成立。镜像源不是“假源”，它承担的是边界条件；它的场在物理区域内光滑，因此不污染方程。</p>
+<p>两项都满足 \(-\nabla^2G=0\)（\(\mathbf x\ne\mathbf x'\)），镜像项在 \(z\gt0\) 内没有<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="45" data-start="69" data-end="71" tabindex="0">奇点</span>，所以不改变源项。在 \(z=0\) 上，观测点到源与到镜像的距离相等，两项相消，\(G=0\)，边界条件自动成立。<span class="term" data-cat="C" data-term="t-vol04-0258" data-block="45" data-start="129" data-end="132" tabindex="0">镜像源</span>不是“假源”，它承担的是边界条件；它的场在物理区域内光滑，因此不污染方程。</p>
 
 <p>圆盘的泊松核也能从这里读出来。第 16 课的核 \(K\) 是圆盘格林函数在边界上的法向导数：</p>
 
@@ -214,7 +215,7 @@
   <figcaption class="lab-foot"><p>横线是 \(z=0\) 的镜面，上方青点是源 \((0,0.8)\)，下方朱红点是镜像 \((0,-0.8)\)，赭金点是观测点 \((0.4,0.5)\)。两条连线分别是 \(r_1=0.5\) 与 \(r_2=1.36\)，代入 \(G=\frac1{4\pi}(1/r_1-1/r_2)\) 得 \(0.101\)。把观测点沿竖直方向压到镜面上，两条距离同时变成 \(\sqrt{0.4^2+0.8^2}=0.894\)，两项相消，\(G\) 归零——这就是边界条件，不需要额外补任何常数。</p></figcaption>
 </figure>
 
-<h2 id="s-L3-18-06">算例：一维响应与本征展开核对</h2>
+<h2 id="s-L3-18-06">算例：一维响应与<span class="term" data-cat="C" data-term="t-vol04-0255" data-block="50" data-start="8" data-end="12" tabindex="0">本征展开</span>核对</h2>
 
 <p><b>算例 18.1。</b>区间 \([0,1]\)，\(L=-\mathrm d^2/\mathrm dx^2\)，两端零。源在 \(x'=0.3\)，求 \(G(0.5,0.3)\)；再解 \(-u''=1\)、\(u(0)=u(1)=0\)，求 \(u(0.5)\)。</p>
 
@@ -224,9 +225,9 @@
   \[ G(0.5,0.3)=0.3\times(1-0.5)=0.150. \]
 </div>
 
-<p>核对跳跃。在 \(x=0.3\) 左侧，表达式是 \(x(1-0.3)=0.7x\)，斜率 \(0.7\)；右侧是 \(0.3(1-x)\)，斜率 \(-0.3\)。差值 \(-0.3-0.7=-1\)，与跳跃条件一致。\(G\) 在源点两侧都等于 \(0.3\times0.7=0.21\)，连续。</p>
+<p>核对跳跃。在 \(x=0.3\) 左侧，表达式是 \(x(1-0.3)=0.7x\)，斜率 \(0.7\)；右侧是 \(0.3(1-x)\)，斜率 \(-0.3\)。差值 \(-0.3-0.7=-1\)，与<span class="term" data-cat="C" data-term="t-vol04-0252" data-block="53" data-start="103" data-end="107" tabindex="0">跳跃条件</span>一致。\(G\) 在源点两侧都等于 \(0.3\times0.7=0.21\)，连续。</p>
 
-<p>卷积：</p>
+<p><span class="term" data-cat="C" data-term="t-vol04-0114" data-block="54" data-start="0" data-end="2" tabindex="0">卷积</span>：</p>
 
 <div class="eq" id="eq-4-3-18-18">
   \[ u(0.5)=\int_0^1G(0.5,x')\,\mathrm dx'=\int_0^{0.5}0.5x'\,\mathrm dx'+\int_{0.5}^1 0.5(1-x')\,\mathrm dx'. \]
@@ -252,55 +253,588 @@
 
 <p>分段公式给 \(\min(0.5,0.5)\bigl(1-\max(0.5,0.5)\bigr)=0.5\times0.5=0.25\)，两种表示同一个数。</p>
 
-<p>收敛速度值得记下。部分和 \(N=1\) 给 \(2/\pi^2=0.2026\)，\(N=3\) 给 \(0.2026(1+1/9)=0.2251\)，\(N=5\) 给 \(0.2332\)。误差按 \(1/N\) 衰减（余项 \(\sum_{n\gt N}n^{-2}\approx1/N\)），比几何级数慢得多。取到 \(N=40\) 仍能看出源点附近磨圆的折角，原因就是 \(1/\lambda_n\sim1/n^2\)。</p>
+<p>收敛速度值得记下。部分和 \(N=1\) 给 \(2/\pi^2=0.2026\)，\(N=3\) 给 \(0.2026(1+1/9)=0.2251\)，\(N=5\) 给 \(0.2332\)。误差按 \(1/N\) 衰减（<span class="term" data-cat="C" data-term="t-vol04-0259" data-block="61" data-start="113" data-end="115" tabindex="0">余项</span> \(\sum_{n\gt N}n^{-2}\approx1/N\)），比<span class="term" data-cat="C" data-term="t-vol04-0063" data-block="61" data-start="152" data-end="156" tabindex="0">几何级数</span>慢得多。取到 \(N=40\) 仍能看出源点附近磨圆的折角，原因就是 \(1/\lambda_n\sim1/n^2\)。</p>
 
-<p>量纲：\(1/\lambda_n\) 的单位是长度²，\(y_n\) 无量纲，故 \(G\) 是长度，与算例 18.1 一致。适用条件：正则 SL、无零本征值。若把源放到 Dirichlet 端点 \(x'=0\)，所有 \(y_n(0)=0\)，级数恒为零——端点上的源对内部没有响应，这也说明端点不能放源。</p>
+<p>量纲：\(1/\lambda_n\) 的单位是长度²，\(y_n\) 无量纲，故 \(G\) 是长度，与算例 18.1 一致。适用条件：正则 SL、无<span class="term" data-cat="C" data-term="t-vol04-0229" data-block="62" data-start="75" data-end="79" tabindex="0">零本征值</span>。若把源放到 Dirichlet 端点 \(x'=0\)，所有 \(y_n(0)=0\)，级数恒为零——端点上的源对内部没有响应，这也说明端点不能放源。</p>
 
 <div class="wrong">
-  <p><b>只解 \(LG=\delta\)，不管边界。</b>在 \([0,1]\) 上取 \(G=|x-x'|/2\)，它确实满足 \(-G''=\delta\)，但 \(G(0,x')=x'/2\ne0\)，卷积出来的 \(u\) 在端点不为零，原问题的齐次边界被破坏。格林函数必须满足齐次边界；自由空间的 \(1/(4\pi r)\) 只是“无边界”的特例，加了墙就得换核。</p>
+  <p><b>只解 \(LG=\delta\)，不管边界。</b>在 \([0,1]\) 上取 \(G=|x-x'|/2\)，它确实满足 \(-G''=\delta\)，但 \(G(0,x')=x'/2\ne0\)，卷积出来的 \(u\) 在端点不为零，原问题的齐次边界被破坏。<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="63" data-start="128" data-end="132" tabindex="0">格林函数</span>必须满足齐次边界；自由空间的 \(1/(4\pi r)\) 只是“无边界”的特例，加了墙就得换核。</p>
 </div>
 
-<h2 id="s-L3-18-07">边界：逆算子不存在时，这套写法怎么办</h2>
+<h2 id="s-L3-18-07">边界：<span class="term" data-cat="C" data-term="t-vol04-0260" data-block="64" data-start="3" data-end="6" tabindex="0">逆算子</span>不存在时，这套写法怎么办</h2>
 
-<p>整个构造的前提是 \(L^{-1}\) 存在。Neumann 问题有零本征值：两端绝热时，常数函数满足 \(-y''=0\) 与零法向导数，\(\lambda_0=0\)。把它代进本征展开，分母为零，级数发散。物理原因是“整体加一个常数不改变梯度”，逆算子不存在。正确做法是把源改成 \(\delta(x-x')-1/L\)，让净源为零，得到“修正格林函数”；它也仍然只能定到相差一个常数。这不是修补技巧，是把原问题投影到零模的正交补上再求逆。</p>
+<p>整个构造的前提是 \(L^{-1}\) 存在。Neumann 问题有<span class="term" data-cat="C" data-term="t-vol04-0229" data-block="65" data-start="34" data-end="38" tabindex="0">零本征值</span>：两端绝热时，常数函数满足 \(-y''=0\) 与零法向导数，\(\lambda_0=0\)。把它代进<span class="term" data-cat="C" data-term="t-vol04-0255" data-block="65" data-start="90" data-end="94" tabindex="0">本征展开</span>，分母为零，级数发散。物理原因是“整体加一个常数不改变梯度”，逆算子不存在。正确做法是把源改成 \(\delta(x-x')-1/L\)，让净源为零，得到“<span class="term" data-cat="C" data-term="t-vol04-0261" data-block="65" data-start="172" data-end="178" tabindex="0">修正格林函数</span>”；它也仍然只能定到相差一个常数。这不是修补技巧，是把原问题投影到零<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="65" data-start="212" data-end="213" tabindex="0">模</span>的正交补上再求逆。</p>
 
-<p>源放在端点也不行。Dirichlet 端点上的源对内部没有响应，级数恒为零；构造解时硬要在端点放源，会把边界条件的账做乱。高维的源同理不能压在边界上，必须离边界有一小段距离，镜像法才有意义。</p>
+<p>源放在端点也不行。Dirichlet 端点上的源对内部没有响应，级数恒为零；构造解时硬要在端点放源，会把边界条件的账做乱。高维的源同理不能压在边界上，必须离边界有一小段距离，<span class="term" data-cat="C" data-term="t-vol04-0256" data-block="66" data-start="87" data-end="90" tabindex="0">镜像法</span>才有意义。</p>
 
-<p>最后是算子本身。只要有对流项、变系数或者非自伴边界，互易性就失效，对称的分段公式和对称的本征展开都要换成“左核与右核”两套。格林函数仍然是线性响应的语言，但“源与探测器互换读数不变”这句话不再成立。这一章到这里收尾：分类决定了信息怎么走，达朗贝尔给了行波，热方程给了模态衰减，拉普拉斯给了边界平均，SL 给了统一的谱，格林函数把这一切压成一个积分核。下一章从圆膜与球面开始，用同一台机器算真正的特殊函数。</p>
+<p>最后是算子本身。只要有对流项、变系数或者非自伴边界，<span class="term" data-cat="C" data-term="t-vol04-0253" data-block="67" data-start="26" data-end="29" tabindex="0">互易性</span>就失效，对称的分段公式和对称的本征展开都要换成“左核与右核”两套。<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="67" data-start="62" data-end="66" tabindex="0">格林函数</span>仍然是线性响应的语言，但“源与探测器互换读数不变”这句话不再成立。这一章到这里收尾：分类决定了信息怎么走，达朗贝尔给了<span class="term" data-cat="C" data-term="t-vol04-0172" data-block="67" data-start="125" data-end="127" tabindex="0">行波</span>，<span class="term" data-cat="C" data-term="t-vol04-0169" data-block="67" data-start="128" data-end="131" tabindex="0">热方程</span>给了模态衰减，拉普拉斯给了边界平均，SL 给了统一的谱，格林函数把这一切压成一个积分核。下一章从圆膜与球面开始，用同一台机器算真正的特殊函数。</p>
 
 <h2 id="s-L3-18-08">练习</h2>
 
 <div class="ex">
-  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>区间 \([0,L]\)，两端零，源在 \(x'\)。写出 \(G\) 并验证它满足跳跃条件与边界条件。</span></p>
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>区间 \([0,L]\)，两端零，源在 \(x'\)。写出 \(G\) 并验证它满足<span class="term" data-cat="C" data-term="t-vol04-0252" data-block="69" data-start="45" data-end="49" tabindex="0">跳跃条件</span>与边界条件。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>分段：</b>\(x\lt x'\) 时 \(G=ax+b\)，\(G(0)=0\) 给 \(b=0\)；\(x\gt x'\) 时 \(G=c(L-x)\)，用 \(G(L)=0\)。</p>
     <p><b>连续：</b>\(ax'=c(L-x')\)。<b>跳跃：</b>右斜率 \(-c\)、左斜率 \(a\)，\(-c-a=-1\)。</p>
     <p><b>解：</b>由连续条件 \(c=ax'/(L-x')\)，代入跳跃得 \(a\bigl(1+\frac{x'}{L-x'}\bigr)=1\)，即 \(a=(L-x')/L\)、\(c=x'/L\)。</p>
-    <p><b>结果与核对：</b>\(G=\min(x,x')(L-\max(x,x'))/L\)。\(G(0,x')=G(L,x')=0\)；写成 min/max 后交换 \((x,x')\) 不变，互易性直接可见。</p>
-    <p><b>要点：</b>两个边界、连续、跳跃，四个条件定四个常数。一维格林函数的构造是“四条件四未知”的线性代数。</p>
+    <p><b>结果与核对：</b>\(G=\min(x,x')(L-\max(x,x'))/L\)。\(G(0,x')=G(L,x')=0\)；写成 min/max 后交换 \((x,x')\) 不变，<span class="term" data-cat="C" data-term="t-vol04-0253" data-block="73" data-start="90" data-end="93" tabindex="0">互易性</span>直接可见。</p>
+    <p><b>要点：</b>两个边界、连续、跳跃，四个条件定四个常数。一维<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="74" data-start="26" data-end="30" tabindex="0">格林函数</span>的构造是“四条件四未知”的线性代数。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>在半空间 \(z\gt0\) 用镜像法写 \(G\)，并求源在 \((0,0,1)\) 时点 \((0,0,0.5)\) 的 \(G\) 值。</span></p>
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>在<span class="term" data-cat="C" data-term="t-vol04-0257" data-block="75" data-start="4" data-end="7" tabindex="0">半空间</span> \(z\gt0\) 用<span class="term" data-cat="C" data-term="t-vol04-0256" data-block="75" data-start="19" data-end="22" tabindex="0">镜像法</span>写 \(G\)，并求源在 \((0,0,1)\) 时点 \((0,0,0.5)\) 的 \(G\) 值。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>构造：</b>镜像点 \(\mathbf x'^*=(0,0,-1)\)，\(G=\frac1{4\pi}\bigl[\frac1{|\mathbf x-\mathbf x'|}-\frac1{|\mathbf x-\mathbf x'^*|}\bigr]\)。</p>
     <p><b>边界：</b>\(z=0\) 时两点到 \(\mathbf x=(x,y,0)\) 的距离都是 \(\sqrt{x^2+y^2+1}\)，两项相消，\(G=0\)。</p>
     <p><b>数值：</b>\(|\mathbf x-\mathbf x'|=|0.5-1|=0.5\)，\(|\mathbf x-\mathbf x'^*|=|0.5+1|=1.5\)，故 \(G=\frac1{4\pi}\bigl[2-\frac23\bigr]=\frac1{4\pi}\cdot\frac43=\frac1{3\pi}=0.1061\)。</p>
-    <p><b>要点：</b>镜像项承担边界条件，它在 \(z\gt0\) 内光滑无奇点，因此不改变 \(-\nabla^2G=\delta\) 的源结构。</p>
+    <p><b>要点：</b>镜像项承担边界条件，它在 \(z\gt0\) 内光滑无<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="79" data-start="30" data-end="32" tabindex="0">奇点</span>，因此不改变 \(-\nabla^2G=\delta\) 的源结构。</p>
   </div></details>
 </div>
 
 <div class="ex">
   <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>一维 Neumann 问题（两端绝热），\(-G''=\delta(x-x')\) 有解吗？若改成 \(-G''=\delta(x-x')-\frac1L\) 呢？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p><b>无解：</b>Neumann 边界要求相容性 \(\int_0^Lf=0\)。这里 \(f=\delta\)，积分为 \(1\ne0\)；等价地，\(G'\) 在两端都必须为零，跳跃条件无法同时满足。</p>
+    <p><b>无解：</b><span class="term" data-cat="C" data-term="t-vol04-0228" data-block="81" data-start="3" data-end="13" tabindex="0">Neumann 边界</span>要求相容性 \(\int_0^Lf=0\)。这里 \(f=\delta\)，积分为 \(1\ne0\)；等价地，\(G'\) 在两端都必须为零，跳跃条件无法同时满足。</p>
     <p><b>修正后：</b>\(-G''=\delta-\frac1L\)，净源为零。积分两次并用 \(G'(0)=G'(L)=0\)，得 \(G_{\rm mod}(x,x')=\frac{x^2+x'^2}{2L}-\max(x,x')+C\)。</p>
     <p><b>核对：</b>对 \(x\) 求两次导给 \(1/L-\delta(x-x')\)，符号对。\(x\lt x'\) 时 \(\max=x'\) 为常数，\(G'=x/L\)，在 0 处为零；\(x\gt x'\) 时 \(G'=x/L-1\)，在 \(L\) 处为零。交换 \(x,x'\) 表达式不变，互易性成立。</p>
-    <p><b>常数不定：</b>\(C\) 任意，正是“Neumann 解差一常数”的体现。格林函数存在的前提是逆算子存在；零本征值让逆不存在，必须先把源投影掉零模。</p>
+    <p><b>常数不定：</b>\(C\) 任意，正是“Neumann 解差一常数”的体现。格林函数存在的前提是<span class="term" data-cat="C" data-term="t-vol04-0260" data-block="84" data-start="45" data-end="48" tabindex="0">逆算子</span>存在；<span class="term" data-cat="C" data-term="t-vol04-0229" data-block="84" data-start="51" data-end="55" tabindex="0">零本征值</span>让逆不存在，必须先把源投影掉零<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="84" data-start="70" data-end="71" tabindex="0">模</span>。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L3-18">
+<h2 id="glossary-title-L3-18">本节词条 <small>63 处 · 34 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol04-0130" data-cat="C" data-name="筛选性质" data-status="pending">
+<summary><span class="gloss-entry-name">筛选性质</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">这个点状记号乘上一条曲线再积分，只把那一个位置的值挑出来，像镊子从一堆豆子里夹出一颗。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">从采样值重建信号；算系统对冲击的反应。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="34" data-end="38" data-snippet="筛选性质"><button type="button" class="gloss-jump" data-block="4" data-start="34" data-end="38" data-snippet="筛选性质">本节开头 · 筛选性质</button></li>
+<li class="gloss-occ" data-block="12" data-start="34" data-end="38" data-snippet="筛选性质"><button type="button" class="gloss-jump" data-block="12" data-start="34" data-end="38" data-snippet="筛选性质">把“解方程”降成“做一次积分” · 筛选性质</button></li>
+<li class="gloss-occ" data-block="29" data-start="5" data-end="9" data-snippet="筛选性质"><button type="button" class="gloss-jump" data-block="29" data-start="5" data-end="9" data-snippet="筛选性质">互易：源与探测器可以互换 · 筛选性质</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0050" data-cat="C" data-name="奇点" data-status="pending">
+<summary><span class="gloss-entry-name">奇点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在那里不解析、会出问题的点。比如分母为零的地方。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断柯西定理能不能用；数留数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="6" data-end="8" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="5" data-start="6" data-end="8" data-snippet="奇点">本节开头 · 奇点</button></li>
+<li class="gloss-occ" data-block="5" data-start="16" data-end="18" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="5" data-start="16" data-end="18" data-snippet="奇点">本节开头 · 奇点</button></li>
+<li class="gloss-occ" data-block="45" data-start="69" data-end="71" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="45" data-start="69" data-end="71" data-snippet="奇点">高维、镜像与泊松核 · 奇点</button></li>
+<li class="gloss-occ" data-block="79" data-start="30" data-end="32" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="79" data-start="30" data-end="32" data-snippet="奇点">练习 · 奇点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0235" data-cat="C" data-name="散度定理" data-status="pending">
+<summary><span class="gloss-entry-name">散度定理</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把区域内部“源总共产出多少”换成“穿过边界流出的总量”。像清点一个房间进出的人。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把边界的法向导数积分换成内部源；导出相容性条件。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="54" data-end="58" data-snippet="高斯定理"><button type="button" class="gloss-jump" data-block="5" data-start="54" data-end="58" data-snippet="高斯定理">本节开头 · 高斯定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0251" data-cat="C" data-name="单位脉冲" data-status="pending">
+<summary><span class="gloss-entry-name">单位脉冲</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">只在一点、一瞬间给出的大小为 1 的冲击。像用锤子轻轻敲一下。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">测系统的回应；把任意源拆成许多小冲击。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="23" data-end="27" data-snippet="单位脉冲"><button type="button" class="gloss-jump" data-block="7" data-start="23" data-end="27" data-snippet="单位脉冲">本节开头 · 单位脉冲</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0075" data-cat="C" data-name="格林函数" data-status="pending">
+<summary><span class="gloss-entry-name">格林函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">系统对一个“单位点源”的回应。知道它，任何源造成的效果都能用一次积分拼出来。</dd>
+<dt>谁提出</dt><dd class="gloss-who">格林（Green）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算点热源造成的温度；解静电场、弹性变形。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="41" data-end="45" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="7" data-start="41" data-end="45" data-snippet="格林函数">本节开头 · 格林函数</button></li>
+<li class="gloss-occ" data-block="8" data-start="15" data-end="19" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="8" data-start="15" data-end="19" data-snippet="格林函数">本节开头 · 格林函数</button></li>
+<li class="gloss-occ" data-block="21" data-start="25" data-end="29" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="21" data-start="25" data-end="29" data-snippet="格林函数">一维：两段直线，加一个跳跃 · 格林函数</button></li>
+<li class="gloss-occ" data-block="24" data-start="2" data-end="6" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="24" data-start="2" data-end="6" data-snippet="格林函数">一维：两段直线，加一个跳跃 · 格林函数</button></li>
+<li class="gloss-occ" data-block="27" data-start="37" data-end="41" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="27" data-start="37" data-end="41" data-snippet="格林函数">互易：源与探测器可以互换 · 格林函数</button></li>
+<li class="gloss-occ" data-block="31" data-start="11" data-end="15" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="31" data-start="11" data-end="15" data-snippet="格林函数">互易：源与探测器可以互换 · 格林函数</button></li>
+<li class="gloss-occ" data-block="33" data-start="18" data-end="22" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="33" data-start="18" data-end="22" data-snippet="格林函数">本征展开：与 Sturm–Liouville 接轨 · 格林函数</button></li>
+<li class="gloss-occ" data-block="40" data-start="7" data-end="11" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="40" data-start="7" data-end="11" data-snippet="格林函数">高维、镜像与泊松核 · 格林函数</button></li>
+<li class="gloss-occ" data-block="46" data-start="33" data-end="37" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="46" data-start="33" data-end="37" data-snippet="格林函数">高维、镜像与泊松核 · 格林函数</button></li>
+<li class="gloss-occ" data-block="63" data-start="128" data-end="132" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="63" data-start="128" data-end="132" data-snippet="格林函数">算例：一维响应与本征展开核对 · 格林函数</button></li>
+<li class="gloss-occ" data-block="67" data-start="62" data-end="66" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="67" data-start="62" data-end="66" data-snippet="格林函数">边界：逆算子不存在时，这套写法怎么办 · 格林函数</button></li>
+<li class="gloss-occ" data-block="67" data-start="159" data-end="163" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="67" data-start="159" data-end="163" data-snippet="格林函数">边界：逆算子不存在时，这套写法怎么办 · 格林函数</button></li>
+<li class="gloss-occ" data-block="74" data-start="26" data-end="30" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="74" data-start="26" data-end="30" data-snippet="格林函数">练习 · 格林函数</button></li>
+<li class="gloss-occ" data-block="84" data-start="35" data-end="39" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="84" data-start="35" data-end="39" data-snippet="格林函数">练习 · 格林函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0118" data-cat="C" data-name="分布" data-status="pending">
+<summary><span class="gloss-entry-name">分布</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种只在“乘上别的函数再积分”时才说话的数学对象；单独看它，没有逐点的值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">描写点电荷、质点、瞬时冲击这些没有体积的东西。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="54" data-end="56" data-snippet="分布"><button type="button" class="gloss-jump" data-block="7" data-start="54" data-end="56" data-snippet="分布">本节开头 · 分布</button></li>
+<li class="gloss-occ" data-block="12" data-start="23" data-end="25" data-snippet="分布"><button type="button" class="gloss-jump" data-block="12" data-start="23" data-end="25" data-snippet="分布">把“解方程”降成“做一次积分” · 分布</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0029" data-cat="C" data-name="拉普拉斯算子" data-status="pending">
+<summary><span class="gloss-entry-name">拉普拉斯算子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个“看这里比周围平均高还是低”的测量器。它等于零，说明这一点的值正好是邻居的平均值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写静电势方程；检查一个函数是不是调和函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="28" data-end="30" data-snippet="∇²"><button type="button" class="gloss-jump" data-block="8" data-start="28" data-end="30" data-snippet="∇²">本节开头 · ∇²</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0252" data-cat="C" data-name="跳跃条件" data-status="pending">
+<summary><span class="gloss-entry-name">跳跃条件</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在源点两侧，格林函数的斜率必须突然差一格，差值正好是 1。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">定格林函数里的常数；核对帐篷形曲线对不对。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="20" data-start="60" data-end="64" data-snippet="跳跃条件"><button type="button" class="gloss-jump" data-block="20" data-start="60" data-end="64" data-snippet="跳跃条件">一维：两段直线，加一个跳跃 · 跳跃条件</button></li>
+<li class="gloss-occ" data-block="53" data-start="103" data-end="107" data-snippet="跳跃条件"><button type="button" class="gloss-jump" data-block="53" data-start="103" data-end="107" data-snippet="跳跃条件">算例：一维响应与本征展开核对 · 跳跃条件</button></li>
+<li class="gloss-occ" data-block="69" data-start="45" data-end="49" data-snippet="跳跃条件"><button type="button" class="gloss-jump" data-block="69" data-start="45" data-end="49" data-snippet="跳跃条件">练习 · 跳跃条件</button></li>
+<li class="gloss-occ" data-block="81" data-start="85" data-end="89" data-snippet="跳跃条件"><button type="button" class="gloss-jump" data-block="81" data-start="85" data-end="89" data-snippet="跳跃条件">练习 · 跳跃条件</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0114" data-cat="C" data-name="卷积" data-status="pending">
+<summary><span class="gloss-entry-name">卷积</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把一条曲线翻个面，沿另一条滑动，每到一处把重叠部分相乘再加起来；像用一个模子把图案抹开。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算系统对输入的反应；图像模糊；两个概率分布相加。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="112" data-end="114" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="25" data-start="112" data-end="114" data-snippet="卷积">一维：两段直线，加一个跳跃 · 卷积</button></li>
+<li class="gloss-occ" data-block="25" data-start="212" data-end="214" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="25" data-start="212" data-end="214" data-snippet="卷积">一维：两段直线，加一个跳跃 · 卷积</button></li>
+<li class="gloss-occ" data-block="43" data-start="166" data-end="168" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="43" data-start="166" data-end="168" data-snippet="卷积">高维、镜像与泊松核 · 卷积</button></li>
+<li class="gloss-occ" data-block="54" data-start="0" data-end="2" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="54" data-start="0" data-end="2" data-snippet="卷积">算例：一维响应与本征展开核对 · 卷积</button></li>
+<li class="gloss-occ" data-block="63" data-start="97" data-end="99" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="63" data-start="97" data-end="99" data-snippet="卷积">算例：一维响应与本征展开核对 · 卷积</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0242" data-cat="T" data-name="Lagrange 恒等式" data-status="pending">
+<summary><span class="gloss-entry-name">Lagrange 恒等式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把“两个函数各被同一套求导规则作用一次再相减”写成一个整体导数的恒等式。</dd>
+<dt>谁提出</dt><dd class="gloss-who">拉格朗日（Lagrange）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">证明波形两两相抵；判断边界项是不是零。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="27" data-start="74" data-end="86" data-snippet="Lagrange 恒等式"><button type="button" class="gloss-jump" data-block="27" data-start="74" data-end="86" data-snippet="Lagrange 恒等式">互易：源与探测器可以互换 · Lagrange 恒等式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0253" data-cat="C" data-name="互易性" data-status="pending">
+<summary><span class="gloss-entry-name">互易性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">源和探测器互换位置，读数不变。在甲处加热、乙处测温，与反过来做一模一样。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">省一半计算和存储；检查程序有没有把源和边界写反。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="29" data-start="128" data-end="131" data-snippet="互易性"><button type="button" class="gloss-jump" data-block="29" data-start="128" data-end="131" data-snippet="互易性">互易：源与探测器可以互换 · 互易性</button></li>
+<li class="gloss-occ" data-block="67" data-start="26" data-end="29" data-snippet="互易性"><button type="button" class="gloss-jump" data-block="67" data-start="26" data-end="29" data-snippet="互易性">边界：逆算子不存在时，这套写法怎么办 · 互易性</button></li>
+<li class="gloss-occ" data-block="73" data-start="90" data-end="93" data-snippet="互易性"><button type="button" class="gloss-jump" data-block="73" data-start="90" data-end="93" data-snippet="互易性">练习 · 互易性</button></li>
+<li class="gloss-occ" data-block="83" data-start="148" data-end="151" data-snippet="互易性"><button type="button" class="gloss-jump" data-block="83" data-start="148" data-end="151" data-snippet="互易性">练习 · 互易性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0254" data-cat="C" data-name="伴随格林函数" data-status="pending">
+<summary><span class="gloss-entry-name">伴随格林函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">算子不对称时用的另一半核。风把热量吹偏以后，源与探测器不能互换，就得用它。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算有风时的传热；处理源与探测器不能对调的问题。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="131" data-end="137" data-snippet="伴随格林函数"><button type="button" class="gloss-jump" data-block="30" data-start="131" data-end="137" data-snippet="伴随格林函数">互易：源与探测器可以互换 · 伴随格林函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0039" data-cat="C" data-name="边值问题" data-status="pending">
+<summary><span class="gloss-entry-name">边值问题</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">只在区域边上给条件，再求内部每一点的值。像知道四壁的温度，求屋里各处的温度。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算稳定的温度分布、静电场；判断答案是否唯一。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="43" data-end="47" data-snippet="边值问题"><button type="button" class="gloss-jump" data-block="31" data-start="43" data-end="47" data-snippet="边值问题">互易：源与探测器可以互换 · 边值问题</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0255" data-cat="C" data-name="本征展开" data-status="pending">
+<summary><span class="gloss-entry-name">本征展开</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把格林函数写成所有波形叠加，每一项的系数里带着 1 除以那个特殊数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用已知的振动模算回应；估计级数收敛的快慢。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="0" data-end="4" data-snippet="本征展开"><button type="button" class="gloss-jump" data-block="32" data-start="0" data-end="4" data-snippet="本征展开">本征展开：与 Sturm–Liouville 接轨 · 本征展开</button></li>
+<li class="gloss-occ" data-block="38" data-start="20" data-end="24" data-snippet="本征展开"><button type="button" class="gloss-jump" data-block="38" data-start="20" data-end="24" data-snippet="本征展开">本征展开：与 Sturm–Liouville 接轨 · 本征展开</button></li>
+<li class="gloss-occ" data-block="50" data-start="8" data-end="12" data-snippet="本征展开"><button type="button" class="gloss-jump" data-block="50" data-start="8" data-end="12" data-snippet="本征展开">算例：一维响应与本征展开核对 · 本征展开</button></li>
+<li class="gloss-occ" data-block="57" data-start="14" data-end="18" data-snippet="本征展开"><button type="button" class="gloss-jump" data-block="57" data-start="14" data-end="18" data-snippet="本征展开">算例：一维响应与本征展开核对 · 本征展开</button></li>
+<li class="gloss-occ" data-block="65" data-start="90" data-end="94" data-snippet="本征展开"><button type="button" class="gloss-jump" data-block="65" data-start="90" data-end="94" data-snippet="本征展开">边界：逆算子不存在时，这套写法怎么办 · 本征展开</button></li>
+<li class="gloss-occ" data-block="67" data-start="44" data-end="48" data-snippet="本征展开"><button type="button" class="gloss-jump" data-block="67" data-start="44" data-end="48" data-snippet="本征展开">边界：逆算子不存在时，这套写法怎么办 · 本征展开</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0105" data-cat="T" data-name="Sturm–Liouville" data-status="pending">
+<summary><span class="gloss-entry-name">Sturm–Liouville</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一套统一说法：把各种二阶方程都写成“先求导再乘权”的样子，于是那些特殊数全是实数，对应的波形两两正好相抵，可以一次证完。</dd>
+<dt>谁提出</dt><dd class="gloss-who">施图姆（Sturm）与刘维尔（Liouville）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">统一处理正弦、Legendre、Bessel 的展开；判断边界条件能不能用。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="7" data-end="22" data-snippet="Sturm–Liouville"><button type="button" class="gloss-jump" data-block="32" data-start="7" data-end="22" data-snippet="Sturm–Liouville">本征展开：与 Sturm–Liouville 接轨 · Sturm–Liouville</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0103" data-cat="C" data-name="本征函数" data-status="pending">
+<summary><span class="gloss-entry-name">本征函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">被某个算子作用后，只乘一个常数、形状不变的那个函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解弦振动、热传导；展开任意函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="33" data-start="3" data-end="7" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="33" data-start="3" data-end="7" data-snippet="本征函数">本征展开：与 Sturm–Liouville 接轨 · 本征函数</button></li>
+<li class="gloss-occ" data-block="33" data-start="52" data-end="56" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="33" data-start="52" data-end="56" data-snippet="本征函数">本征展开：与 Sturm–Liouville 接轨 · 本征函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0248" data-cat="C" data-name="完备性" data-status="pending">
+<summary><span class="gloss-entry-name">完备性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">这套波形足够多，任何合格函数都能用它们叠加出来，误差要多么小就多么小。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">放心把初值展开成级数；解释级数为什么能还原原函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="89" data-end="92" data-snippet="完备性"><button type="button" class="gloss-jump" data-block="34" data-start="89" data-end="92" data-snippet="完备性">本征展开：与 Sturm–Liouville 接轨 · 完备性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0034" data-cat="C" data-name="正交性" data-status="pending">
+<summary><span class="gloss-entry-name">正交性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个函数相乘后在一个周期上积分为零。不同频率的正弦、余弦彼此都正交。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求傅里叶系数；把函数看成无穷维向量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="36" data-start="10" data-end="13" data-snippet="正交性"><button type="button" class="gloss-jump" data-block="36" data-start="10" data-end="13" data-snippet="正交性">本征展开：与 Sturm–Liouville 接轨 · 正交性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0180" data-cat="C" data-name="本征值" data-status="pending">
+<summary><span class="gloss-entry-name">本征值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个特殊倍数：某个形状经过这套操作后，只是被拉长或缩短，方向不变，那个倍数就叫本征值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">定驻波的频率；定热传导衰减的快慢。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="37" data-start="26" data-end="29" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="37" data-start="26" data-end="29" data-snippet="本征值">本征展开：与 Sturm–Liouville 接轨 · 本征值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0007" data-cat="C" data-name="模" data-status="pending">
+<summary><span class="gloss-entry-name">模</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">箭头有多长。复数 z=x+iy 的模是 √(x²+y²)，永远不会是负数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算复数的长度、判断收敛、估计积分大小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="37" data-start="33" data-end="34" data-snippet="模"><button type="button" class="gloss-jump" data-block="37" data-start="33" data-end="34" data-snippet="模">本征展开：与 Sturm–Liouville 接轨 · 模</button></li>
+<li class="gloss-occ" data-block="37" data-start="46" data-end="47" data-snippet="模"><button type="button" class="gloss-jump" data-block="37" data-start="46" data-end="47" data-snippet="模">本征展开：与 Sturm–Liouville 接轨 · 模</button></li>
+<li class="gloss-occ" data-block="37" data-start="92" data-end="93" data-snippet="模"><button type="button" class="gloss-jump" data-block="37" data-start="92" data-end="93" data-snippet="模">本征展开：与 Sturm–Liouville 接轨 · 模</button></li>
+<li class="gloss-occ" data-block="65" data-start="212" data-end="213" data-snippet="模"><button type="button" class="gloss-jump" data-block="65" data-start="212" data-end="213" data-snippet="模">边界：逆算子不存在时，这套写法怎么办 · 模</button></li>
+<li class="gloss-occ" data-block="67" data-start="133" data-end="134" data-snippet="模"><button type="button" class="gloss-jump" data-block="67" data-start="133" data-end="134" data-snippet="模">边界：逆算子不存在时，这套写法怎么办 · 模</button></li>
+<li class="gloss-occ" data-block="84" data-start="70" data-end="71" data-snippet="模"><button type="button" class="gloss-jump" data-block="84" data-start="70" data-end="71" data-snippet="模">练习 · 模</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0256" data-cat="C" data-name="镜像法" data-status="pending">
+<summary><span class="gloss-entry-name">镜像法</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在边界另一侧放一个假想源，让它在边界上正好抵消真源，边界条件就自动满足。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算半空间、金属板附近的场；省去直接解边界问题。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="38" data-start="29" data-end="32" data-snippet="镜像法"><button type="button" class="gloss-jump" data-block="38" data-start="29" data-end="32" data-snippet="镜像法">本征展开：与 Sturm–Liouville 接轨 · 镜像法</button></li>
+<li class="gloss-occ" data-block="44" data-start="31" data-end="34" data-snippet="镜像法"><button type="button" class="gloss-jump" data-block="44" data-start="31" data-end="34" data-snippet="镜像法">高维、镜像与泊松核 · 镜像法</button></li>
+<li class="gloss-occ" data-block="48" data-start="0" data-end="3" data-snippet="镜像法"><button type="button" class="gloss-jump" data-block="48" data-start="0" data-end="3" data-snippet="镜像法">高维、镜像与泊松核 · 镜像法</button></li>
+<li class="gloss-occ" data-block="66" data-start="87" data-end="90" data-snippet="镜像法"><button type="button" class="gloss-jump" data-block="66" data-start="87" data-end="90" data-snippet="镜像法">边界：逆算子不存在时，这套写法怎么办 · 镜像法</button></li>
+<li class="gloss-occ" data-block="75" data-start="19" data-end="22" data-snippet="镜像法"><button type="button" class="gloss-jump" data-block="75" data-start="19" data-end="22" data-snippet="镜像法">练习 · 镜像法</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0025" data-cat="C" data-name="解析函数" data-status="pending">
+<summary><span class="gloss-entry-name">解析函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在一个小区域里处处可导的复函数。它比“某点可导”强得多，会自动无穷次可导。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算围道积分、展开级数、解边值问题。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="38" data-start="37" data-end="39" data-snippet="解析"><button type="button" class="gloss-jump" data-block="38" data-start="37" data-end="39" data-snippet="解析">本征展开：与 Sturm–Liouville 接轨 · 解析</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0234" data-cat="C" data-name="泊松核" data-status="pending">
+<summary><span class="gloss-entry-name">泊松核</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一组随位置变化的权重，把边界上的温度按“离得越近越重”平均到内部一点。</dd>
+<dt>谁提出</dt><dd class="gloss-who">泊松（Poisson）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算圆盘内任一点的温度；解圆盘上的边值问题。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="39" data-start="6" data-end="9" data-snippet="泊松核"><button type="button" class="gloss-jump" data-block="39" data-start="6" data-end="9" data-snippet="泊松核">高维、镜像与泊松核 · 泊松核</button></li>
+<li class="gloss-occ" data-block="46" data-start="3" data-end="6" data-snippet="泊松核"><button type="button" class="gloss-jump" data-block="46" data-start="3" data-end="6" data-snippet="泊松核">高维、镜像与泊松核 · 泊松核</button></li>
+<li class="gloss-occ" data-block="47" data-start="96" data-end="99" data-snippet="泊松核"><button type="button" class="gloss-jump" data-block="47" data-start="96" data-end="99" data-snippet="泊松核">高维、镜像与泊松核 · 泊松核</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0257" data-cat="C" data-name="半空间" data-status="pending">
+<summary><span class="gloss-entry-name">半空间</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">被一个平面切开、只留一侧的空间，比如地面以上的空气。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算地面附近的温度、电场；配合镜像法使用。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="44" data-start="0" data-end="3" data-snippet="半空间"><button type="button" class="gloss-jump" data-block="44" data-start="0" data-end="3" data-snippet="半空间">高维、镜像与泊松核 · 半空间</button></li>
+<li class="gloss-occ" data-block="75" data-start="4" data-end="7" data-snippet="半空间"><button type="button" class="gloss-jump" data-block="75" data-start="4" data-end="7" data-snippet="半空间">练习 · 半空间</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0091" data-cat="T" data-name="Dirichlet 问题" data-status="pending">
+<summary><span class="gloss-entry-name">Dirichlet 问题</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">已知区域边界上的函数值，求区域内部满足拉普拉斯方程的那个函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">静电场、稳定温度场；用共形映射搬到标准区域。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="44" data-start="16" data-end="28" data-snippet="Dirichlet 问题"><button type="button" class="gloss-jump" data-block="44" data-start="16" data-end="28" data-snippet="Dirichlet 问题">高维、镜像与泊松核 · Dirichlet 问题</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0258" data-cat="C" data-name="镜像源" data-status="pending">
+<summary><span class="gloss-entry-name">镜像源</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">镜像法里放在边界另一侧的那个假想源。它并不真的存在，只负责凑出边界条件。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">构造半空间的格林函数；核对边界上是不是恰好为零。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="45" data-start="129" data-end="132" data-snippet="镜像源"><button type="button" class="gloss-jump" data-block="45" data-start="129" data-end="132" data-snippet="镜像源">高维、镜像与泊松核 · 镜像源</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0259" data-cat="C" data-name="余项" data-status="pending">
+<summary><span class="gloss-entry-name">余项</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把无穷级数砍掉尾巴后，被丢掉的那部分总和。它衡量“还差多少”。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">估误差有多大；决定要不要再多算一项。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="61" data-start="113" data-end="115" data-snippet="余项"><button type="button" class="gloss-jump" data-block="61" data-start="113" data-end="115" data-snippet="余项">算例：一维响应与本征展开核对 · 余项</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0063" data-cat="C" data-name="几何级数" data-status="pending">
+<summary><span class="gloss-entry-name">几何级数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">每一项乘同一个数的级数。|公比|&lt;1 时收敛，和是首项除以(1−公比)。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">展开 1/(1−z)、算收敛半径。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="61" data-start="152" data-end="156" data-snippet="几何级数"><button type="button" class="gloss-jump" data-block="61" data-start="152" data-end="156" data-snippet="几何级数">算例：一维响应与本征展开核对 · 几何级数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0229" data-cat="C" data-name="零本征值" data-status="pending">
+<summary><span class="gloss-entry-name">零本征值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">等于零的那个特殊数，对应一个永不衰减的常数形状。它让方程没法倒过来解。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释绝热棒为什么不冷却到零；判断能不能直接算格林函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="62" data-start="75" data-end="79" data-snippet="零本征值"><button type="button" class="gloss-jump" data-block="62" data-start="75" data-end="79" data-snippet="零本征值">算例：一维响应与本征展开核对 · 零本征值</button></li>
+<li class="gloss-occ" data-block="65" data-start="34" data-end="38" data-snippet="零本征值"><button type="button" class="gloss-jump" data-block="65" data-start="34" data-end="38" data-snippet="零本征值">边界：逆算子不存在时，这套写法怎么办 · 零本征值</button></li>
+<li class="gloss-occ" data-block="84" data-start="51" data-end="55" data-snippet="零本征值"><button type="button" class="gloss-jump" data-block="84" data-start="51" data-end="55" data-snippet="零本征值">练习 · 零本征值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0260" data-cat="C" data-name="逆算子" data-status="pending">
+<summary><span class="gloss-entry-name">逆算子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">能把方程“倒过来解”的那个算子，相当于矩阵求逆。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">说明格林函数就是它的核；判断解是否唯一。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="64" data-start="3" data-end="6" data-snippet="逆算子"><button type="button" class="gloss-jump" data-block="64" data-start="3" data-end="6" data-snippet="逆算子">边界：逆算子不存在时，这套写法怎么办 · 逆算子</button></li>
+<li class="gloss-occ" data-block="65" data-start="125" data-end="128" data-snippet="逆算子"><button type="button" class="gloss-jump" data-block="65" data-start="125" data-end="128" data-snippet="逆算子">边界：逆算子不存在时，这套写法怎么办 · 逆算子</button></li>
+<li class="gloss-occ" data-block="84" data-start="45" data-end="48" data-snippet="逆算子"><button type="button" class="gloss-jump" data-block="84" data-start="45" data-end="48" data-snippet="逆算子">练习 · 逆算子</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0261" data-cat="C" data-name="修正格林函数" data-status="pending">
+<summary><span class="gloss-entry-name">修正格林函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把源减去一个常数，让总源为零，好在不能倒过来解的情形下勉强定义出的核。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解绝热边界的温度；处理特殊数为零的问题。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="65" data-start="172" data-end="178" data-snippet="修正格林函数"><button type="button" class="gloss-jump" data-block="65" data-start="172" data-end="178" data-snippet="修正格林函数">边界：逆算子不存在时，这套写法怎么办 · 修正格林函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0172" data-cat="C" data-name="行波" data-status="pending">
+<summary><span class="gloss-entry-name">行波</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">整个波形保持形状、以固定速度往前跑的波，像队伍整体往前走。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释回声和声速；分析弦上传播的脉冲。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="67" data-start="125" data-end="127" data-snippet="行波"><button type="button" class="gloss-jump" data-block="67" data-start="125" data-end="127" data-snippet="行波">边界：逆算子不存在时，这套写法怎么办 · 行波</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0169" data-cat="C" data-name="热方程" data-status="pending">
+<summary><span class="gloss-entry-name">热方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">描写温度怎样从热的地方慢慢流到冷的地方的方程：某点的温度变化快慢，正比于周围有多不均匀。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算金属杆、房间、芯片的温度分布；算扩散。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="67" data-start="128" data-end="131" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="67" data-start="128" data-end="131" data-snippet="热方程">边界：逆算子不存在时，这套写法怎么办 · 热方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0228" data-cat="C" data-name="Neumann 边界" data-status="pending">
+<summary><span class="gloss-entry-name">Neumann 边界</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种边界规定：边上不许热量流出，也就是温度沿垂直边界的方向不再变化。</dd>
+<dt>谁提出</dt><dd class="gloss-who">诺伊曼（Neumann）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算保温杯里的温度；说明总热量为什么不减少。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="81" data-start="3" data-end="13" data-snippet="Neumann 边界"><button type="button" class="gloss-jump" data-block="81" data-start="3" data-end="13" data-snippet="Neumann 边界">练习 · Neumann 边界</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L3-17.html"><span class="dir">上一课 · L3-17</span><span class="to">← Sturm–Liouville 理论：本征函数的统一框架</span></a><a class="next" href="L3-19.html"><span class="dir">下一课 · L3-19</span><span class="to">球面与圆膜：边界形状怎样挑出基底 →</span></a></nav>
 
 </article>
@@ -389,5 +923,6 @@
   })();
 })();
 </script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

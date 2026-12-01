@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../assets/paper.css">
 <link rel="stylesheet" href="../assets/symbols.css">
 <script src="../assets/paper.js"></script>
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -44,17 +45,17 @@
   <details class="sol"><summary>对一下答案</summary><div class="a">
     <p>一、是 \(2/L\)，因为 \(\int_0^L\sin^2(n\pi x/L)\,\mathrm dx=L/2\)。\(1/\pi\) 是 \([-\pi,\pi]\) 上的约定，换区间就换因子；见 <a href="L3-07.html">L3-07</a>。</p>
     <p>二、\(\lambda\lt0\) 时解是 \(\cosh,\sinh\)，两个端点只能同时逼出系数为零；\(\lambda=0\) 时是直线，同样只有零解。只有 \(\lambda\gt0\) 才留得下正弦；见 <a href="../vol2/L1-25.html">L1-25</a> 的常系数方程部分。</p>
-    <p>三、\(\sqrt\pi\)。本节的热核归一化要用它，峰值乘宽度正好把这个常数吃掉。</p>
+    <p>三、\(\sqrt\pi\)。本节的<span class="term" data-cat="C" data-term="t-vol04-0166" data-block="6" data-start="18" data-end="20" tabindex="0">热核</span>归一化要用它，峰值乘宽度正好把这个常数吃掉。</p>
   </div></details>
 </div>
 
 <p class="lede">先记账。取棒上一小段，看单位时间里流进多少热、流出多少热，差的那一点就用来升温。账单写得越细，方程越简单：一个时间导数等于扩散率乘两个空间导数。剩下的工作，全在解这个式子。</p>
 
-<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="laplace" data-vol="4">∇²</button> 拉普拉斯算符、<button type="button" class="sym-hit" data-sym="phi" data-vol="4">φ</button> 场的取值、<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> 本征值、<button type="button" class="sym-hit" data-sym="Fourier" data-vol="4">ℱ</button> 傅里叶变换。点一下看卡片。</p>
+<p class="sym-line">先认四个符号：<button type="button" class="sym-hit" data-sym="laplace" data-vol="4"><span class="term" data-cat="C" data-term="t-vol04-0029" data-block="8" data-start="7" data-end="9" tabindex="0">∇²</span></button> 拉普拉斯算符、<button type="button" class="sym-hit" data-sym="phi" data-vol="4">φ</button> 场的取值、<button type="button" class="sym-hit" data-sym="lambdaN" data-vol="4">λ<sub>n</sub></button> <span class="term" data-cat="C" data-term="t-vol04-0180" data-block="8" data-start="27" data-end="30" tabindex="0">本征值</span>、<button type="button" class="sym-hit" data-sym="Fourier" data-vol="4">ℱ</button> <span class="term" data-cat="C" data-term="t-vol04-0117" data-block="8" data-start="33" data-end="38" tabindex="0">傅里叶变换</span>。点一下看卡片。</p>
 
 <h2 id="s-L3-15-01">一根细棒的热量账本</h2>
 
-<p>细棒上取区间 \([x,x+\mathrm dx]\)。单位长度储存的热量正比于温度：\(\rho c_p u\)，其中 \(\rho\) 是密度、\(c_p\) 是比热、\(u\) 是温度。热流密度记作 \(q\)，单位是 \(\mathrm{W/m^2}\)，方向沿 \(+x\) 为正。傅里叶定律说热流正比于温度梯度，并且往低温方向流：</p>
+<p>细棒上取区间 \([x,x+\mathrm dx]\)。单位长度储存的热量正比于温度：\(\rho c_p u\)，其中 \(\rho\) 是密度、\(c_p\) 是<span class="term" data-cat="C" data-term="t-vol04-0219" data-block="10" data-start="83" data-end="85" tabindex="0">比热</span>、\(u\) 是温度。<span class="term" data-cat="C" data-term="t-vol04-0220" data-block="10" data-start="96" data-end="100" tabindex="0">热流密度</span>记作 \(q\)，单位是 \(\mathrm{W/m^2}\)，方向沿 \(+x\) 为正。<span class="term" data-cat="C" data-term="t-vol04-0221" data-block="10" data-start="146" data-end="151" tabindex="0">傅里叶定律</span>说热流正比于温度梯度，并且往低温方向流：</p>
 
 <div class="eq" id="eq-4-3-15-01">
   \[ q=-k\,u_x,\qquad k\ \text{是导热系数}. \]
@@ -80,15 +81,15 @@
 
 <h2 id="s-L3-15-02">时间一阶，为什么只要一个初值</h2>
 
-<p>方程对时间是一阶的，所以只要 \(u(x,0)\) 一个初始条件，往后每个时刻都被定死；边界条件另给。波动方程对时间是二阶，必须同时知道初始位移和初始速度。差别不在数学技巧，而在物理：热传导没有惯性。温度场没有“动量”可以继承，某一刻的温度分布本身就决定了下一刻往哪边走。</p>
+<p>方程对时间是一阶的，所以只要 \(u(x,0)\) 一个<span class="term" data-cat="C" data-term="t-vol04-0212" data-block="16" data-start="28" data-end="32" tabindex="0">初始条件</span>，往后每个时刻都被定死；边界条件另给。<span class="term" data-cat="C" data-term="t-vol04-0171" data-block="16" data-start="51" data-end="55" tabindex="0">波动方程</span>对时间是二阶，必须同时知道初始位移和初始速度。差别不在数学技巧，而在物理：热传导没有惯性。温度场没有“动量”可以继承，某一刻的温度<span class="term" data-cat="C" data-term="t-vol04-0118" data-block="16" data-start="120" data-end="122" tabindex="0">分布</span>本身就决定了下一刻往哪边走。</p>
 
-<p>代价是传播速度。抛物型方程不允许特征线，信息向所有方向同时扩散。初值取一个 δ 热点，只要 \(t\gt0\)，整根无限长棒上处处非零，解是高斯型的热核：</p>
+<p>代价是传播速度。<span class="term" data-cat="C" data-term="t-vol04-0199" data-block="17" data-start="8" data-end="11" tabindex="0">抛物型</span>方程不允许<span class="term" data-cat="C" data-term="t-vol04-0174" data-block="17" data-start="16" data-end="19" tabindex="0">特征线</span>，信息向所有方向同时扩散。初值取一个 δ 热点，只要 \(t\gt0\)，整根无限长棒上处处非零，解是高斯型的<span class="term" data-cat="C" data-term="t-vol04-0166" data-block="17" data-start="74" data-end="76" tabindex="0">热核</span>：</p>
 
 <div class="eq" id="eq-4-3-15-04">
   \[ G(x,t)=\frac{1}{\sqrt{4\pi\alpha t}}\exp\!\left(-\frac{x^2}{4\alpha t}\right),\qquad \int_{-\infty}^{\infty}G\,\mathrm dx=1. \]
 </div>
 
-<p>峰值按 \(1/\sqrt t\) 下降，宽度按 \(\sqrt t\) 增长；峰高乘 \(\sqrt{4\pi\alpha t}\) 恰好是 \(1\)，归一化又让总面积严格保持为 \(1\)。热量既没多也没少，只是摊开了。波动方程的波前以有限速度 \(c\) 推进，波前之外严格为零；热方程没有这样一条干净的边界。把“任意小的时间后全轴都热了”当成悖论，是把扩散当成了推进：它从不搬运物质，只抹平差异。</p>
+<p>峰值按 \(1/\sqrt t\) 下降，宽度按 \(\sqrt t\) 增长；峰高乘 \(\sqrt{4\pi\alpha t}\) 恰好是 \(1\)，归一化又让总面积严格保持为 \(1\)。热量既没多也没少，只是摊开了。波动方程的波前以有限速度 \(c\) 推进，波前之外严格为零；<span class="term" data-cat="C" data-term="t-vol04-0169" data-block="18" data-start="144" data-end="147" tabindex="0">热方程</span>没有这样一条干净的边界。把“任意小的时间后全轴都热了”当成悖论，是把扩散当成了推进：它从不搬运物质，只抹平差异。</p>
 
 <figure class="lab" id="fig-heat">
   <div class="lab-head"><span class="fig-no">图 3-05</span><h3>热核：峰值变矮、宽度变宽，面积始终是一</h3></div>
@@ -117,19 +118,19 @@
   \[ X=A\cos\mu x+B\sin\mu x,\qquad X(0)=0\Rightarrow A=0,\qquad X(L)=0\Rightarrow \sin\mu L=0. \]
 </div>
 
-<p>于是 \(\mu L=n\pi\)，本征值与对应的形状都离散了：</p>
+<p>于是 \(\mu L=n\pi\)，<span class="term" data-cat="C" data-term="t-vol04-0180" data-block="25" data-start="18" data-end="21" tabindex="0">本征值</span>与对应的形状都离散了：</p>
 
 <div class="eq" id="eq-4-3-15-07"><span class="no">(4.3.10)</span>
   \[ \lambda_n=\left(\frac{n\pi}{L}\right)^2,\qquad X_n(x)=\sin\frac{n\pi x}{L},\qquad n=1,2,3,\dots \]
 </div>
 
-<p>本征值不是可以任选的旋钮，它是“能被两端钉住的驻波频率”。\(n=1\) 是基模，半个正弦；\(n=2\) 是一个完整的正弦，中间多一个节点；每增加一模，空间振荡加倍，本征值按 \(n^2\) 增长。时间因子是</p>
+<p>本征值不是可以任选的旋钮，它是“能被两端钉住的<span class="term" data-cat="C" data-term="t-vol04-0211" data-block="26" data-start="23" data-end="25" tabindex="0">驻波</span>频率”。\(n=1\) 是<span class="term" data-cat="C" data-term="t-vol04-0222" data-block="26" data-start="38" data-end="40" tabindex="0">基模</span>，半个正弦；\(n=2\) 是一个完整的正弦，中间多一个<span class="term" data-cat="C" data-term="t-vol04-0214" data-block="26" data-start="68" data-end="70" tabindex="0">节点</span>；每增加一<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="26" data-start="75" data-end="76" tabindex="0">模</span>，空间振荡加倍，本征值按 \(n^2\) 增长。时间因子是</p>
 
 <div class="eq" id="eq-4-3-15-08">
   \[ T_n(t)=\mathrm e^{-\alpha\lambda_n t}=\mathrm e^{-\alpha n^2\pi^2 t/L^2}, \]
 </div>
 
-<p>只衰减、不振荡。波动方程的时间因子是 \(\mathrm e^{\pm\mathrm i\omega t}\)，热方程没有虚数指数：它不做往返，只朝一个方向走。</p>
+<p>只衰减、不振荡。<span class="term" data-cat="C" data-term="t-vol04-0171" data-block="27" data-start="8" data-end="12" tabindex="0">波动方程</span>的时间因子是 \(\mathrm e^{\pm\mathrm i\omega t}\)，<span class="term" data-cat="C" data-term="t-vol04-0169" data-block="27" data-start="56" data-end="59" tabindex="0">热方程</span>没有虚数指数：它不做往返，只朝一个方向走。</p>
 
 <div class="wrong">
   <p><b>保留负本征值和时间增长项。</b>取 \(\lambda=-4\)，把时间因子写成 \(\mathrm e^{+4\alpha t}\)，还觉得“另一个解”。齐次边界条件已经把 \(\lambda\lt0\) 的支路全部排除；若计算中出现增长的指数，一定是边界符号、方程符号或本征值代入错了。能量法也会给出同一结论：零边界下 \(\lambda\ge0\)。</p>
@@ -143,7 +144,7 @@
   \[ u(x,t)=\sum_{n=1}^{\infty}b_n\,\mathrm e^{-\alpha n^2\pi^2 t/L^2}\sin\frac{n\pi x}{L},\qquad b_n=\frac{2}{L}\int_0^L u_0(x)\sin\frac{n\pi x}{L}\,\mathrm dx. \]
 </div>
 
-<p>系数来自初值。令 \(t=0\)，要求 \(\sum b_n\sin(n\pi x/L)=u_0(x)\)。两边乘 \(\sin(m\pi x/L)\)，在 \([0,L]\) 上积分，正交性</p>
+<p>系数来自初值。令 \(t=0\)，要求 \(\sum b_n\sin(n\pi x/L)=u_0(x)\)。两边乘 \(\sin(m\pi x/L)\)，在 \([0,L]\) 上积分，<span class="term" data-cat="C" data-term="t-vol04-0034" data-block="31" data-start="93" data-end="96" tabindex="0">正交性</span></p>
 
 <div class="eq" id="eq-4-3-15-10">
   \[ \int_0^L\sin\frac{n\pi x}{L}\sin\frac{m\pi x}{L}\,\mathrm dx=\frac{L}{2}\delta_{nm} \]
@@ -151,13 +152,13 @@
 
 <p>把无穷和压成一项，解出 \(b_m\)。归一化因子是 \(2/L\)，不是 \(1/\pi\)：区间长度不同，因子就不同；\(1/\pi\) 是 \([-\pi,\pi]\) 上的约定，搬到这里会整体差一个系数。</p>
 
-<p>第 \(n\) 模的时间常数是</p>
+<p>第 \(n\) <span class="term" data-cat="C" data-term="t-vol04-0007" data-block="33" data-start="8" data-end="9" tabindex="0">模</span>的时间常数是</p>
 
 <div class="eq" id="eq-4-3-15-11">
   \[ \tau_n=\frac{1}{\alpha\lambda_n}=\frac{L^2}{\alpha n^2\pi^2},\qquad \tau_1=\frac{L^2}{\alpha\pi^2}. \]
 </div>
 
-<p>高频模按 \(1/n^2\) 缩短寿命：\(n=10\) 的起伏比基模快一百倍消失。“抹平”不是什么神秘的平均，而是高阶谐波先死。又因为只要 \(t\gt0\)，每个指数都严格为正，级数逐项求导任意多次都一致收敛：初值哪怕只有 \(C^0\)，\(t\gt0\) 的解也立刻是 \(C^\infty\)。热方程对初值做的是瞬时消毒。</p>
+<p>高频模按 \(1/n^2\) 缩短寿命：\(n=10\) 的起伏比<span class="term" data-cat="C" data-term="t-vol04-0222" data-block="34" data-start="33" data-end="35" tabindex="0">基模</span>快一百倍消失。“抹平”不是什么神秘的平均，而是高阶<span class="term" data-cat="C" data-term="t-vol04-0101" data-block="34" data-start="60" data-end="62" tabindex="0">谐波</span>先死。又因为只要 \(t\gt0\)，每个指数都严格为正，级数逐项求导任意多次都<span class="term" data-cat="C" data-term="t-vol04-0064" data-block="34" data-start="102" data-end="106" tabindex="0">一致收敛</span>：初值哪怕只有 \(C^0\)，\(t\gt0\) 的解也立刻是 \(C^\infty\)。<span class="term" data-cat="C" data-term="t-vol04-0169" data-block="34" data-start="152" data-end="155" tabindex="0">热方程</span>对初值做的是瞬时消毒。</p>
 
 <figure class="lab" id="fig-modes">
   <div class="lab-head"><span class="fig-no">图 3-06</span><h3>初值被拆成奇次正弦，高次模先哑</h3></div>
@@ -170,7 +171,7 @@
   <figcaption class="lab-foot"><p>取 \(L=1\ \mathrm{m}\)、\(\alpha=1\ \mathrm{m^2/s}\)、初温均匀为 \(1\ \mathrm{K}\)，时刻 \(t=0.02\ \mathrm{s}\)，部分和取到 \(n=9\)。金色虚线是初值，青色曲线是截断和；右柱是各奇次模的当前幅度 \(b_n(t)=\frac{4}{n\pi}\mathrm e^{-n^2\pi^2t}\)。\(n=1\) 还有 \(1.045\)，\(n=3\) 只剩 \(0.0718\)，\(n=5\) 已是 \(0.0018\)，\(n=9\) 基本归零。时间每往前走一点，高阶模掉得比低阶快 \(n^2\) 倍——这就是“抹平”的全部机关，没有别的平均过程。</p></figcaption>
 </figure>
 
-<h2 id="s-L3-15-05">有源时先找稳态</h2>
+<h2 id="s-L3-15-05">有源时先找<span class="term" data-cat="C" data-term="t-vol04-0179" data-block="37" data-start="5" data-end="7" tabindex="0">稳态</span></h2>
 
 <p>内部有热源时方程多一项：\(u_t=\alpha u_{xx}+f(x,t)\)，\(f\) 的单位是 K/s。若源与边界都不随时间变，先找不随时间变的 \(w(x)\)：</p>
 
@@ -190,7 +191,7 @@
   \[ v_t=\alpha v_{xx}+(\alpha w''+f)=\alpha v_{xx},\qquad v(0,t)=v(L,t)=0. \]
 </div>
 
-<p>\(v\) 是一个标准的齐次问题，可用上一段的级数解。而 \(v\to0\) 说明 \(u\to w\)：稳态是长时间极限，暂态是指数衰减的尾巴。求稳态直接积分，求暂态才展开成正弦，两套工具不要混用。反过来，拿级数去求稳态也行，但要算无穷多项；拿积分去求暂态则无从下手。</p>
+<p>\(v\) 是一个标准的齐次问题，可用上一段的级数解。而 \(v\to0\) 说明 \(u\to w\)：稳态是长时间极限，<span class="term" data-cat="C" data-term="t-vol04-0223" data-block="41" data-start="62" data-end="64" tabindex="0">暂态</span>是指数衰减的尾巴。求稳态直接积分，求暂态才展开成正弦，两套工具不要混用。反过来，拿级数去求稳态也行，但要算无穷多项；拿积分去求暂态则无从下手。</p>
 
 <p>稳态不一定存在。两端绝热时，全棒热量守恒：</p>
 
@@ -208,15 +209,15 @@
   \[ \text{Dirichlet}:\ u=0;\qquad \text{Neumann}:\ u_x=0;\qquad \text{Robin}:\ -k u_x=h(u-u_{\mathrm{env}}). \]
 </div>
 
-<p>Dirichlet 是两端固定温度。上面用的谱 \(\lambda_n=(n\pi/L)^2\)、\(n\ge1\) 全为正，所有模指数归零，整条曲线向零下沉。</p>
+<p>Dirichlet 是两端固定温度。上面用的谱 \(\lambda_n=(n\pi/L)^2\)、\(n\ge1\) 全为正，所有<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="46" data-start="65" data-end="66" tabindex="0">模</span>指数归零，整条曲线向零下沉。</p>
 
-<p>Neumann 是两端绝热。\(X'(0)=X'(L)=0\) 选出的不是正弦而是余弦，\(\cos(n\pi x/L)\)，并且 \(n=0,1,2,\dots\)。多出来的 \(n=0\) 对应 \(\lambda_0=0\)，本征函数是常数 \(1\)，时间因子 \(\mathrm e^0=1\)，永不衰减。它的物理含义是平均温度守恒：热量出不去，整根棒的平均值只能保持。同一个阶跃初值，Dirichlet 下两端被钉在零、整条曲线沉下去；Neumann 下两端变平、斜率零，平均 \(0.5\) 被锁死，只剩起伏被抹掉。</p>
+<p>Neumann 是两端绝热。\(X'(0)=X'(L)=0\) 选出的不是正弦而是余弦，\(\cos(n\pi x/L)\)，并且 \(n=0,1,2,\dots\)。多出来的 \(n=0\) 对应 \(\lambda_0=0\)，<span class="term" data-cat="C" data-term="t-vol04-0103" data-block="47" data-start="116" data-end="120" tabindex="0">本征函数</span>是常数 \(1\)，时间因子 \(\mathrm e^0=1\)，永不衰减。它的物理含义是平均温度守恒：热量出不去，整根棒的平均值只能保持。同一个阶跃初值，Dirichlet 下两端被钉在零、整条曲线沉下去；Neumann 下两端变平、斜率零，平均 \(0.5\) 被锁死，只剩起伏被抹掉。</p>
 
 <div class="wrong">
   <p><b>绝热棒仍令温度趋于零。</b>解 Neumann 问题时把解写成只有 \(n\ge1\) 的余弦级数，于是 \(t\to\infty\) 时温度归零。零模被漏掉了。正确极限是初值的平均 \(\frac1L\int_0^Lu_0\,\mathrm dx\)：绝热边界把总热量锁死，棒不会冷却到零，只会把起伏抹平，留下一个常数。这个错误在数值上不容易露馅——开头几十步看起来一直对，只有跑得足够久才暴露。</p>
 </div>
 
-<p>Robin 边界把内部导热与外部对流接起来，本征值由超越方程 \(\tan(\mu L)=\frac{h}{k\mu}\) 给出，没有初等显式解。它夹在两者之间：\(h\to\infty\) 时边壁被强行拉到环境温度，退化为 Dirichlet；\(h\to0\) 时边壁几乎不散热，退化为 Neumann。第 17 课的 Sturm–Liouville 理论会把这三类边界放进同一个框架。</p>
+<p><span class="term" data-cat="C" data-term="t-vol04-0224" data-block="49" data-start="0" data-end="8" tabindex="0">Robin 边界</span>把内部导热与外部对流接起来，<span class="term" data-cat="C" data-term="t-vol04-0180" data-block="49" data-start="22" data-end="25" tabindex="0">本征值</span>由<span class="term" data-cat="C" data-term="t-vol04-0225" data-block="49" data-start="26" data-end="30" tabindex="0">超越方程</span> \(\tan(\mu L)=\frac{h}{k\mu}\) 给出，没有初等显式解。它夹在两者之间：\(h\to\infty\) 时边壁被强行拉到环境温度，<span class="term" data-cat="C" data-term="t-vol04-0053" data-block="49" data-start="109" data-end="111" tabindex="0">退化</span>为 Dirichlet；\(h\to0\) 时边壁几乎不散热，退化为 Neumann。第 17 课的 <span class="term" data-cat="T" data-term="t-vol04-0105" data-block="49" data-start="162" data-end="177" tabindex="0">Sturm–Liouville</span> 理论会把这三类边界放进同一个框架。</p>
 
 <p>本征值非负还有一条不依赖显式解的证明。对零边界，</p>
 
@@ -224,7 +225,7 @@
   \[ \frac{\mathrm d}{\mathrm dt}\int_0^L u^2\,\mathrm dx=2\int_0^L uu_t\,\mathrm dx=2\alpha\int_0^L uu_{xx}\,\mathrm dx=2\alpha\Bigl[uu_x\Bigr]_0^L-2\alpha\int_0^L u_x^2\,\mathrm dx. \]
 </div>
 
-<p>方括号在 Dirichlet（\(u=0\)）与 Neumann（\(u_x=0\)）下都为零，剩下 \(-2\alpha\int u_x^2\le0\)。\(L^2\) 范数单调不增，等号只在 \(u_x\equiv0\) 时成立。这一条同时给出三件事：\(\lambda\ge0\)、解对初值连续依赖、以及最大值原理的雏形——温度不会凭空造出新的极值。</p>
+<p>方括号在 Dirichlet（\(u=0\)）与 Neumann（\(u_x=0\)）下都为零，剩下 \(-2\alpha\int u_x^2\le0\)。\(L^2\) 范数单调不增，等号只在 \(u_x\equiv0\) 时成立。这一条同时给出三件事：\(\lambda\ge0\)、解对初值连续依赖、以及<span class="term" data-cat="T" data-term="t-vol04-0059" data-block="51" data-start="155" data-end="160" tabindex="0">最大值原理</span>的雏形——温度不会凭空造出新的<span class="term" data-cat="C" data-term="t-vol04-0162" data-block="51" data-start="175" data-end="177" tabindex="0">极值</span>。</p>
 
 <h2 id="s-L3-15-07">算例：铜棒冷到中点</h2>
 
@@ -250,11 +251,11 @@
 
 <p>代入 \(t=230.3\ \mathrm s\)：\(\mathrm e^{-1}=0.36788\)，\(\mathrm e^{-9}=1.234\times10^{-4}\)，\(\mathrm e^{-25}=1.39\times10^{-11}\)。括号 \(=0.36788+\frac13(1.234\times10^{-4})=0.36792\)，乘 \(400/\pi=127.32\)，得 \(u\approx46.9\ {}^\circ\mathrm C\)。</p>
 
-<p>一个时间常数只降到 \(46.8\%\)。原因不是 \(2/\pi\)：\(2/\pi=0.637\) 是正弦基模在全长上的平均值，而中点的基模值是 \(1\)。均匀初温 \(100\) 在基模上的投影幅度是 \(\frac4\pi\times100=127.3\)，乘 \(\mathrm e^{-1}=0.3679\) 得 \(46.8\)。第三模此时只剩 \(10^{-4}\) 量级，曲线肉眼看上去已是纯正弦。</p>
+<p>一个时间常数只降到 \(46.8\%\)。原因不是 \(2/\pi\)：\(2/\pi=0.637\) 是正弦<span class="term" data-cat="C" data-term="t-vol04-0222" data-block="58" data-start="55" data-end="57" tabindex="0">基模</span>在全长上的平均值，而中点的基模值是 \(1\)。均匀初温 \(100\) 在基模上的投影幅度是 \(\frac4\pi\times100=127.3\)，乘 \(\mathrm e^{-1}=0.3679\) 得 \(46.8\)。第三<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="58" data-start="175" data-end="176" tabindex="0">模</span>此时只剩 \(10^{-4}\) 量级，曲线肉眼看上去已是纯正弦。</p>
 
 <p>量纲：\(\tau=L^2/\alpha\) 是 \(\mathrm{(m^2)/(m^2/s)}=\mathrm s\)；指数 \(\alpha\lambda t\) 是 \((\mathrm{m^2/s})(1/\mathrm{m^2})(\mathrm s)\)，无量纲；\(b_n\) 与 \(u\) 同为 K。适用条件：棒足够细、横向温度均匀、\(\alpha\) 为常数、两端理想恒温。</p>
 
-<p><b>算例 15.2。</b>同材料细杆 \(L=0.20\ \mathrm m\)，\(\alpha=1.10\times10^{-4}\ \mathrm{m^2/s}\)，两端 \(0\ {}^\circ\mathrm C\)，内部均匀生热 \(f=1.0\ \mathrm{K/s}\)。稳态满足 \(\alpha w''=-f\)，积分两次并用 \(w(0)=w(L)=0\) 定常数：</p>
+<p><b>算例 15.2。</b>同材料细杆 \(L=0.20\ \mathrm m\)，\(\alpha=1.10\times10^{-4}\ \mathrm{m^2/s}\)，两端 \(0\ {}^\circ\mathrm C\)，内部均匀生热 \(f=1.0\ \mathrm{K/s}\)。<span class="term" data-cat="C" data-term="t-vol04-0179" data-block="60" data-start="140" data-end="142" tabindex="0">稳态</span>满足 \(\alpha w''=-f\)，积分两次并用 \(w(0)=w(L)=0\) 定常数：</p>
 
 <div class="eq" id="eq-4-3-15-21">
   \[ w(x)=\frac{f}{2\alpha}x(L-x),\qquad w_{\max}=w(L/2)=\frac{fL^2}{8\alpha}. \]
@@ -272,18 +273,18 @@
 
 <h2 id="s-L3-15-08">边界：把棒当一维、把 α 当常数，什么时候不成立</h2>
 
-<p>“横向温度均匀”这条假设撑起了整个一维模型。它要求棒的毕奥数 \(hL/k\) 很小：内部导热远快于表面散热，横截面上的温差可以忽略。棒变粗、表面散热变强，横向就有了真实的温度梯度，方程必须升到二维或三维，一维解给出的中点温度会偏。铝棒和铜棒能这么算，粗钢锭不能。</p>
+<p>“横向温度均匀”这条假设撑起了整个一维<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="65" data-start="19" data-end="20" tabindex="0">模</span>型。它要求棒的<span class="term" data-cat="C" data-term="t-vol04-0226" data-block="65" data-start="27" data-end="30" tabindex="0">毕奥数</span> \(hL/k\) 很小：内部导热远快于表面散热，横截面上的温差可以忽略。棒变粗、表面散热变强，横向就有了真实的温度梯度，方程必须升到二维或三维，一维解给出的中点温度会偏。铝棒和铜棒能这么算，粗钢锭不能。</p>
 
-<p>\(\alpha\) 为常数也不总成立。导热系数随温度变化时，方程变成 \(u_t=(k(u)u_x)_x/(\rho c_p)\)，是拟线性的，本征值不再固定，叠加原理失效。相变材料更麻烦：熔化潜热会在某个温度上制造一个“热汇”，温度曲线在那里折一下。</p>
+<p>\(\alpha\) 为常数也不总成立。导热系数随温度变化时，方程变成 \(u_t=(k(u)u_x)_x/(\rho c_p)\)，是<span class="term" data-cat="C" data-term="t-vol04-0208" data-block="66" data-start="68" data-end="71" tabindex="0">拟线性</span>的，<span class="term" data-cat="C" data-term="t-vol04-0180" data-block="66" data-start="73" data-end="76" tabindex="0">本征值</span>不再固定，叠加原理失效。相变材料更麻烦：熔化潜热会在某个温度上制造一个“热汇”，温度曲线在那里折一下。</p>
 
-<p>最后是“无限传播速度”。热方程把它当成数学事实接受下来，但真实材料里热量由声子、电子搬运，速度有限。当时间短到与载流子弛豫时间可比，热方程失效，要换成 Cattaneo 型方程或直接做动理学。所以这个方程管的是“慢”过程：温度变化的时间尺度远大于微观碰撞时间。它不解释热是什么，只描述热怎么摊平——下一课把时间整个拿掉，只剩平衡，账本会变成另一种形状。</p>
+<p>最后是“无限传播速度”。<span class="term" data-cat="C" data-term="t-vol04-0169" data-block="67" data-start="12" data-end="15" tabindex="0">热方程</span>把它当成数学事实接受下来，但真实材料里热量由声子、电子搬运，速度有限。当时间短到与载流子弛豫时间可比，热方程失效，要换成 <span class="term" data-cat="C" data-term="t-vol04-0227" data-block="67" data-start="76" data-end="88" tabindex="0">Cattaneo 型方程</span>或直接做动理学。所以这个方程管的是“慢”过程：温度变化的时间尺度远大于微观碰撞时间。它不解释热是什么，只描述热怎么摊平——下一课把时间整个拿掉，只剩平衡，账本会变成另一种形状。</p>
 
 <h2 id="s-L3-15-09">练习</h2>
 
 <div class="ex">
   <p class="q"><span class="n">1</span><span class="tag">基础</span><span>杆长 \(\pi\)，\(\alpha=1\)，两端零温，初值 \(u_0(x)=\sin3x\)。求 \(u(x,t)\)。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p><b>识别本征模：</b>\(L=\pi\) 时本征函数是 \(\sin(nx)\)，本征值 \(\lambda_n=n^2\)。初值恰好是 \(n=3\) 的模，故 \(b_3=1\)，其余为零。</p>
+    <p><b>识别本征<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="70" data-start="4" data-end="5" tabindex="0">模</span>：</b>\(L=\pi\) 时<span class="term" data-cat="C" data-term="t-vol04-0103" data-block="70" data-start="17" data-end="21" tabindex="0">本征函数</span>是 \(\sin(nx)\)，<span class="term" data-cat="C" data-term="t-vol04-0180" data-block="70" data-start="36" data-end="39" tabindex="0">本征值</span> \(\lambda_n=n^2\)。初值恰好是 \(n=3\) 的模，故 \(b_3=1\)，其余为零。</p>
     <p><b>解：</b>\(u(x,t)=\mathrm e^{-9t}\sin3x\)。<b>核对：</b>\(u_t=-9\mathrm e^{-9t}\sin3x\)，\(u_{xx}=-9\mathrm e^{-9t}\sin3x\)，满足 \(u_t=u_{xx}\)；两端 \(\sin0=\sin3\pi=0\)。</p>
     <p><b>要点：</b>初值是单一本征函数时，形状不变，幅度按 \(\mathrm e^{-9t}\) 衰减；一般初值才需要无穷叠加。</p>
   </div></details>
@@ -292,25 +293,561 @@
 <div class="ex">
   <p class="q"><span class="n">2</span><span class="tag">变形</span><span>杆 \([0,L]\) 两端绝热，初值 \(u_0(x)=x\)。求 \(u(x,t)\) 与 \(t\to\infty\) 的极限。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p><b>余弦展开：</b>Neumann 边界的本征函数是 \(\cos(n\pi x/L)\)，\(n=0,1,2,\dots\)，\(\lambda_n=(n\pi/L)^2\)。常数项 \(a_0/2=\frac1L\int_0^Lx\,\mathrm dx=L/2\)。</p>
+    <p><b>余弦展开：</b><span class="term" data-cat="C" data-term="t-vol04-0228" data-block="74" data-start="5" data-end="15" tabindex="0">Neumann 边界</span>的本征函数是 \(\cos(n\pi x/L)\)，\(n=0,1,2,\dots\)，\(\lambda_n=(n\pi/L)^2\)。常数项 \(a_0/2=\frac1L\int_0^Lx\,\mathrm dx=L/2\)。</p>
     <p><b>系数：</b>\(a_n=\frac{2}{L}\int_0^Lx\cos\frac{n\pi x}{L}\,\mathrm dx=\frac{2L}{n^2\pi^2}\bigl[(-1)^n-1\bigr]\)。奇 \(n\) 给 \(-4L/(n^2\pi^2)\)，偶 \(n\) 为零。</p>
     <p><b>解：</b>\(u(x,t)=\frac L2-\frac{4L}{\pi^2}\sum_{n\ \mathrm{odd}}\frac{1}{n^2}\mathrm e^{-\alpha n^2\pi^2t/L^2}\cos\frac{n\pi x}{L}\)。</p>
     <p><b>两个核对：</b>\(t=0\)、\(x=0\) 时 \(\frac L2-\frac{4L}{\pi^2}\cdot\frac{\pi^2}{8}=0\)（用 \(\sum_{n\ \mathrm{odd}}n^{-2}=\pi^2/8\)）；\(t\to\infty\) 只剩 \(L/2\)，等于初值平均。绝热边界把总热量锁死，平均值无处可去。</p>
-    <p><b>要点：</b>零本征值就是守恒量的数学化身：绝热对称性给出守恒律，守恒律给出不衰减的常数模。</p>
+    <p><b>要点：</b><span class="term" data-cat="C" data-term="t-vol04-0229" data-block="78" data-start="3" data-end="7" tabindex="0">零本征值</span>就是守恒量的数学化身：绝热对称性给出守恒律，守恒律给出不衰减的常数模。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>两端绝热、内部恒源 \(f=1\gt0\)，稳态存在吗？解会长成什么样？</span></p>
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>两端绝热、内部恒源 \(f=1\gt0\)，<span class="term" data-cat="C" data-term="t-vol04-0179" data-block="79" data-start="28" data-end="30" tabindex="0">稳态</span>存在吗？解会长成什么样？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>能量账：</b>\(\frac{\mathrm d}{\mathrm dt}\int_0^L u\,\mathrm dx=\alpha[u_x]_0^L+\int_0^Lf\,\mathrm dx=0+L\)。绝热给 \(u_x=0\)，总热量以恒定速率 \(L\) 增加，稳态不存在。</p>
-    <p><b>解的结构：</b>拆成“线性上升加齐次暂态”：\(u(x,t)=t+C+v(x,t)\)。代回得 \(u_t=1+v_t\)、\(\alpha u_{xx}+f=\alpha v_{xx}+1\)，故 \(v_t=\alpha v_{xx}\)；绝热边界给 \(v_x(0,t)=v_x(L,t)=0\)，展开为余弦模</p>
+    <p><b>解的结构：</b>拆成“线性上升加齐次<span class="term" data-cat="C" data-term="t-vol04-0223" data-block="81" data-start="15" data-end="17" tabindex="0">暂态</span>”：\(u(x,t)=t+C+v(x,t)\)。代回得 \(u_t=1+v_t\)、\(\alpha u_{xx}+f=\alpha v_{xx}+1\)，故 \(v_t=\alpha v_{xx}\)；绝热边界给 \(v_x(0,t)=v_x(L,t)=0\)，展开为余弦模</p>
     <div class="eq" id="eq-4-3-15-23">\[ v(x,t)=\sum_{n\ge1}a_n\mathrm e^{-\alpha(n\pi/L)^2t}\cos\frac{n\pi x}{L},\qquad u=t+C+v. \]</div>
     <p>这些模指数衰减，长时间后 \(u\approx t+C\)：整条曲线以恒定速率 \(1\ \mathrm{K/s}\) 平移上升。特解是 \(t\)，不是 \(t+x^2/(2\alpha)\)——把后者代回会多出一个常数源项。</p>
     <p><b>判据：</b>稳态存在当且仅当源的总收支与边界流出能平衡，即 \(\int_0^Lf\,\mathrm dx+[\alpha u_x]_{\mathrm{boundary}}=0\)。绝热时要求 \(\int f=0\)。找不到稳态不是解方程失败，是温度真的会一直升。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L3-15">
+<h2 id="glossary-title-L3-15">本节词条 <small>54 处 · 34 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol04-0166" data-cat="C" data-name="热核" data-status="pending">
+<summary><span class="gloss-entry-name">热核</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在一点放一个单位热源后，温度随时间摊开的那条钟形曲线；时间越久越宽越矮，总面积不变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算任意初始温度之后的分布；算扩散和随机游走。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="18" data-end="20" data-snippet="热核"><button type="button" class="gloss-jump" data-block="6" data-start="18" data-end="20" data-snippet="热核">本节开头 · 热核</button></li>
+<li class="gloss-occ" data-block="17" data-start="74" data-end="76" data-snippet="热核"><button type="button" class="gloss-jump" data-block="17" data-start="74" data-end="76" data-snippet="热核">时间一阶，为什么只要一个初值 · 热核</button></li>
+<li class="gloss-occ" data-block="19" data-start="0" data-end="2" data-snippet="热核"><button type="button" class="gloss-jump" data-block="19" data-start="0" data-end="2" data-snippet="热核">时间一阶，为什么只要一个初值 · 热核</button></li>
+<li class="gloss-occ" data-block="20" data-start="27" data-end="29" data-snippet="热核"><button type="button" class="gloss-jump" data-block="20" data-start="27" data-end="29" data-snippet="热核">时间一阶，为什么只要一个初值 · 热核</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0029" data-cat="C" data-name="拉普拉斯算子" data-status="pending">
+<summary><span class="gloss-entry-name">拉普拉斯算子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个“看这里比周围平均高还是低”的测量器。它等于零，说明这一点的值正好是邻居的平均值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写静电势方程；检查一个函数是不是调和函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="7" data-end="9" data-snippet="∇²"><button type="button" class="gloss-jump" data-block="8" data-start="7" data-end="9" data-snippet="∇²">本节开头 · ∇²</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0180" data-cat="C" data-name="本征值" data-status="pending">
+<summary><span class="gloss-entry-name">本征值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个特殊倍数：某个形状经过这套操作后，只是被拉长或缩短，方向不变，那个倍数就叫本征值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">定驻波的频率；定热传导衰减的快慢。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="27" data-end="30" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="8" data-start="27" data-end="30" data-snippet="本征值">本节开头 · 本征值</button></li>
+<li class="gloss-occ" data-block="25" data-start="18" data-end="21" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="25" data-start="18" data-end="21" data-snippet="本征值">把 x 与 t 分开，边界把 λ 钉死 · 本征值</button></li>
+<li class="gloss-occ" data-block="26" data-start="0" data-end="3" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="26" data-start="0" data-end="3" data-snippet="本征值">把 x 与 t 分开，边界把 λ 钉死 · 本征值</button></li>
+<li class="gloss-occ" data-block="26" data-start="84" data-end="87" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="26" data-start="84" data-end="87" data-snippet="本征值">把 x 与 t 分开，边界把 λ 钉死 · 本征值</button></li>
+<li class="gloss-occ" data-block="28" data-start="3" data-end="6" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="28" data-start="3" data-end="6" data-snippet="本征值">把 x 与 t 分开，边界把 λ 钉死 · 本征值</button></li>
+<li class="gloss-occ" data-block="28" data-start="134" data-end="137" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="28" data-start="134" data-end="137" data-snippet="本征值">把 x 与 t 分开，边界把 λ 钉死 · 本征值</button></li>
+<li class="gloss-occ" data-block="49" data-start="22" data-end="25" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="49" data-start="22" data-end="25" data-snippet="本征值">边界换一种，谱就换一套 · 本征值</button></li>
+<li class="gloss-occ" data-block="50" data-start="0" data-end="3" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="50" data-start="0" data-end="3" data-snippet="本征值">边界换一种，谱就换一套 · 本征值</button></li>
+<li class="gloss-occ" data-block="66" data-start="73" data-end="76" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="66" data-start="73" data-end="76" data-snippet="本征值">边界：把棒当一维、把 α 当常数，什么时候不成立 · 本征值</button></li>
+<li class="gloss-occ" data-block="70" data-start="36" data-end="39" data-snippet="本征值"><button type="button" class="gloss-jump" data-block="70" data-start="36" data-end="39" data-snippet="本征值">练习 · 本征值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0117" data-cat="C" data-name="傅里叶变换" data-status="pending">
+<summary><span class="gloss-entry-name">傅里叶变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把一个随时间变化的信号，算成它在每个频率上各有多强的办法。像把一段和弦听成几个单音，并量出每个音多响。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">分析声音和振动；给图像去模糊；把微分方程变成乘法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="33" data-end="38" data-snippet="傅里叶变换"><button type="button" class="gloss-jump" data-block="8" data-start="33" data-end="38" data-snippet="傅里叶变换">本节开头 · 傅里叶变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0219" data-cat="C" data-name="比热" data-status="pending">
+<summary><span class="gloss-entry-name">比热</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一千克物质温度升高一度要吸收的热量。水很大，金属很小。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算烧开一壶水要多少能量；把温度变化换算成热量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="83" data-end="85" data-snippet="比热"><button type="button" class="gloss-jump" data-block="10" data-start="83" data-end="85" data-snippet="比热">一根细棒的热量账本 · 比热</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0220" data-cat="C" data-name="热流密度" data-status="pending">
+<summary><span class="gloss-entry-name">热流密度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">每秒钟穿过一平方米面积的热量。方向上规定从热往冷流为负。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算通过某个截面的热功率；定出边界散热条件。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="96" data-end="100" data-snippet="热流密度"><button type="button" class="gloss-jump" data-block="10" data-start="96" data-end="100" data-snippet="热流密度">一根细棒的热量账本 · 热流密度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0221" data-cat="C" data-name="傅里叶定律" data-status="pending">
+<summary><span class="gloss-entry-name">傅里叶定律</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">热量总是从热的地方流向冷的地方，流得多快正比于温差有多陡。</dd>
+<dt>谁提出</dt><dd class="gloss-who">傅里叶（Fourier）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写出热传导方程；估保温层要做多厚。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="146" data-end="151" data-snippet="傅里叶定律"><button type="button" class="gloss-jump" data-block="10" data-start="146" data-end="151" data-snippet="傅里叶定律">一根细棒的热量账本 · 傅里叶定律</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0212" data-cat="C" data-name="初始条件" data-status="pending">
+<summary><span class="gloss-entry-name">初始条件</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">出发那一刻整条线上的状态，比如初始的温度分布。时间只一阶的方程只要这一个。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">给热方程定起点；判断某个时刻的温度还记不记得开头。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="16" data-start="28" data-end="32" data-snippet="初始条件"><button type="button" class="gloss-jump" data-block="16" data-start="28" data-end="32" data-snippet="初始条件">时间一阶，为什么只要一个初值 · 初始条件</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0171" data-cat="C" data-name="波动方程" data-status="pending">
+<summary><span class="gloss-entry-name">波动方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">描写抖动怎样以固定速度传开的方程，弦、空气、水面都用它。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算琴弦和鼓的声音；算电磁波、地震波。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="16" data-start="51" data-end="55" data-snippet="波动方程"><button type="button" class="gloss-jump" data-block="16" data-start="51" data-end="55" data-snippet="波动方程">时间一阶，为什么只要一个初值 · 波动方程</button></li>
+<li class="gloss-occ" data-block="18" data-start="113" data-end="117" data-snippet="波动方程"><button type="button" class="gloss-jump" data-block="18" data-start="113" data-end="117" data-snippet="波动方程">时间一阶，为什么只要一个初值 · 波动方程</button></li>
+<li class="gloss-occ" data-block="27" data-start="8" data-end="12" data-snippet="波动方程"><button type="button" class="gloss-jump" data-block="27" data-start="8" data-end="12" data-snippet="波动方程">把 x 与 t 分开，边界把 λ 钉死 · 波动方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0118" data-cat="C" data-name="分布" data-status="pending">
+<summary><span class="gloss-entry-name">分布</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种只在“乘上别的函数再积分”时才说话的数学对象；单独看它，没有逐点的值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">描写点电荷、质点、瞬时冲击这些没有体积的东西。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="16" data-start="120" data-end="122" data-snippet="分布"><button type="button" class="gloss-jump" data-block="16" data-start="120" data-end="122" data-snippet="分布">时间一阶，为什么只要一个初值 · 分布</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0199" data-cat="C" data-name="抛物型" data-status="pending">
+<summary><span class="gloss-entry-name">抛物型</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">方程的一类脾气：只有一个特殊方向，通常就是时间。扰动能立刻铺满整条线，没有清楚的前沿。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">识别热传导和扩散；知道只需一个初始温度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="8" data-end="11" data-snippet="抛物型"><button type="button" class="gloss-jump" data-block="17" data-start="8" data-end="11" data-snippet="抛物型">时间一阶，为什么只要一个初值 · 抛物型</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0174" data-cat="C" data-name="特征线" data-status="pending">
+<summary><span class="gloss-entry-name">特征线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">信息沿之原样传下去的那条斜线；跳变沿着它跑，不会被抹平。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">追跳变和激波；画时空图。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="16" data-end="19" data-snippet="特征线"><button type="button" class="gloss-jump" data-block="17" data-start="16" data-end="19" data-snippet="特征线">时间一阶，为什么只要一个初值 · 特征线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0169" data-cat="C" data-name="热方程" data-status="pending">
+<summary><span class="gloss-entry-name">热方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">描写温度怎样从热的地方慢慢流到冷的地方的方程：某点的温度变化快慢，正比于周围有多不均匀。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算金属杆、房间、芯片的温度分布；算扩散。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="144" data-end="147" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="18" data-start="144" data-end="147" data-snippet="热方程">时间一阶，为什么只要一个初值 · 热方程</button></li>
+<li class="gloss-occ" data-block="27" data-start="56" data-end="59" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="27" data-start="56" data-end="59" data-snippet="热方程">把 x 与 t 分开，边界把 λ 钉死 · 热方程</button></li>
+<li class="gloss-occ" data-block="34" data-start="152" data-end="155" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="34" data-start="152" data-end="155" data-snippet="热方程">叠加，系数由初值投影出来 · 热方程</button></li>
+<li class="gloss-occ" data-block="67" data-start="12" data-end="15" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="67" data-start="12" data-end="15" data-snippet="热方程">边界：把棒当一维、把 α 当常数，什么时候不成立 · 热方程</button></li>
+<li class="gloss-occ" data-block="67" data-start="66" data-end="69" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="67" data-start="66" data-end="69" data-snippet="热方程">边界：把棒当一维、把 α 当常数，什么时候不成立 · 热方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0211" data-cat="C" data-name="驻波" data-status="pending">
+<summary><span class="gloss-entry-name">驻波</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">看上去原地上下、不往前跑的振动图案。其实是两列等大反向的行波叠在一起。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释琴弦和管乐器的音高；算两端固定弦的振动。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="23" data-end="25" data-snippet="驻波"><button type="button" class="gloss-jump" data-block="26" data-start="23" data-end="25" data-snippet="驻波">把 x 与 t 分开，边界把 λ 钉死 · 驻波</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0222" data-cat="C" data-name="基模" data-status="pending">
+<summary><span class="gloss-entry-name">基模</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">最简单的那一个振动形状：半个正弦，中间鼓一下。它衰减得最慢，留到最后。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">估计整体冷却的快慢；算最低音对应的形状。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="38" data-end="40" data-snippet="基模"><button type="button" class="gloss-jump" data-block="26" data-start="38" data-end="40" data-snippet="基模">把 x 与 t 分开，边界把 λ 钉死 · 基模</button></li>
+<li class="gloss-occ" data-block="34" data-start="33" data-end="35" data-snippet="基模"><button type="button" class="gloss-jump" data-block="34" data-start="33" data-end="35" data-snippet="基模">叠加，系数由初值投影出来 · 基模</button></li>
+<li class="gloss-occ" data-block="58" data-start="55" data-end="57" data-snippet="基模"><button type="button" class="gloss-jump" data-block="58" data-start="55" data-end="57" data-snippet="基模">算例：铜棒冷到中点 · 基模</button></li>
+<li class="gloss-occ" data-block="58" data-start="70" data-end="72" data-snippet="基模"><button type="button" class="gloss-jump" data-block="58" data-start="70" data-end="72" data-snippet="基模">算例：铜棒冷到中点 · 基模</button></li>
+<li class="gloss-occ" data-block="58" data-start="95" data-end="97" data-snippet="基模"><button type="button" class="gloss-jump" data-block="58" data-start="95" data-end="97" data-snippet="基模">算例：铜棒冷到中点 · 基模</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0214" data-cat="C" data-name="节点" data-status="pending">
+<summary><span class="gloss-entry-name">节点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">振动图案里始终不动、值一直为零的位置。像绳子中间被手指按住的那一点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">数第几阶模有几个不动点；定出驻波的形状。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="68" data-end="70" data-snippet="节点"><button type="button" class="gloss-jump" data-block="26" data-start="68" data-end="70" data-snippet="节点">把 x 与 t 分开，边界把 λ 钉死 · 节点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0007" data-cat="C" data-name="模" data-status="pending">
+<summary><span class="gloss-entry-name">模</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">箭头有多长。复数 z=x+iy 的模是 √(x²+y²)，永远不会是负数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算复数的长度、判断收敛、估计积分大小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="75" data-end="76" data-snippet="模"><button type="button" class="gloss-jump" data-block="26" data-start="75" data-end="76" data-snippet="模">把 x 与 t 分开，边界把 λ 钉死 · 模</button></li>
+<li class="gloss-occ" data-block="33" data-start="8" data-end="9" data-snippet="模"><button type="button" class="gloss-jump" data-block="33" data-start="8" data-end="9" data-snippet="模">叠加，系数由初值投影出来 · 模</button></li>
+<li class="gloss-occ" data-block="34" data-start="2" data-end="3" data-snippet="模"><button type="button" class="gloss-jump" data-block="34" data-start="2" data-end="3" data-snippet="模">叠加，系数由初值投影出来 · 模</button></li>
+<li class="gloss-occ" data-block="35" data-start="12" data-end="13" data-snippet="模"><button type="button" class="gloss-jump" data-block="35" data-start="12" data-end="13" data-snippet="模">叠加，系数由初值投影出来 · 模</button></li>
+<li class="gloss-occ" data-block="36" data-start="138" data-end="139" data-snippet="模"><button type="button" class="gloss-jump" data-block="36" data-start="138" data-end="139" data-snippet="模">叠加，系数由初值投影出来 · 模</button></li>
+<li class="gloss-occ" data-block="36" data-start="282" data-end="283" data-snippet="模"><button type="button" class="gloss-jump" data-block="36" data-start="282" data-end="283" data-snippet="模">叠加，系数由初值投影出来 · 模</button></li>
+<li class="gloss-occ" data-block="46" data-start="65" data-end="66" data-snippet="模"><button type="button" class="gloss-jump" data-block="46" data-start="65" data-end="66" data-snippet="模">边界换一种，谱就换一套 · 模</button></li>
+<li class="gloss-occ" data-block="48" data-start="72" data-end="73" data-snippet="模"><button type="button" class="gloss-jump" data-block="48" data-start="72" data-end="73" data-snippet="模">边界换一种，谱就换一套 · 模</button></li>
+<li class="gloss-occ" data-block="58" data-start="175" data-end="176" data-snippet="模"><button type="button" class="gloss-jump" data-block="58" data-start="175" data-end="176" data-snippet="模">算例：铜棒冷到中点 · 模</button></li>
+<li class="gloss-occ" data-block="65" data-start="19" data-end="20" data-snippet="模"><button type="button" class="gloss-jump" data-block="65" data-start="19" data-end="20" data-snippet="模">边界：把棒当一维、把 α 当常数，什么时候不成立 · 模</button></li>
+<li class="gloss-occ" data-block="70" data-start="4" data-end="5" data-snippet="模"><button type="button" class="gloss-jump" data-block="70" data-start="4" data-end="5" data-snippet="模">练习 · 模</button></li>
+<li class="gloss-occ" data-block="70" data-start="73" data-end="74" data-snippet="模"><button type="button" class="gloss-jump" data-block="70" data-start="73" data-end="74" data-snippet="模">练习 · 模</button></li>
+<li class="gloss-occ" data-block="78" data-start="40" data-end="41" data-snippet="模"><button type="button" class="gloss-jump" data-block="78" data-start="40" data-end="41" data-snippet="模">练习 · 模</button></li>
+<li class="gloss-occ" data-block="81" data-start="154" data-end="155" data-snippet="模"><button type="button" class="gloss-jump" data-block="81" data-start="154" data-end="155" data-snippet="模">练习 · 模</button></li>
+<li class="gloss-occ" data-block="82" data-start="2" data-end="3" data-snippet="模"><button type="button" class="gloss-jump" data-block="82" data-start="2" data-end="3" data-snippet="模">练习 · 模</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0034" data-cat="C" data-name="正交性" data-status="pending">
+<summary><span class="gloss-entry-name">正交性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个函数相乘后在一个周期上积分为零。不同频率的正弦、余弦彼此都正交。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求傅里叶系数；把函数看成无穷维向量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="93" data-end="96" data-snippet="正交性"><button type="button" class="gloss-jump" data-block="31" data-start="93" data-end="96" data-snippet="正交性">叠加，系数由初值投影出来 · 正交性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0101" data-cat="C" data-name="谐波" data-status="pending">
+<summary><span class="gloss-entry-name">谐波</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">频率是基频整数倍的分量。二倍叫二次谐波，三倍叫三次谐波。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">描述乐器的音色；分析方波的奇次谐波。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="60" data-end="62" data-snippet="谐波"><button type="button" class="gloss-jump" data-block="34" data-start="60" data-end="62" data-snippet="谐波">叠加，系数由初值投影出来 · 谐波</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0064" data-cat="C" data-name="一致收敛" data-status="pending">
+<summary><span class="gloss-entry-name">一致收敛</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">所有点同时靠近目标，最大偏差趋于零。只是每点各自收敛还不够。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">区分傅里叶级数在断点附近的坏行为。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="102" data-end="106" data-snippet="一致收敛"><button type="button" class="gloss-jump" data-block="34" data-start="102" data-end="106" data-snippet="一致收敛">叠加，系数由初值投影出来 · 一致收敛</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0179" data-cat="C" data-name="稳态" data-status="pending">
+<summary><span class="gloss-entry-name">稳态</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">时间过去很久后不再变化的状态。各点温度固定，流进多少就流出多少。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算长时间后棒的温度分布；设计散热片。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="37" data-start="5" data-end="7" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="37" data-start="5" data-end="7" data-snippet="稳态">有源时先找稳态 · 稳态</button></li>
+<li class="gloss-occ" data-block="41" data-start="53" data-end="55" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="41" data-start="53" data-end="55" data-snippet="稳态">有源时先找稳态 · 稳态</button></li>
+<li class="gloss-occ" data-block="41" data-start="74" data-end="76" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="41" data-start="74" data-end="76" data-snippet="稳态">有源时先找稳态 · 稳态</button></li>
+<li class="gloss-occ" data-block="41" data-start="109" data-end="111" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="41" data-start="109" data-end="111" data-snippet="稳态">有源时先找稳态 · 稳态</button></li>
+<li class="gloss-occ" data-block="42" data-start="0" data-end="2" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="42" data-start="0" data-end="2" data-snippet="稳态">有源时先找稳态 · 稳态</button></li>
+<li class="gloss-occ" data-block="43" data-start="45" data-end="47" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="43" data-start="45" data-end="47" data-snippet="稳态">有源时先找稳态 · 稳态</button></li>
+<li class="gloss-occ" data-block="60" data-start="140" data-end="142" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="60" data-start="140" data-end="142" data-snippet="稳态">算例：铜棒冷到中点 · 稳态</button></li>
+<li class="gloss-occ" data-block="63" data-start="146" data-end="148" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="63" data-start="146" data-end="148" data-snippet="稳态">算例：铜棒冷到中点 · 稳态</button></li>
+<li class="gloss-occ" data-block="79" data-start="28" data-end="30" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="79" data-start="28" data-end="30" data-snippet="稳态">练习 · 稳态</button></li>
+<li class="gloss-occ" data-block="80" data-start="133" data-end="135" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="80" data-start="133" data-end="135" data-snippet="稳态">练习 · 稳态</button></li>
+<li class="gloss-occ" data-block="83" data-start="3" data-end="5" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="83" data-start="3" data-end="5" data-snippet="稳态">练习 · 稳态</button></li>
+<li class="gloss-occ" data-block="83" data-start="110" data-end="112" data-snippet="稳态"><button type="button" class="gloss-jump" data-block="83" data-start="110" data-end="112" data-snippet="稳态">练习 · 稳态</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0223" data-cat="C" data-name="暂态" data-status="pending">
+<summary><span class="gloss-entry-name">暂态</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">还没稳定下来的那段过程，起伏按指数很快消失。像水晃完之前的那阵抖动。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算开头几分钟的温度；判断多久可以当作已经稳定。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="41" data-start="62" data-end="64" data-snippet="暂态"><button type="button" class="gloss-jump" data-block="41" data-start="62" data-end="64" data-snippet="暂态">有源时先找稳态 · 暂态</button></li>
+<li class="gloss-occ" data-block="41" data-start="82" data-end="84" data-snippet="暂态"><button type="button" class="gloss-jump" data-block="41" data-start="82" data-end="84" data-snippet="暂态">有源时先找稳态 · 暂态</button></li>
+<li class="gloss-occ" data-block="41" data-start="127" data-end="129" data-snippet="暂态"><button type="button" class="gloss-jump" data-block="41" data-start="127" data-end="129" data-snippet="暂态">有源时先找稳态 · 暂态</button></li>
+<li class="gloss-occ" data-block="81" data-start="15" data-end="17" data-snippet="暂态"><button type="button" class="gloss-jump" data-block="81" data-start="15" data-end="17" data-snippet="暂态">练习 · 暂态</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0103" data-cat="C" data-name="本征函数" data-status="pending">
+<summary><span class="gloss-entry-name">本征函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">被某个算子作用后，只乘一个常数、形状不变的那个函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解弦振动、热传导；展开任意函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="47" data-start="116" data-end="120" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="47" data-start="116" data-end="120" data-snippet="本征函数">边界换一种，谱就换一套 · 本征函数</button></li>
+<li class="gloss-occ" data-block="70" data-start="17" data-end="21" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="70" data-start="17" data-end="21" data-snippet="本征函数">练习 · 本征函数</button></li>
+<li class="gloss-occ" data-block="72" data-start="8" data-end="12" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="72" data-start="8" data-end="12" data-snippet="本征函数">练习 · 本征函数</button></li>
+<li class="gloss-occ" data-block="74" data-start="16" data-end="20" data-snippet="本征函数"><button type="button" class="gloss-jump" data-block="74" data-start="16" data-end="20" data-snippet="本征函数">练习 · 本征函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0224" data-cat="C" data-name="Robin 边界" data-status="pending">
+<summary><span class="gloss-entry-name">Robin 边界</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种边界规定：表面散出去的热量，正比于表面与外面空气的温度差。</dd>
+<dt>谁提出</dt><dd class="gloss-who">罗宾（Robin）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算金属棒在空气中自然冷却；模拟对流散热。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="0" data-end="8" data-snippet="Robin 边界"><button type="button" class="gloss-jump" data-block="49" data-start="0" data-end="8" data-snippet="Robin 边界">边界换一种，谱就换一套 · Robin 边界</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0225" data-cat="C" data-name="超越方程" data-status="pending">
+<summary><span class="gloss-entry-name">超越方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">含三角函数、指数这类函数的方程，通常写不出精确公式解，只能用数值一点点凑。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求对流边界下的本征值；查表或迭代求解。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="26" data-end="30" data-snippet="超越方程"><button type="button" class="gloss-jump" data-block="49" data-start="26" data-end="30" data-snippet="超越方程">边界换一种，谱就换一套 · 超越方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0053" data-cat="C" data-name="简并" data-status="pending">
+<summary><span class="gloss-entry-name">简并</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">好几个不同的状态碰巧有完全相同的能量。像几个不同的房间挂着同一个门牌号。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释氢原子同一 n 下不同 l 的态；数一个能级能装几个态。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="109" data-end="111" data-snippet="退化"><button type="button" class="gloss-jump" data-block="49" data-start="109" data-end="111" data-snippet="退化">边界换一种，谱就换一套 · 退化</button></li>
+<li class="gloss-occ" data-block="49" data-start="142" data-end="144" data-snippet="退化"><button type="button" class="gloss-jump" data-block="49" data-start="142" data-end="144" data-snippet="退化">边界换一种，谱就换一套 · 退化</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0105" data-cat="T" data-name="Sturm–Liouville" data-status="pending">
+<summary><span class="gloss-entry-name">Sturm–Liouville</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一套统一说法：把各种二阶方程都写成“先求导再乘权”的样子，于是那些特殊数全是实数，对应的波形两两正好相抵，可以一次证完。</dd>
+<dt>谁提出</dt><dd class="gloss-who">施图姆（Sturm）与刘维尔（Liouville）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">统一处理正弦、Legendre、Bessel 的展开；判断边界条件能不能用。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="162" data-end="177" data-snippet="Sturm–Liouville"><button type="button" class="gloss-jump" data-block="49" data-start="162" data-end="177" data-snippet="Sturm–Liouville">边界换一种，谱就换一套 · Sturm–Liouville</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0059" data-cat="T" data-name="最大值原理" data-status="pending">
+<summary><span class="gloss-entry-name">最大值原理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不是常数的解析函数，在区域内部取不到最大模，最大只能出现在边界上。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">证明唯一性；判断方程解的最大值位置。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="51" data-start="155" data-end="160" data-snippet="最大值原理"><button type="button" class="gloss-jump" data-block="51" data-start="155" data-end="160" data-snippet="最大值原理">边界换一种，谱就换一套 · 最大值原理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0162" data-cat="C" data-name="极值" data-status="pending">
+<summary><span class="gloss-entry-name">极值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在某点比附近都大（或都小）的那种值。没有源时，它只能出现在边界上。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断最热的地方在不在表面；给误差估计划一条界线。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="51" data-start="175" data-end="177" data-snippet="极值"><button type="button" class="gloss-jump" data-block="51" data-start="175" data-end="177" data-snippet="极值">边界换一种，谱就换一套 · 极值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0226" data-cat="C" data-name="毕奥数" data-status="pending">
+<summary><span class="gloss-entry-name">毕奥数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个比值：内部传热快，还是表面散热快。数很小，说明整个截面上温度差不多。</dd>
+<dt>谁提出</dt><dd class="gloss-who">毕奥（Biot）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断粗棒能不能当一维处理；选散热器的尺寸。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="65" data-start="27" data-end="30" data-snippet="毕奥数"><button type="button" class="gloss-jump" data-block="65" data-start="27" data-end="30" data-snippet="毕奥数">边界：把棒当一维、把 α 当常数，什么时候不成立 · 毕奥数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0208" data-cat="C" data-name="拟线性" data-status="pending">
+<summary><span class="gloss-entry-name">拟线性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">方程里最高阶导数的系数也含未知函数，所以方程的性格会跟着解一起变。像规则随比赛进程改写。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">研究跨声速气流；解释激波两侧为什么类型不同。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="66" data-start="68" data-end="71" data-snippet="拟线性"><button type="button" class="gloss-jump" data-block="66" data-start="68" data-end="71" data-snippet="拟线性">边界：把棒当一维、把 α 当常数，什么时候不成立 · 拟线性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0227" data-cat="C" data-name="Cattaneo 型方程" data-status="pending">
+<summary><span class="gloss-entry-name">Cattaneo 型方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">给热流加一点惯性：热量也不能瞬间到达，传播有一个上限速度。</dd>
+<dt>谁提出</dt><dd class="gloss-who">卡塔内奥（Cattaneo）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算极短时间、极小尺度下的导热；修正热方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="67" data-start="76" data-end="88" data-snippet="Cattaneo 型方程"><button type="button" class="gloss-jump" data-block="67" data-start="76" data-end="88" data-snippet="Cattaneo 型方程">边界：把棒当一维、把 α 当常数，什么时候不成立 · Cattaneo 型方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0228" data-cat="C" data-name="Neumann 边界" data-status="pending">
+<summary><span class="gloss-entry-name">Neumann 边界</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种边界规定：边上不许热量流出，也就是温度沿垂直边界的方向不再变化。</dd>
+<dt>谁提出</dt><dd class="gloss-who">诺伊曼（Neumann）</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算保温杯里的温度；说明总热量为什么不减少。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="74" data-start="5" data-end="15" data-snippet="Neumann 边界"><button type="button" class="gloss-jump" data-block="74" data-start="5" data-end="15" data-snippet="Neumann 边界">练习 · Neumann 边界</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0229" data-cat="C" data-name="零本征值" data-status="pending">
+<summary><span class="gloss-entry-name">零本征值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">等于零的那个特殊数，对应一个永不衰减的常数形状。它让方程没法倒过来解。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释绝热棒为什么不冷却到零；判断能不能直接算格林函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="78" data-start="3" data-end="7" data-snippet="零本征值"><button type="button" class="gloss-jump" data-block="78" data-start="3" data-end="7" data-snippet="零本征值">练习 · 零本征值</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L3-14.html"><span class="dir">上一课 · L3-14</span><span class="to">← 波动方程与达朗贝尔解</span></a><a class="next" href="L3-16.html"><span class="dir">下一课 · L3-16</span><span class="to">拉普拉斯方程与边值问题 →</span></a></nav>
 
 </article>
@@ -419,5 +956,6 @@
   })();
 })();
 </script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

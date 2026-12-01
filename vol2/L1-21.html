@@ -7,6 +7,9 @@
 <meta name="author" content="朱纯">
 <link rel="stylesheet" href="assets/katex.css">
 <link rel="stylesheet" href="assets/base.css">
+<!-- formula-card:css -->
+<link rel="stylesheet" href="../assets/formula-card.css">
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -26,7 +29,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 2 卷 · 第 3 章 · L1-21</span></div>
   <h1>曲面积分、通量与散度</h1>
-  <p class="standfirst">L1-20 的环流是沿一条线累积的。这一节把累积的舞台换成一张曲面：先弄清曲面上一小片有多大，再问穿过它的“流量”，最后把边界上的流量换成内部每个点的冒出量。</p>
+  <p class="standfirst">L1-20 的<span class="term" data-cat="C" data-term="t-vol02-0195" data-block="1" data-start="7" data-end="9" tabindex="0">环流</span>是沿一条线累积的。这一节把累积的舞台换成一张<span class="term" data-cat="C" data-term="t-vol02-0167" data-block="1" data-start="31" data-end="33" tabindex="0">曲面</span>：先弄清曲面上一小片有多大，再问穿过它的“流量”，最后把<span class="term" data-cat="C" data-term="t-vol02-0025" data-block="1" data-start="61" data-end="63" tabindex="0">边界</span>上的流量换成内部每个点的冒出量。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -35,19 +38,19 @@
   </div>
 </header>
 
-<p class="lede">一张曲面的“大小”不是它投影到平面上的面积。球面投影成圆盘，半径 \(R\) 的球面面积 \(4\pi R^2\)，而它投到赤道面上的圆盘只有 \(\pi R^2\)——差了四倍。这四倍来自法向与竖直方向的夹角，也来自曲面被压扁的方式。算面积元，就是算这个“压扁率”。</p>
+<p class="lede">一张曲面的“大小”不是它投影到<span class="term" data-cat="C" data-term="t-vol02-0150" data-block="2" data-start="15" data-end="17" tabindex="0">平面</span>上的面积。球面投影成<span class="term" data-cat="C" data-term="t-vol02-0153" data-block="2" data-start="27" data-end="29" tabindex="0">圆盘</span>，半径 \(R\) 的球面面积 \(4\pi R^2\)，而它投到赤道面上的圆盘只有 \(\pi R^2\)——差了四倍。这四倍来自法向与竖直方向的夹角，也来自曲面被压扁的方式。算<span class="term" data-cat="C" data-term="t-vol02-0185" data-block="2" data-start="119" data-end="122" tabindex="0">面积元</span>，就是算这个“压扁率”。</p>
 
-<h2 id="s-L1-21-01">参数方格被拉成什么样</h2>
+<h2 id="s-L1-21-01"><span class="term" data-cat="C" data-term="t-vol02-0115" data-block="3" data-start="0" data-end="2" tabindex="0">参数</span>方格被拉成什么样</h2>
 
-<p>曲面 \(\Sigma\) 由 \(\mathbf r(u,v)=\bigl(x(u,v),y(u,v),z(u,v)\bigr)\)、\((u,v)\in D\) 给出。在参数平面上取一个小矩形，边长 \(\Delta u\)、\(\Delta v\)。它被映到曲面上，成为一片小曲面；一阶近似下，这片小曲面是平行四边形，两条边是 \(\mathbf r_u\Delta u\) 与 \(\mathbf r_v\Delta v\)。</p>
+<p><span class="term" data-cat="C" data-term="t-vol02-0167" data-block="4" data-start="0" data-end="2" tabindex="0">曲面</span> \(\Sigma\) 由 \(\mathbf r(u,v)=\bigl(x(u,v),y(u,v),z(u,v)\bigr)\)、\((u,v)\in D\) 给出。在参数<span class="term" data-cat="C" data-term="t-vol02-0150" data-block="4" data-start="89" data-end="91" tabindex="0">平面</span>上取一个小矩形，边长 \(\Delta u\)、\(\Delta v\)。它被映到曲面上，成为一片小曲面；一阶<span class="term" data-cat="C" data-term="t-vol02-0003" data-block="4" data-start="146" data-end="148" tabindex="0">近似</span>下，这片小曲面是平行四边形，两条边是 \(\mathbf r_u\Delta u\) 与 \(\mathbf r_v\Delta v\)。</p>
 
-<p>平行四边形面积 = 两边叉积的模。于是面积元</p>
+<p>平行四边形面积 = 两边叉积的模。于是<span class="term" data-cat="C" data-term="t-vol02-0185" data-block="5" data-start="19" data-end="22" tabindex="0">面积元</span></p>
 
 <div class="eq" id="eq-2-3-21-01">
   \[ \mathrm dS=|\mathbf r_u\times\mathbf r_v|\,\mathrm du\,\mathrm dv,\qquad \iint_\Sigma f\,\mathrm dS=\iint_D f\bigl(\mathbf r(u,v)\bigr)\,|\mathbf r_u\times\mathbf r_v|\,\mathrm du\,\mathrm dv. \]
 </div>
 
-<p>把这个因子叫伸缩率。它和 L1-13 换元时的 \(|g'(u)|\) 是同一件事：参数空间里的一小块，搬到曲面上被放大了 \(|\mathbf r_u\times\mathbf r_v|\) 倍。换成球面、柱面，这个因子各有各的样子，但没有一次可以不写。</p>
+<p>把这个因子叫伸缩率。它和 L1-13 <span class="term" data-cat="C" data-term="t-vol02-0136" data-block="6" data-start="19" data-end="21" tabindex="0">换元</span>时的 \(|g'(u)|\) 是同一件事：参数空间里的一小块，搬到曲面上被放大了 \(|\mathbf r_u\times\mathbf r_v|\) 倍。换成球面、柱面，这个因子各有各的样子，但没有一次可以不写。</p>
 
 <p>球面是最值得先算的。取半径 \(R\)，用极角 \(\theta\)（从北极量起）与方位角 \(\varphi\)：</p>
 
@@ -55,13 +58,13 @@
   \[ \mathbf r(\theta,\varphi)=R(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta),\qquad |\mathbf r_\theta\times\mathbf r_\varphi|=R^2\sin\theta. \]
 </div>
 
-<p>\(\sin\theta\) 这个因子有直接的几何读法。纬度 \(\theta\) 处的纬线圈半径是 \(R\sin\theta\)，周长 \(2\pi R\sin\theta\)；沿子午线走 \(\mathrm d\theta\) 的弧长是 \(R\,\mathrm d\theta\)。一圈周长乘以环带宽度，正是</p>
+<p>\(\sin\theta\) 这个因子有直接的几何读法。纬度 \(\theta\) 处的纬线圈半径是 \(R\sin\theta\)，周长 \(2\pi R\sin\theta\)；沿子午线走 \(\mathrm d\theta\) 的<span class="term" data-cat="C" data-term="t-vol02-0036" data-block="8" data-start="118" data-end="120" tabindex="0">弧长</span>是 \(R\,\mathrm d\theta\)。一圈周长乘以环带宽度，正是</p>
 
 <div class="eq" id="eq-2-3-21-03">
   \[ \mathrm dS=2\pi R\sin\theta\cdot R\,\mathrm d\theta=2\pi R^2\sin\theta\,\mathrm d\theta. \]
 </div>
 
-<p>北极附近 \(\sin\theta\approx0\)，环带被挤成一点；赤道处 \(\sin\theta=1\)，环带最宽。把 \(\theta\) 从 0 积到 \(\pi\)，得 \(2\pi R^2\cdot2=4\pi R^2\)，球面积。这个积分里没有任何 \(\varphi\)，因为整圈转下来正好是一个周长。</p>
+<p>北极附近 \(\sin\theta\approx0\)，环带被挤成一点；赤道处 \(\sin\theta=1\)，环带最宽。把 \(\theta\) 从 0 积到 \(\pi\)，得 \(2\pi R^2\cdot2=4\pi R^2\)，球面积。这个<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="9" data-start="126" data-end="128" tabindex="0">积分</span>里没有任何 \(\varphi\)，因为整圈转下来正好是一个周长。</p>
 
 <figure class="lab" id="fig-band">
   <div class="lab-head"><span class="fig-no">图 3-13</span><h3>环带的宽度不是弧长，是弧长乘 sin θ</h3></div>
@@ -73,19 +76,19 @@
   <figcaption class="lab-foot"><p>球半径取 1，青色环带的角宽固定 \(\Delta\theta=0.25\)。环带面积 \(2\pi(\cos(\theta-\Delta\theta/2)-\cos(\theta+\Delta\theta/2))\)，等于 \(4\pi\sin\theta\sin(\Delta\theta/2)\)：\(\theta=1\) 时 1.3183，拖到赤道 \(\theta=\pi/2\) 最大 1.5667，再往南极滑又缩回去。整球的 12.5664 就是 \(4\pi\)。宽度那一段是弧长 \(R\Delta\theta\)，不是环带竖向的高度；差的就是 \(\sin\theta\)——靠近两极，同样的 \(\Delta\theta\) 只圈出很窄的一圈。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-21-02">通量：只算法向分量</h2>
+<h2 id="s-L1-21-02"><span class="term" data-cat="C" data-term="t-vol02-0197" data-block="12" data-start="0" data-end="2" tabindex="0">通量</span>：只算法向分量</h2>
 
-<p>给曲面选一个连续变化的单位法向量 \(\mathbf n\)，这叫定向。双侧曲面有两种定向，球面有外法向与内法向；换向，下面所有结果变号。莫比乌斯带只有一侧，谈不上连续定向，本卷不碰。</p>
+<p>给<span class="term" data-cat="C" data-term="t-vol02-0167" data-block="13" data-start="1" data-end="3" tabindex="0">曲面</span>选一个<span class="term" data-cat="C" data-term="t-vol02-0026" data-block="13" data-start="6" data-end="8" tabindex="0">连续</span>变化的单位<span class="term" data-cat="C" data-term="t-vol02-0199" data-block="13" data-start="13" data-end="16" tabindex="0">法向量</span> \(\mathbf n\)，这叫定向。双侧曲面有两种定向，球面有<span class="term" data-cat="C" data-term="t-vol02-0200" data-block="13" data-start="49" data-end="52" tabindex="0">外法向</span>与内法向；换向，下面所有结果变号。莫比乌斯带只有一侧，谈不上连续定向，本卷不碰。</p>
 
-<p>向量场 \(\mathbf F\) 穿过面积元 \(\mathrm dS\) 的量是 \(\mathbf F\cdot\mathbf n\,\mathrm dS\)。点积只留下法向分量：沿着曲面擦过去的部分一滴也穿不过去。把整张曲面加起来，就是通量</p>
+<p><span class="term" data-cat="C" data-term="t-vol02-0191" data-block="14" data-start="0" data-end="3" tabindex="0">向量场</span> \(\mathbf F\) 穿过<span class="term" data-cat="C" data-term="t-vol02-0185" data-block="14" data-start="20" data-end="23" tabindex="0">面积元</span> \(\mathrm dS\) 的量是 \(\mathbf F\cdot\mathbf n\,\mathrm dS\)。点积只留下法向分量：沿着曲面擦过去的部分一滴也穿不过去。把整张曲面加起来，就是通量</p>
 
 <div class="eq" id="eq-2-3-21-04">
   \[ \Phi=\iint_\Sigma\mathbf F\cdot\mathbf n\,\mathrm dS=\iint_D\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,\mathrm du\,\mathrm dv. \]
 </div>
 
-<p>最后那个等号值得看一眼：\(\mathbf n\,\mathrm dS=(\mathbf r_u\times\mathbf r_v)\mathrm du\,\mathrm dv\)。叉积的模补上了面积元的伸缩，方向就是法向。所以算通量时不必先去归一化再乘回去，用叉积整体算更快——但要知道叉积的朝向由参数顺序决定，\((u,v)\) 换成 \((v,u)\) 就整体变号。</p>
+<p>最后那个等号值得看一眼：\(\mathbf n\,\mathrm dS=(\mathbf r_u\times\mathbf r_v)\mathrm du\,\mathrm dv\)。叉积的模补上了面积元的伸缩，方向就是法向。所以算通量时不必先去归一化再乘回去，用叉积整体算更快——但要知道叉积的朝向由<span class="term" data-cat="C" data-term="t-vol02-0115" data-block="15" data-start="150" data-end="152" tabindex="0">参数</span>顺序决定，\((u,v)\) 换成 \((v,u)\) 就整体变号。</p>
 
-<p>流体的读法最直白：\(\mathbf F\) 是速度（m/s），\(\mathrm dS\) 是面积（\(\mathrm{m^2}\)），乘积是体积流量（\(\mathrm{m^3/s}\)）。垂直穿过时 \(\mathbf F\cdot\mathbf n=|\mathbf F|\)，通量最大；平行于曲面时为零。</p>
+<p>流体的读法最直白：\(\mathbf F\) 是<span class="term" data-cat="C" data-term="t-vol02-0006" data-block="16" data-start="24" data-end="26" tabindex="0">速度</span>（m/s），\(\mathrm dS\) 是面积（\(\mathrm{m^2}\)），乘积是体积流量（\(\mathrm{m^3/s}\)）。垂直穿过时 \(\mathbf F\cdot\mathbf n=|\mathbf F|\)，通量最大；平行于曲面时为零。</p>
 
 <figure class="lab" id="fig-flux">
   <div class="lab-head"><span class="fig-no">图 3-14</span><h3>球一大，冒出量按体积涨</h3></div>
@@ -94,12 +97,12 @@
     <div class="ctrl"><label for="s-flux">半径 \(R\) <output id="o-flux">1.00</output></label><input id="s-flux" type="range" min="0.5" max="2.5" step="0.05" value="1" data-dp="2"></div>
     <div class="readout" id="flux-read">R = 1.00　面积 12.566　法向分量 1.00　通量 12.566</div>
   </div>
-  <figcaption class="lab-foot"><p>场 \(\mathbf F=(x,y,z)\) 从原点向四面八方吹，箭头长度按它在球面上的法向分量 \(R\) 画。球面上处处 \(\mathbf F\cdot\mathbf n=R\)，面积 \(4\pi R^2\)，通量 \(4\pi R^3\)——注意是三次方，不是面积乘常数。\(R=1\) 时 12.566，\(R=2\) 时 100.531，半径翻倍通量翻八倍。这八倍不是巧合：球内体积也翻了八倍，而散度 \(\nabla\cdot\mathbf F=3\) 是常数。</p></figcaption>
+  <figcaption class="lab-foot"><p>场 \(\mathbf F=(x,y,z)\) 从<span class="term" data-cat="C" data-term="t-vol02-0064" data-block="18" data-start="25" data-end="27" tabindex="0">原点</span>向四面八方吹，箭头长度按它在球面上的法向分量 \(R\) 画。球面上处处 \(\mathbf F\cdot\mathbf n=R\)，面积 \(4\pi R^2\)，通量 \(4\pi R^3\)——注意是三次方，不是面积乘<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="18" data-start="139" data-end="141" tabindex="0">常数</span>。\(R=1\) 时 12.566，\(R=2\) 时 100.531，半径翻倍通量翻八倍。这八倍不是巧合：球内体积也翻了八倍，而<span class="term" data-cat="C" data-term="t-vol02-0198" data-block="18" data-start="206" data-end="208" tabindex="0">散度</span> \(\nabla\cdot\mathbf F=3\) 是常数。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-21-03">散度：单位体积冒出多少</h2>
+<h2 id="s-L1-21-03"><span class="term" data-cat="C" data-term="t-vol02-0198" data-block="19" data-start="0" data-end="2" tabindex="0">散度</span>：单位体积冒出多少</h2>
 
-<p>把通量摊到体积上，得到每一点的“源强度”。定义</p>
+<p>把<span class="term" data-cat="C" data-term="t-vol02-0197" data-block="20" data-start="1" data-end="3" tabindex="0">通量</span>摊到体积上，得到每一点的“源强度”。定义</p>
 
 <div class="eq" id="eq-2-3-21-05">
   \[ \nabla\cdot\mathbf F=P_x+Q_y+R_z. \]
@@ -107,17 +110,17 @@
 
 <p>名字叫散度，是个标量。它衡量场在一点往外冒的强弱：大于零像水龙头，小于零像排水口，等于零表示进出刚好相抵。\(\mathbf F=(x,y,z)\) 的散度是 \(1+1+1=3\)——三个方向各自均匀地往外撑，每个方向贡献 1。</p>
 
-<p>高斯定理把这件局部的事和整体连起来。设 \(\Omega\) 是闭区域，\(\partial\Omega\) 取外法向：</p>
+<p><span class="term" data-cat="T" data-term="t-vol02-0201" data-block="22" data-start="0" data-end="4" tabindex="0">高斯定理</span>把这件局部的事和整体连起来。设 \(\Omega\) 是闭<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="22" data-start="33" data-end="35" tabindex="0">区域</span>，\(\partial\Omega\) 取<span class="term" data-cat="C" data-term="t-vol02-0200" data-block="22" data-start="56" data-end="59" tabindex="0">外法向</span>：</p>
 
 <div class="eq" id="eq-2-3-21-06">
   \[ \oiint_{\partial\Omega}\mathbf F\cdot\mathbf n\,\mathrm dS=\iiint_\Omega\nabla\cdot\mathbf F\,\mathrm dV. \]
 </div>
 
-<p>证明的路子和 Green 公式一模一样，只是升了一维。把 \(\Omega\) 切成小立方体：相邻两块的公共面上，外法向正好相反，通量大小相等、符号相反，成对抵消；切完只剩最外层。单个小立方体上，六个面的通量差可以用基本定理逐面算——右面减左面给 \(P_x\) 的体积分，上下给 \(Q_y\)，前后给 \(R_z\)。加起来求和取极限，就是上式。</p>
+<p>证明的路子和 <span class="term" data-cat="T" data-term="t-vol02-0189" data-block="23" data-start="7" data-end="15" tabindex="0">Green 公式</span>一模一样，只是升了一维。把 \(\Omega\) 切成小立方体：相邻两块的公共面上，外法向正好相反，通量大小相等、符号相反，成对抵消；切完只剩最<span class="term" data-cat="C" data-term="t-vol02-0071" data-block="23" data-start="87" data-end="89" tabindex="0">外层</span>。单个小立方体上，六个面的通量差可以用<span class="term" data-cat="T" data-term="t-vol02-0145" data-block="23" data-start="108" data-end="112" tabindex="0">基本定理</span>逐面算——右面减左面给 \(P_x\) 的体<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="23" data-start="134" data-end="136" tabindex="0">积分</span>，上下给 \(Q_y\)，前后给 \(R_z\)。加起来求和取<span class="term" data-cat="C" data-term="t-vol02-0005" data-block="23" data-start="167" data-end="169" tabindex="0">极限</span>，就是上式。</p>
 
-<p>所以 Green 公式不是另一条定理。取三维场 \((-y,x,0)\)、让一切与 \(z\) 无关，高斯定理就退化成 \(\oint_L=\iint_D(Q_x-P_y)\mathrm dA\)。两条公式的共同骨架是：边界的累积 = 内部导数的累积。一维是两个端点，二维是一圈线，三维是一张闭曲面。</p>
+<p>所以 Green 公式不是另一条定理。取三维场 \((-y,x,0)\)、让一切与 \(z\) 无关，高斯定理就退化成 \(\oint_L=\iint_D(Q_x-P_y)\mathrm dA\)。两条公式的共同骨架是：<span class="term" data-cat="C" data-term="t-vol02-0025" data-block="24" data-start="110" data-end="112" tabindex="0">边界</span>的累积 = 内部<span class="term" data-cat="C" data-term="t-vol02-0029" data-block="24" data-start="120" data-end="122" tabindex="0">导数</span>的累积。一维是两个<span class="term" data-cat="C" data-term="t-vol02-0093" data-block="24" data-start="131" data-end="133" tabindex="0">端点</span>，二维是一圈线，三维是一张<span class="term" data-cat="C" data-term="t-vol02-0202" data-block="24" data-start="146" data-end="149" tabindex="0">闭曲面</span>。</p>
 
-<h2 id="s-L1-21-04">散度不认坐标轴</h2>
+<h2 id="s-L1-21-04"><span class="term" data-cat="C" data-term="t-vol02-0198" data-block="25" data-start="0" data-end="2" tabindex="0">散度</span>不认<span class="term" data-cat="C" data-term="t-vol02-0173" data-block="25" data-start="4" data-end="7" tabindex="0">坐标轴</span></h2>
 
 <p>\(P_x+Q_y+R_z\) 这个写法看起来绑死在 \(x,y,z\) 上。换一组轴，\(P,Q,R\) 都变，凭什么说散度还是同一个数？换一种定义就清楚了：</p>
 
@@ -125,37 +128,37 @@
   \[ \nabla\cdot\mathbf F=\lim_{V\to0}\frac{1}{V}\oiint_{\partial V}\mathbf F\cdot\mathbf n\,\mathrm dS. \]
 </div>
 
-<p>右边只用“一块小体积”“它的外法向”“穿出去的流量”，一个坐标都没提。它与 \(P_x+Q_y+R_z\) 相等，由高斯定理直接得到：对小球 \(\oiint=\iiint\nabla\cdot\mathbf F\,\mathrm dV\approx(\nabla\cdot\mathbf F)V\)，两边除以 \(V\) 取极限，缩到一点。</p>
+<p>右边只用“一块小体积”“它的<span class="term" data-cat="C" data-term="t-vol02-0200" data-block="27" data-start="14" data-end="17" tabindex="0">外法向</span>”“穿出去的流量”，一个坐标都没提。它与 \(P_x+Q_y+R_z\) 相等，由<span class="term" data-cat="T" data-term="t-vol02-0201" data-block="27" data-start="58" data-end="62" tabindex="0">高斯定理</span>直接得到：对小球 \(\oiint=\iiint\nabla\cdot\mathbf F\,\mathrm dV\approx(\nabla\cdot\mathbf F)V\)，两边除以 \(V\) 取<span class="term" data-cat="C" data-term="t-vol02-0005" data-block="27" data-start="163" data-end="165" tabindex="0">极限</span>，缩到一点。</p>
 
 <p>这个定义不是装饰。物理里的守恒律必须与坐标架无关，而散度作为“源强度”出现在守恒律里，靠的正是这条定义。写 \(\nabla\cdot\mathbf F\) 时用的是最方便的那组坐标，算出来的数与坐标无关——两件事要分清。</p>
 
 <figure class="lab" id="fig-div">
-  <div class="lab-head"><span class="fig-no">图 3-15</span><h3>净流出除以体积，才收敛到散度</h3></div>
+  <div class="lab-head"><span class="fig-no">图 3-15</span><h3>净流出除以体积，才<span class="term" data-cat="C" data-term="t-vol02-0011" data-block="29" data-start="9" data-end="11" tabindex="0">收敛</span>到散度</h3></div>
   <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="二维方框的净流出与散度"></svg></div>
   <div class="lab-controls">
     <div class="ctrl"><label for="s-box">方框边长 \(h\) <output id="o-box">0.20</output></label><input id="s-box" type="range" min="0.06" max="0.9" step="0.02" value="0.2" data-dp="2"></div>
     <div class="readout" id="div-read">h = 0.20　净流出 0.0880　净/面积 2.200　散度 2.000</div>
   </div>
-  <figcaption class="lab-foot"><p>二维截面上的同一件事，看起来更清楚：场 \(\mathbf F=(x^2,0)\)，方框左边界 \(x_1=1\)、右边界 \(x_2=1+h\)。左侧流入 \(x_1^2h\)，右侧流出 \(x_2^2h\)，净流出 \(h(x_2^2-x_1^2)=h^2(2+h)\)，除以面积 \(h^2\) 得 \(2+h\)。\(h=0.2\) 时比值为 2.200，\(h=0.06\) 时 2.060——只有 \(h\to0\) 才落到散度 \(2x_1=2\)。净流出本身随 \(h\) 变小，比值却稳住，这是“先除体积再取极限”的意义所在。</p></figcaption>
+  <figcaption class="lab-foot"><p>二维<span class="term" data-cat="C" data-term="t-vol02-0152" data-block="30" data-start="2" data-end="4" tabindex="0">截面</span>上的同一件事，看起来更清楚：场 \(\mathbf F=(x^2,0)\)，方框左<span class="term" data-cat="C" data-term="t-vol02-0025" data-block="30" data-start="45" data-end="47" tabindex="0">边界</span> \(x_1=1\)、右边界 \(x_2=1+h\)。左侧流入 \(x_1^2h\)，右侧流出 \(x_2^2h\)，净流出 \(h(x_2^2-x_1^2)=h^2(2+h)\)，除以面积 \(h^2\) 得 \(2+h\)。\(h=0.2\) 时比值为 2.200，\(h=0.06\) 时 2.060——只有 \(h\to0\) 才落到散度 \(2x_1=2\)。净流出本身随 \(h\) 变小，比值却稳住，这是“先除体积再取极限”的意义所在。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-21-05">算例 2.21　球面的通量</h2>
+<h2 id="s-L1-21-05">算例 2.21　球面的<span class="term" data-cat="C" data-term="t-vol02-0197" data-block="31" data-start="11" data-end="13" tabindex="0">通量</span></h2>
 
-<p>速度场 \(\mathbf F=(x,y,z)\)，单位 m/s。求穿过半径 \(R=2\ \mathrm m\) 的球面、取外法向的通量，并换成体积流量。</p>
+<p><span class="term" data-cat="C" data-term="t-vol02-0006" data-block="32" data-start="0" data-end="2" tabindex="0">速度</span>场 \(\mathbf F=(x,y,z)\)，单位 m/s。求穿过半径 \(R=2\ \mathrm m\) 的球面、取<span class="term" data-cat="C" data-term="t-vol02-0200" data-block="32" data-start="63" data-end="66" tabindex="0">外法向</span>的通量，并换成体积流量。</p>
 
 <div class="eq" id="eq-2-3-21-08">
   \[ \Phi=\oiint_{\partial B_R}\mathbf F\cdot\mathbf n\,\mathrm dS=R\cdot4\pi R^2=4\pi R^3=4\pi\cdot8=32\pi=100.531\ \mathrm{m^3/s}. \]
 </div>
 
-<p>代数字核对：\(32\pi=100.53096\)。合理性：球面 \(4\pi R^2=16\pi=50.265\ \mathrm{m^2}\)，法向速度处处是 \(R=2\ \mathrm{m/s}\)，\(2\times50.265=100.531\)。高斯复核：\(\nabla\cdot\mathbf F=3\ \mathrm{s^{-1}}\)，球体积 \(\frac43\pi R^3=\frac{32}{3}\pi=33.510\ \mathrm{m^3}\)，乘 3 得 \(32\pi\)。</p>
+<p>代数字核对：\(32\pi=100.53096\)。合理性：球面 \(4\pi R^2=16\pi=50.265\ \mathrm{m^2}\)，法向速度处处是 \(R=2\ \mathrm{m/s}\)，\(2\times50.265=100.531\)。<span class="term" data-cat="P" data-term="t-vol02-0203" data-block="33" data-start="129" data-end="131" tabindex="0">高斯</span>复核：\(\nabla\cdot\mathbf F=3\ \mathrm{s^{-1}}\)，球体积 \(\frac43\pi R^3=\frac{32}{3}\pi=33.510\ \mathrm{m^3}\)，乘 3 得 \(32\pi\)。</p>
 
-<p>量纲：\(\mathbf F\) 是 m/s，\(\mathrm dS\) 是 \(\mathrm{m^2}\)，通量 \(\mathrm{m^3/s}\)；散度 \(P_x+Q_y+R_z\) 单位 \(\mathrm{s^{-1}}\)，体元 \(\mathrm{m^3}\)，乘积相同。适用条件：曲面闭合、取外法向；\(R=1\) 时 \(\Phi=4\pi\)，\(R\to0\) 时通量趋于 0，公式在两端都自洽。</p>
+<p>量纲：\(\mathbf F\) 是 m/s，\(\mathrm dS\) 是 \(\mathrm{m^2}\)，通量 \(\mathrm{m^3/s}\)；<span class="term" data-cat="C" data-term="t-vol02-0198" data-block="34" data-start="79" data-end="81" tabindex="0">散度</span> \(P_x+Q_y+R_z\) 单位 \(\mathrm{s^{-1}}\)，体元 \(\mathrm{m^3}\)，乘积相同。适用条件：<span class="term" data-cat="C" data-term="t-vol02-0167" data-block="34" data-start="151" data-end="153" tabindex="0">曲面</span>闭合、取外法向；\(R=1\) 时 \(\Phi=4\pi\)，\(R\to0\) 时通量趋于 0，公式在两端都自洽。</p>
 
-<h2 id="s-L1-21-06">开口曲面：先补面，再减掉</h2>
+<h2 id="s-L1-21-06"><span class="term" data-cat="C" data-term="t-vol02-0204" data-block="35" data-start="0" data-end="4" tabindex="0">开口曲面</span>：先补面，再减掉</h2>
 
-<p>高斯定理只对闭曲面成立。遇到半球、圆盘、柱侧面这类开口的曲面，标准动作是补一块面凑成闭合，用定理算总量，再减去补上去那块的通量。补的面通常挑得好算的：平面圆盘、坐标平面上的方块，或者场与法向垂直的面。</p>
+<p><span class="term" data-cat="T" data-term="t-vol02-0201" data-block="36" data-start="0" data-end="4" tabindex="0">高斯定理</span>只对<span class="term" data-cat="C" data-term="t-vol02-0202" data-block="36" data-start="6" data-end="9" tabindex="0">闭曲面</span>成立。遇到半球、<span class="term" data-cat="C" data-term="t-vol02-0153" data-block="36" data-start="17" data-end="19" tabindex="0">圆盘</span>、柱侧面这类开口的<span class="term" data-cat="C" data-term="t-vol02-0167" data-block="36" data-start="28" data-end="30" tabindex="0">曲面</span>，标准动作是补一块面凑成闭合，用定理算总量，再减去补上去那块的<span class="term" data-cat="C" data-term="t-vol02-0197" data-block="36" data-start="61" data-end="63" tabindex="0">通量</span>。补的面通常挑得好算的：<span class="term" data-cat="C" data-term="t-vol02-0150" data-block="36" data-start="75" data-end="77" tabindex="0">平面</span>圆盘、坐标平面上的方块，或者场与法向垂直的面。</p>
 
-<p>上半球面 \(x^2+y^2+z^2=R^2\)、\(z\ge0\)、取外法向（朝上），场仍是 \((x,y,z)\)。补上底面圆盘 \(z=0\)、\(x^2+y^2\le R^2\)，法向朝下（\(-z\)），闭曲面就成形了。闭曲面的总通量是散度乘上半球体积：</p>
+<p>上半球面 \(x^2+y^2+z^2=R^2\)、\(z\ge0\)、取<span class="term" data-cat="C" data-term="t-vol02-0200" data-block="37" data-start="36" data-end="39" tabindex="0">外法向</span>（朝上），场仍是 \((x,y,z)\)。补上底面圆盘 \(z=0\)、\(x^2+y^2\le R^2\)，法向朝下（\(-z\)），闭曲面就成形了。闭曲面的总通量是<span class="term" data-cat="C" data-term="t-vol02-0198" data-block="37" data-start="123" data-end="125" tabindex="0">散度</span>乘上半球体积：</p>
 
 <div class="eq" id="eq-2-3-21-09">
   \[ 3\cdot\frac23\pi R^3=2\pi R^3. \]
@@ -167,14 +170,14 @@
 
 <div class="wrong">
   <span class="tag">面积元漏掉叉积的模</span>
-  <p>写 \(\mathrm dS=\mathrm du\,\mathrm dv\)，直接对参数平面求面积。</p>
-  <p>参数平面上的小矩形被映到曲面上会被拉伸。球面 \(\theta,\varphi\) 的伸缩率是 \(R^2\sin\theta\)，漏了它，赤道处的环带会被算成 \(\mathrm d\theta\,\mathrm d\varphi\)，整球面积积出 \(2\pi^2R^2\)，不是 \(4\pi R^2\)。验算办法：取一个已知的曲面（球、柱、斜平面）代进去，看积出来对不对。</p>
+  <p>写 \(\mathrm dS=\mathrm du\,\mathrm dv\)，直接对<span class="term" data-cat="C" data-term="t-vol02-0115" data-block="40" data-start="43" data-end="45" tabindex="0">参数</span>平面求面积。</p>
+  <p>参数平面上的小矩形被映到曲面上会被拉伸。球面 \(\theta,\varphi\) 的伸缩率是 \(R^2\sin\theta\)，漏了它，赤道处的环带会被算成 \(\mathrm d\theta\,\mathrm d\varphi\)，整球面积积出 \(2\pi^2R^2\)，不是 \(4\pi R^2\)。<span class="term" data-cat="C" data-term="t-vol02-0205" data-block="41" data-start="156" data-end="158" tabindex="0">验算</span>办法：取一个已知的曲面（球、柱、斜平面）代进去，看积出来对不对。</p>
 </div>
 
 <div class="wrong">
   <span class="tag">通量里用没归一化的叉积又乘了单位法向</span>
   <p>写 \(\Phi=\iint\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,|\mathbf r_u\times\mathbf r_v|\,\mathrm du\,\mathrm dv\)。</p>
-  <p>要么用 \(\mathbf F\cdot\mathbf n\,\mathrm dS\)，\(\mathbf n\) 是单位向量；要么用 \(\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\mathrm du\mathrm dv\)，叉积不归一化。两套写法各自完整，混着用就把同一个伸缩因子乘了两遍。</p>
+  <p>要么用 \(\mathbf F\cdot\mathbf n\,\mathrm dS\)，\(\mathbf n\) 是<span class="term" data-cat="C" data-term="t-vol02-0175" data-block="43" data-start="59" data-end="63" tabindex="0">单位向量</span>；要么用 \(\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\mathrm du\mathrm dv\)，叉积不归一化。两套写法各自完整，混着用就把同一个伸缩因子乘了两遍。</p>
 </div>
 
 <div class="wrong">
@@ -186,38 +189,680 @@
 <div class="wrong">
   <span class="tag">把散度当向量或当通量</span>
   <p>写“散度 \(=4\pi R^3\)”，或者说“散度指向外”。</p>
-  <p>散度是标量，单位是 \(\mathrm{s^{-1}}\)，量的是单位体积的净流出；通量是散度乘体积（或面积乘法向分量），单位 \(\mathrm{m^3/s}\)。\(4\pi R^3\) 是通量，不是散度，那边的散度是常数 3。</p>
+  <p>散度是标量，单位是 \(\mathrm{s^{-1}}\)，量的是单位体积的净流出；通量是散度乘体积（或面积乘法向分量），单位 \(\mathrm{m^3/s}\)。\(4\pi R^3\) 是通量，不是散度，那边的散度是<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="47" data-start="111" data-end="113" tabindex="0">常数</span> 3。</p>
 </div>
 
 <h2 id="s-L1-21-07">练习</h2>
 
 <div class="ex">
-  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(\mathbf F=(0,0,1)\) 穿过 \(z=0\) 平面上单位正方形、法向取 \(+z\) 的通量。</span></p>
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(\mathbf F=(0,0,1)\) 穿过 \(z=0\) <span class="term" data-cat="C" data-term="t-vol02-0150" data-block="49" data-start="38" data-end="40" tabindex="0">平面</span>上单位正方形、法向取 \(+z\) 的<span class="term" data-cat="C" data-term="t-vol02-0197" data-block="49" data-start="59" data-end="61" tabindex="0">通量</span>。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p>参数化 \(\mathbf r(x,y)=(x,y,0)\)，\(0\le x,y\le1\)，\(\mathbf r_x\times\mathbf r_y=(0,0,1)\)，模为 1。</p>
+    <p><span class="term" data-cat="C" data-term="t-vol02-0115" data-block="50" data-start="0" data-end="2" tabindex="0">参数</span>化 \(\mathbf r(x,y)=(x,y,0)\)，\(0\le x,y\le1\)，\(\mathbf r_x\times\mathbf r_y=(0,0,1)\)，模为 1。</p>
     <p>\(\Phi=\int_0^1\!\!\int_0^1 1\,\mathrm dx\,\mathrm dy=1\)。</p>
-    <p>核对：面积 \(1\ \mathrm{m^2}\)，法向速度 1，流量 1；取 \(-z\) 方向则结果为 \(-1\)。</p>
+    <p>核对：面积 \(1\ \mathrm{m^2}\)，法向<span class="term" data-cat="C" data-term="t-vol02-0006" data-block="52" data-start="28" data-end="30" tabindex="0">速度</span> 1，流量 1；取 \(-z\) 方向则结果为 \(-1\)。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(\mathbf F=(x,y,z)\) 穿过半径 \(R\) 的球面（外法向）的通量，并用高斯定理核对。</span></p>
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(\mathbf F=(x,y,z)\) 穿过半径 \(R\) 的球面（<span class="term" data-cat="C" data-term="t-vol02-0200" data-block="53" data-start="42" data-end="45" tabindex="0">外法向</span>）的通量，并用<span class="term" data-cat="T" data-term="t-vol02-0201" data-block="53" data-start="52" data-end="56" tabindex="0">高斯定理</span>核对。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p>直接算：球面上 \(\mathbf n=(x,y,z)/R\)，\(\mathbf F\cdot\mathbf n=(x^2+y^2+z^2)/R=R\)，面积 \(4\pi R^2\)，通量 \(4\pi R^3\)。</p>
-    <p>高斯：\(\nabla\cdot\mathbf F=3\)，体积 \(\frac43\pi R^3\)，乘积 \(4\pi R^3\)，一致。</p>
-    <p>特例：\(R=1\) 得 \(4\pi=12.566\)，\(R=2\) 得 \(32\pi=100.531\)，与算例 2.21 相同。</p>
+    <p><span class="term" data-cat="P" data-term="t-vol02-0203" data-block="55" data-start="0" data-end="2" tabindex="0">高斯</span>：\(\nabla\cdot\mathbf F=3\)，体积 \(\frac43\pi R^3\)，乘积 \(4\pi R^3\)，一致。</p>
+    <p><span class="term" data-cat="C" data-term="t-vol02-0085" data-block="56" data-start="0" data-end="2" tabindex="0">特例</span>：\(R=1\) 得 \(4\pi=12.566\)，\(R=2\) 得 \(32\pi=100.531\)，与算例 2.21 相同。</p>
   </div></details>
 </div>
 
 <div class="ex">
   <p class="q"><span class="n">3</span><span class="tag">极端</span><span>上半球面 \(z\ge0\)、外法向朝上，场 \(\mathbf F=(x,y,z)\)。能否直接用高斯定理？正确做法与结果是什么？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p>不能。曲面开口，高斯定理要求闭曲面。补底面圆盘 \(z=0\)、\(x^2+y^2\le R^2\)，法向取 \(-z\)，凑成闭合。</p>
+    <p>不能。<span class="term" data-cat="C" data-term="t-vol02-0167" data-block="58" data-start="3" data-end="5" tabindex="0">曲面</span>开口，高斯定理要求<span class="term" data-cat="C" data-term="t-vol02-0202" data-block="58" data-start="14" data-end="17" tabindex="0">闭曲面</span>。补底面<span class="term" data-cat="C" data-term="t-vol02-0153" data-block="58" data-start="21" data-end="23" tabindex="0">圆盘</span> \(z=0\)、\(x^2+y^2\le R^2\)，法向取 \(-z\)，凑成闭合。</p>
     <p>总通量 \(=3\cdot\frac23\pi R^3=2\pi R^3\)；底面 \(\mathbf F\cdot\mathbf n=(x,y,0)\cdot(0,0,-1)=0\)，贡献为零。所以上半球面通量 \(=2\pi R^3\)。</p>
     <p>直接核对：\(\mathbf F\cdot\mathbf n=R\)，上半球面积 \(2\pi R^2\)，乘积 \(2\pi R^3\)。若漏掉补面这一步、直接用整球结果 \(4\pi R^3\)，就多算了一倍。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L1-21">
+<h2 id="glossary-title-L1-21">本节词条 <small>78 处 · 37 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol02-0195" data-cat="C" data-name="环流" data-status="pending">
+<summary><span class="gloss-entry-name">环流</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">向量场沿闭合曲线一圈的累积，衡量转得多厉害。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">Green 公式把它换成区域内的旋度积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="7" data-end="9" data-snippet="环流"><button type="button" class="gloss-jump" data-block="1" data-start="7" data-end="9" data-snippet="环流">本节开头 · 环流</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0167" data-cat="C" data-name="曲面" data-status="pending">
+<summary><span class="gloss-entry-name">曲面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">三维空间里的一张面，比如 z=f(x,y) 画出来的形状。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">二元函数的图像就是曲面。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="31" data-end="33" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="1" data-start="31" data-end="33" data-snippet="曲面">本节开头 · 曲面</button></li>
+<li class="gloss-occ" data-block="1" data-start="37" data-end="39" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="1" data-start="37" data-end="39" data-snippet="曲面">本节开头 · 曲面</button></li>
+<li class="gloss-occ" data-block="2" data-start="2" data-end="4" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="2" data-start="2" data-end="4" data-snippet="曲面">本节开头 · 曲面</button></li>
+<li class="gloss-occ" data-block="2" data-start="109" data-end="111" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="2" data-start="109" data-end="111" data-snippet="曲面">本节开头 · 曲面</button></li>
+<li class="gloss-occ" data-block="4" data-start="0" data-end="2" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="4" data-start="0" data-end="2" data-snippet="曲面">参数方格被拉成什么样 · 曲面</button></li>
+<li class="gloss-occ" data-block="4" data-start="132" data-end="134" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="4" data-start="132" data-end="134" data-snippet="曲面">参数方格被拉成什么样 · 曲面</button></li>
+<li class="gloss-occ" data-block="4" data-start="141" data-end="143" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="4" data-start="141" data-end="143" data-snippet="曲面">参数方格被拉成什么样 · 曲面</button></li>
+<li class="gloss-occ" data-block="4" data-start="153" data-end="155" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="4" data-start="153" data-end="155" data-snippet="曲面">参数方格被拉成什么样 · 曲面</button></li>
+<li class="gloss-occ" data-block="6" data-start="54" data-end="56" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="6" data-start="54" data-end="56" data-snippet="曲面">参数方格被拉成什么样 · 曲面</button></li>
+<li class="gloss-occ" data-block="13" data-start="1" data-end="3" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="13" data-start="1" data-end="3" data-snippet="曲面">通量：只算法向分量 · 曲面</button></li>
+<li class="gloss-occ" data-block="13" data-start="38" data-end="40" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="13" data-start="38" data-end="40" data-snippet="曲面">通量：只算法向分量 · 曲面</button></li>
+<li class="gloss-occ" data-block="14" data-start="95" data-end="97" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="14" data-start="95" data-end="97" data-snippet="曲面">通量：只算法向分量 · 曲面</button></li>
+<li class="gloss-occ" data-block="14" data-start="114" data-end="116" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="14" data-start="114" data-end="116" data-snippet="曲面">通量：只算法向分量 · 曲面</button></li>
+<li class="gloss-occ" data-block="16" data-start="151" data-end="153" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="16" data-start="151" data-end="153" data-snippet="曲面">通量：只算法向分量 · 曲面</button></li>
+<li class="gloss-occ" data-block="34" data-start="151" data-end="153" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="34" data-start="151" data-end="153" data-snippet="曲面">算例 2.21　球面的通量 · 曲面</button></li>
+<li class="gloss-occ" data-block="36" data-start="28" data-end="30" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="36" data-start="28" data-end="30" data-snippet="曲面">开口曲面：先补面，再减掉 · 曲面</button></li>
+<li class="gloss-occ" data-block="41" data-start="12" data-end="14" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="41" data-start="12" data-end="14" data-snippet="曲面">开口曲面：先补面，再减掉 · 曲面</button></li>
+<li class="gloss-occ" data-block="41" data-start="167" data-end="169" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="41" data-start="167" data-end="169" data-snippet="曲面">开口曲面：先补面，再减掉 · 曲面</button></li>
+<li class="gloss-occ" data-block="58" data-start="3" data-end="5" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="58" data-start="3" data-end="5" data-snippet="曲面">练习 · 曲面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0025" data-cat="C" data-name="边界" data-status="pending">
+<summary><span class="gloss-entry-name">边界</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">区域或图形的边缘。在曲面上指围住它的那条线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">Green 公式、高斯定理都把边界和内部连起来。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="61" data-end="63" data-snippet="边界"><button type="button" class="gloss-jump" data-block="1" data-start="61" data-end="63" data-snippet="边界">本节开头 · 边界</button></li>
+<li class="gloss-occ" data-block="24" data-start="110" data-end="112" data-snippet="边界"><button type="button" class="gloss-jump" data-block="24" data-start="110" data-end="112" data-snippet="边界">散度：单位体积冒出多少 · 边界</button></li>
+<li class="gloss-occ" data-block="30" data-start="45" data-end="47" data-snippet="边界"><button type="button" class="gloss-jump" data-block="30" data-start="45" data-end="47" data-snippet="边界">散度不认坐标轴 · 边界</button></li>
+<li class="gloss-occ" data-block="30" data-start="59" data-end="61" data-snippet="边界"><button type="button" class="gloss-jump" data-block="30" data-start="59" data-end="61" data-snippet="边界">散度不认坐标轴 · 边界</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0150" data-cat="C" data-name="平面" data-status="pending">
+<summary><span class="gloss-entry-name">平面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">向两个方向无限铺开的平坦面。二维直角坐标画的就是一个平面。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">二重积分、Green 公式都在平面上进行。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="15" data-end="17" data-snippet="平面"><button type="button" class="gloss-jump" data-block="2" data-start="15" data-end="17" data-snippet="平面">本节开头 · 平面</button></li>
+<li class="gloss-occ" data-block="4" data-start="89" data-end="91" data-snippet="平面"><button type="button" class="gloss-jump" data-block="4" data-start="89" data-end="91" data-snippet="平面">参数方格被拉成什么样 · 平面</button></li>
+<li class="gloss-occ" data-block="36" data-start="75" data-end="77" data-snippet="平面"><button type="button" class="gloss-jump" data-block="36" data-start="75" data-end="77" data-snippet="平面">开口曲面：先补面，再减掉 · 平面</button></li>
+<li class="gloss-occ" data-block="36" data-start="82" data-end="84" data-snippet="平面"><button type="button" class="gloss-jump" data-block="36" data-start="82" data-end="84" data-snippet="平面">开口曲面：先补面，再减掉 · 平面</button></li>
+<li class="gloss-occ" data-block="40" data-start="45" data-end="47" data-snippet="平面"><button type="button" class="gloss-jump" data-block="40" data-start="45" data-end="47" data-snippet="平面">开口曲面：先补面，再减掉 · 平面</button></li>
+<li class="gloss-occ" data-block="41" data-start="2" data-end="4" data-snippet="平面"><button type="button" class="gloss-jump" data-block="41" data-start="2" data-end="4" data-snippet="平面">开口曲面：先补面，再减掉 · 平面</button></li>
+<li class="gloss-occ" data-block="41" data-start="175" data-end="177" data-snippet="平面"><button type="button" class="gloss-jump" data-block="41" data-start="175" data-end="177" data-snippet="平面">开口曲面：先补面，再减掉 · 平面</button></li>
+<li class="gloss-occ" data-block="49" data-start="38" data-end="40" data-snippet="平面"><button type="button" class="gloss-jump" data-block="49" data-start="38" data-end="40" data-snippet="平面">练习 · 平面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0153" data-cat="C" data-name="圆盘" data-status="pending">
+<summary><span class="gloss-entry-name">圆盘</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">旋转体被垂直于轴切成的一片薄圆片。体积约等于 πr² 乘厚度。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把一片片圆盘摞起来求体积。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="27" data-end="29" data-snippet="圆盘"><button type="button" class="gloss-jump" data-block="2" data-start="27" data-end="29" data-snippet="圆盘">本节开头 · 圆盘</button></li>
+<li class="gloss-occ" data-block="2" data-start="67" data-end="69" data-snippet="圆盘"><button type="button" class="gloss-jump" data-block="2" data-start="67" data-end="69" data-snippet="圆盘">本节开头 · 圆盘</button></li>
+<li class="gloss-occ" data-block="36" data-start="17" data-end="19" data-snippet="圆盘"><button type="button" class="gloss-jump" data-block="36" data-start="17" data-end="19" data-snippet="圆盘">开口曲面：先补面，再减掉 · 圆盘</button></li>
+<li class="gloss-occ" data-block="36" data-start="77" data-end="79" data-snippet="圆盘"><button type="button" class="gloss-jump" data-block="36" data-start="77" data-end="79" data-snippet="圆盘">开口曲面：先补面，再减掉 · 圆盘</button></li>
+<li class="gloss-occ" data-block="37" data-start="64" data-end="66" data-snippet="圆盘"><button type="button" class="gloss-jump" data-block="37" data-start="64" data-end="66" data-snippet="圆盘">开口曲面：先补面，再减掉 · 圆盘</button></li>
+<li class="gloss-occ" data-block="58" data-start="21" data-end="23" data-snippet="圆盘"><button type="button" class="gloss-jump" data-block="58" data-start="21" data-end="23" data-snippet="圆盘">练习 · 圆盘</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0185" data-cat="C" data-name="面积元" data-status="pending">
+<summary><span class="gloss-entry-name">面积元</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">积分里那一小块面积，直角坐标是 dxdy，极坐标多一个 r。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">换元时面积元也要跟着换。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="119" data-end="122" data-snippet="面积元"><button type="button" class="gloss-jump" data-block="2" data-start="119" data-end="122" data-snippet="面积元">本节开头 · 面积元</button></li>
+<li class="gloss-occ" data-block="5" data-start="19" data-end="22" data-snippet="面积元"><button type="button" class="gloss-jump" data-block="5" data-start="19" data-end="22" data-snippet="面积元">参数方格被拉成什么样 · 面积元</button></li>
+<li class="gloss-occ" data-block="14" data-start="20" data-end="23" data-snippet="面积元"><button type="button" class="gloss-jump" data-block="14" data-start="20" data-end="23" data-snippet="面积元">通量：只算法向分量 · 面积元</button></li>
+<li class="gloss-occ" data-block="15" data-start="98" data-end="101" data-snippet="面积元"><button type="button" class="gloss-jump" data-block="15" data-start="98" data-end="101" data-snippet="面积元">通量：只算法向分量 · 面积元</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0115" data-cat="C" data-name="参数" data-status="pending">
+<summary><span class="gloss-entry-name">参数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在讨论中可调、但一旦选定就固定的量，它决定一族里的某一条。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">参数方程、含参积分、微分方程的参数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="0" data-end="2" data-snippet="参数"><button type="button" class="gloss-jump" data-block="3" data-start="0" data-end="2" data-snippet="参数">参数方格被拉成什么样 · 参数</button></li>
+<li class="gloss-occ" data-block="4" data-start="87" data-end="89" data-snippet="参数"><button type="button" class="gloss-jump" data-block="4" data-start="87" data-end="89" data-snippet="参数">参数方格被拉成什么样 · 参数</button></li>
+<li class="gloss-occ" data-block="6" data-start="42" data-end="44" data-snippet="参数"><button type="button" class="gloss-jump" data-block="6" data-start="42" data-end="44" data-snippet="参数">参数方格被拉成什么样 · 参数</button></li>
+<li class="gloss-occ" data-block="15" data-start="150" data-end="152" data-snippet="参数"><button type="button" class="gloss-jump" data-block="15" data-start="150" data-end="152" data-snippet="参数">通量：只算法向分量 · 参数</button></li>
+<li class="gloss-occ" data-block="40" data-start="43" data-end="45" data-snippet="参数"><button type="button" class="gloss-jump" data-block="40" data-start="43" data-end="45" data-snippet="参数">开口曲面：先补面，再减掉 · 参数</button></li>
+<li class="gloss-occ" data-block="41" data-start="0" data-end="2" data-snippet="参数"><button type="button" class="gloss-jump" data-block="41" data-start="0" data-end="2" data-snippet="参数">开口曲面：先补面，再减掉 · 参数</button></li>
+<li class="gloss-occ" data-block="50" data-start="0" data-end="2" data-snippet="参数"><button type="button" class="gloss-jump" data-block="50" data-start="0" data-end="2" data-snippet="参数">练习 · 参数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0003" data-cat="C" data-name="近似" data-status="pending">
+<summary><span class="gloss-entry-name">近似</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">用一个容易算的值代替真值，允许有写明的误差。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">线性近似、泰勒展开、数值积分都是近似。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="146" data-end="148" data-snippet="近似"><button type="button" class="gloss-jump" data-block="4" data-start="146" data-end="148" data-snippet="近似">参数方格被拉成什么样 · 近似</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0136" data-cat="C" data-name="换元" data-status="pending">
+<summary><span class="gloss-entry-name">换元</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把积分里的变量换成另一个变量，让式子变简单。定积分还要同时换上下限。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">认准内层函数和它的导数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="19" data-end="21" data-snippet="换元"><button type="button" class="gloss-jump" data-block="6" data-start="19" data-end="21" data-snippet="换元">参数方格被拉成什么样 · 换元</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0036" data-cat="C" data-name="弧长" data-status="pending">
+<summary><span class="gloss-entry-name">弧长</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">曲线（或圆）上一段的长度。把曲线切成许多小段，用直线段长度累加逼近。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">参数曲线、极坐标曲线的长度都用它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="118" data-end="120" data-snippet="弧长"><button type="button" class="gloss-jump" data-block="8" data-start="118" data-end="120" data-snippet="弧长">参数方格被拉成什么样 · 弧长</button></li>
+<li class="gloss-occ" data-block="10" data-start="7" data-end="9" data-snippet="弧长"><button type="button" class="gloss-jump" data-block="10" data-start="7" data-end="9" data-snippet="弧长">参数方格被拉成什么样 · 弧长</button></li>
+<li class="gloss-occ" data-block="10" data-start="11" data-end="13" data-snippet="弧长"><button type="button" class="gloss-jump" data-block="10" data-start="11" data-end="13" data-snippet="弧长">参数方格被拉成什么样 · 弧长</button></li>
+<li class="gloss-occ" data-block="11" data-start="246" data-end="248" data-snippet="弧长"><button type="button" class="gloss-jump" data-block="11" data-start="246" data-end="248" data-snippet="弧长">参数方格被拉成什么样 · 弧长</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0035" data-cat="C" data-name="积分" data-status="pending">
+<summary><span class="gloss-entry-name">积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把无数个很小的部分累加起来的运算。速度曲线下的面积就是位移。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求总量、面积、功、平均值。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="9" data-start="126" data-end="128" data-snippet="积分"><button type="button" class="gloss-jump" data-block="9" data-start="126" data-end="128" data-snippet="积分">参数方格被拉成什么样 · 积分</button></li>
+<li class="gloss-occ" data-block="23" data-start="134" data-end="136" data-snippet="积分"><button type="button" class="gloss-jump" data-block="23" data-start="134" data-end="136" data-snippet="积分">散度：单位体积冒出多少 · 积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0197" data-cat="C" data-name="通量" data-status="pending">
+<summary><span class="gloss-entry-name">通量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">单位时间穿过一个面的量，只算法向分量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">流体、电场、磁场的流量都是它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="12" data-start="0" data-end="2" data-snippet="通量"><button type="button" class="gloss-jump" data-block="12" data-start="0" data-end="2" data-snippet="通量">通量：只算法向分量 · 通量</button></li>
+<li class="gloss-occ" data-block="14" data-start="122" data-end="124" data-snippet="通量"><button type="button" class="gloss-jump" data-block="14" data-start="122" data-end="124" data-snippet="通量">通量：只算法向分量 · 通量</button></li>
+<li class="gloss-occ" data-block="15" data-start="115" data-end="117" data-snippet="通量"><button type="button" class="gloss-jump" data-block="15" data-start="115" data-end="117" data-snippet="通量">通量：只算法向分量 · 通量</button></li>
+<li class="gloss-occ" data-block="16" data-start="143" data-end="145" data-snippet="通量"><button type="button" class="gloss-jump" data-block="16" data-start="143" data-end="145" data-snippet="通量">通量：只算法向分量 · 通量</button></li>
+<li class="gloss-occ" data-block="18" data-start="110" data-end="112" data-snippet="通量"><button type="button" class="gloss-jump" data-block="18" data-start="110" data-end="112" data-snippet="通量">通量：只算法向分量 · 通量</button></li>
+<li class="gloss-occ" data-block="18" data-start="181" data-end="183" data-snippet="通量"><button type="button" class="gloss-jump" data-block="18" data-start="181" data-end="183" data-snippet="通量">通量：只算法向分量 · 通量</button></li>
+<li class="gloss-occ" data-block="20" data-start="1" data-end="3" data-snippet="通量"><button type="button" class="gloss-jump" data-block="20" data-start="1" data-end="3" data-snippet="通量">散度：单位体积冒出多少 · 通量</button></li>
+<li class="gloss-occ" data-block="23" data-start="65" data-end="67" data-snippet="通量"><button type="button" class="gloss-jump" data-block="23" data-start="65" data-end="67" data-snippet="通量">散度：单位体积冒出多少 · 通量</button></li>
+<li class="gloss-occ" data-block="23" data-start="102" data-end="104" data-snippet="通量"><button type="button" class="gloss-jump" data-block="23" data-start="102" data-end="104" data-snippet="通量">散度：单位体积冒出多少 · 通量</button></li>
+<li class="gloss-occ" data-block="31" data-start="11" data-end="13" data-snippet="通量"><button type="button" class="gloss-jump" data-block="31" data-start="11" data-end="13" data-snippet="通量">算例 2.21　球面的通量 · 通量</button></li>
+<li class="gloss-occ" data-block="32" data-start="67" data-end="69" data-snippet="通量"><button type="button" class="gloss-jump" data-block="32" data-start="67" data-end="69" data-snippet="通量">算例 2.21　球面的通量 · 通量</button></li>
+<li class="gloss-occ" data-block="34" data-start="57" data-end="59" data-snippet="通量"><button type="button" class="gloss-jump" data-block="34" data-start="57" data-end="59" data-snippet="通量">算例 2.21　球面的通量 · 通量</button></li>
+<li class="gloss-occ" data-block="34" data-start="196" data-end="198" data-snippet="通量"><button type="button" class="gloss-jump" data-block="34" data-start="196" data-end="198" data-snippet="通量">算例 2.21　球面的通量 · 通量</button></li>
+<li class="gloss-occ" data-block="36" data-start="61" data-end="63" data-snippet="通量"><button type="button" class="gloss-jump" data-block="36" data-start="61" data-end="63" data-snippet="通量">开口曲面：先补面，再减掉 · 通量</button></li>
+<li class="gloss-occ" data-block="37" data-start="120" data-end="122" data-snippet="通量"><button type="button" class="gloss-jump" data-block="37" data-start="120" data-end="122" data-snippet="通量">开口曲面：先补面，再减掉 · 通量</button></li>
+<li class="gloss-occ" data-block="38" data-start="4" data-end="6" data-snippet="通量"><button type="button" class="gloss-jump" data-block="38" data-start="4" data-end="6" data-snippet="通量">开口曲面：先补面，再减掉 · 通量</button></li>
+<li class="gloss-occ" data-block="38" data-start="49" data-end="51" data-snippet="通量"><button type="button" class="gloss-jump" data-block="38" data-start="49" data-end="51" data-snippet="通量">开口曲面：先补面，再减掉 · 通量</button></li>
+<li class="gloss-occ" data-block="39" data-start="35" data-end="37" data-snippet="通量"><button type="button" class="gloss-jump" data-block="39" data-start="35" data-end="37" data-snippet="通量">开口曲面：先补面，再减掉 · 通量</button></li>
+<li class="gloss-occ" data-block="44" data-start="4" data-end="6" data-snippet="通量"><button type="button" class="gloss-jump" data-block="44" data-start="4" data-end="6" data-snippet="通量">开口曲面：先补面，再减掉 · 通量</button></li>
+<li class="gloss-occ" data-block="45" data-start="6" data-end="8" data-snippet="通量"><button type="button" class="gloss-jump" data-block="45" data-start="6" data-end="8" data-snippet="通量">开口曲面：先补面，再减掉 · 通量</button></li>
+<li class="gloss-occ" data-block="45" data-start="47" data-end="49" data-snippet="通量"><button type="button" class="gloss-jump" data-block="45" data-start="47" data-end="49" data-snippet="通量">开口曲面：先补面，再减掉 · 通量</button></li>
+<li class="gloss-occ" data-block="47" data-start="42" data-end="44" data-snippet="通量"><button type="button" class="gloss-jump" data-block="47" data-start="42" data-end="44" data-snippet="通量">开口曲面：先补面，再减掉 · 通量</button></li>
+<li class="gloss-occ" data-block="47" data-start="97" data-end="99" data-snippet="通量"><button type="button" class="gloss-jump" data-block="47" data-start="97" data-end="99" data-snippet="通量">开口曲面：先补面，再减掉 · 通量</button></li>
+<li class="gloss-occ" data-block="49" data-start="59" data-end="61" data-snippet="通量"><button type="button" class="gloss-jump" data-block="49" data-start="59" data-end="61" data-snippet="通量">练习 · 通量</button></li>
+<li class="gloss-occ" data-block="53" data-start="47" data-end="49" data-snippet="通量"><button type="button" class="gloss-jump" data-block="53" data-start="47" data-end="49" data-snippet="通量">练习 · 通量</button></li>
+<li class="gloss-occ" data-block="54" data-start="94" data-end="96" data-snippet="通量"><button type="button" class="gloss-jump" data-block="54" data-start="94" data-end="96" data-snippet="通量">练习 · 通量</button></li>
+<li class="gloss-occ" data-block="59" data-start="1" data-end="3" data-snippet="通量"><button type="button" class="gloss-jump" data-block="59" data-start="1" data-end="3" data-snippet="通量">练习 · 通量</button></li>
+<li class="gloss-occ" data-block="59" data-start="104" data-end="106" data-snippet="通量"><button type="button" class="gloss-jump" data-block="59" data-start="104" data-end="106" data-snippet="通量">练习 · 通量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0026" data-cat="C" data-name="连续" data-status="pending">
+<summary><span class="gloss-entry-name">连续</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">图像一笔画下来不断开。中间没有洞、没有跳跃，可以逐条检查三件事。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">连续函数求极限可以直接代入。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="6" data-end="8" data-snippet="连续"><button type="button" class="gloss-jump" data-block="13" data-start="6" data-end="8" data-snippet="连续">通量：只算法向分量 · 连续</button></li>
+<li class="gloss-occ" data-block="13" data-start="82" data-end="84" data-snippet="连续"><button type="button" class="gloss-jump" data-block="13" data-start="82" data-end="84" data-snippet="连续">通量：只算法向分量 · 连续</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0199" data-cat="C" data-name="法向量" data-status="pending">
+<summary><span class="gloss-entry-name">法向量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">垂直于一条直线或一个面的箭头。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算通量时只取向量在法向上的分量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="13" data-end="16" data-snippet="法向量"><button type="button" class="gloss-jump" data-block="13" data-start="13" data-end="16" data-snippet="法向量">通量：只算法向分量 · 法向量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0200" data-cat="C" data-name="外法向" data-status="pending">
+<summary><span class="gloss-entry-name">外法向</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">闭曲面上指向区域外面的法向量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">高斯定理里必须取外法向，否则符号反。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="49" data-end="52" data-snippet="外法向"><button type="button" class="gloss-jump" data-block="13" data-start="49" data-end="52" data-snippet="外法向">通量：只算法向分量 · 外法向</button></li>
+<li class="gloss-occ" data-block="22" data-start="56" data-end="59" data-snippet="外法向"><button type="button" class="gloss-jump" data-block="22" data-start="56" data-end="59" data-snippet="外法向">散度：单位体积冒出多少 · 外法向</button></li>
+<li class="gloss-occ" data-block="23" data-start="57" data-end="60" data-snippet="外法向"><button type="button" class="gloss-jump" data-block="23" data-start="57" data-end="60" data-snippet="外法向">散度：单位体积冒出多少 · 外法向</button></li>
+<li class="gloss-occ" data-block="27" data-start="14" data-end="17" data-snippet="外法向"><button type="button" class="gloss-jump" data-block="27" data-start="14" data-end="17" data-snippet="外法向">散度不认坐标轴 · 外法向</button></li>
+<li class="gloss-occ" data-block="32" data-start="63" data-end="66" data-snippet="外法向"><button type="button" class="gloss-jump" data-block="32" data-start="63" data-end="66" data-snippet="外法向">算例 2.21　球面的通量 · 外法向</button></li>
+<li class="gloss-occ" data-block="34" data-start="157" data-end="160" data-snippet="外法向"><button type="button" class="gloss-jump" data-block="34" data-start="157" data-end="160" data-snippet="外法向">算例 2.21　球面的通量 · 外法向</button></li>
+<li class="gloss-occ" data-block="37" data-start="36" data-end="39" data-snippet="外法向"><button type="button" class="gloss-jump" data-block="37" data-start="36" data-end="39" data-snippet="外法向">开口曲面：先补面，再减掉 · 外法向</button></li>
+<li class="gloss-occ" data-block="53" data-start="42" data-end="45" data-snippet="外法向"><button type="button" class="gloss-jump" data-block="53" data-start="42" data-end="45" data-snippet="外法向">练习 · 外法向</button></li>
+<li class="gloss-occ" data-block="57" data-start="18" data-end="21" data-snippet="外法向"><button type="button" class="gloss-jump" data-block="57" data-start="18" data-end="21" data-snippet="外法向">练习 · 外法向</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0191" data-cat="C" data-name="向量场" data-status="pending">
+<summary><span class="gloss-entry-name">向量场</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">空间每一点都配一个向量，比如风场、电场。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">通量、散度、环流都在向量场里谈。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="0" data-end="3" data-snippet="向量场"><button type="button" class="gloss-jump" data-block="14" data-start="0" data-end="3" data-snippet="向量场">通量：只算法向分量 · 向量场</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0006" data-cat="C" data-name="速度" data-status="pending">
+<summary><span class="gloss-entry-name">速度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">物体每秒移动多少，带方向。它的大小叫速率。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">位移对时间求导，写 v=ds/dt。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="16" data-start="24" data-end="26" data-snippet="速度"><button type="button" class="gloss-jump" data-block="16" data-start="24" data-end="26" data-snippet="速度">通量：只算法向分量 · 速度</button></li>
+<li class="gloss-occ" data-block="32" data-start="0" data-end="2" data-snippet="速度"><button type="button" class="gloss-jump" data-block="32" data-start="0" data-end="2" data-snippet="速度">算例 2.21　球面的通量 · 速度</button></li>
+<li class="gloss-occ" data-block="33" data-start="75" data-end="77" data-snippet="速度"><button type="button" class="gloss-jump" data-block="33" data-start="75" data-end="77" data-snippet="速度">算例 2.21　球面的通量 · 速度</button></li>
+<li class="gloss-occ" data-block="52" data-start="28" data-end="30" data-snippet="速度"><button type="button" class="gloss-jump" data-block="52" data-start="28" data-end="30" data-snippet="速度">练习 · 速度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0064" data-cat="C" data-name="原点" data-status="pending">
+<summary><span class="gloss-entry-name">原点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">坐标轴上横、纵坐标都为零的那个点，是量距离和方向的起点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写极坐标、复平面、对称中心。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="25" data-end="27" data-snippet="原点"><button type="button" class="gloss-jump" data-block="18" data-start="25" data-end="27" data-snippet="原点">通量：只算法向分量 · 原点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0024" data-cat="C" data-name="常数" data-status="pending">
+<summary><span class="gloss-entry-name">常数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在讨论过程中固定不变的量，和会变的变量相对。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求导时常数因子的导数为零。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="139" data-end="141" data-snippet="常数"><button type="button" class="gloss-jump" data-block="18" data-start="139" data-end="141" data-snippet="常数">通量：只算法向分量 · 常数</button></li>
+<li class="gloss-occ" data-block="18" data-start="237" data-end="239" data-snippet="常数"><button type="button" class="gloss-jump" data-block="18" data-start="237" data-end="239" data-snippet="常数">通量：只算法向分量 · 常数</button></li>
+<li class="gloss-occ" data-block="47" data-start="111" data-end="113" data-snippet="常数"><button type="button" class="gloss-jump" data-block="47" data-start="111" data-end="113" data-snippet="常数">开口曲面：先补面，再减掉 · 常数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0198" data-cat="C" data-name="散度" data-status="pending">
+<summary><span class="gloss-entry-name">散度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">单位体积里向外冒出的通量，衡量源或汇的强弱。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">高斯定理把面的通量换成体内的散度积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="206" data-end="208" data-snippet="散度"><button type="button" class="gloss-jump" data-block="18" data-start="206" data-end="208" data-snippet="散度">通量：只算法向分量 · 散度</button></li>
+<li class="gloss-occ" data-block="19" data-start="0" data-end="2" data-snippet="散度"><button type="button" class="gloss-jump" data-block="19" data-start="0" data-end="2" data-snippet="散度">散度：单位体积冒出多少 · 散度</button></li>
+<li class="gloss-occ" data-block="21" data-start="3" data-end="5" data-snippet="散度"><button type="button" class="gloss-jump" data-block="21" data-start="3" data-end="5" data-snippet="散度">散度：单位体积冒出多少 · 散度</button></li>
+<li class="gloss-occ" data-block="21" data-start="76" data-end="78" data-snippet="散度"><button type="button" class="gloss-jump" data-block="21" data-start="76" data-end="78" data-snippet="散度">散度：单位体积冒出多少 · 散度</button></li>
+<li class="gloss-occ" data-block="25" data-start="0" data-end="2" data-snippet="散度"><button type="button" class="gloss-jump" data-block="25" data-start="0" data-end="2" data-snippet="散度">散度不认坐标轴 · 散度</button></li>
+<li class="gloss-occ" data-block="26" data-start="61" data-end="63" data-snippet="散度"><button type="button" class="gloss-jump" data-block="26" data-start="61" data-end="63" data-snippet="散度">散度不认坐标轴 · 散度</button></li>
+<li class="gloss-occ" data-block="28" data-start="26" data-end="28" data-snippet="散度"><button type="button" class="gloss-jump" data-block="28" data-start="26" data-end="28" data-snippet="散度">散度不认坐标轴 · 散度</button></li>
+<li class="gloss-occ" data-block="29" data-start="12" data-end="14" data-snippet="散度"><button type="button" class="gloss-jump" data-block="29" data-start="12" data-end="14" data-snippet="散度">散度不认坐标轴 · 散度</button></li>
+<li class="gloss-occ" data-block="30" data-start="218" data-end="220" data-snippet="散度"><button type="button" class="gloss-jump" data-block="30" data-start="218" data-end="220" data-snippet="散度">散度不认坐标轴 · 散度</button></li>
+<li class="gloss-occ" data-block="34" data-start="79" data-end="81" data-snippet="散度"><button type="button" class="gloss-jump" data-block="34" data-start="79" data-end="81" data-snippet="散度">算例 2.21　球面的通量 · 散度</button></li>
+<li class="gloss-occ" data-block="37" data-start="123" data-end="125" data-snippet="散度"><button type="button" class="gloss-jump" data-block="37" data-start="123" data-end="125" data-snippet="散度">开口曲面：先补面，再减掉 · 散度</button></li>
+<li class="gloss-occ" data-block="46" data-start="2" data-end="4" data-snippet="散度"><button type="button" class="gloss-jump" data-block="46" data-start="2" data-end="4" data-snippet="散度">开口曲面：先补面，再减掉 · 散度</button></li>
+<li class="gloss-occ" data-block="46" data-start="24" data-end="26" data-snippet="散度"><button type="button" class="gloss-jump" data-block="46" data-start="24" data-end="26" data-snippet="散度">开口曲面：先补面，再减掉 · 散度</button></li>
+<li class="gloss-occ" data-block="47" data-start="0" data-end="2" data-snippet="散度"><button type="button" class="gloss-jump" data-block="47" data-start="0" data-end="2" data-snippet="散度">开口曲面：先补面，再减掉 · 散度</button></li>
+<li class="gloss-occ" data-block="47" data-start="45" data-end="47" data-snippet="散度"><button type="button" class="gloss-jump" data-block="47" data-start="45" data-end="47" data-snippet="散度">开口曲面：先补面，再减掉 · 散度</button></li>
+<li class="gloss-occ" data-block="47" data-start="102" data-end="104" data-snippet="散度"><button type="button" class="gloss-jump" data-block="47" data-start="102" data-end="104" data-snippet="散度">开口曲面：先补面，再减掉 · 散度</button></li>
+<li class="gloss-occ" data-block="47" data-start="108" data-end="110" data-snippet="散度"><button type="button" class="gloss-jump" data-block="47" data-start="108" data-end="110" data-snippet="散度">开口曲面：先补面，再减掉 · 散度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0201" data-cat="T" data-name="高斯定理" data-status="pending">
+<summary><span class="gloss-entry-name">高斯定理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">闭曲面上的通量，等于曲面围住区域里散度的三重积分。</dd>
+<dt>谁提出</dt><dd class="gloss-who">高斯</dd>
+<dt>什么时候</dt><dd class="gloss-when">19 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把面积分换成体积分，常用来简化计算。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="22" data-start="0" data-end="4" data-snippet="高斯定理"><button type="button" class="gloss-jump" data-block="22" data-start="0" data-end="4" data-snippet="高斯定理">散度：单位体积冒出多少 · 高斯定理</button></li>
+<li class="gloss-occ" data-block="24" data-start="51" data-end="55" data-snippet="高斯定理"><button type="button" class="gloss-jump" data-block="24" data-start="51" data-end="55" data-snippet="高斯定理">散度：单位体积冒出多少 · 高斯定理</button></li>
+<li class="gloss-occ" data-block="27" data-start="58" data-end="62" data-snippet="高斯定理"><button type="button" class="gloss-jump" data-block="27" data-start="58" data-end="62" data-snippet="高斯定理">散度不认坐标轴 · 高斯定理</button></li>
+<li class="gloss-occ" data-block="36" data-start="0" data-end="4" data-snippet="高斯定理"><button type="button" class="gloss-jump" data-block="36" data-start="0" data-end="4" data-snippet="高斯定理">开口曲面：先补面，再减掉 · 高斯定理</button></li>
+<li class="gloss-occ" data-block="39" data-start="6" data-end="10" data-snippet="高斯定理"><button type="button" class="gloss-jump" data-block="39" data-start="6" data-end="10" data-snippet="高斯定理">开口曲面：先补面，再减掉 · 高斯定理</button></li>
+<li class="gloss-occ" data-block="53" data-start="52" data-end="56" data-snippet="高斯定理"><button type="button" class="gloss-jump" data-block="53" data-start="52" data-end="56" data-snippet="高斯定理">练习 · 高斯定理</button></li>
+<li class="gloss-occ" data-block="57" data-start="53" data-end="57" data-snippet="高斯定理"><button type="button" class="gloss-jump" data-block="57" data-start="53" data-end="57" data-snippet="高斯定理">练习 · 高斯定理</button></li>
+<li class="gloss-occ" data-block="58" data-start="8" data-end="12" data-snippet="高斯定理"><button type="button" class="gloss-jump" data-block="58" data-start="8" data-end="12" data-snippet="高斯定理">练习 · 高斯定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0156" data-cat="C" data-name="区域" data-status="pending">
+<summary><span class="gloss-entry-name">区域</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面上或空间里被圈出来的一块，是积分要覆盖的范围。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写积分区域、判断有没有洞。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="22" data-start="33" data-end="35" data-snippet="区域"><button type="button" class="gloss-jump" data-block="22" data-start="33" data-end="35" data-snippet="区域">散度：单位体积冒出多少 · 区域</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0189" data-cat="T" data-name="Green 公式" data-status="pending">
+<summary><span class="gloss-entry-name">Green 公式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面区域上的二重积分，等于沿边界一圈的曲线积分。</dd>
+<dt>谁提出</dt><dd class="gloss-who">格林</dd>
+<dt>什么时候</dt><dd class="gloss-when">19 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把环流换成内部旋度，或反过来。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="23" data-start="7" data-end="15" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="23" data-start="7" data-end="15" data-snippet="Green 公式">散度：单位体积冒出多少 · Green 公式</button></li>
+<li class="gloss-occ" data-block="24" data-start="3" data-end="11" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="24" data-start="3" data-end="11" data-snippet="Green 公式">散度：单位体积冒出多少 · Green 公式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0071" data-cat="C" data-name="外层" data-status="pending">
+<summary><span class="gloss-entry-name">外层</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复合函数外面那一层，接收内层的结果再加工。比如 sin(x²) 的外层是 sin。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">先对外层求导，再乘内层导数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="23" data-start="87" data-end="89" data-snippet="外层"><button type="button" class="gloss-jump" data-block="23" data-start="87" data-end="89" data-snippet="外层">散度：单位体积冒出多少 · 外层</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0145" data-cat="T" data-name="微积分基本定理" data-status="pending">
+<summary><span class="gloss-entry-name">微积分基本定理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">求导和积分互为逆运算：变上限积分的导数就是被积函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who">牛顿</dd>
+<dt>什么时候</dt><dd class="gloss-when">17 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把算面积变成找原函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="23" data-start="108" data-end="112" data-snippet="基本定理"><button type="button" class="gloss-jump" data-block="23" data-start="108" data-end="112" data-snippet="基本定理">散度：单位体积冒出多少 · 基本定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0005" data-cat="C" data-name="极限" data-status="pending">
+<summary><span class="gloss-entry-name">极限</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">让一个量不断靠近某个值，最后趋近的那个结果。它不是“到达”，而是“想多近就多近”。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求瞬时速度、面积、级数和，都要先取极限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="23" data-start="167" data-end="169" data-snippet="极限"><button type="button" class="gloss-jump" data-block="23" data-start="167" data-end="169" data-snippet="极限">散度：单位体积冒出多少 · 极限</button></li>
+<li class="gloss-occ" data-block="27" data-start="163" data-end="165" data-snippet="极限"><button type="button" class="gloss-jump" data-block="27" data-start="163" data-end="165" data-snippet="极限">散度不认坐标轴 · 极限</button></li>
+<li class="gloss-occ" data-block="30" data-start="263" data-end="265" data-snippet="极限"><button type="button" class="gloss-jump" data-block="30" data-start="263" data-end="265" data-snippet="极限">散度不认坐标轴 · 极限</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0029" data-cat="C" data-name="导数" data-status="pending">
+<summary><span class="gloss-entry-name">导数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">变化率的精确版本：让时间间隔趋于零时，平均变化率趋近的那个值，记作 f′。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求瞬时速度、切线斜率、函数增减。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="24" data-start="120" data-end="122" data-snippet="导数"><button type="button" class="gloss-jump" data-block="24" data-start="120" data-end="122" data-snippet="导数">散度：单位体积冒出多少 · 导数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0093" data-cat="C" data-name="端点" data-status="pending">
+<summary><span class="gloss-entry-name">端点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">区间的两个边界点。求最值时必须单独代入比较。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">闭区间上的冠军可能就在端点。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="24" data-start="131" data-end="133" data-snippet="端点"><button type="button" class="gloss-jump" data-block="24" data-start="131" data-end="133" data-snippet="端点">散度：单位体积冒出多少 · 端点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0202" data-cat="C" data-name="闭曲面" data-status="pending">
+<summary><span class="gloss-entry-name">闭曲面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">围住一块空间、没有开口的曲面，比如球面。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">高斯定理要求曲面闭合且取外法向。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="24" data-start="146" data-end="149" data-snippet="闭曲面"><button type="button" class="gloss-jump" data-block="24" data-start="146" data-end="149" data-snippet="闭曲面">散度：单位体积冒出多少 · 闭曲面</button></li>
+<li class="gloss-occ" data-block="36" data-start="6" data-end="9" data-snippet="闭曲面"><button type="button" class="gloss-jump" data-block="36" data-start="6" data-end="9" data-snippet="闭曲面">开口曲面：先补面，再减掉 · 闭曲面</button></li>
+<li class="gloss-occ" data-block="37" data-start="107" data-end="110" data-snippet="闭曲面"><button type="button" class="gloss-jump" data-block="37" data-start="107" data-end="110" data-snippet="闭曲面">开口曲面：先补面，再减掉 · 闭曲面</button></li>
+<li class="gloss-occ" data-block="37" data-start="115" data-end="118" data-snippet="闭曲面"><button type="button" class="gloss-jump" data-block="37" data-start="115" data-end="118" data-snippet="闭曲面">开口曲面：先补面，再减掉 · 闭曲面</button></li>
+<li class="gloss-occ" data-block="58" data-start="14" data-end="17" data-snippet="闭曲面"><button type="button" class="gloss-jump" data-block="58" data-start="14" data-end="17" data-snippet="闭曲面">练习 · 闭曲面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0173" data-cat="C" data-name="坐标轴" data-status="pending">
+<summary><span class="gloss-entry-name">坐标轴</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面直角坐标里横、竖两条数轴，用来读点的坐标。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看图像、写坐标、分象限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="4" data-end="7" data-snippet="坐标轴"><button type="button" class="gloss-jump" data-block="25" data-start="4" data-end="7" data-snippet="坐标轴">散度不认坐标轴 · 坐标轴</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0011" data-cat="C" data-name="收敛" data-status="pending">
+<summary><span class="gloss-entry-name">收敛</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">随着项数往后，数列越来越靠近某个固定值，而且想多近就能多近。只靠近还不够，要锁得住。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断级数、反常积分、迭代法有没有稳定结果。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="29" data-start="9" data-end="11" data-snippet="收敛"><button type="button" class="gloss-jump" data-block="29" data-start="9" data-end="11" data-snippet="收敛">散度不认坐标轴 · 收敛</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0152" data-cat="C" data-name="截面" data-status="pending">
+<summary><span class="gloss-entry-name">截面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">用平面把立体切开得到的图形。知道每个截面的面积就能积分求体积。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">截面面积乘厚度再累加。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="2" data-end="4" data-snippet="截面"><button type="button" class="gloss-jump" data-block="30" data-start="2" data-end="4" data-snippet="截面">散度不认坐标轴 · 截面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0203" data-cat="P" data-name="高斯" data-status="pending">
+<summary><span class="gloss-entry-name">高斯</span><span class="gloss-entry-cat" data-cat="P">人物·史实</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">德国数学家，在数论、曲面和电磁学都有奠基性工作。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when">19 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">讲高斯定理、高斯积分时提到他。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="33" data-start="129" data-end="131" data-snippet="高斯"><button type="button" class="gloss-jump" data-block="33" data-start="129" data-end="131" data-snippet="高斯">算例 2.21　球面的通量 · 高斯</button></li>
+<li class="gloss-occ" data-block="55" data-start="0" data-end="2" data-snippet="高斯"><button type="button" class="gloss-jump" data-block="55" data-start="0" data-end="2" data-snippet="高斯">练习 · 高斯</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0204" data-cat="C" data-name="开口曲面" data-status="pending">
+<summary><span class="gloss-entry-name">开口曲面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">有边界的曲面，比如一张圆盘。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算通量前先补面封闭，再减掉补的部分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="35" data-start="0" data-end="4" data-snippet="开口曲面"><button type="button" class="gloss-jump" data-block="35" data-start="0" data-end="4" data-snippet="开口曲面">开口曲面：先补面，再减掉 · 开口曲面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0205" data-cat="C" data-name="验算" data-status="pending">
+<summary><span class="gloss-entry-name">验算</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">算完以后用另一种办法检查：代回原式、看量纲、取特例。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">三步都过，才敢相信答案。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="41" data-start="156" data-end="158" data-snippet="验算"><button type="button" class="gloss-jump" data-block="41" data-start="156" data-end="158" data-snippet="验算">开口曲面：先补面，再减掉 · 验算</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0175" data-cat="C" data-name="单位向量" data-status="pending">
+<summary><span class="gloss-entry-name">单位向量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">长度等于 1 的向量，只表示方向。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写方向导数时，方向必须先用单位向量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="43" data-start="59" data-end="63" data-snippet="单位向量"><button type="button" class="gloss-jump" data-block="43" data-start="59" data-end="63" data-snippet="单位向量">开口曲面：先补面，再减掉 · 单位向量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0085" data-cat="C" data-name="特例" data-status="pending">
+<summary><span class="gloss-entry-name">特例</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把参数取成特别简单的值，看结论是否退化成已知事实。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">检验公式最省事的办法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="56" data-start="0" data-end="2" data-snippet="特例"><button type="button" class="gloss-jump" data-block="56" data-start="0" data-end="2" data-snippet="特例">练习 · 特例</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L1-20.html"><span class="dir">上一课 · L1-20</span><span class="to">← 曲线积分、路径无关与 Green 公式</span></a><a class="next" href="L1-22.html"><span class="dir">下一课 · L1-22</span><span class="to">积分号下求导与含参积分 →</span></a></nav>
 
 </article>
@@ -358,5 +1003,9 @@
   })();
 })();
 </script>
+<!-- formula-card:js -->
+<script src="../data/formulas/vol02/L1-21.js"></script>
+<script src="../assets/formula-card.js"></script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

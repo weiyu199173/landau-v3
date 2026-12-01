@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="../assets/paper.css">
 <link rel="stylesheet" href="../assets/symbols.css">
 <script src="../assets/paper.js"></script>
+<!-- formula-card:css -->
+<link rel="stylesheet" href="../assets/formula-card.css">
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -29,7 +32,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 2 卷 · 第 3 章 · L1-20</span></div>
   <h1>曲线积分、路径无关与 Green 公式</h1>
-  <p class="standfirst">两个人把同样重的货从山脚挑到山顶。一个走直坡，一个绕山腰。山脚到山顶的高度差一样，可绕山腰的人多走了路，肩上的力也一直在换方向。谁的功大？答案取决于力与每一步的方向夹不夹角——沿曲线累积，比起沿直线乘以长度，多了一个点积。</p>
+  <p class="standfirst">两个人把同样重的货从山脚挑到山顶。一个走直坡，一个绕山腰。山脚到山顶的高度差一样，可绕山腰的人多走了路，肩上的力也一直在换方向。谁的功大？答案取决于力与每一步的方向夹不夹角——沿<span class="term" data-cat="C" data-term="t-vol02-0054" data-block="1" data-start="89" data-end="91" tabindex="0">曲线</span>累积，比起沿直线乘以长度，多了一个点积。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -38,34 +41,34 @@
   </div>
 </header>
 
-<p class="lede">点积是这一节唯一的运算。沿曲线累积 \(\mathbf F\cdot\mathrm d\mathbf r\)，与累积 \(\mathrm ds\) 不一样：前者带方向，掉头就变号；后者只认几何。分清这两种弧元，后面的公式都只是记账。记完账，Green 公式把边界上的一圈，换成区域内部每一点的旋转强度。</p>
+<p class="lede">点积是这一节唯一的运算。沿曲线累积 \(\mathbf F\cdot\mathrm d\mathbf r\)，与累积 \(\mathrm ds\) 不一样：前者带方向，掉头就变号；后者只认几何。分清这两种<span class="term" data-cat="C" data-term="t-vol02-0190" data-block="2" data-start="102" data-end="104" tabindex="0">弧元</span>，后面的公式都只是记账。记完账，<span class="term" data-cat="T" data-term="t-vol02-0189" data-block="2" data-start="120" data-end="128" tabindex="0">Green 公式</span>把<span class="term" data-cat="C" data-term="t-vol02-0025" data-block="2" data-start="129" data-end="131" tabindex="0">边界</span>上的一圈，换成<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="2" data-start="138" data-end="140" tabindex="0">区域</span>内部每一点的旋转强度。</p>
 
-<h2 id="s-L1-20-01">两种弧元，一种带方向</h2>
+<h2 id="s-L1-20-01">两种<span class="term" data-cat="C" data-term="t-vol02-0190" data-block="3" data-start="2" data-end="4" tabindex="0">弧元</span>，一种带方向</h2>
 
-<p>曲线 \(C\) 由 \(\mathbf r(t)=(x(t),y(t))\)、\(a\le t\le b\) 给出。弧长元 \(\mathrm ds=|\mathbf r'(t)|\mathrm dt=\sqrt{x'^{2}+y'^{2}}\,\mathrm dt\)，于是</p>
+<p><span class="term" data-cat="C" data-term="t-vol02-0054" data-block="4" data-start="0" data-end="2" tabindex="0">曲线</span> \(C\) 由 \(\mathbf r(t)=(x(t),y(t))\)、\(a\le t\le b\) 给出。<span class="term" data-cat="C" data-term="t-vol02-0036" data-block="4" data-start="59" data-end="61" tabindex="0">弧长</span>元 \(\mathrm ds=|\mathbf r'(t)|\mathrm dt=\sqrt{x'^{2}+y'^{2}}\,\mathrm dt\)，于是</p>
 
 <div class="eq" id="eq-2-3-20-01">
   \[ \int_C f\,\mathrm ds=\int_a^b f\bigl(x(t),y(t)\bigr)\sqrt{x'^{2}+y'^{2}}\,\mathrm dt. \]
 </div>
 
-<p>\(f\) 是线密度（kg/m）时，积分是总质量；\(f=1\) 时是弧长。这里的 \(\mathrm ds\) 是“参数速度 × 时间增量”，恒为正。铁丝弯成什么形状，质量就是多少，跟从哪头开始量无关。</p>
+<p>\(f\) 是线密度（kg/m）时，<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="5" data-start="18" data-end="20" tabindex="0">积分</span>是总质量；\(f=1\) 时是弧长。这里的 \(\mathrm ds\) 是“<span class="term" data-cat="C" data-term="t-vol02-0115" data-block="5" data-start="59" data-end="61" tabindex="0">参数</span><span class="term" data-cat="C" data-term="t-vol02-0006" data-block="5" data-start="61" data-end="63" tabindex="0">速度</span> × 时间增量”，恒为正。铁丝弯成什么形状，质量就是多少，跟从哪头开始量无关。</p>
 
 <p>第一类与方向无关：把参数换成 \(b+a-t\) 反向走一遍，\(|\mathbf r'|\) 不变，积分限颠倒出一个负号，\(\mathrm dt\) 又出一个负号，两个相消。它只认曲线这条几何对象，不认怎么走。</p>
 
-<p>做功不一样。向量场 \(\mathbf F=(P,Q)\)，位移元 \(\mathrm d\mathbf r=(\mathrm dx,\mathrm dy)\)。功是点积的累积：</p>
+<p>做功不一样。<span class="term" data-cat="C" data-term="t-vol02-0191" data-block="7" data-start="6" data-end="9" tabindex="0">向量场</span> \(\mathbf F=(P,Q)\)，位移元 \(\mathrm d\mathbf r=(\mathrm dx,\mathrm dy)\)。功是点积的累积：</p>
 
 <div class="eq" id="eq-2-3-20-02">
   \[ W=\int_C\mathbf F\cdot\mathrm d\mathbf r=\int_C P\,\mathrm dx+Q\,\mathrm dy=\int_a^b\left[P\,x'+Q\,y'\right]\mathrm dt. \]
 </div>
 
-<p>几何读法：每点把力分解成沿切线的分量 \(\mathbf F\cdot\mathbf T\)，乘弧长 \(\mathrm ds\) 再累加，所以 \(\int P\mathrm dx+Q\mathrm dy=\int(P\cos\alpha+Q\cos\beta)\mathrm ds\)。与运动垂直的力不做功——点积为零，推着货往侧面压的那份力，白费。</p>
+<p>几何读法：每点把力分解成沿<span class="term" data-cat="C" data-term="t-vol02-0008" data-block="8" data-start="13" data-end="15" tabindex="0">切线</span>的分量 \(\mathbf F\cdot\mathbf T\)，乘弧长 \(\mathrm ds\) 再累加，所以 \(\int P\mathrm dx+Q\mathrm dy=\int(P\cos\alpha+Q\cos\beta)\mathrm ds\)。与运动垂直的力不做功——点积为零，推着货往侧面压的那份力，白费。</p>
 
 <p>差别就在这里：反向走时 \(\mathrm d\mathbf r\) 变号，第二类积分变号；第一类不变。把两者混用，是这一课最常见的错。判断办法很土但有效：看被积的是不是点积。</p>
 
 <div class="wrong">
   <span class="tag">ds 与 dx 混用</span>
   <p>第一类积分写成 \(\int_C(x+y)\,\mathrm dx\)。</p>
-  <p>第一类必须用 \(\mathrm ds=\sqrt{x'^{2}+y'^{2}}\mathrm dt\)。\(\mathrm ds\) 恒正，\(\mathrm dx\) 可正可负；两者单位也不同（都是 m，但一个沿弧长、一个沿坐标轴）。</p>
+  <p>第一类必须用 \(\mathrm ds=\sqrt{x'^{2}+y'^{2}}\mathrm dt\)。\(\mathrm ds\) 恒正，\(\mathrm dx\) 可正可负；两者单位也不同（都是 m，但一个沿弧长、一个沿<span class="term" data-cat="C" data-term="t-vol02-0173" data-block="11" data-start="114" data-end="117" tabindex="0">坐标轴</span>）。</p>
 </div>
 
 <div class="wrong">
@@ -76,13 +79,13 @@
 
 <h2 id="s-L1-20-02">同一个场，两条路，两个答案</h2>
 
-<p>取 \(\mathbf F=(-y,x)\)，这是绕原点逆时针打转的场：在 \((1,0)\) 处指向 \((0,1)\)，在 \((0,1)\) 处指向 \((-1,0)\)。从 \((0,0)\) 到 \((1,1)\) 有两条最省事的路：直线 \(y=x\) 与抛物线 \(y=x^{2}\)。</p>
+<p>取 \(\mathbf F=(-y,x)\)，这是绕<span class="term" data-cat="C" data-term="t-vol02-0064" data-block="15" data-start="26" data-end="28" tabindex="0">原点</span>逆时针打转的场：在 \((1,0)\) 处指向 \((0,1)\)，在 \((0,1)\) 处指向 \((-1,0)\)。从 \((0,0)\) 到 \((1,1)\) 有两条最省事的路：直线 \(y=x\) 与抛物线 \(y=x^{2}\)。</p>
 
-<p>直线：参数化 \(x=t\)、\(y=t\)，\(\mathrm dx=\mathrm dy=\mathrm dt\)，被积式是 \(-t\,\mathrm dt+t\,\mathrm dt=0\)，功恒为 0。整条路上，场都与位移垂直。</p>
+<p>直线：<span class="term" data-cat="C" data-term="t-vol02-0115" data-block="16" data-start="3" data-end="5" tabindex="0">参数</span>化 \(x=t\)、\(y=t\)，\(\mathrm dx=\mathrm dy=\mathrm dt\)，被积式是 \(-t\,\mathrm dt+t\,\mathrm dt=0\)，功恒为 0。整条路上，场都与位移垂直。</p>
 
 <p>抛物线：\(x=t\)、\(y=t^{2}\)，\(\mathrm dy=2t\,\mathrm dt\)，被积式是 \(-t^{2}+t\cdot2t=t^{2}\)。累积 \(\int_0^1t^{2}\mathrm dt=\frac13\approx0.3333\)。走到参数 \(s\) 时累积 \(s^{3}/3\)：\(s=0.6\) 处是 \(0.072\)，终点 \(1/3\)。</p>
 
-<p>同一个场，同样两个端点，0 与 0.333——差别不是算错。它说明这个场不路径无关。绕一圈回到原处，场已经做了一笔净功；这一点在单位圆上会算成 \(2\pi\)，后面用 Green 公式复核。</p>
+<p>同一个场，同样两个<span class="term" data-cat="C" data-term="t-vol02-0093" data-block="18" data-start="9" data-end="11" tabindex="0">端点</span>，0 与 0.333——差别不是算错。它说明这个场不<span class="term" data-cat="C" data-term="t-vol02-0192" data-block="18" data-start="37" data-end="41" tabindex="0">路径无关</span>。绕一圈回到原处，场已经做了一笔净功；这一点在<span class="term" data-cat="C" data-term="t-vol02-0034" data-block="18" data-start="64" data-end="67" tabindex="0">单位圆</span>上会算成 \(2\pi\)，后面用 <span class="term" data-cat="T" data-term="t-vol02-0189" data-block="18" data-start="85" data-end="93" tabindex="0">Green 公式</span>复核。</p>
 
 <figure class="lab" id="fig-two-paths">
   <div class="lab-head"><span class="fig-no">图 3-10</span><h3>同样的端点，不一样的功</h3></div>
@@ -125,45 +128,45 @@
     <text class="lbl" x="330" y="200">y = x²：W = 1/3 ≈ 0.333</text>
     <text class="lbl" x="486" y="68">（1, 1）</text>
   </svg></div>
-  <figcaption class="lab-foot"><p>灰箭头是 \(\mathbf F=(-y,x)\) 在每个网格点上的方向，处处绕原点逆时针。两条路都从 \((0,0)\) 到 \((1,1)\)：直线 \(y=x\) 上 \(\mathbf F\) 始终与位移垂直，功恒为 0；抛物线 \(y=x^{2}\) 上逐渐有沿切线的分量，走到 \(s\) 时累积 \(s^{3}/3\)，\(s=0.6\) 处 \(0.072\)，终点 \(1/3\approx0.333\)。同一个场、同样两个端点，两条路给出 0 与 0.333——这个场不路径无关，与绕单位圆一圈得 \(2\pi\ne0\) 是同一件事。</p></figcaption>
+  <figcaption class="lab-foot"><p>灰箭头是 \(\mathbf F=(-y,x)\) 在每个网格点上的方向，处处绕原点逆时针。两条路都从 \((0,0)\) 到 \((1,1)\)：直线 \(y=x\) 上 \(\mathbf F\) 始终与位移垂直，功恒为 0；抛物线 \(y=x^{2}\) 上逐渐有沿<span class="term" data-cat="C" data-term="t-vol02-0008" data-block="20" data-start="136" data-end="138" tabindex="0">切线</span>的分量，走到 \(s\) 时累积 \(s^{3}/3\)，\(s=0.6\) 处 \(0.072\)，终点 \(1/3\approx0.333\)。同一个场、同样两个端点，两条路给出 0 与 0.333——这个场不路径无关，与绕单位圆一圈得 \(2\pi\ne0\) 是同一件事。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-20-03">什么时候只认端点</h2>
+<h2 id="s-L1-20-03">什么时候只认<span class="term" data-cat="C" data-term="t-vol02-0093" data-block="21" data-start="6" data-end="8" tabindex="0">端点</span></h2>
 
-<p>设区域 \(D\) 单连通（没有洞），\(P,Q\) 在 \(D\) 内有连续偏导。则以下四条等价：</p>
+<p>设<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="22" data-start="1" data-end="3" tabindex="0">区域</span> \(D\) <span class="term" data-cat="C" data-term="t-vol02-0193" data-block="22" data-start="10" data-end="13" tabindex="0">单连通</span>（没有洞），\(P,Q\) 在 \(D\) 内有<span class="term" data-cat="C" data-term="t-vol02-0026" data-block="22" data-start="37" data-end="39" tabindex="0">连续</span><span class="term" data-cat="C" data-term="t-vol02-0165" data-block="22" data-start="39" data-end="41" tabindex="0">偏导</span>。则以下四条等价：</p>
 
 <div class="eq" id="eq-2-3-20-03">
   \[ \text{(i)}\ \int_A^B P\mathrm dx+Q\mathrm dy\ \text{只依赖端点};\qquad \text{(ii)}\ \oint_C P\mathrm dx+Q\mathrm dy=0\ \text{对任意闭路}. \]
   \[ \text{(iii)}\ P_y=Q_x\ \text{在}\ D\ \text{内处处成立};\qquad \text{(iv)}\ \exists\varphi:\ \mathrm d\varphi=P\mathrm dx+Q\mathrm dy. \]
 </div>
 
-<p class="sym-line">先认一个符号：<button type="button" class="sym-hit" data-sym="oint" data-vol="2">∮</button> 环路积分。点一下看卡片。</p>
+<p class="sym-line">先认一个符号：<button type="button" class="sym-hit" data-sym="oint" data-vol="2">∮</button> 环路<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="23" data-start="11" data-end="13" tabindex="0">积分</span>。点一下看卡片。</p>
 
 <p>(i) 与 (ii)：两条从 \(A\) 到 \(B\) 的路拼起来是一个闭路，闭路积分为零等价于两条路积分相等，反之亦然。</p>
 
 <p>(iii) 与 (iv)：若 \(\mathrm d\varphi=P\mathrm dx+Q\mathrm dy\)，则 \(\varphi_x=P\)、\(\varphi_y=Q\)，混合偏导相等（L1-17 的 Clairaut）给出 \(P_y=\varphi_{xy}=\varphi_{yx}=Q_x\)。反过来由 \(P_y=Q_x\) 造 \(\varphi\)：先对 \(x\) 积 \(P\)，得 \(\varphi=\int P\mathrm dx+g(y)\)，再令 \(\varphi_y=Q\) 解出 \(g'(y)\)。这里用到单连通，保证 \(g\) 只依赖 \(y\)、不会绕出矛盾。</p>
 
-<p>\(\varphi\) 叫势函数，它的等值线是等势线，\(\mathbf F=\nabla\varphi\) 垂直于等势线（L1-17）。路径无关换句话说就是“功等于势差”：重力场里高度差只认起点终点，与走法无关。挑夫走直坡还是绕山腰，重力做的功都是 \(mg\Delta h\)。</p>
+<p>\(\varphi\) 叫<span class="term" data-cat="C" data-term="t-vol02-0194" data-block="26" data-start="13" data-end="16" tabindex="0">势函数</span>，它的<span class="term" data-cat="C" data-term="t-vol02-0179" data-block="26" data-start="19" data-end="22" tabindex="0">等值线</span>是等势线，\(\mathbf F=\nabla\varphi\) 垂直于等势线（L1-17）。<span class="term" data-cat="C" data-term="t-vol02-0192" data-block="26" data-start="69" data-end="73" tabindex="0">路径无关</span>换句话说就是“功等于势差”：重力场里高度差只认起点终点，与走法无关。挑夫走直坡还是绕山腰，重力做的功都是 \(mg\Delta h\)。</p>
 
-<p>单连通这条前提不能省。去掉原点的平面上，场 \((-y,x)/(x^{2}+y^{2})\) 满足 \(P_y=Q_x\) 处处成立，绕原点一圈的环流却是 \(2\pi\)。区域中间有个洞，闭路可以套着洞走，套不紧、缩不成一点，势函数就造不出来。</p>
+<p>单连通这条前提不能省。去掉<span class="term" data-cat="C" data-term="t-vol02-0064" data-block="27" data-start="13" data-end="15" tabindex="0">原点</span>的<span class="term" data-cat="C" data-term="t-vol02-0150" data-block="27" data-start="16" data-end="18" tabindex="0">平面</span>上，场 \((-y,x)/(x^{2}+y^{2})\) 满足 \(P_y=Q_x\) 处处成立，绕原点一圈的<span class="term" data-cat="C" data-term="t-vol02-0195" data-block="27" data-start="73" data-end="75" tabindex="0">环流</span>却是 \(2\pi\)。区域中间有个洞，闭路可以套着洞走，套不紧、缩不成一点，势函数就造不出来。</p>
 
-<h2 id="s-L1-20-04">Green 公式：边界环流换成内部旋转</h2>
+<h2 id="s-L1-20-04"><span class="term" data-cat="T" data-term="t-vol02-0189" data-block="28" data-start="0" data-end="8" tabindex="0">Green 公式</span>：<span class="term" data-cat="C" data-term="t-vol02-0025" data-block="28" data-start="9" data-end="11" tabindex="0">边界</span><span class="term" data-cat="C" data-term="t-vol02-0195" data-block="28" data-start="11" data-end="13" tabindex="0">环流</span>换成内部旋转</h2>
 
-<p>设 \(L\) 是区域 \(D\) 的边界，取正向——沿 \(L\) 走时 \(D\) 在左手边，外边界就是逆时针。则</p>
+<p>设 \(L\) 是<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="29" data-start="9" data-end="11" tabindex="0">区域</span> \(D\) 的边界，取正向——沿 \(L\) 走时 \(D\) 在左手边，外边界就是逆时针。则</p>
 
 <div class="eq" id="eq-2-3-20-04">
   \[ \oint_L P\,\mathrm dx+Q\,\mathrm dy=\iint_D\left(Q_x-P_y\right)\mathrm dA. \]
 </div>
 
-<p>不是背下来的。把 \(D\) 切成许多小矩形，对每个小矩形直接算边界积分。相邻两格的公共边方向相反、大小相等，成对抵消；只剩最外圈。而单个小矩形上的公式可以用基本定理逐项验证：</p>
+<p>不是背下来的。把 \(D\) 切成许多小矩形，对每个小矩形直接算边界<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="30" data-start="34" data-end="36" tabindex="0">积分</span>。相邻两格的公共边方向相反、大小相等，成对抵消；只剩最外圈。而单个小矩形上的公式可以用<span class="term" data-cat="T" data-term="t-vol02-0145" data-block="30" data-start="79" data-end="83" tabindex="0">基本定理</span>逐项验证：</p>
 
 <div class="eq" id="eq-2-3-20-05">
   \[ \oint_{\text{矩形}}P\,\mathrm dx=-\iint P_y\,\mathrm dA,\qquad \oint_{\text{矩形}}Q\,\mathrm dy=\iint Q_x\,\mathrm dA. \]
 </div>
 
-<p>两式相加，求和取极限，就是 Green 公式。它的结构与 L1-12 完全一样：边界上的量 = 内部变化率的累积。一维时边界是两个端点，二维时边界是一整圈。</p>
+<p>两式相加，求和取<span class="term" data-cat="C" data-term="t-vol02-0005" data-block="31" data-start="8" data-end="10" tabindex="0">极限</span>，就是 Green 公式。它的结构与 L1-12 完全一样：边界上的量 = 内部<span class="term" data-cat="C" data-term="t-vol02-0174" data-block="31" data-start="50" data-end="53" tabindex="0">变化率</span>的累积。一维时边界是两个<span class="term" data-cat="C" data-term="t-vol02-0093" data-block="31" data-start="65" data-end="67" tabindex="0">端点</span>，二维时边界是一整圈。</p>
 
-<p>\(Q_x-P_y\) 叫二维旋度，度量场在一点附近“绕圈”的强度。Green 公式说的就是：边界上的总环流等于内部旋度的面积分。旋度是每一点的局部旋转，环流是把这些局部旋转按面积加起来。</p>
+<p>\(Q_x-P_y\) 叫二维<span class="term" data-cat="C" data-term="t-vol02-0196" data-block="32" data-start="15" data-end="17" tabindex="0">旋度</span>，度量场在一点附近“绕圈”的强度。Green 公式说的就是：边界上的总环流等于内部旋度的面积分。旋度是每一点的局部旋转，环流是把这些局部旋转按面积加起来。</p>
 
 <figure class="lab" id="fig-circulation">
   <div class="lab-head"><span class="fig-no">图 3-11</span><h3>环流按面积长大</h3></div>
@@ -216,20 +219,20 @@
     <text class="lbl" x="250" y="304">R = 1：环流 6.2832，面积 3.1416</text>
     <text class="lbl" x="430" y="304">R = 2：环流 25.133，面积 12.566</text>
   </svg></div>
-  <figcaption class="lab-foot"><p>场 \(\mathbf F=(-y,x)\) 在每点都沿逆时针方向转，旋度 \(Q_x-P_y=2\) 是常数。沿半径 \(R\) 的圆逆时针走一圈，切向箭头与场同向、大小恒为 \(R\)，所以环流 \(=R\cdot2\pi R=2\pi R^{2}\)：\(R=1\) 得 \(6.2832\)，\(R=2\) 得 \(25.133\)。Green 公式给 \(\iint_D2\,\mathrm dA=2\pi R^{2}\)，两条算法一致。\(R\) 加倍，环流变四倍——面积变四倍，旋度没变。</p></figcaption>
+  <figcaption class="lab-foot"><p>场 \(\mathbf F=(-y,x)\) 在每点都沿逆时针方向转，旋度 \(Q_x-P_y=2\) 是<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="34" data-start="53" data-end="55" tabindex="0">常数</span>。沿半径 \(R\) 的圆逆时针走一圈，切向箭头与场同向、大小恒为 \(R\)，所以环流 \(=R\cdot2\pi R=2\pi R^{2}\)：\(R=1\) 得 \(6.2832\)，\(R=2\) 得 \(25.133\)。Green 公式给 \(\iint_D2\,\mathrm dA=2\pi R^{2}\)，两条算法一致。\(R\) 加倍，环流变四倍——面积变四倍，旋度没变。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-20-05">面积公式与有洞区域</h2>
+<h2 id="s-L1-20-05">面积公式与有洞<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="35" data-start="7" data-end="9" tabindex="0">区域</span></h2>
 
-<p>取 \(P=-y/2\)、\(Q=x/2\)，则 \(Q_x-P_y=\frac12+\frac12=1\)，Green 公式左边立刻给面积：</p>
+<p>取 \(P=-y/2\)、\(Q=x/2\)，则 \(Q_x-P_y=\frac12+\frac12=1\)，<span class="term" data-cat="T" data-term="t-vol02-0189" data-block="36" data-start="55" data-end="63" tabindex="0">Green 公式</span>左边立刻给面积：</p>
 
 <div class="eq" id="eq-2-3-20-06">
   \[ A=\iint_D\mathrm dA=\frac12\oint_L\left(x\,\mathrm dy-y\,\mathrm dx\right). \]
 </div>
 
-<p>核对：单位圆 \(x=\cos t\)、\(y=\sin t\)，\(x\,\mathrm dy-y\,\mathrm dx=\cos^{2}t+\sin^{2}t=1\)，\(\frac12\int_0^{2\pi}\mathrm dt=\pi\)。若曲线自交，这个公式给的是“代数面积”——自交部分按重数加减——不是几何面积；用之前先把区域拆成简单闭曲线。</p>
+<p>核对：<span class="term" data-cat="C" data-term="t-vol02-0034" data-block="37" data-start="3" data-end="6" tabindex="0">单位圆</span> \(x=\cos t\)、\(y=\sin t\)，\(x\,\mathrm dy-y\,\mathrm dx=\cos^{2}t+\sin^{2}t=1\)，\(\frac12\int_0^{2\pi}\mathrm dt=\pi\)。若<span class="term" data-cat="C" data-term="t-vol02-0054" data-block="37" data-start="127" data-end="129" tabindex="0">曲线</span>自交，这个公式给的是“代数面积”——自交部分按重数加减——不是几何面积；用之前先把区域拆成简单闭曲线。</p>
 
-<p>若 \(D\) 中间有洞，边界由外圈 \(L_1\)（逆时针）与内圈 \(L_2\)（顺时针）组成，Green 公式仍成立，但要写成 \(\oint_{L_1}+\oint_{L_2}\)，内圈必须顺时针，才能保持“区域在左手边”。漏掉内圈、或把方向取反，结果就差掉一个洞的环流。</p>
+<p>若 \(D\) 中间有洞，<span class="term" data-cat="C" data-term="t-vol02-0025" data-block="38" data-start="13" data-end="15" tabindex="0">边界</span>由外圈 \(L_1\)（逆时针）与内圈 \(L_2\)（顺时针）组成，Green 公式仍成立，但要写成 \(\oint_{L_1}+\oint_{L_2}\)，内圈必须顺时针，才能保持“区域在左手边”。漏掉内圈、或把方向取反，结果就差掉一个洞的<span class="term" data-cat="C" data-term="t-vol02-0195" data-block="38" data-start="137" data-end="139" tabindex="0">环流</span>。</p>
 
 <figure class="lab" id="fig-annulus">
   <div class="lab-head"><span class="fig-no">图 3-12</span><h3>洞的边界要倒着走</h3></div>
@@ -284,11 +287,11 @@
   <figcaption class="lab-foot"><p>外半径固定 2，内半径 \(r=1\)。外圈逆时针，贡献 \(2\pi\cdot4=25.133\)；内圈按正向规则取顺时针，贡献 \(-2\pi r^{2}\)，\(r=1\) 时 \(-6.283\)。两项相加 \(2\pi(4-r^{2})=18.850\)，正等于 \(\iint_{\text{环}}2\,\mathrm dA\)。内圈若也取逆时针，两项会同号相加得 \(31.416\)，比正确值多出一个洞的环流——漏内边界或方向取反的代价就在这里。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-20-06">算例 2.20：环流与 Green 复核</h2>
+<h2 id="s-L1-20-06">算例 2.20：<span class="term" data-cat="C" data-term="t-vol02-0195" data-block="41" data-start="8" data-end="10" tabindex="0">环流</span>与 Green 复核</h2>
 
-<p>场 \(\mathbf F=(-y,x)\)，单位 N，坐标以 m 计。沿单位圆逆时针一圈，求 \(\oint\mathbf F\cdot\mathrm d\mathbf r\)。</p>
+<p>场 \(\mathbf F=(-y,x)\)，单位 N，坐标以 m 计。沿<span class="term" data-cat="C" data-term="t-vol02-0034" data-block="42" data-start="37" data-end="40" tabindex="0">单位圆</span>逆时针一圈，求 \(\oint\mathbf F\cdot\mathrm d\mathbf r\)。</p>
 
-<p>参数化 \(x=\cos t\)、\(y=\sin t\)，\(\mathrm dx=-\sin t\,\mathrm dt\)、\(\mathrm dy=\cos t\,\mathrm dt\)：</p>
+<p><span class="term" data-cat="C" data-term="t-vol02-0115" data-block="43" data-start="0" data-end="2" tabindex="0">参数</span>化 \(x=\cos t\)、\(y=\sin t\)，\(\mathrm dx=-\sin t\,\mathrm dt\)、\(\mathrm dy=\cos t\,\mathrm dt\)：</p>
 
 <div class="eq" id="eq-2-3-20-07">
   \[ \oint(-y\,\mathrm dx+x\,\mathrm dy)=\int_0^{2\pi}\left(\sin^{2}t+\cos^{2}t\right)\mathrm dt=2\pi=6.2832\ \mathrm J. \]
@@ -296,13 +299,13 @@
 
 <p>Green 复核：\(P=-y\)、\(Q=x\)，\(Q_x-P_y=1-(-1)=2\)，\(\iint_D2\,\mathrm dA=2\cdot\pi=2\pi\)，一致。</p>
 
-<p>合理性检查：圆周长 \(2\pi\approx6.283\ \mathrm m\)，每点场与切线同向、大小 1 N，功 \(=1\times6.283=6.283\ \mathrm J\)。若换成“上半圆再沿直径返回”的闭路，Green 公式只看区域，结果仍是 \(2\pi\)；直接参数化也能算出一半圆环流 \(\pi\) 加直径上的 0，再加返回段的 \(\pi\)。</p>
+<p>合理性检查：圆周长 \(2\pi\approx6.283\ \mathrm m\)，每点场与<span class="term" data-cat="C" data-term="t-vol02-0008" data-block="45" data-start="46" data-end="48" tabindex="0">切线</span>同向、大小 1 N，功 \(=1\times6.283=6.283\ \mathrm J\)。若换成“上半圆再沿直径返回”的闭路，<span class="term" data-cat="T" data-term="t-vol02-0189" data-block="45" data-start="113" data-end="121" tabindex="0">Green 公式</span>只看<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="45" data-start="123" data-end="125" tabindex="0">区域</span>，结果仍是 \(2\pi\)；直接参数化也能算出一半圆环流 \(\pi\) 加直径上的 0，再加返回段的 \(\pi\)。</p>
 
-<p>量纲：\(P,Q\) 单位 N，\(\mathrm dx,\mathrm dy\) 单位 m，乘积 J；\(Q_x-P_y\) 单位 N/m，\(\mathrm dA\) 单位 \(\mathrm{m^{2}}\)，乘积同样是 J。条件：曲线是简单闭曲线、取正向；顺时针走一圈，结果为 \(-2\pi\)。</p>
+<p>量纲：\(P,Q\) 单位 N，\(\mathrm dx,\mathrm dy\) 单位 m，乘积 J；\(Q_x-P_y\) 单位 N/m，\(\mathrm dA\) 单位 \(\mathrm{m^{2}}\)，乘积同样是 J。条件：<span class="term" data-cat="C" data-term="t-vol02-0054" data-block="46" data-start="119" data-end="121" tabindex="0">曲线</span>是简单闭曲线、取正向；顺时针走一圈，结果为 \(-2\pi\)。</p>
 
-<p>反过来用判据：这个场 \(Q_x-P_y=2\ne0\)，所以不路径无关。练习第 2 题的 0 与 \(1/3\) 就是这个结论的数值体现。</p>
+<p>反过来用判据：这个场 \(Q_x-P_y=2\ne0\)，所以不<span class="term" data-cat="C" data-term="t-vol02-0192" data-block="47" data-start="32" data-end="36" tabindex="0">路径无关</span>。练习第 2 题的 0 与 \(1/3\) 就是这个结论的数值体现。</p>
 
-<p>边界有三处要踩稳。第一，Green 公式要求 \(P,Q\) 在 \(D\) 内有连续偏导，且 \(L\) 分段光滑、简单闭合；区域有洞时内边界得单独算，方向反过来。第二，\(Q_x=P_y\) 只是不路径无关的必要条件，单连通不能丢，丢了就会出现绕洞一圈 \(2\pi\) 的反例。第三，旋度为零只说“局部不转”，不代表“整体没有环流”——洞把局部结论挡住了。下一节把舞台从一条线换成一张曲面，边界环流会升级成穿过曲面的通量，散度接手旋度的位置。</p>
+<p><span class="term" data-cat="C" data-term="t-vol02-0025" data-block="48" data-start="0" data-end="2" tabindex="0">边界</span>有三处要踩稳。第一，Green 公式要求 \(P,Q\) 在 \(D\) 内有<span class="term" data-cat="C" data-term="t-vol02-0026" data-block="48" data-start="41" data-end="43" tabindex="0">连续</span><span class="term" data-cat="C" data-term="t-vol02-0165" data-block="48" data-start="43" data-end="45" tabindex="0">偏导</span>，且 \(L\) 分段光滑、简单闭合；区域有洞时内边界得单独算，方向反过来。第二，\(Q_x=P_y\) 只是不路径无关的<span class="term" data-cat="C" data-term="t-vol02-0075" data-block="48" data-start="106" data-end="110" tabindex="0">必要条件</span>，<span class="term" data-cat="C" data-term="t-vol02-0193" data-block="48" data-start="111" data-end="114" tabindex="0">单连通</span>不能丢，丢了就会出现绕洞一圈 \(2\pi\) 的反例。第三，<span class="term" data-cat="C" data-term="t-vol02-0196" data-block="48" data-start="145" data-end="147" tabindex="0">旋度</span>为零只说“局部不转”，不代表“整体没有环流”——洞把局部结论挡住了。下一节把舞台从一条线换成一张<span class="term" data-cat="C" data-term="t-vol02-0167" data-block="48" data-start="195" data-end="197" tabindex="0">曲面</span>，边界环流会升级成穿过曲面的<span class="term" data-cat="C" data-term="t-vol02-0197" data-block="48" data-start="211" data-end="213" tabindex="0">通量</span>，<span class="term" data-cat="C" data-term="t-vol02-0198" data-block="48" data-start="214" data-end="216" tabindex="0">散度</span>接手旋度的位置。</p>
 
 <div class="wrong">
   <span class="tag">Green 公式符号反了</span>
@@ -318,8 +321,8 @@
 
 <div class="wrong">
   <span class="tag">只看 Q_x=P_y，忘了单连通</span>
-  <p>在去掉原点的平面上，由 \(Q_x=P_y\) 断定路径无关。</p>
-  <p>练习第 3 题的场在去原点平面上 \(Q_x=P_y\) 处处成立，但绕单位圆积分 \(2\pi\ne0\)。区域有洞，Green 公式不能对整个区域直接用；判据必须加“单连通”这一条。</p>
+  <p>在去掉<span class="term" data-cat="C" data-term="t-vol02-0064" data-block="53" data-start="3" data-end="5" tabindex="0">原点</span>的<span class="term" data-cat="C" data-term="t-vol02-0150" data-block="53" data-start="6" data-end="8" tabindex="0">平面</span>上，由 \(Q_x=P_y\) 断定路径无关。</p>
+  <p>练习第 3 题的场在去原点平面上 \(Q_x=P_y\) 处处成立，但绕单位圆<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="54" data-start="39" data-end="41" tabindex="0">积分</span> \(2\pi\ne0\)。区域有洞，Green 公式不能对整个区域直接用；判据必须加“单连通”这一条。</p>
 </div>
 
 <h2 id="s-L1-20-07">练习</h2>
@@ -327,9 +330,9 @@
 <div class="ex">
   <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(\int_C(x+y)\,\mathrm ds\)，\(C\) 是 \(y=x\) 从 \((0,0)\) 到 \((1,1)\) 的线段。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p>参数化 \(x=t\)、\(y=t\)，\(0\le t\le1\)，\(\mathrm ds=\sqrt{1+1}\,\mathrm dt=\sqrt2\,\mathrm dt\)。</p>
+    <p><span class="term" data-cat="C" data-term="t-vol02-0115" data-block="57" data-start="0" data-end="2" tabindex="0">参数</span>化 \(x=t\)、\(y=t\)，\(0\le t\le1\)，\(\mathrm ds=\sqrt{1+1}\,\mathrm dt=\sqrt2\,\mathrm dt\)。</p>
     <p>\(\int_C(x+y)\mathrm ds=\int_0^1(2t)\sqrt2\,\mathrm dt=\sqrt2\approx1.414\)。</p>
-    <p>核对：线段长 \(\sqrt2\)，\(x+y\) 从 0 增到 2、平均 1，故积分 \(1\cdot\sqrt2\)。反向走结果不变——第一类与方向无关。</p>
+    <p>核对：线段长 \(\sqrt2\)，\(x+y\) 从 0 增到 2、平均 1，故<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="59" data-start="41" data-end="43" tabindex="0">积分</span> \(1\cdot\sqrt2\)。反向走结果不变——第一类与方向无关。</p>
   </div></details>
 </div>
 
@@ -338,19 +341,602 @@
   <details class="sol"><summary>看解答</summary><div class="a">
     <p>直线：\(x=t,y=t\)，\(\int_0^1(-t+t)\mathrm dt=0\)。</p>
     <p>抛物线：\(x=t,y=t^{2}\)，\(\mathrm dy=2t\,\mathrm dt\)，\(\int_0^1(-t^{2}+2t^{2})\mathrm dt=\int_0^1t^{2}\mathrm dt=\frac13\approx0.3333\)。</p>
-    <p>两条路结果不同，故不路径无关。两条路拼成闭路，环流应为 \(0-\frac13=-\frac13\ne0\)；判据 \(Q_x=1\ne P_y=-1\) 也直接否掉了条件 (iii)。</p>
+    <p>两条路结果不同，故不<span class="term" data-cat="C" data-term="t-vol02-0192" data-block="63" data-start="10" data-end="14" tabindex="0">路径无关</span>。两条路拼成闭路，<span class="term" data-cat="C" data-term="t-vol02-0195" data-block="63" data-start="23" data-end="25" tabindex="0">环流</span>应为 \(0-\frac13=-\frac13\ne0\)；判据 \(Q_x=1\ne P_y=-1\) 也直接否掉了条件 (iii)。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>设 \(P=-\dfrac{y}{x^{2}+y^{2}}\)、\(Q=\dfrac{x}{x^{2}+y^{2}}\)，区域是去掉原点的平面。验证 \(Q_x=P_y\) 处处成立，再算沿单位圆逆时针一圈的积分。</span></p>
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>设 \(P=-\dfrac{y}{x^{2}+y^{2}}\)、\(Q=\dfrac{x}{x^{2}+y^{2}}\)，<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="64" data-start="64" data-end="66" tabindex="0">区域</span>是去掉<span class="term" data-cat="C" data-term="t-vol02-0064" data-block="64" data-start="69" data-end="71" tabindex="0">原点</span>的<span class="term" data-cat="C" data-term="t-vol02-0150" data-block="64" data-start="72" data-end="74" tabindex="0">平面</span>。验证 \(Q_x=P_y\) 处处成立，再算沿<span class="term" data-cat="C" data-term="t-vol02-0034" data-block="64" data-start="98" data-end="101" tabindex="0">单位圆</span>逆时针一圈的积分。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p>\(P_y=\dfrac{-(x^{2}+y^{2})+2y^{2}}{(x^{2}+y^{2})^{2}}=\dfrac{y^{2}-x^{2}}{(x^{2}+y^{2})^{2}}\)；\(Q_x=\dfrac{(x^{2}+y^{2})-2x^{2}}{(x^{2}+y^{2})^{2}}=\dfrac{y^{2}-x^{2}}{(x^{2}+y^{2})^{2}}\)，相等。</p>
     <p>单位圆上 \(P=-\sin t\)、\(Q=\cos t\)，分母为 1，\(\oint=\int_0^{2\pi}(\sin^{2}t+\cos^{2}t)\mathrm dt=2\pi\ne0\)。</p>
-    <p>结论：\(Q_x=P_y\) 只是必要条件；区域有洞（原点被挖掉），单连通不成立，Green 公式不能对整个区域直接用。绕洞的 \(2\pi\) 正是“洞里的奇点”贡献的环流。</p>
+    <p>结论：\(Q_x=P_y\) 只是<span class="term" data-cat="C" data-term="t-vol02-0075" data-block="67" data-start="17" data-end="21" tabindex="0">必要条件</span>；区域有洞（原点被挖掉），<span class="term" data-cat="C" data-term="t-vol02-0193" data-block="67" data-start="34" data-end="37" tabindex="0">单连通</span>不成立，<span class="term" data-cat="T" data-term="t-vol02-0189" data-block="67" data-start="41" data-end="49" tabindex="0">Green 公式</span>不能对整个区域直接用。绕洞的 \(2\pi\) 正是“洞里的奇点”贡献的环流。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L1-20">
+<h2 id="glossary-title-L1-20">本节词条 <small>81 处 · 32 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol02-0054" data-cat="C" data-name="曲线" data-status="pending">
+<summary><span class="gloss-entry-name">曲线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面或空间里连续弯曲的一条线，不必是直线。函数图像通常是一条曲线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">研究切线、弧长、曲线积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="89" data-end="91" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="1" data-start="89" data-end="91" data-snippet="曲线">本节开头 · 曲线</button></li>
+<li class="gloss-occ" data-block="2" data-start="13" data-end="15" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="2" data-start="13" data-end="15" data-snippet="曲线">本节开头 · 曲线</button></li>
+<li class="gloss-occ" data-block="4" data-start="0" data-end="2" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="4" data-start="0" data-end="2" data-snippet="曲线">两种弧元，一种带方向 · 曲线</button></li>
+<li class="gloss-occ" data-block="6" data-start="92" data-end="94" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="6" data-start="92" data-end="94" data-snippet="曲线">两种弧元，一种带方向 · 曲线</button></li>
+<li class="gloss-occ" data-block="37" data-start="127" data-end="129" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="37" data-start="127" data-end="129" data-snippet="曲线">面积公式与有洞区域 · 曲线</button></li>
+<li class="gloss-occ" data-block="37" data-start="177" data-end="179" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="37" data-start="177" data-end="179" data-snippet="曲线">面积公式与有洞区域 · 曲线</button></li>
+<li class="gloss-occ" data-block="46" data-start="119" data-end="121" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="46" data-start="119" data-end="121" data-snippet="曲线">算例 2.20：环流与 Green 复核 · 曲线</button></li>
+<li class="gloss-occ" data-block="46" data-start="125" data-end="127" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="46" data-start="125" data-end="127" data-snippet="曲线">算例 2.20：环流与 Green 复核 · 曲线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0190" data-cat="C" data-name="弧元" data-status="pending">
+<summary><span class="gloss-entry-name">弧元</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">曲线上的一小段长度，记作 ds。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">第一类曲线积分用它作积分变量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="102" data-end="104" data-snippet="弧元"><button type="button" class="gloss-jump" data-block="2" data-start="102" data-end="104" data-snippet="弧元">本节开头 · 弧元</button></li>
+<li class="gloss-occ" data-block="3" data-start="2" data-end="4" data-snippet="弧元"><button type="button" class="gloss-jump" data-block="3" data-start="2" data-end="4" data-snippet="弧元">两种弧元，一种带方向 · 弧元</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0189" data-cat="T" data-name="Green 公式" data-status="pending">
+<summary><span class="gloss-entry-name">Green 公式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面区域上的二重积分，等于沿边界一圈的曲线积分。</dd>
+<dt>谁提出</dt><dd class="gloss-who">格林</dd>
+<dt>什么时候</dt><dd class="gloss-when">19 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把环流换成内部旋度，或反过来。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="120" data-end="128" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="2" data-start="120" data-end="128" data-snippet="Green 公式">本节开头 · Green 公式</button></li>
+<li class="gloss-occ" data-block="18" data-start="85" data-end="93" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="18" data-start="85" data-end="93" data-snippet="Green 公式">同一个场，两条路，两个答案 · Green 公式</button></li>
+<li class="gloss-occ" data-block="28" data-start="0" data-end="8" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="28" data-start="0" data-end="8" data-snippet="Green 公式">Green 公式：边界环流换成内部旋转 · Green 公式</button></li>
+<li class="gloss-occ" data-block="31" data-start="14" data-end="22" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="31" data-start="14" data-end="22" data-snippet="Green 公式">Green 公式：边界环流换成内部旋转 · Green 公式</button></li>
+<li class="gloss-occ" data-block="32" data-start="34" data-end="42" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="32" data-start="34" data-end="42" data-snippet="Green 公式">Green 公式：边界环流换成内部旋转 · Green 公式</button></li>
+<li class="gloss-occ" data-block="34" data-start="171" data-end="179" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="34" data-start="171" data-end="179" data-snippet="Green 公式">Green 公式：边界环流换成内部旋转 · Green 公式</button></li>
+<li class="gloss-occ" data-block="36" data-start="55" data-end="63" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="36" data-start="55" data-end="63" data-snippet="Green 公式">面积公式与有洞区域 · Green 公式</button></li>
+<li class="gloss-occ" data-block="38" data-start="50" data-end="58" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="38" data-start="50" data-end="58" data-snippet="Green 公式">面积公式与有洞区域 · Green 公式</button></li>
+<li class="gloss-occ" data-block="45" data-start="113" data-end="121" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="45" data-start="113" data-end="121" data-snippet="Green 公式">算例 2.20：环流与 Green 复核 · Green 公式</button></li>
+<li class="gloss-occ" data-block="48" data-start="12" data-end="20" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="48" data-start="12" data-end="20" data-snippet="Green 公式">算例 2.20：环流与 Green 复核 · Green 公式</button></li>
+<li class="gloss-occ" data-block="54" data-start="60" data-end="68" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="54" data-start="60" data-end="68" data-snippet="Green 公式">算例 2.20：环流与 Green 复核 · Green 公式</button></li>
+<li class="gloss-occ" data-block="67" data-start="41" data-end="49" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="67" data-start="41" data-end="49" data-snippet="Green 公式">练习 · Green 公式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0025" data-cat="C" data-name="边界" data-status="pending">
+<summary><span class="gloss-entry-name">边界</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">区域或图形的边缘。在曲面上指围住它的那条线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">Green 公式、高斯定理都把边界和内部连起来。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="129" data-end="131" data-snippet="边界"><button type="button" class="gloss-jump" data-block="2" data-start="129" data-end="131" data-snippet="边界">本节开头 · 边界</button></li>
+<li class="gloss-occ" data-block="28" data-start="9" data-end="11" data-snippet="边界"><button type="button" class="gloss-jump" data-block="28" data-start="9" data-end="11" data-snippet="边界">Green 公式：边界环流换成内部旋转 · 边界</button></li>
+<li class="gloss-occ" data-block="29" data-start="19" data-end="21" data-snippet="边界"><button type="button" class="gloss-jump" data-block="29" data-start="19" data-end="21" data-snippet="边界">Green 公式：边界环流换成内部旋转 · 边界</button></li>
+<li class="gloss-occ" data-block="29" data-start="50" data-end="52" data-snippet="边界"><button type="button" class="gloss-jump" data-block="29" data-start="50" data-end="52" data-snippet="边界">Green 公式：边界环流换成内部旋转 · 边界</button></li>
+<li class="gloss-occ" data-block="30" data-start="32" data-end="34" data-snippet="边界"><button type="button" class="gloss-jump" data-block="30" data-start="32" data-end="34" data-snippet="边界">Green 公式：边界环流换成内部旋转 · 边界</button></li>
+<li class="gloss-occ" data-block="31" data-start="40" data-end="42" data-snippet="边界"><button type="button" class="gloss-jump" data-block="31" data-start="40" data-end="42" data-snippet="边界">Green 公式：边界环流换成内部旋转 · 边界</button></li>
+<li class="gloss-occ" data-block="31" data-start="60" data-end="62" data-snippet="边界"><button type="button" class="gloss-jump" data-block="31" data-start="60" data-end="62" data-snippet="边界">Green 公式：边界环流换成内部旋转 · 边界</button></li>
+<li class="gloss-occ" data-block="31" data-start="71" data-end="73" data-snippet="边界"><button type="button" class="gloss-jump" data-block="31" data-start="71" data-end="73" data-snippet="边界">Green 公式：边界环流换成内部旋转 · 边界</button></li>
+<li class="gloss-occ" data-block="32" data-start="47" data-end="49" data-snippet="边界"><button type="button" class="gloss-jump" data-block="32" data-start="47" data-end="49" data-snippet="边界">Green 公式：边界环流换成内部旋转 · 边界</button></li>
+<li class="gloss-occ" data-block="38" data-start="13" data-end="15" data-snippet="边界"><button type="button" class="gloss-jump" data-block="38" data-start="13" data-end="15" data-snippet="边界">面积公式与有洞区域 · 边界</button></li>
+<li class="gloss-occ" data-block="39" data-start="2" data-end="4" data-snippet="边界"><button type="button" class="gloss-jump" data-block="39" data-start="2" data-end="4" data-snippet="边界">面积公式与有洞区域 · 边界</button></li>
+<li class="gloss-occ" data-block="40" data-start="216" data-end="218" data-snippet="边界"><button type="button" class="gloss-jump" data-block="40" data-start="216" data-end="218" data-snippet="边界">面积公式与有洞区域 · 边界</button></li>
+<li class="gloss-occ" data-block="48" data-start="0" data-end="2" data-snippet="边界"><button type="button" class="gloss-jump" data-block="48" data-start="0" data-end="2" data-snippet="边界">算例 2.20：环流与 Green 复核 · 边界</button></li>
+<li class="gloss-occ" data-block="48" data-start="70" data-end="72" data-snippet="边界"><button type="button" class="gloss-jump" data-block="48" data-start="70" data-end="72" data-snippet="边界">算例 2.20：环流与 Green 复核 · 边界</button></li>
+<li class="gloss-occ" data-block="48" data-start="198" data-end="200" data-snippet="边界"><button type="button" class="gloss-jump" data-block="48" data-start="198" data-end="200" data-snippet="边界">算例 2.20：环流与 Green 复核 · 边界</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0156" data-cat="C" data-name="区域" data-status="pending">
+<summary><span class="gloss-entry-name">区域</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面上或空间里被圈出来的一块，是积分要覆盖的范围。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写积分区域、判断有没有洞。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="138" data-end="140" data-snippet="区域"><button type="button" class="gloss-jump" data-block="2" data-start="138" data-end="140" data-snippet="区域">本节开头 · 区域</button></li>
+<li class="gloss-occ" data-block="22" data-start="1" data-end="3" data-snippet="区域"><button type="button" class="gloss-jump" data-block="22" data-start="1" data-end="3" data-snippet="区域">什么时候只认端点 · 区域</button></li>
+<li class="gloss-occ" data-block="27" data-start="87" data-end="89" data-snippet="区域"><button type="button" class="gloss-jump" data-block="27" data-start="87" data-end="89" data-snippet="区域">什么时候只认端点 · 区域</button></li>
+<li class="gloss-occ" data-block="29" data-start="9" data-end="11" data-snippet="区域"><button type="button" class="gloss-jump" data-block="29" data-start="9" data-end="11" data-snippet="区域">Green 公式：边界环流换成内部旋转 · 区域</button></li>
+<li class="gloss-occ" data-block="35" data-start="7" data-end="9" data-snippet="区域"><button type="button" class="gloss-jump" data-block="35" data-start="7" data-end="9" data-snippet="区域">面积公式与有洞区域 · 区域</button></li>
+<li class="gloss-occ" data-block="37" data-start="170" data-end="172" data-snippet="区域"><button type="button" class="gloss-jump" data-block="37" data-start="170" data-end="172" data-snippet="区域">面积公式与有洞区域 · 区域</button></li>
+<li class="gloss-occ" data-block="38" data-start="108" data-end="110" data-snippet="区域"><button type="button" class="gloss-jump" data-block="38" data-start="108" data-end="110" data-snippet="区域">面积公式与有洞区域 · 区域</button></li>
+<li class="gloss-occ" data-block="45" data-start="123" data-end="125" data-snippet="区域"><button type="button" class="gloss-jump" data-block="45" data-start="123" data-end="125" data-snippet="区域">算例 2.20：环流与 Green 复核 · 区域</button></li>
+<li class="gloss-occ" data-block="48" data-start="64" data-end="66" data-snippet="区域"><button type="button" class="gloss-jump" data-block="48" data-start="64" data-end="66" data-snippet="区域">算例 2.20：环流与 Green 复核 · 区域</button></li>
+<li class="gloss-occ" data-block="51" data-start="2" data-end="4" data-snippet="区域"><button type="button" class="gloss-jump" data-block="51" data-start="2" data-end="4" data-snippet="区域">算例 2.20：环流与 Green 复核 · 区域</button></li>
+<li class="gloss-occ" data-block="54" data-start="55" data-end="57" data-snippet="区域"><button type="button" class="gloss-jump" data-block="54" data-start="55" data-end="57" data-snippet="区域">算例 2.20：环流与 Green 复核 · 区域</button></li>
+<li class="gloss-occ" data-block="54" data-start="73" data-end="75" data-snippet="区域"><button type="button" class="gloss-jump" data-block="54" data-start="73" data-end="75" data-snippet="区域">算例 2.20：环流与 Green 复核 · 区域</button></li>
+<li class="gloss-occ" data-block="64" data-start="64" data-end="66" data-snippet="区域"><button type="button" class="gloss-jump" data-block="64" data-start="64" data-end="66" data-snippet="区域">练习 · 区域</button></li>
+<li class="gloss-occ" data-block="67" data-start="22" data-end="24" data-snippet="区域"><button type="button" class="gloss-jump" data-block="67" data-start="22" data-end="24" data-snippet="区域">练习 · 区域</button></li>
+<li class="gloss-occ" data-block="67" data-start="54" data-end="56" data-snippet="区域"><button type="button" class="gloss-jump" data-block="67" data-start="54" data-end="56" data-snippet="区域">练习 · 区域</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0036" data-cat="C" data-name="弧长" data-status="pending">
+<summary><span class="gloss-entry-name">弧长</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">曲线（或圆）上一段的长度。把曲线切成许多小段，用直线段长度累加逼近。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">参数曲线、极坐标曲线的长度都用它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="59" data-end="61" data-snippet="弧长"><button type="button" class="gloss-jump" data-block="4" data-start="59" data-end="61" data-snippet="弧长">两种弧元，一种带方向 · 弧长</button></li>
+<li class="gloss-occ" data-block="5" data-start="35" data-end="37" data-snippet="弧长"><button type="button" class="gloss-jump" data-block="5" data-start="35" data-end="37" data-snippet="弧长">两种弧元，一种带方向 · 弧长</button></li>
+<li class="gloss-occ" data-block="8" data-start="48" data-end="50" data-snippet="弧长"><button type="button" class="gloss-jump" data-block="8" data-start="48" data-end="50" data-snippet="弧长">两种弧元，一种带方向 · 弧长</button></li>
+<li class="gloss-occ" data-block="11" data-start="108" data-end="110" data-snippet="弧长"><button type="button" class="gloss-jump" data-block="11" data-start="108" data-end="110" data-snippet="弧长">两种弧元，一种带方向 · 弧长</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0035" data-cat="C" data-name="积分" data-status="pending">
+<summary><span class="gloss-entry-name">积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把无数个很小的部分累加起来的运算。速度曲线下的面积就是位移。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求总量、面积、功、平均值。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="18" data-end="20" data-snippet="积分"><button type="button" class="gloss-jump" data-block="5" data-start="18" data-end="20" data-snippet="积分">两种弧元，一种带方向 · 积分</button></li>
+<li class="gloss-occ" data-block="6" data-start="51" data-end="53" data-snippet="积分"><button type="button" class="gloss-jump" data-block="6" data-start="51" data-end="53" data-snippet="积分">两种弧元，一种带方向 · 积分</button></li>
+<li class="gloss-occ" data-block="9" data-start="41" data-end="43" data-snippet="积分"><button type="button" class="gloss-jump" data-block="9" data-start="41" data-end="43" data-snippet="积分">两种弧元，一种带方向 · 积分</button></li>
+<li class="gloss-occ" data-block="10" data-start="3" data-end="5" data-snippet="积分"><button type="button" class="gloss-jump" data-block="10" data-start="3" data-end="5" data-snippet="积分">两种弧元，一种带方向 · 积分</button></li>
+<li class="gloss-occ" data-block="13" data-start="31" data-end="33" data-snippet="积分"><button type="button" class="gloss-jump" data-block="13" data-start="31" data-end="33" data-snippet="积分">两种弧元，一种带方向 · 积分</button></li>
+<li class="gloss-occ" data-block="23" data-start="11" data-end="13" data-snippet="积分"><button type="button" class="gloss-jump" data-block="23" data-start="11" data-end="13" data-snippet="积分">什么时候只认端点 · 积分</button></li>
+<li class="gloss-occ" data-block="24" data-start="42" data-end="44" data-snippet="积分"><button type="button" class="gloss-jump" data-block="24" data-start="42" data-end="44" data-snippet="积分">什么时候只认端点 · 积分</button></li>
+<li class="gloss-occ" data-block="24" data-start="52" data-end="54" data-snippet="积分"><button type="button" class="gloss-jump" data-block="24" data-start="52" data-end="54" data-snippet="积分">什么时候只认端点 · 积分</button></li>
+<li class="gloss-occ" data-block="30" data-start="34" data-end="36" data-snippet="积分"><button type="button" class="gloss-jump" data-block="30" data-start="34" data-end="36" data-snippet="积分">Green 公式：边界环流换成内部旋转 · 积分</button></li>
+<li class="gloss-occ" data-block="32" data-start="62" data-end="64" data-snippet="积分"><button type="button" class="gloss-jump" data-block="32" data-start="62" data-end="64" data-snippet="积分">Green 公式：边界环流换成内部旋转 · 积分</button></li>
+<li class="gloss-occ" data-block="54" data-start="39" data-end="41" data-snippet="积分"><button type="button" class="gloss-jump" data-block="54" data-start="39" data-end="41" data-snippet="积分">算例 2.20：环流与 Green 复核 · 积分</button></li>
+<li class="gloss-occ" data-block="59" data-start="41" data-end="43" data-snippet="积分"><button type="button" class="gloss-jump" data-block="59" data-start="41" data-end="43" data-snippet="积分">练习 · 积分</button></li>
+<li class="gloss-occ" data-block="64" data-start="107" data-end="109" data-snippet="积分"><button type="button" class="gloss-jump" data-block="64" data-start="107" data-end="109" data-snippet="积分">练习 · 积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0115" data-cat="C" data-name="参数" data-status="pending">
+<summary><span class="gloss-entry-name">参数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在讨论中可调、但一旦选定就固定的量，它决定一族里的某一条。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">参数方程、含参积分、微分方程的参数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="59" data-end="61" data-snippet="参数"><button type="button" class="gloss-jump" data-block="5" data-start="59" data-end="61" data-snippet="参数">两种弧元，一种带方向 · 参数</button></li>
+<li class="gloss-occ" data-block="6" data-start="10" data-end="12" data-snippet="参数"><button type="button" class="gloss-jump" data-block="6" data-start="10" data-end="12" data-snippet="参数">两种弧元，一种带方向 · 参数</button></li>
+<li class="gloss-occ" data-block="16" data-start="3" data-end="5" data-snippet="参数"><button type="button" class="gloss-jump" data-block="16" data-start="3" data-end="5" data-snippet="参数">同一个场，两条路，两个答案 · 参数</button></li>
+<li class="gloss-occ" data-block="17" data-start="139" data-end="141" data-snippet="参数"><button type="button" class="gloss-jump" data-block="17" data-start="139" data-end="141" data-snippet="参数">同一个场，两条路，两个答案 · 参数</button></li>
+<li class="gloss-occ" data-block="43" data-start="0" data-end="2" data-snippet="参数"><button type="button" class="gloss-jump" data-block="43" data-start="0" data-end="2" data-snippet="参数">算例 2.20：环流与 Green 复核 · 参数</button></li>
+<li class="gloss-occ" data-block="45" data-start="142" data-end="144" data-snippet="参数"><button type="button" class="gloss-jump" data-block="45" data-start="142" data-end="144" data-snippet="参数">算例 2.20：环流与 Green 复核 · 参数</button></li>
+<li class="gloss-occ" data-block="57" data-start="0" data-end="2" data-snippet="参数"><button type="button" class="gloss-jump" data-block="57" data-start="0" data-end="2" data-snippet="参数">练习 · 参数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0006" data-cat="C" data-name="速度" data-status="pending">
+<summary><span class="gloss-entry-name">速度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">物体每秒移动多少，带方向。它的大小叫速率。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">位移对时间求导，写 v=ds/dt。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="61" data-end="63" data-snippet="速度"><button type="button" class="gloss-jump" data-block="5" data-start="61" data-end="63" data-snippet="速度">两种弧元，一种带方向 · 速度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0191" data-cat="C" data-name="向量场" data-status="pending">
+<summary><span class="gloss-entry-name">向量场</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">空间每一点都配一个向量，比如风场、电场。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">通量、散度、环流都在向量场里谈。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="6" data-end="9" data-snippet="向量场"><button type="button" class="gloss-jump" data-block="7" data-start="6" data-end="9" data-snippet="向量场">两种弧元，一种带方向 · 向量场</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0008" data-cat="C" data-name="切线" data-status="pending">
+<summary><span class="gloss-entry-name">切线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">曲线上某一点附近最贴近曲线的那条直线。它的斜率就是这一点的导数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">做线性近似、写切线方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="13" data-end="15" data-snippet="切线"><button type="button" class="gloss-jump" data-block="8" data-start="13" data-end="15" data-snippet="切线">两种弧元，一种带方向 · 切线</button></li>
+<li class="gloss-occ" data-block="20" data-start="136" data-end="138" data-snippet="切线"><button type="button" class="gloss-jump" data-block="20" data-start="136" data-end="138" data-snippet="切线">同一个场，两条路，两个答案 · 切线</button></li>
+<li class="gloss-occ" data-block="45" data-start="46" data-end="48" data-snippet="切线"><button type="button" class="gloss-jump" data-block="45" data-start="46" data-end="48" data-snippet="切线">算例 2.20：环流与 Green 复核 · 切线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0173" data-cat="C" data-name="坐标轴" data-status="pending">
+<summary><span class="gloss-entry-name">坐标轴</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面直角坐标里横、竖两条数轴，用来读点的坐标。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看图像、写坐标、分象限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="11" data-start="114" data-end="117" data-snippet="坐标轴"><button type="button" class="gloss-jump" data-block="11" data-start="114" data-end="117" data-snippet="坐标轴">两种弧元，一种带方向 · 坐标轴</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0064" data-cat="C" data-name="原点" data-status="pending">
+<summary><span class="gloss-entry-name">原点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">坐标轴上横、纵坐标都为零的那个点，是量距离和方向的起点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写极坐标、复平面、对称中心。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="26" data-end="28" data-snippet="原点"><button type="button" class="gloss-jump" data-block="15" data-start="26" data-end="28" data-snippet="原点">同一个场，两条路，两个答案 · 原点</button></li>
+<li class="gloss-occ" data-block="20" data-start="40" data-end="42" data-snippet="原点"><button type="button" class="gloss-jump" data-block="20" data-start="40" data-end="42" data-snippet="原点">同一个场，两条路，两个答案 · 原点</button></li>
+<li class="gloss-occ" data-block="27" data-start="13" data-end="15" data-snippet="原点"><button type="button" class="gloss-jump" data-block="27" data-start="13" data-end="15" data-snippet="原点">什么时候只认端点 · 原点</button></li>
+<li class="gloss-occ" data-block="27" data-start="68" data-end="70" data-snippet="原点"><button type="button" class="gloss-jump" data-block="27" data-start="68" data-end="70" data-snippet="原点">什么时候只认端点 · 原点</button></li>
+<li class="gloss-occ" data-block="53" data-start="3" data-end="5" data-snippet="原点"><button type="button" class="gloss-jump" data-block="53" data-start="3" data-end="5" data-snippet="原点">算例 2.20：环流与 Green 复核 · 原点</button></li>
+<li class="gloss-occ" data-block="54" data-start="11" data-end="13" data-snippet="原点"><button type="button" class="gloss-jump" data-block="54" data-start="11" data-end="13" data-snippet="原点">算例 2.20：环流与 Green 复核 · 原点</button></li>
+<li class="gloss-occ" data-block="64" data-start="69" data-end="71" data-snippet="原点"><button type="button" class="gloss-jump" data-block="64" data-start="69" data-end="71" data-snippet="原点">练习 · 原点</button></li>
+<li class="gloss-occ" data-block="67" data-start="27" data-end="29" data-snippet="原点"><button type="button" class="gloss-jump" data-block="67" data-start="27" data-end="29" data-snippet="原点">练习 · 原点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0093" data-cat="C" data-name="端点" data-status="pending">
+<summary><span class="gloss-entry-name">端点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">区间的两个边界点。求最值时必须单独代入比较。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">闭区间上的冠军可能就在端点。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="9" data-end="11" data-snippet="端点"><button type="button" class="gloss-jump" data-block="18" data-start="9" data-end="11" data-snippet="端点">同一个场，两条路，两个答案 · 端点</button></li>
+<li class="gloss-occ" data-block="19" data-start="3" data-end="5" data-snippet="端点"><button type="button" class="gloss-jump" data-block="19" data-start="3" data-end="5" data-snippet="端点">同一个场，两条路，两个答案 · 端点</button></li>
+<li class="gloss-occ" data-block="20" data-start="221" data-end="223" data-snippet="端点"><button type="button" class="gloss-jump" data-block="20" data-start="221" data-end="223" data-snippet="端点">同一个场，两条路，两个答案 · 端点</button></li>
+<li class="gloss-occ" data-block="21" data-start="6" data-end="8" data-snippet="端点"><button type="button" class="gloss-jump" data-block="21" data-start="6" data-end="8" data-snippet="端点">什么时候只认端点 · 端点</button></li>
+<li class="gloss-occ" data-block="31" data-start="65" data-end="67" data-snippet="端点"><button type="button" class="gloss-jump" data-block="31" data-start="65" data-end="67" data-snippet="端点">Green 公式：边界环流换成内部旋转 · 端点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0192" data-cat="C" data-name="路径无关" data-status="pending">
+<summary><span class="gloss-entry-name">路径无关</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">从起点到终点的曲线积分，不管走哪条路，结果都一样。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">等价于场是保守场、旋度为零。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="37" data-end="41" data-snippet="路径无关"><button type="button" class="gloss-jump" data-block="18" data-start="37" data-end="41" data-snippet="路径无关">同一个场，两条路，两个答案 · 路径无关</button></li>
+<li class="gloss-occ" data-block="20" data-start="245" data-end="249" data-snippet="路径无关"><button type="button" class="gloss-jump" data-block="20" data-start="245" data-end="249" data-snippet="路径无关">同一个场，两条路，两个答案 · 路径无关</button></li>
+<li class="gloss-occ" data-block="26" data-start="69" data-end="73" data-snippet="路径无关"><button type="button" class="gloss-jump" data-block="26" data-start="69" data-end="73" data-snippet="路径无关">什么时候只认端点 · 路径无关</button></li>
+<li class="gloss-occ" data-block="47" data-start="32" data-end="36" data-snippet="路径无关"><button type="button" class="gloss-jump" data-block="47" data-start="32" data-end="36" data-snippet="路径无关">算例 2.20：环流与 Green 复核 · 路径无关</button></li>
+<li class="gloss-occ" data-block="48" data-start="101" data-end="105" data-snippet="路径无关"><button type="button" class="gloss-jump" data-block="48" data-start="101" data-end="105" data-snippet="路径无关">算例 2.20：环流与 Green 复核 · 路径无关</button></li>
+<li class="gloss-occ" data-block="53" data-start="26" data-end="30" data-snippet="路径无关"><button type="button" class="gloss-jump" data-block="53" data-start="26" data-end="30" data-snippet="路径无关">算例 2.20：环流与 Green 复核 · 路径无关</button></li>
+<li class="gloss-occ" data-block="63" data-start="10" data-end="14" data-snippet="路径无关"><button type="button" class="gloss-jump" data-block="63" data-start="10" data-end="14" data-snippet="路径无关">练习 · 路径无关</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0034" data-cat="C" data-name="单位圆" data-status="pending">
+<summary><span class="gloss-entry-name">单位圆</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">半径等于 1、圆心在原点的圆。圆上一点的横坐标是余弦，纵坐标是正弦。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">推导 sinx/x 的夹逼、定义弧度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="64" data-end="67" data-snippet="单位圆"><button type="button" class="gloss-jump" data-block="18" data-start="64" data-end="67" data-snippet="单位圆">同一个场，两条路，两个答案 · 单位圆</button></li>
+<li class="gloss-occ" data-block="20" data-start="252" data-end="255" data-snippet="单位圆"><button type="button" class="gloss-jump" data-block="20" data-start="252" data-end="255" data-snippet="单位圆">同一个场，两条路，两个答案 · 单位圆</button></li>
+<li class="gloss-occ" data-block="37" data-start="3" data-end="6" data-snippet="单位圆"><button type="button" class="gloss-jump" data-block="37" data-start="3" data-end="6" data-snippet="单位圆">面积公式与有洞区域 · 单位圆</button></li>
+<li class="gloss-occ" data-block="42" data-start="37" data-end="40" data-snippet="单位圆"><button type="button" class="gloss-jump" data-block="42" data-start="37" data-end="40" data-snippet="单位圆">算例 2.20：环流与 Green 复核 · 单位圆</button></li>
+<li class="gloss-occ" data-block="50" data-start="15" data-end="18" data-snippet="单位圆"><button type="button" class="gloss-jump" data-block="50" data-start="15" data-end="18" data-snippet="单位圆">算例 2.20：环流与 Green 复核 · 单位圆</button></li>
+<li class="gloss-occ" data-block="54" data-start="36" data-end="39" data-snippet="单位圆"><button type="button" class="gloss-jump" data-block="54" data-start="36" data-end="39" data-snippet="单位圆">算例 2.20：环流与 Green 复核 · 单位圆</button></li>
+<li class="gloss-occ" data-block="64" data-start="98" data-end="101" data-snippet="单位圆"><button type="button" class="gloss-jump" data-block="64" data-start="98" data-end="101" data-snippet="单位圆">练习 · 单位圆</button></li>
+<li class="gloss-occ" data-block="66" data-start="0" data-end="3" data-snippet="单位圆"><button type="button" class="gloss-jump" data-block="66" data-start="0" data-end="3" data-snippet="单位圆">练习 · 单位圆</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0193" data-cat="C" data-name="单连通" data-status="pending">
+<summary><span class="gloss-entry-name">单连通</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">区域里没有洞，任何闭合曲线都能在区域内缩成一点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">Green 公式和路径无关都要它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="22" data-start="10" data-end="13" data-snippet="单连通"><button type="button" class="gloss-jump" data-block="22" data-start="10" data-end="13" data-snippet="单连通">什么时候只认端点 · 单连通</button></li>
+<li class="gloss-occ" data-block="25" data-start="279" data-end="282" data-snippet="单连通"><button type="button" class="gloss-jump" data-block="25" data-start="279" data-end="282" data-snippet="单连通">什么时候只认端点 · 单连通</button></li>
+<li class="gloss-occ" data-block="27" data-start="0" data-end="3" data-snippet="单连通"><button type="button" class="gloss-jump" data-block="27" data-start="0" data-end="3" data-snippet="单连通">什么时候只认端点 · 单连通</button></li>
+<li class="gloss-occ" data-block="48" data-start="111" data-end="114" data-snippet="单连通"><button type="button" class="gloss-jump" data-block="48" data-start="111" data-end="114" data-snippet="单连通">算例 2.20：环流与 Green 复核 · 单连通</button></li>
+<li class="gloss-occ" data-block="54" data-start="85" data-end="88" data-snippet="单连通"><button type="button" class="gloss-jump" data-block="54" data-start="85" data-end="88" data-snippet="单连通">算例 2.20：环流与 Green 复核 · 单连通</button></li>
+<li class="gloss-occ" data-block="67" data-start="34" data-end="37" data-snippet="单连通"><button type="button" class="gloss-jump" data-block="67" data-start="34" data-end="37" data-snippet="单连通">练习 · 单连通</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0026" data-cat="C" data-name="连续" data-status="pending">
+<summary><span class="gloss-entry-name">连续</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">图像一笔画下来不断开。中间没有洞、没有跳跃，可以逐条检查三件事。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">连续函数求极限可以直接代入。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="22" data-start="37" data-end="39" data-snippet="连续"><button type="button" class="gloss-jump" data-block="22" data-start="37" data-end="39" data-snippet="连续">什么时候只认端点 · 连续</button></li>
+<li class="gloss-occ" data-block="48" data-start="41" data-end="43" data-snippet="连续"><button type="button" class="gloss-jump" data-block="48" data-start="41" data-end="43" data-snippet="连续">算例 2.20：环流与 Green 复核 · 连续</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0165" data-cat="C" data-name="偏导数" data-status="pending">
+<summary><span class="gloss-entry-name">偏导数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">固定其他变量，只让一个变量变，得到的导数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">f 下标 x 表示按住 y、只看 x 方向的变化率。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="22" data-start="39" data-end="41" data-snippet="偏导"><button type="button" class="gloss-jump" data-block="22" data-start="39" data-end="41" data-snippet="偏导">什么时候只认端点 · 偏导</button></li>
+<li class="gloss-occ" data-block="25" data-start="96" data-end="98" data-snippet="偏导"><button type="button" class="gloss-jump" data-block="25" data-start="96" data-end="98" data-snippet="偏导">什么时候只认端点 · 偏导</button></li>
+<li class="gloss-occ" data-block="48" data-start="43" data-end="45" data-snippet="偏导"><button type="button" class="gloss-jump" data-block="48" data-start="43" data-end="45" data-snippet="偏导">算例 2.20：环流与 Green 复核 · 偏导</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0194" data-cat="C" data-name="势函数" data-status="pending">
+<summary><span class="gloss-entry-name">势函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个函数，它的梯度等于给定的向量场。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">有势函数，曲线积分就只认端点。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="13" data-end="16" data-snippet="势函数"><button type="button" class="gloss-jump" data-block="26" data-start="13" data-end="16" data-snippet="势函数">什么时候只认端点 · 势函数</button></li>
+<li class="gloss-occ" data-block="27" data-start="114" data-end="117" data-snippet="势函数"><button type="button" class="gloss-jump" data-block="27" data-start="114" data-end="117" data-snippet="势函数">什么时候只认端点 · 势函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0179" data-cat="C" data-name="等值线" data-status="pending">
+<summary><span class="gloss-entry-name">等值线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数值相同的点连成的线，等高线是它的特例。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看函数在平面上怎么分布。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="19" data-end="22" data-snippet="等值线"><button type="button" class="gloss-jump" data-block="26" data-start="19" data-end="22" data-snippet="等值线">什么时候只认端点 · 等值线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0150" data-cat="C" data-name="平面" data-status="pending">
+<summary><span class="gloss-entry-name">平面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">向两个方向无限铺开的平坦面。二维直角坐标画的就是一个平面。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">二重积分、Green 公式都在平面上进行。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="27" data-start="16" data-end="18" data-snippet="平面"><button type="button" class="gloss-jump" data-block="27" data-start="16" data-end="18" data-snippet="平面">什么时候只认端点 · 平面</button></li>
+<li class="gloss-occ" data-block="53" data-start="6" data-end="8" data-snippet="平面"><button type="button" class="gloss-jump" data-block="53" data-start="6" data-end="8" data-snippet="平面">算例 2.20：环流与 Green 复核 · 平面</button></li>
+<li class="gloss-occ" data-block="54" data-start="13" data-end="15" data-snippet="平面"><button type="button" class="gloss-jump" data-block="54" data-start="13" data-end="15" data-snippet="平面">算例 2.20：环流与 Green 复核 · 平面</button></li>
+<li class="gloss-occ" data-block="64" data-start="72" data-end="74" data-snippet="平面"><button type="button" class="gloss-jump" data-block="64" data-start="72" data-end="74" data-snippet="平面">练习 · 平面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0195" data-cat="C" data-name="环流" data-status="pending">
+<summary><span class="gloss-entry-name">环流</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">向量场沿闭合曲线一圈的累积，衡量转得多厉害。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">Green 公式把它换成区域内的旋度积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="27" data-start="73" data-end="75" data-snippet="环流"><button type="button" class="gloss-jump" data-block="27" data-start="73" data-end="75" data-snippet="环流">什么时候只认端点 · 环流</button></li>
+<li class="gloss-occ" data-block="28" data-start="11" data-end="13" data-snippet="环流"><button type="button" class="gloss-jump" data-block="28" data-start="11" data-end="13" data-snippet="环流">Green 公式：边界环流换成内部旋转 · 环流</button></li>
+<li class="gloss-occ" data-block="32" data-start="52" data-end="54" data-snippet="环流"><button type="button" class="gloss-jump" data-block="32" data-start="52" data-end="54" data-snippet="环流">Green 公式：边界环流换成内部旋转 · 环流</button></li>
+<li class="gloss-occ" data-block="32" data-start="77" data-end="79" data-snippet="环流"><button type="button" class="gloss-jump" data-block="32" data-start="77" data-end="79" data-snippet="环流">Green 公式：边界环流换成内部旋转 · 环流</button></li>
+<li class="gloss-occ" data-block="33" data-start="0" data-end="2" data-snippet="环流"><button type="button" class="gloss-jump" data-block="33" data-start="0" data-end="2" data-snippet="环流">Green 公式：边界环流换成内部旋转 · 环流</button></li>
+<li class="gloss-occ" data-block="34" data-start="97" data-end="99" data-snippet="环流"><button type="button" class="gloss-jump" data-block="34" data-start="97" data-end="99" data-snippet="环流">Green 公式：边界环流换成内部旋转 · 环流</button></li>
+<li class="gloss-occ" data-block="34" data-start="233" data-end="235" data-snippet="环流"><button type="button" class="gloss-jump" data-block="34" data-start="233" data-end="235" data-snippet="环流">Green 公式：边界环流换成内部旋转 · 环流</button></li>
+<li class="gloss-occ" data-block="38" data-start="137" data-end="139" data-snippet="环流"><button type="button" class="gloss-jump" data-block="38" data-start="137" data-end="139" data-snippet="环流">面积公式与有洞区域 · 环流</button></li>
+<li class="gloss-occ" data-block="40" data-start="210" data-end="212" data-snippet="环流"><button type="button" class="gloss-jump" data-block="40" data-start="210" data-end="212" data-snippet="环流">面积公式与有洞区域 · 环流</button></li>
+<li class="gloss-occ" data-block="41" data-start="8" data-end="10" data-snippet="环流"><button type="button" class="gloss-jump" data-block="41" data-start="8" data-end="10" data-snippet="环流">算例 2.20：环流与 Green 复核 · 环流</button></li>
+<li class="gloss-occ" data-block="45" data-start="152" data-end="154" data-snippet="环流"><button type="button" class="gloss-jump" data-block="45" data-start="152" data-end="154" data-snippet="环流">算例 2.20：环流与 Green 复核 · 环流</button></li>
+<li class="gloss-occ" data-block="48" data-start="166" data-end="168" data-snippet="环流"><button type="button" class="gloss-jump" data-block="48" data-start="166" data-end="168" data-snippet="环流">算例 2.20：环流与 Green 复核 · 环流</button></li>
+<li class="gloss-occ" data-block="48" data-start="200" data-end="202" data-snippet="环流"><button type="button" class="gloss-jump" data-block="48" data-start="200" data-end="202" data-snippet="环流">算例 2.20：环流与 Green 复核 · 环流</button></li>
+<li class="gloss-occ" data-block="52" data-start="50" data-end="52" data-snippet="环流"><button type="button" class="gloss-jump" data-block="52" data-start="50" data-end="52" data-snippet="环流">算例 2.20：环流与 Green 复核 · 环流</button></li>
+<li class="gloss-occ" data-block="63" data-start="23" data-end="25" data-snippet="环流"><button type="button" class="gloss-jump" data-block="63" data-start="23" data-end="25" data-snippet="环流">练习 · 环流</button></li>
+<li class="gloss-occ" data-block="67" data-start="85" data-end="87" data-snippet="环流"><button type="button" class="gloss-jump" data-block="67" data-start="85" data-end="87" data-snippet="环流">练习 · 环流</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0145" data-cat="T" data-name="微积分基本定理" data-status="pending">
+<summary><span class="gloss-entry-name">微积分基本定理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">求导和积分互为逆运算：变上限积分的导数就是被积函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who">牛顿</dd>
+<dt>什么时候</dt><dd class="gloss-when">17 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把算面积变成找原函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="79" data-end="83" data-snippet="基本定理"><button type="button" class="gloss-jump" data-block="30" data-start="79" data-end="83" data-snippet="基本定理">Green 公式：边界环流换成内部旋转 · 基本定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0005" data-cat="C" data-name="极限" data-status="pending">
+<summary><span class="gloss-entry-name">极限</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">让一个量不断靠近某个值，最后趋近的那个结果。它不是“到达”，而是“想多近就多近”。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求瞬时速度、面积、级数和，都要先取极限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="8" data-end="10" data-snippet="极限"><button type="button" class="gloss-jump" data-block="31" data-start="8" data-end="10" data-snippet="极限">Green 公式：边界环流换成内部旋转 · 极限</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0174" data-cat="C" data-name="变化率" data-status="pending">
+<summary><span class="gloss-entry-name">变化率</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个量变化得多快，等于变化量除以所用的量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">平均变化率取极限就是导数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="50" data-end="53" data-snippet="变化率"><button type="button" class="gloss-jump" data-block="31" data-start="50" data-end="53" data-snippet="变化率">Green 公式：边界环流换成内部旋转 · 变化率</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0196" data-cat="C" data-name="旋度" data-status="pending">
+<summary><span class="gloss-entry-name">旋度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">向量场在一点附近旋转的强弱和方向。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">Green 公式是它在平面上的特例。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="15" data-end="17" data-snippet="旋度"><button type="button" class="gloss-jump" data-block="32" data-start="15" data-end="17" data-snippet="旋度">Green 公式：边界环流换成内部旋转 · 旋度</button></li>
+<li class="gloss-occ" data-block="32" data-start="58" data-end="60" data-snippet="旋度"><button type="button" class="gloss-jump" data-block="32" data-start="58" data-end="60" data-snippet="旋度">Green 公式：边界环流换成内部旋转 · 旋度</button></li>
+<li class="gloss-occ" data-block="32" data-start="65" data-end="67" data-snippet="旋度"><button type="button" class="gloss-jump" data-block="32" data-start="65" data-end="67" data-snippet="旋度">Green 公式：边界环流换成内部旋转 · 旋度</button></li>
+<li class="gloss-occ" data-block="34" data-start="35" data-end="37" data-snippet="旋度"><button type="button" class="gloss-jump" data-block="34" data-start="35" data-end="37" data-snippet="旋度">Green 公式：边界环流换成内部旋转 · 旋度</button></li>
+<li class="gloss-occ" data-block="34" data-start="246" data-end="248" data-snippet="旋度"><button type="button" class="gloss-jump" data-block="34" data-start="246" data-end="248" data-snippet="旋度">Green 公式：边界环流换成内部旋转 · 旋度</button></li>
+<li class="gloss-occ" data-block="48" data-start="145" data-end="147" data-snippet="旋度"><button type="button" class="gloss-jump" data-block="48" data-start="145" data-end="147" data-snippet="旋度">算例 2.20：环流与 Green 复核 · 旋度</button></li>
+<li class="gloss-occ" data-block="48" data-start="218" data-end="220" data-snippet="旋度"><button type="button" class="gloss-jump" data-block="48" data-start="218" data-end="220" data-snippet="旋度">算例 2.20：环流与 Green 复核 · 旋度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0024" data-cat="C" data-name="常数" data-status="pending">
+<summary><span class="gloss-entry-name">常数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在讨论过程中固定不变的量，和会变的变量相对。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求导时常数因子的导数为零。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="53" data-end="55" data-snippet="常数"><button type="button" class="gloss-jump" data-block="34" data-start="53" data-end="55" data-snippet="常数">Green 公式：边界环流换成内部旋转 · 常数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0075" data-cat="C" data-name="必要条件" data-status="pending">
+<summary><span class="gloss-entry-name">必要条件</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">结论成立时必须满足它；满足了也未必够。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断“能不能用某定理”时先查必要条件。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="48" data-start="106" data-end="110" data-snippet="必要条件"><button type="button" class="gloss-jump" data-block="48" data-start="106" data-end="110" data-snippet="必要条件">算例 2.20：环流与 Green 复核 · 必要条件</button></li>
+<li class="gloss-occ" data-block="67" data-start="17" data-end="21" data-snippet="必要条件"><button type="button" class="gloss-jump" data-block="67" data-start="17" data-end="21" data-snippet="必要条件">练习 · 必要条件</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0167" data-cat="C" data-name="曲面" data-status="pending">
+<summary><span class="gloss-entry-name">曲面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">三维空间里的一张面，比如 z=f(x,y) 画出来的形状。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">二元函数的图像就是曲面。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="48" data-start="195" data-end="197" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="48" data-start="195" data-end="197" data-snippet="曲面">算例 2.20：环流与 Green 复核 · 曲面</button></li>
+<li class="gloss-occ" data-block="48" data-start="208" data-end="210" data-snippet="曲面"><button type="button" class="gloss-jump" data-block="48" data-start="208" data-end="210" data-snippet="曲面">算例 2.20：环流与 Green 复核 · 曲面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0197" data-cat="C" data-name="通量" data-status="pending">
+<summary><span class="gloss-entry-name">通量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">单位时间穿过一个面的量，只算法向分量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">流体、电场、磁场的流量都是它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="48" data-start="211" data-end="213" data-snippet="通量"><button type="button" class="gloss-jump" data-block="48" data-start="211" data-end="213" data-snippet="通量">算例 2.20：环流与 Green 复核 · 通量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0198" data-cat="C" data-name="散度" data-status="pending">
+<summary><span class="gloss-entry-name">散度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">单位体积里向外冒出的通量，衡量源或汇的强弱。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">高斯定理把面的通量换成体内的散度积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="48" data-start="214" data-end="216" data-snippet="散度"><button type="button" class="gloss-jump" data-block="48" data-start="214" data-end="216" data-snippet="散度">算例 2.20：环流与 Green 复核 · 散度</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L1-19.html"><span class="dir">上一课 · L1-19</span><span class="to">← 多重积分</span></a><a class="next" href="L1-21.html"><span class="dir">下一课 · L1-21</span><span class="to">曲面积分、通量与散度 →</span></a></nav>
 
 </article>
@@ -364,5 +950,9 @@
 <script src="../assets/widgets.js"></script>
 <script src="../assets/symbols-data.js"></script>
 <script src="../assets/symbols.js"></script>
+<!-- formula-card:js -->
+<script src="../data/formulas/vol02/L1-20.js"></script>
+<script src="../assets/formula-card.js"></script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

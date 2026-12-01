@@ -7,6 +7,7 @@
 <meta name="author" content="朱纯">
 <link rel="stylesheet" href="assets/katex.css">
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -26,7 +27,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 4 卷 · 第 2 章 · L3-10</span></div>
   <h1>拉普拉斯变换</h1>
-  <p class="standfirst">示波器上，电容电压沿一条指数曲线往上爬，时间常数 \(RC=1\ \mathrm s\)。想用傅里叶变换算它，第一步就卡住：阶跃不衰减，积分不收敛。可这条曲线明明有明确的频域内容。拉普拉斯的办法很直接——在积分里再乘一个 \(\mathrm e^{-\sigma t}\)，把增长硬压下去。</p>
+  <p class="standfirst">示波器上，电容电压沿一条指数曲线往上爬，时间常数 \(RC=1\ \mathrm s\)。想用<span class="term" data-cat="C" data-term="t-vol04-0117" data-block="1" data-start="47" data-end="52" tabindex="0">傅里叶变换</span>算它，第一步就卡住：阶跃不衰减，积分不收敛。可这条曲线明明有明确的频域内容。拉普拉斯的办法很直接——在积分里再乘一个 \(\mathrm e^{-\sigma t}\)，把增长硬压下去。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -35,11 +36,11 @@
   </div>
 </header>
 
-<p class="lede">傅里叶变换把函数摊在虚轴上，要求它在无穷远处衰减。电路里的 \(\mathrm e^{3t}\)、控制系统里的 \(t^n\)，都越走越大，一条也不满足。拉普拉斯换了轴：让 \(s=\sigma+\mathrm i\omega\) 的实部 \(\sigma\) 当阻尼，先乘 \(\mathrm e^{-\sigma t}\) 再变换。代价是收敛只在某个半平面里成立，这个半平面必须和变换式一起写出来。</p>
+<p class="lede">傅里叶变换把函数摊在<span class="term" data-cat="C" data-term="t-vol04-0028" data-block="2" data-start="10" data-end="12" tabindex="0">虚轴</span>上，要求它在无穷远处衰减。电路里的 \(\mathrm e^{3t}\)、控制系统里的 \(t^n\)，都越走越大，一条也不满足。拉普拉斯换了轴：让 \(s=\sigma+\mathrm i\omega\) 的<span class="term" data-cat="C" data-term="t-vol04-0008" data-block="2" data-start="117" data-end="119" tabindex="0">实部</span> \(\sigma\) 当阻尼，先乘 \(\mathrm e^{-\sigma t}\) 再变换。代价是收敛只在某个半平面里成立，这个半平面必须和变换式一起写出来。</p>
 
 <h2 id="s-L3-10-01">先给函数戴一副衰减眼镜</h2>
 
-<p>单边拉普拉斯变换定义为</p>
+<p><span class="term" data-cat="C" data-term="t-vol04-0151" data-block="4" data-start="0" data-end="8" tabindex="0">单边拉普拉斯变换</span>定义为</p>
 
 <div class="eq" id="eq-4-2-10-01">
   \[ F(s)=\int_0^{\infty}f(t)\,\mathrm e^{-st}\,\mathrm dt,\qquad s=\sigma+\mathrm i\omega. \]
@@ -51,15 +52,15 @@
   \[ F(\sigma+\mathrm i\omega)=\int_0^{\infty}\bigl[f(t)\mathrm e^{-\sigma t}\bigr]\mathrm e^{-\mathrm i\omega t}\,\mathrm dt. \]
 </div>
 
-<p>右边就是对 \(f(t)\mathrm e^{-\sigma t}\) 做傅里叶变换。\(\sigma\) 是一副可调的衰减眼镜：\(f\) 增长得越快，镜片就得越黑。眼镜够黑，任何指数增长的函数都能被压成可积的。</p>
+<p>右边就是对 \(f(t)\mathrm e^{-\sigma t}\) 做<span class="term" data-cat="C" data-term="t-vol04-0117" data-block="6" data-start="37" data-end="42" tabindex="0">傅里叶变换</span>。\(\sigma\) 是一副可调的衰减眼镜：\(f\) 增长得越快，镜片就得越黑。眼镜够黑，任何指数增长的函数都能被压成可积的。</p>
 
-<p><b>收敛域。</b>若存在常数 \(M,a\)，使 \(|f(t)|\le M\mathrm e^{at}\)，则 \(\sigma\gt a\) 时</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0152" data-block="7" data-start="0" data-end="3" tabindex="0">收敛域</span>。</b>若存在常数 \(M,a\)，使 \(|f(t)|\le M\mathrm e^{at}\)，则 \(\sigma\gt a\) 时</p>
 
 <div class="eq" id="eq-4-2-10-03">
   \[ \int_0^{\infty}|f(t)|\mathrm e^{-\sigma t}\,\mathrm dt\le M\int_0^{\infty}\mathrm e^{-(\sigma-a)t}\,\mathrm dt=\frac{M}{\sigma-a}\lt\infty. \]
 </div>
 
-<p>所以收敛域是一个右半平面 \(\operatorname{Re}s\gt a\)，边界可能取不到。三个例子：\(f=\mathrm e^{3t}\) 的收敛域是 \(\operatorname{Re}s\gt3\)；\(f=1\) 是 \(\operatorname{Re}s\gt0\)；\(f=\mathrm e^{t^2}\) 对任何 \(\sigma\) 都发散——二次指数压倒一次指数，眼镜再黑也压不住，它没有拉普拉斯变换。</p>
+<p>所以收敛域是一个<span class="term" data-cat="C" data-term="t-vol04-0135" data-block="8" data-start="8" data-end="12" tabindex="0">右半平面</span> \(\operatorname{Re}s\gt a\)，边界可能取不到。三个例子：\(f=\mathrm e^{3t}\) 的收敛域是 \(\operatorname{Re}s\gt3\)；\(f=1\) 是 \(\operatorname{Re}s\gt0\)；\(f=\mathrm e^{t^2}\) 对任何 \(\sigma\) 都发散——二次指数压倒一次指数，眼镜再黑也压不住，它没有<span class="term" data-cat="C" data-term="t-vol04-0084" data-block="8" data-start="210" data-end="216" tabindex="0">拉普拉斯变换</span>。</p>
 
 <p>收敛域不是附属信息，是变换的一部分。同一个代数式 \(1/(s-a)\)，配 \(\operatorname{Re}s\gt a\) 逆变换出右边的 \(\mathrm e^{at}\mathbf 1_{t\ge0}\)，配 \(\operatorname{Re}s\lt a\) 逆变换出左边的 \(-\mathrm e^{at}\mathbf 1_{t\lt0}\)。只写 \(F(s)\) 不写收敛域，逆变换就不唯一。</p>
 
@@ -71,7 +72,7 @@
     <div class="ctrl"><label for="s-rs">实部 \(\sigma\) <output id="o-rs">1.0</output> \(\mathrm{s^{-1}}\)</label><input id="s-rs" type="range" min="-1" max="3.5" step="0.1" value="1" data-dp="1"></div>
     <div class="readout" id="roc-read"></div>
   </div>
-  <figcaption class="lab-foot"><p>左图是 \(s\) 平面，取 \(f(t)=\mathrm e^{at}\)，极点落在 \(\sigma=a\) 处（红叉），青色阴影是收敛域 \(\operatorname{Re}s\gt a\)，青色竖线是当前选的 \(\sigma\)。拖 \(a\)：极点与阴影边界一起左右移动。拖 \(\sigma\)：竖线跨过边界的那一下，右图被积函数 \(\mathrm e^{(a-\sigma)t}\) 从上升翻成下降，读数从“发散”变成 \(\int_0^\infty=1/(\sigma-a)\)。</p></figcaption>
+  <figcaption class="lab-foot"><p>左图是 \(s\) 平面，取 \(f(t)=\mathrm e^{at}\)，<span class="term" data-cat="C" data-term="t-vol04-0066" data-block="11" data-start="39" data-end="41" tabindex="0">极点</span>落在 \(\sigma=a\) 处（红叉），青色阴影是收敛域 \(\operatorname{Re}s\gt a\)，青色竖线是当前选的 \(\sigma\)。拖 \(a\)：极点与阴影边界一起左右移动。拖 \(\sigma\)：竖线跨过边界的那一下，右图被积函数 \(\mathrm e^{(a-\sigma)t}\) 从上升翻成下降，读数从“发散”变成 \(\int_0^\infty=1/(\sigma-a)\)。</p></figcaption>
 </figure>
 
 <h2 id="s-L3-10-02">五个基本对，两个当场推</h2>
@@ -91,17 +92,17 @@
   \[ \int_0^{\infty}\mathrm e^{at}\mathrm e^{-st}\,\mathrm dt=\int_0^{\infty}\mathrm e^{-(s-a)t}\,\mathrm dt=\frac{1}{s-a}, \]
 </div>
 
-<p>条件 \(\operatorname{Re}(s-a)\gt0\)，否则上限处指数不衰减，积分发散。分母为零的点 \(s=a\) 正好是收敛域的边界，也是一个极点——这不是巧合，后面会反复用到。</p>
+<p>条件 \(\operatorname{<span class="term" data-cat="C" data-term="t-vol04-0008" data-block="14" data-start="19" data-end="21" tabindex="0">Re</span>}(s-a)\gt0\)，否则上限处指数不衰减，积分发散。分母为零的点 \(s=a\) 正好是<span class="term" data-cat="C" data-term="t-vol04-0152" data-block="14" data-start="68" data-end="71" tabindex="0">收敛域</span>的边界，也是一个<span class="term" data-cat="C" data-term="t-vol04-0066" data-block="14" data-start="79" data-end="81" tabindex="0">极点</span>——这不是巧合，后面会反复用到。</p>
 
-<p><b>推 \(\sin\omega t\)。</b>用欧拉公式拆成两个指数：</p>
+<p><b>推 \(\sin\omega t\)。</b>用<span class="term" data-cat="T" data-term="t-vol04-0004" data-block="15" data-start="20" data-end="24" tabindex="0">欧拉公式</span>拆成两个指数：</p>
 
 <div class="eq" id="eq-4-2-10-05">
   \[ \frac{1}{2\mathrm i}\left(\frac{1}{s-\mathrm i\omega}-\frac{1}{s+\mathrm i\omega}\right) =\frac{1}{2\mathrm i}\cdot\frac{2\mathrm i\omega}{s^2+\omega^2} =\frac{\omega}{s^2+\omega^2}. \]
 </div>
 
-<p>两个指数都增长，收敛域要 \(\operatorname{Re}s\gt0\) 才压得住。分母的两个根 \(s=\pm\mathrm i\omega\) 落在虚轴上，对应等幅振荡：不衰减、不增长，正好在稳定与不稳定的分界。</p>
+<p>两个指数都增长，收敛域要 \(\operatorname{Re}s\gt0\) 才压得住。分母的两个根 \(s=\pm\mathrm i\omega\) 落在<span class="term" data-cat="C" data-term="t-vol04-0028" data-block="16" data-start="79" data-end="81" tabindex="0">虚轴</span>上，对应等幅振荡：不衰减、不增长，正好在稳定与不稳定的分界。</p>
 
-<p>δ 与阶跃也顺手：\(\mathcal L[\delta(t)]=1\)（筛选性质，下限取 \(0^-\)），\(\mathcal L[\mathbf 1_{t\ge0}]=1/s\)。δ 是“单位元”，阶跃是“积分器”；阶跃的变换比 δ 多除一个 \(s\)，对应时域里多积一次分。</p>
+<p>δ 与阶跃也顺手：\(\mathcal L[\delta(t)]=1\)（<span class="term" data-cat="C" data-term="t-vol04-0130" data-block="17" data-start="37" data-end="41" tabindex="0">筛选性质</span>，下限取 \(0^-\)），\(\mathcal L[\mathbf 1_{t\ge0}]=1/s\)。δ 是“<span class="term" data-cat="C" data-term="t-vol04-0010" data-block="17" data-start="97" data-end="100" tabindex="0">单位元</span>”，阶跃是“积分器”；阶跃的变换比 δ 多除一个 \(s\)，对应时域里多积一次分。</p>
 
 <h2 id="s-L3-10-03">求导为什么多出一个 \(f(0)\)</h2>
 
@@ -111,13 +112,13 @@
   \[ \mathcal L[f']=\bigl[f(t)\mathrm e^{-st}\bigr]_0^{\infty}+s\int_0^{\infty}f(t)\mathrm e^{-st}\,\mathrm dt =sF(s)-f(0^+). \]
 </div>
 
-<p>上限项为零，因为收敛域内指数压住了 \(f\)；下限项就是 \(-f(0^+)\)。这个初值不是补丁，是分部积分的产物。再套一次：</p>
+<p>上限项为零，因为<span class="term" data-cat="C" data-term="t-vol04-0152" data-block="20" data-start="8" data-end="11" tabindex="0">收敛域</span>内指数压住了 \(f\)；下限项就是 \(-f(0^+)\)。这个初值不是补丁，是分部积分的产物。再套一次：</p>
 
 <div class="eq" id="eq-4-2-10-07">
   \[ \mathcal L[f'']=s\bigl[sF(s)-f(0^+)\bigr]-f'(0^+)=s^2F(s)-sf(0^+)-f'(0^+). \]
 </div>
 
-<p>规律很清楚：每求一次导，乘一个 \(s\)，同时减掉一个初值。微分方程两边取变换之后，初值自动落进代数式的系数里，这正是拉普拉斯解初值问题最省事的地方——不用先求通解、再代条件定常数。</p>
+<p>规律很清楚：每求一次导，乘一个 \(s\)，同时减掉一个初值。微分方程两边取变换之后，初值自动落进代数式的系数里，这正是拉普拉斯解<span class="term" data-cat="C" data-term="t-vol04-0153" data-block="21" data-start="65" data-end="69" tabindex="0">初值问题</span>最省事的地方——不用先求通解、再代条件定常数。</p>
 
 <p><b>积分</b>与求导对偶。令 \(g(t)=\int_0^t f\)，则 \(g'=f\)、\(g(0)=0\)，代导数公式得 \(F(s)=sG(s)\)，即</p>
 
@@ -131,19 +132,19 @@
   \[ \mathcal L\bigl[f(t-t_0)\mathbf 1_{t\ge t_0}\bigr]=\mathrm e^{-st_0}F(s),\qquad \mathcal L\bigl[\mathrm e^{at}f(t)\bigr]=F(s-a). \]
 </div>
 
-<p>时移乘一个指数，频移把 \(s\) 整体平移到 \(s-a\)。乘 \(\mathrm e^{at}\) 等于把极点向右推 \(a\)，衰减变成增长，全在极点位置上体现。</p>
+<p>时移乘一个指数，频移把 \(s\) 整体平移到 \(s-a\)。乘 \(\mathrm e^{at}\) 等于把<span class="term" data-cat="C" data-term="t-vol04-0066" data-block="24" data-start="56" data-end="58" tabindex="0">极点</span>向右推 \(a\)，衰减变成增长，全在极点位置上体现。</p>
 
-<p><b>初值、终值定理。</b>由 \(sF(s)=f(0^+)+\int_0^\infty f'\mathrm e^{-st}\mathrm dt\)，令 \(s\to\infty\) 得 \(f(0^+)=\lim_{s\to\infty}sF(s)\)。令 \(s\to0\) 得 \(f(\infty)=\lim_{s\to0}sF(s)\)，但这一步要求 \(f(\infty)\) 真的存在：所有极点必须在左半平面，虚轴上最多允许一阶极点。条件不查就用，会算出荒唐的结果。</p>
+<p><b>初值、<span class="term" data-cat="C" data-term="t-vol04-0154" data-block="25" data-start="3" data-end="7" tabindex="0">终值定理</span>。</b>由 \(sF(s)=f(0^+)+\int_0^\infty f'\mathrm e^{-st}\mathrm dt\)，令 \(s\to\infty\) 得 \(f(0^+)=\lim_{s\to\infty}sF(s)\)。令 \(s\to0\) 得 \(f(\infty)=\lim_{s\to0}sF(s)\)，但这一步要求 \(f(\infty)\) 真的存在：所有极点必须在<span class="term" data-cat="C" data-term="t-vol04-0155" data-block="25" data-start="201" data-end="205" tabindex="0">左半平面</span>，<span class="term" data-cat="C" data-term="t-vol04-0028" data-block="25" data-start="206" data-end="208" tabindex="0">虚轴</span>上最多允许<span class="term" data-cat="C" data-term="t-vol04-0065" data-block="25" data-start="213" data-end="217" tabindex="0">一阶极点</span>。条件不查就用，会算出荒唐的结果。</p>
 
-<h2 id="s-L3-10-04">逆变换：沿竖线切开复平面</h2>
+<h2 id="s-L3-10-04">逆变换：沿竖线切开<span class="term" data-cat="C" data-term="t-vol04-0018" data-block="26" data-start="9" data-end="12" tabindex="0">复平面</span></h2>
 
-<p>由傅里叶逆变换换元 \(s=\sigma+\mathrm i\omega\)、\(\mathrm ds=\mathrm i\,\mathrm d\omega\)，得 Bromwich 积分：</p>
+<p>由傅里叶逆变换换元 \(s=\sigma+\mathrm i\omega\)、\(\mathrm ds=\mathrm i\,\mathrm d\omega\)，得 <span class="term" data-cat="C" data-term="t-vol04-0156" data-block="27" data-start="83" data-end="94" tabindex="0">Bromwich 积分</span>：</p>
 
 <div class="eq" id="eq-4-2-10-10">
   \[ f(t)=\frac{1}{2\pi\mathrm i}\int_{c-\mathrm i\infty}^{c+\mathrm i\infty}F(s)\,\mathrm e^{st}\,\mathrm ds,\qquad c\gt\sigma_0, \]
 </div>
 
-<p>竖线取在收敛域内部。\(t\gt0\) 时把围道向左闭合：大圆弧上 \(\mathrm e^{st}=\mathrm e^{\sigma t}\mathrm e^{\mathrm i\omega t}\)，\(\sigma\to-\infty\) 时指数衰减，弧的贡献趋于零。围道内包住所有极点，留数定理给出</p>
+<p>竖线取在<span class="term" data-cat="C" data-term="t-vol04-0152" data-block="28" data-start="4" data-end="7" tabindex="0">收敛域</span>内部。\(t\gt0\) 时把围道向左闭合：大圆弧上 \(\mathrm e^{st}=\mathrm e^{\sigma t}\mathrm e^{\mathrm i\omega t}\)，\(\sigma\to-\infty\) 时指数衰减，弧的贡献趋于零。围道内包住所有<span class="term" data-cat="C" data-term="t-vol04-0066" data-block="28" data-start="145" data-end="147" tabindex="0">极点</span>，<span class="term" data-cat="T" data-term="t-vol04-0048" data-block="28" data-start="148" data-end="152" tabindex="0">留数定理</span>给出</p>
 
 <div class="eq" id="eq-4-2-10-11">
   \[ f(t)=\sum_{k}\operatorname{Res}\bigl[F(s)\mathrm e^{st},\,s_k\bigr]\qquad(t\gt0). \]
@@ -155,11 +156,11 @@
   \[ \operatorname{Res}_{0}=\lim_{s\to0}\frac{\mathrm e^{st}}{s+1}=1,\qquad \operatorname{Res}_{-1}=\lim_{s\to-1}\frac{\mathrm e^{st}}{s}=-\mathrm e^{-t}. \]
 </div>
 
-<p>相加得 \(f(t)=1-\mathrm e^{-t}\)，正是 \(RC=1\) 的阶跃响应。换部分分式也快：\(\frac{1}{s(s+1)}=\frac1s-\frac1{s+1}\)，逐项查表，结果一样。部分分式适合有理函数，留数法对高阶极点、无穷多个极点（例如 \(1/\cosh s\)）更省事。</p>
+<p>相加得 \(f(t)=1-\mathrm e^{-t}\)，正是 \(RC=1\) 的<span class="term" data-cat="C" data-term="t-vol04-0157" data-block="30" data-start="43" data-end="47" tabindex="0">阶跃响应</span>。换<span class="term" data-cat="C" data-term="t-vol04-0083" data-block="30" data-start="49" data-end="53" tabindex="0">部分分式</span>也快：\(\frac{1}{s(s+1)}=\frac1s-\frac1{s+1}\)，逐项查表，结果一样。部分分式适合<span class="term" data-cat="C" data-term="t-vol04-0071" data-block="30" data-start="113" data-end="117" tabindex="0">有理函数</span>，留数法对<span class="term" data-cat="C" data-term="t-vol04-0158" data-block="30" data-start="122" data-end="126" tabindex="0">高阶极点</span>、无穷多个极点（例如 \(1/\cosh s\)）更省事。</p>
 
 <p>收敛域的差别在这里显形。\(F(s)=1/(s-a)\) 若配 \(\operatorname{Re}s\gt a\)，围道左闭合时包住 \(a\)，得 \(\mathrm e^{at}\mathbf 1_{t\ge0}\)；若配 \(\operatorname{Re}s\lt a\)，围道要向右闭合，包住的是“负的时间”，得 \(-\mathrm e^{at}\mathbf 1_{t\lt0}\)。同一个代数式，两条完全不同的时间曲线。</p>
 
-<h2 id="s-L3-10-05">解初值问题：三步，没有积分常数</h2>
+<h2 id="s-L3-10-05">解<span class="term" data-cat="C" data-term="t-vol04-0153" data-block="32" data-start="1" data-end="5" tabindex="0">初值问题</span>：三步，没有<span class="term" data-cat="C" data-term="t-vol04-0159" data-block="32" data-start="11" data-end="15" tabindex="0">积分常数</span></h2>
 
 <p>以 \(y''+3y'+2y=0\)、\(y(0)=1\)、\(y'(0)=0\) 为例。</p>
 
@@ -187,13 +188,13 @@
 
 <p>核对初值：\(y(0)=2-1=1\)；\(y'(0)=-2+2=0\)。两个条件都对，而全程没有出现积分常数——初值在第一步就进了代数式。</p>
 
-<h2 id="s-L3-10-06">极点在哪里，系统就什么样</h2>
+<h2 id="s-L3-10-06"><span class="term" data-cat="C" data-term="t-vol04-0066" data-block="40" data-start="0" data-end="2" tabindex="0">极点</span>在哪里，系统就什么样</h2>
 
-<p>有理传递函数的每个极点 \(s_k=\sigma_k+\mathrm i\omega_k\) 贡献一项 \(\mathrm e^{\sigma_k t}\cos(\omega_k t+\phi)\)。实部决定包络：\(\sigma_k\lt0\) 衰减，\(\sigma_k\gt0\) 增长，\(\sigma_k=0\) 等幅。虚部决定振荡快慢。于是有一条判据：</p>
+<p>有理<span class="term" data-cat="C" data-term="t-vol04-0129" data-block="41" data-start="2" data-end="6" tabindex="0">传递函数</span>的每个极点 \(s_k=\sigma_k+\mathrm i\omega_k\) 贡献一项 \(\mathrm e^{\sigma_k t}\cos(\omega_k t+\phi)\)。<span class="term" data-cat="C" data-term="t-vol04-0008" data-block="41" data-start="100" data-end="102" tabindex="0">实部</span>决定包络：\(\sigma_k\lt0\) 衰减，\(\sigma_k\gt0\) 增长，\(\sigma_k=0\) 等幅。<span class="term" data-cat="C" data-term="t-vol04-0009" data-block="41" data-start="165" data-end="167" tabindex="0">虚部</span>决定振荡快慢。于是有一条判据：</p>
 
-<p><b>系统稳定，当且仅当传递函数的极点全部落在左半平面。</b>虚轴上的极点算临界，重极点还会长出 \(t^n\) 因子，照样发散。</p>
+<p><b>系统稳定，当且仅当传递函数的极点全部落在<span class="term" data-cat="C" data-term="t-vol04-0155" data-block="42" data-start="20" data-end="24" tabindex="0">左半平面</span>。</b><span class="term" data-cat="C" data-term="t-vol04-0028" data-block="42" data-start="25" data-end="27" tabindex="0">虚轴</span>上的极点算临界，<span class="term" data-cat="C" data-term="t-vol04-0160" data-block="42" data-start="35" data-end="38" tabindex="0">重极点</span>还会长出 \(t^n\) 因子，照样发散。</p>
 
-<p>这条判据在反馈电路、控制系统、乃至第 7 卷的稳定性分析里都是第一道门槛。它也解释了为什么拉普拉斯比傅里叶好用：傅里叶只看虚轴，若收敛域不含虚轴，频响根本不存在；拉普拉斯看整个复平面，极点在哪、收敛域在哪，一眼看清。</p>
+<p>这条判据在反馈电路、控制系统、乃至第 7 卷的<span class="term" data-cat="C" data-term="t-vol04-0136" data-block="43" data-start="23" data-end="26" tabindex="0">稳定性</span>分析里都是第一道门槛。它也解释了为什么拉普拉斯比傅里叶好用：傅里叶只看虚轴，若<span class="term" data-cat="C" data-term="t-vol04-0152" data-block="43" data-start="65" data-end="68" tabindex="0">收敛域</span>不含虚轴，频响根本不存在；拉普拉斯看整个<span class="term" data-cat="C" data-term="t-vol04-0018" data-block="43" data-start="88" data-end="91" tabindex="0">复平面</span>，极点在哪、收敛域在哪，一眼看清。</p>
 
 <figure class="lab" id="fig-poles">
   <div class="lab-head"><span class="fig-no">图 2-11</span><h3>极点过虚轴，响应就从衰减翻成增长</h3></div>
@@ -202,12 +203,12 @@
     <div class="ctrl"><label for="s-pb">第二个极点 \(s_2\) <output id="o-pb">−2</output> \(\mathrm{s^{-1}}\)</label><input id="s-pb" type="range" min="-2.5" max="0.2" step="0.05" value="-2" data-dp="2"></div>
     <div class="readout" id="poles-read"></div>
   </div>
-  <figcaption class="lab-foot"><p>取 \(F(s)=\dfrac{1}{(s+1)(s-s_2)}\)，左图青叉固定在 \(s=-1\)，红叉随滑块移动，金色虚线是虚轴。右图是逆变换 \(f(t)\)。拖 \(s_2\) 往右：两个极点靠近，响应变慢变鼓；滑过虚轴（\(s_2\gt0\)），红叉进入右半平面，曲线由衰减翻成上升，读数从“稳定”变成“不稳定”。把 \(s_2\) 停在 \(-1\) 附近，两个极点重合，出现 \(t\mathrm e^{-t}\) 的二重极点形态。</p></figcaption>
+  <figcaption class="lab-foot"><p>取 \(F(s)=\dfrac{1}{(s+1)(s-s_2)}\)，左图青叉固定在 \(s=-1\)，红叉随滑块移动，金色虚线是虚轴。右图是逆变换 \(f(t)\)。拖 \(s_2\) 往右：两个极点靠近，响应变慢变鼓；滑过虚轴（\(s_2\gt0\)），红叉进入<span class="term" data-cat="C" data-term="t-vol04-0135" data-block="45" data-start="133" data-end="137" tabindex="0">右半平面</span>，曲线由衰减翻成上升，读数从“稳定”变成“不稳定”。把 \(s_2\) 停在 \(-1\) 附近，两个极点重合，出现 \(t\mathrm e^{-t}\) 的二重极点形态。</p></figcaption>
 </figure>
 
 <div class="wrong">
   <span class="tag">导数性质漏掉初值</span>
-  <p>写 \(\mathcal L[f']=sF\)。少了 \(-f(0^+)\)。拿 \(f=\mathrm e^{-t}\) 验：左边 \(\mathcal L[-\mathrm e^{-t}]=-1/(s+1)\)，右边 \(s\cdot1/(s+1)=s/(s+1)\)，两者差 \(1\)，正是 \(f(0)=1\)。二阶漏得更多，还有 \(-sf(0)-f'(0)\)。漏初值等于把题目改成另一道初值问题。</p>
+  <p>写 \(\mathcal L[f']=sF\)。少了 \(-f(0^+)\)。拿 \(f=\mathrm e^{-t}\) 验：左边 \(\mathcal L[-\mathrm e^{-t}]=-1/(s+1)\)，右边 \(s\cdot1/(s+1)=s/(s+1)\)，两者差 \(1\)，正是 \(f(0)=1\)。二阶漏得更多，还有 \(-sf(0)-f'(0)\)。漏初值等于把题目改成另一道<span class="term" data-cat="C" data-term="t-vol04-0153" data-block="46" data-start="201" data-end="205" tabindex="0">初值问题</span>。</p>
 </div>
 
 <div class="wrong">
@@ -217,14 +218,14 @@
 
 <div class="wrong">
   <span class="tag">终值定理不查极点</span>
-  <p>对 \(Y(s)=1/(s-1)\) 用 \(\lim_{s\to0}sY(s)=0\)，宣布 \(y(\infty)=0\)。可逆变换是 \(y=\mathrm e^{t}\)，跑到无穷。极点 \(s=1\) 在右半平面，终值根本不存在，定理的前提没满足。用终值定理之前，先数一遍极点位置。</p>
+  <p>对 \(Y(s)=1/(s-1)\) 用 \(\lim_{s\to0}sY(s)=0\)，宣布 \(y(\infty)=0\)。可逆变换是 \(y=\mathrm e^{t}\)，跑到无穷。极点 \(s=1\) 在右半平面，终值根本不存在，定理的前提没满足。用<span class="term" data-cat="C" data-term="t-vol04-0154" data-block="48" data-start="130" data-end="134" tabindex="0">终值定理</span>之前，先数一遍极点位置。</p>
 </div>
 
 <h2 id="s-L3-10-07">两个带数的算例</h2>
 
-<p><b>算例 10.1（用留数逆变换）。</b>求 \(F(s)=\dfrac{1}{s^2+1}\) 的逆变换，收敛域 \(\operatorname{Re}s\gt0\)。</p>
+<p><b>算例 10.1（用留数逆变换）。</b>求 \(F(s)=\dfrac{1}{s^2+1}\) 的逆变换，<span class="term" data-cat="C" data-term="t-vol04-0152" data-block="50" data-start="49" data-end="52" tabindex="0">收敛域</span> \(\operatorname{Re}s\gt0\)。</p>
 
-<p>极点 \(s=\pm\mathrm i\)，一阶。留数：</p>
+<p><span class="term" data-cat="C" data-term="t-vol04-0066" data-block="51" data-start="0" data-end="2" tabindex="0">极点</span> \(s=\pm\mathrm i\)，一阶。留数：</p>
 
 <div class="eq" id="eq-4-2-10-16">
   \[ \operatorname{Res}_{\mathrm i}=\lim_{s\to\mathrm i}\frac{\mathrm e^{st}}{s+\mathrm i}=\frac{\mathrm e^{\mathrm it}}{2\mathrm i},\qquad \operatorname{Res}_{-\mathrm i}=\frac{\mathrm e^{-\mathrm it}}{-2\mathrm i}. \]
@@ -234,20 +235,20 @@
 
 <p>量纲：\(t\) 以 s 计，\(s\) 的单位是 \(\mathrm s^{-1}\)，\(F(s)\) 是 \(f\) 的单位乘 s；\(\mathrm e^{st}\) 无量纲，\(\mathrm ds\) 单位 \(\mathrm s^{-1}\)，前因子 \(1/(2\pi\mathrm i)\) 无量纲，结果回到 \(f\) 的单位，闭合。</p>
 
-<p><b>算例 10.2（初值、终值定理自检）。</b>对 \(Y(s)=\dfrac{2}{s+1}-\dfrac{1}{s+2}\)，核对 \(y(t)=2\mathrm e^{-t}-\mathrm e^{-2t}\)。</p>
+<p><b>算例 10.2（初值、<span class="term" data-cat="C" data-term="t-vol04-0154" data-block="54" data-start="11" data-end="15" tabindex="0">终值定理</span>自检）。</b>对 \(Y(s)=\dfrac{2}{s+1}-\dfrac{1}{s+2}\)，核对 \(y(t)=2\mathrm e^{-t}-\mathrm e^{-2t}\)。</p>
 
-<p>初值：\(\lim_{s\to\infty}sY(s)=\lim\left(\dfrac{2s}{s+1}-\dfrac{s}{s+2}\right)=2-1=1\)，与 \(y(0)=1\) 一致。终值：极点 \(-1\)、\(-2\) 都在左半平面，终值存在；\(\lim_{s\to0}sY(s)=0\)，与 \(y(\infty)=0\) 一致。</p>
+<p>初值：\(\lim_{s\to\infty}sY(s)=\lim\left(\dfrac{2s}{s+1}-\dfrac{s}{s+2}\right)=2-1=1\)，与 \(y(0)=1\) 一致。终值：极点 \(-1\)、\(-2\) 都在<span class="term" data-cat="C" data-term="t-vol04-0155" data-block="55" data-start="122" data-end="126" tabindex="0">左半平面</span>，终值存在；\(\lim_{s\to0}sY(s)=0\)，与 \(y(\infty)=0\) 一致。</p>
 
 <p>反例对照：取 \(Y(s)=\dfrac{1}{s-1}\)（极点 \(+1\)），终值定理给出 \(\lim_{s\to0}sY(s)=0\)，而真实的 \(y=\mathrm e^{t}\to\infty\)。定理本身没错，是使用条件被跳过了。</p>
 
 <div class="note">
-  <p><b>部分分式的自检。</b>分解完代一个数进去验。\(\frac{1}{s(s+1)}\) 若写成 \(\frac1s+\frac1{s+1}\)，代 \(s=1\)：左边 \(\frac12\)，右边 \(1+\frac12=\frac32\)，立刻露馅。正确分解是 \(\frac1s-\frac1{s+1}\)，代 \(s=1\) 两边都是 \(\frac12\)。这一步只花十秒，能挡住大部分符号错误。</p>
+  <p><b><span class="term" data-cat="C" data-term="t-vol04-0083" data-block="57" data-start="0" data-end="4" tabindex="0">部分分式</span>的自检。</b>分解完代一个数进去验。\(\frac{1}{s(s+1)}\) 若写成 \(\frac1s+\frac1{s+1}\)，代 \(s=1\)：左边 \(\frac12\)，右边 \(1+\frac12=\frac32\)，立刻露馅。正确分解是 \(\frac1s-\frac1{s+1}\)，代 \(s=1\) 两边都是 \(\frac12\)。这一步只花十秒，能挡住大部分符号错误。</p>
 </div>
 
 <h2 id="s-L3-10-08">练习</h2>
 
 <div class="ex">
-  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(f(t)=t\) 与 \(f(t)=t^2\) 的拉普拉斯变换，并写出收敛域。</span></p>
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(f(t)=t\) 与 \(f(t)=t^2\) 的<span class="term" data-cat="C" data-term="t-vol04-0084" data-block="59" data-start="32" data-end="38" tabindex="0">拉普拉斯变换</span>，并写出<span class="term" data-cat="C" data-term="t-vol04-0152" data-block="59" data-start="42" data-end="45" tabindex="0">收敛域</span>。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>\(t\)：</b>\(\int_0^{\infty}t\mathrm e^{-st}\mathrm dt=\frac{1}{s^2}\)。分部积分：\([-t\mathrm e^{-st}/s]_0^\infty+\frac1s\int\mathrm e^{-st}\mathrm dt=\frac{1}{s^2}\)。收敛域 \(\operatorname{Re}s\gt0\)。</p>
     <p><b>\(t^2\)：</b>两次分部积分给 \(\frac{2}{s^3}\)，即 \(n!/s^{n+1}\)（\(n=2\)）。收敛域同样是 \(\operatorname{Re}s\gt0\)。</p>
@@ -256,10 +257,10 @@
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(f(t)=\mathrm e^{-2t}\sin3t\) 的拉普拉斯变换，并用极点说明衰减率与振荡频率。</span></p>
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(f(t)=\mathrm e^{-2t}\sin3t\) 的拉普拉斯变换，并用<span class="term" data-cat="C" data-term="t-vol04-0066" data-block="63" data-start="46" data-end="48" tabindex="0">极点</span>说明衰减率与振荡频率。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>频移：</b>\(\mathcal L[\sin3t]=\dfrac{3}{s^2+9}\)，乘 \(\mathrm e^{-2t}\) 把 \(s\) 换成 \(s+2\)：\(F(s)=\dfrac{3}{(s+2)^2+9}\)。</p>
-    <p><b>极点：</b>\(s=-2\pm3\mathrm i\)，实部 \(-2\)，包络按 \(\mathrm e^{-2t}\) 衰减；虚部 \(3\)，振荡频率 \(3\) rad/s。<b>收敛域：</b>\(\operatorname{Re}s\gt-2\)，边界由最右极点的实部给出。</p>
+    <p><b>极点：</b>\(s=-2\pm3\mathrm i\)，<span class="term" data-cat="C" data-term="t-vol04-0008" data-block="65" data-start="25" data-end="27" tabindex="0">实部</span> \(-2\)，包络按 \(\mathrm e^{-2t}\) 衰减；<span class="term" data-cat="C" data-term="t-vol04-0009" data-block="65" data-start="62" data-end="64" tabindex="0">虚部</span> \(3\)，振荡频率 \(3\) rad/s。<b>收敛域：</b>\(\operatorname{Re}s\gt-2\)，边界由最右极点的实部给出。</p>
     <p><b>数值：</b>\(t=0.5\) 时 \(\mathrm e^{-1}\sin1.5\approx0.3679\times0.9975\approx0.367\)，与留数逆变换给的值一致。</p>
   </div></details>
 </div>
@@ -268,11 +269,490 @@
   <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(f(t)=\mathrm e^{t^2}\) 有拉普拉斯变换吗？为什么？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>没有。</b>对任何实数 \(\sigma\)，被积函数 \(\mathrm e^{t^2-\sigma t}\) 在 \(t\to\infty\) 时仍按 \(\mathrm e^{t^2}\) 增长：二次指数压倒一次指数，积分发散，收敛域是空集。</p>
-    <p><b>对比：</b>\(\mathrm e^{at}\) 是一次指数，收敛域 \(\operatorname{Re}s\gt a\)；\(t^n\) 是多项式增长，收敛域为右半平面。<b>判据：</b>存在 \(M,a\) 使 \(|f(t)|\le M\mathrm e^{at}\) 是充分条件；\(\mathrm e^{t^2}\) 超指数增长，落在这一类之外。</p>
+    <p><b>对比：</b>\(\mathrm e^{at}\) 是一次指数，收敛域 \(\operatorname{Re}s\gt a\)；\(t^n\) 是多项式增长，收敛域为<span class="term" data-cat="C" data-term="t-vol04-0135" data-block="69" data-start="79" data-end="83" tabindex="0">右半平面</span>。<b>判据：</b>存在 \(M,a\) 使 \(|f(t)|\le M\mathrm e^{at}\) 是充分条件；\(\mathrm e^{t^2}\) <span class="term" data-cat="C" data-term="t-vol04-0161" data-block="69" data-start="156" data-end="161" tabindex="0">超指数增长</span>，落在这一类之外。</p>
     <p><b>物理含义：</b>有限时间爆破的系统不能用拉普拉斯做频域分析——它的解在有限时间就发散，频域语言失效。这类问题只能回到时域，用非线性方法或数值积分。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L3-10">
+<h2 id="glossary-title-L3-10">本节词条 <small>59 处 · 28 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol04-0117" data-cat="C" data-name="傅里叶变换" data-status="pending">
+<summary><span class="gloss-entry-name">傅里叶变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把一个随时间变化的信号，算成它在每个频率上各有多强的办法。像把一段和弦听成几个单音，并量出每个音多响。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">分析声音和振动；给图像去模糊；把微分方程变成乘法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="47" data-end="52" data-snippet="傅里叶变换"><button type="button" class="gloss-jump" data-block="1" data-start="47" data-end="52" data-snippet="傅里叶变换">本节开头 · 傅里叶变换</button></li>
+<li class="gloss-occ" data-block="2" data-start="0" data-end="5" data-snippet="傅里叶变换"><button type="button" class="gloss-jump" data-block="2" data-start="0" data-end="5" data-snippet="傅里叶变换">本节开头 · 傅里叶变换</button></li>
+<li class="gloss-occ" data-block="6" data-start="37" data-end="42" data-snippet="傅里叶变换"><button type="button" class="gloss-jump" data-block="6" data-start="37" data-end="42" data-snippet="傅里叶变换">先给函数戴一副衰减眼镜 · 傅里叶变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0028" data-cat="C" data-name="虚轴" data-status="pending">
+<summary><span class="gloss-entry-name">虚轴</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复平面上竖着的那根轴，上面全是纯虚数，实部为零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">找等幅振荡的极点；分清稳定与不稳定的边界。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="10" data-end="12" data-snippet="虚轴"><button type="button" class="gloss-jump" data-block="2" data-start="10" data-end="12" data-snippet="虚轴">本节开头 · 虚轴</button></li>
+<li class="gloss-occ" data-block="16" data-start="79" data-end="81" data-snippet="虚轴"><button type="button" class="gloss-jump" data-block="16" data-start="79" data-end="81" data-snippet="虚轴">五个基本对，两个当场推 · 虚轴</button></li>
+<li class="gloss-occ" data-block="25" data-start="206" data-end="208" data-snippet="虚轴"><button type="button" class="gloss-jump" data-block="25" data-start="206" data-end="208" data-snippet="虚轴">求导为什么多出一个 \(f(0)\) · 虚轴</button></li>
+<li class="gloss-occ" data-block="42" data-start="25" data-end="27" data-snippet="虚轴"><button type="button" class="gloss-jump" data-block="42" data-start="25" data-end="27" data-snippet="虚轴">极点在哪里，系统就什么样 · 虚轴</button></li>
+<li class="gloss-occ" data-block="43" data-start="61" data-end="63" data-snippet="虚轴"><button type="button" class="gloss-jump" data-block="43" data-start="61" data-end="63" data-snippet="虚轴">极点在哪里，系统就什么样 · 虚轴</button></li>
+<li class="gloss-occ" data-block="43" data-start="70" data-end="72" data-snippet="虚轴"><button type="button" class="gloss-jump" data-block="43" data-start="70" data-end="72" data-snippet="虚轴">极点在哪里，系统就什么样 · 虚轴</button></li>
+<li class="gloss-occ" data-block="44" data-start="3" data-end="5" data-snippet="虚轴"><button type="button" class="gloss-jump" data-block="44" data-start="3" data-end="5" data-snippet="虚轴">极点在哪里，系统就什么样 · 虚轴</button></li>
+<li class="gloss-occ" data-block="45" data-start="65" data-end="67" data-snippet="虚轴"><button type="button" class="gloss-jump" data-block="45" data-start="65" data-end="67" data-snippet="虚轴">极点在哪里，系统就什么样 · 虚轴</button></li>
+<li class="gloss-occ" data-block="45" data-start="113" data-end="115" data-snippet="虚轴"><button type="button" class="gloss-jump" data-block="45" data-start="113" data-end="115" data-snippet="虚轴">极点在哪里，系统就什么样 · 虚轴</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0008" data-cat="C" data-name="实部" data-status="pending">
+<summary><span class="gloss-entry-name">实部</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复数 x+iy 里的 x，也就是箭头在横轴上的投影。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把复函数拆成 u+iv，逐条检查柯西–黎曼条件。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="117" data-end="119" data-snippet="实部"><button type="button" class="gloss-jump" data-block="2" data-start="117" data-end="119" data-snippet="实部">本节开头 · 实部</button></li>
+<li class="gloss-occ" data-block="14" data-start="19" data-end="21" data-snippet="Re"><button type="button" class="gloss-jump" data-block="14" data-start="19" data-end="21" data-snippet="Re">五个基本对，两个当场推 · Re</button></li>
+<li class="gloss-occ" data-block="41" data-start="100" data-end="102" data-snippet="实部"><button type="button" class="gloss-jump" data-block="41" data-start="100" data-end="102" data-snippet="实部">极点在哪里，系统就什么样 · 实部</button></li>
+<li class="gloss-occ" data-block="65" data-start="25" data-end="27" data-snippet="实部"><button type="button" class="gloss-jump" data-block="65" data-start="25" data-end="27" data-snippet="实部">练习 · 实部</button></li>
+<li class="gloss-occ" data-block="65" data-start="128" data-end="130" data-snippet="实部"><button type="button" class="gloss-jump" data-block="65" data-start="128" data-end="130" data-snippet="实部">练习 · 实部</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0151" data-cat="C" data-name="单边拉普拉斯变换" data-status="pending">
+<summary><span class="gloss-entry-name">单边拉普拉斯变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">只从 0 时刻往后积、前面全当没发生的拉普拉斯变换。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">处理从某一刻才启动的系统；算开关合上后的响应。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="0" data-end="8" data-snippet="单边拉普拉斯变换"><button type="button" class="gloss-jump" data-block="4" data-start="0" data-end="8" data-snippet="单边拉普拉斯变换">先给函数戴一副衰减眼镜 · 单边拉普拉斯变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0152" data-cat="C" data-name="收敛域" data-status="pending">
+<summary><span class="gloss-entry-name">收敛域</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复平面上让这个积分算得出来（不炸掉）的那一块区域，通常是一个半平面。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断逆变换唯一不唯一；定极点该算在哪边。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="0" data-end="3" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="7" data-start="0" data-end="3" data-snippet="收敛域">先给函数戴一副衰减眼镜 · 收敛域</button></li>
+<li class="gloss-occ" data-block="8" data-start="2" data-end="5" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="8" data-start="2" data-end="5" data-snippet="收敛域">先给函数戴一副衰减眼镜 · 收敛域</button></li>
+<li class="gloss-occ" data-block="8" data-start="76" data-end="79" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="8" data-start="76" data-end="79" data-snippet="收敛域">先给函数戴一副衰减眼镜 · 收敛域</button></li>
+<li class="gloss-occ" data-block="9" data-start="0" data-end="3" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="9" data-start="0" data-end="3" data-snippet="收敛域">先给函数戴一副衰减眼镜 · 收敛域</button></li>
+<li class="gloss-occ" data-block="9" data-start="200" data-end="203" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="9" data-start="200" data-end="203" data-snippet="收敛域">先给函数戴一副衰减眼镜 · 收敛域</button></li>
+<li class="gloss-occ" data-block="10" data-start="0" data-end="3" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="10" data-start="0" data-end="3" data-snippet="收敛域">先给函数戴一副衰减眼镜 · 收敛域</button></li>
+<li class="gloss-occ" data-block="11" data-start="68" data-end="71" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="11" data-start="68" data-end="71" data-snippet="收敛域">先给函数戴一副衰减眼镜 · 收敛域</button></li>
+<li class="gloss-occ" data-block="14" data-start="68" data-end="71" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="14" data-start="68" data-end="71" data-snippet="收敛域">五个基本对，两个当场推 · 收敛域</button></li>
+<li class="gloss-occ" data-block="16" data-start="8" data-end="11" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="16" data-start="8" data-end="11" data-snippet="收敛域">五个基本对，两个当场推 · 收敛域</button></li>
+<li class="gloss-occ" data-block="20" data-start="8" data-end="11" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="20" data-start="8" data-end="11" data-snippet="收敛域">求导为什么多出一个 \(f(0)\) · 收敛域</button></li>
+<li class="gloss-occ" data-block="28" data-start="4" data-end="7" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="28" data-start="4" data-end="7" data-snippet="收敛域">逆变换：沿竖线切开复平面 · 收敛域</button></li>
+<li class="gloss-occ" data-block="31" data-start="0" data-end="3" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="31" data-start="0" data-end="3" data-snippet="收敛域">逆变换：沿竖线切开复平面 · 收敛域</button></li>
+<li class="gloss-occ" data-block="43" data-start="65" data-end="68" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="43" data-start="65" data-end="68" data-snippet="收敛域">极点在哪里，系统就什么样 · 收敛域</button></li>
+<li class="gloss-occ" data-block="43" data-start="97" data-end="100" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="43" data-start="97" data-end="100" data-snippet="收敛域">极点在哪里，系统就什么样 · 收敛域</button></li>
+<li class="gloss-occ" data-block="47" data-start="76" data-end="79" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="47" data-start="76" data-end="79" data-snippet="收敛域">极点在哪里，系统就什么样 · 收敛域</button></li>
+<li class="gloss-occ" data-block="47" data-start="189" data-end="192" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="47" data-start="189" data-end="192" data-snippet="收敛域">极点在哪里，系统就什么样 · 收敛域</button></li>
+<li class="gloss-occ" data-block="50" data-start="49" data-end="52" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="50" data-start="49" data-end="52" data-snippet="收敛域">两个带数的算例 · 收敛域</button></li>
+<li class="gloss-occ" data-block="59" data-start="42" data-end="45" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="59" data-start="42" data-end="45" data-snippet="收敛域">练习 · 收敛域</button></li>
+<li class="gloss-occ" data-block="60" data-start="157" data-end="160" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="60" data-start="157" data-end="160" data-snippet="收敛域">练习 · 收敛域</button></li>
+<li class="gloss-occ" data-block="61" data-start="60" data-end="63" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="61" data-start="60" data-end="63" data-snippet="收敛域">练习 · 收敛域</button></li>
+<li class="gloss-occ" data-block="65" data-start="88" data-end="91" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="65" data-start="88" data-end="91" data-snippet="收敛域">练习 · 收敛域</button></li>
+<li class="gloss-occ" data-block="68" data-start="114" data-end="117" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="68" data-start="114" data-end="117" data-snippet="收敛域">练习 · 收敛域</button></li>
+<li class="gloss-occ" data-block="69" data-start="28" data-end="31" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="69" data-start="28" data-end="31" data-snippet="收敛域">练习 · 收敛域</button></li>
+<li class="gloss-occ" data-block="69" data-start="75" data-end="78" data-snippet="收敛域"><button type="button" class="gloss-jump" data-block="69" data-start="75" data-end="78" data-snippet="收敛域">练习 · 收敛域</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0135" data-cat="C" data-name="右半平面" data-status="pending">
+<summary><span class="gloss-entry-name">右半平面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复平面上竖线右边的整个半边，实部比某个数大。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写指数增长信号的收敛域；判断稳定系统的极点位置。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="8" data-end="12" data-snippet="右半平面"><button type="button" class="gloss-jump" data-block="8" data-start="8" data-end="12" data-snippet="右半平面">先给函数戴一副衰减眼镜 · 右半平面</button></li>
+<li class="gloss-occ" data-block="45" data-start="133" data-end="137" data-snippet="右半平面"><button type="button" class="gloss-jump" data-block="45" data-start="133" data-end="137" data-snippet="右半平面">极点在哪里，系统就什么样 · 右半平面</button></li>
+<li class="gloss-occ" data-block="48" data-start="107" data-end="111" data-snippet="右半平面"><button type="button" class="gloss-jump" data-block="48" data-start="107" data-end="111" data-snippet="右半平面">极点在哪里，系统就什么样 · 右半平面</button></li>
+<li class="gloss-occ" data-block="69" data-start="79" data-end="83" data-snippet="右半平面"><button type="button" class="gloss-jump" data-block="69" data-start="79" data-end="83" data-snippet="右半平面">练习 · 右半平面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0084" data-cat="C" data-name="拉普拉斯变换" data-status="pending">
+<summary><span class="gloss-entry-name">拉普拉斯变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">先给函数乘一个越往后越小的“压住因子”，再做傅里叶变换，好让一直变大的函数也能算。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解电路和振动的初值问题；判断系统稳不稳定。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="210" data-end="216" data-snippet="拉普拉斯变换"><button type="button" class="gloss-jump" data-block="8" data-start="210" data-end="216" data-snippet="拉普拉斯变换">先给函数戴一副衰减眼镜 · 拉普拉斯变换</button></li>
+<li class="gloss-occ" data-block="59" data-start="32" data-end="38" data-snippet="拉普拉斯变换"><button type="button" class="gloss-jump" data-block="59" data-start="32" data-end="38" data-snippet="拉普拉斯变换">练习 · 拉普拉斯变换</button></li>
+<li class="gloss-occ" data-block="63" data-start="37" data-end="43" data-snippet="拉普拉斯变换"><button type="button" class="gloss-jump" data-block="63" data-start="37" data-end="43" data-snippet="拉普拉斯变换">练习 · 拉普拉斯变换</button></li>
+<li class="gloss-occ" data-block="67" data-start="29" data-end="35" data-snippet="拉普拉斯变换"><button type="button" class="gloss-jump" data-block="67" data-start="29" data-end="35" data-snippet="拉普拉斯变换">练习 · 拉普拉斯变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0066" data-cat="C" data-name="极点" data-status="pending">
+<summary><span class="gloss-entry-name">极点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数值会爆向无穷的奇点，洛朗展开的负幂只有有限项。1/z 在 0 是一阶极点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用留数公式算积分；判断系统稳定性。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="11" data-start="39" data-end="41" data-snippet="极点"><button type="button" class="gloss-jump" data-block="11" data-start="39" data-end="41" data-snippet="极点">先给函数戴一副衰减眼镜 · 极点</button></li>
+<li class="gloss-occ" data-block="11" data-start="129" data-end="131" data-snippet="极点"><button type="button" class="gloss-jump" data-block="11" data-start="129" data-end="131" data-snippet="极点">先给函数戴一副衰减眼镜 · 极点</button></li>
+<li class="gloss-occ" data-block="14" data-start="79" data-end="81" data-snippet="极点"><button type="button" class="gloss-jump" data-block="14" data-start="79" data-end="81" data-snippet="极点">五个基本对，两个当场推 · 极点</button></li>
+<li class="gloss-occ" data-block="24" data-start="56" data-end="58" data-snippet="极点"><button type="button" class="gloss-jump" data-block="24" data-start="56" data-end="58" data-snippet="极点">求导为什么多出一个 \(f(0)\) · 极点</button></li>
+<li class="gloss-occ" data-block="24" data-start="77" data-end="79" data-snippet="极点"><button type="button" class="gloss-jump" data-block="24" data-start="77" data-end="79" data-snippet="极点">求导为什么多出一个 \(f(0)\) · 极点</button></li>
+<li class="gloss-occ" data-block="25" data-start="196" data-end="198" data-snippet="极点"><button type="button" class="gloss-jump" data-block="25" data-start="196" data-end="198" data-snippet="极点">求导为什么多出一个 \(f(0)\) · 极点</button></li>
+<li class="gloss-occ" data-block="28" data-start="145" data-end="147" data-snippet="极点"><button type="button" class="gloss-jump" data-block="28" data-start="145" data-end="147" data-snippet="极点">逆变换：沿竖线切开复平面 · 极点</button></li>
+<li class="gloss-occ" data-block="29" data-start="34" data-end="36" data-snippet="极点"><button type="button" class="gloss-jump" data-block="29" data-start="34" data-end="36" data-snippet="极点">逆变换：沿竖线切开复平面 · 极点</button></li>
+<li class="gloss-occ" data-block="30" data-start="131" data-end="133" data-snippet="极点"><button type="button" class="gloss-jump" data-block="30" data-start="131" data-end="133" data-snippet="极点">逆变换：沿竖线切开复平面 · 极点</button></li>
+<li class="gloss-occ" data-block="40" data-start="0" data-end="2" data-snippet="极点"><button type="button" class="gloss-jump" data-block="40" data-start="0" data-end="2" data-snippet="极点">极点在哪里，系统就什么样 · 极点</button></li>
+<li class="gloss-occ" data-block="41" data-start="9" data-end="11" data-snippet="极点"><button type="button" class="gloss-jump" data-block="41" data-start="9" data-end="11" data-snippet="极点">极点在哪里，系统就什么样 · 极点</button></li>
+<li class="gloss-occ" data-block="42" data-start="14" data-end="16" data-snippet="极点"><button type="button" class="gloss-jump" data-block="42" data-start="14" data-end="16" data-snippet="极点">极点在哪里，系统就什么样 · 极点</button></li>
+<li class="gloss-occ" data-block="42" data-start="29" data-end="31" data-snippet="极点"><button type="button" class="gloss-jump" data-block="42" data-start="29" data-end="31" data-snippet="极点">极点在哪里，系统就什么样 · 极点</button></li>
+<li class="gloss-occ" data-block="43" data-start="92" data-end="94" data-snippet="极点"><button type="button" class="gloss-jump" data-block="43" data-start="92" data-end="94" data-snippet="极点">极点在哪里，系统就什么样 · 极点</button></li>
+<li class="gloss-occ" data-block="44" data-start="0" data-end="2" data-snippet="极点"><button type="button" class="gloss-jump" data-block="44" data-start="0" data-end="2" data-snippet="极点">极点在哪里，系统就什么样 · 极点</button></li>
+<li class="gloss-occ" data-block="45" data-start="99" data-end="101" data-snippet="极点"><button type="button" class="gloss-jump" data-block="45" data-start="99" data-end="101" data-snippet="极点">极点在哪里，系统就什么样 · 极点</button></li>
+<li class="gloss-occ" data-block="45" data-start="188" data-end="190" data-snippet="极点"><button type="button" class="gloss-jump" data-block="45" data-start="188" data-end="190" data-snippet="极点">极点在哪里，系统就什么样 · 极点</button></li>
+<li class="gloss-occ" data-block="48" data-start="95" data-end="97" data-snippet="极点"><button type="button" class="gloss-jump" data-block="48" data-start="95" data-end="97" data-snippet="极点">极点在哪里，系统就什么样 · 极点</button></li>
+<li class="gloss-occ" data-block="48" data-start="141" data-end="143" data-snippet="极点"><button type="button" class="gloss-jump" data-block="48" data-start="141" data-end="143" data-snippet="极点">极点在哪里，系统就什么样 · 极点</button></li>
+<li class="gloss-occ" data-block="51" data-start="0" data-end="2" data-snippet="极点"><button type="button" class="gloss-jump" data-block="51" data-start="0" data-end="2" data-snippet="极点">两个带数的算例 · 极点</button></li>
+<li class="gloss-occ" data-block="55" data-start="103" data-end="105" data-snippet="极点"><button type="button" class="gloss-jump" data-block="55" data-start="103" data-end="105" data-snippet="极点">两个带数的算例 · 极点</button></li>
+<li class="gloss-occ" data-block="56" data-start="31" data-end="33" data-snippet="极点"><button type="button" class="gloss-jump" data-block="56" data-start="31" data-end="33" data-snippet="极点">两个带数的算例 · 极点</button></li>
+<li class="gloss-occ" data-block="63" data-start="46" data-end="48" data-snippet="极点"><button type="button" class="gloss-jump" data-block="63" data-start="46" data-end="48" data-snippet="极点">练习 · 极点</button></li>
+<li class="gloss-occ" data-block="65" data-start="0" data-end="2" data-snippet="极点"><button type="button" class="gloss-jump" data-block="65" data-start="0" data-end="2" data-snippet="极点">练习 · 极点</button></li>
+<li class="gloss-occ" data-block="65" data-start="125" data-end="127" data-snippet="极点"><button type="button" class="gloss-jump" data-block="65" data-start="125" data-end="127" data-snippet="极点">练习 · 极点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0004" data-cat="T" data-name="欧拉公式" data-status="pending">
+<summary><span class="gloss-entry-name">欧拉公式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把 e^{iθ} 写成 cosθ+i sinθ 的公式。它把指数、三角函数和单位圆连成一句话。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把复数乘法变成角度相加；解交流电路、振动方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="20" data-end="24" data-snippet="欧拉公式"><button type="button" class="gloss-jump" data-block="15" data-start="20" data-end="24" data-snippet="欧拉公式">五个基本对，两个当场推 · 欧拉公式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0130" data-cat="C" data-name="筛选性质" data-status="pending">
+<summary><span class="gloss-entry-name">筛选性质</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">这个点状记号乘上一条曲线再积分，只把那一个位置的值挑出来，像镊子从一堆豆子里夹出一颗。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">从采样值重建信号；算系统对冲击的反应。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="37" data-end="41" data-snippet="筛选性质"><button type="button" class="gloss-jump" data-block="17" data-start="37" data-end="41" data-snippet="筛选性质">五个基本对，两个当场推 · 筛选性质</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0010" data-cat="C" data-name="单位元" data-status="pending">
+<summary><span class="gloss-entry-name">单位元</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个东西和别的相乘或卷积后，别的完全不变，它就叫单位元；像乘 1、加 0。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">说明冲激响应是它的系统什么也不改；化简卷积。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="97" data-end="100" data-snippet="单位元"><button type="button" class="gloss-jump" data-block="17" data-start="97" data-end="100" data-snippet="单位元">五个基本对，两个当场推 · 单位元</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0153" data-cat="C" data-name="初值问题" data-status="pending">
+<summary><span class="gloss-entry-name">初值问题</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">方程加上“一开始是什么状态”的条件，合起来求唯一的那条解。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算开关刚合上时的电流；算抛体从某点出发的轨迹。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="21" data-start="65" data-end="69" data-snippet="初值问题"><button type="button" class="gloss-jump" data-block="21" data-start="65" data-end="69" data-snippet="初值问题">求导为什么多出一个 \(f(0)\) · 初值问题</button></li>
+<li class="gloss-occ" data-block="32" data-start="1" data-end="5" data-snippet="初值问题"><button type="button" class="gloss-jump" data-block="32" data-start="1" data-end="5" data-snippet="初值问题">解初值问题：三步，没有积分常数 · 初值问题</button></li>
+<li class="gloss-occ" data-block="46" data-start="201" data-end="205" data-snippet="初值问题"><button type="button" class="gloss-jump" data-block="46" data-start="201" data-end="205" data-snippet="初值问题">极点在哪里，系统就什么样 · 初值问题</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0154" data-cat="C" data-name="终值定理" data-status="pending">
+<summary><span class="gloss-entry-name">终值定理</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不用解出整条曲线，只看变换式在 s 趋于 0 时的表现，就能知道信号最后停在哪。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">快速算电路的稳态电压；核对控制系统最终停在哪。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="3" data-end="7" data-snippet="终值定理"><button type="button" class="gloss-jump" data-block="25" data-start="3" data-end="7" data-snippet="终值定理">求导为什么多出一个 \(f(0)\) · 终值定理</button></li>
+<li class="gloss-occ" data-block="48" data-start="130" data-end="134" data-snippet="终值定理"><button type="button" class="gloss-jump" data-block="48" data-start="130" data-end="134" data-snippet="终值定理">极点在哪里，系统就什么样 · 终值定理</button></li>
+<li class="gloss-occ" data-block="54" data-start="11" data-end="15" data-snippet="终值定理"><button type="button" class="gloss-jump" data-block="54" data-start="11" data-end="15" data-snippet="终值定理">两个带数的算例 · 终值定理</button></li>
+<li class="gloss-occ" data-block="56" data-start="42" data-end="46" data-snippet="终值定理"><button type="button" class="gloss-jump" data-block="56" data-start="42" data-end="46" data-snippet="终值定理">两个带数的算例 · 终值定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0155" data-cat="C" data-name="左半平面" data-status="pending">
+<summary><span class="gloss-entry-name">左半平面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复平面上竖线左边的整个半边，实部比某个数小。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">稳定系统的极点全在这里；判断振动会不会衰减。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="201" data-end="205" data-snippet="左半平面"><button type="button" class="gloss-jump" data-block="25" data-start="201" data-end="205" data-snippet="左半平面">求导为什么多出一个 \(f(0)\) · 左半平面</button></li>
+<li class="gloss-occ" data-block="42" data-start="20" data-end="24" data-snippet="左半平面"><button type="button" class="gloss-jump" data-block="42" data-start="20" data-end="24" data-snippet="左半平面">极点在哪里，系统就什么样 · 左半平面</button></li>
+<li class="gloss-occ" data-block="55" data-start="122" data-end="126" data-snippet="左半平面"><button type="button" class="gloss-jump" data-block="55" data-start="122" data-end="126" data-snippet="左半平面">两个带数的算例 · 左半平面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0065" data-cat="C" data-name="一阶极点" data-status="pending">
+<summary><span class="gloss-entry-name">一阶极点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">主部只有一项 c₋₁/(z−z0) 的极点。留数就用 (z−z0)f(z) 取极限。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算 1/(z²+1) 这类函数的留数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="213" data-end="217" data-snippet="一阶极点"><button type="button" class="gloss-jump" data-block="25" data-start="213" data-end="217" data-snippet="一阶极点">求导为什么多出一个 \(f(0)\) · 一阶极点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0018" data-cat="C" data-name="复平面" data-status="pending">
+<summary><span class="gloss-entry-name">复平面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把每个复数画成从原点出发的箭头：横轴放实部，纵轴放虚部。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看复数乘法是旋转加伸缩；画等值线、围道。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="9" data-end="12" data-snippet="复平面"><button type="button" class="gloss-jump" data-block="26" data-start="9" data-end="12" data-snippet="复平面">逆变换：沿竖线切开复平面 · 复平面</button></li>
+<li class="gloss-occ" data-block="43" data-start="88" data-end="91" data-snippet="复平面"><button type="button" class="gloss-jump" data-block="43" data-start="88" data-end="91" data-snippet="复平面">极点在哪里，系统就什么样 · 复平面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0156" data-cat="C" data-name="Bromwich 积分" data-status="pending">
+<summary><span class="gloss-entry-name">Bromwich 积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在复平面上沿一条竖线做积分，把变换式变回原来的时间函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">从变换式反推时间曲线；配合留数算逆变换。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="27" data-start="83" data-end="94" data-snippet="Bromwich 积分"><button type="button" class="gloss-jump" data-block="27" data-start="83" data-end="94" data-snippet="Bromwich 积分">逆变换：沿竖线切开复平面 · Bromwich 积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0048" data-cat="T" data-name="留数定理" data-status="pending">
+<summary><span class="gloss-entry-name">留数定理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">沿闭曲线积分，等于曲线内每个奇点的留数加起来再乘 2πi。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算没有初等原函数的实积分；逆拉普拉斯变换。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="28" data-start="148" data-end="152" data-snippet="留数定理"><button type="button" class="gloss-jump" data-block="28" data-start="148" data-end="152" data-snippet="留数定理">逆变换：沿竖线切开复平面 · 留数定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0157" data-cat="C" data-name="阶跃响应" data-status="pending">
+<summary><span class="gloss-entry-name">阶跃响应</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">输入从 0 突然跳到 1 并保持时，系统输出的那条曲线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">测电路和传感器的反应快慢；定时间常数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="43" data-end="47" data-snippet="阶跃响应"><button type="button" class="gloss-jump" data-block="30" data-start="43" data-end="47" data-snippet="阶跃响应">逆变换：沿竖线切开复平面 · 阶跃响应</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0083" data-cat="C" data-name="部分分式" data-status="pending">
+<summary><span class="gloss-entry-name">部分分式</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把一个复杂分式拆成几个简单分式相加，好逐个查表变回时间函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求逆变换；算积分；化简有理式。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="49" data-end="53" data-snippet="部分分式"><button type="button" class="gloss-jump" data-block="30" data-start="49" data-end="53" data-snippet="部分分式">逆变换：沿竖线切开复平面 · 部分分式</button></li>
+<li class="gloss-occ" data-block="30" data-start="107" data-end="111" data-snippet="部分分式"><button type="button" class="gloss-jump" data-block="30" data-start="107" data-end="111" data-snippet="部分分式">逆变换：沿竖线切开复平面 · 部分分式</button></li>
+<li class="gloss-occ" data-block="57" data-start="0" data-end="4" data-snippet="部分分式"><button type="button" class="gloss-jump" data-block="57" data-start="0" data-end="4" data-snippet="部分分式">两个带数的算例 · 部分分式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0071" data-cat="C" data-name="有理函数" data-status="pending">
+<summary><span class="gloss-entry-name">有理函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个多项式相除得到的函数，例如 1/(x²+1)。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用围道积分算它在整条实轴上的积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="113" data-end="117" data-snippet="有理函数"><button type="button" class="gloss-jump" data-block="30" data-start="113" data-end="117" data-snippet="有理函数">逆变换：沿竖线切开复平面 · 有理函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0158" data-cat="C" data-name="m 阶极点" data-status="pending">
+<summary><span class="gloss-entry-name">m 阶极点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">主部最低次是 (z−z0)⁻ᵐ 的极点。算留数要乘 (z−z0)^m、求 m−1 阶导再取极限。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算分母有重根的留数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="122" data-end="126" data-snippet="高阶极点"><button type="button" class="gloss-jump" data-block="30" data-start="122" data-end="126" data-snippet="高阶极点">逆变换：沿竖线切开复平面 · 高阶极点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0159" data-cat="C" data-name="积分常数" data-status="pending">
+<summary><span class="gloss-entry-name">积分常数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">积分时多出来的那个任意常数，要靠初始条件才能定下来。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解微分方程时定解；检查有没有漏掉初值。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="11" data-end="15" data-snippet="积分常数"><button type="button" class="gloss-jump" data-block="32" data-start="11" data-end="15" data-snippet="积分常数">解初值问题：三步，没有积分常数 · 积分常数</button></li>
+<li class="gloss-occ" data-block="39" data-start="51" data-end="55" data-snippet="积分常数"><button type="button" class="gloss-jump" data-block="39" data-start="51" data-end="55" data-snippet="积分常数">解初值问题：三步，没有积分常数 · 积分常数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0129" data-cat="C" data-name="传递函数" data-status="pending">
+<summary><span class="gloss-entry-name">传递函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">系统的输出频谱除以输入频谱得到的那个函数，刻画系统对各频率的放大或削弱。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">设计滤波器；判断反馈电路稳不稳定。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="41" data-start="2" data-end="6" data-snippet="传递函数"><button type="button" class="gloss-jump" data-block="41" data-start="2" data-end="6" data-snippet="传递函数">极点在哪里，系统就什么样 · 传递函数</button></li>
+<li class="gloss-occ" data-block="42" data-start="9" data-end="13" data-snippet="传递函数"><button type="button" class="gloss-jump" data-block="42" data-start="9" data-end="13" data-snippet="传递函数">极点在哪里，系统就什么样 · 传递函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0009" data-cat="C" data-name="虚部" data-status="pending">
+<summary><span class="gloss-entry-name">虚部</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复数 x+iy 里的 y，也就是箭头在纵轴上的分量，本身是实数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把复函数拆成 u+iv；算共轭、模。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="41" data-start="165" data-end="167" data-snippet="虚部"><button type="button" class="gloss-jump" data-block="41" data-start="165" data-end="167" data-snippet="虚部">极点在哪里，系统就什么样 · 虚部</button></li>
+<li class="gloss-occ" data-block="65" data-start="62" data-end="64" data-snippet="虚部"><button type="button" class="gloss-jump" data-block="65" data-start="62" data-end="64" data-snippet="虚部">练习 · 虚部</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0160" data-cat="C" data-name="重极点" data-status="pending">
+<summary><span class="gloss-entry-name">重极点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个或多个极点叠在同一个位置，分母里同一个因子出现好几次。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释响应里为什么冒出 t 乘指数这种形状；判断会不会发散。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="42" data-start="35" data-end="38" data-snippet="重极点"><button type="button" class="gloss-jump" data-block="42" data-start="35" data-end="38" data-snippet="重极点">极点在哪里，系统就什么样 · 重极点</button></li>
+<li class="gloss-occ" data-block="45" data-start="218" data-end="221" data-snippet="重极点"><button type="button" class="gloss-jump" data-block="45" data-start="218" data-end="221" data-snippet="重极点">极点在哪里，系统就什么样 · 重极点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0136" data-cat="C" data-name="稳定性" data-status="pending">
+<summary><span class="gloss-entry-name">稳定性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">系统受了扰动之后会自己回到原样，不会越晃越大。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断控制系统会不会失控；选电路参数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="43" data-start="23" data-end="26" data-snippet="稳定性"><button type="button" class="gloss-jump" data-block="43" data-start="23" data-end="26" data-snippet="稳定性">极点在哪里，系统就什么样 · 稳定性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0161" data-cat="C" data-name="超指数增长" data-status="pending">
+<summary><span class="gloss-entry-name">超指数增长</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">长得比任何一条“e 的若干次方”曲线都快的增长，比如 e 的 t 平方次方。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">说明这类信号没有拉普拉斯变换；识别有限时间就爆掉的系统。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="69" data-start="156" data-end="161" data-snippet="超指数增长"><button type="button" class="gloss-jump" data-block="69" data-start="156" data-end="161" data-snippet="超指数增长">练习 · 超指数增长</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L3-09.html"><span class="dir">上一课 · L3-09</span><span class="to">← 狄拉克 δ 函数与卷积</span></a><a class="next" href="L3-11.html"><span class="dir">下一课 · L3-11</span><span class="to">用变换法解微分方程 →</span></a></nav>
 
 </article>
@@ -422,5 +902,6 @@
   })();
 })();
 </script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

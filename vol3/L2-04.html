@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="../assets/paper.css">
 <link rel="stylesheet" href="../assets/symbols.css">
 <script src="../assets/paper.js"></script>
+<!-- formula-card:css -->
+<link rel="stylesheet" href="../assets/formula-card.css">
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -29,7 +32,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 3 卷 · 第 1 章 · L2-04</span></div>
   <h1>欧拉–拉格朗日方程的两种推导</h1>
-  <p class="standfirst">两个质量挂在定滑轮两边，一个 \(3.0\ \mathrm{kg}\)，一个 \(1.0\ \mathrm{kg}\)。绳里的张力是多大？它不出现在任何一条约束方程里，也不出现在拉格朗日量里，却能被反推出来。这一节先把上一节“先接受”的那一步逐行补上，再看这套方程从另一条路怎么再推一遍。</p>
+  <p class="standfirst">两个<span class="term" data-cat="C" data-term="t-vol03-0016" data-block="1" data-start="2" data-end="4" tabindex="0">质量</span>挂在<span class="term" data-cat="C" data-term="t-vol03-0095" data-block="1" data-start="6" data-end="9" tabindex="0">定滑轮</span>两边，一个 \(3.0\ \mathrm{kg}\)，一个 \(1.0\ \mathrm{kg}\)。绳里的<span class="term" data-cat="C" data-term="t-vol03-0005" data-block="1" data-start="63" data-end="65" tabindex="0">张力</span>是多大？它不出现在任何一条约束<span class="term" data-cat="C" data-term="t-vol03-0010" data-block="1" data-start="80" data-end="82" tabindex="0">方程</span>里，也不出现在<span class="term" data-cat="C" data-term="t-vol03-0015" data-block="1" data-start="89" data-end="94" tabindex="0">拉格朗日量</span>里，却能被反推出来。这一节先把上一节“先接受”的那一步逐行补上，再看这套方程从另一条路怎么再推一遍。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -38,25 +41,25 @@
   </div>
 </header>
 
-<p class="lede">上一课借用了两件东西：惯性项能写成 \(\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}\)，以及 \(L=T-V\) 能生成方程。第二件已经用谐振子和加速系钉死；第一件当时说“只用链式法则”，没写。现在补上，而且补得比“够用”多一点：两条恒等式在约束含时时仍然成立，这一点决定了这套方法能不能处理移动的约束。</p>
+<p class="lede">上一课借用了两件东西：惯性项能写成 \(\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}\)，以及 \(L=T-V\) 能生成方程。第二件已经用<span class="term" data-cat="C" data-term="t-vol03-0075" data-block="2" data-start="143" data-end="146" tabindex="0">谐振子</span>和加速系钉死；第一件当时说“只用<span class="term" data-cat="T" data-term="t-vol03-0053" data-block="2" data-start="162" data-end="166" tabindex="0">链式法则</span>”，没写。现在补上，而且补得比“够用”多一点：两条恒等式在约束含时时仍然成立，这一点决定了这套方法能不能处理移动的约束。</p>
 
-<h2 id="s-L2-04-01">把牛顿方程搬到约束面的切空间</h2>
+<h2 id="s-L2-04-01">把<span class="term" data-cat="P" data-term="t-vol03-0007" data-block="3" data-start="1" data-end="3" tabindex="0">牛顿</span><span class="term" data-cat="C" data-term="t-vol03-0010" data-block="3" data-start="3" data-end="5" tabindex="0">方程</span>搬到<span class="term" data-cat="C" data-term="t-vol03-0022" data-block="3" data-start="7" data-end="10" tabindex="0">约束面</span>的切空间</h2>
 
-<p>牛顿方程是 \(m_i\ddot{\mathbf r}_i=\mathbf F_i+\mathbf N_i\)，\(\mathbf F_i\) 是主动力，\(\mathbf N_i\) 是约束力。移项，点乘虚位移，对全部质点求和：</p>
+<p>牛顿方程是 \(m_i\ddot{\mathbf r}_i=\mathbf F_i+\mathbf N_i\)，\(\mathbf F_i\) 是<span class="term" data-cat="C" data-term="t-vol03-0029" data-block="4" data-start="73" data-end="76" tabindex="0">主动力</span>，\(\mathbf N_i\) 是<span class="term" data-cat="C" data-term="t-vol03-0012" data-block="4" data-start="94" data-end="97" tabindex="0">约束力</span>。移项，点乘<span class="term" data-cat="C" data-term="t-vol03-0014" data-block="4" data-start="103" data-end="106" tabindex="0">虚位移</span>，对全部质点求和：</p>
 
 <div class="eq" id="eq-3-1-4-01">
   <div class="no">(3.1.15)</div>
   \[ \sum_i(\mathbf F_i-m_i\ddot{\mathbf r}_i)\cdot\delta\mathbf r_i=0. \]
 </div>
 
-<p>这个式子不是新假设，是牛顿方程与理想约束的直接组合：\(\sum_i\mathbf N_i\cdot\delta\mathbf r_i=0\)（L2-01），约束力那一项被划掉，剩下主动力与惯性项的虚功互相抵消。它常被叫<b>达朗贝尔原理</b>：把 \(-m_i\ddot{\mathbf r}_i\) 当成一种“惯性力”塞进力的账本，让动力学问题写成静力学的虚功平衡。</p>
+<p>这个式子不是新假设，是牛顿方程与<span class="term" data-cat="C" data-term="t-vol03-0027" data-block="5" data-start="16" data-end="20" tabindex="0">理想约束</span>的直接组合：\(\sum_i\mathbf N_i\cdot\delta\mathbf r_i=0\)（L2-01），约束力那一项被划掉，剩下主动力与惯性项的<span class="term" data-cat="C" data-term="t-vol03-0023" data-block="5" data-start="99" data-end="101" tabindex="0">虚功</span>互相抵消。它常被叫<b><span class="term" data-cat="T" data-term="t-vol03-0096" data-block="5" data-start="110" data-end="116" tabindex="0">达朗贝尔原理</span></b>：把 \(-m_i\ddot{\mathbf r}_i\) 当成一种“<span class="term" data-cat="C" data-term="t-vol03-0082" data-block="5" data-start="151" data-end="154" tabindex="0">惯性力</span>”塞进力的账本，让动力学问题写成静力学的虚功平衡。</p>
 
-<p>“惯性力”这三个字要小心。它不是真实的相互作用，没有施力物体；它只是把加速度项搬到力那一边的记账工具。只有在非惯性系里，类似的东西才以可观测的惯性力出现（L2-03 的 \(maX\)）。</p>
+<p>“惯性力”这三个字要小心。它不是真实的相互作用，没有施力物体；它只是把<span class="term" data-cat="C" data-term="t-vol03-0017" data-block="6" data-start="35" data-end="38" tabindex="0">加速度</span>项搬到力那一边的记账工具。只有在<span class="term" data-cat="C" data-term="t-vol03-0097" data-block="6" data-start="54" data-end="58" tabindex="0">非惯性系</span>里，类似的东西才以可观测的惯性力出现（L2-03 的 \(maX\)）。</p>
 
-<p><b>几何读数。</b>在冻结时间的约束面上随便挪一点，真实运动与这个“挪动方向”的偏差，用主动力与惯性力的虚功来称。平衡条件说这个虚功为零——翻成几何语言：运动方程在约束面的切空间上的投影为零。约束力整体垂直于切空间，所以它在投影里连影子都没有。</p>
+<p><b>几何读数。</b>在冻结<span class="term" data-cat="C" data-term="t-vol03-0026" data-block="7" data-start="8" data-end="10" tabindex="0">时间</span>的约束面上随便挪一点，真实运动与这个“挪动方向”的偏差，用主动力与惯性力的虚功来称。平衡条件说这个虚功为零——翻成几何语言：<span class="term" data-cat="C" data-term="t-vol03-0009" data-block="7" data-start="72" data-end="76" tabindex="0">运动方程</span>在约束面的切空间上的投影为零。约束力整体垂直于切空间，所以它在投影里连影子都没有。</p>
 
 <figure class="lab" id="fig-dal">
-  <div class="lab-head"><span class="fig-no">图 1-10</span><h3>张力可以很大，切向的账上却是零</h3></div>
+  <div class="lab-head"><span class="fig-no">图 1-10</span><h3><span class="term" data-cat="C" data-term="t-vol03-0005" data-block="8" data-start="0" data-end="2" tabindex="0">张力</span>可以很大，切向的账上却是零</h3></div>
   <div class="lab-stage"><svg viewBox="0 0 720 380" role="img" aria-label="单摆的主动力、约束力、惯性项与虚位移投影"></svg></div>
   <div class="lab-controls">
     <div class="ctrl"><label for="s-dth">摆角 \(\theta\) <output id="o-dth">35</output> °</label><input id="s-dth" type="range" min="-80" max="80" step="1" value="35" data-dp="0"></div>
@@ -67,9 +70,9 @@
   <figcaption class="lab-foot"><p>青箭头是绳张力 \(N\)，朱红是重力的切向分量，金色 \(\delta\mathbf r\) 沿圆周切向。拖 \(N\)：径向的账（\(mg\cos\theta+ml\omega^2\) 与 \(N\) 是否相等）立刻失衡，读数第二行标红；但切向残差与 \((F-ma)\cdot\delta r\) 永远是 \(0.000\)。约束力垂直于 \(\delta\mathbf r\)，所以它再大也进不了切向方程。拖 \(\theta\) 到 \(0\)，切向分量消失，只剩张力托着向心需求。</p></figcaption>
 </figure>
 
-<h2 id="s-L2-04-02">两条恒等式，含时约束也不破</h2>
+<h2 id="s-L2-04-02">两条恒等式，<span class="term" data-cat="C" data-term="t-vol03-0045" data-block="10" data-start="6" data-end="10" tabindex="0">含时约束</span>也不破</h2>
 
-<p>由 \(\mathbf r_i=\mathbf r_i(q,t)\)，速度是</p>
+<p>由 \(\mathbf r_i=\mathbf r_i(q,t)\)，<span class="term" data-cat="C" data-term="t-vol03-0002" data-block="11" data-start="35" data-end="37" tabindex="0">速度</span>是</p>
 
 <div class="eq" id="eq-3-1-4-02">
   \[ \dot{\mathbf r}_i=\sum_a\frac{\partial\mathbf r_i}{\partial q^a}\dot q^a+\frac{\partial\mathbf r_i}{\partial t}. \]
@@ -82,20 +85,20 @@
   \[ \frac{\partial\dot{\mathbf r}_i}{\partial\dot q^a}=\frac{\partial\mathbf r_i}{\partial q^a}. \]
 </div>
 
-<p><b>恒等式 2：</b>把 \(\partial\mathbf r_i/\partial q^a\) 对时间求全导。它是 \(q\) 与 \(t\) 的函数，所以</p>
+<p><b>恒等式 2：</b>把 \(\partial\mathbf r_i/\partial q^a\) 对<span class="term" data-cat="C" data-term="t-vol03-0026" data-block="13" data-start="46" data-end="48" tabindex="0">时间</span>求全导。它是 \(q\) 与 \(t\) 的<span class="term" data-cat="C" data-term="t-vol03-0047" data-block="13" data-start="70" data-end="72" tabindex="0">函数</span>，所以</p>
 
 <div class="eq" id="eq-3-1-4-04">
   \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial\mathbf r_i}{\partial q^a}=\sum_b\frac{\partial^2\mathbf r_i}{\partial q^a\partial q^b}\dot q^b+\frac{\partial^2\mathbf r_i}{\partial q^a\partial t}. \]
 </div>
 
-<p>另一方面，\(\partial\dot{\mathbf r}_i/\partial q^a\) 把速度表达式对 \(q^a\) 求偏导，得到的正是同样的两个混合偏导。混合偏导可交换，两式相等：</p>
+<p>另一方面，\(\partial\dot{\mathbf r}_i/\partial q^a\) 把速度表达式对 \(q^a\) 求偏导，得到的正是同样的两个混合偏导。混合偏导<span class="term" data-cat="C" data-term="t-vol03-0098" data-block="14" data-start="87" data-end="90" tabindex="0">可交换</span>，两式相等：</p>
 
 <div class="eq" id="eq-3-1-4-05">
   <div class="no">(3.1.17)</div>
   \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial\mathbf r_i}{\partial q^a}=\frac{\partial\dot{\mathbf r}_i}{\partial q^a}. \]
 </div>
 
-<p>含时约束会不会破坏它们？不会。两条恒等式只用到 \(\mathbf r_i(q,t)\) 的偏导可交换，而 \(\partial\mathbf r_i/\partial t\) 在两边以同样的方式出现——它不含 \(\dot q\)，所以恒等式 1 不受影响；它对 \(q^a\) 的偏导在恒等式 2 的两边也各出现一次。真正会让它们失效的是 \(\mathbf r_i\) 不连续可微，或者坐标本身有奇点。</p>
+<p>含时约束会不会破坏它们？不会。两条恒等式只用到 \(\mathbf r_i(q,t)\) 的偏导可交换，而 \(\partial\mathbf r_i/\partial t\) 在两边以同样的方式出现——它不含 \(\dot q\)，所以恒等式 1 不受影响；它对 \(q^a\) 的偏导在恒等式 2 的两边也各出现一次。真正会让它们失效的是 \(\mathbf r_i\) 不连续可微，或者<span class="term" data-cat="C" data-term="t-vol03-0008" data-block="15" data-start="196" data-end="198" tabindex="0">坐标</span>本身有<span class="term" data-cat="C" data-term="t-vol03-0064" data-block="15" data-start="201" data-end="203" tabindex="0">奇点</span>。</p>
 
 <figure class="lab" id="fig-ident">
   <div class="lab-head"><span class="fig-no">图 1-11</span><h3>一根转动的杆，把两条恒等式摊开</h3></div>
@@ -107,10 +110,10 @@
     <div class="ctrl"><label for="s-it">时刻 \(t\) <output id="o-it">0.8</output> s</label><input id="s-it" type="range" min="0" max="3" step="0.05" value="0.8" data-dp="2"></div>
     <div class="readout" id="ident-read"></div>
   </div>
-  <figcaption class="lab-foot"><p>珠子穿在绕端点匀速转动的直杆上，位置 \(\mathbf r=s(\cos\Omega t,\sin\Omega t)\)。青色箭头沿杆，是 \(\partial\mathbf r/\partial s\)；红色箭头垂直杆，是 \(\partial\dot{\mathbf r}/\partial s=\Omega\mathbf e_\varphi\)；深色是合速度。读数把两条恒等式的两个分量并排列出，差恒为 \(0.000\)。把 \(\Omega\) 拖到 \(0\)，红箭头消失，第二条退化成 \(0=0\)；把 \(\dot s\) 拖到 \(0\)，合速度仍不为零——杆在转，珠子即使不沿杆滑也在动。</p></figcaption>
+  <figcaption class="lab-foot"><p>珠子穿在绕<span class="term" data-cat="C" data-term="t-vol03-0042" data-block="17" data-start="5" data-end="7" tabindex="0">端点</span>匀速转动的直杆上，<span class="term" data-cat="C" data-term="t-vol03-0021" data-block="17" data-start="16" data-end="18" tabindex="0">位置</span> \(\mathbf r=s(\cos\Omega t,\sin\Omega t)\)。青色箭头沿杆，是 \(\partial\mathbf r/\partial s\)；红色箭头垂直杆，是 \(\partial\dot{\mathbf r}/\partial s=\Omega\mathbf e_\varphi\)；深色是合速度。读数把两条恒等式的两个分量并排列出，差恒为 \(0.000\)。把 \(\Omega\) 拖到 \(0\)，红箭头消失，第二条退化成 \(0=0\)；把 \(\dot s\) 拖到 \(0\)，合速度仍不为零——杆在转，珠子即使不沿杆滑也在动。</p></figcaption>
 </figure>
 
-<h2 id="s-L2-04-03">惯性项改写成动能的偏导</h2>
+<h2 id="s-L2-04-03">惯性项改写成<span class="term" data-cat="C" data-term="t-vol03-0054" data-block="18" data-start="6" data-end="8" tabindex="0">动能</span>的偏导</h2>
 
 <p>把 \(\delta\mathbf r_i=\sum_a(\partial\mathbf r_i/\partial q^a)\delta q^a\) 代进 (3.1.15)，惯性项按 \(a\) 分组：</p>
 
@@ -138,59 +141,59 @@
   \[ \sum_i m_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q^a} =\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}. \]
 </div>
 
-<p>核对两个极端。自由粒子，\(T=\frac12m\dot x^2\)、\(q=x\)：右边是 \(m\ddot x-0\)，左边是 \(m\ddot x\)，一致。单摆，\(T=\frac12ml^2\dot\theta^2\)：右边 \(\frac{\mathrm d}{\mathrm dt}(ml^2\dot\theta)=ml^2\ddot\theta\)；左边是惯性项沿切向的投影，切向加速度为 \(l\ddot\theta\)，也是 \(ml^2\ddot\theta\)，一致。</p>
+<p>核对两个极端。<span class="term" data-cat="C" data-term="t-vol03-0057" data-block="23" data-start="7" data-end="11" tabindex="0">自由粒子</span>，\(T=\frac12m\dot x^2\)、\(q=x\)：右边是 \(m\ddot x-0\)，左边是 \(m\ddot x\)，一致。<span class="term" data-cat="C" data-term="t-vol03-0001" data-block="23" data-start="82" data-end="84" tabindex="0">单摆</span>，\(T=\frac12ml^2\dot\theta^2\)：右边 \(\frac{\mathrm d}{\mathrm dt}(ml^2\dot\theta)=ml^2\ddot\theta\)；左边是惯性项沿切向的投影，切向<span class="term" data-cat="C" data-term="t-vol03-0017" data-block="23" data-start="198" data-end="201" tabindex="0">加速度</span>为 \(l\ddot\theta\)，也是 \(ml^2\ddot\theta\)，一致。</p>
 
-<h2 id="s-L2-04-04">组装：保守力与非保守力</h2>
+<h2 id="s-L2-04-04">组装：<span class="term" data-cat="C" data-term="t-vol03-0099" data-block="24" data-start="3" data-end="6" tabindex="0">保守力</span>与<span class="term" data-cat="C" data-term="t-vol03-0100" data-block="24" data-start="7" data-end="11" tabindex="0">非保守力</span></h2>
 
-<p>把 (3.1.18) 与广义力 \(Q_a=\sum_i\mathbf F_i\cdot\partial\mathbf r_i/\partial q^a\) 放回虚功方程：</p>
+<p>把 (3.1.18) 与<span class="term" data-cat="C" data-term="t-vol03-0071" data-block="25" data-start="12" data-end="15" tabindex="0">广义力</span> \(Q_a=\sum_i\mathbf F_i\cdot\partial\mathbf r_i/\partial q^a\) 放回<span class="term" data-cat="C" data-term="t-vol03-0023" data-block="25" data-start="81" data-end="83" tabindex="0">虚功</span><span class="term" data-cat="C" data-term="t-vol03-0010" data-block="25" data-start="83" data-end="85" tabindex="0">方程</span>：</p>
 
 <div class="eq" id="eq-3-1-4-10">
   \[ \sum_a\left[\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q^a}-\frac{\partial T}{\partial q^a}-Q_a\right]\delta q^a=0. \]
 </div>
 
-<p>\(\delta q^a\) 独立，所以每个方括号为零。这句话为何成立，可以反证：若某个 \(a\) 的方括号不为零，就取一条只在那个方向上非零的虚位移（独立性与雅可比满秩保证它存在），整个求和就不为零，与虚功方程矛盾。</p>
+<p>\(\delta q^a\) 独立，所以每个方括号为零。这句话为何成立，可以反证：若某个 \(a\) 的方括号不为零，就取一条只在那个方向上非零的<span class="term" data-cat="C" data-term="t-vol03-0014" data-block="26" data-start="73" data-end="76" tabindex="0">虚位移</span>（独立性与<span class="term" data-cat="C" data-term="t-vol03-0059" data-block="26" data-start="81" data-end="84" tabindex="0">雅可比</span><span class="term" data-cat="C" data-term="t-vol03-0063" data-block="26" data-start="84" data-end="86" tabindex="0">满秩</span>保证它存在），整个求和就不为零，与虚功方程矛盾。</p>
 
-<p>若主动力保守，\(Q_a=-\partial V/\partial q^a\)，定义 \(L=T-V\)，得</p>
+<p>若<span class="term" data-cat="C" data-term="t-vol03-0029" data-block="27" data-start="1" data-end="4" tabindex="0">主动力</span>保守，\(Q_a=-\partial V/\partial q^a\)，定义 \(L=T-V\)，得</p>
 
 <div class="eq" id="eq-3-1-4-11">
   <div class="no">(3.1.19)</div>
   \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}-\frac{\partial L}{\partial q^a}=0,\qquad a=1,\dots,n. \]
 </div>
 
-<p>若还有不能写进势能的部分，就把它留在右边：</p>
+<p>若还有不能写进<span class="term" data-cat="C" data-term="t-vol03-0072" data-block="28" data-start="7" data-end="9" tabindex="0">势能</span>的部分，就把它留在右边：</p>
 
 <div class="eq" id="eq-3-1-4-12">
   <div class="no">(3.1.20)</div>
   \[ \frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q^a}-\frac{\partial L}{\partial q^a}=Q_a^{\mathrm{nc}}. \]
 </div>
 
-<p>摩擦是最常见的 \(Q_a^{\mathrm{nc}}\)。它依赖运动方向，不是位置的函数，硬塞进 \(V\) 会在对 \(\dot q\) 求偏导时出错。一维阻尼振子的写法是 \(L=\frac12m\dot x^2-\frac12kx^2\)、\(Q^{\mathrm{nc}}=-\gamma\dot x\)，方程 \(m\ddot x=-kx-\gamma\dot x\)，阻尼项的量纲与 \(kx\) 一致，都是 N。</p>
+<p>摩擦是最常见的 \(Q_a^{\mathrm{nc}}\)。它依赖运动方向，不是<span class="term" data-cat="C" data-term="t-vol03-0021" data-block="29" data-start="40" data-end="42" tabindex="0">位置</span>的<span class="term" data-cat="C" data-term="t-vol03-0047" data-block="29" data-start="43" data-end="45" tabindex="0">函数</span>，硬塞进 \(V\) 会在对 \(\dot q\) 求偏导时出错。一维<span class="term" data-cat="C" data-term="t-vol03-0101" data-block="29" data-start="80" data-end="84" tabindex="0">阻尼振子</span>的写法是 \(L=\frac12m\dot x^2-\frac12kx^2\)、\(Q^{\mathrm{nc}}=-\gamma\dot x\)，方程 \(m\ddot x=-kx-\gamma\dot x\)，阻尼项的<span class="term" data-cat="C" data-term="t-vol03-0050" data-block="29" data-start="195" data-end="197" tabindex="0">量纲</span>与 \(kx\) 一致，都是 N。</p>
 
-<h2 id="s-L2-04-05">另一条路：让路径使作用量驻留</h2>
+<h2 id="s-L2-04-05">另一条路：让路径使<span class="term" data-cat="C" data-term="t-vol03-0087" data-block="30" data-start="9" data-end="12" tabindex="0">作用量</span>驻留</h2>
 
-<p>这一节走的是“牛顿方程 → 虚功 → 欧拉–拉格朗日”。第 2 章会走另一条：“路径使作用量 \(S=\int L\,\mathrm dt\) 取驻值 → 欧拉–拉格朗日”。两条路给出同一组方程，但第二种解释力更强：它不依赖“力”这个概念，直接把对称性变成守恒量（L2-09、L2-10）。</p>
+<p>这一节走的是“<span class="term" data-cat="P" data-term="t-vol03-0007" data-block="31" data-start="7" data-end="9" tabindex="0">牛顿</span><span class="term" data-cat="C" data-term="t-vol03-0010" data-block="31" data-start="9" data-end="11" tabindex="0">方程</span> → <span class="term" data-cat="C" data-term="t-vol03-0023" data-block="31" data-start="14" data-end="16" tabindex="0">虚功</span> → <span class="term" data-cat="P" data-term="t-vol03-0102" data-block="31" data-start="19" data-end="21" tabindex="0">欧拉</span>–<span class="term" data-cat="P" data-term="t-vol03-0103" data-block="31" data-start="22" data-end="26" tabindex="0">拉格朗日</span>”。第 2 章会走另一条：“路径使作用量 \(S=\int L\,\mathrm dt\) 取<span class="term" data-cat="C" data-term="t-vol03-0104" data-block="31" data-start="73" data-end="75" tabindex="0">驻值</span> → 欧拉–拉格朗日”。两条路给出同一组方程，但第二种解释力更强：它不依赖“力”这个概念，直接把<span class="term" data-cat="C" data-term="t-vol03-0105" data-block="31" data-start="123" data-end="126" tabindex="0">对称性</span>变成<span class="term" data-cat="C" data-term="t-vol03-0077" data-block="31" data-start="128" data-end="131" tabindex="0">守恒量</span>（L2-09、L2-10）。</p>
 
-<p>为什么还要第二种？第一种推导的前提是主动力能写成 \(-\nabla V\)；第二种只要 \(L\) 存在，就能处理速度依赖的势（电磁场），也能走到场的拉格朗日密度。它是更普适的语言。两条路会在 L2-08 合拢。</p>
+<p>为什么还要第二种？第一种推导的前提是<span class="term" data-cat="C" data-term="t-vol03-0029" data-block="32" data-start="18" data-end="21" tabindex="0">主动力</span>能写成 \(-\nabla V\)；第二种只要 \(L\) 存在，就能处理<span class="term" data-cat="C" data-term="t-vol03-0002" data-block="32" data-start="58" data-end="60" tabindex="0">速度</span>依赖的势（<span class="term" data-cat="C" data-term="t-vol03-0085" data-block="32" data-start="65" data-end="68" tabindex="0">电磁场</span>），也能走到场的拉格朗日密度。它是更普适的语言。两条路会在 L2-08 合拢。</p>
 
-<h2 id="s-L2-04-06">算例：阿特伍德机，一个坐标给出全部运动</h2>
+<h2 id="s-L2-04-06">算例：<span class="term" data-cat="C" data-term="t-vol03-0106" data-block="33" data-start="3" data-end="8" tabindex="0">阿特伍德机</span>，一个<span class="term" data-cat="C" data-term="t-vol03-0008" data-block="33" data-start="11" data-end="13" tabindex="0">坐标</span>给出全部运动</h2>
 
-<p>定滑轮两端挂 \(m_1=3.0\ \mathrm{kg}\) 与 \(m_2=1.0\ \mathrm{kg}\)，绳轻且不可伸长，滑轮无摩擦。取 \(x\) 为 \(m_1\) 向下的位移，则 \(m_2\) 向上位移 \(x\)。求加速度与绳张力。</p>
+<p><span class="term" data-cat="C" data-term="t-vol03-0095" data-block="34" data-start="0" data-end="3" tabindex="0">定滑轮</span>两端挂 \(m_1=3.0\ \mathrm{kg}\) 与 \(m_2=1.0\ \mathrm{kg}\)，绳轻且不可伸长，滑轮无摩擦。取 \(x\) 为 \(m_1\) 向下的位移，则 \(m_2\) 向上位移 \(x\)。求<span class="term" data-cat="C" data-term="t-vol03-0017" data-block="34" data-start="119" data-end="122" tabindex="0">加速度</span>与绳<span class="term" data-cat="C" data-term="t-vol03-0005" data-block="34" data-start="124" data-end="126" tabindex="0">张力</span>。</p>
 
-<p><b>动能：</b>两质量速度大小都是 \(\dot x\)，\(T=\frac12(m_1+m_2)\dot x^2\)。<b>势能：</b>\(m_1\) 下降 \(x\)，势能减 \(m_1gx\)；\(m_2\) 上升 \(x\)，势能加 \(m_2gx\)；故 \(V=(m_2-m_1)gx\)。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol03-0054" data-block="35" data-start="0" data-end="2" tabindex="0">动能</span>：</b>两<span class="term" data-cat="C" data-term="t-vol03-0016" data-block="35" data-start="4" data-end="6" tabindex="0">质量</span><span class="term" data-cat="C" data-term="t-vol03-0002" data-block="35" data-start="6" data-end="8" tabindex="0">速度</span>大小都是 \(\dot x\)，\(T=\frac12(m_1+m_2)\dot x^2\)。<b><span class="term" data-cat="C" data-term="t-vol03-0072" data-block="35" data-start="55" data-end="57" tabindex="0">势能</span>：</b>\(m_1\) 下降 \(x\)，势能减 \(m_1gx\)；\(m_2\) 上升 \(x\)，势能加 \(m_2gx\)；故 \(V=(m_2-m_1)gx\)。</p>
 
 <div class="eq" id="eq-3-1-4-13">
   \[ L=\frac12(m_1+m_2)\dot x^2+(m_1-m_2)gx. \]
 </div>
 
-<p><b>方程：</b>\(\partial L/\partial\dot x=(m_1+m_2)\dot x\)，\(\mathrm d/\mathrm dt=(m_1+m_2)\ddot x\)；\(\partial L/\partial x=(m_1-m_2)g\)。于是</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol03-0010" data-block="36" data-start="0" data-end="2" tabindex="0">方程</span>：</b>\(\partial L/\partial\dot x=(m_1+m_2)\dot x\)，\(\mathrm d/\mathrm dt=(m_1+m_2)\ddot x\)；\(\partial L/\partial x=(m_1-m_2)g\)。于是</p>
 
 <div class="eq" id="eq-3-1-4-14">
   \[ \ddot x=\frac{m_1-m_2}{m_1+m_2}g=\frac{2.0}{4.0}\times9.8=4.9\ \mathrm{m/s^2}. \]
 </div>
 
-<p><b>张力：</b>对 \(m_2\) 用牛顿方程 \(T-m_2g=m_2a\)，得 \(T=1.0\times(9.8+4.9)=14.7\ \mathrm{N}\)。<b>核对：</b>对 \(m_1\)，\(m_1g-T=3.0\times9.8-14.7=14.7\)，而 \(m_1a=3.0\times4.9=14.7\)，两边相等。</p>
+<p><b>张力：</b>对 \(m_2\) 用<span class="term" data-cat="P" data-term="t-vol03-0007" data-block="37" data-start="14" data-end="16" tabindex="0">牛顿</span>方程 \(T-m_2g=m_2a\)，得 \(T=1.0\times(9.8+4.9)=14.7\ \mathrm{N}\)。<b>核对：</b>对 \(m_1\)，\(m_1g-T=3.0\times9.8-14.7=14.7\)，而 \(m_1a=3.0\times4.9=14.7\)，两边相等。</p>
 
-<p><b>端点检查：</b>\(m_1=m_2\) 时 \(a=0\)、\(T=mg=9.8\ \mathrm{N}\)，平衡；\(m_2\to0\) 时 \(a\to g\)、\(T\to0\)，轻的一端自由落体，绳松弛。张力自始至终没进 \(L\)，却能从答案反推——L2-11 会用乘子法把约束力系统地求出来。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol03-0042" data-block="38" data-start="0" data-end="2" tabindex="0">端点</span>检查：</b>\(m_1=m_2\) 时 \(a=0\)、\(T=mg=9.8\ \mathrm{N}\)，平衡；\(m_2\to0\) 时 \(a\to g\)、\(T\to0\)，轻的一端自由落体，绳松弛。张力自始至终没进 \(L\)，却能从答案反推——L2-11 会用<span class="term" data-cat="C" data-term="t-vol03-0107" data-block="38" data-start="135" data-end="138" tabindex="0">乘子法</span>把<span class="term" data-cat="C" data-term="t-vol03-0012" data-block="38" data-start="139" data-end="142" tabindex="0">约束力</span>系统地求出来。</p>
 
 <figure class="lab" id="fig-atw">
   <div class="lab-head"><span class="fig-no">图 1-12</span><h3>一个坐标，两种加速度公式</h3></div>
@@ -199,63 +202,1008 @@
     <div class="ctrl"><label for="s-m2">质量 \(m_2\) <output id="o-m2">1</output> kg</label><input id="s-m2" type="range" min="0" max="5" step="0.1" value="1" data-dp="1"></div>
     <div class="readout" id="atw-read"></div>
   </div>
-  <figcaption class="lab-foot"><p>左图是装置，右图是加速度随 \(m_2\) 的变化：青色是 \(\frac{m_1-m_2}{m_1+m_2}g\)，朱红虚线是把 \(m_2\) 的动能漏掉之后得到的 \((1-\frac{m_2}{m_1})g\)。拖 \(m_2\) 到 \(3.0\ \mathrm{kg}\)，两条线都过零，看不出差别；拖到 \(1.0\ \mathrm{kg}\)，正确值 \(4.9\)，错公式 \(6.54\)。特例检查要挑质量不等的地方做。</p></figcaption>
+  <figcaption class="lab-foot"><p>左图是装置，右图是加速度随 \(m_2\) 的变化：青色是 \(\frac{m_1-m_2}{m_1+m_2}g\)，朱红虚线是把 \(m_2\) 的动能漏掉之后得到的 \((1-\frac{m_2}{m_1})g\)。拖 \(m_2\) 到 \(3.0\ \mathrm{kg}\)，两条线都过零，看不出差别；拖到 \(1.0\ \mathrm{kg}\)，正确值 \(4.9\)，错公式 \(6.54\)。<span class="term" data-cat="C" data-term="t-vol03-0108" data-block="40" data-start="205" data-end="207" tabindex="0">特例</span>检查要挑质量不等的地方做。</p></figcaption>
 </figure>
 
-<p><b>量纲与条件。</b>\((m_1-m_2)g/(m_1+m_2)\) 是 m/s²，\(T\) 是 N。前提：绳不可伸长、滑轮无质量无摩擦。滑轮若有转动惯量 \(I\)，等效质量会增加 \(I/R^2\)，张力也跟着变，L2-14 处理。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol03-0050" data-block="41" data-start="0" data-end="2" tabindex="0">量纲</span>与条件。</b>\((m_1-m_2)g/(m_1+m_2)\) 是 m/s²，\(T\) 是 N。前提：绳不可伸长、滑轮无质量无摩擦。滑轮若有<span class="term" data-cat="C" data-term="t-vol03-0066" data-block="41" data-start="70" data-end="74" tabindex="0">转动惯量</span> \(I\)，等效质量会增加 \(I/R^2\)，张力也跟着变，L2-14 处理。</p>
 
 <h2 id="s-L2-04-07">常见错误清单</h2>
 
 <div class="wrong">
   <span class="tag">把 \(\mathrm d/\mathrm dt\) 写成 \(\partial/\partial t\)</span>
-  <p>表现：对 \(\partial L/\partial\dot q\) 只对显含的时间求导，把经过 \(q,\dot q\) 的依赖全漏了。例：单摆的 \(ml^2\dot\theta\) 若只对 \(t\) 求偏导会得 \(0\)，方程直接丢掉惯性项。</p>
-  <p>纠正：沿轨迹求全导，
+  <p>表现：对 \(\partial L/\partial\dot q\) 只对显含的<span class="term" data-cat="C" data-term="t-vol03-0026" data-block="43" data-start="40" data-end="42" tabindex="0">时间</span>求导，把经过 \(q,\dot q\) 的依赖全漏了。例：<span class="term" data-cat="C" data-term="t-vol03-0001" data-block="43" data-start="71" data-end="73" tabindex="0">单摆</span>的 \(ml^2\dot\theta\) 若只对 \(t\) 求偏导会得 \(0\)，<span class="term" data-cat="C" data-term="t-vol03-0010" data-block="43" data-start="116" data-end="118" tabindex="0">方程</span>直接丢掉惯性项。</p>
+  <p>纠正：沿<span class="term" data-cat="C" data-term="t-vol03-0052" data-block="44" data-start="4" data-end="6" tabindex="0">轨迹</span>求全导，
   \(\frac{\mathrm d}{\mathrm dt}=\frac{\partial}{\partial t}+\dot q\frac{\partial}{\partial q}+\ddot q\frac{\partial}{\partial\dot q}\)。</p>
 </div>
 
 <div class="wrong">
   <span class="tag">忘记 \(\partial T/\partial q\)</span>
-  <p>表现：在曲线坐标里只会写 \(m\ddot q=Q\)。极坐标的 \(T=\frac12m(\dot r^2+r^2\dot\varphi^2)\) 对 \(r\) 求偏导得 \(mr\dot\varphi^2\)，这一项给的是离心力。</p>
+  <p>表现：在<span class="term" data-cat="C" data-term="t-vol03-0037" data-block="45" data-start="4" data-end="6" tabindex="0">曲线</span><span class="term" data-cat="C" data-term="t-vol03-0008" data-block="45" data-start="6" data-end="8" tabindex="0">坐标</span>里只会写 \(m\ddot q=Q\)。极坐标的 \(T=\frac12m(\dot r^2+r^2\dot\varphi^2)\) 对 \(r\) 求偏导得 \(mr\dot\varphi^2\)，这一项给的是<span class="term" data-cat="C" data-term="t-vol03-0109" data-block="45" data-start="114" data-end="117" tabindex="0">离心力</span>。</p>
   <p>纠正：曲线坐标下 \(T\) 依赖 \(q\)，这一项必须留。</p>
 </div>
 
 <div class="wrong">
   <span class="tag">把非保守力塞进 \(V\)</span>
-  <p>表现：摩擦力写成 \(V=\mu mgx\)。摩擦依赖运动方向，不是位置的函数；这样写等于假设了一个只与位置有关的势，来回运动时会算出能量凭空增加。</p>
+  <p>表现：摩擦力写成 \(V=\mu mgx\)。摩擦依赖运动方向，不是<span class="term" data-cat="C" data-term="t-vol03-0021" data-block="47" data-start="34" data-end="36" tabindex="0">位置</span>的<span class="term" data-cat="C" data-term="t-vol03-0047" data-block="47" data-start="37" data-end="39" tabindex="0">函数</span>；这样写等于假设了一个只与位置有关的势，来回运动时会算出<span class="term" data-cat="C" data-term="t-vol03-0020" data-block="47" data-start="67" data-end="69" tabindex="0">能量</span>凭空增加。</p>
   <p>纠正：写成 \(Q^{\mathrm{nc}}=-\mu mg\,\mathrm{sgn}(\dot x)\)，放在方程右边。</p>
 </div>
 
 <h2 id="s-L2-04-08">练习</h2>
 
 <div class="ex">
-  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用极坐标 \((r,\varphi)\) 写出平面粒子的 \(L\)，推导 \(r\) 与 \(\varphi\) 的方程，并指出哪一项是离心力。</span></p>
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用极<span class="term" data-cat="C" data-term="t-vol03-0008" data-block="50" data-start="5" data-end="7" tabindex="0">坐标</span> \((r,\varphi)\) 写出<span class="term" data-cat="C" data-term="t-vol03-0043" data-block="50" data-start="26" data-end="28" tabindex="0">平面</span>粒子的 \(L\)，推导 \(r\) 与 \(\varphi\) 的<span class="term" data-cat="C" data-term="t-vol03-0010" data-block="50" data-start="62" data-end="64" tabindex="0">方程</span>，并指出哪一项是<span class="term" data-cat="C" data-term="t-vol03-0109" data-block="50" data-start="72" data-end="75" tabindex="0">离心力</span>。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p>\(T=\frac12m(\dot r^2+r^2\dot\varphi^2)\)，\(L=T-V(r)\)。</p>
     <p><b>\(r\) 方程：</b>\(\partial L/\partial\dot r=m\dot r\)，\(\mathrm d/\mathrm dt=m\ddot r\)；\(\partial L/\partial r=mr\dot\varphi^2-V'(r)\)。故</p>
     <p>\(m\ddot r=mr\dot\varphi^2-V'(r)\)，右边第一项是离心力。</p>
-    <p><b>\(\varphi\) 方程：</b>\(\partial L/\partial\dot\varphi=mr^2\dot\varphi\)，\(\partial L/\partial\varphi=0\)，故 \(\mathrm d/\mathrm dt(mr^2\dot\varphi)=0\)，角动量守恒。</p>
-    <p><b>说明：</b>\(\varphi\) 是循环坐标，方程直接给出守恒量；这正是 L2-09、L2-10 要系统化的内容。</p>
+    <p><b>\(\varphi\) 方程：</b>\(\partial L/\partial\dot\varphi=mr^2\dot\varphi\)，\(\partial L/\partial\varphi=0\)，故 \(\mathrm d/\mathrm dt(mr^2\dot\varphi)=0\)，<span class="term" data-cat="T" data-term="t-vol03-0110" data-block="54" data-start="145" data-end="150" tabindex="0">角动量守恒</span>。</p>
+    <p><b>说明：</b>\(\varphi\) 是<span class="term" data-cat="C" data-term="t-vol03-0111" data-block="55" data-start="16" data-end="20" tabindex="0">循环坐标</span>，方程直接给出<span class="term" data-cat="C" data-term="t-vol03-0077" data-block="55" data-start="27" data-end="30" tabindex="0">守恒量</span>；这正是 L2-09、L2-10 要系统化的内容。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>一维阻尼振子 \(m\ddot x=-kx-\gamma\dot x\)。写出 \(L\) 与 \(Q^{\mathrm{nc}}\)，并验证方程。</span></p>
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>一维<span class="term" data-cat="C" data-term="t-vol03-0101" data-block="56" data-start="5" data-end="9" tabindex="0">阻尼振子</span> \(m\ddot x=-kx-\gamma\dot x\)。写出 \(L\) 与 \(Q^{\mathrm{nc}}\)，并验证方程。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p>\(L=\frac12m\dot x^2-\frac12kx^2\)，非保守广义力 \(Q^{\mathrm{nc}}=-\gamma\dot x\)。</p>
+    <p>\(L=\frac12m\dot x^2-\frac12kx^2\)，<span class="term" data-cat="C" data-term="t-vol03-0084" data-block="57" data-start="35" data-end="41" tabindex="0">非保守广义力</span> \(Q^{\mathrm{nc}}=-\gamma\dot x\)。</p>
     <p>代入 (3.1.20)：\(\frac{\mathrm d}{\mathrm dt}(m\dot x)-\big(-kx\big)=-\gamma\dot x\)，即 \(m\ddot x+kx=-\gamma\dot x\)，也就是 \(m\ddot x=-kx-\gamma\dot x\)，正确。</p>
-    <p><b>要点：</b>\(Q^{\mathrm{nc}}\) 不能写进 \(V\)；否则把它当位置函数，会对 \(\dot x\) 求导出错。阻尼项的量纲是 N，与 \(kx\) 一致。</p>
+    <p><b>要点：</b>\(Q^{\mathrm{nc}}\) 不能写进 \(V\)；否则把它当<span class="term" data-cat="C" data-term="t-vol03-0021" data-block="59" data-start="39" data-end="41" tabindex="0">位置</span><span class="term" data-cat="C" data-term="t-vol03-0047" data-block="59" data-start="41" data-end="43" tabindex="0">函数</span>，会对 \(\dot x\) 求导出错。阻尼项的<span class="term" data-cat="C" data-term="t-vol03-0050" data-block="59" data-start="67" data-end="69" tabindex="0">量纲</span>是 N，与 \(kx\) 一致。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>若把阿特伍德机的绳长约束写成 \(x_1+x_2=\ell\) 后，直接令 \(x_1=x\)、\(x_2=\ell-x\)，再把 \(x_2\) 的动能忽略，会得到什么错误？</span></p>
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>若把<span class="term" data-cat="C" data-term="t-vol03-0106" data-block="60" data-start="5" data-end="10" tabindex="0">阿特伍德机</span>的绳长约束写成 \(x_1+x_2=\ell\) 后，直接令 \(x_1=x\)、\(x_2=\ell-x\)，再把 \(x_2\) 的<span class="term" data-cat="C" data-term="t-vol03-0054" data-block="60" data-start="78" data-end="80" tabindex="0">动能</span>忽略，会得到什么错误？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p>若只写 \(T=\frac12m_1\dot x^2\)，漏掉 \(m_2\) 的动能 \(\frac12m_2\dot x^2\)，则 \(L=\frac12m_1\dot x^2+(m_1-m_2)gx\)，方程给 \(m_1\ddot x=(m_1-m_2)g\)，即 \(a=(1-\frac{m_2}{m_1})g\)。正确结果是 \(\frac{(m_1-m_2)g}{m_1+m_2}\)，两者不同。</p>
-    <p><b>错在哪：</b>约束 \(x_2=\ell-x\) 对时间求导给 \(\dot x_2=-\dot x\)，两质量速度大小相同，\(m_2\) 的动能不能丢。消约束时“位置”和“速度”都要代换，不能只代位置。</p>
-    <p><b>检验：</b>\(m_1=m_2\) 时正确 \(a=0\)，错误公式也“碰巧”给 \(0\)。换 \(m_1=3\)、\(m_2=1\) 才看得出：正确 \(4.9\ \mathrm{m/s^2}\)，错误 \(6.54\ \mathrm{m/s^2}\)。这说明特例检查要选参数不等的情形。</p>
+    <p><b>错在哪：</b>约束 \(x_2=\ell-x\) 对<span class="term" data-cat="C" data-term="t-vol03-0026" data-block="62" data-start="23" data-end="25" tabindex="0">时间</span>求导给 \(\dot x_2=-\dot x\)，两<span class="term" data-cat="C" data-term="t-vol03-0016" data-block="62" data-start="51" data-end="53" tabindex="0">质量</span><span class="term" data-cat="C" data-term="t-vol03-0002" data-block="62" data-start="53" data-end="55" tabindex="0">速度</span>大小相同，\(m_2\) 的动能不能丢。消约束时“位置”和“速度”都要代换，不能只代位置。</p>
+    <p><b>检验：</b>\(m_1=m_2\) 时正确 \(a=0\)，错误公式也“碰巧”给 \(0\)。换 \(m_1=3\)、\(m_2=1\) 才看得出：正确 \(4.9\ \mathrm{m/s^2}\)，错误 \(6.54\ \mathrm{m/s^2}\)。这说明<span class="term" data-cat="C" data-term="t-vol03-0108" data-block="63" data-start="129" data-end="131" tabindex="0">特例</span>检查要选<span class="term" data-cat="C" data-term="t-vol03-0044" data-block="63" data-start="135" data-end="137" tabindex="0">参数</span>不等的情形。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L2-04">
+<h2 id="glossary-title-L2-04">本节词条 <small>107 处 · 59 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol03-0016" data-cat="C" data-name="质量" data-status="pending">
+<summary><span class="gloss-entry-name">质量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">物体所含物质的多少，也衡量它抵抗加速的难易。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">动能、动量、转动惯量都靠它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="2" data-end="4" data-snippet="质量"><button type="button" class="gloss-jump" data-block="1" data-start="2" data-end="4" data-snippet="质量">本节开头 · 质量</button></li>
+<li class="gloss-occ" data-block="35" data-start="4" data-end="6" data-snippet="质量"><button type="button" class="gloss-jump" data-block="35" data-start="4" data-end="6" data-snippet="质量">算例：阿特伍德机，一个坐标给出全部运动 · 质量</button></li>
+<li class="gloss-occ" data-block="40" data-start="211" data-end="213" data-snippet="质量"><button type="button" class="gloss-jump" data-block="40" data-start="211" data-end="213" data-snippet="质量">算例：阿特伍德机，一个坐标给出全部运动 · 质量</button></li>
+<li class="gloss-occ" data-block="41" data-start="60" data-end="62" data-snippet="质量"><button type="button" class="gloss-jump" data-block="41" data-start="60" data-end="62" data-snippet="质量">算例：阿特伍德机，一个坐标给出全部运动 · 质量</button></li>
+<li class="gloss-occ" data-block="41" data-start="83" data-end="85" data-snippet="质量"><button type="button" class="gloss-jump" data-block="41" data-start="83" data-end="85" data-snippet="质量">算例：阿特伍德机，一个坐标给出全部运动 · 质量</button></li>
+<li class="gloss-occ" data-block="62" data-start="51" data-end="53" data-snippet="质量"><button type="button" class="gloss-jump" data-block="62" data-start="51" data-end="53" data-snippet="质量">练习 · 质量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0095" data-cat="C" data-name="定滑轮" data-status="pending">
+<summary><span class="gloss-entry-name">定滑轮</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">固定在一个位置、只改变绳子方向的滑轮。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">阿特伍德机里两端速度大小相同。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="6" data-end="9" data-snippet="定滑轮"><button type="button" class="gloss-jump" data-block="1" data-start="6" data-end="9" data-snippet="定滑轮">本节开头 · 定滑轮</button></li>
+<li class="gloss-occ" data-block="34" data-start="0" data-end="3" data-snippet="定滑轮"><button type="button" class="gloss-jump" data-block="34" data-start="0" data-end="3" data-snippet="定滑轮">算例：阿特伍德机，一个坐标给出全部运动 · 定滑轮</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0005" data-cat="C" data-name="张力" data-status="pending">
+<summary><span class="gloss-entry-name">张力</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">绳或杆沿自身方向拉物体的力，是约束力的典型例子。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">单摆、阿特伍德机里都要算它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="63" data-end="65" data-snippet="张力"><button type="button" class="gloss-jump" data-block="1" data-start="63" data-end="65" data-snippet="张力">本节开头 · 张力</button></li>
+<li class="gloss-occ" data-block="8" data-start="0" data-end="2" data-snippet="张力"><button type="button" class="gloss-jump" data-block="8" data-start="0" data-end="2" data-snippet="张力">把牛顿方程搬到约束面的切空间 · 张力</button></li>
+<li class="gloss-occ" data-block="9" data-start="5" data-end="7" data-snippet="张力"><button type="button" class="gloss-jump" data-block="9" data-start="5" data-end="7" data-snippet="张力">把牛顿方程搬到约束面的切空间 · 张力</button></li>
+<li class="gloss-occ" data-block="9" data-start="237" data-end="239" data-snippet="张力"><button type="button" class="gloss-jump" data-block="9" data-start="237" data-end="239" data-snippet="张力">把牛顿方程搬到约束面的切空间 · 张力</button></li>
+<li class="gloss-occ" data-block="34" data-start="124" data-end="126" data-snippet="张力"><button type="button" class="gloss-jump" data-block="34" data-start="124" data-end="126" data-snippet="张力">算例：阿特伍德机，一个坐标给出全部运动 · 张力</button></li>
+<li class="gloss-occ" data-block="37" data-start="0" data-end="2" data-snippet="张力"><button type="button" class="gloss-jump" data-block="37" data-start="0" data-end="2" data-snippet="张力">算例：阿特伍德机，一个坐标给出全部运动 · 张力</button></li>
+<li class="gloss-occ" data-block="38" data-start="103" data-end="105" data-snippet="张力"><button type="button" class="gloss-jump" data-block="38" data-start="103" data-end="105" data-snippet="张力">算例：阿特伍德机，一个坐标给出全部运动 · 张力</button></li>
+<li class="gloss-occ" data-block="41" data-start="99" data-end="101" data-snippet="张力"><button type="button" class="gloss-jump" data-block="41" data-start="99" data-end="101" data-snippet="张力">算例：阿特伍德机，一个坐标给出全部运动 · 张力</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0010" data-cat="C" data-name="方程" data-status="pending">
+<summary><span class="gloss-entry-name">方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">含有未知量的等式，要求找出让它成立的那个数或函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">运动方程、约束方程、特征方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="80" data-end="82" data-snippet="方程"><button type="button" class="gloss-jump" data-block="1" data-start="80" data-end="82" data-snippet="方程">本节开头 · 方程</button></li>
+<li class="gloss-occ" data-block="1" data-start="130" data-end="132" data-snippet="方程"><button type="button" class="gloss-jump" data-block="1" data-start="130" data-end="132" data-snippet="方程">本节开头 · 方程</button></li>
+<li class="gloss-occ" data-block="2" data-start="134" data-end="136" data-snippet="方程"><button type="button" class="gloss-jump" data-block="2" data-start="134" data-end="136" data-snippet="方程">本节开头 · 方程</button></li>
+<li class="gloss-occ" data-block="3" data-start="3" data-end="5" data-snippet="方程"><button type="button" class="gloss-jump" data-block="3" data-start="3" data-end="5" data-snippet="方程">把牛顿方程搬到约束面的切空间 · 方程</button></li>
+<li class="gloss-occ" data-block="4" data-start="2" data-end="4" data-snippet="方程"><button type="button" class="gloss-jump" data-block="4" data-start="2" data-end="4" data-snippet="方程">把牛顿方程搬到约束面的切空间 · 方程</button></li>
+<li class="gloss-occ" data-block="5" data-start="13" data-end="15" data-snippet="方程"><button type="button" class="gloss-jump" data-block="5" data-start="13" data-end="15" data-snippet="方程">把牛顿方程搬到约束面的切空间 · 方程</button></li>
+<li class="gloss-occ" data-block="9" data-start="204" data-end="206" data-snippet="方程"><button type="button" class="gloss-jump" data-block="9" data-start="204" data-end="206" data-snippet="方程">把牛顿方程搬到约束面的切空间 · 方程</button></li>
+<li class="gloss-occ" data-block="25" data-start="83" data-end="85" data-snippet="方程"><button type="button" class="gloss-jump" data-block="25" data-start="83" data-end="85" data-snippet="方程">组装：保守力与非保守力 · 方程</button></li>
+<li class="gloss-occ" data-block="26" data-start="105" data-end="107" data-snippet="方程"><button type="button" class="gloss-jump" data-block="26" data-start="105" data-end="107" data-snippet="方程">组装：保守力与非保守力 · 方程</button></li>
+<li class="gloss-occ" data-block="29" data-start="158" data-end="160" data-snippet="方程"><button type="button" class="gloss-jump" data-block="29" data-start="158" data-end="160" data-snippet="方程">组装：保守力与非保守力 · 方程</button></li>
+<li class="gloss-occ" data-block="31" data-start="9" data-end="11" data-snippet="方程"><button type="button" class="gloss-jump" data-block="31" data-start="9" data-end="11" data-snippet="方程">另一条路：让路径使作用量驻留 · 方程</button></li>
+<li class="gloss-occ" data-block="31" data-start="95" data-end="97" data-snippet="方程"><button type="button" class="gloss-jump" data-block="31" data-start="95" data-end="97" data-snippet="方程">另一条路：让路径使作用量驻留 · 方程</button></li>
+<li class="gloss-occ" data-block="36" data-start="0" data-end="2" data-snippet="方程"><button type="button" class="gloss-jump" data-block="36" data-start="0" data-end="2" data-snippet="方程">算例：阿特伍德机，一个坐标给出全部运动 · 方程</button></li>
+<li class="gloss-occ" data-block="37" data-start="16" data-end="18" data-snippet="方程"><button type="button" class="gloss-jump" data-block="37" data-start="16" data-end="18" data-snippet="方程">算例：阿特伍德机，一个坐标给出全部运动 · 方程</button></li>
+<li class="gloss-occ" data-block="43" data-start="116" data-end="118" data-snippet="方程"><button type="button" class="gloss-jump" data-block="43" data-start="116" data-end="118" data-snippet="方程">常见错误清单 · 方程</button></li>
+<li class="gloss-occ" data-block="48" data-start="58" data-end="60" data-snippet="方程"><button type="button" class="gloss-jump" data-block="48" data-start="58" data-end="60" data-snippet="方程">常见错误清单 · 方程</button></li>
+<li class="gloss-occ" data-block="50" data-start="62" data-end="64" data-snippet="方程"><button type="button" class="gloss-jump" data-block="50" data-start="62" data-end="64" data-snippet="方程">练习 · 方程</button></li>
+<li class="gloss-occ" data-block="52" data-start="6" data-end="8" data-snippet="方程"><button type="button" class="gloss-jump" data-block="52" data-start="6" data-end="8" data-snippet="方程">练习 · 方程</button></li>
+<li class="gloss-occ" data-block="54" data-start="12" data-end="14" data-snippet="方程"><button type="button" class="gloss-jump" data-block="54" data-start="12" data-end="14" data-snippet="方程">练习 · 方程</button></li>
+<li class="gloss-occ" data-block="55" data-start="21" data-end="23" data-snippet="方程"><button type="button" class="gloss-jump" data-block="55" data-start="21" data-end="23" data-snippet="方程">练习 · 方程</button></li>
+<li class="gloss-occ" data-block="56" data-start="74" data-end="76" data-snippet="方程"><button type="button" class="gloss-jump" data-block="56" data-start="74" data-end="76" data-snippet="方程">练习 · 方程</button></li>
+<li class="gloss-occ" data-block="61" data-start="106" data-end="108" data-snippet="方程"><button type="button" class="gloss-jump" data-block="61" data-start="106" data-end="108" data-snippet="方程">练习 · 方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0015" data-cat="C" data-name="拉格朗日量" data-status="partial">
+<summary><span class="gloss-entry-name">拉格朗日量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">动能减势能得到的标量函数，对广义坐标和广义速度求偏导就能生成运动方程。</dd>
+<dt>谁提出</dt><dd class="gloss-who">拉格朗日</dd>
+<dt>什么时候</dt><dd class="gloss-when">18 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">分析力学的核心，通常记作 L=T−V。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source">《分析力学》（Mécanique analytique）1788 年版</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="89" data-end="94" data-snippet="拉格朗日量"><button type="button" class="gloss-jump" data-block="1" data-start="89" data-end="94" data-snippet="拉格朗日量">本节开头 · 拉格朗日量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0075" data-cat="C" data-name="谐振子" data-status="pending">
+<summary><span class="gloss-entry-name">谐振子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">受到与位移成正比的回复力、按正弦来回运动的系统。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">弹簧振子、小角度单摆都近似成它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="143" data-end="146" data-snippet="谐振子"><button type="button" class="gloss-jump" data-block="2" data-start="143" data-end="146" data-snippet="谐振子">本节开头 · 谐振子</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0053" data-cat="T" data-name="链式法则" data-status="pending">
+<summary><span class="gloss-entry-name">链式法则</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复合函数求导时，外层导数乘内层导数，一层层乘下去。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">位置写成 q(t) 后，求速度要用它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="162" data-end="166" data-snippet="链式法则"><button type="button" class="gloss-jump" data-block="2" data-start="162" data-end="166" data-snippet="链式法则">本节开头 · 链式法则</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0007" data-cat="P" data-name="牛顿" data-status="pending">
+<summary><span class="gloss-entry-name">牛顿</span><span class="gloss-entry-cat" data-cat="P">人物·史实</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">英国物理学家和数学家，提出运动三定律和万有引力，并与莱布尼茨各自创立微积分。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when">17 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">讲牛顿方程、惯性系时提到他。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="1" data-end="3" data-snippet="牛顿"><button type="button" class="gloss-jump" data-block="3" data-start="1" data-end="3" data-snippet="牛顿">把牛顿方程搬到约束面的切空间 · 牛顿</button></li>
+<li class="gloss-occ" data-block="4" data-start="0" data-end="2" data-snippet="牛顿"><button type="button" class="gloss-jump" data-block="4" data-start="0" data-end="2" data-snippet="牛顿">把牛顿方程搬到约束面的切空间 · 牛顿</button></li>
+<li class="gloss-occ" data-block="5" data-start="11" data-end="13" data-snippet="牛顿"><button type="button" class="gloss-jump" data-block="5" data-start="11" data-end="13" data-snippet="牛顿">把牛顿方程搬到约束面的切空间 · 牛顿</button></li>
+<li class="gloss-occ" data-block="31" data-start="7" data-end="9" data-snippet="牛顿"><button type="button" class="gloss-jump" data-block="31" data-start="7" data-end="9" data-snippet="牛顿">另一条路：让路径使作用量驻留 · 牛顿</button></li>
+<li class="gloss-occ" data-block="37" data-start="14" data-end="16" data-snippet="牛顿"><button type="button" class="gloss-jump" data-block="37" data-start="14" data-end="16" data-snippet="牛顿">算例：阿特伍德机，一个坐标给出全部运动 · 牛顿</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0022" data-cat="C" data-name="约束面" data-status="pending">
+<summary><span class="gloss-entry-name">约束面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">约束在空间里划出的曲面或曲线，系统只能待在上面。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">球面摆的约束面是球面。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="7" data-end="10" data-snippet="约束面"><button type="button" class="gloss-jump" data-block="3" data-start="7" data-end="10" data-snippet="约束面">把牛顿方程搬到约束面的切空间 · 约束面</button></li>
+<li class="gloss-occ" data-block="7" data-start="11" data-end="14" data-snippet="约束面"><button type="button" class="gloss-jump" data-block="7" data-start="11" data-end="14" data-snippet="约束面">把牛顿方程搬到约束面的切空间 · 约束面</button></li>
+<li class="gloss-occ" data-block="7" data-start="77" data-end="80" data-snippet="约束面"><button type="button" class="gloss-jump" data-block="7" data-start="77" data-end="80" data-snippet="约束面">把牛顿方程搬到约束面的切空间 · 约束面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0029" data-cat="C" data-name="主动力" data-status="pending">
+<summary><span class="gloss-entry-name">主动力</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">除了约束力以外、真正推动系统的力。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">重力、弹簧力属于主动力。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="73" data-end="76" data-snippet="主动力"><button type="button" class="gloss-jump" data-block="4" data-start="73" data-end="76" data-snippet="主动力">把牛顿方程搬到约束面的切空间 · 主动力</button></li>
+<li class="gloss-occ" data-block="5" data-start="91" data-end="94" data-snippet="主动力"><button type="button" class="gloss-jump" data-block="5" data-start="91" data-end="94" data-snippet="主动力">把牛顿方程搬到约束面的切空间 · 主动力</button></li>
+<li class="gloss-occ" data-block="7" data-start="39" data-end="42" data-snippet="主动力"><button type="button" class="gloss-jump" data-block="7" data-start="39" data-end="42" data-snippet="主动力">把牛顿方程搬到约束面的切空间 · 主动力</button></li>
+<li class="gloss-occ" data-block="27" data-start="1" data-end="4" data-snippet="主动力"><button type="button" class="gloss-jump" data-block="27" data-start="1" data-end="4" data-snippet="主动力">组装：保守力与非保守力 · 主动力</button></li>
+<li class="gloss-occ" data-block="32" data-start="18" data-end="21" data-snippet="主动力"><button type="button" class="gloss-jump" data-block="32" data-start="18" data-end="21" data-snippet="主动力">另一条路：让路径使作用量驻留 · 主动力</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0012" data-cat="C" data-name="约束力" data-status="pending">
+<summary><span class="gloss-entry-name">约束力</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">绳子、轨道、支持面为了限制运动而临时产生的力，大小由当时的运动状态决定。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">绳张力、斜面支持力、铰链受力都属于它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="94" data-end="97" data-snippet="约束力"><button type="button" class="gloss-jump" data-block="4" data-start="94" data-end="97" data-snippet="约束力">把牛顿方程搬到约束面的切空间 · 约束力</button></li>
+<li class="gloss-occ" data-block="5" data-start="79" data-end="82" data-snippet="约束力"><button type="button" class="gloss-jump" data-block="5" data-start="79" data-end="82" data-snippet="约束力">把牛顿方程搬到约束面的切空间 · 约束力</button></li>
+<li class="gloss-occ" data-block="7" data-start="91" data-end="94" data-snippet="约束力"><button type="button" class="gloss-jump" data-block="7" data-start="91" data-end="94" data-snippet="约束力">把牛顿方程搬到约束面的切空间 · 约束力</button></li>
+<li class="gloss-occ" data-block="9" data-start="166" data-end="169" data-snippet="约束力"><button type="button" class="gloss-jump" data-block="9" data-start="166" data-end="169" data-snippet="约束力">把牛顿方程搬到约束面的切空间 · 约束力</button></li>
+<li class="gloss-occ" data-block="38" data-start="139" data-end="142" data-snippet="约束力"><button type="button" class="gloss-jump" data-block="38" data-start="139" data-end="142" data-snippet="约束力">算例：阿特伍德机，一个坐标给出全部运动 · 约束力</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0014" data-cat="C" data-name="虚位移" data-status="pending">
+<summary><span class="gloss-entry-name">虚位移</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在某一时刻冻结时间，把系统挪到邻近的、仍满足约束的位置所产生的小位移。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写虚功方程、消去约束力时用它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="103" data-end="106" data-snippet="虚位移"><button type="button" class="gloss-jump" data-block="4" data-start="103" data-end="106" data-snippet="虚位移">把牛顿方程搬到约束面的切空间 · 虚位移</button></li>
+<li class="gloss-occ" data-block="26" data-start="73" data-end="76" data-snippet="虚位移"><button type="button" class="gloss-jump" data-block="26" data-start="73" data-end="76" data-snippet="虚位移">组装：保守力与非保守力 · 虚位移</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0027" data-cat="C" data-name="理想约束" data-status="pending">
+<summary><span class="gloss-entry-name">理想约束</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">约束力在允许的虚位移上不做功的约束，通常就是无摩擦约束。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">光滑斜面、刚性杆连接都按理想约束处理。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="16" data-end="20" data-snippet="理想约束"><button type="button" class="gloss-jump" data-block="5" data-start="16" data-end="20" data-snippet="理想约束">把牛顿方程搬到约束面的切空间 · 理想约束</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0023" data-cat="C" data-name="虚功" data-status="pending">
+<summary><span class="gloss-entry-name">虚功</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">力乘虚位移。理想约束力的虚功为零，所以能从方程里整项删掉。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">推导达朗贝尔原理和欧拉–拉格朗日方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="99" data-end="101" data-snippet="虚功"><button type="button" class="gloss-jump" data-block="5" data-start="99" data-end="101" data-snippet="虚功">把牛顿方程搬到约束面的切空间 · 虚功</button></li>
+<li class="gloss-occ" data-block="5" data-start="174" data-end="176" data-snippet="虚功"><button type="button" class="gloss-jump" data-block="5" data-start="174" data-end="176" data-snippet="虚功">把牛顿方程搬到约束面的切空间 · 虚功</button></li>
+<li class="gloss-occ" data-block="7" data-start="47" data-end="49" data-snippet="虚功"><button type="button" class="gloss-jump" data-block="7" data-start="47" data-end="49" data-snippet="虚功">把牛顿方程搬到约束面的切空间 · 虚功</button></li>
+<li class="gloss-occ" data-block="7" data-start="59" data-end="61" data-snippet="虚功"><button type="button" class="gloss-jump" data-block="7" data-start="59" data-end="61" data-snippet="虚功">把牛顿方程搬到约束面的切空间 · 虚功</button></li>
+<li class="gloss-occ" data-block="25" data-start="81" data-end="83" data-snippet="虚功"><button type="button" class="gloss-jump" data-block="25" data-start="81" data-end="83" data-snippet="虚功">组装：保守力与非保守力 · 虚功</button></li>
+<li class="gloss-occ" data-block="26" data-start="103" data-end="105" data-snippet="虚功"><button type="button" class="gloss-jump" data-block="26" data-start="103" data-end="105" data-snippet="虚功">组装：保守力与非保守力 · 虚功</button></li>
+<li class="gloss-occ" data-block="31" data-start="14" data-end="16" data-snippet="虚功"><button type="button" class="gloss-jump" data-block="31" data-start="14" data-end="16" data-snippet="虚功">另一条路：让路径使作用量驻留 · 虚功</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0096" data-cat="T" data-name="达朗贝尔原理" data-status="partial">
+<summary><span class="gloss-entry-name">达朗贝尔原理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把惯性力也写进力的账本，让动力学问题变成虚功平衡。</dd>
+<dt>谁提出</dt><dd class="gloss-who">达朗贝尔</dd>
+<dt>什么时候</dt><dd class="gloss-when">18 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">推导欧拉–拉格朗日方程的第一条路。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source">《论动力学》（Traité de dynamique）1743 年版</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="110" data-end="116" data-snippet="达朗贝尔原理"><button type="button" class="gloss-jump" data-block="5" data-start="110" data-end="116" data-snippet="达朗贝尔原理">把牛顿方程搬到约束面的切空间 · 达朗贝尔原理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0082" data-cat="C" data-name="惯性力" data-status="pending">
+<summary><span class="gloss-entry-name">惯性力</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把加速度项搬到力那边时出现的记账量，没有真正的施力物体。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">非惯性系里的 maX 才是可观测的惯性力。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="151" data-end="154" data-snippet="惯性力"><button type="button" class="gloss-jump" data-block="5" data-start="151" data-end="154" data-snippet="惯性力">把牛顿方程搬到约束面的切空间 · 惯性力</button></li>
+<li class="gloss-occ" data-block="6" data-start="1" data-end="4" data-snippet="惯性力"><button type="button" class="gloss-jump" data-block="6" data-start="1" data-end="4" data-snippet="惯性力">把牛顿方程搬到约束面的切空间 · 惯性力</button></li>
+<li class="gloss-occ" data-block="6" data-start="71" data-end="74" data-snippet="惯性力"><button type="button" class="gloss-jump" data-block="6" data-start="71" data-end="74" data-snippet="惯性力">把牛顿方程搬到约束面的切空间 · 惯性力</button></li>
+<li class="gloss-occ" data-block="7" data-start="43" data-end="46" data-snippet="惯性力"><button type="button" class="gloss-jump" data-block="7" data-start="43" data-end="46" data-snippet="惯性力">把牛顿方程搬到约束面的切空间 · 惯性力</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0017" data-cat="C" data-name="加速度" data-status="pending">
+<summary><span class="gloss-entry-name">加速度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">速度对时间的变化率，带方向。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">牛顿方程左边是质量乘加速度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="35" data-end="38" data-snippet="加速度"><button type="button" class="gloss-jump" data-block="6" data-start="35" data-end="38" data-snippet="加速度">把牛顿方程搬到约束面的切空间 · 加速度</button></li>
+<li class="gloss-occ" data-block="23" data-start="198" data-end="201" data-snippet="加速度"><button type="button" class="gloss-jump" data-block="23" data-start="198" data-end="201" data-snippet="加速度">惯性项改写成动能的偏导 · 加速度</button></li>
+<li class="gloss-occ" data-block="34" data-start="119" data-end="122" data-snippet="加速度"><button type="button" class="gloss-jump" data-block="34" data-start="119" data-end="122" data-snippet="加速度">算例：阿特伍德机，一个坐标给出全部运动 · 加速度</button></li>
+<li class="gloss-occ" data-block="39" data-start="7" data-end="10" data-snippet="加速度"><button type="button" class="gloss-jump" data-block="39" data-start="7" data-end="10" data-snippet="加速度">算例：阿特伍德机，一个坐标给出全部运动 · 加速度</button></li>
+<li class="gloss-occ" data-block="40" data-start="9" data-end="12" data-snippet="加速度"><button type="button" class="gloss-jump" data-block="40" data-start="9" data-end="12" data-snippet="加速度">算例：阿特伍德机，一个坐标给出全部运动 · 加速度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0097" data-cat="C" data-name="非惯性系" data-status="pending">
+<summary><span class="gloss-entry-name">非惯性系</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">相对惯性系加速或旋转的参考系，会出现惯性力。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">电梯、转盘都是非惯性系。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="54" data-end="58" data-snippet="非惯性系"><button type="button" class="gloss-jump" data-block="6" data-start="54" data-end="58" data-snippet="非惯性系">把牛顿方程搬到约束面的切空间 · 非惯性系</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0026" data-cat="C" data-name="时间" data-status="pending">
+<summary><span class="gloss-entry-name">时间</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">描述事件先后和过程长短的量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">本卷常把它当变分和求导的自变量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="8" data-end="10" data-snippet="时间"><button type="button" class="gloss-jump" data-block="7" data-start="8" data-end="10" data-snippet="时间">把牛顿方程搬到约束面的切空间 · 时间</button></li>
+<li class="gloss-occ" data-block="13" data-start="46" data-end="48" data-snippet="时间"><button type="button" class="gloss-jump" data-block="13" data-start="46" data-end="48" data-snippet="时间">两条恒等式，含时约束也不破 · 时间</button></li>
+<li class="gloss-occ" data-block="43" data-start="40" data-end="42" data-snippet="时间"><button type="button" class="gloss-jump" data-block="43" data-start="40" data-end="42" data-snippet="时间">常见错误清单 · 时间</button></li>
+<li class="gloss-occ" data-block="62" data-start="23" data-end="25" data-snippet="时间"><button type="button" class="gloss-jump" data-block="62" data-start="23" data-end="25" data-snippet="时间">练习 · 时间</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0009" data-cat="C" data-name="运动方程" data-status="pending">
+<summary><span class="gloss-entry-name">运动方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">描述系统随时间怎么走的微分方程。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">欧拉–拉格朗日方程就是一种运动方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="72" data-end="76" data-snippet="运动方程"><button type="button" class="gloss-jump" data-block="7" data-start="72" data-end="76" data-snippet="运动方程">把牛顿方程搬到约束面的切空间 · 运动方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0045" data-cat="C" data-name="含时约束" data-status="pending">
+<summary><span class="gloss-entry-name">含时约束</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">约束本身随时间变化，例如被拉长的绳、上升的金属丝。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">速度里会多出约束面自己运动的一项。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="6" data-end="10" data-snippet="含时约束"><button type="button" class="gloss-jump" data-block="10" data-start="6" data-end="10" data-snippet="含时约束">两条恒等式，含时约束也不破 · 含时约束</button></li>
+<li class="gloss-occ" data-block="15" data-start="0" data-end="4" data-snippet="含时约束"><button type="button" class="gloss-jump" data-block="15" data-start="0" data-end="4" data-snippet="含时约束">两条恒等式，含时约束也不破 · 含时约束</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0002" data-cat="C" data-name="速度" data-status="pending">
+<summary><span class="gloss-entry-name">速度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">位置对时间的变化率，带方向。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">速度对时间求导得加速度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="11" data-start="35" data-end="37" data-snippet="速度"><button type="button" class="gloss-jump" data-block="11" data-start="35" data-end="37" data-snippet="速度">两条恒等式，含时约束也不破 · 速度</button></li>
+<li class="gloss-occ" data-block="14" data-start="49" data-end="51" data-snippet="速度"><button type="button" class="gloss-jump" data-block="14" data-start="49" data-end="51" data-snippet="速度">两条恒等式，含时约束也不破 · 速度</button></li>
+<li class="gloss-occ" data-block="17" data-start="181" data-end="183" data-snippet="速度"><button type="button" class="gloss-jump" data-block="17" data-start="181" data-end="183" data-snippet="速度">两条恒等式，含时约束也不破 · 速度</button></li>
+<li class="gloss-occ" data-block="17" data-start="282" data-end="284" data-snippet="速度"><button type="button" class="gloss-jump" data-block="17" data-start="282" data-end="284" data-snippet="速度">两条恒等式，含时约束也不破 · 速度</button></li>
+<li class="gloss-occ" data-block="32" data-start="58" data-end="60" data-snippet="速度"><button type="button" class="gloss-jump" data-block="32" data-start="58" data-end="60" data-snippet="速度">另一条路：让路径使作用量驻留 · 速度</button></li>
+<li class="gloss-occ" data-block="35" data-start="6" data-end="8" data-snippet="速度"><button type="button" class="gloss-jump" data-block="35" data-start="6" data-end="8" data-snippet="速度">算例：阿特伍德机，一个坐标给出全部运动 · 速度</button></li>
+<li class="gloss-occ" data-block="62" data-start="53" data-end="55" data-snippet="速度"><button type="button" class="gloss-jump" data-block="62" data-start="53" data-end="55" data-snippet="速度">练习 · 速度</button></li>
+<li class="gloss-occ" data-block="62" data-start="85" data-end="87" data-snippet="速度"><button type="button" class="gloss-jump" data-block="62" data-start="85" data-end="87" data-snippet="速度">练习 · 速度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0047" data-cat="C" data-name="函数" data-status="pending">
+<summary><span class="gloss-entry-name">函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一条规则，加上一份允许输入的清单，每个输入只对应一个输出。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把输入变成输出，本卷研究它的变化与累积。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="70" data-end="72" data-snippet="函数"><button type="button" class="gloss-jump" data-block="13" data-start="70" data-end="72" data-snippet="函数">两条恒等式，含时约束也不破 · 函数</button></li>
+<li class="gloss-occ" data-block="29" data-start="43" data-end="45" data-snippet="函数"><button type="button" class="gloss-jump" data-block="29" data-start="43" data-end="45" data-snippet="函数">组装：保守力与非保守力 · 函数</button></li>
+<li class="gloss-occ" data-block="47" data-start="37" data-end="39" data-snippet="函数"><button type="button" class="gloss-jump" data-block="47" data-start="37" data-end="39" data-snippet="函数">常见错误清单 · 函数</button></li>
+<li class="gloss-occ" data-block="59" data-start="41" data-end="43" data-snippet="函数"><button type="button" class="gloss-jump" data-block="59" data-start="41" data-end="43" data-snippet="函数">练习 · 函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0098" data-cat="C" data-name="可交换" data-status="pending">
+<summary><span class="gloss-entry-name">可交换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个运算先后做，结果相同。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">变分与求导在光滑条件下可交换。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="87" data-end="90" data-snippet="可交换"><button type="button" class="gloss-jump" data-block="14" data-start="87" data-end="90" data-snippet="可交换">两条恒等式，含时约束也不破 · 可交换</button></li>
+<li class="gloss-occ" data-block="15" data-start="48" data-end="51" data-snippet="可交换"><button type="button" class="gloss-jump" data-block="15" data-start="48" data-end="51" data-snippet="可交换">两条恒等式，含时约束也不破 · 可交换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0008" data-cat="C" data-name="坐标" data-status="pending">
+<summary><span class="gloss-entry-name">坐标</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">用来定位点或描述位形的一组数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">广义坐标不一定是长度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="196" data-end="198" data-snippet="坐标"><button type="button" class="gloss-jump" data-block="15" data-start="196" data-end="198" data-snippet="坐标">两条恒等式，含时约束也不破 · 坐标</button></li>
+<li class="gloss-occ" data-block="33" data-start="11" data-end="13" data-snippet="坐标"><button type="button" class="gloss-jump" data-block="33" data-start="11" data-end="13" data-snippet="坐标">算例：阿特伍德机，一个坐标给出全部运动 · 坐标</button></li>
+<li class="gloss-occ" data-block="39" data-start="2" data-end="4" data-snippet="坐标"><button type="button" class="gloss-jump" data-block="39" data-start="2" data-end="4" data-snippet="坐标">算例：阿特伍德机，一个坐标给出全部运动 · 坐标</button></li>
+<li class="gloss-occ" data-block="45" data-start="6" data-end="8" data-snippet="坐标"><button type="button" class="gloss-jump" data-block="45" data-start="6" data-end="8" data-snippet="坐标">常见错误清单 · 坐标</button></li>
+<li class="gloss-occ" data-block="45" data-start="29" data-end="31" data-snippet="坐标"><button type="button" class="gloss-jump" data-block="45" data-start="29" data-end="31" data-snippet="坐标">常见错误清单 · 坐标</button></li>
+<li class="gloss-occ" data-block="46" data-start="5" data-end="7" data-snippet="坐标"><button type="button" class="gloss-jump" data-block="46" data-start="5" data-end="7" data-snippet="坐标">常见错误清单 · 坐标</button></li>
+<li class="gloss-occ" data-block="50" data-start="5" data-end="7" data-snippet="坐标"><button type="button" class="gloss-jump" data-block="50" data-start="5" data-end="7" data-snippet="坐标">练习 · 坐标</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0064" data-cat="C" data-name="奇点" data-status="pending">
+<summary><span class="gloss-entry-name">奇点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">坐标换不动、参数失去区分能力的地方，比如球坐标的极点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">球面摆在 θ=0 处方位角没有定义。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="201" data-end="203" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="15" data-start="201" data-end="203" data-snippet="奇点">两条恒等式，含时约束也不破 · 奇点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0042" data-cat="C" data-name="端点" data-status="pending">
+<summary><span class="gloss-entry-name">端点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">区间的两个边界点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">变分时端点固定与否决定边界项去留。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="5" data-end="7" data-snippet="端点"><button type="button" class="gloss-jump" data-block="17" data-start="5" data-end="7" data-snippet="端点">两条恒等式，含时约束也不破 · 端点</button></li>
+<li class="gloss-occ" data-block="38" data-start="0" data-end="2" data-snippet="端点"><button type="button" class="gloss-jump" data-block="38" data-start="0" data-end="2" data-snippet="端点">算例：阿特伍德机，一个坐标给出全部运动 · 端点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0021" data-cat="C" data-name="位置" data-status="pending">
+<summary><span class="gloss-entry-name">位置</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">物体在空间中的地点，用坐标表示。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">位置对时间求导得速度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="16" data-end="18" data-snippet="位置"><button type="button" class="gloss-jump" data-block="17" data-start="16" data-end="18" data-snippet="位置">两条恒等式，含时约束也不破 · 位置</button></li>
+<li class="gloss-occ" data-block="29" data-start="40" data-end="42" data-snippet="位置"><button type="button" class="gloss-jump" data-block="29" data-start="40" data-end="42" data-snippet="位置">组装：保守力与非保守力 · 位置</button></li>
+<li class="gloss-occ" data-block="47" data-start="34" data-end="36" data-snippet="位置"><button type="button" class="gloss-jump" data-block="47" data-start="34" data-end="36" data-snippet="位置">常见错误清单 · 位置</button></li>
+<li class="gloss-occ" data-block="47" data-start="52" data-end="54" data-snippet="位置"><button type="button" class="gloss-jump" data-block="47" data-start="52" data-end="54" data-snippet="位置">常见错误清单 · 位置</button></li>
+<li class="gloss-occ" data-block="59" data-start="39" data-end="41" data-snippet="位置"><button type="button" class="gloss-jump" data-block="59" data-start="39" data-end="41" data-snippet="位置">练习 · 位置</button></li>
+<li class="gloss-occ" data-block="62" data-start="80" data-end="82" data-snippet="位置"><button type="button" class="gloss-jump" data-block="62" data-start="80" data-end="82" data-snippet="位置">练习 · 位置</button></li>
+<li class="gloss-occ" data-block="62" data-start="97" data-end="99" data-snippet="位置"><button type="button" class="gloss-jump" data-block="62" data-start="97" data-end="99" data-snippet="位置">练习 · 位置</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0054" data-cat="C" data-name="动能" data-status="pending">
+<summary><span class="gloss-entry-name">动能</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">由运动速度决定的能量，等于二分之一质量乘速度平方。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">拉格朗日量里的 T。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="6" data-end="8" data-snippet="动能"><button type="button" class="gloss-jump" data-block="18" data-start="6" data-end="8" data-snippet="动能">惯性项改写成动能的偏导 · 动能</button></li>
+<li class="gloss-occ" data-block="21" data-start="158" data-end="160" data-snippet="动能"><button type="button" class="gloss-jump" data-block="21" data-start="158" data-end="160" data-snippet="动能">惯性项改写成动能的偏导 · 动能</button></li>
+<li class="gloss-occ" data-block="35" data-start="0" data-end="2" data-snippet="动能"><button type="button" class="gloss-jump" data-block="35" data-start="0" data-end="2" data-snippet="动能">算例：阿特伍德机，一个坐标给出全部运动 · 动能</button></li>
+<li class="gloss-occ" data-block="40" data-start="75" data-end="77" data-snippet="动能"><button type="button" class="gloss-jump" data-block="40" data-start="75" data-end="77" data-snippet="动能">算例：阿特伍德机，一个坐标给出全部运动 · 动能</button></li>
+<li class="gloss-occ" data-block="60" data-start="78" data-end="80" data-snippet="动能"><button type="button" class="gloss-jump" data-block="60" data-start="78" data-end="80" data-snippet="动能">练习 · 动能</button></li>
+<li class="gloss-occ" data-block="61" data-start="41" data-end="43" data-snippet="动能"><button type="button" class="gloss-jump" data-block="61" data-start="41" data-end="43" data-snippet="动能">练习 · 动能</button></li>
+<li class="gloss-occ" data-block="62" data-start="69" data-end="71" data-snippet="动能"><button type="button" class="gloss-jump" data-block="62" data-start="69" data-end="71" data-snippet="动能">练习 · 动能</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0057" data-cat="C" data-name="自由粒子" data-status="pending">
+<summary><span class="gloss-entry-name">自由粒子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不受任何力、保持匀速直线运动的粒子。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">相图是一族水平直线。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="23" data-start="7" data-end="11" data-snippet="自由粒子"><button type="button" class="gloss-jump" data-block="23" data-start="7" data-end="11" data-snippet="自由粒子">惯性项改写成动能的偏导 · 自由粒子</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0001" data-cat="C" data-name="单摆" data-status="pending">
+<summary><span class="gloss-entry-name">单摆</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一根不可伸长的绳系一个质点，在重力下摆动的系统。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">小角度时近似成简谐振动。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="23" data-start="82" data-end="84" data-snippet="单摆"><button type="button" class="gloss-jump" data-block="23" data-start="82" data-end="84" data-snippet="单摆">惯性项改写成动能的偏导 · 单摆</button></li>
+<li class="gloss-occ" data-block="43" data-start="71" data-end="73" data-snippet="单摆"><button type="button" class="gloss-jump" data-block="43" data-start="71" data-end="73" data-snippet="单摆">常见错误清单 · 单摆</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0099" data-cat="C" data-name="保守力" data-status="pending">
+<summary><span class="gloss-entry-name">保守力</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">能写成势能负梯度的力，做功只跟起点和终点有关。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">重力、弹簧力都是保守力。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="24" data-start="3" data-end="6" data-snippet="保守力"><button type="button" class="gloss-jump" data-block="24" data-start="3" data-end="6" data-snippet="保守力">组装：保守力与非保守力 · 保守力</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0100" data-cat="C" data-name="非保守力" data-status="pending">
+<summary><span class="gloss-entry-name">非保守力</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不能写成势能梯度的力，例如摩擦、阻力。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">摩擦要作为广义力显式放在方程右边。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="24" data-start="7" data-end="11" data-snippet="非保守力"><button type="button" class="gloss-jump" data-block="24" data-start="7" data-end="11" data-snippet="非保守力">组装：保守力与非保守力 · 非保守力</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0071" data-cat="C" data-name="广义力" data-status="pending">
+<summary><span class="gloss-entry-name">广义力</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">真实力沿广义坐标变化方向投影后的分量，单位不一定是牛顿。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">角坐标对应的广义力是力矩。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="12" data-end="15" data-snippet="广义力"><button type="button" class="gloss-jump" data-block="25" data-start="12" data-end="15" data-snippet="广义力">组装：保守力与非保守力 · 广义力</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0059" data-cat="C" data-name="雅可比矩阵" data-status="pending">
+<summary><span class="gloss-entry-name">雅可比矩阵</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">由位置对广义坐标的偏导排成的矩阵，用来检查参数是否彼此独立。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">计算它的秩，判断坐标选得合不合法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="81" data-end="84" data-snippet="雅可比"><button type="button" class="gloss-jump" data-block="26" data-start="81" data-end="84" data-snippet="雅可比">组装：保守力与非保守力 · 雅可比</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0063" data-cat="C" data-name="满秩" data-status="pending">
+<summary><span class="gloss-entry-name">满秩</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">矩阵的秩达到最大，所有列都线性无关。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断一组广义坐标是否合法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="84" data-end="86" data-snippet="满秩"><button type="button" class="gloss-jump" data-block="26" data-start="84" data-end="86" data-snippet="满秩">组装：保守力与非保守力 · 满秩</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0072" data-cat="C" data-name="势能" data-status="pending">
+<summary><span class="gloss-entry-name">势能</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">由位置决定、储存起来的能量，力等于它的负梯度。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">重力势能、弹簧势能。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="28" data-start="7" data-end="9" data-snippet="势能"><button type="button" class="gloss-jump" data-block="28" data-start="7" data-end="9" data-snippet="势能">组装：保守力与非保守力 · 势能</button></li>
+<li class="gloss-occ" data-block="35" data-start="55" data-end="57" data-snippet="势能"><button type="button" class="gloss-jump" data-block="35" data-start="55" data-end="57" data-snippet="势能">算例：阿特伍德机，一个坐标给出全部运动 · 势能</button></li>
+<li class="gloss-occ" data-block="35" data-start="75" data-end="77" data-snippet="势能"><button type="button" class="gloss-jump" data-block="35" data-start="75" data-end="77" data-snippet="势能">算例：阿特伍德机，一个坐标给出全部运动 · 势能</button></li>
+<li class="gloss-occ" data-block="35" data-start="106" data-end="108" data-snippet="势能"><button type="button" class="gloss-jump" data-block="35" data-start="106" data-end="108" data-snippet="势能">算例：阿特伍德机，一个坐标给出全部运动 · 势能</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0101" data-cat="C" data-name="阻尼振子" data-status="pending">
+<summary><span class="gloss-entry-name">阻尼振子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">受到与速度成正比的阻力、振幅逐渐减小的振子。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">它的相体积会收缩，不能写成标准哈密顿方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="29" data-start="80" data-end="84" data-snippet="阻尼振子"><button type="button" class="gloss-jump" data-block="29" data-start="80" data-end="84" data-snippet="阻尼振子">组装：保守力与非保守力 · 阻尼振子</button></li>
+<li class="gloss-occ" data-block="56" data-start="5" data-end="9" data-snippet="阻尼振子"><button type="button" class="gloss-jump" data-block="56" data-start="5" data-end="9" data-snippet="阻尼振子">练习 · 阻尼振子</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0050" data-cat="C" data-name="量纲" data-status="pending">
+<summary><span class="gloss-entry-name">量纲</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个量由哪些基本单位拼成的配方。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">等号两边、相加的每一项量纲必须一致。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="29" data-start="195" data-end="197" data-snippet="量纲"><button type="button" class="gloss-jump" data-block="29" data-start="195" data-end="197" data-snippet="量纲">组装：保守力与非保守力 · 量纲</button></li>
+<li class="gloss-occ" data-block="41" data-start="0" data-end="2" data-snippet="量纲"><button type="button" class="gloss-jump" data-block="41" data-start="0" data-end="2" data-snippet="量纲">算例：阿特伍德机，一个坐标给出全部运动 · 量纲</button></li>
+<li class="gloss-occ" data-block="59" data-start="67" data-end="69" data-snippet="量纲"><button type="button" class="gloss-jump" data-block="59" data-start="67" data-end="69" data-snippet="量纲">练习 · 量纲</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0087" data-cat="C" data-name="作用量" data-status="pending">
+<summary><span class="gloss-entry-name">作用量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">拉格朗日量沿时间累积得到的数，真实路径让它的变分为零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">最小作用量原理的核心。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="9" data-end="12" data-snippet="作用量"><button type="button" class="gloss-jump" data-block="30" data-start="9" data-end="12" data-snippet="作用量">另一条路：让路径使作用量驻留 · 作用量</button></li>
+<li class="gloss-occ" data-block="31" data-start="43" data-end="46" data-snippet="作用量"><button type="button" class="gloss-jump" data-block="31" data-start="43" data-end="46" data-snippet="作用量">另一条路：让路径使作用量驻留 · 作用量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0102" data-cat="P" data-name="欧拉" data-status="pending">
+<summary><span class="gloss-entry-name">欧拉</span><span class="gloss-entry-cat" data-cat="P">人物·史实</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">瑞士数学家，在刚体转动、变分法和微分方程都有奠基性工作。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when">18 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">讲欧拉角、欧拉方程、齐次函数定理时提到他。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="19" data-end="21" data-snippet="欧拉"><button type="button" class="gloss-jump" data-block="31" data-start="19" data-end="21" data-snippet="欧拉">另一条路：让路径使作用量驻留 · 欧拉</button></li>
+<li class="gloss-occ" data-block="31" data-start="78" data-end="80" data-snippet="欧拉"><button type="button" class="gloss-jump" data-block="31" data-start="78" data-end="80" data-snippet="欧拉">另一条路：让路径使作用量驻留 · 欧拉</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0103" data-cat="P" data-name="拉格朗日" data-status="pending">
+<summary><span class="gloss-entry-name">拉格朗日</span><span class="gloss-entry-cat" data-cat="P">人物·史实</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">法国数学家和力学家，把力学改写成以能量为起点的分析形式。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when">18 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">讲拉格朗日量、欧拉–拉格朗日方程时提到他。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="22" data-end="26" data-snippet="拉格朗日"><button type="button" class="gloss-jump" data-block="31" data-start="22" data-end="26" data-snippet="拉格朗日">另一条路：让路径使作用量驻留 · 拉格朗日</button></li>
+<li class="gloss-occ" data-block="31" data-start="81" data-end="85" data-snippet="拉格朗日"><button type="button" class="gloss-jump" data-block="31" data-start="81" data-end="85" data-snippet="拉格朗日">另一条路：让路径使作用量驻留 · 拉格朗日</button></li>
+<li class="gloss-occ" data-block="32" data-start="76" data-end="80" data-snippet="拉格朗日"><button type="button" class="gloss-jump" data-block="32" data-start="76" data-end="80" data-snippet="拉格朗日">另一条路：让路径使作用量驻留 · 拉格朗日</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0104" data-cat="C" data-name="驻值" data-status="pending">
+<summary><span class="gloss-entry-name">驻值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数或泛函的一阶变分为零，斜率在原地变平。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">驻值可以是极小、极大或鞍点。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="73" data-end="75" data-snippet="驻值"><button type="button" class="gloss-jump" data-block="31" data-start="73" data-end="75" data-snippet="驻值">另一条路：让路径使作用量驻留 · 驻值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0105" data-cat="C" data-name="对称性" data-status="pending">
+<summary><span class="gloss-entry-name">对称性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">对系统做某种变换后，描述它的规律保持不变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">连续对称性会生出守恒量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="123" data-end="126" data-snippet="对称性"><button type="button" class="gloss-jump" data-block="31" data-start="123" data-end="126" data-snippet="对称性">另一条路：让路径使作用量驻留 · 对称性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0077" data-cat="C" data-name="守恒量" data-status="pending">
+<summary><span class="gloss-entry-name">守恒量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">沿运动轨迹始终保持同一个值的量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">能量、动量、角动量都是守恒量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="128" data-end="131" data-snippet="守恒量"><button type="button" class="gloss-jump" data-block="31" data-start="128" data-end="131" data-snippet="守恒量">另一条路：让路径使作用量驻留 · 守恒量</button></li>
+<li class="gloss-occ" data-block="55" data-start="27" data-end="30" data-snippet="守恒量"><button type="button" class="gloss-jump" data-block="55" data-start="27" data-end="30" data-snippet="守恒量">练习 · 守恒量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0085" data-cat="C" data-name="电磁场" data-status="pending">
+<summary><span class="gloss-entry-name">电磁场</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">由电场和磁场组成、通过电荷起作用的空间分布。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">带电粒子的拉格朗日量里出现标势和矢势。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="65" data-end="68" data-snippet="电磁场"><button type="button" class="gloss-jump" data-block="32" data-start="65" data-end="68" data-snippet="电磁场">另一条路：让路径使作用量驻留 · 电磁场</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0106" data-cat="C" data-name="阿特伍德机" data-status="pending">
+<summary><span class="gloss-entry-name">阿特伍德机</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一根绳跨过定滑轮、两端挂不同质量的装置。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用一个坐标就能写出全部运动。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="33" data-start="3" data-end="8" data-snippet="阿特伍德机"><button type="button" class="gloss-jump" data-block="33" data-start="3" data-end="8" data-snippet="阿特伍德机">算例：阿特伍德机，一个坐标给出全部运动 · 阿特伍德机</button></li>
+<li class="gloss-occ" data-block="60" data-start="5" data-end="10" data-snippet="阿特伍德机"><button type="button" class="gloss-jump" data-block="60" data-start="5" data-end="10" data-snippet="阿特伍德机">练习 · 阿特伍德机</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0107" data-cat="C" data-name="乘子法" data-status="pending">
+<summary><span class="gloss-entry-name">乘子法</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不消去约束，而是给每条约束配一个乘子，把约束和运动方程一起解。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">需要求绳子、杆的受力时用它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="38" data-start="135" data-end="138" data-snippet="乘子法"><button type="button" class="gloss-jump" data-block="38" data-start="135" data-end="138" data-snippet="乘子法">算例：阿特伍德机，一个坐标给出全部运动 · 乘子法</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0108" data-cat="C" data-name="特例" data-status="pending">
+<summary><span class="gloss-entry-name">特例</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把参数取成特别简单的值，用来检查结论是否退化成已知事实。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">检验公式最省事的办法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="40" data-start="205" data-end="207" data-snippet="特例"><button type="button" class="gloss-jump" data-block="40" data-start="205" data-end="207" data-snippet="特例">算例：阿特伍德机，一个坐标给出全部运动 · 特例</button></li>
+<li class="gloss-occ" data-block="63" data-start="129" data-end="131" data-snippet="特例"><button type="button" class="gloss-jump" data-block="63" data-start="129" data-end="131" data-snippet="特例">练习 · 特例</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0066" data-cat="C" data-name="转动惯量" data-status="pending">
+<summary><span class="gloss-entry-name">转动惯量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">质量乘到转轴距离平方的累加，衡量绕一根轴转动的难易。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">细杆绕质心是 mL²/12，绕一端是 mL²/3。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="41" data-start="70" data-end="74" data-snippet="转动惯量"><button type="button" class="gloss-jump" data-block="41" data-start="70" data-end="74" data-snippet="转动惯量">算例：阿特伍德机，一个坐标给出全部运动 · 转动惯量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0052" data-cat="C" data-name="轨迹" data-status="pending">
+<summary><span class="gloss-entry-name">轨迹</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">运动物体在空间或相空间中走过的一条线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">相轨迹、双摆末端的轨迹。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="44" data-start="4" data-end="6" data-snippet="轨迹"><button type="button" class="gloss-jump" data-block="44" data-start="4" data-end="6" data-snippet="轨迹">常见错误清单 · 轨迹</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0037" data-cat="C" data-name="曲线" data-status="pending">
+<summary><span class="gloss-entry-name">曲线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面或空间里连续弯曲的一条线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">相轨道、路径、轨迹都是曲线。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="45" data-start="4" data-end="6" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="45" data-start="4" data-end="6" data-snippet="曲线">常见错误清单 · 曲线</button></li>
+<li class="gloss-occ" data-block="46" data-start="3" data-end="5" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="46" data-start="3" data-end="5" data-snippet="曲线">常见错误清单 · 曲线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0109" data-cat="C" data-name="离心力" data-status="pending">
+<summary><span class="gloss-entry-name">离心力</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在旋转参考系里把物体往外推的惯性力，大小与角速度平方成正比。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">极坐标的 r 方程里出现 m r φ̇²。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="45" data-start="114" data-end="117" data-snippet="离心力"><button type="button" class="gloss-jump" data-block="45" data-start="114" data-end="117" data-snippet="离心力">常见错误清单 · 离心力</button></li>
+<li class="gloss-occ" data-block="50" data-start="72" data-end="75" data-snippet="离心力"><button type="button" class="gloss-jump" data-block="50" data-start="72" data-end="75" data-snippet="离心力">练习 · 离心力</button></li>
+<li class="gloss-occ" data-block="53" data-start="41" data-end="44" data-snippet="离心力"><button type="button" class="gloss-jump" data-block="53" data-start="41" data-end="44" data-snippet="离心力">练习 · 离心力</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0020" data-cat="C" data-name="能量" data-status="pending">
+<summary><span class="gloss-entry-name">能量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">系统做功的本领，可以储存、转移和转化。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">动能加势能是最常见的机械能。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="47" data-start="67" data-end="69" data-snippet="能量"><button type="button" class="gloss-jump" data-block="47" data-start="67" data-end="69" data-snippet="能量">常见错误清单 · 能量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0043" data-cat="C" data-name="平面" data-status="pending">
+<summary><span class="gloss-entry-name">平面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">向两个方向无限铺开的平坦面。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">双摆的位形空间是一张平面。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="50" data-start="26" data-end="28" data-snippet="平面"><button type="button" class="gloss-jump" data-block="50" data-start="26" data-end="28" data-snippet="平面">练习 · 平面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0110" data-cat="T" data-name="角动量守恒" data-status="pending">
+<summary><span class="gloss-entry-name">角动量守恒</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">没有外力矩时，系统绕某一点的角动量保持不变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">中心力、开普勒问题都靠它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="54" data-start="145" data-end="150" data-snippet="角动量守恒"><button type="button" class="gloss-jump" data-block="54" data-start="145" data-end="150" data-snippet="角动量守恒">练习 · 角动量守恒</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0111" data-cat="C" data-name="循环坐标" data-status="pending">
+<summary><span class="gloss-entry-name">循环坐标</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">拉格朗日量里不出现的坐标，对应的广义动量守恒。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">中心力问题里的方位角就是循环坐标。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="55" data-start="16" data-end="20" data-snippet="循环坐标"><button type="button" class="gloss-jump" data-block="55" data-start="16" data-end="20" data-snippet="循环坐标">练习 · 循环坐标</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0084" data-cat="C" data-name="非保守广义力" data-status="pending">
+<summary><span class="gloss-entry-name">非保守广义力</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不能并进势能、要单独放在方程右边的广义力。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">摩擦、阻尼项都这样处理。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="57" data-start="35" data-end="41" data-snippet="非保守广义力"><button type="button" class="gloss-jump" data-block="57" data-start="35" data-end="41" data-snippet="非保守广义力">练习 · 非保守广义力</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol03-0044" data-cat="C" data-name="参数" data-status="pending">
+<summary><span class="gloss-entry-name">参数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">可以调、但一旦选定就固定的量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">生成函数、含时参数都用它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="63" data-start="135" data-end="137" data-snippet="参数"><button type="button" class="gloss-jump" data-block="63" data-start="135" data-end="137" data-snippet="参数">练习 · 参数</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L2-03.html"><span class="dir">上一课 · L2-03</span><span class="to">← 拉格朗日量：为什么是 T−V</span></a><a class="next" href="L2-05.html"><span class="dir">下一课 · L2-05</span><span class="to">第一批算例：单摆、双摆与旋转圆环 →</span></a></nav>
 
 </article>
@@ -464,5 +1412,9 @@
   })();
 })();
 </script>
+<!-- formula-card:js -->
+<script src="../data/formulas/vol03/L2-04.js"></script>
+<script src="../assets/formula-card.js"></script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

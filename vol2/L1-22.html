@@ -7,6 +7,9 @@
 <meta name="author" content="朱纯">
 <link rel="stylesheet" href="assets/katex.css">
 <link rel="stylesheet" href="assets/base.css">
+<!-- formula-card:css -->
+<link rel="stylesheet" href="../assets/formula-card.css">
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -26,7 +29,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 2 卷 · 第 3 章 · L1-22</span></div>
   <h1>积分号下求导与含参积分</h1>
-  <p class="standfirst">有一类函数没有初等表达式，只有一个积分定义：\(F(t)=\int_a^b f(x,t)\,\mathrm dx\)。要研究它，得从积分内部下手——先问它连不连续，再问能不能把求导搬进去，最后问端点也动时多出来的是什么。</p>
+  <p class="standfirst">有一类<span class="term" data-cat="C" data-term="t-vol02-0022" data-block="1" data-start="3" data-end="5" tabindex="0">函数</span>没有初等表达式，只有一个<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="1" data-start="17" data-end="19" tabindex="0">积分</span>定义：\(F(t)=\int_a^b f(x,t)\,\mathrm dx\)。要研究它，得从积分内部下手——先问它连不<span class="term" data-cat="C" data-term="t-vol02-0026" data-block="1" data-start="79" data-end="81" tabindex="0">连续</span>，再问能不能把求导搬进去，最后问<span class="term" data-cat="C" data-term="t-vol02-0093" data-block="1" data-start="97" data-end="99" tabindex="0">端点</span>也动时多出来的是什么。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 3 学时</span>
@@ -35,25 +38,25 @@
   </div>
 </header>
 
-<p class="lede">积一次分，把 \(t\) 消掉，得到的是一个数；让 \(t\) 走动，得到的就是一条曲线。这条曲线能不能画、能不能求斜率，全看 \(f\) 在矩形上有多“听话”。这一节只做一件事：把“听话”翻译成可以检验的条件。</p>
+<p class="lede">积一次分，把 \(t\) 消掉，得到的是一个数；让 \(t\) 走动，得到的就是一条<span class="term" data-cat="C" data-term="t-vol02-0054" data-block="2" data-start="42" data-end="44" tabindex="0">曲线</span>。这条曲线能不能画、能不能求<span class="term" data-cat="C" data-term="t-vol02-0009" data-block="2" data-start="58" data-end="60" tabindex="0">斜率</span>，全看 \(f\) 在矩形上有多“听话”。这一节只做一件事：把“听话”翻译成可以检验的条件。</p>
 
-<h2 id="s-L1-22-01">参数是积分时不许动的那个字母</h2>
+<h2 id="s-L1-22-01"><span class="term" data-cat="C" data-term="t-vol02-0115" data-block="3" data-start="0" data-end="2" tabindex="0">参数</span>是<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="3" data-start="3" data-end="5" tabindex="0">积分</span>时不许动的那个字母</h2>
 
-<p>固定 \(t\)，对 \(x\) 从 \(a\) 积到 \(b\)，得到一个数。让 \(t\) 在 \([c,d]\) 上跑，每个 \(t\) 对应一个数，于是积分定义了一个函数</p>
+<p>固定 \(t\)，对 \(x\) 从 \(a\) 积到 \(b\)，得到一个数。让 \(t\) 在 \([c,d]\) 上跑，每个 \(t\) 对应一个数，于是积分定义了一个<span class="term" data-cat="C" data-term="t-vol02-0022" data-block="4" data-start="87" data-end="89" tabindex="0">函数</span></p>
 
 <div class="eq" id="eq-2-3-22-01">
   \[ F(t)=\int_a^b f(x,t)\,\mathrm dx,\qquad t\in[c,d]. \]
 </div>
 
-<p>积分时 \(t\) 是常数，这一点不写清就会犯低级错：把 \(t\) 也当成积分变量，或者把 \(\dfrac{\partial f}{\partial t}\) 写成全导数。</p>
+<p>积分时 \(t\) 是<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="5" data-start="11" data-end="13" tabindex="0">常数</span>，这一点不写清就会犯低级错：把 \(t\) 也当成积分<span class="term" data-cat="C" data-term="t-vol02-0058" data-block="5" data-start="40" data-end="42" tabindex="0">变量</span>，或者把 \(\dfrac{\partial f}{\partial t}\) 写成<span class="term" data-cat="C" data-term="t-vol02-0183" data-block="5" data-start="84" data-end="87" tabindex="0">全导数</span>。</p>
 
-<p>先看连续性。设 \(f\) 在闭矩形 \(R=[a,b]\times[c,d]\) 上连续。闭矩形有界闭，连续函数在上面一致连续（L1-02 的定理推广到多元，证明靠有限覆盖）。于是对任意 \(\varepsilon&gt;0\)，存在 \(\delta&gt;0\)，只要 \(|t-t_0|&lt;\delta\)，就有</p>
+<p>先看<span class="term" data-cat="C" data-term="t-vol02-0026" data-block="6" data-start="2" data-end="4" tabindex="0">连续</span>性。设 \(f\) 在闭矩形 \(R=[a,b]\times[c,d]\) 上连续。闭矩形<span class="term" data-cat="C" data-term="t-vol02-0018" data-block="6" data-start="49" data-end="51" tabindex="0">有界</span>闭，连续函数在上面<span class="term" data-cat="C" data-term="t-vol02-0187" data-block="6" data-start="60" data-end="64" tabindex="0">一致连续</span>（L1-02 的定理推广到多元，证明靠有限覆盖）。于是对任意 \(\varepsilon&gt;0\)，存在 \(\delta&gt;0\)，只要 \(|t-t_0|&lt;\delta\)，就有</p>
 
 <div class="eq" id="eq-2-3-22-02">
   \[ |f(x,t)-f(x,t_0)|&lt;\frac{\varepsilon}{b-a}\quad\text{对所有 }x\in[a,b]\text{ 同时成立}. \]
 </div>
 
-<p>“同时”两个字是全部的重量。\(\delta\) 与 \(x\) 无关，误差就能一致地压到 \(\varepsilon/(b-a)\)，再积分：</p>
+<p>“同时”两个字是全部的重量。\(\delta\) 与 \(x\) 无关，<span class="term" data-cat="C" data-term="t-vol02-0017" data-block="7" data-start="36" data-end="38" tabindex="0">误差</span>就能一致地压到 \(\varepsilon/(b-a)\)，再积分：</p>
 
 <div class="eq" id="eq-2-3-22-03">
   \[ |F(t)-F(t_0)|\le\int_a^b|f(x,t)-f(x,t_0)|\,\mathrm dx&lt;\frac{\varepsilon}{b-a}(b-a)=\varepsilon. \]
@@ -61,11 +64,11 @@
 
 <p>如果只有逐点连续，\(\delta\) 会随 \(x\) 变，每个点各让一步，合起来就没有公共的步长，积分后的误差控制不住。一致连续在这里不是技术细节，它是论证能成立的原因。</p>
 
-<p>这条结论的实用形式是：极限与积分可以交换，\(\lim_{t\to t_0}F(t)=\int_a^b\lim_{t\to t_0}f(x,t)\,\mathrm dx\)。以后遇到含参积分求极限，先想这一条，别硬算。</p>
+<p>这条结论的实用形式是：<span class="term" data-cat="C" data-term="t-vol02-0005" data-block="9" data-start="11" data-end="13" tabindex="0">极限</span>与积分可以交换，\(\lim_{t\to t_0}F(t)=\int_a^b\lim_{t\to t_0}f(x,t)\,\mathrm dx\)。以后遇到<span class="term" data-cat="C" data-term="t-vol02-0206" data-block="9" data-start="91" data-end="95" tabindex="0">含参积分</span>求极限，先想这一条，别硬算。</p>
 
-<h2 id="s-L1-22-02">把求导搬进积分号</h2>
+<h2 id="s-L1-22-02">把求导搬进<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="10" data-start="5" data-end="7" tabindex="0">积分</span>号</h2>
 
-<p>再设 \(f_t\) 也在 \(R\) 上连续。先算差商，把差商写进积分，再对每个固定的 \(x\) 用一元中值定理（L1-06）：</p>
+<p>再设 \(f_t\) 也在 \(R\) 上<span class="term" data-cat="C" data-term="t-vol02-0026" data-block="11" data-start="21" data-end="23" tabindex="0">连续</span>。先算<span class="term" data-cat="C" data-term="t-vol02-0057" data-block="11" data-start="26" data-end="28" tabindex="0">差商</span>，把差商写进积分，再对每个固定的 \(x\) 用一元<span class="term" data-cat="T" data-term="t-vol02-0050" data-block="11" data-start="54" data-end="58" tabindex="0">中值定理</span>（L1-06）：</p>
 
 <div class="eq" id="eq-2-3-22-04">
   \[ \frac{F(t+h)-F(t)}{h}=\int_a^b\frac{f(x,t+h)-f(x,t)}{h}\,\mathrm dx=\int_a^b f_t(x,t+\theta_x h)\,\mathrm dx. \]
@@ -73,13 +76,13 @@
 
 <p>这里的 \(\theta_x\in(0,1)\) 可能依赖 \(x\)。不能把它当成同一个数提到积分外——这是整条论证最容易翻车的一步，也是很多“证明”偷偷作弊的地方。</p>
 
-<p>与目标 \(\int_a^b f_t(x,t)\mathrm dx\) 相减，误差是</p>
+<p>与目标 \(\int_a^b f_t(x,t)\mathrm dx\) 相减，<span class="term" data-cat="C" data-term="t-vol02-0017" data-block="13" data-start="39" data-end="41" tabindex="0">误差</span>是</p>
 
 <div class="eq" id="eq-2-3-22-05">
   \[ \left|\frac{F(t+h)-F(t)}{h}-\int_a^b f_t(x,t)\,\mathrm dx\right|\le\int_a^b\left|f_t(x,t+\theta_xh)-f_t(x,t)\right|\mathrm dx. \]
 </div>
 
-<p>\(f_t\) 在 \(R\) 上一致连续，所以不管 \(\theta_x\) 怎么随 \(x\) 变，右边都被一致压小，\(h\to0\) 时趋于 0。于是</p>
+<p>\(f_t\) 在 \(R\) 上<span class="term" data-cat="C" data-term="t-vol02-0187" data-block="14" data-start="17" data-end="21" tabindex="0">一致连续</span>，所以不管 \(\theta_x\) 怎么随 \(x\) 变，右边都被一致压小，\(h\to0\) 时趋于 0。于是</p>
 
 <div class="eq" id="eq-2-3-22-06">
   \[ F'(t)=\int_a^b f_t(x,t)\,\mathrm dx=\int_a^b\frac{\partial f}{\partial t}(x,t)\,\mathrm dx. \]
@@ -88,18 +91,18 @@
 <p>两个条件各管一件事：中值定理把差商换成 \(f_t\) 的积分，一致连续保证换完之后误差还能统一压小。少一条，交换就可能不成立。</p>
 
 <figure class="lab" id="fig-param">
-  <div class="lab-head"><span class="fig-no">图 3-16</span><h3>参数一动，面积跟着动</h3></div>
+  <div class="lab-head"><span class="fig-no">图 3-16</span><h3><span class="term" data-cat="C" data-term="t-vol02-0115" data-block="16" data-start="0" data-end="2" tabindex="0">参数</span>一动，面积跟着动</h3></div>
   <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="含参积分的被积函数与积分值"></svg></div>
   <div class="lab-controls">
     <div class="ctrl"><label for="s-par">参数 \(t\) <output id="o-par">1.00</output></label><input id="s-par" type="range" min="0" max="3" step="0.05" value="1" data-dp="2"></div>
     <div class="readout" id="param-read">t = 1.00　∫₀^8 截断值 0.5002　1/(1+t²) = 0.5000</div>
   </div>
-  <figcaption class="lab-foot"><p>左图是被积函数 \(e^{-x}\cos(tx)\)，青为正、朱红为负，阴影是到 \(x=8\) 的截断积分；右图是 \(F(t)=\int_0^\infty e^{-x}\cos(tx)\mathrm dx=1/(1+t^2)\)，红点对应同一 \(t\)。\(t=0\) 时不振荡，整块面积 1；\(t\) 一大，正负交替变快，相消得只剩 \(1/(1+t^2)\)，\(t=3\) 时 0.1。截断值与公式值只差 \(10^{-4}\) 量级，那正是被切掉的尾巴：\(e^{-8}=3.4\times10^{-4}\)。</p></figcaption>
+  <figcaption class="lab-foot"><p>左图是<span class="term" data-cat="C" data-term="t-vol02-0135" data-block="17" data-start="3" data-end="7" tabindex="0">被积函数</span> \(e^{-x}\cos(tx)\)，青为正、朱红为负，阴影是到 \(x=8\) 的截断积分；右图是 \(F(t)=\int_0^\infty e^{-x}\cos(tx)\mathrm dx=1/(1+t^2)\)，红点对应同一 \(t\)。\(t=0\) 时不振荡，整块面积 1；\(t\) 一大，正负交替变快，相消得只剩 \(1/(1+t^2)\)，\(t=3\) 时 0.1。截断值与公式值只差 \(10^{-4}\) 量级，那正是被切掉的尾巴：\(e^{-8}=3.4\times10^{-4}\)。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-22-03">端点也动：多出来的一块</h2>
+<h2 id="s-L1-22-03"><span class="term" data-cat="C" data-term="t-vol02-0093" data-block="18" data-start="0" data-end="2" tabindex="0">端点</span>也动：多出来的一块</h2>
 
-<p>上下限依赖 \(t\) 时，\(F(t)=\int_{a(t)}^{b(t)}f(x,t)\,\mathrm dx\)。面积的变化来自三处：曲线本身升降、右端点右扫出一条、左端点左扫出一条。把 \(F\) 看成 \(G\bigl(b(t),a(t),t\bigr)\) 用链式法则（L1-18）：</p>
+<p>上下限依赖 \(t\) 时，\(F(t)=\int_{a(t)}^{b(t)}f(x,t)\,\mathrm dx\)。面积的变化来自三处：<span class="term" data-cat="C" data-term="t-vol02-0054" data-block="19" data-start="70" data-end="72" tabindex="0">曲线</span>本身升降、右端点右扫出一条、左端点左扫出一条。把 \(F\) 看成 \(G\bigl(b(t),a(t),t\bigr)\) 用<span class="term" data-cat="T" data-term="t-vol02-0065" data-block="19" data-start="136" data-end="140" tabindex="0">链式法则</span>（L1-18）：</p>
 
 <div class="eq" id="eq-2-3-22-07">
   \[ F'(t)=\int_{a(t)}^{b(t)}f_t(x,t)\,\mathrm dx+f\bigl(b(t),t\bigr)b'(t)-f\bigl(a(t),t\bigr)a'(t). \]
@@ -114,16 +117,16 @@
     <div class="ctrl"><label for="s-bd">参数 \(t\) <output id="o-bd">1.00</output></label><input id="s-bd" type="range" min="0.4" max="1.25" step="0.01" value="1" data-dp="2"></div>
     <div class="readout" id="bd-read">t = 1.00　ΔF = 1.089　带 0.300　右条 0.789</div>
   </div>
-  <figcaption class="lab-foot"><p>\(F(t)=\int_0^t(x^2+t)\,\mathrm dx\)，青色实线是 \(t\) 时刻的被积函数，朱红虚线是 \(t+\Delta t\) 时刻的（\(\Delta t=0.3\)）。面积增量分两块：两曲线之间的青色带，高 \(\Delta t\)，长 \(t\)，面积 \(t\,\Delta t\)；右端新扫出的朱红竖条，面积约 \(f(t,t)\Delta t=(t^2+t)\Delta t\)。两块相加正是 \(\Delta F\)：\(t=1\) 时 \(0.300+0.789=1.089\)。左端固定在 0，所以第三项为零——\(a(t)\) 也动时，左边会多出一块要减掉的。</p></figcaption>
+  <figcaption class="lab-foot"><p>\(F(t)=\int_0^t(x^2+t)\,\mathrm dx\)，青色实线是 \(t\) 时刻的<span class="term" data-cat="C" data-term="t-vol02-0135" data-block="22" data-start="52" data-end="56" tabindex="0">被积函数</span>，朱红虚线是 \(t+\Delta t\) 时刻的（\(\Delta t=0.3\)）。面积增量分两块：<span class="term" data-cat="C" data-term="t-vol02-0154" data-block="22" data-start="108" data-end="113" tabindex="0">两曲线之间</span>的青色带，高 \(\Delta t\)，长 \(t\)，面积 \(t\,\Delta t\)；右端新扫出的朱红竖条，面积约 \(f(t,t)\Delta t=(t^2+t)\Delta t\)。两块相加正是 \(\Delta F\)：\(t=1\) 时 \(0.300+0.789=1.089\)。左端固定在 0，所以第三项为零——\(a(t)\) 也动时，左边会多出一块要减掉的。</p></figcaption>
 </figure>
 
 <h2 id="s-L1-22-04">条件不是装饰：一个反例</h2>
 
-<p>看 \(F(t)=\int_0^\infty\frac{\sin(tx)}{x}\,\mathrm dx\)。\(t&gt;0\) 时它收敛，且恒等于 \(\pi/2\)（狄利克雷积分，L1-16 提过同类的条件收敛）；\(t=0\) 时被积函数恒为 0，\(F(0)=0\)。所以这条曲线在 \(t=0\) 处是断的：右边一路平在 1.5708，左脚却踩在 0 上。</p>
+<p>看 \(F(t)=\int_0^\infty\frac{\sin(tx)}{x}\,\mathrm dx\)。\(t&gt;0\) 时它<span class="term" data-cat="C" data-term="t-vol02-0011" data-block="24" data-start="65" data-end="67" tabindex="0">收敛</span>，且恒等于 \(\pi/2\)（<span class="term" data-cat="P" data-term="t-vol02-0207" data-block="24" data-start="83" data-end="87" tabindex="0">狄利克雷</span><span class="term" data-cat="C" data-term="t-vol02-0035" data-block="24" data-start="87" data-end="89" tabindex="0">积分</span>，L1-16 提过同类的<span class="term" data-cat="C" data-term="t-vol02-0125" data-block="24" data-start="101" data-end="105" tabindex="0">条件收敛</span>）；\(t=0\) 时<span class="term" data-cat="C" data-term="t-vol02-0135" data-block="24" data-start="116" data-end="120" tabindex="0">被积函数</span>恒为 0，\(F(0)=0\)。所以这条<span class="term" data-cat="C" data-term="t-vol02-0054" data-block="24" data-start="140" data-end="142" tabindex="0">曲线</span>在 \(t=0\) 处是断的：右边一路平在 1.5708，左脚却踩在 0 上。</p>
 
-<p>若不管条件，直接在积分号下求导：\(F'(t)=\int_0^\infty\cos(tx)\,\mathrm dx\)。这个积分对任何 \(t\) 都不收敛——被积函数不趋于零，振荡也不衰减。而真实的导数是 \(F'(t)=0\)（\(t&gt;0\) 时是常数）。公式给出的东西根本不存在。</p>
+<p>若不管条件，直接在<span class="term" data-cat="T" data-term="t-vol02-0208" data-block="25" data-start="9" data-end="15" tabindex="0">积分号下求导</span>：\(F'(t)=\int_0^\infty\cos(tx)\,\mathrm dx\)。这个积分对任何 \(t\) 都不收敛——被积函数不趋于零，振荡也不<span class="term" data-cat="C" data-term="t-vol02-0129" data-block="25" data-start="93" data-end="95" tabindex="0">衰减</span>。而真实的<span class="term" data-cat="C" data-term="t-vol02-0029" data-block="25" data-start="100" data-end="102" tabindex="0">导数</span>是 \(F'(t)=0\)（\(t&gt;0\) 时是<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="25" data-start="126" data-end="128" tabindex="0">常数</span>）。公式给出的东西根本不存在。</p>
 
-<p>错在哪里：区间无穷，\(f_t=\cos(tx)\) 找不到可积的控制函数。\(|\cos(tx)|\le1\) 成立，可常数 1 在 \([0,\infty)\) 上不可积。一致连续的论证失效，交换也就没有依据。</p>
+<p>错在哪里：<span class="term" data-cat="C" data-term="t-vol02-0048" data-block="26" data-start="5" data-end="7" tabindex="0">区间</span>无穷，\(f_t=\cos(tx)\) 找不到<span class="term" data-cat="C" data-term="t-vol02-0131" data-block="26" data-start="30" data-end="32" tabindex="0">可积</span>的控制<span class="term" data-cat="C" data-term="t-vol02-0022" data-block="26" data-start="35" data-end="37" tabindex="0">函数</span>。\(|\cos(tx)|\le1\) 成立，可常数 1 在 \([0,\infty)\) 上不可积。<span class="term" data-cat="C" data-term="t-vol02-0187" data-block="26" data-start="88" data-end="92" tabindex="0">一致连续</span>的论证失效，交换也就没有依据。</p>
 
 <figure class="lab" id="fig-dir">
   <div class="lab-head"><span class="fig-no">图 3-18</span><h3>每个 t 都平滑，t = 0 处却断了</h3></div>
@@ -132,14 +135,14 @@
     <div class="ctrl"><label for="s-dr">参数 \(t\) <output id="o-dr">1.00</output></label><input id="s-dr" type="range" min="0" max="3" step="0.02" value="1" data-dp="2"></div>
     <div class="readout" id="dr-read">t = 1.00　截到 40 的积分 1.5870　极限 π/2 = 1.5708</div>
   </div>
-  <figcaption class="lab-foot"><p>左图是 \(\sin(tx)/x\)，右图是它的积分值随 \(t\) 的变化。\(t&gt;0\) 时右图是一条平线 \(\pi/2\)，红点永远落在上面；把 \(t\) 拖到 0，被积函数整条压平到 0，积分掉到 0——红点离开平线，曲线断开。截断在 \(x=40\) 的积分与 \(\pi/2\) 的差是 \(O(1/(40t))\)：\(t=1\) 时 1.5870（偏大 0.016），\(t=3\) 时 1.5640（偏小 0.007）。它不是单调逼近，而是绕着极限振荡；\(t\) 越大，摆幅越小。正是这条断点让“积分号下求导”在这里失效。</p></figcaption>
+  <figcaption class="lab-foot"><p>左图是 \(\sin(tx)/x\)，右图是它的积分值随 \(t\) 的变化。\(t&gt;0\) 时右图是一条平线 \(\pi/2\)，红点永远落在上面；把 \(t\) 拖到 0，被积函数整条压平到 0，积分掉到 0——红点离开平线，曲线断开。截断在 \(x=40\) 的积分与 \(\pi/2\) 的差是 \(O(1/(40t))\)：\(t=1\) 时 1.5870（偏大 0.016），\(t=3\) 时 1.5640（偏小 0.007）。它不是<span class="term" data-cat="C" data-term="t-vol02-0019" data-block="28" data-start="224" data-end="226" tabindex="0">单调</span>逼近，而是绕着<span class="term" data-cat="C" data-term="t-vol02-0005" data-block="28" data-start="233" data-end="235" tabindex="0">极限</span>振荡；\(t\) 越大，摆幅越小。正是这条断点让“积分号下求导”在这里失效。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-22-05">算例 2.22　用求导算一个积分</h2>
+<h2 id="s-L1-22-05">算例 2.22　用求导算一个<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="29" data-start="14" data-end="16" tabindex="0">积分</span></h2>
 
-<p>求 \(I=\int_0^\infty xe^{-x}\sin x\,\mathrm dx\)。直接分部要算两次，用含参积分只要一次。</p>
+<p>求 \(I=\int_0^\infty xe^{-x}\sin x\,\mathrm dx\)。直接分部要算两次，用<span class="term" data-cat="C" data-term="t-vol02-0206" data-block="30" data-start="58" data-end="62" tabindex="0">含参积分</span>只要一次。</p>
 
-<p>造一个已知的含参积分：\(F(t)=\int_0^\infty e^{-x}\cos(tx)\,\mathrm dx\)。两次分部（L1-14）给出 \(F(t)=\dfrac{1}{1+t^2}\)。对 \(t\) 求导，左边把导数搬进积分号：</p>
+<p>造一个已知的含参积分：\(F(t)=\int_0^\infty e^{-x}\cos(tx)\,\mathrm dx\)。两次分部（L1-14）给出 \(F(t)=\dfrac{1}{1+t^2}\)。对 \(t\) 求导，左边把<span class="term" data-cat="C" data-term="t-vol02-0029" data-block="31" data-start="115" data-end="117" tabindex="0">导数</span>搬进积分号：</p>
 
 <div class="eq" id="eq-2-3-22-08">
   \[ F'(t)=-\int_0^\infty xe^{-x}\sin(tx)\,\mathrm dx,\qquad F'(t)=-\frac{2t}{(1+t^2)^2}. \]
@@ -147,22 +150,22 @@
 
 <p>取 \(t=1\)：\(I=-F'(1)=\dfrac{2}{4}=0.5\)。</p>
 
-<p>代数字核对：\(F'(1)=-2/4=-0.5\)，取负得 0.5。直接验算 \(\int_0^\infty xe^{-x}\sin x\,\mathrm dx=\Bigl[-\frac{e^{-x}(x\sin x+x\cos x+\cos x)}{2}\Bigr]_0^\infty\)：\(x\to\infty\) 时指数压过多项式，上端为 0；\(x=0\) 处为 \(-1/2\)，相减得 \(1/2\)。</p>
+<p>代数字核对：\(F'(1)=-2/4=-0.5\)，取负得 0.5。直接<span class="term" data-cat="C" data-term="t-vol02-0205" data-block="33" data-start="36" data-end="38" tabindex="0">验算</span> \(\int_0^\infty xe^{-x}\sin x\,\mathrm dx=\Bigl[-\frac{e^{-x}(x\sin x+x\cos x+\cos x)}{2}\Bigr]_0^\infty\)：\(x\to\infty\) 时指数压过<span class="term" data-cat="C" data-term="t-vol02-0101" data-block="33" data-start="166" data-end="169" tabindex="0">多项式</span>，上端为 0；\(x=0\) 处为 \(-1/2\)，相减得 \(1/2\)。</p>
 
-<p>合法性由控制函数保证：\(|{-x}e^{-x}\sin(tx)|\le xe^{-x}\)，而 \(\int_0^\infty xe^{-x}\mathrm dx=1&lt;\infty\)。有这样一个与 \(t\) 无关、可积的上界，交换才站得住。上一步的反例缺的正是它。</p>
+<p>合法性由控制<span class="term" data-cat="C" data-term="t-vol02-0022" data-block="34" data-start="6" data-end="8" tabindex="0">函数</span>保证：\(|{-x}e^{-x}\sin(tx)|\le xe^{-x}\)，而 \(\int_0^\infty xe^{-x}\mathrm dx=1&lt;\infty\)。有这样一个与 \(t\) 无关、<span class="term" data-cat="C" data-term="t-vol02-0131" data-block="34" data-start="110" data-end="112" tabindex="0">可积</span>的上界，交换才站得住。上一步的反例缺的正是它。</p>
 
-<p>量纲：\(x\) 无量纲时 \(I\) 无量纲；若 \(x\) 以 s 计，指数要求 \(t\) 的单位是 \(\mathrm{s^{-1}}\)，此时 \(F\) 单位 s、\(I\) 也单位 s。适用条件：\(t\) 的区间有界（这里取 \(t\in[0,2]\)）、控制函数可积。</p>
+<p>量纲：\(x\) 无量纲时 \(I\) 无量纲；若 \(x\) 以 s 计，指数要求 \(t\) 的单位是 \(\mathrm{s^{-1}}\)，此时 \(F\) 单位 s、\(I\) 也单位 s。适用条件：\(t\) 的<span class="term" data-cat="C" data-term="t-vol02-0048" data-block="35" data-start="112" data-end="114" tabindex="0">区间</span><span class="term" data-cat="C" data-term="t-vol02-0018" data-block="35" data-start="114" data-end="116" tabindex="0">有界</span>（这里取 \(t\in[0,2]\)）、控制函数可积。</p>
 
 <div class="wrong">
   <span class="tag">不查条件就交换</span>
   <p>对 \(\int_0^\infty\frac{\sin(tx)}{x}\mathrm dx\) 直接写 \(F'(t)=\int_0^\infty\cos(tx)\mathrm dx\)。</p>
-  <p>右边对任何 \(t\) 都不收敛，而真实的 \(F'(t)=0\)。交换不是恒等式，是有条件的定理。无穷区间先找控制函数：\(|f_t|\le g\) 且 \(\int g&lt;\infty\)；找不到就别换。</p>
+  <p>右边对任何 \(t\) 都不<span class="term" data-cat="C" data-term="t-vol02-0011" data-block="37" data-start="14" data-end="16" tabindex="0">收敛</span>，而真实的 \(F'(t)=0\)。交换不是恒等式，是有条件的定理。无穷区间先找控制函数：\(|f_t|\le g\) 且 \(\int g&lt;\infty\)；找不到就别换。</p>
 </div>
 
 <div class="wrong">
   <span class="tag">把偏导写成全导数</span>
   <p>写 \(\dfrac{\mathrm d}{\mathrm dt}f(x,t)\)，或者把 \(\dfrac{\partial}{\partial t}\) 与 \(\dfrac{\mathrm d}{\mathrm dx}\) 混着用。</p>
-  <p>积分时 \(x\) 与 \(t\) 是独立变量，只能对 \(t\) 求偏导。写成全导数，等于默认 \(x\) 也随 \(t\) 变，多出一项 \(f_x x'(t)\)，这个项根本不存在。</p>
+  <p>积分时 \(x\) 与 \(t\) 是独立<span class="term" data-cat="C" data-term="t-vol02-0058" data-block="39" data-start="21" data-end="23" tabindex="0">变量</span>，只能对 \(t\) 求<span class="term" data-cat="C" data-term="t-vol02-0165" data-block="39" data-start="35" data-end="37" tabindex="0">偏导</span>。写成<span class="term" data-cat="C" data-term="t-vol02-0183" data-block="39" data-start="40" data-end="43" tabindex="0">全导数</span>，等于默认 \(x\) 也随 \(t\) 变，多出一项 \(f_x x'(t)\)，这个项根本不存在。</p>
 </div>
 
 <div class="wrong">
@@ -174,7 +177,7 @@
 <div class="wrong">
   <span class="tag">把中值定理的 θ 提到积分外</span>
   <p>写 \(\int_a^b f_t(x,t+\theta h)\mathrm dx=f_t(\xi,t+\theta h)(b-a)\)，把 \(\theta\) 当成与 \(x\) 无关。</p>
-  <p>对每个 \(x\) 用中值定理，得到的 \(\theta_x\) 可以随 \(x\) 变。正确做法是留在积分号内，用 \(f_t\) 的一致连续性统一压小误差。这一步做错，证明就只剩形式。</p>
+  <p>对每个 \(x\) 用<span class="term" data-cat="T" data-term="t-vol02-0050" data-block="43" data-start="11" data-end="15" tabindex="0">中值定理</span>，得到的 \(\theta_x\) 可以随 \(x\) 变。正确做法是留在积分号内，用 \(f_t\) 的<span class="term" data-cat="C" data-term="t-vol02-0187" data-block="43" data-start="68" data-end="72" tabindex="0">一致连续</span>性统一压小<span class="term" data-cat="C" data-term="t-vol02-0017" data-block="43" data-start="77" data-end="79" tabindex="0">误差</span>。这一步做错，证明就只剩形式。</p>
 </div>
 
 <h2 id="s-L1-22-06">练习</h2>
@@ -183,29 +186,606 @@
   <p class="q"><span class="n">1</span><span class="tag">基础</span><span>设 \(F(t)=\int_0^1e^{tx}\mathrm dx\)，用两种方法求 \(F'(0)\)。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p>直接积：\(F(t)=\dfrac{e^t-1}{t}\)（\(t\ne0\)），\(F(0)=1\)。</p>
-    <p>积分号下求导：\(F'(t)=\int_0^1xe^{tx}\mathrm dx\)，\(t=0\) 时为 \(\int_0^1x\,\mathrm dx=\frac12\)。</p>
+    <p><span class="term" data-cat="T" data-term="t-vol02-0208" data-block="47" data-start="0" data-end="6" tabindex="0">积分号下求导</span>：\(F'(t)=\int_0^1xe^{tx}\mathrm dx\)，\(t=0\) 时为 \(\int_0^1x\,\mathrm dx=\frac12\)。</p>
     <p>核对：\(e^t-1=t+\frac{t^2}{2}+\frac{t^3}{6}+\cdots\)，除以 \(t\) 得 \(1+\frac t2+\frac{t^2}{6}+\cdots\)，一次项系数 \(\frac12\)，一致。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>设 \(F(t)=\int_0^t e^{-x^2}\mathrm dx\)，求 \(F'(t)\)；若把被积函数换成 \(e^{-t^2}\)，即 \(F(t)=\int_0^t e^{-t^2}\mathrm dx\)，结果还一样吗？</span></p>
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>设 \(F(t)=\int_0^t e^{-x^2}\mathrm dx\)，求 \(F'(t)\)；若把<span class="term" data-cat="C" data-term="t-vol02-0135" data-block="49" data-start="56" data-end="60" tabindex="0">被积函数</span>换成 \(e^{-t^2}\)，即 \(F(t)=\int_0^t e^{-t^2}\mathrm dx\)，结果还一样吗？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p>第一式：只有上限依赖 \(t\)，被积函数不含 \(t\)，由基本定理 \(F'(t)=e^{-t^2}\)。</p>
-    <p>第二式：对 \(x\) 而言被积函数是常数，\(F(t)=te^{-t^2}\)，求导得 \(e^{-t^2}-2t^2e^{-t^2}=(1-2t^2)e^{-t^2}\)。</p>
-    <p>完全不同。差别在于 \(t\) 出现在上限里还是被积函数里：前者只用基本定理，后者要走莱布尼茨公式的三项。做题先看清 \(t\) 站在哪。</p>
+    <p>第一式：只有上限依赖 \(t\)，被积函数不含 \(t\)，由<span class="term" data-cat="T" data-term="t-vol02-0145" data-block="50" data-start="31" data-end="35" tabindex="0">基本定理</span> \(F'(t)=e^{-t^2}\)。</p>
+    <p>第二式：对 \(x\) 而言被积函数是<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="51" data-start="19" data-end="21" tabindex="0">常数</span>，\(F(t)=te^{-t^2}\)，求导得 \(e^{-t^2}-2t^2e^{-t^2}=(1-2t^2)e^{-t^2}\)。</p>
+    <p>完全不同。差别在于 \(t\) 出现在上限里还是被积函数里：前者只用基本定理，后者要走<span class="term" data-cat="T" data-term="t-vol02-0209" data-block="52" data-start="43" data-end="47" tabindex="0">莱布尼茨</span>公式的三项。做题先看清 \(t\) 站在哪。</p>
   </div></details>
 </div>
 
 <div class="ex">
   <p class="q"><span class="n">3</span><span class="tag">极端</span><span>对 \(F(t)=\int_0^\infty\frac{\sin(tx)}{x}\mathrm dx\)，能否用积分号下求导？正确做法是什么？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p>不能。形式求导给 \(\int_0^\infty\cos(tx)\mathrm dx\)，它对任何 \(t\) 都不收敛，被积函数连趋于 0 都做不到。</p>
-    <p>真实情况：\(t&gt;0\) 时 \(F(t)=\pi/2\)，故 \(F'(t)=0\)；\(t=0\) 时 \(F(0)=0\)，函数在 0 处不连续。</p>
-    <p>原因：区间无穷，\(|\cos(tx)|\le1\) 而常数 1 在 \([0,\infty)\) 上不可积，没有可积的控制函数，交换失效。正确做法是先由狄利克雷积分写出 \(F(t)\) 的表达式，再在 \(t&gt;0\) 内直接求导，\(t=0\) 单独讨论。</p>
+    <p>不能。形式求导给 \(\int_0^\infty\cos(tx)\mathrm dx\)，它对任何 \(t\) 都不<span class="term" data-cat="C" data-term="t-vol02-0011" data-block="54" data-start="58" data-end="60" tabindex="0">收敛</span>，被积函数连趋于 0 都做不到。</p>
+    <p>真实情况：\(t&gt;0\) 时 \(F(t)=\pi/2\)，故 \(F'(t)=0\)；\(t=0\) 时 \(F(0)=0\)，<span class="term" data-cat="C" data-term="t-vol02-0022" data-block="55" data-start="65" data-end="67" tabindex="0">函数</span>在 0 处不<span class="term" data-cat="C" data-term="t-vol02-0026" data-block="55" data-start="73" data-end="75" tabindex="0">连续</span>。</p>
+    <p>原因：<span class="term" data-cat="C" data-term="t-vol02-0048" data-block="56" data-start="3" data-end="5" tabindex="0">区间</span>无穷，\(|\cos(tx)|\le1\) 而常数 1 在 \([0,\infty)\) 上不<span class="term" data-cat="C" data-term="t-vol02-0131" data-block="56" data-start="52" data-end="54" tabindex="0">可积</span>，没有可积的控制函数，交换失效。正确做法是先由<span class="term" data-cat="P" data-term="t-vol02-0207" data-block="56" data-start="77" data-end="81" tabindex="0">狄利克雷</span><span class="term" data-cat="C" data-term="t-vol02-0035" data-block="56" data-start="81" data-end="83" tabindex="0">积分</span>写出 \(F(t)\) 的表达式，再在 \(t&gt;0\) 内直接求导，\(t=0\) 单独讨论。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L1-22">
+<h2 id="glossary-title-L1-22">本节词条 <small>75 处 · 34 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol02-0022" data-cat="C" data-name="函数" data-status="pending">
+<summary><span class="gloss-entry-name">函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一条规则，加上一份允许输入的清单。每个允许的输入，只能对应一个输出。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把输入变成输出；本卷研究它的极限、导数和积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="3" data-end="5" data-snippet="函数"><button type="button" class="gloss-jump" data-block="1" data-start="3" data-end="5" data-snippet="函数">本节开头 · 函数</button></li>
+<li class="gloss-occ" data-block="4" data-start="87" data-end="89" data-snippet="函数"><button type="button" class="gloss-jump" data-block="4" data-start="87" data-end="89" data-snippet="函数">参数是积分时不许动的那个字母 · 函数</button></li>
+<li class="gloss-occ" data-block="6" data-start="55" data-end="57" data-snippet="函数"><button type="button" class="gloss-jump" data-block="6" data-start="55" data-end="57" data-snippet="函数">参数是积分时不许动的那个字母 · 函数</button></li>
+<li class="gloss-occ" data-block="26" data-start="35" data-end="37" data-snippet="函数"><button type="button" class="gloss-jump" data-block="26" data-start="35" data-end="37" data-snippet="函数">条件不是装饰：一个反例 · 函数</button></li>
+<li class="gloss-occ" data-block="34" data-start="6" data-end="8" data-snippet="函数"><button type="button" class="gloss-jump" data-block="34" data-start="6" data-end="8" data-snippet="函数">算例 2.22　用求导算一个积分 · 函数</button></li>
+<li class="gloss-occ" data-block="35" data-start="138" data-end="140" data-snippet="函数"><button type="button" class="gloss-jump" data-block="35" data-start="138" data-end="140" data-snippet="函数">算例 2.22　用求导算一个积分 · 函数</button></li>
+<li class="gloss-occ" data-block="37" data-start="58" data-end="60" data-snippet="函数"><button type="button" class="gloss-jump" data-block="37" data-start="58" data-end="60" data-snippet="函数">算例 2.22　用求导算一个积分 · 函数</button></li>
+<li class="gloss-occ" data-block="55" data-start="65" data-end="67" data-snippet="函数"><button type="button" class="gloss-jump" data-block="55" data-start="65" data-end="67" data-snippet="函数">练习 · 函数</button></li>
+<li class="gloss-occ" data-block="56" data-start="62" data-end="64" data-snippet="函数"><button type="button" class="gloss-jump" data-block="56" data-start="62" data-end="64" data-snippet="函数">练习 · 函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0035" data-cat="C" data-name="积分" data-status="pending">
+<summary><span class="gloss-entry-name">积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把无数个很小的部分累加起来的运算。速度曲线下的面积就是位移。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求总量、面积、功、平均值。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="17" data-end="19" data-snippet="积分"><button type="button" class="gloss-jump" data-block="1" data-start="17" data-end="19" data-snippet="积分">本节开头 · 积分</button></li>
+<li class="gloss-occ" data-block="1" data-start="66" data-end="68" data-snippet="积分"><button type="button" class="gloss-jump" data-block="1" data-start="66" data-end="68" data-snippet="积分">本节开头 · 积分</button></li>
+<li class="gloss-occ" data-block="3" data-start="3" data-end="5" data-snippet="积分"><button type="button" class="gloss-jump" data-block="3" data-start="3" data-end="5" data-snippet="积分">参数是积分时不许动的那个字母 · 积分</button></li>
+<li class="gloss-occ" data-block="4" data-start="80" data-end="82" data-snippet="积分"><button type="button" class="gloss-jump" data-block="4" data-start="80" data-end="82" data-snippet="积分">参数是积分时不许动的那个字母 · 积分</button></li>
+<li class="gloss-occ" data-block="5" data-start="0" data-end="2" data-snippet="积分"><button type="button" class="gloss-jump" data-block="5" data-start="0" data-end="2" data-snippet="积分">参数是积分时不许动的那个字母 · 积分</button></li>
+<li class="gloss-occ" data-block="5" data-start="38" data-end="40" data-snippet="积分"><button type="button" class="gloss-jump" data-block="5" data-start="38" data-end="40" data-snippet="积分">参数是积分时不许动的那个字母 · 积分</button></li>
+<li class="gloss-occ" data-block="7" data-start="69" data-end="71" data-snippet="积分"><button type="button" class="gloss-jump" data-block="7" data-start="69" data-end="71" data-snippet="积分">参数是积分时不许动的那个字母 · 积分</button></li>
+<li class="gloss-occ" data-block="8" data-start="51" data-end="53" data-snippet="积分"><button type="button" class="gloss-jump" data-block="8" data-start="51" data-end="53" data-snippet="积分">参数是积分时不许动的那个字母 · 积分</button></li>
+<li class="gloss-occ" data-block="9" data-start="14" data-end="16" data-snippet="积分"><button type="button" class="gloss-jump" data-block="9" data-start="14" data-end="16" data-snippet="积分">参数是积分时不许动的那个字母 · 积分</button></li>
+<li class="gloss-occ" data-block="10" data-start="5" data-end="7" data-snippet="积分"><button type="button" class="gloss-jump" data-block="10" data-start="5" data-end="7" data-snippet="积分">把求导搬进积分号 · 积分</button></li>
+<li class="gloss-occ" data-block="11" data-start="34" data-end="36" data-snippet="积分"><button type="button" class="gloss-jump" data-block="11" data-start="34" data-end="36" data-snippet="积分">把求导搬进积分号 · 积分</button></li>
+<li class="gloss-occ" data-block="12" data-start="48" data-end="50" data-snippet="积分"><button type="button" class="gloss-jump" data-block="12" data-start="48" data-end="50" data-snippet="积分">把求导搬进积分号 · 积分</button></li>
+<li class="gloss-occ" data-block="15" data-start="29" data-end="31" data-snippet="积分"><button type="button" class="gloss-jump" data-block="15" data-start="29" data-end="31" data-snippet="积分">把求导搬进积分号 · 积分</button></li>
+<li class="gloss-occ" data-block="17" data-start="52" data-end="54" data-snippet="积分"><button type="button" class="gloss-jump" data-block="17" data-start="52" data-end="54" data-snippet="积分">把求导搬进积分号 · 积分</button></li>
+<li class="gloss-occ" data-block="24" data-start="87" data-end="89" data-snippet="积分"><button type="button" class="gloss-jump" data-block="24" data-start="87" data-end="89" data-snippet="积分">条件不是装饰：一个反例 · 积分</button></li>
+<li class="gloss-occ" data-block="25" data-start="62" data-end="64" data-snippet="积分"><button type="button" class="gloss-jump" data-block="25" data-start="62" data-end="64" data-snippet="积分">条件不是装饰：一个反例 · 积分</button></li>
+<li class="gloss-occ" data-block="28" data-start="24" data-end="26" data-snippet="积分"><button type="button" class="gloss-jump" data-block="28" data-start="24" data-end="26" data-snippet="积分">条件不是装饰：一个反例 · 积分</button></li>
+<li class="gloss-occ" data-block="28" data-start="100" data-end="102" data-snippet="积分"><button type="button" class="gloss-jump" data-block="28" data-start="100" data-end="102" data-snippet="积分">条件不是装饰：一个反例 · 积分</button></li>
+<li class="gloss-occ" data-block="28" data-start="134" data-end="136" data-snippet="积分"><button type="button" class="gloss-jump" data-block="28" data-start="134" data-end="136" data-snippet="积分">条件不是装饰：一个反例 · 积分</button></li>
+<li class="gloss-occ" data-block="29" data-start="14" data-end="16" data-snippet="积分"><button type="button" class="gloss-jump" data-block="29" data-start="14" data-end="16" data-snippet="积分">算例 2.22　用求导算一个积分 · 积分</button></li>
+<li class="gloss-occ" data-block="31" data-start="119" data-end="121" data-snippet="积分"><button type="button" class="gloss-jump" data-block="31" data-start="119" data-end="121" data-snippet="积分">算例 2.22　用求导算一个积分 · 积分</button></li>
+<li class="gloss-occ" data-block="39" data-start="0" data-end="2" data-snippet="积分"><button type="button" class="gloss-jump" data-block="39" data-start="0" data-end="2" data-snippet="积分">算例 2.22　用求导算一个积分 · 积分</button></li>
+<li class="gloss-occ" data-block="43" data-start="52" data-end="54" data-snippet="积分"><button type="button" class="gloss-jump" data-block="43" data-start="52" data-end="54" data-snippet="积分">算例 2.22　用求导算一个积分 · 积分</button></li>
+<li class="gloss-occ" data-block="56" data-start="81" data-end="83" data-snippet="积分"><button type="button" class="gloss-jump" data-block="56" data-start="81" data-end="83" data-snippet="积分">练习 · 积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0026" data-cat="C" data-name="连续" data-status="pending">
+<summary><span class="gloss-entry-name">连续</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">图像一笔画下来不断开。中间没有洞、没有跳跃，可以逐条检查三件事。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">连续函数求极限可以直接代入。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="79" data-end="81" data-snippet="连续"><button type="button" class="gloss-jump" data-block="1" data-start="79" data-end="81" data-snippet="连续">本节开头 · 连续</button></li>
+<li class="gloss-occ" data-block="6" data-start="2" data-end="4" data-snippet="连续"><button type="button" class="gloss-jump" data-block="6" data-start="2" data-end="4" data-snippet="连续">参数是积分时不许动的那个字母 · 连续</button></li>
+<li class="gloss-occ" data-block="6" data-start="43" data-end="45" data-snippet="连续"><button type="button" class="gloss-jump" data-block="6" data-start="43" data-end="45" data-snippet="连续">参数是积分时不许动的那个字母 · 连续</button></li>
+<li class="gloss-occ" data-block="6" data-start="53" data-end="55" data-snippet="连续"><button type="button" class="gloss-jump" data-block="6" data-start="53" data-end="55" data-snippet="连续">参数是积分时不许动的那个字母 · 连续</button></li>
+<li class="gloss-occ" data-block="8" data-start="6" data-end="8" data-snippet="连续"><button type="button" class="gloss-jump" data-block="8" data-start="6" data-end="8" data-snippet="连续">参数是积分时不许动的那个字母 · 连续</button></li>
+<li class="gloss-occ" data-block="11" data-start="21" data-end="23" data-snippet="连续"><button type="button" class="gloss-jump" data-block="11" data-start="21" data-end="23" data-snippet="连续">把求导搬进积分号 · 连续</button></li>
+<li class="gloss-occ" data-block="55" data-start="73" data-end="75" data-snippet="连续"><button type="button" class="gloss-jump" data-block="55" data-start="73" data-end="75" data-snippet="连续">练习 · 连续</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0093" data-cat="C" data-name="端点" data-status="pending">
+<summary><span class="gloss-entry-name">端点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">区间的两个边界点。求最值时必须单独代入比较。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">闭区间上的冠军可能就在端点。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="97" data-end="99" data-snippet="端点"><button type="button" class="gloss-jump" data-block="1" data-start="97" data-end="99" data-snippet="端点">本节开头 · 端点</button></li>
+<li class="gloss-occ" data-block="18" data-start="0" data-end="2" data-snippet="端点"><button type="button" class="gloss-jump" data-block="18" data-start="0" data-end="2" data-snippet="端点">端点也动：多出来的一块 · 端点</button></li>
+<li class="gloss-occ" data-block="19" data-start="78" data-end="80" data-snippet="端点"><button type="button" class="gloss-jump" data-block="19" data-start="78" data-end="80" data-snippet="端点">端点也动：多出来的一块 · 端点</button></li>
+<li class="gloss-occ" data-block="19" data-start="87" data-end="89" data-snippet="端点"><button type="button" class="gloss-jump" data-block="19" data-start="87" data-end="89" data-snippet="端点">端点也动：多出来的一块 · 端点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0054" data-cat="C" data-name="曲线" data-status="pending">
+<summary><span class="gloss-entry-name">曲线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面或空间里连续弯曲的一条线，不必是直线。函数图像通常是一条曲线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">研究切线、弧长、曲线积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="42" data-end="44" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="2" data-start="42" data-end="44" data-snippet="曲线">本节开头 · 曲线</button></li>
+<li class="gloss-occ" data-block="2" data-start="47" data-end="49" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="2" data-start="47" data-end="49" data-snippet="曲线">本节开头 · 曲线</button></li>
+<li class="gloss-occ" data-block="19" data-start="70" data-end="72" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="19" data-start="70" data-end="72" data-snippet="曲线">端点也动：多出来的一块 · 曲线</button></li>
+<li class="gloss-occ" data-block="24" data-start="140" data-end="142" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="24" data-start="140" data-end="142" data-snippet="曲线">条件不是装饰：一个反例 · 曲线</button></li>
+<li class="gloss-occ" data-block="28" data-start="115" data-end="117" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="28" data-start="115" data-end="117" data-snippet="曲线">条件不是装饰：一个反例 · 曲线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0009" data-cat="C" data-name="斜率" data-status="pending">
+<summary><span class="gloss-entry-name">斜率</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">直线上纵坐标差除以横坐标差，表示“每往右走一格，升高多少”。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">导数就是切线斜率，积分里也用它表示高度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="58" data-end="60" data-snippet="斜率"><button type="button" class="gloss-jump" data-block="2" data-start="58" data-end="60" data-snippet="斜率">本节开头 · 斜率</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0115" data-cat="C" data-name="参数" data-status="pending">
+<summary><span class="gloss-entry-name">参数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在讨论中可调、但一旦选定就固定的量，它决定一族里的某一条。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">参数方程、含参积分、微分方程的参数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="0" data-end="2" data-snippet="参数"><button type="button" class="gloss-jump" data-block="3" data-start="0" data-end="2" data-snippet="参数">参数是积分时不许动的那个字母 · 参数</button></li>
+<li class="gloss-occ" data-block="16" data-start="0" data-end="2" data-snippet="参数"><button type="button" class="gloss-jump" data-block="16" data-start="0" data-end="2" data-snippet="参数">把求导搬进积分号 · 参数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0024" data-cat="C" data-name="常数" data-status="pending">
+<summary><span class="gloss-entry-name">常数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在讨论过程中固定不变的量，和会变的变量相对。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求导时常数因子的导数为零。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="11" data-end="13" data-snippet="常数"><button type="button" class="gloss-jump" data-block="5" data-start="11" data-end="13" data-snippet="常数">参数是积分时不许动的那个字母 · 常数</button></li>
+<li class="gloss-occ" data-block="25" data-start="126" data-end="128" data-snippet="常数"><button type="button" class="gloss-jump" data-block="25" data-start="126" data-end="128" data-snippet="常数">条件不是装饰：一个反例 · 常数</button></li>
+<li class="gloss-occ" data-block="26" data-start="61" data-end="63" data-snippet="常数"><button type="button" class="gloss-jump" data-block="26" data-start="61" data-end="63" data-snippet="常数">条件不是装饰：一个反例 · 常数</button></li>
+<li class="gloss-occ" data-block="51" data-start="19" data-end="21" data-snippet="常数"><button type="button" class="gloss-jump" data-block="51" data-start="19" data-end="21" data-snippet="常数">练习 · 常数</button></li>
+<li class="gloss-occ" data-block="56" data-start="28" data-end="30" data-snippet="常数"><button type="button" class="gloss-jump" data-block="56" data-start="28" data-end="30" data-snippet="常数">练习 · 常数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0058" data-cat="C" data-name="变量" data-status="pending">
+<summary><span class="gloss-entry-name">变量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">可以取不同值的量。函数里分自变量和因变量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">换元就是换一个变量来描述同一件事。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="40" data-end="42" data-snippet="变量"><button type="button" class="gloss-jump" data-block="5" data-start="40" data-end="42" data-snippet="变量">参数是积分时不许动的那个字母 · 变量</button></li>
+<li class="gloss-occ" data-block="39" data-start="21" data-end="23" data-snippet="变量"><button type="button" class="gloss-jump" data-block="39" data-start="21" data-end="23" data-snippet="变量">算例 2.22　用求导算一个积分 · 变量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0183" data-cat="C" data-name="全导数" data-status="pending">
+<summary><span class="gloss-entry-name">全导数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">变量都挂在同一个参数上时，函数对这个参数的变化率。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">链式法则把所有中间变量的贡献加起来。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="84" data-end="87" data-snippet="全导数"><button type="button" class="gloss-jump" data-block="5" data-start="84" data-end="87" data-snippet="全导数">参数是积分时不许动的那个字母 · 全导数</button></li>
+<li class="gloss-occ" data-block="39" data-start="40" data-end="43" data-snippet="全导数"><button type="button" class="gloss-jump" data-block="39" data-start="40" data-end="43" data-snippet="全导数">算例 2.22　用求导算一个积分 · 全导数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0018" data-cat="C" data-name="有界" data-status="pending">
+<summary><span class="gloss-entry-name">有界</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">所有项都落在某个有限范围里，不会跑到无穷远。收敛的数列一定有界，有界却不一定收敛。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用四则运算法则前，先确认参与运算的数列有界。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="49" data-end="51" data-snippet="有界"><button type="button" class="gloss-jump" data-block="6" data-start="49" data-end="51" data-snippet="有界">参数是积分时不许动的那个字母 · 有界</button></li>
+<li class="gloss-occ" data-block="35" data-start="114" data-end="116" data-snippet="有界"><button type="button" class="gloss-jump" data-block="35" data-start="114" data-end="116" data-snippet="有界">算例 2.22　用求导算一个积分 · 有界</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0187" data-cat="C" data-name="一致连续" data-status="pending">
+<summary><span class="gloss-entry-name">一致连续</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不管在区间哪一点，只要自变量差得够小，函数值就差得小，而且这个标准不随位置变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">连续不够时，用它保证极限和积分能交换。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="60" data-end="64" data-snippet="一致连续"><button type="button" class="gloss-jump" data-block="6" data-start="60" data-end="64" data-snippet="一致连续">参数是积分时不许动的那个字母 · 一致连续</button></li>
+<li class="gloss-occ" data-block="8" data-start="62" data-end="66" data-snippet="一致连续"><button type="button" class="gloss-jump" data-block="8" data-start="62" data-end="66" data-snippet="一致连续">参数是积分时不许动的那个字母 · 一致连续</button></li>
+<li class="gloss-occ" data-block="14" data-start="17" data-end="21" data-snippet="一致连续"><button type="button" class="gloss-jump" data-block="14" data-start="17" data-end="21" data-snippet="一致连续">把求导搬进积分号 · 一致连续</button></li>
+<li class="gloss-occ" data-block="15" data-start="32" data-end="36" data-snippet="一致连续"><button type="button" class="gloss-jump" data-block="15" data-start="32" data-end="36" data-snippet="一致连续">把求导搬进积分号 · 一致连续</button></li>
+<li class="gloss-occ" data-block="26" data-start="88" data-end="92" data-snippet="一致连续"><button type="button" class="gloss-jump" data-block="26" data-start="88" data-end="92" data-snippet="一致连续">条件不是装饰：一个反例 · 一致连续</button></li>
+<li class="gloss-occ" data-block="43" data-start="68" data-end="72" data-snippet="一致连续"><button type="button" class="gloss-jump" data-block="43" data-start="68" data-end="72" data-snippet="一致连续">算例 2.22　用求导算一个积分 · 一致连续</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0017" data-cat="C" data-name="误差" data-status="pending">
+<summary><span class="gloss-entry-name">误差</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">近似值和真值的差。可正可负，通常关心它的最大绝对值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写近似结果时，必须同时给出误差范围。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="36" data-end="38" data-snippet="误差"><button type="button" class="gloss-jump" data-block="7" data-start="36" data-end="38" data-snippet="误差">参数是积分时不许动的那个字母 · 误差</button></li>
+<li class="gloss-occ" data-block="8" data-start="55" data-end="57" data-snippet="误差"><button type="button" class="gloss-jump" data-block="8" data-start="55" data-end="57" data-snippet="误差">参数是积分时不许动的那个字母 · 误差</button></li>
+<li class="gloss-occ" data-block="13" data-start="39" data-end="41" data-snippet="误差"><button type="button" class="gloss-jump" data-block="13" data-start="39" data-end="41" data-snippet="误差">把求导搬进积分号 · 误差</button></li>
+<li class="gloss-occ" data-block="15" data-start="42" data-end="44" data-snippet="误差"><button type="button" class="gloss-jump" data-block="15" data-start="42" data-end="44" data-snippet="误差">把求导搬进积分号 · 误差</button></li>
+<li class="gloss-occ" data-block="43" data-start="77" data-end="79" data-snippet="误差"><button type="button" class="gloss-jump" data-block="43" data-start="77" data-end="79" data-snippet="误差">算例 2.22　用求导算一个积分 · 误差</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0005" data-cat="C" data-name="极限" data-status="pending">
+<summary><span class="gloss-entry-name">极限</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">让一个量不断靠近某个值，最后趋近的那个结果。它不是“到达”，而是“想多近就多近”。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求瞬时速度、面积、级数和，都要先取极限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="9" data-start="11" data-end="13" data-snippet="极限"><button type="button" class="gloss-jump" data-block="9" data-start="11" data-end="13" data-snippet="极限">参数是积分时不许动的那个字母 · 极限</button></li>
+<li class="gloss-occ" data-block="9" data-start="96" data-end="98" data-snippet="极限"><button type="button" class="gloss-jump" data-block="9" data-start="96" data-end="98" data-snippet="极限">参数是积分时不许动的那个字母 · 极限</button></li>
+<li class="gloss-occ" data-block="28" data-start="233" data-end="235" data-snippet="极限"><button type="button" class="gloss-jump" data-block="28" data-start="233" data-end="235" data-snippet="极限">条件不是装饰：一个反例 · 极限</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0206" data-cat="C" data-name="含参积分" data-status="pending">
+<summary><span class="gloss-entry-name">含参积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">积分里除了积分变量，还带一个可以变的参数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">对参数求导，可以得到新的积分公式。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="9" data-start="91" data-end="95" data-snippet="含参积分"><button type="button" class="gloss-jump" data-block="9" data-start="91" data-end="95" data-snippet="含参积分">参数是积分时不许动的那个字母 · 含参积分</button></li>
+<li class="gloss-occ" data-block="30" data-start="58" data-end="62" data-snippet="含参积分"><button type="button" class="gloss-jump" data-block="30" data-start="58" data-end="62" data-snippet="含参积分">算例 2.22　用求导算一个积分 · 含参积分</button></li>
+<li class="gloss-occ" data-block="31" data-start="6" data-end="10" data-snippet="含参积分"><button type="button" class="gloss-jump" data-block="31" data-start="6" data-end="10" data-snippet="含参积分">算例 2.22　用求导算一个积分 · 含参积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0057" data-cat="C" data-name="差商" data-status="pending">
+<summary><span class="gloss-entry-name">差商</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两点函数值之差除以自变量之差。它是平均变化率，也是导数的原材料。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求导第一步：写差商、约分、再取极限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="11" data-start="26" data-end="28" data-snippet="差商"><button type="button" class="gloss-jump" data-block="11" data-start="26" data-end="28" data-snippet="差商">把求导搬进积分号 · 差商</button></li>
+<li class="gloss-occ" data-block="11" data-start="30" data-end="32" data-snippet="差商"><button type="button" class="gloss-jump" data-block="11" data-start="30" data-end="32" data-snippet="差商">把求导搬进积分号 · 差商</button></li>
+<li class="gloss-occ" data-block="15" data-start="15" data-end="17" data-snippet="差商"><button type="button" class="gloss-jump" data-block="15" data-start="15" data-end="17" data-snippet="差商">把求导搬进积分号 · 差商</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0050" data-cat="T" data-name="中值定理" data-status="pending">
+<summary><span class="gloss-entry-name">中值定理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">统称这类“至少有一点满足某斜率”的定理，包括罗尔定理和拉格朗日中值定理。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">证明不等式、估计误差时常用。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="11" data-start="54" data-end="58" data-snippet="中值定理"><button type="button" class="gloss-jump" data-block="11" data-start="54" data-end="58" data-snippet="中值定理">把求导搬进积分号 · 中值定理</button></li>
+<li class="gloss-occ" data-block="15" data-start="10" data-end="14" data-snippet="中值定理"><button type="button" class="gloss-jump" data-block="15" data-start="10" data-end="14" data-snippet="中值定理">把求导搬进积分号 · 中值定理</button></li>
+<li class="gloss-occ" data-block="43" data-start="11" data-end="15" data-snippet="中值定理"><button type="button" class="gloss-jump" data-block="43" data-start="11" data-end="15" data-snippet="中值定理">算例 2.22　用求导算一个积分 · 中值定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0135" data-cat="C" data-name="被积函数" data-status="pending">
+<summary><span class="gloss-entry-name">被积函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">积分号后面、被积分的那一个函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">换元、分部积分时先看清被积函数的结构。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="3" data-end="7" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="17" data-start="3" data-end="7" data-snippet="被积函数">把求导搬进积分号 · 被积函数</button></li>
+<li class="gloss-occ" data-block="22" data-start="52" data-end="56" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="22" data-start="52" data-end="56" data-snippet="被积函数">端点也动：多出来的一块 · 被积函数</button></li>
+<li class="gloss-occ" data-block="24" data-start="116" data-end="120" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="24" data-start="116" data-end="120" data-snippet="被积函数">条件不是装饰：一个反例 · 被积函数</button></li>
+<li class="gloss-occ" data-block="25" data-start="80" data-end="84" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="25" data-start="80" data-end="84" data-snippet="被积函数">条件不是装饰：一个反例 · 被积函数</button></li>
+<li class="gloss-occ" data-block="28" data-start="88" data-end="92" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="28" data-start="88" data-end="92" data-snippet="被积函数">条件不是装饰：一个反例 · 被积函数</button></li>
+<li class="gloss-occ" data-block="49" data-start="56" data-end="60" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="49" data-start="56" data-end="60" data-snippet="被积函数">练习 · 被积函数</button></li>
+<li class="gloss-occ" data-block="50" data-start="17" data-end="21" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="50" data-start="17" data-end="21" data-snippet="被积函数">练习 · 被积函数</button></li>
+<li class="gloss-occ" data-block="51" data-start="14" data-end="18" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="51" data-start="14" data-end="18" data-snippet="被积函数">练习 · 被积函数</button></li>
+<li class="gloss-occ" data-block="52" data-start="24" data-end="28" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="52" data-start="24" data-end="28" data-snippet="被积函数">练习 · 被积函数</button></li>
+<li class="gloss-occ" data-block="54" data-start="61" data-end="65" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="54" data-start="61" data-end="65" data-snippet="被积函数">练习 · 被积函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0065" data-cat="T" data-name="链式法则" data-status="pending">
+<summary><span class="gloss-entry-name">链式法则</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复合函数求导：外层的导数乘内层的导数，一级都不能省。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">认准内层，逐层乘下去。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="19" data-start="136" data-end="140" data-snippet="链式法则"><button type="button" class="gloss-jump" data-block="19" data-start="136" data-end="140" data-snippet="链式法则">端点也动：多出来的一块 · 链式法则</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0154" data-cat="C" data-name="曲线间的面积" data-status="pending">
+<summary><span class="gloss-entry-name">曲线间的面积</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两条曲线围出的区域，先取上减下得到高度，再沿区间累积。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算两函数图像夹住的面积。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="22" data-start="108" data-end="113" data-snippet="两曲线之间"><button type="button" class="gloss-jump" data-block="22" data-start="108" data-end="113" data-snippet="两曲线之间">端点也动：多出来的一块 · 两曲线之间</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0011" data-cat="C" data-name="收敛" data-status="pending">
+<summary><span class="gloss-entry-name">收敛</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">随着项数往后，数列越来越靠近某个固定值，而且想多近就能多近。只靠近还不够，要锁得住。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断级数、反常积分、迭代法有没有稳定结果。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="24" data-start="65" data-end="67" data-snippet="收敛"><button type="button" class="gloss-jump" data-block="24" data-start="65" data-end="67" data-snippet="收敛">条件不是装饰：一个反例 · 收敛</button></li>
+<li class="gloss-occ" data-block="25" data-start="76" data-end="78" data-snippet="收敛"><button type="button" class="gloss-jump" data-block="25" data-start="76" data-end="78" data-snippet="收敛">条件不是装饰：一个反例 · 收敛</button></li>
+<li class="gloss-occ" data-block="37" data-start="14" data-end="16" data-snippet="收敛"><button type="button" class="gloss-jump" data-block="37" data-start="14" data-end="16" data-snippet="收敛">算例 2.22　用求导算一个积分 · 收敛</button></li>
+<li class="gloss-occ" data-block="54" data-start="58" data-end="60" data-snippet="收敛"><button type="button" class="gloss-jump" data-block="54" data-start="58" data-end="60" data-snippet="收敛">练习 · 收敛</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0207" data-cat="P" data-name="狄利克雷" data-status="pending">
+<summary><span class="gloss-entry-name">狄利克雷</span><span class="gloss-entry-cat" data-cat="P">人物·史实</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">德国数学家，研究函数、级数与数论，提出过处处不连续的函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when">19 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">讲收敛条件与反例时提到他。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="24" data-start="83" data-end="87" data-snippet="狄利克雷"><button type="button" class="gloss-jump" data-block="24" data-start="83" data-end="87" data-snippet="狄利克雷">条件不是装饰：一个反例 · 狄利克雷</button></li>
+<li class="gloss-occ" data-block="56" data-start="77" data-end="81" data-snippet="狄利克雷"><button type="button" class="gloss-jump" data-block="56" data-start="77" data-end="81" data-snippet="狄利克雷">练习 · 狄利克雷</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0125" data-cat="C" data-name="条件收敛" data-status="pending">
+<summary><span class="gloss-entry-name">条件收敛</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">本身收敛，但取绝对值后就发散。它靠正负抵消才收敛。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">重排可能改变它的和。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="24" data-start="101" data-end="105" data-snippet="条件收敛"><button type="button" class="gloss-jump" data-block="24" data-start="101" data-end="105" data-snippet="条件收敛">条件不是装饰：一个反例 · 条件收敛</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0208" data-cat="T" data-name="积分号下求导" data-status="pending">
+<summary><span class="gloss-entry-name">积分号下求导</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在一定条件下，可以先对参数求导再积分，也可以先积分再求导。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算难积的积分时，把它当参数的导数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="9" data-end="15" data-snippet="积分号下求导"><button type="button" class="gloss-jump" data-block="25" data-start="9" data-end="15" data-snippet="积分号下求导">条件不是装饰：一个反例 · 积分号下求导</button></li>
+<li class="gloss-occ" data-block="28" data-start="260" data-end="266" data-snippet="积分号下求导"><button type="button" class="gloss-jump" data-block="28" data-start="260" data-end="266" data-snippet="积分号下求导">条件不是装饰：一个反例 · 积分号下求导</button></li>
+<li class="gloss-occ" data-block="47" data-start="0" data-end="6" data-snippet="积分号下求导"><button type="button" class="gloss-jump" data-block="47" data-start="0" data-end="6" data-snippet="积分号下求导">练习 · 积分号下求导</button></li>
+<li class="gloss-occ" data-block="53" data-start="59" data-end="65" data-snippet="积分号下求导"><button type="button" class="gloss-jump" data-block="53" data-start="59" data-end="65" data-snippet="积分号下求导">练习 · 积分号下求导</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0129" data-cat="C" data-name="衰减" data-status="pending">
+<summary><span class="gloss-entry-name">衰减</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">随时间逐渐变小。指数衰减的速率由指数上的负系数决定。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">阻尼、放射性、冷却都表现为衰减。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="93" data-end="95" data-snippet="衰减"><button type="button" class="gloss-jump" data-block="25" data-start="93" data-end="95" data-snippet="衰减">条件不是装饰：一个反例 · 衰减</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0029" data-cat="C" data-name="导数" data-status="pending">
+<summary><span class="gloss-entry-name">导数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">变化率的精确版本：让时间间隔趋于零时，平均变化率趋近的那个值，记作 f′。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求瞬时速度、切线斜率、函数增减。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="100" data-end="102" data-snippet="导数"><button type="button" class="gloss-jump" data-block="25" data-start="100" data-end="102" data-snippet="导数">条件不是装饰：一个反例 · 导数</button></li>
+<li class="gloss-occ" data-block="31" data-start="115" data-end="117" data-snippet="导数"><button type="button" class="gloss-jump" data-block="31" data-start="115" data-end="117" data-snippet="导数">算例 2.22　用求导算一个积分 · 导数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0048" data-cat="C" data-name="区间" data-status="pending">
+<summary><span class="gloss-entry-name">区间</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">数轴上的一段。方括号表示端点算在内，圆括号表示端点不算。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写极限的邻域、积分的上下限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="5" data-end="7" data-snippet="区间"><button type="button" class="gloss-jump" data-block="26" data-start="5" data-end="7" data-snippet="区间">条件不是装饰：一个反例 · 区间</button></li>
+<li class="gloss-occ" data-block="35" data-start="112" data-end="114" data-snippet="区间"><button type="button" class="gloss-jump" data-block="35" data-start="112" data-end="114" data-snippet="区间">算例 2.22　用求导算一个积分 · 区间</button></li>
+<li class="gloss-occ" data-block="37" data-start="52" data-end="54" data-snippet="区间"><button type="button" class="gloss-jump" data-block="37" data-start="52" data-end="54" data-snippet="区间">算例 2.22　用求导算一个积分 · 区间</button></li>
+<li class="gloss-occ" data-block="56" data-start="3" data-end="5" data-snippet="区间"><button type="button" class="gloss-jump" data-block="56" data-start="3" data-end="5" data-snippet="区间">练习 · 区间</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0131" data-cat="C" data-name="可积" data-status="pending">
+<summary><span class="gloss-entry-name">可积</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数有积分。连续函数一定可积；有有限个断点的有界函数也可积。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">先判断可积，再谈怎么算。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="30" data-end="32" data-snippet="可积"><button type="button" class="gloss-jump" data-block="26" data-start="30" data-end="32" data-snippet="可积">条件不是装饰：一个反例 · 可积</button></li>
+<li class="gloss-occ" data-block="26" data-start="85" data-end="87" data-snippet="可积"><button type="button" class="gloss-jump" data-block="26" data-start="85" data-end="87" data-snippet="可积">条件不是装饰：一个反例 · 可积</button></li>
+<li class="gloss-occ" data-block="34" data-start="110" data-end="112" data-snippet="可积"><button type="button" class="gloss-jump" data-block="34" data-start="110" data-end="112" data-snippet="可积">算例 2.22　用求导算一个积分 · 可积</button></li>
+<li class="gloss-occ" data-block="35" data-start="140" data-end="142" data-snippet="可积"><button type="button" class="gloss-jump" data-block="35" data-start="140" data-end="142" data-snippet="可积">算例 2.22　用求导算一个积分 · 可积</button></li>
+<li class="gloss-occ" data-block="56" data-start="52" data-end="54" data-snippet="可积"><button type="button" class="gloss-jump" data-block="56" data-start="52" data-end="54" data-snippet="可积">练习 · 可积</button></li>
+<li class="gloss-occ" data-block="56" data-start="57" data-end="59" data-snippet="可积"><button type="button" class="gloss-jump" data-block="56" data-start="57" data-end="59" data-snippet="可积">练习 · 可积</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0019" data-cat="C" data-name="单调" data-status="pending">
+<summary><span class="gloss-entry-name">单调</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一直增或一直减。导数在区间上为正就单调递增，为负就单调递减。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用导数符号判断函数往哪走。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="28" data-start="224" data-end="226" data-snippet="单调"><button type="button" class="gloss-jump" data-block="28" data-start="224" data-end="226" data-snippet="单调">条件不是装饰：一个反例 · 单调</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0205" data-cat="C" data-name="验算" data-status="pending">
+<summary><span class="gloss-entry-name">验算</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">算完以后用另一种办法检查：代回原式、看量纲、取特例。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">三步都过，才敢相信答案。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="33" data-start="36" data-end="38" data-snippet="验算"><button type="button" class="gloss-jump" data-block="33" data-start="36" data-end="38" data-snippet="验算">算例 2.22　用求导算一个积分 · 验算</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0101" data-cat="C" data-name="多项式" data-status="pending">
+<summary><span class="gloss-entry-name">多项式</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">只由常数和自变量的非负整数次幂相加、相乘得到的式子。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">泰勒展开就是用多项式模仿别的函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="33" data-start="166" data-end="169" data-snippet="多项式"><button type="button" class="gloss-jump" data-block="33" data-start="166" data-end="169" data-snippet="多项式">算例 2.22　用求导算一个积分 · 多项式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0165" data-cat="C" data-name="偏导数" data-status="pending">
+<summary><span class="gloss-entry-name">偏导数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">固定其他变量，只让一个变量变，得到的导数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">f 下标 x 表示按住 y、只看 x 方向的变化率。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="39" data-start="35" data-end="37" data-snippet="偏导"><button type="button" class="gloss-jump" data-block="39" data-start="35" data-end="37" data-snippet="偏导">算例 2.22　用求导算一个积分 · 偏导</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0145" data-cat="T" data-name="微积分基本定理" data-status="pending">
+<summary><span class="gloss-entry-name">微积分基本定理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">求导和积分互为逆运算：变上限积分的导数就是被积函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who">牛顿</dd>
+<dt>什么时候</dt><dd class="gloss-when">17 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把算面积变成找原函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="50" data-start="31" data-end="35" data-snippet="基本定理"><button type="button" class="gloss-jump" data-block="50" data-start="31" data-end="35" data-snippet="基本定理">练习 · 基本定理</button></li>
+<li class="gloss-occ" data-block="52" data-start="34" data-end="38" data-snippet="基本定理"><button type="button" class="gloss-jump" data-block="52" data-start="34" data-end="38" data-snippet="基本定理">练习 · 基本定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0209" data-cat="T" data-name="莱布尼茨法则" data-status="pending">
+<summary><span class="gloss-entry-name">莱布尼茨法则</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">积分号下求导的公式；上下限也动时，还要加上边界两项。</dd>
+<dt>谁提出</dt><dd class="gloss-who">莱布尼茨</dd>
+<dt>什么时候</dt><dd class="gloss-when">17 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">参数和上下限都在变时用。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="52" data-start="43" data-end="47" data-snippet="莱布尼茨"><button type="button" class="gloss-jump" data-block="52" data-start="43" data-end="47" data-snippet="莱布尼茨">练习 · 莱布尼茨</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L1-21.html"><span class="dir">上一课 · L1-21</span><span class="to">← 曲面积分、通量与散度</span></a></nav>
 
 </article>
@@ -397,5 +977,9 @@
   })();
 })();
 </script>
+<!-- formula-card:js -->
+<script src="../data/formulas/vol02/L1-22.js"></script>
+<script src="../assets/formula-card.js"></script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

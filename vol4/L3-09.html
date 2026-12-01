@@ -7,6 +7,7 @@
 <meta name="author" content="朱纯">
 <link rel="stylesheet" href="assets/katex.css">
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -26,7 +27,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 4 卷 · 第 2 章 · L3-09</span></div>
   <h1>狄拉克 δ 函数与卷积</h1>
-  <p class="standfirst">两颗台球相撞，接触时间不到千分之一秒。把撞击力对时间画出来，是一个又窄又高的尖峰：峰下的面积是冲量，能测、能算；峰有多高，却没有物理意义——再快的传感器也追不上那个瞬间。物理里这样的对象到处都有：点电荷、质点、一次瞬时采样。</p>
+  <p class="standfirst">两颗台球相撞，接触时间不到千分之一秒。把撞击力对时间画出来，是一个又窄又高的尖峰：峰下的面积是<span class="term" data-cat="C" data-term="t-vol04-0138" data-block="1" data-start="47" data-end="49" tabindex="0">冲量</span>，能测、能算；峰有多高，却没有物理意义——再快的传感器也追不上那个瞬间。物理里这样的对象到处都有：<span class="term" data-cat="C" data-term="t-vol04-0134" data-block="1" data-start="98" data-end="101" tabindex="0">点电荷</span>、质点、一次瞬时采样。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -35,13 +36,13 @@
   </div>
 </header>
 
-<p class="lede">积分要求函数有宽度。一个只在一点非零、积分为 \(1\) 的东西，按普通函数的定义根本不存在：除一点外处处为零，积分只能是零。狄拉克的做法是换一套规则——不问它每点取什么值，只问它跟别的函数相乘再积分时给出什么。</p>
+<p class="lede">积分要求函数有宽度。一个只在一点非零、积分为 \(1\) 的东西，按普通函数的定义根本不存在：除一点外处处为零，积分只能是零。<span class="term" data-cat="P" data-term="t-vol04-0139" data-block="2" data-start="63" data-end="66" tabindex="0">狄拉克</span>的做法是换一套规则——不问它每点取什么值，只问它跟别的函数相乘再积分时给出什么。</p>
 
 <h2 id="s-L3-09-01">一个点上的单位质量</h2>
 
 <p>先看三张图，它们描述的是同一个对象。</p>
 
-<p><b>极限序列。</b>取 \(f_\epsilon(x)=\dfrac{1}{\pi}\dfrac{\epsilon}{x^2+\epsilon^2}\)，一条柯西峰。它的积分是</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0140" data-block="5" data-start="0" data-end="4" tabindex="0">极限序列</span>。</b>取 \(f_\epsilon(x)=\dfrac{1}{\pi}\dfrac{\epsilon}{x^2+\epsilon^2}\)，一条<span class="term" data-cat="C" data-term="t-vol04-0141" data-block="5" data-start="74" data-end="77" tabindex="0">柯西峰</span>。它的积分是</p>
 
 <div class="eq" id="eq-4-2-9-01">
   \[ \int_{-\infty}^{\infty}f_\epsilon(x)\,\mathrm dx=\frac{1}{\pi}\Bigl[\arctan\frac{x}{\epsilon}\Bigr]_{-\infty}^{\infty}=1, \]
@@ -49,17 +50,17 @@
 
 <p>与 \(\epsilon\) 无关。峰高 \(1/(\pi\epsilon)\)，半高宽 \(2\epsilon\)。\(\epsilon\to0^+\) 时，峰越挤越窄、越升越高，面积始终是 \(1\)。</p>
 
-<p><b>矩形脉冲。</b>取 \(\delta_\epsilon(x)=1/(2\epsilon)\)（\(|x|\lt\epsilon\)），其余为零。面积恒为 \(2\epsilon\cdot1/(2\epsilon)=1\)，高度 \(1/(2\epsilon)\)。这个版本最容易画，也最容易在数值上做。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0127" data-block="7" data-start="0" data-end="4" tabindex="0">矩形脉冲</span>。</b>取 \(\delta_\epsilon(x)=1/(2\epsilon)\)（\(|x|\lt\epsilon\)），其余为零。面积恒为 \(2\epsilon\cdot1/(2\epsilon)=1\)，高度 \(1/(2\epsilon)\)。这个版本最容易画，也最容易在数值上做。</p>
 
-<p><b>配对定义。</b>不指定任何极限，只规定它对光滑的“检验函数” \(\phi\) 的作用：</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0142" data-block="8" data-start="0" data-end="4" tabindex="0">配对定义</span>。</b>不指定任何极限，只规定它对光滑的“检验函数” \(\phi\) 的作用：</p>
 
 <div class="eq" id="eq-4-2-9-02">
   \[ \langle\delta,\phi\rangle=\int_{-\infty}^{\infty}\delta(x)\,\phi(x)\,\mathrm dx=\phi(0). \]
 </div>
 
-<p>三条路指向同一个东西：宽度为零、高度无穷、面积为 \(1\)。前两条靠极限，第三条直接把“面积”提升成定义。为什么必须绕开逐点取值？假设 \(\delta\) 是普通函数，除 \(0\) 外处处为零。改变一个点上的值不影响积分，所以积分只能是零；要它等于 \(1\)，\(\delta(0)\) 就得是无穷大。无穷大不是实数，四则运算对它没有定义。分布绕开的正是这个死结：它不逐点取值，只在积分里出现。</p>
+<p>三条路指向同一个东西：宽度为零、高度无穷、面积为 \(1\)。前两条靠极限，第三条直接把“面积”提升成定义。为什么必须绕开逐点取值？假设 \(\delta\) 是普通函数，除 \(0\) 外处处为零。改变一个点上的值不影响积分，所以积分只能是零；要它等于 \(1\)，\(\delta(0)\) 就得是无穷大。无穷大不是实数，四则运算对它没有定义。<span class="term" data-cat="C" data-term="t-vol04-0118" data-block="9" data-start="174" data-end="176" tabindex="0">分布</span>绕开的正是这个死结：它不逐点取值，只在积分里出现。</p>
 
-<p>物理上，点电荷的电荷密度、质点的质量密度、瞬时冲量，都是这个意义下的分布。“密度”在一点上没有有限值，但把它乘上体积元再积分，得到的是有限的电荷、质量、冲量。</p>
+<p>物理上，<span class="term" data-cat="C" data-term="t-vol04-0134" data-block="10" data-start="4" data-end="7" tabindex="0">点电荷</span>的电荷密度、质点的质量密度、瞬时<span class="term" data-cat="C" data-term="t-vol04-0138" data-block="10" data-start="23" data-end="25" tabindex="0">冲量</span>，都是这个意义下的分布。“密度”在一点上没有有限值，但把它乘上体积元再积分，得到的是有限的电荷、质量、冲量。</p>
 
 <figure class="lab" id="fig-delta">
   <div class="lab-head"><span class="fig-no">图 2-07</span><h3>越挤越高，面积不动</h3></div>
@@ -74,7 +75,7 @@
 
 <h2 id="s-L3-09-02">筛选：把某一点的值夹出来</h2>
 
-<p>由定义直接读出筛选性质：</p>
+<p>由定义直接读出<span class="term" data-cat="C" data-term="t-vol04-0130" data-block="14" data-start="7" data-end="11" tabindex="0">筛选性质</span>：</p>
 
 <div class="eq" id="eq-4-2-9-03">
   \[ \int_{-\infty}^{\infty}f(x)\,\delta(x-a)\,\mathrm dx=f(a). \]
@@ -94,7 +95,7 @@
   \[ \delta(ax)=\frac{1}{|a|}\delta(x),\qquad \delta(x-a)=\delta(a-x). \]
 </div>
 
-<p>换元 \(u=ax\)，\(\mathrm dx=\mathrm du/|a|\)（\(a\lt0\) 时上下限互换，绝对值从那里来）：</p>
+<p>换元 \(u=ax\)，\(\mathrm dx=\mathrm du/|a|\)（\(a\lt0\) 时上下限互换，<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="18" data-start="59" data-end="62" tabindex="0">绝对值</span>从那里来）：</p>
 
 <div class="eq" id="eq-4-2-9-06">
   \[ \int\delta(ax)\phi(x)\,\mathrm dx=\frac{1}{|a|}\int\delta(u)\phi(u/a)\,\mathrm du=\frac{\phi(0)}{|a|}. \]
@@ -108,26 +109,26 @@
   \[ \langle\delta',\phi\rangle=\int\delta'(x)\phi(x)\,\mathrm dx=-\int\delta(x)\phi'(x)\,\mathrm dx=-\phi'(0). \]
 </div>
 
-<p>所以 \(\delta'\) 筛出来的是斜率，不是函数值，还带一个负号。它对应“一正一负两个相邻点”的极限：电偶极子的电荷密度、力偶的分布，都是这个形状。</p>
+<p>所以 \(\delta'\) 筛出来的是斜率，不是函数值，还带一个负号。它对应“一正一负两个相邻点”的极限：电<span class="term" data-cat="C" data-term="t-vol04-0143" data-block="21" data-start="55" data-end="58" tabindex="0">偶极子</span>的电荷密度、力偶的<span class="term" data-cat="C" data-term="t-vol04-0118" data-block="21" data-start="67" data-end="69" tabindex="0">分布</span>，都是这个形状。</p>
 
-<h2 id="s-L3-09-03">δ 的频谱，平得像一条直线</h2>
+<h2 id="s-L3-09-03">δ 的<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="22" data-start="3" data-end="5" tabindex="0">频谱</span>，平得像一条直线</h2>
 
-<p>把 δ 代进傅里叶变换，积分被筛选性质一击即中：</p>
+<p>把 δ 代进<span class="term" data-cat="C" data-term="t-vol04-0117" data-block="23" data-start="6" data-end="11" tabindex="0">傅里叶变换</span>，积分被<span class="term" data-cat="C" data-term="t-vol04-0130" data-block="23" data-start="15" data-end="19" tabindex="0">筛选性质</span>一击即中：</p>
 
 <div class="eq" id="eq-4-2-9-08">
   \[ \mathcal F[\delta(t)]=\int\delta(t)\,\mathrm e^{-\mathrm i\omega t}\,\mathrm dt=1,\qquad \mathcal F[1]=2\pi\delta(\omega). \]
 </div>
 
-<p>理想脉冲在所有频率上等幅。这一条解释了为什么敲一下能听出物体的全部共振：冲激把所有模态同时点燃，之后听到的是系统自己的衰减。反过来，常数只含零频一个成分，它的频谱是一根立在原点的 δ。</p>
+<p>理想脉冲在所有频率上等幅。这一条解释了为什么敲一下能听出物体的全部共振：冲激把所有<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="24" data-start="41" data-end="42" tabindex="0">模</span>态同时点燃，之后听到的是系统自己的衰减。反过来，常数只含零频一个成分，它的频谱是一根立在原点的 δ。</p>
 
-<p>把 \(\frac{1}{2\pi}\int\mathrm e^{\mathrm i(\omega-\omega')t}\mathrm dt=\delta(\omega-\omega')\) 看成连续频率基的正交归一，δ 就是连续指标下的 Kronecker 符号。傅里叶级数的 \(\delta_{mn}\) 与这里的 \(\delta(\omega-\omega')\) 是同一件事的两个版本：一个数离散的指标，一个数连续的指标。</p>
+<p>把 \(\frac{1}{2\pi}\int\mathrm e^{\mathrm i(\omega-\omega')t}\mathrm dt=\delta(\omega-\omega')\) 看成连续频率基的正交归一，δ 就是连续指标下的 Kronecker 符号。<span class="term" data-cat="C" data-term="t-vol04-0109" data-block="25" data-start="133" data-end="138" tabindex="0">傅里叶级数</span>的 \(\delta_{mn}\) 与这里的 \(\delta(\omega-\omega')\) 是同一件事的两个版本：一个数离散的指标，一个数连续的指标。</p>
 
 <div class="wrong">
   <span class="tag">把 δ 当普通函数做四则运算</span>
   <p>写 \(\delta(0)=\infty\)，再算 \(\delta(x)^2\) 或 \(\delta(x)/x\)。这些表达式没有定义。δ 只在积分里、与检验函数配对时才有意义；\(\delta^2\) 连“面积”都无从谈起。真要处理两个 δ 相乘，得先回到具体的逼近序列，算完再取极限，而结果依赖逼近方式。</p>
 </div>
 
-<h2 id="s-L3-09-04">卷积：翻转、平移、量重叠</h2>
+<h2 id="s-L3-09-04"><span class="term" data-cat="C" data-term="t-vol04-0114" data-block="27" data-start="0" data-end="2" tabindex="0">卷积</span>：翻转、平移、量重叠</h2>
 
 <p>定义</p>
 
@@ -149,7 +150,7 @@
   \[ (f*\delta)(t)=\int f(\tau)\,\delta(t-\tau)\,\mathrm d\tau=f(t). \]
 </div>
 
-<p>δ 是卷积的单位元。与它卷积，函数原样不动。用系统的语言说：一个冲激响应为 δ 的系统，对任何输入都原样输出，它就是恒等系统。</p>
+<p>δ 是卷积的<span class="term" data-cat="C" data-term="t-vol04-0010" data-block="32" data-start="6" data-end="9" tabindex="0">单位元</span>。与它卷积，函数原样不动。用系统的语言说：一个冲激响应为 δ 的系统，对任何输入都原样输出，它就是<span class="term" data-cat="C" data-term="t-vol04-0144" data-block="32" data-start="58" data-end="62" tabindex="0">恒等系统</span>。</p>
 
 <figure class="lab" id="fig-conv">
   <div class="lab-head"><span class="fig-no">图 2-08</span><h3>滑动窗口下的重叠面积</h3></div>
@@ -162,9 +163,9 @@
   <figcaption class="lab-foot"><p>左图青线是 \(f(\tau)=\mathbf 1_{[0,1]}\)，朱红虚线是翻转平移后的 \(g(t-\tau)\)，浅青块是两者的重叠。拖 \(t\)：窗口从左扫到右，重叠先增后减，右图的红点同步画出一条折线。\(w=1\) 时是等腰三角形，峰高 \(1\)、底边 \([0,2]\)；把 \(w\) 拖到 \(1.5\)，顶部出现一段平台，峰高仍是 \(1\)。面积始终等于两脉冲面积之积。</p></figcaption>
 </figure>
 
-<h2 id="s-L3-09-05">卷积定理：时域滑动，频域相乘</h2>
+<h2 id="s-L3-09-05"><span class="term" data-cat="C" data-term="t-vol04-0145" data-block="35" data-start="0" data-end="4" tabindex="0">卷积定理</span>：时域滑动，频域相乘</h2>
 
-<p>把卷积的傅里叶变换写出来，交换积分次序（绝对可积时 Fubini 定理保证合法）：</p>
+<p>把<span class="term" data-cat="C" data-term="t-vol04-0114" data-block="36" data-start="1" data-end="3" tabindex="0">卷积</span>的<span class="term" data-cat="C" data-term="t-vol04-0117" data-block="36" data-start="4" data-end="9" tabindex="0">傅里叶变换</span>写出来，交换积分次序（<span class="term" data-cat="C" data-term="t-vol04-0131" data-block="36" data-start="20" data-end="24" tabindex="0">绝对可积</span>时 Fubini 定理保证合法）：</p>
 
 <div class="eq" id="eq-4-2-9-12">
   \[ \mathcal F[f*g]=\int\left[\int f(\tau)g(t-\tau)\,\mathrm d\tau\right]\mathrm e^{-\mathrm i\omega t}\,\mathrm dt \]
@@ -180,13 +181,13 @@
 
 <h2 id="s-L3-09-06">敲一下，就知道它对一切输入的反应</h2>
 
-<p>设线性时不变系统 \(L[\cdot]\)，输入 \(f\)，输出 \(y\)。若 \(h\) 满足</p>
+<p>设<span class="term" data-cat="C" data-term="t-vol04-0146" data-block="40" data-start="1" data-end="8" tabindex="0">线性时不变系统</span> \(L[\cdot]\)，输入 \(f\)，输出 \(y\)。若 \(h\) 满足</p>
 
 <div class="eq" id="eq-4-2-9-14">
   \[ L[h]=\delta(t),\qquad h(t)=0\ (t\lt0), \]
 </div>
 
-<p>则 \(y=h*f\) 满足 \(L[y]=f\)。理由一行：\(L[h*f]=(Lh)*f=\delta*f=f\)。第一步用了线性与时不变，第二步用了卷积的单位元性质。解任意输入的微分方程，从此降成“解一次冲激响应，再做一次卷积”。频域里更省事：\(\hat y=\hat h\hat f\)，输出频谱等于传递函数乘输入频谱。</p>
+<p>则 \(y=h*f\) 满足 \(L[y]=f\)。理由一行：\(L[h*f]=(Lh)*f=\delta*f=f\)。第一步用了线性与时不变，第二步用了<span class="term" data-cat="C" data-term="t-vol04-0114" data-block="41" data-start="77" data-end="79" tabindex="0">卷积</span>的<span class="term" data-cat="C" data-term="t-vol04-0010" data-block="41" data-start="80" data-end="83" tabindex="0">单位元</span>性质。解任意输入的微分方程，从此降成“解一次冲激响应，再做一次卷积”。频域里更省事：\(\hat y=\hat h\hat f\)，输出<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="41" data-start="151" data-end="153" tabindex="0">频谱</span>等于<span class="term" data-cat="C" data-term="t-vol04-0129" data-block="41" data-start="155" data-end="159" tabindex="0">传递函数</span>乘输入频谱。</p>
 
 <p><b>RC 电路。</b>取 \(L=\dfrac{\mathrm d}{\mathrm dt}+\dfrac{1}{RC}\)。解 \(h'+\frac{1}{RC}h=\delta\)：\(t\gt0\) 时方程齐次，\(h=A\mathrm e^{-t/RC}\)；在 \(t=0\) 两侧积分，\(\int_{0^-}^{0^+}h'\,\mathrm dt=h(0^+)=1\)（右端 δ 的贡献），故 \(A=1\)，</p>
 
@@ -194,9 +195,9 @@
   \[ h(t)=\mathrm e^{-t/RC}\quad(t\gt0). \]
 </div>
 
-<p>量纲核对：\(L[h]=\delta\) 两边同量纲。若把系数写成 \((1/RC)\mathrm e^{-t/RC}\)，则 \(h(0^+)=1/(RC)\)，与跳变条件矛盾，还会在方程里留下 \((1/RC)\delta\) 的残差。因果性体现在 \(t\lt0\) 时 \(h=0\)：系统不会提前响应。稳定性要看 \(\int|h|\mathrm dt=RC\lt\infty\)，有界输入给有界输出。</p>
+<p>量纲核对：\(L[h]=\delta\) 两边同量纲。若把系数写成 \((1/RC)\mathrm e^{-t/RC}\)，则 \(h(0^+)=1/(RC)\)，与跳变条件矛盾，还会在方程里留下 \((1/RC)\delta\) 的残差。因果性体现在 \(t\lt0\) 时 \(h=0\)：系统不会提前响应。<span class="term" data-cat="C" data-term="t-vol04-0136" data-block="43" data-start="156" data-end="159" tabindex="0">稳定性</span>要看 \(\int|h|\mathrm dt=RC\lt\infty\)，有界输入给有界输出。</p>
 
-<p>同一个系统在频率域是一个低通：\(H(\mathrm i\omega)=1/(1+\mathrm i\omega RC)\)。频率越高，增益 \(1/\sqrt{1+(\omega RC)^2}\) 越小，相位滞后越多。图 2-09 把三个频率成分同时送进去，拖截止频率就能看到高频怎样被削掉。</p>
+<p>同一个系统在频率域是一个<span class="term" data-cat="C" data-term="t-vol04-0147" data-block="44" data-start="12" data-end="14" tabindex="0">低通</span>：\(H(\mathrm i\omega)=1/(1+\mathrm i\omega RC)\)。频率越高，增益 \(1/\sqrt{1+(\omega RC)^2}\) 越小，<span class="term" data-cat="C" data-term="t-vol04-0072" data-block="44" data-start="103" data-end="105" tabindex="0">相位</span>滞后越多。图 2-09 把三个频率成分同时送进去，拖<span class="term" data-cat="C" data-term="t-vol04-0148" data-block="44" data-start="131" data-end="135" tabindex="0">截止频率</span>就能看到高频怎样被削掉。</p>
 
 <figure class="lab" id="fig-lp">
   <div class="lab-head"><span class="fig-no">图 2-09</span><h3>低通：截止频率以下放行，以上削掉</h3></div>
@@ -215,7 +216,7 @@
 
 <div class="wrong">
   <span class="tag">把卷积当成逐点乘积</span>
-  <p>写 \((f*g)(t)=f(t)g(t)\)。两者维数都不一样：两个矩形脉冲的卷积是三角形，不是矩形；乘积会把支撑集取交集，卷积把支撑集相加。只有与 δ 卷积时才“像没动过”，那是单位元的性质，不是乘法的性质。</p>
+  <p>写 \((f*g)(t)=f(t)g(t)\)。两者维数都不一样：两个<span class="term" data-cat="C" data-term="t-vol04-0127" data-block="48" data-start="35" data-end="39" tabindex="0">矩形脉冲</span>的卷积是三角形，不是矩形；乘积会把<span class="term" data-cat="C" data-term="t-vol04-0149" data-block="48" data-start="56" data-end="59" tabindex="0">支撑集</span>取交集，卷积把支撑集相加。只有与 δ 卷积时才“像没动过”，那是单位元的性质，不是乘法的性质。</p>
 </div>
 
 <h2 id="s-L3-09-07">两个带数的算例</h2>
@@ -230,9 +231,9 @@
   \[ \int f\,\delta_\epsilon(x-2)\,\mathrm dx=f(2)+\frac{\epsilon^2}{2}f''(2)+\cdots=5+\frac{0.01}{2}\cdot2=5.01. \]
 </div>
 
-<p>直接算也一样：高斯核下 \(\int(x^2+1)\delta_\epsilon(x-2)\mathrm dx=(2^2+\epsilon^2)+1=5.01\)。\(\epsilon\to0\) 时严格给 \(5\)。量纲：\(\delta_\epsilon\) 的单位是 \(1/[x]\)，\(\epsilon\) 与 \(x\) 同单位，指数无量纲，整式单位 \(\mathrm m^{-1}\)，正确。适用条件：\(f\) 在 \(2\) 附近二阶可导。换成柯西核，二阶矩发散，这个 \(\epsilon^2\) 展开就不成立，只能谈一阶加权，不能谈方差。</p>
+<p>直接算也一样：高斯核下 \(\int(x^2+1)\delta_\epsilon(x-2)\mathrm dx=(2^2+\epsilon^2)+1=5.01\)。\(\epsilon\to0\) 时严格给 \(5\)。量纲：\(\delta_\epsilon\) 的单位是 \(1/[x]\)，\(\epsilon\) 与 \(x\) 同单位，指数无量纲，整式单位 \(\mathrm m^{-1}\)，正确。适用条件：\(f\) 在 \(2\) 附近二阶<span class="term" data-cat="C" data-term="t-vol04-0023" data-block="53" data-start="229" data-end="231" tabindex="0">可导</span>。换成柯西核，二阶矩发散，这个 \(\epsilon^2\) 展开就不成立，只能谈一阶加权，不能谈方差。</p>
 
-<p><b>算例 9.2（两个矩形脉冲的卷积是三角形）。</b>取 \(f=g=\mathbf 1_{[0,1]}\)。</p>
+<p><b>算例 9.2（两个<span class="term" data-cat="C" data-term="t-vol04-0127" data-block="54" data-start="9" data-end="13" tabindex="0">矩形脉冲</span>的<span class="term" data-cat="C" data-term="t-vol04-0114" data-block="54" data-start="14" data-end="16" tabindex="0">卷积</span>是三角形）。</b>取 \(f=g=\mathbf 1_{[0,1]}\)。</p>
 
 <p>直接算：\((f*f)(t)=\int_0^1\mathbf 1_{[0,1]}(t-\tau)\,\mathrm d\tau\)。条件 \(0\lt t-\tau\lt1\) 即 \(t-1\lt\tau\lt t\)，与 \(0\lt\tau\lt1\) 的交集长度：\(0\lt t\lt1\) 时为 \(t\)；\(1\lt t\lt2\) 时为 \(2-t\)；其余为零。图形是底边 \([0,2]\)、峰高 \(1\)、峰位 \(1\) 的三角形。</p>
 
@@ -242,7 +243,7 @@
   \[ |\hat f|^2=\frac{2-2\cos\omega}{\omega^2}=\frac{4\sin^2(\omega/2)}{\omega^2}, \]
 </div>
 
-<p>而三角形的变换正是 \(\hat f^2\)，与卷积定理一致。</p>
+<p>而三角形的变换正是 \(\hat f^2\)，与<span class="term" data-cat="C" data-term="t-vol04-0145" data-block="57" data-start="24" data-end="28" tabindex="0">卷积定理</span>一致。</p>
 
 <div class="note">
   <p><b>δ 的量纲。</b>\(x\) 以 m 计时，\(\delta(x)\) 的单位是 \(\mathrm m^{-1}\)，不是无量纲。量纲换算时漏掉 \(1/|a|\)，多半就是忘了这一条。冲激响应 \(h\) 也一样：\(L[h]=\delta\) 里 \(L\) 带一个 \(1/\mathrm s\)，所以 \(h\) 无量纲。</p>
@@ -260,12 +261,12 @@
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(f(t)=\mathrm e^{-t}\mathbf 1_{[0,\infty)}(t)\) 与 \(g(t)=\mathbf 1_{[0,1]}(t)\) 的卷积。</span></p>
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(f(t)=\mathrm e^{-t}\mathbf 1_{[0,\infty)}(t)\) 与 \(g(t)=\mathbf 1_{[0,1]}(t)\) 的<span class="term" data-cat="C" data-term="t-vol04-0114" data-block="64" data-start="87" data-end="89" tabindex="0">卷积</span>。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>分段：</b>\((f*g)(t)=\int_0^1\mathrm e^{-(t-\tau)}\mathbf 1_{[0,\infty)}(t-\tau)\,\mathrm d\tau\)，被积函数要求 \(\tau\lt t\)。</p>
     <p><b>\(0\lt t\lt1\)：</b>\(\int_0^{t}\mathrm e^{-(t-\tau)}\mathrm d\tau=\mathrm e^{-t}(\mathrm e^{t}-1)=1-\mathrm e^{-t}\)。</p>
     <p><b>\(t\gt1\)：</b>\(\int_0^{1}\mathrm e^{-(t-\tau)}\mathrm d\tau=\mathrm e^{-t}(\mathrm e-1)=(1-\mathrm e^{-1})\mathrm e^{-t}\)。</p>
-    <p><b>\(t\lt0\)：</b>\(0\)，因果。核对：\(t\to\infty\) 时输出按 \(\mathrm e^{-t}\) 衰减，矩形脉冲的面积 \(1\) 被系统记住后慢慢释放，这正是 RC 电路对矩形脉冲的响应形状。</p>
+    <p><b>\(t\lt0\)：</b>\(0\)，因果。核对：\(t\to\infty\) 时输出按 \(\mathrm e^{-t}\) 衰减，<span class="term" data-cat="C" data-term="t-vol04-0127" data-block="68" data-start="64" data-end="68" tabindex="0">矩形脉冲</span>的面积 \(1\) 被系统记住后慢慢释放，这正是 RC 电路对矩形脉冲的响应形状。</p>
   </div></details>
 </div>
 
@@ -273,11 +274,445 @@
   <p class="q"><span class="n">3</span><span class="tag">反例</span><span>计算 \(\displaystyle\int_{-\infty}^{\infty}f(x)\,\delta'(x)\,\mathrm dx\)，并说明为什么不是 \(f(0)\)。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>分部积分：</b>\(\int f\delta'=[f\delta]_{-\infty}^{\infty}-\int f'\delta=-f'(0)\)。边界项为零，因为 δ 支在原点。</p>
-    <p><b>结论：</b>筛出来的是 \(-f'(0)\)，不是 \(f(0)\)。\(\delta'\) 像偶极子：一正一负两个相邻点，夹住的是斜率。负号来自定义 \(\langle\delta',\phi\rangle=-\phi'(0)\) 里已经固定下来的方向。</p>
-    <p><b>物理对应：</b>电偶极子的电荷密度是 \(-\mathbf p\cdot\nabla\delta\)，力偶的分布是 \(\delta'\)。多极展开在第 6 卷电动力学里系统出现。</p>
+    <p><b>结论：</b>筛出来的是 \(-f'(0)\)，不是 \(f(0)\)。\(\delta'\) 像<span class="term" data-cat="C" data-term="t-vol04-0143" data-block="71" data-start="45" data-end="48" tabindex="0">偶极子</span>：一正一负两个相邻点，夹住的是斜率。负号来自定义 \(\langle\delta',\phi\rangle=-\phi'(0)\) 里已经固定下来的方向。</p>
+    <p><b>物理对应：</b>电偶极子的电荷密度是 \(-\mathbf p\cdot\nabla\delta\)，力偶的<span class="term" data-cat="C" data-term="t-vol04-0118" data-block="72" data-start="51" data-end="53" tabindex="0">分布</span>是 \(\delta'\)。<span class="term" data-cat="C" data-term="t-vol04-0150" data-block="72" data-start="67" data-end="71" tabindex="0">多极展开</span>在第 6 卷电动力学里系统出现。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L3-09">
+<h2 id="glossary-title-L3-09">本节词条 <small>46 处 · 28 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol04-0138" data-cat="C" data-name="冲量" data-status="pending">
+<summary><span class="gloss-entry-name">冲量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">力乘上作用的时间，等于这段时间里动量被推了多少；推得越久，车跑得越快。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算碰撞、锤击给物体的速度；算力随时间曲线下的面积。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="47" data-end="49" data-snippet="冲量"><button type="button" class="gloss-jump" data-block="1" data-start="47" data-end="49" data-snippet="冲量">本节开头 · 冲量</button></li>
+<li class="gloss-occ" data-block="10" data-start="23" data-end="25" data-snippet="冲量"><button type="button" class="gloss-jump" data-block="10" data-start="23" data-end="25" data-snippet="冲量">一个点上的单位质量 · 冲量</button></li>
+<li class="gloss-occ" data-block="10" data-start="76" data-end="78" data-snippet="冲量"><button type="button" class="gloss-jump" data-block="10" data-start="76" data-end="78" data-snippet="冲量">一个点上的单位质量 · 冲量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0134" data-cat="C" data-name="点电荷" data-status="pending">
+<summary><span class="gloss-entry-name">点电荷</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把电荷看成全挤在一个点里、完全没有大小的理想模型。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算电场和电势；写电荷密度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="98" data-end="101" data-snippet="点电荷"><button type="button" class="gloss-jump" data-block="1" data-start="98" data-end="101" data-snippet="点电荷">本节开头 · 点电荷</button></li>
+<li class="gloss-occ" data-block="10" data-start="4" data-end="7" data-snippet="点电荷"><button type="button" class="gloss-jump" data-block="10" data-start="4" data-end="7" data-snippet="点电荷">一个点上的单位质量 · 点电荷</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0139" data-cat="P" data-name="狄拉克" data-status="pending">
+<summary><span class="gloss-entry-name">狄拉克</span><span class="gloss-entry-cat" data-cat="P">人物·史实</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">英国物理学家，量子力学的奠基人之一。他提出用一个只在一点有值、总面积是 1 的记号描写点状的东西。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">点电荷、瞬时冲击这类没有大小的对象，用他的记号才写得下。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="63" data-end="66" data-snippet="狄拉克"><button type="button" class="gloss-jump" data-block="2" data-start="63" data-end="66" data-snippet="狄拉克">本节开头 · 狄拉克</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0140" data-cat="C" data-name="极限序列" data-status="pending">
+<summary><span class="gloss-entry-name">极限序列</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一串越来越窄、越来越高的曲线，它们挤到头就是那个点状的记号。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">说明点状记号怎么由普通曲线逼近出来；数值计算时挑近似。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="0" data-end="4" data-snippet="极限序列"><button type="button" class="gloss-jump" data-block="5" data-start="0" data-end="4" data-snippet="极限序列">一个点上的单位质量 · 极限序列</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0141" data-cat="C" data-name="柯西峰" data-status="pending">
+<summary><span class="gloss-entry-name">柯西峰</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">中间高、两边慢慢矮下去的峰；越挤越窄就越高，可下面的面积始终是 1。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">当那个点状记号的近似；算积分时取极限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="5" data-start="74" data-end="77" data-snippet="柯西峰"><button type="button" class="gloss-jump" data-block="5" data-start="74" data-end="77" data-snippet="柯西峰">一个点上的单位质量 · 柯西峰</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0127" data-cat="C" data-name="矩形脉冲" data-status="pending">
+<summary><span class="gloss-entry-name">矩形脉冲</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一段时间里恒等于 1、其余时刻都是 0 的方形信号，像一个开关按下再松开。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">数字电路的方波；测试系统反应的标配输入。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="0" data-end="4" data-snippet="矩形脉冲"><button type="button" class="gloss-jump" data-block="7" data-start="0" data-end="4" data-snippet="矩形脉冲">一个点上的单位质量 · 矩形脉冲</button></li>
+<li class="gloss-occ" data-block="48" data-start="35" data-end="39" data-snippet="矩形脉冲"><button type="button" class="gloss-jump" data-block="48" data-start="35" data-end="39" data-snippet="矩形脉冲">敲一下，就知道它对一切输入的反应 · 矩形脉冲</button></li>
+<li class="gloss-occ" data-block="54" data-start="9" data-end="13" data-snippet="矩形脉冲"><button type="button" class="gloss-jump" data-block="54" data-start="9" data-end="13" data-snippet="矩形脉冲">两个带数的算例 · 矩形脉冲</button></li>
+<li class="gloss-occ" data-block="68" data-start="64" data-end="68" data-snippet="矩形脉冲"><button type="button" class="gloss-jump" data-block="68" data-start="64" data-end="68" data-snippet="矩形脉冲">练习 · 矩形脉冲</button></li>
+<li class="gloss-occ" data-block="68" data-start="99" data-end="103" data-snippet="矩形脉冲"><button type="button" class="gloss-jump" data-block="68" data-start="99" data-end="103" data-snippet="矩形脉冲">练习 · 矩形脉冲</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0142" data-cat="C" data-name="配对定义" data-status="pending">
+<summary><span class="gloss-entry-name">配对定义</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不问它在每一点等于几，只规定它和别的函数相乘再积分等于什么。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">严格定义点状记号及其导数；处理点电荷和瞬时力。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="0" data-end="4" data-snippet="配对定义"><button type="button" class="gloss-jump" data-block="8" data-start="0" data-end="4" data-snippet="配对定义">一个点上的单位质量 · 配对定义</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0118" data-cat="C" data-name="分布" data-status="pending">
+<summary><span class="gloss-entry-name">分布</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种只在“乘上别的函数再积分”时才说话的数学对象；单独看它，没有逐点的值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">描写点电荷、质点、瞬时冲击这些没有体积的东西。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="9" data-start="174" data-end="176" data-snippet="分布"><button type="button" class="gloss-jump" data-block="9" data-start="174" data-end="176" data-snippet="分布">一个点上的单位质量 · 分布</button></li>
+<li class="gloss-occ" data-block="10" data-start="34" data-end="36" data-snippet="分布"><button type="button" class="gloss-jump" data-block="10" data-start="34" data-end="36" data-snippet="分布">一个点上的单位质量 · 分布</button></li>
+<li class="gloss-occ" data-block="21" data-start="67" data-end="69" data-snippet="分布"><button type="button" class="gloss-jump" data-block="21" data-start="67" data-end="69" data-snippet="分布">筛选：把某一点的值夹出来 · 分布</button></li>
+<li class="gloss-occ" data-block="72" data-start="51" data-end="53" data-snippet="分布"><button type="button" class="gloss-jump" data-block="72" data-start="51" data-end="53" data-snippet="分布">练习 · 分布</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0130" data-cat="C" data-name="筛选性质" data-status="pending">
+<summary><span class="gloss-entry-name">筛选性质</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">这个点状记号乘上一条曲线再积分，只把那一个位置的值挑出来，像镊子从一堆豆子里夹出一颗。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">从采样值重建信号；算系统对冲击的反应。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="7" data-end="11" data-snippet="筛选性质"><button type="button" class="gloss-jump" data-block="14" data-start="7" data-end="11" data-snippet="筛选性质">筛选：把某一点的值夹出来 · 筛选性质</button></li>
+<li class="gloss-occ" data-block="23" data-start="15" data-end="19" data-snippet="筛选性质"><button type="button" class="gloss-jump" data-block="23" data-start="15" data-end="19" data-snippet="筛选性质">δ 的频谱，平得像一条直线 · 筛选性质</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0007" data-cat="C" data-name="模" data-status="pending">
+<summary><span class="gloss-entry-name">模</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">箭头有多长。复数 z=x+iy 的模是 √(x²+y²)，永远不会是负数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算复数的长度、判断收敛、估计积分大小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="59" data-end="62" data-snippet="绝对值"><button type="button" class="gloss-jump" data-block="18" data-start="59" data-end="62" data-snippet="绝对值">筛选：把某一点的值夹出来 · 绝对值</button></li>
+<li class="gloss-occ" data-block="24" data-start="41" data-end="42" data-snippet="模"><button type="button" class="gloss-jump" data-block="24" data-start="41" data-end="42" data-snippet="模">δ 的频谱，平得像一条直线 · 模</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0143" data-cat="C" data-name="偶极子" data-status="pending">
+<summary><span class="gloss-entry-name">偶极子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一对靠得很近的正负点，一正一负，合起来总电荷是零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">天线辐射；分子极性；解释点状记号的导数为何长这样。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="21" data-start="55" data-end="58" data-snippet="偶极子"><button type="button" class="gloss-jump" data-block="21" data-start="55" data-end="58" data-snippet="偶极子">筛选：把某一点的值夹出来 · 偶极子</button></li>
+<li class="gloss-occ" data-block="71" data-start="45" data-end="48" data-snippet="偶极子"><button type="button" class="gloss-jump" data-block="71" data-start="45" data-end="48" data-snippet="偶极子">练习 · 偶极子</button></li>
+<li class="gloss-occ" data-block="72" data-start="6" data-end="9" data-snippet="偶极子"><button type="button" class="gloss-jump" data-block="72" data-start="6" data-end="9" data-snippet="偶极子">练习 · 偶极子</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0100" data-cat="C" data-name="频谱" data-status="pending">
+<summary><span class="gloss-entry-name">频谱</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把每个频率的成分有多大画成图。横轴是频率，竖轴是振幅。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看方波只有奇次谐波；分析声音和信号。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="22" data-start="3" data-end="5" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="22" data-start="3" data-end="5" data-snippet="频谱">δ 的频谱，平得像一条直线 · 频谱</button></li>
+<li class="gloss-occ" data-block="24" data-start="79" data-end="81" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="24" data-start="79" data-end="81" data-snippet="频谱">δ 的频谱，平得像一条直线 · 频谱</button></li>
+<li class="gloss-occ" data-block="41" data-start="151" data-end="153" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="41" data-start="151" data-end="153" data-snippet="频谱">敲一下，就知道它对一切输入的反应 · 频谱</button></li>
+<li class="gloss-occ" data-block="41" data-start="162" data-end="164" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="41" data-start="162" data-end="164" data-snippet="频谱">敲一下，就知道它对一切输入的反应 · 频谱</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0117" data-cat="C" data-name="傅里叶变换" data-status="pending">
+<summary><span class="gloss-entry-name">傅里叶变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把一个随时间变化的信号，算成它在每个频率上各有多强的办法。像把一段和弦听成几个单音，并量出每个音多响。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">分析声音和振动；给图像去模糊；把微分方程变成乘法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="23" data-start="6" data-end="11" data-snippet="傅里叶变换"><button type="button" class="gloss-jump" data-block="23" data-start="6" data-end="11" data-snippet="傅里叶变换">δ 的频谱，平得像一条直线 · 傅里叶变换</button></li>
+<li class="gloss-occ" data-block="36" data-start="4" data-end="9" data-snippet="傅里叶变换"><button type="button" class="gloss-jump" data-block="36" data-start="4" data-end="9" data-snippet="傅里叶变换">卷积定理：时域滑动，频域相乘 · 傅里叶变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0109" data-cat="C" data-name="傅里叶级数" data-status="pending">
+<summary><span class="gloss-entry-name">傅里叶级数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把周期函数拆成一串正弦、余弦的和。每一项的频率是基频的整数倍。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">分析方波、声音、交流电的频谱。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="133" data-end="138" data-snippet="傅里叶级数"><button type="button" class="gloss-jump" data-block="25" data-start="133" data-end="138" data-snippet="傅里叶级数">δ 的频谱，平得像一条直线 · 傅里叶级数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0114" data-cat="C" data-name="卷积" data-status="pending">
+<summary><span class="gloss-entry-name">卷积</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把一条曲线翻个面，沿另一条滑动，每到一处把重叠部分相乘再加起来；像用一个模子把图案抹开。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算系统对输入的反应；图像模糊；两个概率分布相加。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="27" data-start="0" data-end="2" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="27" data-start="0" data-end="2" data-snippet="卷积">卷积：翻转、平移、量重叠 · 卷积</button></li>
+<li class="gloss-occ" data-block="32" data-start="3" data-end="5" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="32" data-start="3" data-end="5" data-snippet="卷积">卷积：翻转、平移、量重叠 · 卷积</button></li>
+<li class="gloss-occ" data-block="32" data-start="12" data-end="14" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="32" data-start="12" data-end="14" data-snippet="卷积">卷积：翻转、平移、量重叠 · 卷积</button></li>
+<li class="gloss-occ" data-block="36" data-start="1" data-end="3" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="36" data-start="1" data-end="3" data-snippet="卷积">卷积定理：时域滑动，频域相乘 · 卷积</button></li>
+<li class="gloss-occ" data-block="37" data-start="34" data-end="36" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="37" data-start="34" data-end="36" data-snippet="卷积">卷积定理：时域滑动，频域相乘 · 卷积</button></li>
+<li class="gloss-occ" data-block="41" data-start="77" data-end="79" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="41" data-start="77" data-end="79" data-snippet="卷积">敲一下，就知道它对一切输入的反应 · 卷积</button></li>
+<li class="gloss-occ" data-block="41" data-start="114" data-end="116" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="41" data-start="114" data-end="116" data-snippet="卷积">敲一下，就知道它对一切输入的反应 · 卷积</button></li>
+<li class="gloss-occ" data-block="48" data-start="40" data-end="42" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="48" data-start="40" data-end="42" data-snippet="卷积">敲一下，就知道它对一切输入的反应 · 卷积</button></li>
+<li class="gloss-occ" data-block="48" data-start="63" data-end="65" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="48" data-start="63" data-end="65" data-snippet="卷积">敲一下，就知道它对一切输入的反应 · 卷积</button></li>
+<li class="gloss-occ" data-block="48" data-start="78" data-end="80" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="48" data-start="78" data-end="80" data-snippet="卷积">敲一下，就知道它对一切输入的反应 · 卷积</button></li>
+<li class="gloss-occ" data-block="54" data-start="14" data-end="16" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="54" data-start="14" data-end="16" data-snippet="卷积">两个带数的算例 · 卷积</button></li>
+<li class="gloss-occ" data-block="56" data-start="60" data-end="62" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="56" data-start="60" data-end="62" data-snippet="卷积">两个带数的算例 · 卷积</button></li>
+<li class="gloss-occ" data-block="64" data-start="87" data-end="89" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="64" data-start="87" data-end="89" data-snippet="卷积">练习 · 卷积</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0010" data-cat="C" data-name="单位元" data-status="pending">
+<summary><span class="gloss-entry-name">单位元</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个东西和别的相乘或卷积后，别的完全不变，它就叫单位元；像乘 1、加 0。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">说明冲激响应是它的系统什么也不改；化简卷积。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="6" data-end="9" data-snippet="单位元"><button type="button" class="gloss-jump" data-block="32" data-start="6" data-end="9" data-snippet="单位元">卷积：翻转、平移、量重叠 · 单位元</button></li>
+<li class="gloss-occ" data-block="41" data-start="80" data-end="83" data-snippet="单位元"><button type="button" class="gloss-jump" data-block="41" data-start="80" data-end="83" data-snippet="单位元">敲一下，就知道它对一切输入的反应 · 单位元</button></li>
+<li class="gloss-occ" data-block="48" data-start="91" data-end="94" data-snippet="单位元"><button type="button" class="gloss-jump" data-block="48" data-start="91" data-end="94" data-snippet="单位元">敲一下，就知道它对一切输入的反应 · 单位元</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0144" data-cat="C" data-name="恒等系统" data-status="pending">
+<summary><span class="gloss-entry-name">恒等系统</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不管送进去什么，都原样送出来的系统，一点不改。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">当参照，检查程序或电路有没有把信号改坏。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="58" data-end="62" data-snippet="恒等系统"><button type="button" class="gloss-jump" data-block="32" data-start="58" data-end="62" data-snippet="恒等系统">卷积：翻转、平移、量重叠 · 恒等系统</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0145" data-cat="C" data-name="卷积定理" data-status="pending">
+<summary><span class="gloss-entry-name">卷积定理</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两条曲线先卷积再变换，等于各自变换后直接相乘：把麻烦的滑动相加换成乘法。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解微分方程；设计滤波器；快速算卷积。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="35" data-start="0" data-end="4" data-snippet="卷积定理"><button type="button" class="gloss-jump" data-block="35" data-start="0" data-end="4" data-snippet="卷积定理">卷积定理：时域滑动，频域相乘 · 卷积定理</button></li>
+<li class="gloss-occ" data-block="57" data-start="24" data-end="28" data-snippet="卷积定理"><button type="button" class="gloss-jump" data-block="57" data-start="24" data-end="28" data-snippet="卷积定理">两个带数的算例 · 卷积定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0131" data-cat="C" data-name="绝对可积" data-status="pending">
+<summary><span class="gloss-entry-name">绝对可积</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把曲线取绝对值后，整条下面的面积是有限的，不会越积越大。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断一个信号能否直接做傅里叶变换。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="36" data-start="20" data-end="24" data-snippet="绝对可积"><button type="button" class="gloss-jump" data-block="36" data-start="20" data-end="24" data-snippet="绝对可积">卷积定理：时域滑动，频域相乘 · 绝对可积</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0146" data-cat="C" data-name="线性时不变系统" data-status="pending">
+<summary><span class="gloss-entry-name">线性时不变系统</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">守两条规矩：输入加倍输出也加倍、两个输入一起进等于分别进再相加；而且晚点送进去，输出也只是晚点、形状不变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">电路、滤波器、机械振动的标准模型；用卷积算输出。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="40" data-start="1" data-end="8" data-snippet="线性时不变系统"><button type="button" class="gloss-jump" data-block="40" data-start="1" data-end="8" data-snippet="线性时不变系统">敲一下，就知道它对一切输入的反应 · 线性时不变系统</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0129" data-cat="C" data-name="传递函数" data-status="pending">
+<summary><span class="gloss-entry-name">传递函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">系统的输出频谱除以输入频谱得到的那个函数，刻画系统对各频率的放大或削弱。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">设计滤波器；判断反馈电路稳不稳定。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="41" data-start="155" data-end="159" data-snippet="传递函数"><button type="button" class="gloss-jump" data-block="41" data-start="155" data-end="159" data-snippet="传递函数">敲一下，就知道它对一切输入的反应 · 传递函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0136" data-cat="C" data-name="稳定性" data-status="pending">
+<summary><span class="gloss-entry-name">稳定性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">系统受了扰动之后会自己回到原样，不会越晃越大。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断控制系统会不会失控；选电路参数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="43" data-start="156" data-end="159" data-snippet="稳定性"><button type="button" class="gloss-jump" data-block="43" data-start="156" data-end="159" data-snippet="稳定性">敲一下，就知道它对一切输入的反应 · 稳定性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0147" data-cat="C" data-name="低通" data-status="pending">
+<summary><span class="gloss-entry-name">低通</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">只让慢慢变化的成分通过、把快速抖动的成分削弱的装置。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">去掉噪声；音箱分频；采样前挡住高频。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="44" data-start="12" data-end="14" data-snippet="低通"><button type="button" class="gloss-jump" data-block="44" data-start="12" data-end="14" data-snippet="低通">敲一下，就知道它对一切输入的反应 · 低通</button></li>
+<li class="gloss-occ" data-block="45" data-start="0" data-end="2" data-snippet="低通"><button type="button" class="gloss-jump" data-block="45" data-start="0" data-end="2" data-snippet="低通">敲一下，就知道它对一切输入的反应 · 低通</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0072" data-cat="C" data-name="相位" data-status="pending">
+<summary><span class="gloss-entry-name">相位</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">波走到了一个循环里的哪一格。像钟表指针指到几点，决定此刻是峰还是谷。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">比较入射波与反射波是否同步；判断两波叠加是加强还是抵消。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="44" data-start="103" data-end="105" data-snippet="相位"><button type="button" class="gloss-jump" data-block="44" data-start="103" data-end="105" data-snippet="相位">敲一下，就知道它对一切输入的反应 · 相位</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0148" data-cat="C" data-name="截止频率" data-status="pending">
+<summary><span class="gloss-entry-name">截止频率</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">低通开始明显削弱信号的界线：比它低的放行，比它高的被压下去。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">设滤波器参数；估一个系统能跟多快的信号。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="44" data-start="131" data-end="135" data-snippet="截止频率"><button type="button" class="gloss-jump" data-block="44" data-start="131" data-end="135" data-snippet="截止频率">敲一下，就知道它对一切输入的反应 · 截止频率</button></li>
+<li class="gloss-occ" data-block="45" data-start="3" data-end="7" data-snippet="截止频率"><button type="button" class="gloss-jump" data-block="45" data-start="3" data-end="7" data-snippet="截止频率">敲一下，就知道它对一切输入的反应 · 截止频率</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0149" data-cat="C" data-name="支撑集" data-status="pending">
+<summary><span class="gloss-entry-name">支撑集</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一条曲线真正不是零的那段范围，其余地方它都等于 0。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算两个脉冲卷起来有多宽；判断信号在哪一段有内容。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="48" data-start="56" data-end="59" data-snippet="支撑集"><button type="button" class="gloss-jump" data-block="48" data-start="56" data-end="59" data-snippet="支撑集">敲一下，就知道它对一切输入的反应 · 支撑集</button></li>
+<li class="gloss-occ" data-block="48" data-start="66" data-end="69" data-snippet="支撑集"><button type="button" class="gloss-jump" data-block="48" data-start="66" data-end="69" data-snippet="支撑集">敲一下，就知道它对一切输入的反应 · 支撑集</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0023" data-cat="C" data-name="可微" data-status="pending">
+<summary><span class="gloss-entry-name">可微</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在一点附近能用一条直线（复情形是一个复数乘法）近似，误差比距离更快趋于零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">区分“某点可导”和“整片区域解析”。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="53" data-start="229" data-end="231" data-snippet="可导"><button type="button" class="gloss-jump" data-block="53" data-start="229" data-end="231" data-snippet="可导">两个带数的算例 · 可导</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0150" data-cat="C" data-name="多极展开" data-status="pending">
+<summary><span class="gloss-entry-name">多极展开</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把远处的场按“总电荷、正负分开、四瓣分布……”一层层拆开，离得越远只需看最前面几层。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算分子、天线的远场；近似远处的引力或电场。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="72" data-start="67" data-end="71" data-snippet="多极展开"><button type="button" class="gloss-jump" data-block="72" data-start="67" data-end="71" data-snippet="多极展开">练习 · 多极展开</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L3-08.html"><span class="dir">上一课 · L3-08</span><span class="to">← 傅里叶变换</span></a><a class="next" href="L3-10.html"><span class="dir">下一课 · L3-10</span><span class="to">拉普拉斯变换 →</span></a></nav>
 
 </article>
@@ -493,5 +928,6 @@
   })();
 })();
 </script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

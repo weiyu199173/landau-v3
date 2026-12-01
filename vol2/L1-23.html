@@ -7,6 +7,9 @@
 <meta name="author" content="朱纯">
 <link rel="stylesheet" href="assets/katex.css">
 <link rel="stylesheet" href="assets/base.css">
+<!-- formula-card:css -->
+<link rel="stylesheet" href="../assets/formula-card.css">
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -26,7 +29,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 2 卷 · 第 4 章 · L1-23</span></div>
   <h1>分离变量与三类解</h1>
-  <p class="standfirst">前面二十二课都是“给定函数，求导或积分”。这一课倒过来：方程里同时有 \(y\) 和 \(y'\)，要把函数本身找出来。最省力的一类能拆成两边各管一个变量，代价是除法——而除法会吃掉解。</p>
+  <p class="standfirst">前面二十二课都是“给定<span class="term" data-cat="C" data-term="t-vol02-0022" data-block="1" data-start="11" data-end="13" tabindex="0">函数</span>，求导或<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="1" data-start="17" data-end="19" tabindex="0">积分</span>”。这一课倒过来：<span class="term" data-cat="C" data-term="t-vol02-0046" data-block="1" data-start="28" data-end="30" tabindex="0">方程</span>里同时有 \(y\) 和 \(y'\)，要把函数本身找出来。最省力的一类能拆成两边各管一个<span class="term" data-cat="C" data-term="t-vol02-0058" data-block="1" data-start="75" data-end="77" tabindex="0">变量</span>，代价是除法——而除法会吃掉解。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 3 学时</span>
@@ -35,53 +38,53 @@
   </div>
 </header>
 
-<p class="lede">放射性衰变写成 \(\dfrac{\mathrm dN}{\mathrm dt}=-\lambda N\)。这句话里没有一个具体函数，却把整条衰减曲线都规定死了。微分方程给出的不是数，是“函数与它导数之间的约束”；解这个方程，是找一条处处满足约束的曲线。</p>
+<p class="lede">放射性<span class="term" data-cat="C" data-term="t-vol02-0210" data-block="2" data-start="3" data-end="5" tabindex="0">衰变</span>写成 \(\dfrac{\mathrm dN}{\mathrm dt}=-\lambda N\)。这句话里没有一个具体函数，却把整条<span class="term" data-cat="C" data-term="t-vol02-0129" data-block="2" data-start="71" data-end="73" tabindex="0">衰减</span><span class="term" data-cat="C" data-term="t-vol02-0054" data-block="2" data-start="73" data-end="75" tabindex="0">曲线</span>都规定死了。<span class="term" data-cat="C" data-term="t-vol02-0138" data-block="2" data-start="81" data-end="85" tabindex="0">微分方程</span>给出的不是数，是“函数与它<span class="term" data-cat="C" data-term="t-vol02-0029" data-block="2" data-start="98" data-end="100" tabindex="0">导数</span>之间的约束”；解这个方程，是找一条处处满足约束的曲线。</p>
 
-<h2 id="s-L1-23-01">方向场：解是顺着风走的曲线</h2>
+<h2 id="s-L1-23-01"><span class="term" data-cat="C" data-term="t-vol02-0211" data-block="3" data-start="0" data-end="3" tabindex="0">方向场</span>：解是顺着风走的<span class="term" data-cat="C" data-term="t-vol02-0054" data-block="3" data-start="11" data-end="13" tabindex="0">曲线</span></h2>
 
-<p>一阶方程 \(y'=f(x,y)\) 在平面每一点指定了一个斜率。把这些斜率画成小线段，得到方向场；方程的解就是一条处处与这些线段相切的曲线。给定起点，理论上只有一条曲线能顺着风走——这一条直觉对应唯一性定理，但它有前提，后面会看到反例。</p>
+<p>一阶<span class="term" data-cat="C" data-term="t-vol02-0046" data-block="4" data-start="2" data-end="4" tabindex="0">方程</span> \(y'=f(x,y)\) 在<span class="term" data-cat="C" data-term="t-vol02-0150" data-block="4" data-start="20" data-end="22" tabindex="0">平面</span>每一点指定了一个<span class="term" data-cat="C" data-term="t-vol02-0009" data-block="4" data-start="30" data-end="32" tabindex="0">斜率</span>。把这些斜率画成小线段，得到方向场；方程的解就是一条处处与这些线段相切的曲线。给定起点，理论上只有一条曲线能顺着风走——这一条直觉对应唯一性定理，但它有前提，后面会看到反例。</p>
 
 <p>以 \(y'=xy\) 为例。在 \((0,y)\) 处斜率为 0，小线段全水平；在 \(x\) 与 \(y\) 同号处斜率为正、异号处为负。解曲线因此沿 \(y=0\) 转向：上半平面先降后升，下半平面先升后降，所有曲线在 \(y=0\) 附近变得平坦。</p>
 
-<p>把候选函数代回方程验证，永远是最可靠的一步。\(y=Ce^{x^2/2}\) 求导得 \(y'=Cxe^{x^2/2}=xy\)，恒成立，所以它是解；不同的 \(C\) 给出不同的积分曲线，曲线之间互不相交——因为方向场在每点只给一个斜率，两条曲线若相交，交点处就得有两个斜率。</p>
+<p>把候选<span class="term" data-cat="C" data-term="t-vol02-0022" data-block="6" data-start="3" data-end="5" tabindex="0">函数</span>代回方程验证，永远是最可靠的一步。\(y=Ce^{x^2/2}\) 求导得 \(y'=Cxe^{x^2/2}=xy\)，恒成立，所以它是解；不同的 \(C\) 给出不同的<span class="term" data-cat="C" data-term="t-vol02-0212" data-block="6" data-start="90" data-end="94" tabindex="0">积分曲线</span>，<span class="term" data-cat="C" data-term="t-vol02-0154" data-block="6" data-start="95" data-end="99" tabindex="0">曲线之间</span>互不相交——因为方向场在每点只给一个斜率，两条曲线若相交，交点处就得有两个斜率。</p>
 
 <h2 id="s-L1-23-02">把两个方向的累积拆开</h2>
 
-<p>能分离的方程长这样：\(y'=f(x)g(y)\)。把 \(\mathrm dy/\mathrm dx\) 当分数移项（在 \(g(y)\ne0\) 处合法）：</p>
+<p>能分离的<span class="term" data-cat="C" data-term="t-vol02-0046" data-block="8" data-start="4" data-end="6" tabindex="0">方程</span>长这样：\(y'=f(x)g(y)\)。把 \(\mathrm dy/\mathrm dx\) 当分数移项（在 \(g(y)\ne0\) 处合法）：</p>
 
 <div class="eq" id="eq-2-4-23-01">
   \[ \frac{\mathrm dy}{g(y)}=f(x)\,\mathrm dx\quad\Longrightarrow\quad\int\frac{\mathrm dy}{g(y)}=\int f(x)\,\mathrm dx+C. \]
 </div>
 
-<p>右边必须是 \(f(x)\,\mathrm dx\)，不是 \(f(x)\)。少了微分，两边量纲不同，积分也无从谈起——这是最常见的抄写失误。</p>
+<p>右边必须是 \(f(x)\,\mathrm dx\)，不是 \(f(x)\)。少了<span class="term" data-cat="C" data-term="t-vol02-0053" data-block="9" data-start="41" data-end="43" tabindex="0">微分</span>，两边量纲不同，<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="9" data-start="51" data-end="53" tabindex="0">积分</span>也无从谈起——这是最常见的抄写失误。</p>
 
-<p>为什么合法：设 \(G'(y)=1/g(y)\)，\(F'(x)=f(x)\)。对 \(G(y(x))\) 用链式法则，\(\dfrac{\mathrm d}{\mathrm dx}G(y(x))=\dfrac{1}{g(y)}y'=f(x)\)，于是 \(G(y(x))-F(x)\) 为常数；反过来，任何满足这个常数关系的 \(y\) 都使原方程成立。整条论证只用了一件事：\(g(y)\ne0\)。</p>
+<p>为什么合法：设 \(G'(y)=1/g(y)\)，\(F'(x)=f(x)\)。对 \(G(y(x))\) 用<span class="term" data-cat="T" data-term="t-vol02-0065" data-block="10" data-start="55" data-end="59" tabindex="0">链式法则</span>，\(\dfrac{\mathrm d}{\mathrm dx}G(y(x))=\dfrac{1}{g(y)}y'=f(x)\)，于是 \(G(y(x))-F(x)\) 为<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="10" data-start="145" data-end="147" tabindex="0">常数</span>；反过来，任何满足这个常数关系的 \(y\) 都使原方程成立。整条论证只用了一件事：\(g(y)\ne0\)。</p>
 
 <figure class="lab" id="fig-field">
-  <div class="lab-head"><span class="fig-no">图 4-01</span><h3>方向场里只容得下一条曲线</h3></div>
+  <div class="lab-head"><span class="fig-no">图 4-01</span><h3><span class="term" data-cat="C" data-term="t-vol02-0211" data-block="11" data-start="0" data-end="3" tabindex="0">方向场</span>里只容得下一条<span class="term" data-cat="C" data-term="t-vol02-0054" data-block="11" data-start="10" data-end="12" tabindex="0">曲线</span></h3></div>
   <div class="lab-stage"><svg viewBox="0 0 720 320" role="img" aria-label="y 撇等于 x y 的方向场与积分曲线"></svg></div>
   <div class="lab-controls">
     <div class="ctrl"><label for="s-y0">初值 \(y(0)\) <output id="o-y0">0.50</output></label><input id="s-y0" type="range" min="-1.2" max="1.2" step="0.05" value="0.5" data-dp="2"></div>
     <div class="readout" id="field-read">y(0) = 0.50　C = 0.50　y(1) = 0.824</div>
   </div>
-  <figcaption class="lab-foot"><p>灰线段是斜率场 \(y'=xy\)，淡青是一族积分曲线 \(y=Ce^{x^2/2}\)，朱红那条由滑块给出的 \(C=y(0)\) 决定。拖到 0 得到常数解 \(y\equiv0\)——它也在族里，对应 \(C=0\)。曲线向两侧指数般地分开：\(x=1\) 时乘 \(e^{0.5}=1.6487\)，\(y(0)=0.5\) 变成 0.824；\(x=1.6\) 时乘 \(e^{1.28}=3.597\)。它们永不相交，这正是方向场每点只有一个斜率的结果。</p></figcaption>
+  <figcaption class="lab-foot"><p>灰线段是<span class="term" data-cat="C" data-term="t-vol02-0009" data-block="12" data-start="4" data-end="6" tabindex="0">斜率</span>场 \(y'=xy\)，淡青是一族<span class="term" data-cat="C" data-term="t-vol02-0212" data-block="12" data-start="23" data-end="27" tabindex="0">积分曲线</span> \(y=Ce^{x^2/2}\)，朱红那条由滑块给出的 \(C=y(0)\) 决定。拖到 0 得到常数解 \(y\equiv0\)——它也在族里，对应 \(C=0\)。曲线向两侧指数般地分开：\(x=1\) 时乘 \(e^{0.5}=1.6487\)，\(y(0)=0.5\) 变成 0.824；\(x=1.6\) 时乘 \(e^{1.28}=3.597\)。它们永不相交，这正是方向场每点只有一个斜率的结果。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-23-03">通解、特解、奇解</h2>
+<h2 id="s-L1-23-03"><span class="term" data-cat="C" data-term="t-vol02-0213" data-block="13" data-start="0" data-end="2" tabindex="0">通解</span>、<span class="term" data-cat="C" data-term="t-vol02-0214" data-block="13" data-start="3" data-end="5" tabindex="0">特解</span>、<span class="term" data-cat="C" data-term="t-vol02-0215" data-block="13" data-start="6" data-end="8" tabindex="0">奇解</span></h2>
 
-<p>\(y=Ce^{x^2/2}\) 含一个任意常数，是一阶方程的通解。给定 \(y(0)=3\) 定出 \(C=3\)，得到特解 \(y=3e^{x^2/2}\)。这两步都不难，难的是第三种：有些解根本不在通解族里。</p>
+<p>\(y=Ce^{x^2/2}\) 含一个<span class="term" data-cat="C" data-term="t-vol02-0216" data-block="14" data-start="20" data-end="24" tabindex="0">任意常数</span>，是一阶<span class="term" data-cat="C" data-term="t-vol02-0046" data-block="14" data-start="28" data-end="30" tabindex="0">方程</span>的通解。给定 \(y(0)=3\) 定出 \(C=3\)，得到特解 \(y=3e^{x^2/2}\)。这两步都不难，难的是第三种：有些解根本不在通解族里。</p>
 
-<p>取 \(y'=2\sqrt y\)（要求 \(y\ge0\)）。分离变量：</p>
+<p>取 \(y'=2\sqrt y\)（要求 \(y\ge0\)）。<span class="term" data-cat="C" data-term="t-vol02-0217" data-block="15" data-start="32" data-end="36" tabindex="0">分离变量</span>：</p>
 
 <div class="eq" id="eq-2-4-23-02">
   \[ \int\frac{\mathrm dy}{2\sqrt y}=\int\mathrm dx+C\ \Longrightarrow\ \sqrt y=x+C\ \Longrightarrow\ y=(x+C)^2. \]
 </div>
 
-<p>定义域不能省。\(\sqrt y\) 取非负主值，方程右端 \(2\sqrt y\ge0\)，所以解必须 \(y'\ge0\)。而 \((x+C)^2\) 的导数是 \(2(x+C)\)，在 \(x&lt;-C\) 时为负——左半支不满足方程，必须舍去。通解应写成 \(y=(x+C)^2\)，\(x\ge-C\)。</p>
+<p><span class="term" data-cat="C" data-term="t-vol02-0030" data-block="16" data-start="0" data-end="3" tabindex="0">定义域</span>不能省。\(\sqrt y\) 取非负主值，方程右端 \(2\sqrt y\ge0\)，所以解必须 \(y'\ge0\)。而 \((x+C)^2\) 的<span class="term" data-cat="C" data-term="t-vol02-0029" data-block="16" data-start="79" data-end="81" tabindex="0">导数</span>是 \(2(x+C)\)，在 \(x&lt;-C\) 时为负——左半支不满足方程，必须舍去。通解应写成 \(y=(x+C)^2\)，\(x\ge-C\)。</p>
 
-<p>而 \(y\equiv0\) 也满足：\(y'=0=2\sqrt0\)。它不是任何 \(C\) 对应的抛物线（后者在定义域内除端点外恒正），所以是奇解。它与抛物线族相切，切点 \(x=-C\) 恰好是那条解区间的左端点，不是内点。</p>
+<p>而 \(y\equiv0\) 也满足：\(y'=0=2\sqrt0\)。它不是任何 \(C\) 对应的抛物线（后者在定义域内除<span class="term" data-cat="C" data-term="t-vol02-0093" data-block="17" data-start="63" data-end="65" tabindex="0">端点</span>外恒正），所以是奇解。它与抛物线族相切，切点 \(x=-C\) 恰好是那条解<span class="term" data-cat="C" data-term="t-vol02-0048" data-block="17" data-start="103" data-end="105" tabindex="0">区间</span>的左端点，不是内点。</p>
 
-<p>“奇解”有两种口径。本卷用广义定义：凡不能由通解取某个常数得到的解，都叫奇解。另一种是包络意义：奇解是通解曲线族的包络。本例两者重合，但一般不总等价；判定时用前一种，因为“是否在通解族内”是能直接查的，而“是否为包络”要消去 \(C\) 再验证相切。</p>
+<p>“奇解”有两种口径。本卷用广义定义：凡不能由通解取某个<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="18" data-start="27" data-end="29" tabindex="0">常数</span>得到的解，都叫奇解。另一种是<span class="term" data-cat="C" data-term="t-vol02-0218" data-block="18" data-start="43" data-end="45" tabindex="0">包络</span>意义：奇解是通解<span class="term" data-cat="C" data-term="t-vol02-0054" data-block="18" data-start="53" data-end="55" tabindex="0">曲线</span>族的包络。本例两者重合，但一般不总等价；判定时用前一种，因为“是否在通解族内”是能直接查的，而“是否为包络”要消去 \(C\) 再验证相切。</p>
 
 <figure class="lab" id="fig-sing">
   <div class="lab-head"><span class="fig-no">图 4-02</span><h3>抛物线只活一半，零解在旁边看着</h3></div>
@@ -95,15 +98,15 @@
 
 <h2 id="s-L1-23-04">丢解：除法吃掉的那一支</h2>
 
-<p>分离变量时除以 \(g(y)\)，前提是 \(g(y)\ne0\)。若 \(g(y_0)=0\)，那么 \(y\equiv y_0\) 也是解，却在除法中被抹掉。这一步不是计算失误，是前提被违反，所以必须回到原方程逐个验证 \(g\) 的零点。</p>
+<p><span class="term" data-cat="C" data-term="t-vol02-0217" data-block="22" data-start="0" data-end="4" tabindex="0">分离变量</span>时除以 \(g(y)\)，前提是 \(g(y)\ne0\)。若 \(g(y_0)=0\)，那么 \(y\equiv y_0\) 也是解，却在除法中被抹掉。这一步不是计算失误，是前提被违反，所以必须回到原<span class="term" data-cat="C" data-term="t-vol02-0046" data-block="22" data-start="105" data-end="107" tabindex="0">方程</span>逐个验证 \(g\) 的零点。</p>
 
-<p>\(y'=2\sqrt y\) 的除数是 \(2\sqrt y\)，零点 \(y=0\)，于是 \(y\equiv0\) 被吃掉，正好是那个奇解。另一头 \(y'=xy\) 的除数是 \(y\)，零点 \(y=0\)，但 \(y\equiv0\) 对应通解里的 \(C=0\)，没丢。所以“除过之后要检查”这条规矩适用于所有情形，检查的结果可能只是“已经在族里”。</p>
+<p>\(y'=2\sqrt y\) 的除数是 \(2\sqrt y\)，零点 \(y=0\)，于是 \(y\equiv0\) 被吃掉，正好是那个<span class="term" data-cat="C" data-term="t-vol02-0215" data-block="23" data-start="70" data-end="72" tabindex="0">奇解</span>。另一头 \(y'=xy\) 的除数是 \(y\)，零点 \(y=0\)，但 \(y\equiv0\) 对应<span class="term" data-cat="C" data-term="t-vol02-0213" data-block="23" data-start="126" data-end="128" tabindex="0">通解</span>里的 \(C=0\)，没丢。所以“除过之后要检查”这条规矩适用于所有情形，检查的结果可能只是“已经在族里”。</p>
 
-<p>任意常数的位置也容易写错。从 \(\ln|y|=\frac{x^2}{2}+C_1\) 还原，得 \(y=\pm e^{C_1}e^{x^2/2}\)，把 \(\pm e^{C_1}\) 合并成新常数 \(C\)。写成 \(y=e^{x^2/2}+C\) 是错的：加法常数不在指数外与指数内等价。</p>
+<p><span class="term" data-cat="C" data-term="t-vol02-0216" data-block="24" data-start="0" data-end="4" tabindex="0">任意常数</span>的位置也容易写错。从 \(\ln|y|=\frac{x^2}{2}+C_1\) 还原，得 \(y=\pm e^{C_1}e^{x^2/2}\)，把 \(\pm e^{C_1}\) 合并成新<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="24" data-start="98" data-end="100" tabindex="0">常数</span> \(C\)。写成 \(y=e^{x^2/2}+C\) 是错的：加法常数不在指数外与指数内等价。</p>
 
 <h2 id="s-L1-23-05">唯一性要 Lipschitz</h2>
 
-<p>给定初值，通解里的 \(C\) 被唯一确定，但这不等于方程只有一个解。存在唯一性定理（Picard–Lindelöf）的条件是：\(f\) 在初值附近连续，且对 \(y\) 满足 Lipschitz 条件——存在 \(L\)，使 \(|f(x,y_1)-f(x,y_2)|\le L|y_1-y_2|\)。</p>
+<p>给定<span class="term" data-cat="C" data-term="t-vol02-0132" data-block="26" data-start="2" data-end="4" tabindex="0">初值</span>，<span class="term" data-cat="C" data-term="t-vol02-0213" data-block="26" data-start="5" data-end="7" tabindex="0">通解</span>里的 \(C\) 被唯一确定，但这不等于<span class="term" data-cat="C" data-term="t-vol02-0046" data-block="26" data-start="27" data-end="29" tabindex="0">方程</span>只有一个解。<span class="term" data-cat="T" data-term="t-vol02-0219" data-block="26" data-start="35" data-end="42" tabindex="0">存在唯一性定理</span>（Picard–Lindelöf）的条件是：\(f\) 在初值附近<span class="term" data-cat="C" data-term="t-vol02-0026" data-block="26" data-start="75" data-end="77" tabindex="0">连续</span>，且对 \(y\) 满足 <span class="term" data-cat="C" data-term="t-vol02-0220" data-block="26" data-start="90" data-end="102" tabindex="0">Lipschitz 条件</span>——存在 \(L\)，使 \(|f(x,y_1)-f(x,y_2)|\le L|y_1-y_2|\)。</p>
 
 <p>\(f(y)=2\sqrt y\) 在 \(y=0\) 处不满足：\(\dfrac{|f(y)-f(0)|}{|y-0|}=\dfrac{2}{\sqrt y}\to\infty\)。于是 \(y(0)=0\) 这一个初值，解不止一条。</p>
 
@@ -114,12 +117,12 @@
     <div class="ctrl"><label for="s-a">拼接点 \(a\) <output id="o-a">0.50</output></label><input type="range" id="s-a" min="0" max="2" step="0.02" value="0.5" data-dp="2"></div>
     <div class="readout" id="patch-read">a = 0.50　拼接点 (0.50, 0.00)　y(2.00) = 2.250</div>
   </div>
-  <figcaption class="lab-foot"><p>所有曲线都从 \((0,0)\) 出发、都满足 \(y'=2\sqrt y\)：先沿 \(y\equiv0\) 走，到 \(x=a\) 再拐上 \((x-a)^2\)。在拼接点两段的值与导数都是 0，接缝光滑，所以每一段都合法。\(a=0\) 给 \(y=x^2\)，\(a=2\) 给“一直趴着”的 \(y\equiv0\)。无穷多条解对应同一个初值——Lipschitz 条件在 \(y=0\) 处失效，唯一性定理管不到这里。把 \(a\) 拖到 2，右端那截抛物线缩到端点，剩下的就是那条奇解。</p></figcaption>
+  <figcaption class="lab-foot"><p>所有<span class="term" data-cat="C" data-term="t-vol02-0054" data-block="29" data-start="2" data-end="4" tabindex="0">曲线</span>都从 \((0,0)\) 出发、都满足 \(y'=2\sqrt y\)：先沿 \(y\equiv0\) 走，到 \(x=a\) 再拐上 \((x-a)^2\)。在拼接点两段的值与<span class="term" data-cat="C" data-term="t-vol02-0029" data-block="29" data-start="93" data-end="95" tabindex="0">导数</span>都是 0，接缝光滑，所以每一段都合法。\(a=0\) 给 \(y=x^2\)，\(a=2\) 给“一直趴着”的 \(y\equiv0\)。无穷多条解对应同一个初值——Lipschitz 条件在 \(y=0\) 处失效，唯一性定理管不到这里。把 \(a\) 拖到 2，右端那截抛物线缩到<span class="term" data-cat="C" data-term="t-vol02-0093" data-block="29" data-start="237" data-end="239" tabindex="0">端点</span>，剩下的就是那条<span class="term" data-cat="C" data-term="t-vol02-0215" data-block="29" data-start="247" data-end="249" tabindex="0">奇解</span>。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-23-06">算例 2.23　¹⁴C 衰变</h2>
+<h2 id="s-L1-23-06">算例 2.23　¹⁴C <span class="term" data-cat="C" data-term="t-vol02-0210" data-block="30" data-start="12" data-end="14" tabindex="0">衰变</span></h2>
 
-<p>碳-14 的半衰期 \(T=5730\ \mathrm{yr}\)。求衰变常数 \(\lambda\)，并求 1000 年后剩余的比例。</p>
+<p>碳-14 的<span class="term" data-cat="C" data-term="t-vol02-0221" data-block="31" data-start="6" data-end="9" tabindex="0">半衰期</span> \(T=5730\ \mathrm{yr}\)。求衰变<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="31" data-start="37" data-end="39" tabindex="0">常数</span> \(\lambda\)，并求 1000 年后剩余的比例。</p>
 
 <div class="eq" id="eq-2-4-23-03">
   \[ \lambda=\frac{\ln2}{T}=\frac{0.693147}{5730}=1.2097\times10^{-4}\ \mathrm{yr^{-1}},\qquad \frac{N}{N_0}=e^{-\lambda t}=e^{-0.12097}=0.8860. \]
@@ -129,18 +132,18 @@
 
 <p>若把“每年损失约 0.0121%”线性外推，1000 年得 12.1%，比精确值多 0.7 个百分点。差额来自截断：取 \(x=-1.20968\times10^{-4}\)、\(n=1000\)，\((1+x)^n\) 的二次项 \(\frac12n(n-1)x^2\approx+0.0073\)，正好把 12.1% 拉回 11.4%。</p>
 
-<p>量纲：\(\lambda\) 的单位 \(\mathrm{yr^{-1}}\) 乘 \(t\) 的 \(\mathrm{yr}\) 无量纲，指数合法，剩余比例也无量纲。适用条件：封闭系统、无新生成、\(\lambda\) 视为常数。特例核对：\(t=T\) 时 \(e^{-\ln2}=0.5\)，正好半衰。</p>
+<p>量纲：\(\lambda\) 的单位 \(\mathrm{yr^{-1}}\) 乘 \(t\) 的 \(\mathrm{yr}\) 无量纲，指数合法，剩余比例也无量纲。适用条件：封闭系统、无新生成、\(\lambda\) 视为常数。<span class="term" data-cat="C" data-term="t-vol02-0085" data-block="34" data-start="116" data-end="118" tabindex="0">特例</span>核对：\(t=T\) 时 \(e^{-\ln2}=0.5\)，正好半衰。</p>
 
 <div class="wrong">
   <span class="tag">分离时漏掉微分</span>
   <p>把 \(y'=xy\) 写成 \(\mathrm dy/y=x\)。</p>
-  <p>右边必须是 \(x\,\mathrm dx\)。漏了 \(\mathrm dx\)，两边量纲不同，积分也无从做起。正确写法 \(\mathrm dy/y=x\,\mathrm dx\)，积分得 \(\ln|y|=x^2/2+C_1\)。</p>
+  <p>右边必须是 \(x\,\mathrm dx\)。漏了 \(\mathrm dx\)，两边量纲不同，<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="36" data-start="49" data-end="51" tabindex="0">积分</span>也无从做起。正确写法 \(\mathrm dy/y=x\,\mathrm dx\)，积分得 \(\ln|y|=x^2/2+C_1\)。</p>
 </div>
 
 <div class="wrong">
   <span class="tag">除以 g(y) 丢了 g=0 的解</span>
   <p>解 \(y'=2\sqrt y\) 时只报 \(y=(x+C)^2\)。</p>
-  <p>除以 \(2\sqrt y\) 抹掉了 \(y\equiv0\)，而它确实满足方程。每除一次都要回头把 \(g(y)=0\) 的常数解逐一代入验证：在族里就并进去，不在族里就是奇解。</p>
+  <p>除以 \(2\sqrt y\) 抹掉了 \(y\equiv0\)，而它确实满足<span class="term" data-cat="C" data-term="t-vol02-0046" data-block="38" data-start="39" data-end="41" tabindex="0">方程</span>。每除一次都要回头把 \(g(y)=0\) 的常数解逐一代入验证：在族里就并进去，不在族里就是<span class="term" data-cat="C" data-term="t-vol02-0215" data-block="38" data-start="88" data-end="90" tabindex="0">奇解</span>。</p>
 </div>
 
 <div class="wrong">
@@ -152,26 +155,26 @@
 <div class="wrong">
   <span class="tag">默认解唯一</span>
   <p>对 \(y'=2\sqrt y\)、\(y(0)=0\) 只写 \(y=x^2\)。</p>
-  <p>\(y\equiv0\) 与所有分段解也满足同一初值。唯一性需要 \(f\) 对 \(y\) 满足 Lipschitz，而 \(\sqrt y\) 在 0 处不满足。题目没给唯一性条件时，只写一条解就是不完整的。</p>
+  <p>\(y\equiv0\) 与所有分段解也满足同一<span class="term" data-cat="C" data-term="t-vol02-0132" data-block="42" data-start="24" data-end="26" tabindex="0">初值</span>。唯一性需要 \(f\) 对 \(y\) 满足 Lipschitz，而 \(\sqrt y\) 在 0 处不满足。题目没给唯一性条件时，只写一条解就是不完整的。</p>
 </div>
 
 <h2 id="s-L1-23-07">练习</h2>
 
 <div class="ex">
-  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(y'=xy\) 的通解。</span></p>
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>求 \(y'=xy\) 的<span class="term" data-cat="C" data-term="t-vol02-0213" data-block="44" data-start="16" data-end="18" tabindex="0">通解</span>。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p>分离：\(\mathrm dy/y=x\,\mathrm dx\)，积分得 \(\ln|y|=x^2/2+C_1\)。</p>
+    <p>分离：\(\mathrm dy/y=x\,\mathrm dx\)，<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="45" data-start="34" data-end="36" tabindex="0">积分</span>得 \(\ln|y|=x^2/2+C_1\)。</p>
     <p>还原：\(y=Ce^{x^2/2}\)（\(C=\pm e^{C_1}\)，可正可负；\(C=0\) 给零解）。</p>
-    <p>核对：\(y'=Cxe^{x^2/2}=xy\)，成立。丢解检查：\(y=0\) 对应 \(C=0\)，已在族内，无奇解。</p>
+    <p>核对：\(y'=Cxe^{x^2/2}=xy\)，成立。丢解检查：\(y=0\) 对应 \(C=0\)，已在族内，无<span class="term" data-cat="C" data-term="t-vol02-0215" data-block="47" data-start="58" data-end="60" tabindex="0">奇解</span>。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>解 \(y'=y^2\)、\(y(0)=1\)，并说明解的定义域。</span></p>
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>解 \(y'=y^2\)、\(y(0)=1\)，并说明解的<span class="term" data-cat="C" data-term="t-vol02-0030" data-block="48" data-start="32" data-end="35" tabindex="0">定义域</span>。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p>分离：\(\mathrm dy/y^2=\mathrm dx\)，积分得 \(-1/y=x+C\)，即 \(y=-1/(x+C)\)。</p>
-    <p>定常数：\(y(0)=1\Rightarrow-1/C=1\Rightarrow C=-1\)，故 \(y=1/(1-x)\)。</p>
-    <p>定义域取含初值点的那一支：\(x&lt;1\)。\(x\to1^-\) 时 \(y\to+\infty\)，解在有限点爆破——非线性方程常见。核对：\(y'=1/(1-x)^2=y^2\)，成立。</p>
+    <p>定<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="50" data-start="1" data-end="3" tabindex="0">常数</span>：\(y(0)=1\Rightarrow-1/C=1\Rightarrow C=-1\)，故 \(y=1/(1-x)\)。</p>
+    <p>定义域取含<span class="term" data-cat="C" data-term="t-vol02-0132" data-block="51" data-start="5" data-end="7" tabindex="0">初值</span>点的那一支：\(x&lt;1\)。\(x\to1^-\) 时 \(y\to+\infty\)，解在有限点爆破——非线性<span class="term" data-cat="C" data-term="t-vol02-0046" data-block="51" data-start="63" data-end="65" tabindex="0">方程</span>常见。核对：\(y'=1/(1-x)^2=y^2\)，成立。</p>
   </div></details>
 </div>
 
@@ -180,11 +183,574 @@
   <details class="sol"><summary>看解答</summary><div class="a">
     <p>解 1：\(y\equiv0\)，满足 \(y'=0=2\sqrt0\) 与初值。</p>
     <p>解 2：\(y=x^2\)（\(x\ge0\)），\(y'=2x=2\sqrt{x^2}\)，满足初值。</p>
-    <p>解 3：任意 \(a&gt;0\)，\(y=0\)（\(0\le x\le a\)）、\(y=(x-a)^2\)（\(x&gt;a\)）。拼接点两段的值与导数都是 0，光滑接上，仍是解。</p>
-    <p>原因：\(f(y)=2\sqrt y\) 在 \(y=0\) 处不满足 Lipschitz，\(\dfrac{|f(y)-f(0)|}{|y-0|}=\dfrac{2}{\sqrt y}\to\infty\)。定理前提破坏，同一初值可有多条积分曲线。注意 \(y\equiv0\) 不在通解 \((x+C)^2\) 内，是奇解。</p>
+    <p>解 3：任意 \(a&gt;0\)，\(y=0\)（\(0\le x\le a\)）、\(y=(x-a)^2\)（\(x&gt;a\)）。拼接点两段的值与<span class="term" data-cat="C" data-term="t-vol02-0029" data-block="55" data-start="71" data-end="73" tabindex="0">导数</span>都是 0，光滑接上，仍是解。</p>
+    <p>原因：\(f(y)=2\sqrt y\) 在 \(y=0\) 处不满足 Lipschitz，\(\dfrac{|f(y)-f(0)|}{|y-0|}=\dfrac{2}{\sqrt y}\to\infty\)。定理前提破坏，同一初值可有多条<span class="term" data-cat="C" data-term="t-vol02-0212" data-block="56" data-start="120" data-end="124" tabindex="0">积分曲线</span>。注意 \(y\equiv0\) 不在通解 \((x+C)^2\) 内，是奇解。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L1-23">
+<h2 id="glossary-title-L1-23">本节词条 <small>72 处 · 32 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol02-0022" data-cat="C" data-name="函数" data-status="pending">
+<summary><span class="gloss-entry-name">函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一条规则，加上一份允许输入的清单。每个允许的输入，只能对应一个输出。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把输入变成输出；本卷研究它的极限、导数和积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="11" data-end="13" data-snippet="函数"><button type="button" class="gloss-jump" data-block="1" data-start="11" data-end="13" data-snippet="函数">本节开头 · 函数</button></li>
+<li class="gloss-occ" data-block="1" data-start="52" data-end="54" data-snippet="函数"><button type="button" class="gloss-jump" data-block="1" data-start="52" data-end="54" data-snippet="函数">本节开头 · 函数</button></li>
+<li class="gloss-occ" data-block="2" data-start="64" data-end="66" data-snippet="函数"><button type="button" class="gloss-jump" data-block="2" data-start="64" data-end="66" data-snippet="函数">本节开头 · 函数</button></li>
+<li class="gloss-occ" data-block="2" data-start="94" data-end="96" data-snippet="函数"><button type="button" class="gloss-jump" data-block="2" data-start="94" data-end="96" data-snippet="函数">本节开头 · 函数</button></li>
+<li class="gloss-occ" data-block="6" data-start="3" data-end="5" data-snippet="函数"><button type="button" class="gloss-jump" data-block="6" data-start="3" data-end="5" data-snippet="函数">方向场：解是顺着风走的曲线 · 函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0035" data-cat="C" data-name="积分" data-status="pending">
+<summary><span class="gloss-entry-name">积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把无数个很小的部分累加起来的运算。速度曲线下的面积就是位移。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求总量、面积、功、平均值。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="17" data-end="19" data-snippet="积分"><button type="button" class="gloss-jump" data-block="1" data-start="17" data-end="19" data-snippet="积分">本节开头 · 积分</button></li>
+<li class="gloss-occ" data-block="9" data-start="51" data-end="53" data-snippet="积分"><button type="button" class="gloss-jump" data-block="9" data-start="51" data-end="53" data-snippet="积分">把两个方向的累积拆开 · 积分</button></li>
+<li class="gloss-occ" data-block="36" data-start="49" data-end="51" data-snippet="积分"><button type="button" class="gloss-jump" data-block="36" data-start="49" data-end="51" data-snippet="积分">算例 2.23　¹⁴C 衰变 · 积分</button></li>
+<li class="gloss-occ" data-block="36" data-start="93" data-end="95" data-snippet="积分"><button type="button" class="gloss-jump" data-block="36" data-start="93" data-end="95" data-snippet="积分">算例 2.23　¹⁴C 衰变 · 积分</button></li>
+<li class="gloss-occ" data-block="45" data-start="34" data-end="36" data-snippet="积分"><button type="button" class="gloss-jump" data-block="45" data-start="34" data-end="36" data-snippet="积分">练习 · 积分</button></li>
+<li class="gloss-occ" data-block="49" data-start="33" data-end="35" data-snippet="积分"><button type="button" class="gloss-jump" data-block="49" data-start="33" data-end="35" data-snippet="积分">练习 · 积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0046" data-cat="C" data-name="方程" data-status="pending">
+<summary><span class="gloss-entry-name">方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">含有未知数的等式，要求找出让等号成立的那个数或函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解方程、找零点、列微分方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="28" data-end="30" data-snippet="方程"><button type="button" class="gloss-jump" data-block="1" data-start="28" data-end="30" data-snippet="方程">本节开头 · 方程</button></li>
+<li class="gloss-occ" data-block="2" data-start="110" data-end="112" data-snippet="方程"><button type="button" class="gloss-jump" data-block="2" data-start="110" data-end="112" data-snippet="方程">本节开头 · 方程</button></li>
+<li class="gloss-occ" data-block="4" data-start="2" data-end="4" data-snippet="方程"><button type="button" class="gloss-jump" data-block="4" data-start="2" data-end="4" data-snippet="方程">方向场：解是顺着风走的曲线 · 方程</button></li>
+<li class="gloss-occ" data-block="4" data-start="50" data-end="52" data-snippet="方程"><button type="button" class="gloss-jump" data-block="4" data-start="50" data-end="52" data-snippet="方程">方向场：解是顺着风走的曲线 · 方程</button></li>
+<li class="gloss-occ" data-block="6" data-start="7" data-end="9" data-snippet="方程"><button type="button" class="gloss-jump" data-block="6" data-start="7" data-end="9" data-snippet="方程">方向场：解是顺着风走的曲线 · 方程</button></li>
+<li class="gloss-occ" data-block="8" data-start="4" data-end="6" data-snippet="方程"><button type="button" class="gloss-jump" data-block="8" data-start="4" data-end="6" data-snippet="方程">把两个方向的累积拆开 · 方程</button></li>
+<li class="gloss-occ" data-block="10" data-start="173" data-end="175" data-snippet="方程"><button type="button" class="gloss-jump" data-block="10" data-start="173" data-end="175" data-snippet="方程">把两个方向的累积拆开 · 方程</button></li>
+<li class="gloss-occ" data-block="14" data-start="28" data-end="30" data-snippet="方程"><button type="button" class="gloss-jump" data-block="14" data-start="28" data-end="30" data-snippet="方程">通解、特解、奇解 · 方程</button></li>
+<li class="gloss-occ" data-block="16" data-start="25" data-end="27" data-snippet="方程"><button type="button" class="gloss-jump" data-block="16" data-start="25" data-end="27" data-snippet="方程">通解、特解、奇解 · 方程</button></li>
+<li class="gloss-occ" data-block="16" data-start="116" data-end="118" data-snippet="方程"><button type="button" class="gloss-jump" data-block="16" data-start="116" data-end="118" data-snippet="方程">通解、特解、奇解 · 方程</button></li>
+<li class="gloss-occ" data-block="20" data-start="68" data-end="70" data-snippet="方程"><button type="button" class="gloss-jump" data-block="20" data-start="68" data-end="70" data-snippet="方程">通解、特解、奇解 · 方程</button></li>
+<li class="gloss-occ" data-block="22" data-start="105" data-end="107" data-snippet="方程"><button type="button" class="gloss-jump" data-block="22" data-start="105" data-end="107" data-snippet="方程">丢解：除法吃掉的那一支 · 方程</button></li>
+<li class="gloss-occ" data-block="26" data-start="27" data-end="29" data-snippet="方程"><button type="button" class="gloss-jump" data-block="26" data-start="27" data-end="29" data-snippet="方程">唯一性要 Lipschitz · 方程</button></li>
+<li class="gloss-occ" data-block="38" data-start="39" data-end="41" data-snippet="方程"><button type="button" class="gloss-jump" data-block="38" data-start="39" data-end="41" data-snippet="方程">算例 2.23　¹⁴C 衰变 · 方程</button></li>
+<li class="gloss-occ" data-block="40" data-start="67" data-end="69" data-snippet="方程"><button type="button" class="gloss-jump" data-block="40" data-start="67" data-end="69" data-snippet="方程">算例 2.23　¹⁴C 衰变 · 方程</button></li>
+<li class="gloss-occ" data-block="51" data-start="63" data-end="65" data-snippet="方程"><button type="button" class="gloss-jump" data-block="51" data-start="63" data-end="65" data-snippet="方程">练习 · 方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0058" data-cat="C" data-name="变量" data-status="pending">
+<summary><span class="gloss-entry-name">变量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">可以取不同值的量。函数里分自变量和因变量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">换元就是换一个变量来描述同一件事。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="75" data-end="77" data-snippet="变量"><button type="button" class="gloss-jump" data-block="1" data-start="75" data-end="77" data-snippet="变量">本节开头 · 变量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0210" data-cat="C" data-name="衰变" data-status="pending">
+<summary><span class="gloss-entry-name">衰变</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">数量按“变化率正比于当前数量”减少的过程。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">放射性物质、药物浓度都按它衰减。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="3" data-end="5" data-snippet="衰变"><button type="button" class="gloss-jump" data-block="2" data-start="3" data-end="5" data-snippet="衰变">本节开头 · 衰变</button></li>
+<li class="gloss-occ" data-block="30" data-start="12" data-end="14" data-snippet="衰变"><button type="button" class="gloss-jump" data-block="30" data-start="12" data-end="14" data-snippet="衰变">算例 2.23　¹⁴C 衰变 · 衰变</button></li>
+<li class="gloss-occ" data-block="31" data-start="35" data-end="37" data-snippet="衰变"><button type="button" class="gloss-jump" data-block="31" data-start="35" data-end="37" data-snippet="衰变">算例 2.23　¹⁴C 衰变 · 衰变</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0129" data-cat="C" data-name="衰减" data-status="pending">
+<summary><span class="gloss-entry-name">衰减</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">随时间逐渐变小。指数衰减的速率由指数上的负系数决定。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">阻尼、放射性、冷却都表现为衰减。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="71" data-end="73" data-snippet="衰减"><button type="button" class="gloss-jump" data-block="2" data-start="71" data-end="73" data-snippet="衰减">本节开头 · 衰减</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0054" data-cat="C" data-name="曲线" data-status="pending">
+<summary><span class="gloss-entry-name">曲线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面或空间里连续弯曲的一条线，不必是直线。函数图像通常是一条曲线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">研究切线、弧长、曲线积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="73" data-end="75" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="2" data-start="73" data-end="75" data-snippet="曲线">本节开头 · 曲线</button></li>
+<li class="gloss-occ" data-block="2" data-start="124" data-end="126" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="2" data-start="124" data-end="126" data-snippet="曲线">本节开头 · 曲线</button></li>
+<li class="gloss-occ" data-block="3" data-start="11" data-end="13" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="3" data-start="11" data-end="13" data-snippet="曲线">方向场：解是顺着风走的曲线 · 曲线</button></li>
+<li class="gloss-occ" data-block="4" data-start="68" data-end="70" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="4" data-start="68" data-end="70" data-snippet="曲线">方向场：解是顺着风走的曲线 · 曲线</button></li>
+<li class="gloss-occ" data-block="4" data-start="83" data-end="85" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="4" data-start="83" data-end="85" data-snippet="曲线">方向场：解是顺着风走的曲线 · 曲线</button></li>
+<li class="gloss-occ" data-block="5" data-start="72" data-end="74" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="5" data-start="72" data-end="74" data-snippet="曲线">方向场：解是顺着风走的曲线 · 曲线</button></li>
+<li class="gloss-occ" data-block="5" data-start="109" data-end="111" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="5" data-start="109" data-end="111" data-snippet="曲线">方向场：解是顺着风走的曲线 · 曲线</button></li>
+<li class="gloss-occ" data-block="6" data-start="122" data-end="124" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="6" data-start="122" data-end="124" data-snippet="曲线">方向场：解是顺着风走的曲线 · 曲线</button></li>
+<li class="gloss-occ" data-block="11" data-start="10" data-end="12" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="11" data-start="10" data-end="12" data-snippet="曲线">把两个方向的累积拆开 · 曲线</button></li>
+<li class="gloss-occ" data-block="12" data-start="112" data-end="114" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="12" data-start="112" data-end="114" data-snippet="曲线">把两个方向的累积拆开 · 曲线</button></li>
+<li class="gloss-occ" data-block="18" data-start="53" data-end="55" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="18" data-start="53" data-end="55" data-snippet="曲线">通解、特解、奇解 · 曲线</button></li>
+<li class="gloss-occ" data-block="20" data-start="173" data-end="175" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="20" data-start="173" data-end="175" data-snippet="曲线">通解、特解、奇解 · 曲线</button></li>
+<li class="gloss-occ" data-block="29" data-start="2" data-end="4" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="29" data-start="2" data-end="4" data-snippet="曲线">唯一性要 Lipschitz · 曲线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0138" data-cat="C" data-name="微分方程" data-status="pending">
+<summary><span class="gloss-entry-name">微分方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">含有未知函数及其导数的方程。解出来是一个函数，不是一个数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">描述增长、衰变、振动、冷却。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="81" data-end="85" data-snippet="微分方程"><button type="button" class="gloss-jump" data-block="2" data-start="81" data-end="85" data-snippet="微分方程">本节开头 · 微分方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0029" data-cat="C" data-name="导数" data-status="pending">
+<summary><span class="gloss-entry-name">导数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">变化率的精确版本：让时间间隔趋于零时，平均变化率趋近的那个值，记作 f′。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求瞬时速度、切线斜率、函数增减。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="98" data-end="100" data-snippet="导数"><button type="button" class="gloss-jump" data-block="2" data-start="98" data-end="100" data-snippet="导数">本节开头 · 导数</button></li>
+<li class="gloss-occ" data-block="16" data-start="79" data-end="81" data-snippet="导数"><button type="button" class="gloss-jump" data-block="16" data-start="79" data-end="81" data-snippet="导数">通解、特解、奇解 · 导数</button></li>
+<li class="gloss-occ" data-block="20" data-start="61" data-end="63" data-snippet="导数"><button type="button" class="gloss-jump" data-block="20" data-start="61" data-end="63" data-snippet="导数">通解、特解、奇解 · 导数</button></li>
+<li class="gloss-occ" data-block="29" data-start="93" data-end="95" data-snippet="导数"><button type="button" class="gloss-jump" data-block="29" data-start="93" data-end="95" data-snippet="导数">唯一性要 Lipschitz · 导数</button></li>
+<li class="gloss-occ" data-block="55" data-start="71" data-end="73" data-snippet="导数"><button type="button" class="gloss-jump" data-block="55" data-start="71" data-end="73" data-snippet="导数">练习 · 导数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0211" data-cat="C" data-name="方向场" data-status="pending">
+<summary><span class="gloss-entry-name">方向场</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在每一点画一小段斜率，表示微分方程允许的走向。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">积分曲线顺着方向场走。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="0" data-end="3" data-snippet="方向场"><button type="button" class="gloss-jump" data-block="3" data-start="0" data-end="3" data-snippet="方向场">方向场：解是顺着风走的曲线 · 方向场</button></li>
+<li class="gloss-occ" data-block="4" data-start="46" data-end="49" data-snippet="方向场"><button type="button" class="gloss-jump" data-block="4" data-start="46" data-end="49" data-snippet="方向场">方向场：解是顺着风走的曲线 · 方向场</button></li>
+<li class="gloss-occ" data-block="6" data-start="107" data-end="110" data-snippet="方向场"><button type="button" class="gloss-jump" data-block="6" data-start="107" data-end="110" data-snippet="方向场">方向场：解是顺着风走的曲线 · 方向场</button></li>
+<li class="gloss-occ" data-block="11" data-start="0" data-end="3" data-snippet="方向场"><button type="button" class="gloss-jump" data-block="11" data-start="0" data-end="3" data-snippet="方向场">把两个方向的累积拆开 · 方向场</button></li>
+<li class="gloss-occ" data-block="12" data-start="218" data-end="221" data-snippet="方向场"><button type="button" class="gloss-jump" data-block="12" data-start="218" data-end="221" data-snippet="方向场">把两个方向的累积拆开 · 方向场</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0150" data-cat="C" data-name="平面" data-status="pending">
+<summary><span class="gloss-entry-name">平面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">向两个方向无限铺开的平坦面。二维直角坐标画的就是一个平面。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">二重积分、Green 公式都在平面上进行。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="20" data-end="22" data-snippet="平面"><button type="button" class="gloss-jump" data-block="4" data-start="20" data-end="22" data-snippet="平面">方向场：解是顺着风走的曲线 · 平面</button></li>
+<li class="gloss-occ" data-block="5" data-start="91" data-end="93" data-snippet="平面"><button type="button" class="gloss-jump" data-block="5" data-start="91" data-end="93" data-snippet="平面">方向场：解是顺着风走的曲线 · 平面</button></li>
+<li class="gloss-occ" data-block="5" data-start="100" data-end="102" data-snippet="平面"><button type="button" class="gloss-jump" data-block="5" data-start="100" data-end="102" data-snippet="平面">方向场：解是顺着风走的曲线 · 平面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0009" data-cat="C" data-name="斜率" data-status="pending">
+<summary><span class="gloss-entry-name">斜率</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">直线上纵坐标差除以横坐标差，表示“每往右走一格，升高多少”。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">导数就是切线斜率，积分里也用它表示高度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="30" data-end="32" data-snippet="斜率"><button type="button" class="gloss-jump" data-block="4" data-start="30" data-end="32" data-snippet="斜率">方向场：解是顺着风走的曲线 · 斜率</button></li>
+<li class="gloss-occ" data-block="4" data-start="36" data-end="38" data-snippet="斜率"><button type="button" class="gloss-jump" data-block="4" data-start="36" data-end="38" data-snippet="斜率">方向场：解是顺着风走的曲线 · 斜率</button></li>
+<li class="gloss-occ" data-block="5" data-start="28" data-end="30" data-snippet="斜率"><button type="button" class="gloss-jump" data-block="5" data-start="28" data-end="30" data-snippet="斜率">方向场：解是顺着风走的曲线 · 斜率</button></li>
+<li class="gloss-occ" data-block="5" data-start="60" data-end="62" data-snippet="斜率"><button type="button" class="gloss-jump" data-block="5" data-start="60" data-end="62" data-snippet="斜率">方向场：解是顺着风走的曲线 · 斜率</button></li>
+<li class="gloss-occ" data-block="6" data-start="117" data-end="119" data-snippet="斜率"><button type="button" class="gloss-jump" data-block="6" data-start="117" data-end="119" data-snippet="斜率">方向场：解是顺着风走的曲线 · 斜率</button></li>
+<li class="gloss-occ" data-block="6" data-start="136" data-end="138" data-snippet="斜率"><button type="button" class="gloss-jump" data-block="6" data-start="136" data-end="138" data-snippet="斜率">方向场：解是顺着风走的曲线 · 斜率</button></li>
+<li class="gloss-occ" data-block="12" data-start="4" data-end="6" data-snippet="斜率"><button type="button" class="gloss-jump" data-block="12" data-start="4" data-end="6" data-snippet="斜率">把两个方向的累积拆开 · 斜率</button></li>
+<li class="gloss-occ" data-block="12" data-start="227" data-end="229" data-snippet="斜率"><button type="button" class="gloss-jump" data-block="12" data-start="227" data-end="229" data-snippet="斜率">把两个方向的累积拆开 · 斜率</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0212" data-cat="C" data-name="积分曲线" data-status="pending">
+<summary><span class="gloss-entry-name">积分曲线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">微分方程的一个解，画在图上是一条曲线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">初值决定从哪一点出发。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="90" data-end="94" data-snippet="积分曲线"><button type="button" class="gloss-jump" data-block="6" data-start="90" data-end="94" data-snippet="积分曲线">方向场：解是顺着风走的曲线 · 积分曲线</button></li>
+<li class="gloss-occ" data-block="12" data-start="23" data-end="27" data-snippet="积分曲线"><button type="button" class="gloss-jump" data-block="12" data-start="23" data-end="27" data-snippet="积分曲线">把两个方向的累积拆开 · 积分曲线</button></li>
+<li class="gloss-occ" data-block="56" data-start="120" data-end="124" data-snippet="积分曲线"><button type="button" class="gloss-jump" data-block="56" data-start="120" data-end="124" data-snippet="积分曲线">练习 · 积分曲线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0154" data-cat="C" data-name="曲线间的面积" data-status="pending">
+<summary><span class="gloss-entry-name">曲线间的面积</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两条曲线围出的区域，先取上减下得到高度，再沿区间累积。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算两函数图像夹住的面积。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="95" data-end="99" data-snippet="曲线之间"><button type="button" class="gloss-jump" data-block="6" data-start="95" data-end="99" data-snippet="曲线之间">方向场：解是顺着风走的曲线 · 曲线之间</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0053" data-cat="C" data-name="微分" data-status="pending">
+<summary><span class="gloss-entry-name">微分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数值的微小改变量，近似等于导数乘自变量的微小改变量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 dy=f′(x)dx、做线性近似时用。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="9" data-start="41" data-end="43" data-snippet="微分"><button type="button" class="gloss-jump" data-block="9" data-start="41" data-end="43" data-snippet="微分">把两个方向的累积拆开 · 微分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0065" data-cat="T" data-name="链式法则" data-status="pending">
+<summary><span class="gloss-entry-name">链式法则</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复合函数求导：外层的导数乘内层的导数，一级都不能省。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">认准内层，逐层乘下去。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="55" data-end="59" data-snippet="链式法则"><button type="button" class="gloss-jump" data-block="10" data-start="55" data-end="59" data-snippet="链式法则">把两个方向的累积拆开 · 链式法则</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0024" data-cat="C" data-name="常数" data-status="pending">
+<summary><span class="gloss-entry-name">常数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在讨论过程中固定不变的量，和会变的变量相对。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求导时常数因子的导数为零。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="145" data-end="147" data-snippet="常数"><button type="button" class="gloss-jump" data-block="10" data-start="145" data-end="147" data-snippet="常数">把两个方向的累积拆开 · 常数</button></li>
+<li class="gloss-occ" data-block="10" data-start="158" data-end="160" data-snippet="常数"><button type="button" class="gloss-jump" data-block="10" data-start="158" data-end="160" data-snippet="常数">把两个方向的累积拆开 · 常数</button></li>
+<li class="gloss-occ" data-block="12" data-start="77" data-end="79" data-snippet="常数"><button type="button" class="gloss-jump" data-block="12" data-start="77" data-end="79" data-snippet="常数">把两个方向的累积拆开 · 常数</button></li>
+<li class="gloss-occ" data-block="18" data-start="27" data-end="29" data-snippet="常数"><button type="button" class="gloss-jump" data-block="18" data-start="27" data-end="29" data-snippet="常数">通解、特解、奇解 · 常数</button></li>
+<li class="gloss-occ" data-block="24" data-start="98" data-end="100" data-snippet="常数"><button type="button" class="gloss-jump" data-block="24" data-start="98" data-end="100" data-snippet="常数">丢解：除法吃掉的那一支 · 常数</button></li>
+<li class="gloss-occ" data-block="24" data-start="134" data-end="136" data-snippet="常数"><button type="button" class="gloss-jump" data-block="24" data-start="134" data-end="136" data-snippet="常数">丢解：除法吃掉的那一支 · 常数</button></li>
+<li class="gloss-occ" data-block="31" data-start="37" data-end="39" data-snippet="常数"><button type="button" class="gloss-jump" data-block="31" data-start="37" data-end="39" data-snippet="常数">算例 2.23　¹⁴C 衰变 · 常数</button></li>
+<li class="gloss-occ" data-block="34" data-start="113" data-end="115" data-snippet="常数"><button type="button" class="gloss-jump" data-block="34" data-start="113" data-end="115" data-snippet="常数">算例 2.23　¹⁴C 衰变 · 常数</button></li>
+<li class="gloss-occ" data-block="38" data-start="64" data-end="66" data-snippet="常数"><button type="button" class="gloss-jump" data-block="38" data-start="64" data-end="66" data-snippet="常数">算例 2.23　¹⁴C 衰变 · 常数</button></li>
+<li class="gloss-occ" data-block="40" data-start="54" data-end="56" data-snippet="常数"><button type="button" class="gloss-jump" data-block="40" data-start="54" data-end="56" data-snippet="常数">算例 2.23　¹⁴C 衰变 · 常数</button></li>
+<li class="gloss-occ" data-block="40" data-start="59" data-end="61" data-snippet="常数"><button type="button" class="gloss-jump" data-block="40" data-start="59" data-end="61" data-snippet="常数">算例 2.23　¹⁴C 衰变 · 常数</button></li>
+<li class="gloss-occ" data-block="50" data-start="1" data-end="3" data-snippet="常数"><button type="button" class="gloss-jump" data-block="50" data-start="1" data-end="3" data-snippet="常数">练习 · 常数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0213" data-cat="C" data-name="通解" data-status="pending">
+<summary><span class="gloss-entry-name">通解</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">带任意常数的一整族解，常数个数等于方程阶数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">初始条件用来从通解里挑特解。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="0" data-end="2" data-snippet="通解"><button type="button" class="gloss-jump" data-block="13" data-start="0" data-end="2" data-snippet="通解">通解、特解、奇解 · 通解</button></li>
+<li class="gloss-occ" data-block="14" data-start="31" data-end="33" data-snippet="通解"><button type="button" class="gloss-jump" data-block="14" data-start="31" data-end="33" data-snippet="通解">通解、特解、奇解 · 通解</button></li>
+<li class="gloss-occ" data-block="14" data-start="102" data-end="104" data-snippet="通解"><button type="button" class="gloss-jump" data-block="14" data-start="102" data-end="104" data-snippet="通解">通解、特解、奇解 · 通解</button></li>
+<li class="gloss-occ" data-block="16" data-start="124" data-end="126" data-snippet="通解"><button type="button" class="gloss-jump" data-block="16" data-start="124" data-end="126" data-snippet="通解">通解、特解、奇解 · 通解</button></li>
+<li class="gloss-occ" data-block="18" data-start="22" data-end="24" data-snippet="通解"><button type="button" class="gloss-jump" data-block="18" data-start="22" data-end="24" data-snippet="通解">通解、特解、奇解 · 通解</button></li>
+<li class="gloss-occ" data-block="18" data-start="51" data-end="53" data-snippet="通解"><button type="button" class="gloss-jump" data-block="18" data-start="51" data-end="53" data-snippet="通解">通解、特解、奇解 · 通解</button></li>
+<li class="gloss-occ" data-block="18" data-start="89" data-end="91" data-snippet="通解"><button type="button" class="gloss-jump" data-block="18" data-start="89" data-end="91" data-snippet="通解">通解、特解、奇解 · 通解</button></li>
+<li class="gloss-occ" data-block="23" data-start="126" data-end="128" data-snippet="通解"><button type="button" class="gloss-jump" data-block="23" data-start="126" data-end="128" data-snippet="通解">丢解：除法吃掉的那一支 · 通解</button></li>
+<li class="gloss-occ" data-block="26" data-start="5" data-end="7" data-snippet="通解"><button type="button" class="gloss-jump" data-block="26" data-start="5" data-end="7" data-snippet="通解">唯一性要 Lipschitz · 通解</button></li>
+<li class="gloss-occ" data-block="44" data-start="16" data-end="18" data-snippet="通解"><button type="button" class="gloss-jump" data-block="44" data-start="16" data-end="18" data-snippet="通解">练习 · 通解</button></li>
+<li class="gloss-occ" data-block="56" data-start="143" data-end="145" data-snippet="通解"><button type="button" class="gloss-jump" data-block="56" data-start="143" data-end="145" data-snippet="通解">练习 · 通解</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0214" data-cat="C" data-name="特解" data-status="pending">
+<summary><span class="gloss-entry-name">特解</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">常数已经定下来、满足初始条件的那个解。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">题目给了初值，就要交特解。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="3" data-end="5" data-snippet="特解"><button type="button" class="gloss-jump" data-block="13" data-start="3" data-end="5" data-snippet="特解">通解、特解、奇解 · 特解</button></li>
+<li class="gloss-occ" data-block="14" data-start="61" data-end="63" data-snippet="特解"><button type="button" class="gloss-jump" data-block="14" data-start="61" data-end="63" data-snippet="特解">通解、特解、奇解 · 特解</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0215" data-cat="C" data-name="奇解" data-status="pending">
+<summary><span class="gloss-entry-name">奇解</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不能由通解取某个常数得到的解，通常是解曲线族的包络，唯一性在它上面失效。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">检查分离变量时有没有漏掉这一支。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="6" data-end="8" data-snippet="奇解"><button type="button" class="gloss-jump" data-block="13" data-start="6" data-end="8" data-snippet="奇解">通解、特解、奇解 · 奇解</button></li>
+<li class="gloss-occ" data-block="17" data-start="73" data-end="75" data-snippet="奇解"><button type="button" class="gloss-jump" data-block="17" data-start="73" data-end="75" data-snippet="奇解">通解、特解、奇解 · 奇解</button></li>
+<li class="gloss-occ" data-block="18" data-start="1" data-end="3" data-snippet="奇解"><button type="button" class="gloss-jump" data-block="18" data-start="1" data-end="3" data-snippet="奇解">通解、特解、奇解 · 奇解</button></li>
+<li class="gloss-occ" data-block="18" data-start="36" data-end="38" data-snippet="奇解"><button type="button" class="gloss-jump" data-block="18" data-start="36" data-end="38" data-snippet="奇解">通解、特解、奇解 · 奇解</button></li>
+<li class="gloss-occ" data-block="18" data-start="48" data-end="50" data-snippet="奇解"><button type="button" class="gloss-jump" data-block="18" data-start="48" data-end="50" data-snippet="奇解">通解、特解、奇解 · 奇解</button></li>
+<li class="gloss-occ" data-block="20" data-start="126" data-end="128" data-snippet="奇解"><button type="button" class="gloss-jump" data-block="20" data-start="126" data-end="128" data-snippet="奇解">通解、特解、奇解 · 奇解</button></li>
+<li class="gloss-occ" data-block="23" data-start="70" data-end="72" data-snippet="奇解"><button type="button" class="gloss-jump" data-block="23" data-start="70" data-end="72" data-snippet="奇解">丢解：除法吃掉的那一支 · 奇解</button></li>
+<li class="gloss-occ" data-block="29" data-start="247" data-end="249" data-snippet="奇解"><button type="button" class="gloss-jump" data-block="29" data-start="247" data-end="249" data-snippet="奇解">唯一性要 Lipschitz · 奇解</button></li>
+<li class="gloss-occ" data-block="38" data-start="88" data-end="90" data-snippet="奇解"><button type="button" class="gloss-jump" data-block="38" data-start="88" data-end="90" data-snippet="奇解">算例 2.23　¹⁴C 衰变 · 奇解</button></li>
+<li class="gloss-occ" data-block="47" data-start="58" data-end="60" data-snippet="奇解"><button type="button" class="gloss-jump" data-block="47" data-start="58" data-end="60" data-snippet="奇解">练习 · 奇解</button></li>
+<li class="gloss-occ" data-block="56" data-start="161" data-end="163" data-snippet="奇解"><button type="button" class="gloss-jump" data-block="56" data-start="161" data-end="163" data-snippet="奇解">练习 · 奇解</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0216" data-cat="C" data-name="任意常数" data-status="pending">
+<summary><span class="gloss-entry-name">任意常数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不定积分里那个可以取任意值的常数 C。它表示曲线上下平移。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">初值一定，常数就定下来。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="20" data-end="24" data-snippet="任意常数"><button type="button" class="gloss-jump" data-block="14" data-start="20" data-end="24" data-snippet="任意常数">通解、特解、奇解 · 任意常数</button></li>
+<li class="gloss-occ" data-block="24" data-start="0" data-end="4" data-snippet="任意常数"><button type="button" class="gloss-jump" data-block="24" data-start="0" data-end="4" data-snippet="任意常数">丢解：除法吃掉的那一支 · 任意常数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0217" data-cat="C" data-name="分离变量" data-status="pending">
+<summary><span class="gloss-entry-name">分离变量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把含 y 的项和含 x 的项分别挪到等号两边，再各自积分。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">一阶可分离方程的标准解法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="32" data-end="36" data-snippet="分离变量"><button type="button" class="gloss-jump" data-block="15" data-start="32" data-end="36" data-snippet="分离变量">通解、特解、奇解 · 分离变量</button></li>
+<li class="gloss-occ" data-block="22" data-start="0" data-end="4" data-snippet="分离变量"><button type="button" class="gloss-jump" data-block="22" data-start="0" data-end="4" data-snippet="分离变量">丢解：除法吃掉的那一支 · 分离变量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0030" data-cat="C" data-name="定义域" data-status="pending">
+<summary><span class="gloss-entry-name">定义域</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数允许取的那些输入的集合。分母为零、根号里为负、对数真数为负的地方都要挖掉。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">约分、换元前先确认取样点在定义域里。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="16" data-start="0" data-end="3" data-snippet="定义域"><button type="button" class="gloss-jump" data-block="16" data-start="0" data-end="3" data-snippet="定义域">通解、特解、奇解 · 定义域</button></li>
+<li class="gloss-occ" data-block="17" data-start="58" data-end="61" data-snippet="定义域"><button type="button" class="gloss-jump" data-block="17" data-start="58" data-end="61" data-snippet="定义域">通解、特解、奇解 · 定义域</button></li>
+<li class="gloss-occ" data-block="48" data-start="32" data-end="35" data-snippet="定义域"><button type="button" class="gloss-jump" data-block="48" data-start="32" data-end="35" data-snippet="定义域">练习 · 定义域</button></li>
+<li class="gloss-occ" data-block="51" data-start="0" data-end="3" data-snippet="定义域"><button type="button" class="gloss-jump" data-block="51" data-start="0" data-end="3" data-snippet="定义域">练习 · 定义域</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0093" data-cat="C" data-name="端点" data-status="pending">
+<summary><span class="gloss-entry-name">端点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">区间的两个边界点。求最值时必须单独代入比较。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">闭区间上的冠军可能就在端点。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="63" data-end="65" data-snippet="端点"><button type="button" class="gloss-jump" data-block="17" data-start="63" data-end="65" data-snippet="端点">通解、特解、奇解 · 端点</button></li>
+<li class="gloss-occ" data-block="17" data-start="107" data-end="109" data-snippet="端点"><button type="button" class="gloss-jump" data-block="17" data-start="107" data-end="109" data-snippet="端点">通解、特解、奇解 · 端点</button></li>
+<li class="gloss-occ" data-block="20" data-start="155" data-end="157" data-snippet="端点"><button type="button" class="gloss-jump" data-block="20" data-start="155" data-end="157" data-snippet="端点">通解、特解、奇解 · 端点</button></li>
+<li class="gloss-occ" data-block="29" data-start="237" data-end="239" data-snippet="端点"><button type="button" class="gloss-jump" data-block="29" data-start="237" data-end="239" data-snippet="端点">唯一性要 Lipschitz · 端点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0048" data-cat="C" data-name="区间" data-status="pending">
+<summary><span class="gloss-entry-name">区间</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">数轴上的一段。方括号表示端点算在内，圆括号表示端点不算。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写极限的邻域、积分的上下限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="103" data-end="105" data-snippet="区间"><button type="button" class="gloss-jump" data-block="17" data-start="103" data-end="105" data-snippet="区间">通解、特解、奇解 · 区间</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0218" data-cat="C" data-name="包络" data-status="pending">
+<summary><span class="gloss-entry-name">包络</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">快速振动外面那层慢慢起伏的轮廓。拍就是包络在周期性变化。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">阻尼振动里，振幅按指数包络缩小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="43" data-end="45" data-snippet="包络"><button type="button" class="gloss-jump" data-block="18" data-start="43" data-end="45" data-snippet="包络">通解、特解、奇解 · 包络</button></li>
+<li class="gloss-occ" data-block="18" data-start="57" data-end="59" data-snippet="包络"><button type="button" class="gloss-jump" data-block="18" data-start="57" data-end="59" data-snippet="包络">通解、特解、奇解 · 包络</button></li>
+<li class="gloss-occ" data-block="18" data-start="106" data-end="108" data-snippet="包络"><button type="button" class="gloss-jump" data-block="18" data-start="106" data-end="108" data-snippet="包络">通解、特解、奇解 · 包络</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0132" data-cat="C" data-name="初值" data-status="pending">
+<summary><span class="gloss-entry-name">初值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">开始时刻未知函数取的值。它决定通解里的常数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">一阶方程要一个初值，二阶要两个。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="2" data-end="4" data-snippet="初值"><button type="button" class="gloss-jump" data-block="26" data-start="2" data-end="4" data-snippet="初值">唯一性要 Lipschitz · 初值</button></li>
+<li class="gloss-occ" data-block="26" data-start="71" data-end="73" data-snippet="初值"><button type="button" class="gloss-jump" data-block="26" data-start="71" data-end="73" data-snippet="初值">唯一性要 Lipschitz · 初值</button></li>
+<li class="gloss-occ" data-block="27" data-start="109" data-end="111" data-snippet="初值"><button type="button" class="gloss-jump" data-block="27" data-start="109" data-end="111" data-snippet="初值">唯一性要 Lipschitz · 初值</button></li>
+<li class="gloss-occ" data-block="29" data-start="174" data-end="176" data-snippet="初值"><button type="button" class="gloss-jump" data-block="29" data-start="174" data-end="176" data-snippet="初值">唯一性要 Lipschitz · 初值</button></li>
+<li class="gloss-occ" data-block="42" data-start="24" data-end="26" data-snippet="初值"><button type="button" class="gloss-jump" data-block="42" data-start="24" data-end="26" data-snippet="初值">算例 2.23　¹⁴C 衰变 · 初值</button></li>
+<li class="gloss-occ" data-block="51" data-start="5" data-end="7" data-snippet="初值"><button type="button" class="gloss-jump" data-block="51" data-start="5" data-end="7" data-snippet="初值">练习 · 初值</button></li>
+<li class="gloss-occ" data-block="53" data-start="38" data-end="40" data-snippet="初值"><button type="button" class="gloss-jump" data-block="53" data-start="38" data-end="40" data-snippet="初值">练习 · 初值</button></li>
+<li class="gloss-occ" data-block="54" data-start="49" data-end="51" data-snippet="初值"><button type="button" class="gloss-jump" data-block="54" data-start="49" data-end="51" data-snippet="初值">练习 · 初值</button></li>
+<li class="gloss-occ" data-block="56" data-start="114" data-end="116" data-snippet="初值"><button type="button" class="gloss-jump" data-block="56" data-start="114" data-end="116" data-snippet="初值">练习 · 初值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0219" data-cat="T" data-name="存在唯一性定理" data-status="pending">
+<summary><span class="gloss-entry-name">存在唯一性定理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在满足连续和 Lipschitz 条件时，初值问题在起点附近有且只有一个解。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断能不能放心地解。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="35" data-end="42" data-snippet="存在唯一性定理"><button type="button" class="gloss-jump" data-block="26" data-start="35" data-end="42" data-snippet="存在唯一性定理">唯一性要 Lipschitz · 存在唯一性定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0026" data-cat="C" data-name="连续" data-status="pending">
+<summary><span class="gloss-entry-name">连续</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">图像一笔画下来不断开。中间没有洞、没有跳跃，可以逐条检查三件事。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">连续函数求极限可以直接代入。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="75" data-end="77" data-snippet="连续"><button type="button" class="gloss-jump" data-block="26" data-start="75" data-end="77" data-snippet="连续">唯一性要 Lipschitz · 连续</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0220" data-cat="C" data-name="Lipschitz 条件" data-status="pending">
+<summary><span class="gloss-entry-name">Lipschitz 条件</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数差不超过自变量差的一个固定倍数，比连续更强。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">保证解唯一，不允许两条积分曲线分叉。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="90" data-end="102" data-snippet="Lipschitz 条件"><button type="button" class="gloss-jump" data-block="26" data-start="90" data-end="102" data-snippet="Lipschitz 条件">唯一性要 Lipschitz · Lipschitz 条件</button></li>
+<li class="gloss-occ" data-block="29" data-start="178" data-end="190" data-snippet="Lipschitz 条件"><button type="button" class="gloss-jump" data-block="29" data-start="178" data-end="190" data-snippet="Lipschitz 条件">唯一性要 Lipschitz · Lipschitz 条件</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0221" data-cat="C" data-name="半衰期" data-status="pending">
+<summary><span class="gloss-entry-name">半衰期</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">数量衰减到原来一半所需的时间。每过一个半衰期，剩下的再少一半。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">碳定年、药物代谢都用它估算时间。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="6" data-end="9" data-snippet="半衰期"><button type="button" class="gloss-jump" data-block="31" data-start="6" data-end="9" data-snippet="半衰期">算例 2.23　¹⁴C 衰变 · 半衰期</button></li>
+<li class="gloss-occ" data-block="32" data-start="104" data-end="107" data-snippet="半衰期"><button type="button" class="gloss-jump" data-block="32" data-start="104" data-end="107" data-snippet="半衰期">算例 2.23　¹⁴C 衰变 · 半衰期</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0085" data-cat="C" data-name="特例" data-status="pending">
+<summary><span class="gloss-entry-name">特例</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把参数取成特别简单的值，看结论是否退化成已知事实。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">检验公式最省事的办法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="116" data-end="118" data-snippet="特例"><button type="button" class="gloss-jump" data-block="34" data-start="116" data-end="118" data-snippet="特例">算例 2.23　¹⁴C 衰变 · 特例</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a class="next" href="L1-24.html"><span class="dir">下一课 · L1-24</span><span class="to">一阶线性方程与积分因子 →</span></a></nav>
 
 </article>
@@ -325,5 +891,9 @@
   })();
 })();
 </script>
+<!-- formula-card:js -->
+<script src="../data/formulas/vol02/L1-23.js"></script>
+<script src="../assets/formula-card.js"></script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="../assets/paper.css">
 <link rel="stylesheet" href="../assets/symbols.css">
 <script src="../assets/paper.js"></script>
+<!-- formula-card:css -->
+<link rel="stylesheet" href="../assets/formula-card.css">
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -29,7 +32,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 2 卷 · 第 3 章 · L1-19</span></div>
   <h1>多重积分</h1>
-  <p class="standfirst">一块不规则的地里长着草，草的高度随位置变：低洼处高，路边被踩得只剩根。要估总草量，割草机帮不上忙，尺子只能量长度。把地画成方格，每格取一个高度，格面积乘高度，加起来——二维的积分从这一步开始。</p>
+  <p class="standfirst">一块不规则的地里长着草，草的高度随位置变：低洼处高，路边被踩得只剩根。要估总草量，割草机帮不上忙，尺子只能量长度。把地画成方格，每格取一个高度，格面积乘高度，加起来——二维的<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="1" data-start="87" data-end="89" tabindex="0">积分</span>从这一步开始。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -38,11 +41,11 @@
   </div>
 </header>
 
-<p class="lede">一维的黎曼和是“宽 × 高”。二维只换一个字：小格面积 × 高度，然后让格子细到极限。真去分格太笨；实际算法是先固定一个变量切片，把二维求和拆成两次一维积分。圆域上再换一层皮——极坐标，面积元会多出一个 \(r\)，那个 \(r\) 是一次雅可比行列式的值。</p>
+<p class="lede">一维的<span class="term" data-cat="C" data-term="t-vol02-0143" data-block="2" data-start="3" data-end="6" tabindex="0">黎曼和</span>是“宽 × 高”。二维只换一个字：小格面积 × 高度，然后让格子细到<span class="term" data-cat="C" data-term="t-vol02-0005" data-block="2" data-start="40" data-end="42" tabindex="0">极限</span>。真去分格太笨；实际算法是先固定一个<span class="term" data-cat="C" data-term="t-vol02-0058" data-block="2" data-start="60" data-end="62" tabindex="0">变量</span>切片，把二维求和拆成两次一维积分。圆域上再换一层皮——<span class="term" data-cat="C" data-term="t-vol02-0164" data-block="2" data-start="89" data-end="92" tabindex="0">极坐标</span>，<span class="term" data-cat="C" data-term="t-vol02-0185" data-block="2" data-start="93" data-end="96" tabindex="0">面积元</span>会多出一个 \(r\)，那个 \(r\) 是一次<span class="term" data-cat="C" data-term="t-vol02-0186" data-block="2" data-start="120" data-end="126" tabindex="0">雅可比行列式</span>的值。</p>
 
 <h2 id="s-L1-19-01">一片薄片压不出体积</h2>
 
-<p>L1-15 的体积公式只认旋转体，因为那里的每个截面都是圆，面积有公式可套。草地的底面没有这样的好运：边界弯弯曲曲，草高 \(f(x,y)\) 在每一点也不一样。把底面划成 \(n\) 个小块，第 \(i\) 块面积 \(\Delta\sigma_i\)，在块里任取一点 \((\xi_i,\eta_i)\)，以 \(f(\xi_i,\eta_i)\) 为高立一根细柱。柱体积是 \(f(\xi_i,\eta_i)\Delta\sigma_i\)，全部加起来就是一层粗糙的近似。</p>
+<p>L1-15 的体积公式只认<span class="term" data-cat="C" data-term="t-vol02-0155" data-block="4" data-start="13" data-end="16" tabindex="0">旋转体</span>，因为那里的每个<span class="term" data-cat="C" data-term="t-vol02-0152" data-block="4" data-start="24" data-end="26" tabindex="0">截面</span>都是圆，面积有公式可套。草地的底面没有这样的好运：<span class="term" data-cat="C" data-term="t-vol02-0025" data-block="4" data-start="51" data-end="53" tabindex="0">边界</span>弯弯曲曲，草高 \(f(x,y)\) 在每一点也不一样。把底面划成 \(n\) 个小块，第 \(i\) 块面积 \(\Delta\sigma_i\)，在块里任取一点 \((\xi_i,\eta_i)\)，以 \(f(\xi_i,\eta_i)\) 为高立一根细柱。柱体积是 \(f(\xi_i,\eta_i)\Delta\sigma_i\)，全部加起来就是一层粗糙的<span class="term" data-cat="C" data-term="t-vol02-0003" data-block="4" data-start="236" data-end="238" tabindex="0">近似</span>。</p>
 
 <p>格子越细，每块内高度变化越小，近似越稳。让最大块的直径趋于零：</p>
 
@@ -50,25 +53,25 @@
   \[ \iint_D f(x,y)\,\mathrm dA=\lim_{\max\Delta\sigma_i\to0}\sum_i f(\xi_i,\eta_i)\,\Delta\sigma_i. \]
 </div>
 
-<p>左边这个记号叫二重积分。\(f\ge0\) 时它是曲顶柱体的体积；\(f\) 有正有负时是有向体积，\(xy\) 平面下方的部分记负。可积性有保证：连续函数在闭区域上一致连续，格子够细时每格内的振幅可以任意小，和式的极限与取点方式无关。</p>
+<p>左边这个记号叫<span class="term" data-cat="C" data-term="t-vol02-0163" data-block="6" data-start="7" data-end="11" tabindex="0">二重积分</span>。\(f\ge0\) 时它是曲顶柱体的体积；\(f\) 有正有负时是有向体积，\(xy\) <span class="term" data-cat="C" data-term="t-vol02-0150" data-block="6" data-start="57" data-end="59" tabindex="0">平面</span>下方的部分记负。<span class="term" data-cat="C" data-term="t-vol02-0131" data-block="6" data-start="67" data-end="69" tabindex="0">可积</span>性有保证：<span class="term" data-cat="C" data-term="t-vol02-0026" data-block="6" data-start="74" data-end="76" tabindex="0">连续</span><span class="term" data-cat="C" data-term="t-vol02-0022" data-block="6" data-start="76" data-end="78" tabindex="0">函数</span>在闭<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="6" data-start="80" data-end="82" tabindex="0">区域</span>上<span class="term" data-cat="C" data-term="t-vol02-0187" data-block="6" data-start="83" data-end="87" tabindex="0">一致连续</span>，格子够细时每格内的<span class="term" data-cat="C" data-term="t-vol02-0108" data-block="6" data-start="97" data-end="99" tabindex="0">振幅</span>可以任意小，和式的<span class="term" data-cat="C" data-term="t-vol02-0005" data-block="6" data-start="108" data-end="110" tabindex="0">极限</span>与取点方式无关。</p>
 
 <p>“与取点方式无关”这句要放在心上。选每格左上角、右下角、中点，得到三列不同的和；格子细下去，三列必须挤到同一个数。挤不到一起，就说明这块区域或这个函数有问题，比如函数在区域内无界。</p>
 
 <h2 id="s-L1-19-02">先切片，再累积</h2>
 
-<p>设 \(D=\{(x,y):a\le x\le b,\ g_1(x)\le y\le g_2(x)\}\)，叫 \(x\) 型简单区域。固定 \(x\)，截面是一条竖线段。先沿这条线段把高度累起来，得到一个只依赖 \(x\) 的数：</p>
+<p>设 \(D=\{(x,y):a\le x\le b,\ g_1(x)\le y\le g_2(x)\}\)，叫 \(x\) 型简单<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="9" data-start="65" data-end="67" tabindex="0">区域</span>。固定 \(x\)，<span class="term" data-cat="C" data-term="t-vol02-0152" data-block="9" data-start="77" data-end="79" tabindex="0">截面</span>是一条竖线段。先沿这条线段把高度累起来，得到一个只依赖 \(x\) 的数：</p>
 
 <div class="eq" id="eq-2-3-19-02">
   \[ A(x)=\int_{g_1(x)}^{g_2(x)}f(x,y)\,\mathrm dy,\qquad \iint_D f\,\mathrm dA=\int_a^b A(x)\,\mathrm dx. \]
 </div>
 
-<p>画面是：曲顶柱体沿 \(x\) 切成薄片，每片的面积是内层积分，薄片再沿 \(x\) 累积。这与 L1-15 的圆盘法完全同构，只是截面不再有圆那么好的形状。\(A(x)\) 相当于“这一刀切下去，截面的面积”。</p>
+<p>画面是：曲顶柱体沿 \(x\) 切成薄片，每片的面积是<span class="term" data-cat="C" data-term="t-vol02-0070" data-block="10" data-start="27" data-end="29" tabindex="0">内层</span><span class="term" data-cat="C" data-term="t-vol02-0035" data-block="10" data-start="29" data-end="31" tabindex="0">积分</span>，薄片再沿 \(x\) 累积。这与 L1-15 的<span class="term" data-cat="C" data-term="t-vol02-0153" data-block="10" data-start="56" data-end="59" tabindex="0">圆盘法</span>完全同构，只是截面不再有圆那么好的形状。\(A(x)\) 相当于“这一刀切下去，截面的面积”。</p>
 
-<p>合法性分两步。内层对每个固定的 \(x\) 都是一元定积分；外层再积一次，等于把二维求和拆成先对 \(y\)、再对 \(x\) 的两次求和。有限和可以交换次序，取极限时由一致连续性保证结果不变（Fubini 定理）。</p>
+<p>合法性分两步。内层对每个固定的 \(x\) 都是一元<span class="term" data-cat="C" data-term="t-vol02-0142" data-block="11" data-start="26" data-end="29" tabindex="0">定积分</span>；<span class="term" data-cat="C" data-term="t-vol02-0071" data-block="11" data-start="30" data-end="32" tabindex="0">外层</span>再积一次，等于把二维求和拆成先对 \(y\)、再对 \(x\) 的两次求和。有限和可以交换次序，取<span class="term" data-cat="C" data-term="t-vol02-0005" data-block="11" data-start="81" data-end="83" tabindex="0">极限</span>时由<span class="term" data-cat="C" data-term="t-vol02-0187" data-block="11" data-start="85" data-end="89" tabindex="0">一致连续</span>性保证结果不变（Fubini 定理）。</p>
 
-<p>写限的规则只有一条：内层的上下限可以含外层变量，外层的上下限必须是常数。反过来写出来的表达式没有意义——外层积分开始时，\(y\) 已经积掉了，不能再出现在限里。</p>
+<p>写限的规则只有一条：内层的上下限可以含外层<span class="term" data-cat="C" data-term="t-vol02-0058" data-block="12" data-start="21" data-end="23" tabindex="0">变量</span>，外层的上下限必须是<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="12" data-start="33" data-end="35" tabindex="0">常数</span>。反过来写出来的表达式没有意义——外层积分开始时，\(y\) 已经积掉了，不能再出现在限里。</p>
 
-<p>同一区域也能按 \(y\) 切片，写成 \(\int_c^d\int_{h_1(y)}^{h_2(y)}f\,\mathrm dx\,\mathrm dy\)。两种次序结果相同，但计算量可能差很远；内层积不出来时，换序是标准手段。</p>
+<p>同一区域也能按 \(y\) 切片，写成 \(\int_c^d\int_{h_1(y)}^{h_2(y)}f\,\mathrm dx\,\mathrm dy\)。两种次序结果相同，但计算量可能差很远；内层积不出来时，<span class="term" data-cat="C" data-term="t-vol02-0126" data-block="13" data-start="107" data-end="109" tabindex="0">换序</span>是标准手段。</p>
 
 <figure class="lab" id="fig-iterated">
   <div class="lab-head"><span class="fig-no">图 3-07</span><h3>一片一片地累积</h3></div>
@@ -98,12 +101,12 @@
     <text class="lbl" x="470" y="96">y = x</text>
     <text class="lbl" x="96" y="54">深色：已累积 0.5x³</text>
   </svg></div>
-  <figcaption class="lab-foot"><p>区域是 \(0\le x\le1\)、\(0\le y\le x\)，被积函数 \(f=x+y\)。竖条宽 \(\mathrm dx\)，条内对 \(y\) 积分得 \(A(x)=1.5x^{2}\)——\(x=1\) 时 1.5，是最高那一条。图中朱红条在 \(x=0.6\)：\(A=0.540\)，从 0 累积到这里的深色部分是 \(0.5x^{3}=0.108\)。竖条扫到 1，得总面积 \(0.5\)，与直接算 \(\iint_D(x+y)\mathrm dA\) 一致。</p></figcaption>
+  <figcaption class="lab-foot"><p>区域是 \(0\le x\le1\)、\(0\le y\le x\)，<span class="term" data-cat="C" data-term="t-vol02-0135" data-block="15" data-start="35" data-end="39" tabindex="0">被积函数</span> \(f=x+y\)。竖条宽 \(\mathrm dx\)，条内对 \(y\) 积分得 \(A(x)=1.5x^{2}\)——\(x=1\) 时 1.5，是最高那一条。图中朱红条在 \(x=0.6\)：\(A=0.540\)，从 0 累积到这里的深色部分是 \(0.5x^{3}=0.108\)。竖条扫到 1，得总面积 \(0.5\)，与直接算 \(\iint_D(x+y)\mathrm dA\) 一致。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-19-03">极坐标：面积元多出一个 r</h2>
+<h2 id="s-L1-19-03"><span class="term" data-cat="C" data-term="t-vol02-0164" data-block="16" data-start="0" data-end="3" tabindex="0">极坐标</span>：<span class="term" data-cat="C" data-term="t-vol02-0185" data-block="16" data-start="4" data-end="7" tabindex="0">面积元</span>多出一个 r</h2>
 
-<p>圆形区域上按直角坐标切片，上下限会带根号，很难积。换到极坐标 \(x=r\cos\theta\)、\(y=r\sin\theta\)，圆域在参数平面上变成一块长方形（\(r\) 一段、\(\theta\) 一段），代价是面积元要改。</p>
+<p>圆形<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="17" data-start="2" data-end="4" tabindex="0">区域</span>上按直角坐标切片，上下限会带根号，很难积。换到极坐标 \(x=r\cos\theta\)、\(y=r\sin\theta\)，圆域在<span class="term" data-cat="C" data-term="t-vol02-0115" data-block="17" data-start="70" data-end="72" tabindex="0">参数</span><span class="term" data-cat="C" data-term="t-vol02-0150" data-block="17" data-start="72" data-end="74" tabindex="0">平面</span>上变成一块长方形（\(r\) 一段、\(\theta\) 一段），代价是面积元要改。</p>
 
 <p>在 \((r,\theta)\) 平面上取小格 \(\Delta r\times\Delta\theta\)。它映到 \(xy\) 平面上，是一块“扇形小格”：径向长 \(\Delta r\)，周向长 \(r\Delta\theta\)。所以</p>
 
@@ -111,15 +114,15 @@
   \[ \Delta A\approx r\,\Delta r\,\Delta\theta,\qquad \mathrm dA=r\,\mathrm dr\,\mathrm d\theta. \]
 </div>
 
-<p>离原点越远，同样的 \(\Delta\theta\) 扫过的弧越长，格子越胖。这个 \(r\) 不是记出来的，是雅可比：</p>
+<p>离<span class="term" data-cat="C" data-term="t-vol02-0064" data-block="19" data-start="1" data-end="3" tabindex="0">原点</span>越远，同样的 \(\Delta\theta\) 扫过的弧越长，格子越胖。这个 \(r\) 不是记出来的，是<span class="term" data-cat="C" data-term="t-vol02-0186" data-block="19" data-start="56" data-end="59" tabindex="0">雅可比</span>：</p>
 
 <div class="eq" id="eq-2-3-19-04">
   \[ J=\frac{\partial(x,y)}{\partial(r,\theta)}=x_r y_\theta-x_\theta y_r=\cos\theta\cdot r\cos\theta-(-r\sin\theta)\sin\theta=r. \]
 </div>
 
-<p>因为 \(r\ge0\)，\(|J|=r\)。\(r=0\) 处 \(J=0\)，面积元退化成一点，属于零测集，不影响积分值；但 \(\theta\) 在原点没有定义，极坐标变换在原点不是一一的——这不影响使用，只要别在原点做点态的论断。</p>
+<p>因为 \(r\ge0\)，\(|J|=r\)。\(r=0\) 处 \(J=0\)，面积元退化成一点，属于零测集，不影响<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="20" data-start="59" data-end="61" tabindex="0">积分</span>值；但 \(\theta\) 在原点没有定义，极坐标变换在原点不是一一的——这不影响使用，只要别在原点做点态的论断。</p>
 
-<p>范围必须由区域几何决定：整圆 \(0\le\theta\le2\pi\)；上半圆 \(0\le\theta\le\pi\)；圆心在 \((1,0)\)、半径 1 的圆则是 \(-\pi/2\le\theta\le\pi/2\)、\(0\le r\le2\cos\theta\)。上限是 \(\theta\) 的函数，不是常数。</p>
+<p>范围必须由区域几何决定：整圆 \(0\le\theta\le2\pi\)；上半圆 \(0\le\theta\le\pi\)；圆心在 \((1,0)\)、半径 1 的圆则是 \(-\pi/2\le\theta\le\pi/2\)、\(0\le r\le2\cos\theta\)。上限是 \(\theta\) 的<span class="term" data-cat="C" data-term="t-vol02-0022" data-block="21" data-start="155" data-end="157" tabindex="0">函数</span>，不是<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="21" data-start="160" data-end="162" tabindex="0">常数</span>。</p>
 
 <figure class="lab" id="fig-polar-cell">
   <div class="lab-head"><span class="fig-no">图 3-08</span><h3>同样的 Δr、Δθ，越远越胖</h3></div>
@@ -157,9 +160,9 @@
   <figcaption class="lab-foot"><p>同心圆是 \(r=1,2,3\)，射线每 \(30^\circ\) 一条。金色小格夹在 \(r=1\) 与 \(r=1.4\)、\(30^\circ\) 与 \(60^\circ\) 之间：真实面积是 \(\frac12\Delta\theta[(r+\Delta r)^{2}-r^{2}]\)，\(r=1\) 时 \(0.2513\)；而 \(r\Delta r\Delta\theta=0.2094\)，少了 \(0.0419\)，正好是 \(\frac12\Delta\theta\,\Delta r^{2}\)。格子越往外，真实面积越大，\(r\Delta r\Delta\theta\) 的占比越高。面积元里那个 \(r\)，量的是“离原点多远，弧被拉得多长”。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-19-04">一般换元与雅可比</h2>
+<h2 id="s-L1-19-04">一般<span class="term" data-cat="C" data-term="t-vol02-0136" data-block="24" data-start="2" data-end="4" tabindex="0">换元</span>与<span class="term" data-cat="C" data-term="t-vol02-0186" data-block="24" data-start="5" data-end="8" tabindex="0">雅可比</span></h2>
 
-<p>若 \(x=x(u,v)\)、\(y=y(u,v)\) 是一一的可微变换，则</p>
+<p>若 \(x=x(u,v)\)、\(y=y(u,v)\) 是一一的<span class="term" data-cat="C" data-term="t-vol02-0171" data-block="25" data-start="32" data-end="34" tabindex="0">可微</span>变换，则</p>
 
 <div class="eq" id="eq-2-3-19-05">
   \[ \iint_D f(x,y)\,\mathrm dx\,\mathrm dy=\iint_{D'}f\bigl(x(u,v),y(u,v)\bigr)\,|J|\,\mathrm du\,\mathrm dv,\qquad J=\frac{\partial(x,y)}{\partial(u,v)}. \]
@@ -167,37 +170,37 @@
 
 <p class="sym-line">先认一个符号：<button type="button" class="sym-hit" data-sym="Jacobian" data-vol="2">J</button> 雅可比。点一下看卡片。</p>
 
-<p>\(|J|\) 是 \(uv\) 平面上小矩形映到 \(xy\) 平面后的面积放大倍数。线性变换时它是常数；非线性变换时随点变，必须写在积分号里面。推导用的就是 L1-18 的全微分：\((\mathrm dx,\mathrm dy)\) 是 \((\mathrm du,\mathrm dv)\) 的线性变换，矩阵的两列是 \((x_u,y_u)\) 与 \((x_v,y_v)\)，行列式就是 \(J\)。</p>
+<p>\(|J|\) 是 \(uv\) <span class="term" data-cat="C" data-term="t-vol02-0150" data-block="27" data-start="17" data-end="19" tabindex="0">平面</span>上小矩形映到 \(xy\) 平面后的面积放大倍数。线性变换时它是<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="27" data-start="51" data-end="53" tabindex="0">常数</span>；非线性变换时随点变，必须写在<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="27" data-start="68" data-end="70" tabindex="0">积分</span>号里面。推导用的就是 L1-18 的<span class="term" data-cat="C" data-term="t-vol02-0176" data-block="27" data-start="88" data-end="91" tabindex="0">全微分</span>：\((\mathrm dx,\mathrm dy)\) 是 \((\mathrm du,\mathrm dv)\) 的线性变换，矩阵的两列是 \((x_u,y_u)\) 与 \((x_v,y_v)\)，行列式就是 \(J\)。</p>
 
-<p>为什么取绝对值？因为面积不能是负的。变换若把平面翻了个面，\(J&lt;0\)，但不带符号的放大倍数仍是 \(|J|\)。二维的“翻面”就是定向反转：\(u\) 增大与 \(v\) 增大的次序，在像平面上反了过来。</p>
+<p>为什么取<span class="term" data-cat="C" data-term="t-vol02-0076" data-block="28" data-start="4" data-end="7" tabindex="0">绝对值</span>？因为面积不能是负的。变换若把平面翻了个面，\(J&lt;0\)，但不带符号的放大倍数仍是 \(|J|\)。二维的“翻面”就是定向反转：\(u\) 增大与 \(v\) 增大的次序，在像平面上反了过来。</p>
 
-<p>为什么不能把 \(J\) 提到积分号外？只有线性变换的 \(J\) 才是常数。极坐标的 \(J=r\) 随点变，提出来就等于把远处的胖格子和近处的瘦格子当成一样大。这是换元里最常见的一处偷懒。</p>
+<p>为什么不能把 \(J\) 提到积分号外？只有线性变换的 \(J\) 才是常数。<span class="term" data-cat="C" data-term="t-vol02-0164" data-block="29" data-start="39" data-end="42" tabindex="0">极坐标</span>的 \(J=r\) 随点变，提出来就等于把远处的胖格子和近处的瘦格子当成一样大。这是换元里最常见的一处偷懒。</p>
 
 <h2 id="s-L1-19-05">补上 L1-16 的欠账</h2>
 
-<p>L1-16 用数值核对了 \(\Gamma(1/2)=\sqrt\pi\)，但高斯积分本身没证。现在工具齐了。记 \(I=\int_0^\infty e^{-u^{2}}\mathrm du\)，被积函数非负，两个一元积分都绝对收敛，所以可以平方并写成二重积分：</p>
+<p>L1-16 用数值核对了 \(\Gamma(1/2)=\sqrt\pi\)，但<span class="term" data-cat="C" data-term="t-vol02-0162" data-block="31" data-start="39" data-end="43" tabindex="0">高斯积分</span>本身没证。现在工具齐了。记 \(I=\int_0^\infty e^{-u^{2}}\mathrm du\)，<span class="term" data-cat="C" data-term="t-vol02-0135" data-block="31" data-start="98" data-end="102" tabindex="0">被积函数</span>非负，两个一元<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="31" data-start="109" data-end="111" tabindex="0">积分</span>都<span class="term" data-cat="C" data-term="t-vol02-0124" data-block="31" data-start="112" data-end="116" tabindex="0">绝对收敛</span>，所以可以平方并写成<span class="term" data-cat="C" data-term="t-vol02-0163" data-block="31" data-start="126" data-end="130" tabindex="0">二重积分</span>：</p>
 
 <div class="eq" id="eq-2-3-19-06">
   \[ I^{2}=\left(\int_0^\infty e^{-x^{2}}\mathrm dx\right)\left(\int_0^\infty e^{-y^{2}}\mathrm dy\right)=\iint_{x\ge0,\,y\ge0}e^{-(x^{2}+y^{2})}\,\mathrm dx\,\mathrm dy. \]
 </div>
 
-<p>前提要写明：这里能拆，是因为被积函数非负。若只是条件收敛且变号，拆成二重积分可能失效——L1-16 的 \(\int\sin x/x\) 就是这类。</p>
+<p>前提要写明：这里能拆，是因为被积函数非负。若只是<span class="term" data-cat="C" data-term="t-vol02-0125" data-block="32" data-start="24" data-end="28" tabindex="0">条件收敛</span>且变号，拆成二重积分可能失效——L1-16 的 \(\int\sin x/x\) 就是这类。</p>
 
-<p>换极坐标，区域是第一象限 \(0\le\theta\le\pi/2\)、\(0\le r&lt;\infty\)，面积元带 \(r\)：</p>
+<p>换<span class="term" data-cat="C" data-term="t-vol02-0164" data-block="33" data-start="1" data-end="4" tabindex="0">极坐标</span>，<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="33" data-start="5" data-end="7" tabindex="0">区域</span>是第一象限 \(0\le\theta\le\pi/2\)、\(0\le r&lt;\infty\)，<span class="term" data-cat="C" data-term="t-vol02-0185" data-block="33" data-start="54" data-end="57" tabindex="0">面积元</span>带 \(r\)：</p>
 
 <div class="eq" id="eq-2-3-19-07">
   \[ I^{2}=\int_0^{\pi/2}\!\!\int_0^\infty e^{-r^{2}}r\,\mathrm dr\,\mathrm d\theta=\frac{\pi}{2}\left[-\frac12e^{-r^{2}}\right]_0^\infty=\frac{\pi}{2}\cdot\frac12=\frac{\pi}{4}. \]
 </div>
 
-<p>内层积分之所以好算，正是因为多了那个 \(r\)：令 \(s=r^{2}\)，\(r\,\mathrm dr=\frac12\mathrm ds\)。少了 \(r\)，这一步就积不出来。</p>
+<p><span class="term" data-cat="C" data-term="t-vol02-0070" data-block="34" data-start="0" data-end="2" tabindex="0">内层</span>积分之所以好算，正是因为多了那个 \(r\)：令 \(s=r^{2}\)，\(r\,\mathrm dr=\frac12\mathrm ds\)。少了 \(r\)，这一步就积不出来。</p>
 
-<p>所以 \(I=\sqrt\pi/2\)（取正号，被积函数为正）。代回 L1-16 的换元结果 \(\Gamma(1/2)=2I\)：</p>
+<p>所以 \(I=\sqrt\pi/2\)（取正号，被积函数为正）。代回 L1-16 的<span class="term" data-cat="C" data-term="t-vol02-0136" data-block="35" data-start="42" data-end="44" tabindex="0">换元</span>结果 \(\Gamma(1/2)=2I\)：</p>
 
 <div class="eq" id="eq-2-3-19-08">
   \[ \Gamma\!\left(\tfrac12\right)=2\cdot\frac{\sqrt\pi}{2}=\sqrt\pi=1.7724539. \]
 </div>
 
-<p>数值核对：\(\sqrt\pi=1.7724539\)，与 L1-16 数值积分的 \(1.77245\) 一致。\(\theta\) 的端点（坐标轴）是零测集，取开区间还是闭区间，结果相同。</p>
+<p>数值核对：\(\sqrt\pi=1.7724539\)，与 L1-16 数值积分的 \(1.77245\) 一致。\(\theta\) 的<span class="term" data-cat="C" data-term="t-vol02-0093" data-block="36" data-start="69" data-end="71" tabindex="0">端点</span>（<span class="term" data-cat="C" data-term="t-vol02-0173" data-block="36" data-start="72" data-end="75" tabindex="0">坐标轴</span>）是零测集，取开<span class="term" data-cat="C" data-term="t-vol02-0048" data-block="36" data-start="83" data-end="85" tabindex="0">区间</span>还是<span class="term" data-cat="C" data-term="t-vol02-0042" data-block="36" data-start="87" data-end="90" tabindex="0">闭区间</span>，结果相同。</p>
 
 <figure class="lab" id="fig-gamma-sq">
   <div class="lab-head"><span class="fig-no">图 3-09</span><h3>平方、开方，回到 √π</h3></div>
@@ -236,43 +239,43 @@
     <circle class="dot2" cx="632" cy="61.6" r="4"/>
     <text class="lbl" x="624" y="300" text-anchor="end">R = 3：0.7853 与 0.8862</text>
   </svg></div>
-  <figcaption class="lab-foot"><p>把四分之一平面的积分截到半径 \(R\)：\(I^{2}(R)=\frac{\pi}{4}(1-e^{-R^{2}})\)（青线），开方得 \(I(R)\)（朱线）。\(R=3\) 时 \(I^{2}=0.7853\)、\(I=0.8862\)，分别逼近金色虚线 \(\pi/4=0.7854\) 与 \(\sqrt\pi/2=0.8862\)。这个 \(0.8862\) 正是 L1-16 图 2-24 里那条累积曲线的高度——两条路走到同一个数，最后乘 2 就是 \(\Gamma(1/2)=\sqrt\pi\)。</p></figcaption>
+  <figcaption class="lab-foot"><p>把四分之一<span class="term" data-cat="C" data-term="t-vol02-0150" data-block="38" data-start="5" data-end="7" tabindex="0">平面</span>的积分截到半径 \(R\)：\(I^{2}(R)=\frac{\pi}{4}(1-e^{-R^{2}})\)（青线），开方得 \(I(R)\)（朱线）。\(R=3\) 时 \(I^{2}=0.7853\)、\(I=0.8862\)，分别逼近金色虚线 \(\pi/4=0.7854\) 与 \(\sqrt\pi/2=0.8862\)。这个 \(0.8862\) 正是 L1-16 图 2-24 里那条累积<span class="term" data-cat="C" data-term="t-vol02-0054" data-block="38" data-start="208" data-end="210" tabindex="0">曲线</span>的高度——两条路走到同一个数，最后乘 2 就是 \(\Gamma(1/2)=\sqrt\pi\)。</p></figcaption>
 </figure>
 
-<h2 id="s-L1-19-06">三重积分：把小格换成小方块</h2>
+<h2 id="s-L1-19-06"><span class="term" data-cat="C" data-term="t-vol02-0188" data-block="39" data-start="0" data-end="4" tabindex="0">三重积分</span>：把小格换成小方块</h2>
 
-<p>把“小格”换成“小体元” \(\mathrm dV=\mathrm dx\,\mathrm dy\,\mathrm dz\)，和式极限给出三重积分 \(\iiint_\Omega f\,\mathrm dV\)。物理公式都是“局部量 × 体元”的累积，与一维的 \(\int x\rho\,\mathrm dx\) 同构，不必另记一套：</p>
+<p>把“小格”换成“小体元” \(\mathrm dV=\mathrm dx\,\mathrm dy\,\mathrm dz\)，和式<span class="term" data-cat="C" data-term="t-vol02-0005" data-block="40" data-start="65" data-end="67" tabindex="0">极限</span>给出三重积分 \(\iiint_\Omega f\,\mathrm dV\)。物理公式都是“局部量 × 体元”的累积，与一维的 \(\int x\rho\,\mathrm dx\) 同构，不必另记一套：</p>
 
 <div class="eq" id="eq-2-3-19-09">
   \[ m=\iiint_\Omega\rho\,\mathrm dV,\qquad \bar x=\frac1m\iiint_\Omega x\rho\,\mathrm dV,\qquad I_z=\iiint_\Omega(x^{2}+y^{2})\rho\,\mathrm dV. \]
 </div>
 
-<p>柱坐标 \(\mathrm dV=r\,\mathrm dr\,\mathrm d\theta\,\mathrm dz\)，球坐标 \(\mathrm dV=\rho^{2}\sin\varphi\,\mathrm d\rho\,\mathrm d\varphi\,\mathrm d\theta\)，都是雅可比公式的特例：算对应的 \(3\times3\) 行列式即可，方法与本节极坐标完全一样。球坐标里那个 \(\rho^{2}\sin\varphi\) 与极坐标的 \(r\) 是同一种东西——参数空间的小方块，被映射拉成了楔形。</p>
+<p>柱坐标 \(\mathrm dV=r\,\mathrm dr\,\mathrm d\theta\,\mathrm dz\)，球坐标 \(\mathrm dV=\rho^{2}\sin\varphi\,\mathrm d\rho\,\mathrm d\varphi\,\mathrm d\theta\)，都是<span class="term" data-cat="C" data-term="t-vol02-0186" data-block="41" data-start="153" data-end="156" tabindex="0">雅可比</span>公式的<span class="term" data-cat="C" data-term="t-vol02-0085" data-block="41" data-start="159" data-end="161" tabindex="0">特例</span>：算对应的 \(3\times3\) 行列式即可，方法与本节<span class="term" data-cat="C" data-term="t-vol02-0164" data-block="41" data-start="191" data-end="194" tabindex="0">极坐标</span>完全一样。球坐标里那个 \(\rho^{2}\sin\varphi\) 与极坐标的 \(r\) 是同一种东西——<span class="term" data-cat="C" data-term="t-vol02-0115" data-block="41" data-start="250" data-end="252" tabindex="0">参数</span>空间的小方块，被映射拉成了楔形。</p>
 
-<h2 id="s-L1-19-07">算例 2.19：圆盘上的二重积分</h2>
+<h2 id="s-L1-19-07">算例 2.19：<span class="term" data-cat="C" data-term="t-vol02-0153" data-block="42" data-start="8" data-end="10" tabindex="0">圆盘</span>上的<span class="term" data-cat="C" data-term="t-vol02-0163" data-block="42" data-start="12" data-end="16" tabindex="0">二重积分</span></h2>
 
-<p>求 \(\iint_D(x^{2}+y^{2})\mathrm dA\)，\(D\) 是单位圆盘 \(x^{2}+y^{2}\le1\)，\(x,y\) 以 m 计。</p>
+<p>求 \(\iint_D(x^{2}+y^{2})\mathrm dA\)，\(D\) 是<span class="term" data-cat="C" data-term="t-vol02-0034" data-block="43" data-start="44" data-end="47" tabindex="0">单位圆</span>盘 \(x^{2}+y^{2}\le1\)，\(x,y\) 以 m 计。</p>
 
 <div class="eq" id="eq-2-3-19-10">
   \[ \iint_D(x^{2}+y^{2})\,\mathrm dA=\int_0^{2\pi}\!\!\int_0^1 r^{2}\cdot r\,\mathrm dr\,\mathrm d\theta=2\pi\cdot\frac14=\frac{\pi}{2}=1.5708\ \mathrm{m^{4}}. \]
 </div>
 
-<p>核对：单位圆盘面积 \(\pi=3.1416\)；\(r^{2}\) 在圆盘上的平均值是 \(\frac{1}{\pi}\int_0^{2\pi}\!\!\int_0^1r^{3}\mathrm dr\,\mathrm d\theta=\frac{2\pi\cdot\frac14}{\pi}=\frac12\)。面积乘平均值，得 \(\pi/2\)，一致。</p>
+<p>核对：单位圆盘面积 \(\pi=3.1416\)；\(r^{2}\) 在圆盘上的<span class="term" data-cat="C" data-term="t-vol02-0094" data-block="44" data-start="40" data-end="43" tabindex="0">平均值</span>是 \(\frac{1}{\pi}\int_0^{2\pi}\!\!\int_0^1r^{3}\mathrm dr\,\mathrm d\theta=\frac{2\pi\cdot\frac14}{\pi}=\frac12\)。面积乘平均值，得 \(\pi/2\)，一致。</p>
 
-<p>若半径换成 \(R\)，结果是 \(2\pi\cdot R^{4}/4=\pi R^{4}/2\)；\(R=1\) 退化回本节结果。被积函数换成 1 时得面积 \(\pi R^{2}\)，量纲回到 \(\mathrm{m^{2}}\)。</p>
+<p>若半径换成 \(R\)，结果是 \(2\pi\cdot R^{4}/4=\pi R^{4}/2\)；\(R=1\) 退化回本节结果。<span class="term" data-cat="C" data-term="t-vol02-0135" data-block="45" data-start="66" data-end="70" tabindex="0">被积函数</span>换成 1 时得面积 \(\pi R^{2}\)，量纲回到 \(\mathrm{m^{2}}\)。</p>
 
-<p>量纲与条件：\((x^{2}+y^{2})\) 是 \(\mathrm{m^{2}}\)，\(\mathrm dA\) 是 \(\mathrm{m^{2}}\)，乘积 \(\mathrm{m^{4}}\)，故 \(1.5708\ \mathrm{m^{4}}\)。区域含原点，\(\theta\) 取整圈；若只取上半圆，结果减半为 \(\pi/4\)。边界还留了三条缝：换序要用 Fubini，前提是积分绝对收敛；极坐标在原点非一一，只在零测集上出问题；\(J=0\) 的点不能做点态论断，但不影响积分值。下一节把区域的边界从“面积分”换成“沿边界走一圈”，Green 公式会把这个 \(J\) 与边界的方向绑在一起。</p>
+<p>量纲与条件：\((x^{2}+y^{2})\) 是 \(\mathrm{m^{2}}\)，\(\mathrm dA\) 是 \(\mathrm{m^{2}}\)，乘积 \(\mathrm{m^{4}}\)，故 \(1.5708\ \mathrm{m^{4}}\)。<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="46" data-start="132" data-end="134" tabindex="0">区域</span>含<span class="term" data-cat="C" data-term="t-vol02-0064" data-block="46" data-start="135" data-end="137" tabindex="0">原点</span>，\(\theta\) 取整圈；若只取上半圆，结果减半为 \(\pi/4\)。<span class="term" data-cat="C" data-term="t-vol02-0025" data-block="46" data-start="176" data-end="178" tabindex="0">边界</span>还留了三条缝：<span class="term" data-cat="C" data-term="t-vol02-0126" data-block="46" data-start="185" data-end="187" tabindex="0">换序</span>要用 Fubini，前提是<span class="term" data-cat="C" data-term="t-vol02-0035" data-block="46" data-start="200" data-end="202" tabindex="0">积分</span><span class="term" data-cat="C" data-term="t-vol02-0124" data-block="46" data-start="202" data-end="206" tabindex="0">绝对收敛</span>；<span class="term" data-cat="C" data-term="t-vol02-0164" data-block="46" data-start="207" data-end="210" tabindex="0">极坐标</span>在原点非一一，只在零测集上出问题；\(J=0\) 的点不能做点态论断，但不影响积分值。下一节把区域的边界从“面积分”换成“沿边界走一圈”，<span class="term" data-cat="T" data-term="t-vol02-0189" data-block="46" data-start="279" data-end="287" tabindex="0">Green 公式</span>会把这个 \(J\) 与边界的方向绑在一起。</p>
 
 <div class="wrong">
   <span class="tag">累次积分的限写反</span>
-  <p>把内层 \(y\) 的限写成常数，外层 \(x\) 的限写成 \(g(x)\)。</p>
-  <p>内层可以含外层变量，外层必须全是常数。理由：外层积分开始时内层已经积完，\(y\) 不再是自由变量，写在限里没有意义。</p>
+  <p>把<span class="term" data-cat="C" data-term="t-vol02-0070" data-block="47" data-start="1" data-end="3" tabindex="0">内层</span> \(y\) 的限写成<span class="term" data-cat="C" data-term="t-vol02-0024" data-block="47" data-start="14" data-end="16" tabindex="0">常数</span>，<span class="term" data-cat="C" data-term="t-vol02-0071" data-block="47" data-start="17" data-end="19" tabindex="0">外层</span> \(x\) 的限写成 \(g(x)\)。</p>
+  <p>内层可以含外层<span class="term" data-cat="C" data-term="t-vol02-0058" data-block="48" data-start="7" data-end="9" tabindex="0">变量</span>，外层必须全是常数。理由：外层积分开始时内层已经积完，\(y\) 不再是自由变量，写在限里没有意义。</p>
 </div>
 
 <div class="wrong">
   <span class="tag">极坐标漏掉 r</span>
   <p>写 \(\mathrm dA=\mathrm dr\,\mathrm d\theta\)，直接算 \(\int_0^{2\pi}\!\!\int_0^1r^{2}\mathrm dr\,\mathrm d\theta=2\pi/3=2.094\)。</p>
-  <p>正确值是 \(\pi/2=1.571\)，漏 \(r\) 大了 \(33\%\)。\(r\) 是雅可比，不是装饰；量纲上也能看出：\(\mathrm dr\,\mathrm d\theta\) 是 m·rad，不是面积。</p>
+  <p>正确值是 \(\pi/2=1.571\)，漏 \(r\) 大了 \(33\%\)。\(r\) 是<span class="term" data-cat="C" data-term="t-vol02-0186" data-block="50" data-start="48" data-end="51" tabindex="0">雅可比</span>，不是装饰；量纲上也能看出：\(\mathrm dr\,\mathrm d\theta\) 是 m·rad，不是面积。</p>
 </div>
 
 <div class="wrong">
@@ -298,7 +301,7 @@
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用极坐标求 \(\iint_De^{-(x^{2}+y^{2})}\mathrm dA\)，\(D\) 是第一象限。</span></p>
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>用<span class="term" data-cat="C" data-term="t-vol02-0164" data-block="59" data-start="4" data-end="7" tabindex="0">极坐标</span>求 \(\iint_De^{-(x^{2}+y^{2})}\mathrm dA\)，\(D\) 是第一象限。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p>\(0\le\theta\le\pi/2\)、\(0\le r&lt;\infty\)，\(\mathrm dA=r\,\mathrm dr\,\mathrm d\theta\)。</p>
     <p>\(\int_0^{\pi/2}\mathrm d\theta\int_0^\infty e^{-r^{2}}r\,\mathrm dr=\frac{\pi}{2}\cdot\frac12=\frac{\pi}{4}\approx0.7854\)。</p>
@@ -307,15 +310,790 @@
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(D\) 是圆心 \((1,0)\)、半径 1 的圆盘。若写成 \(0\le\theta\le2\pi\)、\(0\le r\le2\) 会得到什么？正确范围是什么？</span></p>
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(D\) 是圆心 \((1,0)\)、半径 1 的<span class="term" data-cat="C" data-term="t-vol02-0153" data-block="63" data-start="29" data-end="31" tabindex="0">圆盘</span>。若写成 \(0\le\theta\le2\pi\)、\(0\le r\le2\) 会得到什么？正确范围是什么？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p>错误写法：\(\int_0^{2\pi}\!\!\int_0^2r\,\mathrm dr\,\mathrm d\theta=2\pi\cdot2=4\pi\approx12.566\)，是正确值的 4 倍。</p>
-    <p>正确范围：圆方程即 \(r=2\cos\theta\)，只有 \(\cos\theta\ge0\) 的部分在圆内，故 \(-\pi/2\le\theta\le\pi/2\)、\(0\le r\le2\cos\theta\)。</p>
+    <p>正确范围：圆<span class="term" data-cat="C" data-term="t-vol02-0046" data-block="65" data-start="6" data-end="8" tabindex="0">方程</span>即 \(r=2\cos\theta\)，只有 \(\cos\theta\ge0\) 的部分在圆内，故 \(-\pi/2\le\theta\le\pi/2\)、\(0\le r\le2\cos\theta\)。</p>
     <p>\(\int_{-\pi/2}^{\pi/2}\!\!\int_0^{2\cos\theta}r\,\mathrm dr\,\mathrm d\theta=\int_{-\pi/2}^{\pi/2}2\cos^{2}\theta\,\mathrm d\theta=2\cdot\frac{\pi}{2}=\pi\)，正是半径 1 的圆面积。</p>
-    <p>要点：\(r\) 的上限是 \(\theta\) 的函数；区域不含原点时，\(\theta\) 的窗口也受限制。</p>
+    <p>要点：\(r\) 的上限是 \(\theta\) 的<span class="term" data-cat="C" data-term="t-vol02-0022" data-block="67" data-start="26" data-end="28" tabindex="0">函数</span>；<span class="term" data-cat="C" data-term="t-vol02-0156" data-block="67" data-start="29" data-end="31" tabindex="0">区域</span>不含<span class="term" data-cat="C" data-term="t-vol02-0064" data-block="67" data-start="33" data-end="35" tabindex="0">原点</span>时，\(\theta\) 的窗口也受限制。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L1-19">
+<h2 id="glossary-title-L1-19">本节词条 <small>99 处 · 46 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol02-0035" data-cat="C" data-name="积分" data-status="pending">
+<summary><span class="gloss-entry-name">积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把无数个很小的部分累加起来的运算。速度曲线下的面积就是位移。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求总量、面积、功、平均值。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="87" data-end="89" data-snippet="积分"><button type="button" class="gloss-jump" data-block="1" data-start="87" data-end="89" data-snippet="积分">本节开头 · 积分</button></li>
+<li class="gloss-occ" data-block="2" data-start="76" data-end="78" data-snippet="积分"><button type="button" class="gloss-jump" data-block="2" data-start="76" data-end="78" data-snippet="积分">本节开头 · 积分</button></li>
+<li class="gloss-occ" data-block="10" data-start="29" data-end="31" data-snippet="积分"><button type="button" class="gloss-jump" data-block="10" data-start="29" data-end="31" data-snippet="积分">先切片，再累积 · 积分</button></li>
+<li class="gloss-occ" data-block="12" data-start="54" data-end="56" data-snippet="积分"><button type="button" class="gloss-jump" data-block="12" data-start="54" data-end="56" data-snippet="积分">先切片，再累积 · 积分</button></li>
+<li class="gloss-occ" data-block="15" data-start="79" data-end="81" data-snippet="积分"><button type="button" class="gloss-jump" data-block="15" data-start="79" data-end="81" data-snippet="积分">先切片，再累积 · 积分</button></li>
+<li class="gloss-occ" data-block="20" data-start="59" data-end="61" data-snippet="积分"><button type="button" class="gloss-jump" data-block="20" data-start="59" data-end="61" data-snippet="积分">极坐标：面积元多出一个 r · 积分</button></li>
+<li class="gloss-occ" data-block="27" data-start="68" data-end="70" data-snippet="积分"><button type="button" class="gloss-jump" data-block="27" data-start="68" data-end="70" data-snippet="积分">一般换元与雅可比 · 积分</button></li>
+<li class="gloss-occ" data-block="29" data-start="15" data-end="17" data-snippet="积分"><button type="button" class="gloss-jump" data-block="29" data-start="15" data-end="17" data-snippet="积分">一般换元与雅可比 · 积分</button></li>
+<li class="gloss-occ" data-block="31" data-start="109" data-end="111" data-snippet="积分"><button type="button" class="gloss-jump" data-block="31" data-start="109" data-end="111" data-snippet="积分">补上 L1-16 的欠账 · 积分</button></li>
+<li class="gloss-occ" data-block="34" data-start="2" data-end="4" data-snippet="积分"><button type="button" class="gloss-jump" data-block="34" data-start="2" data-end="4" data-snippet="积分">补上 L1-16 的欠账 · 积分</button></li>
+<li class="gloss-occ" data-block="36" data-start="38" data-end="40" data-snippet="积分"><button type="button" class="gloss-jump" data-block="36" data-start="38" data-end="40" data-snippet="积分">补上 L1-16 的欠账 · 积分</button></li>
+<li class="gloss-occ" data-block="38" data-start="8" data-end="10" data-snippet="积分"><button type="button" class="gloss-jump" data-block="38" data-start="8" data-end="10" data-snippet="积分">补上 L1-16 的欠账 · 积分</button></li>
+<li class="gloss-occ" data-block="46" data-start="200" data-end="202" data-snippet="积分"><button type="button" class="gloss-jump" data-block="46" data-start="200" data-end="202" data-snippet="积分">算例 2.19：圆盘上的二重积分 · 积分</button></li>
+<li class="gloss-occ" data-block="46" data-start="249" data-end="251" data-snippet="积分"><button type="button" class="gloss-jump" data-block="46" data-start="249" data-end="251" data-snippet="积分">算例 2.19：圆盘上的二重积分 · 积分</button></li>
+<li class="gloss-occ" data-block="46" data-start="265" data-end="267" data-snippet="积分"><button type="button" class="gloss-jump" data-block="46" data-start="265" data-end="267" data-snippet="积分">算例 2.19：圆盘上的二重积分 · 积分</button></li>
+<li class="gloss-occ" data-block="48" data-start="24" data-end="26" data-snippet="积分"><button type="button" class="gloss-jump" data-block="48" data-start="24" data-end="26" data-snippet="积分">算例 2.19：圆盘上的二重积分 · 积分</button></li>
+<li class="gloss-occ" data-block="52" data-start="38" data-end="40" data-snippet="积分"><button type="button" class="gloss-jump" data-block="52" data-start="38" data-end="40" data-snippet="积分">算例 2.19：圆盘上的二重积分 · 积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0143" data-cat="C" data-name="黎曼和" data-status="pending">
+<summary><span class="gloss-entry-name">黎曼和</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在每小段里取一点，用函数值乘段长，再加起来。它是定积分的近似。</dd>
+<dt>谁提出</dt><dd class="gloss-who">黎曼</dd>
+<dt>什么时候</dt><dd class="gloss-when">19 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">定积分定义里的那个和。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="3" data-end="6" data-snippet="黎曼和"><button type="button" class="gloss-jump" data-block="2" data-start="3" data-end="6" data-snippet="黎曼和">本节开头 · 黎曼和</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0005" data-cat="C" data-name="极限" data-status="pending">
+<summary><span class="gloss-entry-name">极限</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">让一个量不断靠近某个值，最后趋近的那个结果。它不是“到达”，而是“想多近就多近”。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求瞬时速度、面积、级数和，都要先取极限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="40" data-end="42" data-snippet="极限"><button type="button" class="gloss-jump" data-block="2" data-start="40" data-end="42" data-snippet="极限">本节开头 · 极限</button></li>
+<li class="gloss-occ" data-block="6" data-start="108" data-end="110" data-snippet="极限"><button type="button" class="gloss-jump" data-block="6" data-start="108" data-end="110" data-snippet="极限">一片薄片压不出体积 · 极限</button></li>
+<li class="gloss-occ" data-block="11" data-start="81" data-end="83" data-snippet="极限"><button type="button" class="gloss-jump" data-block="11" data-start="81" data-end="83" data-snippet="极限">先切片，再累积 · 极限</button></li>
+<li class="gloss-occ" data-block="40" data-start="65" data-end="67" data-snippet="极限"><button type="button" class="gloss-jump" data-block="40" data-start="65" data-end="67" data-snippet="极限">三重积分：把小格换成小方块 · 极限</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0058" data-cat="C" data-name="变量" data-status="pending">
+<summary><span class="gloss-entry-name">变量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">可以取不同值的量。函数里分自变量和因变量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">换元就是换一个变量来描述同一件事。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="60" data-end="62" data-snippet="变量"><button type="button" class="gloss-jump" data-block="2" data-start="60" data-end="62" data-snippet="变量">本节开头 · 变量</button></li>
+<li class="gloss-occ" data-block="12" data-start="21" data-end="23" data-snippet="变量"><button type="button" class="gloss-jump" data-block="12" data-start="21" data-end="23" data-snippet="变量">先切片，再累积 · 变量</button></li>
+<li class="gloss-occ" data-block="48" data-start="7" data-end="9" data-snippet="变量"><button type="button" class="gloss-jump" data-block="48" data-start="7" data-end="9" data-snippet="变量">算例 2.19：圆盘上的二重积分 · 变量</button></li>
+<li class="gloss-occ" data-block="48" data-start="47" data-end="49" data-snippet="变量"><button type="button" class="gloss-jump" data-block="48" data-start="47" data-end="49" data-snippet="变量">算例 2.19：圆盘上的二重积分 · 变量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0164" data-cat="C" data-name="极坐标" data-status="pending">
+<summary><span class="gloss-entry-name">极坐标</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">用“离原点多远、朝哪个方向”两个数来定位一个点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">圆、螺线、面积元 r dr dθ 都用它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="89" data-end="92" data-snippet="极坐标"><button type="button" class="gloss-jump" data-block="2" data-start="89" data-end="92" data-snippet="极坐标">本节开头 · 极坐标</button></li>
+<li class="gloss-occ" data-block="16" data-start="0" data-end="3" data-snippet="极坐标"><button type="button" class="gloss-jump" data-block="16" data-start="0" data-end="3" data-snippet="极坐标">极坐标：面积元多出一个 r · 极坐标</button></li>
+<li class="gloss-occ" data-block="17" data-start="27" data-end="30" data-snippet="极坐标"><button type="button" class="gloss-jump" data-block="17" data-start="27" data-end="30" data-snippet="极坐标">极坐标：面积元多出一个 r · 极坐标</button></li>
+<li class="gloss-occ" data-block="20" data-start="84" data-end="87" data-snippet="极坐标"><button type="button" class="gloss-jump" data-block="20" data-start="84" data-end="87" data-snippet="极坐标">极坐标：面积元多出一个 r · 极坐标</button></li>
+<li class="gloss-occ" data-block="29" data-start="39" data-end="42" data-snippet="极坐标"><button type="button" class="gloss-jump" data-block="29" data-start="39" data-end="42" data-snippet="极坐标">一般换元与雅可比 · 极坐标</button></li>
+<li class="gloss-occ" data-block="33" data-start="1" data-end="4" data-snippet="极坐标"><button type="button" class="gloss-jump" data-block="33" data-start="1" data-end="4" data-snippet="极坐标">补上 L1-16 的欠账 · 极坐标</button></li>
+<li class="gloss-occ" data-block="41" data-start="191" data-end="194" data-snippet="极坐标"><button type="button" class="gloss-jump" data-block="41" data-start="191" data-end="194" data-snippet="极坐标">三重积分：把小格换成小方块 · 极坐标</button></li>
+<li class="gloss-occ" data-block="41" data-start="231" data-end="234" data-snippet="极坐标"><button type="button" class="gloss-jump" data-block="41" data-start="231" data-end="234" data-snippet="极坐标">三重积分：把小格换成小方块 · 极坐标</button></li>
+<li class="gloss-occ" data-block="46" data-start="207" data-end="210" data-snippet="极坐标"><button type="button" class="gloss-jump" data-block="46" data-start="207" data-end="210" data-snippet="极坐标">算例 2.19：圆盘上的二重积分 · 极坐标</button></li>
+<li class="gloss-occ" data-block="59" data-start="4" data-end="7" data-snippet="极坐标"><button type="button" class="gloss-jump" data-block="59" data-start="4" data-end="7" data-snippet="极坐标">练习 · 极坐标</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0185" data-cat="C" data-name="面积元" data-status="pending">
+<summary><span class="gloss-entry-name">面积元</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">积分里那一小块面积，直角坐标是 dxdy，极坐标多一个 r。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">换元时面积元也要跟着换。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="93" data-end="96" data-snippet="面积元"><button type="button" class="gloss-jump" data-block="2" data-start="93" data-end="96" data-snippet="面积元">本节开头 · 面积元</button></li>
+<li class="gloss-occ" data-block="16" data-start="4" data-end="7" data-snippet="面积元"><button type="button" class="gloss-jump" data-block="16" data-start="4" data-end="7" data-snippet="面积元">极坐标：面积元多出一个 r · 面积元</button></li>
+<li class="gloss-occ" data-block="17" data-start="110" data-end="113" data-snippet="面积元"><button type="button" class="gloss-jump" data-block="17" data-start="110" data-end="113" data-snippet="面积元">极坐标：面积元多出一个 r · 面积元</button></li>
+<li class="gloss-occ" data-block="20" data-start="41" data-end="44" data-snippet="面积元"><button type="button" class="gloss-jump" data-block="20" data-start="41" data-end="44" data-snippet="面积元">极坐标：面积元多出一个 r · 面积元</button></li>
+<li class="gloss-occ" data-block="23" data-start="306" data-end="309" data-snippet="面积元"><button type="button" class="gloss-jump" data-block="23" data-start="306" data-end="309" data-snippet="面积元">极坐标：面积元多出一个 r · 面积元</button></li>
+<li class="gloss-occ" data-block="33" data-start="54" data-end="57" data-snippet="面积元"><button type="button" class="gloss-jump" data-block="33" data-start="54" data-end="57" data-snippet="面积元">补上 L1-16 的欠账 · 面积元</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0186" data-cat="C" data-name="雅可比" data-status="pending">
+<summary><span class="gloss-entry-name">雅可比</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">换元时新旧变量之间的缩放因子，二维里是一个行列式。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">极坐标的面积元 r dr dθ 就来自它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="120" data-end="126" data-snippet="雅可比行列式"><button type="button" class="gloss-jump" data-block="2" data-start="120" data-end="126" data-snippet="雅可比行列式">本节开头 · 雅可比行列式</button></li>
+<li class="gloss-occ" data-block="19" data-start="56" data-end="59" data-snippet="雅可比"><button type="button" class="gloss-jump" data-block="19" data-start="56" data-end="59" data-snippet="雅可比">极坐标：面积元多出一个 r · 雅可比</button></li>
+<li class="gloss-occ" data-block="24" data-start="5" data-end="8" data-snippet="雅可比"><button type="button" class="gloss-jump" data-block="24" data-start="5" data-end="8" data-snippet="雅可比">一般换元与雅可比 · 雅可比</button></li>
+<li class="gloss-occ" data-block="26" data-start="9" data-end="12" data-snippet="雅可比"><button type="button" class="gloss-jump" data-block="26" data-start="9" data-end="12" data-snippet="雅可比">一般换元与雅可比 · 雅可比</button></li>
+<li class="gloss-occ" data-block="41" data-start="153" data-end="156" data-snippet="雅可比"><button type="button" class="gloss-jump" data-block="41" data-start="153" data-end="156" data-snippet="雅可比">三重积分：把小格换成小方块 · 雅可比</button></li>
+<li class="gloss-occ" data-block="50" data-start="48" data-end="51" data-snippet="雅可比"><button type="button" class="gloss-jump" data-block="50" data-start="48" data-end="51" data-snippet="雅可比">算例 2.19：圆盘上的二重积分 · 雅可比</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0155" data-cat="C" data-name="旋转体" data-status="pending">
+<summary><span class="gloss-entry-name">旋转体</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面图形绕一条轴转一圈扫出的立体。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">体积用圆盘或壳层法累加。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="13" data-end="16" data-snippet="旋转体"><button type="button" class="gloss-jump" data-block="4" data-start="13" data-end="16" data-snippet="旋转体">一片薄片压不出体积 · 旋转体</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0152" data-cat="C" data-name="截面" data-status="pending">
+<summary><span class="gloss-entry-name">截面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">用平面把立体切开得到的图形。知道每个截面的面积就能积分求体积。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">截面面积乘厚度再累加。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="24" data-end="26" data-snippet="截面"><button type="button" class="gloss-jump" data-block="4" data-start="24" data-end="26" data-snippet="截面">一片薄片压不出体积 · 截面</button></li>
+<li class="gloss-occ" data-block="9" data-start="77" data-end="79" data-snippet="截面"><button type="button" class="gloss-jump" data-block="9" data-start="77" data-end="79" data-snippet="截面">先切片，再累积 · 截面</button></li>
+<li class="gloss-occ" data-block="10" data-start="66" data-end="68" data-snippet="截面"><button type="button" class="gloss-jump" data-block="10" data-start="66" data-end="68" data-snippet="截面">先切片，再累积 · 截面</button></li>
+<li class="gloss-occ" data-block="10" data-start="99" data-end="101" data-snippet="截面"><button type="button" class="gloss-jump" data-block="10" data-start="99" data-end="101" data-snippet="截面">先切片，再累积 · 截面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0025" data-cat="C" data-name="边界" data-status="pending">
+<summary><span class="gloss-entry-name">边界</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">区域或图形的边缘。在曲面上指围住它的那条线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">Green 公式、高斯定理都把边界和内部连起来。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="51" data-end="53" data-snippet="边界"><button type="button" class="gloss-jump" data-block="4" data-start="51" data-end="53" data-snippet="边界">一片薄片压不出体积 · 边界</button></li>
+<li class="gloss-occ" data-block="46" data-start="176" data-end="178" data-snippet="边界"><button type="button" class="gloss-jump" data-block="46" data-start="176" data-end="178" data-snippet="边界">算例 2.19：圆盘上的二重积分 · 边界</button></li>
+<li class="gloss-occ" data-block="46" data-start="260" data-end="262" data-snippet="边界"><button type="button" class="gloss-jump" data-block="46" data-start="260" data-end="262" data-snippet="边界">算例 2.19：圆盘上的二重积分 · 边界</button></li>
+<li class="gloss-occ" data-block="46" data-start="272" data-end="274" data-snippet="边界"><button type="button" class="gloss-jump" data-block="46" data-start="272" data-end="274" data-snippet="边界">算例 2.19：圆盘上的二重积分 · 边界</button></li>
+<li class="gloss-occ" data-block="46" data-start="299" data-end="301" data-snippet="边界"><button type="button" class="gloss-jump" data-block="46" data-start="299" data-end="301" data-snippet="边界">算例 2.19：圆盘上的二重积分 · 边界</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0003" data-cat="C" data-name="近似" data-status="pending">
+<summary><span class="gloss-entry-name">近似</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">用一个容易算的值代替真值，允许有写明的误差。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">线性近似、泰勒展开、数值积分都是近似。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="236" data-end="238" data-snippet="近似"><button type="button" class="gloss-jump" data-block="4" data-start="236" data-end="238" data-snippet="近似">一片薄片压不出体积 · 近似</button></li>
+<li class="gloss-occ" data-block="5" data-start="15" data-end="17" data-snippet="近似"><button type="button" class="gloss-jump" data-block="5" data-start="15" data-end="17" data-snippet="近似">一片薄片压不出体积 · 近似</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0163" data-cat="C" data-name="二重积分" data-status="pending">
+<summary><span class="gloss-entry-name">二重积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在平面区域上把函数值乘小面积再加起来，让小块趋于零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算薄片质量、平面上的总量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="7" data-end="11" data-snippet="二重积分"><button type="button" class="gloss-jump" data-block="6" data-start="7" data-end="11" data-snippet="二重积分">一片薄片压不出体积 · 二重积分</button></li>
+<li class="gloss-occ" data-block="31" data-start="126" data-end="130" data-snippet="二重积分"><button type="button" class="gloss-jump" data-block="31" data-start="126" data-end="130" data-snippet="二重积分">补上 L1-16 的欠账 · 二重积分</button></li>
+<li class="gloss-occ" data-block="32" data-start="34" data-end="38" data-snippet="二重积分"><button type="button" class="gloss-jump" data-block="32" data-start="34" data-end="38" data-snippet="二重积分">补上 L1-16 的欠账 · 二重积分</button></li>
+<li class="gloss-occ" data-block="42" data-start="12" data-end="16" data-snippet="二重积分"><button type="button" class="gloss-jump" data-block="42" data-start="12" data-end="16" data-snippet="二重积分">算例 2.19：圆盘上的二重积分 · 二重积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0150" data-cat="C" data-name="平面" data-status="pending">
+<summary><span class="gloss-entry-name">平面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">向两个方向无限铺开的平坦面。二维直角坐标画的就是一个平面。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">二重积分、Green 公式都在平面上进行。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="57" data-end="59" data-snippet="平面"><button type="button" class="gloss-jump" data-block="6" data-start="57" data-end="59" data-snippet="平面">一片薄片压不出体积 · 平面</button></li>
+<li class="gloss-occ" data-block="17" data-start="72" data-end="74" data-snippet="平面"><button type="button" class="gloss-jump" data-block="17" data-start="72" data-end="74" data-snippet="平面">极坐标：面积元多出一个 r · 平面</button></li>
+<li class="gloss-occ" data-block="18" data-start="17" data-end="19" data-snippet="平面"><button type="button" class="gloss-jump" data-block="18" data-start="17" data-end="19" data-snippet="平面">极坐标：面积元多出一个 r · 平面</button></li>
+<li class="gloss-occ" data-block="18" data-start="66" data-end="68" data-snippet="平面"><button type="button" class="gloss-jump" data-block="18" data-start="66" data-end="68" data-snippet="平面">极坐标：面积元多出一个 r · 平面</button></li>
+<li class="gloss-occ" data-block="27" data-start="17" data-end="19" data-snippet="平面"><button type="button" class="gloss-jump" data-block="27" data-start="17" data-end="19" data-snippet="平面">一般换元与雅可比 · 平面</button></li>
+<li class="gloss-occ" data-block="27" data-start="33" data-end="35" data-snippet="平面"><button type="button" class="gloss-jump" data-block="27" data-start="33" data-end="35" data-snippet="平面">一般换元与雅可比 · 平面</button></li>
+<li class="gloss-occ" data-block="28" data-start="22" data-end="24" data-snippet="平面"><button type="button" class="gloss-jump" data-block="28" data-start="22" data-end="24" data-snippet="平面">一般换元与雅可比 · 平面</button></li>
+<li class="gloss-occ" data-block="28" data-start="96" data-end="98" data-snippet="平面"><button type="button" class="gloss-jump" data-block="28" data-start="96" data-end="98" data-snippet="平面">一般换元与雅可比 · 平面</button></li>
+<li class="gloss-occ" data-block="38" data-start="5" data-end="7" data-snippet="平面"><button type="button" class="gloss-jump" data-block="38" data-start="5" data-end="7" data-snippet="平面">补上 L1-16 的欠账 · 平面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0131" data-cat="C" data-name="可积" data-status="pending">
+<summary><span class="gloss-entry-name">可积</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数有积分。连续函数一定可积；有有限个断点的有界函数也可积。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">先判断可积，再谈怎么算。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="67" data-end="69" data-snippet="可积"><button type="button" class="gloss-jump" data-block="6" data-start="67" data-end="69" data-snippet="可积">一片薄片压不出体积 · 可积</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0026" data-cat="C" data-name="连续" data-status="pending">
+<summary><span class="gloss-entry-name">连续</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">图像一笔画下来不断开。中间没有洞、没有跳跃，可以逐条检查三件事。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">连续函数求极限可以直接代入。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="74" data-end="76" data-snippet="连续"><button type="button" class="gloss-jump" data-block="6" data-start="74" data-end="76" data-snippet="连续">一片薄片压不出体积 · 连续</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0022" data-cat="C" data-name="函数" data-status="pending">
+<summary><span class="gloss-entry-name">函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一条规则，加上一份允许输入的清单。每个允许的输入，只能对应一个输出。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把输入变成输出；本卷研究它的极限、导数和积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="76" data-end="78" data-snippet="函数"><button type="button" class="gloss-jump" data-block="6" data-start="76" data-end="78" data-snippet="函数">一片薄片压不出体积 · 函数</button></li>
+<li class="gloss-occ" data-block="7" data-start="73" data-end="75" data-snippet="函数"><button type="button" class="gloss-jump" data-block="7" data-start="73" data-end="75" data-snippet="函数">一片薄片压不出体积 · 函数</button></li>
+<li class="gloss-occ" data-block="7" data-start="81" data-end="83" data-snippet="函数"><button type="button" class="gloss-jump" data-block="7" data-start="81" data-end="83" data-snippet="函数">一片薄片压不出体积 · 函数</button></li>
+<li class="gloss-occ" data-block="21" data-start="155" data-end="157" data-snippet="函数"><button type="button" class="gloss-jump" data-block="21" data-start="155" data-end="157" data-snippet="函数">极坐标：面积元多出一个 r · 函数</button></li>
+<li class="gloss-occ" data-block="67" data-start="26" data-end="28" data-snippet="函数"><button type="button" class="gloss-jump" data-block="67" data-start="26" data-end="28" data-snippet="函数">练习 · 函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0156" data-cat="C" data-name="区域" data-status="pending">
+<summary><span class="gloss-entry-name">区域</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面上或空间里被圈出来的一块，是积分要覆盖的范围。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写积分区域、判断有没有洞。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="80" data-end="82" data-snippet="区域"><button type="button" class="gloss-jump" data-block="6" data-start="80" data-end="82" data-snippet="区域">一片薄片压不出体积 · 区域</button></li>
+<li class="gloss-occ" data-block="7" data-start="68" data-end="70" data-snippet="区域"><button type="button" class="gloss-jump" data-block="7" data-start="68" data-end="70" data-snippet="区域">一片薄片压不出体积 · 区域</button></li>
+<li class="gloss-occ" data-block="7" data-start="84" data-end="86" data-snippet="区域"><button type="button" class="gloss-jump" data-block="7" data-start="84" data-end="86" data-snippet="区域">一片薄片压不出体积 · 区域</button></li>
+<li class="gloss-occ" data-block="9" data-start="65" data-end="67" data-snippet="区域"><button type="button" class="gloss-jump" data-block="9" data-start="65" data-end="67" data-snippet="区域">先切片，再累积 · 区域</button></li>
+<li class="gloss-occ" data-block="13" data-start="2" data-end="4" data-snippet="区域"><button type="button" class="gloss-jump" data-block="13" data-start="2" data-end="4" data-snippet="区域">先切片，再累积 · 区域</button></li>
+<li class="gloss-occ" data-block="15" data-start="0" data-end="2" data-snippet="区域"><button type="button" class="gloss-jump" data-block="15" data-start="0" data-end="2" data-snippet="区域">先切片，再累积 · 区域</button></li>
+<li class="gloss-occ" data-block="17" data-start="2" data-end="4" data-snippet="区域"><button type="button" class="gloss-jump" data-block="17" data-start="2" data-end="4" data-snippet="区域">极坐标：面积元多出一个 r · 区域</button></li>
+<li class="gloss-occ" data-block="21" data-start="5" data-end="7" data-snippet="区域"><button type="button" class="gloss-jump" data-block="21" data-start="5" data-end="7" data-snippet="区域">极坐标：面积元多出一个 r · 区域</button></li>
+<li class="gloss-occ" data-block="33" data-start="5" data-end="7" data-snippet="区域"><button type="button" class="gloss-jump" data-block="33" data-start="5" data-end="7" data-snippet="区域">补上 L1-16 的欠账 · 区域</button></li>
+<li class="gloss-occ" data-block="46" data-start="132" data-end="134" data-snippet="区域"><button type="button" class="gloss-jump" data-block="46" data-start="132" data-end="134" data-snippet="区域">算例 2.19：圆盘上的二重积分 · 区域</button></li>
+<li class="gloss-occ" data-block="46" data-start="257" data-end="259" data-snippet="区域"><button type="button" class="gloss-jump" data-block="46" data-start="257" data-end="259" data-snippet="区域">算例 2.19：圆盘上的二重积分 · 区域</button></li>
+<li class="gloss-occ" data-block="52" data-start="51" data-end="53" data-snippet="区域"><button type="button" class="gloss-jump" data-block="52" data-start="51" data-end="53" data-snippet="区域">算例 2.19：圆盘上的二重积分 · 区域</button></li>
+<li class="gloss-occ" data-block="53" data-start="4" data-end="6" data-snippet="区域"><button type="button" class="gloss-jump" data-block="53" data-start="4" data-end="6" data-snippet="区域">算例 2.19：圆盘上的二重积分 · 区域</button></li>
+<li class="gloss-occ" data-block="54" data-start="12" data-end="14" data-snippet="区域"><button type="button" class="gloss-jump" data-block="54" data-start="12" data-end="14" data-snippet="区域">算例 2.19：圆盘上的二重积分 · 区域</button></li>
+<li class="gloss-occ" data-block="54" data-start="42" data-end="44" data-snippet="区域"><button type="button" class="gloss-jump" data-block="54" data-start="42" data-end="44" data-snippet="区域">算例 2.19：圆盘上的二重积分 · 区域</button></li>
+<li class="gloss-occ" data-block="67" data-start="29" data-end="31" data-snippet="区域"><button type="button" class="gloss-jump" data-block="67" data-start="29" data-end="31" data-snippet="区域">练习 · 区域</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0187" data-cat="C" data-name="一致连续" data-status="pending">
+<summary><span class="gloss-entry-name">一致连续</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不管在区间哪一点，只要自变量差得够小，函数值就差得小，而且这个标准不随位置变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">连续不够时，用它保证极限和积分能交换。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="83" data-end="87" data-snippet="一致连续"><button type="button" class="gloss-jump" data-block="6" data-start="83" data-end="87" data-snippet="一致连续">一片薄片压不出体积 · 一致连续</button></li>
+<li class="gloss-occ" data-block="11" data-start="85" data-end="89" data-snippet="一致连续"><button type="button" class="gloss-jump" data-block="11" data-start="85" data-end="89" data-snippet="一致连续">先切片，再累积 · 一致连续</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0108" data-cat="C" data-name="振幅" data-status="pending">
+<summary><span class="gloss-entry-name">振幅</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">振动偏离平衡位置的最大距离。峰值到谷底是振幅的两倍，不是振幅本身。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断共振有多强、阻尼让振幅掉多快。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="97" data-end="99" data-snippet="振幅"><button type="button" class="gloss-jump" data-block="6" data-start="97" data-end="99" data-snippet="振幅">一片薄片压不出体积 · 振幅</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0070" data-cat="C" data-name="内层" data-status="pending">
+<summary><span class="gloss-entry-name">内层</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复合函数里面那一层，先对自变量起作用。比如 sin(x²) 的内层是 x²。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">链式法则里，内层导数就是那个容易漏掉的因子。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="27" data-end="29" data-snippet="内层"><button type="button" class="gloss-jump" data-block="10" data-start="27" data-end="29" data-snippet="内层">先切片，再累积 · 内层</button></li>
+<li class="gloss-occ" data-block="11" data-start="7" data-end="9" data-snippet="内层"><button type="button" class="gloss-jump" data-block="11" data-start="7" data-end="9" data-snippet="内层">先切片，再累积 · 内层</button></li>
+<li class="gloss-occ" data-block="12" data-start="10" data-end="12" data-snippet="内层"><button type="button" class="gloss-jump" data-block="12" data-start="10" data-end="12" data-snippet="内层">先切片，再累积 · 内层</button></li>
+<li class="gloss-occ" data-block="13" data-start="99" data-end="101" data-snippet="内层"><button type="button" class="gloss-jump" data-block="13" data-start="99" data-end="101" data-snippet="内层">先切片，再累积 · 内层</button></li>
+<li class="gloss-occ" data-block="34" data-start="0" data-end="2" data-snippet="内层"><button type="button" class="gloss-jump" data-block="34" data-start="0" data-end="2" data-snippet="内层">补上 L1-16 的欠账 · 内层</button></li>
+<li class="gloss-occ" data-block="47" data-start="1" data-end="3" data-snippet="内层"><button type="button" class="gloss-jump" data-block="47" data-start="1" data-end="3" data-snippet="内层">算例 2.19：圆盘上的二重积分 · 内层</button></li>
+<li class="gloss-occ" data-block="48" data-start="0" data-end="2" data-snippet="内层"><button type="button" class="gloss-jump" data-block="48" data-start="0" data-end="2" data-snippet="内层">算例 2.19：圆盘上的二重积分 · 内层</button></li>
+<li class="gloss-occ" data-block="48" data-start="29" data-end="31" data-snippet="内层"><button type="button" class="gloss-jump" data-block="48" data-start="29" data-end="31" data-snippet="内层">算例 2.19：圆盘上的二重积分 · 内层</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0153" data-cat="C" data-name="圆盘" data-status="pending">
+<summary><span class="gloss-entry-name">圆盘</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">旋转体被垂直于轴切成的一片薄圆片。体积约等于 πr² 乘厚度。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把一片片圆盘摞起来求体积。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="56" data-end="59" data-snippet="圆盘法"><button type="button" class="gloss-jump" data-block="10" data-start="56" data-end="59" data-snippet="圆盘法">先切片，再累积 · 圆盘法</button></li>
+<li class="gloss-occ" data-block="42" data-start="8" data-end="10" data-snippet="圆盘"><button type="button" class="gloss-jump" data-block="42" data-start="8" data-end="10" data-snippet="圆盘">算例 2.19：圆盘上的二重积分 · 圆盘</button></li>
+<li class="gloss-occ" data-block="44" data-start="36" data-end="38" data-snippet="圆盘"><button type="button" class="gloss-jump" data-block="44" data-start="36" data-end="38" data-snippet="圆盘">算例 2.19：圆盘上的二重积分 · 圆盘</button></li>
+<li class="gloss-occ" data-block="52" data-start="35" data-end="37" data-snippet="圆盘"><button type="button" class="gloss-jump" data-block="52" data-start="35" data-end="37" data-snippet="圆盘">算例 2.19：圆盘上的二重积分 · 圆盘</button></li>
+<li class="gloss-occ" data-block="63" data-start="29" data-end="31" data-snippet="圆盘"><button type="button" class="gloss-jump" data-block="63" data-start="29" data-end="31" data-snippet="圆盘">练习 · 圆盘</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0142" data-cat="C" data-name="定积分" data-status="pending">
+<summary><span class="gloss-entry-name">定积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把区间切成小段、求和、再让段长趋于零得到的数，几何上是带符号的面积。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算总路程、总功、平均值。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="11" data-start="26" data-end="29" data-snippet="定积分"><button type="button" class="gloss-jump" data-block="11" data-start="26" data-end="29" data-snippet="定积分">先切片，再累积 · 定积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0071" data-cat="C" data-name="外层" data-status="pending">
+<summary><span class="gloss-entry-name">外层</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复合函数外面那一层，接收内层的结果再加工。比如 sin(x²) 的外层是 sin。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">先对外层求导，再乘内层导数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="11" data-start="30" data-end="32" data-snippet="外层"><button type="button" class="gloss-jump" data-block="11" data-start="30" data-end="32" data-snippet="外层">先切片，再累积 · 外层</button></li>
+<li class="gloss-occ" data-block="12" data-start="19" data-end="21" data-snippet="外层"><button type="button" class="gloss-jump" data-block="12" data-start="19" data-end="21" data-snippet="外层">先切片，再累积 · 外层</button></li>
+<li class="gloss-occ" data-block="12" data-start="24" data-end="26" data-snippet="外层"><button type="button" class="gloss-jump" data-block="12" data-start="24" data-end="26" data-snippet="外层">先切片，再累积 · 外层</button></li>
+<li class="gloss-occ" data-block="12" data-start="52" data-end="54" data-snippet="外层"><button type="button" class="gloss-jump" data-block="12" data-start="52" data-end="54" data-snippet="外层">先切片，再累积 · 外层</button></li>
+<li class="gloss-occ" data-block="47" data-start="17" data-end="19" data-snippet="外层"><button type="button" class="gloss-jump" data-block="47" data-start="17" data-end="19" data-snippet="外层">算例 2.19：圆盘上的二重积分 · 外层</button></li>
+<li class="gloss-occ" data-block="48" data-start="5" data-end="7" data-snippet="外层"><button type="button" class="gloss-jump" data-block="48" data-start="5" data-end="7" data-snippet="外层">算例 2.19：圆盘上的二重积分 · 外层</button></li>
+<li class="gloss-occ" data-block="48" data-start="10" data-end="12" data-snippet="外层"><button type="button" class="gloss-jump" data-block="48" data-start="10" data-end="12" data-snippet="外层">算例 2.19：圆盘上的二重积分 · 外层</button></li>
+<li class="gloss-occ" data-block="48" data-start="22" data-end="24" data-snippet="外层"><button type="button" class="gloss-jump" data-block="48" data-start="22" data-end="24" data-snippet="外层">算例 2.19：圆盘上的二重积分 · 外层</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0024" data-cat="C" data-name="常数" data-status="pending">
+<summary><span class="gloss-entry-name">常数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在讨论过程中固定不变的量，和会变的变量相对。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">求导时常数因子的导数为零。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="12" data-start="33" data-end="35" data-snippet="常数"><button type="button" class="gloss-jump" data-block="12" data-start="33" data-end="35" data-snippet="常数">先切片，再累积 · 常数</button></li>
+<li class="gloss-occ" data-block="21" data-start="160" data-end="162" data-snippet="常数"><button type="button" class="gloss-jump" data-block="21" data-start="160" data-end="162" data-snippet="常数">极坐标：面积元多出一个 r · 常数</button></li>
+<li class="gloss-occ" data-block="27" data-start="51" data-end="53" data-snippet="常数"><button type="button" class="gloss-jump" data-block="27" data-start="51" data-end="53" data-snippet="常数">一般换元与雅可比 · 常数</button></li>
+<li class="gloss-occ" data-block="29" data-start="36" data-end="38" data-snippet="常数"><button type="button" class="gloss-jump" data-block="29" data-start="36" data-end="38" data-snippet="常数">一般换元与雅可比 · 常数</button></li>
+<li class="gloss-occ" data-block="47" data-start="14" data-end="16" data-snippet="常数"><button type="button" class="gloss-jump" data-block="47" data-start="14" data-end="16" data-snippet="常数">算例 2.19：圆盘上的二重积分 · 常数</button></li>
+<li class="gloss-occ" data-block="48" data-start="16" data-end="18" data-snippet="常数"><button type="button" class="gloss-jump" data-block="48" data-start="16" data-end="18" data-snippet="常数">算例 2.19：圆盘上的二重积分 · 常数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0126" data-cat="C" data-name="重排" data-status="pending">
+<summary><span class="gloss-entry-name">重排</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把级数的项换个顺序相加。绝对收敛随便换，条件收敛换了可能变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">说明“加法交换律”在无穷和里不总成立。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="107" data-end="109" data-snippet="换序"><button type="button" class="gloss-jump" data-block="13" data-start="107" data-end="109" data-snippet="换序">先切片，再累积 · 换序</button></li>
+<li class="gloss-occ" data-block="46" data-start="185" data-end="187" data-snippet="换序"><button type="button" class="gloss-jump" data-block="46" data-start="185" data-end="187" data-snippet="换序">算例 2.19：圆盘上的二重积分 · 换序</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0135" data-cat="C" data-name="被积函数" data-status="pending">
+<summary><span class="gloss-entry-name">被积函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">积分号后面、被积分的那一个函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">换元、分部积分时先看清被积函数的结构。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="35" data-end="39" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="15" data-start="35" data-end="39" data-snippet="被积函数">先切片，再累积 · 被积函数</button></li>
+<li class="gloss-occ" data-block="31" data-start="98" data-end="102" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="31" data-start="98" data-end="102" data-snippet="被积函数">补上 L1-16 的欠账 · 被积函数</button></li>
+<li class="gloss-occ" data-block="32" data-start="14" data-end="18" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="32" data-start="14" data-end="18" data-snippet="被积函数">补上 L1-16 的欠账 · 被积函数</button></li>
+<li class="gloss-occ" data-block="35" data-start="24" data-end="28" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="35" data-start="24" data-end="28" data-snippet="被积函数">补上 L1-16 的欠账 · 被积函数</button></li>
+<li class="gloss-occ" data-block="45" data-start="66" data-end="70" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="45" data-start="66" data-end="70" data-snippet="被积函数">算例 2.19：圆盘上的二重积分 · 被积函数</button></li>
+<li class="gloss-occ" data-block="54" data-start="18" data-end="22" data-snippet="被积函数"><button type="button" class="gloss-jump" data-block="54" data-start="18" data-end="22" data-snippet="被积函数">算例 2.19：圆盘上的二重积分 · 被积函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0115" data-cat="C" data-name="参数" data-status="pending">
+<summary><span class="gloss-entry-name">参数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在讨论中可调、但一旦选定就固定的量，它决定一族里的某一条。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">参数方程、含参积分、微分方程的参数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="70" data-end="72" data-snippet="参数"><button type="button" class="gloss-jump" data-block="17" data-start="70" data-end="72" data-snippet="参数">极坐标：面积元多出一个 r · 参数</button></li>
+<li class="gloss-occ" data-block="41" data-start="250" data-end="252" data-snippet="参数"><button type="button" class="gloss-jump" data-block="41" data-start="250" data-end="252" data-snippet="参数">三重积分：把小格换成小方块 · 参数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0064" data-cat="C" data-name="原点" data-status="pending">
+<summary><span class="gloss-entry-name">原点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">坐标轴上横、纵坐标都为零的那个点，是量距离和方向的起点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写极坐标、复平面、对称中心。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="19" data-start="1" data-end="3" data-snippet="原点"><button type="button" class="gloss-jump" data-block="19" data-start="1" data-end="3" data-snippet="原点">极坐标：面积元多出一个 r · 原点</button></li>
+<li class="gloss-occ" data-block="20" data-start="77" data-end="79" data-snippet="原点"><button type="button" class="gloss-jump" data-block="20" data-start="77" data-end="79" data-snippet="原点">极坐标：面积元多出一个 r · 原点</button></li>
+<li class="gloss-occ" data-block="20" data-start="90" data-end="92" data-snippet="原点"><button type="button" class="gloss-jump" data-block="20" data-start="90" data-end="92" data-snippet="原点">极坐标：面积元多出一个 r · 原点</button></li>
+<li class="gloss-occ" data-block="20" data-start="110" data-end="112" data-snippet="原点"><button type="button" class="gloss-jump" data-block="20" data-start="110" data-end="112" data-snippet="原点">极坐标：面积元多出一个 r · 原点</button></li>
+<li class="gloss-occ" data-block="23" data-start="324" data-end="326" data-snippet="原点"><button type="button" class="gloss-jump" data-block="23" data-start="324" data-end="326" data-snippet="原点">极坐标：面积元多出一个 r · 原点</button></li>
+<li class="gloss-occ" data-block="46" data-start="135" data-end="137" data-snippet="原点"><button type="button" class="gloss-jump" data-block="46" data-start="135" data-end="137" data-snippet="原点">算例 2.19：圆盘上的二重积分 · 原点</button></li>
+<li class="gloss-occ" data-block="46" data-start="211" data-end="213" data-snippet="原点"><button type="button" class="gloss-jump" data-block="46" data-start="211" data-end="213" data-snippet="原点">算例 2.19：圆盘上的二重积分 · 原点</button></li>
+<li class="gloss-occ" data-block="52" data-start="63" data-end="65" data-snippet="原点"><button type="button" class="gloss-jump" data-block="52" data-start="63" data-end="65" data-snippet="原点">算例 2.19：圆盘上的二重积分 · 原点</button></li>
+<li class="gloss-occ" data-block="67" data-start="33" data-end="35" data-snippet="原点"><button type="button" class="gloss-jump" data-block="67" data-start="33" data-end="35" data-snippet="原点">练习 · 原点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0136" data-cat="C" data-name="换元" data-status="pending">
+<summary><span class="gloss-entry-name">换元</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把积分里的变量换成另一个变量，让式子变简单。定积分还要同时换上下限。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">认准内层函数和它的导数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="24" data-start="2" data-end="4" data-snippet="换元"><button type="button" class="gloss-jump" data-block="24" data-start="2" data-end="4" data-snippet="换元">一般换元与雅可比 · 换元</button></li>
+<li class="gloss-occ" data-block="29" data-start="84" data-end="86" data-snippet="换元"><button type="button" class="gloss-jump" data-block="29" data-start="84" data-end="86" data-snippet="换元">一般换元与雅可比 · 换元</button></li>
+<li class="gloss-occ" data-block="35" data-start="42" data-end="44" data-snippet="换元"><button type="button" class="gloss-jump" data-block="35" data-start="42" data-end="44" data-snippet="换元">补上 L1-16 的欠账 · 换元</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0171" data-cat="C" data-name="可微" data-status="pending">
+<summary><span class="gloss-entry-name">可微</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在一点附近能用一张平面贴住，误差比距离高一阶。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">偏导数存在还不够，必须这个误差趋于零。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="32" data-end="34" data-snippet="可微"><button type="button" class="gloss-jump" data-block="25" data-start="32" data-end="34" data-snippet="可微">一般换元与雅可比 · 可微</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0176" data-cat="C" data-name="全微分" data-status="pending">
+<summary><span class="gloss-entry-name">全微分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">多元函数的主要线性改变量：df 等于两个偏导数分别乘 dx、dy 再相加。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">做线性近似、写误差项时用。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="27" data-start="88" data-end="91" data-snippet="全微分"><button type="button" class="gloss-jump" data-block="27" data-start="88" data-end="91" data-snippet="全微分">一般换元与雅可比 · 全微分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0076" data-cat="C" data-name="绝对值" data-status="pending">
+<summary><span class="gloss-entry-name">绝对值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个数到零的距离，永远不小于零。|−3| 和 |3| 都等于 3。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写误差范围、判断极限的差有多小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="28" data-start="4" data-end="7" data-snippet="绝对值"><button type="button" class="gloss-jump" data-block="28" data-start="4" data-end="7" data-snippet="绝对值">一般换元与雅可比 · 绝对值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0162" data-cat="C" data-name="高斯积分" data-status="pending">
+<summary><span class="gloss-entry-name">高斯积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">e 的负 x² 次方从负无穷到正无穷的积分等于根号 π。它的平方可以用极坐标算。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">正态分布、误差函数的基础。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="39" data-end="43" data-snippet="高斯积分"><button type="button" class="gloss-jump" data-block="31" data-start="39" data-end="43" data-snippet="高斯积分">补上 L1-16 的欠账 · 高斯积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0124" data-cat="C" data-name="绝对收敛" data-status="pending">
+<summary><span class="gloss-entry-name">绝对收敛</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把每项都取绝对值后得到的级数仍收敛。绝对收敛一定普通收敛。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断更严，但结论更强。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="112" data-end="116" data-snippet="绝对收敛"><button type="button" class="gloss-jump" data-block="31" data-start="112" data-end="116" data-snippet="绝对收敛">补上 L1-16 的欠账 · 绝对收敛</button></li>
+<li class="gloss-occ" data-block="46" data-start="202" data-end="206" data-snippet="绝对收敛"><button type="button" class="gloss-jump" data-block="46" data-start="202" data-end="206" data-snippet="绝对收敛">算例 2.19：圆盘上的二重积分 · 绝对收敛</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0125" data-cat="C" data-name="条件收敛" data-status="pending">
+<summary><span class="gloss-entry-name">条件收敛</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">本身收敛，但取绝对值后就发散。它靠正负抵消才收敛。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">重排可能改变它的和。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="24" data-end="28" data-snippet="条件收敛"><button type="button" class="gloss-jump" data-block="32" data-start="24" data-end="28" data-snippet="条件收敛">补上 L1-16 的欠账 · 条件收敛</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0093" data-cat="C" data-name="端点" data-status="pending">
+<summary><span class="gloss-entry-name">端点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">区间的两个边界点。求最值时必须单独代入比较。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">闭区间上的冠军可能就在端点。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="36" data-start="69" data-end="71" data-snippet="端点"><button type="button" class="gloss-jump" data-block="36" data-start="69" data-end="71" data-snippet="端点">补上 L1-16 的欠账 · 端点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0173" data-cat="C" data-name="坐标轴" data-status="pending">
+<summary><span class="gloss-entry-name">坐标轴</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面直角坐标里横、竖两条数轴，用来读点的坐标。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看图像、写坐标、分象限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="36" data-start="72" data-end="75" data-snippet="坐标轴"><button type="button" class="gloss-jump" data-block="36" data-start="72" data-end="75" data-snippet="坐标轴">补上 L1-16 的欠账 · 坐标轴</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0048" data-cat="C" data-name="区间" data-status="pending">
+<summary><span class="gloss-entry-name">区间</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">数轴上的一段。方括号表示端点算在内，圆括号表示端点不算。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写极限的邻域、积分的上下限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="36" data-start="83" data-end="85" data-snippet="区间"><button type="button" class="gloss-jump" data-block="36" data-start="83" data-end="85" data-snippet="区间">补上 L1-16 的欠账 · 区间</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0042" data-cat="C" data-name="闭区间" data-status="pending">
+<summary><span class="gloss-entry-name">闭区间</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个端点都算在内的区间，写成 [a,b]。它上面的连续函数有三个保证。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用最值定理、介值定理前，先确认区间是闭的。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="36" data-start="87" data-end="90" data-snippet="闭区间"><button type="button" class="gloss-jump" data-block="36" data-start="87" data-end="90" data-snippet="闭区间">补上 L1-16 的欠账 · 闭区间</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0054" data-cat="C" data-name="曲线" data-status="pending">
+<summary><span class="gloss-entry-name">曲线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面或空间里连续弯曲的一条线，不必是直线。函数图像通常是一条曲线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">研究切线、弧长、曲线积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="38" data-start="208" data-end="210" data-snippet="曲线"><button type="button" class="gloss-jump" data-block="38" data-start="208" data-end="210" data-snippet="曲线">补上 L1-16 的欠账 · 曲线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0188" data-cat="C" data-name="三重积分" data-status="pending">
+<summary><span class="gloss-entry-name">三重积分</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在空间区域里把函数值乘小体积再加起来，小块取得越细，结果越准。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算体密度分布的总质量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="39" data-start="0" data-end="4" data-snippet="三重积分"><button type="button" class="gloss-jump" data-block="39" data-start="0" data-end="4" data-snippet="三重积分">三重积分：把小格换成小方块 · 三重积分</button></li>
+<li class="gloss-occ" data-block="40" data-start="69" data-end="73" data-snippet="三重积分"><button type="button" class="gloss-jump" data-block="40" data-start="69" data-end="73" data-snippet="三重积分">三重积分：把小格换成小方块 · 三重积分</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0085" data-cat="C" data-name="特例" data-status="pending">
+<summary><span class="gloss-entry-name">特例</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把参数取成特别简单的值，看结论是否退化成已知事实。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">检验公式最省事的办法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="41" data-start="159" data-end="161" data-snippet="特例"><button type="button" class="gloss-jump" data-block="41" data-start="159" data-end="161" data-snippet="特例">三重积分：把小格换成小方块 · 特例</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0034" data-cat="C" data-name="单位圆" data-status="pending">
+<summary><span class="gloss-entry-name">单位圆</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">半径等于 1、圆心在原点的圆。圆上一点的横坐标是余弦，纵坐标是正弦。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">推导 sinx/x 的夹逼、定义弧度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="43" data-start="44" data-end="47" data-snippet="单位圆"><button type="button" class="gloss-jump" data-block="43" data-start="44" data-end="47" data-snippet="单位圆">算例 2.19：圆盘上的二重积分 · 单位圆</button></li>
+<li class="gloss-occ" data-block="44" data-start="3" data-end="6" data-snippet="单位圆"><button type="button" class="gloss-jump" data-block="44" data-start="3" data-end="6" data-snippet="单位圆">算例 2.19：圆盘上的二重积分 · 单位圆</button></li>
+<li class="gloss-occ" data-block="51" data-start="0" data-end="3" data-snippet="单位圆"><button type="button" class="gloss-jump" data-block="51" data-start="0" data-end="3" data-snippet="单位圆">算例 2.19：圆盘上的二重积分 · 单位圆</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0094" data-cat="C" data-name="平均值" data-status="pending">
+<summary><span class="gloss-entry-name">平均值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把函数在一段上的总累积摊平到整段，得到的高度。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">积分除以区间长度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="44" data-start="40" data-end="43" data-snippet="平均值"><button type="button" class="gloss-jump" data-block="44" data-start="40" data-end="43" data-snippet="平均值">算例 2.19：圆盘上的二重积分 · 平均值</button></li>
+<li class="gloss-occ" data-block="44" data-start="160" data-end="163" data-snippet="平均值"><button type="button" class="gloss-jump" data-block="44" data-start="160" data-end="163" data-snippet="平均值">算例 2.19：圆盘上的二重积分 · 平均值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0189" data-cat="T" data-name="Green 公式" data-status="pending">
+<summary><span class="gloss-entry-name">Green 公式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">平面区域上的二重积分，等于沿边界一圈的曲线积分。</dd>
+<dt>谁提出</dt><dd class="gloss-who">格林</dd>
+<dt>什么时候</dt><dd class="gloss-when">19 世纪</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把环流换成内部旋度，或反过来。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="46" data-start="279" data-end="287" data-snippet="Green 公式"><button type="button" class="gloss-jump" data-block="46" data-start="279" data-end="287" data-snippet="Green 公式">算例 2.19：圆盘上的二重积分 · Green 公式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol02-0046" data-cat="C" data-name="方程" data-status="pending">
+<summary><span class="gloss-entry-name">方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">含有未知数的等式，要求找出让等号成立的那个数或函数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解方程、找零点、列微分方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="65" data-start="6" data-end="8" data-snippet="方程"><button type="button" class="gloss-jump" data-block="65" data-start="6" data-end="8" data-snippet="方程">练习 · 方程</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L1-18.html"><span class="dir">上一课 · L1-18</span><span class="to">← 全微分与链式法则</span></a><a class="next" href="L1-20.html"><span class="dir">下一课 · L1-20</span><span class="to">曲线积分、路径无关与 Green 公式 →</span></a></nav>
 
 </article>
@@ -329,5 +1107,9 @@
 <script src="../assets/widgets.js"></script>
 <script src="../assets/symbols-data.js"></script>
 <script src="../assets/symbols.js"></script>
+<!-- formula-card:js -->
+<script src="../data/formulas/vol02/L1-19.js"></script>
+<script src="../assets/formula-card.js"></script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

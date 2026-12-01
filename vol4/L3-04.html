@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../assets/paper.css">
 <link rel="stylesheet" href="../assets/symbols.css">
 <script src="../assets/paper.js"></script>
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -29,7 +30,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 4 卷 · 第 1 章 · L3-04</span></div>
   <h1>泰勒级数、洛朗级数与奇点分类</h1>
-  <p class="standfirst">拿 \(1/(1+x^2)\) 在 \(x=0\) 展开，取六项去算 \(x=2\)：级数给出 \(1-4+16-64+\cdots\)，越加越大，早就发散；可函数在 \(x=2\) 明明等于 \(0.2\)。实轴上这个函数光滑得没有一丝破绽，幂级数却只肯在 \(|x|\lt1\) 里干活。把 \(x\) 换成 \(z\)，答案立刻现形：两个奇点 \(\pm\mathrm i\) 离原点正好 1，墙在那里，灯照不过去。</p>
+  <p class="standfirst">拿 \(1/(1+x^2)\) 在 \(x=0\) 展开，取六项去算 \(x=2\)：级数给出 \(1-4+16-64+\cdots\)，越加越大，早就发散；可函数在 \(x=2\) 明明等于 \(0.2\)。实轴上这个函数光滑得没有一丝破绽，幂级数却只肯在 \(|x|\lt1\) 里干活。把 \(x\) 换成 \(z\)，答案立刻现形：两个<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="1" data-start="172" data-end="174" tabindex="0">奇点</span> \(\pm\mathrm i\) 离原点正好 1，墙在那里，灯照不过去。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -40,27 +41,27 @@
 
 <div class="note">
   <p><b>开读前，先试三问。</b>答不出不影响往下读，只说明该先回哪一节补工具。</p>
-  <p>一、几何级数 \(\sum z^n\) 什么时候收敛，和是多少？二、\(\mathrm e^z\)、\(\sin z\) 的麦克劳林级数各是什么？三、柯西积分公式把 \(f(z_0)\) 写成什么样的围道积分？</p>
+  <p>一、<span class="term" data-cat="C" data-term="t-vol04-0063" data-block="3" data-start="2" data-end="6" tabindex="0">几何级数</span> \(\sum z^n\) 什么时候收敛，和是多少？二、\(\mathrm e^z\)、\(\sin z\) 的<span class="term" data-cat="C" data-term="t-vol04-0002" data-block="3" data-start="62" data-end="68" tabindex="0">麦克劳林级数</span>各是什么？三、<span class="term" data-cat="T" data-term="t-vol04-0038" data-block="3" data-start="75" data-end="81" tabindex="0">柯西积分公式</span>把 \(f(z_0)\) 写成什么样的围道积分？</p>
   <details class="sol"><summary>对一下答案</summary><div class="a">
-    <p>一、\(|z|\lt1\) 时收敛，和为 \(1/(1-z)\)；\(|z|\ge1\) 发散。见 <a href="../vol2/L1-10.html">L1-10</a>。</p>
+    <p>一、\(<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="4" data-start="4" data-end="7" tabindex="0">|z|</span>\lt1\) 时收敛，和为 \(1/(1-z)\)；\(|z|\ge1\) 发散。见 <a href="../vol2/L1-10.html">L1-10</a>。</p>
     <p>二、\(\mathrm e^z=\sum z^n/n!\)，\(\sin z=\sum(-1)^kz^{2k+1}/(2k+1)!\)。这两条是本节判断奇点类型的积木，见 <a href="../vol2/L1-10.html">L1-10</a>。</p>
-    <p>三、\(f(z_0)=\frac{1}{2\pi\mathrm i}\oint_\gamma\frac{f(z)}{z-z_0}\,\mathrm dz\)，条件是 \(f\) 在围道及其内部解析。见 <a href="L3-03.html">L3-03</a>。</p>
+    <p>三、\(f(z_0)=\frac{1}{2\pi\mathrm i}\oint_\gamma\frac{f(z)}{z-z_0}\,\mathrm dz\)，条件是 \(f\) 在围道及其内部<span class="term" data-cat="C" data-term="t-vol04-0025" data-block="6" data-start="96" data-end="98" tabindex="0">解析</span>。见 <a href="L3-03.html">L3-03</a>。</p>
   </div></details>
 </div>
 
-<p class="lede">上一课把解析函数的各阶导数写成了围道积分：\(f^{(n)}(z_0)\) 是边界值的一次加权平均。除以 \(n!\)，就得到泰勒系数。于是“展开”不再靠求导硬算，而是由边界上的值统一供货。更有用的是反过来：收敛半径不用算系数比值，只要看最近的奇点在哪里。</p>
+<p class="lede">上一课把解析函数的各阶导数写成了围道积分：\(f^{(n)}(z_0)\) 是边界值的一次加权平均。除以 \(n!\)，就得到泰勒系数。于是“展开”不再靠求导硬算，而是由边界上的值统一供货。更有用的是反过来：<span class="term" data-cat="C" data-term="t-vol04-0014" data-block="7" data-start="104" data-end="108" tabindex="0">收敛半径</span>不用算系数比值，只要看最近的奇点在哪里。</p>
 
 <p class="sym-line">先认三个符号：<button type="button" class="sym-hit" data-sym="z0" data-vol="4">z<sub>0</sub></button> 展开点、<button type="button" class="sym-hit" data-sym="aminus1" data-vol="4">a<sub>−1</sub></button> 负一次项系数、<button type="button" class="sym-hit" data-sym="arg" data-vol="4">arg z</button> 辐角。点一下看卡片。</p>
 
 <h2 id="s-L3-04-01">系数由边界供货</h2>
 
-<p>从柯西公式出发。对围道上的 \(\zeta\) 与内部的 \(z\)，把核拆成几何级数：</p>
+<p>从柯西公式出发。对围道上的 \(\zeta\) 与内部的 \(z\)，把核拆成<span class="term" data-cat="C" data-term="t-vol04-0063" data-block="10" data-start="39" data-end="43" tabindex="0">几何级数</span>：</p>
 
 <div class="eq" id="eq-4-1-4-01">
   \[ \frac{1}{\zeta-z}=\frac{1}{(\zeta-z_0)-(z-z_0)}=\frac{1}{\zeta-z_0}\sum_{n=0}^{\infty}\left(\frac{z-z_0}{\zeta-z_0}\right)^{n}, \]
 </div>
 
-<p>收敛条件是 \(|z-z_0|\lt|\zeta-z_0|\)，也就是 \(z\) 比围道更靠近展开点。代进柯西公式，逐项积分（围道上一致收敛，可以交换）：</p>
+<p>收敛条件是 \(|z-z_0|\lt|\zeta-z_0|\)，也就是 \(z\) 比围道更靠近展开点。代进柯西公式，逐项积分（围道上<span class="term" data-cat="C" data-term="t-vol04-0064" data-block="11" data-start="67" data-end="71" tabindex="0">一致收敛</span>，可以交换）：</p>
 
 <div class="eq" id="eq-4-1-4-02">
   \[ f(z)=\sum_{n=0}^{\infty}a_n(z-z_0)^n,\qquad a_n=\frac{f^{(n)}(z_0)}{n!}=\frac{1}{2\pi\mathrm i}\oint_\gamma\frac{f(\zeta)}{(\zeta-z_0)^{n+1}}\,\mathrm d\zeta. \]
@@ -73,9 +74,9 @@
   \[ \mathrm e^z=\sum_{n=0}^\infty\frac{z^n}{n!}\ (R=\infty);\qquad \frac{1}{1-z}=\sum_{n=0}^\infty z^n\ (R=1);\qquad \ln(1+z)=\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n}z^n\ (R=1). \]
 </div>
 
-<p>为什么 \(1/(1-z)\) 的半径是 1？它在 \(z=1\) 有一个一阶极点，离原点距离 1。级数在 \(|z|\lt 1\) 收敛、在 \(|z|\gt 1\) 发散。哪怕 \(z=2\) 处函数值 \(-1\) 完全正常，级数也救不了它。收敛半径是<b>解析性</b>的边界，不是函数值的边界。</p>
+<p>为什么 \(1/(1-z)\) 的半径是 1？它在 \(z=1\) 有一个<span class="term" data-cat="C" data-term="t-vol04-0065" data-block="13" data-start="37" data-end="41" tabindex="0">一阶极点</span>，离原点距离 1。级数在 \(<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="13" data-start="56" data-end="59" tabindex="0">|z|</span>\lt 1\) 收敛、在 \(|z|\gt 1\) 发散。哪怕 \(z=2\) 处函数值 \(-1\) 完全正常，级数也救不了它。<span class="term" data-cat="C" data-term="t-vol04-0014" data-block="13" data-start="124" data-end="128" tabindex="0">收敛半径</span>是<b><span class="term" data-cat="C" data-term="t-vol04-0025" data-block="13" data-start="129" data-end="132" tabindex="0">解析性</span></b>的边界，不是函数值的边界。</p>
 
-<p>实分析里有一个老困惑：\(1/(1+x^2)\) 在实轴上处处光滑，泰勒级数却只在 \(|x|\lt 1\) 收敛。把 \(x\) 换成 \(z\)，答案立刻出现：\(\pm\mathrm i\) 两个奇点离原点距离为 1。实轴上看不见它们，因为它们不在实轴上。复平面把收敛半径的真相露了出来。</p>
+<p>实分析里有一个老困惑：\(1/(1+x^2)\) 在实轴上处处光滑，<span class="term" data-cat="C" data-term="t-vol04-0002" data-block="14" data-start="34" data-end="38" tabindex="0">泰勒级数</span>却只在 \(|x|\lt 1\) 收敛。把 \(x\) 换成 \(z\)，答案立刻出现：\(\pm\mathrm i\) 两个<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="14" data-start="101" data-end="103" tabindex="0">奇点</span>离原点距离为 1。实轴上看不见它们，因为它们不在实轴上。<span class="term" data-cat="C" data-term="t-vol04-0018" data-block="14" data-start="131" data-end="134" tabindex="0">复平面</span>把收敛半径的真相露了出来。</p>
 
 <figure class="lab" id="fig-tay">
   <div class="lab-head"><span class="fig-no">图 1-08</span><h3>部分和沿着收敛圆盘爬向函数值</h3></div>
@@ -96,26 +97,26 @@
 
 <p>\(|z|=0.5\) 时 \(N=6\) 已经到 \(10^{-2}\) 量级；\(|z|=0.85\) 时衰减因子只有 0.85，四十项才勉强追上。\(|z|\to1\) 是另一回事：衰减因子趋近 1，收敛慢到几乎停住。</p>
 
-<h2 id="s-L3-04-02">允许负幂以后，环域决定系数</h2>
+<h2 id="s-L3-04-02">允许负幂以后，<span class="term" data-cat="C" data-term="t-vol04-0055" data-block="19" data-start="7" data-end="9" tabindex="0">环域</span>决定系数</h2>
 
-<p>如果展开点本身就是一个奇点，泰勒展开没有立足之地，但可以退一步，在环域里展开。设 \(f\) 在 \(r\lt|z-z_0|\lt R\) 内解析。把柯西公式的核拆成两部分：靠近展开点的一侧展开成正幂，远离的一侧展开成负幂，两部分的收敛条件拼起来恰好是环域。结果是</p>
+<p>如果展开点本身就是一个<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="20" data-start="11" data-end="13" tabindex="0">奇点</span>，<span class="term" data-cat="C" data-term="t-vol04-0002" data-block="20" data-start="14" data-end="18" tabindex="0">泰勒展开</span>没有立足之地，但可以退一步，在环域里展开。设 \(f\) 在 \(r\lt|z-z_0|\lt R\) 内<span class="term" data-cat="C" data-term="t-vol04-0025" data-block="20" data-start="71" data-end="73" tabindex="0">解析</span>。把柯西公式的核拆成两部分：靠近展开点的一侧展开成正幂，远离的一侧展开成负幂，两部分的收敛条件拼起来恰好是环域。结果是</p>
 
 <div class="eq" id="eq-4-1-4-05">
   \[ f(z)=\sum_{n=-\infty}^{\infty}c_n(z-z_0)^n,\qquad c_n=\frac{1}{2\pi\mathrm i}\oint_{|z-z_0|=\rho}\frac{f(z)}{(z-z_0)^{n+1}}\,\mathrm dz,\quad r\lt\rho\lt R. \]
   <span class="no">(4.1.18)</span>
 </div>
 
-<p>同一个环域内的洛朗展开唯一。理由与幂级数系数唯一相同：两边乘 \((z-z_0)^{-k-1}\)，沿环内的小圆积分，除 \(c_k\) 外全为零。这条唯一性很实用——只要用任何办法凑出一个在环域内收敛的双边级数，它就是洛朗展开，不必再算积分。</p>
+<p>同一个环域内的<span class="term" data-cat="C" data-term="t-vol04-0056" data-block="21" data-start="7" data-end="11" tabindex="0">洛朗展开</span>唯一。理由与幂级数系数唯一相同：两边乘 \((z-z_0)^{-k-1}\)，沿环内的小圆积分，除 \(c_k\) 外全为零。这条<span class="term" data-cat="C" data-term="t-vol04-0060" data-block="21" data-start="76" data-end="79" tabindex="0">唯一性</span>很实用——只要用任何办法凑出一个在环域内收敛的双边级数，它就是洛朗展开，不必再算积分。</p>
 
 <p>拿 \(f(z)=1/[z(z-1)]\) 在 \(z_0=0\) 试一次。</p>
 
-<p><b>环域 \(0\lt|z|\lt1\)：</b>此时 \(|z|\lt1\)，把 \(1/(z-1)=-1/(1-z)=-\sum_{n\ge0}z^n\) 展开，再乘 \(1/z\)：</p>
+<p><b>环域 \(0\lt<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="23" data-start="9" data-end="12" tabindex="0">|z|</span>\lt1\)：</b>此时 \(|z|\lt1\)，把 \(1/(z-1)=-1/(1-z)=-\sum_{n\ge0}z^n\) 展开，再乘 \(1/z\)：</p>
 
 <div class="eq" id="eq-4-1-4-06">
   \[ f(z)=-\frac1z-\sum_{n=0}^\infty z^n=-\frac1z-1-z-z^2-\cdots. \]
 </div>
 
-<p>负幂只有一项 \(-1/z\)，所以 \(z=0\) 是一阶极点，留数 \(c_{-1}=-1\)。</p>
+<p>负幂只有一项 \(-1/z\)，所以 \(z=0\) 是<span class="term" data-cat="C" data-term="t-vol04-0065" data-block="24" data-start="28" data-end="32" tabindex="0">一阶极点</span>，留数 \(c_{-1}=-1\)。</p>
 
 <p><b>环域 \(1\lt|z|\lt\infty\)：</b>此时 \(|z|\gt1\)，要按 \(1/z\) 展开：</p>
 
@@ -125,20 +126,20 @@
 
 <p>同一个函数、同一个展开点，系数整段换掉。原因只有一个：环域变了。问“洛朗展开是什么”而不说“在哪个环域”，等于没问。</p>
 
-<p>把这件事画在图上，就是一只以 \(z_0\) 为心的圆环在平面上伸缩：环带落在单位圆里面时，系数是 \(c_{-1}=-1\)、\(c_0=c_1=\cdots=-1\)；环带整个跑到 \(z=1\) 外面时，系数换成 \(c_{-2}=c_{-3}=\cdots=1\)，非负幂全零。把环带一拉、跨过 \(z=1\) 这个极点，两套系数就不再有意义——环内有奇点，洛朗展开的前提当场作废。所以“先画奇点、定环域、再动笔”不是规矩，是唯一的次序。</p>
+<p>把这件事画在图上，就是一只以 \(z_0\) 为心的圆环在平面上伸缩：环带落在<span class="term" data-cat="C" data-term="t-vol04-0006" data-block="27" data-start="39" data-end="42" tabindex="0">单位圆</span>里面时，系数是 \(c_{-1}=-1\)、\(c_0=c_1=\cdots=-1\)；环带整个跑到 \(z=1\) 外面时，系数换成 \(c_{-2}=c_{-3}=\cdots=1\)，非负幂全零。把环带一拉、跨过 \(z=1\) 这个<span class="term" data-cat="C" data-term="t-vol04-0066" data-block="27" data-start="162" data-end="164" tabindex="0">极点</span>，两套系数就不再有意义——环内有奇点，洛朗展开的前提当场作废。所以“先画奇点、定环域、再动笔”不是规矩，是唯一的次序。</p>
 
-<p>注意 \(z=0\) 这个点本身也是奇点。环域的内半径取 0 时，\(z=0\) 被排除在环外；可取 0 并不表示那里能展开，只表示“除这一点外都解析”。这就是孤立奇点的定义：周围一圈解析，自己坏掉。</p>
+<p>注意 \(z=0\) 这个点本身也是奇点。环域的内半径取 0 时，\(z=0\) 被排除在环外；可取 0 并不表示那里能展开，只表示“除这一点外都解析”。这就是<span class="term" data-cat="C" data-term="t-vol04-0067" data-block="28" data-start="80" data-end="84" tabindex="0">孤立奇点</span>的定义：周围一圈解析，自己坏掉。</p>
 
-<h2 id="s-L3-04-03">三种坏法，主部长短定名</h2>
+<h2 id="s-L3-04-03">三种坏法，<span class="term" data-cat="C" data-term="t-vol04-0041" data-block="29" data-start="5" data-end="7" tabindex="0">主部</span>长短定名</h2>
 
-<p>设 \(z_0\) 是孤立奇点，洛朗展开的负幂部分叫主部。主部的长短决定奇点的种类：</p>
+<p>设 \(z_0\) 是<span class="term" data-cat="C" data-term="t-vol04-0067" data-block="30" data-start="11" data-end="15" tabindex="0">孤立奇点</span>，<span class="term" data-cat="C" data-term="t-vol04-0056" data-block="30" data-start="16" data-end="20" tabindex="0">洛朗展开</span>的负幂部分叫主部。主部的长短决定<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="30" data-start="36" data-end="38" tabindex="0">奇点</span>的种类：</p>
 
 <div class="eq" id="eq-4-1-4-08">
   \[ f(z)=\frac{c_{-m}}{(z-z_0)^m}+\cdots+\frac{c_{-1}}{z-z_0}+c_0+c_1(z-z_0)+\cdots \]
   <span class="no">(4.1.19)</span>
 </div>
 
-<p><b>可去奇点：</b>主部为零，\(c_{-1}=c_{-2}=\cdots=0\)。此时 \(\lim_{z\to z_0}f(z)=c_0\) 存在且有限，补上 \(f(z_0)=c_0\)，函数就在这一点解析了。例子：</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0057" data-block="31" data-start="0" data-end="4" tabindex="0">可去奇点</span>：</b>主部为零，\(c_{-1}=c_{-2}=\cdots=0\)。此时 \(\lim_{z\to z_0}f(z)=c_0\) 存在且有限，补上 \(f(z_0)=c_0\)，函数就在这一点<span class="term" data-cat="C" data-term="t-vol04-0025" data-block="31" data-start="99" data-end="101" tabindex="0">解析</span>了。例子：</p>
 
 <div class="eq" id="eq-4-1-4-09">
   \[ \frac{\sin z}{z}=1-\frac{z^2}{3!}+\frac{z^4}{5!}-\cdots, \]
@@ -146,15 +147,15 @@
 
 <p>\(z=0\) 可去。所谓“可去”，不是把奇点抹掉，而是发现那里本来就没有洞，只是定义时漏写了一笔。</p>
 
-<p><b>极点：</b>主部只有有限项，最低负幂为 \((z-z_0)^{-m}\) 且 \(c_{-m}\ne0\)，称 \(m\) 阶极点。\(1/z^2\) 是二阶极点；\(1/[z(z-1)]\) 在 \(0\) 是一阶。极点附近的模按 \(|z-z_0|^{-m}\) 爆掉，方向再变也逃不出这个速率。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0066" data-block="33" data-start="0" data-end="2" tabindex="0">极点</span>：</b>主部只有有限项，最低负幂为 \((z-z_0)^{-m}\) 且 \(c_{-m}\ne0\)，称 \(m\) 阶极点。\(1/z^2\) 是二阶极点；\(1/[z(z-1)]\) 在 \(0\) 是一阶。极点附近的<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="33" data-start="111" data-end="112" tabindex="0">模</span>按 \(|z-z_0|^{-m}\) 爆掉，方向再变也逃不出这个速率。</p>
 
-<p><b>本性奇点：</b>主部有无穷多项。例子：</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0068" data-block="34" data-start="0" data-end="4" tabindex="0">本性奇点</span>：</b>主部有无穷多项。例子：</p>
 
 <div class="eq" id="eq-4-1-4-10">
   \[ \mathrm e^{1/z}=\sum_{n=0}^\infty\frac{1}{n!\,z^n}=1+\frac1z+\frac{1}{2z^2}+\cdots. \]
 </div>
 
-<p>负幂无穷。它在 \(z=0\) 附近的取值在复平面上稠密：对任意复数 \(A\)，都能找到一列 \(z_k\to0\) 使 \(f(z_k)\to A\)（Picard 大定理）。极点只朝一个方向爆，本性奇点什么值都能凑出来。数值感受：取 \(z=0.01\) 得 \(\mathrm e^{100}\approx2.7\times10^{43}\)；取 \(z=-0.01\) 得 \(\mathrm e^{-100}\approx3.7\times10^{-44}\)。同一个奇点两侧，一个爆到天文数字，一个几乎为零。</p>
+<p>负幂无穷。它在 \(z=0\) 附近的取值在<span class="term" data-cat="C" data-term="t-vol04-0018" data-block="35" data-start="22" data-end="25" tabindex="0">复平面</span>上稠密：对任意<span class="term" data-cat="C" data-term="t-vol04-0001" data-block="35" data-start="32" data-end="34" tabindex="0">复数</span> \(A\)，都能找到一列 \(z_k\to0\) 使 \(f(z_k)\to A\)（<span class="term" data-cat="T" data-term="t-vol04-0069" data-block="35" data-start="78" data-end="88" tabindex="0">Picard 大定理</span>）。极点只朝一个方向爆，本性奇点什么值都能凑出来。数值感受：取 \(z=0.01\) 得 \(\mathrm e^{100}\approx2.7\times10^{43}\)；取 \(z=-0.01\) 得 \(\mathrm e^{-100}\approx3.7\times10^{-44}\)。同一个奇点两侧，一个爆到天文数字，一个几乎为零。</p>
 
 <figure class="lab" id="fig-sing">
   <div class="lab-head"><span class="fig-no">图 1-09</span><h3>三类奇点沿实轴靠近时，模怎么走</h3></div>
@@ -169,42 +170,42 @@
 
 <h2 id="s-L3-04-04">不写全级数也能判</h2>
 
-<p>每次写全洛朗级数太慢。三个判据够用。</p>
+<p>每次写全<span class="term" data-cat="C" data-term="t-vol04-0056" data-block="39" data-start="4" data-end="8" tabindex="0">洛朗级数</span>太慢。三个判据够用。</p>
 
-<p><b>可去判据：</b>\(z_0\) 可去，当且仅当 \(f\) 在 \(z_0\) 附近有界（Riemann 可去奇点定理）。看到 \(|f|\le M\) 就够，不必算极限。\(\sin z/z\) 在原点附近被 1 压住，直接判可去。</p>
+<p><b>可去判据：</b>\(z_0\) 可去，当且仅当 \(f\) 在 \(z_0\) 附近有界（Riemann <span class="term" data-cat="C" data-term="t-vol04-0057" data-block="40" data-start="50" data-end="54" tabindex="0">可去奇点</span>定理）。看到 \(|f|\le M\) 就够，不必算极限。\(\sin z/z\) 在原点附近被 1 压住，直接判可去。</p>
 
-<p><b>极点判据：</b>\(z_0\) 是 \(m\) 阶极点，当且仅当 \(f(z)=g(z)/(z-z_0)^m\)，其中 \(g\) 在 \(z_0\) 解析且 \(g(z_0)\ne0\)。等价的极限形式是</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0066" data-block="41" data-start="0" data-end="2" tabindex="0">极点</span>判据：</b>\(z_0\) 是 \(m\) 阶极点，当且仅当 \(f(z)=g(z)/(z-z_0)^m\)，其中 \(g\) 在 \(z_0\) <span class="term" data-cat="C" data-term="t-vol04-0025" data-block="41" data-start="73" data-end="75" tabindex="0">解析</span>且 \(g(z_0)\ne0\)。等价的极限形式是</p>
 
 <div class="eq" id="eq-4-1-4-11">
   \[ \lim_{z\to z_0}(z-z_0)^m f(z)=c_{-m}\ne0. \]
   <span class="no">(4.1.20)</span>
 </div>
 
-<p><b>零点与极点的对偶：</b>若 \(f=\phi/\psi\)，\(\phi(z_0)\ne0\)，而 \(\psi\) 在 \(z_0\) 有 \(m\) 阶零点（即 \(\psi(z_0)=\psi'(z_0)=\cdots=\psi^{(m-1)}(z_0)=0\)、\(\psi^{(m)}(z_0)\ne0\)），则 \(z_0\) 是 \(f\) 的 \(m\) 阶极点。物理里出现的奇点大多是这种结构：有理函数、\(\Gamma\) 函数、Legendre 与 Bessel 方程的系数，都是“分子非零、分母有零点”。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol04-0070" data-block="42" data-start="0" data-end="2" tabindex="0">零点</span>与极点的对偶：</b>若 \(f=\phi/\psi\)，\(\phi(z_0)\ne0\)，而 \(\psi\) 在 \(z_0\) 有 \(m\) 阶零点（即 \(\psi(z_0)=\psi'(z_0)=\cdots=\psi^{(m-1)}(z_0)=0\)、\(\psi^{(m)}(z_0)\ne0\)），则 \(z_0\) 是 \(f\) 的 \(m\) 阶极点。物理里出现的<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="42" data-start="193" data-end="195" tabindex="0">奇点</span>大多是这种结构：<span class="term" data-cat="C" data-term="t-vol04-0071" data-block="42" data-start="203" data-end="207" tabindex="0">有理函数</span>、\(\Gamma\) 函数、Legendre 与 Bessel 方程的系数，都是“分子非零、分母有零点”。</p>
 
-<p><b>本性判据：</b>主部不是有限项，且沿不同方向极限不同或不存在。</p>
+<p><b>本性判据：</b><span class="term" data-cat="C" data-term="t-vol04-0041" data-block="43" data-start="5" data-end="7" tabindex="0">主部</span>不是有限项，且沿不同方向极限不同或不存在。</p>
 
-<p>还有一种更容易被忽略的坏法：压根不是孤立奇点。\(f(z)=1/\sin(1/z)\) 的奇点满足 \(\sin(1/z)=0\)，即 \(z=1/(k\pi)\)，\(k=\pm1,\pm2,\dots\)。这些点以 \(0\) 为聚点，任何去心邻域里都塞满了奇点。函数在 \(0\) 附近不满足“除这一点外处处解析”，洛朗展开不存在，留数也无从谈起。</p>
+<p>还有一种更容易被忽略的坏法：压根不是<span class="term" data-cat="C" data-term="t-vol04-0067" data-block="44" data-start="18" data-end="22" tabindex="0">孤立奇点</span>。\(f(z)=1/\sin(1/z)\) 的奇点满足 \(\sin(1/z)=0\)，即 \(z=1/(k\pi)\)，\(k=\pm1,\pm2,\dots\)。这些点以 \(0\) 为聚点，任何去心<span class="term" data-cat="C" data-term="t-vol04-0040" data-block="44" data-start="124" data-end="126" tabindex="0">邻域</span>里都塞满了奇点。函数在 \(0\) 附近不满足“除这一点外处处解析”，洛朗展开不存在，留数也无从谈起。</p>
 
-<p>收敛环域由奇点的位置定：以 \(z_0\) 为中心画圆，最近的内侧奇点给 \(r\)，最近的外侧奇点给 \(R\)。例：\(f(z)=1/[(z-1)(z-2)]\) 在 \(z_0=0\) 展开，奇点在 1 与 2，于是有三个环域：\(0\lt|z|\lt1\)、\(1\lt|z|\lt2\)、\(2\lt|z|\lt\infty\)，每个环域一套系数。物理上最常用最内环，因为它直接把留数 \(c_{-1}\) 端出来。</p>
+<p>收敛<span class="term" data-cat="C" data-term="t-vol04-0055" data-block="45" data-start="2" data-end="4" tabindex="0">环域</span>由奇点的位置定：以 \(z_0\) 为中心画圆，最近的内侧奇点给 \(r\)，最近的外侧奇点给 \(R\)。例：\(f(z)=1/[(z-1)(z-2)]\) 在 \(z_0=0\) 展开，奇点在 1 与 2，于是有三个环域：\(0\lt<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="45" data-start="123" data-end="126" tabindex="0">|z|</span>\lt1\)、\(1\lt|z|\lt2\)、\(2\lt|z|\lt\infty\)，每个环域一套系数。物理上最常用最内环，因为它直接把留数 \(c_{-1}\) 端出来。</p>
 
-<p><b>换一种做法会错在哪：</b>把洛朗展开当成泰勒展开，只写正幂，理由是 \(z=0\) 处“函数值趋于无穷，管不了，就绕开”。错在绕不开：\(1/[z(z-1)]\) 在 \(0\lt|z|\lt1\) 里确实解析，可它在这一环域内不可能写成只含正幂的级数，因为只含正幂的级数在 \(z=0\) 有有限极限，而函数没有。负幂不是补丁，是这一环域里唯一合法的展开形式。</p>
+<p><b>换一种做法会错在哪：</b>把洛朗展开当成<span class="term" data-cat="C" data-term="t-vol04-0002" data-block="46" data-start="17" data-end="21" tabindex="0">泰勒展开</span>，只写正幂，理由是 \(z=0\) 处“函数值趋于无穷，管不了，就绕开”。错在绕不开：\(1/[z(z-1)]\) 在 \(0\lt|z|\lt1\) 里确实解析，可它在这一环域内不可能写成只含正幂的级数，因为只含正幂的级数在 \(z=0\) 有有限极限，而函数没有。负幂不是补丁，是这一环域里唯一合法的展开形式。</p>
 
-<h2 id="s-L3-04-05">支点：绕一圈，值换了</h2>
+<h2 id="s-L3-04-05"><span class="term" data-cat="C" data-term="t-vol04-0020" data-block="47" data-start="0" data-end="2" tabindex="0">支点</span>：绕一圈，值换了</h2>
 
-<p>奇点还有一类，比极点更麻烦：绕着它走一圈，函数不回到原值。\(f(z)=z^{1/2}\) 就是。写成极坐标，\(z=r\mathrm e^{\mathrm i\theta}\)，平方根是 \(\sqrt r\,\mathrm e^{\mathrm i\theta/2}\)。\(\theta\) 加 \(2\pi\)，\(\theta/2\) 只加 \(\pi\)，函数值变号。再绕一圈才回到原值。这种点叫支点，绕它两圈才闭合。</p>
+<p><span class="term" data-cat="C" data-term="t-vol04-0050" data-block="48" data-start="0" data-end="2" tabindex="0">奇点</span>还有一类，比<span class="term" data-cat="C" data-term="t-vol04-0066" data-block="48" data-start="8" data-end="10" tabindex="0">极点</span>更麻烦：绕着它走一圈，函数不回到原值。\(f(z)=z^{1/2}\) 就是。写成<span class="term" data-cat="C" data-term="t-vol04-0016" data-block="48" data-start="51" data-end="54" tabindex="0">极坐标</span>，\(z=r\mathrm e^{\mathrm i\theta}\)，平方根是 \(\sqrt r\,\mathrm e^{\mathrm i\theta/2}\)。\(\theta\) 加 \(2\pi\)，\(\theta/2\) 只加 \(\pi\)，函数值变号。再绕一圈才回到原值。这种点叫支点，绕它两圈才闭合。</p>
 
-<p>具体看一圈走下来的分裂。从正实轴出发绕原点逆时针走 \(240^\circ\)，\(z\) 落在幅角 \(240^\circ\)：主值支按 \((-\pi,\pi]\) 折回 \(-120^\circ\)，给出 \(\sqrt z=0.500-0.866\mathrm i\)；连续支不折回，相位取 \(120^\circ\)，给出 \(-0.500+0.866\mathrm i\)。同一个 \(z\)，两个值，跳变就发生在跨过负实轴、也就是割线的那一刻。走到 \(360^\circ\)，连续支落在 \(-1\)，主值支跳回 \(+1\)——一点没动，符号整块翻掉。</p>
+<p>具体看一圈走下来的分裂。从正实轴出发绕原点逆时针走 \(240^\circ\)，\(z\) 落在幅角 \(240^\circ\)：<span class="term" data-cat="C" data-term="t-vol04-0019" data-block="49" data-start="65" data-end="67" tabindex="0">主值</span>支按 \((-\pi,\pi]\) 折回 \(-120^\circ\)，给出 \(\sqrt z=0.500-0.866\mathrm i\)；连续支不折回，<span class="term" data-cat="C" data-term="t-vol04-0072" data-block="49" data-start="146" data-end="148" tabindex="0">相位</span>取 \(120^\circ\)，给出 \(-0.500+0.866\mathrm i\)。同一个 \(z\)，两个值，跳变就发生在跨过负实轴、也就是<span class="term" data-cat="C" data-term="t-vol04-0026" data-block="49" data-start="222" data-end="224" tabindex="0">割线</span>的那一刻。走到 \(360^\circ\)，连续支落在 \(-1\)，主值支跳回 \(+1\)——一点没动，符号整块翻掉。</p>
 
-<p>\(\ln z\) 更极端：绕一圈，虚部加 \(2\pi\)，绕多少圈都不回来。上一课的 \(\oint\mathrm dz/z=2\pi\mathrm i\) 说的就是这件事。</p>
+<p>\(\ln z\) 更极端：绕一圈，<span class="term" data-cat="C" data-term="t-vol04-0009" data-block="50" data-start="18" data-end="20" tabindex="0">虚部</span>加 \(2\pi\)，绕多少圈都不回来。上一课的 \(\oint\mathrm dz/z=2\pi\mathrm i\) 说的就是这件事。</p>
 
-<p>为了让函数单值，必须从支点剪一条割线，规定“不许穿过”。\(z^{1/2}\) 与 \(\ln z\) 通常沿负实轴剪开，辐角取 \((-\pi,\pi]\)。割线两侧的函数值不连续，差的正是绕行一周积累的相位。这条割线不是数学的花招：它是“多值”这件事在平面上的具体位置。</p>
+<p>为了让函数单值，必须从支点剪一条割线，规定“不许穿过”。\(z^{1/2}\) 与 \(\ln z\) 通常沿负实轴剪开，辐角取 \((-\pi,\pi]\)。割线两侧的函数值不连续，差的正是绕行一周积累的相位。这条割线不是数学的花招：它是“<span class="term" data-cat="C" data-term="t-vol04-0015" data-block="51" data-start="121" data-end="123" tabindex="0">多值</span>”这件事在平面上的具体位置。</p>
 
-<p>物理上选哪一支，要看问题有没有“绕回来必须复原”的要求。若没有，主值省事；若有，就得带着割线走，或者上黎曼面。本卷后面算实积分时会遇到 keyhole 围道：沿割线上岸走进去、绕支点一小圈、再沿下岸走出来。上下岸的函数值差一个相位，积分不抵消，正好把多值性折成一个可算的因子。下一课会看到完整的算法。</p>
+<p>物理上选哪一支，要看问题有没有“绕回来必须复原”的要求。若没有，主值省事；若有，就得带着割线走，或者上<span class="term" data-cat="C" data-term="t-vol04-0073" data-block="52" data-start="51" data-end="54" tabindex="0">黎曼面</span>。本卷后面算实积分时会遇到 keyhole 围道：沿割线上岸走进去、绕支点一小圈、再沿下岸走出来。上下岸的函数值差一个相位，积分不抵消，正好把多值性折成一个可算的因子。下一课会看到完整的算法。</p>
 
 <div class="wrong">
   <span class="tag">把洛朗级数当成“只在圆内收敛”</span>
-  <p>在 \(1\lt|z|\lt\infty\) 里仍然用 \(\sum z^n\)。洛朗展开有内外两个半径，先画奇点位置、定环域，再动笔。环域定错，系数再算对也没用，因为围道根本不在收敛区里。</p>
+  <p>在 \(1\lt<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="53" data-start="8" data-end="11" tabindex="0">|z|</span>\lt\infty\) 里仍然用 \(\sum z^n\)。<span class="term" data-cat="C" data-term="t-vol04-0056" data-block="53" data-start="41" data-end="45" tabindex="0">洛朗展开</span>有内外两个半径，先画奇点位置、定<span class="term" data-cat="C" data-term="t-vol04-0055" data-block="53" data-start="61" data-end="63" tabindex="0">环域</span>，再动笔。环域定错，系数再算对也没用，因为围道根本不在收敛区里。</p>
 </div>
 
 <div class="wrong">
@@ -214,14 +215,14 @@
 
 <div class="wrong">
   <span class="tag">看到“趋于无穷”就判极点</span>
-  <p>\(\mathrm e^{1/z}\) 沿正实轴趋于无穷，于是判成一阶极点。极点要求主部只有有限项；\(\mathrm e^{1/z}\) 的负幂无穷多，是本性奇点，而且沿负实轴趋于 0。判类型看主部项数，不看某一条路上的极限。</p>
+  <p>\(\mathrm e^{1/z}\) 沿正实轴趋于无穷，于是判成<span class="term" data-cat="C" data-term="t-vol04-0065" data-block="55" data-start="33" data-end="37" tabindex="0">一阶极点</span>。极点要求<span class="term" data-cat="C" data-term="t-vol04-0041" data-block="55" data-start="42" data-end="44" tabindex="0">主部</span>只有有限项；\(\mathrm e^{1/z}\) 的负幂无穷多，是<span class="term" data-cat="C" data-term="t-vol04-0068" data-block="55" data-start="78" data-end="82" tabindex="0">本性奇点</span>，而且沿负实轴趋于 0。判类型看主部项数，不看某一条路上的极限。</p>
 </div>
 
 <h2 id="s-L3-04-06">算例：两套系数与三个判据</h2>
 
-<p><b>算例一。</b>设 \(f(z)=1/[z(z-1)]\)，在 \(z_0=0\) 展开，分别写出 \(0\lt|z|\lt1\) 与 \(1\lt|z|\lt\infty\) 的系数。</p>
+<p><b>算例一。</b>设 \(f(z)=1/[z(z-1)]\)，在 \(z_0=0\) 展开，分别写出 \(0\lt<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="57" data-start="52" data-end="55" tabindex="0">|z|</span>\lt1\) 与 \(1\lt|z|\lt\infty\) 的系数。</p>
 
-<p>环域一：\(f=-1/z-\sum_{n\ge0}z^n\)。系数 \(c_{-1}=-1\)；\(c_0=c_1=c_2=\cdots=-1\)；其余负幂为零。</p>
+<p><span class="term" data-cat="C" data-term="t-vol04-0055" data-block="58" data-start="0" data-end="2" tabindex="0">环域</span>一：\(f=-1/z-\sum_{n\ge0}z^n\)。系数 \(c_{-1}=-1\)；\(c_0=c_1=c_2=\cdots=-1\)；其余负幂为零。</p>
 
 <p>环域二：\(f=\sum_{n\ge0}z^{-n-2}\)。系数 \(c_{-2}=c_{-3}=c_{-4}=\cdots=1\)；所有非负幂为零。</p>
 
@@ -231,32 +232,32 @@
   \[ c_{-2}=\frac{1}{2\pi\mathrm i}\oint_{|z|=3}\frac{f(z)}{z^{-1}}\,\mathrm dz=\frac{1}{2\pi\mathrm i}\oint_{|z|=3}\frac{\mathrm dz}{z-1}=\frac{1}{2\pi\mathrm i}\cdot2\pi\mathrm i=1. \]
 </div>
 
-<p>围道 \(|z|=3\) 落在环域 \(|z|\gt1\) 内，包住 \(z=1\)，结果一致。核对环域一：\(c_0=\frac{1}{2\pi\mathrm i}\oint_{|z|=1/2}f(z)/z\,\mathrm dz\)。在 \(|z|=1/2\) 上 \(1/(z-1)=-\sum z^n\) 一致收敛，逐项积分给 \(c_0=-1\)，也对。</p>
+<p>围道 \(|z|=3\) 落在环域 \(|z|\gt1\) 内，包住 \(z=1\)，结果一致。核对环域一：\(c_0=\frac{1}{2\pi\mathrm i}\oint_{|z|=1/2}f(z)/z\,\mathrm dz\)。在 \(|z|=1/2\) 上 \(1/(z-1)=-\sum z^n\) <span class="term" data-cat="C" data-term="t-vol04-0064" data-block="61" data-start="157" data-end="161" tabindex="0">一致收敛</span>，逐项积分给 \(c_0=-1\)，也对。</p>
 
 <p>量纲：设 \(z\) 的单位是米，\(c_n\) 的单位是 \(f\) 的单位乘 \(\mathrm m^{-n}\)。环域一里 \(c_{-1}\) 带米、\(c_0\) 无量纲；环域二里全是负幂，量纲逐项升高。同一函数、不同环域的系数不能直接比较，量纲先提醒了这一点。</p>
 
-<p><b>算例二。</b>判断奇点类型。<b>(a)</b> \(\sin z/z\) 在 \(z=0\)；<b>(b)</b> \((\mathrm e^z-1)/z^2\) 在 \(z=0\)；<b>(c)</b> \(\mathrm e^{1/z}\) 在 \(z=0\)。</p>
+<p><b>算例二。</b>判断<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="63" data-start="6" data-end="8" tabindex="0">奇点</span>类型。<b>(a)</b> \(\sin z/z\) 在 \(z=0\)；<b>(b)</b> \((\mathrm e^z-1)/z^2\) 在 \(z=0\)；<b>(c)</b> \(\mathrm e^{1/z}\) 在 \(z=0\)。</p>
 
-<p><b>(a)</b> \(\sin z=z-z^3/6+\cdots\)，除以 \(z\) 得 \(1-z^2/6+\cdots\)，主部为零，可去，补上 \(f(0)=1\)。</p>
+<p><b>(a)</b> \(\sin z=z-z^3/6+\cdots\)，除以 \(z\) 得 \(1-z^2/6+\cdots\)，<span class="term" data-cat="C" data-term="t-vol04-0041" data-block="64" data-start="60" data-end="62" tabindex="0">主部</span>为零，可去，补上 \(f(0)=1\)。</p>
 
-<p><b>(b)</b> \(\mathrm e^z-1=z+z^2/2+z^3/6+\cdots\)，除以 \(z^2\) 得 \(1/z+1/2+z/6+\cdots\)，主部只有 \(1/z\)，一阶极点，留数 \(c_{-1}=1\)。用零点极点对偶也得到同一结论：分子一阶零点，分母二阶零点，差一阶。</p>
+<p><b>(b)</b> \(\mathrm e^z-1=z+z^2/2+z^3/6+\cdots\)，除以 \(z^2\) 得 \(1/z+1/2+z/6+\cdots\)，主部只有 \(1/z\)，<span class="term" data-cat="C" data-term="t-vol04-0065" data-block="65" data-start="92" data-end="96" tabindex="0">一阶极点</span>，留数 \(c_{-1}=1\)。用<span class="term" data-cat="C" data-term="t-vol04-0070" data-block="65" data-start="114" data-end="116" tabindex="0">零点</span><span class="term" data-cat="C" data-term="t-vol04-0066" data-block="65" data-start="116" data-end="118" tabindex="0">极点</span>对偶也得到同一结论：分子一阶零点，分母二阶零点，差一阶。</p>
 
-<p><b>(c)</b> \(\mathrm e^{1/z}=\sum 1/(n!z^n)\)，负幂无穷，本性奇点。两侧数值见上文：\(z=0.01\) 给 \(2.7\times10^{43}\)，\(z=-0.01\) 给 \(3.7\times10^{-44}\)。</p>
+<p><b>(c)</b> \(\mathrm e^{1/z}=\sum 1/(n!z^n)\)，负幂无穷，<span class="term" data-cat="C" data-term="t-vol04-0068" data-block="66" data-start="44" data-end="48" tabindex="0">本性奇点</span>。两侧数值见上文：\(z=0.01\) 给 \(2.7\times10^{43}\)，\(z=-0.01\) 给 \(3.7\times10^{-44}\)。</p>
 
-<h2 id="s-L3-04-07">边界：环域、孤立性与留数的前提</h2>
+<h2 id="s-L3-04-07">边界：<span class="term" data-cat="C" data-term="t-vol04-0055" data-block="67" data-start="3" data-end="5" tabindex="0">环域</span>、孤立性与留数的前提</h2>
 
-<p>四条边界，按踩坑频率排。第一条，环域必须先定。系数是环域的产物，不是函数的属性；同一个点、同一个函数，两套系数可以完全不相干。第二条，奇点必须是孤立的。\(1/\sin(1/z)\) 在原点附近堆了无穷多个奇点，洛朗展开不存在，留数也无从定义。第三条，支点不是极点。绕一圈不回来的点没有洛朗展开，处理它要割线、要 keyhole 围道，不能套 \(c_{-1}\) 的账。第四条，可去奇点的主部为零，别把它当极点算留数——\(\sin z/z\) 在原点的主部为零，留数是 0，不是 1。</p>
+<p>四条边界，按踩坑频率排。第一条，环域必须先定。系数是环域的产物，不是函数的属性；同一个点、同一个函数，两套系数可以完全不相干。第二条，<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="68" data-start="67" data-end="69" tabindex="0">奇点</span>必须是孤立的。\(1/\sin(1/z)\) 在原点附近堆了无穷多个奇点，<span class="term" data-cat="C" data-term="t-vol04-0056" data-block="68" data-start="106" data-end="110" tabindex="0">洛朗展开</span>不存在，留数也无从定义。第三条，<span class="term" data-cat="C" data-term="t-vol04-0020" data-block="68" data-start="126" data-end="128" tabindex="0">支点</span>不是<span class="term" data-cat="C" data-term="t-vol04-0066" data-block="68" data-start="130" data-end="132" tabindex="0">极点</span>。绕一圈不回来的点没有洛朗展开，处理它要<span class="term" data-cat="C" data-term="t-vol04-0026" data-block="68" data-start="152" data-end="154" tabindex="0">割线</span>、要 keyhole 围道，不能套 \(c_{-1}\) 的账。第四条，<span class="term" data-cat="C" data-term="t-vol04-0057" data-block="68" data-start="190" data-end="194" tabindex="0">可去奇点</span>的<span class="term" data-cat="C" data-term="t-vol04-0041" data-block="68" data-start="195" data-end="197" tabindex="0">主部</span>为零，别把它当极点算留数——\(\sin z/z\) 在原点的主部为零，留数是 0，不是 1。</p>
 
-<p>收敛半径那一条还有反向用法。看到级数在某个圆盘内收敛、在外面发散，可以断定圆盘边界上至少有一个奇点；这个结论不告诉你奇点长什么样，只保证它在那里。反过来，知道全部奇点的位置，就能把复平面切成若干环域，每一块各有一套展开——这套“按奇点分块”的思路，在下一课算实积分时决定了围道该往哪补、补多大。</p>
+<p><span class="term" data-cat="C" data-term="t-vol04-0014" data-block="69" data-start="0" data-end="4" tabindex="0">收敛半径</span>那一条还有反向用法。看到级数在某个圆盘内收敛、在外面发散，可以断定圆盘边界上至少有一个奇点；这个结论不告诉你奇点长什么样，只保证它在那里。反过来，知道全部奇点的位置，就能把<span class="term" data-cat="C" data-term="t-vol04-0018" data-block="69" data-start="90" data-end="93" tabindex="0">复平面</span>切成若干环域，每一块各有一套展开——这套“按奇点分块”的思路，在下一课算实积分时决定了围道该往哪补、补多大。</p>
 
-<p>最后一条最实际：洛朗系数 \(c_{-1}\) 与积分值的关系是下一课的全部内容，但它只对孤立奇点成立。碰到非孤立奇点或支点，积分照样可能算得出来，只是不能用“数留数”的办法，得回到参数化定义或割线围道。工具越顺手的页面，越要先问一句：前提满足了吗？</p>
+<p>最后一条最实际：洛朗系数 \(c_{-1}\) 与积分值的关系是下一课的全部内容，但它只对<span class="term" data-cat="C" data-term="t-vol04-0067" data-block="70" data-start="45" data-end="49" tabindex="0">孤立奇点</span>成立。碰到<span class="term" data-cat="C" data-term="t-vol04-0074" data-block="70" data-start="54" data-end="59" tabindex="0">非孤立奇点</span>或支点，积分照样可能算得出来，只是不能用“数留数”的办法，得回到<span class="term" data-cat="C" data-term="t-vol04-0047" data-block="70" data-start="91" data-end="94" tabindex="0">参数化</span>定义或割线围道。工具越顺手的页面，越要先问一句：前提满足了吗？</p>
 
 <h2 id="s-L3-04-08">练习</h2>
 
 <div class="ex">
-  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>把 \(f(z)=1/(1-z)\) 在 \(z_0=0\) 与 \(z_0=2\) 分别展开，并写出各自的收敛半径。</span></p>
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>把 \(f(z)=1/(1-z)\) 在 \(z_0=0\) 与 \(z_0=2\) 分别展开，并写出各自的<span class="term" data-cat="C" data-term="t-vol04-0014" data-block="72" data-start="57" data-end="61" tabindex="0">收敛半径</span>。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p><b>在 0：</b>\(\sum_{n\ge0}z^n\)。奇点在 1，半径 \(R=1\)。</p>
+    <p><b>在 0：</b>\(\sum_{n\ge0}z^n\)。<span class="term" data-cat="C" data-term="t-vol04-0050" data-block="73" data-start="24" data-end="26" tabindex="0">奇点</span>在 1，半径 \(R=1\)。</p>
     <p><b>在 2：</b>改写 \(1/(1-z)=1/[-1-(z-2)]=-1/[1+(z-2)]=-\sum_{n\ge0}(-1)^n(z-2)^n\)，即 \(-1+(z-2)-(z-2)^2+\cdots\)。奇点 \(z=1\) 到 2 的距离为 1，半径仍是 \(R=1\)。</p>
     <p><b>核对：</b>\(z=2.5\) 处级数给 \(-1+0.5-0.25+\cdots=-2/3\)，函数值 \(1/(1-2.5)=-2/3\)，一致（\(|z-2|=0.5\lt1\)）。展开点换了，系数全换，半径由“到奇点的距离”统一决定。</p>
   </div></details>
@@ -265,21 +266,707 @@
 <div class="ex">
   <p class="q"><span class="n">2</span><span class="tag">变形</span><span>求 \(f(z)=1/[z^2(z-1)]\) 在 \(z=0\) 的奇点类型与留数 \(c_{-1}\)。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p><b>类型：</b>分母在 0 有二阶零点、分子非零，故为二阶极点。</p>
-    <p><b>留数：</b>在 \(0\lt|z|\lt1\) 展开 \(1/(z-1)=-\sum_{n\ge0}z^n\)，故 \(f=-1/z^2-1/z-1-z-\cdots\)，\(c_{-1}=-1\)。</p>
+    <p><b>类型：</b>分母在 0 有二阶<span class="term" data-cat="C" data-term="t-vol04-0070" data-block="77" data-start="12" data-end="14" tabindex="0">零点</span>、分子非零，故为二阶<span class="term" data-cat="C" data-term="t-vol04-0066" data-block="77" data-start="24" data-end="26" tabindex="0">极点</span>。</p>
+    <p><b>留数：</b>在 \(0\lt<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="78" data-start="11" data-end="14" tabindex="0">|z|</span>\lt1\) 展开 \(1/(z-1)=-\sum_{n\ge0}z^n\)，故 \(f=-1/z^2-1/z-1-z-\cdots\)，\(c_{-1}=-1\)。</p>
     <p><b>用公式核对：</b>\(c_{-1}=\lim_{z\to0}\frac{\mathrm d}{\mathrm dz}[z^2f(z)]=\lim_{z\to0}\frac{\mathrm d}{\mathrm dz}\frac{1}{z-1}=\lim_{z\to0}\frac{-1}{(z-1)^2}=-1\)。一致。这条“\(m\) 阶极点留数公式”下一课正式给出。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(f(z)=1/\sin(1/z)\) 在 \(z=0\) 是孤立奇点吗？为什么？</span></p>
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>\(f(z)=1/\sin(1/z)\) 在 \(z=0\) 是<span class="term" data-cat="C" data-term="t-vol04-0067" data-block="80" data-start="35" data-end="39" tabindex="0">孤立奇点</span>吗？为什么？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>不是。</b>奇点满足 \(\sin(1/z)=0\)，即 \(1/z=k\pi\)，\(z=1/(k\pi)\)（\(k=\pm1,\pm2,\dots\)）。这些点以 \(0\) 为聚点：\(k\to\infty\) 时 \(1/(k\pi)\to0\)。</p>
-    <p><b>后果：</b>任何去心邻域 \(0\lt|z|\lt\rho\) 里都塞满奇点，不满足“除 \(z_0\) 外处处解析”的孤立性。\(z=0\) 是非孤立奇点，没有洛朗展开，不能谈留数。</p>
-    <p><b>要点：</b>“奇点的聚点”是本性奇点之外的另一类坏法；本卷只在反例里出现，但它提醒你，洛朗展开的前提是环域内干净。</p>
+    <p><b>后果：</b>任何去心<span class="term" data-cat="C" data-term="t-vol04-0040" data-block="82" data-start="7" data-end="9" tabindex="0">邻域</span> \(0\lt|z|\lt\rho\) 里都塞满奇点，不满足“除 \(z_0\) 外处处<span class="term" data-cat="C" data-term="t-vol04-0025" data-block="82" data-start="53" data-end="55" tabindex="0">解析</span>”的孤立性。\(z=0\) 是<span class="term" data-cat="C" data-term="t-vol04-0074" data-block="82" data-start="70" data-end="75" tabindex="0">非孤立奇点</span>，没有<span class="term" data-cat="C" data-term="t-vol04-0056" data-block="82" data-start="78" data-end="82" tabindex="0">洛朗展开</span>，不能谈留数。</p>
+    <p><b>要点：</b>“奇点的聚点”是<span class="term" data-cat="C" data-term="t-vol04-0068" data-block="83" data-start="11" data-end="15" tabindex="0">本性奇点</span>之外的另一类坏法；本卷只在反例里出现，但它提醒你，洛朗展开的前提是<span class="term" data-cat="C" data-term="t-vol04-0055" data-block="83" data-start="48" data-end="50" tabindex="0">环域</span>内干净。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L3-04">
+<h2 id="glossary-title-L3-04">本节词条 <small>102 处 · 34 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol04-0050" data-cat="C" data-name="奇点" data-status="pending">
+<summary><span class="gloss-entry-name">奇点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在那里不解析、会出问题的点。比如分母为零的地方。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断柯西定理能不能用；数留数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="172" data-end="174" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="1" data-start="172" data-end="174" data-snippet="奇点">本节开头 · 奇点</button></li>
+<li class="gloss-occ" data-block="5" data-start="76" data-end="78" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="5" data-start="76" data-end="78" data-snippet="奇点">本节开头 · 奇点</button></li>
+<li class="gloss-occ" data-block="7" data-start="122" data-end="124" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="7" data-start="122" data-end="124" data-snippet="奇点">本节开头 · 奇点</button></li>
+<li class="gloss-occ" data-block="14" data-start="101" data-end="103" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="14" data-start="101" data-end="103" data-snippet="奇点">系数由边界供货 · 奇点</button></li>
+<li class="gloss-occ" data-block="16" data-start="294" data-end="296" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="16" data-start="294" data-end="296" data-snippet="奇点">系数由边界供货 · 奇点</button></li>
+<li class="gloss-occ" data-block="20" data-start="11" data-end="13" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="20" data-start="11" data-end="13" data-snippet="奇点">允许负幂以后，环域决定系数 · 奇点</button></li>
+<li class="gloss-occ" data-block="27" data-start="180" data-end="182" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="27" data-start="180" data-end="182" data-snippet="奇点">允许负幂以后，环域决定系数 · 奇点</button></li>
+<li class="gloss-occ" data-block="27" data-start="200" data-end="202" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="27" data-start="200" data-end="202" data-snippet="奇点">允许负幂以后，环域决定系数 · 奇点</button></li>
+<li class="gloss-occ" data-block="28" data-start="18" data-end="20" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="28" data-start="18" data-end="20" data-snippet="奇点">允许负幂以后，环域决定系数 · 奇点</button></li>
+<li class="gloss-occ" data-block="30" data-start="36" data-end="38" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="30" data-start="36" data-end="38" data-snippet="奇点">三种坏法，主部长短定名 · 奇点</button></li>
+<li class="gloss-occ" data-block="32" data-start="21" data-end="23" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="32" data-start="21" data-end="23" data-snippet="奇点">三种坏法，主部长短定名 · 奇点</button></li>
+<li class="gloss-occ" data-block="35" data-start="240" data-end="242" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="35" data-start="240" data-end="242" data-snippet="奇点">三种坏法，主部长短定名 · 奇点</button></li>
+<li class="gloss-occ" data-block="36" data-start="2" data-end="4" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="36" data-start="2" data-end="4" data-snippet="奇点">三种坏法，主部长短定名 · 奇点</button></li>
+<li class="gloss-occ" data-block="37" data-start="7" data-end="9" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="37" data-start="7" data-end="9" data-snippet="奇点">三种坏法，主部长短定名 · 奇点</button></li>
+<li class="gloss-occ" data-block="42" data-start="193" data-end="195" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="42" data-start="193" data-end="195" data-snippet="奇点">不写全级数也能判 · 奇点</button></li>
+<li class="gloss-occ" data-block="44" data-start="45" data-end="47" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="44" data-start="45" data-end="47" data-snippet="奇点">不写全级数也能判 · 奇点</button></li>
+<li class="gloss-occ" data-block="44" data-start="131" data-end="133" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="44" data-start="131" data-end="133" data-snippet="奇点">不写全级数也能判 · 奇点</button></li>
+<li class="gloss-occ" data-block="45" data-start="5" data-end="7" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="45" data-start="5" data-end="7" data-snippet="奇点">不写全级数也能判 · 奇点</button></li>
+<li class="gloss-occ" data-block="45" data-start="33" data-end="35" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="45" data-start="33" data-end="35" data-snippet="奇点">不写全级数也能判 · 奇点</button></li>
+<li class="gloss-occ" data-block="45" data-start="48" data-end="50" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="45" data-start="48" data-end="50" data-snippet="奇点">不写全级数也能判 · 奇点</button></li>
+<li class="gloss-occ" data-block="45" data-start="99" data-end="101" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="45" data-start="99" data-end="101" data-snippet="奇点">不写全级数也能判 · 奇点</button></li>
+<li class="gloss-occ" data-block="48" data-start="0" data-end="2" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="48" data-start="0" data-end="2" data-snippet="奇点">支点：绕一圈，值换了 · 奇点</button></li>
+<li class="gloss-occ" data-block="53" data-start="55" data-end="57" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="53" data-start="55" data-end="57" data-snippet="奇点">支点：绕一圈，值换了 · 奇点</button></li>
+<li class="gloss-occ" data-block="63" data-start="6" data-end="8" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="63" data-start="6" data-end="8" data-snippet="奇点">算例：两套系数与三个判据 · 奇点</button></li>
+<li class="gloss-occ" data-block="68" data-start="67" data-end="69" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="68" data-start="67" data-end="69" data-snippet="奇点">边界：环域、孤立性与留数的前提 · 奇点</button></li>
+<li class="gloss-occ" data-block="68" data-start="103" data-end="105" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="68" data-start="103" data-end="105" data-snippet="奇点">边界：环域、孤立性与留数的前提 · 奇点</button></li>
+<li class="gloss-occ" data-block="69" data-start="47" data-end="49" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="69" data-start="47" data-end="49" data-snippet="奇点">边界：环域、孤立性与留数的前提 · 奇点</button></li>
+<li class="gloss-occ" data-block="69" data-start="58" data-end="60" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="69" data-start="58" data-end="60" data-snippet="奇点">边界：环域、孤立性与留数的前提 · 奇点</button></li>
+<li class="gloss-occ" data-block="69" data-start="81" data-end="83" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="69" data-start="81" data-end="83" data-snippet="奇点">边界：环域、孤立性与留数的前提 · 奇点</button></li>
+<li class="gloss-occ" data-block="69" data-start="115" data-end="117" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="69" data-start="115" data-end="117" data-snippet="奇点">边界：环域、孤立性与留数的前提 · 奇点</button></li>
+<li class="gloss-occ" data-block="73" data-start="24" data-end="26" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="73" data-start="24" data-end="26" data-snippet="奇点">练习 · 奇点</button></li>
+<li class="gloss-occ" data-block="74" data-start="102" data-end="104" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="74" data-start="102" data-end="104" data-snippet="奇点">练习 · 奇点</button></li>
+<li class="gloss-occ" data-block="75" data-start="107" data-end="109" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="75" data-start="107" data-end="109" data-snippet="奇点">练习 · 奇点</button></li>
+<li class="gloss-occ" data-block="76" data-start="38" data-end="40" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="76" data-start="38" data-end="40" data-snippet="奇点">练习 · 奇点</button></li>
+<li class="gloss-occ" data-block="81" data-start="3" data-end="5" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="81" data-start="3" data-end="5" data-snippet="奇点">练习 · 奇点</button></li>
+<li class="gloss-occ" data-block="82" data-start="33" data-end="35" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="82" data-start="33" data-end="35" data-snippet="奇点">练习 · 奇点</button></li>
+<li class="gloss-occ" data-block="83" data-start="4" data-end="6" data-snippet="奇点"><button type="button" class="gloss-jump" data-block="83" data-start="4" data-end="6" data-snippet="奇点">练习 · 奇点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0063" data-cat="C" data-name="几何级数" data-status="pending">
+<summary><span class="gloss-entry-name">几何级数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">每一项乘同一个数的级数。|公比|&lt;1 时收敛，和是首项除以(1−公比)。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">展开 1/(1−z)、算收敛半径。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="2" data-end="6" data-snippet="几何级数"><button type="button" class="gloss-jump" data-block="3" data-start="2" data-end="6" data-snippet="几何级数">本节开头 · 几何级数</button></li>
+<li class="gloss-occ" data-block="10" data-start="39" data-end="43" data-snippet="几何级数"><button type="button" class="gloss-jump" data-block="10" data-start="39" data-end="43" data-snippet="几何级数">系数由边界供货 · 几何级数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0002" data-cat="C" data-name="泰勒级数" data-status="pending">
+<summary><span class="gloss-entry-name">泰勒级数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把函数写成无穷多项幂的和，项越多越贴近原函数。e^x、sin x、cos x 都能这样写。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">证明欧拉公式；近似计算小角度下的三角函数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="62" data-end="68" data-snippet="麦克劳林级数"><button type="button" class="gloss-jump" data-block="3" data-start="62" data-end="68" data-snippet="麦克劳林级数">本节开头 · 麦克劳林级数</button></li>
+<li class="gloss-occ" data-block="14" data-start="34" data-end="38" data-snippet="泰勒级数"><button type="button" class="gloss-jump" data-block="14" data-start="34" data-end="38" data-snippet="泰勒级数">系数由边界供货 · 泰勒级数</button></li>
+<li class="gloss-occ" data-block="20" data-start="14" data-end="18" data-snippet="泰勒展开"><button type="button" class="gloss-jump" data-block="20" data-start="14" data-end="18" data-snippet="泰勒展开">允许负幂以后，环域决定系数 · 泰勒展开</button></li>
+<li class="gloss-occ" data-block="46" data-start="17" data-end="21" data-snippet="泰勒展开"><button type="button" class="gloss-jump" data-block="46" data-start="17" data-end="21" data-snippet="泰勒展开">不写全级数也能判 · 泰勒展开</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0038" data-cat="T" data-name="柯西积分公式" data-status="pending">
+<summary><span class="gloss-entry-name">柯西积分公式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">解析函数在内部一点的值，等于边界上的值按 1/(z−z0) 加权平均。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算围道积分；证明解析函数无穷可导。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="75" data-end="81" data-snippet="柯西积分公式"><button type="button" class="gloss-jump" data-block="3" data-start="75" data-end="81" data-snippet="柯西积分公式">本节开头 · 柯西积分公式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0007" data-cat="C" data-name="模" data-status="pending">
+<summary><span class="gloss-entry-name">模</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">箭头有多长。复数 z=x+iy 的模是 √(x²+y²)，永远不会是负数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算复数的长度、判断收敛、估计积分大小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="4" data-end="7" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="4" data-start="4" data-end="7" data-snippet="|z|">本节开头 · |z|</button></li>
+<li class="gloss-occ" data-block="4" data-start="35" data-end="38" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="4" data-start="35" data-end="38" data-snippet="|z|">本节开头 · |z|</button></li>
+<li class="gloss-occ" data-block="13" data-start="56" data-end="59" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="13" data-start="56" data-end="59" data-snippet="|z|">系数由边界供货 · |z|</button></li>
+<li class="gloss-occ" data-block="13" data-start="74" data-end="77" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="13" data-start="74" data-end="77" data-snippet="|z|">系数由边界供货 · |z|</button></li>
+<li class="gloss-occ" data-block="16" data-start="178" data-end="181" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="16" data-start="178" data-end="181" data-snippet="|z|">系数由边界供货 · |z|</button></li>
+<li class="gloss-occ" data-block="16" data-start="193" data-end="196" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="16" data-start="193" data-end="196" data-snippet="|z|">系数由边界供货 · |z|</button></li>
+<li class="gloss-occ" data-block="18" data-start="2" data-end="5" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="18" data-start="2" data-end="5" data-snippet="|z|">系数由边界供货 · |z|</button></li>
+<li class="gloss-occ" data-block="18" data-start="43" data-end="46" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="18" data-start="43" data-end="46" data-snippet="|z|">系数由边界供货 · |z|</button></li>
+<li class="gloss-occ" data-block="18" data-start="78" data-end="81" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="18" data-start="78" data-end="81" data-snippet="|z|">系数由边界供货 · |z|</button></li>
+<li class="gloss-occ" data-block="23" data-start="9" data-end="12" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="23" data-start="9" data-end="12" data-snippet="|z|">允许负幂以后，环域决定系数 · |z|</button></li>
+<li class="gloss-occ" data-block="23" data-start="24" data-end="27" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="23" data-start="24" data-end="27" data-snippet="|z|">允许负幂以后，环域决定系数 · |z|</button></li>
+<li class="gloss-occ" data-block="25" data-start="9" data-end="12" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="25" data-start="9" data-end="12" data-snippet="|z|">允许负幂以后，环域决定系数 · |z|</button></li>
+<li class="gloss-occ" data-block="25" data-start="29" data-end="32" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="25" data-start="29" data-end="32" data-snippet="|z|">允许负幂以后，环域决定系数 · |z|</button></li>
+<li class="gloss-occ" data-block="33" data-start="111" data-end="112" data-snippet="模"><button type="button" class="gloss-jump" data-block="33" data-start="111" data-end="112" data-snippet="模">三种坏法，主部长短定名 · 模</button></li>
+<li class="gloss-occ" data-block="36" data-start="11" data-end="12" data-snippet="模"><button type="button" class="gloss-jump" data-block="36" data-start="11" data-end="12" data-snippet="模">三种坏法，主部长短定名 · 模</button></li>
+<li class="gloss-occ" data-block="37" data-start="13" data-end="14" data-snippet="模"><button type="button" class="gloss-jump" data-block="37" data-start="13" data-end="14" data-snippet="模">三种坏法，主部长短定名 · 模</button></li>
+<li class="gloss-occ" data-block="45" data-start="123" data-end="126" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="45" data-start="123" data-end="126" data-snippet="|z|">不写全级数也能判 · |z|</button></li>
+<li class="gloss-occ" data-block="45" data-start="139" data-end="142" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="45" data-start="139" data-end="142" data-snippet="|z|">不写全级数也能判 · |z|</button></li>
+<li class="gloss-occ" data-block="45" data-start="155" data-end="158" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="45" data-start="155" data-end="158" data-snippet="|z|">不写全级数也能判 · |z|</button></li>
+<li class="gloss-occ" data-block="46" data-start="87" data-end="90" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="46" data-start="87" data-end="90" data-snippet="|z|">不写全级数也能判 · |z|</button></li>
+<li class="gloss-occ" data-block="53" data-start="8" data-end="11" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="53" data-start="8" data-end="11" data-snippet="|z|">支点：绕一圈，值换了 · |z|</button></li>
+<li class="gloss-occ" data-block="54" data-start="8" data-end="11" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="54" data-start="8" data-end="11" data-snippet="|z|">支点：绕一圈，值换了 · |z|</button></li>
+<li class="gloss-occ" data-block="54" data-start="27" data-end="30" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="54" data-start="27" data-end="30" data-snippet="|z|">支点：绕一圈，值换了 · |z|</button></li>
+<li class="gloss-occ" data-block="57" data-start="52" data-end="55" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="57" data-start="52" data-end="55" data-snippet="|z|">算例：两套系数与三个判据 · |z|</button></li>
+<li class="gloss-occ" data-block="57" data-start="70" data-end="73" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="57" data-start="70" data-end="73" data-snippet="|z|">算例：两套系数与三个判据 · |z|</button></li>
+<li class="gloss-occ" data-block="61" data-start="5" data-end="8" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="61" data-start="5" data-end="8" data-snippet="|z|">算例：两套系数与三个判据 · |z|</button></li>
+<li class="gloss-occ" data-block="61" data-start="20" data-end="23" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="61" data-start="20" data-end="23" data-snippet="|z|">算例：两套系数与三个判据 · |z|</button></li>
+<li class="gloss-occ" data-block="61" data-start="90" data-end="93" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="61" data-start="90" data-end="93" data-snippet="|z|">算例：两套系数与三个判据 · |z|</button></li>
+<li class="gloss-occ" data-block="61" data-start="123" data-end="126" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="61" data-start="123" data-end="126" data-snippet="|z|">算例：两套系数与三个判据 · |z|</button></li>
+<li class="gloss-occ" data-block="78" data-start="11" data-end="14" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="78" data-start="11" data-end="14" data-snippet="|z|">练习 · |z|</button></li>
+<li class="gloss-occ" data-block="82" data-start="16" data-end="19" data-snippet="|z|"><button type="button" class="gloss-jump" data-block="82" data-start="16" data-end="19" data-snippet="|z|">练习 · |z|</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0025" data-cat="C" data-name="解析函数" data-status="pending">
+<summary><span class="gloss-entry-name">解析函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在一个小区域里处处可导的复函数。它比“某点可导”强得多，会自动无穷次可导。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算围道积分、展开级数、解边值问题。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="96" data-end="98" data-snippet="解析"><button type="button" class="gloss-jump" data-block="6" data-start="96" data-end="98" data-snippet="解析">本节开头 · 解析</button></li>
+<li class="gloss-occ" data-block="7" data-start="4" data-end="8" data-snippet="解析函数"><button type="button" class="gloss-jump" data-block="7" data-start="4" data-end="8" data-snippet="解析函数">本节开头 · 解析函数</button></li>
+<li class="gloss-occ" data-block="13" data-start="129" data-end="132" data-snippet="解析性"><button type="button" class="gloss-jump" data-block="13" data-start="129" data-end="132" data-snippet="解析性">系数由边界供货 · 解析性</button></li>
+<li class="gloss-occ" data-block="20" data-start="71" data-end="73" data-snippet="解析"><button type="button" class="gloss-jump" data-block="20" data-start="71" data-end="73" data-snippet="解析">允许负幂以后，环域决定系数 · 解析</button></li>
+<li class="gloss-occ" data-block="28" data-start="73" data-end="75" data-snippet="解析"><button type="button" class="gloss-jump" data-block="28" data-start="73" data-end="75" data-snippet="解析">允许负幂以后，环域决定系数 · 解析</button></li>
+<li class="gloss-occ" data-block="28" data-start="92" data-end="94" data-snippet="解析"><button type="button" class="gloss-jump" data-block="28" data-start="92" data-end="94" data-snippet="解析">允许负幂以后，环域决定系数 · 解析</button></li>
+<li class="gloss-occ" data-block="31" data-start="99" data-end="101" data-snippet="解析"><button type="button" class="gloss-jump" data-block="31" data-start="99" data-end="101" data-snippet="解析">三种坏法，主部长短定名 · 解析</button></li>
+<li class="gloss-occ" data-block="41" data-start="73" data-end="75" data-snippet="解析"><button type="button" class="gloss-jump" data-block="41" data-start="73" data-end="75" data-snippet="解析">不写全级数也能判 · 解析</button></li>
+<li class="gloss-occ" data-block="44" data-start="157" data-end="159" data-snippet="解析"><button type="button" class="gloss-jump" data-block="44" data-start="157" data-end="159" data-snippet="解析">不写全级数也能判 · 解析</button></li>
+<li class="gloss-occ" data-block="46" data-start="100" data-end="102" data-snippet="解析"><button type="button" class="gloss-jump" data-block="46" data-start="100" data-end="102" data-snippet="解析">不写全级数也能判 · 解析</button></li>
+<li class="gloss-occ" data-block="82" data-start="53" data-end="55" data-snippet="解析"><button type="button" class="gloss-jump" data-block="82" data-start="53" data-end="55" data-snippet="解析">练习 · 解析</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0014" data-cat="C" data-name="收敛半径" data-status="pending">
+<summary><span class="gloss-entry-name">收敛半径</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">幂级数能可靠相加的范围，用展开点到最近坏点的距离量。超过它，级数就不收敛了。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断泰勒级数在哪一块圆盘里可用。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="104" data-end="108" data-snippet="收敛半径"><button type="button" class="gloss-jump" data-block="7" data-start="104" data-end="108" data-snippet="收敛半径">本节开头 · 收敛半径</button></li>
+<li class="gloss-occ" data-block="13" data-start="124" data-end="128" data-snippet="收敛半径"><button type="button" class="gloss-jump" data-block="13" data-start="124" data-end="128" data-snippet="收敛半径">系数由边界供货 · 收敛半径</button></li>
+<li class="gloss-occ" data-block="14" data-start="135" data-end="139" data-snippet="收敛半径"><button type="button" class="gloss-jump" data-block="14" data-start="135" data-end="139" data-snippet="收敛半径">系数由边界供货 · 收敛半径</button></li>
+<li class="gloss-occ" data-block="69" data-start="0" data-end="4" data-snippet="收敛半径"><button type="button" class="gloss-jump" data-block="69" data-start="0" data-end="4" data-snippet="收敛半径">边界：环域、孤立性与留数的前提 · 收敛半径</button></li>
+<li class="gloss-occ" data-block="72" data-start="57" data-end="61" data-snippet="收敛半径"><button type="button" class="gloss-jump" data-block="72" data-start="57" data-end="61" data-snippet="收敛半径">练习 · 收敛半径</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0064" data-cat="C" data-name="一致收敛" data-status="pending">
+<summary><span class="gloss-entry-name">一致收敛</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">所有点同时靠近目标，最大偏差趋于零。只是每点各自收敛还不够。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">区分傅里叶级数在断点附近的坏行为。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="11" data-start="67" data-end="71" data-snippet="一致收敛"><button type="button" class="gloss-jump" data-block="11" data-start="67" data-end="71" data-snippet="一致收敛">系数由边界供货 · 一致收敛</button></li>
+<li class="gloss-occ" data-block="61" data-start="157" data-end="161" data-snippet="一致收敛"><button type="button" class="gloss-jump" data-block="61" data-start="157" data-end="161" data-snippet="一致收敛">算例：两套系数与三个判据 · 一致收敛</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0065" data-cat="C" data-name="一阶极点" data-status="pending">
+<summary><span class="gloss-entry-name">一阶极点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">主部只有一项 c₋₁/(z−z0) 的极点。留数就用 (z−z0)f(z) 取极限。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算 1/(z²+1) 这类函数的留数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="37" data-end="41" data-snippet="一阶极点"><button type="button" class="gloss-jump" data-block="13" data-start="37" data-end="41" data-snippet="一阶极点">系数由边界供货 · 一阶极点</button></li>
+<li class="gloss-occ" data-block="24" data-start="28" data-end="32" data-snippet="一阶极点"><button type="button" class="gloss-jump" data-block="24" data-start="28" data-end="32" data-snippet="一阶极点">允许负幂以后，环域决定系数 · 一阶极点</button></li>
+<li class="gloss-occ" data-block="55" data-start="33" data-end="37" data-snippet="一阶极点"><button type="button" class="gloss-jump" data-block="55" data-start="33" data-end="37" data-snippet="一阶极点">支点：绕一圈，值换了 · 一阶极点</button></li>
+<li class="gloss-occ" data-block="65" data-start="92" data-end="96" data-snippet="一阶极点"><button type="button" class="gloss-jump" data-block="65" data-start="92" data-end="96" data-snippet="一阶极点">算例：两套系数与三个判据 · 一阶极点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0018" data-cat="C" data-name="复平面" data-status="pending">
+<summary><span class="gloss-entry-name">复平面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把每个复数画成从原点出发的箭头：横轴放实部，纵轴放虚部。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看复数乘法是旋转加伸缩；画等值线、围道。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="131" data-end="134" data-snippet="复平面"><button type="button" class="gloss-jump" data-block="14" data-start="131" data-end="134" data-snippet="复平面">系数由边界供货 · 复平面</button></li>
+<li class="gloss-occ" data-block="35" data-start="22" data-end="25" data-snippet="复平面"><button type="button" class="gloss-jump" data-block="35" data-start="22" data-end="25" data-snippet="复平面">三种坏法，主部长短定名 · 复平面</button></li>
+<li class="gloss-occ" data-block="69" data-start="90" data-end="93" data-snippet="复平面"><button type="button" class="gloss-jump" data-block="69" data-start="90" data-end="93" data-snippet="复平面">边界：环域、孤立性与留数的前提 · 复平面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0055" data-cat="C" data-name="环域" data-status="pending">
+<summary><span class="gloss-entry-name">环域</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个同心圆之间的环形区域。洛朗级数只在某个环域里成立，换个环域系数就换一套。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">先画奇点定环域，再写洛朗展开。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="19" data-start="7" data-end="9" data-snippet="环域"><button type="button" class="gloss-jump" data-block="19" data-start="7" data-end="9" data-snippet="环域">允许负幂以后，环域决定系数 · 环域</button></li>
+<li class="gloss-occ" data-block="20" data-start="33" data-end="35" data-snippet="环域"><button type="button" class="gloss-jump" data-block="20" data-start="33" data-end="35" data-snippet="环域">允许负幂以后，环域决定系数 · 环域</button></li>
+<li class="gloss-occ" data-block="20" data-start="126" data-end="128" data-snippet="环域"><button type="button" class="gloss-jump" data-block="20" data-start="126" data-end="128" data-snippet="环域">允许负幂以后，环域决定系数 · 环域</button></li>
+<li class="gloss-occ" data-block="21" data-start="3" data-end="5" data-snippet="环域"><button type="button" class="gloss-jump" data-block="21" data-start="3" data-end="5" data-snippet="环域">允许负幂以后，环域决定系数 · 环域</button></li>
+<li class="gloss-occ" data-block="21" data-start="96" data-end="98" data-snippet="环域"><button type="button" class="gloss-jump" data-block="21" data-start="96" data-end="98" data-snippet="环域">允许负幂以后，环域决定系数 · 环域</button></li>
+<li class="gloss-occ" data-block="23" data-start="0" data-end="2" data-snippet="环域"><button type="button" class="gloss-jump" data-block="23" data-start="0" data-end="2" data-snippet="环域">允许负幂以后，环域决定系数 · 环域</button></li>
+<li class="gloss-occ" data-block="25" data-start="0" data-end="2" data-snippet="环域"><button type="button" class="gloss-jump" data-block="25" data-start="0" data-end="2" data-snippet="环域">允许负幂以后，环域决定系数 · 环域</button></li>
+<li class="gloss-occ" data-block="26" data-start="27" data-end="29" data-snippet="环域"><button type="button" class="gloss-jump" data-block="26" data-start="27" data-end="29" data-snippet="环域">允许负幂以后，环域决定系数 · 环域</button></li>
+<li class="gloss-occ" data-block="26" data-start="49" data-end="51" data-snippet="环域"><button type="button" class="gloss-jump" data-block="26" data-start="49" data-end="51" data-snippet="环域">允许负幂以后，环域决定系数 · 环域</button></li>
+<li class="gloss-occ" data-block="27" data-start="35" data-end="37" data-snippet="环带"><button type="button" class="gloss-jump" data-block="27" data-start="35" data-end="37" data-snippet="环带">允许负幂以后，环域决定系数 · 环带</button></li>
+<li class="gloss-occ" data-block="27" data-start="86" data-end="88" data-snippet="环带"><button type="button" class="gloss-jump" data-block="27" data-start="86" data-end="88" data-snippet="环带">允许负幂以后，环域决定系数 · 环带</button></li>
+<li class="gloss-occ" data-block="27" data-start="144" data-end="146" data-snippet="环带"><button type="button" class="gloss-jump" data-block="27" data-start="144" data-end="146" data-snippet="环带">允许负幂以后，环域决定系数 · 环带</button></li>
+<li class="gloss-occ" data-block="27" data-start="204" data-end="206" data-snippet="环域"><button type="button" class="gloss-jump" data-block="27" data-start="204" data-end="206" data-snippet="环域">允许负幂以后，环域决定系数 · 环域</button></li>
+<li class="gloss-occ" data-block="28" data-start="21" data-end="23" data-snippet="环域"><button type="button" class="gloss-jump" data-block="28" data-start="21" data-end="23" data-snippet="环域">允许负幂以后，环域决定系数 · 环域</button></li>
+<li class="gloss-occ" data-block="45" data-start="2" data-end="4" data-snippet="环域"><button type="button" class="gloss-jump" data-block="45" data-start="2" data-end="4" data-snippet="环域">不写全级数也能判 · 环域</button></li>
+<li class="gloss-occ" data-block="45" data-start="114" data-end="116" data-snippet="环域"><button type="button" class="gloss-jump" data-block="45" data-start="114" data-end="116" data-snippet="环域">不写全级数也能判 · 环域</button></li>
+<li class="gloss-occ" data-block="45" data-start="172" data-end="174" data-snippet="环域"><button type="button" class="gloss-jump" data-block="45" data-start="172" data-end="174" data-snippet="环域">不写全级数也能判 · 环域</button></li>
+<li class="gloss-occ" data-block="46" data-start="108" data-end="110" data-snippet="环域"><button type="button" class="gloss-jump" data-block="46" data-start="108" data-end="110" data-snippet="环域">不写全级数也能判 · 环域</button></li>
+<li class="gloss-occ" data-block="46" data-start="165" data-end="167" data-snippet="环域"><button type="button" class="gloss-jump" data-block="46" data-start="165" data-end="167" data-snippet="环域">不写全级数也能判 · 环域</button></li>
+<li class="gloss-occ" data-block="53" data-start="61" data-end="63" data-snippet="环域"><button type="button" class="gloss-jump" data-block="53" data-start="61" data-end="63" data-snippet="环域">支点：绕一圈，值换了 · 环域</button></li>
+<li class="gloss-occ" data-block="53" data-start="68" data-end="70" data-snippet="环域"><button type="button" class="gloss-jump" data-block="53" data-start="68" data-end="70" data-snippet="环域">支点：绕一圈，值换了 · 环域</button></li>
+<li class="gloss-occ" data-block="54" data-start="45" data-end="47" data-snippet="环域"><button type="button" class="gloss-jump" data-block="54" data-start="45" data-end="47" data-snippet="环域">支点：绕一圈，值换了 · 环域</button></li>
+<li class="gloss-occ" data-block="54" data-start="60" data-end="62" data-snippet="环域"><button type="button" class="gloss-jump" data-block="54" data-start="60" data-end="62" data-snippet="环域">支点：绕一圈，值换了 · 环域</button></li>
+<li class="gloss-occ" data-block="58" data-start="0" data-end="2" data-snippet="环域"><button type="button" class="gloss-jump" data-block="58" data-start="0" data-end="2" data-snippet="环域">算例：两套系数与三个判据 · 环域</button></li>
+<li class="gloss-occ" data-block="59" data-start="0" data-end="2" data-snippet="环域"><button type="button" class="gloss-jump" data-block="59" data-start="0" data-end="2" data-snippet="环域">算例：两套系数与三个判据 · 环域</button></li>
+<li class="gloss-occ" data-block="60" data-start="7" data-end="9" data-snippet="环域"><button type="button" class="gloss-jump" data-block="60" data-start="7" data-end="9" data-snippet="环域">算例：两套系数与三个判据 · 环域</button></li>
+<li class="gloss-occ" data-block="61" data-start="15" data-end="17" data-snippet="环域"><button type="button" class="gloss-jump" data-block="61" data-start="15" data-end="17" data-snippet="环域">算例：两套系数与三个判据 · 环域</button></li>
+<li class="gloss-occ" data-block="61" data-start="50" data-end="52" data-snippet="环域"><button type="button" class="gloss-jump" data-block="61" data-start="50" data-end="52" data-snippet="环域">算例：两套系数与三个判据 · 环域</button></li>
+<li class="gloss-occ" data-block="62" data-start="60" data-end="62" data-snippet="环域"><button type="button" class="gloss-jump" data-block="62" data-start="60" data-end="62" data-snippet="环域">算例：两套系数与三个判据 · 环域</button></li>
+<li class="gloss-occ" data-block="62" data-start="91" data-end="93" data-snippet="环域"><button type="button" class="gloss-jump" data-block="62" data-start="91" data-end="93" data-snippet="环域">算例：两套系数与三个判据 · 环域</button></li>
+<li class="gloss-occ" data-block="62" data-start="114" data-end="116" data-snippet="环域"><button type="button" class="gloss-jump" data-block="62" data-start="114" data-end="116" data-snippet="环域">算例：两套系数与三个判据 · 环域</button></li>
+<li class="gloss-occ" data-block="67" data-start="3" data-end="5" data-snippet="环域"><button type="button" class="gloss-jump" data-block="67" data-start="3" data-end="5" data-snippet="环域">边界：环域、孤立性与留数的前提 · 环域</button></li>
+<li class="gloss-occ" data-block="68" data-start="16" data-end="18" data-snippet="环域"><button type="button" class="gloss-jump" data-block="68" data-start="16" data-end="18" data-snippet="环域">边界：环域、孤立性与留数的前提 · 环域</button></li>
+<li class="gloss-occ" data-block="68" data-start="26" data-end="28" data-snippet="环域"><button type="button" class="gloss-jump" data-block="68" data-start="26" data-end="28" data-snippet="环域">边界：环域、孤立性与留数的前提 · 环域</button></li>
+<li class="gloss-occ" data-block="69" data-start="97" data-end="99" data-snippet="环域"><button type="button" class="gloss-jump" data-block="69" data-start="97" data-end="99" data-snippet="环域">边界：环域、孤立性与留数的前提 · 环域</button></li>
+<li class="gloss-occ" data-block="83" data-start="48" data-end="50" data-snippet="环域"><button type="button" class="gloss-jump" data-block="83" data-start="48" data-end="50" data-snippet="环域">练习 · 环域</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0056" data-cat="C" data-name="洛朗级数" data-status="pending">
+<summary><span class="gloss-entry-name">洛朗级数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">允许负次幂的幂级数，形如 …+c₋₂/z²+c₋₁/z+c₀+c₁z+…。在展开点附近有洞时用它。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">在奇点周围展开函数；读出留数 c₋₁。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="21" data-start="7" data-end="11" data-snippet="洛朗展开"><button type="button" class="gloss-jump" data-block="21" data-start="7" data-end="11" data-snippet="洛朗展开">允许负幂以后，环域决定系数 · 洛朗展开</button></li>
+<li class="gloss-occ" data-block="21" data-start="110" data-end="114" data-snippet="洛朗展开"><button type="button" class="gloss-jump" data-block="21" data-start="110" data-end="114" data-snippet="洛朗展开">允许负幂以后，环域决定系数 · 洛朗展开</button></li>
+<li class="gloss-occ" data-block="26" data-start="34" data-end="38" data-snippet="洛朗展开"><button type="button" class="gloss-jump" data-block="26" data-start="34" data-end="38" data-snippet="洛朗展开">允许负幂以后，环域决定系数 · 洛朗展开</button></li>
+<li class="gloss-occ" data-block="27" data-start="183" data-end="187" data-snippet="洛朗展开"><button type="button" class="gloss-jump" data-block="27" data-start="183" data-end="187" data-snippet="洛朗展开">允许负幂以后，环域决定系数 · 洛朗展开</button></li>
+<li class="gloss-occ" data-block="30" data-start="16" data-end="20" data-snippet="洛朗展开"><button type="button" class="gloss-jump" data-block="30" data-start="16" data-end="20" data-snippet="洛朗展开">三种坏法，主部长短定名 · 洛朗展开</button></li>
+<li class="gloss-occ" data-block="39" data-start="4" data-end="8" data-snippet="洛朗级数"><button type="button" class="gloss-jump" data-block="39" data-start="4" data-end="8" data-snippet="洛朗级数">不写全级数也能判 · 洛朗级数</button></li>
+<li class="gloss-occ" data-block="44" data-start="161" data-end="165" data-snippet="洛朗展开"><button type="button" class="gloss-jump" data-block="44" data-start="161" data-end="165" data-snippet="洛朗展开">不写全级数也能判 · 洛朗展开</button></li>
+<li class="gloss-occ" data-block="46" data-start="11" data-end="15" data-snippet="洛朗展开"><button type="button" class="gloss-jump" data-block="46" data-start="11" data-end="15" data-snippet="洛朗展开">不写全级数也能判 · 洛朗展开</button></li>
+<li class="gloss-occ" data-block="53" data-start="41" data-end="45" data-snippet="洛朗展开"><button type="button" class="gloss-jump" data-block="53" data-start="41" data-end="45" data-snippet="洛朗展开">支点：绕一圈，值换了 · 洛朗展开</button></li>
+<li class="gloss-occ" data-block="68" data-start="106" data-end="110" data-snippet="洛朗展开"><button type="button" class="gloss-jump" data-block="68" data-start="106" data-end="110" data-snippet="洛朗展开">边界：环域、孤立性与留数的前提 · 洛朗展开</button></li>
+<li class="gloss-occ" data-block="68" data-start="143" data-end="147" data-snippet="洛朗展开"><button type="button" class="gloss-jump" data-block="68" data-start="143" data-end="147" data-snippet="洛朗展开">边界：环域、孤立性与留数的前提 · 洛朗展开</button></li>
+<li class="gloss-occ" data-block="82" data-start="78" data-end="82" data-snippet="洛朗展开"><button type="button" class="gloss-jump" data-block="82" data-start="78" data-end="82" data-snippet="洛朗展开">练习 · 洛朗展开</button></li>
+<li class="gloss-occ" data-block="83" data-start="40" data-end="44" data-snippet="洛朗展开"><button type="button" class="gloss-jump" data-block="83" data-start="40" data-end="44" data-snippet="洛朗展开">练习 · 洛朗展开</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0060" data-cat="C" data-name="唯一性" data-status="pending">
+<summary><span class="gloss-entry-name">唯一性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">同一套条件最多只有一个解，不会冒出两套都合格的答案。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">说明算出的温度场就是唯一答案；检验数值解是否可信。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="21" data-start="76" data-end="79" data-snippet="唯一性"><button type="button" class="gloss-jump" data-block="21" data-start="76" data-end="79" data-snippet="唯一性">允许负幂以后，环域决定系数 · 唯一性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0006" data-cat="C" data-name="单位圆" data-status="pending">
+<summary><span class="gloss-entry-name">单位圆</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">以原点为心、半径为 1 的圆。圆上每个点都能写成 e^{iθ}。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看三角函数的来源；开方时根都落在同一个圆上。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="27" data-start="39" data-end="42" data-snippet="单位圆"><button type="button" class="gloss-jump" data-block="27" data-start="39" data-end="42" data-snippet="单位圆">允许负幂以后，环域决定系数 · 单位圆</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0066" data-cat="C" data-name="极点" data-status="pending">
+<summary><span class="gloss-entry-name">极点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数值会爆向无穷的奇点，洛朗展开的负幂只有有限项。1/z 在 0 是一阶极点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用留数公式算积分；判断系统稳定性。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="27" data-start="162" data-end="164" data-snippet="极点"><button type="button" class="gloss-jump" data-block="27" data-start="162" data-end="164" data-snippet="极点">允许负幂以后，环域决定系数 · 极点</button></li>
+<li class="gloss-occ" data-block="33" data-start="0" data-end="2" data-snippet="极点"><button type="button" class="gloss-jump" data-block="33" data-start="0" data-end="2" data-snippet="极点">三种坏法，主部长短定名 · 极点</button></li>
+<li class="gloss-occ" data-block="33" data-start="60" data-end="62" data-snippet="极点"><button type="button" class="gloss-jump" data-block="33" data-start="60" data-end="62" data-snippet="极点">三种坏法，主部长短定名 · 极点</button></li>
+<li class="gloss-occ" data-block="33" data-start="76" data-end="78" data-snippet="极点"><button type="button" class="gloss-jump" data-block="33" data-start="76" data-end="78" data-snippet="极点">三种坏法，主部长短定名 · 极点</button></li>
+<li class="gloss-occ" data-block="33" data-start="106" data-end="108" data-snippet="极点"><button type="button" class="gloss-jump" data-block="33" data-start="106" data-end="108" data-snippet="极点">三种坏法，主部长短定名 · 极点</button></li>
+<li class="gloss-occ" data-block="35" data-start="90" data-end="92" data-snippet="极点"><button type="button" class="gloss-jump" data-block="35" data-start="90" data-end="92" data-snippet="极点">三种坏法，主部长短定名 · 极点</button></li>
+<li class="gloss-occ" data-block="37" data-start="92" data-end="94" data-snippet="极点"><button type="button" class="gloss-jump" data-block="37" data-start="92" data-end="94" data-snippet="极点">三种坏法，主部长短定名 · 极点</button></li>
+<li class="gloss-occ" data-block="41" data-start="0" data-end="2" data-snippet="极点"><button type="button" class="gloss-jump" data-block="41" data-start="0" data-end="2" data-snippet="极点">不写全级数也能判 · 极点</button></li>
+<li class="gloss-occ" data-block="41" data-start="22" data-end="24" data-snippet="极点"><button type="button" class="gloss-jump" data-block="41" data-start="22" data-end="24" data-snippet="极点">不写全级数也能判 · 极点</button></li>
+<li class="gloss-occ" data-block="42" data-start="3" data-end="5" data-snippet="极点"><button type="button" class="gloss-jump" data-block="42" data-start="3" data-end="5" data-snippet="极点">不写全级数也能判 · 极点</button></li>
+<li class="gloss-occ" data-block="42" data-start="184" data-end="186" data-snippet="极点"><button type="button" class="gloss-jump" data-block="42" data-start="184" data-end="186" data-snippet="极点">不写全级数也能判 · 极点</button></li>
+<li class="gloss-occ" data-block="48" data-start="8" data-end="10" data-snippet="极点"><button type="button" class="gloss-jump" data-block="48" data-start="8" data-end="10" data-snippet="极点">支点：绕一圈，值换了 · 极点</button></li>
+<li class="gloss-occ" data-block="55" data-start="38" data-end="40" data-snippet="极点"><button type="button" class="gloss-jump" data-block="55" data-start="38" data-end="40" data-snippet="极点">支点：绕一圈，值换了 · 极点</button></li>
+<li class="gloss-occ" data-block="65" data-start="116" data-end="118" data-snippet="极点"><button type="button" class="gloss-jump" data-block="65" data-start="116" data-end="118" data-snippet="极点">算例：两套系数与三个判据 · 极点</button></li>
+<li class="gloss-occ" data-block="68" data-start="130" data-end="132" data-snippet="极点"><button type="button" class="gloss-jump" data-block="68" data-start="130" data-end="132" data-snippet="极点">边界：环域、孤立性与留数的前提 · 极点</button></li>
+<li class="gloss-occ" data-block="68" data-start="204" data-end="206" data-snippet="极点"><button type="button" class="gloss-jump" data-block="68" data-start="204" data-end="206" data-snippet="极点">边界：环域、孤立性与留数的前提 · 极点</button></li>
+<li class="gloss-occ" data-block="77" data-start="24" data-end="26" data-snippet="极点"><button type="button" class="gloss-jump" data-block="77" data-start="24" data-end="26" data-snippet="极点">练习 · 极点</button></li>
+<li class="gloss-occ" data-block="79" data-start="168" data-end="170" data-snippet="极点"><button type="button" class="gloss-jump" data-block="79" data-start="168" data-end="170" data-snippet="极点">练习 · 极点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0067" data-cat="C" data-name="孤立奇点" data-status="pending">
+<summary><span class="gloss-entry-name">孤立奇点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">奇点周围有一圈是干净的，只有它自己坏掉。周围堆满奇点的不叫孤立奇点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断能不能做洛朗展开、能不能谈留数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="28" data-start="80" data-end="84" data-snippet="孤立奇点"><button type="button" class="gloss-jump" data-block="28" data-start="80" data-end="84" data-snippet="孤立奇点">允许负幂以后，环域决定系数 · 孤立奇点</button></li>
+<li class="gloss-occ" data-block="30" data-start="11" data-end="15" data-snippet="孤立奇点"><button type="button" class="gloss-jump" data-block="30" data-start="11" data-end="15" data-snippet="孤立奇点">三种坏法，主部长短定名 · 孤立奇点</button></li>
+<li class="gloss-occ" data-block="44" data-start="18" data-end="22" data-snippet="孤立奇点"><button type="button" class="gloss-jump" data-block="44" data-start="18" data-end="22" data-snippet="孤立奇点">不写全级数也能判 · 孤立奇点</button></li>
+<li class="gloss-occ" data-block="70" data-start="45" data-end="49" data-snippet="孤立奇点"><button type="button" class="gloss-jump" data-block="70" data-start="45" data-end="49" data-snippet="孤立奇点">边界：环域、孤立性与留数的前提 · 孤立奇点</button></li>
+<li class="gloss-occ" data-block="80" data-start="35" data-end="39" data-snippet="孤立奇点"><button type="button" class="gloss-jump" data-block="80" data-start="35" data-end="39" data-snippet="孤立奇点">练习 · 孤立奇点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0041" data-cat="C" data-name="主部" data-status="pending">
+<summary><span class="gloss-entry-name">主部</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">洛朗展开里所有负次幂项的总和。它的项数决定奇点是可去、极点还是本性奇点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断奇点类型；看极点几阶。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="29" data-start="5" data-end="7" data-snippet="主部"><button type="button" class="gloss-jump" data-block="29" data-start="5" data-end="7" data-snippet="主部">三种坏法，主部长短定名 · 主部</button></li>
+<li class="gloss-occ" data-block="30" data-start="26" data-end="28" data-snippet="主部"><button type="button" class="gloss-jump" data-block="30" data-start="26" data-end="28" data-snippet="主部">三种坏法，主部长短定名 · 主部</button></li>
+<li class="gloss-occ" data-block="30" data-start="29" data-end="31" data-snippet="主部"><button type="button" class="gloss-jump" data-block="30" data-start="29" data-end="31" data-snippet="主部">三种坏法，主部长短定名 · 主部</button></li>
+<li class="gloss-occ" data-block="31" data-start="5" data-end="7" data-snippet="主部"><button type="button" class="gloss-jump" data-block="31" data-start="5" data-end="7" data-snippet="主部">三种坏法，主部长短定名 · 主部</button></li>
+<li class="gloss-occ" data-block="33" data-start="3" data-end="5" data-snippet="主部"><button type="button" class="gloss-jump" data-block="33" data-start="3" data-end="5" data-snippet="主部">三种坏法，主部长短定名 · 主部</button></li>
+<li class="gloss-occ" data-block="34" data-start="5" data-end="7" data-snippet="主部"><button type="button" class="gloss-jump" data-block="34" data-start="5" data-end="7" data-snippet="主部">三种坏法，主部长短定名 · 主部</button></li>
+<li class="gloss-occ" data-block="37" data-start="274" data-end="276" data-snippet="主部"><button type="button" class="gloss-jump" data-block="37" data-start="274" data-end="276" data-snippet="主部">三种坏法，主部长短定名 · 主部</button></li>
+<li class="gloss-occ" data-block="43" data-start="5" data-end="7" data-snippet="主部"><button type="button" class="gloss-jump" data-block="43" data-start="5" data-end="7" data-snippet="主部">不写全级数也能判 · 主部</button></li>
+<li class="gloss-occ" data-block="55" data-start="42" data-end="44" data-snippet="主部"><button type="button" class="gloss-jump" data-block="55" data-start="42" data-end="44" data-snippet="主部">支点：绕一圈，值换了 · 主部</button></li>
+<li class="gloss-occ" data-block="55" data-start="98" data-end="100" data-snippet="主部"><button type="button" class="gloss-jump" data-block="55" data-start="98" data-end="100" data-snippet="主部">支点：绕一圈，值换了 · 主部</button></li>
+<li class="gloss-occ" data-block="64" data-start="60" data-end="62" data-snippet="主部"><button type="button" class="gloss-jump" data-block="64" data-start="60" data-end="62" data-snippet="主部">算例：两套系数与三个判据 · 主部</button></li>
+<li class="gloss-occ" data-block="65" data-start="79" data-end="81" data-snippet="主部"><button type="button" class="gloss-jump" data-block="65" data-start="79" data-end="81" data-snippet="主部">算例：两套系数与三个判据 · 主部</button></li>
+<li class="gloss-occ" data-block="68" data-start="195" data-end="197" data-snippet="主部"><button type="button" class="gloss-jump" data-block="68" data-start="195" data-end="197" data-snippet="主部">边界：环域、孤立性与留数的前提 · 主部</button></li>
+<li class="gloss-occ" data-block="68" data-start="228" data-end="230" data-snippet="主部"><button type="button" class="gloss-jump" data-block="68" data-start="228" data-end="230" data-snippet="主部">边界：环域、孤立性与留数的前提 · 主部</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0057" data-cat="C" data-name="可去奇点" data-status="pending">
+<summary><span class="gloss-entry-name">可去奇点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数在那里没定义或算不出，但补上一个合适的值就能变解析的点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">柯西公式证明里补定义；判断奇点类型。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="0" data-end="4" data-snippet="可去奇点"><button type="button" class="gloss-jump" data-block="31" data-start="0" data-end="4" data-snippet="可去奇点">三种坏法，主部长短定名 · 可去奇点</button></li>
+<li class="gloss-occ" data-block="40" data-start="50" data-end="54" data-snippet="可去奇点"><button type="button" class="gloss-jump" data-block="40" data-start="50" data-end="54" data-snippet="可去奇点">不写全级数也能判 · 可去奇点</button></li>
+<li class="gloss-occ" data-block="68" data-start="190" data-end="194" data-snippet="可去奇点"><button type="button" class="gloss-jump" data-block="68" data-start="190" data-end="194" data-snippet="可去奇点">边界：环域、孤立性与留数的前提 · 可去奇点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0068" data-cat="C" data-name="本性奇点" data-status="pending">
+<summary><span class="gloss-entry-name">本性奇点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">负幂有无穷多项的奇点。函数在它附近能凑出几乎任何值，沿不同方向极限可以完全不同。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">识别 e^{1/z} 这类函数；避免误当极点算。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="0" data-end="4" data-snippet="本性奇点"><button type="button" class="gloss-jump" data-block="34" data-start="0" data-end="4" data-snippet="本性奇点">三种坏法，主部长短定名 · 本性奇点</button></li>
+<li class="gloss-occ" data-block="35" data-start="100" data-end="104" data-snippet="本性奇点"><button type="button" class="gloss-jump" data-block="35" data-start="100" data-end="104" data-snippet="本性奇点">三种坏法，主部长短定名 · 本性奇点</button></li>
+<li class="gloss-occ" data-block="37" data-start="133" data-end="137" data-snippet="本性奇点"><button type="button" class="gloss-jump" data-block="37" data-start="133" data-end="137" data-snippet="本性奇点">三种坏法，主部长短定名 · 本性奇点</button></li>
+<li class="gloss-occ" data-block="37" data-start="261" data-end="265" data-snippet="本性奇点"><button type="button" class="gloss-jump" data-block="37" data-start="261" data-end="265" data-snippet="本性奇点">三种坏法，主部长短定名 · 本性奇点</button></li>
+<li class="gloss-occ" data-block="55" data-start="78" data-end="82" data-snippet="本性奇点"><button type="button" class="gloss-jump" data-block="55" data-start="78" data-end="82" data-snippet="本性奇点">支点：绕一圈，值换了 · 本性奇点</button></li>
+<li class="gloss-occ" data-block="66" data-start="44" data-end="48" data-snippet="本性奇点"><button type="button" class="gloss-jump" data-block="66" data-start="44" data-end="48" data-snippet="本性奇点">算例：两套系数与三个判据 · 本性奇点</button></li>
+<li class="gloss-occ" data-block="83" data-start="11" data-end="15" data-snippet="本性奇点"><button type="button" class="gloss-jump" data-block="83" data-start="11" data-end="15" data-snippet="本性奇点">练习 · 本性奇点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0001" data-cat="C" data-name="复数" data-status="pending">
+<summary><span class="gloss-entry-name">复数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把平面上的箭头写成一个数 x+iy 的写法。它同时记住长短和朝向，四则运算都按固定规则来。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">表示交流电、旋转、波动；解只靠实数解不开的方程。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="35" data-start="32" data-end="34" data-snippet="复数"><button type="button" class="gloss-jump" data-block="35" data-start="32" data-end="34" data-snippet="复数">三种坏法，主部长短定名 · 复数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0069" data-cat="T" data-name="Picard 大定理" data-status="pending">
+<summary><span class="gloss-entry-name">Picard 大定理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">本性奇点附近，函数能取到几乎所有的复数值，最多漏掉一个。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">说明本性奇点为什么比极点更野。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="35" data-start="78" data-end="88" data-snippet="Picard 大定理"><button type="button" class="gloss-jump" data-block="35" data-start="78" data-end="88" data-snippet="Picard 大定理">三种坏法，主部长短定名 · Picard 大定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0070" data-cat="C" data-name="零点" data-status="pending">
+<summary><span class="gloss-entry-name">零点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">函数取值为零的点。若函数在这一点附近像 (z−z0)^m 那样消失，就叫 m 阶零点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用零点与极点的对偶判断极点阶数。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="42" data-start="0" data-end="2" data-snippet="零点"><button type="button" class="gloss-jump" data-block="42" data-start="0" data-end="2" data-snippet="零点">不写全级数也能判 · 零点</button></li>
+<li class="gloss-occ" data-block="42" data-start="75" data-end="77" data-snippet="零点"><button type="button" class="gloss-jump" data-block="42" data-start="75" data-end="77" data-snippet="零点">不写全级数也能判 · 零点</button></li>
+<li class="gloss-occ" data-block="42" data-start="257" data-end="259" data-snippet="零点"><button type="button" class="gloss-jump" data-block="42" data-start="257" data-end="259" data-snippet="零点">不写全级数也能判 · 零点</button></li>
+<li class="gloss-occ" data-block="65" data-start="114" data-end="116" data-snippet="零点"><button type="button" class="gloss-jump" data-block="65" data-start="114" data-end="116" data-snippet="零点">算例：两套系数与三个判据 · 零点</button></li>
+<li class="gloss-occ" data-block="65" data-start="132" data-end="134" data-snippet="零点"><button type="button" class="gloss-jump" data-block="65" data-start="132" data-end="134" data-snippet="零点">算例：两套系数与三个判据 · 零点</button></li>
+<li class="gloss-occ" data-block="65" data-start="139" data-end="141" data-snippet="零点"><button type="button" class="gloss-jump" data-block="65" data-start="139" data-end="141" data-snippet="零点">算例：两套系数与三个判据 · 零点</button></li>
+<li class="gloss-occ" data-block="77" data-start="12" data-end="14" data-snippet="零点"><button type="button" class="gloss-jump" data-block="77" data-start="12" data-end="14" data-snippet="零点">练习 · 零点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0071" data-cat="C" data-name="有理函数" data-status="pending">
+<summary><span class="gloss-entry-name">有理函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个多项式相除得到的函数，例如 1/(x²+1)。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用围道积分算它在整条实轴上的积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="42" data-start="203" data-end="207" data-snippet="有理函数"><button type="button" class="gloss-jump" data-block="42" data-start="203" data-end="207" data-snippet="有理函数">不写全级数也能判 · 有理函数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0040" data-cat="C" data-name="邻域" data-status="pending">
+<summary><span class="gloss-entry-name">邻域</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个点周围的一小片范围。解析要求在整片范围里都可导，不只在一个点上。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">区分“某点可导”与“解析”。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="44" data-start="124" data-end="126" data-snippet="邻域"><button type="button" class="gloss-jump" data-block="44" data-start="124" data-end="126" data-snippet="邻域">不写全级数也能判 · 邻域</button></li>
+<li class="gloss-occ" data-block="82" data-start="7" data-end="9" data-snippet="邻域"><button type="button" class="gloss-jump" data-block="82" data-start="7" data-end="9" data-snippet="邻域">练习 · 邻域</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0020" data-cat="C" data-name="支点" data-status="pending">
+<summary><span class="gloss-entry-name">支点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">绕着它走一圈，函数值回不到原处的那种点。复对数在原点附近就是这样。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">画支割线、判断绕过它时积分要多记 2πi。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="47" data-start="0" data-end="2" data-snippet="支点"><button type="button" class="gloss-jump" data-block="47" data-start="0" data-end="2" data-snippet="支点">支点：绕一圈，值换了 · 支点</button></li>
+<li class="gloss-occ" data-block="48" data-start="204" data-end="206" data-snippet="支点"><button type="button" class="gloss-jump" data-block="48" data-start="204" data-end="206" data-snippet="支点">支点：绕一圈，值换了 · 支点</button></li>
+<li class="gloss-occ" data-block="51" data-start="11" data-end="13" data-snippet="支点"><button type="button" class="gloss-jump" data-block="51" data-start="11" data-end="13" data-snippet="支点">支点：绕一圈，值换了 · 支点</button></li>
+<li class="gloss-occ" data-block="52" data-start="89" data-end="91" data-snippet="支点"><button type="button" class="gloss-jump" data-block="52" data-start="89" data-end="91" data-snippet="支点">支点：绕一圈，值换了 · 支点</button></li>
+<li class="gloss-occ" data-block="68" data-start="126" data-end="128" data-snippet="支点"><button type="button" class="gloss-jump" data-block="68" data-start="126" data-end="128" data-snippet="支点">边界：环域、孤立性与留数的前提 · 支点</button></li>
+<li class="gloss-occ" data-block="70" data-start="60" data-end="62" data-snippet="支点"><button type="button" class="gloss-jump" data-block="70" data-start="60" data-end="62" data-snippet="支点">边界：环域、孤立性与留数的前提 · 支点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0016" data-cat="C" data-name="极坐标形式" data-status="pending">
+<summary><span class="gloss-entry-name">极坐标形式</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把复数写成 r(cosθ+i sinθ) 或 r e^{iθ}，用长度和角度代替横纵坐标。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">做乘除、乘方、开方时比直角坐标省事。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="48" data-start="51" data-end="54" data-snippet="极坐标"><button type="button" class="gloss-jump" data-block="48" data-start="51" data-end="54" data-snippet="极坐标">支点：绕一圈，值换了 · 极坐标</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0019" data-cat="C" data-name="主值" data-status="pending">
+<summary><span class="gloss-entry-name">主值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">多值函数里事先挑定的那一个值。辐角的主值通常取 (−π,π] 之间的角。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 ln z、arg z 时先声明取哪一支。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="65" data-end="67" data-snippet="主值"><button type="button" class="gloss-jump" data-block="49" data-start="65" data-end="67" data-snippet="主值">支点：绕一圈，值换了 · 主值</button></li>
+<li class="gloss-occ" data-block="49" data-start="259" data-end="261" data-snippet="主值"><button type="button" class="gloss-jump" data-block="49" data-start="259" data-end="261" data-snippet="主值">支点：绕一圈，值换了 · 主值</button></li>
+<li class="gloss-occ" data-block="52" data-start="32" data-end="34" data-snippet="主值"><button type="button" class="gloss-jump" data-block="52" data-start="32" data-end="34" data-snippet="主值">支点：绕一圈，值换了 · 主值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0072" data-cat="C" data-name="相位" data-status="pending">
+<summary><span class="gloss-entry-name">相位</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">波走到了一个循环里的哪一格。像钟表指针指到几点，决定此刻是峰还是谷。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">比较入射波与反射波是否同步；判断两波叠加是加强还是抵消。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="146" data-end="148" data-snippet="相位"><button type="button" class="gloss-jump" data-block="49" data-start="146" data-end="148" data-snippet="相位">支点：绕一圈，值换了 · 相位</button></li>
+<li class="gloss-occ" data-block="51" data-start="103" data-end="105" data-snippet="相位"><button type="button" class="gloss-jump" data-block="51" data-start="103" data-end="105" data-snippet="相位">支点：绕一圈，值换了 · 相位</button></li>
+<li class="gloss-occ" data-block="52" data-start="113" data-end="115" data-snippet="相位"><button type="button" class="gloss-jump" data-block="52" data-start="113" data-end="115" data-snippet="相位">支点：绕一圈，值换了 · 相位</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0026" data-cat="C" data-name="割线" data-status="pending">
+<summary><span class="gloss-entry-name">割线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">从支点剪开的一条线，规定函数不许穿过它，好让多值函数变成单值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">处理开方、对数；设计 keyhole 围道。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="222" data-end="224" data-snippet="割线"><button type="button" class="gloss-jump" data-block="49" data-start="222" data-end="224" data-snippet="割线">支点：绕一圈，值换了 · 割线</button></li>
+<li class="gloss-occ" data-block="51" data-start="16" data-end="18" data-snippet="割线"><button type="button" class="gloss-jump" data-block="51" data-start="16" data-end="18" data-snippet="割线">支点：绕一圈，值换了 · 割线</button></li>
+<li class="gloss-occ" data-block="51" data-start="80" data-end="82" data-snippet="割线"><button type="button" class="gloss-jump" data-block="51" data-start="80" data-end="82" data-snippet="割线">支点：绕一圈，值换了 · 割线</button></li>
+<li class="gloss-occ" data-block="51" data-start="108" data-end="110" data-snippet="割线"><button type="button" class="gloss-jump" data-block="51" data-start="108" data-end="110" data-snippet="割线">支点：绕一圈，值换了 · 割线</button></li>
+<li class="gloss-occ" data-block="52" data-start="44" data-end="46" data-snippet="割线"><button type="button" class="gloss-jump" data-block="52" data-start="44" data-end="46" data-snippet="割线">支点：绕一圈，值换了 · 割线</button></li>
+<li class="gloss-occ" data-block="52" data-start="80" data-end="82" data-snippet="割线"><button type="button" class="gloss-jump" data-block="52" data-start="80" data-end="82" data-snippet="割线">支点：绕一圈，值换了 · 割线</button></li>
+<li class="gloss-occ" data-block="68" data-start="152" data-end="154" data-snippet="割线"><button type="button" class="gloss-jump" data-block="68" data-start="152" data-end="154" data-snippet="割线">边界：环域、孤立性与留数的前提 · 割线</button></li>
+<li class="gloss-occ" data-block="70" data-start="97" data-end="99" data-snippet="割线"><button type="button" class="gloss-jump" data-block="70" data-start="97" data-end="99" data-snippet="割线">边界：环域、孤立性与留数的前提 · 割线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0009" data-cat="C" data-name="虚部" data-status="pending">
+<summary><span class="gloss-entry-name">虚部</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">复数 x+iy 里的 y，也就是箭头在纵轴上的分量，本身是实数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把复函数拆成 u+iv；算共轭、模。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="50" data-start="18" data-end="20" data-snippet="虚部"><button type="button" class="gloss-jump" data-block="50" data-start="18" data-end="20" data-snippet="虚部">支点：绕一圈，值换了 · 虚部</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0015" data-cat="C" data-name="多值函数" data-status="pending">
+<summary><span class="gloss-entry-name">多值函数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">同一个输入能给出好几个输出的函数。复数的对数、开方都是这样，绕一圈回来值会变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">处理 ln z、开方、绕支点的围道积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="51" data-start="121" data-end="123" data-snippet="多值"><button type="button" class="gloss-jump" data-block="51" data-start="121" data-end="123" data-snippet="多值">支点：绕一圈，值换了 · 多值</button></li>
+<li class="gloss-occ" data-block="52" data-start="125" data-end="128" data-snippet="多值性"><button type="button" class="gloss-jump" data-block="52" data-start="125" data-end="128" data-snippet="多值性">支点：绕一圈，值换了 · 多值性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0073" data-cat="C" data-name="黎曼面" data-status="pending">
+<summary><span class="gloss-entry-name">黎曼面</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把多值函数的每一支摊成一层、再拼起来的面。绕支点一圈就换一层，不会冲突。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">理解多值函数；处理绕过支点的积分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="52" data-start="51" data-end="54" data-snippet="黎曼面"><button type="button" class="gloss-jump" data-block="52" data-start="51" data-end="54" data-snippet="黎曼面">支点：绕一圈，值换了 · 黎曼面</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0074" data-cat="C" data-name="非孤立奇点" data-status="pending">
+<summary><span class="gloss-entry-name">非孤立奇点</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">奇点挤成一片、有聚点的坏点。任何小范围里都有别的奇点，洛朗展开不存在。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">识别 1/sin(1/z) 在原点的情况。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="70" data-start="54" data-end="59" data-snippet="非孤立奇点"><button type="button" class="gloss-jump" data-block="70" data-start="54" data-end="59" data-snippet="非孤立奇点">边界：环域、孤立性与留数的前提 · 非孤立奇点</button></li>
+<li class="gloss-occ" data-block="82" data-start="70" data-end="75" data-snippet="非孤立奇点"><button type="button" class="gloss-jump" data-block="82" data-start="70" data-end="75" data-snippet="非孤立奇点">练习 · 非孤立奇点</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0047" data-cat="C" data-name="参数化" data-status="pending">
+<summary><span class="gloss-entry-name">参数化</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">用另一个实变量 t 把曲线写成 z(t)，把沿曲线的积分变成对 t 的普通积分。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算围道积分时把 dz 换成 z′(t)dt。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="70" data-start="91" data-end="94" data-snippet="参数化"><button type="button" class="gloss-jump" data-block="70" data-start="91" data-end="94" data-snippet="参数化">边界：环域、孤立性与留数的前提 · 参数化</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L3-03.html"><span class="dir">上一课 · L3-03</span><span class="to">← 复积分与柯西定理</span></a><a class="next" href="L3-05.html"><span class="dir">下一课 · L3-05</span><span class="to">留数定理与实积分 →</span></a></nav>
 
 </article>
@@ -406,5 +1093,6 @@
   })();
 })();
 </script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@
 <meta name="author" content="朱纯">
 <link rel="stylesheet" href="assets/katex.css">
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/glossary.css">
 </head>
 <body>
 
@@ -26,7 +27,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 4 卷 · 第 2 章 · L3-12</span></div>
   <h1>采样定理与不确定性</h1>
-  <p class="standfirst">一张 \(44.1\ \mathrm{kHz}\) 采样率的 CD，把每秒的声音切成了四万四千个数字。放出来却听不出切口。反过来，老电影里飞速转动的车轮会突然倒转，赛车明明向前，轮辐却慢慢向后爬。前者说明离散样本够密时能还原连续信号，后者说明不够密时高频会伪装成低频。两件事背后是同一个频谱图像。</p>
+  <p class="standfirst">一张 \(44.1\ \mathrm{kHz}\) <span class="term" data-cat="C" data-term="t-vol04-0181" data-block="1" data-start="26" data-end="29" tabindex="0">采样率</span>的 CD，把每秒的声音切成了四万四千个数字。放出来却听不出切口。反过来，老电影里飞速转动的车轮会突然倒转，赛车明明向前，轮辐却慢慢向后爬。前者说明离散样本够密时能还原连续信号，后者说明不够密时高频会伪装成低频。两件事背后是同一个<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="1" data-start="143" data-end="146" tabindex="0">频谱图</span>像。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -35,9 +36,9 @@
   </div>
 </header>
 
-<p class="lede">采样不是“丢掉中间的点”，而是乘上一列 δ。δ 梳的傅里叶变换还是 δ 梳，乘 δ 梳在频域就是与 δ 梳卷积——卷积 δ 等于平移。所以采样后的频谱，是原频谱以 \(\omega_s=2\pi/T\) 为周期做的无限次复制。副本之间留不留空隙，只看一件事：原谱有多宽，复制间隔有多大。空隙在，原谱就取得回来；空隙没了，副本叠在一起，谁也分不开。</p>
+<p class="lede">采样不是“丢掉中间的点”，而是乘上一列 δ。δ 梳的<span class="term" data-cat="C" data-term="t-vol04-0117" data-block="2" data-start="26" data-end="31" tabindex="0">傅里叶变换</span>还是 δ 梳，乘 δ 梳在频域就是与 δ 梳<span class="term" data-cat="C" data-term="t-vol04-0114" data-block="2" data-start="53" data-end="55" tabindex="0">卷积</span>——卷积 δ 等于平移。所以采样后的频谱，是原频谱以 \(\omega_s=2\pi/T\) 为周期做的无限次复制。副本之间留不留空隙，只看一件事：原谱有多宽，复制间隔有多大。空隙在，原谱就取得回来；空隙没了，副本叠在一起，谁也分不开。</p>
 
-<h2 id="s-L3-12-01">采样后的频谱是一排复制品</h2>
+<h2 id="s-L3-12-01">采样后的<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="3" data-start="4" data-end="6" tabindex="0">频谱</span>是一排复制品</h2>
 
 <p>理想采样写成一处乘法。取间隔 \(T\)，把连续信号 \(f(t)\) 乘上梳子 \(\delta_T(t)=\sum_n\delta(t-nT)\)：</p>
 
@@ -45,19 +46,19 @@
   \[ f_s(t)=f(t)\sum_{n=-\infty}^{\infty}\delta(t-nT)=f(t)\,\delta_T(t). \]
 </div>
 
-<p>这个式子看起来只是记号，其实已经包含了全部信息：乘 δ 等于取值，\(\int f(t)\delta(t-nT)\mathrm dt=f(nT)\)，所以 \(f_s\) 就是样本序列。接下来到频域。\(\delta_T\) 的傅里叶变换是另一列梳子，间隔换成 \(\omega_s\)：</p>
+<p>这个式子看起来只是记号，其实已经包含了全部信息：乘 δ 等于取值，\(\int f(t)\delta(t-nT)\mathrm dt=f(nT)\)，所以 \(f_s\) 就是样本序列。接下来到频域。\(\delta_T\) 的<span class="term" data-cat="C" data-term="t-vol04-0117" data-block="5" data-start="114" data-end="119" tabindex="0">傅里叶变换</span>是另一列梳子，间隔换成 \(\omega_s\)：</p>
 
 <div class="eq" id="eq-4-2-12-02">
   \[ \mathcal F[\delta_T]=\frac{2\pi}{T}\sum_{k=-\infty}^{\infty}\delta(\omega-k\omega_s),\qquad \omega_s=\frac{2\pi}{T}. \]
 </div>
 
-<p>时域相乘对应频域卷积，于是</p>
+<p>时域相乘对应频域<span class="term" data-cat="C" data-term="t-vol04-0114" data-block="6" data-start="8" data-end="10" tabindex="0">卷积</span>，于是</p>
 
 <div class="eq" id="eq-4-2-12-03">
   \[ \hat f_s(\omega)=\frac{1}{2\pi}\hat f*\mathcal F[\delta_T]=\frac{1}{T}\sum_{k=-\infty}^{\infty}\hat f(\omega-k\omega_s). \]
 </div>
 
-<p>读法是逐字的：原谱被搬到了 \(k\omega_s\) 的每个位置，幅度都是原来的 \(1/T\)。不是近似，是等式（在广义函数意义下）。采样越密，\(T\) 越小，\(\omega_s\) 越大，复制品之间离得越远。</p>
+<p>读法是逐字的：原谱被搬到了 \(k\omega_s\) 的每个位置，幅度都是原来的 \(1/T\)。不是近似，是等式（在<span class="term" data-cat="C" data-term="t-vol04-0118" data-block="7" data-start="60" data-end="64" tabindex="0">广义函数</span>意义下）。采样越密，\(T\) 越小，\(\omega_s\) 越大，复制品之间离得越远。</p>
 
 <p>这也解释了“为什么离散样本能携带连续信号的全部信息”。样本看上去只有一串数，但在频域里，它把原谱连同无穷多份副本一起存了下来。只要副本不重叠，取其中任意一份就能恢复原谱。</p>
 
@@ -69,7 +70,7 @@
     <div class="ctrl"><label for="s-bw">信号半带宽 \(B\) <output id="o-bw">300</output> Hz</label><input id="s-bw" type="range" min="50" max="600" step="10" value="300" data-dp="0"></div>
     <div class="readout" id="alias-read"></div>
   </div>
-  <figcaption class="lab-foot"><p>青色的三角是原谱，半宽 \(B\)；金色三角是按 \(f_s\) 的整数倍平移到两侧的复制品。把 \(B\) 往上推，或把 \(f_s\) 往下拉，盯住两条 \(f_s/2\) 界线：一旦 \(B\gt f_s/2\)，相邻三角的裙边交错，交错的那段用朱红标出，这就是混叠带。读数给出重叠宽度与判定，单位 Hz。</p></figcaption>
+  <figcaption class="lab-foot"><p>青色的三角是原谱，半宽 \(B\)；金色三角是按 \(f_s\) 的整数倍平移到两侧的复制品。把 \(B\) 往上推，或把 \(f_s\) 往下拉，盯住两条 \(f_s/2\) 界线：一旦 \(B\gt f_s/2\)，相邻三角的裙边交错，交错的那段用朱红标出，这就是<span class="term" data-cat="C" data-term="t-vol04-0182" data-block="10" data-start="134" data-end="136" tabindex="0">混叠</span>带。读数给出重叠宽度与判定，单位 Hz。</p></figcaption>
 </figure>
 
 <h2 id="s-L3-12-02">2 倍这个数从哪来</h2>
@@ -80,27 +81,27 @@
   \[ \omega_s\gt2\omega_{\max}\qquad\Longleftrightarrow\qquad T\lt\frac{\pi}{\omega_{\max}}\qquad\Longleftrightarrow\qquad f_s\gt2f_{\max}. \]
 </div>
 
-<p>“2 倍”没有神秘来源，它只是“两份半宽加起来不能超过一份间隔”：原谱半宽 \(B\)，两边各占 \(B\)，相邻副本中心距 \(f_s\)，不重叠要求 \(2B\lt f_s\)。等号时两副本刚好在 \(f_s/2\) 处尖对尖接触，边界上的分量既属于左边也属于右边，相位无法确定。</p>
+<p>“2 倍”没有神秘来源，它只是“两份半宽加起来不能超过一份间隔”：原谱半宽 \(B\)，两边各占 \(B\)，相邻副本中心距 \(f_s\)，不重叠要求 \(2B\lt f_s\)。等号时两副本刚好在 \(f_s/2\) 处尖对尖接触，边界上的分量既属于左边也属于右边，<span class="term" data-cat="C" data-term="t-vol04-0072" data-block="13" data-start="135" data-end="137" tabindex="0">相位</span>无法确定。</p>
 
-<p>满足条件后，用一个理想低通（截止 \(f_s/2\)）把 \(k=0\) 那份孤零零地框出来，就恢复了原谱。低通的频率响应是矩形，矩形窗的逆变换是 sinc，所以重建公式是一串 sinc 的和：</p>
+<p>满足条件后，用一个<span class="term" data-cat="C" data-term="t-vol04-0183" data-block="14" data-start="9" data-end="13" tabindex="0">理想低通</span>（截止 \(f_s/2\)）把 \(k=0\) 那份孤零零地框出来，就恢复了原谱。<span class="term" data-cat="C" data-term="t-vol04-0147" data-block="14" data-start="54" data-end="56" tabindex="0">低通</span>的频率响应是矩形，<span class="term" data-cat="C" data-term="t-vol04-0112" data-block="14" data-start="65" data-end="68" tabindex="0">矩形窗</span>的逆变换是 <span class="term" data-cat="C" data-term="t-vol04-0113" data-block="14" data-start="74" data-end="78" tabindex="0">sinc</span>，所以重建公式是一串 sinc 的和：</p>
 
 <div class="eq" id="eq-4-2-12-05">
   \[ f(t)=\sum_{n=-\infty}^{\infty}f(nT)\,\mathrm{sinc}\!\left(\frac{t-nT}{T}\right),\qquad \mathrm{sinc}(u)=\frac{\sin\pi u}{\pi u}. \]
 </div>
 
-<p>为什么偏偏是 sinc：它在 \(t=nT\) 处取 \(1\)，在其他所有样本点 \(mT\)（\(m\ne n\)）处取 \(0\)。这条插值性质保证了重建在采样点上精确复现。每个样本配一把这样的“帽子”，帽子之间互不干扰，加起来就是原信号。sinc 的尾巴衰减很慢（按 \(1/t\)），所以重建对样本的微小误差敏感——这也是实际系统宁可在采样前多滤一道的原因。</p>
+<p>为什么偏偏是 sinc：它在 \(t=nT\) 处取 \(1\)，在其他所有样本点 \(mT\)（\(m\ne n\)）处取 \(0\)。这条<span class="term" data-cat="C" data-term="t-vol04-0184" data-block="15" data-start="71" data-end="73" tabindex="0">插值</span>性质保证了重建在采样点上精确复现。每个样本配一把这样的“帽子”，帽子之间互不干扰，加起来就是原信号。sinc 的尾巴衰减很慢（按 \(1/t\)），所以重建对样本的微小误差敏感——这也是实际系统宁可在采样前多滤一道的原因。</p>
 
-<p>工程上的数字都贴着这条定理。音频上限 \(20\ \mathrm{kHz}\)，理论采样率须高于 \(40\ \mathrm{kHz}\)；CD 取 \(44.1\ \mathrm{kHz}\)，多出的 \(4.1\ \mathrm{kHz}\) 是给抗混叠滤波器的过渡带。电话语音带限 \(3.4\ \mathrm{kHz}\)，采样 \(8\ \mathrm{kHz}\)，同样留了余量。定理给的是下限，工程给的是下限加余量。</p>
+<p>工程上的数字都贴着这条定理。音频上限 \(20\ \mathrm{kHz}\)，理论<span class="term" data-cat="C" data-term="t-vol04-0181" data-block="16" data-start="42" data-end="45" tabindex="0">采样率</span>须高于 \(40\ \mathrm{kHz}\)；CD 取 \(44.1\ \mathrm{kHz}\)，多出的 \(4.1\ \mathrm{kHz}\) 是给<span class="term" data-cat="C" data-term="t-vol04-0185" data-block="16" data-start="126" data-end="132" tabindex="0">抗混叠滤波器</span>的过渡带。电话语音<span class="term" data-cat="C" data-term="t-vol04-0186" data-block="16" data-start="141" data-end="143" tabindex="0">带限</span> \(3.4\ \mathrm{kHz}\)，采样 \(8\ \mathrm{kHz}\)，同样留了余量。定理给的是下限，工程给的是下限加余量。</p>
 
-<h2 id="s-L3-12-03">折叠：混叠为什么修不回来</h2>
+<h2 id="s-L3-12-03"><span class="term" data-cat="C" data-term="t-vol04-0187" data-block="17" data-start="0" data-end="2" tabindex="0">折叠</span>：<span class="term" data-cat="C" data-term="t-vol04-0182" data-block="17" data-start="3" data-end="5" tabindex="0">混叠</span>为什么修不回来</h2>
 
-<p>把采样率降下来，副本开始重叠。此时 \([-\omega_s/2,\omega_s/2]\) 里的谱是好几份的和，高频的那份被“折”了进来。具体地，任何频率 \(\omega\) 与</p>
+<p>把<span class="term" data-cat="C" data-term="t-vol04-0181" data-block="18" data-start="1" data-end="4" tabindex="0">采样率</span>降下来，副本开始重叠。此时 \([-\omega_s/2,\omega_s/2]\) 里的谱是好几份的和，高频的那份被“折”了进来。具体地，任何频率 \(\omega\) 与</p>
 
 <div class="eq" id="eq-4-2-12-06">
   \[ \omega'=\omega-k\omega_s\quad(k\ \text{使}\ \omega'\in[-\omega_s/2,\omega_s/2]) \]
 </div>
 
-<p>在样本上完全不可区分。原因是离散时刻的复指数只认模 \(2\pi/T\)：</p>
+<p>在样本上完全不可区分。原因是离散时刻的复指数只认<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="19" data-start="24" data-end="25" tabindex="0">模</span> \(2\pi/T\)：</p>
 
 <div class="eq" id="eq-4-2-12-07">
   \[ \mathrm e^{\mathrm i\omega nT}=\mathrm e^{\mathrm i(\omega-k\omega_s)nT}\cdot\mathrm e^{\mathrm ik\omega_snT}=\mathrm e^{\mathrm i\omega' nT}, \]
@@ -108,19 +109,19 @@
 
 <p>最后一步用了 \(\mathrm e^{\mathrm ik\omega_snT}=\mathrm e^{2\pi\mathrm ikn}=1\)。两个频率在所有采样时刻给出完全相同的值，那么任何只看样本的后处理都无法把它们分开。这不是“算法不够好”，是信息在采样那一刻就已经合并了。</p>
 
-<p>算例 12.1 用 \(f_s=800\ \mathrm{Hz}\) 走一遍。规则是把 \(f\) 减去最接近的整数倍 \(f_s\)，使结果落进 \([-400,400]\ \mathrm{Hz}\)，再取绝对值。\(1000\ \mathrm{Hz}\) 折成 \(1000-800=200\ \mathrm{Hz}\)；\(1200\ \mathrm{Hz}\) 折成 \(1200-800=400\ \mathrm{Hz}\)（正好落在 Nyquist 边界，幅度与相位都会失真）；\(1800\ \mathrm{Hz}\) 折成 \(1800-2\times800=200\ \mathrm{Hz}\)；\(2600\ \mathrm{Hz}\) 折成 \(2600-3\times800=200\ \mathrm{Hz}\)。三个完全不同的输入，折成同一个 \(200\ \mathrm{Hz}\)。</p>
+<p>算例 12.1 用 \(f_s=800\ \mathrm{Hz}\) 走一遍。规则是把 \(f\) 减去最接近的整数倍 \(f_s\)，使结果落进 \([-400,400]\ \mathrm{Hz}\)，再取绝对值。\(1000\ \mathrm{Hz}\) 折成 \(1000-800=200\ \mathrm{Hz}\)；\(1200\ \mathrm{Hz}\) 折成 \(1200-800=400\ \mathrm{Hz}\)（正好落在 <span class="term" data-cat="C" data-term="t-vol04-0188" data-block="21" data-start="223" data-end="233" tabindex="0">Nyquist 边界</span>，幅度与<span class="term" data-cat="C" data-term="t-vol04-0072" data-block="21" data-start="237" data-end="239" tabindex="0">相位</span>都会失真）；\(1800\ \mathrm{Hz}\) 折成 \(1800-2\times800=200\ \mathrm{Hz}\)；\(2600\ \mathrm{Hz}\) 折成 \(2600-3\times800=200\ \mathrm{Hz}\)。三个完全不同的输入，折成同一个 \(200\ \mathrm{Hz}\)。</p>
 
 <p>逐点验算最清楚。取 \(1000\ \mathrm{Hz}\)，样本为 \(\cos(2\pi\cdot1000\,n/800)=\cos(2\pi\cdot200\,n/800+2\pi n)=\cos(2\pi\cdot200\,n/800)\)。多出来的 \(2\pi n\) 是整圈，余弦看不见。所以这两条曲线在 \(n=0,1,2,\dots\) 上完全重合，中间那段的差别全部丢失。</p>
 
-<p>唯一有效的防线在采样之前：模拟抗混叠低通，把超过 \(f_s/2\) 的分量先压掉。所有 ADC 的第一级都是这个滤波器。采样之后再谈“去混叠”，等于要把已经合并的两份信息重新拆开，没有数学依据。</p>
+<p>唯一有效的防线在采样之前：模拟抗混叠<span class="term" data-cat="C" data-term="t-vol04-0147" data-block="23" data-start="18" data-end="20" tabindex="0">低通</span>，把超过 \(f_s/2\) 的分量先压掉。所有 ADC 的第一级都是这个滤波器。采样之后再谈“去混叠”，等于要把已经合并的两份信息重新拆开，没有数学依据。</p>
 
 <div class="wrong">
   <span class="tag">把 Nyquist 条件写成 \(f_s=2f_{\max}\)</span>
-  <p>“两倍就够了”是常见的记法错误。等号时两副本在 \(f_s/2\) 处相切，该频率上的分量在两份里的相位不同，重建结果依赖你取哪一份，取法不同答案不同。真正的条件是严格大于。工程上还要再留 \(10\%\) 以上的余量，因为抗混叠滤波器不可能做成理想矩形。</p>
+  <p>“两倍就够了”是常见的记法错误。等号时两副本在 \(f_s/2\) 处相切，该频率上的分量在两份里的相位不同，重建结果依赖你取哪一份，取法不同答案不同。真正的条件是严格大于。工程上还要再留 \(10\%\) 以上的余量，因为<span class="term" data-cat="C" data-term="t-vol04-0185" data-block="24" data-start="112" data-end="118" tabindex="0">抗混叠滤波器</span>不可能做成理想矩形。</p>
 </div>
 <h2 id="s-L3-12-04">时宽与带宽的乘积有硬下限</h2>
 
-<p>采样定理谈的是“够不够”，还有一个问题更基本：一个信号能不能同时在时间上很窄、在频率上也很窄？答案是不能，而且下限可以算出来。</p>
+<p><span class="term" data-cat="T" data-term="t-vol04-0189" data-block="26" data-start="0" data-end="4" tabindex="0">采样定理</span>谈的是“够不够”，还有一个问题更基本：一个信号能不能同时在时间上很窄、在频率上也很窄？答案是不能，而且下限可以算出来。</p>
 
 <p>设信号已归一化，\(\int|f|^2\mathrm dt=1\)，能量为 \(1\)。用二阶矩定义两个宽度：</p>
 
@@ -128,17 +129,17 @@
   \[ \Delta t^2=\int t^2|f(t)|^2\,\mathrm dt,\qquad \Delta\omega^2=\frac{1}{2\pi}\int\omega^2|\hat f(\omega)|^2\,\mathrm d\omega. \]
 </div>
 
-<p>\(\Delta t\) 是能量分布的标准差，\(\Delta\omega\) 是频谱的标准差。两个都是“弥散程度”，不是峰宽，也不是半高宽。定义换成半高宽，常数会变，结论不变。</p>
+<p>\(\Delta t\) 是能量<span class="term" data-cat="C" data-term="t-vol04-0118" data-block="28" data-start="16" data-end="18" tabindex="0">分布</span>的标准差，\(\Delta\omega\) 是<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="28" data-start="41" data-end="43" tabindex="0">频谱</span>的标准差。两个都是“弥散程度”，不是峰宽，也不是半高宽。定义换成半高宽，常数会变，结论不变。</p>
 
-<p>先把频域的宽度换成时域的积分。由 Parseval，\(\int|f'|^2\mathrm dt=\frac{1}{2\pi}\int\omega^2|\hat f|^2\mathrm d\omega\)。求导在频域就是乘 \(\mathrm i\omega\)，取模平方后 \(\mathrm i\) 消失，只剩 \(\omega^2\)。于是 \(\Delta\omega^2=\int|f'|^2\mathrm dt\)。</p>
+<p>先把频域的宽度换成时域的积分。由 Parseval，\(\int|f'|^2\mathrm dt=\frac{1}{2\pi}\int\omega^2|\hat f|^2\mathrm d\omega\)。求导在频域就是乘 \(\mathrm i\omega\)，取<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="29" data-start="133" data-end="134" tabindex="0">模</span>平方后 \(\mathrm i\) 消失，只剩 \(\omega^2\)。于是 \(\Delta\omega^2=\int|f'|^2\mathrm dt\)。</p>
 
-<p>现在对 \(tf\) 与 \(f'\) 用 Cauchy–Schwarz：</p>
+<p>现在对 \(tf\) 与 \(f'\) 用 <span class="term" data-cat="T" data-term="t-vol04-0190" data-block="30" data-start="22" data-end="36" tabindex="0">Cauchy–Schwarz</span>：</p>
 
 <div class="eq" id="eq-4-2-12-09">
   \[ \left(\int|tf|^2\mathrm dt\right)^{1/2}\left(\int|f'|^2\mathrm dt\right)^{1/2}\ge\left|\int tf\,\overline{f'}\,\mathrm dt\right|, \]
 </div>
 
-<p>左边正是 \(\Delta t\,\Delta\omega\)。右边这个积分可以凑成全导数：\(f\bar f'+f'\bar f=\dfrac{\mathrm d}{\mathrm dt}|f|^2\)，所以</p>
+<p>左边正是 \(\Delta t\,\Delta\omega\)。右边这个积分可以凑成<span class="term" data-cat="C" data-term="t-vol04-0191" data-block="31" data-start="42" data-end="45" tabindex="0">全导数</span>：\(f\bar f'+f'\bar f=\dfrac{\mathrm d}{\mathrm dt}|f|^2\)，所以</p>
 
 <div class="eq" id="eq-4-2-12-10">
   \[ \Delta t\,\Delta\omega\ge\frac12\left|\int t\,\frac{\mathrm d}{\mathrm dt}|f|^2\,\mathrm dt\right|=\frac12\left|\Bigl[t|f|^2\Bigr]_{-\infty}^{\infty}-\int|f|^2\mathrm dt\right|=\frac12. \]
@@ -166,48 +167,48 @@
   <figcaption class="lab-foot"><p>左图是波形 \(f(t)\)（按峰值归一），右图是归一化的频谱幅度。青线是当前形状，灰虚线是同一 \(\sigma\) 下的高斯作参照。把 \(\sigma\) 从 \(0.6\) 拖到 \(2\)：左图变窄时右图明显变宽，两个宽度读数交换大小，但乘积那一栏纹丝不动。换成三角或双边指数，乘积立刻跳到更大的值。</p></figcaption>
 </figure>
 
-<p>量子力学里的那条不等式是同一件事换了单位。波函数 \(\psi(x)\) 与动量空间波函数 \(\phi(p)\) 互为傅里叶变换，\(p=\hbar k\)，于是</p>
+<p>量子力学里的那条不等式是同一件事换了单位。波函数 \(\psi(x)\) 与动量空间波函数 \(\phi(p)\) 互为<span class="term" data-cat="C" data-term="t-vol04-0117" data-block="38" data-start="60" data-end="65" tabindex="0">傅里叶变换</span>，\(p=\hbar k\)，于是</p>
 
 <div class="eq" id="eq-4-2-12-11">
   \[ \Delta x\,\Delta p\ge\frac{\hbar}{2}. \]
 </div>
 
-<p>推导逐字相同：把 \(t\) 换成 \(x\)，把 \(\omega\) 换成 \(k=p/\hbar\)，常数 \(\tfrac12\) 乘上 \(\hbar\) 就成了 \(\hbar/2\)。\(\hbar\) 的作用只是单位换算，不是“量子效应”的来源。真正的来源是傅里叶变换本身：任何一对共轭变量都受这条约束，与测量仪器无关。</p>
+<p>推导逐字相同：把 \(t\) 换成 \(x\)，把 \(\omega\) 换成 \(k=p/\hbar\)，常数 \(\tfrac12\) 乘上 \(\hbar\) 就成了 \(\hbar/2\)。\(\hbar\) 的作用只是单位换算，不是“量子效应”的来源。真正的来源是傅里叶变换本身：任何一对<span class="term" data-cat="C" data-term="t-vol04-0192" data-block="39" data-start="149" data-end="153" tabindex="0">共轭变量</span>都受这条约束，与测量仪器无关。</p>
 
 <div class="wrong">
   <span class="tag">把不确定性当成仪器精度不够</span>
-  <p>“换个更好的探测器，就能同时测准位置和动量。”这句话混淆了两件事。仪器误差是统计意义上的，多做几次平均会变小；\(\Delta x\Delta p\ge\hbar/2\) 说的是同一个量子态上两个分布的标准差之积，重复测量同一个态，分布不会变窄。高斯波包已经取等号，再好的仪器也只能到这个下限。要同时压窄两个宽度，唯一的办法是改变态本身，而那要付出能量代价。</p>
+  <p>“换个更好的探测器，就能同时测准位置和动量。”这句话混淆了两件事。仪器误差是统计意义上的，多做几次平均会变小；\(\Delta x\Delta p\ge\hbar/2\) 说的是同一个量子态上两个分布的标准差之积，重复测量同一个态，分布不会变窄。<span class="term" data-cat="C" data-term="t-vol04-0193" data-block="40" data-start="123" data-end="127" tabindex="0">高斯波包</span>已经取等号，再好的仪器也只能到这个下限。要同时压窄两个宽度，唯一的办法是改变态本身，而那要付出能量代价。</p>
 </div>
 
-<p>再泼一盆冷水给“完美重建”。定理的前提是严格带限：频谱在某个 \(f_{\max}\) 之外严格为零。任何只在有限时间内存在的信号，频谱都无限宽——矩形脉冲的频谱是 sinc，旁瓣按 \(1/f\) 衰减到无穷远处。所以真实信号永远不满足前提，重建只能是近似的，误差由被折回来的那部分旁瓣能量决定。采样定理描述的是一个理想极限，工程做的是在这个极限附近讨价还价。</p>
+<p>再泼一盆冷水给“完美重建”。定理的前提是严格<span class="term" data-cat="C" data-term="t-vol04-0186" data-block="41" data-start="22" data-end="24" tabindex="0">带限</span>：频谱在某个 \(f_{\max}\) 之外严格为零。任何只在有限时间内存在的信号，频谱都无限宽——<span class="term" data-cat="C" data-term="t-vol04-0127" data-block="41" data-start="74" data-end="78" tabindex="0">矩形脉冲</span>的频谱是 <span class="term" data-cat="C" data-term="t-vol04-0113" data-block="41" data-start="83" data-end="87" tabindex="0">sinc</span>，<span class="term" data-cat="C" data-term="t-vol04-0115" data-block="41" data-start="88" data-end="90" tabindex="0">旁瓣</span>按 \(1/f\) 衰减到无穷远处。所以真实信号永远不满足前提，重建只能是近似的，误差由被折回来的那部分旁瓣能量决定。采样定理描述的是一个理想极限，工程做的是在这个极限附近讨价还价。</p>
 
-<h2 id="s-L3-12-05">有限记录：窗、泄漏与分辨率</h2>
+<h2 id="s-L3-12-05">有限记录：窗、<span class="term" data-cat="C" data-term="t-vol04-0194" data-block="42" data-start="7" data-end="9" tabindex="0">泄漏</span>与<span class="term" data-cat="C" data-term="t-vol04-0195" data-block="42" data-start="10" data-end="13" tabindex="0">分辨率</span></h2>
 
-<p>实际采样只能取有限长的一段，\(N\) 个点。这在数学上等于把无限长信号乘一个窗 \(w(t)\)，最常用的是矩形窗（在记录区间内为 \(1\)，外面为 \(0\)）。时域相乘，频域卷积，观测到的频谱是</p>
+<p>实际采样只能取有限长的一段，\(N\) 个点。这在数学上等于把无限长信号乘一个窗 \(w(t)\)，最常用的是<span class="term" data-cat="C" data-term="t-vol04-0112" data-block="43" data-start="55" data-end="58" tabindex="0">矩形窗</span>（在记录区间内为 \(1\)，外面为 \(0\)）。时域相乘，频域<span class="term" data-cat="C" data-term="t-vol04-0114" data-block="43" data-start="91" data-end="93" tabindex="0">卷积</span>，观测到的<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="43" data-start="98" data-end="100" tabindex="0">频谱</span>是</p>
 
 <div class="eq" id="eq-4-2-12-12">
   \[ \hat f_{\text{obs}}=\hat f*\hat w. \]
 </div>
 
-<p>矩形窗的频谱是 sinc，它有主瓣，也有一串衰减很慢的旁瓣。于是两个后果。</p>
+<p>矩形窗的频谱是 <span class="term" data-cat="C" data-term="t-vol04-0113" data-block="44" data-start="8" data-end="12" tabindex="0">sinc</span>，它有<span class="term" data-cat="C" data-term="t-vol04-0126" data-block="44" data-start="15" data-end="17" tabindex="0">主瓣</span>，也有一串衰减很慢的<span class="term" data-cat="C" data-term="t-vol04-0115" data-block="44" data-start="27" data-end="29" tabindex="0">旁瓣</span>。于是两个后果。</p>
 
 <p>第一是泄漏。一个纯粹的单频信号，被截断之后频谱不再是一根竖线，而是 sinc 型的主瓣加两侧的旁瓣。能量从那一根线“漏”到了邻近频率上。录得越短，主瓣越宽，漏得越厉害。</p>
 
 <p>第二是分辨率。记录长度 \(T_{\text{rec}}\) 决定频率分辨率 \(\Delta f\sim1/T_{\text{rec}}\)。要分开相差 \(1\ \mathrm{Hz}\) 的两个音，至少要录 \(1\ \mathrm{s}\)；要分开 \(0.1\ \mathrm{Hz}\)，至少要 \(10\ \mathrm{s}\)。这不是算法限制，是 \(\Delta t\Delta\omega\ge\tfrac12\) 的直接后果：时间窗口给定，频率窗口就有下限。</p>
 
-<p>补救的办法是换窗。汉宁窗、汉明窗、Blackman 窗让两端逐渐降到零，旁瓣被压低一两个数量级，泄漏随之减少。代价是主瓣变宽，分辨率下降。压低旁瓣与保持分辨率不可兼得，这正是那条不等式在工程里的样子——窗函数无非是在两个宽度之间选一个折中点。</p>
+<p>补救的办法是换窗。<span class="term" data-cat="C" data-term="t-vol04-0196" data-block="47" data-start="9" data-end="12" tabindex="0">汉宁窗</span>、汉明窗、Blackman 窗让两端逐渐降到零，旁瓣被压低一两个数量级，泄漏随之减少。代价是主瓣变宽，分辨率下降。压低旁瓣与保持分辨率不可兼得，这正是那条不等式在工程里的样子——窗函数无非是在两个宽度之间选一个折中点。</p>
 
 <div class="note">
-  <p><b>三个数一起记比背公式有用。</b>采样率决定副本间距，带宽决定副本胖瘦，两者一比就知道有没有混叠；记录长度决定频率分辨率，它与采样率无关——采样率再高，只录 \(1\ \mathrm{ms}\)，也分不开 \(1\ \mathrm{kHz}\) 附近的两个音。最后，任何“先采样后修混叠”的说法都不成立，抗混叠滤波只能放在 ADC 前面。</p>
+  <p><b>三个数一起记比背公式有用。</b><span class="term" data-cat="C" data-term="t-vol04-0181" data-block="48" data-start="13" data-end="16" tabindex="0">采样率</span>决定副本间距，带宽决定副本胖瘦，两者一比就知道有没有<span class="term" data-cat="C" data-term="t-vol04-0182" data-block="48" data-start="42" data-end="44" tabindex="0">混叠</span>；记录长度决定频率分辨率，它与采样率无关——采样率再高，只录 \(1\ \mathrm{ms}\)，也分不开 \(1\ \mathrm{kHz}\) 附近的两个音。最后，任何“先采样后修混叠”的说法都不成立，抗混叠滤波只能放在 ADC 前面。</p>
 </div>
 
 <h2 id="s-L3-12-06">练习</h2>
 
 <div class="ex">
-  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>要数字化最高频率 \(20\ \mathrm{kHz}\) 的音频，最低采样率是多少？为什么 CD 用 \(44.1\ \mathrm{kHz}\) 而不是 \(40\ \mathrm{kHz}\)？</span></p>
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>要数字化最高频率 \(20\ \mathrm{kHz}\) 的音频，最低<span class="term" data-cat="C" data-term="t-vol04-0181" data-block="50" data-start="39" data-end="42" tabindex="0">采样率</span>是多少？为什么 CD 用 \(44.1\ \mathrm{kHz}\) 而不是 \(40\ \mathrm{kHz}\)？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>最低：</b>条件是 \(f_s\gt2\times20=40\ \mathrm{kHz}\)，严格大于，所以最低值只是“略高于 \(40\ \mathrm{kHz}\)”，\(40\ \mathrm{kHz}\) 本身不合格。</p>
-    <p><b>为什么 44.1：</b>抗混叠滤波器不是理想矩形，从通带到阻带需要一个过渡带，\(40\) 到 \(44.1\ \mathrm{kHz}\) 之间的 \(4.1\ \mathrm{kHz}\) 就是留给它的；此外这个数与早期视频场频等历史标准兼容，略高于理论值也能容忍时钟抖动。</p>
+    <p><b>为什么 44.1：</b><span class="term" data-cat="C" data-term="t-vol04-0185" data-block="52" data-start="9" data-end="15" tabindex="0">抗混叠滤波器</span>不是理想矩形，从通带到阻带需要一个过渡带，\(40\) 到 \(44.1\ \mathrm{kHz}\) 之间的 \(4.1\ \mathrm{kHz}\) 就是留给它的；此外这个数与早期视频场频等历史标准兼容，略高于理论值也能容忍时钟抖动。</p>
     <p><b>要点：</b>Nyquist 是数学下限，工程要在下限之上留余量；余量的大小由滤波器的阶数与成本决定。</p>
   </div></details>
 </div>
@@ -215,21 +216,505 @@
 <div class="ex">
   <p class="q"><span class="n">2</span><span class="tag">变形</span><span>采样率 \(1000\ \mathrm{Hz}\)，输入 \(1500\ \mathrm{Hz}\) 与 \(2500\ \mathrm{Hz}\)，表观频率各是多少？两者在样本上是否相同？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p><b>折叠：</b>\(1500-1000=500\ \mathrm{Hz}\)；\(2500-2\times1000=500\ \mathrm{Hz}\)。都落在 \(f_s/2=500\ \mathrm{Hz}\) 这条边界上。</p>
+    <p><b><span class="term" data-cat="C" data-term="t-vol04-0187" data-block="55" data-start="0" data-end="2" tabindex="0">折叠</span>：</b>\(1500-1000=500\ \mathrm{Hz}\)；\(2500-2\times1000=500\ \mathrm{Hz}\)。都落在 \(f_s/2=500\ \mathrm{Hz}\) 这条边界上。</p>
     <p><b>逐点核对：</b>\(\cos(2\pi\cdot1500\,n/1000)=\cos(3\pi n)=\cos(\pi n)\)；\(\cos(2\pi\cdot2500\,n/1000)=\cos(5\pi n)=\cos(\pi n)\)。\(n\) 为整数时两者恒等，样本完全相同。</p>
-    <p><b>注意：</b>这是“临界混叠”。两个频率都正好压在 Nyquist 边界上，表观频率同为 \(500\ \mathrm{Hz}\)，且相位信息已经丢失——只用样本无法判断输入是 \(1500\) 还是 \(2500\)。这也说明条件必须写成严格大于，等号处没有安全余量。</p>
+    <p><b>注意：</b>这是“临界<span class="term" data-cat="C" data-term="t-vol04-0182" data-block="57" data-start="8" data-end="10" tabindex="0">混叠</span>”。两个频率都正好压在 <span class="term" data-cat="C" data-term="t-vol04-0188" data-block="57" data-start="22" data-end="32" tabindex="0">Nyquist 边界</span>上，表观频率同为 \(500\ \mathrm{Hz}\)，且<span class="term" data-cat="C" data-term="t-vol04-0072" data-block="57" data-start="63" data-end="65" tabindex="0">相位</span>信息已经丢失——只用样本无法判断输入是 \(1500\) 还是 \(2500\)。这也说明条件必须写成严格大于，等号处没有安全余量。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>一个只持续 \(1\ \mathrm{ms}\) 的脉冲，频谱宽度大约多少？为什么它不可能被有限采样率完美重建？</span></p>
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>一个只持续 \(1\ \mathrm{ms}\) 的脉冲，<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="58" data-start="32" data-end="34" tabindex="0">频谱</span>宽度大约多少？为什么它不可能被有限采样率完美重建？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>量级：</b>由 \(\Delta t\,\Delta f\ge\dfrac{1}{4\pi}\)（把 \(\Delta\omega=2\pi\Delta f\) 代进去），\(\Delta t\sim1\ \mathrm{ms}\) 给 \(\Delta f\sim\dfrac{1}{4\pi\times10^{-3}}\approx80\ \mathrm{Hz}\)。这只是标准差意义上的宽度。</p>
-    <p><b>真正的问题：</b>矩形脉冲的频谱是 sinc，支撑是无限宽，旁瓣按 \(1/f\) 衰减但永不截断，不是“\(80\ \mathrm{Hz}\) 以内”。标准差小，不等于支撑有限。</p>
-    <p><b>结论：</b>有限时长 \(\Rightarrow\) 频谱无限宽 \(\Rightarrow\) 不满足严格带限 \(\Rightarrow\) Nyquist 定理的前提不成立。任何有限采样率都会把无穷宽的高频折回来，只能近似：先低通到 \(f_s/2\)，把脉冲当作“带限近似”，误差由被切掉的旁瓣能量决定。</p>
+    <p><b>真正的问题：</b><span class="term" data-cat="C" data-term="t-vol04-0127" data-block="60" data-start="6" data-end="10" tabindex="0">矩形脉冲</span>的频谱是 <span class="term" data-cat="C" data-term="t-vol04-0113" data-block="60" data-start="15" data-end="19" tabindex="0">sinc</span>，支撑是无限宽，<span class="term" data-cat="C" data-term="t-vol04-0115" data-block="60" data-start="27" data-end="29" tabindex="0">旁瓣</span>按 \(1/f\) 衰减但永不截断，不是“\(80\ \mathrm{Hz}\) 以内”。标准差小，不等于支撑有限。</p>
+    <p><b>结论：</b>有限时长 \(\Rightarrow\) 频谱无限宽 \(\Rightarrow\) 不满足严格<span class="term" data-cat="C" data-term="t-vol04-0186" data-block="61" data-start="51" data-end="53" tabindex="0">带限</span> \(\Rightarrow\) Nyquist 定理的前提不成立。任何有限采样率都会把无穷宽的高频折回来，只能近似：先<span class="term" data-cat="C" data-term="t-vol04-0147" data-block="61" data-start="113" data-end="115" tabindex="0">低通</span>到 \(f_s/2\)，把脉冲当作“带限近似”，误差由被切掉的旁瓣能量决定。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L3-12">
+<h2 id="glossary-title-L3-12">本节词条 <small>62 处 · 28 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol04-0181" data-cat="C" data-name="采样率" data-status="pending">
+<summary><span class="gloss-entry-name">采样率</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">每秒取多少个样点，单位是赫兹。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">选录音和视频的参数；算数据量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="26" data-end="29" data-snippet="采样率"><button type="button" class="gloss-jump" data-block="1" data-start="26" data-end="29" data-snippet="采样率">本节开头 · 采样率</button></li>
+<li class="gloss-occ" data-block="16" data-start="42" data-end="45" data-snippet="采样率"><button type="button" class="gloss-jump" data-block="16" data-start="42" data-end="45" data-snippet="采样率">2 倍这个数从哪来 · 采样率</button></li>
+<li class="gloss-occ" data-block="18" data-start="1" data-end="4" data-snippet="采样率"><button type="button" class="gloss-jump" data-block="18" data-start="1" data-end="4" data-snippet="采样率">折叠：混叠为什么修不回来 · 采样率</button></li>
+<li class="gloss-occ" data-block="48" data-start="13" data-end="16" data-snippet="采样率"><button type="button" class="gloss-jump" data-block="48" data-start="13" data-end="16" data-snippet="采样率">有限记录：窗、泄漏与分辨率 · 采样率</button></li>
+<li class="gloss-occ" data-block="48" data-start="59" data-end="62" data-snippet="采样率"><button type="button" class="gloss-jump" data-block="48" data-start="59" data-end="62" data-snippet="采样率">有限记录：窗、泄漏与分辨率 · 采样率</button></li>
+<li class="gloss-occ" data-block="48" data-start="66" data-end="69" data-snippet="采样率"><button type="button" class="gloss-jump" data-block="48" data-start="66" data-end="69" data-snippet="采样率">有限记录：窗、泄漏与分辨率 · 采样率</button></li>
+<li class="gloss-occ" data-block="50" data-start="39" data-end="42" data-snippet="采样率"><button type="button" class="gloss-jump" data-block="50" data-start="39" data-end="42" data-snippet="采样率">练习 · 采样率</button></li>
+<li class="gloss-occ" data-block="54" data-start="3" data-end="6" data-snippet="采样率"><button type="button" class="gloss-jump" data-block="54" data-start="3" data-end="6" data-snippet="采样率">练习 · 采样率</button></li>
+<li class="gloss-occ" data-block="58" data-start="51" data-end="54" data-snippet="采样率"><button type="button" class="gloss-jump" data-block="58" data-start="51" data-end="54" data-snippet="采样率">练习 · 采样率</button></li>
+<li class="gloss-occ" data-block="61" data-start="91" data-end="94" data-snippet="采样率"><button type="button" class="gloss-jump" data-block="61" data-start="91" data-end="94" data-snippet="采样率">练习 · 采样率</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0100" data-cat="C" data-name="频谱" data-status="pending">
+<summary><span class="gloss-entry-name">频谱</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把每个频率的成分有多大画成图。横轴是频率，竖轴是振幅。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看方波只有奇次谐波；分析声音和信号。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="143" data-end="146" data-snippet="频谱图"><button type="button" class="gloss-jump" data-block="1" data-start="143" data-end="146" data-snippet="频谱图">本节开头 · 频谱图</button></li>
+<li class="gloss-occ" data-block="2" data-start="73" data-end="75" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="2" data-start="73" data-end="75" data-snippet="频谱">本节开头 · 频谱</button></li>
+<li class="gloss-occ" data-block="2" data-start="78" data-end="80" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="2" data-start="78" data-end="80" data-snippet="频谱">本节开头 · 频谱</button></li>
+<li class="gloss-occ" data-block="3" data-start="4" data-end="6" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="3" data-start="4" data-end="6" data-snippet="频谱">采样后的频谱是一排复制品 · 频谱</button></li>
+<li class="gloss-occ" data-block="9" data-start="0" data-end="2" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="9" data-start="0" data-end="2" data-snippet="频谱">采样后的频谱是一排复制品 · 频谱</button></li>
+<li class="gloss-occ" data-block="28" data-start="41" data-end="43" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="28" data-start="41" data-end="43" data-snippet="频谱">时宽与带宽的乘积有硬下限 · 频谱</button></li>
+<li class="gloss-occ" data-block="36" data-start="6" data-end="8" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="36" data-start="6" data-end="8" data-snippet="频谱">时宽与带宽的乘积有硬下限 · 频谱</button></li>
+<li class="gloss-occ" data-block="37" data-start="29" data-end="31" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="37" data-start="29" data-end="31" data-snippet="频谱">时宽与带宽的乘积有硬下限 · 频谱</button></li>
+<li class="gloss-occ" data-block="41" data-start="25" data-end="27" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="41" data-start="25" data-end="27" data-snippet="频谱">时宽与带宽的乘积有硬下限 · 频谱</button></li>
+<li class="gloss-occ" data-block="41" data-start="66" data-end="68" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="41" data-start="66" data-end="68" data-snippet="频谱">时宽与带宽的乘积有硬下限 · 频谱</button></li>
+<li class="gloss-occ" data-block="41" data-start="79" data-end="81" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="41" data-start="79" data-end="81" data-snippet="频谱">时宽与带宽的乘积有硬下限 · 频谱</button></li>
+<li class="gloss-occ" data-block="43" data-start="98" data-end="100" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="43" data-start="98" data-end="100" data-snippet="频谱">有限记录：窗、泄漏与分辨率 · 频谱</button></li>
+<li class="gloss-occ" data-block="44" data-start="4" data-end="6" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="44" data-start="4" data-end="6" data-snippet="频谱">有限记录：窗、泄漏与分辨率 · 频谱</button></li>
+<li class="gloss-occ" data-block="45" data-start="21" data-end="23" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="45" data-start="21" data-end="23" data-snippet="频谱">有限记录：窗、泄漏与分辨率 · 频谱</button></li>
+<li class="gloss-occ" data-block="58" data-start="32" data-end="34" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="58" data-start="32" data-end="34" data-snippet="频谱">练习 · 频谱</button></li>
+<li class="gloss-occ" data-block="60" data-start="11" data-end="13" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="60" data-start="11" data-end="13" data-snippet="频谱">练习 · 频谱</button></li>
+<li class="gloss-occ" data-block="61" data-start="24" data-end="26" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="61" data-start="24" data-end="26" data-snippet="频谱">练习 · 频谱</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0117" data-cat="C" data-name="傅里叶变换" data-status="pending">
+<summary><span class="gloss-entry-name">傅里叶变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把一个随时间变化的信号，算成它在每个频率上各有多强的办法。像把一段和弦听成几个单音，并量出每个音多响。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">分析声音和振动；给图像去模糊；把微分方程变成乘法。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="26" data-end="31" data-snippet="傅里叶变换"><button type="button" class="gloss-jump" data-block="2" data-start="26" data-end="31" data-snippet="傅里叶变换">本节开头 · 傅里叶变换</button></li>
+<li class="gloss-occ" data-block="5" data-start="114" data-end="119" data-snippet="傅里叶变换"><button type="button" class="gloss-jump" data-block="5" data-start="114" data-end="119" data-snippet="傅里叶变换">采样后的频谱是一排复制品 · 傅里叶变换</button></li>
+<li class="gloss-occ" data-block="38" data-start="60" data-end="65" data-snippet="傅里叶变换"><button type="button" class="gloss-jump" data-block="38" data-start="60" data-end="65" data-snippet="傅里叶变换">时宽与带宽的乘积有硬下限 · 傅里叶变换</button></li>
+<li class="gloss-occ" data-block="39" data-start="137" data-end="142" data-snippet="傅里叶变换"><button type="button" class="gloss-jump" data-block="39" data-start="137" data-end="142" data-snippet="傅里叶变换">时宽与带宽的乘积有硬下限 · 傅里叶变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0114" data-cat="C" data-name="卷积" data-status="pending">
+<summary><span class="gloss-entry-name">卷积</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把一条曲线翻个面，沿另一条滑动，每到一处把重叠部分相乘再加起来；像用一个模子把图案抹开。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算系统对输入的反应；图像模糊；两个概率分布相加。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="53" data-end="55" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="2" data-start="53" data-end="55" data-snippet="卷积">本节开头 · 卷积</button></li>
+<li class="gloss-occ" data-block="2" data-start="57" data-end="59" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="2" data-start="57" data-end="59" data-snippet="卷积">本节开头 · 卷积</button></li>
+<li class="gloss-occ" data-block="6" data-start="8" data-end="10" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="6" data-start="8" data-end="10" data-snippet="卷积">采样后的频谱是一排复制品 · 卷积</button></li>
+<li class="gloss-occ" data-block="43" data-start="91" data-end="93" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="43" data-start="91" data-end="93" data-snippet="卷积">有限记录：窗、泄漏与分辨率 · 卷积</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0118" data-cat="C" data-name="分布" data-status="pending">
+<summary><span class="gloss-entry-name">分布</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种只在“乘上别的函数再积分”时才说话的数学对象；单独看它，没有逐点的值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">描写点电荷、质点、瞬时冲击这些没有体积的东西。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="60" data-end="64" data-snippet="广义函数"><button type="button" class="gloss-jump" data-block="7" data-start="60" data-end="64" data-snippet="广义函数">采样后的频谱是一排复制品 · 广义函数</button></li>
+<li class="gloss-occ" data-block="28" data-start="16" data-end="18" data-snippet="分布"><button type="button" class="gloss-jump" data-block="28" data-start="16" data-end="18" data-snippet="分布">时宽与带宽的乘积有硬下限 · 分布</button></li>
+<li class="gloss-occ" data-block="40" data-start="98" data-end="100" data-snippet="分布"><button type="button" class="gloss-jump" data-block="40" data-start="98" data-end="100" data-snippet="分布">时宽与带宽的乘积有硬下限 · 分布</button></li>
+<li class="gloss-occ" data-block="40" data-start="116" data-end="118" data-snippet="分布"><button type="button" class="gloss-jump" data-block="40" data-start="116" data-end="118" data-snippet="分布">时宽与带宽的乘积有硬下限 · 分布</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0182" data-cat="C" data-name="混叠" data-status="pending">
+<summary><span class="gloss-entry-name">混叠</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">取样太稀时，高频假装成低频混进来的现象；老电影里车轮倒转就是它。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释画面里的假转速；判断录音里的怪音。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="134" data-end="136" data-snippet="混叠"><button type="button" class="gloss-jump" data-block="10" data-start="134" data-end="136" data-snippet="混叠">采样后的频谱是一排复制品 · 混叠</button></li>
+<li class="gloss-occ" data-block="17" data-start="3" data-end="5" data-snippet="混叠"><button type="button" class="gloss-jump" data-block="17" data-start="3" data-end="5" data-snippet="混叠">折叠：混叠为什么修不回来 · 混叠</button></li>
+<li class="gloss-occ" data-block="23" data-start="16" data-end="18" data-snippet="混叠"><button type="button" class="gloss-jump" data-block="23" data-start="16" data-end="18" data-snippet="混叠">折叠：混叠为什么修不回来 · 混叠</button></li>
+<li class="gloss-occ" data-block="23" data-start="69" data-end="71" data-snippet="混叠"><button type="button" class="gloss-jump" data-block="23" data-start="69" data-end="71" data-snippet="混叠">折叠：混叠为什么修不回来 · 混叠</button></li>
+<li class="gloss-occ" data-block="48" data-start="42" data-end="44" data-snippet="混叠"><button type="button" class="gloss-jump" data-block="48" data-start="42" data-end="44" data-snippet="混叠">有限记录：窗、泄漏与分辨率 · 混叠</button></li>
+<li class="gloss-occ" data-block="48" data-start="137" data-end="139" data-snippet="混叠"><button type="button" class="gloss-jump" data-block="48" data-start="137" data-end="139" data-snippet="混叠">有限记录：窗、泄漏与分辨率 · 混叠</button></li>
+<li class="gloss-occ" data-block="48" data-start="149" data-end="151" data-snippet="混叠"><button type="button" class="gloss-jump" data-block="48" data-start="149" data-end="151" data-snippet="混叠">有限记录：窗、泄漏与分辨率 · 混叠</button></li>
+<li class="gloss-occ" data-block="57" data-start="8" data-end="10" data-snippet="混叠"><button type="button" class="gloss-jump" data-block="57" data-start="8" data-end="10" data-snippet="混叠">练习 · 混叠</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0072" data-cat="C" data-name="相位" data-status="pending">
+<summary><span class="gloss-entry-name">相位</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">波走到了一个循环里的哪一格。像钟表指针指到几点，决定此刻是峰还是谷。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">比较入射波与反射波是否同步；判断两波叠加是加强还是抵消。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="13" data-start="135" data-end="137" data-snippet="相位"><button type="button" class="gloss-jump" data-block="13" data-start="135" data-end="137" data-snippet="相位">2 倍这个数从哪来 · 相位</button></li>
+<li class="gloss-occ" data-block="21" data-start="237" data-end="239" data-snippet="相位"><button type="button" class="gloss-jump" data-block="21" data-start="237" data-end="239" data-snippet="相位">折叠：混叠为什么修不回来 · 相位</button></li>
+<li class="gloss-occ" data-block="24" data-start="50" data-end="52" data-snippet="相位"><button type="button" class="gloss-jump" data-block="24" data-start="50" data-end="52" data-snippet="相位">折叠：混叠为什么修不回来 · 相位</button></li>
+<li class="gloss-occ" data-block="57" data-start="63" data-end="65" data-snippet="相位"><button type="button" class="gloss-jump" data-block="57" data-start="63" data-end="65" data-snippet="相位">练习 · 相位</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0183" data-cat="C" data-name="理想低通" data-status="pending">
+<summary><span class="gloss-entry-name">理想低通</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一条界线以内全放行、以外全挡死的低通；它的反应是个矩形，实际做不出来。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">推导重建公式；当工程努力靠近的目标。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="9" data-end="13" data-snippet="理想低通"><button type="button" class="gloss-jump" data-block="14" data-start="9" data-end="13" data-snippet="理想低通">2 倍这个数从哪来 · 理想低通</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0147" data-cat="C" data-name="低通" data-status="pending">
+<summary><span class="gloss-entry-name">低通</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">只让慢慢变化的成分通过、把快速抖动的成分削弱的装置。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">去掉噪声；音箱分频；采样前挡住高频。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="54" data-end="56" data-snippet="低通"><button type="button" class="gloss-jump" data-block="14" data-start="54" data-end="56" data-snippet="低通">2 倍这个数从哪来 · 低通</button></li>
+<li class="gloss-occ" data-block="23" data-start="18" data-end="20" data-snippet="低通"><button type="button" class="gloss-jump" data-block="23" data-start="18" data-end="20" data-snippet="低通">折叠：混叠为什么修不回来 · 低通</button></li>
+<li class="gloss-occ" data-block="61" data-start="113" data-end="115" data-snippet="低通"><button type="button" class="gloss-jump" data-block="61" data-start="113" data-end="115" data-snippet="低通">练习 · 低通</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0112" data-cat="C" data-name="矩形窗" data-status="pending">
+<summary><span class="gloss-entry-name">矩形窗</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">只在一段记录里等于 1、外面全是 0 的截取方式，等于硬生生剪下一段。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">截取有限长记录；分析短促信号。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="65" data-end="68" data-snippet="矩形窗"><button type="button" class="gloss-jump" data-block="14" data-start="65" data-end="68" data-snippet="矩形窗">2 倍这个数从哪来 · 矩形窗</button></li>
+<li class="gloss-occ" data-block="43" data-start="55" data-end="58" data-snippet="矩形窗"><button type="button" class="gloss-jump" data-block="43" data-start="55" data-end="58" data-snippet="矩形窗">有限记录：窗、泄漏与分辨率 · 矩形窗</button></li>
+<li class="gloss-occ" data-block="44" data-start="0" data-end="3" data-snippet="矩形窗"><button type="button" class="gloss-jump" data-block="44" data-start="0" data-end="3" data-snippet="矩形窗">有限记录：窗、泄漏与分辨率 · 矩形窗</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0113" data-cat="C" data-name="sinc" data-status="pending">
+<summary><span class="gloss-entry-name">sinc</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">形状是 sin(x) 除以 x 的那种波：中间一个高峰，两边一浪一浪慢慢矮下去。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">矩形脉冲的频谱；理想低通滤波器的重建公式。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="74" data-end="78" data-snippet="sinc"><button type="button" class="gloss-jump" data-block="14" data-start="74" data-end="78" data-snippet="sinc">2 倍这个数从哪来 · sinc</button></li>
+<li class="gloss-occ" data-block="14" data-start="89" data-end="93" data-snippet="sinc"><button type="button" class="gloss-jump" data-block="14" data-start="89" data-end="93" data-snippet="sinc">2 倍这个数从哪来 · sinc</button></li>
+<li class="gloss-occ" data-block="15" data-start="7" data-end="11" data-snippet="sinc"><button type="button" class="gloss-jump" data-block="15" data-start="7" data-end="11" data-snippet="sinc">2 倍这个数从哪来 · sinc</button></li>
+<li class="gloss-occ" data-block="15" data-start="123" data-end="127" data-snippet="sinc"><button type="button" class="gloss-jump" data-block="15" data-start="123" data-end="127" data-snippet="sinc">2 倍这个数从哪来 · sinc</button></li>
+<li class="gloss-occ" data-block="41" data-start="83" data-end="87" data-snippet="sinc"><button type="button" class="gloss-jump" data-block="41" data-start="83" data-end="87" data-snippet="sinc">时宽与带宽的乘积有硬下限 · sinc</button></li>
+<li class="gloss-occ" data-block="44" data-start="8" data-end="12" data-snippet="sinc"><button type="button" class="gloss-jump" data-block="44" data-start="8" data-end="12" data-snippet="sinc">有限记录：窗、泄漏与分辨率 · sinc</button></li>
+<li class="gloss-occ" data-block="45" data-start="34" data-end="38" data-snippet="sinc"><button type="button" class="gloss-jump" data-block="45" data-start="34" data-end="38" data-snippet="sinc">有限记录：窗、泄漏与分辨率 · sinc</button></li>
+<li class="gloss-occ" data-block="60" data-start="15" data-end="19" data-snippet="sinc"><button type="button" class="gloss-jump" data-block="60" data-start="15" data-end="19" data-snippet="sinc">练习 · sinc</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0184" data-cat="C" data-name="插值" data-status="pending">
+<summary><span class="gloss-entry-name">插值</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">手里只有几个样点，按某种规则把中间的值补出来。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">从采样点重建曲线；图像放大。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="71" data-end="73" data-snippet="插值"><button type="button" class="gloss-jump" data-block="15" data-start="71" data-end="73" data-snippet="插值">2 倍这个数从哪来 · 插值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0185" data-cat="C" data-name="抗混叠滤波器" data-status="pending">
+<summary><span class="gloss-entry-name">抗混叠滤波器</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">取样之前先把太高、会折回来的频率压掉的模拟滤波器，是唯一有效的防线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">放在模数转换器前面；录音和测量仪器的标配。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="16" data-start="126" data-end="132" data-snippet="抗混叠滤波器"><button type="button" class="gloss-jump" data-block="16" data-start="126" data-end="132" data-snippet="抗混叠滤波器">2 倍这个数从哪来 · 抗混叠滤波器</button></li>
+<li class="gloss-occ" data-block="24" data-start="112" data-end="118" data-snippet="抗混叠滤波器"><button type="button" class="gloss-jump" data-block="24" data-start="112" data-end="118" data-snippet="抗混叠滤波器">折叠：混叠为什么修不回来 · 抗混叠滤波器</button></li>
+<li class="gloss-occ" data-block="52" data-start="9" data-end="15" data-snippet="抗混叠滤波器"><button type="button" class="gloss-jump" data-block="52" data-start="9" data-end="15" data-snippet="抗混叠滤波器">练习 · 抗混叠滤波器</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0186" data-cat="C" data-name="带限" data-status="pending">
+<summary><span class="gloss-entry-name">带限</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">信号的频率只落在某条界线以内，界线之外严格为零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">采样定理的前提；判断能否完美重建。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="16" data-start="141" data-end="143" data-snippet="带限"><button type="button" class="gloss-jump" data-block="16" data-start="141" data-end="143" data-snippet="带限">2 倍这个数从哪来 · 带限</button></li>
+<li class="gloss-occ" data-block="41" data-start="22" data-end="24" data-snippet="带限"><button type="button" class="gloss-jump" data-block="41" data-start="22" data-end="24" data-snippet="带限">时宽与带宽的乘积有硬下限 · 带限</button></li>
+<li class="gloss-occ" data-block="61" data-start="51" data-end="53" data-snippet="带限"><button type="button" class="gloss-jump" data-block="61" data-start="51" data-end="53" data-snippet="带限">练习 · 带限</button></li>
+<li class="gloss-occ" data-block="61" data-start="133" data-end="135" data-snippet="带限"><button type="button" class="gloss-jump" data-block="61" data-start="133" data-end="135" data-snippet="带限">练习 · 带限</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0187" data-cat="C" data-name="折叠" data-status="pending">
+<summary><span class="gloss-entry-name">折叠</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把超过采样率一半的频率，像折纸一样折回低频段，落点就是它冒充的频率。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算混叠后看到的频率；核对采样实验的结果。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="0" data-end="2" data-snippet="折叠"><button type="button" class="gloss-jump" data-block="17" data-start="0" data-end="2" data-snippet="折叠">折叠：混叠为什么修不回来 · 折叠</button></li>
+<li class="gloss-occ" data-block="55" data-start="0" data-end="2" data-snippet="折叠"><button type="button" class="gloss-jump" data-block="55" data-start="0" data-end="2" data-snippet="折叠">练习 · 折叠</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0007" data-cat="C" data-name="模" data-status="pending">
+<summary><span class="gloss-entry-name">模</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">箭头有多长。复数 z=x+iy 的模是 √(x²+y²)，永远不会是负数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算复数的长度、判断收敛、估计积分大小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="19" data-start="24" data-end="25" data-snippet="模"><button type="button" class="gloss-jump" data-block="19" data-start="24" data-end="25" data-snippet="模">折叠：混叠为什么修不回来 · 模</button></li>
+<li class="gloss-occ" data-block="21" data-start="104" data-end="107" data-snippet="绝对值"><button type="button" class="gloss-jump" data-block="21" data-start="104" data-end="107" data-snippet="绝对值">折叠：混叠为什么修不回来 · 绝对值</button></li>
+<li class="gloss-occ" data-block="23" data-start="13" data-end="14" data-snippet="模"><button type="button" class="gloss-jump" data-block="23" data-start="13" data-end="14" data-snippet="模">折叠：混叠为什么修不回来 · 模</button></li>
+<li class="gloss-occ" data-block="29" data-start="133" data-end="134" data-snippet="模"><button type="button" class="gloss-jump" data-block="29" data-start="133" data-end="134" data-snippet="模">时宽与带宽的乘积有硬下限 · 模</button></li>
+<li class="gloss-occ" data-block="32" data-start="81" data-end="84" data-snippet="绝对值"><button type="button" class="gloss-jump" data-block="32" data-start="81" data-end="84" data-snippet="绝对值">时宽与带宽的乘积有硬下限 · 绝对值</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0188" data-cat="C" data-name="Nyquist 边界" data-status="pending">
+<summary><span class="gloss-entry-name">Nyquist 边界</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">采样率的一半，是一条分界线：比它低的频率能老实还原，比它高的会折回来。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">定滤波器截止点；判断某个频率会不会混叠。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="21" data-start="223" data-end="233" data-snippet="Nyquist 边界"><button type="button" class="gloss-jump" data-block="21" data-start="223" data-end="233" data-snippet="Nyquist 边界">折叠：混叠为什么修不回来 · Nyquist 边界</button></li>
+<li class="gloss-occ" data-block="57" data-start="22" data-end="32" data-snippet="Nyquist 边界"><button type="button" class="gloss-jump" data-block="57" data-start="22" data-end="32" data-snippet="Nyquist 边界">练习 · Nyquist 边界</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0189" data-cat="T" data-name="采样定理" data-status="pending">
+<summary><span class="gloss-entry-name">采样定理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">只要每秒取的样比信号最高频率的两倍还多，就能用这些样把原来的连续信号完整还原。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">定 CD、电话的采样率；设计数据采集卡。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="26" data-start="0" data-end="4" data-snippet="采样定理"><button type="button" class="gloss-jump" data-block="26" data-start="0" data-end="4" data-snippet="采样定理">时宽与带宽的乘积有硬下限 · 采样定理</button></li>
+<li class="gloss-occ" data-block="41" data-start="149" data-end="153" data-snippet="采样定理"><button type="button" class="gloss-jump" data-block="41" data-start="149" data-end="153" data-snippet="采样定理">时宽与带宽的乘积有硬下限 · 采样定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0190" data-cat="T" data-name="Cauchy–Schwarz" data-status="pending">
+<summary><span class="gloss-entry-name">Cauchy–Schwarz</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个东西“对齐程度”的上限：它们逐个相乘再相加，绝不超过各自长度的乘积。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">证不确定性原理；估积分大小。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="22" data-end="36" data-snippet="Cauchy–Schwarz"><button type="button" class="gloss-jump" data-block="30" data-start="22" data-end="36" data-snippet="Cauchy–Schwarz">时宽与带宽的乘积有硬下限 · Cauchy–Schwarz</button></li>
+<li class="gloss-occ" data-block="33" data-start="9" data-end="23" data-snippet="Cauchy–Schwarz"><button type="button" class="gloss-jump" data-block="33" data-start="9" data-end="23" data-snippet="Cauchy–Schwarz">时宽与带宽的乘积有硬下限 · Cauchy–Schwarz</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0191" data-cat="C" data-name="全导数" data-status="pending">
+<summary><span class="gloss-entry-name">全导数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">可以整个打包成“某一项求导”的样子，算总量时只看两头的值。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把恒等式化成边界上的差；算能量的变化。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="31" data-start="42" data-end="45" data-snippet="全导数"><button type="button" class="gloss-jump" data-block="31" data-start="42" data-end="45" data-snippet="全导数">时宽与带宽的乘积有硬下限 · 全导数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0192" data-cat="C" data-name="共轭变量" data-status="pending">
+<summary><span class="gloss-entry-name">共轭变量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">通过傅里叶变换互相挂钩的一对量，比如时间和频率、位置和动量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写不确定性关系；做时频分析。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="39" data-start="149" data-end="153" data-snippet="共轭变量"><button type="button" class="gloss-jump" data-block="39" data-start="149" data-end="153" data-snippet="共轭变量">时宽与带宽的乘积有硬下限 · 共轭变量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0193" data-cat="C" data-name="高斯波包" data-status="pending">
+<summary><span class="gloss-entry-name">高斯波包</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">形状是钟形的一小团波；它在位置和动量上的宽度乘积刚好压到下限。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">量子力学里描写接近经典的粒子；激光脉冲。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="40" data-start="123" data-end="127" data-snippet="高斯波包"><button type="button" class="gloss-jump" data-block="40" data-start="123" data-end="127" data-snippet="高斯波包">时宽与带宽的乘积有硬下限 · 高斯波包</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0127" data-cat="C" data-name="矩形脉冲" data-status="pending">
+<summary><span class="gloss-entry-name">矩形脉冲</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一段时间里恒等于 1、其余时刻都是 0 的方形信号，像一个开关按下再松开。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">数字电路的方波；测试系统反应的标配输入。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="41" data-start="74" data-end="78" data-snippet="矩形脉冲"><button type="button" class="gloss-jump" data-block="41" data-start="74" data-end="78" data-snippet="矩形脉冲">时宽与带宽的乘积有硬下限 · 矩形脉冲</button></li>
+<li class="gloss-occ" data-block="60" data-start="6" data-end="10" data-snippet="矩形脉冲"><button type="button" class="gloss-jump" data-block="60" data-start="6" data-end="10" data-snippet="矩形脉冲">练习 · 矩形脉冲</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0115" data-cat="C" data-name="旁瓣" data-status="pending">
+<summary><span class="gloss-entry-name">旁瓣</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">主峰两侧一串越来越矮的小峰，像主峰旁边的回声。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">评价滤波器好坏；解释截断带来的干扰。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="41" data-start="88" data-end="90" data-snippet="旁瓣"><button type="button" class="gloss-jump" data-block="41" data-start="88" data-end="90" data-snippet="旁瓣">时宽与带宽的乘积有硬下限 · 旁瓣</button></li>
+<li class="gloss-occ" data-block="41" data-start="142" data-end="144" data-snippet="旁瓣"><button type="button" class="gloss-jump" data-block="41" data-start="142" data-end="144" data-snippet="旁瓣">时宽与带宽的乘积有硬下限 · 旁瓣</button></li>
+<li class="gloss-occ" data-block="44" data-start="27" data-end="29" data-snippet="旁瓣"><button type="button" class="gloss-jump" data-block="44" data-start="27" data-end="29" data-snippet="旁瓣">有限记录：窗、泄漏与分辨率 · 旁瓣</button></li>
+<li class="gloss-occ" data-block="45" data-start="47" data-end="49" data-snippet="旁瓣"><button type="button" class="gloss-jump" data-block="45" data-start="47" data-end="49" data-snippet="旁瓣">有限记录：窗、泄漏与分辨率 · 旁瓣</button></li>
+<li class="gloss-occ" data-block="47" data-start="36" data-end="38" data-snippet="旁瓣"><button type="button" class="gloss-jump" data-block="47" data-start="36" data-end="38" data-snippet="旁瓣">有限记录：窗、泄漏与分辨率 · 旁瓣</button></li>
+<li class="gloss-occ" data-block="47" data-start="71" data-end="73" data-snippet="旁瓣"><button type="button" class="gloss-jump" data-block="47" data-start="71" data-end="73" data-snippet="旁瓣">有限记录：窗、泄漏与分辨率 · 旁瓣</button></li>
+<li class="gloss-occ" data-block="60" data-start="27" data-end="29" data-snippet="旁瓣"><button type="button" class="gloss-jump" data-block="60" data-start="27" data-end="29" data-snippet="旁瓣">练习 · 旁瓣</button></li>
+<li class="gloss-occ" data-block="61" data-start="146" data-end="148" data-snippet="旁瓣"><button type="button" class="gloss-jump" data-block="61" data-start="146" data-end="148" data-snippet="旁瓣">练习 · 旁瓣</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0194" data-cat="C" data-name="泄漏" data-status="pending">
+<summary><span class="gloss-entry-name">泄漏</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一段单频信号被剪短后，能量从那一根线漏到旁边频率上去的现象。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释频谱图上的毛刺；选窗函数时权衡。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="42" data-start="7" data-end="9" data-snippet="泄漏"><button type="button" class="gloss-jump" data-block="42" data-start="7" data-end="9" data-snippet="泄漏">有限记录：窗、泄漏与分辨率 · 泄漏</button></li>
+<li class="gloss-occ" data-block="45" data-start="3" data-end="5" data-snippet="泄漏"><button type="button" class="gloss-jump" data-block="45" data-start="3" data-end="5" data-snippet="泄漏">有限记录：窗、泄漏与分辨率 · 泄漏</button></li>
+<li class="gloss-occ" data-block="47" data-start="48" data-end="50" data-snippet="泄漏"><button type="button" class="gloss-jump" data-block="47" data-start="48" data-end="50" data-snippet="泄漏">有限记录：窗、泄漏与分辨率 · 泄漏</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0195" data-cat="C" data-name="分辨率" data-status="pending">
+<summary><span class="gloss-entry-name">分辨率</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">能分开的两个频率的最小间隔，大约等于记录时长的倒数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">定要录多久才能分出两个音；选测量时长。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="42" data-start="10" data-end="13" data-snippet="分辨率"><button type="button" class="gloss-jump" data-block="42" data-start="10" data-end="13" data-snippet="分辨率">有限记录：窗、泄漏与分辨率 · 分辨率</button></li>
+<li class="gloss-occ" data-block="46" data-start="3" data-end="6" data-snippet="分辨率"><button type="button" class="gloss-jump" data-block="46" data-start="3" data-end="6" data-snippet="分辨率">有限记录：窗、泄漏与分辨率 · 分辨率</button></li>
+<li class="gloss-occ" data-block="46" data-start="35" data-end="38" data-snippet="分辨率"><button type="button" class="gloss-jump" data-block="46" data-start="35" data-end="38" data-snippet="分辨率">有限记录：窗、泄漏与分辨率 · 分辨率</button></li>
+<li class="gloss-occ" data-block="47" data-start="63" data-end="66" data-snippet="分辨率"><button type="button" class="gloss-jump" data-block="47" data-start="63" data-end="66" data-snippet="分辨率">有限记录：窗、泄漏与分辨率 · 分辨率</button></li>
+<li class="gloss-occ" data-block="47" data-start="76" data-end="79" data-snippet="分辨率"><button type="button" class="gloss-jump" data-block="47" data-start="76" data-end="79" data-snippet="分辨率">有限记录：窗、泄漏与分辨率 · 分辨率</button></li>
+<li class="gloss-occ" data-block="48" data-start="53" data-end="56" data-snippet="分辨率"><button type="button" class="gloss-jump" data-block="48" data-start="53" data-end="56" data-snippet="分辨率">有限记录：窗、泄漏与分辨率 · 分辨率</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0126" data-cat="C" data-name="主瓣" data-status="pending">
+<summary><span class="gloss-entry-name">主瓣</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">频谱正中间那块最高最宽的峰，大部分能量都堆在这里。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">估一段信号的带宽；看两个相近频率能否分开。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="44" data-start="15" data-end="17" data-snippet="主瓣"><button type="button" class="gloss-jump" data-block="44" data-start="15" data-end="17" data-snippet="主瓣">有限记录：窗、泄漏与分辨率 · 主瓣</button></li>
+<li class="gloss-occ" data-block="45" data-start="41" data-end="43" data-snippet="主瓣"><button type="button" class="gloss-jump" data-block="45" data-start="41" data-end="43" data-snippet="主瓣">有限记录：窗、泄漏与分辨率 · 主瓣</button></li>
+<li class="gloss-occ" data-block="45" data-start="73" data-end="75" data-snippet="主瓣"><button type="button" class="gloss-jump" data-block="45" data-start="73" data-end="75" data-snippet="主瓣">有限记录：窗、泄漏与分辨率 · 主瓣</button></li>
+<li class="gloss-occ" data-block="47" data-start="58" data-end="60" data-snippet="主瓣"><button type="button" class="gloss-jump" data-block="47" data-start="58" data-end="60" data-snippet="主瓣">有限记录：窗、泄漏与分辨率 · 主瓣</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol04-0196" data-cat="C" data-name="汉宁窗" data-status="pending">
+<summary><span class="gloss-entry-name">汉宁窗</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两头慢慢降到零的截取方式，像给记录镶了个缓坡，旁瓣被压低很多。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">做频谱分析；减少泄漏。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="47" data-start="9" data-end="12" data-snippet="汉宁窗"><button type="button" class="gloss-jump" data-block="47" data-start="9" data-end="12" data-snippet="汉宁窗">有限记录：窗、泄漏与分辨率 · 汉宁窗</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L3-11.html"><span class="dir">上一课 · L3-11</span><span class="to">← 用变换法解微分方程</span></a></nav>
 
 </article>
@@ -380,5 +865,6 @@
 
 })();
 </script>
+<script src="../assets/glossary.js"></script>
 </body>
 </html>
