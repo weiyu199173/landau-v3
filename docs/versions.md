@@ -3,7 +3,28 @@
 发布仓库：`weiyu199173/landau-v3` ｜ 站点：https://weiyu199173.github.io/landau-v3/
 约定：每个里程碑一个标签；标签只指向已验证可用的提交，回退不改写历史。
 
-## n5-fixes-1（当前线上版本）
+## n5-extras-1（当前线上版本）
+
+| 项 | 值 |
+|---|---|
+| 日期 | 2026-12-02 |
+| 标签 | `n5-extras-1` |
+| commit | `7ade81a`（`n5-extras-1：词条拓展 2,566 条、八卷注入、新首页与启动页`） |
+| 首页 | `index.html` 改用《数理炼气篇》，星场首屏 + 光点聚「炼」启动页（`localStorage.ld-boot-v2` 记忆，刷新不重播）；内页书名仍为《从初中到朗道场论》，全站除首页外新书名出现 0 次 |
+| 拓展 | `assets/glossary-extras.js / .css`；`glossary/extras/vol01–vol08.json` 共 **2,566** 条（`status=ok` 2,406 / `partial` 160）；178 个课页（卷一 30 + 卷二至卷八 148）全部注入 |
+| 校验 | 八卷 `validate.py` errors=0；词条 14,540（1,431/2,140/1,985/1,584/1,478/2,199/2,232/1,491）；公式卡 2,104（245/233/408/371/189/238/292/128）全 PASS；32 次双宽巡检零报错 |
+| 走查 | 193 页 / 5,321 条链接 0 缺失；24 节 × 双宽、48 次词条、24 次公式卡全部通过；详见 `docs/问题记录-n5-extras-1.md`（阻断 0 / 明显 1 / 轻微 2） |
+| 回退 | `git reset --hard n5-fixes-1` 可回到本版之前（修补版） |
+
+```bash
+cd ~/Documents/landau-v3
+git fetch --tags
+git reset --hard n5-extras-1     # 本版
+git reset --hard n5-fixes-1      # 回退到修补版（无拓展、旧首页）
+git checkout n5-fixes-1 -- index.html   # 只退回旧首页
+```
+
+## n5-fixes-1
 
 | 项 | 值 |
 |---|---|
@@ -65,6 +86,7 @@ mkdir -p /tmp/n5-restore && tar -xzf backups/n5-worktree-20261202-1304.tar.gz -C
 
 | 标签/commit | 日期 | 内容 |
 |---|---|---|
+| `n5-extras-1` / `7ade81a` | 2026-12-02 | 词条拓展 2,566 条、八卷注入、新首页《数理炼气篇》 |
 | `n5-fixes-1` / `b154849` | 2026-12-02 | 修补 112 条（A 47 / B 50 / C 15），八卷校验全绿 |
 | `n5-baseline` / `f8123dd` | 2026-12-02 | 卷八上线：词条 1,491、公式卡 128 |
 | `7329478` | 2026-12-02 | 卷1–卷7 上线：词条 13,049、公式卡 1,976（含 `tools/publish.sh` 可执行位补位） |
