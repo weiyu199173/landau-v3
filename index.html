@@ -3,39 +3,559 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>从初中到朗道场论 · 第二版</title>
+<title>数理炼气篇 · 从初中到朗道场论 第二版</title>
 <meta name="author" content="朱纯">
-<link rel="stylesheet" href="sample/assets/katex.css">
+<meta name="description" content="《数理炼气篇》：从初中的数轴与方程走到场论，八卷正文、词条与公式卡三层配合，断网可读。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F7F2E7'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%231E5B5E'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="sample/assets/base.css">
+<link rel="stylesheet" href="assets/paper.css" data-ld-paper>
+<link rel="stylesheet" href="assets/landau-pack.css" data-ld-pack-css>
+<script>
+/* 主题与过场标记：在样式生效前完成，避免夜色闪烁与重复播放 */
+(function () {
+  var d = document.documentElement;
+  try {
+    var m = localStorage.getItem('ld-mode');
+    if (m === 'night') d.setAttribute('data-mode', 'night');
+    var p = localStorage.getItem('ld-palette');
+    if (p === 'a' || p === 'b') d.setAttribute('data-palette', p);
+  } catch (e) {}
+  try {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && !sessionStorage.getItem('ld-boot-v2')) {
+      d.classList.add('ld-boot');
+      /* 兜底：主脚本若未跑完，过场自行退场并放开首屏动画 */
+      setTimeout(function () { d.classList.remove('ld-boot'); }, 2000);
+    }
+  } catch (e) {}
+})();
+</script>
 <style>
-  .vols{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:44px 0 0}
-  @media (max-width:980px){ .vols{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:680px){ .vols{grid-template-columns:1fr} }
-  .vol{border:1px solid var(--rule); background:var(--page); padding:24px 26px; color:var(--ink); border-bottom:1px solid var(--rule)}
-  .vol:hover{border-color:var(--teal)}
-  .vol .k{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--teal)}
-  .vol h2{font-family:var(--serif); font-size:26px; margin:10px 0 8px}
-  .vol p{font-size:15px; color:var(--ink-2); margin:0 0 14px}
-  .vol .go{font-family:var(--mono); font-size:12px; color:var(--teal)}
-  .howto{margin:56px 0 0; padding-top:32px; border-top:1px solid var(--rule)}
-  .howto h2{font-family:var(--serif); font-size:30px; margin:0 0 14px}
-  .howto h3{font-family:var(--sans); font-size:15px; letter-spacing:.05em; color:var(--teal); margin:28px 0 8px}
-  .howto p{font-size:16.5px; line-height:1.85; color:var(--ink-2); margin:0 0 12px; max-width:46em}
-  .howto-steps{margin:0 0 14px; padding-left:1.35em; font-size:16px; line-height:1.8; color:var(--ink-2); max-width:46em}
-  .howto-steps li{margin:.42em 0}
-  .howto-case{background:var(--page); border:1px solid var(--rule); border-left:3px solid var(--teal); padding:15px 18px; margin:14px 0 6px}
-  .howto-case p{font-size:15.5px; margin:0 0 8px}
-  .howto-case p:last-child{margin-bottom:0}
-  @media (max-width:560px){
-    .howto h2{font-size:25px}
-    .howto-case{padding:12px 13px}
+/* ==========================================================================
+   首页 · 星图
+   只用现有纸色 / 夜色令牌，靠线宽、留白与缓慢动效做气势。
+   ========================================================================== */
+
+:root{
+  --home-max:1180px;
+  --home-pad:clamp(20px,5vw,64px);
+  --home-edge:max(var(--home-pad),calc((100vw - var(--home-max))/2 + var(--home-pad)));
+}
+html{overflow-x:clip}
+body.home{overflow-x:clip}
+
+/* ---------- 顶栏 ---------- */
+.home .topbar{
+  background:color-mix(in srgb,var(--paper) 86%,transparent);
+  padding-inline:var(--home-edge);
+}
+.home .brand b{font-size:13.5px; letter-spacing:.06em}
+.home .brand span{letter-spacing:.08em}
+
+/* ---------- 首屏 ---------- */
+.hero{
+  position:relative; isolation:isolate; overflow:hidden;
+  display:flex; align-items:center;
+  min-height:max(600px,calc(100vh - var(--top)));
+  min-height:max(600px,calc(100svh - var(--top)));
+  padding:clamp(44px,8vh,92px) 0 clamp(86px,10vh,118px);
+  background:
+    radial-gradient(120% 84% at 70% 32%, color-mix(in srgb,var(--ink) 3.4%, transparent), transparent 64%),
+    var(--paper);
+}
+.hero-inner,
+.catalog-inner,
+.method-inner,
+.foot-inner{
+  width:min(100%,var(--home-max));
+  margin-inline:auto;
+  padding-inline:var(--home-pad);
+}
+.hero-inner{position:relative; z-index:3}
+
+#starfield{
+  position:absolute; inset:0; z-index:0;
+  width:100%; height:100%; display:block;
+  pointer-events:none;
+}
+.hero-vignette{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:
+    linear-gradient(180deg, transparent 58%, color-mix(in srgb,var(--paper) 82%, transparent) 100%),
+    linear-gradient(90deg, color-mix(in srgb,var(--paper) 52%, transparent) 0%, transparent 44%);
+}
+html[data-mode="night"] .hero-vignette{
+  background:
+    linear-gradient(180deg, transparent 56%, color-mix(in srgb,var(--paper) 86%, transparent) 100%),
+    linear-gradient(90deg, color-mix(in srgb,var(--paper) 64%, transparent) 0%, transparent 46%);
+}
+
+.hero .series{
+  display:inline-flex; align-items:center; gap:10px;
+  margin:0 0 clamp(20px,3.4vh,32px);
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.2em;
+  color:var(--muted); white-space:nowrap;
+}
+.hero .series::before{
+  content:""; width:6px; height:6px; border-radius:50%;
+  border:1px solid var(--accent); background:var(--paper);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 9%, transparent);
+}
+.hero h1{
+  margin:0;
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(54px,9.4vw,118px);
+  line-height:1.04; letter-spacing:.055em;
+  color:var(--ink);
+  text-wrap:balance;
+}
+.hero .subtitle{
+  display:flex; align-items:center; gap:16px;
+  margin:clamp(16px,2.2vh,24px) 0 clamp(26px,4vh,40px);
+  font-family:var(--serif); font-size:clamp(17px,2.2vw,25px);
+  line-height:1.5; letter-spacing:.14em; color:var(--ink-2);
+}
+.hero .subtitle::before{
+  content:""; flex:none; width:clamp(34px,5vw,58px); height:1px;
+  background:var(--accent); opacity:.55;
+}
+.hero .lead{
+  max-width:38em; margin:0 0 13px;
+  font-family:var(--serif); font-size:clamp(15px,1.35vw,17.5px);
+  line-height:1.95; color:var(--ink-2);
+}
+.hero .lead b{color:var(--ink); font-weight:700}
+.hero .actions{
+  display:flex; align-items:center; flex-wrap:wrap; gap:16px 24px;
+  margin-top:clamp(24px,4vh,38px);
+}
+.btn-primary{
+  display:inline-flex; align-items:center; gap:14px;
+  padding:13px 22px; border:1px solid var(--ink); border-radius:2px;
+  background:var(--ink); color:var(--paper);
+  font-family:var(--sans); font-size:13.5px; letter-spacing:.12em;
+  text-decoration:none; border-bottom:1px solid var(--ink);
+  transition:background .25s var(--ease), color .25s var(--ease), gap .25s var(--ease);
+}
+.btn-primary:hover{background:transparent; color:var(--ink); gap:20px}
+.btn-primary svg{display:block; width:15px; height:15px}
+.btn-link{
+  font-family:var(--mono); font-size:11px; letter-spacing:.12em;
+  color:var(--muted); border-bottom:1px solid var(--rule);
+  transition:color .25s var(--ease), border-color .25s var(--ease);
+}
+.btn-link:hover{color:var(--ink); border-bottom-color:var(--accent)}
+.hero .hero-meta{
+  margin:clamp(22px,3.6vh,34px) 0 0;
+  font-family:var(--mono); font-size:10px; letter-spacing:.17em;
+  color:var(--muted);
+}
+
+/* 首屏边缘的坐标刻度 */
+.hero-scale{
+  position:absolute; left:var(--home-edge); right:var(--home-edge); bottom:24px;
+  z-index:2; pointer-events:none;
+  display:flex; justify-content:space-between; align-items:flex-start;
+  padding-top:9px;
+  border-top:1px solid color-mix(in srgb,var(--rule) 78%, transparent);
+  font-family:var(--mono); font-size:8.5px; letter-spacing:.18em;
+  color:var(--muted);
+}
+.hero-scale::before{
+  content:""; position:absolute; left:0; right:0; top:-1px; height:6px;
+  background-image:repeating-linear-gradient(90deg,
+    color-mix(in srgb,var(--rule) 72%, transparent) 0 1px, transparent 1px 16px);
+  opacity:.65;
+}
+.hero-decl{
+  position:absolute; right:calc(var(--home-edge) - 8px); top:17%; bottom:17%;
+  z-index:2; pointer-events:none;
+  display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end;
+  padding-right:12px; border-right:1px solid color-mix(in srgb,var(--rule) 68%, transparent);
+  font-family:var(--mono); font-size:8.5px; letter-spacing:.14em; color:var(--muted);
+}
+.hero-decl span{display:inline-flex; align-items:center; gap:7px}
+.hero-decl span::after{
+  content:""; width:6px; height:1px; background:currentColor; opacity:.55;
+}
+.hero-epoch{
+  position:absolute; right:var(--home-edge); top:clamp(22px,4vh,38px);
+  z-index:2; pointer-events:none;
+  font-family:var(--mono); font-size:8.5px; letter-spacing:.16em;
+  color:var(--muted);
+}
+
+/* 标题与引子入场 */
+@keyframes rise{
+  from{opacity:0; transform:translateY(16px)}
+  to{opacity:1; transform:none}
+}
+@media (prefers-reduced-motion: no-preference){
+  .hero .series,
+  .hero h1,
+  .hero .subtitle,
+  .hero .lead,
+  .hero .actions,
+  .hero .hero-meta{
+    opacity:0; transform:translateY(16px);
+    animation:rise 1.2s var(--ease) both;
   }
+  .hero .series{animation-delay:.05s}
+  .hero h1{animation-delay:.16s}
+  .hero .subtitle{animation-delay:.3s}
+  .hero .lead-1{animation-delay:.48s}
+  .hero .lead-2{animation-delay:.62s}
+  .hero .actions{animation-delay:.8s}
+  .hero .hero-meta{animation-delay:.94s}
+
+  /* 启动页在场时先停住，过场散去再开始 */
+  html.ld-boot .hero .series,
+  html.ld-boot .hero h1,
+  html.ld-boot .hero .subtitle,
+  html.ld-boot .hero .lead,
+  html.ld-boot .hero .actions,
+  html.ld-boot .hero .hero-meta{
+    animation-play-state:paused;
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero .series,
+  .hero h1,
+  .hero .subtitle,
+  .hero .lead,
+  .hero .actions,
+  .hero .hero-meta{
+    opacity:1; transform:none; animation:none;
+  }
+}
+
+/* ---------- 目录 ---------- */
+.catalog{
+  border-top:1px solid var(--rule-soft);
+  padding:clamp(76px,11vh,132px) 0 0;
+}
+.sec-head{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,27rem);
+  gap:clamp(24px,4vw,56px); align-items:end;
+  margin-bottom:clamp(38px,6vh,66px);
+}
+.sec-kicker{
+  display:flex; align-items:center; gap:10px;
+  margin:0 0 16px;
+  font-family:var(--mono); font-size:10px; letter-spacing:.2em;
+  color:var(--accent);
+}
+.sec-kicker::before{content:""; width:22px; height:1px; background:currentColor; opacity:.55}
+.sec-head h2{
+  margin:0; font-family:var(--serif); font-weight:700;
+  font-size:clamp(30px,4.2vw,50px); line-height:1.2; letter-spacing:.02em;
+  color:var(--ink);
+}
+.sec-note{
+  margin:0; font-family:var(--sans); font-size:13px; line-height:1.9;
+  color:var(--muted);
+}
+.sec-note b{color:var(--ink-2); font-weight:600}
+@media (max-width:860px){
+  .sec-head{grid-template-columns:1fr; align-items:start; gap:18px}
+  .sec-note{max-width:44em}
+}
+
+.chart{position:relative; border-bottom:1px solid var(--rule-soft)}
+.vol-row{
+  position:relative; cursor:pointer;
+  display:grid;
+  grid-template-columns:7.6rem 3.4rem minmax(0,1fr) auto auto;
+  align-items:center; gap:0 1.5rem;
+  padding:1.9rem 0;
+  border-top:1px solid var(--rule-soft);
+  transition:border-color .3s var(--ease);
+}
+.vol-row:first-child{border-top-color:var(--rule)}
+.vol-coord{
+  align-self:stretch; display:flex; flex-direction:column; justify-content:center;
+  border-right:1px solid var(--rule-soft); padding-right:1.3rem;
+  font-family:var(--mono); font-size:9px; line-height:1.85; letter-spacing:.1em;
+  color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.vol-coord b{font-weight:400; color:var(--accent); opacity:.8}
+.vol-no{
+  position:relative;
+  font-family:var(--mono); font-size:clamp(18px,2vw,24px);
+  letter-spacing:.04em; color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  transition:color .3s var(--ease);
+}
+.vol-no::before{
+  content:""; position:absolute; left:-2px; top:-9px;
+  width:4px; height:4px; border-radius:50%; background:var(--rule);
+  transition:background .3s var(--ease), box-shadow .3s var(--ease);
+}
+.vol-row:hover .vol-no{color:var(--accent)}
+.vol-row:hover .vol-no::before{
+  background:var(--accent);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 13%, transparent);
+}
+.vol-main{min-width:0}
+.vol-main h3{
+  margin:0 0 6px;
+  font-family:var(--serif); font-size:clamp(20px,2.2vw,27px);
+  font-weight:700; line-height:1.3; letter-spacing:.01em;
+}
+.vol-main h3 a{
+  color:var(--ink); border:0;
+  transition:color .3s var(--ease);
+}
+.vol-main h3 a::after{
+  content:""; position:absolute; inset:0; z-index:2;
+}
+.vol-row:hover .vol-main h3 a{color:var(--accent)}
+.vol-main h3 a:focus-visible{outline:2px solid var(--accent); outline-offset:4px}
+.vol-desc{
+  margin:0; max-width:46em;
+  font-family:var(--sans); font-size:12.5px; line-height:1.7;
+  color:var(--muted);
+}
+.vol-stats{
+  position:relative; z-index:1;
+  display:flex; align-items:baseline; gap:1.35rem;
+  font-variant-numeric:tabular-nums;
+}
+.vol-stat{
+  display:flex; flex-direction:column; align-items:flex-end; gap:2px;
+  min-width:3.4rem;
+}
+.vol-stat .v{
+  font-family:var(--mono); font-size:14.5px; letter-spacing:.02em;
+  color:var(--ink);
+}
+.vol-stat .k{
+  font-family:var(--sans); font-size:9.5px; letter-spacing:.12em;
+  color:var(--muted); white-space:nowrap;
+}
+.vol-actions{
+  position:relative; z-index:3; pointer-events:none;
+  display:flex; flex-direction:column; align-items:flex-end; gap:7px;
+}
+.vol-go{
+  display:inline-flex; align-items:center; gap:7px; white-space:nowrap;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em;
+  color:var(--accent);
+}
+.vol-go span{transition:transform .3s var(--ease)}
+.vol-row:hover .vol-go span{transform:translateX(4px)}
+.vol-toc{
+  pointer-events:auto;
+  font-family:var(--sans); font-size:10.5px; letter-spacing:.06em;
+  color:var(--muted); border-bottom:1px solid transparent;
+}
+.vol-toc:hover{color:var(--ink); border-bottom-color:var(--rule)}
+
+@media (max-width:1080px){
+  .vol-coord{display:none}
+  .vol-row{grid-template-columns:3rem minmax(0,1fr) auto auto; gap:0 1.1rem}
+}
+@media (max-width:820px){
+  .vol-row{
+    grid-template-columns:2.8rem minmax(0,1fr) auto;
+    grid-template-areas:
+      "no main actions"
+      "no stats stats";
+    row-gap:14px;
+    padding:1.55rem 0;
+  }
+  .vol-no{grid-area:no}
+  .vol-main{grid-area:main}
+  .vol-stats{grid-area:stats; justify-content:flex-start; gap:1.4rem}
+  .vol-actions{grid-area:actions}
+  .vol-stat{align-items:flex-start; min-width:3.2rem}
+  .vol-desc{font-size:12px}
+}
+@media (max-width:560px){
+  .vol-row{
+    grid-template-columns:2.4rem minmax(0,1fr);
+    grid-template-areas:
+      "no main"
+      "stats stats"
+      "actions actions";
+    row-gap:12px;
+    padding:1.5rem 0;
+  }
+  .vol-stats{
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:8px; justify-content:stretch;
+  }
+  .vol-stat{min-width:0; align-items:flex-start}
+  .vol-stat .v{font-size:13.5px}
+  .vol-stat .k{font-size:9px; letter-spacing:.08em}
+  .vol-main h3{font-size:20px}
+  .vol-desc{font-size:11.5px; line-height:1.65}
+  .vol-actions{
+    flex-direction:row; align-items:center; justify-content:space-between;
+    gap:12px;
+  }
+}
+
+/* ---------- 读法 ---------- */
+.method{padding:clamp(70px,10vh,118px) 0 clamp(80px,12vh,136px)}
+.method-head{margin-bottom:26px}
+.method-head .sec-kicker{margin:0 0 12px}
+.method-head h2{
+  margin:0; font-family:var(--serif); font-weight:700;
+  font-size:clamp(24px,3vw,34px); letter-spacing:.02em; color:var(--ink);
+}
+.method-list{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--rule);
+}
+.method-list li{
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:16px;
+  padding:24px 28px 28px 0;
+  border-right:1px solid var(--rule-soft);
+}
+.method-list li:nth-child(2),
+.method-list li:nth-child(3){padding-left:28px}
+.method-list li:last-child{border-right:0}
+.m-no{
+  font-family:var(--mono); font-size:10px; letter-spacing:.14em;
+  color:var(--accent); padding-top:3px;
+}
+.method-list h3{
+  margin:0 0 7px; font-family:var(--serif); font-size:20px;
+  font-weight:700; color:var(--ink);
+}
+.method-list p{
+  margin:0; font-family:var(--sans); font-size:12.5px; line-height:1.8;
+  color:var(--muted);
+}
+@media (max-width:820px){
+  .method-list{grid-template-columns:1fr}
+  .method-list li{
+    border-right:0; border-bottom:1px solid var(--rule-soft);
+    padding:22px 0;
+  }
+  .method-list li:nth-child(2),
+  .method-list li:nth-child(3){padding-left:0}
+  .method-list li:last-child{border-bottom:0}
+}
+
+/* ---------- 页脚 ---------- */
+.home-foot{padding:0}
+.home-foot .foot-inner{
+  display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap;
+  gap:12px 24px; padding-block:26px 40px;
+  font-family:var(--sans); font-size:12px; color:var(--muted);
+}
+.home-foot .foot-brand{margin:0}
+.home-foot .foot-brand b{color:var(--ink-2)}
+.foot-meta{
+  display:flex; flex-wrap:wrap; gap:8px 18px; margin:0;
+  font-family:var(--mono); font-size:10px; letter-spacing:.08em;
+}
+.foot-meta a{color:var(--muted); border-bottom:1px solid var(--rule)}
+.foot-meta a:hover{color:var(--ink); border-bottom-color:var(--accent)}
+
+/* ---------- 启动页 ---------- */
+.boot{
+  position:fixed; inset:0; z-index:300;
+  display:none; place-items:center; overflow:hidden;
+  background:var(--paper); color:var(--ink);
+  animation:bootAuto .4s ease 1.5s forwards;
+}
+html.ld-boot .boot{display:grid}
+#bootCanvas{
+  position:absolute; inset:0; display:block;
+  width:100%; height:100%;
+}
+.boot-reveal{
+  position:relative; z-index:2;
+  width:min(92vw,720px); text-align:center;
+  opacity:0; visibility:hidden; transform:translateY(8px);
+  animation:bootReveal .34s var(--ease) 1s forwards;
+}
+.boot-title{
+  margin:0;
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(30px,6vw,58px); line-height:1.2;
+  letter-spacing:.16em; text-indent:.16em;
+  color:var(--ink);
+}
+.boot-sub{
+  margin:18px 0 0;
+  font-family:var(--mono); font-size:clamp(9px,1.3vw,11px);
+  letter-spacing:.22em; color:var(--muted);
+}
+.boot-line{
+  display:block; width:min(240px,52vw); height:1px;
+  margin:20px auto 0; background:var(--rule);
+  transform:scaleX(0); transform-origin:center;
+  animation:bootLine .48s var(--ease) 1.12s forwards;
+}
+.boot.is-out{
+  animation:none !important;
+  opacity:0 !important; visibility:hidden !important;
+  transition:opacity .2s ease, visibility 0s .2s;
+}
+@keyframes bootAuto{to{opacity:0; visibility:hidden}}
+@keyframes bootReveal{to{opacity:1; visibility:visible; transform:none}}
+@keyframes bootLine{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){
+  .boot{display:none !important}
+}
+
+/* ---------- 窄屏与矮屏 ---------- */
+@media (max-width:900px){
+  .hero-decl{display:none}
+}
+@media (max-width:700px){
+  .hero-epoch{display:none}
+}
+@media (max-width:640px){
+  html{scroll-padding-top:96px}
+  .home .topbar{
+    position:sticky; top:0; flex-wrap:wrap; height:auto;
+    min-height:var(--top); padding:6px var(--home-edge); row-gap:2px;
+  }
+  .home .brand{width:auto; flex:1 1 auto; min-width:0; padding-right:8px}
+  .home .brand span{display:none}
+  .home .theme-toggle{order:1; flex:none; margin-left:auto; margin-right:0}
+  .home .topnav{order:2; width:100%; margin-left:0; overflow-x:auto}
+  .hero{
+    min-height:calc(100vh - 80px);
+    min-height:calc(100svh - 80px);
+    padding-top:clamp(30px,5.4vh,46px);
+    padding-bottom:78px;
+  }
+  .hero .series{font-size:9.5px; letter-spacing:.16em; margin-bottom:18px}
+  .hero .subtitle{gap:12px; letter-spacing:.1em; margin-bottom:26px}
+  .hero .lead{font-size:14.5px; line-height:1.85}
+  .hero .hero-meta{font-size:9px; letter-spacing:.12em}
+  .hero-scale{bottom:18px; font-size:8px; letter-spacing:.12em}
+  .btn-primary{padding:12px 18px; font-size:12.5px}
+  .home-foot .foot-inner{padding-bottom:32px}
+}
+@media (max-width:700px) and (max-height:740px){
+  .hero .hero-meta{display:none}
+  .hero .lead{font-size:14px; line-height:1.8}
+  .hero .actions{margin-top:20px}
+}
 </style>
 </head>
-<body>
+<body class="home">
+
+<!-- 首次进入的过场：光点收拢成“炼”，再散开显出书名与副标题 -->
+<div class="boot" id="boot" aria-hidden="true">
+  <canvas id="bootCanvas"></canvas>
+  <div class="boot-reveal">
+    <p class="boot-title">数理炼气篇</p>
+    <p class="boot-sub">从初中到朗道场论</p>
+    <span class="boot-line"></span>
+  </div>
+</div>
 
 <header class="topbar">
-  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>第二版</span></a>
+  <a class="brand" href="index.html"><b>数理炼气篇</b><span>从初中到朗道场论 · 第二版</span></a>
   <nav class="topnav" aria-label="卷导航">
     <a href="sample/index.html">第一卷</a>
     <a href="vol2/index.html">第二卷</a>
@@ -52,96 +572,609 @@
   <div class="readbar" aria-hidden="true"><i></i></div>
 </header>
 
-<main class="cover">
-  <div class="series">第二版 · 八卷 · 178 节 · 536 幅图</div>
-  <h1>从初中<br>到朗道场论<small>网页版 · 可拖可点的图 · 断网可读</small></h1>
-  <p class="intro">全书分八卷。第一卷从数轴走到波，管住符号、函数、三角、矢量与振动；第二卷从极限走到微分方程，把变化算清楚；第三卷把力学重写一遍，用约束、作用量与相空间取代逐点受力；第四卷打开物理学家的工具箱，复变、变换与偏微分方程一路铺到特殊函数；第五卷从光速不变出发，把时间与空间合成四维；第六卷换成高斯制，从场、高斯定律一路推到麦克斯韦方程、偶极辐射与四维张量；第七卷以等效原理为起点，把引力改写成时空曲率，从度规、联络、黎曼张量走到爱因斯坦方程、史瓦西解、黑洞热力学与宇宙学；第八卷回到场论本体，从拉格朗日密度、标量场与电磁场一路推到能动张量、多极展开、程函近似、爱因斯坦–希尔伯特作用量与能量动量赝张量，最后收口到史瓦西解、引力红移与 FRW 宇宙学。每节一个页面，公式由本地 KaTeX 渲染，图为内联 SVG，没有外部资源。</p>
+<main>
+  <section class="hero" id="top">
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
 
-  <section class="howto" id="howto">
-    <h2>怎么用这套书</h2>
-    <p>这套资料不是拿来从头读到尾的。正文负责把话讲清，AI 负责陪你把每一句问透，笔记负责把问过的东西留下来。读、问、注、考，四步走完才算过了一节。</p>
-
-    <h3>一、方法：把书交给 AI，用输出倒逼输入</h3>
-    <ol class="howto-steps">
-      <li>把仓库地址或站点地址交给 AI，说明你要它按“边学边注”的方式陪读。</li>
-      <li>在页面上选中任何一句，半句也行；浮条出现后点“复制锚点”。</li>
-      <li>把锚点粘给 AI 提问。AI 答完，再回到书里：这一句标红，旁边补一段小字注——这讲的是什么、为什么容易绊住、和哪一节相连。</li>
-      <li>值得考的地方，让 AI 出一道自测。答完角上标 \(\checkmark\) 或 \(\times\)；答错保留，并补一句提醒。</li>
-      <li>这些注和题一点点累积成本人批注本。<a href="progress.html">进度页</a>显示学到哪一节、哪节有几条注、几道题、答对几道。</li>
-    </ol>
-    <p>“用输出倒逼输入”是说：不问、不写、不答，读过的很容易只剩眼熟；把一句话讲出来、把一道题答错，才知道自己卡在哪里。“边学边改书”是说：注不是读后感，是下一次修订的线索；哪一句让你绊住，哪一句就该在书里留下标记，下一版就改那里。</p>
-
-    <h3>二、案例：从第一卷首页的一问开始</h3>
-    <p>在第一卷首页选中“全书分八卷……第八卷回到场论本体……”这一段，问 AI：为什么极限要放到第二卷。回答可以压成三层。</p>
-    <div class="howto-case">
-      <p><b>第一层，第一卷的活儿是把符号练成肌肉记忆。</b>数轴、不等式、函数、三角、矢量、振动，全是在练手上的活。ε-δ 的门槛在不等式运算，不在极限概念本身；不等式没过关，极限只会变成背定义。</p>
-      <p><b>第二层，先有“变”的物理图像，再抽象。</b>振动放在极限之前，是因为手里先有一个活生生的变：振子的速度是位置的变化率，加速度又是速度的变化率。有了这个图像，再去看“无限逼近”，极限就不是凭空掉下来的形式。</p>
-      <p><b>第三层，第二卷才接得上第三卷。</b>第二卷从极限推到微分方程，把“变化”写成一套语言；第三卷才敢用作用量、变分重写力学。第一卷造工具，第二卷造语言，第三卷用语言重写力学。顺序不是难度排序，是依赖排序。</p>
+    <div class="hero-epoch" aria-hidden="true">EPOCH 2026.12 · J2000.0</div>
+    <div class="hero-decl" aria-hidden="true">
+      <span>+60°</span><span>+30°</span><span>0°</span><span>−30°</span>
     </div>
-    <p>这条问答落到页面上是这样的。原句里“第二卷从极限走到微分方程，把变化算清楚”标红，句末带序号；旁边的小字注写：“我原来以为极限只是第二卷的技术门槛。回头看，第一卷真正练的是不等式和符号的肌肉记忆；没有振动里那个‘速度是位置的变化率’，ε-δ 只剩形式。极限放在第二卷，是因为它要接着把变化写成语言，而不是因为概念本身更难。”注的末尾挂一道自测：“为什么 ε-δ 放在振动之后，而不是紧接函数？”选项里正确的一条是“要先有速度是位置变化率的物理图像，抽象才有落点”。答对，角上标 \(\checkmark\)；答错，角上标 \(\times\)，下面补一句“先回到振子那节的图，看速度怎么由位置求出来”，题不消失，提醒也留着。</p>
+    <div class="hero-scale" aria-hidden="true">
+      <span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>24h</span>
+    </div>
 
-    <h3>三、操作说明</h3>
-    <p>把仓库地址 <span class="mono">https://github.com/weiyu199173/landau</span> 或站点地址 <span class="mono">https://37mhhzstkdh3jagfcbu.traesite.cn</span> 交给 AI，直接说：“按这本书的边学边注方式陪我读。我选中一句，你把锚点接住，先讲清楚，再把注写进 notes/volN.json，值得考就出一道自测。”打开任意一节，选中要问的句子，点浮条上的“复制锚点”，把复制到的两行粘给 AI 即可。锚点长这样：</p>
-    <div class="howto-case"><p class="mono" style="font-size:13.5px">vol7/L6-13#eecce4ca<br>“在赤道面 θ=π/2 上，史瓦西时空”</p></div>
-    <p>AI 拿到锚点后，会在对应卷的 <span class="mono">notes/volN.json</span> 里追加一条记录，写明前后文、原句、笔记和可选的题；下一次打开页面，红标、小字注和自测就出现在原位。找不到原句时不会静默丢掉，会落到本节末尾的“本节补充注”里，并注明原句已改动。</p>
+    <div class="hero-inner">
+      <p class="series">第二版 · 八卷 · 178 节</p>
+      <h1>数理炼气篇</h1>
+      <p class="subtitle">从初中到朗道场论</p>
+      <p class="lead lead-1">朗道那十卷是结丹篇，这本只到炼气；可炼气不过，也谈不上去结丹。这套书从初中的数轴与方程起步，经极限、力学、数学工具、相对论、电磁场、引力，一路走到场论，覆盖理论物理最低标准的主要科目。</p>
+      <p class="lead lead-2">它写给愿意自己动笔、也愿意被追问的读者：不必先学完微积分，但不能只读不写。正文是主干，术语旁的词条给定义、来历与易混点，关键式子另有公式卡；读到不懂的词就点词条，推不过去的式子就翻公式卡。每节一页，图可拖可点，断网也能读。</p>
+      <div class="actions">
+        <a class="btn-primary" href="#catalog">
+          <span>开始阅读</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+        </a>
+        <a class="btn-link" href="#method">怎么读</a>
+      </div>
+      <p class="hero-meta">朱纯 著 · 图可拖可点 · 断网可读</p>
+    </div>
   </section>
 
-  <div class="vols">
-    <a class="vol" href="sample/index.html">
-      <div class="k">第 1 卷 · 5 章 · 30 节</div>
-      <h2>从数轴到波</h2>
-      <p>代数、函数、三角与解析几何、矢量与力、能量与振动。72 幅图，大半可交互。</p>
-      <div class="go">进入第一卷目录 →</div>
-    </a>
-    <a class="vol" href="vol2/index.html">
-      <div class="k">第 2 卷 · 4 章 · 28 节</div>
-      <h2>从极限到方程</h2>
-      <p>极限与微分、级数与积分、多元与场、微分方程。80 幅图，大半可交互。</p>
-      <div class="go">进入第二卷目录 →</div>
-    </a>
-    <a class="vol" href="vol3/index.html">
-      <div class="k">第 3 卷 · 4 章 · 19 节</div>
-      <h2>从约束到相空间</h2>
-      <p>拉格朗日力学、最小作用量与对称性、刚体、哈密顿力学。58 幅图，大半可交互。</p>
-      <div class="go">进入第三卷目录 →</div>
-    </a>
-    <a class="vol" href="vol4/index.html">
-      <div class="k">第 4 卷 · 4 章 · 23 节</div>
-      <h2>从复平面到特殊函数</h2>
-      <p>复变函数、傅里叶与积分变换、偏微分方程、特殊函数与渐近。72 幅图，大半可交互。</p>
-      <div class="go">进入第四卷目录 →</div>
-    </a>
-    <a class="vol" href="vol5/index.html">
-      <div class="k">第 5 卷 · 3 章 · 23 节</div>
-      <h2>从光速到四维时空</h2>
-      <p>相对性原理与洛伦兹变换、四维运动学与动力学、相对论电动力学接口。72 幅图，大半可交互。</p>
-      <div class="go">进入第五卷目录 →</div>
-    </a>
-    <a class="vol" href="vol6/index.html">
-      <div class="k">第 6 卷 · 4 章 · 23 节</div>
-      <h2>从场到电磁波</h2>
-      <p>高斯制、静场与高斯定律、麦克斯韦方程与电磁波、电流与辐射、四维张量。72 幅图，大半可交互。</p>
-      <div class="go">进入第六卷目录 →</div>
-    </a>
-    <a class="vol" href="vol7/index.html">
-      <div class="k">第 7 卷 · 5 章 · 22 节</div>
-      <h2>从等效原理到弯曲时空</h2>
-      <p>微分几何基础、曲率与爱因斯坦方程、史瓦西解与经典检验、黑洞与宇宙学。72 幅图，大半可交互。</p>
-      <div class="go">进入第七卷目录 →</div>
-    </a>
-    <a class="vol" href="vol8/index.html">
-      <div class="k">第 8 卷 · 3 章 · 10 节</div>
-      <h2>从作用量到场方程</h2>
-      <p>拉格朗日密度、标量场与电磁场、能动张量与多极展开、爱因斯坦–希尔伯特作用量、赝张量与宇宙学红移。38 幅图，大半可交互。</p>
-      <div class="go">进入第八卷目录 →</div>
-    </a>
-  </div>
+  <section class="catalog" id="catalog">
+    <div class="catalog-inner">
+      <header class="sec-head">
+        <div>
+          <p class="sec-kicker">星图 · 八卷 · 32 章 · 178 节</p>
+          <h2>沿依赖顺序，<br>从数轴走到场论</h2>
+        </div>
+        <p class="sec-note">朗道十卷是结丹篇；这本只做炼气这一档，先把最低标准的地基打实。八卷按依赖排序，每行标出章、节、词条与公式卡，点整行进入首课。</p>
+      </header>
 
-  <p style="font-size:15.5px;color:var(--muted);margin-top:28px">视觉规范与图文约定见 <a href="spec.html">《第二版视觉与图文规范》</a>。</p>
+      <div class="chart">
+        <article class="vol-row">
+          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 00h 00m</span><span><b>δ</b> +41°</span></span>
+          <span class="vol-no" aria-hidden="true">01</span>
+          <div class="vol-main">
+            <h3><a href="sample/L0-01.html">从数轴到波</a></h3>
+            <p class="vol-desc">代数、函数、三角与解析几何、矢量与力、能量与振动</p>
+          </div>
+          <div class="vol-stats">
+            <span class="vol-stat"><span class="v">5</span><span class="k">章</span></span>
+            <span class="vol-stat"><span class="v">30</span><span class="k">节</span></span>
+            <span class="vol-stat"><span class="v">1,431</span><span class="k">词条</span></span>
+            <span class="vol-stat"><span class="v">245</span><span class="k">公式卡</span></span>
+          </div>
+          <div class="vol-actions">
+            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
+            <a class="vol-toc" href="sample/index.html">卷目录</a>
+          </div>
+        </article>
+
+        <article class="vol-row">
+          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 03h 12m</span><span><b>δ</b> +38°</span></span>
+          <span class="vol-no" aria-hidden="true">02</span>
+          <div class="vol-main">
+            <h3><a href="vol2/L1-01.html">从极限到方程</a></h3>
+            <p class="vol-desc">极限与微分、级数与积分、多元与场、微分方程</p>
+          </div>
+          <div class="vol-stats">
+            <span class="vol-stat"><span class="v">4</span><span class="k">章</span></span>
+            <span class="vol-stat"><span class="v">28</span><span class="k">节</span></span>
+            <span class="vol-stat"><span class="v">2,140</span><span class="k">词条</span></span>
+            <span class="vol-stat"><span class="v">233</span><span class="k">公式卡</span></span>
+          </div>
+          <div class="vol-actions">
+            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
+            <a class="vol-toc" href="vol2/index.html">卷目录</a>
+          </div>
+        </article>
+
+        <article class="vol-row">
+          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 06h 24m</span><span><b>δ</b> +34°</span></span>
+          <span class="vol-no" aria-hidden="true">03</span>
+          <div class="vol-main">
+            <h3><a href="vol3/L2-01.html">从约束到相空间</a></h3>
+            <p class="vol-desc">拉格朗日力学、最小作用量与对称性、刚体、哈密顿力学</p>
+          </div>
+          <div class="vol-stats">
+            <span class="vol-stat"><span class="v">4</span><span class="k">章</span></span>
+            <span class="vol-stat"><span class="v">19</span><span class="k">节</span></span>
+            <span class="vol-stat"><span class="v">1,985</span><span class="k">词条</span></span>
+            <span class="vol-stat"><span class="v">408</span><span class="k">公式卡</span></span>
+          </div>
+          <div class="vol-actions">
+            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
+            <a class="vol-toc" href="vol3/index.html">卷目录</a>
+          </div>
+        </article>
+
+        <article class="vol-row">
+          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 09h 36m</span><span><b>δ</b> +30°</span></span>
+          <span class="vol-no" aria-hidden="true">04</span>
+          <div class="vol-main">
+            <h3><a href="vol4/L3-01.html">从复平面到特殊函数</a></h3>
+            <p class="vol-desc">复变函数、傅里叶与积分变换、偏微分方程、特殊函数与渐近</p>
+          </div>
+          <div class="vol-stats">
+            <span class="vol-stat"><span class="v">4</span><span class="k">章</span></span>
+            <span class="vol-stat"><span class="v">23</span><span class="k">节</span></span>
+            <span class="vol-stat"><span class="v">1,584</span><span class="k">词条</span></span>
+            <span class="vol-stat"><span class="v">371</span><span class="k">公式卡</span></span>
+          </div>
+          <div class="vol-actions">
+            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
+            <a class="vol-toc" href="vol4/index.html">卷目录</a>
+          </div>
+        </article>
+
+        <article class="vol-row">
+          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 12h 48m</span><span><b>δ</b> +26°</span></span>
+          <span class="vol-no" aria-hidden="true">05</span>
+          <div class="vol-main">
+            <h3><a href="vol5/L4-01.html">从光速到四维时空</a></h3>
+            <p class="vol-desc">相对性原理与洛伦兹变换、四维运动学与动力学、相对论电动力学接口</p>
+          </div>
+          <div class="vol-stats">
+            <span class="vol-stat"><span class="v">3</span><span class="k">章</span></span>
+            <span class="vol-stat"><span class="v">23</span><span class="k">节</span></span>
+            <span class="vol-stat"><span class="v">1,478</span><span class="k">词条</span></span>
+            <span class="vol-stat"><span class="v">189</span><span class="k">公式卡</span></span>
+          </div>
+          <div class="vol-actions">
+            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
+            <a class="vol-toc" href="vol5/index.html">卷目录</a>
+          </div>
+        </article>
+
+        <article class="vol-row">
+          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 16h 00m</span><span><b>δ</b> +22°</span></span>
+          <span class="vol-no" aria-hidden="true">06</span>
+          <div class="vol-main">
+            <h3><a href="vol6/L5-01.html">从场到电磁波</a></h3>
+            <p class="vol-desc">高斯制、静场与高斯定律、麦克斯韦方程与电磁波、电流与辐射、四维张量</p>
+          </div>
+          <div class="vol-stats">
+            <span class="vol-stat"><span class="v">4</span><span class="k">章</span></span>
+            <span class="vol-stat"><span class="v">23</span><span class="k">节</span></span>
+            <span class="vol-stat"><span class="v">2,199</span><span class="k">词条</span></span>
+            <span class="vol-stat"><span class="v">238</span><span class="k">公式卡</span></span>
+          </div>
+          <div class="vol-actions">
+            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
+            <a class="vol-toc" href="vol6/index.html">卷目录</a>
+          </div>
+        </article>
+
+        <article class="vol-row">
+          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 19h 12m</span><span><b>δ</b> +18°</span></span>
+          <span class="vol-no" aria-hidden="true">07</span>
+          <div class="vol-main">
+            <h3><a href="vol7/L6-01.html">从等效原理到弯曲时空</a></h3>
+            <p class="vol-desc">微分几何基础、曲率与爱因斯坦方程、史瓦西解与经典检验、黑洞与宇宙学</p>
+          </div>
+          <div class="vol-stats">
+            <span class="vol-stat"><span class="v">5</span><span class="k">章</span></span>
+            <span class="vol-stat"><span class="v">22</span><span class="k">节</span></span>
+            <span class="vol-stat"><span class="v">2,232</span><span class="k">词条</span></span>
+            <span class="vol-stat"><span class="v">292</span><span class="k">公式卡</span></span>
+          </div>
+          <div class="vol-actions">
+            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
+            <a class="vol-toc" href="vol7/index.html">卷目录</a>
+          </div>
+        </article>
+
+        <article class="vol-row">
+          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 22h 24m</span><span><b>δ</b> +14°</span></span>
+          <span class="vol-no" aria-hidden="true">08</span>
+          <div class="vol-main">
+            <h3><a href="vol8/L7-01.html">从作用量到场方程</a></h3>
+            <p class="vol-desc">拉格朗日密度、标量场与电磁场、能动张量、爱因斯坦–希尔伯特作用量、宇宙学</p>
+          </div>
+          <div class="vol-stats">
+            <span class="vol-stat"><span class="v">3</span><span class="k">章</span></span>
+            <span class="vol-stat"><span class="v">10</span><span class="k">节</span></span>
+            <span class="vol-stat"><span class="v">1,491</span><span class="k">词条</span></span>
+            <span class="vol-stat"><span class="v">128</span><span class="k">公式卡</span></span>
+          </div>
+          <div class="vol-actions">
+            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
+            <a class="vol-toc" href="vol8/index.html">卷目录</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <div class="method-inner">
+      <div class="method-head">
+        <p class="sec-kicker">读法</p>
+        <h2>正文、词条、公式卡</h2>
+      </div>
+      <ol class="method-list">
+        <li>
+          <span class="m-no">01</span>
+          <div>
+            <h3>先读正文</h3>
+            <p>每节一页，图可拖可点。公式由本地 KaTeX 渲染，断网也能读。</p>
+          </div>
+        </li>
+        <li>
+          <span class="m-no">02</span>
+          <div>
+            <h3>点开词条</h3>
+            <p>正文里带虚线的术语都能点。词条给定义、来历、用在哪里，以及容易混淆的地方。</p>
+          </div>
+        </li>
+        <li>
+          <span class="m-no">03</span>
+          <div>
+            <h3>翻公式卡</h3>
+            <p>关键式子另有公式卡，单独摊开推导与条件；正文不为了排版把式子拆碎。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
 </main>
 
-<footer class="foot"><b>从初中到朗道场论</b> · 第二版 · 朱纯 著 · 断网可读</footer>
+<footer class="foot home-foot">
+  <div class="foot-inner">
+    <p class="foot-brand"><b>数理炼气篇</b> · 从初中到朗道场论 · 第二版 · 朱纯 著</p>
+    <p class="foot-meta">
+      <span>版本 2.0</span>
+      <span>最近更新 2026-12-02</span>
+      <a href="spec.html">视觉与图文规范</a>
+    </p>
+  </div>
+</footer>
 
+<script>window.LANDAU_PACK = { symbols: false, notes: false };</script>
 <script src="assets/landau-pack.js"></script>
+<script>
+/* 启动页：光点收拢成“炼”字，再散开显出书名；可随时跳过 */
+(function () {
+  var boot = document.getElementById('boot');
+  if (!boot) return;
+  var root = document.documentElement;
+  var active = root.classList.contains('ld-boot');
+  if (!active) {
+    if (boot.parentNode) boot.parentNode.removeChild(boot);
+    return;
+  }
+  try { sessionStorage.setItem('ld-boot-v2', '1'); } catch (e) {}
+
+  var canvas = document.getElementById('bootCanvas');
+  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  var W = 0, H = 0, dpr = 1;
+  var pts = [];
+  var started = performance.now();
+  var raf = 0;
+  var done = false;
+  var colors = { accent: '#1f5c5f', ink: '#1c1b18' };
+
+  function readColors() {
+    var cs = getComputedStyle(root);
+    colors.accent = (cs.getPropertyValue('--accent') || '').trim() || colors.accent;
+    colors.ink = (cs.getPropertyValue('--ink') || '').trim() || colors.ink;
+  }
+
+  function buildPoints() {
+    pts = [];
+    if (!ctx) return;
+    var size = Math.min(Math.max(Math.min(W, H) * 0.42, 150), 300);
+    var pad = Math.ceil(size * 0.36);
+    var off = document.createElement('canvas');
+    off.width = off.height = Math.ceil(size + pad * 2);
+    var g = off.getContext('2d');
+    if (!g) return;
+    var serif = (getComputedStyle(root).getPropertyValue('--serif') || '').trim() || 'serif';
+    g.fillStyle = '#000';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = size + 'px ' + serif;
+    g.fillText('炼', off.width / 2, off.height / 2);
+    var data;
+    try { data = g.getImageData(0, 0, off.width, off.height).data; } catch (e) { return; }
+    var step = Math.max(3, Math.round(size / 58));
+    var targets = [];
+    for (var y = 0; y < off.height; y += step) {
+      for (var x = 0; x < off.width; x += step) {
+        if (data[(y * off.width + x) * 4 + 3] > 150) {
+          targets.push({ x: W / 2 + (x - off.width / 2), y: H / 2 + (y - off.height / 2) });
+        }
+      }
+    }
+    if (!targets.length) return;
+    for (var i = targets.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = targets[i]; targets[i] = targets[j]; targets[j] = t;
+    }
+    if (targets.length > 560) targets.length = 560;
+    var radius = Math.max(W, H) * 0.55;
+    for (var k = 0; k < targets.length; k++) {
+      var a = Math.random() * Math.PI * 2;
+      var r = radius * (0.45 + Math.random() * 0.75);
+      pts.push({
+        sx: W / 2 + Math.cos(a) * r,
+        sy: H / 2 + Math.sin(a) * r * 0.82,
+        tx: targets[k].x,
+        ty: targets[k].y,
+        dx: (Math.random() - 0.5) * 130,
+        dy: (Math.random() - 0.5) * 100,
+        r: 0.9 + Math.random() * 1.5,
+        d: Math.random() * 0.22
+      });
+    }
+  }
+
+  function resize() {
+    if (!canvas || !ctx) return;
+    W = window.innerWidth;
+    H = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildPoints();
+  }
+
+  function draw(now) {
+    if (done || !ctx) return;
+    var t = (now - started) / 1000;
+    var converge = 0.9, hold = 0.98, dissipate = 1.18;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i], x, y, a;
+      if (t < converge) {
+        var k = Math.max(0, Math.min(1, (t - p.d) / (converge - p.d)));
+        k = 1 - Math.pow(1 - k, 3);
+        x = p.sx + (p.tx - p.sx) * k;
+        y = p.sy + (p.ty - p.sy) * k;
+        a = Math.min(1, k * 1.7);
+      } else if (t < hold) {
+        x = p.tx; y = p.ty; a = 1;
+      } else {
+        var ql = Math.min(1, (t - hold) / (dissipate - hold));
+        var q = ql * ql;
+        x = p.tx + p.dx * q;
+        y = p.ty + p.dy * q;
+        a = Math.max(0, 1 - ql);
+      }
+      ctx.globalAlpha = a * 0.9;
+      ctx.fillStyle = colors.accent;
+      ctx.beginPath(); ctx.arc(x, y, p.r, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = a * 0.12;
+      ctx.beginPath(); ctx.arc(x, y, p.r * 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (t < dissipate + 0.2) raf = requestAnimationFrame(draw);
+    else raf = 0;
+  }
+
+  function end() {
+    if (done) return;
+    done = true;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    boot.classList.add('is-out');
+    root.classList.remove('ld-boot');
+    setTimeout(function () {
+      if (boot.parentNode) boot.parentNode.removeChild(boot);
+      window.dispatchEvent(new Event('ld-bootdone'));
+    }, 220);
+  }
+
+  boot.addEventListener('pointerdown', end, { once: true });
+  window.addEventListener('keydown', end, { once: true });
+  setTimeout(end, 1600);
+
+  readColors();
+  resize();
+  window.addEventListener('resize', function () {
+    clearTimeout(window.__bootT);
+    window.__bootT = setTimeout(function () { resize(); }, 160);
+  });
+  raf = requestAnimationFrame(draw);
+})();
+
+/* 首屏星场：三层星空，极慢水平漂移，滚动视差错开 */
+(function () {
+  var canvas = document.getElementById('starfield');
+  if (!canvas) return;
+  var hero = canvas.closest ? canvas.closest('.hero') : canvas.parentNode;
+  var ctx = canvas.getContext ? canvas.getContext('2d') : null;
+  if (!hero || !ctx) return;
+
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bootPending = root.classList.contains('ld-boot');
+  var W = 0, H = 0, dpr = 1, heroTop = 0;
+  var stars = [];
+  var raf = 0, running = false, last = 0;
+  var colors = { ink: '#1c1b18', rule: '#d5ccb9', accent: '#1f5c5f' };
+  var night = false;
+
+  function readColors() {
+    var cs = getComputedStyle(root);
+    colors.ink = (cs.getPropertyValue('--ink') || '').trim() || colors.ink;
+    colors.rule = (cs.getPropertyValue('--rule') || '').trim() || colors.rule;
+    colors.accent = (cs.getPropertyValue('--accent') || '').trim() || colors.accent;
+    night = root.getAttribute('data-mode') === 'night';
+  }
+
+  function seeded(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function buildStars() {
+    var rnd = seeded(20261202);
+    var total = Math.round(Math.min(520, Math.max(180, W * H / 3600)));
+    stars = [];
+    var layers = [
+      { share: 0.55, speed: 0.004, par: 0.04, r: [0.5, 1.0], a: [0.22, 0.42] },
+      { share: 0.31, speed: 0.008, par: 0.10, r: [0.7, 1.4], a: [0.32, 0.60] },
+      { share: 0.14, speed: 0.014, par: 0.18, r: [1.0, 1.9], a: [0.42, 0.80] }
+    ];
+    for (var li = 0; li < layers.length; li++) {
+      var L = layers[li];
+      var n = Math.round(total * L.share);
+      for (var i = 0; i < n; i++) {
+        stars.push({
+          x: rnd() * (W + 240) - 120,
+          y: rnd() * (H + 240) - 120,
+          r: L.r[0] + rnd() * (L.r[1] - L.r[0]),
+          a: L.a[0] + rnd() * (L.a[1] - L.a[0]),
+          sp: L.speed,
+          par: L.par,
+          ph: rnd() * Math.PI * 2,
+          tw: rnd() < 0.35,
+          cross: li > 0 && rnd() < 0.22,
+          streak: li === 2 && rnd() < 0.18
+        });
+      }
+    }
+  }
+
+  function resize() {
+    var rect = hero.getBoundingClientRect();
+    W = Math.max(1, Math.round(rect.width));
+    H = Math.max(1, Math.round(rect.height));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    heroTop = hero.offsetTop;
+    buildStars();
+    draw(performance.now());
+  }
+
+  function draw(now) {
+    if (!W || !H) return;
+    var t = now || 0;
+    var scroll = Math.max(0, Math.min(H, window.scrollY - heroTop));
+    ctx.clearRect(0, 0, W, H);
+
+    var step = W < 640 ? 72 : 96;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = colors.rule;
+    ctx.globalAlpha = night ? 0.26 : 0.32;
+    ctx.beginPath();
+    for (var gx = step; gx < W; gx += step) { ctx.moveTo(gx + 0.5, 0); ctx.lineTo(gx + 0.5, H); }
+    for (var gy = step; gy < H; gy += step) { ctx.moveTo(0, gy + 0.5); ctx.lineTo(W, gy + 0.5); }
+    ctx.stroke();
+
+    ctx.globalAlpha = night ? 0.24 : 0.3;
+    ctx.beginPath(); ctx.moveTo(0, H * 0.63); ctx.lineTo(W, H * 0.63); ctx.stroke();
+
+    var cr = Math.min(W, H) * (W < 640 ? 0.34 : 0.4);
+    ctx.globalAlpha = night ? 0.18 : 0.24;
+    ctx.beginPath(); ctx.arc(W * 0.72, H * 0.42, cr, 0, Math.PI * 2); ctx.stroke();
+
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var drift = (t * s.sp) % (W + 240);
+      var x = (s.x + drift) % (W + 240) - 120;
+      var y = (s.y + scroll * s.par) % (H + 240) - 120;
+      var a = s.a * (night ? 1.22 : 1.0);
+      if (s.tw && !reduce) a *= 0.72 + 0.28 * Math.sin(t * 0.0009 + s.ph);
+      if (a <= 0.01) continue;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = (i % 17 === 0) ? colors.accent : colors.ink;
+      if (s.cross) {
+        var r = s.r * 2.4;
+        ctx.strokeStyle = ctx.fillStyle;
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        ctx.moveTo(x - r, y); ctx.lineTo(x + r, y);
+        ctx.moveTo(x, y - r); ctx.lineTo(x, y + r);
+        ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(x, y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+      if (s.streak) {
+        ctx.globalAlpha = a * 0.22;
+        ctx.strokeStyle = colors.ink;
+        ctx.lineWidth = s.r * 0.8;
+        ctx.beginPath(); ctx.moveTo(x - s.r * 7, y); ctx.lineTo(x, y); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (!running) return;
+    if (now - last >= 32) {
+      draw(now);
+      last = now;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (bootPending) return;
+    if (reduce) { draw(performance.now()); return; }
+    if (running) return;
+    running = true;
+    last = 0;
+    raf = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+
+  function endBoot() {
+    if (!bootPending) return;
+    bootPending = false;
+    var r = hero.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < window.innerHeight) start();
+  }
+  window.addEventListener('ld-bootdone', endBoot, { once: true });
+  setTimeout(function () {
+    if (bootPending) {
+      root.classList.remove('ld-boot');
+      endBoot();
+    }
+  }, 1900);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) start(); else stop();
+      }
+    }, { threshold: 0.01 }).observe(hero);
+  } else {
+    start();
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop();
+    else if (hero.getBoundingClientRect().bottom > 0) start();
+  });
+
+  window.addEventListener('resize', function () {
+    clearTimeout(window.__sfT);
+    window.__sfT = setTimeout(function () { resize(); if (!reduce) start(); }, 160);
+  });
+  if ('ResizeObserver' in window) {
+    var rt = 0;
+    new ResizeObserver(function () {
+      clearTimeout(rt);
+      rt = setTimeout(resize, 180);
+    }).observe(hero);
+  }
+  window.addEventListener('ld-themechange', function () {
+    readColors();
+    draw(performance.now());
+  });
+  if ('MutationObserver' in window) {
+    new MutationObserver(function () {
+      readColors();
+      draw(performance.now());
+    }).observe(root, { attributes: true, attributeFilter: ['data-mode', 'data-palette'] });
+  }
+
+  readColors();
+  resize();
+  if (reduce) draw(performance.now());
+  else if (!bootPending) start();
+})();
+</script>
 </body>
 </html>
