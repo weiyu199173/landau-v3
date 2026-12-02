@@ -56,7 +56,7 @@
 
 <div class="wrong">
   <span class="tag">把“正交”理解成“函数值乘积为零”</span>
-  <p>\(\sin x\) 与 \(\cos x\) 在每一点的乘积都不为零，可它们正交。正交说的是<b>积分</b> \(\int\sin x\cos x\,\mathrm dx=0\)，是整段区间上的加权和为零，不是逐点为零。这个误解一旦扎根，后面看到“两个函数处处挨着却互不干扰”就会觉得玄；其实和“两个向量在空间里交叉，点积仍可以为零”是一回事。</p>
+  <p>\(\sin x\) 与 \(\cos x\) 在大多数点乘积不为零（\(x=k\pi/2\) 处为零），可它们正交。正交说的是<b>积分</b> \(\int\sin x\cos x\,\mathrm dx=0\)，是整段区间上的加权和为零，不是逐点为零。这个误解一旦扎根，后面看到“两个函数处处挨着却互不干扰”就会觉得玄；其实和“两个向量在空间里交叉，点积仍可以为零”是一回事。</p>
 </div>
 
 <figure class="lab" id="fig-gibbs">
@@ -129,7 +129,7 @@
 
 <p>相对方波在 \(\pm1\) 之间那个幅度为 \(2\) 的跳变，这个过冲是 \(0.0895\) 倍，也就是约 \(9\%\)。这个比例不随项数减小：\(N=5\) 时约 \(9.4\%\)，\(N=101\) 时约 \(8.95\%\)，只是位置从 \(x\approx0.6\) 挤到 \(x\approx0.03\)，宽度按 \(1/N\) 收窄。这就是<b><span class="term" data-cat="C" data-term="t-vol04-0110" data-block="25" data-start="181" data-end="189" tabindex="0">Gibbs 现象</span></b>，它把“<span class="term" data-cat="C" data-term="t-vol04-0111" data-block="25" data-start="193" data-end="197" tabindex="0">逐点收敛</span>”和“<span class="term" data-cat="C" data-term="t-vol04-0064" data-block="25" data-start="200" data-end="204" tabindex="0">一致收敛</span>”硬生生分开：逐点看，每个固定点的值都趋于 \(f\)；一致看，最大偏差永远不小于跳变幅度的 \(9\%\)，怎么加项都下不去。</p>
 
-<p>过冲从哪儿来，可以这样想：截断<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="26" data-start="15" data-end="17" tabindex="0">频谱</span>相当于给理想方波乘了一个<span class="term" data-cat="C" data-term="t-vol04-0112" data-block="26" data-start="29" data-end="32" tabindex="0">矩形窗</span>，窗在时域是 <span class="term" data-cat="C" data-term="t-vol04-0113" data-block="26" data-start="39" data-end="43" tabindex="0">sinc</span>，频域是<span class="term" data-cat="C" data-term="t-vol04-0114" data-block="26" data-start="47" data-end="49" tabindex="0">卷积</span>。矩形窗的<span class="term" data-cat="C" data-term="t-vol04-0115" data-block="26" data-start="54" data-end="56" tabindex="0">旁瓣</span>就是振铃，和光学里圆孔衍射的条纹同源。做滤波器的人对这个现象有另一个名字：吉布斯振铃。抑制它的办法不是加项，而是换窗（汉宁、汉明、凯泽），用牺牲过渡带宽度换掉过冲。</p>
+<p>过冲从哪儿来，可以这样想：截断<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="26" data-start="15" data-end="17" tabindex="0">频谱</span>相当于在频域给理想方波乘了一个<span class="term" data-cat="C" data-term="t-vol04-0112" data-block="26" data-start="32" data-end="35" tabindex="0">矩形窗</span>；矩形窗的时域对应是 <span class="term" data-cat="C" data-term="t-vol04-0113" data-block="26" data-start="46" data-end="50" tabindex="0">sinc</span>，频域相乘对应时域与 sinc 做<span class="term" data-cat="C" data-term="t-vol04-0114" data-block="26" data-start="67" data-end="69" tabindex="0">卷积</span>。矩形窗的<span class="term" data-cat="C" data-term="t-vol04-0115" data-block="26" data-start="74" data-end="76" tabindex="0">旁瓣</span>就是振铃，和光学里圆孔衍射的条纹同源。做滤波器的人对这个现象有另一个名字：吉布斯振铃。抑制它的办法不是加项，而是换窗（汉宁、汉明、凯泽），用牺牲过渡带宽度换掉过冲。</p>
 
 <div class="wrong">
   <span class="tag">以为项数够多就能消掉过冲</span>
@@ -184,7 +184,7 @@
 
 <p>这条在 L3-08 会变成<span class="term" data-cat="C" data-term="t-vol04-0117" data-block="41" data-start="13" data-end="18" tabindex="0">傅里叶变换</span>的“能量谱密度”积分等式，也是量子力学里概率守恒的原型：波函数的<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="41" data-start="50" data-end="51" tabindex="0">模</span>方积分等于各本征态系数模方之和，一个字都不差。</p>
 
-<p>Parseval 还是算无穷级数的利器。对方波用它，顺手就能得到 \(\sum_{\text{奇}}1/n^2=\pi^2/8\)；再补上偶数项（偶数和是奇数和除以 4），得 \(\sum_{n\ge1}1/n^2=\pi^2/6\)。用 \(|x|\) 的展开配 Parseval，能得到 \(\sum 1/n^4=\pi^4/90\)——这条会在练习里走一遍。</p>
+<p>Parseval 还是算无穷级数的利器。对方波用它，顺手就能得到 \(\sum_{\text{奇}}1/n^2=\pi^2/8\)；再补上偶数项（偶数和是奇数和除以 3），得 \(\sum_{n\ge1}1/n^2=\pi^2/6\)。用 \(|x|\) 的展开配 Parseval，能得到 \(\sum 1/n^4=\pi^4/90\)——这条会在练习里走一遍。</p>
 
 <div class="wrong">
   <span class="tag">Parseval 里把 \(a_0\) 项写成 \(a_0^2\)</span>
@@ -208,7 +208,7 @@
 
 <p>前几项：\(b_1=4/\pi\approx1.2732\)，\(b_3=4/(3\pi)\approx0.4244\)，\(b_5\approx0.2546\)，\(b_7\approx0.1819\)。取三项在 \(x=\pi/2\)（那里 \(\sin nx\) 依次为 \(1,-1,1\)）算值：\(1.2732-0.4244+0.2546\approx1.103\)，比真值 1 高了差不多 10%。这就是<span class="term" data-cat="C" data-term="t-vol04-0106" data-block="48" data-start="209" data-end="211" tabindex="0">过冲</span>的雏形。加到 \(N=101\) 项，峰顶约 \(1.179\)，与真值 \(1\) 的差是 \(0.179\)，占跳变幅度 \(2\) 的 \(8.95\%\)。</p>
 
-<p>Parseval 的副产品：左边 \(\frac1\pi\int_{-\pi}^{\pi}1\,\mathrm dx=2\)；右边 \(\sum_{\text{奇}n}(4/n\pi)^2=\frac{16}{\pi^2}\sum_{\text{奇}}1/n^2\)。令两边相等，得 \(\sum_{\text{奇}}1/n^2=\pi^2/8\)，补上偶数项（\(1/4\) 倍）即 \(\sum_{n\ge1}1/n^2=\pi^2/6\)。</p>
+<p>Parseval 的副产品：左边 \(\frac1\pi\int_{-\pi}^{\pi}1\,\mathrm dx=2\)；右边 \(\sum_{\text{奇}n}(4/n\pi)^2=\frac{16}{\pi^2}\sum_{\text{奇}}1/n^2\)。令两边相等，得 \(\sum_{\text{奇}}1/n^2=\pi^2/8\)，补上偶数项（\(1/3\) 倍）即 \(\sum_{n\ge1}1/n^2=\pi^2/6\)。</p>
 
 <p>量纲：若 \(x\) 是时间（秒）、\(f\) 是电压（伏），则 \(a_n,b_n\) 单位仍是伏；\(\cos nx\) 里的 \(n\) 单位是秒\(^{-1}\)（角频率），指数 \(nx\) 无量纲。适用条件：方波满足<span class="term" data-cat="T" data-term="t-vol04-0094" data-block="50" data-start="114" data-end="120" tabindex="0">狄利克雷条件</span>，断点 \(0,\pm\pi\) 处收敛到 0。</p>
 
@@ -471,7 +471,7 @@
 <li class="gloss-occ" data-block="24" data-start="13" data-end="15" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="24" data-start="13" data-end="15" data-snippet="过冲">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 过冲</button></li>
 <li class="gloss-occ" data-block="25" data-start="35" data-end="37" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="25" data-start="35" data-end="37" data-snippet="过冲">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 过冲</button></li>
 <li class="gloss-occ" data-block="26" data-start="0" data-end="2" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="26" data-start="0" data-end="2" data-snippet="过冲">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 过冲</button></li>
-<li class="gloss-occ" data-block="26" data-start="135" data-end="137" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="26" data-start="135" data-end="137" data-snippet="过冲">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 过冲</button></li>
+<li class="gloss-occ" data-block="26" data-start="155" data-end="157" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="26" data-start="155" data-end="157" data-snippet="过冲">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 过冲</button></li>
 <li class="gloss-occ" data-block="27" data-start="15" data-end="17" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="27" data-start="15" data-end="17" data-snippet="过冲">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 过冲</button></li>
 <li class="gloss-occ" data-block="48" data-start="209" data-end="211" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="48" data-start="209" data-end="211" data-snippet="过冲">两个算例，一路算到底 · 过冲</button></li>
 <li class="gloss-occ" data-block="75" data-start="193" data-end="195" data-snippet="过冲"><button type="button" class="gloss-jump" data-block="75" data-start="193" data-end="195" data-snippet="过冲">练习 · 过冲</button></li>
@@ -573,7 +573,7 @@
 <p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
 <p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
 <li class="gloss-occ" data-block="25" data-start="181" data-end="189" data-snippet="Gibbs 现象"><button type="button" class="gloss-jump" data-block="25" data-start="181" data-end="189" data-snippet="Gibbs 现象">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · Gibbs 现象</button></li>
-<li class="gloss-occ" data-block="26" data-start="93" data-end="98" data-snippet="吉布斯振铃"><button type="button" class="gloss-jump" data-block="26" data-start="93" data-end="98" data-snippet="吉布斯振铃">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 吉布斯振铃</button></li>
+<li class="gloss-occ" data-block="26" data-start="113" data-end="118" data-snippet="吉布斯振铃"><button type="button" class="gloss-jump" data-block="26" data-start="113" data-end="118" data-snippet="吉布斯振铃">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 吉布斯振铃</button></li>
 </ul>
 </div></details>
 <details class="gloss-item" data-term="t-vol04-0111" data-cat="C" data-name="逐点收敛" data-status="pending">
@@ -601,8 +601,9 @@
 </dl>
 <p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
 <p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
-<li class="gloss-occ" data-block="26" data-start="29" data-end="32" data-snippet="矩形窗"><button type="button" class="gloss-jump" data-block="26" data-start="29" data-end="32" data-snippet="矩形窗">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 矩形窗</button></li>
-<li class="gloss-occ" data-block="26" data-start="50" data-end="53" data-snippet="矩形窗"><button type="button" class="gloss-jump" data-block="26" data-start="50" data-end="53" data-snippet="矩形窗">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 矩形窗</button></li>
+<li class="gloss-occ" data-block="26" data-start="32" data-end="35" data-snippet="矩形窗"><button type="button" class="gloss-jump" data-block="26" data-start="32" data-end="35" data-snippet="矩形窗">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 矩形窗</button></li>
+<li class="gloss-occ" data-block="26" data-start="36" data-end="39" data-snippet="矩形窗"><button type="button" class="gloss-jump" data-block="26" data-start="36" data-end="39" data-snippet="矩形窗">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 矩形窗</button></li>
+<li class="gloss-occ" data-block="26" data-start="70" data-end="73" data-snippet="矩形窗"><button type="button" class="gloss-jump" data-block="26" data-start="70" data-end="73" data-snippet="矩形窗">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 矩形窗</button></li>
 </ul>
 </div></details>
 <details class="gloss-item" data-term="t-vol04-0113" data-cat="C" data-name="sinc" data-status="pending">
@@ -616,7 +617,8 @@
 </dl>
 <p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
 <p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
-<li class="gloss-occ" data-block="26" data-start="39" data-end="43" data-snippet="sinc"><button type="button" class="gloss-jump" data-block="26" data-start="39" data-end="43" data-snippet="sinc">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · sinc</button></li>
+<li class="gloss-occ" data-block="26" data-start="46" data-end="50" data-snippet="sinc"><button type="button" class="gloss-jump" data-block="26" data-start="46" data-end="50" data-snippet="sinc">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · sinc</button></li>
+<li class="gloss-occ" data-block="26" data-start="61" data-end="65" data-snippet="sinc"><button type="button" class="gloss-jump" data-block="26" data-start="61" data-end="65" data-snippet="sinc">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · sinc</button></li>
 </ul>
 </div></details>
 <details class="gloss-item" data-term="t-vol04-0114" data-cat="C" data-name="卷积" data-status="pending">
@@ -630,7 +632,7 @@
 </dl>
 <p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
 <p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
-<li class="gloss-occ" data-block="26" data-start="47" data-end="49" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="26" data-start="47" data-end="49" data-snippet="卷积">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 卷积</button></li>
+<li class="gloss-occ" data-block="26" data-start="67" data-end="69" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="26" data-start="67" data-end="69" data-snippet="卷积">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 卷积</button></li>
 </ul>
 </div></details>
 <details class="gloss-item" data-term="t-vol04-0115" data-cat="C" data-name="旁瓣" data-status="pending">
@@ -644,7 +646,7 @@
 </dl>
 <p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
 <p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
-<li class="gloss-occ" data-block="26" data-start="54" data-end="56" data-snippet="旁瓣"><button type="button" class="gloss-jump" data-block="26" data-start="54" data-end="56" data-snippet="旁瓣">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 旁瓣</button></li>
+<li class="gloss-occ" data-block="26" data-start="74" data-end="76" data-snippet="旁瓣"><button type="button" class="gloss-jump" data-block="26" data-start="74" data-end="76" data-snippet="旁瓣">收敛到哪儿：断点取平均，跳变处留 9% 的疤 · 旁瓣</button></li>
 </ul>
 </div></details>
 <details class="gloss-item" data-term="t-vol04-0044" data-cat="C" data-name="原函数" data-status="pending">

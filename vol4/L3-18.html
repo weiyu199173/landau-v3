@@ -237,7 +237,7 @@
 
 <p>第一段 \(=0.5\times0.25/2=0.0625\)，第二段同理 \(=0.0625\)，合计 \(0.125\)。直接解 \(-u''=1\) 得 \(u=x(1-x)/2\)，\(u(0.5)=0.125\)，两路一致。图 3-11 的金虚线就是这条抛物线，青点标出的两个读数并列在那里。</p>
 
-<p>量纲：\(x\) 以 m 计、源强为 1（无量纲）时，\(G''\) 的量纲是 \(1/\mathrm m^2\)、δ 的是 \(1/\mathrm m\)，故 \([G]=\mathrm m\)。\(u=\int Gf\) 里若 \(f\) 以 \(1/\mathrm m\) 计，则 \(u\) 无量纲。适用条件：源必须在区间内部，端点不能放源。</p>
+<p>量纲：\(x\) 以 m 计、源强为 1（无量纲）时，\(G''\) 的量纲是 \(1/\mathrm m^2\)、δ 的是 \(1/\mathrm m\)，故 \([G]=\mathrm m\)。\(u=\int Gf\) 里若 \(f\) 以 \(1/\mathrm m^2\) 计，则 \(u\) 无量纲。适用条件：源必须在区间内部，端点不能放源。</p>
 
 <p><b>算例 18.2。</b>同一问题，用本征展开算 \(G(0.5,0.5)\)，与分段公式比较。</p>
 
@@ -257,19 +257,19 @@
 
 <p>收敛速度值得记下。部分和 \(N=1\) 给 \(2/\pi^2=0.2026\)，\(N=3\) 给 \(0.2026(1+1/9)=0.2251\)，\(N=5\) 给 \(0.2332\)。误差按 \(1/N\) 衰减（<span class="term" data-cat="C" data-term="t-vol04-0259" data-block="61" data-start="113" data-end="115" tabindex="0">余项</span> \(\sum_{n\gt N}n^{-2}\approx1/N\)），比<span class="term" data-cat="C" data-term="t-vol04-0063" data-block="61" data-start="152" data-end="156" tabindex="0">几何级数</span>慢得多。取到 \(N=40\) 仍能看出源点附近磨圆的折角，原因就是 \(1/\lambda_n\sim1/n^2\)。</p>
 
-<p>量纲：\(1/\lambda_n\) 的单位是长度²，\(y_n\) 无量纲，故 \(G\) 是长度，与算例 18.1 一致。适用条件：正则 SL、无<span class="term" data-cat="C" data-term="t-vol04-0229" data-block="62" data-start="75" data-end="79" tabindex="0">零本征值</span>。若把源放到 Dirichlet 端点 \(x'=0\)，所有 \(y_n(0)=0\)，级数恒为零——端点上的源对内部没有响应，这也说明端点不能放源。</p>
+<p>量纲：\(1/\lambda_n\) 的单位是长度²，\(y_n\) 无量纲，故 \(G\) 是长度，与算例 18.1 一致。适用条件：正则 SL、无<span class="term" data-cat="C" data-term="t-vol04-0229" data-block="62" data-start="75" data-end="79" tabindex="0">零本征值</span>。格林函数的源点必须落在开区间 \((0,L)\) 内；\(x'=0\) 已是边界点，\(\delta(x)\) 在 \((0,L)\) 上没有支撑，级数自然恒为零——这不是“端点源不影响内部”，而是根本没有放进一个内部源。边界上的激励应作为非齐次边界值，经泊松核传入。</p>
 
 <div class="wrong">
-  <p><b>只解 \(LG=\delta\)，不管边界。</b>在 \([0,1]\) 上取 \(G=|x-x'|/2\)，它确实满足 \(-G''=\delta\)，但 \(G(0,x')=x'/2\ne0\)，卷积出来的 \(u\) 在端点不为零，原问题的齐次边界被破坏。<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="63" data-start="128" data-end="132" tabindex="0">格林函数</span>必须满足齐次边界；自由空间的 \(1/(4\pi r)\) 只是“无边界”的特例，加了墙就得换核。</p>
+  <p><b>只解 \(LG=\delta\)，不管边界。</b>在 \([0,1]\) 上取 \(G=-|x-x'|/2\)，它确实满足 \(-G''=\delta\)，但 \(G(0,x')=-x'/2\ne0\)，卷积出来的 \(u\) 在端点不为零，原问题的齐次边界被破坏。<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="63" data-start="130" data-end="134" tabindex="0">格林函数</span>必须满足齐次边界；自由空间的 \(1/(4\pi r)\) 只是“无边界”的特例，加了墙就得换核。</p>
 </div>
 
 <h2 id="s-L3-18-07">边界：<span class="term" data-cat="C" data-term="t-vol04-0260" data-block="64" data-start="3" data-end="6" tabindex="0">逆算子</span>不存在时，这套写法怎么办</h2>
 
 <p>整个构造的前提是 \(L^{-1}\) 存在。Neumann 问题有<span class="term" data-cat="C" data-term="t-vol04-0229" data-block="65" data-start="34" data-end="38" tabindex="0">零本征值</span>：两端绝热时，常数函数满足 \(-y''=0\) 与零法向导数，\(\lambda_0=0\)。把它代进<span class="term" data-cat="C" data-term="t-vol04-0255" data-block="65" data-start="90" data-end="94" tabindex="0">本征展开</span>，分母为零，级数发散。物理原因是“整体加一个常数不改变梯度”，逆算子不存在。正确做法是把源改成 \(\delta(x-x')-1/L\)，让净源为零，得到“<span class="term" data-cat="C" data-term="t-vol04-0261" data-block="65" data-start="172" data-end="178" tabindex="0">修正格林函数</span>”；它也仍然只能定到相差一个常数。这不是修补技巧，是把原问题投影到零<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="65" data-start="212" data-end="213" tabindex="0">模</span>的正交补上再求逆。</p>
 
-<p>源放在端点也不行。Dirichlet 端点上的源对内部没有响应，级数恒为零；构造解时硬要在端点放源，会把边界条件的账做乱。高维的源同理不能压在边界上，必须离边界有一小段距离，<span class="term" data-cat="C" data-term="t-vol04-0256" data-block="66" data-start="87" data-end="90" tabindex="0">镜像法</span>才有意义。</p>
+<p>源放在端点也不行。格林函数的源点必须严格位于区域内部；Dirichlet 端点 \(x'=0\) 是边界点，\(\delta(x-x')\) 在 \((0,L)\) 上恒为零，级数当然为零。把边界激励当成内部点源，会把边界条件的账做乱。高维的源同理不能压在边界上，必须离边界有一小段距离，<span class="term" data-cat="C" data-term="t-vol04-0256" data-block="66" data-start="144" data-end="147" tabindex="0">镜像法</span>才有意义。</p>
 
-<p>最后是算子本身。只要有对流项、变系数或者非自伴边界，<span class="term" data-cat="C" data-term="t-vol04-0253" data-block="67" data-start="26" data-end="29" tabindex="0">互易性</span>就失效，对称的分段公式和对称的本征展开都要换成“左核与右核”两套。<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="67" data-start="62" data-end="66" tabindex="0">格林函数</span>仍然是线性响应的语言，但“源与探测器互换读数不变”这句话不再成立。这一章到这里收尾：分类决定了信息怎么走，达朗贝尔给了<span class="term" data-cat="C" data-term="t-vol04-0172" data-block="67" data-start="125" data-end="127" tabindex="0">行波</span>，<span class="term" data-cat="C" data-term="t-vol04-0169" data-block="67" data-start="128" data-end="131" tabindex="0">热方程</span>给了模态衰减，拉普拉斯给了边界平均，SL 给了统一的谱，格林函数把这一切压成一个积分核。下一章从圆膜与球面开始，用同一台机器算真正的特殊函数。</p>
+<p>最后是算子本身。只要有对流项或者非自伴边界，<span class="term" data-cat="C" data-term="t-vol04-0253" data-block="67" data-start="22" data-end="25" tabindex="0">互易性</span>就失效，对称的分段公式和对称的本征展开都要换成“左核与右核”两套。<span class="term" data-cat="C" data-term="t-vol04-0075" data-block="67" data-start="58" data-end="62" tabindex="0">格林函数</span>仍然是线性响应的语言，但“源与探测器互换读数不变”这句话不再成立。这一章到这里收尾：分类决定了信息怎么走，达朗贝尔给了<span class="term" data-cat="C" data-term="t-vol04-0172" data-block="67" data-start="121" data-end="123" tabindex="0">行波</span>，<span class="term" data-cat="C" data-term="t-vol04-0169" data-block="67" data-start="124" data-end="127" tabindex="0">热方程</span>给了模态衰减，拉普拉斯给了边界平均，SL 给了统一的谱，格林函数把这一切压成一个积分核。下一章从圆膜与球面开始，用同一台机器算真正的特殊函数。</p>
 
 <h2 id="s-L3-18-08">练习</h2>
 
@@ -389,9 +389,9 @@
 <li class="gloss-occ" data-block="33" data-start="18" data-end="22" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="33" data-start="18" data-end="22" data-snippet="格林函数">本征展开：与 Sturm–Liouville 接轨 · 格林函数</button></li>
 <li class="gloss-occ" data-block="40" data-start="7" data-end="11" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="40" data-start="7" data-end="11" data-snippet="格林函数">高维、镜像与泊松核 · 格林函数</button></li>
 <li class="gloss-occ" data-block="46" data-start="33" data-end="37" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="46" data-start="33" data-end="37" data-snippet="格林函数">高维、镜像与泊松核 · 格林函数</button></li>
-<li class="gloss-occ" data-block="63" data-start="128" data-end="132" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="63" data-start="128" data-end="132" data-snippet="格林函数">算例：一维响应与本征展开核对 · 格林函数</button></li>
-<li class="gloss-occ" data-block="67" data-start="62" data-end="66" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="67" data-start="62" data-end="66" data-snippet="格林函数">边界：逆算子不存在时，这套写法怎么办 · 格林函数</button></li>
-<li class="gloss-occ" data-block="67" data-start="159" data-end="163" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="67" data-start="159" data-end="163" data-snippet="格林函数">边界：逆算子不存在时，这套写法怎么办 · 格林函数</button></li>
+<li class="gloss-occ" data-block="63" data-start="130" data-end="134" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="63" data-start="130" data-end="134" data-snippet="格林函数">算例：一维响应与本征展开核对 · 格林函数</button></li>
+<li class="gloss-occ" data-block="67" data-start="58" data-end="62" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="67" data-start="58" data-end="62" data-snippet="格林函数">边界：逆算子不存在时，这套写法怎么办 · 格林函数</button></li>
+<li class="gloss-occ" data-block="67" data-start="155" data-end="159" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="67" data-start="155" data-end="159" data-snippet="格林函数">边界：逆算子不存在时，这套写法怎么办 · 格林函数</button></li>
 <li class="gloss-occ" data-block="74" data-start="26" data-end="30" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="74" data-start="26" data-end="30" data-snippet="格林函数">练习 · 格林函数</button></li>
 <li class="gloss-occ" data-block="84" data-start="35" data-end="39" data-snippet="格林函数"><button type="button" class="gloss-jump" data-block="84" data-start="35" data-end="39" data-snippet="格林函数">练习 · 格林函数</button></li>
 </ul>
@@ -457,7 +457,7 @@
 <li class="gloss-occ" data-block="25" data-start="212" data-end="214" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="25" data-start="212" data-end="214" data-snippet="卷积">一维：两段直线，加一个跳跃 · 卷积</button></li>
 <li class="gloss-occ" data-block="43" data-start="166" data-end="168" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="43" data-start="166" data-end="168" data-snippet="卷积">高维、镜像与泊松核 · 卷积</button></li>
 <li class="gloss-occ" data-block="54" data-start="0" data-end="2" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="54" data-start="0" data-end="2" data-snippet="卷积">算例：一维响应与本征展开核对 · 卷积</button></li>
-<li class="gloss-occ" data-block="63" data-start="97" data-end="99" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="63" data-start="97" data-end="99" data-snippet="卷积">算例：一维响应与本征展开核对 · 卷积</button></li>
+<li class="gloss-occ" data-block="63" data-start="99" data-end="101" data-snippet="卷积"><button type="button" class="gloss-jump" data-block="63" data-start="99" data-end="101" data-snippet="卷积">算例：一维响应与本征展开核对 · 卷积</button></li>
 </ul>
 </div></details>
 <details class="gloss-item" data-term="t-vol04-0242" data-cat="T" data-name="Lagrange 恒等式" data-status="pending">
@@ -486,7 +486,7 @@
 <p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
 <p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
 <li class="gloss-occ" data-block="29" data-start="128" data-end="131" data-snippet="互易性"><button type="button" class="gloss-jump" data-block="29" data-start="128" data-end="131" data-snippet="互易性">互易：源与探测器可以互换 · 互易性</button></li>
-<li class="gloss-occ" data-block="67" data-start="26" data-end="29" data-snippet="互易性"><button type="button" class="gloss-jump" data-block="67" data-start="26" data-end="29" data-snippet="互易性">边界：逆算子不存在时，这套写法怎么办 · 互易性</button></li>
+<li class="gloss-occ" data-block="67" data-start="22" data-end="25" data-snippet="互易性"><button type="button" class="gloss-jump" data-block="67" data-start="22" data-end="25" data-snippet="互易性">边界：逆算子不存在时，这套写法怎么办 · 互易性</button></li>
 <li class="gloss-occ" data-block="73" data-start="90" data-end="93" data-snippet="互易性"><button type="button" class="gloss-jump" data-block="73" data-start="90" data-end="93" data-snippet="互易性">练习 · 互易性</button></li>
 <li class="gloss-occ" data-block="83" data-start="148" data-end="151" data-snippet="互易性"><button type="button" class="gloss-jump" data-block="83" data-start="148" data-end="151" data-snippet="互易性">练习 · 互易性</button></li>
 </ul>
@@ -535,7 +535,7 @@
 <li class="gloss-occ" data-block="50" data-start="8" data-end="12" data-snippet="本征展开"><button type="button" class="gloss-jump" data-block="50" data-start="8" data-end="12" data-snippet="本征展开">算例：一维响应与本征展开核对 · 本征展开</button></li>
 <li class="gloss-occ" data-block="57" data-start="14" data-end="18" data-snippet="本征展开"><button type="button" class="gloss-jump" data-block="57" data-start="14" data-end="18" data-snippet="本征展开">算例：一维响应与本征展开核对 · 本征展开</button></li>
 <li class="gloss-occ" data-block="65" data-start="90" data-end="94" data-snippet="本征展开"><button type="button" class="gloss-jump" data-block="65" data-start="90" data-end="94" data-snippet="本征展开">边界：逆算子不存在时，这套写法怎么办 · 本征展开</button></li>
-<li class="gloss-occ" data-block="67" data-start="44" data-end="48" data-snippet="本征展开"><button type="button" class="gloss-jump" data-block="67" data-start="44" data-end="48" data-snippet="本征展开">边界：逆算子不存在时，这套写法怎么办 · 本征展开</button></li>
+<li class="gloss-occ" data-block="67" data-start="40" data-end="44" data-snippet="本征展开"><button type="button" class="gloss-jump" data-block="67" data-start="40" data-end="44" data-snippet="本征展开">边界：逆算子不存在时，这套写法怎么办 · 本征展开</button></li>
 </ul>
 </div></details>
 <details class="gloss-item" data-term="t-vol04-0105" data-cat="T" data-name="Sturm–Liouville" data-status="pending">
@@ -624,7 +624,7 @@
 <li class="gloss-occ" data-block="37" data-start="46" data-end="47" data-snippet="模"><button type="button" class="gloss-jump" data-block="37" data-start="46" data-end="47" data-snippet="模">本征展开：与 Sturm–Liouville 接轨 · 模</button></li>
 <li class="gloss-occ" data-block="37" data-start="92" data-end="93" data-snippet="模"><button type="button" class="gloss-jump" data-block="37" data-start="92" data-end="93" data-snippet="模">本征展开：与 Sturm–Liouville 接轨 · 模</button></li>
 <li class="gloss-occ" data-block="65" data-start="212" data-end="213" data-snippet="模"><button type="button" class="gloss-jump" data-block="65" data-start="212" data-end="213" data-snippet="模">边界：逆算子不存在时，这套写法怎么办 · 模</button></li>
-<li class="gloss-occ" data-block="67" data-start="133" data-end="134" data-snippet="模"><button type="button" class="gloss-jump" data-block="67" data-start="133" data-end="134" data-snippet="模">边界：逆算子不存在时，这套写法怎么办 · 模</button></li>
+<li class="gloss-occ" data-block="67" data-start="129" data-end="130" data-snippet="模"><button type="button" class="gloss-jump" data-block="67" data-start="129" data-end="130" data-snippet="模">边界：逆算子不存在时，这套写法怎么办 · 模</button></li>
 <li class="gloss-occ" data-block="84" data-start="70" data-end="71" data-snippet="模"><button type="button" class="gloss-jump" data-block="84" data-start="70" data-end="71" data-snippet="模">练习 · 模</button></li>
 </ul>
 </div></details>
@@ -642,7 +642,7 @@
 <li class="gloss-occ" data-block="38" data-start="29" data-end="32" data-snippet="镜像法"><button type="button" class="gloss-jump" data-block="38" data-start="29" data-end="32" data-snippet="镜像法">本征展开：与 Sturm–Liouville 接轨 · 镜像法</button></li>
 <li class="gloss-occ" data-block="44" data-start="31" data-end="34" data-snippet="镜像法"><button type="button" class="gloss-jump" data-block="44" data-start="31" data-end="34" data-snippet="镜像法">高维、镜像与泊松核 · 镜像法</button></li>
 <li class="gloss-occ" data-block="48" data-start="0" data-end="3" data-snippet="镜像法"><button type="button" class="gloss-jump" data-block="48" data-start="0" data-end="3" data-snippet="镜像法">高维、镜像与泊松核 · 镜像法</button></li>
-<li class="gloss-occ" data-block="66" data-start="87" data-end="90" data-snippet="镜像法"><button type="button" class="gloss-jump" data-block="66" data-start="87" data-end="90" data-snippet="镜像法">边界：逆算子不存在时，这套写法怎么办 · 镜像法</button></li>
+<li class="gloss-occ" data-block="66" data-start="144" data-end="147" data-snippet="镜像法"><button type="button" class="gloss-jump" data-block="66" data-start="144" data-end="147" data-snippet="镜像法">边界：逆算子不存在时，这套写法怎么办 · 镜像法</button></li>
 <li class="gloss-occ" data-block="75" data-start="19" data-end="22" data-snippet="镜像法"><button type="button" class="gloss-jump" data-block="75" data-start="19" data-end="22" data-snippet="镜像法">练习 · 镜像法</button></li>
 </ul>
 </div></details>
@@ -804,7 +804,7 @@
 </dl>
 <p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
 <p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
-<li class="gloss-occ" data-block="67" data-start="125" data-end="127" data-snippet="行波"><button type="button" class="gloss-jump" data-block="67" data-start="125" data-end="127" data-snippet="行波">边界：逆算子不存在时，这套写法怎么办 · 行波</button></li>
+<li class="gloss-occ" data-block="67" data-start="121" data-end="123" data-snippet="行波"><button type="button" class="gloss-jump" data-block="67" data-start="121" data-end="123" data-snippet="行波">边界：逆算子不存在时，这套写法怎么办 · 行波</button></li>
 </ul>
 </div></details>
 <details class="gloss-item" data-term="t-vol04-0169" data-cat="C" data-name="热方程" data-status="pending">
@@ -818,7 +818,7 @@
 </dl>
 <p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
 <p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
-<li class="gloss-occ" data-block="67" data-start="128" data-end="131" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="67" data-start="128" data-end="131" data-snippet="热方程">边界：逆算子不存在时，这套写法怎么办 · 热方程</button></li>
+<li class="gloss-occ" data-block="67" data-start="124" data-end="127" data-snippet="热方程"><button type="button" class="gloss-jump" data-block="67" data-start="124" data-end="127" data-snippet="热方程">边界：逆算子不存在时，这套写法怎么办 · 热方程</button></li>
 </ul>
 </div></details>
 <details class="gloss-item" data-term="t-vol04-0228" data-cat="C" data-name="Neumann 边界" data-status="pending">

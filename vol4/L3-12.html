@@ -131,7 +131,7 @@
   \[ \Delta t^2=\int t^2|f(t)|^2\,\mathrm dt,\qquad \Delta\omega^2=\frac{1}{2\pi}\int\omega^2|\hat f(\omega)|^2\,\mathrm d\omega. \]
 </div>
 
-<p>\(\Delta t\) 是能量<span class="term" data-cat="C" data-term="t-vol04-0118" data-block="28" data-start="16" data-end="18" tabindex="0">分布</span>的标准差，\(\Delta\omega\) 是<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="28" data-start="41" data-end="43" tabindex="0">频谱</span>的标准差。两个都是“弥散程度”，不是峰宽，也不是半高宽。定义换成半高宽，常数会变，结论不变。</p>
+<p>\(\Delta t\) 是能量<span class="term" data-cat="C" data-term="t-vol04-0118" data-block="28" data-start="16" data-end="18" tabindex="0">分布</span>的二阶矩宽度（波形中心在原点时即标准差），\(\Delta\omega\) 是<span class="term" data-cat="C" data-term="t-vol04-0100" data-block="28" data-start="57" data-end="59" tabindex="0">频谱</span>的二阶矩宽度。两个都是“弥散程度”，不是峰宽，也不是半高宽。定义换成半高宽，常数会变，结论不变。</p>
 
 <p>先把频域的宽度换成时域的积分。由 Parseval，\(\int|f'|^2\mathrm dt=\frac{1}{2\pi}\int\omega^2|\hat f|^2\mathrm d\omega\)。求导在频域就是乘 \(\mathrm i\omega\)，取<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="29" data-start="133" data-end="134" tabindex="0">模</span>平方后 \(\mathrm i\) 消失，只剩 \(\omega^2\)。于是 \(\Delta\omega^2=\int|f'|^2\mathrm dt\)。</p>
 
@@ -141,7 +141,7 @@
   \[ \left(\int|tf|^2\mathrm dt\right)^{1/2}\left(\int|f'|^2\mathrm dt\right)^{1/2}\ge\left|\int tf\,\overline{f'}\,\mathrm dt\right|, \]
 </div>
 
-<p>左边正是 \(\Delta t\,\Delta\omega\)。右边这个积分可以凑成<span class="term" data-cat="C" data-term="t-vol04-0191" data-block="31" data-start="42" data-end="45" tabindex="0">全导数</span>：\(f\bar f'+f'\bar f=\dfrac{\mathrm d}{\mathrm dt}|f|^2\)，所以</p>
+<p>左边正是 \(\Delta t\,\Delta\omega\)。右边这个积分可以凑成<span class="term" data-cat="C" data-term="t-vol04-0191" data-block="31" data-start="42" data-end="45" tabindex="0">全导数</span>：\(f\bar f'+f'\bar f=\dfrac{\mathrm d}{\mathrm dt}|f|^2\)。只有 \(t f\bar f'\) 的实部等于 \(\tfrac12t\dfrac{\mathrm d}{\mathrm dt}|f|^2\)，虚部在取模时被丢掉，所以</p>
 
 <div class="eq" id="eq-4-2-12-10">
   \[ \Delta t\,\Delta\omega\ge\frac12\left|\int t\,\frac{\mathrm d}{\mathrm dt}|f|^2\,\mathrm dt\right|=\frac12\left|\Bigl[t|f|^2\Bigr]_{-\infty}^{\infty}-\int|f|^2\mathrm dt\right|=\frac12. \]
@@ -153,7 +153,7 @@
 
 <p>算例 12.2 把高斯的数算出来。取 \(f(t)=\mathrm e^{-t^2/(2\sigma^2)}\)，它的变换是 \(\hat f(\omega)=\sigma\sqrt{2\pi}\,\mathrm e^{-\sigma^2\omega^2/2}\)。归一化后 \(|f|^2\propto\mathrm e^{-t^2/\sigma^2}\)，是标准差 \(\sigma/\sqrt2\) 的高斯，故 \(\Delta t=\sigma/\sqrt2\)；\(|\hat f|^2\propto\mathrm e^{-\sigma^2\omega^2}\) 的标准差是 \(1/(\sigma\sqrt2)\)，故 \(\Delta\omega=1/(\sigma\sqrt2)\)。两者相乘 \(\dfrac{\sigma}{\sqrt2}\cdot\dfrac{1}{\sigma\sqrt2}=\dfrac12\)，恰好取等。取 \(\sigma=1\)：\(\Delta t\approx0.707\)、\(\Delta\omega\approx0.707\)，乘积 \(0.5\)；把 \(\sigma\) 减半，\(\Delta t\) 减半、\(\Delta\omega\) 加倍，乘积仍是 \(0.5\)。矩形与三角的乘积都严格大于 \(0.5\)。</p>
 
-<p>图 2-16 把三种常见形状的宽度量出来。拖宽度参数，曲线在时域变胖、在频域变瘦，两个读数此消彼长；按形状按钮，乘积跳到一个固定的数：高斯 \(0.5\)，三角 \(0.866\)，双边指数 \(1\)。宽度参数怎么拖，乘积都不动——这是不等式在起作用，不是数值巧合。</p>
+<p>图 2-16 把三种常见形状的宽度量出来。拖宽度参数，曲线在时域变胖、在频域变瘦，两个读数此消彼长；按形状按钮，乘积跳到一个固定的数：高斯 \(0.5\)，三角 \(0.548\)，双边指数 \(0.707\)。宽度参数怎么拖，乘积都不动——这是不等式在起作用，不是数值巧合。</p>
 <figure class="lab" id="fig-unc">
   <div class="lab-head"><span class="fig-no">图 2-16</span><h3>把信号压窄，频谱就摊开：三种形状的宽度乘积</h3></div>
   <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="三种脉冲波形及其频谱宽度，宽度乘积读数"></svg></div>
@@ -276,7 +276,7 @@
 <li class="gloss-occ" data-block="2" data-start="78" data-end="80" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="2" data-start="78" data-end="80" data-snippet="频谱">本节开头 · 频谱</button></li>
 <li class="gloss-occ" data-block="3" data-start="4" data-end="6" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="3" data-start="4" data-end="6" data-snippet="频谱">采样后的频谱是一排复制品 · 频谱</button></li>
 <li class="gloss-occ" data-block="9" data-start="0" data-end="2" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="9" data-start="0" data-end="2" data-snippet="频谱">采样后的频谱是一排复制品 · 频谱</button></li>
-<li class="gloss-occ" data-block="28" data-start="41" data-end="43" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="28" data-start="41" data-end="43" data-snippet="频谱">时宽与带宽的乘积有硬下限 · 频谱</button></li>
+<li class="gloss-occ" data-block="28" data-start="57" data-end="59" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="28" data-start="57" data-end="59" data-snippet="频谱">时宽与带宽的乘积有硬下限 · 频谱</button></li>
 <li class="gloss-occ" data-block="36" data-start="6" data-end="8" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="36" data-start="6" data-end="8" data-snippet="频谱">时宽与带宽的乘积有硬下限 · 频谱</button></li>
 <li class="gloss-occ" data-block="37" data-start="29" data-end="31" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="37" data-start="29" data-end="31" data-snippet="频谱">时宽与带宽的乘积有硬下限 · 频谱</button></li>
 <li class="gloss-occ" data-block="41" data-start="25" data-end="27" data-snippet="频谱"><button type="button" class="gloss-jump" data-block="41" data-start="25" data-end="27" data-snippet="频谱">时宽与带宽的乘积有硬下限 · 频谱</button></li>
@@ -845,8 +845,8 @@
         fill:'none', stroke:'#1f5c5f', 'stroke-width':'2.2', 'stroke-linejoin':'round'}, gDyn);
       var dt, dw, nm;
       if(shape==='gauss'){ dt = s/Math.SQRT2; dw = 1/(s*Math.SQRT2); nm='高斯'; }
-      else if(shape==='tri'){ dt = s/2; dw = Math.sqrt(3)/s; nm='三角'; }
-      else { dt = Math.SQRT2*s; dw = 1/(Math.SQRT2*s); nm='双边指数'; }
+      else if(shape==='tri'){ dt = s/Math.sqrt(10); dw = Math.sqrt(3)/s; nm='三角'; }
+      else { dt = s/Math.SQRT2; dw = 1/s; nm='双边指数'; }
       var note = Math.abs(dt*dw-0.5) < 1e-9 ? '取等' : '严格大于 1/2';
       document.getElementById('unc-read').innerHTML =
         nm+'　σ = '+num(s,1)+' s　Δt = '+num(dt,3)+' s　Δω = '+num(dw,3)+' rad/s　'+

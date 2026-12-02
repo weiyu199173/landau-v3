@@ -77,7 +77,7 @@
   \[ I(x)=\mathrm e^{-x}\Bigl[\frac1x-\frac{1}{x^2}+\frac{2!}{x^3}-\cdots+\frac{(-1)^n n!}{x^{n+1}}\Bigr]+(-1)^{n+1}(n+1)!\int_x^\infty\frac{\mathrm e^{-t}}{t^{n+2}}\,\mathrm d t. \]
 </div>
 
-<p>余项的量级是 \(n!/x^{n+1}\)。注意它随 \(n\) 的变化：分母的幂次让前几项迅速变小，可分子的<span class="term" data-cat="C" data-term="t-vol04-0283" data-block="14" data-start="55" data-end="57" tabindex="0">阶乘</span>最终会赢。两项之比约为 \(n/x\)，所以 \(n\lt x\) 时越算越准，\(n\approx x\) 附近达到最好，再往后误差反弹，级数整体发散。<span class="term" data-cat="C" data-term="t-vol04-0288" data-block="14" data-start="134" data-end="138" tabindex="0">最优截断</span>在 \(n\approx x\)，最小误差约为 \(\mathrm e^{-x}\)。这就是“多算几项更准，再多算反而更差”的全部来历——它不是数值巧合，是阶乘与幂函数赛跑的结果。</p>
+<p>余项的量级是 \(\mathrm e^{-x}(n+1)!/x^{n+2}\)。注意它随 \(n\) 的变化：分母的幂次让前几项迅速变小，可分子的<span class="term" data-cat="C" data-term="t-vol04-0283" data-block="14" data-start="73" data-end="75" tabindex="0">阶乘</span>最终会赢。两项之比约为 \(n/x\)，所以 \(n\lt x\) 时越算越准，\(n\approx x\) 附近达到最好，再往后误差反弹，级数整体发散。<span class="term" data-cat="C" data-term="t-vol04-0288" data-block="14" data-start="152" data-end="156" tabindex="0">最优截断</span>在 \(n\approx x\)，最小误差约为 \(\sqrt{2\pi/x}\,\mathrm e^{-2x}\)。这就是“多算几项更准，再多算反而更差”的全部来历——它不是数值巧合，是阶乘与幂函数赛跑的结果。</p>
 
 <div class="note">
   <p><b>什么时候停手。</b>把相邻两项的<span class="term" data-cat="C" data-term="t-vol04-0007" data-block="15" data-start="13" data-end="16" tabindex="0">绝对值</span>比一比：当 \(|a_{n+1}x^{-(n+1)}|/|a_nx^{-n}|\) 第一次超过 \(1\)，下一项就不再提供新信息，应停在前一项。对上面的 \(I(x)\)，这个位置正是 \(n\approx x\)。把“最小项”当成截断点，比背“渐近级数不收敛”这句话管用得多。</p>
@@ -130,13 +130,13 @@
 
 <p>相位因子 \(\mathrm e^{\mathrm i\sigma_j\pi/4}\) 不是装饰。它记录的是 <span class="term" data-cat="C" data-term="t-vol04-0289" data-block="27" data-start="55" data-end="65" tabindex="0">Fresnel 积分</span>在复平面上的转向：\(f''>0\) 给 \(+\pi/4\)，\(f''<0\) 给 \(-\pi/4\)。两个驻点挨在一起时，这两个相位决定它们的贡献是相加还是相消，也就是干涉条纹的亮暗。</p>
 
-<p>以 \(J_0\) 为例。从积分表示 \(J_0(x)=\frac1\pi\int_0^\pi \mathrm e^{\mathrm i x\cos\theta}\,\mathrm d\theta\) 出发，\(f=\cos\theta\)，\(f'=-\sin\theta\)，驻点在 \(\theta=0\) 与 \(\theta=\pi\)。\(f''=-\cos\theta\)，在两端分别是 \(-1\) 与 \(+1\)。两端各给 \(\sqrt{2\pi/x}\) 的振幅，相位分别是 \(\mathrm e^{\mathrm i x-\mathrm i\pi/4}\) 与 \(\mathrm e^{-\mathrm i x+\mathrm i\pi/4}\)。相加得</p>
+<p>以 \(J_0\) 为例。从积分表示 \(J_0(x)=\frac1\pi\int_0^\pi \mathrm e^{\mathrm i x\cos\theta}\,\mathrm d\theta\) 出发，\(f=\cos\theta\)，\(f'=-\sin\theta\)，驻点在 \(\theta=0\) 与 \(\theta=\pi\)。\(f''=-\cos\theta\)，在两端分别是 \(-1\) 与 \(+1\)。两端各给 \(\tfrac12\sqrt{2\pi/x}\) 的振幅，相位分别是 \(\mathrm e^{\mathrm i x-\mathrm i\pi/4}\) 与 \(\mathrm e^{-\mathrm i x+\mathrm i\pi/4}\)。相加得</p>
 
 <div class="eq" id="eq-4-4-21-08">
-  \[ 2\sqrt{\frac{2\pi}{x}}\cos\Bigl(x-\frac{\pi}{4}\Bigr), \]
+  \[ \sqrt{\frac{2\pi}{x}}\cos\Bigl(x-\frac{\pi}{4}\Bigr), \]
 </div>
 
-<p>再除以 \(\pi\)，就是 \(J_0(x)\sim\sqrt{2/(\pi x)}\cos(x-\pi/4)\)。振幅里的 \(\sqrt{2/\pi}\) 来自两个驻点的叠加，单个驻点只能给出 \(\sqrt{2\pi/x}\) 的一半。远场的余弦振荡与四分之一波的相移，全都写在驻点的二阶导数里。</p>
+<p>再除以 \(\pi\)，就是 \(J_0(x)\sim\sqrt{2/(\pi x)}\cos(x-\pi/4)\)。振幅里的 \(\sqrt{2/\pi}\) 来自两个端点各半个高斯的叠加；单个端点只给出 \(\sqrt{2\pi/x}\) 的一半。远场的余弦振荡与四分之一波的相移，全都写在驻点的二阶导数里。</p>
 
 <p>端点没有驻相，但积分只覆盖“半个”振荡区，留下一项量级 \(1/x\) 的贡献，通常比驻点的 \(x^{-1/2}\) 小。若区间里根本没有驻点，端点就是唯一来源，这时不能因为“驻相公式给零”就宣布积分为零。有没有驻点、端点是否同阶，两个问题要一起问。</p>
 
@@ -271,7 +271,7 @@
 <li class="gloss-occ" data-block="25" data-start="141" data-end="143" data-snippet="相位"><button type="button" class="gloss-jump" data-block="25" data-start="141" data-end="143" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
 <li class="gloss-occ" data-block="27" data-start="0" data-end="2" data-snippet="相位"><button type="button" class="gloss-jump" data-block="27" data-start="0" data-end="2" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
 <li class="gloss-occ" data-block="27" data-start="133" data-end="135" data-snippet="相位"><button type="button" class="gloss-jump" data-block="27" data-start="133" data-end="135" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
-<li class="gloss-occ" data-block="28" data-start="244" data-end="246" data-snippet="相位"><button type="button" class="gloss-jump" data-block="28" data-start="244" data-end="246" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
+<li class="gloss-occ" data-block="28" data-start="252" data-end="254" data-snippet="相位"><button type="button" class="gloss-jump" data-block="28" data-start="252" data-end="254" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
 <li class="gloss-occ" data-block="31" data-start="61" data-end="63" data-snippet="相位"><button type="button" class="gloss-jump" data-block="31" data-start="61" data-end="63" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
 <li class="gloss-occ" data-block="31" data-start="72" data-end="74" data-snippet="相位"><button type="button" class="gloss-jump" data-block="31" data-start="72" data-end="74" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
 <li class="gloss-occ" data-block="33" data-start="222" data-end="224" data-snippet="相位"><button type="button" class="gloss-jump" data-block="33" data-start="222" data-end="224" data-snippet="相位">驻相：让相位停住 · 相位</button></li>
@@ -373,9 +373,7 @@
 <li class="gloss-occ" data-block="26" data-start="4" data-end="6" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="26" data-start="4" data-end="6" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
 <li class="gloss-occ" data-block="27" data-start="122" data-end="124" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="27" data-start="122" data-end="124" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
 <li class="gloss-occ" data-block="28" data-start="140" data-end="142" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="28" data-start="140" data-end="142" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
-<li class="gloss-occ" data-block="29" data-start="85" data-end="87" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="29" data-start="85" data-end="87" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
-<li class="gloss-occ" data-block="29" data-start="93" data-end="95" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="29" data-start="93" data-end="95" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
-<li class="gloss-occ" data-block="29" data-start="143" data-end="145" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="29" data-start="143" data-end="145" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
+<li class="gloss-occ" data-block="29" data-start="147" data-end="149" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="29" data-start="147" data-end="149" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
 <li class="gloss-occ" data-block="30" data-start="43" data-end="45" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="30" data-start="43" data-end="45" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
 <li class="gloss-occ" data-block="30" data-start="70" data-end="72" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="30" data-start="70" data-end="72" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
 <li class="gloss-occ" data-block="30" data-start="107" data-end="109" data-snippet="驻点"><button type="button" class="gloss-jump" data-block="30" data-start="107" data-end="109" data-snippet="驻点">驻相：让相位停住 · 驻点</button></li>
@@ -462,7 +460,7 @@
 <p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
 <p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
 <li class="gloss-occ" data-block="7" data-start="115" data-end="119" data-snippet="最优截断"><button type="button" class="gloss-jump" data-block="7" data-start="115" data-end="119" data-snippet="最优截断">本节开头 · 最优截断</button></li>
-<li class="gloss-occ" data-block="14" data-start="134" data-end="138" data-snippet="最优截断"><button type="button" class="gloss-jump" data-block="14" data-start="134" data-end="138" data-snippet="最优截断">一个处处发散的级数，怎样给出准确答案 · 最优截断</button></li>
+<li class="gloss-occ" data-block="14" data-start="152" data-end="156" data-snippet="最优截断"><button type="button" class="gloss-jump" data-block="14" data-start="152" data-end="156" data-snippet="最优截断">一个处处发散的级数，怎样给出准确答案 · 最优截断</button></li>
 </ul>
 </div></details>
 <details class="gloss-item" data-term="t-vol04-0283" data-cat="C" data-name="阶乘" data-status="pending">
@@ -476,8 +474,8 @@
 </dl>
 <p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
 <p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
-<li class="gloss-occ" data-block="14" data-start="55" data-end="57" data-snippet="阶乘"><button type="button" class="gloss-jump" data-block="14" data-start="55" data-end="57" data-snippet="阶乘">一个处处发散的级数，怎样给出准确答案 · 阶乘</button></li>
-<li class="gloss-occ" data-block="14" data-start="216" data-end="218" data-snippet="阶乘"><button type="button" class="gloss-jump" data-block="14" data-start="216" data-end="218" data-snippet="阶乘">一个处处发散的级数，怎样给出准确答案 · 阶乘</button></li>
+<li class="gloss-occ" data-block="14" data-start="73" data-end="75" data-snippet="阶乘"><button type="button" class="gloss-jump" data-block="14" data-start="73" data-end="75" data-snippet="阶乘">一个处处发散的级数，怎样给出准确答案 · 阶乘</button></li>
+<li class="gloss-occ" data-block="14" data-start="250" data-end="252" data-snippet="阶乘"><button type="button" class="gloss-jump" data-block="14" data-start="250" data-end="252" data-snippet="阶乘">一个处处发散的级数，怎样给出准确答案 · 阶乘</button></li>
 </ul>
 </div></details>
 <details class="gloss-item" data-term="t-vol04-0007" data-cat="C" data-name="模" data-status="pending">
