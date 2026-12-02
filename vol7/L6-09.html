@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="../assets/paper.css">
 <link rel="stylesheet" href="../assets/symbols.css">
 <script src="../assets/paper.js"></script>
+<link rel="stylesheet" href="../assets/glossary.css">
+<!-- formula-card:css -->
+<link rel="stylesheet" href="../assets/formula-card.css">
 </head>
 <body>
 
@@ -29,7 +32,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 7 卷 · 第 2 章 · L6-09</span></div>
   <h1>爱因斯坦张量与比安基恒等式：哪个二阶张量自动守恒</h1>
-  <p class="standfirst">上一节把二十个分量压成了十个。可故事还没完。物质的能量–动量张量 \(T_{\mu\nu}\) 满足一条硬要求：它的协变散度为零。左边要是守恒不了，方程当场作废。里奇张量本身不守恒——它的散度正比于标量曲率的梯度。这不是可以忽略的小毛病，而是一道筛子：在“由曲率线性搭出来的对称二阶张量”这堆候选里，只有一种组合能穿过这道筛子。</p>
+  <p class="standfirst">上一节把二十个分量压成了十个。可故事还没完。<span class="term" data-cat="C" data-term="t-vol07-0076" data-block="1" data-start="22" data-end="24" tabindex="0">物质</span>的<span class="term" data-cat="C" data-term="t-vol07-0033" data-block="1" data-start="25" data-end="27" tabindex="0">能量</span>–动量<span class="term" data-cat="C" data-term="t-vol07-0021" data-block="1" data-start="30" data-end="32" tabindex="0">张量</span> \(T_{\mu\nu}\) 满足一条硬要求：它的<span class="term" data-cat="C" data-term="t-vol07-0080" data-block="1" data-start="58" data-end="60" tabindex="0">协变</span><span class="term" data-cat="C" data-term="t-vol07-0136" data-block="1" data-start="60" data-end="62" tabindex="0">散度</span>为零。左边要是守恒不了，方程当场作废。<span class="term" data-cat="C" data-term="t-vol07-0036" data-block="1" data-start="81" data-end="85" tabindex="0">里奇张量</span>本身不守恒——它的散度正比于<span class="term" data-cat="C" data-term="t-vol07-0118" data-block="1" data-start="99" data-end="103" tabindex="0">标量曲率</span>的梯度。这不是可以忽略的小毛病，而是一道筛子：在“由曲率线性搭出来的对称二阶张量”这堆候选里，只有一种组合能穿过这道筛子。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -39,20 +42,20 @@
 </header>
 
 <div class="note">
-  <p><b>本卷的单位记账。</b>正文与公式取 \(G=c=1\)，度规号差 \((+,-,-,-)\)；算例恢复 SI，每个数带单位。场方程统一写成 \(G_{\mu\nu}=\kappa T_{\mu\nu}\)，其中 \(\kappa=8\pi G/c^{4}\)；本章正文取 \(c=1\)，于是 \(\kappa=8\pi G\)。这一节推导里只出现 \(8\pi G\)，不出现 \(c\) 的幂次，因为比较的是“作为度规方程的左边的结构”，不是数值。里奇符号固定为 \(R_{\mu\nu}=R^{\rho}{}_{\mu\rho\nu}\)，本节的缩并符号全部按这一套走。</p>
+  <p><b>本卷的单位记账。</b>正文与公式取 \(G=c=1\)，<span class="term" data-cat="C" data-term="t-vol07-0001" data-block="2" data-start="25" data-end="27" tabindex="0">度规</span><span class="term" data-cat="C" data-term="t-vol07-0002" data-block="2" data-start="27" data-end="29" tabindex="0">号差</span> \((+,-,-,-)\)；算例恢复 SI，每个数带单位。<span class="term" data-cat="T" data-term="t-vol07-0047" data-block="2" data-start="59" data-end="62" tabindex="0">场方程</span>统一写成 \(G_{\mu\nu}=\kappa T_{\mu\nu}\)，其中 \(\kappa=8\pi G/c^{4}\)；本章正文取 \(c=1\)，于是 \(\kappa=8\pi G\)。这一节推导里只出现 \(8\pi G\)，不出现 \(c\) 的幂次，因为比较的是“作为度规方程的左边的结构”，不是数值。<span class="term" data-cat="P" data-term="t-vol07-0119" data-block="2" data-start="223" data-end="225" tabindex="0">里奇</span>符号固定为 \(R_{\mu\nu}=R^{\rho}{}_{\mu\rho\nu}\)，本节的<span class="term" data-cat="C" data-term="t-vol07-0063" data-block="2" data-start="273" data-end="275" tabindex="0">缩并</span>符号全部按这一套走。</p>
 </div>
 
 <p class="lede">设想你在造一台天平。左边的托盘中放的是几何，右边的托盘中放的是物质。你能往几何那一侧放的零件很有限：度规、里奇、标量曲率，就这三样，各自带个系数。可“天平平衡”这句话有个前提——两边得同时满足能量守恒，否则托盘里凭空多出东西。麻烦的是，能量守恒写在物质那边，左边的几何量凭什么自动满足它？如果左边不自动满足，那方程一写下去就等于替物质规定了守恒，一旦自然规律不配合，方程无解。所以真正的问题不是“取哪个组合”，而是“哪个组合的散度恒为零”。</p>
 
-<h2 id="s-L6-09-01">散度是一把只有一道缝的筛子</h2>
+<h2 id="s-L6-09-01"><span class="term" data-cat="C" data-term="t-vol07-0136" data-block="4" data-start="0" data-end="2" tabindex="0">散度</span>是一把只有一道缝的筛子</h2>
 
-<p>把左边限制在最一般的形式。要求有三条：它是度规的二阶导数线性出现的对称二阶张量；它由曲率构成；它对任意度规都满足协变散度为零。在 L6-08 的分量账里，可供搭桥的零件只有里奇 \(R_{\mu\nu}\) 和标量曲率乘度规 \(Rg_{\mu\nu}\)。再乘一个常数 \(\alpha\) 是最一般的线性组合：</p>
+<p>把左边限制在最一般的形式。要求有三条：它是<span class="term" data-cat="C" data-term="t-vol07-0001" data-block="5" data-start="21" data-end="23" tabindex="0">度规</span>的二阶导数线性出现的对称二阶<span class="term" data-cat="C" data-term="t-vol07-0021" data-block="5" data-start="37" data-end="39" tabindex="0">张量</span>；它由曲率构成；它对任意度规都满足<span class="term" data-cat="C" data-term="t-vol07-0080" data-block="5" data-start="56" data-end="58" tabindex="0">协变</span>散度为零。在 L6-08 的分量账里，可供搭桥的零件只有<span class="term" data-cat="P" data-term="t-vol07-0119" data-block="5" data-start="86" data-end="88" tabindex="0">里奇</span> \(R_{\mu\nu}\) 和<span class="term" data-cat="C" data-term="t-vol07-0118" data-block="5" data-start="105" data-end="109" tabindex="0">标量曲率</span>乘度规 \(Rg_{\mu\nu}\)。再乘一个常数 \(\alpha\) 是最一般的线性组合：</p>
 
 <div class="eq" id="eq-7-2-9-01">
   \[ G_{\mu\nu}=R_{\mu\nu}+\alpha Rg_{\mu\nu}. \]
 </div>
 
-<p>注意这里还没有任何理由选 \(\alpha=-\tfrac12\)。要把 \(\alpha\) 定下来，唯一的工具是散度。而算散度之前，必须先知道里奇自己的散度是多少——这正是本节后半段要比安基恒等式给出的结果：</p>
+<p>注意这里还没有任何理由选 \(\alpha=-\tfrac12\)。要把 \(\alpha\) 定下来，唯一的工具是散度。而算散度之前，必须先知道里奇自己的散度是多少——这正是本节后半段要<span class="term" data-cat="T" data-term="t-vol07-0048" data-block="6" data-start="94" data-end="100" tabindex="0">比安基恒等式</span>给出的结果：</p>
 
 <div class="eq" id="eq-7-2-9-02">
   \[ \nabla^{\mu}R_{\mu\nu}=\tfrac12\nabla_{\nu}R. \]
@@ -66,28 +69,28 @@
      =\left(\tfrac12+\alpha\right)\nabla_{\nu}R. \]
 </div>
 
-<p>这一步的信息量很大。散度不等于零，而等于一个标量梯度乘以一个常数。也就是说，候选张量守恒与否，只取决于 \(\alpha\) 是否恰好抵消 \(\tfrac12\)。要它对任意曲率都为零——即对任何度规，无论 \(R\) 是常数还是随位置剧烈变化——只有一个选择：</p>
+<p>这一步的信息量很大。散度不等于零，而等于一个<span class="term" data-cat="C" data-term="t-vol07-0064" data-block="8" data-start="22" data-end="24" tabindex="0">标量</span>梯度乘以一个常数。也就是说，候选张量守恒与否，只取决于 \(\alpha\) 是否恰好抵消 \(\tfrac12\)。要它对任意曲率都为零——即对任何度规，无论 \(R\) 是常数还是随位置剧烈变化——只有一个选择：</p>
 
 <div class="eq" id="eq-7-2-9-04">
   \[ \alpha=-\tfrac12,\qquad G_{\mu\nu}=R_{\mu\nu}-\frac12Rg_{\mu\nu},\qquad \nabla^{\mu}G_{\mu\nu}=0. \]
   <span class="no">7.2.7</span>
 </div>
 
-<p>这里有个容易被跳过的逻辑细节：为什么要求“对任意曲率”都为零，而不是“对真实解”为零？因为场方程是事先写下的规律，写的时候还不知道哪些度规是解。如果只在解上守恒，那就成了“先知道答案再定方程”。要求恒等式，是为了让方程本身自洽，不依赖具体解。</p>
+<p>这里有个容易被跳过的逻辑细节：为什么要求“对任意曲率”都为零，而不是“对真实解”为零？因为<span class="term" data-cat="T" data-term="t-vol07-0047" data-block="9" data-start="45" data-end="48" tabindex="0">场方程</span>是事先写下的规律，写的时候还不知道哪些度规是解。如果只在解上守恒，那就成了“先知道答案再定方程”。要求恒等式，是为了让方程本身自洽，不依赖具体解。</p>
 
-<p>还有一个细节更硬：我们没有把“物质守恒”当作输入。整个推导只用了“左边必须自动无散”这一条几何要求。物质守恒会在第四步以推论的身份出现，而不是前提。这个先后次序不少人搞反，以为爱因斯坦是“为了让能量守恒成立才凑出 \(G_{\mu\nu}\)”——不是。他是在找一个几何上自洽的左端，物质守恒是被这个左端逼出来的。</p>
+<p>还有一个细节更硬：我们没有把“<span class="term" data-cat="C" data-term="t-vol07-0076" data-block="10" data-start="15" data-end="17" tabindex="0">物质</span>守恒”当作输入。整个推导只用了“左边必须自动无散”这一条几何要求。物质守恒会在第四步以推论的身份出现，而不是前提。这个先后次序不少人搞反，以为<span class="term" data-cat="P" data-term="t-vol07-0112" data-block="10" data-start="88" data-end="92" tabindex="0">爱因斯坦</span>是“为了让<span class="term" data-cat="C" data-term="t-vol07-0033" data-block="10" data-start="97" data-end="99" tabindex="0">能量</span>守恒成立才凑出 \(G_{\mu\nu}\)”——不是。他是在找一个几何上自洽的左端，物质守恒是被这个左端逼出来的。</p>
 
 <figure class="lab" id="fig-alpha">
   <div class="lab-head"><span class="fig-no">图 2-08</span><h3>系数 α：只有 −1/2 让散度归零</h3></div>
   <div class="lab-stage">
     <svg viewBox="0 0 720 360" role="img" aria-label="散度系数随 α 变化，仅在 α 等于负二分之一时为零"><title>散度系数随 α 变化，仅在 α 等于负二分之一时为零</title><desc>散度系数随 α 变化，仅在 α 等于负二分之一时为零</desc><g><line x1="90" y1="180" x2="660" y2="180" stroke="var(--ink-2)" stroke-width="1.2"></line><line x1="90" y1="295" x2="90" y2="56" stroke="var(--ink-2)" stroke-width="1.2"></line><text x="670" y="196" font-size="11" fill="var(--muted)">α</text><text x="80" y="52" font-size="11" text-anchor="end" fill="var(--muted)">k</text><text x="80" y="184" font-size="11" text-anchor="end" fill="var(--muted)">0</text><text x="80" y="79" font-size="11" text-anchor="end" fill="var(--muted)">1</text><text x="80" y="289" font-size="11" text-anchor="end" fill="var(--muted)">−1</text><line x1="86" y1="75" x2="90" y2="75" stroke="var(--ink-2)" stroke-width="1"></line><line x1="86" y1="285" x2="90" y2="285" stroke="var(--ink-2)" stroke-width="1"></line><text x="90" y="198" font-size="11" fill="var(--muted)">−1.5</text><text x="654" y="198" font-size="11" text-anchor="end" fill="var(--muted)">0.5</text><text x="130" y="75" font-size="11" fill="var(--muted)">k = 1/2 + α</text></g><g><line x1="90" y1="285" x2="660" y2="75" stroke="var(--accent)" stroke-width="2"></line><line x1="375" y1="180" x2="375" y2="75" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 4"></line><text x="375" y="65" font-size="11" text-anchor="middle" fill="var(--red)">α = −1/2</text><line x1="375" y1="180" x2="375" y2="180" stroke="var(--warm)" stroke-width="1.2" stroke-dasharray="3 3"></line><circle cx="375" cy="180" r="6" fill="var(--accent)"></circle><text x="385" y="172" font-size="11" fill="var(--ink)">k = 0</text><text x="90" y="45" font-size="11" fill="var(--muted)">∇μGμν = k·∇νR</text></g></svg>
   </div>
-  <figcaption class="lab-foot"><p>横轴是 \(\alpha\)，纵轴是散度系数 \(k=\tfrac12+\alpha\)：青色直线在 \(\alpha=-\tfrac12\) 处穿过横轴，那里 \(k=0\)。竖向虚线标出图上的默认位置 \(\alpha=-\tfrac12\)，正好落在零点上，此时 \(\nabla^{\mu}G_{\mu\nu}=k\nabla_{\nu}R=0\)，左边自动守恒，这个 \(k\) 才是爱因斯坦张量该有的系数。把 \(\alpha\) 取到 \(0\)，虚线右移到 \(k=0.5\)，\(\nabla^{\mu}R_{\mu\nu}=\tfrac12\nabla_{\nu}R\ne0\)，方程会把“\(R\) 必须是常数”强加给所有解。把 \(\alpha\) 取到正值（如 \(0.5\)），散度整体反号，场方程两边符号都要翻。</p></figcaption>
+  <figcaption class="lab-foot"><p>横轴是 \(\alpha\)，纵轴是散度系数 \(k=\tfrac12+\alpha\)：青色直线在 \(\alpha=-\tfrac12\) 处穿过横轴，那里 \(k=0\)。竖向虚线标出图上的默认位置 \(\alpha=-\tfrac12\)，正好落在零点上，此时 \(\nabla^{\mu}G_{\mu\nu}=k\nabla_{\nu}R=0\)，左边自动守恒，这个 \(k\) 才是<span class="term" data-cat="C" data-term="t-vol07-0129" data-block="12" data-start="197" data-end="203" tabindex="0">爱因斯坦张量</span>该有的系数。把 \(\alpha\) 取到 \(0\)，虚线右移到 \(k=0.5\)，\(\nabla^{\mu}R_{\mu\nu}=\tfrac12\nabla_{\nu}R\ne0\)，方程会把“\(R\) 必须是常数”强加给所有解。把 \(\alpha\) 取到正值（如 \(0.5\)），散度整体反号，场方程两边符号都要翻。</p></figcaption>
 </figure>
 
-<h2 id="s-L6-09-02">比安基恒等式的两次缩并，符号一笔一笔核</h2>
+<h2 id="s-L6-09-02"><span class="term" data-cat="T" data-term="t-vol07-0048" data-block="13" data-start="0" data-end="6" tabindex="0">比安基恒等式</span>的两次<span class="term" data-cat="C" data-term="t-vol07-0063" data-block="13" data-start="9" data-end="11" tabindex="0">缩并</span>，符号一笔一笔核</h2>
 
-<p>现在补上欠下的引理。起点是第二比安基恒等式（L6-07 已经证过，这里只用来做缩并）：</p>
+<p>现在补上欠下的引理。起点是<span class="term" data-cat="T" data-term="t-vol07-0128" data-block="14" data-start="13" data-end="21" tabindex="0">第二比安基恒等式</span>（L6-07 已经证过，这里只用来做缩并）：</p>
 
 <div class="eq" id="eq-7-2-9-05">
   \[ \nabla_{\lambda}R_{\rho\sigma\mu\nu}
@@ -96,15 +99,15 @@
   <span class="no">7.2.8</span>
 </div>
 
-<p>三项，每一项都是黎曼张量的一次协变导数，下指标循环轮换。它是一个恒等式：对任何度规都成立，不需要场方程，也不需要物质。这一点在后面反复要用——恒等式不挑选度规，方程才挑选。</p>
+<p>三项，每一项都是<span class="term" data-cat="C" data-term="t-vol07-0067" data-block="15" data-start="8" data-end="12" tabindex="0">黎曼张量</span>的一次<span class="term" data-cat="C" data-term="t-vol07-0089" data-block="15" data-start="15" data-end="19" tabindex="0">协变导数</span>，下<span class="term" data-cat="C" data-term="t-vol07-0030" data-block="15" data-start="21" data-end="23" tabindex="0">指标</span>循环轮换。它是一个恒等式：对任何<span class="term" data-cat="C" data-term="t-vol07-0001" data-block="15" data-start="39" data-end="41" tabindex="0">度规</span>都成立，不需要<span class="term" data-cat="T" data-term="t-vol07-0047" data-block="15" data-start="48" data-end="51" tabindex="0">场方程</span>，也不需要<span class="term" data-cat="C" data-term="t-vol07-0076" data-block="15" data-start="56" data-end="58" tabindex="0">物质</span>。这一点在后面反复要用——恒等式不挑选度规，方程才挑选。</p>
 
 <p><b>第一次缩并，用 \(g^{\rho\mu}\)。</b>三项分别处理，每一处符号都要交代清楚。</p>
 
-<p>第一项：\(g^{\rho\mu}R_{\rho\sigma\mu\nu}=R_{\sigma\nu}\)。这是里奇的定义，正号，没有歧义。</p>
+<p>第一项：\(g^{\rho\mu}R_{\rho\sigma\mu\nu}=R_{\sigma\nu}\)。这是<span class="term" data-cat="P" data-term="t-vol07-0119" data-block="17" data-start="56" data-end="58" tabindex="0">里奇</span>的定义，正号，没有歧义。</p>
 
 <p>第二项：\(g^{\rho\mu}\nabla_{\mu}R_{\rho\sigma\nu\lambda}=\nabla^{\rho}R_{\rho\sigma\nu\lambda}\)。抬指标而已，符号不变。</p>
 
-<p>第三项最需要小心：\(g^{\rho\mu}R_{\rho\sigma\lambda\mu}\)。这里缩掉的是第一个和第四个指标。用成对交换对称 \(R_{\rho\sigma\lambda\mu}=R_{\lambda\mu\rho\sigma}\) 先把它搬到标准位置，再用 \(R_{\lambda\mu\rho\sigma}\) 对前两指标反对称翻转一次，得到 \(R_{\rho\sigma\lambda\mu}=-R_{\sigma\rho\lambda\mu}\)，缩并后等于 \(-R_{\sigma\lambda}\)。换个更快的算法：\(R_{\rho\sigma\lambda\mu}\) 缩一、四指标，等于缩二、三指标再取负（成对交换把一四换成二三，同时翻一次号），而缩二三正是 \(R_{\sigma\lambda}\) 的定义。所以第三项是 \(-\nabla_{\nu}R_{\sigma\lambda}\)。</p>
+<p>第三项最需要小心：\(g^{\rho\mu}R_{\rho\sigma\lambda\mu}\)。这里缩掉的是第一个和第四个指标。用成对交换对称 \(R_{\rho\sigma\lambda\mu}=R_{\lambda\mu\rho\sigma}\) 先把它搬到标准位置，再用 \(R_{\lambda\mu\rho\sigma}\) 对前两指标<span class="term" data-cat="C" data-term="t-vol07-0046" data-block="19" data-start="174" data-end="177" tabindex="0">反对称</span>翻转一次，得到 \(R_{\rho\sigma\lambda\mu}=-R_{\sigma\rho\lambda\mu}\)，缩并后等于 \(-R_{\sigma\lambda}\)。换个更快的算法：\(R_{\rho\sigma\lambda\mu}\) 缩一、四指标，等于缩二、三指标再取负（成对交换把一四换成二三，同时翻一次号），而缩二三正是 \(R_{\sigma\lambda}\) 的定义。所以第三项是 \(-\nabla_{\nu}R_{\sigma\lambda}\)。</p>
 
 <p>三项合起来：</p>
 
@@ -129,14 +132,14 @@
      2\nabla^{\mu}R_{\mu\nu}=\nabla_{\nu}R. \]
 </div>
 
-<p>把哑指标改成统一的名字，就得到那条最常用的“缩并比安基”：</p>
+<p>把哑指标改成统一的名字，就得到那条最常用的“缩并<span class="term" data-cat="P" data-term="t-vol07-0137" data-block="24" data-start="24" data-end="27" tabindex="0">比安基</span>”：</p>
 
 <div class="eq" id="eq-7-2-9-09">
   \[ \nabla^{\mu}R_{\mu\nu}=\frac12\nabla_{\nu}R. \]
   <span class="no">7.2.9</span>
 </div>
 
-<p>两次缩并，一次正号、一次负号，最后凑出系数 2。这个 2 不是可以随手丢的：它决定了爱因斯坦张量的 \(\tfrac12\)，也决定了后面 \(8\pi G\) 的数值。整条链上只有两处可能出错——第一次缩并里那个“一、四”变号，第二次缩并里那个“跨对”变号。把这两处盯住，其余都是搬运指标。</p>
+<p>两次缩并，一次正号、一次负号，最后凑出系数 2。这个 2 不是可以随手丢的：它决定了<span class="term" data-cat="C" data-term="t-vol07-0129" data-block="25" data-start="42" data-end="48" tabindex="0">爱因斯坦张量</span>的 \(\tfrac12\)，也决定了后面 \(8\pi G\) 的数值。整条链上只有两处可能出错——第一次缩并里那个“一、四”变号，第二次缩并里那个“跨对”变号。把这两处盯住，其余都是搬运指标。</p>
 
 <figure class="lab" id="fig-bianchi">
   <div class="lab-head"><span class="fig-no">图 2-09</span><h3>缩并路线：五只指标，两次配对</h3></div>
@@ -147,7 +150,7 @@
 </figure>
 <h2 id="s-L6-09-03">守恒不是假设，是几何逼出来的</h2>
 
-<p>把 (7.2.9) 代回候选张量的散度，直接算一遍：</p>
+<p>把 (7.2.9) 代回候选<span class="term" data-cat="C" data-term="t-vol07-0021" data-block="29" data-start="14" data-end="16" tabindex="0">张量</span>的<span class="term" data-cat="C" data-term="t-vol07-0136" data-block="29" data-start="17" data-end="19" tabindex="0">散度</span>，直接算一遍：</p>
 
 <div class="eq" id="eq-7-2-9-10">
   \[
@@ -157,40 +160,40 @@
   \]
 </div>
 
-<p>第二项用了度规相容：\(\nabla^{\mu}g_{\mu\nu}=0\)，所以 \(R\) 可以直接穿过度规，\(\nabla^{\mu}(Rg_{\mu\nu})=g_{\mu\nu}\nabla^{\mu}R=\nabla_{\nu}R\)。就这么两步，爱因斯坦张量自动守恒。它不是被设计成守恒的，是黎曼张量的指标结构决定的。换句话说，只要你承认“曲率由联络算出来”这套结构，\(\nabla^{\mu}G_{\mu\nu}=0\) 就免费附送。</p>
+<p>第二项用了<span class="term" data-cat="C" data-term="t-vol07-0001" data-block="30" data-start="5" data-end="7" tabindex="0">度规</span>相容：\(\nabla^{\mu}g_{\mu\nu}=0\)，所以 \(R\) 可以直接穿过度规，\(\nabla^{\mu}(Rg_{\mu\nu})=g_{\mu\nu}\nabla^{\mu}R=\nabla_{\nu}R\)。就这么两步，<span class="term" data-cat="C" data-term="t-vol07-0129" data-block="30" data-start="131" data-end="137" tabindex="0">爱因斯坦张量</span>自动守恒。它不是被设计成守恒的，是<span class="term" data-cat="C" data-term="t-vol07-0067" data-block="30" data-start="154" data-end="158" tabindex="0">黎曼张量</span>的<span class="term" data-cat="C" data-term="t-vol07-0030" data-block="30" data-start="159" data-end="161" tabindex="0">指标</span>结构决定的。换句话说，只要你承认“曲率由<span class="term" data-cat="C" data-term="t-vol07-0091" data-block="30" data-start="181" data-end="183" tabindex="0">联络</span>算出来”这套结构，\(\nabla^{\mu}G_{\mu\nu}=0\) 就免费附送。</p>
 
-<p>现在把场方程摆上来（\(\kappa=8\pi G\)，\(c=1\)）：</p>
+<p>现在把<span class="term" data-cat="T" data-term="t-vol07-0047" data-block="31" data-start="3" data-end="6" tabindex="0">场方程</span>摆上来（\(\kappa=8\pi G\)，\(c=1\)）：</p>
 
 <div class="eq" id="eq-7-2-9-11">
   \[ G_{\mu\nu}=\kappa T_{\mu\nu}. \]
 </div>
 
-<p>两边同时取协变散度。左边是零，右边是 \(\kappa\nabla^{\mu}T_{\mu\nu}\)。\(\kappa\) 是常数，不为零。于是：</p>
+<p>两边同时取<span class="term" data-cat="C" data-term="t-vol07-0080" data-block="32" data-start="5" data-end="7" tabindex="0">协变</span>散度。左边是零，右边是 \(\kappa\nabla^{\mu}T_{\mu\nu}\)。\(\kappa\) 是常数，不为零。于是：</p>
 
 <div class="eq" id="eq-7-2-9-12">
   \[ \nabla^{\mu}T_{\mu\nu}=0. \]
   <span class="no">7.2.10</span>
 </div>
 
-<p>这就是物质一侧的守恒律，而且它是场方程的推论——写方程时没要求过它。这条式子的分量读法很具体：\(T^{00}\) 是能量密度，\(T^{0i}\) 是能流，\(T^{ij}\) 是动量流与应力。\(\nu=0\) 那个分量说的是“能量密度的变化率 = 流进来的能流 + 压强对体积做的功”；\(\nu=i\) 说的是“动量密度的变化率 = 应力梯度”。在平直时空里，\(\nabla\) 退化成 \(\partial\)，它就是流体力学里那条连续性方程与欧拉方程的组合。</p>
+<p>这就是<span class="term" data-cat="C" data-term="t-vol07-0076" data-block="33" data-start="3" data-end="5" tabindex="0">物质</span>一侧的守恒律，而且它是场方程的推论——写方程时没要求过它。这条式子的分量读法很具体：\(T^{00}\) 是<span class="term" data-cat="C" data-term="t-vol07-0058" data-block="33" data-start="59" data-end="63" tabindex="0">能量密度</span>，\(T^{0i}\) 是能流，\(T^{ij}\) 是动量流与应力。\(\nu=0\) 那个分量说的是“能量密度的变化率 = 流进来的能流 + <span class="term" data-cat="C" data-term="t-vol07-0138" data-block="33" data-start="136" data-end="138" tabindex="0">压强</span>对体积做的功”；\(\nu=i\) 说的是“动量<span class="term" data-cat="C" data-term="t-vol07-0126" data-block="33" data-start="162" data-end="164" tabindex="0">密度</span>的变化率 = 应力梯度”。在平直时空里，\(\nabla\) 退化成 \(\partial\)，它就是流体力学里那条<span class="term" data-cat="C" data-term="t-vol07-0139" data-block="33" data-start="222" data-end="227" tabindex="0">连续性方程</span>与欧拉方程的组合。</p>
 
-<p>弯曲时空里多出来的 \(\Gamma\) 项有个物理名字：引力场与物质之间的能量交换。一个自由下落的箱子，内部能量看上去不变；可箱子里的物质在引力场中下落，动能增加，那部分能量是从引力场里取的。协变守恒把这件事记账，普通偏导做不到——普通散度不为零，因为坐标基矢量自己在变。</p>
+<p>弯曲时空里多出来的 \(\Gamma\) 项有个物理名字：引力场与物质之间的<span class="term" data-cat="C" data-term="t-vol07-0033" data-block="34" data-start="38" data-end="40" tabindex="0">能量</span>交换。一个自由下落的箱子，内部能量看上去不变；可箱子里的物质在引力场中下落，动能增加，那部分能量是从引力场里取的。<span class="term" data-cat="C" data-term="t-vol07-0140" data-block="34" data-start="97" data-end="101" tabindex="0">协变守恒</span>把这件事记账，普通偏导做不到——普通散度不为零，因为<span class="term" data-cat="C" data-term="t-vol07-0083" data-block="34" data-start="127" data-end="130" tabindex="0">坐标基</span><span class="term" data-cat="C" data-term="t-vol07-0061" data-block="34" data-start="130" data-end="132" tabindex="0">矢量</span>自己在变。</p>
 
 <p>反过来看，这个结论对“改理论”有很强的约束。假设有人把左边换成不自动守恒的东西，比如单独一个 \(R_{\mu\nu}\)。那么两边取散度会得到 \(\tfrac12\nabla_{\nu}R=\kappa\nabla^{\mu}T_{\mu\nu}\)。要么物质真的不守恒（和所有实验冲突），要么 \(\nabla_{\nu}R=0\) 被强加成一条额外约束，把大量本来合法的度规排除掉（方程过度约束，很多初值无解）。两条路都走不通。这就是爱因斯坦张量“唯一性”的真实力量：不是审美，是自洽性。</p>
 
 <h2 id="s-L6-09-04">十条方程，六条动力学</h2>
 
-<p>场方程看起来是十个方程（对称二阶张量，四维十个分量）。但四条比安基恒等式说明其中有四条不是独立的：它们把十个分量之间的联系固定死了，剩下六条真正约束度规。</p>
+<p><span class="term" data-cat="T" data-term="t-vol07-0047" data-block="37" data-start="0" data-end="3" tabindex="0">场方程</span>看起来是十个方程（对称二阶<span class="term" data-cat="C" data-term="t-vol07-0021" data-block="37" data-start="16" data-end="18" tabindex="0">张量</span>，四维十个分量）。但四条<span class="term" data-cat="T" data-term="t-vol07-0048" data-block="37" data-start="30" data-end="36" tabindex="0">比安基恒等式</span>说明其中有四条不是独立的：它们把十个分量之间的联系固定死了，剩下六条真正约束<span class="term" data-cat="C" data-term="t-vol07-0001" data-block="37" data-start="74" data-end="76" tabindex="0">度规</span>。</p>
 
-<p>六条还不够，因为坐标可以随便选。度规的十个分量里，四个可以通过坐标变换消掉（比如选调和坐标、选同步坐标），这四份是“规范自由度”，不含物理信息。六减四等于二：真正传播的引力自由度是两个，对应引力波的两种偏振。这个数不是凑出来的，它是“十 − 四 − 四 = 二”这条账的结果，只是中间那两步容易被混为一谈——比安基给的是约束，坐标给的是冗余，性质完全不同。</p>
+<p>六条还不够，因为<span class="term" data-cat="C" data-term="t-vol07-0005" data-block="38" data-start="8" data-end="10" tabindex="0">坐标</span>可以随便选。度规的十个分量里，四个可以通过<span class="term" data-cat="C" data-term="t-vol07-0044" data-block="38" data-start="31" data-end="35" tabindex="0">坐标变换</span>消掉（比如选调和坐标、选同步坐标），这四份是“<span class="term" data-cat="C" data-term="t-vol07-0141" data-block="38" data-start="58" data-end="63" tabindex="0">规范自由度</span>”，不含物理信息。六减四等于二：真正传播的引力自由度是两个，对应<span class="term" data-cat="C" data-term="t-vol07-0049" data-block="38" data-start="95" data-end="98" tabindex="0">引力波</span>的两种<span class="term" data-cat="C" data-term="t-vol07-0050" data-block="38" data-start="101" data-end="103" tabindex="0">偏振</span>。这个数不是凑出来的，它是“十 − 四 − 四 = 二”这条账的结果，只是中间那两步容易被混为一谈——<span class="term" data-cat="P" data-term="t-vol07-0137" data-block="38" data-start="154" data-end="157" tabindex="0">比安基</span>给的是约束，坐标给的是冗余，性质完全不同。</p>
 
-<p>真空的情形值得单独说。令 \(T_{\mu\nu}=0\)，场方程给 \(G_{\mu\nu}=0\)。取迹：\(G=g^{\mu\nu}G_{\mu\nu}=R-2R=-R\)，所以 \(R=0\)。代回 \(G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}=R_{\mu\nu}=0\)。于是真空等价于里奇为零。</p>
+<p><span class="term" data-cat="C" data-term="t-vol07-0122" data-block="39" data-start="0" data-end="2" tabindex="0">真空</span>的情形值得单独说。令 \(T_{\mu\nu}=0\)，场方程给 \(G_{\mu\nu}=0\)。取<span class="term" data-cat="C" data-term="t-vol07-0086" data-block="39" data-start="53" data-end="54" tabindex="0">迹</span>：\(G=g^{\mu\nu}G_{\mu\nu}=R-2R=-R\)，所以 \(R=0\)。代回 \(G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}=R_{\mu\nu}=0\)。于是真空等价于<span class="term" data-cat="P" data-term="t-vol07-0119" data-block="39" data-start="170" data-end="172" tabindex="0">里奇</span>为零。</p>
 
-<p>但里奇为零不等于黎曼为零。上一节讲过，里奇只占十个分量，剩下十个在外尔张量里。真空里体积账是平的（每点小球体积一阶不变），形状账却可以剧烈振荡——这正是引力波。1974 年 Hulse 与 Taylor 观测到的脉冲双星轨道衰减，2015 年 LIGO 直接听到的那声“啁啾”，都是外尔部分在真空里传播的证据。</p>
+<p>但里奇为零不等于<span class="term" data-cat="P" data-term="t-vol07-0117" data-block="40" data-start="8" data-end="10" tabindex="0">黎曼</span>为零。上一节讲过，里奇只占十个分量，剩下十个在<span class="term" data-cat="C" data-term="t-vol07-0121" data-block="40" data-start="33" data-end="37" tabindex="0">外尔张量</span>里。真空里体积账是平的（每点小球体积一阶不变），形状账却可以剧烈振荡——这正是引力波。1974 年 Hulse 与 Taylor 观测到的脉冲<span class="term" data-cat="C" data-term="t-vol07-0142" data-block="40" data-start="108" data-end="110" tabindex="0">双星</span>轨道衰减，2015 年 <span class="term" data-cat="C" data-term="t-vol07-0143" data-block="40" data-start="122" data-end="126" tabindex="0">LIGO</span> 直接听到的那声“<span class="term" data-cat="C" data-term="t-vol07-0144" data-block="40" data-start="135" data-end="137" tabindex="0">啁啾</span>”，都是<span class="term" data-cat="P" data-term="t-vol07-0133" data-block="40" data-start="141" data-end="143" tabindex="0">外尔</span>部分在真空里传播的证据。</p>
 
 <div class="wrong">
   <span class="tag">直接把场方程写成 \(R_{\mu\nu}=8\pi GT_{\mu\nu}\)</span>
-  <p>省掉 \(-\tfrac12Rg_{\mu\nu}\)。这样左边不自动守恒，除非 \(R\) 是常数；而 \(R\) 一般不是常数——太阳内部、星系尺度都在变。方程会与 \(\nabla^{\mu}T_{\mu\nu}=0\) 直接冲突。正确的左端必须是爱因斯坦张量。</p>
+  <p>省掉 \(-\tfrac12Rg_{\mu\nu}\)。这样左边不自动守恒，除非 \(R\) 是常数；而 \(R\) 一般不是常数——太阳内部、星系尺度都在变。方程会与 \(\nabla^{\mu}T_{\mu\nu}=0\) 直接冲突。正确的左端必须是<span class="term" data-cat="C" data-term="t-vol07-0129" data-block="41" data-start="127" data-end="133" tabindex="0">爱因斯坦张量</span>。</p>
 </div>
 
 <div class="wrong">
@@ -199,7 +202,7 @@
 </div>
 
 <div class="note">
-  <p><b>\(\Lambda g_{\mu\nu}\) 为什么没被筛掉？</b>因为常数乘度规的协变散度恒为零：\(\nabla^{\mu}(\Lambda g_{\mu\nu})=\Lambda\nabla^{\mu}g_{\mu\nu}=0\)。筛子的缝只筛掉了 \(\alpha\ne-\tfrac12\) 的项，却对这个“与曲率无关的常数项”完全无感。所以最一般的左端是 \(G_{\mu\nu}+\Lambda g_{\mu\nu}\)，而 \(\Lambda\) 的值无法由几何定出，只能由观测给。这是 L6-10 的主题之一。</p>
+  <p><b>\(\Lambda g_{\mu\nu}\) 为什么没被筛掉？</b>因为常数乘度规的<span class="term" data-cat="C" data-term="t-vol07-0080" data-block="43" data-start="39" data-end="41" tabindex="0">协变</span><span class="term" data-cat="C" data-term="t-vol07-0136" data-block="43" data-start="41" data-end="43" tabindex="0">散度</span>恒为零：\(\nabla^{\mu}(\Lambda g_{\mu\nu})=\Lambda\nabla^{\mu}g_{\mu\nu}=0\)。筛子的缝只筛掉了 \(\alpha\ne-\tfrac12\) 的项，却对这个“与曲率无关的常数项”完全无感。所以最一般的左端是 \(G_{\mu\nu}+\Lambda g_{\mu\nu}\)，而 \(\Lambda\) 的值无法由几何定出，只能由观测给。这是 L6-10 的主题之一。</p>
 </div>
 
 <figure class="lab" id="fig-vacuum">
@@ -207,30 +210,30 @@
   <div class="lab-stage">
     <svg viewBox="0 0 720 380" role="img" aria-label="物质占比变化时里奇部分与外尔部分的分配"><title>物质占比变化时里奇部分与外尔部分的分配</title><desc>物质占比变化时里奇部分与外尔部分的分配</desc><g><text x="70" y="96" font-size="11" fill="var(--muted)">一点的曲率信息（里奇 10 + 外尔 10）</text><rect x="70" y="120" width="560" height="56" fill="none" stroke="var(--ink-2)" stroke-width="1.2"></rect><text x="70" y="206" font-size="11" fill="var(--muted)">体积变形</text><text x="630" y="206" font-size="11" text-anchor="end" fill="var(--muted)">形状剪切</text></g><g><rect x="70" y="120" width="560" height="56" fill="var(--red)" opacity="0.8"></rect><text x="350" y="153" font-size="12" text-anchor="middle" fill="var(--page)">外尔 10</text><text x="70" y="250" font-size="12" fill="var(--ink)">Rμν ：全部为零</text><text x="70" y="278" font-size="12" fill="var(--ink)">R = gμνRμν ：0</text><text x="70" y="306" font-size="12" fill="var(--ink)">Gμν = 8πG Tμν ：0（真空）</text><text x="70" y="334" font-size="11" fill="var(--muted)">外尔部分从不消失：真空里它负责潮汐、光线偏折与引力波</text></g></svg>
   </div>
-  <figcaption class="lab-foot"><p>整条柱子代表“一点上的全部曲率信息”，左端是体积变形（里奇），右端是形状剪切（外尔），图上取物质占比为 \(0\)，也就是真空：柱子整条是朱红，看不到青色。三行读数同时为零：\(R_{\mu\nu}\) 全部为零，\(R=g^{\mu\nu}R_{\mu\nu}=0\)，\(G_{\mu\nu}=8\pi G T_{\mu\nu}=0\)（真空），可外尔那部分一根不少，“外尔部分从不消失”就写在图下方。把物质占比抬高，青色从左侧长出来，里奇与 \(R\) 随之变大，\(G_{00}=8\pi G\rho\) 开始记账，朱红那部分相对变窄。真空不空：体积可以不胀不缩，形状照样被剪切，潮汐、光线偏折与引力波都由外尔携带。</p></figcaption>
+  <figcaption class="lab-foot"><p>整条柱子代表“一点上的全部曲率信息”，左端是体积变形（里奇），右端是形状剪切（外尔），图上取<span class="term" data-cat="C" data-term="t-vol07-0076" data-block="45" data-start="46" data-end="48" tabindex="0">物质</span>占比为 \(0\)，也就是真空：柱子整条是朱红，看不到青色。三行读数同时为零：\(R_{\mu\nu}\) 全部为零，\(R=g^{\mu\nu}R_{\mu\nu}=0\)，\(G_{\mu\nu}=8\pi G T_{\mu\nu}=0\)（真空），可外尔那部分一根不少，“外尔部分从不消失”就写在图下方。把物质占比抬高，青色从左侧长出来，里奇与 \(R\) 随之变大，\(G_{00}=8\pi G\rho\) 开始记账，朱红那部分相对变窄。真空不空：体积可以不胀不缩，形状照样被剪切，<span class="term" data-cat="C" data-term="t-vol07-0008" data-block="45" data-start="294" data-end="296" tabindex="0">潮汐</span>、<span class="term" data-cat="C" data-term="t-vol07-0024" data-block="45" data-start="297" data-end="301" tabindex="0">光线偏折</span>与引力波都由外尔携带。</p></figcaption>
 </figure>
 
 <h2 id="s-L6-09-05">数值算例</h2>
 
-<p><b>算例 9.1 · 膨胀宇宙里的尘埃：协变守恒给出 \(\rho\propto a^{-3}\)。</b>取 FRW 度规，标度因子 \(a(t)\)，哈勃率 \(H=\dot a/a\)。理想流体 \(T^{\mu\nu}=(\rho+p)u^{\mu}u^{\nu}-pg^{\mu\nu}\)，在共动系里 \(u^{\mu}=(1,0,0,0)\)。由 \(\nabla_{\mu}T^{\mu\nu}=0\) 的时间分量得到</p>
+<p><b>算例 9.1 · 膨胀宇宙里的尘埃：<span class="term" data-cat="C" data-term="t-vol07-0140" data-block="47" data-start="18" data-end="22" tabindex="0">协变守恒</span>给出 \(\rho\propto a^{-3}\)。</b>取 FRW <span class="term" data-cat="C" data-term="t-vol07-0001" data-block="47" data-start="54" data-end="56" tabindex="0">度规</span>，<span class="term" data-cat="C" data-term="t-vol07-0145" data-block="47" data-start="57" data-end="61" tabindex="0">标度因子</span> \(a(t)\)，<span class="term" data-cat="P" data-term="t-vol07-0146" data-block="47" data-start="71" data-end="73" tabindex="0">哈勃</span>率 \(H=\dot a/a\)。<span class="term" data-cat="C" data-term="t-vol07-0147" data-block="47" data-start="90" data-end="94" tabindex="0">理想流体</span> \(T^{\mu\nu}=(\rho+p)u^{\mu}u^{\nu}-pg^{\mu\nu}\)，在共动系里 \(u^{\mu}=(1,0,0,0)\)。由 \(\nabla_{\mu}T^{\mu\nu}=0\) 的时间分量得到</p>
 
 <div class="eq" id="eq-7-2-9-13">
   \[ \dot\rho+3H(\rho+p)=0. \]
 </div>
 
-<p>对尘埃（压强可忽略，\(p=0\)）：\(\dot\rho+3H\rho=0\)。把 \(H=\dot a/a\) 代进去，\(\dot\rho/\rho=-3\dot a/a\)，即 \(\mathrm d\ln\rho/\mathrm dt=-3\,\mathrm d\ln a/\mathrm dt\)。积分得</p>
+<p>对尘埃（<span class="term" data-cat="C" data-term="t-vol07-0138" data-block="48" data-start="4" data-end="6" tabindex="0">压强</span>可忽略，\(p=0\)）：\(\dot\rho+3H\rho=0\)。把 \(H=\dot a/a\) 代进去，\(\dot\rho/\rho=-3\dot a/a\)，即 \(\mathrm d\ln\rho/\mathrm dt=-3\,\mathrm d\ln a/\mathrm dt\)。积分得</p>
 
 <div class="eq" id="eq-7-2-9-14">
   \[ \rho=\rho_{0}\left(\frac{a_{0}}{a}\right)^{3}. \]
 </div>
 
-<p><b>数字：</b>宇宙尺度从 \(a_{0}\) 膨胀到 \(2a_{0}\)，密度变成 \(1/2^{3}=0.125\)，即原来的 \(12.5\%\)；膨胀到 \(10a_{0}\)，变成 \(10^{-3}\)，只剩千分之一。这不是“物质消失了”，是同样的物质摊进了八倍、一千倍的体积里。</p>
+<p><b>数字：</b>宇宙尺度从 \(a_{0}\) 膨胀到 \(2a_{0}\)，<span class="term" data-cat="C" data-term="t-vol07-0126" data-block="49" data-start="34" data-end="36" tabindex="0">密度</span>变成 \(1/2^{3}=0.125\)，即原来的 \(12.5\%\)；膨胀到 \(10a_{0}\)，变成 \(10^{-3}\)，只剩千分之一。这不是“<span class="term" data-cat="C" data-term="t-vol07-0076" data-block="49" data-start="115" data-end="117" tabindex="0">物质</span>消失了”，是同样的物质摊进了八倍、一千倍的体积里。</p>
 
-<p><b>量纲：</b>\(H\) 是 \(\mathrm{s^{-1}}\)，\(\rho\) 是 \(\mathrm{kg\,m^{-3}}\)，\(\dot\rho\) 是 \(\mathrm{kg\,m^{-3}\,s^{-1}}\)，\(3H\rho\) 同量纲 \(\checkmark\)。<b>特例检查：</b>辐射 \(p=\rho/3\) 给 \(\dot\rho+4H\rho=0\)，即 \(\rho\propto a^{-4}\)。多出来的那一个 \(a^{-1}\) 不是体积效应，是红移：每个光子的能量随 \(a\) 下降一份。<b>要点：</b>协变守恒说的不是“密度不变”，是“密度按体积与红移联合变化”。</p>
+<p><b>量纲：</b>\(H\) 是 \(\mathrm{s^{-1}}\)，\(\rho\) 是 \(\mathrm{kg\,m^{-3}}\)，\(\dot\rho\) 是 \(\mathrm{kg\,m^{-3}\,s^{-1}}\)，\(3H\rho\) 同量纲 \(\checkmark\)。<b>特例检查：</b><span class="term" data-cat="C" data-term="t-vol07-0148" data-block="50" data-start="148" data-end="150" tabindex="0">辐射</span> \(p=\rho/3\) 给 \(\dot\rho+4H\rho=0\)，即 \(\rho\propto a^{-4}\)。多出来的那一个 \(a^{-1}\) 不是体积效应，是<span class="term" data-cat="C" data-term="t-vol07-0149" data-block="50" data-start="240" data-end="242" tabindex="0">红移</span>：每个<span class="term" data-cat="C" data-term="t-vol07-0150" data-block="50" data-start="245" data-end="247" tabindex="0">光子</span>的<span class="term" data-cat="C" data-term="t-vol07-0033" data-block="50" data-start="248" data-end="250" tabindex="0">能量</span>随 \(a\) 下降一份。<b>要点：</b>协变守恒说的不是“密度不变”，是“密度按体积与红移联合变化”。</p>
 
-<p><b>算例 9.2 · 真空能：\(\Lambda\) 为什么也自动守恒。</b>把宇宙学常数项写成等效的能动张量 \(T^{\Lambda}_{\mu\nu}=\dfrac{\Lambda}{8\pi G}g_{\mu\nu}\)（几何单位 \(c=1\)）。求等效能量密度与压强，并验散度。</p>
+<p><b>算例 9.2 · <span class="term" data-cat="C" data-term="t-vol07-0151" data-block="51" data-start="9" data-end="12" tabindex="0">真空能</span>：\(\Lambda\) 为什么也自动守恒。</b>把<span class="term" data-cat="C" data-term="t-vol07-0037" data-block="51" data-start="35" data-end="40" tabindex="0">宇宙学常数</span>项写成等效的<span class="term" data-cat="C" data-term="t-vol07-0130" data-block="51" data-start="46" data-end="50" tabindex="0">能动张量</span> \(T^{\Lambda}_{\mu\nu}=\dfrac{\Lambda}{8\pi G}g_{\mu\nu}\)（<span class="term" data-cat="C" data-term="t-vol07-0152" data-block="51" data-start="110" data-end="114" tabindex="0">几何单位</span> \(c=1\)）。求等效<span class="term" data-cat="C" data-term="t-vol07-0058" data-block="51" data-start="127" data-end="131" tabindex="0">能量密度</span>与压强，并验<span class="term" data-cat="C" data-term="t-vol07-0136" data-block="51" data-start="137" data-end="139" tabindex="0">散度</span>。</p>
 
-<p><b>读数：</b>与理想流体 \(T^{\mu\nu}=(\rho+p)u^{\mu}u^{\nu}-pg^{\mu\nu}\) 对照，得 \(\rho_{\Lambda}=\dfrac{\Lambda}{8\pi G}\)、\(p_{\Lambda}=-\rho_{\Lambda}\)。负压强是加速膨胀的来源。</p>
+<p><b>读数：</b>与理想流体 \(T^{\mu\nu}=(\rho+p)u^{\mu}u^{\nu}-pg^{\mu\nu}\) 对照，得 \(\rho_{\Lambda}=\dfrac{\Lambda}{8\pi G}\)、\(p_{\Lambda}=-\rho_{\Lambda}\)。负压强是<span class="term" data-cat="C" data-term="t-vol07-0153" data-block="52" data-start="143" data-end="147" tabindex="0">加速膨胀</span>的来源。</p>
 
 <p><b>守恒：</b>\(\nabla^{\mu}T^{\Lambda}_{\mu\nu}=\dfrac{\Lambda}{8\pi G}\nabla^{\mu}g_{\mu\nu}=0\)，度规相容直接给零。常数倍度规的特权就在这里：它不需要“平衡”，它压根不参与体积变化。</p>
 
@@ -249,31 +252,1025 @@
 <div class="ex">
   <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(G_{\mu\nu}=R_{\mu\nu}+\alpha Rg_{\mu\nu}\) 出发，用 \(\nabla^{\mu}R_{\mu\nu}=\tfrac12\nabla_{\nu}R\) 证明 \(\alpha=-\tfrac12\)，并说明为什么不能取 \(\alpha=0\)。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p><b>算散度：</b>\(\nabla^{\mu}G_{\mu\nu}=\nabla^{\mu}R_{\mu\nu}+\alpha\nabla_{\nu}R=\tfrac12\nabla_{\nu}R+\alpha\nabla_{\nu}R=(\tfrac12+\alpha)\nabla_{\nu}R\)。</p>
-    <p><b>定系数：</b>要求对任意度规为零，必须 \(\tfrac12+\alpha=0\)，即 \(\alpha=-\tfrac12\)。此时 \(k=0\)，散度是恒等式。</p>
-    <p><b>为什么不能取零：</b>\(\alpha=0\) 时 \(k=\tfrac12\)，\(\nabla^{\mu}R_{\mu\nu}=\tfrac12\nabla_{\nu}R\)。除非 \(R\) 是常数（例如纯真空），这一项不为零，与 \(\nabla^{\mu}T_{\mu\nu}=0\) 冲突。强行写 \(R_{\mu\nu}=\kappa T_{\mu\nu}\) 就会逼出“所有解都必须有常标量曲率”，而太阳内部的 \(R\) 显然不是常数。</p>
+    <p><b>算<span class="term" data-cat="C" data-term="t-vol07-0136" data-block="58" data-start="1" data-end="3" tabindex="0">散度</span>：</b>\(\nabla^{\mu}G_{\mu\nu}=\nabla^{\mu}R_{\mu\nu}+\alpha\nabla_{\nu}R=\tfrac12\nabla_{\nu}R+\alpha\nabla_{\nu}R=(\tfrac12+\alpha)\nabla_{\nu}R\)。</p>
+    <p><b>定系数：</b>要求对任意<span class="term" data-cat="C" data-term="t-vol07-0001" data-block="59" data-start="9" data-end="11" tabindex="0">度规</span>为零，必须 \(\tfrac12+\alpha=0\)，即 \(\alpha=-\tfrac12\)。此时 \(k=0\)，散度是恒等式。</p>
+    <p><b>为什么不能取零：</b>\(\alpha=0\) 时 \(k=\tfrac12\)，\(\nabla^{\mu}R_{\mu\nu}=\tfrac12\nabla_{\nu}R\)。除非 \(R\) 是常数（例如纯<span class="term" data-cat="C" data-term="t-vol07-0122" data-block="60" data-start="103" data-end="105" tabindex="0">真空</span>），这一项不为零，与 \(\nabla^{\mu}T_{\mu\nu}=0\) 冲突。强行写 \(R_{\mu\nu}=\kappa T_{\mu\nu}\) 就会逼出“所有解都必须有常<span class="term" data-cat="C" data-term="t-vol07-0118" data-block="60" data-start="198" data-end="202" tabindex="0">标量曲率</span>”，而太阳内部的 \(R\) 显然不是常数。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>对理想流体 \(T^{\mu\nu}=(\rho+p)u^{\mu}u^{\nu}-pg^{\mu\nu}\)，在共动系 \(u^{\mu}=(1,0,0,0)\) 展开 \(\nabla_{\mu}T^{\mu\nu}=0\) 的时间分量，说明它给出 \(\dot\rho+3H(\rho+p)=0\)。</span></p>
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>对<span class="term" data-cat="C" data-term="t-vol07-0147" data-block="61" data-start="4" data-end="8" tabindex="0">理想流体</span> \(T^{\mu\nu}=(\rho+p)u^{\mu}u^{\nu}-pg^{\mu\nu}\)，在共动系 \(u^{\mu}=(1,0,0,0)\) 展开 \(\nabla_{\mu}T^{\mu\nu}=0\) 的时间分量，说明它给出 \(\dot\rho+3H(\rho+p)=0\)。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>展开：</b>\(\nabla_{\mu}T^{\mu0}=\partial_{\mu}T^{\mu0}+\Gamma^{\mu}{}_{\mu\lambda}T^{\lambda0}+\Gamma^{0}{}_{\mu\lambda}T^{\mu\lambda}\)。</p>
-    <p><b>代入 FRW：</b>\(T^{00}=\rho\)，\(T^{ij}=p\,a^{-2}\delta^{ij}\)；非零联络是 \(\Gamma^{0}{}_{ij}=H a^{2}\delta_{ij}\)、\(\Gamma^{i}{}_{0j}=H\delta^{i}{}_{j}\)，以及 \(\Gamma^{i}{}_{jk}\)（与空间曲率有关，在这一项里抵消）。</p>
+    <p><b>代入 FRW：</b>\(T^{00}=\rho\)，\(T^{ij}=p\,a^{-2}\delta^{ij}\)；非零<span class="term" data-cat="C" data-term="t-vol07-0091" data-block="63" data-start="57" data-end="59" tabindex="0">联络</span>是 \(\Gamma^{0}{}_{ij}=H a^{2}\delta_{ij}\)、\(\Gamma^{i}{}_{0j}=H\delta^{i}{}_{j}\)，以及 \(\Gamma^{i}{}_{jk}\)（与<span class="term" data-cat="C" data-term="t-vol07-0154" data-block="63" data-start="168" data-end="172" tabindex="0">空间曲率</span>有关，在这一项里抵消）。</p>
     <p><b>逐项：</b>第一项 \(\partial_{0}T^{00}=\dot\rho\)；第二项里 \(\Gamma^{\mu}{}_{\mu 0}=3H\)（三个空间方向各一份），给 \(3H\rho\)；第三项 \(\Gamma^{0}{}_{ij}T^{ij}=Ha^{2}\delta_{ij}\cdot p a^{-2}\delta^{ij}=3Hp\)。</p>
-    <p><b>合并：</b>\(\dot\rho+3H\rho+3Hp=0\)，即 \(\dot\rho+3H(\rho+p)=0\)。物理读法：第一项是密度变化，第二项是体积膨胀（\(3H\)），第三项是压强做的功。\(p=0\) 时只剩前两项，积分得 \(\rho\propto a^{-3}\)。</p>
+    <p><b>合并：</b>\(\dot\rho+3H\rho+3Hp=0\)，即 \(\dot\rho+3H(\rho+p)=0\)。物理读法：第一项是<span class="term" data-cat="C" data-term="t-vol07-0126" data-block="65" data-start="66" data-end="68" tabindex="0">密度</span>变化，第二项是体积膨胀（\(3H\)），第三项是<span class="term" data-cat="C" data-term="t-vol07-0138" data-block="65" data-start="92" data-end="94" tabindex="0">压强</span>做的功。\(p=0\) 时只剩前两项，积分得 \(\rho\propto a^{-3}\)。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>如果强行令 \(G_{\mu\nu}=0\) 但 \(R_{\mu\nu}\ne0\)，会得到什么矛盾？用缩并和比安基说明。</span></p>
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>如果强行令 \(G_{\mu\nu}=0\) 但 \(R_{\mu\nu}\ne0\)，会得到什么矛盾？用<span class="term" data-cat="C" data-term="t-vol07-0063" data-block="66" data-start="56" data-end="58" tabindex="0">缩并</span>和<span class="term" data-cat="P" data-term="t-vol07-0137" data-block="66" data-start="59" data-end="62" tabindex="0">比安基</span>说明。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>缩并：</b>\(G_{\mu\nu}=0\) 两边乘 \(g^{\mu\nu}\)，得 \(G=g^{\mu\nu}G_{\mu\nu}=R-2R=-R=0\)，故 \(R=0\)。</p>
     <p><b>代回：</b>\(G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}=R_{\mu\nu}-0=0\)，所以 \(R_{\mu\nu}=0\)。两者不能同时“\(G=0\) 而 \(R_{\mu\nu}\ne0\)”。</p>
-    <p><b>用比安基看：</b>\(\nabla^{\mu}G_{\mu\nu}=0\) 自动成立，与 \(G_{\mu\nu}=0\) 一致；若同时 \(T_{\mu\nu}=0\)，场方程满足。想描述“真空但里奇非零”，只能靠外尔部分——而外尔不进入里奇，也不进入 \(G\)。这正是引力波能在真空传播的原因。</p>
+    <p><b>用比安基看：</b>\(\nabla^{\mu}G_{\mu\nu}=0\) 自动成立，与 \(G_{\mu\nu}=0\) 一致；若同时 \(T_{\mu\nu}=0\)，<span class="term" data-cat="T" data-term="t-vol07-0047" data-block="69" data-start="83" data-end="86" tabindex="0">场方程</span>满足。想描述“真空但<span class="term" data-cat="P" data-term="t-vol07-0119" data-block="69" data-start="96" data-end="98" tabindex="0">里奇</span>非零”，只能靠<span class="term" data-cat="P" data-term="t-vol07-0133" data-block="69" data-start="105" data-end="107" tabindex="0">外尔</span>部分——而外尔不进入里奇，也不进入 \(G\)。这正是<span class="term" data-cat="C" data-term="t-vol07-0049" data-block="69" data-start="134" data-end="137" tabindex="0">引力波</span>能在真空传播的原因。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L6-09">
+<h2 id="glossary-title-L6-09">本节词条 <small>115 处 · 57 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol07-0076" data-cat="C" data-name="物质" data-status="pending">
+<summary><span class="gloss-entry-name">物质</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">有静止质量、能聚成物体的东西；宇宙里物质密度按 a⁻³ 稀释。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">物质主导时宇宙减速膨胀。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="22" data-end="24" data-snippet="物质"><button type="button" class="gloss-jump" data-block="1" data-start="22" data-end="24" data-snippet="物质">本节开头 · 物质</button></li>
+<li class="gloss-occ" data-block="3" data-start="31" data-end="33" data-snippet="物质"><button type="button" class="gloss-jump" data-block="3" data-start="31" data-end="33" data-snippet="物质">本节开头 · 物质</button></li>
+<li class="gloss-occ" data-block="3" data-start="124" data-end="126" data-snippet="物质"><button type="button" class="gloss-jump" data-block="3" data-start="124" data-end="126" data-snippet="物质">本节开头 · 物质</button></li>
+<li class="gloss-occ" data-block="3" data-start="165" data-end="167" data-snippet="物质"><button type="button" class="gloss-jump" data-block="3" data-start="165" data-end="167" data-snippet="物质">本节开头 · 物质</button></li>
+<li class="gloss-occ" data-block="10" data-start="15" data-end="17" data-snippet="物质"><button type="button" class="gloss-jump" data-block="10" data-start="15" data-end="17" data-snippet="物质">散度是一把只有一道缝的筛子 · 物质</button></li>
+<li class="gloss-occ" data-block="10" data-start="50" data-end="52" data-snippet="物质"><button type="button" class="gloss-jump" data-block="10" data-start="50" data-end="52" data-snippet="物质">散度是一把只有一道缝的筛子 · 物质</button></li>
+<li class="gloss-occ" data-block="10" data-start="142" data-end="144" data-snippet="物质"><button type="button" class="gloss-jump" data-block="10" data-start="142" data-end="144" data-snippet="物质">散度是一把只有一道缝的筛子 · 物质</button></li>
+<li class="gloss-occ" data-block="15" data-start="56" data-end="58" data-snippet="物质"><button type="button" class="gloss-jump" data-block="15" data-start="56" data-end="58" data-snippet="物质">比安基恒等式的两次缩并，符号一笔一笔核 · 物质</button></li>
+<li class="gloss-occ" data-block="33" data-start="3" data-end="5" data-snippet="物质"><button type="button" class="gloss-jump" data-block="33" data-start="3" data-end="5" data-snippet="物质">守恒不是假设，是几何逼出来的 · 物质</button></li>
+<li class="gloss-occ" data-block="34" data-start="33" data-end="35" data-snippet="物质"><button type="button" class="gloss-jump" data-block="34" data-start="33" data-end="35" data-snippet="物质">守恒不是假设，是几何逼出来的 · 物质</button></li>
+<li class="gloss-occ" data-block="34" data-start="68" data-end="70" data-snippet="物质"><button type="button" class="gloss-jump" data-block="34" data-start="68" data-end="70" data-snippet="物质">守恒不是假设，是几何逼出来的 · 物质</button></li>
+<li class="gloss-occ" data-block="35" data-start="130" data-end="132" data-snippet="物质"><button type="button" class="gloss-jump" data-block="35" data-start="130" data-end="132" data-snippet="物质">守恒不是假设，是几何逼出来的 · 物质</button></li>
+<li class="gloss-occ" data-block="45" data-start="46" data-end="48" data-snippet="物质"><button type="button" class="gloss-jump" data-block="45" data-start="46" data-end="48" data-snippet="物质">十条方程，六条动力学 · 物质</button></li>
+<li class="gloss-occ" data-block="45" data-start="204" data-end="206" data-snippet="物质"><button type="button" class="gloss-jump" data-block="45" data-start="204" data-end="206" data-snippet="物质">十条方程，六条动力学 · 物质</button></li>
+<li class="gloss-occ" data-block="49" data-start="115" data-end="117" data-snippet="物质"><button type="button" class="gloss-jump" data-block="49" data-start="115" data-end="117" data-snippet="物质">数值算例 · 物质</button></li>
+<li class="gloss-occ" data-block="49" data-start="126" data-end="128" data-snippet="物质"><button type="button" class="gloss-jump" data-block="49" data-start="126" data-end="128" data-snippet="物质">数值算例 · 物质</button></li>
+<li class="gloss-occ" data-block="55" data-start="343" data-end="345" data-snippet="物质"><button type="button" class="gloss-jump" data-block="55" data-start="343" data-end="345" data-snippet="物质">数值算例 · 物质</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0033" data-cat="C" data-name="能量" data-status="pending">
+<summary><span class="gloss-entry-name">能量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">物体做功的本领；在相对论里质量和能量可以互相换算。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 E=mc²。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="25" data-end="27" data-snippet="能量"><button type="button" class="gloss-jump" data-block="1" data-start="25" data-end="27" data-snippet="能量">本节开头 · 能量</button></li>
+<li class="gloss-occ" data-block="3" data-start="96" data-end="98" data-snippet="能量"><button type="button" class="gloss-jump" data-block="3" data-start="96" data-end="98" data-snippet="能量">本节开头 · 能量</button></li>
+<li class="gloss-occ" data-block="3" data-start="118" data-end="120" data-snippet="能量"><button type="button" class="gloss-jump" data-block="3" data-start="118" data-end="120" data-snippet="能量">本节开头 · 能量</button></li>
+<li class="gloss-occ" data-block="10" data-start="97" data-end="99" data-snippet="能量"><button type="button" class="gloss-jump" data-block="10" data-start="97" data-end="99" data-snippet="能量">散度是一把只有一道缝的筛子 · 能量</button></li>
+<li class="gloss-occ" data-block="34" data-start="38" data-end="40" data-snippet="能量"><button type="button" class="gloss-jump" data-block="34" data-start="38" data-end="40" data-snippet="能量">守恒不是假设，是几何逼出来的 · 能量</button></li>
+<li class="gloss-occ" data-block="34" data-start="55" data-end="57" data-snippet="能量"><button type="button" class="gloss-jump" data-block="34" data-start="55" data-end="57" data-snippet="能量">守恒不是假设，是几何逼出来的 · 能量</button></li>
+<li class="gloss-occ" data-block="34" data-start="86" data-end="88" data-snippet="能量"><button type="button" class="gloss-jump" data-block="34" data-start="86" data-end="88" data-snippet="能量">守恒不是假设，是几何逼出来的 · 能量</button></li>
+<li class="gloss-occ" data-block="50" data-start="248" data-end="250" data-snippet="能量"><button type="button" class="gloss-jump" data-block="50" data-start="248" data-end="250" data-snippet="能量">数值算例 · 能量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0021" data-cat="C" data-name="张量" data-status="pending">
+<summary><span class="gloss-entry-name">张量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">换坐标时按固定规则变换的一组数；标量、矢量、矩阵都是它的特例。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Tᵘᵛ、Rᵘᵥᵨσ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="30" data-end="32" data-snippet="张量"><button type="button" class="gloss-jump" data-block="1" data-start="30" data-end="32" data-snippet="张量">本节开头 · 张量</button></li>
+<li class="gloss-occ" data-block="1" data-start="141" data-end="143" data-snippet="张量"><button type="button" class="gloss-jump" data-block="1" data-start="141" data-end="143" data-snippet="张量">本节开头 · 张量</button></li>
+<li class="gloss-occ" data-block="5" data-start="37" data-end="39" data-snippet="张量"><button type="button" class="gloss-jump" data-block="5" data-start="37" data-end="39" data-snippet="张量">散度是一把只有一道缝的筛子 · 张量</button></li>
+<li class="gloss-occ" data-block="7" data-start="26" data-end="28" data-snippet="张量"><button type="button" class="gloss-jump" data-block="7" data-start="26" data-end="28" data-snippet="张量">散度是一把只有一道缝的筛子 · 张量</button></li>
+<li class="gloss-occ" data-block="8" data-start="40" data-end="42" data-snippet="张量"><button type="button" class="gloss-jump" data-block="8" data-start="40" data-end="42" data-snippet="张量">散度是一把只有一道缝的筛子 · 张量</button></li>
+<li class="gloss-occ" data-block="29" data-start="14" data-end="16" data-snippet="张量"><button type="button" class="gloss-jump" data-block="29" data-start="14" data-end="16" data-snippet="张量">守恒不是假设，是几何逼出来的 · 张量</button></li>
+<li class="gloss-occ" data-block="37" data-start="16" data-end="18" data-snippet="张量"><button type="button" class="gloss-jump" data-block="37" data-start="16" data-end="18" data-snippet="张量">十条方程，六条动力学 · 张量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0080" data-cat="C" data-name="协变" data-status="pending">
+<summary><span class="gloss-entry-name">协变</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">下标分量；换坐标时用“旧坐标对新坐标”的偏导数因子来变换。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">协变指标写在右下角。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="58" data-end="60" data-snippet="协变"><button type="button" class="gloss-jump" data-block="1" data-start="58" data-end="60" data-snippet="协变">本节开头 · 协变</button></li>
+<li class="gloss-occ" data-block="5" data-start="56" data-end="58" data-snippet="协变"><button type="button" class="gloss-jump" data-block="5" data-start="56" data-end="58" data-snippet="协变">散度是一把只有一道缝的筛子 · 协变</button></li>
+<li class="gloss-occ" data-block="7" data-start="29" data-end="31" data-snippet="协变"><button type="button" class="gloss-jump" data-block="7" data-start="29" data-end="31" data-snippet="协变">散度是一把只有一道缝的筛子 · 协变</button></li>
+<li class="gloss-occ" data-block="32" data-start="5" data-end="7" data-snippet="协变"><button type="button" class="gloss-jump" data-block="32" data-start="5" data-end="7" data-snippet="协变">守恒不是假设，是几何逼出来的 · 协变</button></li>
+<li class="gloss-occ" data-block="43" data-start="39" data-end="41" data-snippet="协变"><button type="button" class="gloss-jump" data-block="43" data-start="39" data-end="41" data-snippet="协变">十条方程，六条动力学 · 协变</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0136" data-cat="C" data-name="散度" data-status="pending">
+<summary><span class="gloss-entry-name">散度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个矢量场“从一点往外流”的程度；协变散度是它在弯曲时空里的版本。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 ∇ᵤVᵘ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="60" data-end="62" data-snippet="散度"><button type="button" class="gloss-jump" data-block="1" data-start="60" data-end="62" data-snippet="散度">本节开头 · 散度</button></li>
+<li class="gloss-occ" data-block="1" data-start="94" data-end="96" data-snippet="散度"><button type="button" class="gloss-jump" data-block="1" data-start="94" data-end="96" data-snippet="散度">本节开头 · 散度</button></li>
+<li class="gloss-occ" data-block="3" data-start="213" data-end="215" data-snippet="散度"><button type="button" class="gloss-jump" data-block="3" data-start="213" data-end="215" data-snippet="散度">本节开头 · 散度</button></li>
+<li class="gloss-occ" data-block="4" data-start="0" data-end="2" data-snippet="散度"><button type="button" class="gloss-jump" data-block="4" data-start="0" data-end="2" data-snippet="散度">散度是一把只有一道缝的筛子 · 散度</button></li>
+<li class="gloss-occ" data-block="5" data-start="58" data-end="60" data-snippet="散度"><button type="button" class="gloss-jump" data-block="5" data-start="58" data-end="60" data-snippet="散度">散度是一把只有一道缝的筛子 · 散度</button></li>
+<li class="gloss-occ" data-block="6" data-start="58" data-end="60" data-snippet="散度"><button type="button" class="gloss-jump" data-block="6" data-start="58" data-end="60" data-snippet="散度">散度是一把只有一道缝的筛子 · 散度</button></li>
+<li class="gloss-occ" data-block="6" data-start="63" data-end="65" data-snippet="散度"><button type="button" class="gloss-jump" data-block="6" data-start="63" data-end="65" data-snippet="散度">散度是一把只有一道缝的筛子 · 散度</button></li>
+<li class="gloss-occ" data-block="6" data-start="78" data-end="80" data-snippet="散度"><button type="button" class="gloss-jump" data-block="6" data-start="78" data-end="80" data-snippet="散度">散度是一把只有一道缝的筛子 · 散度</button></li>
+<li class="gloss-occ" data-block="7" data-start="31" data-end="33" data-snippet="散度"><button type="button" class="gloss-jump" data-block="7" data-start="31" data-end="33" data-snippet="散度">散度是一把只有一道缝的筛子 · 散度</button></li>
+<li class="gloss-occ" data-block="8" data-start="10" data-end="12" data-snippet="散度"><button type="button" class="gloss-jump" data-block="8" data-start="10" data-end="12" data-snippet="散度">散度是一把只有一道缝的筛子 · 散度</button></li>
+<li class="gloss-occ" data-block="11" data-start="14" data-end="16" data-snippet="散度"><button type="button" class="gloss-jump" data-block="11" data-start="14" data-end="16" data-snippet="散度">散度是一把只有一道缝的筛子 · 散度</button></li>
+<li class="gloss-occ" data-block="12" data-start="18" data-end="20" data-snippet="散度"><button type="button" class="gloss-jump" data-block="12" data-start="18" data-end="20" data-snippet="散度">散度是一把只有一道缝的筛子 · 散度</button></li>
+<li class="gloss-occ" data-block="12" data-start="353" data-end="355" data-snippet="散度"><button type="button" class="gloss-jump" data-block="12" data-start="353" data-end="355" data-snippet="散度">散度是一把只有一道缝的筛子 · 散度</button></li>
+<li class="gloss-occ" data-block="29" data-start="17" data-end="19" data-snippet="散度"><button type="button" class="gloss-jump" data-block="29" data-start="17" data-end="19" data-snippet="散度">守恒不是假设，是几何逼出来的 · 散度</button></li>
+<li class="gloss-occ" data-block="32" data-start="7" data-end="9" data-snippet="散度"><button type="button" class="gloss-jump" data-block="32" data-start="7" data-end="9" data-snippet="散度">守恒不是假设，是几何逼出来的 · 散度</button></li>
+<li class="gloss-occ" data-block="34" data-start="119" data-end="121" data-snippet="散度"><button type="button" class="gloss-jump" data-block="34" data-start="119" data-end="121" data-snippet="散度">守恒不是假设，是几何逼出来的 · 散度</button></li>
+<li class="gloss-occ" data-block="35" data-start="67" data-end="69" data-snippet="散度"><button type="button" class="gloss-jump" data-block="35" data-start="67" data-end="69" data-snippet="散度">守恒不是假设，是几何逼出来的 · 散度</button></li>
+<li class="gloss-occ" data-block="43" data-start="41" data-end="43" data-snippet="散度"><button type="button" class="gloss-jump" data-block="43" data-start="41" data-end="43" data-snippet="散度">十条方程，六条动力学 · 散度</button></li>
+<li class="gloss-occ" data-block="51" data-start="137" data-end="139" data-snippet="散度"><button type="button" class="gloss-jump" data-block="51" data-start="137" data-end="139" data-snippet="散度">数值算例 · 散度</button></li>
+<li class="gloss-occ" data-block="58" data-start="1" data-end="3" data-snippet="散度"><button type="button" class="gloss-jump" data-block="58" data-start="1" data-end="3" data-snippet="散度">练习 · 散度</button></li>
+<li class="gloss-occ" data-block="59" data-start="73" data-end="75" data-snippet="散度"><button type="button" class="gloss-jump" data-block="59" data-start="73" data-end="75" data-snippet="散度">练习 · 散度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0036" data-cat="C" data-name="里奇张量" data-status="pending">
+<summary><span class="gloss-entry-name">里奇张量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把黎曼张量缩并一次得到的对称二阶张量；它管一小团物质体积被压小多少。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Rᵤᵥ=Rᵘᵨᵤᵥ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="81" data-end="85" data-snippet="里奇张量"><button type="button" class="gloss-jump" data-block="1" data-start="81" data-end="85" data-snippet="里奇张量">本节开头 · 里奇张量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0118" data-cat="C" data-name="标量曲率" data-status="pending">
+<summary><span class="gloss-entry-name">标量曲率</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把里奇张量再缩并成一个数，表示一点上体积亏损的总体程度。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 R=gᵤᵥRᵤᵥ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="99" data-end="103" data-snippet="标量曲率"><button type="button" class="gloss-jump" data-block="1" data-start="99" data-end="103" data-snippet="标量曲率">本节开头 · 标量曲率</button></li>
+<li class="gloss-occ" data-block="3" data-start="56" data-end="60" data-snippet="标量曲率"><button type="button" class="gloss-jump" data-block="3" data-start="56" data-end="60" data-snippet="标量曲率">本节开头 · 标量曲率</button></li>
+<li class="gloss-occ" data-block="5" data-start="105" data-end="109" data-snippet="标量曲率"><button type="button" class="gloss-jump" data-block="5" data-start="105" data-end="109" data-snippet="标量曲率">散度是一把只有一道缝的筛子 · 标量曲率</button></li>
+<li class="gloss-occ" data-block="60" data-start="198" data-end="202" data-snippet="标量曲率"><button type="button" class="gloss-jump" data-block="60" data-start="198" data-end="202" data-snippet="标量曲率">练习 · 标量曲率</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0001" data-cat="C" data-name="度规" data-status="pending">
+<summary><span class="gloss-entry-name">度规</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一台把坐标差换算成真正长度和时间间隔的机器，由 4×4 个数组成；它决定时空的几何。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 ds²=gᵤᵥdxᵘdxᵛ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="25" data-end="27" data-snippet="度规"><button type="button" class="gloss-jump" data-block="2" data-start="25" data-end="27" data-snippet="度规">本节开头 · 度规</button></li>
+<li class="gloss-occ" data-block="2" data-start="206" data-end="208" data-snippet="度规"><button type="button" class="gloss-jump" data-block="2" data-start="206" data-end="208" data-snippet="度规">本节开头 · 度规</button></li>
+<li class="gloss-occ" data-block="3" data-start="50" data-end="52" data-snippet="度规"><button type="button" class="gloss-jump" data-block="3" data-start="50" data-end="52" data-snippet="度规">本节开头 · 度规</button></li>
+<li class="gloss-occ" data-block="5" data-start="21" data-end="23" data-snippet="度规"><button type="button" class="gloss-jump" data-block="5" data-start="21" data-end="23" data-snippet="度规">散度是一把只有一道缝的筛子 · 度规</button></li>
+<li class="gloss-occ" data-block="5" data-start="51" data-end="53" data-snippet="度规"><button type="button" class="gloss-jump" data-block="5" data-start="51" data-end="53" data-snippet="度规">散度是一把只有一道缝的筛子 · 度规</button></li>
+<li class="gloss-occ" data-block="5" data-start="110" data-end="112" data-snippet="度规"><button type="button" class="gloss-jump" data-block="5" data-start="110" data-end="112" data-snippet="度规">散度是一把只有一道缝的筛子 · 度规</button></li>
+<li class="gloss-occ" data-block="7" data-start="46" data-end="48" data-snippet="度规"><button type="button" class="gloss-jump" data-block="7" data-start="46" data-end="48" data-snippet="度规">散度是一把只有一道缝的筛子 · 度规</button></li>
+<li class="gloss-occ" data-block="8" data-start="99" data-end="101" data-snippet="度规"><button type="button" class="gloss-jump" data-block="8" data-start="99" data-end="101" data-snippet="度规">散度是一把只有一道缝的筛子 · 度规</button></li>
+<li class="gloss-occ" data-block="9" data-start="67" data-end="69" data-snippet="度规"><button type="button" class="gloss-jump" data-block="9" data-start="67" data-end="69" data-snippet="度规">散度是一把只有一道缝的筛子 · 度规</button></li>
+<li class="gloss-occ" data-block="15" data-start="39" data-end="41" data-snippet="度规"><button type="button" class="gloss-jump" data-block="15" data-start="39" data-end="41" data-snippet="度规">比安基恒等式的两次缩并，符号一笔一笔核 · 度规</button></li>
+<li class="gloss-occ" data-block="15" data-start="77" data-end="79" data-snippet="度规"><button type="button" class="gloss-jump" data-block="15" data-start="77" data-end="79" data-snippet="度规">比安基恒等式的两次缩并，符号一笔一笔核 · 度规</button></li>
+<li class="gloss-occ" data-block="23" data-start="223" data-end="225" data-snippet="度规"><button type="button" class="gloss-jump" data-block="23" data-start="223" data-end="225" data-snippet="度规">比安基恒等式的两次缩并，符号一笔一笔核 · 度规</button></li>
+<li class="gloss-occ" data-block="27" data-start="228" data-end="230" data-snippet="度规"><button type="button" class="gloss-jump" data-block="27" data-start="228" data-end="230" data-snippet="度规">比安基恒等式的两次缩并，符号一笔一笔核 · 度规</button></li>
+<li class="gloss-occ" data-block="30" data-start="5" data-end="7" data-snippet="度规"><button type="button" class="gloss-jump" data-block="30" data-start="5" data-end="7" data-snippet="度规">守恒不是假设，是几何逼出来的 · 度规</button></li>
+<li class="gloss-occ" data-block="30" data-start="54" data-end="56" data-snippet="度规"><button type="button" class="gloss-jump" data-block="30" data-start="54" data-end="56" data-snippet="度规">守恒不是假设，是几何逼出来的 · 度规</button></li>
+<li class="gloss-occ" data-block="35" data-start="189" data-end="191" data-snippet="度规"><button type="button" class="gloss-jump" data-block="35" data-start="189" data-end="191" data-snippet="度规">守恒不是假设，是几何逼出来的 · 度规</button></li>
+<li class="gloss-occ" data-block="37" data-start="74" data-end="76" data-snippet="度规"><button type="button" class="gloss-jump" data-block="37" data-start="74" data-end="76" data-snippet="度规">十条方程，六条动力学 · 度规</button></li>
+<li class="gloss-occ" data-block="38" data-start="16" data-end="18" data-snippet="度规"><button type="button" class="gloss-jump" data-block="38" data-start="16" data-end="18" data-snippet="度规">十条方程，六条动力学 · 度规</button></li>
+<li class="gloss-occ" data-block="42" data-start="33" data-end="35" data-snippet="度规"><button type="button" class="gloss-jump" data-block="42" data-start="33" data-end="35" data-snippet="度规">十条方程，六条动力学 · 度规</button></li>
+<li class="gloss-occ" data-block="42" data-start="54" data-end="56" data-snippet="度规"><button type="button" class="gloss-jump" data-block="42" data-start="54" data-end="56" data-snippet="度规">十条方程，六条动力学 · 度规</button></li>
+<li class="gloss-occ" data-block="42" data-start="71" data-end="73" data-snippet="度规"><button type="button" class="gloss-jump" data-block="42" data-start="71" data-end="73" data-snippet="度规">十条方程，六条动力学 · 度规</button></li>
+<li class="gloss-occ" data-block="42" data-start="86" data-end="88" data-snippet="度规"><button type="button" class="gloss-jump" data-block="42" data-start="86" data-end="88" data-snippet="度规">十条方程，六条动力学 · 度规</button></li>
+<li class="gloss-occ" data-block="42" data-start="140" data-end="142" data-snippet="度规"><button type="button" class="gloss-jump" data-block="42" data-start="140" data-end="142" data-snippet="度规">十条方程，六条动力学 · 度规</button></li>
+<li class="gloss-occ" data-block="43" data-start="36" data-end="38" data-snippet="度规"><button type="button" class="gloss-jump" data-block="43" data-start="36" data-end="38" data-snippet="度规">十条方程，六条动力学 · 度规</button></li>
+<li class="gloss-occ" data-block="47" data-start="54" data-end="56" data-snippet="度规"><button type="button" class="gloss-jump" data-block="47" data-start="54" data-end="56" data-snippet="度规">数值算例 · 度规</button></li>
+<li class="gloss-occ" data-block="53" data-start="88" data-end="90" data-snippet="度规"><button type="button" class="gloss-jump" data-block="53" data-start="88" data-end="90" data-snippet="度规">数值算例 · 度规</button></li>
+<li class="gloss-occ" data-block="53" data-start="100" data-end="102" data-snippet="度规"><button type="button" class="gloss-jump" data-block="53" data-start="100" data-end="102" data-snippet="度规">数值算例 · 度规</button></li>
+<li class="gloss-occ" data-block="59" data-start="9" data-end="11" data-snippet="度规"><button type="button" class="gloss-jump" data-block="59" data-start="9" data-end="11" data-snippet="度规">练习 · 度规</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0002" data-cat="C" data-name="号差" data-status="pending">
+<summary><span class="gloss-entry-name">号差</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">度规里时间项与空间项正负号的约定；本卷取 (+,-,-,-)，即时间项为正、空间项为负。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">号差决定哪些方向是类时的。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="27" data-end="29" data-snippet="号差"><button type="button" class="gloss-jump" data-block="2" data-start="27" data-end="29" data-snippet="号差">本节开头 · 号差</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0047" data-cat="T" data-name="爱因斯坦场方程" data-status="pending">
+<summary><span class="gloss-entry-name">爱因斯坦场方程</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">让爱因斯坦张量正比于能动张量的方程；它决定物质如何弯曲时空、时空如何告诉物质怎么走。</dd>
+<dt>谁提出</dt><dd class="gloss-who">阿尔伯特·爱因斯坦</dd>
+<dt>什么时候</dt><dd class="gloss-when">1915 年</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Gᵤᵥ=8πG/c⁴ Tᵤᵥ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="59" data-end="62" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="2" data-start="59" data-end="62" data-snippet="场方程">本节开头 · 场方程</button></li>
+<li class="gloss-occ" data-block="9" data-start="45" data-end="48" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="9" data-start="45" data-end="48" data-snippet="场方程">散度是一把只有一道缝的筛子 · 场方程</button></li>
+<li class="gloss-occ" data-block="12" data-start="360" data-end="363" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="12" data-start="360" data-end="363" data-snippet="场方程">散度是一把只有一道缝的筛子 · 场方程</button></li>
+<li class="gloss-occ" data-block="15" data-start="48" data-end="51" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="15" data-start="48" data-end="51" data-snippet="场方程">比安基恒等式的两次缩并，符号一笔一笔核 · 场方程</button></li>
+<li class="gloss-occ" data-block="22" data-start="356" data-end="359" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="22" data-start="356" data-end="359" data-snippet="场方程">比安基恒等式的两次缩并，符号一笔一笔核 · 场方程</button></li>
+<li class="gloss-occ" data-block="27" data-start="237" data-end="240" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="27" data-start="237" data-end="240" data-snippet="场方程">比安基恒等式的两次缩并，符号一笔一笔核 · 场方程</button></li>
+<li class="gloss-occ" data-block="31" data-start="3" data-end="6" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="31" data-start="3" data-end="6" data-snippet="场方程">守恒不是假设，是几何逼出来的 · 场方程</button></li>
+<li class="gloss-occ" data-block="33" data-start="16" data-end="19" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="33" data-start="16" data-end="19" data-snippet="场方程">守恒不是假设，是几何逼出来的 · 场方程</button></li>
+<li class="gloss-occ" data-block="37" data-start="0" data-end="3" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="37" data-start="0" data-end="3" data-snippet="场方程">十条方程，六条动力学 · 场方程</button></li>
+<li class="gloss-occ" data-block="39" data-start="30" data-end="33" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="39" data-start="30" data-end="33" data-snippet="场方程">十条方程，六条动力学 · 场方程</button></li>
+<li class="gloss-occ" data-block="42" data-start="43" data-end="46" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="42" data-start="43" data-end="46" data-snippet="场方程">十条方程，六条动力学 · 场方程</button></li>
+<li class="gloss-occ" data-block="42" data-start="67" data-end="70" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="42" data-start="67" data-end="70" data-snippet="场方程">十条方程，六条动力学 · 场方程</button></li>
+<li class="gloss-occ" data-block="69" data-start="83" data-end="86" data-snippet="场方程"><button type="button" class="gloss-jump" data-block="69" data-start="83" data-end="86" data-snippet="场方程">练习 · 场方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0119" data-cat="P" data-name="里奇" data-status="pending">
+<summary><span class="gloss-entry-name">里奇</span><span class="gloss-entry-cat" data-cat="P">人物·史实</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">意大利数学家，里奇张量和里奇标量以他命名；他把张量计算用于几何。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">里奇张量是爱因斯坦场方程的核心。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="223" data-end="225" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="2" data-start="223" data-end="225" data-snippet="里奇">本节开头 · 里奇</button></li>
+<li class="gloss-occ" data-block="3" data-start="53" data-end="55" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="3" data-start="53" data-end="55" data-snippet="里奇">本节开头 · 里奇</button></li>
+<li class="gloss-occ" data-block="5" data-start="86" data-end="88" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="5" data-start="86" data-end="88" data-snippet="里奇">散度是一把只有一道缝的筛子 · 里奇</button></li>
+<li class="gloss-occ" data-block="6" data-start="73" data-end="75" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="6" data-start="73" data-end="75" data-snippet="里奇">散度是一把只有一道缝的筛子 · 里奇</button></li>
+<li class="gloss-occ" data-block="17" data-start="56" data-end="58" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="17" data-start="56" data-end="58" data-snippet="里奇">比安基恒等式的两次缩并，符号一笔一笔核 · 里奇</button></li>
+<li class="gloss-occ" data-block="39" data-start="170" data-end="172" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="39" data-start="170" data-end="172" data-snippet="里奇">十条方程，六条动力学 · 里奇</button></li>
+<li class="gloss-occ" data-block="40" data-start="1" data-end="3" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="40" data-start="1" data-end="3" data-snippet="里奇">十条方程，六条动力学 · 里奇</button></li>
+<li class="gloss-occ" data-block="40" data-start="19" data-end="21" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="40" data-start="19" data-end="21" data-snippet="里奇">十条方程，六条动力学 · 里奇</button></li>
+<li class="gloss-occ" data-block="44" data-start="8" data-end="10" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="44" data-start="8" data-end="10" data-snippet="里奇">十条方程，六条动力学 · 里奇</button></li>
+<li class="gloss-occ" data-block="45" data-start="27" data-end="29" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="45" data-start="27" data-end="29" data-snippet="里奇">十条方程，六条动力学 · 里奇</button></li>
+<li class="gloss-occ" data-block="45" data-start="220" data-end="222" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="45" data-start="220" data-end="222" data-snippet="里奇">十条方程，六条动力学 · 里奇</button></li>
+<li class="gloss-occ" data-block="69" data-start="96" data-end="98" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="69" data-start="96" data-end="98" data-snippet="里奇">练习 · 里奇</button></li>
+<li class="gloss-occ" data-block="69" data-start="117" data-end="119" data-snippet="里奇"><button type="button" class="gloss-jump" data-block="69" data-start="117" data-end="119" data-snippet="里奇">练习 · 里奇</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0063" data-cat="C" data-name="缩并" data-status="pending">
+<summary><span class="gloss-entry-name">缩并</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">让一个上标和一个同名下标相加，把这一对指标消掉；结果与坐标选择无关。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Tᵘᵤ 是缩并。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="273" data-end="275" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="2" data-start="273" data-end="275" data-snippet="缩并">本节开头 · 缩并</button></li>
+<li class="gloss-occ" data-block="13" data-start="9" data-end="11" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="13" data-start="9" data-end="11" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="14" data-start="39" data-end="41" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="14" data-start="39" data-end="41" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="16" data-start="3" data-end="5" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="16" data-start="3" data-end="5" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="19" data-start="240" data-end="242" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="19" data-start="240" data-end="242" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="22" data-start="3" data-end="5" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="22" data-start="3" data-end="5" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="22" data-start="344" data-end="346" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="22" data-start="344" data-end="346" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="23" data-start="217" data-end="219" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="23" data-start="217" data-end="219" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="24" data-start="22" data-end="24" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="24" data-start="22" data-end="24" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="25" data-start="2" data-end="4" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="25" data-start="2" data-end="4" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="25" data-start="102" data-end="104" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="25" data-start="102" data-end="104" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="25" data-start="118" data-end="120" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="25" data-start="118" data-end="120" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="26" data-start="0" data-end="2" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="26" data-start="0" data-end="2" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="27" data-start="204" data-end="206" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="27" data-start="204" data-end="206" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="27" data-start="241" data-end="243" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="27" data-start="241" data-end="243" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="27" data-start="288" data-end="290" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="27" data-start="288" data-end="290" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="27" data-start="345" data-end="347" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="27" data-start="345" data-end="347" data-snippet="缩并">比安基恒等式的两次缩并，符号一笔一笔核 · 缩并</button></li>
+<li class="gloss-occ" data-block="66" data-start="56" data-end="58" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="66" data-start="56" data-end="58" data-snippet="缩并">练习 · 缩并</button></li>
+<li class="gloss-occ" data-block="67" data-start="0" data-end="2" data-snippet="缩并"><button type="button" class="gloss-jump" data-block="67" data-start="0" data-end="2" data-snippet="缩并">练习 · 缩并</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0048" data-cat="T" data-name="比安基恒等式" data-status="pending">
+<summary><span class="gloss-entry-name">比安基恒等式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">黎曼张量满足的一组恒等式；第二组缩并两次后能推出爱因斯坦张量自动守恒。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 ∇₍λRᵨσ₎ᵤν=0。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="94" data-end="100" data-snippet="比安基恒等式"><button type="button" class="gloss-jump" data-block="6" data-start="94" data-end="100" data-snippet="比安基恒等式">散度是一把只有一道缝的筛子 · 比安基恒等式</button></li>
+<li class="gloss-occ" data-block="13" data-start="0" data-end="6" data-snippet="比安基恒等式"><button type="button" class="gloss-jump" data-block="13" data-start="0" data-end="6" data-snippet="比安基恒等式">比安基恒等式的两次缩并，符号一笔一笔核 · 比安基恒等式</button></li>
+<li class="gloss-occ" data-block="37" data-start="30" data-end="36" data-snippet="比安基恒等式"><button type="button" class="gloss-jump" data-block="37" data-start="30" data-end="36" data-snippet="比安基恒等式">十条方程，六条动力学 · 比安基恒等式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0064" data-cat="C" data-name="标量" data-status="pending">
+<summary><span class="gloss-entry-name">标量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">换坐标也不变的单个数量，比如长度、温度、标量曲率。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">标量没有指标。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="22" data-end="24" data-snippet="标量"><button type="button" class="gloss-jump" data-block="8" data-start="22" data-end="24" data-snippet="标量">散度是一把只有一道缝的筛子 · 标量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0112" data-cat="P" data-name="爱因斯坦" data-status="pending">
+<summary><span class="gloss-entry-name">爱因斯坦</span><span class="gloss-entry-cat" data-cat="P">人物·史实</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">德裔物理学家，1915 年完成广义相对论；场方程把时空弯曲和物质能量联系起来。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when">1915 年</dd>
+<dt>用在哪里</dt><dd class="gloss-where">爱因斯坦场方程以他命名。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="10" data-start="88" data-end="92" data-snippet="爱因斯坦"><button type="button" class="gloss-jump" data-block="10" data-start="88" data-end="92" data-snippet="爱因斯坦">散度是一把只有一道缝的筛子 · 爱因斯坦</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0129" data-cat="C" data-name="爱因斯坦张量" data-status="pending">
+<summary><span class="gloss-entry-name">爱因斯坦张量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">里奇张量减去一半标量曲率乘度规；它的协变散度自动为零，正好配得上守恒的能动张量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Gᵤᵥ=Rᵤᵥ-½Rgᵤᵥ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="12" data-start="197" data-end="203" data-snippet="爱因斯坦张量"><button type="button" class="gloss-jump" data-block="12" data-start="197" data-end="203" data-snippet="爱因斯坦张量">散度是一把只有一道缝的筛子 · 爱因斯坦张量</button></li>
+<li class="gloss-occ" data-block="25" data-start="42" data-end="48" data-snippet="爱因斯坦张量"><button type="button" class="gloss-jump" data-block="25" data-start="42" data-end="48" data-snippet="爱因斯坦张量">比安基恒等式的两次缩并，符号一笔一笔核 · 爱因斯坦张量</button></li>
+<li class="gloss-occ" data-block="30" data-start="131" data-end="137" data-snippet="爱因斯坦张量"><button type="button" class="gloss-jump" data-block="30" data-start="131" data-end="137" data-snippet="爱因斯坦张量">守恒不是假设，是几何逼出来的 · 爱因斯坦张量</button></li>
+<li class="gloss-occ" data-block="35" data-start="221" data-end="227" data-snippet="爱因斯坦张量"><button type="button" class="gloss-jump" data-block="35" data-start="221" data-end="227" data-snippet="爱因斯坦张量">守恒不是假设，是几何逼出来的 · 爱因斯坦张量</button></li>
+<li class="gloss-occ" data-block="41" data-start="127" data-end="133" data-snippet="爱因斯坦张量"><button type="button" class="gloss-jump" data-block="41" data-start="127" data-end="133" data-snippet="爱因斯坦张量">十条方程，六条动力学 · 爱因斯坦张量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0128" data-cat="T" data-name="第二比安基恒等式" data-status="pending">
+<summary><span class="gloss-entry-name">第二比安基恒等式</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">含协变导数的比安基恒等式；缩并两次可以得到爱因斯坦张量的协变散度为零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 ∇λRᵘᵨσν+…=0。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="14" data-start="13" data-end="21" data-snippet="第二比安基恒等式"><button type="button" class="gloss-jump" data-block="14" data-start="13" data-end="21" data-snippet="第二比安基恒等式">比安基恒等式的两次缩并，符号一笔一笔核 · 第二比安基恒等式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0067" data-cat="C" data-name="黎曼张量" data-status="pending">
+<summary><span class="gloss-entry-name">黎曼张量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">四个指标的机器，量“绕一个小回路搬一圈箭头转多少”；它是判断真弯曲的标尺。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Rᵘᵨσν。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="8" data-end="12" data-snippet="黎曼张量"><button type="button" class="gloss-jump" data-block="15" data-start="8" data-end="12" data-snippet="黎曼张量">比安基恒等式的两次缩并，符号一笔一笔核 · 黎曼张量</button></li>
+<li class="gloss-occ" data-block="27" data-start="67" data-end="71" data-snippet="黎曼张量"><button type="button" class="gloss-jump" data-block="27" data-start="67" data-end="71" data-snippet="黎曼张量">比安基恒等式的两次缩并，符号一笔一笔核 · 黎曼张量</button></li>
+<li class="gloss-occ" data-block="30" data-start="154" data-end="158" data-snippet="黎曼张量"><button type="button" class="gloss-jump" data-block="30" data-start="154" data-end="158" data-snippet="黎曼张量">守恒不是假设，是几何逼出来的 · 黎曼张量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0089" data-cat="C" data-name="协变导数" data-status="pending">
+<summary><span class="gloss-entry-name">协变导数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把基矢自身转动扣掉之后的导数；换坐标后仍按张量规则变，写成带分号的导数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 ∇ᵤVᵛ=∂ᵤVᵛ+ΓᵛᵤᵨVᵨ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="15" data-end="19" data-snippet="协变导数"><button type="button" class="gloss-jump" data-block="15" data-start="15" data-end="19" data-snippet="协变导数">比安基恒等式的两次缩并，符号一笔一笔核 · 协变导数</button></li>
+<li class="gloss-occ" data-block="27" data-start="56" data-end="60" data-snippet="协变导数"><button type="button" class="gloss-jump" data-block="27" data-start="56" data-end="60" data-snippet="协变导数">比安基恒等式的两次缩并，符号一笔一笔核 · 协变导数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0030" data-cat="C" data-name="指标" data-status="pending">
+<summary><span class="gloss-entry-name">指标</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">写在字母右上角或右下角的标签，表示这个量有几个变换槽位，不是几次方。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">Rᵘᵥᵨσ 有四个指标。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="21" data-end="23" data-snippet="指标"><button type="button" class="gloss-jump" data-block="15" data-start="21" data-end="23" data-snippet="指标">比安基恒等式的两次缩并，符号一笔一笔核 · 指标</button></li>
+<li class="gloss-occ" data-block="18" data-start="95" data-end="97" data-snippet="指标"><button type="button" class="gloss-jump" data-block="18" data-start="95" data-end="97" data-snippet="指标">比安基恒等式的两次缩并，符号一笔一笔核 · 指标</button></li>
+<li class="gloss-occ" data-block="19" data-start="62" data-end="64" data-snippet="指标"><button type="button" class="gloss-jump" data-block="19" data-start="62" data-end="64" data-snippet="指标">比安基恒等式的两次缩并，符号一笔一笔核 · 指标</button></li>
+<li class="gloss-occ" data-block="19" data-start="172" data-end="174" data-snippet="指标"><button type="button" class="gloss-jump" data-block="19" data-start="172" data-end="174" data-snippet="指标">比安基恒等式的两次缩并，符号一笔一笔核 · 指标</button></li>
+<li class="gloss-occ" data-block="19" data-start="310" data-end="312" data-snippet="指标"><button type="button" class="gloss-jump" data-block="19" data-start="310" data-end="312" data-snippet="指标">比安基恒等式的两次缩并，符号一笔一笔核 · 指标</button></li>
+<li class="gloss-occ" data-block="19" data-start="319" data-end="321" data-snippet="指标"><button type="button" class="gloss-jump" data-block="19" data-start="319" data-end="321" data-snippet="指标">比安基恒等式的两次缩并，符号一笔一笔核 · 指标</button></li>
+<li class="gloss-occ" data-block="22" data-start="94" data-end="96" data-snippet="指标"><button type="button" class="gloss-jump" data-block="22" data-start="94" data-end="96" data-snippet="指标">比安基恒等式的两次缩并，符号一笔一笔核 · 指标</button></li>
+<li class="gloss-occ" data-block="22" data-start="171" data-end="173" data-snippet="指标"><button type="button" class="gloss-jump" data-block="22" data-start="171" data-end="173" data-snippet="指标">比安基恒等式的两次缩并，符号一笔一笔核 · 指标</button></li>
+<li class="gloss-occ" data-block="24" data-start="2" data-end="4" data-snippet="指标"><button type="button" class="gloss-jump" data-block="24" data-start="2" data-end="4" data-snippet="指标">比安基恒等式的两次缩并，符号一笔一笔核 · 指标</button></li>
+<li class="gloss-occ" data-block="25" data-start="143" data-end="145" data-snippet="指标"><button type="button" class="gloss-jump" data-block="25" data-start="143" data-end="145" data-snippet="指标">比安基恒等式的两次缩并，符号一笔一笔核 · 指标</button></li>
+<li class="gloss-occ" data-block="26" data-start="7" data-end="9" data-snippet="指标"><button type="button" class="gloss-jump" data-block="26" data-start="7" data-end="9" data-snippet="指标">比安基恒等式的两次缩并，符号一笔一笔核 · 指标</button></li>
+<li class="gloss-occ" data-block="27" data-start="285" data-end="287" data-snippet="指标"><button type="button" class="gloss-jump" data-block="27" data-start="285" data-end="287" data-snippet="指标">比安基恒等式的两次缩并，符号一笔一笔核 · 指标</button></li>
+<li class="gloss-occ" data-block="30" data-start="159" data-end="161" data-snippet="指标"><button type="button" class="gloss-jump" data-block="30" data-start="159" data-end="161" data-snippet="指标">守恒不是假设，是几何逼出来的 · 指标</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0046" data-cat="C" data-name="反对称" data-status="pending">
+<summary><span class="gloss-entry-name">反对称</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">交换两个指标后整个量变号的性质；电磁场张量就是反对称的。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Aᵤᵥ=-Aᵥᵤ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="19" data-start="174" data-end="177" data-snippet="反对称"><button type="button" class="gloss-jump" data-block="19" data-start="174" data-end="177" data-snippet="反对称">比安基恒等式的两次缩并，符号一笔一笔核 · 反对称</button></li>
+<li class="gloss-occ" data-block="22" data-start="173" data-end="176" data-snippet="反对称"><button type="button" class="gloss-jump" data-block="22" data-start="173" data-end="176" data-snippet="反对称">比安基恒等式的两次缩并，符号一笔一笔核 · 反对称</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0137" data-cat="P" data-name="比安基" data-status="pending">
+<summary><span class="gloss-entry-name">比安基</span><span class="gloss-entry-cat" data-cat="P">人物·史实</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">意大利数学家，比安基恒等式以他命名；这是黎曼几何的基本恒等式。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">比安基恒等式保证爱因斯坦张量守恒。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="24" data-start="24" data-end="27" data-snippet="比安基"><button type="button" class="gloss-jump" data-block="24" data-start="24" data-end="27" data-snippet="比安基">比安基恒等式的两次缩并，符号一笔一笔核 · 比安基</button></li>
+<li class="gloss-occ" data-block="38" data-start="154" data-end="157" data-snippet="比安基"><button type="button" class="gloss-jump" data-block="38" data-start="154" data-end="157" data-snippet="比安基">十条方程，六条动力学 · 比安基</button></li>
+<li class="gloss-occ" data-block="66" data-start="59" data-end="62" data-snippet="比安基"><button type="button" class="gloss-jump" data-block="66" data-start="59" data-end="62" data-snippet="比安基">练习 · 比安基</button></li>
+<li class="gloss-occ" data-block="69" data-start="1" data-end="4" data-snippet="比安基"><button type="button" class="gloss-jump" data-block="69" data-start="1" data-end="4" data-snippet="比安基">练习 · 比安基</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0091" data-cat="C" data-name="联络" data-status="pending">
+<summary><span class="gloss-entry-name">联络</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">记录坐标基矢怎么随位置转动的一组系数；克里斯托费尔符号就是它的分量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Γᵛᵤᵨ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="181" data-end="183" data-snippet="联络"><button type="button" class="gloss-jump" data-block="30" data-start="181" data-end="183" data-snippet="联络">守恒不是假设，是几何逼出来的 · 联络</button></li>
+<li class="gloss-occ" data-block="63" data-start="57" data-end="59" data-snippet="联络"><button type="button" class="gloss-jump" data-block="63" data-start="57" data-end="59" data-snippet="联络">练习 · 联络</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0058" data-cat="C" data-name="能量密度" data-status="pending">
+<summary><span class="gloss-entry-name">能量密度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">单位体积里包含的能量；在相对论里它是能动张量的时间-时间分量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 ρ=T₀₀。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="33" data-start="59" data-end="63" data-snippet="能量密度"><button type="button" class="gloss-jump" data-block="33" data-start="59" data-end="63" data-snippet="能量密度">守恒不是假设，是几何逼出来的 · 能量密度</button></li>
+<li class="gloss-occ" data-block="33" data-start="116" data-end="120" data-snippet="能量密度"><button type="button" class="gloss-jump" data-block="33" data-start="116" data-end="120" data-snippet="能量密度">守恒不是假设，是几何逼出来的 · 能量密度</button></li>
+<li class="gloss-occ" data-block="51" data-start="127" data-end="131" data-snippet="能量密度"><button type="button" class="gloss-jump" data-block="51" data-start="127" data-end="131" data-snippet="能量密度">数值算例 · 能量密度</button></li>
+<li class="gloss-occ" data-block="54" data-start="18" data-end="22" data-snippet="能量密度"><button type="button" class="gloss-jump" data-block="54" data-start="18" data-end="22" data-snippet="能量密度">数值算例 · 能量密度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0138" data-cat="C" data-name="压强" data-status="pending">
+<summary><span class="gloss-entry-name">压强</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">单位面积上受到的压力；在相对论里压强也参与弯曲时空，等效于一种能量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 p=T₁₁。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="33" data-start="136" data-end="138" data-snippet="压强"><button type="button" class="gloss-jump" data-block="33" data-start="136" data-end="138" data-snippet="压强">守恒不是假设，是几何逼出来的 · 压强</button></li>
+<li class="gloss-occ" data-block="48" data-start="4" data-end="6" data-snippet="压强"><button type="button" class="gloss-jump" data-block="48" data-start="4" data-end="6" data-snippet="压强">数值算例 · 压强</button></li>
+<li class="gloss-occ" data-block="51" data-start="132" data-end="134" data-snippet="压强"><button type="button" class="gloss-jump" data-block="51" data-start="132" data-end="134" data-snippet="压强">数值算例 · 压强</button></li>
+<li class="gloss-occ" data-block="52" data-start="140" data-end="142" data-snippet="压强"><button type="button" class="gloss-jump" data-block="52" data-start="140" data-end="142" data-snippet="压强">数值算例 · 压强</button></li>
+<li class="gloss-occ" data-block="65" data-start="92" data-end="94" data-snippet="压强"><button type="button" class="gloss-jump" data-block="65" data-start="92" data-end="94" data-snippet="压强">练习 · 压强</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0126" data-cat="C" data-name="密度" data-status="pending">
+<summary><span class="gloss-entry-name">密度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">单位体积里有多少质量或能量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 ρ=m/V。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="33" data-start="162" data-end="164" data-snippet="密度"><button type="button" class="gloss-jump" data-block="33" data-start="162" data-end="164" data-snippet="密度">守恒不是假设，是几何逼出来的 · 密度</button></li>
+<li class="gloss-occ" data-block="49" data-start="34" data-end="36" data-snippet="密度"><button type="button" class="gloss-jump" data-block="49" data-start="34" data-end="36" data-snippet="密度">数值算例 · 密度</button></li>
+<li class="gloss-occ" data-block="50" data-start="275" data-end="277" data-snippet="密度"><button type="button" class="gloss-jump" data-block="50" data-start="275" data-end="277" data-snippet="密度">数值算例 · 密度</button></li>
+<li class="gloss-occ" data-block="50" data-start="283" data-end="285" data-snippet="密度"><button type="button" class="gloss-jump" data-block="50" data-start="283" data-end="285" data-snippet="密度">数值算例 · 密度</button></li>
+<li class="gloss-occ" data-block="65" data-start="66" data-end="68" data-snippet="密度"><button type="button" class="gloss-jump" data-block="65" data-start="66" data-end="68" data-snippet="密度">练习 · 密度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0139" data-cat="C" data-name="连续性方程" data-status="pending">
+<summary><span class="gloss-entry-name">连续性方程</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">描述密度变化与物质流动、压强做功之间关系的守恒方程。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 ∂ₜρ+∇·(ρv)=0。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="33" data-start="222" data-end="227" data-snippet="连续性方程"><button type="button" class="gloss-jump" data-block="33" data-start="222" data-end="227" data-snippet="连续性方程">守恒不是假设，是几何逼出来的 · 连续性方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0140" data-cat="C" data-name="协变守恒" data-status="pending">
+<summary><span class="gloss-entry-name">协变守恒</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">协变散度为零，表示能量和动量在弯曲时空里局部不凭空产生或消失。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 ∇ᵤTᵘᵛ=0。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="97" data-end="101" data-snippet="协变守恒"><button type="button" class="gloss-jump" data-block="34" data-start="97" data-end="101" data-snippet="协变守恒">守恒不是假设，是几何逼出来的 · 协变守恒</button></li>
+<li class="gloss-occ" data-block="47" data-start="18" data-end="22" data-snippet="协变守恒"><button type="button" class="gloss-jump" data-block="47" data-start="18" data-end="22" data-snippet="协变守恒">数值算例 · 协变守恒</button></li>
+<li class="gloss-occ" data-block="50" data-start="266" data-end="270" data-snippet="协变守恒"><button type="button" class="gloss-jump" data-block="50" data-start="266" data-end="270" data-snippet="协变守恒">数值算例 · 协变守恒</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0083" data-cat="C" data-name="基矢" data-status="pending">
+<summary><span class="gloss-entry-name">基矢</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">沿各坐标方向走一小步的箭头，是表示别的矢量的参照；它们会随位置改变方向。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 eᵤ=∂/∂xᵘ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="127" data-end="130" data-snippet="坐标基"><button type="button" class="gloss-jump" data-block="34" data-start="127" data-end="130" data-snippet="坐标基">守恒不是假设，是几何逼出来的 · 坐标基</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0061" data-cat="C" data-name="矢量" data-status="pending">
+<summary><span class="gloss-entry-name">矢量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">既有大小又有方向的量；换坐标时它的分量按一条固定规则变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">速度、动量都是矢量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="34" data-start="130" data-end="132" data-snippet="矢量"><button type="button" class="gloss-jump" data-block="34" data-start="130" data-end="132" data-snippet="矢量">守恒不是假设，是几何逼出来的 · 矢量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0005" data-cat="C" data-name="坐标" data-status="pending">
+<summary><span class="gloss-entry-name">坐标</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">给每个点编的号码或标签，只说明“在第几格”，不直接等于用尺子量出的米数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">极坐标、球坐标都是坐标。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="38" data-start="8" data-end="10" data-snippet="坐标"><button type="button" class="gloss-jump" data-block="38" data-start="8" data-end="10" data-snippet="坐标">十条方程，六条动力学 · 坐标</button></li>
+<li class="gloss-occ" data-block="38" data-start="43" data-end="45" data-snippet="坐标"><button type="button" class="gloss-jump" data-block="38" data-start="43" data-end="45" data-snippet="坐标">十条方程，六条动力学 · 坐标</button></li>
+<li class="gloss-occ" data-block="38" data-start="49" data-end="51" data-snippet="坐标"><button type="button" class="gloss-jump" data-block="38" data-start="49" data-end="51" data-snippet="坐标">十条方程，六条动力学 · 坐标</button></li>
+<li class="gloss-occ" data-block="38" data-start="163" data-end="165" data-snippet="坐标"><button type="button" class="gloss-jump" data-block="38" data-start="163" data-end="165" data-snippet="坐标">十条方程，六条动力学 · 坐标</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0044" data-cat="C" data-name="坐标变换" data-status="pending">
+<summary><span class="gloss-entry-name">坐标变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">同一个点换一套坐标标签，点本身不动；物理结果不能因为换标签而改变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 x&#x27;ᵘ=x&#x27;ᵘ(x)。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="38" data-start="31" data-end="35" data-snippet="坐标变换"><button type="button" class="gloss-jump" data-block="38" data-start="31" data-end="35" data-snippet="坐标变换">十条方程，六条动力学 · 坐标变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0141" data-cat="C" data-name="规范" data-status="pending">
+<summary><span class="gloss-entry-name">规范</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">换坐标或换变量但不改变物理的选择；规范自由度是多余的记账方式。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">引力波可以选 TT 规范。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="38" data-start="58" data-end="63" data-snippet="规范自由度"><button type="button" class="gloss-jump" data-block="38" data-start="58" data-end="63" data-snippet="规范自由度">十条方程，六条动力学 · 规范自由度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0049" data-cat="C" data-name="引力波" data-status="pending">
+<summary><span class="gloss-entry-name">引力波</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">时空弯曲像波纹一样以光速传播；经过时会把物体沿一个方向拉长、另一个方向压短。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">引力波由加速的质量四极矩发出。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="38" data-start="95" data-end="98" data-snippet="引力波"><button type="button" class="gloss-jump" data-block="38" data-start="95" data-end="98" data-snippet="引力波">十条方程，六条动力学 · 引力波</button></li>
+<li class="gloss-occ" data-block="40" data-start="76" data-end="79" data-snippet="引力波"><button type="button" class="gloss-jump" data-block="40" data-start="76" data-end="79" data-snippet="引力波">十条方程，六条动力学 · 引力波</button></li>
+<li class="gloss-occ" data-block="45" data-start="302" data-end="305" data-snippet="引力波"><button type="button" class="gloss-jump" data-block="45" data-start="302" data-end="305" data-snippet="引力波">十条方程，六条动力学 · 引力波</button></li>
+<li class="gloss-occ" data-block="69" data-start="134" data-end="137" data-snippet="引力波"><button type="button" class="gloss-jump" data-block="69" data-start="134" data-end="137" data-snippet="引力波">练习 · 引力波</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0050" data-cat="C" data-name="偏振" data-status="pending">
+<summary><span class="gloss-entry-name">偏振</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">波在横方向上振动的不同方式；引力波只有“加号”和“叉号”两种偏振。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 h₊、h×。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="38" data-start="101" data-end="103" data-snippet="偏振"><button type="button" class="gloss-jump" data-block="38" data-start="101" data-end="103" data-snippet="偏振">十条方程，六条动力学 · 偏振</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0122" data-cat="C" data-name="真空" data-status="pending">
+<summary><span class="gloss-entry-name">真空</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">没有物质的地方，能动张量为零；真空中里奇张量为零，但曲率不一定为零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">史瓦西时空外面是真空。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="39" data-start="0" data-end="2" data-snippet="真空"><button type="button" class="gloss-jump" data-block="39" data-start="0" data-end="2" data-snippet="真空">十条方程，六条动力学 · 真空</button></li>
+<li class="gloss-occ" data-block="39" data-start="165" data-end="167" data-snippet="真空"><button type="button" class="gloss-jump" data-block="39" data-start="165" data-end="167" data-snippet="真空">十条方程，六条动力学 · 真空</button></li>
+<li class="gloss-occ" data-block="40" data-start="39" data-end="41" data-snippet="真空"><button type="button" class="gloss-jump" data-block="40" data-start="39" data-end="41" data-snippet="真空">十条方程，六条动力学 · 真空</button></li>
+<li class="gloss-occ" data-block="40" data-start="146" data-end="148" data-snippet="真空"><button type="button" class="gloss-jump" data-block="40" data-start="146" data-end="148" data-snippet="真空">十条方程，六条动力学 · 真空</button></li>
+<li class="gloss-occ" data-block="44" data-start="0" data-end="2" data-snippet="真空"><button type="button" class="gloss-jump" data-block="44" data-start="0" data-end="2" data-snippet="真空">十条方程，六条动力学 · 真空</button></li>
+<li class="gloss-occ" data-block="45" data-start="61" data-end="63" data-snippet="真空"><button type="button" class="gloss-jump" data-block="45" data-start="61" data-end="63" data-snippet="真空">十条方程，六条动力学 · 真空</button></li>
+<li class="gloss-occ" data-block="45" data-start="171" data-end="173" data-snippet="真空"><button type="button" class="gloss-jump" data-block="45" data-start="171" data-end="173" data-snippet="真空">十条方程，六条动力学 · 真空</button></li>
+<li class="gloss-occ" data-block="45" data-start="272" data-end="274" data-snippet="真空"><button type="button" class="gloss-jump" data-block="45" data-start="272" data-end="274" data-snippet="真空">十条方程，六条动力学 · 真空</button></li>
+<li class="gloss-occ" data-block="60" data-start="103" data-end="105" data-snippet="真空"><button type="button" class="gloss-jump" data-block="60" data-start="103" data-end="105" data-snippet="真空">练习 · 真空</button></li>
+<li class="gloss-occ" data-block="69" data-start="93" data-end="95" data-snippet="真空"><button type="button" class="gloss-jump" data-block="69" data-start="93" data-end="95" data-snippet="真空">练习 · 真空</button></li>
+<li class="gloss-occ" data-block="69" data-start="139" data-end="141" data-snippet="真空"><button type="button" class="gloss-jump" data-block="69" data-start="139" data-end="141" data-snippet="真空">练习 · 真空</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0086" data-cat="C" data-name="迹" data-status="pending">
+<summary><span class="gloss-entry-name">迹</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个上标和一个下标缩并得到的标量，比如矩阵对角线元素之和。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 tr(A)=Aᵘᵤ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="39" data-start="53" data-end="54" data-snippet="迹"><button type="button" class="gloss-jump" data-block="39" data-start="53" data-end="54" data-snippet="迹">十条方程，六条动力学 · 迹</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0117" data-cat="P" data-name="黎曼" data-status="pending">
+<summary><span class="gloss-entry-name">黎曼</span><span class="gloss-entry-cat" data-cat="P">人物·史实</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">德国数学家，创立了用曲率描述任意维空间的几何；黎曼张量和黎曼曲率以他命名。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">黎曼几何是广义相对论的数学语言。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="40" data-start="8" data-end="10" data-snippet="黎曼"><button type="button" class="gloss-jump" data-block="40" data-start="8" data-end="10" data-snippet="黎曼">十条方程，六条动力学 · 黎曼</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0121" data-cat="C" data-name="外尔张量" data-status="pending">
+<summary><span class="gloss-entry-name">外尔张量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">黎曼张量去掉里奇部分后剩下的无迹部分；它管形状的剪切，真空中也能传播引力波。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Cᵤᵨσν。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="40" data-start="33" data-end="37" data-snippet="外尔张量"><button type="button" class="gloss-jump" data-block="40" data-start="33" data-end="37" data-snippet="外尔张量">十条方程，六条动力学 · 外尔张量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0142" data-cat="C" data-name="双星" data-status="pending">
+<summary><span class="gloss-entry-name">双星</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两颗恒星互相绕着转的系统；致密双星并合会发出引力波。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">双星并合是 LIGO 的主要源。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="40" data-start="108" data-end="110" data-snippet="双星"><button type="button" class="gloss-jump" data-block="40" data-start="108" data-end="110" data-snippet="双星">十条方程，六条动力学 · 双星</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0143" data-cat="C" data-name="LIGO" data-status="pending">
+<summary><span class="gloss-entry-name">LIGO</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">美国的激光干涉引力波天文台；2015 年第一次直接测到引力波。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">LIGO 由两条 4 公里长的干涉臂组成。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="40" data-start="122" data-end="126" data-snippet="LIGO"><button type="button" class="gloss-jump" data-block="40" data-start="122" data-end="126" data-snippet="LIGO">十条方程，六条动力学 · LIGO</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0144" data-cat="C" data-name="啁啾" data-status="pending">
+<summary><span class="gloss-entry-name">啁啾</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">双星越并越快，引力波频率和振幅一起升高，听起来像鸟叫。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">啁啾信号能告诉我们双星的质量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="40" data-start="135" data-end="137" data-snippet="啁啾"><button type="button" class="gloss-jump" data-block="40" data-start="135" data-end="137" data-snippet="啁啾">十条方程，六条动力学 · 啁啾</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0133" data-cat="P" data-name="外尔" data-status="pending">
+<summary><span class="gloss-entry-name">外尔</span><span class="gloss-entry-cat" data-cat="P">人物·史实</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">德国数学家、物理学家，外尔张量以他命名；他最早提出规范思想。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">外尔张量描述引力波的自由部分。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="40" data-start="141" data-end="143" data-snippet="外尔"><button type="button" class="gloss-jump" data-block="40" data-start="141" data-end="143" data-snippet="外尔">十条方程，六条动力学 · 外尔</button></li>
+<li class="gloss-occ" data-block="44" data-start="13" data-end="15" data-snippet="外尔"><button type="button" class="gloss-jump" data-block="44" data-start="13" data-end="15" data-snippet="外尔">十条方程，六条动力学 · 外尔</button></li>
+<li class="gloss-occ" data-block="45" data-start="39" data-end="41" data-snippet="外尔"><button type="button" class="gloss-jump" data-block="45" data-start="39" data-end="41" data-snippet="外尔">十条方程，六条动力学 · 外尔</button></li>
+<li class="gloss-occ" data-block="45" data-start="176" data-end="178" data-snippet="外尔"><button type="button" class="gloss-jump" data-block="45" data-start="176" data-end="178" data-snippet="外尔">十条方程，六条动力学 · 外尔</button></li>
+<li class="gloss-occ" data-block="45" data-start="187" data-end="189" data-snippet="外尔"><button type="button" class="gloss-jump" data-block="45" data-start="187" data-end="189" data-snippet="外尔">十条方程，六条动力学 · 外尔</button></li>
+<li class="gloss-occ" data-block="45" data-start="307" data-end="309" data-snippet="外尔"><button type="button" class="gloss-jump" data-block="45" data-start="307" data-end="309" data-snippet="外尔">十条方程，六条动力学 · 外尔</button></li>
+<li class="gloss-occ" data-block="69" data-start="105" data-end="107" data-snippet="外尔"><button type="button" class="gloss-jump" data-block="69" data-start="105" data-end="107" data-snippet="外尔">练习 · 外尔</button></li>
+<li class="gloss-occ" data-block="69" data-start="112" data-end="114" data-snippet="外尔"><button type="button" class="gloss-jump" data-block="69" data-start="112" data-end="114" data-snippet="外尔">练习 · 外尔</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0008" data-cat="C" data-name="潮汐" data-status="pending">
+<summary><span class="gloss-entry-name">潮汐</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个挨着的自由落体，因为受到的引力强弱不同而慢慢分开或靠近；这是引力真正留下的痕迹。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">潮汐加速度由黎曼张量给出。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="45" data-start="294" data-end="296" data-snippet="潮汐"><button type="button" class="gloss-jump" data-block="45" data-start="294" data-end="296" data-snippet="潮汐">十条方程，六条动力学 · 潮汐</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0024" data-cat="C" data-name="光线偏折" data-status="pending">
+<summary><span class="gloss-entry-name">光线偏折</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">光线经过质量附近时向内弯；太阳边缘的偏折约 1.75 角秒。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Δφ=4GM/(c²b)。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="45" data-start="297" data-end="301" data-snippet="光线偏折"><button type="button" class="gloss-jump" data-block="45" data-start="297" data-end="301" data-snippet="光线偏折">十条方程，六条动力学 · 光线偏折</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0145" data-cat="C" data-name="标度因子" data-status="pending">
+<summary><span class="gloss-entry-name">标度因子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">a(t)，描述宇宙整体被放大或缩小的倍数；今天取 1。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 ds²=dt²-a²(t)dx²。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="47" data-start="57" data-end="61" data-snippet="标度因子"><button type="button" class="gloss-jump" data-block="47" data-start="57" data-end="61" data-snippet="标度因子">数值算例 · 标度因子</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0146" data-cat="P" data-name="哈勃" data-status="pending">
+<summary><span class="gloss-entry-name">哈勃</span><span class="gloss-entry-cat" data-cat="P">人物·史实</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">美国天文学家，1929 年发现星系退行速度与距离成正比，证明宇宙在膨胀。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when">1929 年</dd>
+<dt>用在哪里</dt><dd class="gloss-where">哈勃定律以他命名。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="47" data-start="71" data-end="73" data-snippet="哈勃"><button type="button" class="gloss-jump" data-block="47" data-start="71" data-end="73" data-snippet="哈勃">数值算例 · 哈勃</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0147" data-cat="C" data-name="理想流体" data-status="pending">
+<summary><span class="gloss-entry-name">理想流体</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">没有粘性和热传导的流体；宇宙学里用它描述物质和辐射。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Tᵤᵥ=(ρ+p)uᵤuᵥ-pgᵤᵥ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="47" data-start="90" data-end="94" data-snippet="理想流体"><button type="button" class="gloss-jump" data-block="47" data-start="90" data-end="94" data-snippet="理想流体">数值算例 · 理想流体</button></li>
+<li class="gloss-occ" data-block="52" data-start="4" data-end="8" data-snippet="理想流体"><button type="button" class="gloss-jump" data-block="52" data-start="4" data-end="8" data-snippet="理想流体">数值算例 · 理想流体</button></li>
+<li class="gloss-occ" data-block="61" data-start="4" data-end="8" data-snippet="理想流体"><button type="button" class="gloss-jump" data-block="61" data-start="4" data-end="8" data-snippet="理想流体">练习 · 理想流体</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0148" data-cat="C" data-name="辐射" data-status="pending">
+<summary><span class="gloss-entry-name">辐射</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">以光速传播的能量；宇宙早期由它主导，密度按 a⁻⁴ 稀释。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">辐射包括光子和相对论性粒子。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="50" data-start="148" data-end="150" data-snippet="辐射"><button type="button" class="gloss-jump" data-block="50" data-start="148" data-end="150" data-snippet="辐射">数值算例 · 辐射</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0149" data-cat="C" data-name="红移" data-status="pending">
+<summary><span class="gloss-entry-name">红移</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">光的波长被拉长、频率变低；引力红移来自两地钟速不同，宇宙学红移来自空间膨胀。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 z=(λ_obs-λ_em)/λ_em。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="50" data-start="240" data-end="242" data-snippet="红移"><button type="button" class="gloss-jump" data-block="50" data-start="240" data-end="242" data-snippet="红移">数值算例 · 红移</button></li>
+<li class="gloss-occ" data-block="50" data-start="289" data-end="291" data-snippet="红移"><button type="button" class="gloss-jump" data-block="50" data-start="289" data-end="291" data-snippet="红移">数值算例 · 红移</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0150" data-cat="C" data-name="光子" data-status="pending">
+<summary><span class="gloss-entry-name">光子</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">传递电磁作用的基本粒子，没有静止质量，总以光速运动。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">光子走零测地线。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="50" data-start="245" data-end="247" data-snippet="光子"><button type="button" class="gloss-jump" data-block="50" data-start="245" data-end="247" data-snippet="光子">数值算例 · 光子</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0151" data-cat="C" data-name="真空能" data-status="pending">
+<summary><span class="gloss-entry-name">真空能</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">即使没有粒子，空间本身也带有的能量；它等效于宇宙学常数。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">量子场论算出的真空能比观测大很多。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="51" data-start="9" data-end="12" data-snippet="真空能"><button type="button" class="gloss-jump" data-block="51" data-start="9" data-end="12" data-snippet="真空能">数值算例 · 真空能</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0037" data-cat="C" data-name="宇宙学常数" data-status="pending">
+<summary><span class="gloss-entry-name">宇宙学常数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">场方程里可以加的常数项；它等效于一种密度不变、压强为负的真空能。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Λgᵤᵥ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="51" data-start="35" data-end="40" data-snippet="宇宙学常数"><button type="button" class="gloss-jump" data-block="51" data-start="35" data-end="40" data-snippet="宇宙学常数">数值算例 · 宇宙学常数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0130" data-cat="C" data-name="能动张量" data-status="pending">
+<summary><span class="gloss-entry-name">能动张量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">描述能量密度、能流和应力的 4×4 表，是场方程右边的源。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 Tᵤᵥ。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="51" data-start="46" data-end="50" data-snippet="能动张量"><button type="button" class="gloss-jump" data-block="51" data-start="46" data-end="50" data-snippet="能动张量">数值算例 · 能动张量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0152" data-cat="C" data-name="几何单位制" data-status="pending">
+<summary><span class="gloss-entry-name">几何单位制</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">令 c=G=1 的单位制，长度和时间用同一单位，质量也等于长度。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 M=GM/c²。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="51" data-start="110" data-end="114" data-snippet="几何单位"><button type="button" class="gloss-jump" data-block="51" data-start="110" data-end="114" data-snippet="几何单位">数值算例 · 几何单位</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0153" data-cat="C" data-name="加速膨胀" data-status="pending">
+<summary><span class="gloss-entry-name">加速膨胀</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">膨胀速度的变化率为正，宇宙越胀越快；1998 年由超新星观测发现。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when">1998 年</dd>
+<dt>用在哪里</dt><dd class="gloss-where">加速膨胀需要暗能量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="52" data-start="143" data-end="147" data-snippet="加速膨胀"><button type="button" class="gloss-jump" data-block="52" data-start="143" data-end="147" data-snippet="加速膨胀">数值算例 · 加速膨胀</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol07-0154" data-cat="C" data-name="空间曲率" data-status="pending">
+<summary><span class="gloss-entry-name">空间曲率</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">三维空间本身的弯曲，由 k 的符号决定：正、零、负。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写 k=+1,0,-1。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="63" data-start="168" data-end="172" data-snippet="空间曲率"><button type="button" class="gloss-jump" data-block="63" data-start="168" data-end="172" data-snippet="空间曲率">练习 · 空间曲率</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L6-08.html"><span class="dir">上一课 · L6-08</span><span class="to">← 里奇张量与标量曲率：把曲率缩成一个“体积账”</span></a><a class="next" href="L6-10.html"><span class="dir">下一课 · L6-10</span><span class="to">爱因斯坦场方程：从作用量变分到 8&#960;G →</span></a></nav>
 
 </article>
@@ -287,5 +1284,9 @@
 <script src="../assets/widgets.js"></script>
 <script src="../assets/symbols-data.js"></script>
 <script src="../assets/symbols.js"></script>
+<script src="../assets/glossary.js"></script>
+<!-- formula-card:js -->
+<script src="../data/formulas/vol07/L6-09.js"></script>
+<script src="../assets/formula-card.js"></script>
 </body>
 </html>

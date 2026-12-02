@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="../assets/paper.css">
 <link rel="stylesheet" href="../assets/symbols.css">
 <script src="../assets/paper.js"></script>
+<link rel="stylesheet" href="../assets/glossary.css">
+<!-- formula-card:css -->
+<link rel="stylesheet" href="../assets/formula-card.css">
 </head>
 <body>
 
@@ -29,7 +32,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 5 卷 · 第 1 章 · L4-05</span></div>
   <h1>洛伦兹变换的推导</h1>
-  <p class="standfirst">三张草稿纸上写着三句话：车厢两头的光不同时到、飞船上的钟走得慢、高速的尺子会缩短。它们看起来互不相干，像是三条要分别背诵的规则。可它们其实是同一张坐标换算表的三个切面——只要把时间也当成坐标，和 \(x\) 一起换，三条结论一次全掉出来。</p>
+  <p class="standfirst">三张草稿纸上写着三句话：车厢两头的光不<span class="term" data-cat="C" data-term="t-vol05-0011" data-block="1" data-start="19" data-end="21" tabindex="0">同时</span>到、飞船上的钟走得慢、高速的尺子会缩短。它们看起来互不相干，像是三条要分别背诵的规则。可它们其实是同一张坐标换算表的三个切面——只要把时间也当成坐标，和 \(x\) 一起换，三条结论一次全掉出来。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 4 学时</span>
@@ -39,17 +42,17 @@
 </header>
 
 <div class="note">
-  <p><b>本节的记账方式。</b>第 1 章全程保留显式的 \(c\)：\(\beta=v/c\)、\(\gamma=1/\sqrt{1-\beta^2}\)、\(t'\) 里的 \(vx/c^2\) 都写全。算例里的 \(c\) 按原文取 \(3\times10^8\ \mathrm{m/s}\)，每个数字后面都带单位。第 2 章才把 \(ct\) 与 \(x\) 并成同单位的四维坐标，本节不提前使用那套写法。</p>
+  <p><b>本节的记账方式。</b>第 1 章全程保留显式的 \(c\)：\(\beta=v/c\)、\(\gamma=1/\sqrt{1-\beta^2}\)、\(t'\) 里的 \(vx/c^2\) 都写全。算例里的 \(c\) 按原文取 \(3\times10^8\ \mathrm{m/s}\)，每个数字后面都带单位。第 2 章才把 \(ct\) 与 \(x\) 并成同单位的<span class="term" data-cat="C" data-term="t-vol05-0068" data-block="2" data-start="182" data-end="186" tabindex="0">四维坐标</span>，本节不提前使用那套写法。</p>
 </div>
 
 
 <p class="sym-line">这一节反复用到：<button type="button" class="sym-hit" data-sym="beta" data-vol="5">β</button> 贝塔（v/c）、<button type="button" class="sym-hit" data-sym="gamma" data-vol="5">γ</button> 伽马因子、<button type="button" class="sym-hit" data-sym="phi" data-vol="5">φ</button> fai，快度。点一下弹出卡片，读法、手写要点与在本卷的含义都在里面。</p>
 
-<p class="lede">L4-02 量出同时性偏差，L4-03 量出时间膨胀，L4-04 量出长度收缩。三条公式各含一个 \(v\)，各带一个 \(\gamma\)，长得很像，却不像是从同一个地方长出来的。真正的问题是：如果只知道两个惯性系之间的相对速度，能不能把<b>任意一个事件</b>的四个坐标从一套账本抄到另一套？能。而且抄法只有一种。本章剩下的活儿，就是把这个“只有一种”证出来。</p>
+<p class="lede">L4-02 量出<span class="term" data-cat="C" data-term="t-vol05-0040" data-block="4" data-start="8" data-end="11" tabindex="0">同时性</span>偏差，L4-03 量出<span class="term" data-cat="T" data-term="t-vol05-0021" data-block="4" data-start="22" data-end="26" tabindex="0">时间膨胀</span>，L4-04 量出<span class="term" data-cat="C" data-term="t-vol05-0046" data-block="4" data-start="35" data-end="39" tabindex="0">长度收缩</span>。三条公式各含一个 \(v\)，各带一个 \(\gamma\)，长得很像，却不像是从同一个地方长出来的。真正的问题是：如果只知道两个<span class="term" data-cat="C" data-term="t-vol05-0006" data-block="4" data-start="105" data-end="108" tabindex="0">惯性系</span>之间的相对速度，能不能把<b>任意一个<span class="term" data-cat="C" data-term="t-vol05-0017" data-block="4" data-start="124" data-end="126" tabindex="0">事件</span></b>的四个坐标从一套账本抄到另一套？能。而且抄法只有一种。本章剩下的活儿，就是把这个“只有一种”证出来。</p>
 
 <h2 id="s-L4-05-01">变换的骨架：四条要求</h2>
 
-<p>惯性系这个词的含义是：自由粒子在其中走直线。一个粒子在 \(S\) 里走直线，换到 \(S'\) 里也必须走直线，否则 \(S'\) 就不配叫惯性系，相对性原理也就没有落脚处。直线在坐标变换下仍是直线，这个几何要求等价于<b>变换是线性的</b>：新坐标只能是旧坐标乘常数再相加，不能出现平方、倒数、三角函数。设</p>
+<p><span class="term" data-cat="C" data-term="t-vol05-0006" data-block="6" data-start="0" data-end="3" tabindex="0">惯性系</span>这个词的含义是：自由粒子在其中走直线。一个粒子在 \(S\) 里走直线，换到 \(S'\) 里也必须走直线，否则 \(S'\) 就不配叫惯性系，<span class="term" data-cat="T" data-term="t-vol05-0005" data-block="6" data-start="75" data-end="80" tabindex="0">相对性原理</span>也就没有落脚处。直线在坐标变换下仍是直线，这个几何要求等价于<b>变换是<span class="term" data-cat="C" data-term="t-vol05-0024" data-block="6" data-start="113" data-end="115" tabindex="0">线性</span>的</b>：新坐标只能是旧坐标乘常数再相加，不能出现平方、倒数、三角函数。设</p>
 
 <div class="eq" id="eq-5-1-5-01">
   \[ x'=Ax+Bt,\qquad t'=Cx+Dt,\qquad y'=y,\qquad z'=z. \]
@@ -59,7 +62,7 @@
 
 <p>换一种做法，允许 \(x'\) 里出现 \(x^2\) 项：自由粒子在 \(S'\) 中就画成抛物线，\(S'\) 不再算惯性系，相对性原理当场失效。线性不是审美偏好，是“直线还得是直线”逼出来的。</p>
 
-<p><b>第二条：原点跟着走。</b>\(S'\) 的原点 \(O'\) 在 \(S\) 中的世界线是 \(x=vt\)，这条线上的事件满足 \(x'=0\)。代进第一式，\(0=Av+Bt\)，于是 \(B=-Av\)，</p>
+<p><b>第二条：原点跟着走。</b>\(S'\) 的原点 \(O'\) 在 \(S\) 中的<span class="term" data-cat="C" data-term="t-vol05-0019" data-block="9" data-start="38" data-end="41" tabindex="0">世界线</span>是 \(x=vt\)，这条线上的<span class="term" data-cat="C" data-term="t-vol05-0017" data-block="9" data-start="57" data-end="59" tabindex="0">事件</span>满足 \(x'=0\)。代进第一式，\(0=Av+Bt\)，于是 \(B=-Av\)，</p>
 
 <div class="eq" id="eq-5-1-5-02">
   \[ x'=A(x-vt). \]
@@ -67,13 +70,13 @@
 
 <p>这一步只用了一句“\(O'\) 以 \(v\) 沿 \(+x\) 运动”，就把 \(B\) 消掉了。剩下 \(A\)、\(C\)、\(D\) 三个未知数。</p>
 
-<p><b>第三条：光速不变。</b>沿 \(+x\) 传播的光满足 \(x=ct\)，它在 \(S'\) 里也必须以 \(c\) 传播，即 \(x'=ct'\)；沿 \(-x\) 传播的光满足 \(x=-ct\)，同样有 \(x'=-ct'\)。这两条是全部可用信息里最硬的一条，因为它同时约束了空间与时间的系数。</p>
+<p><b>第三条：<span class="term" data-cat="T" data-term="t-vol05-0007" data-block="11" data-start="4" data-end="8" tabindex="0">光速不变</span>。</b>沿 \(+x\) 传播的光满足 \(x=ct\)，它在 \(S'\) 里也必须以 \(c\) 传播，即 \(x'=ct'\)；沿 \(-x\) 传播的光满足 \(x=-ct\)，同样有 \(x'=-ct'\)。这两条是全部可用信息里最硬的一条，因为它<span class="term" data-cat="C" data-term="t-vol05-0011" data-block="11" data-start="134" data-end="136" tabindex="0">同时</span>约束了空间与时间的系数。</p>
 
-<p><b>第四条：相对性原理。</b>从 \(S'\) 看 \(S\)，相对速度是 \(-v\)，逆变换必须与正变换写成同一个样子，只把 \(v\) 换成 \(-v\)。这条要求会把 \(A\) 限制成 \(v^2\) 的函数：\(A(v)=A(-v)\)。于是 \(A\) 里不可能出现 \(v\) 的一次项。</p>
+<p><b>第四条：相对性原理。</b>从 \(S'\) 看 \(S\)，相对速度是 \(-v\)，<span class="term" data-cat="C" data-term="t-vol05-0027" data-block="12" data-start="40" data-end="43" tabindex="0">逆变换</span>必须与正变换写成同一个样子，只把 \(v\) 换成 \(-v\)。这条要求会把 \(A\) 限制成 \(v^2\) 的函数：\(A(v)=A(-v)\)。于是 \(A\) 里不可能出现 \(v\) 的一次项。</p>
 
 <h2 id="s-L4-05-02">两条光线，卡死三个系数</h2>
 
-<p>先把光速不变代进去。沿 \(+x\) 的光：\(x=ct\)，\(x'=A(ct-vt)=A(c-v)t\)；同时 \(t'=Cct+Dt=(Cc+D)t\)，而 \(x'=ct'\)，所以</p>
+<p>先把<span class="term" data-cat="T" data-term="t-vol05-0007" data-block="14" data-start="2" data-end="6" tabindex="0">光速不变</span>代进去。沿 \(+x\) 的光：\(x=ct\)，\(x'=A(ct-vt)=A(c-v)t\)；<span class="term" data-cat="C" data-term="t-vol05-0011" data-block="14" data-start="55" data-end="57" tabindex="0">同时</span> \(t'=Cct+Dt=(Cc+D)t\)，而 \(x'=ct'\)，所以</p>
 
 <div class="eq" id="eq-5-1-5-03">
   \[ A(c-v)=c(Cc+D). \]
@@ -99,9 +102,9 @@
   <figcaption class="lab-foot"><p>左边是 \(S\) 系的时空图，青虚线是两束反向光，金色是 \(S'\) 的两条坐标轴。右边横轴是时间混合系数 \(k\)，纵轴是光在 \(S'\) 中算出的速度（以 \(c\) 为单位）。图中取 \(\beta=0.60\)、\(k=0.60\)：青点正落在“光速 = c”那条金线上，读数精确等于 \(1\)。\(k\) 与 \(\beta\) 一旦拆开，青点离开金线，\(u'\ne c\)，光速不变当场破。</p></figcaption>
 </figure>
 
-<h2 id="s-L4-05-03">逆变换换号，剩下的 A 自己跳出来</h2>
+<h2 id="s-L4-05-03"><span class="term" data-cat="C" data-term="t-vol05-0027" data-block="20" data-start="0" data-end="3" tabindex="0">逆变换</span>换号，剩下的 A 自己跳出来</h2>
 
-<p>第四条要求还没用完。把 \(x'=A(x-vt)\) 与 \(t'=A(t-vx/c^2)\) 看成关于 \(x,t\) 的方程，用相对性原理反解：从 \(S'\) 回到 \(S\)，形式不变，只把 \(v\) 换成 \(-v\)，</p>
+<p>第四条要求还没用完。把 \(x'=A(x-vt)\) 与 \(t'=A(t-vx/c^2)\) 看成关于 \(x,t\) 的方程，用<span class="term" data-cat="T" data-term="t-vol05-0005" data-block="21" data-start="66" data-end="71" tabindex="0">相对性原理</span>反解：从 \(S'\) 回到 \(S\)，形式不变，只把 \(v\) 换成 \(-v\)，</p>
 
 <div class="eq" id="eq-5-1-5-06">
   \[ x=A(x'+vt'),\qquad t=A\left(t'+\frac{vx'}{c^2}\right). \]
@@ -113,19 +116,19 @@
   \[ x=A\left[A(x-vt)+vA\left(t-\frac{vx}{c^2}\right)\right]=A^2\left(x-\frac{v^2x}{c^2}\right). \]
 </div>
 
-<p>中间两项 \(-Avt\) 与 \(+Avt\) 正好抵消。两边除以 \(x\)（对任意事件都成立），</p>
+<p>中间两项 \(-Avt\) 与 \(+Avt\) 正好抵消。两边除以 \(x\)（对任意<span class="term" data-cat="C" data-term="t-vol05-0017" data-block="23" data-start="44" data-end="46" tabindex="0">事件</span>都成立），</p>
 
 <div class="eq" id="eq-5-1-5-08">
   \[ A^2\left(1-\frac{v^2}{c^2}\right)=1\quad\Rightarrow\quad A=\pm\frac{1}{\sqrt{1-v^2/c^2}}. \]
 </div>
 
-<p>取哪个号？让 \(v\to0\)，两个系重合，变换必须变成恒等变换 \(x'=x\)、\(t'=t\)，此时 \(A\to1\)。所以取正号，记</p>
+<p>取哪个号？让 \(v\to0\)，两个系重合，变换必须变成<span class="term" data-cat="C" data-term="t-vol05-0069" data-block="24" data-start="29" data-end="33" tabindex="0">恒等变换</span> \(x'=x\)、\(t'=t\)，此时 \(A\to1\)。所以取正号，记</p>
 
 <div class="eq" id="eq-5-1-5-09">
   \[ \gamma=\frac{1}{\sqrt{1-v^2/c^2}},\qquad \beta=\frac{v}{c}. \]
 </div>
 
-<p>四个系数到齐，完整的 boost 是</p>
+<p>四个系数到齐，完整的 <span class="term" data-cat="T" data-term="t-vol05-0035" data-block="25" data-start="11" data-end="16" tabindex="0">boost</span> 是</p>
 
 <div class="eq" id="eq-5-1-5-10">
   \[ x'=\gamma(x-vt),\qquad t'=\gamma\left(t-\frac{vx}{c^2}\right),\qquad y'=y,\qquad z'=z. \]
@@ -135,11 +138,11 @@
 
 <p>顺手做一个数检：\(\beta=0.6\) 时 \(1-\beta^2=1-0.36=0.64\)，开方得 \(0.8\)，\(\gamma=1/0.8=1.25\)。若谁算出 \(1.5625\)，那是忘了开方，写成了 \(1/(1-\beta^2)\)。</p>
 
-<h2 id="s-L4-05-04">斜坐标：换系到底改了什么</h2>
+<h2 id="s-L4-05-04"><span class="term" data-cat="C" data-term="t-vol05-0037" data-block="28" data-start="0" data-end="3" tabindex="0">斜坐标</span>：换系到底改了什么</h2>
 
-<p>把 \(S'\) 的坐标架画到 \(S\) 的时空图上，会看到一件不舒服的事：方格变成了平行四边形。\(ct'\) 轴是 \(O'\) 的世界线，方程 \(x=vt\)，斜率 \(\beta\)；\(x'\) 轴是 \(S'\) 里“同时”的那一串事件，它由光信号校准定出，方程 \(ct=\beta x\)，也斜着。两条轴不再垂直。</p>
+<p>把 \(S'\) 的坐标架画到 \(S\) 的时空图上，会看到一件不舒服的事：方格变成了平行四边形。\(ct'\) 轴是 \(O'\) 的<span class="term" data-cat="C" data-term="t-vol05-0019" data-block="29" data-start="69" data-end="72" tabindex="0">世界线</span>，方程 \(x=vt\)，斜率 \(\beta\)；\(x'\) 轴是 \(S'\) 里“<span class="term" data-cat="C" data-term="t-vol05-0011" data-block="29" data-start="117" data-end="119" tabindex="0">同时</span>”的那一串<span class="term" data-cat="C" data-term="t-vol05-0017" data-block="29" data-start="124" data-end="126" tabindex="0">事件</span>，它由光信号校准定出，方程 \(ct=\beta x\)，也斜着。两条轴不再垂直。</p>
 
-<p>轴上的刻度也被拉长。\(S'\) 里的一米，在图上对应 \(\gamma\) 倍的横向距离；\(S'\) 里的一秒，对应 \(\gamma\) 倍的时间。不这么标，光速在图上就不是 \(45^\circ\) 了。换句话说，“斜”和“长”不是画图时的随意选择，而是被光速不变唯一确定的。光的世界线在图上永远 \(45^\circ\)，无论换成哪套斜轴——这就是光速不变的几何版本：换轴可以，光锥不能动。</p>
+<p>轴上的刻度也被拉长。\(S'\) 里的一米，在图上对应 \(\gamma\) 倍的横向距离；\(S'\) 里的一秒，对应 \(\gamma\) 倍的时间。不这么标，光速在图上就不是 \(45^\circ\) 了。换句话说，“斜”和“长”不是画图时的随意选择，而是被<span class="term" data-cat="T" data-term="t-vol05-0007" data-block="30" data-start="132" data-end="136" tabindex="0">光速不变</span>唯一确定的。光的世界线在图上永远 \(45^\circ\)，无论换成哪套斜轴——这就是光速不变的几何版本：换轴可以，<span class="term" data-cat="C" data-term="t-vol05-0070" data-block="30" data-start="194" data-end="196" tabindex="0">光锥</span>不能动。</p>
 
 <figure class="lab" id="fig-skew">
   <div class="lab-head"><span class="fig-no">图 1-14</span><h3>斜坐标：同一个事件，两套读数</h3></div>
@@ -149,18 +152,18 @@
     <div class="ctrl"><label for="s-x14">事件横坐标 x <output id="o-x14">1.4</output></label><input id="s-x14" type="range" min="0" max="3" step="0.1" value="1.4" data-dp="1"></div>
     <div class="readout" id="skew-read"></div>
   </div>
-  <figcaption class="lab-foot"><p>金线是 \(S'\) 的两条轴，金色细线是 \(S'\) 的等 \(x'\) 线与等 \(ct'\) 线。青点 \(P\) 的事件固定 \(ct=2.4\)，横坐标由滑块给。虚线沿斜轴方向画到两条轴上，交点就是读数。拖 \(\beta\)：网格越剪越斜，\(P\) 在 \(S'\) 中的 \(x'\) 与 \(ct'\) 一起变，但它的固有时（到原点的间隔）不变。拖横坐标，看 \(P\) 怎样沿一条等 \(ct'\) 线滑动。</p></figcaption>
+  <figcaption class="lab-foot"><p>金线是 \(S'\) 的两条轴，金色细线是 \(S'\) 的等 \(x'\) 线与等 \(ct'\) 线。青点 \(P\) 的事件固定 \(ct=2.4\)，横坐标由滑块给。虚线沿斜轴方向画到两条轴上，交点就是读数。拖 \(\beta\)：网格越剪越斜，\(P\) 在 \(S'\) 中的 \(x'\) 与 \(ct'\) 一起变，但它的<span class="term" data-cat="C" data-term="t-vol05-0050" data-block="32" data-start="169" data-end="172" tabindex="0">固有时</span>（到原点的间隔）不变。拖横坐标，看 \(P\) 怎样沿一条等 \(ct'\) 线滑动。</p></figcaption>
 </figure>
 
 <h2 id="s-L4-05-05">三条结论是同一张表的三个切面</h2>
 
-<p>把新变换的差分写出来：\(\Delta x'=\gamma(\Delta x-v\Delta t)\)，\(\Delta t'=\gamma(\Delta t-v\Delta x/c^2)\)。前三课的三条规则，都是给这两个式子加上不同的“同时”条件。</p>
+<p>把新变换的差分写出来：\(\Delta x'=\gamma(\Delta x-v\Delta t)\)，\(\Delta t'=\gamma(\Delta t-v\Delta x/c^2)\)。前三课的三条规则，都是给这两个式子加上不同的“<span class="term" data-cat="C" data-term="t-vol05-0011" data-block="34" data-start="120" data-end="122" tabindex="0">同时</span>”条件。</p>
 
-<p><b>同时性偏差。</b>在 \(S\) 中同时，\(\Delta t=0\)，于是 \(\Delta t'=-\gamma v\Delta x/c^2\)。两个在 \(S\) 中同时的事件，在 \(S'\) 中差一段时间，差多少正比于它们的间距。L4-02 的车厢实验就是这个式子的一个具体例子。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol05-0040" data-block="35" data-start="0" data-end="3" tabindex="0">同时性</span>偏差。</b>在 \(S\) 中同时，\(\Delta t=0\)，于是 \(\Delta t'=-\gamma v\Delta x/c^2\)。两个在 \(S\) 中同时的<span class="term" data-cat="C" data-term="t-vol05-0017" data-block="35" data-start="86" data-end="88" tabindex="0">事件</span>，在 \(S'\) 中差一段时间，差多少正比于它们的间距。L4-02 的车厢实验就是这个式子的一个具体例子。</p>
 
-<p><b>时间膨胀。</b>钟静止在 \(S'\) 中，\(\Delta x'=0\)。用逆变换，\(\Delta t=\gamma(\Delta t'+v\Delta x'/c^2)=\gamma\Delta t'\)。\(S\) 看 \(S'\) 的钟，走得慢 \(\gamma\) 倍。</p>
+<p><b><span class="term" data-cat="T" data-term="t-vol05-0021" data-block="36" data-start="0" data-end="4" tabindex="0">时间膨胀</span>。</b>钟静止在 \(S'\) 中，\(\Delta x'=0\)。用<span class="term" data-cat="C" data-term="t-vol05-0027" data-block="36" data-start="36" data-end="39" tabindex="0">逆变换</span>，\(\Delta t=\gamma(\Delta t'+v\Delta x'/c^2)=\gamma\Delta t'\)。\(S\) 看 \(S'\) 的钟，走得慢 \(\gamma\) 倍。</p>
 
-<p><b>长度收缩。</b>杆静止在 \(S'\) 中，\(\Delta x'=L_0\)。在 \(S\) 中量长度必须同时读两端，\(\Delta t=0\)，正变换给 \(\Delta x'=\gamma\Delta x\)，故 \(L=\Delta x=L_0/\gamma\)。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol05-0046" data-block="37" data-start="0" data-end="4" tabindex="0">长度收缩</span>。</b>杆静止在 \(S'\) 中，\(\Delta x'=L_0\)。在 \(S\) 中量长度必须同时读两端，\(\Delta t=0\)，正变换给 \(\Delta x'=\gamma\Delta x\)，故 \(L=\Delta x=L_0/\gamma\)。</p>
 
 <table>
   <tr><th>现象</th><th>加的条件</th><th>结果</th></tr>
@@ -169,30 +172,30 @@
   <tr><td>长度收缩</td><td>\(\Delta t=0\)，杆在 \(S'\) 静止</td><td>\(L=L_0/\gamma\)</td></tr>
 </table>
 
-<p>三条“独立现象”其实是同一个线性变换的三个切片。记住变换，就不必分别背三条结论；反过来，若只背三条结论，遇到“两边都动”的题就会卡住，因为那时三个条件一个也不满足。</p>
+<p>三条“独立现象”其实是同一个<span class="term" data-cat="C" data-term="t-vol05-0024" data-block="38" data-start="14" data-end="18" tabindex="0">线性变换</span>的三个切片。记住变换，就不必分别背三条结论；反过来，若只背三条结论，遇到“两边都动”的题就会卡住，因为那时三个条件一个也不满足。</p>
 
-<h2 id="s-L4-05-06">矩阵、快度与任意方向</h2>
+<h2 id="s-L4-05-06"><span class="term" data-cat="C" data-term="t-vol05-0071" data-block="39" data-start="0" data-end="2" tabindex="0">矩阵</span>、快度与任意方向</h2>
 
-<p>把 \((ct,x,y,z)\) 写成列向量，boost 是一张常数矩阵：</p>
+<p>把 \((ct,x,y,z)\) 写成列向量，<span class="term" data-cat="T" data-term="t-vol05-0035" data-block="40" data-start="23" data-end="28" tabindex="0">boost</span> 是一张常数矩阵：</p>
 
 <div class="eq" id="eq-5-1-5-11">
   \[ \begin{pmatrix} ct'\\ x'\\ y'\\ z' \end{pmatrix}=\begin{pmatrix}\gamma&-\gamma\beta&0&0\\-\gamma\beta&\gamma&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}\begin{pmatrix} ct\\ x\\ y\\ z\end{pmatrix}. \]
 </div>
 
-<p>矩阵的对称性与两个对角元的相等，正是逆变换只换号的原因。它和平面旋转矩阵长得很像，只是 \(\cos\) 换成了 \(\cosh\)、\(\sin\) 换成了 \(\sinh\)。令 \(\beta=\tanh\phi\)，则 \(\gamma=\cosh\phi\)、\(\gamma\beta=\sinh\phi\)，矩阵变成</p>
+<p>矩阵的对称性与两个对角元的相等，正是<span class="term" data-cat="C" data-term="t-vol05-0027" data-block="41" data-start="18" data-end="21" tabindex="0">逆变换</span>只换号的原因。它和平面旋转矩阵长得很像，只是 \(\cos\) 换成了 \(\cosh\)、\(\sin\) 换成了 \(\sinh\)。令 \(\beta=\<span class="term" data-cat="C" data-term="t-vol05-0072" data-block="41" data-start="101" data-end="105" tabindex="0">tanh</span>\phi\)，则 \(\gamma=\cosh\phi\)、\(\gamma\beta=\sinh\phi\)，矩阵变成</p>
 
 <div class="eq" id="eq-5-1-5-12">
   \[ \begin{pmatrix}\cosh\phi&-\sinh\phi\\-\sinh\phi&\cosh\phi\end{pmatrix}, \]
 </div>
 
-<p>与旋转矩阵只差一个符号。这个 \(\phi\) 叫<b>快度</b>。它的好处是加法：沿同一方向连做两次 boost，快度直接相加，\(\phi_{13}=\phi_{12}+\phi_{23}\)。速度 \(0.6c\) 对应 \(\phi=\operatorname{artanh}0.6=\frac12\ln 4=0.6931\)，两个 \(0.6c\) 叠起来就是 \(\phi=1.3863\)，\(\beta=\tanh 1.3863=0.8824\)。这正是 L4-06 速度合成公式的来源，一行就能推出来。</p>
+<p>与旋转矩阵只差一个符号。这个 \(\phi\) 叫<b>快度</b>。它的好处是加法：沿同一方向连做两次 boost，快度直接相加，\(\phi_{13}=\phi_{12}+\phi_{23}\)。速度 \(0.6c\) 对应 \(\phi=\operatorname{artanh}0.6=\frac12\ln 4=0.6931\)，两个 \(0.6c\) 叠起来就是 \(\phi=1.3863\)，\(\beta=\tanh 1.3863=0.8824\)。这正是 L4-06 <span class="term" data-cat="C" data-term="t-vol05-0001" data-block="42" data-start="236" data-end="240" tabindex="0">速度合成</span>公式的来源，一行就能推出来。</p>
 
-<p>若相对速度不沿 \(x\) 轴，做法是先转坐标把 \(\mathbf v\) 转到 \(x\) 轴，做 boost，再转回来。结果是：平行于 \(\mathbf v\) 的分量按 \(\gamma\) 变换，垂直分量在坐标层面不变。注意“坐标不变”不等于“速度不变”——横向速度是长度除以时间，时间被改了，速度就要改，L4-06 会算这笔账。</p>
+<p>若相对速度不沿 \(x\) 轴，做法是先转坐标把 \(\mathbf v\) 转到 \(x\) 轴，做 boost，再转回来。结果是：平行于 \(\mathbf v\) 的分量按 \(\gamma\) 变换，垂直分量在坐标层面不变。注意“坐标不变”不等于“速度不变”——<span class="term" data-cat="C" data-term="t-vol05-0073" data-block="43" data-start="135" data-end="139" tabindex="0">横向速度</span>是长度除以时间，时间被改了，速度就要改，L4-06 会算这笔账。</p>
 
 <figure class="lab" id="fig-hyp">
-  <div class="lab-head"><span class="fig-no">图 1-15</span><h3>boost 把点推着走，间隔却钉在双曲线上</h3></div>
+  <div class="lab-head"><span class="fig-no">图 1-15</span><h3>boost 把点推着走，间隔却钉在<span class="term" data-cat="C" data-term="t-vol05-0074" data-block="44" data-start="17" data-end="20" tabindex="0">双曲线</span>上</h3></div>
   <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="时空间隔不变的双曲线与沿曲线移动的事件点"></svg></div>
-  <figcaption class="lab-foot"><p>青曲线是 \(c^2t^2-x^2=6.25\ \mathrm{m^2}\)，金虚线是它的渐近线 \(x=\pm ct\)，外侧还有一条 \(s^2=12.25\ \mathrm{m^2}\) 的参考曲线。图中取 \(\beta=0.40\)：青点落在同一条双曲线上，它在 \(S\) 中的 \(ct\) 与 \(x\) 随所取的系而变，\(S'\) 中量出来却始终是 \(ct'=2.5\ \mathrm{m}\)、\(x'=0\)。变换能把一个事件搬来搬去，搬不动的是它到原点的间隔。</p></figcaption>
+  <figcaption class="lab-foot"><p>青曲线是 \(c^2t^2-x^2=6.25\ \mathrm{m^2}\)，金虚线是它的<span class="term" data-cat="C" data-term="t-vol05-0075" data-block="45" data-start="45" data-end="48" tabindex="0">渐近线</span> \(x=\pm ct\)，外侧还有一条 \(s^2=12.25\ \mathrm{m^2}\) 的参考曲线。图中取 \(\beta=0.40\)：青点落在同一条双曲线上，它在 \(S\) 中的 \(ct\) 与 \(x\) 随所取的系而变，\(S'\) 中量出来却始终是 \(ct'=2.5\ \mathrm{m}\)、\(x'=0\)。变换能把一个<span class="term" data-cat="C" data-term="t-vol05-0017" data-block="45" data-start="224" data-end="226" tabindex="0">事件</span>搬来搬去，搬不动的是它到原点的间隔。</p></figcaption>
 </figure>
 
 <h2 id="s-L4-05-07">低速时必须回到伽利略</h2>
@@ -203,11 +206,11 @@
   \[ x'\approx x-vt,\qquad t'\approx t-\frac{vx}{c^2}. \]
 </div>
 
-<p>第一条就是伽利略变换。第二条多出的 \(vx/c^2\) 是相对论的新东西，它的量级是 \(\beta\) 乘 \(x/c\)：对地面上相距一米的两个事件，\(vx/c^2\) 约为 \(10^{-17}\ \mathrm{s}\)，仪器根本分不出。所以日常经验里 \(t'=t\) 好用得惊人，这不是巧合，而是低速极限。</p>
+<p>第一条就是<span class="term" data-cat="C" data-term="t-vol05-0008" data-block="48" data-start="5" data-end="10" tabindex="0">伽利略变换</span>。第二条多出的 \(vx/c^2\) 是相对论的新东西，它的量级是 \(\beta\) 乘 \(x/c\)：对地面上相距一米的两个<span class="term" data-cat="C" data-term="t-vol05-0017" data-block="48" data-start="75" data-end="77" tabindex="0">事件</span>，\(vx/c^2\) 约为 \(10^{-17}\ \mathrm{s}\)，仪器根本分不出。所以日常经验里 \(t'=t\) 好用得惊人，这不是巧合，而是<span class="term" data-cat="T" data-term="t-vol05-0022" data-block="48" data-start="156" data-end="160" tabindex="0">低速极限</span>。</p>
 
-<p>边界也清楚：这两条近似只对 \(v\ll c\) 成立。\(v=c\) 时 \(\gamma\) 无定义，boost 本身不存在——那不是公式差一个修正项，而是这套坐标系根本没写出来。</p>
+<p>边界也清楚：这两条近似只对 \(v\ll c\) 成立。\(v=c\) 时 \(\gamma\) 无定义，<span class="term" data-cat="T" data-term="t-vol05-0035" data-block="49" data-start="53" data-end="58" tabindex="0">boost</span> 本身不存在——那不是公式差一个修正项，而是这套坐标系根本没写出来。</p>
 
-<p>时间膨胀的修正更小：\(\gamma-1\approx\frac12\beta^2\)，是二阶小量。这两个“小”不一样：\(t'\) 的修正是 \(\beta\) 的一阶，\(\gamma\) 的修正是 \(\beta\) 的二阶。判断一个效应能不能忽略，得先看它是一阶还是二阶；这也是为什么同时性偏差比钟慢更早被察觉。</p>
+<p><span class="term" data-cat="T" data-term="t-vol05-0021" data-block="50" data-start="0" data-end="4" tabindex="0">时间膨胀</span>的修正更小：\(\gamma-1\approx\frac12\beta^2\)，是二阶小量。这两个“小”不一样：\(t'\) 的修正是 \(\beta\) 的一阶，\(\gamma\) 的修正是 \(\beta\) 的二阶。判断一个效应能不能忽略，得先看它是一阶还是二阶；这也是为什么<span class="term" data-cat="C" data-term="t-vol05-0040" data-block="50" data-start="146" data-end="149" tabindex="0">同时性</span>偏差比<span class="term" data-cat="C" data-term="t-vol05-0049" data-block="50" data-start="152" data-end="154" tabindex="0">钟慢</span>更早被察觉。</p>
 
 <figure class="lab" id="fig-slow">
   <div class="lab-head"><span class="fig-no">图 1-16</span><h3>二阶近似 \(1+\beta^2/2\) 在哪儿开始不够用</h3></div>
@@ -217,7 +220,7 @@
 
 <h2 id="s-L4-05-08">数值算例</h2>
 
-<p><b>算例 5.1 · 同一事件的坐标换算。</b>在 \(S\) 中，一个事件发生在 \(t=1.0\ \mathrm{\mu s}\)、\(x=0.5\ \mathrm{m}\)、\(y=0.2\ \mathrm{m}\)。\(S'\) 以 \(v=0.6c\) 沿 \(+x\) 运动。求它在 \(S'\) 中的坐标。</p>
+<p><b>算例 5.1 · 同一<span class="term" data-cat="C" data-term="t-vol05-0017" data-block="54" data-start="11" data-end="13" tabindex="0">事件</span>的坐标换算。</b>在 \(S\) 中，一个事件发生在 \(t=1.0\ \mathrm{\mu s}\)、\(x=0.5\ \mathrm{m}\)、\(y=0.2\ \mathrm{m}\)。\(S'\) 以 \(v=0.6c\) 沿 \(+x\) 运动。求它在 \(S'\) 中的坐标。</p>
 
 <p>参数：\(\beta=0.6\)、\(\gamma=1.25\)；\(ct=3\times10^8\ \mathrm{m/s}\times1.0\times10^{-6}\ \mathrm{s}=300\ \mathrm{m}\)。</p>
 
@@ -229,17 +232,17 @@
 
 <p>量纲：\(x\) 与 \(vt\) 都是 \(\mathrm{m}\)，\(vx/c^2\) 是 \(\mathrm{s}\)。适用条件：\(v=0.6c\)、坐标轴平行、原点在 \(t=0\) 时重合；若原点不重合，还要加平移项。</p>
 
-<p><b>算例 5.2 · 用快度做两次 boost。</b>飞船 \(A\) 相对地球以 \(0.6c\) 飞，飞船 \(B\) 相对 \(A\) 再以 \(0.6c\) 同向飞。求 \(B\) 相对地球的速度。</p>
+<p><b>算例 5.2 · 用快度做两次 <span class="term" data-cat="T" data-term="t-vol05-0035" data-block="60" data-start="16" data-end="21" tabindex="0">boost</span>。</b>飞船 \(A\) 相对地球以 \(0.6c\) 飞，飞船 \(B\) 相对 \(A\) 再以 \(0.6c\) 同向飞。求 \(B\) 相对地球的速度。</p>
 
-<p>快度：\(\phi_1=\operatorname{artanh}(0.6)=\frac12\ln\frac{1.6}{0.4}=0.6931\)，\(\phi_2=0.6931\)。相加得 \(\phi=1.3863\)，故 \(\beta=\tanh(1.3863)=0.8824\)，即 \(v=0.8824c=2.646\times10^8\ \mathrm{m/s}\)。</p>
+<p>快度：\(\phi_1=\operatorname{ar<span class="term" data-cat="C" data-term="t-vol05-0072" data-block="61" data-start="28" data-end="32" tabindex="0">tanh</span>}(0.6)=\frac12\ln\frac{1.6}{0.4}=0.6931\)，\(\phi_2=0.6931\)。相加得 \(\phi=1.3863\)，故 \(\beta=\tanh(1.3863)=0.8824\)，即 \(v=0.8824c=2.646\times10^8\ \mathrm{m/s}\)。</p>
 
-<p>用速度合成公式对照：\((0.6+0.6)/(1+0.6\times0.6)\,c=(1.2/1.36)\,c=0.8824c\)，一致。再叠一次：\(\phi=2.0794\)，\(\beta=\tanh(2.0794)\approx0.9692\)。叠 \(n\) 次 \(0.6c\)，\(\beta=\tanh(0.6931n)\to1\)，永远不越过 \(1\)。</p>
+<p>用<span class="term" data-cat="C" data-term="t-vol05-0001" data-block="62" data-start="1" data-end="5" tabindex="0">速度合成</span>公式对照：\((0.6+0.6)/(1+0.6\times0.6)\,c=(1.2/1.36)\,c=0.8824c\)，一致。再叠一次：\(\phi=2.0794\)，\(\beta=\tanh(2.0794)\approx0.9692\)。叠 \(n\) 次 \(0.6c\)，\(\beta=\tanh(0.6931n)\to1\)，永远不越过 \(1\)。</p>
 
 <p>量纲：\(\phi\) 与 \(\beta\) 都无量纲。适用条件：同向 boost；反向时 \(\phi\) 取负。多次叠加时，快度法比反复代速度公式快得多。</p>
 
 <div class="wrong">
   <span class="tag">只改 x，忘了改 t</span>
-  <p>写成 \(x'=\gamma(x-vt)\)、\(t'=t\)。这是把洛伦兹变换当成“伽利略变换加一个 \(\gamma\)”。改的恰恰是时间坐标：只要 \(t'\) 里没有 \(-vx/c^2\)，光速就不再不变，同时性偏差也整条消失。</p>
+  <p>写成 \(x'=\gamma(x-vt)\)、\(t'=t\)。这是把洛伦兹变换当成“<span class="term" data-cat="C" data-term="t-vol05-0008" data-block="64" data-start="43" data-end="48" tabindex="0">伽利略变换</span>加一个 \(\gamma\)”。改的恰恰是时间坐标：只要 \(t'\) 里没有 \(-vx/c^2\)，光速就不再不变，<span class="term" data-cat="C" data-term="t-vol05-0040" data-block="64" data-start="108" data-end="111" tabindex="0">同时性</span>偏差也整条消失。</p>
 </div>
 
 <div class="wrong">
@@ -249,13 +252,13 @@
 
 <div class="wrong">
   <span class="tag">把 boost 当成“物体被加速”</span>
-  <p>说“飞船加速到 \(0.6c\)，所以用 boost”。boost 是两个惯性系之间的坐标关系，不涉及任何加速过程；物体在换系前后都做匀速直线运动。真正的加速要另算，L4-09 才会处理沿世界线的固有时。</p>
+  <p>说“飞船加速到 \(0.6c\)，所以用 boost”。boost 是两个<span class="term" data-cat="C" data-term="t-vol05-0006" data-block="66" data-start="37" data-end="40" tabindex="0">惯性系</span>之间的坐标关系，不涉及任何加速过程；物体在换系前后都做匀速直线运动。真正的加速要另算，L4-09 才会处理沿<span class="term" data-cat="C" data-term="t-vol05-0019" data-block="66" data-start="94" data-end="97" tabindex="0">世界线</span>的<span class="term" data-cat="C" data-term="t-vol05-0050" data-block="66" data-start="98" data-end="101" tabindex="0">固有时</span>。</p>
 </div>
 
 <h2 id="s-L4-05-09">练习</h2>
 
 <div class="ex">
-  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>写出 \(S'\) 相对 \(S\) 以 \(v\) 沿 \(-x\) 运动的洛伦兹变换与逆变换。</span></p>
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>写出 \(S'\) 相对 \(S\) 以 \(v\) 沿 \(-x\) 运动的<span class="term" data-cat="T" data-term="t-vol05-0035" data-block="68" data-start="42" data-end="47" tabindex="0">洛伦兹变换</span>与<span class="term" data-cat="C" data-term="t-vol05-0027" data-block="68" data-start="48" data-end="51" tabindex="0">逆变换</span>。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>正变换：</b>\(x'=\gamma(x+vt)\)、\(t'=\gamma(t+vx/c^2)\)、\(y'=y\)、\(z'=z\)。</p>
     <p><b>逆变换：</b>\(x=\gamma(x'-vt')\)、\(t=\gamma(t'-vx'/c^2)\)。</p>
@@ -269,19 +272,517 @@
     <p><b>计算：</b>\(c^2t'^2-x'^2=\gamma^2\big[(ct-\beta x)^2-(x-\beta ct)^2\big]\)。</p>
     <p><b>展开：</b>\((ct)^2-2\beta ctx+\beta^2x^2-x^2+2\beta ctx-\beta^2c^2t^2=(1-\beta^2)\big[(ct)^2-x^2\big]\)，交叉项相消。</p>
     <p><b>乘 \(\gamma^2\)：</b>\(\gamma^2(1-\beta^2)=1\)，故 \(c^2t'^2-x'^2=c^2t^2-x^2\)。</p>
-    <p><b>要点：</b>这就是“间隔不变”，L4-07 会把它升格为时空几何的公理。它也是洛伦兹变换被称为“伪正交变换”的原因。</p>
+    <p><b>要点：</b>这就是“<span class="term" data-cat="T" data-term="t-vol05-0076" data-block="76" data-start="7" data-end="11" tabindex="0">间隔不变</span>”，L4-07 会把它升格为时空几何的公理。它也是洛伦兹变换被称为“<span class="term" data-cat="C" data-term="t-vol05-0077" data-block="76" data-start="45" data-end="50" tabindex="0">伪正交变换</span>”的原因。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>若 \(v=c\)，洛伦兹变换会怎样？为什么不能有“光速参考系”？</span></p>
+  <p class="q"><span class="n">3</span><span class="tag">反例/极端</span><span>若 \(v=c\)，洛伦兹变换会怎样？为什么不能有“光速<span class="term" data-cat="C" data-term="t-vol05-0015" data-block="77" data-start="34" data-end="37" tabindex="0">参考系</span>”？</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p><b>系数：</b>\(\gamma\to\infty\)，\(x'=\gamma(x-ct)\)、\(t'=\gamma(t-x/c)\) 都发散；对 \(x=ct\) 的光事件，出现 \(0\cdot\infty\) 的不定式。</p>
-    <p><b>物理：</b>若存在光速参考系，光在该系中应当静止；但光速不变说任何惯性系中光速都是 \(c\)，直接矛盾。故“光速参考系”不是合法的惯性系。</p>
+    <p><b>系数：</b>\(\gamma\to\infty\)，\(x'=\gamma(x-ct)\)、\(t'=\gamma(t-x/c)\) 都发散；对 \(x=ct\) 的光<span class="term" data-cat="C" data-term="t-vol05-0017" data-block="78" data-start="81" data-end="83" tabindex="0">事件</span>，出现 \(0\cdot\infty\) 的不定式。</p>
+    <p><b>物理：</b>若存在光速参考系，光在该系中应当静止；但<span class="term" data-cat="T" data-term="t-vol05-0007" data-block="79" data-start="23" data-end="27" tabindex="0">光速不变</span>说任何<span class="term" data-cat="C" data-term="t-vol05-0006" data-block="79" data-start="30" data-end="33" tabindex="0">惯性系</span>中光速都是 \(c\)，直接矛盾。故“光速参考系”不是合法的惯性系。</p>
     <p><b>要点：</b>\(v\lt c\) 是 boost 的存在条件；\(v=c\) 只能作为极限，不能当成参考系。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L4-05">
+<h2 id="glossary-title-L4-05">本节词条 <small>69 处 · 29 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol05-0011" data-cat="C" data-name="同时" data-status="pending">
+<summary><span class="gloss-entry-name">同时</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两件事在同一时刻发生；可“同一时刻”得先由每一套尺和钟用光对表定出来，换一套就会变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释车厢两端闪电为什么不同时；推出钟慢和尺缩。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="19" data-end="21" data-snippet="同时"><button type="button" class="gloss-jump" data-block="1" data-start="19" data-end="21" data-snippet="同时">本节开头 · 同时</button></li>
+<li class="gloss-occ" data-block="11" data-start="134" data-end="136" data-snippet="同时"><button type="button" class="gloss-jump" data-block="11" data-start="134" data-end="136" data-snippet="同时">变换的骨架：四条要求 · 同时</button></li>
+<li class="gloss-occ" data-block="14" data-start="55" data-end="57" data-snippet="同时"><button type="button" class="gloss-jump" data-block="14" data-start="55" data-end="57" data-snippet="同时">两条光线，卡死三个系数 · 同时</button></li>
+<li class="gloss-occ" data-block="29" data-start="117" data-end="119" data-snippet="同时"><button type="button" class="gloss-jump" data-block="29" data-start="117" data-end="119" data-snippet="同时">斜坐标：换系到底改了什么 · 同时</button></li>
+<li class="gloss-occ" data-block="34" data-start="120" data-end="122" data-snippet="同时"><button type="button" class="gloss-jump" data-block="34" data-start="120" data-end="122" data-snippet="同时">三条结论是同一张表的三个切面 · 同时</button></li>
+<li class="gloss-occ" data-block="35" data-start="15" data-end="17" data-snippet="同时"><button type="button" class="gloss-jump" data-block="35" data-start="15" data-end="17" data-snippet="同时">三条结论是同一张表的三个切面 · 同时</button></li>
+<li class="gloss-occ" data-block="35" data-start="83" data-end="85" data-snippet="同时"><button type="button" class="gloss-jump" data-block="35" data-start="83" data-end="85" data-snippet="同时">三条结论是同一张表的三个切面 · 同时</button></li>
+<li class="gloss-occ" data-block="37" data-start="51" data-end="53" data-snippet="同时"><button type="button" class="gloss-jump" data-block="37" data-start="51" data-end="53" data-snippet="同时">三条结论是同一张表的三个切面 · 同时</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0068" data-cat="C" data-name="四维坐标" data-status="pending">
+<summary><span class="gloss-entry-name">四维坐标</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把时间也当成一条坐标，和三条空间坐标排成一队，一共四个数，用来标记一个事件。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把换系写成矩阵乘法；统一处理时间和空间。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="182" data-end="186" data-snippet="四维坐标"><button type="button" class="gloss-jump" data-block="2" data-start="182" data-end="186" data-snippet="四维坐标">本节开头 · 四维坐标</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0040" data-cat="C" data-name="同时性" data-status="pending">
+<summary><span class="gloss-entry-name">同时性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两件事“同时发生”这个说法，换一个跑法不同的人来看，可能就不成立。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解开佯谬；算事件的先后。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="8" data-end="11" data-snippet="同时性"><button type="button" class="gloss-jump" data-block="4" data-start="8" data-end="11" data-snippet="同时性">本节开头 · 同时性</button></li>
+<li class="gloss-occ" data-block="35" data-start="0" data-end="3" data-snippet="同时性"><button type="button" class="gloss-jump" data-block="35" data-start="0" data-end="3" data-snippet="同时性">三条结论是同一张表的三个切面 · 同时性</button></li>
+<li class="gloss-occ" data-block="50" data-start="146" data-end="149" data-snippet="同时性"><button type="button" class="gloss-jump" data-block="50" data-start="146" data-end="149" data-snippet="同时性">低速时必须回到伽利略 · 同时性</button></li>
+<li class="gloss-occ" data-block="64" data-start="108" data-end="111" data-snippet="同时性"><button type="button" class="gloss-jump" data-block="64" data-start="108" data-end="111" data-snippet="同时性">数值算例 · 同时性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0021" data-cat="T" data-name="时间膨胀" data-status="pending">
+<summary><span class="gloss-entry-name">时间膨胀</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">运动的钟比静止的钟走得慢：钟自己走过一小段，地面上的人却觉得过了更长一段。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算 μ 子为什么能穿过大气层；算双生子回来谁更年轻。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="22" data-end="26" data-snippet="时间膨胀"><button type="button" class="gloss-jump" data-block="4" data-start="22" data-end="26" data-snippet="时间膨胀">本节开头 · 时间膨胀</button></li>
+<li class="gloss-occ" data-block="36" data-start="0" data-end="4" data-snippet="时间膨胀"><button type="button" class="gloss-jump" data-block="36" data-start="0" data-end="4" data-snippet="时间膨胀">三条结论是同一张表的三个切面 · 时间膨胀</button></li>
+<li class="gloss-occ" data-block="50" data-start="0" data-end="4" data-snippet="时间膨胀"><button type="button" class="gloss-jump" data-block="50" data-start="0" data-end="4" data-snippet="时间膨胀">低速时必须回到伽利略 · 时间膨胀</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0046" data-cat="C" data-name="长度收缩" data-status="pending">
+<summary><span class="gloss-entry-name">长度收缩</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">运动的尺子在运动方向上会变短，跑得越快越短；横着的方向不缩。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算高速列车在站台上多长；解释 μ 子眼里的大气为什么变薄。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="35" data-end="39" data-snippet="长度收缩"><button type="button" class="gloss-jump" data-block="4" data-start="35" data-end="39" data-snippet="长度收缩">本节开头 · 长度收缩</button></li>
+<li class="gloss-occ" data-block="37" data-start="0" data-end="4" data-snippet="长度收缩"><button type="button" class="gloss-jump" data-block="37" data-start="0" data-end="4" data-snippet="长度收缩">三条结论是同一张表的三个切面 · 长度收缩</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0006" data-cat="C" data-name="惯性系" data-status="pending">
+<summary><span class="gloss-entry-name">惯性系</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不加速的观察者那一套尺和钟；在里面，没人推的东西会一直匀速直走。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">限定狭义相对论用在哪；定义换系公式的双方。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="105" data-end="108" data-snippet="惯性系"><button type="button" class="gloss-jump" data-block="4" data-start="105" data-end="108" data-snippet="惯性系">本节开头 · 惯性系</button></li>
+<li class="gloss-occ" data-block="6" data-start="0" data-end="3" data-snippet="惯性系"><button type="button" class="gloss-jump" data-block="6" data-start="0" data-end="3" data-snippet="惯性系">变换的骨架：四条要求 · 惯性系</button></li>
+<li class="gloss-occ" data-block="6" data-start="71" data-end="74" data-snippet="惯性系"><button type="button" class="gloss-jump" data-block="6" data-start="71" data-end="74" data-snippet="惯性系">变换的骨架：四条要求 · 惯性系</button></li>
+<li class="gloss-occ" data-block="8" data-start="61" data-end="64" data-snippet="惯性系"><button type="button" class="gloss-jump" data-block="8" data-start="61" data-end="64" data-snippet="惯性系">变换的骨架：四条要求 · 惯性系</button></li>
+<li class="gloss-occ" data-block="66" data-start="37" data-end="40" data-snippet="惯性系"><button type="button" class="gloss-jump" data-block="66" data-start="37" data-end="40" data-snippet="惯性系">数值算例 · 惯性系</button></li>
+<li class="gloss-occ" data-block="79" data-start="30" data-end="33" data-snippet="惯性系"><button type="button" class="gloss-jump" data-block="79" data-start="30" data-end="33" data-snippet="惯性系">练习 · 惯性系</button></li>
+<li class="gloss-occ" data-block="79" data-start="63" data-end="66" data-snippet="惯性系"><button type="button" class="gloss-jump" data-block="79" data-start="63" data-end="66" data-snippet="惯性系">练习 · 惯性系</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0017" data-cat="C" data-name="事件" data-status="pending">
+<summary><span class="gloss-entry-name">事件</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">时空里的一个点，用“什么时候、在哪儿”标出来；比如某时某地一盏灯亮了一下。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把“同时”说清楚；判断两件事的先后能不能翻转。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="4" data-start="124" data-end="126" data-snippet="事件"><button type="button" class="gloss-jump" data-block="4" data-start="124" data-end="126" data-snippet="事件">本节开头 · 事件</button></li>
+<li class="gloss-occ" data-block="9" data-start="57" data-end="59" data-snippet="事件"><button type="button" class="gloss-jump" data-block="9" data-start="57" data-end="59" data-snippet="事件">变换的骨架：四条要求 · 事件</button></li>
+<li class="gloss-occ" data-block="23" data-start="44" data-end="46" data-snippet="事件"><button type="button" class="gloss-jump" data-block="23" data-start="44" data-end="46" data-snippet="事件">逆变换换号，剩下的 A 自己跳出来 · 事件</button></li>
+<li class="gloss-occ" data-block="29" data-start="124" data-end="126" data-snippet="事件"><button type="button" class="gloss-jump" data-block="29" data-start="124" data-end="126" data-snippet="事件">斜坐标：换系到底改了什么 · 事件</button></li>
+<li class="gloss-occ" data-block="31" data-start="7" data-end="9" data-snippet="事件"><button type="button" class="gloss-jump" data-block="31" data-start="7" data-end="9" data-snippet="事件">斜坐标：换系到底改了什么 · 事件</button></li>
+<li class="gloss-occ" data-block="32" data-start="63" data-end="65" data-snippet="事件"><button type="button" class="gloss-jump" data-block="32" data-start="63" data-end="65" data-snippet="事件">斜坐标：换系到底改了什么 · 事件</button></li>
+<li class="gloss-occ" data-block="35" data-start="86" data-end="88" data-snippet="事件"><button type="button" class="gloss-jump" data-block="35" data-start="86" data-end="88" data-snippet="事件">三条结论是同一张表的三个切面 · 事件</button></li>
+<li class="gloss-occ" data-block="45" data-start="224" data-end="226" data-snippet="事件"><button type="button" class="gloss-jump" data-block="45" data-start="224" data-end="226" data-snippet="事件">矩阵、快度与任意方向 · 事件</button></li>
+<li class="gloss-occ" data-block="48" data-start="75" data-end="77" data-snippet="事件"><button type="button" class="gloss-jump" data-block="48" data-start="75" data-end="77" data-snippet="事件">低速时必须回到伽利略 · 事件</button></li>
+<li class="gloss-occ" data-block="54" data-start="11" data-end="13" data-snippet="事件"><button type="button" class="gloss-jump" data-block="54" data-start="11" data-end="13" data-snippet="事件">数值算例 · 事件</button></li>
+<li class="gloss-occ" data-block="54" data-start="31" data-end="33" data-snippet="事件"><button type="button" class="gloss-jump" data-block="54" data-start="31" data-end="33" data-snippet="事件">数值算例 · 事件</button></li>
+<li class="gloss-occ" data-block="78" data-start="81" data-end="83" data-snippet="事件"><button type="button" class="gloss-jump" data-block="78" data-start="81" data-end="83" data-snippet="事件">练习 · 事件</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0005" data-cat="T" data-name="相对性原理" data-status="pending">
+<summary><span class="gloss-entry-name">相对性原理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在任何不加速的船舱里做实验，结果都一样；关起窗来，你分不出船是停着还是匀速前进。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把力学规律推广到电磁学；限定换系公式只能有一个形式。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="75" data-end="80" data-snippet="相对性原理"><button type="button" class="gloss-jump" data-block="6" data-start="75" data-end="80" data-snippet="相对性原理">变换的骨架：四条要求 · 相对性原理</button></li>
+<li class="gloss-occ" data-block="8" data-start="65" data-end="70" data-snippet="相对性原理"><button type="button" class="gloss-jump" data-block="8" data-start="65" data-end="70" data-snippet="相对性原理">变换的骨架：四条要求 · 相对性原理</button></li>
+<li class="gloss-occ" data-block="12" data-start="4" data-end="9" data-snippet="相对性原理"><button type="button" class="gloss-jump" data-block="12" data-start="4" data-end="9" data-snippet="相对性原理">变换的骨架：四条要求 · 相对性原理</button></li>
+<li class="gloss-occ" data-block="21" data-start="66" data-end="71" data-snippet="相对性原理"><button type="button" class="gloss-jump" data-block="21" data-start="66" data-end="71" data-snippet="相对性原理">逆变换换号，剩下的 A 自己跳出来 · 相对性原理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0024" data-cat="C" data-name="线性" data-status="pending">
+<summary><span class="gloss-entry-name">线性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">新坐标只由旧坐标乘常数再相加，不许出现平方、倒数；这样直线换过去还是直线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">保证惯性系还是惯性系；把未知系数减到四个。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="113" data-end="115" data-snippet="线性"><button type="button" class="gloss-jump" data-block="6" data-start="113" data-end="115" data-snippet="线性">变换的骨架：四条要求 · 线性</button></li>
+<li class="gloss-occ" data-block="8" data-start="75" data-end="77" data-snippet="线性"><button type="button" class="gloss-jump" data-block="8" data-start="75" data-end="77" data-snippet="线性">变换的骨架：四条要求 · 线性</button></li>
+<li class="gloss-occ" data-block="38" data-start="14" data-end="18" data-snippet="线性变换"><button type="button" class="gloss-jump" data-block="38" data-start="14" data-end="18" data-snippet="线性变换">三条结论是同一张表的三个切面 · 线性变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0019" data-cat="C" data-name="世界线" data-status="pending">
+<summary><span class="gloss-entry-name">世界线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个东西在时空图上的轨迹：横轴是位置，纵轴是时间，它一生的经历就是一条线。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">比较双生子两条世界线的长短；判断两件事能否有因果联系。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="9" data-start="38" data-end="41" data-snippet="世界线"><button type="button" class="gloss-jump" data-block="9" data-start="38" data-end="41" data-snippet="世界线">变换的骨架：四条要求 · 世界线</button></li>
+<li class="gloss-occ" data-block="29" data-start="69" data-end="72" data-snippet="世界线"><button type="button" class="gloss-jump" data-block="29" data-start="69" data-end="72" data-snippet="世界线">斜坐标：换系到底改了什么 · 世界线</button></li>
+<li class="gloss-occ" data-block="30" data-start="144" data-end="147" data-snippet="世界线"><button type="button" class="gloss-jump" data-block="30" data-start="144" data-end="147" data-snippet="世界线">斜坐标：换系到底改了什么 · 世界线</button></li>
+<li class="gloss-occ" data-block="66" data-start="94" data-end="97" data-snippet="世界线"><button type="button" class="gloss-jump" data-block="66" data-start="94" data-end="97" data-snippet="世界线">数值算例 · 世界线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0007" data-cat="T" data-name="光速不变" data-status="pending">
+<summary><span class="gloss-entry-name">光速不变</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">不管谁用什么速度去测，真空里的光跑得都一样快，跟光源跑多快、测量的人跑多快都无关。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">推出洛伦兹变换；解释为什么“同时”是相对的。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="11" data-start="4" data-end="8" data-snippet="光速不变"><button type="button" class="gloss-jump" data-block="11" data-start="4" data-end="8" data-snippet="光速不变">变换的骨架：四条要求 · 光速不变</button></li>
+<li class="gloss-occ" data-block="14" data-start="2" data-end="6" data-snippet="光速不变"><button type="button" class="gloss-jump" data-block="14" data-start="2" data-end="6" data-snippet="光速不变">两条光线，卡死三个系数 · 光速不变</button></li>
+<li class="gloss-occ" data-block="17" data-start="99" data-end="103" data-snippet="光速不变"><button type="button" class="gloss-jump" data-block="17" data-start="99" data-end="103" data-snippet="光速不变">两条光线，卡死三个系数 · 光速不变</button></li>
+<li class="gloss-occ" data-block="18" data-start="0" data-end="4" data-snippet="光速不变"><button type="button" class="gloss-jump" data-block="18" data-start="0" data-end="4" data-snippet="光速不变">两条光线，卡死三个系数 · 光速不变</button></li>
+<li class="gloss-occ" data-block="19" data-start="199" data-end="203" data-snippet="光速不变"><button type="button" class="gloss-jump" data-block="19" data-start="199" data-end="203" data-snippet="光速不变">两条光线，卡死三个系数 · 光速不变</button></li>
+<li class="gloss-occ" data-block="30" data-start="132" data-end="136" data-snippet="光速不变"><button type="button" class="gloss-jump" data-block="30" data-start="132" data-end="136" data-snippet="光速不变">斜坐标：换系到底改了什么 · 光速不变</button></li>
+<li class="gloss-occ" data-block="30" data-start="179" data-end="183" data-snippet="光速不变"><button type="button" class="gloss-jump" data-block="30" data-start="179" data-end="183" data-snippet="光速不变">斜坐标：换系到底改了什么 · 光速不变</button></li>
+<li class="gloss-occ" data-block="79" data-start="23" data-end="27" data-snippet="光速不变"><button type="button" class="gloss-jump" data-block="79" data-start="23" data-end="27" data-snippet="光速不变">练习 · 光速不变</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0027" data-cat="C" data-name="逆变换" data-status="pending">
+<summary><span class="gloss-entry-name">逆变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把账从新参考系抄回旧参考系的那套公式；只要把速度换成相反方向，形状一模一样。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">检查变换自洽；算旧系看新系的钟慢。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="12" data-start="40" data-end="43" data-snippet="逆变换"><button type="button" class="gloss-jump" data-block="12" data-start="40" data-end="43" data-snippet="逆变换">变换的骨架：四条要求 · 逆变换</button></li>
+<li class="gloss-occ" data-block="20" data-start="0" data-end="3" data-snippet="逆变换"><button type="button" class="gloss-jump" data-block="20" data-start="0" data-end="3" data-snippet="逆变换">逆变换换号，剩下的 A 自己跳出来 · 逆变换</button></li>
+<li class="gloss-occ" data-block="26" data-start="0" data-end="3" data-snippet="逆变换"><button type="button" class="gloss-jump" data-block="26" data-start="0" data-end="3" data-snippet="逆变换">逆变换换号，剩下的 A 自己跳出来 · 逆变换</button></li>
+<li class="gloss-occ" data-block="36" data-start="36" data-end="39" data-snippet="逆变换"><button type="button" class="gloss-jump" data-block="36" data-start="36" data-end="39" data-snippet="逆变换">三条结论是同一张表的三个切面 · 逆变换</button></li>
+<li class="gloss-occ" data-block="41" data-start="18" data-end="21" data-snippet="逆变换"><button type="button" class="gloss-jump" data-block="41" data-start="18" data-end="21" data-snippet="逆变换">矩阵、快度与任意方向 · 逆变换</button></li>
+<li class="gloss-occ" data-block="68" data-start="48" data-end="51" data-snippet="逆变换"><button type="button" class="gloss-jump" data-block="68" data-start="48" data-end="51" data-snippet="逆变换">练习 · 逆变换</button></li>
+<li class="gloss-occ" data-block="70" data-start="0" data-end="3" data-snippet="逆变换"><button type="button" class="gloss-jump" data-block="70" data-start="0" data-end="3" data-snippet="逆变换">练习 · 逆变换</button></li>
+<li class="gloss-occ" data-block="71" data-start="48" data-end="51" data-snippet="逆变换"><button type="button" class="gloss-jump" data-block="71" data-start="48" data-end="51" data-snippet="逆变换">练习 · 逆变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0069" data-cat="C" data-name="恒等变换" data-status="pending">
+<summary><span class="gloss-entry-name">恒等变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">什么都不改的变换：两个参考系完全重合时，坐标原样不动。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">定下开方取正号；检查 v=0 的极限。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="24" data-start="29" data-end="33" data-snippet="恒等变换"><button type="button" class="gloss-jump" data-block="24" data-start="29" data-end="33" data-snippet="恒等变换">逆变换换号，剩下的 A 自己跳出来 · 恒等变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0035" data-cat="T" data-name="洛伦兹变换" data-status="pending">
+<summary><span class="gloss-entry-name">洛伦兹变换</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">相对论换参考系的公式：位置和时间要一起换，时间那一条里还掺进了位置。</dd>
+<dt>谁提出</dt><dd class="gloss-who">洛伦兹</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把事件的四个坐标从一本账抄到另一本；推出钟慢和尺缩。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="25" data-start="11" data-end="16" data-snippet="boost"><button type="button" class="gloss-jump" data-block="25" data-start="11" data-end="16" data-snippet="boost">逆变换换号，剩下的 A 自己跳出来 · boost</button></li>
+<li class="gloss-occ" data-block="40" data-start="23" data-end="28" data-snippet="boost"><button type="button" class="gloss-jump" data-block="40" data-start="23" data-end="28" data-snippet="boost">矩阵、快度与任意方向 · boost</button></li>
+<li class="gloss-occ" data-block="42" data-start="46" data-end="51" data-snippet="boost"><button type="button" class="gloss-jump" data-block="42" data-start="46" data-end="51" data-snippet="boost">矩阵、快度与任意方向 · boost</button></li>
+<li class="gloss-occ" data-block="43" data-start="52" data-end="57" data-snippet="boost"><button type="button" class="gloss-jump" data-block="43" data-start="52" data-end="57" data-snippet="boost">矩阵、快度与任意方向 · boost</button></li>
+<li class="gloss-occ" data-block="44" data-start="0" data-end="5" data-snippet="boost"><button type="button" class="gloss-jump" data-block="44" data-start="0" data-end="5" data-snippet="boost">矩阵、快度与任意方向 · boost</button></li>
+<li class="gloss-occ" data-block="49" data-start="53" data-end="58" data-snippet="boost"><button type="button" class="gloss-jump" data-block="49" data-start="53" data-end="58" data-snippet="boost">低速时必须回到伽利略 · boost</button></li>
+<li class="gloss-occ" data-block="60" data-start="16" data-end="21" data-snippet="boost"><button type="button" class="gloss-jump" data-block="60" data-start="16" data-end="21" data-snippet="boost">数值算例 · boost</button></li>
+<li class="gloss-occ" data-block="63" data-start="37" data-end="42" data-snippet="boost"><button type="button" class="gloss-jump" data-block="63" data-start="37" data-end="42" data-snippet="boost">数值算例 · boost</button></li>
+<li class="gloss-occ" data-block="64" data-start="35" data-end="40" data-snippet="洛伦兹变换"><button type="button" class="gloss-jump" data-block="64" data-start="35" data-end="40" data-snippet="洛伦兹变换">数值算例 · 洛伦兹变换</button></li>
+<li class="gloss-occ" data-block="66" data-start="21" data-end="26" data-snippet="boost"><button type="button" class="gloss-jump" data-block="66" data-start="21" data-end="26" data-snippet="boost">数值算例 · boost</button></li>
+<li class="gloss-occ" data-block="66" data-start="28" data-end="33" data-snippet="boost"><button type="button" class="gloss-jump" data-block="66" data-start="28" data-end="33" data-snippet="boost">数值算例 · boost</button></li>
+<li class="gloss-occ" data-block="68" data-start="42" data-end="47" data-snippet="洛伦兹变换"><button type="button" class="gloss-jump" data-block="68" data-start="42" data-end="47" data-snippet="洛伦兹变换">练习 · 洛伦兹变换</button></li>
+<li class="gloss-occ" data-block="72" data-start="23" data-end="28" data-snippet="boost"><button type="button" class="gloss-jump" data-block="72" data-start="23" data-end="28" data-snippet="boost">练习 · boost</button></li>
+<li class="gloss-occ" data-block="76" data-start="36" data-end="41" data-snippet="洛伦兹变换"><button type="button" class="gloss-jump" data-block="76" data-start="36" data-end="41" data-snippet="洛伦兹变换">练习 · 洛伦兹变换</button></li>
+<li class="gloss-occ" data-block="77" data-start="16" data-end="21" data-snippet="洛伦兹变换"><button type="button" class="gloss-jump" data-block="77" data-start="16" data-end="21" data-snippet="洛伦兹变换">练习 · 洛伦兹变换</button></li>
+<li class="gloss-occ" data-block="80" data-start="16" data-end="21" data-snippet="boost"><button type="button" class="gloss-jump" data-block="80" data-start="16" data-end="21" data-snippet="boost">练习 · boost</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0037" data-cat="C" data-name="斜坐标" data-status="pending">
+<summary><span class="gloss-entry-name">斜坐标</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">时空图上被剪斜的网格：方格变成平行四边形，两条轴不再互相垂直。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">画换系后的时空图；解释同时线为什么歪。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="28" data-start="0" data-end="3" data-snippet="斜坐标"><button type="button" class="gloss-jump" data-block="28" data-start="0" data-end="3" data-snippet="斜坐标">斜坐标：换系到底改了什么 · 斜坐标</button></li>
+<li class="gloss-occ" data-block="31" data-start="0" data-end="3" data-snippet="斜坐标"><button type="button" class="gloss-jump" data-block="31" data-start="0" data-end="3" data-snippet="斜坐标">斜坐标：换系到底改了什么 · 斜坐标</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0070" data-cat="C" data-name="光锥" data-status="pending">
+<summary><span class="gloss-entry-name">光锥</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">时空图上从一点发出的两条 45° 光线围出的区域；能和这一点互相影响的事情都在里头。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">区分类时、类空；说明换系只能转轴，不能动光锥。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="194" data-end="196" data-snippet="光锥"><button type="button" class="gloss-jump" data-block="30" data-start="194" data-end="196" data-snippet="光锥">斜坐标：换系到底改了什么 · 光锥</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0050" data-cat="C" data-name="固有时" data-status="pending">
+<summary><span class="gloss-entry-name">固有时</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">跟着物体一起走的手表记录的时间。物体自己觉得过了多久，别人看它可能更慢。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写自由粒子的作用量；算飞行寿命。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="32" data-start="169" data-end="172" data-snippet="固有时"><button type="button" class="gloss-jump" data-block="32" data-start="169" data-end="172" data-snippet="固有时">斜坐标：换系到底改了什么 · 固有时</button></li>
+<li class="gloss-occ" data-block="66" data-start="98" data-end="101" data-snippet="固有时"><button type="button" class="gloss-jump" data-block="66" data-start="98" data-end="101" data-snippet="固有时">数值算例 · 固有时</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0071" data-cat="C" data-name="矩阵" data-status="pending">
+<summary><span class="gloss-entry-name">矩阵</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一张按固定比例把几个数混合起来的表格；换参考系就是拿这张表去乘坐标。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">看出它和旋转矩阵只差 sinh 与 cosh；检查逆变换。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="39" data-start="0" data-end="2" data-snippet="矩阵"><button type="button" class="gloss-jump" data-block="39" data-start="0" data-end="2" data-snippet="矩阵">矩阵、快度与任意方向 · 矩阵</button></li>
+<li class="gloss-occ" data-block="40" data-start="34" data-end="36" data-snippet="矩阵"><button type="button" class="gloss-jump" data-block="40" data-start="34" data-end="36" data-snippet="矩阵">矩阵、快度与任意方向 · 矩阵</button></li>
+<li class="gloss-occ" data-block="41" data-start="0" data-end="2" data-snippet="矩阵"><button type="button" class="gloss-jump" data-block="41" data-start="0" data-end="2" data-snippet="矩阵">矩阵、快度与任意方向 · 矩阵</button></li>
+<li class="gloss-occ" data-block="41" data-start="34" data-end="36" data-snippet="矩阵"><button type="button" class="gloss-jump" data-block="41" data-start="34" data-end="36" data-snippet="矩阵">矩阵、快度与任意方向 · 矩阵</button></li>
+<li class="gloss-occ" data-block="41" data-start="161" data-end="163" data-snippet="矩阵"><button type="button" class="gloss-jump" data-block="41" data-start="161" data-end="163" data-snippet="矩阵">矩阵、快度与任意方向 · 矩阵</button></li>
+<li class="gloss-occ" data-block="42" data-start="3" data-end="5" data-snippet="矩阵"><button type="button" class="gloss-jump" data-block="42" data-start="3" data-end="5" data-snippet="矩阵">矩阵、快度与任意方向 · 矩阵</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0072" data-cat="C" data-name="双曲正切" data-status="pending">
+<summary><span class="gloss-entry-name">双曲正切</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一种把整条数轴压进 −1 到 1 之间的函数，像把无限长的尺子塞进一个盒子。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把快度换回速度；说明速度叠多少次也到不了光速。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="41" data-start="101" data-end="105" data-snippet="tanh"><button type="button" class="gloss-jump" data-block="41" data-start="101" data-end="105" data-snippet="tanh">矩阵、快度与任意方向 · tanh</button></li>
+<li class="gloss-occ" data-block="42" data-start="131" data-end="135" data-snippet="tanh"><button type="button" class="gloss-jump" data-block="42" data-start="131" data-end="135" data-snippet="tanh">矩阵、快度与任意方向 · tanh</button></li>
+<li class="gloss-occ" data-block="42" data-start="205" data-end="209" data-snippet="tanh"><button type="button" class="gloss-jump" data-block="42" data-start="205" data-end="209" data-snippet="tanh">矩阵、快度与任意方向 · tanh</button></li>
+<li class="gloss-occ" data-block="61" data-start="28" data-end="32" data-snippet="tanh"><button type="button" class="gloss-jump" data-block="61" data-start="28" data-end="32" data-snippet="tanh">数值算例 · tanh</button></li>
+<li class="gloss-occ" data-block="61" data-start="123" data-end="127" data-snippet="tanh"><button type="button" class="gloss-jump" data-block="61" data-start="123" data-end="127" data-snippet="tanh">数值算例 · tanh</button></li>
+<li class="gloss-occ" data-block="62" data-start="99" data-end="103" data-snippet="tanh"><button type="button" class="gloss-jump" data-block="62" data-start="99" data-end="103" data-snippet="tanh">数值算例 · tanh</button></li>
+<li class="gloss-occ" data-block="62" data-start="155" data-end="159" data-snippet="tanh"><button type="button" class="gloss-jump" data-block="62" data-start="155" data-end="159" data-snippet="tanh">数值算例 · tanh</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0001" data-cat="C" data-name="速度合成" data-status="pending">
+<summary><span class="gloss-entry-name">速度合成</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把两个速度加起来的规则。慢速时直接相加，接近光速时分母会多一项，把结果压在光速以下。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算飞船上发出的光相对地面多快；算两艘飞船对开的相对速度。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="42" data-start="236" data-end="240" data-snippet="速度合成"><button type="button" class="gloss-jump" data-block="42" data-start="236" data-end="240" data-snippet="速度合成">矩阵、快度与任意方向 · 速度合成</button></li>
+<li class="gloss-occ" data-block="62" data-start="1" data-end="5" data-snippet="速度合成"><button type="button" class="gloss-jump" data-block="62" data-start="1" data-end="5" data-snippet="速度合成">数值算例 · 速度合成</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0073" data-cat="C" data-name="横向速度" data-status="pending">
+<summary><span class="gloss-entry-name">横向速度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">垂直于运动方向的那一份速度；换参考系后它会变小，因为时间被拖慢了。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算斜着飞的粒子换系后的速度；解释星光为什么会偏。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="43" data-start="135" data-end="139" data-snippet="横向速度"><button type="button" class="gloss-jump" data-block="43" data-start="135" data-end="139" data-snippet="横向速度">矩阵、快度与任意方向 · 横向速度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0074" data-cat="C" data-name="双曲线" data-status="pending">
+<summary><span class="gloss-entry-name">双曲线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">形如“横坐标平方减纵坐标平方等于常数”的曲线；换系时时空点就沿着它滑动。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">画间隔不变的图；说明速度叠多少次都超不过光速。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="44" data-start="17" data-end="20" data-snippet="双曲线"><button type="button" class="gloss-jump" data-block="44" data-start="17" data-end="20" data-snippet="双曲线">矩阵、快度与任意方向 · 双曲线</button></li>
+<li class="gloss-occ" data-block="45" data-start="129" data-end="132" data-snippet="双曲线"><button type="button" class="gloss-jump" data-block="45" data-start="129" data-end="132" data-snippet="双曲线">矩阵、快度与任意方向 · 双曲线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0075" data-cat="C" data-name="渐近线" data-status="pending">
+<summary><span class="gloss-entry-name">渐近线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">曲线越走越贴近、却永远碰不到的那条直线；双曲运动的渐近线正好平行于光锥。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">说明速度为什么追不上光速；画双曲世界线的边界。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="45" data-start="45" data-end="48" data-snippet="渐近线"><button type="button" class="gloss-jump" data-block="45" data-start="45" data-end="48" data-snippet="渐近线">矩阵、快度与任意方向 · 渐近线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0008" data-cat="C" data-name="伽利略变换" data-status="pending">
+<summary><span class="gloss-entry-name">伽利略变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">老一代的换算法：时间对谁都一样，位置要减去“速度乘经过的时间”。</dd>
+<dt>谁提出</dt><dd class="gloss-who">伽利略</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算日常低速运动；当相对论公式的慢速检验。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="48" data-start="5" data-end="10" data-snippet="伽利略变换"><button type="button" class="gloss-jump" data-block="48" data-start="5" data-end="10" data-snippet="伽利略变换">低速时必须回到伽利略 · 伽利略变换</button></li>
+<li class="gloss-occ" data-block="64" data-start="43" data-end="48" data-snippet="伽利略变换"><button type="button" class="gloss-jump" data-block="64" data-start="43" data-end="48" data-snippet="伽利略变换">数值算例 · 伽利略变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0022" data-cat="T" data-name="低速极限" data-status="pending">
+<summary><span class="gloss-entry-name">低速极限</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把速度取得很小、光速看成无穷大，相对论的式子就该退回成我们熟悉的牛顿式子。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">检查公式有没有写错；解释日常为什么感觉不到相对论。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="48" data-start="156" data-end="160" data-snippet="低速极限"><button type="button" class="gloss-jump" data-block="48" data-start="156" data-end="160" data-snippet="低速极限">低速时必须回到伽利略 · 低速极限</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0049" data-cat="C" data-name="钟慢" data-status="pending">
+<summary><span class="gloss-entry-name">钟慢</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">运动的钟走得慢。注意这是别人看它慢，它自己觉得一切正常。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算粒子寿命；算飞行距离。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="50" data-start="152" data-end="154" data-snippet="钟慢"><button type="button" class="gloss-jump" data-block="50" data-start="152" data-end="154" data-snippet="钟慢">低速时必须回到伽利略 · 钟慢</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0076" data-cat="T" data-name="间隔不变" data-status="pending">
+<summary><span class="gloss-entry-name">间隔不变</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">时间和距离各自都随参考系变，可它们按“时间平方减距离平方”配起来的这个组合不变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">当洛伦兹变换的验算；保证因果判断不随参考系改。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="76" data-start="7" data-end="11" data-snippet="间隔不变"><button type="button" class="gloss-jump" data-block="76" data-start="7" data-end="11" data-snippet="间隔不变">练习 · 间隔不变</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0077" data-cat="C" data-name="伪正交变换" data-status="pending">
+<summary><span class="gloss-entry-name">伪正交变换</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">像转动又不是转空间的变换：它保住的是“时间的平方减位置的平方”，不是普通的长度。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">说明时空间隔为什么不变；把洛伦兹变换和旋转作类比。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="76" data-start="45" data-end="50" data-snippet="伪正交变换"><button type="button" class="gloss-jump" data-block="76" data-start="45" data-end="50" data-snippet="伪正交变换">练习 · 伪正交变换</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol05-0015" data-cat="C" data-name="参考系" data-status="pending">
+<summary><span class="gloss-entry-name">参考系</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一套量位置和时间的尺和钟；换参考系就是换一套尺钟重新记账。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">说明同时、长度、时间都依赖参考系；分出哪些量是绝对的。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="77" data-start="34" data-end="37" data-snippet="参考系"><button type="button" class="gloss-jump" data-block="77" data-start="34" data-end="37" data-snippet="参考系">练习 · 参考系</button></li>
+<li class="gloss-occ" data-block="79" data-start="8" data-end="11" data-snippet="参考系"><button type="button" class="gloss-jump" data-block="79" data-start="8" data-end="11" data-snippet="参考系">练习 · 参考系</button></li>
+<li class="gloss-occ" data-block="79" data-start="54" data-end="57" data-snippet="参考系"><button type="button" class="gloss-jump" data-block="79" data-start="54" data-end="57" data-snippet="参考系">练习 · 参考系</button></li>
+<li class="gloss-occ" data-block="80" data-start="47" data-end="50" data-snippet="参考系"><button type="button" class="gloss-jump" data-block="80" data-start="47" data-end="50" data-snippet="参考系">练习 · 参考系</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L4-04.html"><span class="dir">上一课 · L4-04</span><span class="to">← 长度收缩与杆–洞佯谬</span></a><a class="next" href="L4-06.html"><span class="dir">下一课 · L4-06</span><span class="to">速度合成与光行差 →</span></a></nav>
 
 </article>
@@ -539,5 +1040,9 @@ function bootVol5(){
 bootVol5();
 window.Lab.onTheme(bootVol5);
 </script>
+<script src="../assets/glossary.js"></script>
+<!-- formula-card:js -->
+<script src="../data/formulas/vol05/L4-05.js"></script>
+<script src="../assets/formula-card.js"></script>
 </body>
 </html>

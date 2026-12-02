@@ -7,6 +7,9 @@
 <meta name="author" content="朱纯">
 <link rel="stylesheet" href="assets/katex.css">
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="../assets/glossary.css">
+<!-- formula-card:css -->
+<link rel="stylesheet" href="../assets/formula-card.css">
 </head>
 <body>
 
@@ -26,7 +29,7 @@
 <header class="lesson-head">
   <div class="kicker"><span>第 6 卷 · 第 3 章 · L5-15</span></div>
   <h1>安培环路定理及其适用边界</h1>
-  <p class="standfirst">上一节那根无限长导线，用毕奥–萨伐尔算一遍要做三角代换；换成一百匝的螺线管，积分长得没法看。电磁学里还有另一条路：沿一条闭合回路走一圈，把磁场的沿路分量累加，结果只由“这条圈套住了多少电流”决定。像高斯定理之于电荷，这条工具把积分压成一次乘法。它的问题也很尖锐：只对稳恒电流成立，碰上正在充电的电容器，两个曲面会给出两个答案。</p>
+  <p class="standfirst">上一节那根<span class="term" data-cat="C" data-term="t-vol06-0215" data-block="1" data-start="5" data-end="10" tabindex="0">无限长导线</span>，用毕奥–萨伐尔算一遍要做三角代换；换成一百匝的<span class="term" data-cat="C" data-term="t-vol06-0094" data-block="1" data-start="34" data-end="37" tabindex="0">螺线管</span>，积分长得没法看。电磁学里还有另一条路：沿一条<span class="term" data-cat="C" data-term="t-vol06-0088" data-block="1" data-start="60" data-end="64" tabindex="0">闭合回路</span>走一圈，把<span class="term" data-cat="C" data-term="t-vol06-0023" data-block="1" data-start="69" data-end="71" tabindex="0">磁场</span>的沿路分量累加，结果只由“这条圈套住了多少<span class="term" data-cat="C" data-term="t-vol06-0089" data-block="1" data-start="92" data-end="94" tabindex="0">电流</span>”决定。像高斯定理之于<span class="term" data-cat="C" data-term="t-vol06-0006" data-block="1" data-start="105" data-end="107" tabindex="0">电荷</span>，这条工具把积分压成一次乘法。它的问题也很尖锐：只对<span class="term" data-cat="C" data-term="t-vol06-0104" data-block="1" data-start="133" data-end="137" tabindex="0">稳恒电流</span>成立，碰上正在充电的<span class="term" data-cat="C" data-term="t-vol06-0109" data-block="1" data-start="147" data-end="150" tabindex="0">电容器</span>，两个曲面会给出两个答案。</p>
   <div class="byline">
     <span><b>朱纯</b> 著</span>
     <span>建议 3 学时</span>
@@ -36,42 +39,42 @@
 </header>
 
 <div class="note">
-  <p><b>本节同样用高斯制。</b>安培环路定理写作 \(\oint_L\mathbf B\cdot\mathrm d\mathbf l=(4\pi/c)I_{\mathrm{enc}}\)，位移电流项是 \((1/c)\,\mathrm d\Phi_E/\mathrm dt\)，位移电流密度为 \(\mathbf J_d=(1/4\pi)\partial_t\mathbf E\)。磁场单位 G，长度 cm，电流 statA（\(1\ \mathrm A=2.998\times10^{9}\ \mathrm{statA}\)），\(c=2.998\times10^{10}\ \mathrm{cm/s}\)。第五卷 Heaviside 记账里的 \(\mu_0\) 与 \(I_{\mathrm{enc}}\) 在这里都换成了 \(4\pi/c\) 与 statA，别把两套系数混用。</p>
+  <p><b>本节同样用<span class="term" data-cat="C" data-term="t-vol06-0003" data-block="2" data-start="5" data-end="8" tabindex="0">高斯制</span>。</b><span class="term" data-cat="T" data-term="t-vol06-0100" data-block="2" data-start="9" data-end="15" tabindex="0">安培环路定理</span>写作 \(\oint_L\mathbf B\cdot\mathrm d\mathbf l=(4\pi/c)I_{\mathrm{enc}}\)，<span class="term" data-cat="C" data-term="t-vol06-0102" data-block="2" data-start="87" data-end="91" tabindex="0">位移电流</span>项是 \((1/c)\,\mathrm d\Phi_E/\mathrm dt\)，<span class="term" data-cat="C" data-term="t-vol06-0103" data-block="2" data-start="132" data-end="138" tabindex="0">位移电流密度</span>为 \(\mathbf J_d=(1/4\pi)\partial_t\mathbf E\)。磁场单位 G，长度 cm，电流 statA（\(1\ \mathrm A=2.998\times10^{9}\ \mathrm{statA}\)），\(c=2.998\times10^{10}\ \mathrm{cm/s}\)。第五卷 <span class="term" data-cat="C" data-term="t-vol06-0011" data-block="2" data-start="302" data-end="314" tabindex="0">Heaviside 记账</span>里的 \(\mu_0\) 与 \(I_{\mathrm{enc}}\) 在这里都换成了 \(4\pi/c\) 与 statA，别把两套系数混用。</p>
 </div>
 
-<p class="lede">一条定理值不值得用，看它能不能把积分变成乘法。高斯定理能，是因为球面对称时场在面上大小恒定、方向沿法线，通量直接等于 \(E\cdot4\pi r^{2}\)。磁场这边有一模一样的结构：选一条让 \(\mathbf B\) 处处与路径相切、大小恒定的闭合曲线，环流就等于 \(B\) 乘周长。剩下的工作只是数清这条曲线套住了多少电流。真正需要动脑的地方不在算，而在判断：什么时候可以这样数。</p>
+<p class="lede">一条定理值不值得用，看它能不能把积分变成乘法。高斯定理能，是因为球面对称时<span class="term" data-cat="C" data-term="t-vol06-0015" data-block="3" data-start="37" data-end="38" tabindex="0">场</span>在面上大小恒定、方向沿法线，<span class="term" data-cat="C" data-term="t-vol06-0008" data-block="3" data-start="52" data-end="54" tabindex="0">通量</span>直接等于 \(E\cdot4\pi r^{2}\)。磁场这边有一模一样的结构：选一条让 \(\mathbf B\) 处处与路径相切、大小恒定的闭合曲线，环流就等于 \(B\) 乘周长。剩下的工作只是数清这条曲线套住了多少电流。真正需要动脑的地方不在算，而在判断：什么时候可以这样数。</p>
 
-<h2 id="s-L5-15-01">一圈走下来，只数套住的电流</h2>
+<h2 id="s-L5-15-01">一圈走下来，只数套住的<span class="term" data-cat="C" data-term="t-vol06-0089" data-block="4" data-start="11" data-end="13" tabindex="0">电流</span></h2>
 
-<p>对任意闭合回路 \(L\)，</p>
+<p>对任意<span class="term" data-cat="C" data-term="t-vol06-0088" data-block="5" data-start="3" data-end="7" tabindex="0">闭合回路</span> \(L\)，</p>
 
 <div class="eq" id="eq-6-3-15-01">
   \[ \oint_L\mathbf B\cdot\mathrm d\mathbf l=\frac{4\pi}{c}I_{\mathrm{enc}}. \]
 </div>
 
-<p>符号先定清楚。给回路挑一个绕行方向，用右手定则定出“正法向”（四指顺绕行方向，拇指指向正法向）；电流沿正法向穿过回路所张的曲面记为正，反向记为负。把绕行方向整个反过来，左边变号，右边也变号，等式不动。这条约定与电流产生磁场的方向是同一套右手定则，所以符号从来不会自相矛盾，只会因为数错而算错。</p>
+<p>符号先定清楚。给回路挑一个绕行方向，用<span class="term" data-cat="C" data-term="t-vol06-0084" data-block="6" data-start="19" data-end="23" tabindex="0">右手定则</span>定出“正法向”（四指顺绕行方向，拇指指向正法向）；电流沿正法向穿过回路所张的曲面记为正，反向记为负。把绕行方向整个反过来，左边变号，右边也变号，等式不动。这条约定与电流产生<span class="term" data-cat="C" data-term="t-vol06-0023" data-block="6" data-start="109" data-end="111" tabindex="0">磁场</span>的方向是同一套右手定则，所以符号从来不会自相矛盾，只会因为数错而算错。</p>
 
-<p>它的来路是斯托克斯定理。对 \(\nabla\times\mathbf B=(4\pi/c)\mathbf J\) 两边沿一个以 \(L\) 为边界的曲面 \(S\) 积分，左边化成 \(\oint_L\mathbf B\cdot\mathrm d\mathbf l\)，右边化成 \((4\pi/c)\int_S\mathbf J\cdot\mathrm d\mathbf A=(4\pi/c)I_{\mathrm{enc}}\)。所以它与毕奥–萨伐尔定律不是两条独立定律，而是同一个方程的不同积分形式：一个适合逐段求场，一个适合对称情形求环流。</p>
+<p>它的来路是<span class="term" data-cat="T" data-term="t-vol06-0105" data-block="7" data-start="5" data-end="11" tabindex="0">斯托克斯定理</span>。对 \(\nabla\times\mathbf B=(4\pi/c)\mathbf J\) 两边沿一个以 \(L\) 为边界的曲面 \(S\) 积分，左边化成 \(\oint_L\mathbf B\cdot\mathrm d\mathbf l\)，右边化成 \((4\pi/c)\int_S\mathbf J\cdot\mathrm d\mathbf A=(4\pi/c)I_{\mathrm{enc}}\)。所以它与<span class="term" data-cat="T" data-term="t-vol06-0047" data-block="7" data-start="221" data-end="229" tabindex="0">毕奥–萨伐尔定律</span>不是两条独立定律，而是同一个方程的不同<span class="term" data-cat="C" data-term="t-vol06-0079" data-block="7" data-start="248" data-end="252" tabindex="0">积分形式</span>：一个适合逐段求<span class="term" data-cat="C" data-term="t-vol06-0015" data-block="7" data-start="260" data-end="261" tabindex="0">场</span>，一个适合对称情形求环流。</p>
 
-<p>用法只有一句：先看对称性。磁场沿某个方向、大小只依赖一个坐标时，挑一条让 \(\mathbf B\parallel\mathrm d\mathbf l\) 且 \(|\mathbf B|\) 恒定的曲线，积分退化成 \(B\) 乘周长，再除以 \(4\pi/c\) 就得到 \(B\)。挑不出这样的曲线，定理仍然成立，只是帮不上忙——它给的是环流的总和，不是每一点的场。</p>
+<p>用法只有一句：先看<span class="term" data-cat="C" data-term="t-vol06-0054" data-block="8" data-start="9" data-end="12" tabindex="0">对称性</span>。磁场沿某个方向、大小只依赖一个坐标时，挑一条让 \(\mathbf B\parallel\mathrm d\mathbf l\) 且 \(|\mathbf B|\) 恒定的曲线，积分退化成 \(B\) 乘周长，再除以 \(4\pi/c\) 就得到 \(B\)。挑不出这样的曲线，定理仍然成立，只是帮不上忙——它给的是环流的总和，不是每一点的场。</p>
 
-<h2 id="s-L5-15-02">一步到位：三根熟悉的电流</h2>
+<h2 id="s-L5-15-02">一步到位：三根熟悉的<span class="term" data-cat="C" data-term="t-vol06-0089" data-block="9" data-start="10" data-end="12" tabindex="0">电流</span></h2>
 
 <p><b>无限长直导线。</b>取以导线为轴、半径 \(r\) 的圆，\(\mathbf B\) 沿切向且大小恒定，环流为 \(2\pi rB\)。套住的电流就是 \(I\)，于是 \(2\pi rB=(4\pi/c)I\)，即 \(B=2I/(cr)\)。这与 L5-14 用三角代换算出的结果逐字相同。两条路径必须给同一答案，这不是巧合，而是方程组自洽性的直接检验。</p>
 
-<p><b>无限长螺线管内部。</b>选一个矩形回路：一条长边在管内、平行于轴、长 \(\ell\)；对边在管外（那里的场近似为零）；两条短边垂直于轴，与 \(\mathbf B\) 的点积为零。于是环流只剩 \(B\ell\)。回路套住的电流是 \(n\ell I\)（\(n\) 为单位长度匝数），故 \(B\ell=(4\pi/c)n\ell I\)，得</p>
+<p><b>无限长<span class="term" data-cat="C" data-term="t-vol06-0094" data-block="11" data-start="3" data-end="6" tabindex="0">螺线管</span>内部。</b>选一个矩形回路：一条长边在管内、平行于轴、长 \(\ell\)；对边在管外（那里的<span class="term" data-cat="C" data-term="t-vol06-0015" data-block="11" data-start="50" data-end="51" tabindex="0">场</span>近似为零）；两条短边垂直于轴，与 \(\mathbf B\) 的点积为零。于是环流只剩 \(B\ell\)。回路套住的电流是 \(n\ell I\)（\(n\) 为单位长度<span class="term" data-cat="C" data-term="t-vol06-0127" data-block="11" data-start="137" data-end="139" tabindex="0">匝数</span>），故 \(B\ell=(4\pi/c)n\ell I\)，得</p>
 
 <div class="eq" id="eq-6-3-15-02">
   \[ B=\frac{4\pi nI}{c}\quad(\text{管内}). \]
 </div>
 
-<p><b>同轴电缆的间隙。</b>内导体半径 \(a\)、外导体半径 \(b\)，内导体通 \(I\)、外导体通反向的 \(I\)。取半径 \(r\)（\(a\lt r\lt b\)）的圆环，套住的只有内导体电流，\(B=2I/(cr)\)。取 \(r\gt b\) 的圆环，套住 \(+I\) 与 \(-I\)，总和为零，故 \(B=0\)。同轴电缆把磁场关在外导体之内，抗干扰靠的就是这个零。</p>
+<p><b><span class="term" data-cat="C" data-term="t-vol06-0222" data-block="12" data-start="0" data-end="4" tabindex="0">同轴电缆</span>的间隙。</b>内导体半径 \(a\)、外导体半径 \(b\)，内导体通 \(I\)、外导体通反向的 \(I\)。取半径 \(r\)（\(a\lt r\lt b\)）的圆环，套住的只有内导体电流，\(B=2I/(cr)\)。取 \(r\gt b\) 的圆环，套住 \(+I\) 与 \(-I\)，总和为零，故 \(B=0\)。同轴电缆把<span class="term" data-cat="C" data-term="t-vol06-0023" data-block="12" data-start="168" data-end="170" tabindex="0">磁场</span>关在外导体之内，抗干扰靠的就是这个零。</p>
 
 <p>同样是直导线，用环路定理只需一行，用毕奥–萨伐尔要做一次三角代换。工具选对了，工作量差一个量级；工具选错了，环路定理会沉默——它不给你每点的场，只给你环流。</p>
 
-<h2 id="s-L5-15-03">导体内部：场不会一步跳到零</h2>
+<h2 id="s-L5-15-03">导体内部：<span class="term" data-cat="C" data-term="t-vol06-0015" data-block="14" data-start="5" data-end="6" tabindex="0">场</span>不会一步跳到零</h2>
 
-<p>真实导线有粗细。设半径 \(a\) 的圆柱导体通总电流 \(I\)，电流在截面上均匀分布（直流、长直、均匀材料时成立），电流密度 \(J=I/(\pi a^{2})\)。半径 \(r\lt a\) 的圆环套住的电流按面积比例算：\(I_{\mathrm{enc}}=I\,r^{2}/a^{2}\)。环流仍是 \(2\pi rB\)，于是</p>
+<p>真实导线有粗细。设半径 \(a\) 的圆柱导体通<span class="term" data-cat="C" data-term="t-vol06-0106" data-block="15" data-start="24" data-end="27" tabindex="0">总电流</span> \(I\)，<span class="term" data-cat="C" data-term="t-vol06-0089" data-block="15" data-start="34" data-end="36" tabindex="0">电流</span>在截面上均匀分布（直流、长直、均匀材料时成立），<span class="term" data-cat="C" data-term="t-vol06-0112" data-block="15" data-start="60" data-end="64" tabindex="0">电流密度</span> \(J=I/(\pi a^{2})\)。半径 \(r\lt a\) 的圆环套住的电流按面积比例算：\(I_{\mathrm{enc}}=I\,r^{2}/a^{2}\)。环流仍是 \(2\pi rB\)，于是</p>
 
 <div class="eq" id="eq-6-3-15-03">
   \[ 2\pi rB=\frac{4\pi}{c}\cdot\frac{I r^{2}}{a^{2}}\ \Longrightarrow\ B=\frac{2Ir}{ca^{2}}\qquad(r\lt a). \]
@@ -79,30 +82,30 @@
 
 <p>外部 \(r\gt a\) 时套住全部电流，回到 \(B=2I/(cr)\)。两段在 \(r=a\) 处接上：内部给 \(2I/(ca)\)，外部给 \(2I/(ca)\)，数值相同。场在表面达到最大，然后按 \(1/r\) 往外掉；在轴线上 \(r=0\) 处，套住的电流为零，场也为零。整条曲线是一条从原点出发的直线，到表面拐成一个双曲线尾巴。</p>
 
-<p>这件事纠正一个常见图像：以为“导体内部没有磁场，场全在导线外面”。静电平衡时导体内电场为零，那是因为电荷会重新排布到表面把内部场抵掉；稳恒电流不一样，电荷必须持续流动，电流本身就在内部产生磁场。只有超导体的迈斯纳效应才把磁通完全排出，那是另一套物理。</p>
+<p>这件事纠正一个常见图像：以为“导体内部没有<span class="term" data-cat="C" data-term="t-vol06-0023" data-block="17" data-start="21" data-end="23" tabindex="0">磁场</span>，场全在导线外面”。<span class="term" data-cat="C" data-term="t-vol06-0068" data-block="17" data-start="33" data-end="37" tabindex="0">静电平衡</span>时导体内<span class="term" data-cat="C" data-term="t-vol06-0004" data-block="17" data-start="41" data-end="43" tabindex="0">电场</span>为零，那是因为<span class="term" data-cat="C" data-term="t-vol06-0006" data-block="17" data-start="50" data-end="52" tabindex="0">电荷</span>会重新排布到表面把内部场抵掉；<span class="term" data-cat="C" data-term="t-vol06-0104" data-block="17" data-start="67" data-end="71" tabindex="0">稳恒电流</span>不一样，电荷必须持续流动，电流本身就在内部产生磁场。只有<span class="term" data-cat="C" data-term="t-vol06-0207" data-block="17" data-start="99" data-end="102" tabindex="0">超导体</span>的<span class="term" data-cat="T" data-term="t-vol06-0223" data-block="17" data-start="103" data-end="108" tabindex="0">迈斯纳效应</span>才把磁通完全排出，那是另一套物理。</p>
 
 <figure class="lab" id="fig-cyl">
-  <div class="lab-head"><span class="fig-no">图 3-07</span><h3>圆柱导体：内部线性上升，外部按 \(1/r\) 下落</h3></div>
+  <div class="lab-head"><span class="fig-no">图 3-07</span><h3>圆柱导体：内部<span class="term" data-cat="C" data-term="t-vol06-0013" data-block="18" data-start="7" data-end="9" tabindex="0">线性</span>上升，外部按 \(1/r\) 下落</h3></div>
   <div class="lab-stage"><svg viewBox="0 0 720 370" role="img" aria-label="圆柱导体内部与外部磁场随半径变化"></svg></div>
   <div class="lab-controls">
     <div class="ctrl"><label for="s-a2">导体半径 a <output id="o-a2">1.0</output> cm</label><input id="s-a2" type="range" min="1" max="4" step="0.25" value="1" data-dp="2"></div>
     <div class="ctrl"><label for="s-r2">观察点半径 r <output id="o-r2">1.0</output> cm</label><input id="s-r2" type="range" min="0" max="12" step="0.25" value="1" data-dp="2"></div>
     <div class="readout" id="cyl-read"></div>
   </div>
-  <figcaption class="lab-foot"><p>横轴是到轴线的距离，纵轴是场强，取 \(I=10\ \mathrm A\)。灰带标出导体内部 \(r\lt a\)。拖 \(r\)：金色点沿曲线走，读数告诉你它在内部还是外部、套住了多少电流。拖 \(a\)：拐点跟着移动；把 \(a\) 调大，表面处的场变小（\(B(a)=2I/(ca)\)），外部曲线整段压低。注意拐点处曲线是连续的，没有跳变——这里没有面电流。</p></figcaption>
+  <figcaption class="lab-foot"><p>横轴是到轴线的距离，纵轴是场强，取 \(I=10\ \mathrm A\)。灰带标出导体内部 \(r\lt a\)。拖 \(r\)：金色点沿曲线走，读数告诉你它在内部还是外部、套住了多少电流。拖 \(a\)：拐点跟着移动；把 \(a\) 调大，表面处的场变小（\(B(a)=2I/(ca)\)），外部曲线整段压低。注意拐点处曲线是连续的，没有跳变——这里没有<span class="term" data-cat="C" data-term="t-vol06-0139" data-block="19" data-start="179" data-end="182" tabindex="0">面电流</span>。</p></figcaption>
 </figure>
 
-<h2 id="s-L5-15-04">螺绕环：把环路套在环心里</h2>
+<h2 id="s-L5-15-04"><span class="term" data-cat="C" data-term="t-vol06-0224" data-block="20" data-start="0" data-end="3" tabindex="0">螺绕环</span>：把环路套在环心里</h2>
 
-<p>把螺线管弯成一个甜甜圈，就是螺绕环。环上有 \(N\) 匝，平均半径 \(R\)。取一个与环同轴、半径 \(r\) 的圆作为环路，圆整个躺在环的管腔里。由轴对称，\(\mathbf B\) 沿圆周切向、大小恒定，环流是 \(2\pi rB\)；这个环路把 \(N\) 匝导线各穿过一次，套住的电流为 \(NI\)。于是</p>
+<p>把<span class="term" data-cat="C" data-term="t-vol06-0094" data-block="21" data-start="1" data-end="4" tabindex="0">螺线管</span>弯成一个甜甜圈，就是螺绕环。环上有 \(N\) 匝，平均半径 \(R\)。取一个与环同轴、半径 \(r\) 的圆作为环路，圆整个躺在环的管腔里。由轴对称，\(\mathbf B\) 沿圆周切向、大小恒定，环流是 \(2\pi rB\)；这个环路把 \(N\) 匝导线各穿过一次，套住的<span class="term" data-cat="C" data-term="t-vol06-0089" data-block="21" data-start="146" data-end="148" tabindex="0">电流</span>为 \(NI\)。于是</p>
 
 <div class="eq" id="eq-6-3-15-04">
   \[ 2\pi rB=\frac{4\pi}{c}NI\ \Longrightarrow\ B=\frac{2NI}{cr}\qquad(\text{环内}). \]
 </div>
 
-<p>环腔之外，环路要么一根导线也没套住（\(r\) 太小），要么把去与回两股电流都套住（\(r\) 太大），两种情形 \(I_{\mathrm{enc}}\) 都是零，场也就为零。所以螺绕环的场被完全关在环腔里，漏到外面的很少——这是它比直螺线管干净的地方，变压器与环形电感都用这个形状。</p>
+<p>环腔之外，环路要么一根导线也没套住（\(r\) 太小），要么把去与回两股电流都套住（\(r\) 太大），两种情形 \(I_{\mathrm{enc}}\) 都是零，<span class="term" data-cat="C" data-term="t-vol06-0015" data-block="22" data-start="82" data-end="83" tabindex="0">场</span>也就为零。所以螺绕环的场被完全关在环腔里，漏到外面的很少——这是它比直螺线管干净的地方，<span class="term" data-cat="C" data-term="t-vol06-0124" data-block="22" data-start="127" data-end="130" tabindex="0">变压器</span>与环形<span class="term" data-cat="C" data-term="t-vol06-0024" data-block="22" data-start="133" data-end="135" tabindex="0">电感</span>都用这个形状。</p>
 
-<p>环内的场按 \(1/r\) 变化，不是常数：内侧靠得近，场强些；外侧远些，场弱些。\(N=200\)、\(I=1\ \mathrm A\)、\(r=5\ \mathrm cm\) 时，\(B=2\times200\times2.998\times10^{9}/(2.998\times10^{10}\times5)=8.0\ \mathrm G\)。这个数比同匝数直螺线管（\(4\pi nI/c\)）要小，因为磁路被弯成了一个有限长的圈。</p>
+<p>环内的场按 \(1/r\) 变化，不是常数：内侧靠得近，场强些；外侧远些，场弱些。\(N=200\)、\(I=1\ \mathrm A\)、\(r=5\ \mathrm cm\) 时，\(B=2\times200\times2.998\times10^{9}/(2.998\times10^{10}\times5)=8.0\ \mathrm G\)。这个数比同<span class="term" data-cat="C" data-term="t-vol06-0127" data-block="23" data-start="180" data-end="182" tabindex="0">匝数</span>直螺线管（\(4\pi nI/c\)）要小，因为磁路被弯成了一个有限长的圈。</p>
 
 <figure class="lab" id="fig-toroid">
   <div class="lab-head"><span class="fig-no">图 3-08</span><h3>螺绕环：场只在环腔里，且按 \(1/r\) 变化</h3></div>
@@ -113,24 +116,24 @@
     <div class="ctrl"><label for="s-rt">观察点半径 r <output id="o-rt">5.0</output> cm</label><input id="s-rt" type="range" min="0.5" max="8" step="0.25" value="5" data-dp="1"></div>
     <div class="readout" id="tor-read"></div>
   </div>
-  <figcaption class="lab-foot"><p>俯视图：两圈淡色圆是环腔的内外壁（管腔半宽固定 \(1.0\ \mathrm{cm}\)），环上的短线是各匝。青色圆是所选环路，金色点是观察点。拖 \(r\)：点在环腔里时，读数给出 \(B=2NI/(cr)\)；点移出环腔，读数立刻变成零——套住的电流总和为零。拖 \(N\)：场按匝数线性变强。拖 \(R\)：环腔整体往外移，同一个观察点可能从腔外进入腔内，读数随之从零跳到 \(2NI/(cr)\)。</p></figcaption>
+  <figcaption class="lab-foot"><p>俯视图：两圈淡色圆是环腔的内外壁（管腔半宽固定 \(1.0\ \mathrm{cm}\)），环上的短线是各匝。青色圆是所选环路，金色点是观察点。拖 \(r\)：点在环腔里时，读数给出 \(B=2NI/(cr)\)；点移出环腔，读数立刻变成零——套住的电流总和为零。拖 \(N\)：场按匝数<span class="term" data-cat="C" data-term="t-vol06-0013" data-block="25" data-start="144" data-end="146" tabindex="0">线性</span>变强。拖 \(R\)：环腔整体往外移，同一个观察点可能从腔外进入腔内，读数随之从零跳到 \(2NI/(cr)\)。</p></figcaption>
 </figure>
 
-<h2 id="s-L5-15-05">裂缝：给电容器充电</h2>
+<h2 id="s-L5-15-05">裂缝：给<span class="term" data-cat="C" data-term="t-vol06-0109" data-block="26" data-start="4" data-end="7" tabindex="0">电容器</span>充电</h2>
 
-<p>取一个正在充电的平行板电容器。在极板间隙里选一条与轴线同心的圆环 \(L\)，以它为边界可以张成两个完全不同的曲面。</p>
+<p>取一个正在充电的<span class="term" data-cat="C" data-term="t-vol06-0080" data-block="27" data-start="8" data-end="14" tabindex="0">平行板电容器</span>。在极板间隙里选一条与轴线同心的圆环 \(L\)，以它为边界可以张成两个完全不同的曲面。</p>
 
-<p><b>曲面 \(S_1\)：</b>像一只碗，从环路出发，绕出去穿过导线，再回到环路。传导电流 \(I\) 穿过它，右边给 \((4\pi/c)I\neq0\)。</p>
+<p><b>曲面 \(S_1\)：</b>像一只碗，从环路出发，绕出去穿过导线，再回到环路。<span class="term" data-cat="C" data-term="t-vol06-0111" data-block="28" data-start="36" data-end="40" tabindex="0">传导电流</span> \(I\) 穿过它，右边给 \((4\pi/c)I\neq0\)。</p>
 
-<p><b>曲面 \(S_2\)：</b>像一张鼓皮，直接绷在环路中间、夹在两极板之间。间隙里没有电荷流动，右边给 \(0\)。</p>
+<p><b>曲面 \(S_2\)：</b>像一张鼓皮，直接绷在环路中间、夹在两极板之间。间隙里没有<span class="term" data-cat="C" data-term="t-vol06-0006" data-block="29" data-start="39" data-end="41" tabindex="0">电荷</span>流动，右边给 \(0\)。</p>
 
-<p>左边是同一个环路、同一个磁场，不可能同时等于两个不同的值。矛盾就这样摆出来了。它不是计算失误，而是定理的前提被踩了：安培环路定理的推导用了 \(\nabla\cdot\mathbf J=0\)，而充电时极板上电荷在积累，\(\partial_t\rho\neq0\)，连续性方程给出 \(\nabla\cdot\mathbf J=-\partial_t\rho\neq0\)。电流线不闭合——从导线来，在极板上停住。定理在这个情形下不适用。</p>
+<p>左边是同一个环路、同一个<span class="term" data-cat="C" data-term="t-vol06-0023" data-block="30" data-start="12" data-end="14" tabindex="0">磁场</span>，不可能同时等于两个不同的值。矛盾就这样摆出来了。它不是计算失误，而是定理的前提被踩了：<span class="term" data-cat="T" data-term="t-vol06-0100" data-block="30" data-start="58" data-end="64" tabindex="0">安培环路定理</span>的推导用了 \(\nabla\cdot\mathbf J=0\)，而充电时极板上电荷在积累，\(\partial_t\rho\neq0\)，<span class="term" data-cat="T" data-term="t-vol06-0110" data-block="30" data-start="134" data-end="139" tabindex="0">连续性方程</span>给出 \(\nabla\cdot\mathbf J=-\partial_t\rho\neq0\)。<span class="term" data-cat="C" data-term="t-vol06-0108" data-block="30" data-start="188" data-end="191" tabindex="0">电流线</span>不闭合——从导线来，在极板上停住。定理在这个情形下不适用。</p>
 
 <p>这个矛盾在 1860 年代不是小事。当时安培定律已经被写进方程组，任何人只要认真检查充电过程，都会撞上它。躲开它的办法只有两个：宣布方程组错了，或者给右边补一项。</p>
 
-<h2 id="s-L5-15-06">位移电流把裂缝补上</h2>
+<h2 id="s-L5-15-06"><span class="term" data-cat="C" data-term="t-vol06-0102" data-block="32" data-start="0" data-end="4" tabindex="0">位移电流</span>把裂缝补上</h2>
 
-<p>麦克斯韦注意到：极板间虽无传导电流，电场却在增强。电荷源源不断地堆到极板上，堆多少，间隙里的通量就涨多少，两者由高斯定律锁在一起：</p>
+<p>麦克斯韦注意到：极板间虽无<span class="term" data-cat="C" data-term="t-vol06-0111" data-block="33" data-start="13" data-end="17" tabindex="0">传导电流</span>，<span class="term" data-cat="C" data-term="t-vol06-0004" data-block="33" data-start="18" data-end="20" tabindex="0">电场</span>却在增强。<span class="term" data-cat="C" data-term="t-vol06-0006" data-block="33" data-start="25" data-end="27" tabindex="0">电荷</span>源源不断地堆到极板上，堆多少，间隙里的<span class="term" data-cat="C" data-term="t-vol06-0008" data-block="33" data-start="46" data-end="48" tabindex="0">通量</span>就涨多少，两者由<span class="term" data-cat="T" data-term="t-vol06-0027" data-block="33" data-start="56" data-end="60" tabindex="0">高斯定律</span>锁在一起：</p>
 
 <div class="eq" id="eq-6-3-15-05">
   \[ I=\frac{\mathrm dQ}{\mathrm dt}=\frac{1}{4\pi}\frac{\mathrm d\Phi_E}{\mathrm dt}. \]
@@ -142,29 +145,29 @@
   \[ \oint_L\mathbf B\cdot\mathrm d\mathbf l=\frac{4\pi}{c}I_{\mathrm{enc}}+\frac{1}{c}\frac{\mathrm d\Phi_E}{\mathrm dt}. \]
 </div>
 
-<p>两个曲面现在给同一答案。对 \(S_1\)，\(I_{\mathrm{enc}}=I\)、\(\Phi_E\) 几乎为零，两项之和是 \((4\pi/c)I\)；对 \(S_2\)，\(I_{\mathrm{enc}}=0\)、\(\mathrm d\Phi_E/\mathrm dt=4\pi I\)，第二项单独给 \((4\pi/c)I\)。曲面随便怎么变形，答案不变——这正是“总电流连续”的表现：传导电流在极板处断了，位移电流接着往下走。</p>
+<p>两个曲面现在给同一答案。对 \(S_1\)，\(I_{\mathrm{enc}}=I\)、\(\Phi_E\) 几乎为零，两项之和是 \((4\pi/c)I\)；对 \(S_2\)，\(I_{\mathrm{enc}}=0\)、\(\mathrm d\Phi_E/\mathrm dt=4\pi I\)，第二项单独给 \((4\pi/c)I\)。曲面随便怎么变形，答案不变——这正是“<span class="term" data-cat="C" data-term="t-vol06-0106" data-block="35" data-start="192" data-end="195" tabindex="0">总电流</span>连续”的表现：传导电流在极板处断了，位移电流接着往下走。</p>
 
-<p>为什么它非存在不可，可以一行看出来。对 \(\nabla\times\mathbf B\) 取散度，左边恒为零，故右边必须散度为零：\(\nabla\cdot\mathbf J+(1/4\pi)\partial_t(\nabla\cdot\mathbf E)=0\)。代入 \(\nabla\cdot\mathbf E=4\pi\rho\)，得 \(\nabla\cdot\mathbf J+\partial_t\rho=0\)，正好是电荷守恒。位移电流项不是补丁，而是让方程组与电荷守恒自洽的必需品。少了它，方程组在逻辑上就不闭合。</p>
+<p>为什么它非存在不可，可以一行看出来。对 \(\nabla\times\mathbf B\) 取<span class="term" data-cat="C" data-term="t-vol06-0077" data-block="36" data-start="47" data-end="49" tabindex="0">散度</span>，左边恒为零，故右边必须散度为零：\(\nabla\cdot\mathbf J+(1/4\pi)\partial_t(\nabla\cdot\mathbf E)=0\)。代入 \(\nabla\cdot\mathbf E=4\pi\rho\)，得 \(\nabla\cdot\mathbf J+\partial_t\rho=0\)，正好是<span class="term" data-cat="C" data-term="t-vol06-0093" data-block="36" data-start="218" data-end="222" tabindex="0">电荷守恒</span>。位移电流项不是补丁，而是让方程组与电荷守恒自洽的必需品。少了它，方程组在逻辑上就不闭合。</p>
 
 <div class="note">
-  <p><b>历史一笔。</b>麦克斯韦在 1861–1862 年引入这一项时，还没有任何实验直接验证它。真正让它站稳的是推论：加上这一项后，方程组允许 \(\mathbf E\) 与 \(\mathbf B\) 互相激发、以 \(c\) 传播的解，也就是电磁波（L5-09）。赫兹在 1887 年才把波发出来。一项为了自洽而补的项，逼出了一整门新技术。</p>
+  <p><b>历史一笔。</b>麦克斯韦在 1861–1862 年引入这一项时，还没有任何实验直接验证它。真正让它站稳的是推论：加上这一项后，方程组允许 \(\mathbf E\) 与 \(\mathbf B\) 互相激发、以 \(c\) 传播的解，也就是<span class="term" data-cat="C" data-term="t-vol06-0028" data-block="37" data-start="117" data-end="120" tabindex="0">电磁波</span>（L5-09）。赫兹在 1887 年才把波发出来。一项为了自洽而补的项，逼出了一整门新技术。</p>
 </div>
 
 <div class="wrong">
   <span class="tag">“安培环路定理对充电电容器不成立，所以方程组错了”</span>
-  <p>把“定理在稳恒条件下成立”读成“定理无条件成立”。原版定理的前提是 \(\nabla\cdot\mathbf J=0\)；充电时电流线在极板处终止，前提不满足，定理不适用，这不是方程组的错。</p>
-  <p>用完整形式算一遍就清楚了：\(S_1\) 给 \((4\pi/c)I\)，\(S_2\) 的位移电流项也给 \((4\pi/c)I\)，两个曲面一致。正确的说法是：安培环路定理只在稳恒场下成立，与位移电流合起来才完备。</p>
+  <p>把“定理在稳恒条件下成立”读成“定理无条件成立”。原版定理的前提是 \(\nabla\cdot\mathbf J=0\)；充电时<span class="term" data-cat="C" data-term="t-vol06-0108" data-block="38" data-start="64" data-end="67" tabindex="0">电流线</span>在极板处终止，前提不满足，定理不适用，这不是方程组的错。</p>
+  <p>用完整形式算一遍就清楚了：\(S_1\) 给 \((4\pi/c)I\)，\(S_2\) 的位移电流项也给 \((4\pi/c)I\)，两个曲面一致。正确的说法是：<span class="term" data-cat="T" data-term="t-vol06-0100" data-block="39" data-start="82" data-end="88" tabindex="0">安培环路定理</span>只在稳恒<span class="term" data-cat="C" data-term="t-vol06-0015" data-block="39" data-start="92" data-end="93" tabindex="0">场</span>下成立，与位移电流合起来才完备。</p>
 </div>
 
-<h2 id="s-L5-15-07">界面上的跳变：面电流</h2>
+<h2 id="s-L5-15-07">界面上的跳变：<span class="term" data-cat="C" data-term="t-vol06-0139" data-block="40" data-start="7" data-end="10" tabindex="0">面电流</span></h2>
 
-<p>把许多根平行导线并排压成一片，就得到面电流。用单位宽度上的电流 \(K\)（statA/cm）描述它，方向沿导线。取一个矩形环路，两条长边平行于面、各长 \(\ell\)，分居面两侧、离面等距；两条短边垂直穿过面。若两侧的场都平行于面且与 \(K\) 垂直，环流为 \(2B\ell\)（两侧方向相反，绕行时一正一负，加起来是两倍）。套住的电流是 \(K\ell\)，于是</p>
+<p>把许多根平行导线并排压成一片，就得到面电流。用单位宽度上的<span class="term" data-cat="C" data-term="t-vol06-0089" data-block="41" data-start="29" data-end="31" tabindex="0">电流</span> \(K\)（statA/cm）描述它，方向沿导线。取一个矩形环路，两条长边平行于面、各长 \(\ell\)，分居面两侧、离面等距；两条短边垂直穿过面。若两侧的<span class="term" data-cat="C" data-term="t-vol06-0015" data-block="41" data-start="111" data-end="112" tabindex="0">场</span>都平行于面且与 \(K\) 垂直，环流为 \(2B\ell\)（两侧方向相反，绕行时一正一负，加起来是两倍）。套住的电流是 \(K\ell\)，于是</p>
 
 <div class="eq" id="eq-6-3-15-07">
   \[ 2B\ell=\frac{4\pi}{c}K\ell\ \Longrightarrow\ B=\frac{2\pi K}{c}\quad(\text{每侧}), \]
 </div>
 
-<p>两侧的场方向相反。跨过面时，切向磁场跳变 \(4\pi K/c\)——这个跳变量就是磁场的边界条件，与电场的法向跳变 \(4\pi\sigma\) 成对。注意：单片无限大电流面两侧的场大小相等、方向相反，所以面外处处是均匀场，不随距离衰减。这一点常让人意外，但对称性要求如此：离面多远都一样，因为没有别的长度可作标尺。</p>
+<p>两侧的场方向相反。跨过面时，切向<span class="term" data-cat="C" data-term="t-vol06-0023" data-block="42" data-start="16" data-end="18" tabindex="0">磁场</span>跳变 \(4\pi K/c\)——这个跳变量就是磁场的<span class="term" data-cat="C" data-term="t-vol06-0066" data-block="42" data-start="45" data-end="49" tabindex="0">边界条件</span>，与<span class="term" data-cat="C" data-term="t-vol06-0004" data-block="42" data-start="51" data-end="53" tabindex="0">电场</span>的法向跳变 \(4\pi\sigma\) 成对。注意：单片无限大电流面两侧的场大小相等、方向相反，所以面外处处是均匀场，不随距离衰减。这一点常让人意外，但<span class="term" data-cat="C" data-term="t-vol06-0054" data-block="42" data-start="130" data-end="133" tabindex="0">对称性</span>要求如此：离面多远都一样，因为没有别的长度可作标尺。</p>
 
 <figure class="lab" id="fig-sheet">
   <div class="lab-head"><span class="fig-no">图 3-09</span><h3>面电流：跨过薄片，切向磁场跳一下</h3></div>
@@ -178,31 +181,31 @@
 
 <h2 id="s-L5-15-08">适用边界与判断准则</h2>
 
-<p><b>稳恒场。</b>\(\partial\mathbf E/\partial t=0\)、\(\nabla\cdot\mathbf J=0\)，此时 \(\oint\mathbf B\cdot\mathrm d\mathbf l=(4\pi/c)I_{\mathrm{enc}}\) 严格成立。这是最常用的形式。</p>
+<p><b>稳恒<span class="term" data-cat="C" data-term="t-vol06-0015" data-block="46" data-start="2" data-end="3" tabindex="0">场</span>。</b>\(\partial\mathbf E/\partial t=0\)、\(\nabla\cdot\mathbf J=0\)，此时 \(\oint\mathbf B\cdot\mathrm d\mathbf l=(4\pi/c)I_{\mathrm{enc}}\) 严格成立。这是最常用的形式。</p>
 
-<p><b>准静态。</b>尺寸 \(L\ll\lambda=c/f\)、频率不高时，位移电流项比传导电流项小 \((\omega L/c)^{2}\) 量级，可以忽略。但“可以忽略”不等于“不存在”，做精确计算时仍要估一下这一项的大小。</p>
+<p><b>准静态。</b>尺寸 \(L\ll\lambda=c/f\)、频率不高时，<span class="term" data-cat="C" data-term="t-vol06-0102" data-block="47" data-start="33" data-end="37" tabindex="0">位移电流</span>项比<span class="term" data-cat="C" data-term="t-vol06-0111" data-block="47" data-start="39" data-end="43" tabindex="0">传导电流</span>项小 \((\omega L/c)^{2}\) 量级，可以忽略。但“可以忽略”不等于“不存在”，做精确计算时仍要估一下这一项的大小。</p>
 
-<p><b>必须用完整形式。</b>电容器充电、天线辐射、电磁波传播、等离子体振荡——这些场合位移电流与传导电流同量级甚至更大，漏掉就错。</p>
+<p><b>必须用完整形式。</b><span class="term" data-cat="C" data-term="t-vol06-0109" data-block="48" data-start="8" data-end="11" tabindex="0">电容器</span>充电、天线辐射、<span class="term" data-cat="C" data-term="t-vol06-0028" data-block="48" data-start="19" data-end="22" tabindex="0">电磁波</span>传播、等离子体振荡——这些场合位移电流与传导电流同量级甚至更大，漏掉就错。</p>
 
-<p><b>有磁介质。</b>还要加上束缚电流（磁化电流），或改用 \(\mathbf H\)。本卷只做真空。</p>
+<p><b>有<span class="term" data-cat="C" data-term="t-vol06-0218" data-block="49" data-start="1" data-end="4" tabindex="0">磁介质</span>。</b>还要加上<span class="term" data-cat="C" data-term="t-vol06-0220" data-block="49" data-start="9" data-end="13" tabindex="0">束缚电流</span>（磁化<span class="term" data-cat="C" data-term="t-vol06-0089" data-block="49" data-start="16" data-end="18" tabindex="0">电流</span>），或改用 \(\mathbf H\)。本卷只做<span class="term" data-cat="C" data-term="t-vol06-0001" data-block="49" data-start="42" data-end="44" tabindex="0">真空</span>。</p>
 
 <p>判断只需问一句：电流闭合吗。\(\nabla\cdot\mathbf J=0\) 成立、场又不随时间变，直接用原版；否则把位移电流项带上。至于选什么环路，那是算术问题，不是物理问题——环路是人为画的，画得好只为把 \(B\) 提出积分号。</p>
 
 <h2 id="s-L5-15-09">数值算例</h2>
 
-<p><b>算例 15.1 · 用环路定理算直导线磁场。</b>无限长直导线通 \(I=10\ \mathrm A\)，求 \(r=5.0\ \mathrm{cm}\) 处的 \(B\)，并与毕奥–萨伐尔的结果对照。</p>
+<p><b>算例 15.1 · 用环路定理算直导线<span class="term" data-cat="C" data-term="t-vol06-0023" data-block="52" data-start="19" data-end="21" tabindex="0">磁场</span>。</b>无限长直导线通 \(I=10\ \mathrm A\)，求 \(r=5.0\ \mathrm{cm}\) 处的 \(B\)，并与毕奥–萨伐尔的结果对照。</p>
 
-<p>选半径 \(r=5.0\ \mathrm{cm}\) 的圆，绕导线一周。由对称性 \(B\) 沿切向且大小恒定，\(\oint\mathbf B\cdot\mathrm d\mathbf l=2\pi rB\)。换高斯制：\(I=2.998\times10^{10}\ \mathrm{statA}\)。</p>
+<p>选半径 \(r=5.0\ \mathrm{cm}\) 的圆，绕导线一周。由<span class="term" data-cat="C" data-term="t-vol06-0054" data-block="53" data-start="37" data-end="40" tabindex="0">对称性</span> \(B\) 沿切向且大小恒定，\(\oint\mathbf B\cdot\mathrm d\mathbf l=2\pi rB\)。换<span class="term" data-cat="C" data-term="t-vol06-0003" data-block="53" data-start="107" data-end="110" tabindex="0">高斯制</span>：\(I=2.998\times10^{10}\ \mathrm{statA}\)。</p>
 
 <div class="eq" id="eq-6-3-15-08">
   \[ 2\pi rB=\frac{4\pi I}{c}\ \Longrightarrow\ B=\frac{2I}{cr}=\frac{2\times2.998\times10^{10}}{2.998\times10^{10}\times5.0}=0.40\ \mathrm G. \]
 </div>
 
-<p>量纲：\(2I/(cr)\) 为 \(\mathrm{(esu/s)/[(cm/s)\cdot cm]=esu/cm^{2}=G}\)。特例检查：与算例 14.1 逐位一致——两条路径必须给同一答案。适用条件：无限长、稳恒、真空、\(r\) 远小于导线长度；环路必须真的环绕导线，若不环绕，\(I_{\mathrm{enc}}=0\)，环流为零，但 \(B\) 本身并不为零。要点：环路定理给的是积分值，不是每点的场；只有对称性保证 \(B\) 沿环路恒定时，才能从积分反解出 \(B\)。</p>
+<p><span class="term" data-cat="C" data-term="t-vol06-0021" data-block="54" data-start="0" data-end="2" tabindex="0">量纲</span>：\(2I/(cr)\) 为 \(\mathrm{(<span class="term" data-cat="C" data-term="t-vol06-0007" data-block="54" data-start="28" data-end="31" tabindex="0">esu</span>/s)/[(cm/s)\cdot cm]=esu/cm^{2}=G}\)。特例检查：与算例 14.1 逐位一致——两条路径必须给同一答案。适用条件：无限长、稳恒、<span class="term" data-cat="C" data-term="t-vol06-0001" data-block="54" data-start="112" data-end="114" tabindex="0">真空</span>、\(r\) 远小于导线长度；环路必须真的环绕导线，若不环绕，\(I_{\mathrm{enc}}=0\)，环流为零，但 \(B\) 本身并不为零。要点：环路定理给的是积分值，不是每点的<span class="term" data-cat="C" data-term="t-vol06-0015" data-block="54" data-start="207" data-end="208" tabindex="0">场</span>；只有对称性保证 \(B\) 沿环路恒定时，才能从积分反解出 \(B\)。</p>
 
-<p><b>算例 15.2 · 充电电容器的位移电流与边缘磁场。</b>圆形平行板电容器，极板半径 \(R=5.0\ \mathrm{cm}\)，充电电流 \(I=1.0\ \mathrm{mA}\)。求极板间 \(\mathrm dE/\mathrm dt\)，以及极板边缘（\(r=R\)）处的 \(B\)。</p>
+<p><b>算例 15.2 · 充电<span class="term" data-cat="C" data-term="t-vol06-0109" data-block="55" data-start="12" data-end="15" tabindex="0">电容器</span>的<span class="term" data-cat="C" data-term="t-vol06-0102" data-block="55" data-start="16" data-end="20" tabindex="0">位移电流</span>与边缘磁场。</b>圆形<span class="term" data-cat="C" data-term="t-vol06-0080" data-block="55" data-start="28" data-end="34" tabindex="0">平行板电容器</span>，极板半径 \(R=5.0\ \mathrm{cm}\)，充电<span class="term" data-cat="C" data-term="t-vol06-0089" data-block="55" data-start="65" data-end="67" tabindex="0">电流</span> \(I=1.0\ \mathrm{mA}\)。求极板间 \(\mathrm dE/\mathrm dt\)，以及极板边缘（\(r=R\)）处的 \(B\)。</p>
 
-<p>换高斯制：\(I=1.0\ \mathrm{mA}=10^{-3}\times2.998\times10^{9}=2.998\times10^{6}\ \mathrm{statA}\)。位移电流与传导电流相等：\(I=(1/4\pi)\mathrm d\Phi_E/\mathrm dt=(R^{2}/4)\mathrm dE/\mathrm dt\)，故</p>
+<p>换高斯制：\(I=1.0\ \mathrm{mA}=10^{-3}\times2.998\times10^{9}=2.998\times10^{6}\ \mathrm{statA}\)。位移电流与<span class="term" data-cat="C" data-term="t-vol06-0111" data-block="56" data-start="98" data-end="102" tabindex="0">传导电流</span>相等：\(I=(1/4\pi)\mathrm d\Phi_E/\mathrm dt=(R^{2}/4)\mathrm dE/\mathrm dt\)，故</p>
 
 <div class="eq" id="eq-6-3-15-09">
   \[ \frac{\mathrm dE}{\mathrm dt}=\frac{4I}{R^{2}}=\frac{4\times2.998\times10^{6}}{25}=4.80\times10^{5}\ \mathrm{statV/(cm\cdot s)}. \]
@@ -220,50 +223,927 @@
   \[ \mathrm{cm\cdot[statV/(cm\cdot s)]/(cm/s)} \\ \mathrm{=statV/cm=G}. \]
 </div>
 
-<p>特例检查：\(B\propto r\)，轴线上 \(r=0\) 处 \(B=0\)；\(r\) 加倍则 \(B\) 加倍。适用条件：极板间场均匀、忽略边缘效应、准静态（\(R\ll\lambda\)）。要点：\(4.0\times10^{-5}\ \mathrm G\) 只有地磁场的万分之一，日常完全测不到；但它证明了变化的电场确实产生磁场，且位移电流与传导电流严格相等——用它算 \(S_1\) 与 \(S_2\) 两个曲面，答案一致。</p>
+<p>特例检查：\(B\propto r\)，轴线上 \(r=0\) 处 \(B=0\)；\(r\) 加倍则 \(B\) 加倍。适用条件：极板间场均匀、忽略边缘效应、准静态（\(R\ll\lambda\)）。要点：\(4.0\times10^{-5}\ \mathrm G\) 只有<span class="term" data-cat="C" data-term="t-vol06-0095" data-block="59" data-start="138" data-end="141" tabindex="0">地磁场</span>的万分之一，日常完全测不到；但它证明了变化的<span class="term" data-cat="C" data-term="t-vol06-0004" data-block="59" data-start="163" data-end="165" tabindex="0">电场</span>确实产生磁场，且位移电流与传导电流严格相等——用它算 \(S_1\) 与 \(S_2\) 两个曲面，答案一致。</p>
 
 <h2 id="s-L5-15-10">常见错误</h2>
 
 <ul>
-  <li><b>对非稳恒场直接用原版定理。</b>算充电电容器间隙的 \(B\) 时写 \(\oint\mathbf B\cdot\mathrm d\mathbf l=0\)，然后宣布“没有磁场”。必须加 \((1/c)\mathrm d\Phi_E/\mathrm dt\)，否则与另一个曲面矛盾。</li>
-  <li><b>数错 \(I_{\mathrm{enc}}\) 的符号。</b>电流反向穿过时仍取正。先定绕行方向，用右手定则定正法向；反向电流取负，两项相减。</li>
+  <li><b>对非稳恒<span class="term" data-cat="C" data-term="t-vol06-0015" data-block="61" data-start="4" data-end="5" tabindex="0">场</span>直接用原版定理。</b>算充电<span class="term" data-cat="C" data-term="t-vol06-0109" data-block="61" data-start="16" data-end="19" tabindex="0">电容器</span>间隙的 \(B\) 时写 \(\oint\mathbf B\cdot\mathrm d\mathbf l=0\)，然后宣布“没有<span class="term" data-cat="C" data-term="t-vol06-0023" data-block="61" data-start="83" data-end="85" tabindex="0">磁场</span>”。必须加 \((1/c)\mathrm d\Phi_E/\mathrm dt\)，否则与另一个曲面矛盾。</li>
+  <li><b>数错 \(I_{\mathrm{enc}}\) 的符号。</b><span class="term" data-cat="C" data-term="t-vol06-0089" data-block="62" data-start="28" data-end="30" tabindex="0">电流</span>反向穿过时仍取正。先定绕行方向，用<span class="term" data-cat="C" data-term="t-vol06-0084" data-block="62" data-start="47" data-end="51" tabindex="0">右手定则</span>定正法向；反向电流取负，两项相减。</li>
   <li><b>以为环路积分等于 \(B\) 乘周长。</b>不管 \(\mathbf B\) 是否沿切向都写 \(B\cdot2\pi r\)。只有 \(\mathbf B\parallel\mathrm d\mathbf l\) 且大小恒定时才能这样化简。</li>
   <li><b>用环路定理“证明”磁场无源。</b>把 \(\oint\mathbf B\cdot\mathrm d\mathbf l\neq0\) 当成“磁场有源”。磁场无源是 \(\nabla\cdot\mathbf B=0\)；环路定理讲的是环流，两件事。</li>
-  <li><b>把位移电流当成真实电荷流。</b>说“电容器里有电流从一板流到另一板”。间隙里没有电荷，只有变化的 \(\mathbf E\)；位移电流是等效量，但产生磁场的效力相同。</li>
-  <li><b>有磁介质时漏掉束缚电流。</b>拿真空公式算铁芯螺线管。要加磁化电流，或改用 \(\mathbf H\)。</li>
+  <li><b>把<span class="term" data-cat="C" data-term="t-vol06-0102" data-block="65" data-start="1" data-end="5" tabindex="0">位移电流</span>当成真实<span class="term" data-cat="C" data-term="t-vol06-0006" data-block="65" data-start="9" data-end="11" tabindex="0">电荷</span>流。</b>说“电容器里有电流从一板流到另一板”。间隙里没有电荷，只有变化的 \(\mathbf E\)；位移电流是等效量，但产生磁场的效力相同。</li>
+  <li><b>有<span class="term" data-cat="C" data-term="t-vol06-0218" data-block="66" data-start="1" data-end="4" tabindex="0">磁介质</span>时漏掉<span class="term" data-cat="C" data-term="t-vol06-0220" data-block="66" data-start="7" data-end="11" tabindex="0">束缚电流</span>。</b>拿<span class="term" data-cat="C" data-term="t-vol06-0001" data-block="66" data-start="13" data-end="15" tabindex="0">真空</span>公式算<span class="term" data-cat="C" data-term="t-vol06-0099" data-block="66" data-start="18" data-end="20" tabindex="0">铁芯</span><span class="term" data-cat="C" data-term="t-vol06-0094" data-block="66" data-start="20" data-end="23" tabindex="0">螺线管</span>。要加磁化电流，或改用 \(\mathbf H\)。</li>
 </ul>
 
 <h2 id="s-L5-15-11">练习</h2>
 
 <div class="ex">
-  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用安培环路定理求无限长螺线管（单位长度 \(n=100\ \mathrm{cm^{-1}}\) 匝、\(I=1.0\ \mathrm A\)）内部的 \(B\)。</span></p>
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用<span class="term" data-cat="T" data-term="t-vol06-0100" data-block="68" data-start="4" data-end="10" tabindex="0">安培环路定理</span>求无限长<span class="term" data-cat="C" data-term="t-vol06-0094" data-block="68" data-start="14" data-end="17" tabindex="0">螺线管</span>（单位长度 \(n=100\ \mathrm{cm^{-1}}\) 匝、\(I=1.0\ \mathrm A\)）内部的 \(B\)。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p>选矩形环路：一边在管内、长 \(\ell\) 且平行于轴，对边在管外（那里 \(B\approx0\)），两条短边垂直于 \(B\)，无贡献。故 \(\oint\mathbf B\cdot\mathrm d\mathbf l=B\ell\)。</p>
-    <p>环路套住的电流为 \(n\ell I\)，于是 \(B\ell=(4\pi/c)n\ell I\)，即 \(B=4\pi nI/c\)。</p>
+    <p>环路套住的<span class="term" data-cat="C" data-term="t-vol06-0089" data-block="70" data-start="5" data-end="7" tabindex="0">电流</span>为 \(n\ell I\)，于是 \(B\ell=(4\pi/c)n\ell I\)，即 \(B=4\pi nI/c\)。</p>
     <p>\(n=100\ \mathrm{cm^{-1}}\)、\(I=2.998\times10^{9}\ \mathrm{statA}\)：\(B=\dfrac{4\pi\times100\times2.998\times10^{9}}{2.998\times10^{10}}=4\pi\times10=125.7\ \mathrm G\)，约 \(1.26\times10^{-2}\ \mathrm T\)。</p>
-    <p><b>注意：</b>这是“无限长、密绕、真空”的理想值；实际有限长螺线管端部的场约为中心的一半。</p>
+    <p><b>注意：</b>这是“无限长、密绕、<span class="term" data-cat="C" data-term="t-vol06-0001" data-block="72" data-start="13" data-end="15" tabindex="0">真空</span>”的理想值；实际有限长螺线管端部的<span class="term" data-cat="C" data-term="t-vol06-0015" data-block="72" data-start="32" data-end="33" tabindex="0">场</span>约为中心的一半。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>同轴电缆内导体半径 \(a=1.0\ \mathrm{cm}\)、外导体半径 \(b=3.0\ \mathrm{cm}\)，内导体通 \(I=5.0\ \mathrm A\)，外导体通反向 \(5.0\ \mathrm A\)。求 \(r=2.0\ \mathrm{cm}\) 处与 \(r=5.0\ \mathrm{cm}\) 处的 \(B\)。</span></p>
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span><span class="term" data-cat="C" data-term="t-vol06-0222" data-block="73" data-start="3" data-end="7" tabindex="0">同轴电缆</span>内导体半径 \(a=1.0\ \mathrm{cm}\)、外导体半径 \(b=3.0\ \mathrm{cm}\)，内导体通 \(I=5.0\ \mathrm A\)，外导体通反向 \(5.0\ \mathrm A\)。求 \(r=2.0\ \mathrm{cm}\) 处与 \(r=5.0\ \mathrm{cm}\) 处的 \(B\)。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
     <p><b>\(a\lt r\lt b\)：</b>环路只包围内导体，\(I_{\mathrm{enc}}=5.0\ \mathrm A=1.499\times10^{10}\ \mathrm{statA}\)。</p>
     <p>\(B=\dfrac{2I}{cr}=\dfrac{2\times1.499\times10^{10}}{2.998\times10^{10}\times2.0}=0.50\ \mathrm G\)。</p>
     <p><b>\(r\gt b\)：</b>环路包围 \(+I\) 与 \(-I\)，\(I_{\mathrm{enc}}=0\)，故 \(B=0\)。</p>
-    <p><b>物理意义：</b>同轴电缆把磁场完全关在外导体之内，这正是它抗干扰的原因。\(r\gt b\) 处 \(B=0\) 指净磁场为零，不是每根导线的场为零——它们精确抵消。</p>
+    <p><b>物理意义：</b>同轴电缆把<span class="term" data-cat="C" data-term="t-vol06-0023" data-block="77" data-start="10" data-end="12" tabindex="0">磁场</span>完全关在外导体之内，这正是它抗干扰的原因。\(r\gt b\) 处 \(B=0\) 指净磁场为零，不是每根导线的场为零——它们精确抵消。</p>
   </div></details>
 </div>
 
 <div class="ex">
-  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>“安培环路定理对充电电容器不成立，所以麦克斯韦方程组是错的。”这个论断错在哪？请用两个曲面 \(S_1,S_2\) 的算法说明。</span></p>
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>“安培环路定理对充电<span class="term" data-cat="C" data-term="t-vol06-0109" data-block="78" data-start="13" data-end="16" tabindex="0">电容器</span>不成立，所以<span class="term" data-cat="T" data-term="t-vol06-0042" data-block="78" data-start="22" data-end="29" tabindex="0">麦克斯韦方程组</span>是错的。”这个论断错在哪？请用两个曲面 \(S_1,S_2\) 的算法说明。</span></p>
   <details class="sol"><summary>看解答</summary><div class="a">
-    <p>错在把“定理在稳恒条件下成立”误读成“定理无条件成立”。原版定理的前提是 \(\nabla\cdot\mathbf J=0\)；充电时电流线在极板处终止，前提不满足，定理不适用，这不是方程组的错。</p>
+    <p>错在把“定理在稳恒条件下成立”误读成“定理无条件成立”。原版定理的前提是 \(\nabla\cdot\mathbf J=0\)；充电时<span class="term" data-cat="C" data-term="t-vol06-0108" data-block="79" data-start="67" data-end="70" tabindex="0">电流线</span>在极板处终止，前提不满足，定理不适用，这不是方程组的错。</p>
     <p><b>两个曲面：</b>\(S_1\) 穿过导线，\(I_{\mathrm{enc}}=I\)、\(\mathrm d\Phi_E/\mathrm dt\approx0\)；\(S_2\) 绷在间隙里，\(I_{\mathrm{enc}}=0\)、\(\mathrm d\Phi_E/\mathrm dt=4\pi I\)。</p>
-    <p>用完整形式 \(\oint\mathbf B\cdot\mathrm d\mathbf l=(4\pi/c)I_{\mathrm{enc}}+(1/c)\mathrm d\Phi_E/\mathrm dt\)，两个曲面都给 \((4\pi/c)I\)，完全一致。正确说法是：安培环路定理只在稳恒场下成立，与位移电流一起才完备。</p>
+    <p>用完整形式 \(\oint\mathbf B\cdot\mathrm d\mathbf l=(4\pi/c)I_{\mathrm{enc}}+(1/c)\mathrm d\Phi_E/\mathrm dt\)，两个曲面都给 \((4\pi/c)I\)，完全一致。正确说法是：安培环路定理只在稳恒场下成立，与<span class="term" data-cat="C" data-term="t-vol06-0102" data-block="81" data-start="153" data-end="157" tabindex="0">位移电流</span>一起才完备。</p>
   </div></details>
 </div>
 
+<!-- glossary:start -->
+<section class="glossary-block" aria-labelledby="glossary-title-L5-15">
+<h2 id="glossary-title-L5-15">本节词条 <small>125 处 · 50 个词条</small></h2>
+<p class="gloss-intro">点正文里带下划线的词可打开解释卡；下面按出现顺序列出本页词条，没有脚本时也能逐条展开阅读。</p>
+<details class="gloss-item" data-term="t-vol06-0215" data-cat="C" data-name="无限长导线" data-status="pending">
+<summary><span class="gloss-entry-name">无限长导线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">长度远大于观察距离、可以看成无限长的直导线。它周围的磁场按 1/r 衰减。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">估算输电线和电器周围的磁场。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="5" data-end="10" data-snippet="无限长导线"><button type="button" class="gloss-jump" data-block="1" data-start="5" data-end="10" data-snippet="无限长导线">本节开头 · 无限长导线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0094" data-cat="C" data-name="螺线管" data-status="pending">
+<summary><span class="gloss-entry-name">螺线管</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把导线绕成一条螺旋，通电后内部产生近似均匀的磁场，外部磁场很弱。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">做电磁铁、电感线圈和继电器。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="34" data-end="37" data-snippet="螺线管"><button type="button" class="gloss-jump" data-block="1" data-start="34" data-end="37" data-snippet="螺线管">本节开头 · 螺线管</button></li>
+<li class="gloss-occ" data-block="11" data-start="3" data-end="6" data-snippet="螺线管"><button type="button" class="gloss-jump" data-block="11" data-start="3" data-end="6" data-snippet="螺线管">一步到位：三根熟悉的电流 · 螺线管</button></li>
+<li class="gloss-occ" data-block="21" data-start="1" data-end="4" data-snippet="螺线管"><button type="button" class="gloss-jump" data-block="21" data-start="1" data-end="4" data-snippet="螺线管">螺绕环：把环路套在环心里 · 螺线管</button></li>
+<li class="gloss-occ" data-block="22" data-start="118" data-end="121" data-snippet="螺线管"><button type="button" class="gloss-jump" data-block="22" data-start="118" data-end="121" data-snippet="螺线管">螺绕环：把环路套在环心里 · 螺线管</button></li>
+<li class="gloss-occ" data-block="23" data-start="183" data-end="186" data-snippet="螺线管"><button type="button" class="gloss-jump" data-block="23" data-start="183" data-end="186" data-snippet="螺线管">螺绕环：把环路套在环心里 · 螺线管</button></li>
+<li class="gloss-occ" data-block="66" data-start="20" data-end="23" data-snippet="螺线管"><button type="button" class="gloss-jump" data-block="66" data-start="20" data-end="23" data-snippet="螺线管">常见错误 · 螺线管</button></li>
+<li class="gloss-occ" data-block="68" data-start="14" data-end="17" data-snippet="螺线管"><button type="button" class="gloss-jump" data-block="68" data-start="14" data-end="17" data-snippet="螺线管">练习 · 螺线管</button></li>
+<li class="gloss-occ" data-block="72" data-start="26" data-end="29" data-snippet="螺线管"><button type="button" class="gloss-jump" data-block="72" data-start="26" data-end="29" data-snippet="螺线管">练习 · 螺线管</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0088" data-cat="C" data-name="闭合回路" data-status="pending">
+<summary><span class="gloss-entry-name">闭合回路</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">首尾相接、可以绕一圈的路径。安培定律和法拉第定律都沿它积分。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算环量、感应电动势和磁场。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="60" data-end="64" data-snippet="闭合回路"><button type="button" class="gloss-jump" data-block="1" data-start="60" data-end="64" data-snippet="闭合回路">本节开头 · 闭合回路</button></li>
+<li class="gloss-occ" data-block="5" data-start="3" data-end="7" data-snippet="闭合回路"><button type="button" class="gloss-jump" data-block="5" data-start="3" data-end="7" data-snippet="闭合回路">一圈走下来，只数套住的电流 · 闭合回路</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0023" data-cat="C" data-name="磁场" data-status="pending">
+<summary><span class="gloss-entry-name">磁场</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">运动电荷或磁体周围的空间里，对运动电荷施加横向力的场。静止电荷感觉不到它。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算电动机、指南针、带电粒子在磁场里的偏转。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="69" data-end="71" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="1" data-start="69" data-end="71" data-snippet="磁场">本节开头 · 磁场</button></li>
+<li class="gloss-occ" data-block="2" data-start="184" data-end="186" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="2" data-start="184" data-end="186" data-snippet="磁场">本节开头 · 磁场</button></li>
+<li class="gloss-occ" data-block="3" data-start="80" data-end="82" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="3" data-start="80" data-end="82" data-snippet="磁场">本节开头 · 磁场</button></li>
+<li class="gloss-occ" data-block="6" data-start="109" data-end="111" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="6" data-start="109" data-end="111" data-snippet="磁场">一圈走下来，只数套住的电流 · 磁场</button></li>
+<li class="gloss-occ" data-block="8" data-start="13" data-end="15" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="8" data-start="13" data-end="15" data-snippet="磁场">一圈走下来，只数套住的电流 · 磁场</button></li>
+<li class="gloss-occ" data-block="12" data-start="168" data-end="170" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="12" data-start="168" data-end="170" data-snippet="磁场">一步到位：三根熟悉的电流 · 磁场</button></li>
+<li class="gloss-occ" data-block="17" data-start="21" data-end="23" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="17" data-start="21" data-end="23" data-snippet="磁场">导体内部：场不会一步跳到零 · 磁场</button></li>
+<li class="gloss-occ" data-block="17" data-start="94" data-end="96" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="17" data-start="94" data-end="96" data-snippet="磁场">导体内部：场不会一步跳到零 · 磁场</button></li>
+<li class="gloss-occ" data-block="30" data-start="12" data-end="14" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="30" data-start="12" data-end="14" data-snippet="磁场">裂缝：给电容器充电 · 磁场</button></li>
+<li class="gloss-occ" data-block="42" data-start="16" data-end="18" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="42" data-start="16" data-end="18" data-snippet="磁场">界面上的跳变：面电流 · 磁场</button></li>
+<li class="gloss-occ" data-block="42" data-start="42" data-end="44" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="42" data-start="42" data-end="44" data-snippet="磁场">界面上的跳变：面电流 · 磁场</button></li>
+<li class="gloss-occ" data-block="43" data-start="11" data-end="13" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="43" data-start="11" data-end="13" data-snippet="磁场">界面上的跳变：面电流 · 磁场</button></li>
+<li class="gloss-occ" data-block="44" data-start="33" data-end="35" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="44" data-start="33" data-end="35" data-snippet="磁场">界面上的跳变：面电流 · 磁场</button></li>
+<li class="gloss-occ" data-block="52" data-start="19" data-end="21" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="52" data-start="19" data-end="21" data-snippet="磁场">数值算例 · 磁场</button></li>
+<li class="gloss-occ" data-block="55" data-start="23" data-end="25" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="55" data-start="23" data-end="25" data-snippet="磁场">数值算例 · 磁场</button></li>
+<li class="gloss-occ" data-block="57" data-start="2" data-end="4" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="57" data-start="2" data-end="4" data-snippet="磁场">数值算例 · 磁场</button></li>
+<li class="gloss-occ" data-block="59" data-start="169" data-end="171" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="59" data-start="169" data-end="171" data-snippet="磁场">数值算例 · 磁场</button></li>
+<li class="gloss-occ" data-block="61" data-start="83" data-end="85" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="61" data-start="83" data-end="85" data-snippet="磁场">常见错误 · 磁场</button></li>
+<li class="gloss-occ" data-block="64" data-start="9" data-end="11" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="64" data-start="9" data-end="11" data-snippet="磁场">常见错误 · 磁场</button></li>
+<li class="gloss-occ" data-block="64" data-start="66" data-end="68" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="64" data-start="66" data-end="68" data-snippet="磁场">常见错误 · 磁场</button></li>
+<li class="gloss-occ" data-block="64" data-start="72" data-end="74" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="64" data-start="72" data-end="74" data-snippet="磁场">常见错误 · 磁场</button></li>
+<li class="gloss-occ" data-block="65" data-start="72" data-end="74" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="65" data-start="72" data-end="74" data-snippet="磁场">常见错误 · 磁场</button></li>
+<li class="gloss-occ" data-block="77" data-start="10" data-end="12" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="77" data-start="10" data-end="12" data-snippet="磁场">练习 · 磁场</button></li>
+<li class="gloss-occ" data-block="77" data-start="56" data-end="58" data-snippet="磁场"><button type="button" class="gloss-jump" data-block="77" data-start="56" data-end="58" data-snippet="磁场">练习 · 磁场</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0089" data-cat="C" data-name="电流" data-status="pending">
+<summary><span class="gloss-entry-name">电流</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">单位时间穿过导线截面的电荷量。它的方向规定为正电荷流动的方向。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算电荷流量、焦耳热和磁场。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="92" data-end="94" data-snippet="电流"><button type="button" class="gloss-jump" data-block="1" data-start="92" data-end="94" data-snippet="电流">本节开头 · 电流</button></li>
+<li class="gloss-occ" data-block="2" data-start="197" data-end="199" data-snippet="电流"><button type="button" class="gloss-jump" data-block="2" data-start="197" data-end="199" data-snippet="电流">本节开头 · 电流</button></li>
+<li class="gloss-occ" data-block="3" data-start="164" data-end="166" data-snippet="电流"><button type="button" class="gloss-jump" data-block="3" data-start="164" data-end="166" data-snippet="电流">本节开头 · 电流</button></li>
+<li class="gloss-occ" data-block="4" data-start="11" data-end="13" data-snippet="电流"><button type="button" class="gloss-jump" data-block="4" data-start="11" data-end="13" data-snippet="电流">一圈走下来，只数套住的电流 · 电流</button></li>
+<li class="gloss-occ" data-block="6" data-start="48" data-end="50" data-snippet="电流"><button type="button" class="gloss-jump" data-block="6" data-start="48" data-end="50" data-snippet="电流">一圈走下来，只数套住的电流 · 电流</button></li>
+<li class="gloss-occ" data-block="6" data-start="105" data-end="107" data-snippet="电流"><button type="button" class="gloss-jump" data-block="6" data-start="105" data-end="107" data-snippet="电流">一圈走下来，只数套住的电流 · 电流</button></li>
+<li class="gloss-occ" data-block="9" data-start="10" data-end="12" data-snippet="电流"><button type="button" class="gloss-jump" data-block="9" data-start="10" data-end="12" data-snippet="电流">一步到位：三根熟悉的电流 · 电流</button></li>
+<li class="gloss-occ" data-block="10" data-start="68" data-end="70" data-snippet="电流"><button type="button" class="gloss-jump" data-block="10" data-start="68" data-end="70" data-snippet="电流">一步到位：三根熟悉的电流 · 电流</button></li>
+<li class="gloss-occ" data-block="11" data-start="110" data-end="112" data-snippet="电流"><button type="button" class="gloss-jump" data-block="11" data-start="110" data-end="112" data-snippet="电流">一步到位：三根熟悉的电流 · 电流</button></li>
+<li class="gloss-occ" data-block="12" data-start="95" data-end="97" data-snippet="电流"><button type="button" class="gloss-jump" data-block="12" data-start="95" data-end="97" data-snippet="电流">一步到位：三根熟悉的电流 · 电流</button></li>
+<li class="gloss-occ" data-block="15" data-start="34" data-end="36" data-snippet="电流"><button type="button" class="gloss-jump" data-block="15" data-start="34" data-end="36" data-snippet="电流">导体内部：场不会一步跳到零 · 电流</button></li>
+<li class="gloss-occ" data-block="15" data-start="105" data-end="107" data-snippet="电流"><button type="button" class="gloss-jump" data-block="15" data-start="105" data-end="107" data-snippet="电流">导体内部：场不会一步跳到零 · 电流</button></li>
+<li class="gloss-occ" data-block="16" data-start="19" data-end="21" data-snippet="电流"><button type="button" class="gloss-jump" data-block="16" data-start="19" data-end="21" data-snippet="电流">导体内部：场不会一步跳到零 · 电流</button></li>
+<li class="gloss-occ" data-block="16" data-start="135" data-end="137" data-snippet="电流"><button type="button" class="gloss-jump" data-block="16" data-start="135" data-end="137" data-snippet="电流">导体内部：场不会一步跳到零 · 电流</button></li>
+<li class="gloss-occ" data-block="17" data-start="84" data-end="86" data-snippet="电流"><button type="button" class="gloss-jump" data-block="17" data-start="84" data-end="86" data-snippet="电流">导体内部：场不会一步跳到零 · 电流</button></li>
+<li class="gloss-occ" data-block="19" data-start="93" data-end="95" data-snippet="电流"><button type="button" class="gloss-jump" data-block="19" data-start="93" data-end="95" data-snippet="电流">导体内部：场不会一步跳到零 · 电流</button></li>
+<li class="gloss-occ" data-block="21" data-start="146" data-end="148" data-snippet="电流"><button type="button" class="gloss-jump" data-block="21" data-start="146" data-end="148" data-snippet="电流">螺绕环：把环路套在环心里 · 电流</button></li>
+<li class="gloss-occ" data-block="22" data-start="36" data-end="38" data-snippet="电流"><button type="button" class="gloss-jump" data-block="22" data-start="36" data-end="38" data-snippet="电流">螺绕环：把环路套在环心里 · 电流</button></li>
+<li class="gloss-occ" data-block="25" data-start="125" data-end="127" data-snippet="电流"><button type="button" class="gloss-jump" data-block="25" data-start="125" data-end="127" data-snippet="电流">螺绕环：把环路套在环心里 · 电流</button></li>
+<li class="gloss-occ" data-block="41" data-start="29" data-end="31" data-snippet="电流"><button type="button" class="gloss-jump" data-block="41" data-start="29" data-end="31" data-snippet="电流">界面上的跳变：面电流 · 电流</button></li>
+<li class="gloss-occ" data-block="41" data-start="170" data-end="172" data-snippet="电流"><button type="button" class="gloss-jump" data-block="41" data-start="170" data-end="172" data-snippet="电流">界面上的跳变：面电流 · 电流</button></li>
+<li class="gloss-occ" data-block="42" data-start="85" data-end="87" data-snippet="电流"><button type="button" class="gloss-jump" data-block="42" data-start="85" data-end="87" data-snippet="电流">界面上的跳变：面电流 · 电流</button></li>
+<li class="gloss-occ" data-block="44" data-start="18" data-end="20" data-snippet="电流"><button type="button" class="gloss-jump" data-block="44" data-start="18" data-end="20" data-snippet="电流">界面上的跳变：面电流 · 电流</button></li>
+<li class="gloss-occ" data-block="49" data-start="16" data-end="18" data-snippet="电流"><button type="button" class="gloss-jump" data-block="49" data-start="16" data-end="18" data-snippet="电流">适用边界与判断准则 · 电流</button></li>
+<li class="gloss-occ" data-block="50" data-start="8" data-end="10" data-snippet="电流"><button type="button" class="gloss-jump" data-block="50" data-start="8" data-end="10" data-snippet="电流">适用边界与判断准则 · 电流</button></li>
+<li class="gloss-occ" data-block="55" data-start="65" data-end="67" data-snippet="电流"><button type="button" class="gloss-jump" data-block="55" data-start="65" data-end="67" data-snippet="电流">数值算例 · 电流</button></li>
+<li class="gloss-occ" data-block="62" data-start="28" data-end="30" data-snippet="电流"><button type="button" class="gloss-jump" data-block="62" data-start="28" data-end="30" data-snippet="电流">常见错误 · 电流</button></li>
+<li class="gloss-occ" data-block="62" data-start="58" data-end="60" data-snippet="电流"><button type="button" class="gloss-jump" data-block="62" data-start="58" data-end="60" data-snippet="电流">常见错误 · 电流</button></li>
+<li class="gloss-occ" data-block="65" data-start="20" data-end="22" data-snippet="电流"><button type="button" class="gloss-jump" data-block="65" data-start="20" data-end="22" data-snippet="电流">常见错误 · 电流</button></li>
+<li class="gloss-occ" data-block="66" data-start="28" data-end="30" data-snippet="电流"><button type="button" class="gloss-jump" data-block="66" data-start="28" data-end="30" data-snippet="电流">常见错误 · 电流</button></li>
+<li class="gloss-occ" data-block="70" data-start="5" data-end="7" data-snippet="电流"><button type="button" class="gloss-jump" data-block="70" data-start="5" data-end="7" data-snippet="电流">练习 · 电流</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0006" data-cat="C" data-name="电荷" data-status="pending">
+<summary><span class="gloss-entry-name">电荷</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">物体带正电或负电的性质，同号相斥、异号相吸。它的多少可以数，单位是库仑或 esu。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释摩擦起电、电流和静电现象。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="105" data-end="107" data-snippet="电荷"><button type="button" class="gloss-jump" data-block="1" data-start="105" data-end="107" data-snippet="电荷">本节开头 · 电荷</button></li>
+<li class="gloss-occ" data-block="17" data-start="50" data-end="52" data-snippet="电荷"><button type="button" class="gloss-jump" data-block="17" data-start="50" data-end="52" data-snippet="电荷">导体内部：场不会一步跳到零 · 电荷</button></li>
+<li class="gloss-occ" data-block="17" data-start="75" data-end="77" data-snippet="电荷"><button type="button" class="gloss-jump" data-block="17" data-start="75" data-end="77" data-snippet="电荷">导体内部：场不会一步跳到零 · 电荷</button></li>
+<li class="gloss-occ" data-block="29" data-start="39" data-end="41" data-snippet="电荷"><button type="button" class="gloss-jump" data-block="29" data-start="39" data-end="41" data-snippet="电荷">裂缝：给电容器充电 · 电荷</button></li>
+<li class="gloss-occ" data-block="30" data-start="104" data-end="106" data-snippet="电荷"><button type="button" class="gloss-jump" data-block="30" data-start="104" data-end="106" data-snippet="电荷">裂缝：给电容器充电 · 电荷</button></li>
+<li class="gloss-occ" data-block="33" data-start="25" data-end="27" data-snippet="电荷"><button type="button" class="gloss-jump" data-block="33" data-start="25" data-end="27" data-snippet="电荷">位移电流把裂缝补上 · 电荷</button></li>
+<li class="gloss-occ" data-block="65" data-start="9" data-end="11" data-snippet="电荷"><button type="button" class="gloss-jump" data-block="65" data-start="9" data-end="11" data-snippet="电荷">常见错误 · 电荷</button></li>
+<li class="gloss-occ" data-block="65" data-start="37" data-end="39" data-snippet="电荷"><button type="button" class="gloss-jump" data-block="65" data-start="37" data-end="39" data-snippet="电荷">常见错误 · 电荷</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0104" data-cat="C" data-name="稳恒电流" data-status="pending">
+<summary><span class="gloss-entry-name">稳恒电流</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">大小和方向都不随时间变化的电流。这时电荷不会在某处堆积，电流线自己闭合。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断能不能直接用安培定律求磁场。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="133" data-end="137" data-snippet="稳恒电流"><button type="button" class="gloss-jump" data-block="1" data-start="133" data-end="137" data-snippet="稳恒电流">本节开头 · 稳恒电流</button></li>
+<li class="gloss-occ" data-block="17" data-start="67" data-end="71" data-snippet="稳恒电流"><button type="button" class="gloss-jump" data-block="17" data-start="67" data-end="71" data-snippet="稳恒电流">导体内部：场不会一步跳到零 · 稳恒电流</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0109" data-cat="C" data-name="电容器" data-status="pending">
+<summary><span class="gloss-entry-name">电容器</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">能储存电荷和电场能量的元件。两个导体中间隔一层绝缘材料就构成它。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">滤波、储能、调谐电路。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="1" data-start="147" data-end="150" data-snippet="电容器"><button type="button" class="gloss-jump" data-block="1" data-start="147" data-end="150" data-snippet="电容器">本节开头 · 电容器</button></li>
+<li class="gloss-occ" data-block="26" data-start="4" data-end="7" data-snippet="电容器"><button type="button" class="gloss-jump" data-block="26" data-start="4" data-end="7" data-snippet="电容器">裂缝：给电容器充电 · 电容器</button></li>
+<li class="gloss-occ" data-block="48" data-start="8" data-end="11" data-snippet="电容器"><button type="button" class="gloss-jump" data-block="48" data-start="8" data-end="11" data-snippet="电容器">适用边界与判断准则 · 电容器</button></li>
+<li class="gloss-occ" data-block="55" data-start="12" data-end="15" data-snippet="电容器"><button type="button" class="gloss-jump" data-block="55" data-start="12" data-end="15" data-snippet="电容器">数值算例 · 电容器</button></li>
+<li class="gloss-occ" data-block="61" data-start="16" data-end="19" data-snippet="电容器"><button type="button" class="gloss-jump" data-block="61" data-start="16" data-end="19" data-snippet="电容器">常见错误 · 电容器</button></li>
+<li class="gloss-occ" data-block="65" data-start="15" data-end="18" data-snippet="电容器"><button type="button" class="gloss-jump" data-block="65" data-start="15" data-end="18" data-snippet="电容器">常见错误 · 电容器</button></li>
+<li class="gloss-occ" data-block="78" data-start="13" data-end="16" data-snippet="电容器"><button type="button" class="gloss-jump" data-block="78" data-start="13" data-end="16" data-snippet="电容器">练习 · 电容器</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0003" data-cat="C" data-name="高斯制" data-status="pending">
+<summary><span class="gloss-entry-name">高斯制</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">只用厘米、克、秒三个基本单位，让库仑定律定义电荷。电场与磁场同量纲，公式里保留光速 c。</dd>
+<dt>谁提出</dt><dd class="gloss-who">卡尔·弗里德里希·高斯</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">本卷算电场、磁场和能量时统一用它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="5" data-end="8" data-snippet="高斯制"><button type="button" class="gloss-jump" data-block="2" data-start="5" data-end="8" data-snippet="高斯制">本节开头 · 高斯制</button></li>
+<li class="gloss-occ" data-block="53" data-start="107" data-end="110" data-snippet="高斯制"><button type="button" class="gloss-jump" data-block="53" data-start="107" data-end="110" data-snippet="高斯制">数值算例 · 高斯制</button></li>
+<li class="gloss-occ" data-block="56" data-start="1" data-end="4" data-snippet="高斯制"><button type="button" class="gloss-jump" data-block="56" data-start="1" data-end="4" data-snippet="高斯制">数值算例 · 高斯制</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0100" data-cat="T" data-name="安培定律" data-status="pending">
+<summary><span class="gloss-entry-name">安培定律</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">沿闭合回路走一圈，磁场的环量正比于回路套住的电流。它只对稳恒电流严格成立。</dd>
+<dt>谁提出</dt><dd class="gloss-who">安德烈-马里·安培</dd>
+<dt>什么时候</dt><dd class="gloss-when">1820 年</dd>
+<dt>用在哪里</dt><dd class="gloss-where">有对称性时求长直导线、螺线管周围的磁场。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="9" data-end="15" data-snippet="安培环路定理"><button type="button" class="gloss-jump" data-block="2" data-start="9" data-end="15" data-snippet="安培环路定理">本节开头 · 安培环路定理</button></li>
+<li class="gloss-occ" data-block="30" data-start="58" data-end="64" data-snippet="安培环路定理"><button type="button" class="gloss-jump" data-block="30" data-start="58" data-end="64" data-snippet="安培环路定理">裂缝：给电容器充电 · 安培环路定理</button></li>
+<li class="gloss-occ" data-block="31" data-start="20" data-end="24" data-snippet="安培定律"><button type="button" class="gloss-jump" data-block="31" data-start="20" data-end="24" data-snippet="安培定律">裂缝：给电容器充电 · 安培定律</button></li>
+<li class="gloss-occ" data-block="39" data-start="82" data-end="88" data-snippet="安培环路定理"><button type="button" class="gloss-jump" data-block="39" data-start="82" data-end="88" data-snippet="安培环路定理">位移电流把裂缝补上 · 安培环路定理</button></li>
+<li class="gloss-occ" data-block="68" data-start="4" data-end="10" data-snippet="安培环路定理"><button type="button" class="gloss-jump" data-block="68" data-start="4" data-end="10" data-snippet="安培环路定理">练习 · 安培环路定理</button></li>
+<li class="gloss-occ" data-block="78" data-start="4" data-end="10" data-snippet="安培环路定理"><button type="button" class="gloss-jump" data-block="78" data-start="4" data-end="10" data-snippet="安培环路定理">练习 · 安培环路定理</button></li>
+<li class="gloss-occ" data-block="81" data-start="137" data-end="143" data-snippet="安培环路定理"><button type="button" class="gloss-jump" data-block="81" data-start="137" data-end="143" data-snippet="安培环路定理">练习 · 安培环路定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0102" data-cat="C" data-name="位移电流" data-status="pending">
+<summary><span class="gloss-entry-name">位移电流</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">电场变化率被当成一种等效电流，能在没有电荷通过的地方产生磁场。它不是电荷在跑。</dd>
+<dt>谁提出</dt><dd class="gloss-who">詹姆斯·克拉克·麦克斯韦</dd>
+<dt>什么时候</dt><dd class="gloss-when">1861 年</dd>
+<dt>用在哪里</dt><dd class="gloss-where">补全安培定律，解释电磁波能自己维持、电容器间隙的磁场。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="87" data-end="91" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="2" data-start="87" data-end="91" data-snippet="位移电流">本节开头 · 位移电流</button></li>
+<li class="gloss-occ" data-block="32" data-start="0" data-end="4" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="32" data-start="0" data-end="4" data-snippet="位移电流">位移电流把裂缝补上 · 位移电流</button></li>
+<li class="gloss-occ" data-block="35" data-start="213" data-end="217" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="35" data-start="213" data-end="217" data-snippet="位移电流">位移电流把裂缝补上 · 位移电流</button></li>
+<li class="gloss-occ" data-block="36" data-start="223" data-end="227" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="36" data-start="223" data-end="227" data-snippet="位移电流">位移电流把裂缝补上 · 位移电流</button></li>
+<li class="gloss-occ" data-block="39" data-start="46" data-end="50" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="39" data-start="46" data-end="50" data-snippet="位移电流">位移电流把裂缝补上 · 位移电流</button></li>
+<li class="gloss-occ" data-block="39" data-start="98" data-end="102" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="39" data-start="98" data-end="102" data-snippet="位移电流">位移电流把裂缝补上 · 位移电流</button></li>
+<li class="gloss-occ" data-block="47" data-start="33" data-end="37" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="47" data-start="33" data-end="37" data-snippet="位移电流">适用边界与判断准则 · 位移电流</button></li>
+<li class="gloss-occ" data-block="48" data-start="37" data-end="41" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="48" data-start="37" data-end="41" data-snippet="位移电流">适用边界与判断准则 · 位移电流</button></li>
+<li class="gloss-occ" data-block="50" data-start="61" data-end="65" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="50" data-start="61" data-end="65" data-snippet="位移电流">适用边界与判断准则 · 位移电流</button></li>
+<li class="gloss-occ" data-block="55" data-start="16" data-end="20" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="55" data-start="16" data-end="20" data-snippet="位移电流">数值算例 · 位移电流</button></li>
+<li class="gloss-occ" data-block="56" data-start="93" data-end="97" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="56" data-start="93" data-end="97" data-snippet="位移电流">数值算例 · 位移电流</button></li>
+<li class="gloss-occ" data-block="59" data-start="173" data-end="177" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="59" data-start="173" data-end="177" data-snippet="位移电流">数值算例 · 位移电流</button></li>
+<li class="gloss-occ" data-block="65" data-start="1" data-end="5" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="65" data-start="1" data-end="5" data-snippet="位移电流">常见错误 · 位移电流</button></li>
+<li class="gloss-occ" data-block="65" data-start="60" data-end="64" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="65" data-start="60" data-end="64" data-snippet="位移电流">常见错误 · 位移电流</button></li>
+<li class="gloss-occ" data-block="81" data-start="153" data-end="157" data-snippet="位移电流"><button type="button" class="gloss-jump" data-block="81" data-start="153" data-end="157" data-snippet="位移电流">练习 · 位移电流</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0103" data-cat="C" data-name="位移电流密度" data-status="pending">
+<summary><span class="gloss-entry-name">位移电流密度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">单位面积上的位移电流，等于电场变化率除以 4π。它和传导电流密度在方程里平起平坐。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写安培–麦克斯韦方程的右端，算间隙里的磁场。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="132" data-end="138" data-snippet="位移电流密度"><button type="button" class="gloss-jump" data-block="2" data-start="132" data-end="138" data-snippet="位移电流密度">本节开头 · 位移电流密度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0011" data-cat="C" data-name="Heaviside 记账" data-status="pending">
+<summary><span class="gloss-entry-name">Heaviside 记账</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">另一种高斯制写法，把 4π 吸收进场里，使电场与磁场在公式中更对称。</dd>
+<dt>谁提出</dt><dd class="gloss-who">奥利弗·亥维赛</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">第五卷用它；与本卷对照时要乘或除 √(4π)。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="2" data-start="302" data-end="314" data-snippet="Heaviside 记账"><button type="button" class="gloss-jump" data-block="2" data-start="302" data-end="314" data-snippet="Heaviside 记账">本节开头 · Heaviside 记账</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0015" data-cat="C" data-name="场" data-status="pending">
+<summary><span class="gloss-entry-name">场</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">空间里每一点都放着一个数或一个箭头，告诉你放在那里的检验电荷会受什么力。它不是电荷，却能存能量、带动量。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算电荷、电流周围空间里的力和能量分布。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="37" data-end="38" data-snippet="场"><button type="button" class="gloss-jump" data-block="3" data-start="37" data-end="38" data-snippet="场">本节开头 · 场</button></li>
+<li class="gloss-occ" data-block="7" data-start="260" data-end="261" data-snippet="场"><button type="button" class="gloss-jump" data-block="7" data-start="260" data-end="261" data-snippet="场">一圈走下来，只数套住的电流 · 场</button></li>
+<li class="gloss-occ" data-block="8" data-start="183" data-end="184" data-snippet="场"><button type="button" class="gloss-jump" data-block="8" data-start="183" data-end="184" data-snippet="场">一圈走下来，只数套住的电流 · 场</button></li>
+<li class="gloss-occ" data-block="11" data-start="50" data-end="51" data-snippet="场"><button type="button" class="gloss-jump" data-block="11" data-start="50" data-end="51" data-snippet="场">一步到位：三根熟悉的电流 · 场</button></li>
+<li class="gloss-occ" data-block="13" data-start="70" data-end="71" data-snippet="场"><button type="button" class="gloss-jump" data-block="13" data-start="70" data-end="71" data-snippet="场">一步到位：三根熟悉的电流 · 场</button></li>
+<li class="gloss-occ" data-block="14" data-start="5" data-end="6" data-snippet="场"><button type="button" class="gloss-jump" data-block="14" data-start="5" data-end="6" data-snippet="场">导体内部：场不会一步跳到零 · 场</button></li>
+<li class="gloss-occ" data-block="16" data-start="92" data-end="93" data-snippet="场"><button type="button" class="gloss-jump" data-block="16" data-start="92" data-end="93" data-snippet="场">导体内部：场不会一步跳到零 · 场</button></li>
+<li class="gloss-occ" data-block="16" data-start="140" data-end="141" data-snippet="场"><button type="button" class="gloss-jump" data-block="16" data-start="140" data-end="141" data-snippet="场">导体内部：场不会一步跳到零 · 场</button></li>
+<li class="gloss-occ" data-block="17" data-start="24" data-end="25" data-snippet="场"><button type="button" class="gloss-jump" data-block="17" data-start="24" data-end="25" data-snippet="场">导体内部：场不会一步跳到零 · 场</button></li>
+<li class="gloss-occ" data-block="17" data-start="63" data-end="64" data-snippet="场"><button type="button" class="gloss-jump" data-block="17" data-start="63" data-end="64" data-snippet="场">导体内部：场不会一步跳到零 · 场</button></li>
+<li class="gloss-occ" data-block="19" data-start="13" data-end="14" data-snippet="场"><button type="button" class="gloss-jump" data-block="19" data-start="13" data-end="14" data-snippet="场">导体内部：场不会一步跳到零 · 场</button></li>
+<li class="gloss-occ" data-block="19" data-start="126" data-end="127" data-snippet="场"><button type="button" class="gloss-jump" data-block="19" data-start="126" data-end="127" data-snippet="场">导体内部：场不会一步跳到零 · 场</button></li>
+<li class="gloss-occ" data-block="22" data-start="82" data-end="83" data-snippet="场"><button type="button" class="gloss-jump" data-block="22" data-start="82" data-end="83" data-snippet="场">螺绕环：把环路套在环心里 · 场</button></li>
+<li class="gloss-occ" data-block="22" data-start="94" data-end="95" data-snippet="场"><button type="button" class="gloss-jump" data-block="22" data-start="94" data-end="95" data-snippet="场">螺绕环：把环路套在环心里 · 场</button></li>
+<li class="gloss-occ" data-block="23" data-start="3" data-end="4" data-snippet="场"><button type="button" class="gloss-jump" data-block="23" data-start="3" data-end="4" data-snippet="场">螺绕环：把环路套在环心里 · 场</button></li>
+<li class="gloss-occ" data-block="23" data-start="28" data-end="29" data-snippet="场"><button type="button" class="gloss-jump" data-block="23" data-start="28" data-end="29" data-snippet="场">螺绕环：把环路套在环心里 · 场</button></li>
+<li class="gloss-occ" data-block="23" data-start="37" data-end="38" data-snippet="场"><button type="button" class="gloss-jump" data-block="23" data-start="37" data-end="38" data-snippet="场">螺绕环：把环路套在环心里 · 场</button></li>
+<li class="gloss-occ" data-block="24" data-start="4" data-end="5" data-snippet="场"><button type="button" class="gloss-jump" data-block="24" data-start="4" data-end="5" data-snippet="场">螺绕环：把环路套在环心里 · 场</button></li>
+<li class="gloss-occ" data-block="25" data-start="140" data-end="141" data-snippet="场"><button type="button" class="gloss-jump" data-block="25" data-start="140" data-end="141" data-snippet="场">螺绕环：把环路套在环心里 · 场</button></li>
+<li class="gloss-occ" data-block="39" data-start="92" data-end="93" data-snippet="场"><button type="button" class="gloss-jump" data-block="39" data-start="92" data-end="93" data-snippet="场">位移电流把裂缝补上 · 场</button></li>
+<li class="gloss-occ" data-block="41" data-start="111" data-end="112" data-snippet="场"><button type="button" class="gloss-jump" data-block="41" data-start="111" data-end="112" data-snippet="场">界面上的跳变：面电流 · 场</button></li>
+<li class="gloss-occ" data-block="42" data-start="3" data-end="4" data-snippet="场"><button type="button" class="gloss-jump" data-block="42" data-start="3" data-end="4" data-snippet="场">界面上的跳变：面电流 · 场</button></li>
+<li class="gloss-occ" data-block="42" data-start="91" data-end="92" data-snippet="场"><button type="button" class="gloss-jump" data-block="42" data-start="91" data-end="92" data-snippet="场">界面上的跳变：面电流 · 场</button></li>
+<li class="gloss-occ" data-block="42" data-start="111" data-end="112" data-snippet="场"><button type="button" class="gloss-jump" data-block="42" data-start="111" data-end="112" data-snippet="场">界面上的跳变：面电流 · 场</button></li>
+<li class="gloss-occ" data-block="46" data-start="2" data-end="3" data-snippet="场"><button type="button" class="gloss-jump" data-block="46" data-start="2" data-end="3" data-snippet="场">适用边界与判断准则 · 场</button></li>
+<li class="gloss-occ" data-block="48" data-start="35" data-end="36" data-snippet="场"><button type="button" class="gloss-jump" data-block="48" data-start="35" data-end="36" data-snippet="场">适用边界与判断准则 · 场</button></li>
+<li class="gloss-occ" data-block="50" data-start="44" data-end="45" data-snippet="场"><button type="button" class="gloss-jump" data-block="50" data-start="44" data-end="45" data-snippet="场">适用边界与判断准则 · 场</button></li>
+<li class="gloss-occ" data-block="54" data-start="207" data-end="208" data-snippet="场"><button type="button" class="gloss-jump" data-block="54" data-start="207" data-end="208" data-snippet="场">数值算例 · 场</button></li>
+<li class="gloss-occ" data-block="59" data-start="69" data-end="70" data-snippet="场"><button type="button" class="gloss-jump" data-block="59" data-start="69" data-end="70" data-snippet="场">数值算例 · 场</button></li>
+<li class="gloss-occ" data-block="61" data-start="4" data-end="5" data-snippet="场"><button type="button" class="gloss-jump" data-block="61" data-start="4" data-end="5" data-snippet="场">常见错误 · 场</button></li>
+<li class="gloss-occ" data-block="72" data-start="32" data-end="33" data-snippet="场"><button type="button" class="gloss-jump" data-block="72" data-start="32" data-end="33" data-snippet="场">练习 · 场</button></li>
+<li class="gloss-occ" data-block="77" data-start="68" data-end="69" data-snippet="场"><button type="button" class="gloss-jump" data-block="77" data-start="68" data-end="69" data-snippet="场">练习 · 场</button></li>
+<li class="gloss-occ" data-block="81" data-start="147" data-end="148" data-snippet="场"><button type="button" class="gloss-jump" data-block="81" data-start="147" data-end="148" data-snippet="场">练习 · 场</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0008" data-cat="C" data-name="通量" data-status="pending">
+<summary><span class="gloss-entry-name">通量</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">场穿过一块面的「净根数」：穿出算正、穿入算负。它是场与面元的点积再求和。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">用高斯定律求电场，算电荷被包了多少。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="3" data-start="52" data-end="54" data-snippet="通量"><button type="button" class="gloss-jump" data-block="3" data-start="52" data-end="54" data-snippet="通量">本节开头 · 通量</button></li>
+<li class="gloss-occ" data-block="33" data-start="46" data-end="48" data-snippet="通量"><button type="button" class="gloss-jump" data-block="33" data-start="46" data-end="48" data-snippet="通量">位移电流把裂缝补上 · 通量</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0084" data-cat="C" data-name="右手定则" data-status="pending">
+<summary><span class="gloss-entry-name">右手定则</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">判断叉乘方向的规则：右手四指从第一个箭头弯向第二个，拇指指向结果。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">由速度与磁场定磁力方向，由电流定磁场方向。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="6" data-start="19" data-end="23" data-snippet="右手定则"><button type="button" class="gloss-jump" data-block="6" data-start="19" data-end="23" data-snippet="右手定则">一圈走下来，只数套住的电流 · 右手定则</button></li>
+<li class="gloss-occ" data-block="6" data-start="118" data-end="122" data-snippet="右手定则"><button type="button" class="gloss-jump" data-block="6" data-start="118" data-end="122" data-snippet="右手定则">一圈走下来，只数套住的电流 · 右手定则</button></li>
+<li class="gloss-occ" data-block="62" data-start="47" data-end="51" data-snippet="右手定则"><button type="button" class="gloss-jump" data-block="62" data-start="47" data-end="51" data-snippet="右手定则">常见错误 · 右手定则</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0105" data-cat="T" data-name="斯托克斯定理" data-status="pending">
+<summary><span class="gloss-entry-name">斯托克斯定理</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把沿闭合回路的线积分，换成穿过以它为边界的曲面的面积分。</dd>
+<dt>谁提出</dt><dd class="gloss-who">乔治·加布里埃尔·斯托克斯</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把安培定律、法拉第定律写成微分形式。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="5" data-end="11" data-snippet="斯托克斯定理"><button type="button" class="gloss-jump" data-block="7" data-start="5" data-end="11" data-snippet="斯托克斯定理">一圈走下来，只数套住的电流 · 斯托克斯定理</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0047" data-cat="T" data-name="毕奥–萨伐尔定律" data-status="pending">
+<summary><span class="gloss-entry-name">毕奥–萨伐尔定律</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">每一小段电流都在空间里交出一小份磁场，大小按平方反比，方向由叉乘决定。</dd>
+<dt>谁提出</dt><dd class="gloss-who">让-巴蒂斯特·毕奥、费利克斯·萨伐尔</dd>
+<dt>什么时候</dt><dd class="gloss-when">1820 年</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算导线、圆环、线圈产生的磁场。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="221" data-end="229" data-snippet="毕奥–萨伐尔定律"><button type="button" class="gloss-jump" data-block="7" data-start="221" data-end="229" data-snippet="毕奥–萨伐尔定律">一圈走下来，只数套住的电流 · 毕奥–萨伐尔定律</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0079" data-cat="C" data-name="积分形式" data-status="pending">
+<summary><span class="gloss-entry-name">积分形式</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把一条定律写成对整块面或整段回路求和的形式。它看整体，不只看某一点。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">有对称性时直接用它求场，或算总通量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="7" data-start="248" data-end="252" data-snippet="积分形式"><button type="button" class="gloss-jump" data-block="7" data-start="248" data-end="252" data-snippet="积分形式">一圈走下来，只数套住的电流 · 积分形式</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0054" data-cat="C" data-name="对称性" data-status="pending">
+<summary><span class="gloss-entry-name">对称性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">系统在转动、镜像或平移下保持不变的性质。它能直接告诉你哪些场分量为零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">动笔前先看对称性，常常能省掉一半计算。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="8" data-start="9" data-end="12" data-snippet="对称性"><button type="button" class="gloss-jump" data-block="8" data-start="9" data-end="12" data-snippet="对称性">一圈走下来，只数套住的电流 · 对称性</button></li>
+<li class="gloss-occ" data-block="42" data-start="130" data-end="133" data-snippet="对称性"><button type="button" class="gloss-jump" data-block="42" data-start="130" data-end="133" data-snippet="对称性">界面上的跳变：面电流 · 对称性</button></li>
+<li class="gloss-occ" data-block="53" data-start="37" data-end="40" data-snippet="对称性"><button type="button" class="gloss-jump" data-block="53" data-start="37" data-end="40" data-snippet="对称性">数值算例 · 对称性</button></li>
+<li class="gloss-occ" data-block="54" data-start="211" data-end="214" data-snippet="对称性"><button type="button" class="gloss-jump" data-block="54" data-start="211" data-end="214" data-snippet="对称性">数值算例 · 对称性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0127" data-cat="C" data-name="匝数" data-status="pending">
+<summary><span class="gloss-entry-name">匝数</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">线圈绕了多少圈。每一圈都穿过同一份磁通，所以总电动势与匝数成正比。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">设计变压器、电感，算每匝电压。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="11" data-start="137" data-end="139" data-snippet="匝数"><button type="button" class="gloss-jump" data-block="11" data-start="137" data-end="139" data-snippet="匝数">一步到位：三根熟悉的电流 · 匝数</button></li>
+<li class="gloss-occ" data-block="23" data-start="180" data-end="182" data-snippet="匝数"><button type="button" class="gloss-jump" data-block="23" data-start="180" data-end="182" data-snippet="匝数">螺绕环：把环路套在环心里 · 匝数</button></li>
+<li class="gloss-occ" data-block="25" data-start="142" data-end="144" data-snippet="匝数"><button type="button" class="gloss-jump" data-block="25" data-start="142" data-end="144" data-snippet="匝数">螺绕环：把环路套在环心里 · 匝数</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0222" data-cat="C" data-name="同轴电缆" data-status="pending">
+<summary><span class="gloss-entry-name">同轴电缆</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一根内导线外面套一层同轴的外导体，电流一去一回，磁场被关在两者之间。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">传输高频信号、做低噪声测量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="12" data-start="0" data-end="4" data-snippet="同轴电缆"><button type="button" class="gloss-jump" data-block="12" data-start="0" data-end="4" data-snippet="同轴电缆">一步到位：三根熟悉的电流 · 同轴电缆</button></li>
+<li class="gloss-occ" data-block="12" data-start="163" data-end="167" data-snippet="同轴电缆"><button type="button" class="gloss-jump" data-block="12" data-start="163" data-end="167" data-snippet="同轴电缆">一步到位：三根熟悉的电流 · 同轴电缆</button></li>
+<li class="gloss-occ" data-block="73" data-start="3" data-end="7" data-snippet="同轴电缆"><button type="button" class="gloss-jump" data-block="73" data-start="3" data-end="7" data-snippet="同轴电缆">练习 · 同轴电缆</button></li>
+<li class="gloss-occ" data-block="77" data-start="5" data-end="9" data-snippet="同轴电缆"><button type="button" class="gloss-jump" data-block="77" data-start="5" data-end="9" data-snippet="同轴电缆">练习 · 同轴电缆</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0106" data-cat="C" data-name="总电流" data-status="pending">
+<summary><span class="gloss-entry-name">总电流</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">传导电流与位移电流加在一起。加上位移电流后，总电流线始终连续。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">理解安培–麦克斯韦方程和充电电路。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="24" data-end="27" data-snippet="总电流"><button type="button" class="gloss-jump" data-block="15" data-start="24" data-end="27" data-snippet="总电流">导体内部：场不会一步跳到零 · 总电流</button></li>
+<li class="gloss-occ" data-block="35" data-start="192" data-end="195" data-snippet="总电流"><button type="button" class="gloss-jump" data-block="35" data-start="192" data-end="195" data-snippet="总电流">位移电流把裂缝补上 · 总电流</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0112" data-cat="C" data-name="电流密度" data-status="pending">
+<summary><span class="gloss-entry-name">电流密度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">单位面积上穿过的电流。它描述导线内部每一点的电流稠密程度。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写欧姆定律的微观形式、算导线发热。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="15" data-start="60" data-end="64" data-snippet="电流密度"><button type="button" class="gloss-jump" data-block="15" data-start="60" data-end="64" data-snippet="电流密度">导体内部：场不会一步跳到零 · 电流密度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0068" data-cat="C" data-name="静电平衡" data-status="pending">
+<summary><span class="gloss-entry-name">静电平衡</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">导体里的自由电荷不再移动的状态。这时导体内部电场为零，表面电场垂直于表面。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断导体内部有没有场、电荷分布在哪里。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="33" data-end="37" data-snippet="静电平衡"><button type="button" class="gloss-jump" data-block="17" data-start="33" data-end="37" data-snippet="静电平衡">导体内部：场不会一步跳到零 · 静电平衡</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0004" data-cat="C" data-name="电场" data-status="pending">
+<summary><span class="gloss-entry-name">电场</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">单位正电荷在空间某点受到的力。电荷不动时它按 1/r² 衰减，电荷一动，整张图要按推迟重画。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算带电小球、导线附近的受力和能量。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="41" data-end="43" data-snippet="电场"><button type="button" class="gloss-jump" data-block="17" data-start="41" data-end="43" data-snippet="电场">导体内部：场不会一步跳到零 · 电场</button></li>
+<li class="gloss-occ" data-block="33" data-start="18" data-end="20" data-snippet="电场"><button type="button" class="gloss-jump" data-block="33" data-start="18" data-end="20" data-snippet="电场">位移电流把裂缝补上 · 电场</button></li>
+<li class="gloss-occ" data-block="42" data-start="51" data-end="53" data-snippet="电场"><button type="button" class="gloss-jump" data-block="42" data-start="51" data-end="53" data-snippet="电场">界面上的跳变：面电流 · 电场</button></li>
+<li class="gloss-occ" data-block="59" data-start="163" data-end="165" data-snippet="电场"><button type="button" class="gloss-jump" data-block="59" data-start="163" data-end="165" data-snippet="电场">数值算例 · 电场</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0207" data-cat="C" data-name="超导体" data-status="pending">
+<summary><span class="gloss-entry-name">超导体</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">温度降到极低时电阻突然变成零的材料。它还能把磁场排出体外。</dd>
+<dt>谁提出</dt><dd class="gloss-who">海克·卡末林·昂内斯</dd>
+<dt>什么时候</dt><dd class="gloss-when">1911 年</dd>
+<dt>用在哪里</dt><dd class="gloss-where">做强磁体、无损耗输电和量子器件。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="99" data-end="102" data-snippet="超导体"><button type="button" class="gloss-jump" data-block="17" data-start="99" data-end="102" data-snippet="超导体">导体内部：场不会一步跳到零 · 超导体</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0223" data-cat="T" data-name="迈斯纳效应" data-status="pending">
+<summary><span class="gloss-entry-name">迈斯纳效应</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">超导体把磁场完全排出体外，内部磁场为零。它与「电阻为零」是两件不同的事。</dd>
+<dt>谁提出</dt><dd class="gloss-who">瓦尔特·迈斯纳、罗伯特·奥克森菲尔德</dd>
+<dt>什么时候</dt><dd class="gloss-when">1933 年</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释超导悬浮、超导磁屏蔽。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="17" data-start="103" data-end="108" data-snippet="迈斯纳效应"><button type="button" class="gloss-jump" data-block="17" data-start="103" data-end="108" data-snippet="迈斯纳效应">导体内部：场不会一步跳到零 · 迈斯纳效应</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0013" data-cat="C" data-name="线性" data-status="pending">
+<summary><span class="gloss-entry-name">线性</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">源加倍，场也加倍；两个源的总场等于各自场相加。真空中的麦克斯韦方程是线性的。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断能不能把复杂源拆成几个简单源分别算。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="18" data-start="7" data-end="9" data-snippet="线性"><button type="button" class="gloss-jump" data-block="18" data-start="7" data-end="9" data-snippet="线性">导体内部：场不会一步跳到零 · 线性</button></li>
+<li class="gloss-occ" data-block="25" data-start="144" data-end="146" data-snippet="线性"><button type="button" class="gloss-jump" data-block="25" data-start="144" data-end="146" data-snippet="线性">螺绕环：把环路套在环心里 · 线性</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0139" data-cat="C" data-name="面电流" data-status="pending">
+<summary><span class="gloss-entry-name">面电流</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">电流铺在一层薄面上流动，用单位宽度上的电流描述。跨过它切向磁场会跳变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">算导体表面电流、超导膜和天线。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="19" data-start="179" data-end="182" data-snippet="面电流"><button type="button" class="gloss-jump" data-block="19" data-start="179" data-end="182" data-snippet="面电流">导体内部：场不会一步跳到零 · 面电流</button></li>
+<li class="gloss-occ" data-block="40" data-start="7" data-end="10" data-snippet="面电流"><button type="button" class="gloss-jump" data-block="40" data-start="7" data-end="10" data-snippet="面电流">界面上的跳变：面电流 · 面电流</button></li>
+<li class="gloss-occ" data-block="41" data-start="18" data-end="21" data-snippet="面电流"><button type="button" class="gloss-jump" data-block="41" data-start="18" data-end="21" data-snippet="面电流">界面上的跳变：面电流 · 面电流</button></li>
+<li class="gloss-occ" data-block="43" data-start="0" data-end="3" data-snippet="面电流"><button type="button" class="gloss-jump" data-block="43" data-start="0" data-end="3" data-snippet="面电流">界面上的跳变：面电流 · 面电流</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0224" data-cat="C" data-name="螺绕环" data-status="pending">
+<summary><span class="gloss-entry-name">螺绕环</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把螺线管弯成一个闭合的环，磁场几乎全部关在环腔里，漏到外面的很少。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">做变压器、环形电感和低漏磁器件。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="20" data-start="0" data-end="3" data-snippet="螺绕环"><button type="button" class="gloss-jump" data-block="20" data-start="0" data-end="3" data-snippet="螺绕环">螺绕环：把环路套在环心里 · 螺绕环</button></li>
+<li class="gloss-occ" data-block="21" data-start="14" data-end="17" data-snippet="螺绕环"><button type="button" class="gloss-jump" data-block="21" data-start="14" data-end="17" data-snippet="螺绕环">螺绕环：把环路套在环心里 · 螺绕环</button></li>
+<li class="gloss-occ" data-block="22" data-start="90" data-end="93" data-snippet="螺绕环"><button type="button" class="gloss-jump" data-block="22" data-start="90" data-end="93" data-snippet="螺绕环">螺绕环：把环路套在环心里 · 螺绕环</button></li>
+<li class="gloss-occ" data-block="24" data-start="0" data-end="3" data-snippet="螺绕环"><button type="button" class="gloss-jump" data-block="24" data-start="0" data-end="3" data-snippet="螺绕环">螺绕环：把环路套在环心里 · 螺绕环</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0124" data-cat="C" data-name="变压器" data-status="pending">
+<summary><span class="gloss-entry-name">变压器</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两个绕在同一铁芯上的线圈，靠磁通变化把电压升高或降低。功率基本不变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">远距离输电、手机充电器和电源适配器。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="22" data-start="127" data-end="130" data-snippet="变压器"><button type="button" class="gloss-jump" data-block="22" data-start="127" data-end="130" data-snippet="变压器">螺绕环：把环路套在环心里 · 变压器</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0024" data-cat="C" data-name="电感" data-status="pending">
+<summary><span class="gloss-entry-name">电感</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">把磁场能量储存在线圈里的元件或性质。电流变化时它会产生反抗的电动势。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">滤波、储能、变压和调谐电路。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="22" data-start="133" data-end="135" data-snippet="电感"><button type="button" class="gloss-jump" data-block="22" data-start="133" data-end="135" data-snippet="电感">螺绕环：把环路套在环心里 · 电感</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0080" data-cat="C" data-name="平行板电容器" data-status="pending">
+<summary><span class="gloss-entry-name">平行板电容器</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">两块平行金属板中间夹一层绝缘材料。通电后两板带等量异号电荷，板间有均匀电场。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">储电、做传感器、演示位移电流。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="27" data-start="8" data-end="14" data-snippet="平行板电容器"><button type="button" class="gloss-jump" data-block="27" data-start="8" data-end="14" data-snippet="平行板电容器">裂缝：给电容器充电 · 平行板电容器</button></li>
+<li class="gloss-occ" data-block="55" data-start="28" data-end="34" data-snippet="平行板电容器"><button type="button" class="gloss-jump" data-block="55" data-start="28" data-end="34" data-snippet="平行板电容器">数值算例 · 平行板电容器</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0111" data-cat="C" data-name="传导电流" data-status="pending">
+<summary><span class="gloss-entry-name">传导电流</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">电荷真的在导线里流动形成的那部分电流。它与电场的变化率要分开记账。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">区分导线里的电流和电容器间隙里的位移电流。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="28" data-start="36" data-end="40" data-snippet="传导电流"><button type="button" class="gloss-jump" data-block="28" data-start="36" data-end="40" data-snippet="传导电流">裂缝：给电容器充电 · 传导电流</button></li>
+<li class="gloss-occ" data-block="33" data-start="13" data-end="17" data-snippet="传导电流"><button type="button" class="gloss-jump" data-block="33" data-start="13" data-end="17" data-snippet="传导电流">位移电流把裂缝补上 · 传导电流</button></li>
+<li class="gloss-occ" data-block="35" data-start="202" data-end="206" data-snippet="传导电流"><button type="button" class="gloss-jump" data-block="35" data-start="202" data-end="206" data-snippet="传导电流">位移电流把裂缝补上 · 传导电流</button></li>
+<li class="gloss-occ" data-block="47" data-start="39" data-end="43" data-snippet="传导电流"><button type="button" class="gloss-jump" data-block="47" data-start="39" data-end="43" data-snippet="传导电流">适用边界与判断准则 · 传导电流</button></li>
+<li class="gloss-occ" data-block="48" data-start="42" data-end="46" data-snippet="传导电流"><button type="button" class="gloss-jump" data-block="48" data-start="42" data-end="46" data-snippet="传导电流">适用边界与判断准则 · 传导电流</button></li>
+<li class="gloss-occ" data-block="56" data-start="98" data-end="102" data-snippet="传导电流"><button type="button" class="gloss-jump" data-block="56" data-start="98" data-end="102" data-snippet="传导电流">数值算例 · 传导电流</button></li>
+<li class="gloss-occ" data-block="59" data-start="178" data-end="182" data-snippet="传导电流"><button type="button" class="gloss-jump" data-block="59" data-start="178" data-end="182" data-snippet="传导电流">数值算例 · 传导电流</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0110" data-cat="T" data-name="连续性方程" data-status="pending">
+<summary><span class="gloss-entry-name">连续性方程</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">电荷守恒的微分写法：某处电荷减少多少，就有同样多的电荷从边界流出去。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">检查电流和电荷变化是否自洽，推导位移电流。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="134" data-end="139" data-snippet="连续性方程"><button type="button" class="gloss-jump" data-block="30" data-start="134" data-end="139" data-snippet="连续性方程">裂缝：给电容器充电 · 连续性方程</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0108" data-cat="C" data-name="电流线" data-status="pending">
+<summary><span class="gloss-entry-name">电流线</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">顺着电流方向画出的线。稳恒时它闭合，充电时它会在极板处终止。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">判断电荷会不会堆积，检查安培定律的前提。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="30" data-start="188" data-end="191" data-snippet="电流线"><button type="button" class="gloss-jump" data-block="30" data-start="188" data-end="191" data-snippet="电流线">裂缝：给电容器充电 · 电流线</button></li>
+<li class="gloss-occ" data-block="38" data-start="64" data-end="67" data-snippet="电流线"><button type="button" class="gloss-jump" data-block="38" data-start="64" data-end="67" data-snippet="电流线">位移电流把裂缝补上 · 电流线</button></li>
+<li class="gloss-occ" data-block="79" data-start="67" data-end="70" data-snippet="电流线"><button type="button" class="gloss-jump" data-block="79" data-start="67" data-end="70" data-snippet="电流线">练习 · 电流线</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0027" data-cat="T" data-name="高斯定律" data-status="pending">
+<summary><span class="gloss-entry-name">高斯定律</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">穿过任意闭合面的电通量，只等于面内总电荷乘 4π，与面外电荷和面的形状无关。</dd>
+<dt>谁提出</dt><dd class="gloss-who">卡尔·弗里德里希·高斯</dd>
+<dt>什么时候</dt><dd class="gloss-when">1835 年</dd>
+<dt>用在哪里</dt><dd class="gloss-where">有对称性时快速求电场，例如球壳、长直导线。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="33" data-start="56" data-end="60" data-snippet="高斯定律"><button type="button" class="gloss-jump" data-block="33" data-start="56" data-end="60" data-snippet="高斯定律">位移电流把裂缝补上 · 高斯定律</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0077" data-cat="C" data-name="散度" data-status="pending">
+<summary><span class="gloss-entry-name">散度</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">单位体积里净流出多少场。正电荷处散度为正，负电荷处为负，无源处为零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">把高斯定律写成每一点都成立的微分形式。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="36" data-start="47" data-end="49" data-snippet="散度"><button type="button" class="gloss-jump" data-block="36" data-start="47" data-end="49" data-snippet="散度">位移电流把裂缝补上 · 散度</button></li>
+<li class="gloss-occ" data-block="36" data-start="61" data-end="63" data-snippet="散度"><button type="button" class="gloss-jump" data-block="36" data-start="61" data-end="63" data-snippet="散度">位移电流把裂缝补上 · 散度</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0093" data-cat="C" data-name="电荷守恒" data-status="pending">
+<summary><span class="gloss-entry-name">电荷守恒</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">电荷不会凭空产生或消失，只能从一个地方搬到另一个地方。全宇宙的总电荷保持不变。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">检验一条电磁定律是否自洽，修补安培定律。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="36" data-start="218" data-end="222" data-snippet="电荷守恒"><button type="button" class="gloss-jump" data-block="36" data-start="218" data-end="222" data-snippet="电荷守恒">位移电流把裂缝补上 · 电荷守恒</button></li>
+<li class="gloss-occ" data-block="36" data-start="240" data-end="244" data-snippet="电荷守恒"><button type="button" class="gloss-jump" data-block="36" data-start="240" data-end="244" data-snippet="电荷守恒">位移电流把裂缝补上 · 电荷守恒</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0028" data-cat="C" data-name="电磁波" data-status="pending">
+<summary><span class="gloss-entry-name">电磁波</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">电场和磁场互相推着、以光速在真空里前进的波。光、无线电、X 射线都是它。</dd>
+<dt>谁提出</dt><dd class="gloss-who">詹姆斯·克拉克·麦克斯韦（预言）、海因里希·赫兹（证实）</dd>
+<dt>什么时候</dt><dd class="gloss-when">1865 年 / 1887 年</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解释光、手机信号、微波炉加热。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="37" data-start="117" data-end="120" data-snippet="电磁波"><button type="button" class="gloss-jump" data-block="37" data-start="117" data-end="120" data-snippet="电磁波">位移电流把裂缝补上 · 电磁波</button></li>
+<li class="gloss-occ" data-block="48" data-start="19" data-end="22" data-snippet="电磁波"><button type="button" class="gloss-jump" data-block="48" data-start="19" data-end="22" data-snippet="电磁波">适用边界与判断准则 · 电磁波</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0066" data-cat="C" data-name="边界条件" data-status="pending">
+<summary><span class="gloss-entry-name">边界条件</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">在两个区域交界处，场必须满足的衔接规则。例如导体表面电场垂直、切向电场为零。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">解导体、介质附近的场时先写边界条件。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="42" data-start="45" data-end="49" data-snippet="边界条件"><button type="button" class="gloss-jump" data-block="42" data-start="45" data-end="49" data-snippet="边界条件">界面上的跳变：面电流 · 边界条件</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0218" data-cat="C" data-name="磁介质" data-status="pending">
+<summary><span class="gloss-entry-name">磁介质</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">能对磁场作出响应的物质，例如铁、镍、铁氧体。它会让磁场变强或变弱。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">做变压器铁芯、磁屏蔽和永磁体。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="1" data-end="4" data-snippet="磁介质"><button type="button" class="gloss-jump" data-block="49" data-start="1" data-end="4" data-snippet="磁介质">适用边界与判断准则 · 磁介质</button></li>
+<li class="gloss-occ" data-block="66" data-start="1" data-end="4" data-snippet="磁介质"><button type="button" class="gloss-jump" data-block="66" data-start="1" data-end="4" data-snippet="磁介质">常见错误 · 磁介质</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0220" data-cat="C" data-name="束缚电流" data-status="pending">
+<summary><span class="gloss-entry-name">束缚电流</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">介质被磁化后，内部小磁偶极等效出来的电流。它不是自由电荷的流动。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写介质中的安培定律，算磁芯里的场。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="9" data-end="13" data-snippet="束缚电流"><button type="button" class="gloss-jump" data-block="49" data-start="9" data-end="13" data-snippet="束缚电流">适用边界与判断准则 · 束缚电流</button></li>
+<li class="gloss-occ" data-block="66" data-start="7" data-end="11" data-snippet="束缚电流"><button type="button" class="gloss-jump" data-block="66" data-start="7" data-end="11" data-snippet="束缚电流">常见错误 · 束缚电流</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0001" data-cat="C" data-name="真空" data-status="pending">
+<summary><span class="gloss-entry-name">真空</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">没有电荷、没有电流、也没有物质的空间。电磁波仍能在里面传播。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">写麦克斯韦方程的真空形式，算光速。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="49" data-start="42" data-end="44" data-snippet="真空"><button type="button" class="gloss-jump" data-block="49" data-start="42" data-end="44" data-snippet="真空">适用边界与判断准则 · 真空</button></li>
+<li class="gloss-occ" data-block="54" data-start="112" data-end="114" data-snippet="真空"><button type="button" class="gloss-jump" data-block="54" data-start="112" data-end="114" data-snippet="真空">数值算例 · 真空</button></li>
+<li class="gloss-occ" data-block="66" data-start="13" data-end="15" data-snippet="真空"><button type="button" class="gloss-jump" data-block="66" data-start="13" data-end="15" data-snippet="真空">常见错误 · 真空</button></li>
+<li class="gloss-occ" data-block="72" data-start="13" data-end="15" data-snippet="真空"><button type="button" class="gloss-jump" data-block="72" data-start="13" data-end="15" data-snippet="真空">练习 · 真空</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0021" data-cat="C" data-name="量纲" data-status="pending">
+<summary><span class="gloss-entry-name">量纲</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">一个量由哪些基本单位拼成的配方。等号两边、相加的每一项，配方必须一样。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">检查公式有没有写错，尤其是电学常数漏没漏。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="54" data-start="0" data-end="2" data-snippet="量纲"><button type="button" class="gloss-jump" data-block="54" data-start="0" data-end="2" data-snippet="量纲">数值算例 · 量纲</button></li>
+<li class="gloss-occ" data-block="58" data-start="0" data-end="2" data-snippet="量纲"><button type="button" class="gloss-jump" data-block="58" data-start="0" data-end="2" data-snippet="量纲">数值算例 · 量纲</button></li>
+<li class="gloss-occ" data-block="58" data-start="35" data-end="37" data-snippet="量纲"><button type="button" class="gloss-jump" data-block="58" data-start="35" data-end="37" data-snippet="量纲">数值算例 · 量纲</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0007" data-cat="C" data-name="esu" data-status="pending">
+<summary><span class="gloss-entry-name">esu</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">高斯制里的电荷单位。两个 1 esu 的点电荷相距 1 厘米时，斥力正好是 1 达因。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">高斯制算库仑力、电场时用它。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="54" data-start="28" data-end="31" data-snippet="esu"><button type="button" class="gloss-jump" data-block="54" data-start="28" data-end="31" data-snippet="esu">数值算例 · esu</button></li>
+<li class="gloss-occ" data-block="54" data-start="52" data-end="55" data-snippet="esu"><button type="button" class="gloss-jump" data-block="54" data-start="52" data-end="55" data-snippet="esu">数值算例 · esu</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0095" data-cat="C" data-name="地磁场" data-status="pending">
+<summary><span class="gloss-entry-name">地磁场</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">地球本身产生的磁场，地面附近约 0.5 高斯。指南针靠它指方向。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">校准磁场实验，解释极光和指南针。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="59" data-start="138" data-end="141" data-snippet="地磁场"><button type="button" class="gloss-jump" data-block="59" data-start="138" data-end="141" data-snippet="地磁场">数值算例 · 地磁场</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0099" data-cat="C" data-name="铁芯" data-status="pending">
+<summary><span class="gloss-entry-name">铁芯</span><span class="gloss-entry-cat" data-cat="C">概念</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">变压器里用铁磁材料做的芯，把磁通尽量关在内部，减少漏磁。</dd>
+<dt>谁提出</dt><dd class="gloss-who is-pending">来源待考</dd>
+<dt>什么时候</dt><dd class="gloss-when is-pending">来源待考</dd>
+<dt>用在哪里</dt><dd class="gloss-where">提高变压器和电磁铁的耦合效率。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="66" data-start="18" data-end="20" data-snippet="铁芯"><button type="button" class="gloss-jump" data-block="66" data-start="18" data-end="20" data-snippet="铁芯">常见错误 · 铁芯</button></li>
+</ul>
+</div></details>
+<details class="gloss-item" data-term="t-vol06-0042" data-cat="T" data-name="麦克斯韦方程" data-status="pending">
+<summary><span class="gloss-entry-name">麦克斯韦方程</span><span class="gloss-entry-cat" data-cat="T">定理·法则</span></summary>
+<div class="gloss-item-body">
+<dl class="gloss-fields">
+<dt>这是什么</dt><dd class="gloss-what">描述电场、磁场怎样被电荷、电流和彼此的变化生成的四个方程。它预言了电磁波。</dd>
+<dt>谁提出</dt><dd class="gloss-who">詹姆斯·克拉克·麦克斯韦</dd>
+<dt>什么时候</dt><dd class="gloss-when">1865 年</dd>
+<dt>用在哪里</dt><dd class="gloss-where">电动力学、光学、无线电和相对论的全部出发点。</dd>
+</dl>
+<p class="gloss-source-line"><b>出处</b><span class="gloss-source is-pending">来源待考</span></p>
+<p class="gloss-occ-title">本页出现</p><ul class="gloss-occ-list">
+<li class="gloss-occ" data-block="78" data-start="22" data-end="29" data-snippet="麦克斯韦方程组"><button type="button" class="gloss-jump" data-block="78" data-start="22" data-end="29" data-snippet="麦克斯韦方程组">练习 · 麦克斯韦方程组</button></li>
+</ul>
+</div></details>
+</section>
+<!-- glossary:end -->
 <nav class="lesson-nav"><a href="L5-14.html"><span class="dir">上一课 · L5-14</span><span class="to">← 毕奥–萨伐尔定律与磁场计算</span></a><a class="next" href="L5-16.html"><span class="dir">下一课 · L5-16</span><span class="to">电感与磁场能量 →</span></a></nav>
 
 </article>
@@ -453,5 +1333,9 @@
   })();
 })();
 </script>
+<script src="../assets/glossary.js"></script>
+<!-- formula-card:js -->
+<script src="../data/formulas/vol06/L5-15.js"></script>
+<script src="../assets/formula-card.js"></script>
 </body>
 </html>
